@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam.Command
             double_0 = double2;
             double_1 = 0.1 * CommonConstants.MMScan;
             ibusyIndicator_0 = ibusyIndicator1;
-            method_4();
+            Method4();
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
 
@@ -87,16 +87,16 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_0()
         {
-            method_17();
-            method_18();
+            Method17();
+            Method18();
             CurrentCanvas.EnableMouseMove();
             Method20(CommonFunction.GetUIMessage("OperationCancelled"));
         }
 
-        private void method_1(Exception exception_0)
+        private void method_1(Exception? exception_0)
         {
-            method_17();
-            method_18();
+            Method17();
+            Method18();
             CurrentCanvas.EnableMouseMove();
             Method20(CommonFunction.GetUIMessage("OperationCancelled"));
             if (exception_0 != null)
@@ -105,7 +105,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_2(double double_2, string string_4, string string_5)
+        private void Method2(double double_2, string? string_4, string? string_5)
         {
             ibusyIndicator_0.SetProgress((int)double_2);
             if (!string.IsNullOrEmpty(string_4))
@@ -118,12 +118,12 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_3(NestingTaskContext.NestingCompletedEventArgument nestingCompletedEventArgument_0)
+        private void Method3(NestingTaskContext.NestingCompletedEventArgument? nestingCompletedEventArgument_0)
         {
             switch (CurrentCommandStatusExtended)
             {
                 case CommandEnums.CommandStatusExtended.Step2:
-                    method_18();
+                    Method18();
                     CurrentCanvas.EnableMouseMove();
                     CommonCanvas.Dispatcher.Post(() =>
                     {
@@ -134,19 +134,19 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DoInvalidate();
         }
 
-        private void method_4()
+        private void Method4()
         {
             NestingTaskContext.Dispose(nestingTaskContext_0);
             nestingTaskContext_0 = new NestingTaskContext(TaskScheduler.FromCurrentSynchronizationContext());
-            nestingTaskContext_0.NestingProgressChanged += method_2;
-            nestingTaskContext_0.NestingCompleted += method_3;
+            nestingTaskContext_0.NestingProgressChanged += Method2;
+            nestingTaskContext_0.NestingCompleted += Method3;
             nestingTaskContext_0.NestingCancelled += method_0;
             nestingTaskContext_0.NestingErrorOccured += method_1;
-            ibusyIndicator_0.OnCancel -= ibusyIndicator_0_OnCancel;
-            ibusyIndicator_0.OnCancel += ibusyIndicator_0_OnCancel;
+            ibusyIndicator_0.OnCancel -= IbusyIndicator0OnCancel;
+            ibusyIndicator_0.OnCancel += IbusyIndicator0OnCancel;
         }
 
-        private void ibusyIndicator_0_OnCancel(object? sender, EventArgs e)
+        private void IbusyIndicator0OnCancel(object? sender, EventArgs e)
         {
             nestingTaskContext_0?.CancelTask();
         }
@@ -161,35 +161,35 @@ namespace SteelsCAM.CadCam.Command
             }
             else
             {
-                method_6(list);
+                Method6(list);
             }
         }
 
-        private void method_6(List<IDrawObject> list_1)
+        private void Method6(List<IDrawObject> list_1)
         {
             ibusyIndicator_0.IsBusy = true;
             nestingTaskContext_0.ReportProgress(0.0, string_1, string_0);
             nestingTaskContext_0.StartNestingTaskAsync(async () =>
             {
-                method_22(list_1);
+                Method22(list_1);
                 int_1 = method_8(list_1);
-                int_0 = method_9(list_1);
+                int_0 = Method9(list_1);
                 await ConfirmConversion().ConfigureAwait(false);
             });
         }
 
         private async Task ConfirmConversion()
         {
-            method_18();
+            Method18();
             CurrentCanvas.EnableMouseMove();
             ConvertToArcsInputParam input = new() { NodesCount = int_1, ContoursCount = int_0, Tolerance = double_0 };
-            method_23(input);
+            Method23(input);
             IsCancellationRequested(nestingTaskContext_0);
             bool apply = await CommonCanvas.Dispatcher.InvokeAsync(async () =>
             {
                 if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.ConvertToArcs, input, useApplyButton: true).ConfigureAwait(false))
                 {
-                    method_17();
+                    Method17();
                     CurrentCanvas.SetCommand(new NoneCommand());
                     return false;
                 }
@@ -243,9 +243,9 @@ namespace SteelsCAM.CadCam.Command
             return num;
         }
 
-        private int method_9(List<IDrawObject> list_1)
+        private int Method9(List<IDrawObject> list_1)
         {
-            List<IDrawObject> list = method_13(list_1);
+            List<IDrawObject> list = Method13(list_1);
             list_1.Clear();
             Dictionary<CommonEnums.eOperationMode, List<IDrawObject>> source = method_12(list);
             list.Clear();
@@ -313,7 +313,7 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             list_0 = [];
-            int_7 = method_11();
+            int_7 = Method11();
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             DateTime dateTime_0 = DateTime.Now;
             _ = Task.Factory.StartNew(() =>
@@ -381,7 +381,7 @@ namespace SteelsCAM.CadCam.Command
             UnitPoint item = UnitPoint.Empty;
             List<UnitPoint> list = [];
             List<IDrawObject> list2 = [];
-            list_1 = method_14(list_1);
+            list_1 = Method14(list_1);
             int num;
             for (num = 0; num < list_1.Count; num++)
             {
@@ -393,7 +393,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         list.Add(item);
                     }
-                    List<IDrawObject> list3 = method_10(list);
+                    List<IDrawObject> list3 = Method10(list);
                     if (!list3.IsNullOrEmpty())
                     {
                         list2.AddRange(list3);
@@ -427,7 +427,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     list.Add(item);
                 }
-                List<IDrawObject> list5 = method_10(list);
+                List<IDrawObject> list5 = Method10(list);
                 if (!list5.IsNullOrEmpty())
                 {
                     list2.AddRange(list5);
@@ -451,7 +451,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private List<IDrawObject> method_10(List<UnitPoint> list_1)
+        private List<IDrawObject> Method10(List<UnitPoint> list_1)
         {
             List<IDrawObject> list = [];
             if (list_1.IsNullOrEmpty())
@@ -478,7 +478,7 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        private int method_11()
+        private int Method11()
         {
             int num = 0;
             foreach (KeyValuePair<CommonEnums.eOperationMode, List<List<IDrawObject>>> item in dictionary_0)
@@ -527,7 +527,7 @@ namespace SteelsCAM.CadCam.Command
             return dictionary;
         }
 
-        private static List<IDrawObject> method_13(List<IDrawObject> list_1)
+        private static List<IDrawObject> Method13(List<IDrawObject> list_1)
         {
             List<IDrawObject> list = [];
             foreach (IDrawObject idrawObject_0 in list_1)
@@ -549,7 +549,7 @@ namespace SteelsCAM.CadCam.Command
                         }
                     case CommonEnums.eShape.JoinTool:
                         {
-                            List<IDrawObject> list2 = method_13((idrawObject_0.ShapeParam as JointToolParameter).DrawingObjects);
+                            List<IDrawObject> list2 = Method13((idrawObject_0.ShapeParam as JointToolParameter).DrawingObjects);
                             if (!list2.IsNullOrEmpty())
                             {
                                 list.AddRange(list2);
@@ -591,7 +591,7 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        private List<IDrawObject> method_14(List<IDrawObject> list_1)
+        private List<IDrawObject> Method14(List<IDrawObject> list_1)
         {
             if (list_1.Count == 1)
             {
@@ -641,7 +641,7 @@ namespace SteelsCAM.CadCam.Command
             List<IDrawObject> list2 = [];
             foreach (IDrawObject item in ienumerable_0)
             {
-                if (!method_16(item))
+                if (!Method16(item))
                 {
                     list2.Add(item);
                 }
@@ -657,7 +657,7 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        private static bool method_16(IDrawObject idrawObject_0)
+        private static bool Method16(IDrawObject idrawObject_0)
         {
             return idrawObject_0.ObjectType switch
             {
@@ -697,13 +697,13 @@ namespace SteelsCAM.CadCam.Command
             };
         }
 
-        private void method_17()
+        private void Method17()
         {
             list_0 = null;
             dictionary_0 = null;
         }
 
-        private void method_18()
+        private void Method18()
         {
             CommonCanvas.Dispatcher.EnsureUIThread(() =>
             {
@@ -732,7 +732,7 @@ namespace SteelsCAM.CadCam.Command
             return (DateTime.Now - dateTime_0).TotalMilliseconds > int_8;
         }
 
-        private void method_22(List<IDrawObject> list_1)
+        private void Method22(List<IDrawObject> list_1)
         {
             dictionary_1 = [];
             foreach (IDrawObject item in list_1)
@@ -755,7 +755,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_23(ConvertToArcsInputParam convertToArcsInputParam_0)
+        private void Method23(ConvertToArcsInputParam convertToArcsInputParam_0)
         {
             convertToArcsInputParam_0.LinesCount = dictionary_1.TryGetValue(CommonEnums.eShape.Line, out int value) ? value : 0;
             convertToArcsInputParam_0.ArcCount = dictionary_1.TryGetValue(CommonEnums.eShape.Arc, out int value1) ? value1 : 0;

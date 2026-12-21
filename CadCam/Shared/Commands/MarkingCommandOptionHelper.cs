@@ -461,17 +461,17 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
             return drawObject;
         }
 
-        private static bool IsCircleDiameterSmallerThan(IShapeParameter shapeParameter, double valueToCheck)
+        private static bool IsCircleDiameterSmallerThan(IShapeParameter? shapeParameter, double valueToCheck)
         {
             if (shapeParameter == null)
             {
                 return false;
             }
-            double double_ = smethod_0((shapeParameter as CircleParameter).Radius);
+            double double_ = Smethod0((shapeParameter as CircleParameter).Radius);
             return double_.LessThanInPrecision(valueToCheck, 4);
         }
 
-        private static double smethod_0(double double_0)
+        private static double Smethod0(double double_0)
         {
             return ParameterHelper.IsValidValue(double_0) && !double_0.IsNull() ? (double_0 * 2.0).Round(4) : double_0;
         }
@@ -886,7 +886,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
             return true;
         }
 
-        public static void IgnoreAlreadyPredefineMarkingShapes(List<Tuple<string, List<IDrawObject>>> list0)
+        public static void IgnoreAlreadyPredefineMarkingShapes(IReadOnlyList<Tuple<string, List<IDrawObject>>> list0)
         {
             foreach (Tuple<string, List<IDrawObject>> item in list0)
             {
@@ -902,7 +902,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
             }
         }
 
-        public static bool FilterLeadGeneratedShapes(ICanvas icanvas0, List<Tuple<string, List<IDrawObject>>> list0, out bool bool0)
+        public static bool FilterLeadGeneratedShapes(ICanvas icanvas0, IReadOnlyList<Tuple<string, List<IDrawObject>>> list0, out bool bool0)
         {
             bool0 = false;
             bool flag = false;
@@ -966,7 +966,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
             return !flag || flag2;
         }
 
-        public static bool FilterLeadGeneratedShapesForRevert(ICanvas icanvas0, List<Tuple<string, List<IDrawObject>>> list0, out bool bool0)
+        public static bool FilterLeadGeneratedShapesForRevert(ICanvas icanvas0, IReadOnlyList<Tuple<string, List<IDrawObject>>> list0, out bool bool0)
         {
             bool0 = false;
             bool flag = false;

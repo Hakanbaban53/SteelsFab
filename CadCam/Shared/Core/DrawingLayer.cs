@@ -47,7 +47,7 @@ namespace SteelsCAM.CadCam
             ArgumentNullException.ThrowIfNull(drawObject);
             drawObject.ShapeParam.Layer = this;
             method_1(drawObject);
-            method_5(drawObject);
+            Method5(drawObject);
             _IsDirty = true;
         }
 
@@ -55,8 +55,8 @@ namespace SteelsCAM.CadCam
         {
             IDrawObject drawObject = mlstIdrawObjects[index];
             mlstIdrawObjects.RemoveAt(index);
-            method_3(drawObject);
-            method_7(drawObject);
+            Method3(drawObject);
+            Method7(drawObject);
             ClearDrawingObjectLayerReference(drawObject);
             _ = _SelectedObjects.Remove(drawObject);
             _IsDirty = true;
@@ -68,7 +68,7 @@ namespace SteelsCAM.CadCam
             ArgumentNullException.ThrowIfNull(drawobject);
             drawobject.ShapeParam.Layer = this;
             method_1(drawobject);
-            method_5(drawobject);
+            Method5(drawobject);
             _IsDirty = true;
         }
 
@@ -82,9 +82,9 @@ namespace SteelsCAM.CadCam
             {
                 mlstIdrawObjects.Add(item);
                 item.ShapeParam.Layer = this;
-                method_5(item);
+                Method5(item);
             }
-            method_2(lstDrawObject);
+            Method2(lstDrawObject);
             _IsDirty = true;
         }
 
@@ -92,8 +92,8 @@ namespace SteelsCAM.CadCam
         {
             if (drawobject != null)
             {
-                method_7(drawobject);
-                method_3(drawobject);
+                Method7(drawobject);
+                Method3(drawobject);
                 ClearDrawingObjectLayerReference(drawobject);
                 _ = mlstIdrawObjects.Remove(drawobject);
                 _ = _SelectedObjects.Remove(drawobject);
@@ -111,7 +111,7 @@ namespace SteelsCAM.CadCam
                     return;
                 }
                 method_8(drawobjects);
-                method_4([.. drawobjects]);
+                Method4([.. drawobjects]);
                 ClearDrawingObjectsLayerReference(drawobjects);
                 mlstIdrawObjects = [.. mlstIdrawObjects.Except(drawobjects)];
                 _SelectedObjects = [.. _SelectedObjects.Except(drawobjects)];
@@ -126,7 +126,7 @@ namespace SteelsCAM.CadCam
                 return;
             }
             method_8(_SelectedObjects);
-            method_4([.. _SelectedObjects]);
+            Method4([.. _SelectedObjects]);
             ClearDrawingObjectsLayerReference(_SelectedObjects);
             _ = mlstIdrawObjects.RemoveAll(idrawObject_0 => idrawObject_0.IsSelected);
             ArgumentNullException.ThrowIfNull(undoRedoBuffer);
@@ -155,14 +155,14 @@ namespace SteelsCAM.CadCam
             _IsDirty = true;
             if (!Objects.Any())
             {
-                method_9();
+                Method9();
             }
         }
 
         public void DeleteAll()
         {
             ClearRTree();
-            method_9();
+            Method9();
             mlstIdrawObjects = [];
             _guideObjects = [];
             ClearSelectedObjects();
@@ -177,7 +177,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static void ClearDrawingObjectLayerReference(IDrawObject idrawObject0)
+        public static void ClearDrawingObjectLayerReference(IDrawObject? idrawObject0)
         {
             if (idrawObject0 != null)
             {
@@ -230,7 +230,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private void method_2(List<IDrawObject> list_0)
+        private void Method2(List<IDrawObject> list_0)
         {
             if (_CanUpdate)
             {
@@ -247,7 +247,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private void method_3(IDrawObject idrawObject_0)
+        private void Method3(IDrawObject idrawObject_0)
         {
             if (_CanUpdate)
             {
@@ -255,7 +255,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private void method_4(List<IDrawObject> list_0)
+        private void Method4(List<IDrawObject> list_0)
         {
             if (_CanUpdate)
             {
@@ -270,7 +270,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private void method_5(IDrawObject idrawObject_0)
+        private void Method5(IDrawObject idrawObject_0)
         {
             if (idrawObject_0.IsSelected && !_SelectedObjects.Contains(idrawObject_0))
             {
@@ -278,7 +278,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private void method_7(IDrawObject idrawObject_0)
+        private void Method7(IDrawObject idrawObject_0)
         {
             LayerGeometry?.DeleteDrawObject(idrawObject_0);
         }
@@ -296,7 +296,7 @@ namespace SteelsCAM.CadCam
             LayerGeometry.CreateOrUpdateGeometry();
         }
 
-        private void method_9()
+        private void Method9()
         {
             LayerGeometry?.Clear();
         }

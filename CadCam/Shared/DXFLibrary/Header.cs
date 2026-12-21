@@ -47,19 +47,13 @@ namespace DXFLibrary
                         reader0.IncreaseCurrentLineNumberBy1();
                         int int_ = Convert.ToInt32(reader0.FileLineNumber);
                         reader0.IncreaseCurrentLineNumberBy1();
-                        object object_;
-                        if (reader0.CurrentLineString == "AC1015")
-                        {
-                            object_ = "AC1015";
-                        }
-                        else
-                        {
-                            object_ = reader0.CurrentLineString == "AC1006"
+                        object object_ = reader0.CurrentLineString == "AC1015"
+                            ? "AC1015"
+                            : reader0.CurrentLineString == "AC1006"
                                 ? "AC1006"
                                 : reader0.CurrentLineString == "AC1012"
                                 ? "AC1012"
                                 : reader0.CurrentLineString == "AC1009" ? "AC1009" : (!(reader0.CurrentLineString == "AC1021")) ? "Unknown" : "AC1021";
-                        }
                         variable = new Variable(string_, int_, object_);
                     }
                     else if (reader0.CurrentLineString == "$LIMMAX")

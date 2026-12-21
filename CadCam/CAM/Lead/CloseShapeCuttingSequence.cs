@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using ProtoBuf;
 
@@ -49,7 +50,7 @@ namespace SteelsCAM.CadCam
             return text;
         }
 
-        public static bool IsNullOrEmpty(CloseShapeCuttingSequence closeShapeCuttingSequence0)
+        public static bool IsNullOrEmpty([NotNullWhen(false)] CloseShapeCuttingSequence? closeShapeCuttingSequence0)
         {
             return closeShapeCuttingSequence0 == null || closeShapeCuttingSequence0.BevelCuttingSequence == null || !closeShapeCuttingSequence0.BevelCuttingSequence.Any();
         }
@@ -59,14 +60,14 @@ namespace SteelsCAM.CadCam
             return [.. defaultCuttingDequence];
         }
 
-        public static List<BevelCuttingType> GetBevelCuttingSequence(CloseShapeCuttingSequence closeShapeCuttingSequence0)
+        public static List<BevelCuttingType> GetBevelCuttingSequence(CloseShapeCuttingSequence? closeShapeCuttingSequence0)
         {
             return IsNullOrEmpty(closeShapeCuttingSequence0)
                 ? GetDefaultBevelCuttingSequence()
                 : [.. closeShapeCuttingSequence0.BevelCuttingSequence];
         }
 
-        public static void SetCloseShapeCuttingSequence(CloseShapeTool closeShapeTool0, IEnumerable<BevelCuttingType> ienumerable0)
+        public static void SetCloseShapeCuttingSequence(CloseShapeTool? closeShapeTool0, IEnumerable<BevelCuttingType> ienumerable0)
         {
             if (closeShapeTool0 != null)
             {
@@ -81,7 +82,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static void SetCloseShapeCuttingSequence(CAMShapeTool camshapeTool0, IEnumerable<BevelCuttingType> ienumerable0)
+        public static void SetCloseShapeCuttingSequence(CAMShapeTool? camshapeTool0, IEnumerable<BevelCuttingType> ienumerable0)
         {
             if (camshapeTool0 != null)
             {

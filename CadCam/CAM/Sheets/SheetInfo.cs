@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using SteelsCAM.CadCam.CAM.Lead;
 using ProtoBuf;
@@ -18,7 +19,30 @@ namespace SteelsCAM.CadCam.CAM.Sheets
         [ProtoMember(19, AsReference = true)]
         public List<TextMarkTool> RemnantTextMarkTools { get; set; }
 
-        public ToolPath ToolPath { get; set; }
+        public ToolPath ToolPath { get; set; } = new();
+
+        [ProtoMember(18, AsReference = true)]
+        private Collection<LeadPoint>? SerializedToolPath { get; set; }
+
+        [ProtoBeforeSerialization]
+        private void CaptureToolPath()
+        {
+            SerializedToolPath = ToolPath is { Count: > 0 }
+                ? new Collection<LeadPoint>([.. ToolPath])
+                : null;
+        }
+
+        [ProtoAfterDeserialization]
+        private void RestoreToolPath()
+        {
+            PartsColletion ??= [];
+            if (SerializedToolPath is { Count: > 0 } leadPoints)
+            {
+                ToolPath.AddRange(leadPoints);
+                ToolPath.SetGeometryNull();
+                SerializedToolPath = null;
+            }
+        }
 
         public List<CAMShapeTool> GetAllCamShapes()
         {
@@ -45,7 +69,7 @@ namespace SteelsCAM.CadCam.CAM.Sheets
             return DimensionLayer != null ? [.. DimensionLayer.Objects.OfType<CompositeDimensionTool>()] : null;
         }
 
-        public void AddRemnants(IReadOnlyList<RemnantTool> list0)
+        public void AddRemnants(IReadOnlyList<RemnantTool>? list0)
         {
             if (list0 != null)
             {

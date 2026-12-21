@@ -48,8 +48,8 @@ namespace SteelsCAM.CadCam.Rendering
         private readonly SolidColorBrush backgroundBrush = new(Colors.Transparent);
 
         public System.Drawing.Size ClientSize { get; private set; }
-        public static bool IsCAMInitialized;
-        public static bool DisableResize;
+        private static bool isCamInitialized;
+        public static bool DisableResize { get; internal set; }
         public string AppMode { get; set; }
         public Bitmap PanImage { get; set; }
         public RectangleF PanRect { get; set; }
@@ -193,7 +193,7 @@ namespace SteelsCAM.CadCam.Rendering
 
         private bool PrepareFrame()
         {
-            if (!IsReadyForRendering || Design.IsDesignMode || (AppMode == "CAM" && !IsCAMInitialized))
+            if (!IsReadyForRendering || Design.IsDesignMode || (AppMode == "CAM" && !isCamInitialized))
             {
                 return false;
             }
@@ -569,9 +569,9 @@ namespace SteelsCAM.CadCam.Rendering
 
         public static void InitializeRendering(DrawingCanvasSurface canvas)
         {
-            if (!IsCAMInitialized)
+            if (!isCamInitialized)
             {
-                IsCAMInitialized = true;
+                isCamInitialized = true;
                 canvas?.InitializeRendering();
             }
         }

@@ -38,12 +38,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void txtCenterPointX_LostFocus(object sender, RoutedEventArgs e)
         {
-            method_5();
+            Method5();
         }
 
         private void txtCenterPointY_LostFocus(object sender, RoutedEventArgs e)
         {
-            method_6();
+            Method6();
         }
 
         protected override void InitializeDrawingInputControl(CommandEnums.CommandStatusExtended commandStatus)
@@ -65,7 +65,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             if (focusedElement.Equals(txtCenterPointX))
             {
-                MoveFocus(txtCenterPointX, txtCenterPointY, method_3());
+                MoveFocus(txtCenterPointX, txtCenterPointY, Method3());
                 if (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked)
                 {
                     MoveFocus(txtCenterPointY, null);
@@ -106,7 +106,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            method_2(bool_1: true);
+            Method2(bool_1: true);
         }
 
         private void method_0()
@@ -121,13 +121,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void method_2(bool bool_1)
+        private void Method2(bool bool_1)
         {
             txtCenterPointX.IsEnabled = bool_1;
             txtCenterPointY.IsEnabled = bool_1;
         }
 
-        private bool method_3()
+        private bool Method3()
         {
             if (!IsLostFocusEligible(txtCenterPointX))
             {
@@ -137,7 +137,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.X.EqualsInPrecision4(double_);
         }
 
-        private void method_5()
+        private void Method5()
         {
             if (IsLostFocusEligible(txtCenterPointX))
             {
@@ -145,7 +145,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void method_6()
+        private void Method6()
         {
             if (IsLostFocusEligible(txtCenterPointY))
             {

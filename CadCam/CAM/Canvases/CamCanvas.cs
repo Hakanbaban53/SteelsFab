@@ -247,7 +247,7 @@ namespace SteelsCAM.CadCam.Canvases
 
         public string CurrentSheetName
         {
-            get => !method_55(CurrentSheetIndex) ? string.Empty : MultiSheetFileNames[CurrentSheetIndex];
+            get => !Method55(CurrentSheetIndex) ? string.Empty : MultiSheetFileNames[CurrentSheetIndex];
             set
             {
                 int num = MultiSheetFileNames.FindIndex(string_1 => string_1.Equals(value, StringComparison.OrdinalIgnoreCase));
@@ -328,7 +328,7 @@ namespace SteelsCAM.CadCam.Canvases
             set
             {
                 bool_8 = value;
-                method_65();
+                Method65();
             }
         }
 
@@ -586,7 +586,7 @@ namespace SteelsCAM.CadCam.Canvases
             FileName = GetUIMessage("DEFAULT_FILE_NAME");
         }
 
-        private void Method52(object sender, NotifyCollectionChangedEventArgs e)
+        private void Method52(object? sender, NotifyCollectionChangedEventArgs e)
         {
             Dispatcher.EnsureUIThread(() =>
             {
@@ -596,7 +596,7 @@ namespace SteelsCAM.CadCam.Canvases
                 }
                 if (partSort == PartSort.Manual)
                 {
-                    method_53();
+                    Method53();
                 }
                 else
                 {
@@ -614,7 +614,7 @@ namespace SteelsCAM.CadCam.Canvases
             ApplyPartSort();
         }
 
-        private void PartSortPropertyChanged(object sender, PropertyChangedEventArgs e)
+        private void PartSortPropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
             Dispatcher.EnsureUIThread(() =>
             {
@@ -683,7 +683,7 @@ namespace SteelsCAM.CadCam.Canvases
             finally
             {
                 applyingPartSort = false;
-                method_53();
+                Method53();
             }
         }
 
@@ -714,7 +714,7 @@ namespace SteelsCAM.CadCam.Canvases
             return quantities.Concat(PartsCollection.Where(part => part is not SinglePartInfo));
         }
 
-        private void method_53()
+        private void Method53()
         {
             Dispatcher.EnsureUIThread(() =>
             {
@@ -810,7 +810,7 @@ namespace SteelsCAM.CadCam.Canvases
             });
         }
 
-        private bool method_55(int int_6)
+        private bool Method55(int int_6)
         {
             return !MultiSheetFileNames.IsNullOrEmpty() && int_6 <= MultiSheetFileNames.Count - 1;
         }
@@ -857,16 +857,16 @@ namespace SteelsCAM.CadCam.Canvases
         {
             if (isReverseRotate)
             {
-                method_56(0.0 - Common.RotationAngle);
+                Method56(0.0 - Common.RotationAngle);
             }
             else
             {
-                method_56(Common.RotationAngle);
+                Method56(Common.RotationAngle);
             }
             DoInvalidate();
         }
 
-        private void method_56(double double_7)
+        private void Method56(double double_7)
         {
             List<IDrawObject> list = [];
             if (ManualNesting.CurrentShape != null)
@@ -891,48 +891,48 @@ namespace SteelsCAM.CadCam.Canvases
                 switch ((CurrentCommand as MoveCommand).ParentCommandType)
                 {
                     case CommonEnums.eCommandType.Copy:
-                        method_57(double_7);
+                        Method57(double_7);
                         break;
                     default:
-                        method_59(double_7);
+                        Method59(double_7);
                         break;
                     case CommonEnums.eCommandType.Move:
                     case CommonEnums.eCommandType.GroupObjects:
                     case CommonEnums.eCommandType.ConnectObjects:
-                        method_58(double_7);
+                        Method58(double_7);
                         break;
                 }
             }
             else if (DataModel.SelectedObjects.Any())
             {
-                method_59(double_7);
+                Method59(double_7);
             }
         }
 
-        private void method_57(double double_7)
+        private void Method57(double double_7)
         {
-            method_60([.. MCommandHelper.CopyOfCAMShapes], double_7);
-            method_60([.. MCommandHelper.ShadowCopyOfCAMShapes], double_7);
+            Method60([.. MCommandHelper.CopyOfCAMShapes], double_7);
+            Method60([.. MCommandHelper.ShadowCopyOfCAMShapes], double_7);
         }
 
-        private void method_58(double double_7)
+        private void Method58(double double_7)
         {
-            method_60([.. MCommandHelper.CopyOfCAMShapes], double_7);
-            method_60([.. MCommandHelper.ShadowCopyOfCAMShapes], double_7);
-            method_59(double_7);
+            Method60([.. MCommandHelper.CopyOfCAMShapes], double_7);
+            Method60([.. MCommandHelper.ShadowCopyOfCAMShapes], double_7);
+            Method59(double_7);
         }
 
-        private void method_59(double double_7)
+        private void Method59(double double_7)
         {
             RotationHelper.RotateSelectedOnly(this, double_7);
         }
 
-        private void method_60(List<CAMShapeTool> list_3, double double_7)
+        private void Method60(List<CAMShapeTool> list_3, double double_7)
         {
             RotationHelper.RotateParts(this, list_3, double_7);
         }
 
-        public void RaiseUndoRedoPartsQuantityChanged(IEnumerable<CAMShapeTool> ienumerable0, bool bool12)
+        public void RaiseUndoRedoPartsQuantityChanged(IEnumerable<CAMShapeTool>? ienumerable0, bool bool12)
         {
             if (ienumerable0 == null)
             {
@@ -958,7 +958,7 @@ namespace SteelsCAM.CadCam.Canvases
             UpdateShapesToMultiSheetDirectory();
         }
 
-        public void RaiseOnUndoRedoConnectedPartsQuantityChanged(IEnumerable<CAMShapeTool> ienumerable0)
+        public void RaiseOnUndoRedoConnectedPartsQuantityChanged(IEnumerable<CAMShapeTool>? ienumerable0)
         {
             if (ienumerable0 == null)
             {
@@ -993,7 +993,7 @@ namespace SteelsCAM.CadCam.Canvases
         {
             Configuration configuration_0 = Configuration.GetConfiguration();
             IsStockSheetQtyUpdated = false;
-            StockSheetInfo stockSheetInfo_0 = StockManager.GetStockSheetInfo();
+            StockSheetInfo? stockSheetInfo_0 = StockManager.GetStockSheetInfo();
             if (stockSheetInfo_0 == null)
             {
                 StockSheetId = -1;
@@ -1001,9 +1001,9 @@ namespace SteelsCAM.CadCam.Canvases
             }
             Dispatcher.EnsureUIThreadSync(() =>
             {
-                if (stockSheetInfo_0 is StockUsedSheetInfo)
+                if (stockSheetInfo_0 is StockUsedSheetInfo usedSheet)
                 {
-                    List<UsedPortionTool> list = StockHelper.CreateUsedPortionTools(stockSheetInfo_0 as StockUsedSheetInfo);
+                    List<UsedPortionTool> list = StockHelper.CreateUsedPortionTools(usedSheet);
                     list.ForEach(usedPortionTool_0 =>
                     {
                         DataModel.InformerLayer.AddObject(usedPortionTool_0);
@@ -1028,10 +1028,10 @@ namespace SteelsCAM.CadCam.Canvases
                 ManualNesting.CurrentShape.UpdateMeasurementsAndLocation();
                 ManualNesting.CurrentShapeOffsetted.UpdateMeasurementsAndLocation();
                 ManualNesting.CurrentShapeShadow.UpdateMeasurementsAndLocation();
-                method_64(list, num, bool_12: false);
+                Method64(list, num, bool_12: false);
                 list.Clear();
                 list.Add(ManualNesting.CurrentShape);
-                method_64(list, num, bool_12: false);
+                Method64(list, num, bool_12: false);
                 UnitPoint shapeLastPosition = new(ManualNesting.CurrentShapeShadow.CurrentLocation.Location);
                 ManualNesting.ShapeLastPosition = shapeLastPosition;
                 eventHandler_3?.Invoke(null, null);
@@ -1051,10 +1051,10 @@ namespace SteelsCAM.CadCam.Canvases
                         {
                             CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, unitPoint_1);
                         });
-                        method_62(num);
+                        Method62(num);
                         break;
                     default:
-                        method_61(num);
+                        Method61(num);
                         break;
                     case CommonEnums.eCommandType.Move:
                     case CommonEnums.eCommandType.GroupObjects:
@@ -1067,13 +1067,13 @@ namespace SteelsCAM.CadCam.Canvases
                         {
                             CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, unitPoint_1);
                         });
-                        method_63(num);
+                        Method63(num);
                         break;
                 }
             }
             else if (DataModel.SelectedObjects.Any())
             {
-                method_61(num);
+                Method61(num);
             }
             CAxisHelper.ShowInvalidCAxisWarningMessage(this);
             DataModel.TemporaryLayer.LayerGeometry.ForceUpdateGeometry();
@@ -1082,40 +1082,40 @@ namespace SteelsCAM.CadCam.Canvases
             DoInvalidate();
         }
 
-        private void method_61(double double_7)
+        private void Method61(double double_7)
         {
             List<CAMShapeTool> list = [.. DataModel.SelectedObjects.OfType<CAMShapeTool>()];
             if (list != null && list.Count != 0)
             {
-                method_64(list, double_7, bool_12: true, bool_13: true);
+                Method64(list, double_7, bool_12: true, bool_13: true);
             }
         }
 
-        private void method_62(double double_7)
+        private void Method62(double double_7)
         {
-            method_64([.. MCommandHelper.CopyOfCAMShapes], double_7, bool_12: false, bool_13: true);
-            method_64([.. MCommandHelper.ShadowCopyOfCAMShapes], double_7, bool_12: false, bool_13: true);
+            Method64([.. MCommandHelper.CopyOfCAMShapes], double_7, bool_12: false, bool_13: true);
+            Method64([.. MCommandHelper.ShadowCopyOfCAMShapes], double_7, bool_12: false, bool_13: true);
         }
 
-        private void method_63(double double_7)
+        private void Method63(double double_7)
         {
-            method_64([.. MCommandHelper.CopyOfCAMShapes], double_7, bool_12: false, bool_13: true);
-            method_64([.. MCommandHelper.ShadowCopyOfCAMShapes], double_7, bool_12: false);
-            method_61(double_7);
+            Method64([.. MCommandHelper.CopyOfCAMShapes], double_7, bool_12: false, bool_13: true);
+            Method64([.. MCommandHelper.ShadowCopyOfCAMShapes], double_7, bool_12: false);
+            Method61(double_7);
         }
 
-        private void method_64(List<CAMShapeTool> list_3, double double_7, bool bool_12, bool bool_13 = false)
+        private void Method64(List<CAMShapeTool> list_3, double double_7, bool bool_12, bool bool_13 = false)
         {
             RotationHelper.RotateParts(this, list_3, double_7, bool_12, bool_13);
         }
 
-        private void method_65()
+        private void Method65()
         {
             CurrentBevelCamShapeId = string.Empty;
             DataModel?.RemoveSelectedObjects();
         }
 
-        public void AddRemnant(RemnantTool remnantTool0, bool bool12 = false)
+        public void AddRemnant(RemnantTool? remnantTool0, bool bool12 = false)
         {
             if (remnantTool0 == null)
             {
@@ -1134,7 +1134,7 @@ namespace SteelsCAM.CadCam.Canvases
             }
         }
 
-        public void AddRemnants(IReadOnlyList<RemnantTool> list3, bool bool12 = false)
+        public void AddRemnants(IReadOnlyList<RemnantTool>? list3, bool bool12 = false)
         {
             if (list3 == null)
             {
@@ -1241,7 +1241,7 @@ namespace SteelsCAM.CadCam.Canvases
             }
         }
 
-        public void AddTextMark(TextMarkTool textMarkTool0, bool bool12 = false)
+        public void AddTextMark(TextMarkTool? textMarkTool0, bool bool12 = false)
         {
             if (textMarkTool0 != null)
             {
@@ -1356,7 +1356,7 @@ namespace SteelsCAM.CadCam.Canvases
         public override SnapPointData GetSnapPoint(UnitPoint mousePoint)
         {
             bool flag = false;
-            List<IDrawObject> list = method_66(mousePoint);
+            List<IDrawObject> list = Method66(mousePoint);
             if (list.IsNullOrEmpty())
             {
                 if (CurrentCommand is not MoveOriginCommand)
@@ -1447,7 +1447,7 @@ namespace SteelsCAM.CadCam.Canvases
             return SnapPointHelper.smethod_7(list2, mousePoint);
         }
 
-        private List<IDrawObject> method_66(UnitPoint unitPoint_1)
+        private List<IDrawObject> Method66(UnitPoint unitPoint_1)
         {
             List<CAMShapeTool>? list = ShapeFinder.Smethod12(this, unitPoint_1);
             List<CloseShapeTool>? list2 = ShapeFinder.Smethod14(list, unitPoint_1);

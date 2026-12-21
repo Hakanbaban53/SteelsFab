@@ -108,7 +108,7 @@ namespace SteelsCAM.CadCam
             wpfcamCanvas0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoWholeSheet(fileName));
         }
 
-        public static void MirrorCamShape(double double0, CommonEnums.eFlipType eFlipType0, CAMShapeTool camshapeTool0)
+        public static void MirrorCamShape(double double0, CommonEnums.eFlipType eFlipType0, CAMShapeTool? camshapeTool0)
         {
             if (camshapeTool0 == null)
             {
@@ -194,7 +194,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static void MirrorCamShapeV2(double double0, CommonEnums.eFlipType eFlipType0, CAMShapeTool camshapeTool0)
+        public static void MirrorCamShapeV2(double double0, CommonEnums.eFlipType eFlipType0, CAMShapeTool? camshapeTool0)
         {
             if (camshapeTool0 == null)
             {
@@ -227,7 +227,7 @@ namespace SteelsCAM.CadCam
             {
                 MirrorCloseShape(double0, closeShapeTool_0, eFlipType0);
             });
-            smethod_0(camshapeTool0, double0, eFlipType0);
+            Smethod0(camshapeTool0, double0, eFlipType0);
             camshapeTool0.CAMShapeParam.OpenShapes.ForEach(closeShapeTool_0 =>
             {
                 MirrorCloseShape(double0, closeShapeTool_0, eFlipType0);
@@ -241,7 +241,7 @@ namespace SteelsCAM.CadCam
             camshapeTool0.UpdateMeasurementsAndLocation();
         }
 
-        private static void smethod_0(CAMShapeTool camshapeTool_0, double double_0, CommonEnums.eFlipType eFlipType_0)
+        private static void Smethod0(CAMShapeTool camshapeTool_0, double double_0, CommonEnums.eFlipType eFlipType_0)
         {
             try
             {
@@ -305,7 +305,7 @@ namespace SteelsCAM.CadCam
             closeShapeTool0.ForceUpdate();
         }
 
-        public static void MirrorDrawingObjects(List<IDrawObject> list0, CommonEnums.eFlipType eFlipType0, RectangleF rectangleF0)
+        public static void MirrorDrawingObjects(IReadOnlyList<IDrawObject> list0, CommonEnums.eFlipType eFlipType0, RectangleF rectangleF0)
         {
             double axisForFlip = GetAxisForFlip(eFlipType0, rectangleF0);
             MirrorDrawingObjects(axisForFlip, list0, eFlipType0);
@@ -319,12 +319,12 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static void MirrorDrawingObjectsForHorizontal(List<IDrawObject> list0, UnitPoint unitPoint0)
+        public static void MirrorDrawingObjectsForHorizontal(IReadOnlyList<IDrawObject> list0, UnitPoint unitPoint0)
         {
             CanvasCommandHelper.HandleFlipForCADV2(list0, unitPoint0);
         }
 
-        public static void MirrorDrawingObject(double double0, CommonEnums.eFlipType eFlipType0, IDrawObject idrawObject0)
+        public static void MirrorDrawingObject(double double0, CommonEnums.eFlipType eFlipType0, IDrawObject? idrawObject0)
         {
             if (idrawObject0 == null)
             {

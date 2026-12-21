@@ -52,7 +52,7 @@ namespace SteelsCAM.CadCam
             {
                 if (MMachineId <= 0)
                 {
-                    method_3();
+                    Method3();
                 }
                 return MMachineId;
             }
@@ -74,7 +74,7 @@ namespace SteelsCAM.CadCam
             {
                 if (string.IsNullOrEmpty(MMachineName))
                 {
-                    method_3();
+                    Method3();
                 }
                 return MMachineName;
             }
@@ -202,7 +202,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        private Dictionary<int, string> materials
+        private Dictionary<int, string> Materials
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -300,12 +300,12 @@ namespace SteelsCAM.CadCam
 
         public Dictionary<int, string> GetMaterials()
         {
-            return materials;
+            return Materials;
         }
 
         internal void method_0(Dictionary<int, string> dictionary_2)
         {
-            materials = dictionary_2;
+            Materials = dictionary_2;
         }
 
         internal IEnumerable method_1()
@@ -318,7 +318,7 @@ namespace SteelsCAM.CadCam
             MaterialTypes = dictionary_2;
         }
 
-        private void method_3()
+        private void Method3()
         {
             if (MMachineId <= 0 || string.IsNullOrEmpty(MMachineName))
             {

@@ -47,7 +47,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoRedo(ICanvas canvas)
         {
-            return method_0(canvas) && method_2(canvas as CamCanvas);
+            return method_0(canvas) && Method2(canvas as CamCanvas);
         }
 
         private static bool method_0(ICanvas icanvas_0)
@@ -57,15 +57,15 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         private bool method_1(CamCanvas wpfcamCanvas_0)
         {
-            return method_3(wpfcamCanvas_0, _oldMarginValue);
+            return Method3(wpfcamCanvas_0, _oldMarginValue);
         }
 
-        private bool method_2(CamCanvas wpfcamCanvas_0)
+        private bool Method2(CamCanvas wpfcamCanvas_0)
         {
-            return method_3(wpfcamCanvas_0, _newMarginValue);
+            return Method3(wpfcamCanvas_0, _newMarginValue);
         }
 
-        private bool method_3(CamCanvas wpfcamCanvas_0, double double_0)
+        private bool Method3(CamCanvas wpfcamCanvas_0, double double_0)
         {
             Configuration configurationSettings = wpfcamCanvas_0.ConfigurationSettings;
             if (configurationSettings == null)

@@ -60,7 +60,7 @@ namespace SteelsCAM.Desktop
             return form.Accepted;
         }
 
-        private async Task<StockSheetInfo> SelectCamStockSheet()
+        private async Task<StockSheetInfo?> SelectCamStockSheet()
         {
             StockSheetSelection selection = new();
             selection.Classes.Add("touch");

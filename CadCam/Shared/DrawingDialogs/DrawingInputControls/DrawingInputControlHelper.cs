@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
             return eCommandType0 switch
             {
                 CommonEnums.eCommandType.EditNode => Smethod1(eShape0, commandStatusExtended0),
-                CommonEnums.eCommandType.Draw => smethod_0(eShape0, commandStatusExtended0),
+                CommonEnums.eCommandType.Draw => Smethod0(eShape0, commandStatusExtended0),
                 CommonEnums.eCommandType.None => throw new System.NotImplementedException(),
                 CommonEnums.eCommandType.Select => throw new System.NotImplementedException(),
                 CommonEnums.eCommandType.Pan => throw new System.NotImplementedException(),
@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
             return icommand0 is DrawCommand or EditDrawingNodesCommand or MoveCommand or RotateCadCommand;
         }
 
-        private static UcDrawingInputControlBase? smethod_0(CommonEnums.eShape eShape_0, CommandEnums.CommandStatusExtended commandStatusExtended_0)
+        private static UcDrawingInputControlBase? Smethod0(CommonEnums.eShape eShape_0, CommandEnums.CommandStatusExtended commandStatusExtended_0)
         {
             return eShape_0 switch
             {

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -18,7 +19,7 @@ namespace SteelsCAM.CadCam
 
         public static TrackArcTool GetExtensionTrackArc(ArcParameter arcParameter0)
         {
-            return smethod_0(CommonEnums.TrackingTypes.ExtentionTracking, arcParameter0, bool_0: false, bool_1: true);
+            return Smethod0(CommonEnums.TrackingTypes.ExtentionTracking, arcParameter0, bool_0: false, bool_1: true);
         }
 
         public override void DrawDx(CanvasRenderTarget target, ICanvas canvas)
@@ -91,7 +92,7 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        private static TrackArcTool smethod_0(CommonEnums.TrackingTypes trackingTypes_0, ArcParameter arcParameter_0, bool bool_0, bool bool_1)
+        private static TrackArcTool Smethod0(CommonEnums.TrackingTypes trackingTypes_0, ArcParameter arcParameter_0, bool bool_0, bool bool_1)
         {
             TrackArcTool trackArcTool = new(arcParameter_0)
             {
@@ -117,7 +118,7 @@ namespace SteelsCAM.CadCam
             IsVisibleOnCanvas = false;
             SetMouseHover(isTrue: false);
             CadCanvas? wPFCadCanvas = canvas as CadCanvas;
-            if (!method_2(wPFCadCanvas))
+            if (!Method2(wPFCadCanvas))
             {
                 return;
             }
@@ -164,7 +165,7 @@ namespace SteelsCAM.CadCam
             IsVisibleOnCanvas = true;
         }
 
-        private bool method_2(CadCanvas wpfcadCanvas_0)
+        private bool Method2([NotNullWhen(true)] CadCanvas? wpfcadCanvas_0)
         {
             if (wpfcadCanvas_0 == null)
             {

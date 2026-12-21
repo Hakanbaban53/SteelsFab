@@ -13,16 +13,16 @@ namespace SteelsCAM.CadCam
                 ? null
                 : quadrantWiseOperationType0 switch
                 {
-                    CommonEnums.QuadrantWiseOperationType.DetectError => smethod_0(list0),
+                    CommonEnums.QuadrantWiseOperationType.DetectError => Smethod0(list0),
                     CommonEnums.QuadrantWiseOperationType.DetectErrorAndCreateCloseShape => Smethod2(list0),
-                    CommonEnums.QuadrantWiseOperationType.CreateCloseShape => smethod_4(list0),
+                    CommonEnums.QuadrantWiseOperationType.CreateCloseShape => Smethod4(list0),
                     CommonEnums.QuadrantWiseOperationType.GetContour => Smethod8(list0),
                     CommonEnums.QuadrantWiseOperationType.CreateCamShape => null,
                     _ => null,
                 };
         }
 
-        private static List<QuadrantDrawingObject> smethod_0(List<IDrawObject> list_0)
+        private static List<QuadrantDrawingObject> Smethod0(List<IDrawObject> list_0)
         {
             QuadrantDrawingObject?[] quadrantDrawingObject_0 = new QuadrantDrawingObject?[list_0.Count];
             _ = Parallel.For(0, list_0.Count, int_0 =>
@@ -70,13 +70,13 @@ namespace SteelsCAM.CadCam
                 IDrawObject drawObject = list_0[int_0];
                 if (drawObject != null && !Smethod16(drawObject))
                 {
-                    quadrantDrawingObject_0[int_0] = smethod_3(int_0, drawObject);
+                    quadrantDrawingObject_0[int_0] = Smethod3(int_0, drawObject);
                 }
             });
             return [.. quadrantDrawingObject_0.OfType<QuadrantDrawingObject>()];
         }
 
-        private static QuadrantDrawingObject smethod_3(int int_0, IDrawObject idrawObject_0)
+        private static QuadrantDrawingObject Smethod3(int int_0, IDrawObject idrawObject_0)
         {
             List<UnitPoint> list = [.. idrawObject_0.GetPolylinePoints(isAllPoints: false)];
             double num = Smethod14(list);
@@ -104,7 +104,7 @@ namespace SteelsCAM.CadCam
             return quadrantDrawingObject;
         }
 
-        private static List<QuadrantDrawingObject> smethod_4(List<IDrawObject> list_0)
+        private static List<QuadrantDrawingObject> Smethod4(List<IDrawObject> list_0)
         {
             QuadrantDrawingObject?[] quadrantDrawingObject_0 = new QuadrantDrawingObject?[list_0.Count];
             _ = Parallel.For(0, list_0.Count, int_0 =>
@@ -141,13 +141,13 @@ namespace SteelsCAM.CadCam
                 IDrawObject drawObject = list_0[int_0];
                 if (drawObject != null && !Smethod16(drawObject))
                 {
-                    quadrantDrawingObject_0[int_0] = smethod_9(int_0, drawObject);
+                    quadrantDrawingObject_0[int_0] = Smethod9(int_0, drawObject);
                 }
             });
             return [.. quadrantDrawingObject_0.OfType<QuadrantDrawingObject>()];
         }
 
-        private static QuadrantDrawingObject smethod_9(int int_0, IDrawObject idrawObject_0)
+        private static QuadrantDrawingObject Smethod9(int int_0, IDrawObject idrawObject_0)
         {
             QuadrantDrawingObject quadrantDrawingObject = new()
             {

@@ -259,10 +259,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             _ = MaterialLeadSettingsDataProvider.Instance;
             _ = MaterialAlternativeLeadSettingsDataProvider.Instance;
-            method_9();
+            Method9();
             method_0();
             LoadTabs(OptionDialogTabs);
-            method_10();
+            Method10();
         }
 
         private void method_0()
@@ -301,13 +301,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string0));
         }
 
-        public void LoadTabs(List<CommonEnums.PipeOptionDialogTabs> list3)
+        public void LoadTabs(List<CommonEnums.PipeOptionDialogTabs>? list3)
         {
             if (list3 == null)
             {
                 return;
             }
-            method_2(false);
+            Method2(false);
             List<CommonEnums.PipeOptionDialogTabs> collection = [.. list3.OrderBy(pipeOptionDialogTabs_0 => pipeOptionDialogTabs_0)];
             OptionDialogTabs = [.. collection];
             foreach (CommonEnums.PipeOptionDialogTabs optionDialogTab in OptionDialogTabs)
@@ -333,7 +333,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 CommonEnums.PipeOptionDialogTabs selectedIndex = OptionDialogTabs.First();
                 tabControl.SelectedIndex = (int)selectedIndex;
             }
-            method_10();
+            Method10();
         }
 
         public void Dispose()
@@ -341,22 +341,22 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             DataContext = null;
         }
 
-        private void method_2(bool visible)
+        private void Method2(bool visible)
         {
             tabPipeSheetSize.IsVisible = visible;
             tabPipeMargins.IsVisible = visible;
             tabCuttingDirection.IsVisible = visible;
         }
 
-        private void tabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void tabControl_SelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
             if (e.Source == tabControl)
             {
-                method_10();
+                Method10();
             }
         }
 
-        private void Sheet_TextChanged(object sender, TextChangedEventArgs e)
+        private void Sheet_TextChanged(object? sender, TextChangedEventArgs e)
         {
             double maximum = Math.Ceiling(CommonConstants.GetMaximumSheetLength());
             if (double.TryParse(txtPipeSheetWidth.Text, out double value) && value > 0 && value <= maximum)
@@ -475,7 +475,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return;
             }
             int int_1 = int_0;
-            if (!method_7(int_0))
+            if (!Method7(int_0))
             {
                 return;
             }
@@ -496,7 +496,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     return;
                 }
                 tabControl.SelectedIndex = int_1;
-                method_10();
+                Method10();
                 return;
             }
             int_1--;
@@ -514,10 +514,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return;
             }
             tabControl.SelectedIndex = int_1;
-            method_10();
+            Method10();
         }
 
-        private bool method_7(int int_0)
+        private bool Method7(int int_0)
         {
             if (int_0 < 0)
             {
@@ -570,14 +570,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void method_9()
+        private void Method9()
         {
             Dictionary<int, string> machineMastersMachineNames = MachineMasterDataProvider.GetMachineMastersMachineNames();
             Dictionary<int, string> itemsSource = machineMastersMachineNames.Where(keyValuePair_0 => keyValuePair_0.Value.Equals("PLASMA", StringComparison.OrdinalIgnoreCase)).ToDictionary(keyValuePair_0 => keyValuePair_0.Key, keyValuePair_0 => keyValuePair_0.Value);
             cmbMachine.ItemsSource = itemsSource;
         }
 
-        private void method_10()
+        private void Method10()
         {
             int index = tabControl.SelectedIndex;
             btnBack.IsEnabled = OptionDialogTabs?.Any(tab => (int)tab < index) == true;

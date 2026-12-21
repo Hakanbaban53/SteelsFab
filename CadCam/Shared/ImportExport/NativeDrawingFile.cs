@@ -100,6 +100,7 @@ namespace SteelsCAM.CadCam
             NativeDrawingModel.RegisterGeometry(model);
             NativeDrawingModel.RegisterSheetSize(model);
             NativeDrawingModel.RegisterParts(model);
+            NativeDrawingModel.RegisterToolpaths(model);
             NativeDrawingModel.RegisterSheetHistory(model);
             model.DynamicTypeFormatting += (_, type) =>
             {

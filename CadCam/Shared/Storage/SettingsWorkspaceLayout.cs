@@ -12,12 +12,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void BuildWorkspaceAppearance()
         {
             StackPanel viewOptions = new();
-            AddWorkspaceRow(viewOptions, "Language", cmbLanguage);
-            AddWorkspaceRow(viewOptions, "Unit", cmbMeasurementUnit);
-            AddWorkspaceRow(viewOptions, "ZoomFactor", txtZoomFactor);
-            AddWorkspaceRow(viewOptions, "PointRadius", txtPointRadius);
-            AddWorkspaceRow(viewOptions, "RulerStyle", cmbRulerStyle);
-            foreach (CheckBox check in new[] { chkShowRuler, chkShowCrossHairLines, chkIsFillPartsDisplay, chkReverseZoom })
+            AddWorkspaceRow(viewOptions, "Language", CmbLanguage);
+            AddWorkspaceRow(viewOptions, "Unit", CmbMeasurementUnit);
+            AddWorkspaceRow(viewOptions, "ZoomFactor", TxtZoomFactor);
+            AddWorkspaceRow(viewOptions, "PointRadius", TxtPointRadius);
+            AddWorkspaceRow(viewOptions, "RulerStyle", CmbRulerStyle);
+            foreach (CheckBox check in new[] { ChkShowRuler, ChkShowCrossHairLines, ChkIsFillPartsDisplay, ChkReverseZoom })
             {
                 MoveWorkspaceControl(check);
                 check.MinHeight = 28;
@@ -40,10 +40,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             page.Children.Add(WorkspaceColumns(displayCard, colorsCard, 0.75));
 
             StackPanel paths = new();
-            txtExportDirectoryPath.IsEnabled = true;
-            txtExportDirectoryPath.IsReadOnly = true;
-            AddDirectoryRow(paths, "ExportDirectory", txtExportDirectoryPath, displaySettings.btnExportDirctoryBrowse);
-            AddDirectoryRow(paths, "NestFileLocation", txtNestFileLocation, displaySettings.btnNestFileLocation);
+            TxtExportDirectoryPath.IsEnabled = true;
+            TxtExportDirectoryPath.IsReadOnly = true;
+            AddDirectoryRow(paths, "ExportDirectory", TxtExportDirectoryPath, displaySettings.btnExportDirctoryBrowse);
+            AddDirectoryRow(paths, "NestFileLocation", TxtNestFileLocation, displaySettings.btnNestFileLocation);
             Border pathsCard = WorkspaceCard(AvaloniaWorkspaceLabel("ExportSettings"), paths);
             page.Children.Add(pathsCard);
             SetWorkspacePage(displaySettings, page);

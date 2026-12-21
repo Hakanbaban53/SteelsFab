@@ -56,10 +56,10 @@ namespace SteelsCAM.CadCam.Command
             }
             if (!MRemoveAllPattern)
             {
-                if (method_1() && method_5())
+                if (method_1() && Method5())
                 {
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-                    _ = method_3();
+                    _ = Method3();
                 }
             }
             else
@@ -76,7 +76,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (commandSenderType == CommandEnums.CommandSenderType.MouseUp && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1 && hitList != null && hitList.Count != 0)
                 {
-                    _ = method_7(mousePoint);
+                    _ = Method7(mousePoint);
                 }
             }
         }
@@ -104,7 +104,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return false;
             }
-            if (CommonCutLeadPatternSelectionHelper.CommonCutLeadDetailList != null && CommonCutLeadPatternSelectionHelper.CommonCutLeadDetailList.Count != 0)
+            if (CommonCutLeadPatternSelectionHelper.CommonCutLeadDetailList.Count != 0)
             {
                 if (CurrentCanvas.DataModel.SelectedObjects.Select(idrawObject_0 => (idrawObject_0 as CAMShapeTool).CommoncutGroupId).Distinct().ToList()
                     .Count > 1)
@@ -123,14 +123,14 @@ namespace SteelsCAM.CadCam.Command
                     MCommonCutShape.Clear();
                     return false;
                 }
-                MAllDrawingObjects = method_2(CommonEnums.eOperationMode.CommoncutIgnore);
+                MAllDrawingObjects = Method2(CommonEnums.eOperationMode.CommoncutIgnore);
                 CurrentCanvas.DataModel.RemoveSelectedObjects();
                 return true;
             }
             return false;
         }
 
-        private List<IDrawObject>? method_2(CommonEnums.eOperationMode eOperationMode_0)
+        private List<IDrawObject>? Method2(CommonEnums.eOperationMode eOperationMode_0)
         {
             if (MCommonCutShape == null)
             {
@@ -145,9 +145,9 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        private bool method_3()
+        private bool Method3()
         {
-            if (CommonCutLeadPatternSelectionHelper.CommonCutLeadDetailList != null && CommonCutLeadPatternSelectionHelper.CommonCutLeadDetailList.Count != 0)
+            if (CommonCutLeadPatternSelectionHelper.CommonCutLeadDetailList.Count != 0)
             {
                 MCommonCutLeadDetail = CommonCutLeadPatternSelectionHelper.CommonCutLeadDetailList.FirstOrDefault(commonCutLeadDetail_1 => commonCutLeadDetail_1.CommonCutGroupId == MCommonCutShape.First().CommoncutGroupId);
                 return MCommonCutLeadDetail != null;
@@ -155,7 +155,7 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        private bool method_5()
+        private bool Method5()
         {
             if (MCommonCutShape == null)
             {
@@ -176,7 +176,7 @@ namespace SteelsCAM.CadCam.Command
             return MCommonCutOuterCloseShapes != null && MCommonCutOuterCloseShapes.Count != 0;
         }
 
-        private bool method_6(UnitPoint unitPoint_1)
+        private bool Method6(UnitPoint unitPoint_1)
         {
             if (MCommonCutOuterCloseShapes != null && MCommonCutOuterCloseShapes.Count != 0)
             {
@@ -192,7 +192,7 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        private bool method_7(UnitPoint unitPoint_1)
+        private bool Method7(UnitPoint unitPoint_1)
         {
             if (CurrentCanvas == null)
             {
@@ -206,7 +206,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (MCommonCutOuterCloseShapes != null && MCommonCutOuterCloseShapes.Count != 0)
                 {
-                    if (!method_6(unitPoint_1))
+                    if (!Method6(unitPoint_1))
                     {
                         return false;
                     }

@@ -137,7 +137,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             MoveFocus(current, next, true, direction);
         }
 
-        protected void MoveFocus(Control current, Control next, bool showNext, NavigationDirection direction = NavigationDirection.Next)
+        protected void MoveFocus(Control? current, Control next, bool showNext, NavigationDirection direction = NavigationDirection.Next)
         {
             if (current == null)
             {

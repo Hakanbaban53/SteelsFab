@@ -68,7 +68,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CommandType is TextToolsCommandType.TextTool or TextToolsCommandType.TextToVectorTool)
             {
-                method_2(mousePoint, commandSenderType);
+                Method2(mousePoint, commandSenderType);
             }
         }
 
@@ -76,7 +76,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CommandType is TextToolsCommandType.TextTool or TextToolsCommandType.TextToVectorTool)
             {
-                method_2(mousePoint, commandSenderType);
+                Method2(mousePoint, commandSenderType);
             }
         }
 
@@ -106,7 +106,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
         }
 
-        private void method_2(UnitPoint unitPoint_1, CommandEnums.CommandSenderType commandSenderType_0)
+        private void Method2(UnitPoint unitPoint_1, CommandEnums.CommandSenderType commandSenderType_0)
         {
             if (editingSettings || CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step2)
             {
@@ -155,7 +155,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_3()
+        private void Method3()
         {
             if (InputParam is TextToolInputData textToolInputData && !string.IsNullOrEmpty(textToolInputData.Text))
             {
@@ -184,7 +184,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DataModel.RemoveSelectedObjects();
             _ = CommandType;
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-            method_5();
+            Method5();
             if (!await EditTextSettings(InputParam).ConfigureAwait(false))
             {
                 return;
@@ -196,7 +196,7 @@ namespace SteelsCAM.CadCam.Command
             if (CommandType == TextToolsCommandType.VectorTextTool)
             {
                 TextToolInputData? textToolInputData_ = InputParam as TextToolInputData;
-                VectorTextParam vectorTextParam = method_8(textToolInputData_);
+                VectorTextParam? vectorTextParam = method_8(textToolInputData_);
                 if (vectorTextParam != null)
                 {
                     CurrentCanvas.SetCommand(new VectorTextCommand(vectorTextParam));
@@ -204,10 +204,10 @@ namespace SteelsCAM.CadCam.Command
                     return;
                 }
             }
-            method_3();
+            Method3();
         }
 
-        private void method_5()
+        private void Method5()
         {
             switch (CommandType)
             {
@@ -243,7 +243,7 @@ namespace SteelsCAM.CadCam.Command
                 return false;
             }
             InputParam = input;
-            method_9(InputParam);
+            Method9(InputParam);
             return true;
         }
 
@@ -290,7 +290,7 @@ namespace SteelsCAM.CadCam.Command
             else if (CommandType == TextToolsCommandType.VectorTextTool)
             {
                 TextToolInputData? textToolInputData_ = InputParam as TextToolInputData;
-                VectorTextParam vectorTextParam = method_8(textToolInputData_);
+                VectorTextParam? vectorTextParam = method_8(textToolInputData_);
                 if (vectorTextParam != null)
                 {
                     UnitPoint unitPoint_ = new(textTool.GetBoundingRect().Location);
@@ -314,7 +314,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private static VectorTextParam? method_8(TextToolInputData textToolInputData_0)
+        private static VectorTextParam? method_8(TextToolInputData? textToolInputData_0)
         {
             if (textToolInputData_0 == null)
             {
@@ -333,7 +333,7 @@ namespace SteelsCAM.CadCam.Command
             return vectorTextParam;
         }
 
-        private static void method_9(object object_1)
+        private static void Method9(object object_1)
         {
             if (object_1 != null && object_1 is TextToolInputData textToolInputData && TextHelper.IsStyleAvailable(textToolInputData.FontFamily, CadFontStyle.Regular))
             {

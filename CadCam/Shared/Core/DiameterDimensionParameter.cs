@@ -223,7 +223,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private List<IDrawObject>? GetDiameterDimensionObjects(UnitPoint centerPoint, IDrawObject targetObject)
+        private List<IDrawObject>? GetDiameterDimensionObjects(UnitPoint centerPoint, IDrawObject? targetObject)
         {
             if (targetObject == null)
             {

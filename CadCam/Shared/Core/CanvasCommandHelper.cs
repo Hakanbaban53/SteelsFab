@@ -12,6 +12,8 @@ namespace SteelsCAM.CadCam
 {
     public class CanvasCommandHelper(CommonCanvas wpfcommonCanvas0)
     {
+        private readonly object moveLock = new();
+
         public class PreparedData
         {
             public CloseShapeTool sideShape { get; set; }
@@ -154,7 +156,7 @@ namespace SteelsCAM.CadCam
             }
             else
             {
-                method_5(ManualNesting.CurrentShape, ManualNesting.SheetShapes, unitPoint, sheetRectangle);
+                Method5(ManualNesting.CurrentShape, ManualNesting.SheetShapes, unitPoint, sheetRectangle);
             }
             ManualNesting.ShapeLastPosition = new UnitPoint(num + unitPoint.XWhole, num2 + unitPoint.YWhole);
             mCanvas.DoInvalidate();
@@ -221,13 +223,13 @@ namespace SteelsCAM.CadCam
         private void method_0()
         {
             ManualNestingMovingCamShapeData.method_0();
-            smethod_4();
+            Smethod4();
         }
 
         public void ResetMoveOffsetData()
         {
             ManualNestingMovingCamShapeData.method_1();
-            smethod_4();
+            Smethod4();
         }
 
         public static void MoveExceptOuter(CAMShapeTool camshapeTool0, UnitPoint unitPoint3)
@@ -287,7 +289,7 @@ namespace SteelsCAM.CadCam
 
         public bool HandleMouseMoveCAMShapeForMoveExtended(double double0, ref UnitPoint unitPoint3)
         {
-            lock (this)
+            lock (moveLock)
             {
                 if (list_6.Count == 0)
                 {
@@ -342,7 +344,7 @@ namespace SteelsCAM.CadCam
                     return false;
                 }
                 boundingRectangleLightCachedIncludingBevel.Offset(unitPoint.XWhole, unitPoint.YWhole);
-                method_28(ref ShadowCopyOfCAMShapes, unitPoint);
+                Method28(ref ShadowCopyOfCAMShapes, unitPoint);
                 ManualNestingMovingCamShapeData.ShadowOffset += unitPoint;
                 unitPoint_1.XWhole += unitPoint.XWhole;
                 unitPoint_1.YWhole += unitPoint.YWhole;
@@ -350,7 +352,7 @@ namespace SteelsCAM.CadCam
                 if (boundingRectangleLightCachedIncludingBevel.Left.RoundToThreePrecision() < rectangleLight.Left.RoundToThreePrecision() || boundingRectangleLightCachedIncludingBevel.Right.RoundToThreePrecision() > rectangleLight.Right.RoundToThreePrecision())
                 {
                     UnitPoint unitPoint2 = new(0.0 - unitPoint.XWhole, 0.0);
-                    method_28(ref ShadowCopyOfCAMShapes, unitPoint2);
+                    Method28(ref ShadowCopyOfCAMShapes, unitPoint2);
                     ManualNestingMovingCamShapeData.ShadowOffset += unitPoint2;
                     unitPoint_1.XWhole += unitPoint2.XWhole;
                     unitPoint_1.YWhole += unitPoint2.YWhole;
@@ -359,7 +361,7 @@ namespace SteelsCAM.CadCam
                 if (boundingRectangleLightCachedIncludingBevel.Top.RoundToThreePrecision() < rectangleLight.Top.RoundToThreePrecision() || boundingRectangleLightCachedIncludingBevel.Bottom.RoundToThreePrecision() > rectangleLight.Bottom.RoundToThreePrecision())
                 {
                     UnitPoint verticalCorrection = new(0.0, 0.0 - unitPoint.YWhole);
-                    method_28(ref ShadowCopyOfCAMShapes, verticalCorrection);
+                    Method28(ref ShadowCopyOfCAMShapes, verticalCorrection);
                     ManualNestingMovingCamShapeData.ShadowOffset += verticalCorrection;
                     unitPoint_1.XWhole += verticalCorrection.XWhole;
                     unitPoint_1.YWhole += verticalCorrection.YWhole;
@@ -387,7 +389,7 @@ namespace SteelsCAM.CadCam
                 }
                 else
                 {
-                    ManualNestingMovingCamShapeData.Offset += method_3(ref list_6, unitPoint, rectangleLight);
+                    ManualNestingMovingCamShapeData.Offset += Method3(ref list_6, unitPoint, rectangleLight);
                 }
                 return true;
             }
@@ -425,7 +427,7 @@ namespace SteelsCAM.CadCam
             return result;
         }
 
-        private UnitPoint method_3(ref List<CAMShapeTool> list_9, UnitPoint unitPoint_3, RectangleLight rectangleLight_0)
+        private UnitPoint Method3(ref List<CAMShapeTool> list_9, UnitPoint unitPoint_3, RectangleLight rectangleLight_0)
         {
             UnitPoint unitPoint = new(0.0, 0.0);
             unitPoint += Method26(ref list_9, unitPoint_3, rectangleLight_0, 0);
@@ -433,19 +435,19 @@ namespace SteelsCAM.CadCam
             return unitPoint + Method26(ref list_9, unitPoint_3, rectangleLight_0, 2);
         }
 
-        private void method_5(CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_9, UnitPoint unitPoint_3, RectangleLight rectangleLight_0)
+        private void Method5(CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_9, UnitPoint unitPoint_3, RectangleLight rectangleLight_0)
         {
-            method_24(camshapeTool_0, list_9, unitPoint_3, rectangleLight_0, 0);
-            method_24(camshapeTool_0, list_9, unitPoint_3, rectangleLight_0, 1);
-            method_24(camshapeTool_0, list_9, unitPoint_3, rectangleLight_0, 2);
+            Method24(camshapeTool_0, list_9, unitPoint_3, rectangleLight_0, 0);
+            Method24(camshapeTool_0, list_9, unitPoint_3, rectangleLight_0, 1);
+            Method24(camshapeTool_0, list_9, unitPoint_3, rectangleLight_0, 2);
         }
 
         public void HandleCancelMove()
         {
-            method_7();
+            Method7();
         }
 
-        private void method_7()
+        private void Method7()
         {
             switch (mCanvas.Type)
             {
@@ -503,16 +505,16 @@ namespace SteelsCAM.CadCam
             {
                 if (LstCopy.Count == 0)
                 {
-                    method_13(unitPoint3);
+                    Method13(unitPoint3);
                 }
                 else
                 {
-                    method_16(unitPoint3);
+                    Method16(unitPoint3);
                 }
             }
             else if (LstOriginals.Count == 0)
             {
-                method_9(unitPoint3);
+                Method9(unitPoint3);
             }
             else
             {
@@ -520,7 +522,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private void method_9(UnitPoint unitPoint_3)
+        private void Method9(UnitPoint unitPoint_3)
         {
             List<IDrawObject> list = [.. mCanvas.DataModel.GetSelectedObjects(CommonEnums.eShape.Dimension)];
             if (list.IsNullOrEmpty())
@@ -589,7 +591,7 @@ namespace SteelsCAM.CadCam
             LstCopy = [];
         }
 
-        private void method_13(UnitPoint unitPoint_3)
+        private void Method13(UnitPoint unitPoint_3)
         {
             List<IDrawObject> list = [.. mCanvas.DataModel.GetSelectedObjects(CommonEnums.eShape.Dimension)];
             if (list.IsNullOrEmpty())
@@ -632,7 +634,7 @@ namespace SteelsCAM.CadCam
             unitPoint_1 = unitPoint_3;
         }
 
-        private void method_16(UnitPoint unitPoint_3)
+        private void Method16(UnitPoint unitPoint_3)
         {
             double double_ = unitPoint_3.X - unitPoint_0.X;
             double double_2 = unitPoint_3.Y - unitPoint_0.Y;
@@ -725,7 +727,7 @@ namespace SteelsCAM.CadCam
             }
             if (OriginalCAMShapes.Count == 0)
             {
-                method_18(eCommandType0, unitPoint3, list9);
+                Method18(eCommandType0, unitPoint3, list9);
             }
             else if (!Method19())
             {
@@ -863,7 +865,7 @@ namespace SteelsCAM.CadCam
             return result;
         }
 
-        private void method_18(CommonEnums.eCommandType eCommandType_0, UnitPoint unitPoint_3, List<IDrawObject> list_9)
+        private void Method18(CommonEnums.eCommandType eCommandType_0, UnitPoint unitPoint_3, List<IDrawObject> list_9)
         {
             list_6.ForEach(mCanvas.DataModel.DeleteObject);
             ShadowCopyOfCAMShapes.ForEach(mCanvas.DataModel.DeleteObject);
@@ -1107,7 +1109,7 @@ namespace SteelsCAM.CadCam
             return RectangleLight.New(double_, double_2, double_3, double_4);
         }
 
-        private static bool Smethod1(CloseShapeTool closeShapeTool_0, List<CAMShapeTool> list_9, RectangleLight rectangleLight_0, RectangleLight rectangleLight_1)
+        private static bool Smethod1(CloseShapeTool closeShapeTool_0, List<CAMShapeTool>? list_9, RectangleLight rectangleLight_0, RectangleLight rectangleLight_1)
         {
             if (!Utils.IsInsideSheet(rectangleLight_0, rectangleLight_1))
             {
@@ -1207,7 +1209,7 @@ namespace SteelsCAM.CadCam
                 item.RotateShape(double0, unitPoint3);
                 if (mCanvas is CamCanvas && item is CAMShapeTool)
                 {
-                    flag = method_22(double0, unitPoint3, item as CAMShapeTool);
+                    flag = Method22(double0, unitPoint3, item as CAMShapeTool);
                 }
                 if (!flag)
                 {
@@ -1216,7 +1218,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private bool method_22(double double_0, UnitPoint unitPoint_3, CAMShapeTool camshapeTool_0)
+        private bool Method22(double double_0, UnitPoint unitPoint_3, CAMShapeTool camshapeTool_0)
         {
             bool result = true;
             if (mCanvas is CamCanvas wPFCamCanvas)
@@ -1243,7 +1245,7 @@ namespace SteelsCAM.CadCam
             MirrorHelper.MirrorDrawingObjects(double_, list9, eFlipType0);
         }
 
-        public static void HandleFlipForCAD(List<IDrawObject> list9, CommonEnums.eFlipType eFlipType0, RectangleF rectangleF0)
+        public static void HandleFlipForCAD(IReadOnlyList<IDrawObject> list9, CommonEnums.eFlipType eFlipType0, RectangleF rectangleF0)
         {
             PointF location = rectangleF0.Location;
             double double_ = (eFlipType0 == CommonEnums.eFlipType.XFlip) ? LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X + rectangleF0.Width, location.Y)).X : LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X, location.Y + rectangleF0.Height)).Y;
@@ -1322,7 +1324,7 @@ namespace SteelsCAM.CadCam
             return HitUtil.LineEndpointFloating(unitPoint3, ConversionHelper.DegressToRadians(double_1), double_2, bool0: true);
         }
 
-        private static void smethod_4()
+        private static void Smethod4()
         {
             bool_0 = false;
             list_8 = null;
@@ -1374,7 +1376,7 @@ namespace SteelsCAM.CadCam
             return preparedDataShape;
         }
 
-        private static bool Smethod5(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_9, RectangleLight rectangleLight_0, RectangleLight rectangleLight_1)
+        private static bool Smethod5(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool>? list_9, RectangleLight rectangleLight_0, RectangleLight rectangleLight_1)
         {
             if (!Utils.IsInsideSheet(rectangleLight_0, rectangleLight_1))
             {
@@ -1568,7 +1570,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private void method_24(CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_9, UnitPoint unitPoint_3, RectangleLight rectangleLight_0, int int_0)
+        private void Method24(CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_9, UnitPoint unitPoint_3, RectangleLight rectangleLight_0, int int_0)
         {
             unitPoint_3 = ManualNesting.CurrentShapeShadow.BoundingBoxCenter - camshapeTool_0.BoundingBoxCenter;
             switch (int_0)
@@ -1778,7 +1780,7 @@ namespace SteelsCAM.CadCam
             return result;
         }
 
-        private static void method_28(ref List<CAMShapeTool> list_9, UnitPoint unitPoint_3)
+        private static void Method28(ref List<CAMShapeTool> list_9, UnitPoint unitPoint_3)
         {
             foreach (CAMShapeTool item in list_9)
             {

@@ -112,7 +112,7 @@ namespace DXFLibrary
             ExtrusionZ = double7;
         }
 
-        public SpLine(double double5, int int1, int int2, List<float> list2, List<PointF> list3, string string3, double double6, double double7, double double8)
+        public SpLine(double double5, int int1, int int2, IReadOnlyList<float> list2, IReadOnlyList<PointF> list3, string string3, double double6, double double7, double double8)
             : this(double5, list2, list3, string3)
         {
             _ = method_5(new Data(210, double6));

@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam
                     {
                         collisionStatus.CollisionRemovalDistanceY = ShapeIntersectionHelperExtended.CircleCircleInsideRemovalVerticalDistance(circleParameter, circleParameter2, num);
                     }
-                    return smethod_0(collisionStatus);
+                    return Smethod0(collisionStatus);
                 }
                 List<IShapeParameter> lineCurvesLight = closeShapeTool1.LineCurvesLight;
                 RectangleF rectangleF_ = RectangleF.Intersect(currentLocation, currentLocation2);
@@ -55,7 +55,7 @@ namespace SteelsCAM.CadCam
                         CollisionStatus collisionStatus2 = ShapeIntersectionHelperExtended.CircleLineIntersectionExtended(circleParameter, movingLine, num);
                         if (collisionStatus2.Intersection is CollisionStatus.IntersectionStatus.Intersection or CollisionStatus.IntersectionStatus.IsInside)
                         {
-                            return smethod_0(collisionStatus2);
+                            return Smethod0(collisionStatus2);
                         }
                         list2.Add(collisionStatus2);
                     }
@@ -64,7 +64,7 @@ namespace SteelsCAM.CadCam
                         CollisionStatus collisionStatus3 = ShapeIntersectionHelperExtended.CircleCurveIntersectionExtended(circleParameter, movingCurve, num);
                         if (collisionStatus3.Intersection is CollisionStatus.IntersectionStatus.Intersection or CollisionStatus.IntersectionStatus.IsInside)
                         {
-                            return smethod_0(collisionStatus3);
+                            return Smethod0(collisionStatus3);
                         }
                         list2.Add(collisionStatus3);
                     }
@@ -90,7 +90,7 @@ namespace SteelsCAM.CadCam
                         CollisionStatus collisionStatus4 = ShapeIntersectionHelperExtended.LineCircleIntersectionExtended(fixedLine, circleParameter3, num);
                         if (collisionStatus4.Intersection is CollisionStatus.IntersectionStatus.Intersection or CollisionStatus.IntersectionStatus.IsInside)
                         {
-                            return smethod_0(collisionStatus4);
+                            return Smethod0(collisionStatus4);
                         }
                     }
                     else if (item2 is LightCurveParameter fixedCurve)
@@ -98,7 +98,7 @@ namespace SteelsCAM.CadCam
                         CollisionStatus collisionStatus5 = ShapeIntersectionHelperExtended.CurveCircleIntersectionExtended(fixedCurve, circleParameter3, num);
                         if (collisionStatus5.Intersection is CollisionStatus.IntersectionStatus.Intersection or CollisionStatus.IntersectionStatus.IsInside)
                         {
-                            return smethod_0(collisionStatus5);
+                            return Smethod0(collisionStatus5);
                         }
                     }
                 }
@@ -126,7 +126,7 @@ namespace SteelsCAM.CadCam
                             CollisionStatus collisionStatus6 = ShapeIntersectionHelperExtended.LineLineIntersectionExtended(fixedLine2, movingLine2, num);
                             if (collisionStatus6.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                             {
-                                return smethod_0(collisionStatus6);
+                                return Smethod0(collisionStatus6);
                             }
                         }
                         else
@@ -135,7 +135,7 @@ namespace SteelsCAM.CadCam
                             CollisionStatus collisionStatus7 = ShapeIntersectionHelperExtended.LineCurveIntersectionExtended(fixedLine2, movingCurve2, num);
                             if (collisionStatus7.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                             {
-                                return smethod_0(collisionStatus7);
+                                return Smethod0(collisionStatus7);
                             }
                         }
                     }
@@ -149,7 +149,7 @@ namespace SteelsCAM.CadCam
                         CollisionStatus collisionStatus8 = ShapeIntersectionHelperExtended.CurveLineIntersectionExtended(fixedCurve2, movingLine3, num);
                         if (collisionStatus8.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_0(collisionStatus8);
+                            return Smethod0(collisionStatus8);
                         }
                     }
                     else
@@ -158,7 +158,7 @@ namespace SteelsCAM.CadCam
                         CollisionStatus collisionStatus9 = ShapeIntersectionHelperExtended.CurveCurveIntersectionExtended(fixedCurve2, movingCurve3, num);
                         if (collisionStatus9.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_0(collisionStatus9);
+                            return Smethod0(collisionStatus9);
                         }
                     }
                 }
@@ -224,7 +224,7 @@ namespace SteelsCAM.CadCam
                         circleParameter2.AddOffset(closeShapeTool1.GeometryOffset);
                     }
                     CollisionStatus collisionStatus_ = ShapeIntersectionHelperExtended.CircleCircleInsideIntersection(circleParameter, circleParameter2, 1.0);
-                    return smethod_0(collisionStatus_);
+                    return Smethod0(collisionStatus_);
                 }
                 List<IShapeParameter> lineCurvesLight = closeShapeTool1.LineCurvesLight;
                 RectangleF rectangleF_ = RectangleF.Intersect(currentLocation, currentLocation2);
@@ -237,7 +237,7 @@ namespace SteelsCAM.CadCam
                         CollisionStatus collisionStatus = ShapeIntersectionHelperExtended.CircleLineIntersectionExtended(circleParameter, movingLine, 1.0);
                         if (collisionStatus.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_0(collisionStatus);
+                            return Smethod0(collisionStatus);
                         }
                     }
                     else if (item is LightCurveParameter movingCurve)
@@ -245,7 +245,7 @@ namespace SteelsCAM.CadCam
                         CollisionStatus collisionStatus2 = ShapeIntersectionHelperExtended.CircleCurveInsideIntersectionExtended(circleParameter, movingCurve, 1.0);
                         if (collisionStatus2.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_0(collisionStatus2);
+                            return Smethod0(collisionStatus2);
                         }
                     }
                 }
@@ -272,7 +272,7 @@ namespace SteelsCAM.CadCam
                         CollisionStatus collisionStatus3 = ShapeIntersectionHelperExtended.LineCircleIntersectionExtended(fixedLine, circleParameter3, 1.0);
                         if (collisionStatus3.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_0(collisionStatus3);
+                            return Smethod0(collisionStatus3);
                         }
                     }
                     else if (item2 is LightCurveParameter fixedCurve)
@@ -280,7 +280,7 @@ namespace SteelsCAM.CadCam
                         CollisionStatus collisionStatus4 = ShapeIntersectionHelperExtended.CurveCircleInsideIntersectionExtended(fixedCurve, circleParameter3, 1.0);
                         if (collisionStatus4.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_0(collisionStatus4);
+                            return Smethod0(collisionStatus4);
                         }
                     }
                 }
@@ -305,7 +305,7 @@ namespace SteelsCAM.CadCam
                             CollisionStatus collisionStatus5 = ShapeIntersectionHelperExtended.LineLineIntersectionExtended(fixedLine2, movingLine2, 1.0);
                             if (collisionStatus5.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                             {
-                                return smethod_0(collisionStatus5);
+                                return Smethod0(collisionStatus5);
                             }
                         }
                         else
@@ -314,7 +314,7 @@ namespace SteelsCAM.CadCam
                             CollisionStatus collisionStatus6 = ShapeIntersectionHelperExtended.LineCurveIntersectionExtended(fixedLine2, movingCurve2, 1.0);
                             if (collisionStatus6.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                             {
-                                return smethod_0(collisionStatus6);
+                                return Smethod0(collisionStatus6);
                             }
                         }
                     }
@@ -328,7 +328,7 @@ namespace SteelsCAM.CadCam
                         CollisionStatus collisionStatus7 = ShapeIntersectionHelperExtended.CurveLineIntersectionExtended(fixedCurve2, movingLine3, 1.0);
                         if (collisionStatus7.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_0(collisionStatus7);
+                            return Smethod0(collisionStatus7);
                         }
                     }
                     else
@@ -337,7 +337,7 @@ namespace SteelsCAM.CadCam
                         CollisionStatus collisionStatus8 = ShapeIntersectionHelperExtended.CurveCurveInsideIntersectionExtended(fixedCurve2, movingCurve3, 1.0);
                         if (collisionStatus8.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_0(collisionStatus8);
+                            return Smethod0(collisionStatus8);
                         }
                     }
                 }
@@ -347,7 +347,7 @@ namespace SteelsCAM.CadCam
                 : new ShapeIntersectionResult(CommonEnums.eIntersectionResult.NotIntersect);
         }
 
-        private static ShapeIntersectionResult smethod_0(CollisionStatus collisionStatus_0)
+        private static ShapeIntersectionResult Smethod0(CollisionStatus collisionStatus_0)
         {
             return collisionStatus_0.Intersection switch
             {
@@ -1162,7 +1162,7 @@ namespace SteelsCAM.CadCam
                 }
                 if (bool0 && bool1)
                 {
-                    CollisionStatus.IntersectionStatus intersectionStatus = smethod_4(closeShapeTool0, closeShapeTool1, bool0, bool1);
+                    CollisionStatus.IntersectionStatus intersectionStatus = Smethod4(closeShapeTool0, closeShapeTool1, bool0, bool1);
                     if (intersectionStatus == CollisionStatus.IntersectionStatus.Intersection)
                     {
                         return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection);
@@ -1194,7 +1194,7 @@ namespace SteelsCAM.CadCam
                 }
                 if (bool0 && bool1)
                 {
-                    CollisionStatus.IntersectionStatus intersectionStatus2 = smethod_4(closeShapeTool0, closeShapeTool1, bool0, bool1);
+                    CollisionStatus.IntersectionStatus intersectionStatus2 = Smethod4(closeShapeTool0, closeShapeTool1, bool0, bool1);
                     if (intersectionStatus2 == CollisionStatus.IntersectionStatus.Intersection)
                     {
                         return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection);
@@ -1204,7 +1204,7 @@ namespace SteelsCAM.CadCam
             return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.NoIntersection);
         }
 
-        private static CollisionStatus.IntersectionStatus smethod_4(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, bool bool_0, bool bool_1)
+        private static CollisionStatus.IntersectionStatus Smethod4(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, bool bool_0, bool bool_1)
         {
             if (bool_0 && bool_1)
             {
@@ -1263,17 +1263,17 @@ namespace SteelsCAM.CadCam
                 if (bool_2)
                 {
                     flag = true;
-                    intersectionResult = smethod_6(closeShapeTool_1, closeShapeTool_3, bool_0: true, bool_1: true).IntersectionResult;
+                    intersectionResult = Smethod6(closeShapeTool_1, closeShapeTool_3, bool_0: true, bool_1: true).IntersectionResult;
                     if (intersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                     {
-                        intersectionResult = smethod_6(closeShapeTool_1, closeShapeTool_2, flag, bool_1: false).IntersectionResult;
+                        intersectionResult = Smethod6(closeShapeTool_1, closeShapeTool_2, flag, bool_1: false).IntersectionResult;
                     }
                     if (intersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                     {
-                        intersectionResult = smethod_6(closeShapeTool_0, closeShapeTool_3, bool_0: false, bool_1: true).IntersectionResult;
+                        intersectionResult = Smethod6(closeShapeTool_0, closeShapeTool_3, bool_0: false, bool_1: true).IntersectionResult;
                         if (intersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                         {
-                            intersectionResult = smethod_6(closeShapeTool_0, closeShapeTool_2, bool_0: false, bool_1: false).IntersectionResult;
+                            intersectionResult = Smethod6(closeShapeTool_0, closeShapeTool_2, bool_0: false, bool_1: false).IntersectionResult;
                         }
                     }
                 }
@@ -1282,16 +1282,16 @@ namespace SteelsCAM.CadCam
                     flag2 = false;
                     if (bool_3)
                     {
-                        intersectionResult = smethod_6(closeShapeTool_1, closeShapeTool_3, bool_0: true, flag2).IntersectionResult;
+                        intersectionResult = Smethod6(closeShapeTool_1, closeShapeTool_3, bool_0: true, flag2).IntersectionResult;
                         if (intersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                         {
-                            intersectionResult = smethod_6(closeShapeTool_0, closeShapeTool_3, bool_0: false, flag2).IntersectionResult;
+                            intersectionResult = Smethod6(closeShapeTool_0, closeShapeTool_3, bool_0: false, flag2).IntersectionResult;
                         }
                     }
                     else
                     {
-                        IntersectionDetectionHelper.IntersectionResult intersectionResult2 = smethod_6(closeShapeTool_1, closeShapeTool_2, bool_0: true, flag2).IntersectionResult;
-                        IntersectionDetectionHelper.IntersectionResult intersectionResult3 = smethod_6(closeShapeTool_0, closeShapeTool_2, bool_0: false, flag2).IntersectionResult;
+                        IntersectionDetectionHelper.IntersectionResult intersectionResult2 = Smethod6(closeShapeTool_1, closeShapeTool_2, bool_0: true, flag2).IntersectionResult;
+                        IntersectionDetectionHelper.IntersectionResult intersectionResult3 = Smethod6(closeShapeTool_0, closeShapeTool_2, bool_0: false, flag2).IntersectionResult;
                         intersectionResult = (intersectionResult2 != IntersectionDetectionHelper.IntersectionResult.NoIntersection || intersectionResult3 != IntersectionDetectionHelper.IntersectionResult.NoIntersection) ? ((intersectionResult2 != IntersectionDetectionHelper.IntersectionResult.IsInside || intersectionResult3 != IntersectionDetectionHelper.IntersectionResult.IsInside) ? IntersectionDetectionHelper.IntersectionResult.Intersection : IntersectionDetectionHelper.IntersectionResult.IsInside) : IntersectionDetectionHelper.IntersectionResult.NoIntersection;
                     }
                 }
@@ -1303,36 +1303,36 @@ namespace SteelsCAM.CadCam
                 {
                     if (bool_2)
                     {
-                        intersectionResult = smethod_6(closeShapeTool_1, closeShapeTool_3, flag, bool_1: true).IntersectionResult;
+                        intersectionResult = Smethod6(closeShapeTool_1, closeShapeTool_3, flag, bool_1: true).IntersectionResult;
                         if (intersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                         {
-                            intersectionResult = smethod_6(closeShapeTool_1, closeShapeTool_2, flag, bool_1: false).IntersectionResult;
+                            intersectionResult = Smethod6(closeShapeTool_1, closeShapeTool_2, flag, bool_1: false).IntersectionResult;
                         }
                     }
                     else
                     {
                         flag2 = false;
-                        intersectionResult = (!bool_3) ? smethod_6(closeShapeTool_1, closeShapeTool_2, flag, flag2).IntersectionResult : smethod_6(closeShapeTool_1, closeShapeTool_3, flag, flag2).IntersectionResult;
+                        intersectionResult = (!bool_3) ? Smethod6(closeShapeTool_1, closeShapeTool_2, flag, flag2).IntersectionResult : Smethod6(closeShapeTool_1, closeShapeTool_3, flag, flag2).IntersectionResult;
                     }
                 }
                 else if (bool_2)
                 {
-                    intersectionResult = smethod_6(closeShapeTool_0, closeShapeTool_3, flag, bool_1: true).IntersectionResult;
+                    intersectionResult = Smethod6(closeShapeTool_0, closeShapeTool_3, flag, bool_1: true).IntersectionResult;
                     if (intersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                     {
-                        intersectionResult = smethod_6(closeShapeTool_0, closeShapeTool_2, flag, bool_1: false).IntersectionResult;
+                        intersectionResult = Smethod6(closeShapeTool_0, closeShapeTool_2, flag, bool_1: false).IntersectionResult;
                     }
                 }
                 else
                 {
                     flag2 = false;
-                    intersectionResult = (!bool_3) ? smethod_6(closeShapeTool_0, closeShapeTool_2, flag, flag2).IntersectionResult : smethod_6(closeShapeTool_0, closeShapeTool_3, flag, flag2).IntersectionResult;
+                    intersectionResult = (!bool_3) ? Smethod6(closeShapeTool_0, closeShapeTool_2, flag, flag2).IntersectionResult : Smethod6(closeShapeTool_0, closeShapeTool_3, flag, flag2).IntersectionResult;
                 }
             }
             return intersectionResult;
         }
 
-        private static ManualNestingCollisionResult smethod_6(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, bool bool_0, bool bool_1)
+        private static ManualNestingCollisionResult Smethod6(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, bool bool_0, bool bool_1)
         {
             RectangleF currentLocation = closeShapeTool_0.CurrentLocation;
             RectangleF currentLocation2 = closeShapeTool_1.CurrentLocation;
@@ -1559,7 +1559,7 @@ namespace SteelsCAM.CadCam
                 }
                 if (bool_0 && bool_1)
                 {
-                    CollisionStatus.IntersectionStatus intersectionStatus = smethod_4(closeShapeTool_0, closeShapeTool_1, bool_0, bool_1);
+                    CollisionStatus.IntersectionStatus intersectionStatus = Smethod4(closeShapeTool_0, closeShapeTool_1, bool_0, bool_1);
                     if (intersectionStatus == CollisionStatus.IntersectionStatus.Intersection)
                     {
                         return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection);
@@ -1591,7 +1591,7 @@ namespace SteelsCAM.CadCam
                 }
                 if (bool_0 && bool_1)
                 {
-                    CollisionStatus.IntersectionStatus intersectionStatus2 = smethod_4(closeShapeTool_0, closeShapeTool_1, bool_0, bool_1);
+                    CollisionStatus.IntersectionStatus intersectionStatus2 = Smethod4(closeShapeTool_0, closeShapeTool_1, bool_0, bool_1);
                     if (intersectionStatus2 == CollisionStatus.IntersectionStatus.Intersection)
                     {
                         return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection);

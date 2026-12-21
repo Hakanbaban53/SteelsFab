@@ -140,7 +140,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property
                 case CommonEnums.DimensionType.Vertical:
                 case CommonEnums.DimensionType.Align:
                 case CommonEnums.DimensionType.Angular:
-                    method_3(true);
+                    Method3(true);
                     FocusControl(txtFirstPointX, DispatcherPriority.Render);
                     break;
                 case CommonEnums.DimensionType.Diameter:
@@ -154,7 +154,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property
             }
         }
 
-        private void method_3(bool visibility_0)
+        private void Method3(bool visibility_0)
         {
             method_4(visibility_0, txtFirstPointX, txtFirstPointY, txtSecondPointX, txtSecondPointY, txtLocationPointX, txtLocationPointY);
             method_4(BtnThirdPoint.IsVisible, BtnFirstPoint, BtnSecondPoint);

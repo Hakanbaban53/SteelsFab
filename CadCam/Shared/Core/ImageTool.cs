@@ -274,7 +274,7 @@ namespace SteelsCAM.CadCam
                 ? Matrix.CreateRotation(ConversionHelper.DegressToRadians(angle),
                     CanvasContour.ToContourPoint(parameter.DisplayBoundingRectangle.GetCenterPoint()))
                 : Matrix.Identity;
-            ImageBrush fill = parameter.Opacity.GreaterOrEqualsInPrecision4(0.05)
+            ImageBrush? fill = parameter.Opacity.GreaterOrEqualsInPrecision4(0.05)
                 ? new ImageBrush(bitmap) { Stretch = Stretch.Fill, Opacity = parameter.Opacity }
                 : null;
             return (bounds, rotation, fill);
@@ -288,7 +288,7 @@ namespace SteelsCAM.CadCam
             }
             SetMouseHover(isTrue: false);
             DisplayColors colors = target.DisplayBrush.DisplayColor;
-            Pen outline = IsSelected || IsMouseHover ? new Pen(colors.GetBrush(colors.SelectedObjectColor), float_0) : null;
+            Pen? outline = IsSelected || IsMouseHover ? new Pen(colors.GetBrush(colors.SelectedObjectColor), float_0) : null;
             DrawingGroup drawing = new();
             using (DrawingContext context = drawing.Open())
             {
@@ -308,7 +308,7 @@ namespace SteelsCAM.CadCam
             {
                 return;
             }
-            CadCanvas wPFCadCanvas = canvas as CadCanvas;
+            CadCanvas? wPFCadCanvas = canvas as CadCanvas;
             if (!CanDrawCADSnapPoints(wPFCadCanvas) || !CanDrawCADSnapPointsForCurrentObject() || !wPFCadCanvas.CanDrawNonCalculativeSnapPoints(this))
             {
                 return;

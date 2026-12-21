@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             InitializeComponent();
         }
 
-        internal FolderSelectionDialog(string title, string initialDirectory, bool allowNewFolder) : this()
+        internal FolderSelectionDialog(string title, string? initialDirectory, bool allowNewFolder) : this()
         {
             Title = title;
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;

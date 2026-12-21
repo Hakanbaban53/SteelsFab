@@ -14,10 +14,10 @@ namespace SteelsCAM.CadCam
     public partial struct UnitPoint : IEquatable<UnitPoint>
     {
         [NonSerialized]
-        public static UnitPoint Empty;
+        public static readonly UnitPoint Empty;
 
         [NonSerialized]
-        public static UnitPoint Null;
+        public static readonly UnitPoint Null;
 
         [ProtoMember(1)]
         private double mdblX;
@@ -250,12 +250,12 @@ namespace SteelsCAM.CadCam
             IsNaNLocker = new object();
             IsNullLocker = new object();
             IsZeroLocker = new object();
-            Empty = default;
-            Empty.mdblX = double.NaN;
-            Empty.mdblY = double.NaN;
-            Empty.method_5();
-            Null = new UnitPoint(double.PositiveInfinity, double.PositiveInfinity);
-            Null.method_6();
+            UnitPoint empty = new(double.NaN, double.NaN);
+            empty.method_5();
+            Empty = empty;
+            UnitPoint missing = new(double.PositiveInfinity, double.PositiveInfinity);
+            missing.method_6();
+            Null = missing;
         }
 
         public UnitPoint(double double0, double double1)
@@ -295,12 +295,7 @@ namespace SteelsCAM.CadCam
 
         public override readonly bool Equals(object? obj)
         {
-            if (obj is null)
-            {
-                return false;
-            }
-
-            return obj is UnitPoint && this == (UnitPoint)obj;
+            return obj is not null && obj is UnitPoint && this == (UnitPoint)obj;
         }
 
         public readonly bool IsEqual(UnitPoint unitPoint0)

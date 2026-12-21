@@ -68,15 +68,19 @@ namespace SteelsCAM.CadCam.Rendering
             }
         }
 
-        private static void DrawStroke(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, Geometry geometry)
+        private static void DrawStroke(CanvasRenderTarget target, IBrush brush, IDashStyle? style, float width, Geometry geometry)
         {
             Pen pen = new(brush, width, style);
             target.DrawAvaloniaLayer(CanvasOperationPaths.IncludeStrokeBounds(null, geometry, width),
                 context => context.DrawGeometry(null, pen, geometry), EdgeMode.Antialias);
         }
 
-        internal static void DrawTrackingPath(CanvasRenderTarget target, Geometry geometry, CommonEnums.eDrawingColorType colorType)
+        internal static void DrawTrackingPath(CanvasRenderTarget target, Geometry? geometry, CommonEnums.eDrawingColorType colorType)
         {
+            if (geometry == null)
+            {
+                return;
+            }
             DisplayColors colors = target.DisplayBrush.DisplayColor;
             bool crossHair = colorType == CommonEnums.eDrawingColorType.CrossHairLinesColor;
             IBrush brush = colors.GetBrush(crossHair ? colors.CrossHairLinesColor : colors.TrackLineColor);

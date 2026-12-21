@@ -74,7 +74,7 @@ namespace SteelsCAM.CadCam.Command
         }
 
         [field: CompilerGenerated]
-        public SelectedLeadPoint FoundLeadPoint
+        public SelectedLeadPoint? FoundLeadPoint
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -118,7 +118,7 @@ namespace SteelsCAM.CadCam.Command
 
         public override void Cancel()
         {
-            method_5();
+            Method5();
         }
 
         public override void ShowCommandStatus()
@@ -155,9 +155,9 @@ namespace SteelsCAM.CadCam.Command
             CamCanvas? wpfcamCanvas_ = CurrentCanvas as CamCanvas;
             if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
             {
-                method_6();
-                LeadPointLoop = method_3(wpfcamCanvas_);
-                CloseShapeLoop = method_2(wpfcamCanvas_);
+                Method6();
+                LeadPointLoop = Method3(wpfcamCanvas_);
+                CloseShapeLoop = Method2(wpfcamCanvas_);
                 if (LeadPointLoop != null || CloseShapeLoop != null)
                 {
                     CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
@@ -188,13 +188,13 @@ namespace SteelsCAM.CadCam.Command
                 }
                 if (flag)
                 {
-                    method_4(wpfcamCanvas_);
+                    Method4(wpfcamCanvas_);
                 }
                 else
                 {
-                    method_5();
+                    Method5();
                 }
-                method_6();
+                Method6();
             }
         }
 
@@ -246,14 +246,14 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private List<IDrawObject>? method_2(CamCanvas wpfcamCanvas_0)
+        private List<IDrawObject>? Method2(CamCanvas wpfcamCanvas_0)
         {
             double num = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
             if (num > 3.0)
             {
                 num = 3.0;
             }
-            ShapeFinder.Class2133 @class = FoundLeadPoint != null ? LeadSelectionHelper.smethod_0(FoundLeadPoint, MousePoint) : ShapeFinder.smethod_9(wpfcamCanvas_0, MousePoint);
+            ShapeFinder.Class2133? @class = FoundLeadPoint != null ? LeadSelectionHelper.smethod_0(FoundLeadPoint, MousePoint) : ShapeFinder.smethod_9(wpfcamCanvas_0, MousePoint);
             if (@class == null)
             {
                 return null;
@@ -264,7 +264,7 @@ namespace SteelsCAM.CadCam.Command
             }
             BevelType = @class.BevelCuttingType_0;
             CloseShapeTool? closeShapeTool = null;
-            ShapeFinder.Class2134 class2 = ShapeFinder.smethod_7(@class, MousePoint, wpfcamCanvas_0, null, num);
+            ShapeFinder.Class2134? class2 = ShapeFinder.smethod_7(@class, MousePoint, wpfcamCanvas_0, null, num);
             if (class2 != null && !class2.Boolean_0)
             {
                 closeShapeTool = class2.CloseShapeTool_0;
@@ -276,7 +276,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     return null;
                 }
-                CloseShapeTool closeShapeTool2 = @class.BevelCuttingType_0 == BevelCuttingType.Side
+                CloseShapeTool? closeShapeTool2 = @class.BevelCuttingType_0 == BevelCuttingType.Side
                     ? ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool0: true)
                     : ShapeHelper.CloneCloseShapeWithSameId(@class.IDrawObject_1 as CloseShapeTool, bool0: true);
                 OldSideDrawingObjects = closeShapeTool2.CloseShapeParam.DrawingObjects;
@@ -292,7 +292,7 @@ namespace SteelsCAM.CadCam.Command
             return null;
         }
 
-        private List<IDrawObject>? method_3(CamCanvas wpfcamCanvas_0)
+        private List<IDrawObject>? Method3(CamCanvas wpfcamCanvas_0)
         {
             double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
             if (hitWidth > 3.0)
@@ -307,7 +307,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return null;
             }
-            CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(FoundLeadPoint.LeadPoint.OriginalDrawObject as CloseShapeTool);
+            CloseShapeTool? closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(FoundLeadPoint.LeadPoint.OriginalDrawObject as CloseShapeTool);
             if (closeShapeTool == null)
             {
                 return null;
@@ -332,7 +332,7 @@ namespace SteelsCAM.CadCam.Command
             return loops != null && loops.Count != 0 ? LoopHelper.GetClickedLoop(wpfcamCanvas_0, loops, MousePoint) : null;
         }
 
-        private void method_4(CamCanvas wpfcamCanvas_0)
+        private void Method4(CamCanvas wpfcamCanvas_0)
         {
             wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             if (TargetCamShape != null && TargetCloseShape != null)
@@ -357,7 +357,7 @@ namespace SteelsCAM.CadCam.Command
             wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        private void method_5()
+        private void Method5()
         {
             if (FoundLeadPoint != null)
             {
@@ -383,7 +383,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_6()
+        private void Method6()
         {
             TargetCamShape = null;
             TargetCloseShape = null;

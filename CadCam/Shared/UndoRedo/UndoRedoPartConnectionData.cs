@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         [ProtoMember(2)]
         public int CommonCutGroupId { get; set; }
 
-        public static void SwapDictionaryValue(Dictionary<string, UndoRedoPartConnectionData> dictionary0)
+        public static void SwapDictionaryValue(Dictionary<string, UndoRedoPartConnectionData>? dictionary0)
         {
             if (dictionary0 == null)
             {

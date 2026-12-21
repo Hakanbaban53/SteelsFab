@@ -154,7 +154,7 @@ namespace SteelsCAM.CadCam.Command
                 CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoOperationMode([.. list4.Cast<IDrawObject>()], list5));
             }
             list = GetDistinctCircles(list);
-            List<IDrawObject> list6 = method_0(list);
+            List<IDrawObject>? list6 = method_0(list);
             if (!list6.IsNullOrEmpty())
             {
                 CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, list6);

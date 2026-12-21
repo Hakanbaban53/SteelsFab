@@ -90,14 +90,14 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_1()
         {
-            method_2(SelectedShapes);
+            Method2(SelectedShapes);
             foreach (List<CAMShapeTool> item in list_0)
             {
-                method_9(item);
+                Method9(item);
             }
         }
 
-        private void method_2(List<CAMShapeTool> list_2)
+        private void Method2(List<CAMShapeTool> list_2)
         {
             for (int i = 0; i < list_2.Count; i++)
             {
@@ -105,7 +105,7 @@ namespace SteelsCAM.CadCam.Command
                 for (int j = 0; j < cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Count; j++)
                 {
                     CloseShapeTool closeShapeTool_ = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects[j];
-                    List<CAMShapeTool> list = method_3(closeShapeTool_, list_2);
+                    List<CAMShapeTool> list = Method3(closeShapeTool_, list_2);
                     if (list.Count > 0)
                     {
                         list_0.Add(list);
@@ -122,7 +122,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private static List<CAMShapeTool> method_3(CloseShapeTool closeShapeTool_0, List<CAMShapeTool> list_2)
+        private static List<CAMShapeTool> Method3(CloseShapeTool closeShapeTool_0, List<CAMShapeTool> list_2)
         {
             List<CAMShapeTool> list =
             [
@@ -140,7 +140,7 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        private static void method_4(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<IDrawObject> list_2, UnitPoint unitPoint_1, out List<IDrawObject> list_3, out List<IDrawObject> list_4)
+        private static void Method4(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<IDrawObject> list_2, UnitPoint unitPoint_1, out List<IDrawObject> list_3, out List<IDrawObject> list_4)
         {
             if (unitPoint_1.IsEmpty)
             {
@@ -177,7 +177,7 @@ namespace SteelsCAM.CadCam.Command
             list_4 = [.. closeShapeTool_1.CloseShapeParam.DrawingObjects];
         }
 
-        private List<CAMShapeTool> method_5(List<CAMShapeTool> list_2)
+        private List<CAMShapeTool> Method5(List<CAMShapeTool> list_2)
         {
             List<CAMShapeTool> list = [list_2[0]];
             list_2.RemoveAt(0);
@@ -262,7 +262,7 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        private static bool method_7(CAMShapeTool camshapeTool_0, List<CloseShapeTool> list_2, List<CloseShapeTool> list_3, List<CloseShapeTool> list_4, List<CloseShapeTool> list_5, bool bool_3)
+        private static bool Method7(CAMShapeTool camshapeTool_0, List<CloseShapeTool> list_2, List<CloseShapeTool> list_3, List<CloseShapeTool> list_4, List<CloseShapeTool> list_5, bool bool_3)
         {
             List<CloseShapeTool> closeShapes = ConnectPartCommandHelper.GetCloseShapes(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects);
             if (closeShapes != null && closeShapes.Count != 0)
@@ -314,7 +314,7 @@ namespace SteelsCAM.CadCam.Command
             return unitPoint.IsConnected(unitPoint_1) ? list2 : list_4;
         }
 
-        private void method_9(List<CAMShapeTool> list_2)
+        private void Method9(List<CAMShapeTool> list_2)
         {
             if (list_2.Count < 2)
             {
@@ -331,7 +331,7 @@ namespace SteelsCAM.CadCam.Command
             int count = list_2.Count;
             UnitPoint unitPoint_ = UnitPoint.Empty;
             List<IDrawObject>? list_4 = null;
-            list_2 = method_5(list_2);
+            list_2 = Method5(list_2);
             List<CloseShapeTool> list5 = [];
             List<CloseShapeTool> list6 = [];
             List<CloseShapeTool> list7 = [];
@@ -341,7 +341,7 @@ namespace SteelsCAM.CadCam.Command
             HashSet<int> hashSet = [];
             for (int i = 0; i < list_2.Count - 1; i++)
             {
-                method_13();
+                Method13();
                 CAMShapeTool cAMShapeTool2 = list_2[i];
                 CAMShapeTool cAMShapeTool3 = list_2[i + 1];
                 if (!hashSet.Contains(cAMShapeTool3.CommoncutGroupId) && !ConnectPartCommandHelper.IsSameCommonCutGroupId(cAMShapeTool2, cAMShapeTool3))
@@ -364,8 +364,8 @@ namespace SteelsCAM.CadCam.Command
                     CloseShapeTool closedShapeOuterLayer2 = cAMShapeTool3.CAMShapeParam.ClosedShapeOuterLayer;
                     List<CAMShapeTool> list10 = [];
                     List<List<LineTool>> list11 = [];
-                    method_4(closedShapeOuterLayer, closedShapeOuterLayer2, list_4, unitPoint_, out List<IDrawObject> list_5, out List<IDrawObject> list_6);
-                    list_5 = method_10(list_5, list_6);
+                    Method4(closedShapeOuterLayer, closedShapeOuterLayer2, list_4, unitPoint_, out List<IDrawObject> list_5, out List<IDrawObject> list_6);
+                    list_5 = Method10(list_5, list_6);
                     for (int num = 0; num < list_5.Count; num++)
                     {
                         IDrawObject drawObject = list_5[num];
@@ -373,14 +373,14 @@ namespace SteelsCAM.CadCam.Command
                         {
                             continue;
                         }
-                        list_6 = method_11(drawObject, list_6);
+                        list_6 = Method11(drawObject, list_6);
                         for (int num2 = 0; num2 < list_6.Count; num2++)
                         {
                             IDrawObject drawObject2 = list_6[num2];
                             if (drawObject2.OperationMode.Mode == CommonEnums.eOperationMode.Cutting)
                             {
-                                method_17(drawObject, drawObject2, out UnitPoint unitPoint_2, out UnitPoint unitPoint_3);
-                                if (flag = method_14(cAMShapeTool2, cAMShapeTool3, drawObject, drawObject2, unitPoint_2, unitPoint_3, list3, out CAMShapeTool camshapeTool_, out LineTool lineTool_, out LineTool lineTool_2))
+                                Method17(drawObject, drawObject2, out UnitPoint unitPoint_2, out UnitPoint unitPoint_3);
+                                if (flag = Method14(cAMShapeTool2, cAMShapeTool3, drawObject, drawObject2, unitPoint_2, unitPoint_3, list3, out CAMShapeTool camshapeTool_, out LineTool lineTool_, out LineTool lineTool_2))
                                 {
                                     camshapeTool_.DrawingFillColor = cAMShapeTool2.DrawingFillColor;
                                     list10.Add(camshapeTool_);
@@ -506,7 +506,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         if (cAMShapeTool != null)
                         {
-                            _ = method_7(cAMShapeTool2, list5, list6, list7, list8, bool_3: true);
+                            _ = Method7(cAMShapeTool2, list5, list6, list7, list8, bool_3: true);
                             list_3.Add(cAMShapeTool);
                             list.Add([.. list3]);
                             list2.Add([.. list4]);
@@ -615,31 +615,31 @@ namespace SteelsCAM.CadCam.Command
                 }
                 List<LineTool> list_7 = list2[int_0];
                 partConnectionEventArgs_0.IsNewPart = true;
-                method_16(dictionary_0: (list9.Count <= int_0) ? null : list9[int_0], camshapeTool_0: list_3[int_0], list_2: list[int_0], list_3: list_7);
+                Method16(dictionary_0: (list9.Count <= int_0) ? null : list9[int_0], camshapeTool_0: list_3[int_0], list_2: list[int_0], list_3: list_7);
             }
             CurrentCanvas.DataModel.RemoveSelectedObjects();
             CommonCanvas.Dispatcher.EnsureUIThread(CurrentCanvas.DoInvalidate);
         }
 
-        private List<IDrawObject> method_10(List<IDrawObject> list_2, List<IDrawObject> list_3)
+        private List<IDrawObject> Method10(List<IDrawObject> list_2, List<IDrawObject> list_3)
         {
             UnitPoint unitPoint_0 = UnitPoint.Empty;
             UnitPoint unitPoint_1 = UnitPoint.Empty;
             return [.. list_2.OrderBy(idrawObject_0 =>
             {
-                List<IDrawObject> list = method_11(idrawObject_0, list_3);
-                method_17(idrawObject_0, list[0], out unitPoint_0, out unitPoint_1);
+                List<IDrawObject> list = Method11(idrawObject_0, list_3);
+                Method17(idrawObject_0, list[0], out unitPoint_0, out unitPoint_1);
                 return PointHelper.Distance(unitPoint_0, unitPoint_1);
             })];
         }
 
-        private List<IDrawObject> method_11(IDrawObject idrawObject_0, List<IDrawObject> list_2)
+        private List<IDrawObject> Method11(IDrawObject idrawObject_0, List<IDrawObject> list_2)
         {
             UnitPoint unitPoint_0 = UnitPoint.Empty;
             UnitPoint unitPoint_1 = UnitPoint.Empty;
             return [.. list_2.OrderBy(idrawObject_1 =>
             {
-                method_17(idrawObject_0, idrawObject_1, out unitPoint_0, out unitPoint_1);
+                Method17(idrawObject_0, idrawObject_1, out unitPoint_0, out unitPoint_1);
                 return PointHelper.Distance(unitPoint_0, unitPoint_1);
             })];
         }
@@ -662,7 +662,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_13()
+        private void Method13()
         {
             if (ConnectPartTaskContext.CancellationToken.IsCancellationRequested)
             {
@@ -670,7 +670,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private bool method_14(CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, IDrawObject idrawObject_0, IDrawObject idrawObject_1, UnitPoint unitPoint_1, UnitPoint unitPoint_2, List<CAMShapeTool> list_2, out CAMShapeTool camshapeTool_2, out LineTool lineTool_1, out LineTool lineTool_2)
+        private bool Method14(CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, IDrawObject idrawObject_0, IDrawObject idrawObject_1, UnitPoint unitPoint_1, UnitPoint unitPoint_2, List<CAMShapeTool> list_2, out CAMShapeTool camshapeTool_2, out LineTool lineTool_1, out LineTool lineTool_2)
         {
             camshapeTool_2 = null;
             lineTool_1 = null;
@@ -747,7 +747,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_16(CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_2, List<LineTool> list_3, Dictionary<string, UndoRedoPartConnectionData>? dictionary_0 = null)
+        private void Method16(CAMShapeTool? camshapeTool_0, List<CAMShapeTool> list_2, List<LineTool> list_3, Dictionary<string, UndoRedoPartConnectionData>? dictionary_0 = null)
         {
             if (camshapeTool_0 == null)
             {
@@ -779,18 +779,18 @@ namespace SteelsCAM.CadCam.Command
             CollisionStatus collisionStatus = new();
             foreach (IDrawObject drawingObject in drawingObjects)
             {
-                switch (drawingObject.ObjectType)
+                switch (drawingObject)
                 {
-                    case CommonEnums.eShape.Curve:
+                    case { ObjectType: CommonEnums.eShape.Curve }:
                         collisionStatus = ShapeIntersectionHelperExtended.LineCurveIntersection(lineParameter, drawingObject.ShapeParam as CurveParameter, CommonConstants.IntersectionTestTolerance);
                         break;
-                    case CommonEnums.eShape.Line:
+                    case { ObjectType: CommonEnums.eShape.Line }:
                         collisionStatus = ShapeIntersectionHelperExtended.LineLineIntersection(drawingObject.ShapeParam as LineParameter, lineParameter, CommonConstants.LineIntersectionTestTolerance);
                         break;
-                    case CommonEnums.eShape.Circle:
+                    case { ObjectType: CommonEnums.eShape.Circle }:
                         collisionStatus = ShapeIntersectionHelperExtended.LineCircleIntersection(lineParameter, drawingObject.ShapeParam as CircleParameter, CommonConstants.IntersectionTestTolerance);
                         break;
-                    case CommonEnums.eShape.Arc:
+                    case { ObjectType: CommonEnums.eShape.Arc }:
                         {
                             CurveParameter curveParameter = (drawingObject.ShapeParam as ArcParameter).GetCurveParameter();
                             collisionStatus = ShapeIntersectionHelperExtended.LineCurveIntersection(lineParameter, curveParameter, CommonConstants.IntersectionTestTolerance);
@@ -810,9 +810,9 @@ namespace SteelsCAM.CadCam.Command
                             }
                             break;
                         }
-                    case CommonEnums.eShape.PolyLine:
+                    case PolyLineTool polyLine when polyLine.ObjectType == CommonEnums.eShape.PolyLine:
                         {
-                            PolyLineTool polyLineTool = (PolyLineTool)drawingObject;
+                            PolyLineTool polyLineTool = polyLine;
                             List<UnitPoint> polylinePoints = polyLineTool.PolyLineParam.PolylinePoints;
                             for (int i = 0; i < polylinePoints.Count - 1; i++)
                             {
@@ -834,7 +834,7 @@ namespace SteelsCAM.CadCam.Command
             return collisionStatus.Intersection == CollisionStatus.IntersectionStatus.Intersection;
         }
 
-        private void method_17(IDrawObject idrawObject_0, IDrawObject idrawObject_1, out UnitPoint unitPoint_1, out UnitPoint unitPoint_2)
+        private void Method17(IDrawObject idrawObject_0, IDrawObject idrawObject_1, out UnitPoint unitPoint_1, out UnitPoint unitPoint_2)
         {
             switch (idrawObject_0.ObjectType)
             {
@@ -865,7 +865,7 @@ namespace SteelsCAM.CadCam.Command
                                     break;
                                 }
                             default:
-                                unitPoint_2 = smethod_0(idrawObject_1);
+                                unitPoint_2 = Smethod0(idrawObject_1);
                                 unitPoint_1 = GetCurvePointToConnect(curveParam5, unitPoint_2);
                                 break;
                             case CommonEnums.eShape.Ellipse:
@@ -886,7 +886,7 @@ namespace SteelsCAM.CadCam.Command
                         break;
                     }
                 case CommonEnums.eShape.Line:
-                    unitPoint_1 = smethod_0(idrawObject_0);
+                    unitPoint_1 = Smethod0(idrawObject_0);
                     switch (idrawObject_1.ObjectType)
                     {
                         case CommonEnums.eShape.Curve:
@@ -911,7 +911,7 @@ namespace SteelsCAM.CadCam.Command
                             {
                                 LineTool lineTool_ = (LineTool)idrawObject_0;
                                 LineTool lineTool_2 = (LineTool)idrawObject_1;
-                                if (method_18(lineTool_, lineTool_2, out UnitPoint unitPoint_3, out UnitPoint unitPoint_4))
+                                if (Method18(lineTool_, lineTool_2, out UnitPoint unitPoint_3, out UnitPoint unitPoint_4))
                                 {
                                     unitPoint_1 = unitPoint_3;
                                     unitPoint_2 = unitPoint_4;
@@ -924,7 +924,7 @@ namespace SteelsCAM.CadCam.Command
                                 double double_2 = ConversionHelper.RadiansToDegrees(lineAngleR) % 180.0;
                                 if (!double_.EqualsInPrecision4(double_2))
                                 {
-                                    UnitPoint unitPoint = smethod_0(idrawObject_1);
+                                    UnitPoint unitPoint = Smethod0(idrawObject_1);
                                     LineParameter? lineParameter2 = idrawObject_1.ShapeParam as LineParameter;
                                     double lineAngleR2 = LineHelper.LineAngleR(lineParameter2.StartPoint, lineParameter2.EndPoint, 0.0) + (Math.PI / 2.0);
                                     UnitPoint linePointToConnect = GetLinePointToConnect(lineParameter, unitPoint, lineAngleR2);
@@ -979,7 +979,7 @@ namespace SteelsCAM.CadCam.Command
                                     break;
                                 }
                             default:
-                                unitPoint_2 = smethod_0(idrawObject_1);
+                                unitPoint_2 = Smethod0(idrawObject_1);
                                 unitPoint_1 = GetCirclePointToConnect(circleParameter3, unitPoint_2);
                                 break;
                             case CommonEnums.eShape.Ellipse:
@@ -1026,7 +1026,7 @@ namespace SteelsCAM.CadCam.Command
                                     break;
                                 }
                             default:
-                                unitPoint_2 = smethod_0(idrawObject_1);
+                                unitPoint_2 = Smethod0(idrawObject_1);
                                 unitPoint_1 = GetArcPointToConnect(arcParam3, unitPoint_2);
                                 break;
                             case CommonEnums.eShape.Ellipse:
@@ -1077,7 +1077,7 @@ namespace SteelsCAM.CadCam.Command
                                     break;
                                 }
                             default:
-                                unitPoint_2 = smethod_0(idrawObject_1);
+                                unitPoint_2 = Smethod0(idrawObject_1);
                                 unitPoint_1 = GetEllipsePointToConnect(ellipseParameter, unitPoint_2);
                                 break;
                             case CommonEnums.eShape.Ellipse:
@@ -1122,7 +1122,7 @@ namespace SteelsCAM.CadCam.Command
                                     break;
                                 }
                             default:
-                                unitPoint_2 = smethod_0(idrawObject_1);
+                                unitPoint_2 = Smethod0(idrawObject_1);
                                 unitPoint_1 = GetPolyLinePointToConnect(polylinePram, unitPoint_2);
                                 break;
                             case CommonEnums.eShape.Ellipse:
@@ -1143,7 +1143,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private static bool method_18(LineTool lineTool_1, LineTool lineTool_2, out UnitPoint unitPoint_1, out UnitPoint unitPoint_2)
+        private static bool Method18(LineTool lineTool_1, LineTool lineTool_2, out UnitPoint unitPoint_1, out UnitPoint unitPoint_2)
         {
             UnitPoint unitPoint = Method20(lineTool_1, lineTool_2, bool_3: true);
             if (!unitPoint.IsNullOrEmpty())
@@ -1221,7 +1221,7 @@ namespace SteelsCAM.CadCam.Command
             return LineHelper.FindApparentIntersectPoint(line, lineTool_2, bool0: true, bool1: false);
         }
 
-        private static UnitPoint smethod_0(IDrawObject idrawObject_0)
+        private static UnitPoint Smethod0(IDrawObject idrawObject_0)
         {
             switch (idrawObject_0.ObjectType)
             {

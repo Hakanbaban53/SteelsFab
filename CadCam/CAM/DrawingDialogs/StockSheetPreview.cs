@@ -8,7 +8,6 @@ using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.DrawingGeometry;
-using SteelsCAM.CadCam.DrawingDialogs;
 
 namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
@@ -112,7 +111,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
         private static void DrawSheetSize(DrawingContext context, IBrush brush, SKPath remaining,
             double width, double height, double scale)
         {
-            TextTool label = RemnantHelper.CreateStockSizeLabel(remaining, new RectangleF(0, 0, width, height), scale);
+            TextTool? label = RemnantHelper.CreateStockSizeLabel(remaining, new RectangleF(0, 0, width, height), scale);
             if (label == null || CanvasContour.CreateGeometry(label) is not { } geometry)
             {
                 return;
@@ -134,7 +133,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
                 List<CloseShapeTool> list2 = [];
                 try
                 {
-                    List<IDrawObject> list3 = [];
+                    List<IDrawObject>? list3 = [];
                     UnitPoint location = item.Location;
                     VectorTextParam vectorTextParam = new()
                     {

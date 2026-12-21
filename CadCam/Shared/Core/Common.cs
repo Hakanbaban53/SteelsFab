@@ -1013,15 +1013,15 @@ namespace SteelsCAM.CadCam
 
         public const string FOLDERCONTAINSINVALIDCHARACTERS = "FOLDER_CONTAINS_INVALID_CHARACTERS";
 
-        public static bool AllowParallelOffset = true;
+        public static readonly bool AllowParallelOffset = true;
 
         private static readonly Dictionary<string, string> dictionary_0 = [];
 
-        public static Version DXFExportFirstpointVersion = new("6.0.51.1675");
+        public static readonly Version DXFExportFirstpointVersion = new("6.0.51.1675");
 
-        public static double TWOPI = Math.PI * 2.0;
+        public static readonly double TWOPI = Math.PI * 2.0;
 
-        public static double[] DTORXArray =
+        internal static ReadOnlySpan<double> DTORXArray =>
         [
             1.0, 0.999847695156391, 0.999390827019096, 0.998629534754574, 0.997564050259824, 0.996194698091746, 0.994521895368273, 0.992546151641322, 0.99026806874157, 0.987688340595138,
             0.984807753012208, 0.981627183447664, 0.978147600733806, 0.974370064785235, 0.970295726275996, 0.965925826289068, 0.961261695938319, 0.956304755963035, 0.951056516295154, 0.945518575599317,
@@ -1061,7 +1061,7 @@ namespace SteelsCAM.CadCam
             0.984807753012208, 0.987688340595138, 0.99026806874157, 0.992546151641322, 0.994521895368273, 0.996194698091746, 0.997564050259824, 0.998629534754574, 0.999390827019096, 0.999847695156391
         ];
 
-        public static double[] DTORYArray =
+        internal static ReadOnlySpan<double> DTORYArray =>
         [
             0.0, 0.0174524064372835, 0.034899496702501, 0.0523359562429438, 0.0697564737441253, 0.0871557427476582, 0.104528463267653, 0.121869343405147, 0.139173100960065, 0.156434465040231,
             0.17364817766693, 0.190808995376545, 0.207911690817759, 0.224951054343865, 0.241921895599668, 0.258819045102521, 0.275637355816999, 0.292371704722737, 0.309016994374947, 0.325568154457157,

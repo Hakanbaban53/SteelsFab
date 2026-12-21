@@ -105,7 +105,7 @@ namespace SteelsCAM.CadCam.Command
                 else
                 {
                     DeleteGuideLine();
-                    method_11();
+                    Method11();
                     CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
                     CurrentCanvas.SetCommand(new NoneCommand());
                 }
@@ -117,7 +117,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CurrentCanvas is not null and CamCanvas)
             {
-                method_11();
+                Method11();
             }
         }
 
@@ -151,15 +151,15 @@ namespace SteelsCAM.CadCam.Command
                     {
                         Method15(CurrentCanvas as CamCanvas, list);
                     }
-                    method_16(IsRotateWithMouse);
+                    Method16(IsRotateWithMouse);
                     bool_3 = true;
                     method_1();
                 }
-                method_9();
+                Method9();
             }
             else
             {
-                method_14();
+                Method14();
                 CurrentCanvas.DoInvalidate();
             }
             CurrentOperationStatus = CommandEnums.CommandStatus.RotateCamShape;
@@ -188,7 +188,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.TemporaryLayer, list);
         }
 
-        private void method_9()
+        private void Method9()
         {
             if (CurrentCanvas.DataModel.SelectedCount == 0)
             {
@@ -209,20 +209,13 @@ namespace SteelsCAM.CadCam.Command
             {
                 empty = unitPoint_3;
             }
-            double num = LineHelper.LineAngle(empty, MousePoint);
-            if (CurrentCanvas.Other1 == null)
-            {
-                CurrentCanvas.Other1 = num;
-            }
-            double num2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(empty, MousePoint, 0.0)) * Math.PI / 180.0;
-            num2 = (Convert.ToDouble(CurrentCanvas.Other1) > num) ? (0.0 - num2) : Math.Abs(num2);
-            num2 = num;
-            CurrentCanvas.Other1 = num;
-            CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle = num2;
+            double angle = LineHelper.LineAngle(empty, MousePoint);
+            CurrentCanvas.Other1 = angle;
+            CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle = angle;
             CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowRotationReferencePoint = empty;
             CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationReferencePoint = empty;
             unitPoint_2 = empty;
-            double_1 += num2;
+            double_1 += angle;
             if (IsRotateWithMouse)
             {
                 UpdateGuideLine(bool3: false, MousePoint);
@@ -230,7 +223,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DoInvalidate();
         }
 
-        private void method_11()
+        private void Method11()
         {
             if (!IsRotateWithMouse)
             {
@@ -265,7 +258,7 @@ namespace SteelsCAM.CadCam.Command
                         }
                     });
                 }
-                if (!method_13(wPFCamCanvas, camshapeTool_0))
+                if (!Method13(wPFCamCanvas, camshapeTool_0))
                 {
                     continue;
                 }
@@ -288,7 +281,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        private bool method_13(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
+        private bool Method13(CamCanvas wpfcamCanvas_0, CAMShapeTool? camshapeTool_0)
         {
             if (camshapeTool_0 == null)
             {
@@ -314,7 +307,7 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private void method_14()
+        private void Method14()
         {
             if (ManualNesting.CurrentShape == null && CurrentCanvas.DataModel.SelectedCount == 0)
             {
@@ -372,7 +365,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_16(bool bool_4)
+        private void Method16(bool bool_4)
         {
             if (bool_4)
             {

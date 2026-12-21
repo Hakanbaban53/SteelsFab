@@ -130,65 +130,65 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public const string ALUMINUM = "ALUMINUM";
 
-        public static bool IsRulerVisibleOnStartup = Configuration.GetConfiguration().IsRulerVisible;
+        public static bool IsRulerVisibleOnStartup { get; private set; } = Configuration.GetConfiguration().IsRulerVisible;
 
-        public static CommonEnums.eMeasurementUnit CurrentMeasurementUnit = CommonEnums.eMeasurementUnit.MM;
+        public static CommonEnums.eMeasurementUnit CurrentMeasurementUnit { get; internal set; } = CommonEnums.eMeasurementUnit.MM;
 
-        public static double MMScan = 1.0;
+        public static double MMScan { get; internal set; } = 1.0;
 
-        public static int DefaultCommonCutGroupId = CAMShapeTool.DefaultCommonCutGroupId;
+        public static readonly int DefaultCommonCutGroupId = CAMShapeTool.DefaultCommonCutGroupId;
 
-        public static double InsideTestDistance = smethod_0();
+        public static double InsideTestDistance { get; internal set; } = Smethod0();
 
-        public static double InsideTestDistancePointFive = Smethod1();
+        public static double InsideTestDistancePointFive { get; internal set; } = Smethod1();
 
-        public static double MaximumSheetLength = GetMaximumSheetLength();
+        public static readonly double MaximumSheetLength = GetMaximumSheetLength();
 
-        public static double MaximumSheetHeight = GetMaximumSheetHeight();
+        public static readonly double MaximumSheetHeight = GetMaximumSheetHeight();
 
-        public static double DefaultSheetLength = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 3000.0 : 118.11000000000001;
+        public static readonly double DefaultSheetLength = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 3000.0 : 118.11000000000001;
 
-        public static double DefaultSheetHeight = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 1500.0 : 59.05500000000001;
+        public static readonly double DefaultSheetHeight = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 1500.0 : 59.05500000000001;
 
-        public static double ArrangeTolerance = 0.5;
+        public static double ArrangeTolerance { get; internal set; } = 0.5;
 
-        public static double MeetTolerance = 0.1;
+        public static double MeetTolerance { get; internal set; } = 0.1;
 
-        public static double PointTolerance;
+        public static double PointTolerance { get; internal set; }
 
-        public static double ResolveTolerance;
+        public static double ResolveTolerance { get; internal set; }
 
-        public static double CheckCloseShapeTolerance = 0.5;
+        public static double CheckCloseShapeTolerance { get; internal set; } = 0.5;
 
-        public static double CamCorrectCountourTolerance = 0.1;
+        public static double CamCorrectCountourTolerance { get; internal set; } = 0.1;
 
-        public static double ConnectionTolerance = 0.0001;
+        public static readonly double ConnectionTolerance = 0.0001;
 
-        public static double EssiPrecision = 0.015 * MMScan;
+        public static double EssiPrecision { get; internal set; } = 0.015 * MMScan;
 
-        public static double EssiPrecisionMM = 0.01;
+        public static readonly double EssiPrecisionMM = 0.01;
 
-        public static double EssiPrecisionInch = 0.001;
+        public static readonly double EssiPrecisionInch = 0.001;
 
-        public static double ExtensionObjectHitwidth = 5.0;
+        public static readonly double ExtensionObjectHitwidth = 5.0;
 
-        public static double IntersectionTestTolerance = 0.01;
+        public static double IntersectionTestTolerance { get; internal set; } = 0.01;
 
-        public static float LineIntersectionTestTolerance = 0.1f;
+        public static float LineIntersectionTestTolerance { get; internal set; } = 0.1f;
 
-        public static float LineIntersectionTolerance = 0.001f;
+        public static float LineIntersectionTolerance { get; internal set; } = 0.001f;
 
-        public static float CloseShapeLineIntersectionTestTolerance = 0.01f;
+        public static float CloseShapeLineIntersectionTestTolerance { get; internal set; } = 0.01f;
 
-        public static double DigitOneTolerance = 1.0;
+        public static double DigitOneTolerance { get; internal set; } = 1.0;
 
-        public static string GuideObject = "ReferenceObject";
+        public static readonly string GuideObject = "ReferenceObject";
 
-        public static string ReferenceLineId = "RefLine1";
+        public static readonly string ReferenceLineId = "RefLine1";
 
-        public static double IntersectionRemovalVerticalDistance = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394;
+        public static readonly double IntersectionRemovalVerticalDistance = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394;
 
-        private static double smethod_0()
+        private static double Smethod0()
         {
             return Configuration.GetConfiguration().MeasurementUnit != CommonEnums.eMeasurementUnit.MM ? 0.03937 : 0.1;
         }
@@ -226,7 +226,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             else
             {
-                smethod_3();
+                Smethod3();
             }
         }
 
@@ -250,7 +250,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             DigitOneTolerance = 0.03937;
         }
 
-        private static void smethod_3()
+        private static void Smethod3()
         {
             CurrentMeasurementUnit = CommonEnums.eMeasurementUnit.MM;
             MMScan = 1.0;

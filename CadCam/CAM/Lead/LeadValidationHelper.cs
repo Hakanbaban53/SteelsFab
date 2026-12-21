@@ -57,7 +57,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     flag5 = closeShapeTool0.IsLeadPointValid(leadPoint0.LeadOutPoint, leadPoint0.IsOuterLead, bool1: true);
                 }
             }
-            return (_ = (!flag5) ? smethod_0(leadPoint0) : flag5) && !CheckLeadPointCloseShapeIntersection(leadPoint0, (CloseShapeTool)closeShapeTool0.Clone());
+            return (_ = (!flag5) ? Smethod0(leadPoint0) : flag5) && !CheckLeadPointCloseShapeIntersection(leadPoint0, (CloseShapeTool)closeShapeTool0.Clone());
         }
 
         public static bool HasLeadInOutLength(double double0)
@@ -101,10 +101,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 flag3 = closeShapeTool0.IsLeadPointValid(leadPoint0.LeadOutPoint, leadPoint0.IsOuterLead, bool1: true);
             }
-            return (_ = (!flag3) ? smethod_0(leadPoint0) : flag3) && !CheckLeadPointCloseShapeIntersection(leadPoint0, (CloseShapeTool)closeShapeTool0.Clone());
+            return (_ = (!flag3) ? Smethod0(leadPoint0) : flag3) && !CheckLeadPointCloseShapeIntersection(leadPoint0, (CloseShapeTool)closeShapeTool0.Clone());
         }
 
-        private static bool smethod_0(LeadPoint leadPoint_0)
+        private static bool Smethod0(LeadPoint leadPoint_0)
         {
             bool flag = false;
             if (leadPoint_0 is not ManualCommonCutLeadPoint and not AutoCommonCutLeadPoint)
@@ -161,7 +161,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return result;
         }
 
-        private static bool Smethod2(IDrawObject idrawObject_0, CamCanvas wpfcamCanvas_0)
+        private static bool Smethod2(IDrawObject? idrawObject_0, CamCanvas wpfcamCanvas_0)
         {
             if (idrawObject_0 == null)
             {
@@ -347,7 +347,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle5 = RectangleHelper.GetBoundingRectangle(list5);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle5))
                         {
-                            return smethod_6(closeShapeTool0, curveParameter5, curveParameter6, unitPoint, unitPoint2, bool0, bool1);
+                            return Smethod6(closeShapeTool0, curveParameter5, curveParameter6, unitPoint, unitPoint2, bool0, bool1);
                         }
                     }
                     else if (isLeadInAsArcSelected2 && !isLeadOutAsArcSelected2)
@@ -361,7 +361,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle6 = RectangleHelper.GetBoundingRectangle(list6);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle6))
                         {
-                            return smethod_6(closeShapeTool0, curveParameter7, lineParameter5, unitPoint, unitPoint2, bool0, bool1);
+                            return Smethod6(closeShapeTool0, curveParameter7, lineParameter5, unitPoint, unitPoint2, bool0, bool1);
                         }
                     }
                     else if (!isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
@@ -375,7 +375,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle7 = RectangleHelper.GetBoundingRectangle(list7);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle7))
                         {
-                            return smethod_6(closeShapeTool0, lineParameter6, curveParameter8, unitPoint, unitPoint2, bool0, bool1);
+                            return Smethod6(closeShapeTool0, lineParameter6, curveParameter8, unitPoint, unitPoint2, bool0, bool1);
                         }
                     }
                     else
@@ -388,7 +388,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle8 = RectangleHelper.GetBoundingRectangle(list8);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle8))
                         {
-                            return smethod_6(closeShapeTool0, lineParameter7, lineParameter8, unitPoint, unitPoint2, bool0, bool1);
+                            return Smethod6(closeShapeTool0, lineParameter7, lineParameter8, unitPoint, unitPoint2, bool0, bool1);
                         }
                     }
                     return false;
@@ -405,7 +405,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle9 = RectangleHelper.GetBoundingRectangle(list9);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle9))
                     {
-                        return smethod_6(closeShapeTool0, curveParameter9, curveParameter10, unitPoint, unitPoint2, bool0, bool1);
+                        return Smethod6(closeShapeTool0, curveParameter9, curveParameter10, unitPoint, unitPoint2, bool0, bool1);
                     }
                 }
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
@@ -419,7 +419,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle10 = RectangleHelper.GetBoundingRectangle(list10);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle10))
                     {
-                        return smethod_6(closeShapeTool0, curveParameter11, lineParameter9, unitPoint, unitPoint2, bool0, bool1);
+                        return Smethod6(closeShapeTool0, curveParameter11, lineParameter9, unitPoint, unitPoint2, bool0, bool1);
                     }
                 }
                 else if (!isLeadInAsArcSelected && isLeadOutAsArcSelected)
@@ -433,7 +433,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle11 = RectangleHelper.GetBoundingRectangle(list11);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle11))
                     {
-                        return smethod_6(closeShapeTool0, lineParameter10, curveParameter12, unitPoint, unitPoint2, bool0, bool1);
+                        return Smethod6(closeShapeTool0, lineParameter10, curveParameter12, unitPoint, unitPoint2, bool0, bool1);
                     }
                 }
                 else
@@ -446,7 +446,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle12 = RectangleHelper.GetBoundingRectangle(list12);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle12))
                     {
-                        return smethod_6(closeShapeTool0, lineParameter11, lineParameter12, unitPoint, unitPoint2, bool0, bool1);
+                        return Smethod6(closeShapeTool0, lineParameter11, lineParameter12, unitPoint, unitPoint2, bool0, bool1);
                     }
                 }
             }
@@ -468,7 +468,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle13 = RectangleHelper.GetBoundingRectangle(list13);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle13))
                         {
-                            return smethod_6(closeShapeTool0, curveParameter13, curveParameter14, unitPoint3, unitPoint4, bool0, bool1);
+                            return Smethod6(closeShapeTool0, curveParameter13, curveParameter14, unitPoint3, unitPoint4, bool0, bool1);
                         }
                     }
                     else if (isLeadInAsArcSelected2 && !isLeadOutAsArcSelected2)
@@ -482,7 +482,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle14 = RectangleHelper.GetBoundingRectangle(list14);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle14))
                         {
-                            return smethod_6(closeShapeTool0, curveParameter15, lineParameter13, unitPoint3, unitPoint4, bool0, bool1);
+                            return Smethod6(closeShapeTool0, curveParameter15, lineParameter13, unitPoint3, unitPoint4, bool0, bool1);
                         }
                     }
                     else if (!isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
@@ -496,7 +496,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle15 = RectangleHelper.GetBoundingRectangle(list15);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle15))
                         {
-                            return smethod_6(closeShapeTool0, lineParameter14, curveParameter16, unitPoint3, unitPoint4, bool0, bool1);
+                            return Smethod6(closeShapeTool0, lineParameter14, curveParameter16, unitPoint3, unitPoint4, bool0, bool1);
                         }
                     }
                     else
@@ -509,7 +509,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle16 = RectangleHelper.GetBoundingRectangle(list16);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle16))
                         {
-                            return smethod_6(closeShapeTool0, lineParameter15, lineParameter16, unitPoint3, unitPoint4, bool0, bool1);
+                            return Smethod6(closeShapeTool0, lineParameter15, lineParameter16, unitPoint3, unitPoint4, bool0, bool1);
                         }
                     }
                     return false;
@@ -526,7 +526,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle17 = RectangleHelper.GetBoundingRectangle(list17);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle17))
                     {
-                        return smethod_6(closeShapeTool0, curveParameter17, curveParameter18, unitPoint3, unitPoint4, bool0, bool1);
+                        return Smethod6(closeShapeTool0, curveParameter17, curveParameter18, unitPoint3, unitPoint4, bool0, bool1);
                     }
                 }
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
@@ -540,7 +540,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle18 = RectangleHelper.GetBoundingRectangle(list18);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle18))
                     {
-                        return smethod_6(closeShapeTool0, curveParameter19, lineParameter17, unitPoint3, unitPoint4, bool0, bool1);
+                        return Smethod6(closeShapeTool0, curveParameter19, lineParameter17, unitPoint3, unitPoint4, bool0, bool1);
                     }
                 }
                 else if (!isLeadInAsArcSelected && isLeadOutAsArcSelected)
@@ -554,7 +554,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle19 = RectangleHelper.GetBoundingRectangle(list19);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle19))
                     {
-                        return smethod_6(closeShapeTool0, lineParameter18, curveParameter20, unitPoint3, unitPoint4, bool0, bool1);
+                        return Smethod6(closeShapeTool0, lineParameter18, curveParameter20, unitPoint3, unitPoint4, bool0, bool1);
                     }
                 }
                 else
@@ -567,7 +567,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle20 = RectangleHelper.GetBoundingRectangle(list20);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle20))
                     {
-                        return smethod_6(closeShapeTool0, lineParameter19, lineParameter20, unitPoint3, unitPoint4, bool0, bool1);
+                        return Smethod6(closeShapeTool0, lineParameter19, lineParameter20, unitPoint3, unitPoint4, bool0, bool1);
                     }
                 }
             }
@@ -589,7 +589,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle21 = RectangleHelper.GetBoundingRectangle(list21);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle21))
                         {
-                            return smethod_6(closeShapeTool0, curveParameter21, curveParameter22, unitPoint5, unitPoint6, bool0, bool1);
+                            return Smethod6(closeShapeTool0, curveParameter21, curveParameter22, unitPoint5, unitPoint6, bool0, bool1);
                         }
                     }
                     else if (isLeadInAsArcSelected2 && !isLeadOutAsArcSelected2)
@@ -603,7 +603,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle22 = RectangleHelper.GetBoundingRectangle(list22);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle22))
                         {
-                            return smethod_6(closeShapeTool0, curveParameter23, lineParameter21, unitPoint5, unitPoint6, bool0, bool1);
+                            return Smethod6(closeShapeTool0, curveParameter23, lineParameter21, unitPoint5, unitPoint6, bool0, bool1);
                         }
                     }
                     else if (!isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
@@ -617,7 +617,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle23 = RectangleHelper.GetBoundingRectangle(list23);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle23))
                         {
-                            return smethod_6(closeShapeTool0, lineParameter22, curveParameter24, unitPoint5, unitPoint6, bool0, bool1);
+                            return Smethod6(closeShapeTool0, lineParameter22, curveParameter24, unitPoint5, unitPoint6, bool0, bool1);
                         }
                     }
                     else
@@ -630,7 +630,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle24 = RectangleHelper.GetBoundingRectangle(list24);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle24))
                         {
-                            return smethod_6(closeShapeTool0, lineParameter23, lineParameter24, unitPoint5, unitPoint6, bool0, bool1);
+                            return Smethod6(closeShapeTool0, lineParameter23, lineParameter24, unitPoint5, unitPoint6, bool0, bool1);
                         }
                     }
                     return false;
@@ -647,7 +647,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle25 = RectangleHelper.GetBoundingRectangle(list25);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle25))
                     {
-                        return smethod_6(closeShapeTool0, curveParameter25, curveParameter26, unitPoint5, unitPoint6, bool0, bool1);
+                        return Smethod6(closeShapeTool0, curveParameter25, curveParameter26, unitPoint5, unitPoint6, bool0, bool1);
                     }
                 }
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
@@ -661,7 +661,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle26 = RectangleHelper.GetBoundingRectangle(list26);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle26))
                     {
-                        return smethod_6(closeShapeTool0, curveParameter27, lineParameter25, unitPoint5, unitPoint6, bool0, bool1);
+                        return Smethod6(closeShapeTool0, curveParameter27, lineParameter25, unitPoint5, unitPoint6, bool0, bool1);
                     }
                 }
                 else if (!isLeadInAsArcSelected && isLeadOutAsArcSelected)
@@ -675,7 +675,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle27 = RectangleHelper.GetBoundingRectangle(list27);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle27))
                     {
-                        return smethod_6(closeShapeTool0, lineParameter26, curveParameter28, unitPoint5, unitPoint6, bool0, bool1);
+                        return Smethod6(closeShapeTool0, lineParameter26, curveParameter28, unitPoint5, unitPoint6, bool0, bool1);
                     }
                 }
                 else
@@ -688,7 +688,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle28 = RectangleHelper.GetBoundingRectangle(list28);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle28))
                     {
-                        return smethod_6(closeShapeTool0, lineParameter27, lineParameter28, unitPoint5, unitPoint6, bool0, bool1);
+                        return Smethod6(closeShapeTool0, lineParameter27, lineParameter28, unitPoint5, unitPoint6, bool0, bool1);
                     }
                 }
             }
@@ -710,7 +710,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle29 = RectangleHelper.GetBoundingRectangle(list29);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle29))
                         {
-                            return smethod_6(closeShapeTool0, curveParameter29, curveParameter30, unitPoint7, unitPoint8, bool0, bool1);
+                            return Smethod6(closeShapeTool0, curveParameter29, curveParameter30, unitPoint7, unitPoint8, bool0, bool1);
                         }
                     }
                     else if (isLeadInAsArcSelected2 && !isLeadOutAsArcSelected2)
@@ -724,7 +724,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle30 = RectangleHelper.GetBoundingRectangle(list30);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle30))
                         {
-                            return smethod_6(closeShapeTool0, curveParameter31, lineParameter29, unitPoint7, unitPoint8, bool0, bool1);
+                            return Smethod6(closeShapeTool0, curveParameter31, lineParameter29, unitPoint7, unitPoint8, bool0, bool1);
                         }
                     }
                     else if (!isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
@@ -738,7 +738,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle31 = RectangleHelper.GetBoundingRectangle(list31);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle31))
                         {
-                            return smethod_6(closeShapeTool0, lineParameter30, curveParameter32, unitPoint7, unitPoint8, bool0, bool1);
+                            return Smethod6(closeShapeTool0, lineParameter30, curveParameter32, unitPoint7, unitPoint8, bool0, bool1);
                         }
                     }
                     else
@@ -751,7 +751,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle32 = RectangleHelper.GetBoundingRectangle(list32);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle32))
                         {
-                            return smethod_6(closeShapeTool0, lineParameter31, lineParameter32, unitPoint7, unitPoint8, bool0, bool1);
+                            return Smethod6(closeShapeTool0, lineParameter31, lineParameter32, unitPoint7, unitPoint8, bool0, bool1);
                         }
                     }
                     return false;
@@ -768,7 +768,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle33 = RectangleHelper.GetBoundingRectangle(list33);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle33))
                     {
-                        return smethod_6(closeShapeTool0, curveParameter33, curveParameter34, unitPoint7, unitPoint8, bool0, bool1);
+                        return Smethod6(closeShapeTool0, curveParameter33, curveParameter34, unitPoint7, unitPoint8, bool0, bool1);
                     }
                 }
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
@@ -782,7 +782,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle34 = RectangleHelper.GetBoundingRectangle(list34);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle34))
                     {
-                        return smethod_6(closeShapeTool0, curveParameter35, lineParameter33, unitPoint7, unitPoint8, bool0, bool1);
+                        return Smethod6(closeShapeTool0, curveParameter35, lineParameter33, unitPoint7, unitPoint8, bool0, bool1);
                     }
                 }
                 else if (!isLeadInAsArcSelected && isLeadOutAsArcSelected)
@@ -796,7 +796,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle35 = RectangleHelper.GetBoundingRectangle(list35);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle35))
                     {
-                        return smethod_6(closeShapeTool0, lineParameter34, curveParameter36, unitPoint7, unitPoint8, bool0, bool1);
+                        return Smethod6(closeShapeTool0, lineParameter34, curveParameter36, unitPoint7, unitPoint8, bool0, bool1);
                     }
                 }
                 else
@@ -809,7 +809,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle36 = RectangleHelper.GetBoundingRectangle(list36);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle36))
                     {
-                        return smethod_6(closeShapeTool0, lineParameter35, lineParameter36, unitPoint7, unitPoint8, bool0, bool1);
+                        return Smethod6(closeShapeTool0, lineParameter35, lineParameter36, unitPoint7, unitPoint8, bool0, bool1);
                     }
                 }
             }
@@ -831,7 +831,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle37 = RectangleHelper.GetBoundingRectangle(list37);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle37))
                         {
-                            return smethod_6(closeShapeTool0, curveParameter37, curveParameter38, unitPoint9, unitPoint10, bool0, bool1);
+                            return Smethod6(closeShapeTool0, curveParameter37, curveParameter38, unitPoint9, unitPoint10, bool0, bool1);
                         }
                     }
                     else if (isLeadInAsArcSelected2 && !isLeadOutAsArcSelected2)
@@ -845,7 +845,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle38 = RectangleHelper.GetBoundingRectangle(list38);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle38))
                         {
-                            return smethod_6(closeShapeTool0, curveParameter39, lineParameter37, unitPoint9, unitPoint10, bool0, bool1);
+                            return Smethod6(closeShapeTool0, curveParameter39, lineParameter37, unitPoint9, unitPoint10, bool0, bool1);
                         }
                     }
                     else if (!isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
@@ -859,7 +859,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle39 = RectangleHelper.GetBoundingRectangle(list39);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle39))
                         {
-                            return smethod_6(closeShapeTool0, lineParameter38, curveParameter40, unitPoint9, unitPoint10, bool0, bool1);
+                            return Smethod6(closeShapeTool0, lineParameter38, curveParameter40, unitPoint9, unitPoint10, bool0, bool1);
                         }
                     }
                     else
@@ -872,7 +872,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle40 = RectangleHelper.GetBoundingRectangle(list40);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle40))
                         {
-                            return smethod_6(closeShapeTool0, lineParameter39, lineParameter40, unitPoint9, unitPoint10, bool0, bool1);
+                            return Smethod6(closeShapeTool0, lineParameter39, lineParameter40, unitPoint9, unitPoint10, bool0, bool1);
                         }
                     }
                     return false;
@@ -889,7 +889,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle41 = RectangleHelper.GetBoundingRectangle(list41);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle41))
                     {
-                        return smethod_6(closeShapeTool0, curveParameter41, curveParameter42, unitPoint9, unitPoint10, bool0, bool1);
+                        return Smethod6(closeShapeTool0, curveParameter41, curveParameter42, unitPoint9, unitPoint10, bool0, bool1);
                     }
                 }
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
@@ -903,7 +903,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle42 = RectangleHelper.GetBoundingRectangle(list42);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle42))
                     {
-                        return smethod_6(closeShapeTool0, curveParameter43, lineParameter41, unitPoint9, unitPoint10, bool0, bool1);
+                        return Smethod6(closeShapeTool0, curveParameter43, lineParameter41, unitPoint9, unitPoint10, bool0, bool1);
                     }
                 }
                 else if (!isLeadInAsArcSelected && isLeadOutAsArcSelected)
@@ -917,7 +917,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle43 = RectangleHelper.GetBoundingRectangle(list43);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle43))
                     {
-                        return smethod_6(closeShapeTool0, lineParameter42, curveParameter44, unitPoint9, unitPoint10, bool0, bool1);
+                        return Smethod6(closeShapeTool0, lineParameter42, curveParameter44, unitPoint9, unitPoint10, bool0, bool1);
                     }
                 }
                 else
@@ -930,7 +930,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle44 = RectangleHelper.GetBoundingRectangle(list44);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle44))
                     {
-                        return smethod_6(closeShapeTool0, lineParameter43, lineParameter44, unitPoint9, unitPoint10, bool0, bool1);
+                        return Smethod6(closeShapeTool0, lineParameter43, lineParameter44, unitPoint9, unitPoint10, bool0, bool1);
                     }
                 }
             }
@@ -1091,7 +1091,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle5 = RectangleHelper.GetBoundingRectangle(list5);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle5))
                         {
-                            return smethod_6(closeShapeTool0, curveParameter5, curveParameter6, unitPoint, unitPoint2, bool0, bool1);
+                            return Smethod6(closeShapeTool0, curveParameter5, curveParameter6, unitPoint, unitPoint2, bool0, bool1);
                         }
                     }
                     else if (isLeadInAsArcSelected2 && !isLeadOutAsArcSelected2)
@@ -1105,7 +1105,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle6 = RectangleHelper.GetBoundingRectangle(list6);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle6))
                         {
-                            return smethod_6(closeShapeTool0, curveParameter7, lineParameter5, unitPoint, unitPoint2, bool0, bool1);
+                            return Smethod6(closeShapeTool0, curveParameter7, lineParameter5, unitPoint, unitPoint2, bool0, bool1);
                         }
                     }
                     else if (!isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
@@ -1119,7 +1119,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle7 = RectangleHelper.GetBoundingRectangle(list7);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle7))
                         {
-                            return smethod_6(closeShapeTool0, lineParameter6, curveParameter8, unitPoint, unitPoint2, bool0, bool1);
+                            return Smethod6(closeShapeTool0, lineParameter6, curveParameter8, unitPoint, unitPoint2, bool0, bool1);
                         }
                     }
                     else
@@ -1132,7 +1132,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle8 = RectangleHelper.GetBoundingRectangle(list8);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle8))
                         {
-                            return smethod_6(closeShapeTool0, lineParameter7, lineParameter8, unitPoint, unitPoint2, bool0, bool1);
+                            return Smethod6(closeShapeTool0, lineParameter7, lineParameter8, unitPoint, unitPoint2, bool0, bool1);
                         }
                     }
                     return false;
@@ -1149,7 +1149,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle9 = RectangleHelper.GetBoundingRectangle(list9);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle9))
                     {
-                        return smethod_6(closeShapeTool0, curveParameter9, curveParameter10, unitPoint, unitPoint2, bool0, bool1);
+                        return Smethod6(closeShapeTool0, curveParameter9, curveParameter10, unitPoint, unitPoint2, bool0, bool1);
                     }
                 }
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
@@ -1163,7 +1163,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle10 = RectangleHelper.GetBoundingRectangle(list10);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle10))
                     {
-                        return smethod_6(closeShapeTool0, curveParameter11, lineParameter9, unitPoint, unitPoint2, bool0, bool1);
+                        return Smethod6(closeShapeTool0, curveParameter11, lineParameter9, unitPoint, unitPoint2, bool0, bool1);
                     }
                 }
                 else if (!isLeadInAsArcSelected && isLeadOutAsArcSelected)
@@ -1177,7 +1177,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle11 = RectangleHelper.GetBoundingRectangle(list11);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle11))
                     {
-                        return smethod_6(closeShapeTool0, lineParameter10, curveParameter12, unitPoint, unitPoint2, bool0, bool1);
+                        return Smethod6(closeShapeTool0, lineParameter10, curveParameter12, unitPoint, unitPoint2, bool0, bool1);
                     }
                 }
                 else
@@ -1190,7 +1190,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle12 = RectangleHelper.GetBoundingRectangle(list12);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle12))
                     {
-                        return smethod_6(closeShapeTool0, lineParameter11, lineParameter12, unitPoint, unitPoint2, bool0, bool1);
+                        return Smethod6(closeShapeTool0, lineParameter11, lineParameter12, unitPoint, unitPoint2, bool0, bool1);
                     }
                 }
             }
@@ -1212,7 +1212,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle13 = RectangleHelper.GetBoundingRectangle(list13);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle13))
                         {
-                            return smethod_6(closeShapeTool0, curveParameter13, curveParameter14, unitPoint3, unitPoint4, bool0, bool1);
+                            return Smethod6(closeShapeTool0, curveParameter13, curveParameter14, unitPoint3, unitPoint4, bool0, bool1);
                         }
                     }
                     else if (isLeadInAsArcSelected2 && !isLeadOutAsArcSelected2)
@@ -1226,7 +1226,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle14 = RectangleHelper.GetBoundingRectangle(list14);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle14))
                         {
-                            return smethod_6(closeShapeTool0, curveParameter15, lineParameter13, unitPoint3, unitPoint4, bool0, bool1);
+                            return Smethod6(closeShapeTool0, curveParameter15, lineParameter13, unitPoint3, unitPoint4, bool0, bool1);
                         }
                     }
                     else if (!isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
@@ -1240,7 +1240,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle15 = RectangleHelper.GetBoundingRectangle(list15);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle15))
                         {
-                            return smethod_6(closeShapeTool0, lineParameter14, curveParameter16, unitPoint3, unitPoint4, bool0, bool1);
+                            return Smethod6(closeShapeTool0, lineParameter14, curveParameter16, unitPoint3, unitPoint4, bool0, bool1);
                         }
                     }
                     else
@@ -1253,7 +1253,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle16 = RectangleHelper.GetBoundingRectangle(list16);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle16))
                         {
-                            return smethod_6(closeShapeTool0, lineParameter15, lineParameter16, unitPoint3, unitPoint4, bool0, bool1);
+                            return Smethod6(closeShapeTool0, lineParameter15, lineParameter16, unitPoint3, unitPoint4, bool0, bool1);
                         }
                     }
                     return false;
@@ -1270,7 +1270,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle17 = RectangleHelper.GetBoundingRectangle(list17);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle17))
                     {
-                        return smethod_6(closeShapeTool0, curveParameter17, curveParameter18, unitPoint3, unitPoint4, bool0, bool1);
+                        return Smethod6(closeShapeTool0, curveParameter17, curveParameter18, unitPoint3, unitPoint4, bool0, bool1);
                     }
                 }
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
@@ -1284,7 +1284,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle18 = RectangleHelper.GetBoundingRectangle(list18);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle18))
                     {
-                        return smethod_6(closeShapeTool0, curveParameter19, lineParameter17, unitPoint3, unitPoint4, bool0, bool1);
+                        return Smethod6(closeShapeTool0, curveParameter19, lineParameter17, unitPoint3, unitPoint4, bool0, bool1);
                     }
                 }
                 else if (!isLeadInAsArcSelected && isLeadOutAsArcSelected)
@@ -1298,7 +1298,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle19 = RectangleHelper.GetBoundingRectangle(list19);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle19))
                     {
-                        return smethod_6(closeShapeTool0, lineParameter18, curveParameter20, unitPoint3, unitPoint4, bool0, bool1);
+                        return Smethod6(closeShapeTool0, lineParameter18, curveParameter20, unitPoint3, unitPoint4, bool0, bool1);
                     }
                 }
                 else
@@ -1311,7 +1311,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle20 = RectangleHelper.GetBoundingRectangle(list20);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle20))
                     {
-                        return smethod_6(closeShapeTool0, lineParameter19, lineParameter20, unitPoint3, unitPoint4, bool0, bool1);
+                        return Smethod6(closeShapeTool0, lineParameter19, lineParameter20, unitPoint3, unitPoint4, bool0, bool1);
                     }
                 }
             }
@@ -1333,7 +1333,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle21 = RectangleHelper.GetBoundingRectangle(list21);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle21))
                         {
-                            return smethod_6(closeShapeTool0, curveParameter21, curveParameter22, unitPoint5, unitPoint6, bool0, bool1);
+                            return Smethod6(closeShapeTool0, curveParameter21, curveParameter22, unitPoint5, unitPoint6, bool0, bool1);
                         }
                     }
                     else if (isLeadInAsArcSelected2 && !isLeadOutAsArcSelected2)
@@ -1347,7 +1347,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle22 = RectangleHelper.GetBoundingRectangle(list22);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle22))
                         {
-                            return smethod_6(closeShapeTool0, curveParameter23, lineParameter21, unitPoint5, unitPoint6, bool0, bool1);
+                            return Smethod6(closeShapeTool0, curveParameter23, lineParameter21, unitPoint5, unitPoint6, bool0, bool1);
                         }
                     }
                     else if (!isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
@@ -1361,7 +1361,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle23 = RectangleHelper.GetBoundingRectangle(list23);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle23))
                         {
-                            return smethod_6(closeShapeTool0, lineParameter22, curveParameter24, unitPoint5, unitPoint6, bool0, bool1);
+                            return Smethod6(closeShapeTool0, lineParameter22, curveParameter24, unitPoint5, unitPoint6, bool0, bool1);
                         }
                     }
                     else
@@ -1374,7 +1374,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle24 = RectangleHelper.GetBoundingRectangle(list24);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle24))
                         {
-                            return smethod_6(closeShapeTool0, lineParameter23, lineParameter24, unitPoint5, unitPoint6, bool0, bool1);
+                            return Smethod6(closeShapeTool0, lineParameter23, lineParameter24, unitPoint5, unitPoint6, bool0, bool1);
                         }
                     }
                     return false;
@@ -1391,7 +1391,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle25 = RectangleHelper.GetBoundingRectangle(list25);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle25))
                     {
-                        return smethod_6(closeShapeTool0, curveParameter25, curveParameter26, unitPoint5, unitPoint6, bool0, bool1);
+                        return Smethod6(closeShapeTool0, curveParameter25, curveParameter26, unitPoint5, unitPoint6, bool0, bool1);
                     }
                 }
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
@@ -1405,7 +1405,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle26 = RectangleHelper.GetBoundingRectangle(list26);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle26))
                     {
-                        return smethod_6(closeShapeTool0, curveParameter27, lineParameter25, unitPoint5, unitPoint6, bool0, bool1);
+                        return Smethod6(closeShapeTool0, curveParameter27, lineParameter25, unitPoint5, unitPoint6, bool0, bool1);
                     }
                 }
                 else if (!isLeadInAsArcSelected && isLeadOutAsArcSelected)
@@ -1419,7 +1419,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle27 = RectangleHelper.GetBoundingRectangle(list27);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle27))
                     {
-                        return smethod_6(closeShapeTool0, lineParameter26, curveParameter28, unitPoint5, unitPoint6, bool0, bool1);
+                        return Smethod6(closeShapeTool0, lineParameter26, curveParameter28, unitPoint5, unitPoint6, bool0, bool1);
                     }
                 }
                 else
@@ -1432,7 +1432,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle28 = RectangleHelper.GetBoundingRectangle(list28);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle28))
                     {
-                        return smethod_6(closeShapeTool0, lineParameter27, lineParameter28, unitPoint5, unitPoint6, bool0, bool1);
+                        return Smethod6(closeShapeTool0, lineParameter27, lineParameter28, unitPoint5, unitPoint6, bool0, bool1);
                     }
                 }
             }
@@ -1454,7 +1454,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle29 = RectangleHelper.GetBoundingRectangle(list29);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle29))
                         {
-                            return smethod_6(closeShapeTool0, curveParameter29, curveParameter30, unitPoint7, unitPoint8, bool0, bool1);
+                            return Smethod6(closeShapeTool0, curveParameter29, curveParameter30, unitPoint7, unitPoint8, bool0, bool1);
                         }
                     }
                     else if (isLeadInAsArcSelected2 && !isLeadOutAsArcSelected2)
@@ -1468,7 +1468,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle30 = RectangleHelper.GetBoundingRectangle(list30);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle30))
                         {
-                            return smethod_6(closeShapeTool0, curveParameter31, lineParameter29, unitPoint7, unitPoint8, bool0, bool1);
+                            return Smethod6(closeShapeTool0, curveParameter31, lineParameter29, unitPoint7, unitPoint8, bool0, bool1);
                         }
                     }
                     else if (!isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
@@ -1482,7 +1482,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle31 = RectangleHelper.GetBoundingRectangle(list31);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle31))
                         {
-                            return smethod_6(closeShapeTool0, lineParameter30, curveParameter32, unitPoint7, unitPoint8, bool0, bool1);
+                            return Smethod6(closeShapeTool0, lineParameter30, curveParameter32, unitPoint7, unitPoint8, bool0, bool1);
                         }
                     }
                     else
@@ -1495,7 +1495,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle32 = RectangleHelper.GetBoundingRectangle(list32);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle32))
                         {
-                            return smethod_6(closeShapeTool0, lineParameter31, lineParameter32, unitPoint7, unitPoint8, bool0, bool1);
+                            return Smethod6(closeShapeTool0, lineParameter31, lineParameter32, unitPoint7, unitPoint8, bool0, bool1);
                         }
                     }
                     return false;
@@ -1512,7 +1512,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle33 = RectangleHelper.GetBoundingRectangle(list33);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle33))
                     {
-                        return smethod_6(closeShapeTool0, curveParameter33, curveParameter34, unitPoint7, unitPoint8, bool0, bool1);
+                        return Smethod6(closeShapeTool0, curveParameter33, curveParameter34, unitPoint7, unitPoint8, bool0, bool1);
                     }
                 }
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
@@ -1526,7 +1526,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle34 = RectangleHelper.GetBoundingRectangle(list34);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle34))
                     {
-                        return smethod_6(closeShapeTool0, curveParameter35, lineParameter33, unitPoint7, unitPoint8, bool0, bool1);
+                        return Smethod6(closeShapeTool0, curveParameter35, lineParameter33, unitPoint7, unitPoint8, bool0, bool1);
                     }
                 }
                 else if (!isLeadInAsArcSelected && isLeadOutAsArcSelected)
@@ -1540,7 +1540,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle35 = RectangleHelper.GetBoundingRectangle(list35);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle35))
                     {
-                        return smethod_6(closeShapeTool0, lineParameter34, curveParameter36, unitPoint7, unitPoint8, bool0, bool1);
+                        return Smethod6(closeShapeTool0, lineParameter34, curveParameter36, unitPoint7, unitPoint8, bool0, bool1);
                     }
                 }
                 else
@@ -1553,7 +1553,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle36 = RectangleHelper.GetBoundingRectangle(list36);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle36))
                     {
-                        return smethod_6(closeShapeTool0, lineParameter35, lineParameter36, unitPoint7, unitPoint8, bool0, bool1);
+                        return Smethod6(closeShapeTool0, lineParameter35, lineParameter36, unitPoint7, unitPoint8, bool0, bool1);
                     }
                 }
             }
@@ -1575,7 +1575,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle37 = RectangleHelper.GetBoundingRectangle(list37);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle37))
                         {
-                            return smethod_6(closeShapeTool0, curveParameter37, curveParameter38, unitPoint9, unitPoint10, bool0, bool1);
+                            return Smethod6(closeShapeTool0, curveParameter37, curveParameter38, unitPoint9, unitPoint10, bool0, bool1);
                         }
                     }
                     else if (isLeadInAsArcSelected2 && !isLeadOutAsArcSelected2)
@@ -1589,7 +1589,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle38 = RectangleHelper.GetBoundingRectangle(list38);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle38))
                         {
-                            return smethod_6(closeShapeTool0, curveParameter39, lineParameter37, unitPoint9, unitPoint10, bool0, bool1);
+                            return Smethod6(closeShapeTool0, curveParameter39, lineParameter37, unitPoint9, unitPoint10, bool0, bool1);
                         }
                     }
                     else if (!isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
@@ -1603,7 +1603,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle39 = RectangleHelper.GetBoundingRectangle(list39);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle39))
                         {
-                            return smethod_6(closeShapeTool0, lineParameter38, curveParameter40, unitPoint9, unitPoint10, bool0, bool1);
+                            return Smethod6(closeShapeTool0, lineParameter38, curveParameter40, unitPoint9, unitPoint10, bool0, bool1);
                         }
                     }
                     else
@@ -1616,7 +1616,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF boundingRectangle40 = RectangleHelper.GetBoundingRectangle(list40);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle40))
                         {
-                            return smethod_6(closeShapeTool0, lineParameter39, lineParameter40, unitPoint9, unitPoint10, bool0, bool1);
+                            return Smethod6(closeShapeTool0, lineParameter39, lineParameter40, unitPoint9, unitPoint10, bool0, bool1);
                         }
                     }
                     return false;
@@ -1633,7 +1633,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle41 = RectangleHelper.GetBoundingRectangle(list41);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle41))
                     {
-                        return smethod_6(closeShapeTool0, curveParameter41, curveParameter42, unitPoint9, unitPoint10, bool0, bool1);
+                        return Smethod6(closeShapeTool0, curveParameter41, curveParameter42, unitPoint9, unitPoint10, bool0, bool1);
                     }
                 }
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
@@ -1647,7 +1647,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle42 = RectangleHelper.GetBoundingRectangle(list42);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle42))
                     {
-                        return smethod_6(closeShapeTool0, curveParameter43, lineParameter41, unitPoint9, unitPoint10, bool0, bool1);
+                        return Smethod6(closeShapeTool0, curveParameter43, lineParameter41, unitPoint9, unitPoint10, bool0, bool1);
                     }
                 }
                 else if (!isLeadInAsArcSelected && isLeadOutAsArcSelected)
@@ -1661,7 +1661,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle43 = RectangleHelper.GetBoundingRectangle(list43);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle43))
                     {
-                        return smethod_6(closeShapeTool0, lineParameter42, curveParameter44, unitPoint9, unitPoint10, bool0, bool1);
+                        return Smethod6(closeShapeTool0, lineParameter42, curveParameter44, unitPoint9, unitPoint10, bool0, bool1);
                     }
                 }
                 else
@@ -1674,7 +1674,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF boundingRectangle44 = RectangleHelper.GetBoundingRectangle(list44);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle44))
                     {
-                        return smethod_6(closeShapeTool0, lineParameter43, lineParameter44, unitPoint9, unitPoint10, bool0, bool1);
+                        return Smethod6(closeShapeTool0, lineParameter43, lineParameter44, unitPoint9, unitPoint10, bool0, bool1);
                     }
                 }
             }
@@ -1740,6 +1740,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public static bool CheckLeadPointCamShapeIntersection(LeadPoint leadPoint0, IEnumerable<CAMShapeTool> ienumerable0)
         {
             ArgumentNullException.ThrowIfNull(leadPoint0);
+            ArgumentNullException.ThrowIfNull(ienumerable0);
+            IReadOnlyList<CAMShapeTool> nestedShapes = ienumerable0 as IReadOnlyList<CAMShapeTool> ?? ienumerable0.ToArray();
             bool isLeadInAsArcSelected = leadPoint0.IsLeadInAsArcSelected;
             bool isLeadOutAsArcSelected = leadPoint0.IsLeadOutAsArcSelected;
             bool isLeadInAsArcSelected2 = leadPoint0.IsLeadInAsArcSelected;
@@ -1754,8 +1756,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     CurveParameter curveParameter2 = new(leadPoint0.LeadOutArcCenterPoint, radius2, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
                     IDrawObject idrawObject_ = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter);
                     IDrawObject idrawObject_2 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter2);
-                    RectangleF rectangleF_ = smethod_3(idrawObject_, idrawObject_2);
-                    foreach (CAMShapeTool item in ienumerable0)
+                    RectangleF rectangleF_ = Smethod3(idrawObject_, idrawObject_2);
+                    foreach (CAMShapeTool item in nestedShapes)
                     {
                         if (!Smethod10(item.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_, curveParameter, curveParameter2))
                         {
@@ -1793,8 +1795,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     LineParameter lineParameter = new(leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint);
                     IDrawObject idrawObject_3 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter3);
                     IDrawObject idrawObject_4 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter);
-                    RectangleF rectangleF_2 = smethod_3(idrawObject_3, idrawObject_4);
-                    foreach (CAMShapeTool item2 in ienumerable0)
+                    RectangleF rectangleF_2 = Smethod3(idrawObject_3, idrawObject_4);
+                    foreach (CAMShapeTool item2 in nestedShapes)
                     {
                         if (!Smethod11(item2.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_2, curveParameter3, lineParameter))
                         {
@@ -1832,8 +1834,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     CurveParameter curveParameter4 = new(leadPoint0.LeadOutArcCenterPoint, radius4, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
                     IDrawObject idrawObject_5 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter2);
                     IDrawObject idrawObject_6 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter4);
-                    RectangleF rectangleF_3 = smethod_3(idrawObject_5, idrawObject_6);
-                    foreach (CAMShapeTool item3 in ienumerable0)
+                    RectangleF rectangleF_3 = Smethod3(idrawObject_5, idrawObject_6);
+                    foreach (CAMShapeTool item3 in nestedShapes)
                     {
                         if (!Smethod12(item3.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_3, lineParameter2, curveParameter4))
                         {
@@ -1870,8 +1872,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     LineParameter lineParameter4 = new(leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint);
                     IDrawObject idrawObject_7 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter3);
                     IDrawObject idrawObject_8 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter4);
-                    RectangleF rectangleF_4 = smethod_3(idrawObject_7, idrawObject_8);
-                    foreach (CAMShapeTool item4 in ienumerable0)
+                    RectangleF rectangleF_4 = Smethod3(idrawObject_7, idrawObject_8);
+                    foreach (CAMShapeTool item4 in nestedShapes)
                     {
                         if (!Smethod13(item4.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_4, lineParameter3, lineParameter4))
                         {
@@ -1902,8 +1904,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         return true;
                     }
                 }
-                IEnumerable<CAMShapeTool> source = ienumerable0.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideExtended(leadPoint0.CamShape.CenterOfGravityPoint));
-                if (source.Any())
+                CAMShapeTool[] source = [.. nestedShapes.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideExtended(leadPoint0.CamShape.CenterOfGravityPoint))];
+                if (source.Length > 0)
                 {
                     foreach (CAMShapeTool item5 in source.OrderBy(camshapeTool_0 => camshapeTool_0.Area()))
                     {
@@ -1973,8 +1975,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     CurveParameter curveParameter6 = new(leadPoint0.LeadOutArcCenterPoint, radius10, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
                     IDrawObject idrawObject_9 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter5);
                     IDrawObject idrawObject_10 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter6);
-                    RectangleF rectangleF_5 = smethod_3(idrawObject_9, idrawObject_10);
-                    foreach (CAMShapeTool item6 in ienumerable0)
+                    RectangleF rectangleF_5 = Smethod3(idrawObject_9, idrawObject_10);
+                    foreach (CAMShapeTool item6 in nestedShapes)
                     {
                         if (!Smethod10(item6.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_5, curveParameter5, curveParameter6))
                         {
@@ -2012,8 +2014,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     LineParameter lineParameter5 = new(unitPoint2, leadPoint0.LeadOutPoint);
                     IDrawObject idrawObject_11 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter7);
                     IDrawObject idrawObject_12 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter5);
-                    RectangleF rectangleF_6 = smethod_3(idrawObject_11, idrawObject_12);
-                    foreach (CAMShapeTool item7 in ienumerable0)
+                    RectangleF rectangleF_6 = Smethod3(idrawObject_11, idrawObject_12);
+                    foreach (CAMShapeTool item7 in nestedShapes)
                     {
                         if (!Smethod11(item7.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_6, curveParameter7, lineParameter5))
                         {
@@ -2051,8 +2053,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     CurveParameter curveParameter8 = new(leadPoint0.LeadOutArcCenterPoint, radius12, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
                     IDrawObject idrawObject_13 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter6);
                     IDrawObject idrawObject_14 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter8);
-                    RectangleF rectangleF_7 = smethod_3(idrawObject_13, idrawObject_14);
-                    foreach (CAMShapeTool item8 in ienumerable0)
+                    RectangleF rectangleF_7 = Smethod3(idrawObject_13, idrawObject_14);
+                    foreach (CAMShapeTool item8 in nestedShapes)
                     {
                         if (!Smethod12(item8.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_7, lineParameter6, curveParameter8))
                         {
@@ -2089,8 +2091,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     LineParameter lineParameter8 = new(unitPoint2, leadPoint0.LeadOutPoint);
                     IDrawObject idrawObject_15 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter7);
                     IDrawObject idrawObject_16 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter8);
-                    RectangleF rectangleF_8 = smethod_3(idrawObject_15, idrawObject_16);
-                    foreach (CAMShapeTool item9 in ienumerable0)
+                    RectangleF rectangleF_8 = Smethod3(idrawObject_15, idrawObject_16);
+                    foreach (CAMShapeTool item9 in nestedShapes)
                     {
                         if (!Smethod13(item9.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_8, lineParameter7, lineParameter8))
                         {
@@ -2121,8 +2123,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         return true;
                     }
                 }
-                IEnumerable<CAMShapeTool> source2 = ienumerable0.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideExtended(leadPoint0.CamShape.CenterOfGravityPoint));
-                if (source2.Any())
+                CAMShapeTool[] source2 = [.. nestedShapes.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideExtended(leadPoint0.CamShape.CenterOfGravityPoint))];
+                if (source2.Length > 0)
                 {
                     foreach (CAMShapeTool item10 in source2.OrderBy(camshapeTool_0 => camshapeTool_0.Area()))
                     {
@@ -2192,8 +2194,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     CurveParameter curveParameter10 = new(leadPoint0.LeadOutArcCenterPoint, radius18, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
                     IDrawObject idrawObject_17 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter9);
                     IDrawObject idrawObject_18 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter10);
-                    RectangleF rectangleF_9 = smethod_3(idrawObject_17, idrawObject_18);
-                    foreach (CAMShapeTool item11 in ienumerable0)
+                    RectangleF rectangleF_9 = Smethod3(idrawObject_17, idrawObject_18);
+                    foreach (CAMShapeTool item11 in nestedShapes)
                     {
                         if (!Smethod10(item11.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_9, curveParameter9, curveParameter10))
                         {
@@ -2231,8 +2233,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     LineParameter lineParameter9 = new(unitPoint4, leadPoint0.LeadOutPoint);
                     IDrawObject idrawObject_19 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter11);
                     IDrawObject idrawObject_20 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter9);
-                    RectangleF rectangleF_10 = smethod_3(idrawObject_19, idrawObject_20);
-                    foreach (CAMShapeTool item12 in ienumerable0)
+                    RectangleF rectangleF_10 = Smethod3(idrawObject_19, idrawObject_20);
+                    foreach (CAMShapeTool item12 in nestedShapes)
                     {
                         if (!Smethod11(item12.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_10, curveParameter11, lineParameter9))
                         {
@@ -2270,8 +2272,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     CurveParameter curveParameter12 = new(leadPoint0.LeadOutArcCenterPoint, radius20, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
                     IDrawObject idrawObject_21 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter10);
                     IDrawObject idrawObject_22 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter12);
-                    RectangleF rectangleF_11 = smethod_3(idrawObject_21, idrawObject_22);
-                    foreach (CAMShapeTool item13 in ienumerable0)
+                    RectangleF rectangleF_11 = Smethod3(idrawObject_21, idrawObject_22);
+                    foreach (CAMShapeTool item13 in nestedShapes)
                     {
                         if (!Smethod12(item13.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_11, lineParameter10, curveParameter12))
                         {
@@ -2308,8 +2310,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     LineParameter lineParameter12 = new(unitPoint4, leadPoint0.LeadOutPoint);
                     IDrawObject idrawObject_23 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter11);
                     IDrawObject idrawObject_24 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter12);
-                    RectangleF rectangleF_12 = smethod_3(idrawObject_23, idrawObject_24);
-                    foreach (CAMShapeTool item14 in ienumerable0)
+                    RectangleF rectangleF_12 = Smethod3(idrawObject_23, idrawObject_24);
+                    foreach (CAMShapeTool item14 in nestedShapes)
                     {
                         if (!Smethod13(item14.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_12, lineParameter11, lineParameter12))
                         {
@@ -2340,8 +2342,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         return true;
                     }
                 }
-                IEnumerable<CAMShapeTool> source3 = ienumerable0.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideExtended(leadPoint0.CamShape.CenterOfGravityPoint));
-                if (source3.Any())
+                CAMShapeTool[] source3 = [.. nestedShapes.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideExtended(leadPoint0.CamShape.CenterOfGravityPoint))];
+                if (source3.Length > 0)
                 {
                     foreach (CAMShapeTool item15 in source3.OrderBy(camshapeTool_0 => camshapeTool_0.Area()))
                     {
@@ -2412,8 +2414,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     CurveParameter curveParameter14 = new(leadPoint0.LeadOutArcCenterPoint, radius26, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
                     IDrawObject idrawObject_25 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter13);
                     IDrawObject idrawObject_26 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter14);
-                    RectangleF rectangleF_13 = smethod_3(idrawObject_25, idrawObject_26);
-                    foreach (CAMShapeTool item16 in ienumerable0)
+                    RectangleF rectangleF_13 = Smethod3(idrawObject_25, idrawObject_26);
+                    foreach (CAMShapeTool item16 in nestedShapes)
                     {
                         if (!Smethod10(item16.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_13, curveParameter13, curveParameter14))
                         {
@@ -2451,8 +2453,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     LineParameter lineParameter13 = new(unitPoint6, leadPoint0.LeadOutPoint);
                     IDrawObject idrawObject_27 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter15);
                     IDrawObject idrawObject_28 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter13);
-                    RectangleF rectangleF_14 = smethod_3(idrawObject_27, idrawObject_28);
-                    foreach (CAMShapeTool item17 in ienumerable0)
+                    RectangleF rectangleF_14 = Smethod3(idrawObject_27, idrawObject_28);
+                    foreach (CAMShapeTool item17 in nestedShapes)
                     {
                         if (!Smethod11(item17.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_14, curveParameter15, lineParameter13))
                         {
@@ -2490,8 +2492,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     CurveParameter curveParameter16 = new(leadPoint0.LeadOutArcCenterPoint, radius28, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
                     IDrawObject idrawObject_29 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter14);
                     IDrawObject idrawObject_30 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter16);
-                    RectangleF rectangleF_15 = smethod_3(idrawObject_29, idrawObject_30);
-                    foreach (CAMShapeTool item18 in ienumerable0)
+                    RectangleF rectangleF_15 = Smethod3(idrawObject_29, idrawObject_30);
+                    foreach (CAMShapeTool item18 in nestedShapes)
                     {
                         if (!Smethod12(item18.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_15, lineParameter14, curveParameter16))
                         {
@@ -2528,8 +2530,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     LineParameter lineParameter16 = new(unitPoint6, leadPoint0.LeadOutPoint);
                     IDrawObject idrawObject_31 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter15);
                     IDrawObject idrawObject_32 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter16);
-                    RectangleF rectangleF_16 = smethod_3(idrawObject_31, idrawObject_32);
-                    foreach (CAMShapeTool item19 in ienumerable0)
+                    RectangleF rectangleF_16 = Smethod3(idrawObject_31, idrawObject_32);
+                    foreach (CAMShapeTool item19 in nestedShapes)
                     {
                         if (!Smethod13(item19.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_16, lineParameter15, lineParameter16))
                         {
@@ -2560,8 +2562,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         return true;
                     }
                 }
-                IEnumerable<CAMShapeTool> source4 = ienumerable0.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideExtended(leadPoint0.CamShape.CenterOfGravityPoint));
-                if (source4.Any())
+                CAMShapeTool[] source4 = [.. nestedShapes.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideExtended(leadPoint0.CamShape.CenterOfGravityPoint))];
+                if (source4.Length > 0)
                 {
                     foreach (CAMShapeTool item20 in source4.OrderBy(camshapeTool_0 => camshapeTool_0.Area()))
                     {
@@ -2634,8 +2636,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         CurveParameter curveParameter18 = new(leadPoint0.LeadOutArcCenterPoint, radius34, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
                         IDrawObject idrawObject_33 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter17);
                         IDrawObject idrawObject_34 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter18);
-                        RectangleF rectangleF_17 = smethod_3(idrawObject_33, idrawObject_34);
-                        foreach (CAMShapeTool item21 in ienumerable0)
+                        RectangleF rectangleF_17 = Smethod3(idrawObject_33, idrawObject_34);
+                        foreach (CAMShapeTool item21 in nestedShapes)
                         {
                             if (!Smethod10(item21.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_17, curveParameter17, curveParameter18))
                             {
@@ -2673,8 +2675,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         LineParameter lineParameter17 = new(unitPoint8, leadPoint0.LeadOutPoint);
                         IDrawObject idrawObject_35 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter19);
                         IDrawObject idrawObject_36 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter17);
-                        RectangleF rectangleF_18 = smethod_3(idrawObject_35, idrawObject_36);
-                        foreach (CAMShapeTool item22 in ienumerable0)
+                        RectangleF rectangleF_18 = Smethod3(idrawObject_35, idrawObject_36);
+                        foreach (CAMShapeTool item22 in nestedShapes)
                         {
                             if (!Smethod11(item22.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_18, curveParameter19, lineParameter17))
                             {
@@ -2712,8 +2714,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         CurveParameter curveParameter20 = new(leadPoint0.LeadOutArcCenterPoint, radius36, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
                         IDrawObject idrawObject_37 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter18);
                         IDrawObject idrawObject_38 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter20);
-                        RectangleF rectangleF_19 = smethod_3(idrawObject_37, idrawObject_38);
-                        foreach (CAMShapeTool item23 in ienumerable0)
+                        RectangleF rectangleF_19 = Smethod3(idrawObject_37, idrawObject_38);
+                        foreach (CAMShapeTool item23 in nestedShapes)
                         {
                             if (!Smethod12(item23.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_19, lineParameter18, curveParameter20))
                             {
@@ -2750,8 +2752,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         LineParameter lineParameter20 = new(unitPoint8, leadPoint0.LeadOutPoint);
                         IDrawObject idrawObject_39 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter19);
                         IDrawObject idrawObject_40 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter20);
-                        RectangleF rectangleF_20 = smethod_3(idrawObject_39, idrawObject_40);
-                        foreach (CAMShapeTool item24 in ienumerable0)
+                        RectangleF rectangleF_20 = Smethod3(idrawObject_39, idrawObject_40);
+                        foreach (CAMShapeTool item24 in nestedShapes)
                         {
                             if (!Smethod13(item24.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_20, lineParameter19, lineParameter20))
                             {
@@ -2782,8 +2784,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             return true;
                         }
                     }
-                    IEnumerable<CAMShapeTool> source5 = ienumerable0.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideExtended(leadPoint0.CamShape.CenterOfGravityPoint));
-                    if (source5.Any())
+                    CAMShapeTool[] source5 = [.. nestedShapes.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideExtended(leadPoint0.CamShape.CenterOfGravityPoint))];
+                    if (source5.Length > 0)
                     {
                         foreach (CAMShapeTool item25 in source5.OrderBy(camshapeTool_0 => camshapeTool_0.Area()))
                         {
@@ -2857,8 +2859,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         CurveParameter curveParameter22 = new(leadPoint0.LeadOutArcCenterPoint, radius42, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
                         IDrawObject idrawObject_41 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter21);
                         IDrawObject idrawObject_42 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter22);
-                        RectangleF rectangleF_21 = smethod_3(idrawObject_41, idrawObject_42);
-                        foreach (CAMShapeTool item26 in ienumerable0)
+                        RectangleF rectangleF_21 = Smethod3(idrawObject_41, idrawObject_42);
+                        foreach (CAMShapeTool item26 in nestedShapes)
                         {
                             if (!Smethod10(item26.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_21, curveParameter21, curveParameter22))
                             {
@@ -2896,8 +2898,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         LineParameter lineParameter21 = new(unitPoint10, leadPoint0.LeadOutPoint);
                         IDrawObject idrawObject_43 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter23);
                         IDrawObject idrawObject_44 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter21);
-                        RectangleF rectangleF_22 = smethod_3(idrawObject_43, idrawObject_44);
-                        foreach (CAMShapeTool item27 in ienumerable0)
+                        RectangleF rectangleF_22 = Smethod3(idrawObject_43, idrawObject_44);
+                        foreach (CAMShapeTool item27 in nestedShapes)
                         {
                             if (!Smethod11(item27.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_22, curveParameter23, lineParameter21))
                             {
@@ -2935,8 +2937,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         CurveParameter curveParameter24 = new(leadPoint0.LeadOutArcCenterPoint, radius44, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
                         IDrawObject idrawObject_45 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter22);
                         IDrawObject idrawObject_46 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter24);
-                        RectangleF rectangleF_23 = smethod_3(idrawObject_45, idrawObject_46);
-                        foreach (CAMShapeTool item28 in ienumerable0)
+                        RectangleF rectangleF_23 = Smethod3(idrawObject_45, idrawObject_46);
+                        foreach (CAMShapeTool item28 in nestedShapes)
                         {
                             if (!Smethod12(item28.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_23, lineParameter22, curveParameter24))
                             {
@@ -2973,8 +2975,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         LineParameter lineParameter24 = new(unitPoint10, leadPoint0.LeadOutPoint);
                         IDrawObject idrawObject_47 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter23);
                         IDrawObject idrawObject_48 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter24);
-                        RectangleF rectangleF_24 = smethod_3(idrawObject_47, idrawObject_48);
-                        foreach (CAMShapeTool item29 in ienumerable0)
+                        RectangleF rectangleF_24 = Smethod3(idrawObject_47, idrawObject_48);
+                        foreach (CAMShapeTool item29 in nestedShapes)
                         {
                             if (!Smethod13(item29.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_24, lineParameter23, lineParameter24))
                             {
@@ -3005,8 +3007,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             return true;
                         }
                     }
-                    IEnumerable<CAMShapeTool> source6 = ienumerable0.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideExtended(leadPoint0.CamShape.CenterOfGravityPoint));
-                    if (source6.Any())
+                    CAMShapeTool[] source6 = [.. nestedShapes.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideExtended(leadPoint0.CamShape.CenterOfGravityPoint))];
+                    if (source6.Length > 0)
                     {
                         foreach (CAMShapeTool item30 in source6.OrderBy(camshapeTool_0 => camshapeTool_0.Area()))
                         {
@@ -3070,7 +3072,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 rectangleF_25 = closeShapeTool.CurrentLocation;
             }
-            List<CAMShapeTool> list7 = [.. ienumerable0.Where(camshapeTool_0 => rectangleF_25.Contains(camshapeTool_0.BoundingBox))];
+            List<CAMShapeTool> list7 = [.. nestedShapes.Where(camshapeTool_0 => rectangleF_25.Contains(camshapeTool_0.BoundingBox))];
             if (list7.Count > 0)
             {
                 if (isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
@@ -3132,6 +3134,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public static bool CheckLeadPointCamShapeIntersectionV2(LeadPoint leadPoint0, IEnumerable<CAMShapeTool> ienumerable0)
         {
             ArgumentNullException.ThrowIfNull(leadPoint0);
+            ArgumentNullException.ThrowIfNull(ienumerable0);
+            IReadOnlyList<CAMShapeTool> nestedShapes = ienumerable0 as IReadOnlyList<CAMShapeTool> ?? ienumerable0.ToArray();
             bool isLeadInAsArcSelected = leadPoint0.IsLeadInAsArcSelected;
             bool isLeadOutAsArcSelected = leadPoint0.IsLeadOutAsArcSelected;
             bool isLeadInAsArcSelected2 = leadPoint0.IsLeadInAsArcSelected;
@@ -3147,8 +3151,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     CurveParameter curveParameter2 = new(leadPoint0.LeadOutArcCenterPoint, radius2, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
                     IDrawObject idrawObject_ = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter);
                     IDrawObject idrawObject_2 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter2);
-                    RectangleF rectangleF_ = smethod_3(idrawObject_, idrawObject_2);
-                    foreach (CAMShapeTool item in ienumerable0)
+                    RectangleF rectangleF_ = Smethod3(idrawObject_, idrawObject_2);
+                    foreach (CAMShapeTool item in nestedShapes)
                     {
                         if (!Smethod10(item.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_, curveParameter, curveParameter2))
                         {
@@ -3186,8 +3190,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     LineParameter lineParameter = new(leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint);
                     IDrawObject idrawObject_3 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter3);
                     IDrawObject idrawObject_4 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter);
-                    RectangleF rectangleF_2 = smethod_3(idrawObject_3, idrawObject_4);
-                    foreach (CAMShapeTool item2 in ienumerable0)
+                    RectangleF rectangleF_2 = Smethod3(idrawObject_3, idrawObject_4);
+                    foreach (CAMShapeTool item2 in nestedShapes)
                     {
                         if (!Smethod11(item2.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_2, curveParameter3, lineParameter))
                         {
@@ -3225,8 +3229,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     CurveParameter curveParameter4 = new(leadPoint0.LeadOutArcCenterPoint, radius4, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
                     IDrawObject idrawObject_5 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter2);
                     IDrawObject idrawObject_6 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter4);
-                    RectangleF rectangleF_3 = smethod_3(idrawObject_5, idrawObject_6);
-                    foreach (CAMShapeTool item3 in ienumerable0)
+                    RectangleF rectangleF_3 = Smethod3(idrawObject_5, idrawObject_6);
+                    foreach (CAMShapeTool item3 in nestedShapes)
                     {
                         if (!Smethod12(item3.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_3, lineParameter2, curveParameter4))
                         {
@@ -3263,8 +3267,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     LineParameter lineParameter4 = new(leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint);
                     IDrawObject idrawObject_7 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter3);
                     IDrawObject idrawObject_8 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter4);
-                    RectangleF rectangleF_4 = smethod_3(idrawObject_7, idrawObject_8);
-                    foreach (CAMShapeTool item4 in ienumerable0)
+                    RectangleF rectangleF_4 = Smethod3(idrawObject_7, idrawObject_8);
+                    foreach (CAMShapeTool item4 in nestedShapes)
                     {
                         if (!Smethod13(item4.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_4, lineParameter3, lineParameter4))
                         {
@@ -3295,8 +3299,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         return true;
                     }
                 }
-                IEnumerable<CAMShapeTool> source = ienumerable0.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideExtended(leadPoint0.CamShape.CenterOfGravityPoint));
-                if (source.Any())
+                CAMShapeTool[] source = [.. nestedShapes.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideExtended(leadPoint0.CamShape.CenterOfGravityPoint))];
+                if (source.Length > 0)
                 {
                     foreach (CAMShapeTool item5 in source.OrderBy(camshapeTool_0 => camshapeTool_0.Area()))
                     {
@@ -3366,8 +3370,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     CurveParameter curveParameter6 = new(leadPoint0.LeadOutArcCenterPoint, radius10, unitPoint2, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
                     IDrawObject idrawObject_9 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter5);
                     IDrawObject idrawObject_10 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter6);
-                    RectangleF rectangleF_5 = smethod_3(idrawObject_9, idrawObject_10);
-                    foreach (CAMShapeTool item6 in ienumerable0)
+                    RectangleF rectangleF_5 = Smethod3(idrawObject_9, idrawObject_10);
+                    foreach (CAMShapeTool item6 in nestedShapes)
                     {
                         if (!Smethod10(item6.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_5, curveParameter5, curveParameter6))
                         {
@@ -3405,8 +3409,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     LineParameter lineParameter5 = new(unitPoint2, leadPoint0.LeadOutPoint);
                     IDrawObject idrawObject_11 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter7);
                     IDrawObject idrawObject_12 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter5);
-                    RectangleF rectangleF_6 = smethod_3(idrawObject_11, idrawObject_12);
-                    foreach (CAMShapeTool item7 in ienumerable0)
+                    RectangleF rectangleF_6 = Smethod3(idrawObject_11, idrawObject_12);
+                    foreach (CAMShapeTool item7 in nestedShapes)
                     {
                         if (!Smethod11(item7.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_6, curveParameter7, lineParameter5))
                         {
@@ -3444,8 +3448,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     CurveParameter curveParameter8 = new(leadPoint0.LeadOutArcCenterPoint, radius12, unitPoint2, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
                     IDrawObject idrawObject_13 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter6);
                     IDrawObject idrawObject_14 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter8);
-                    RectangleF rectangleF_7 = smethod_3(idrawObject_13, idrawObject_14);
-                    foreach (CAMShapeTool item8 in ienumerable0)
+                    RectangleF rectangleF_7 = Smethod3(idrawObject_13, idrawObject_14);
+                    foreach (CAMShapeTool item8 in nestedShapes)
                     {
                         if (!Smethod12(item8.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_7, lineParameter6, curveParameter8))
                         {
@@ -3482,8 +3486,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     LineParameter lineParameter8 = new(unitPoint2, leadPoint0.LeadOutPoint);
                     IDrawObject idrawObject_15 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter7);
                     IDrawObject idrawObject_16 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter8);
-                    RectangleF rectangleF_8 = smethod_3(idrawObject_15, idrawObject_16);
-                    foreach (CAMShapeTool item9 in ienumerable0)
+                    RectangleF rectangleF_8 = Smethod3(idrawObject_15, idrawObject_16);
+                    foreach (CAMShapeTool item9 in nestedShapes)
                     {
                         if (!Smethod13(item9.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_8, lineParameter7, lineParameter8))
                         {
@@ -3514,8 +3518,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         return true;
                     }
                 }
-                IEnumerable<CAMShapeTool> source2 = ienumerable0.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideExtended(leadPoint0.CamShape.CenterOfGravityPoint));
-                if (source2.Any())
+                CAMShapeTool[] source2 = [.. nestedShapes.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideExtended(leadPoint0.CamShape.CenterOfGravityPoint))];
+                if (source2.Length > 0)
                 {
                     foreach (CAMShapeTool item10 in source2.OrderBy(camshapeTool_0 => camshapeTool_0.Area()))
                     {
@@ -3585,8 +3589,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     CurveParameter curveParameter10 = new(leadPoint0.LeadOutArcCenterPoint, radius18, unitPoint4, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
                     IDrawObject idrawObject_17 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter9);
                     IDrawObject idrawObject_18 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter10);
-                    RectangleF rectangleF_9 = smethod_3(idrawObject_17, idrawObject_18);
-                    foreach (CAMShapeTool item11 in ienumerable0)
+                    RectangleF rectangleF_9 = Smethod3(idrawObject_17, idrawObject_18);
+                    foreach (CAMShapeTool item11 in nestedShapes)
                     {
                         if (!Smethod10(item11.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_9, curveParameter9, curveParameter10))
                         {
@@ -3624,8 +3628,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     LineParameter lineParameter9 = new(unitPoint4, leadPoint0.LeadOutPoint);
                     IDrawObject idrawObject_19 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter11);
                     IDrawObject idrawObject_20 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter9);
-                    RectangleF rectangleF_10 = smethod_3(idrawObject_19, idrawObject_20);
-                    foreach (CAMShapeTool item12 in ienumerable0)
+                    RectangleF rectangleF_10 = Smethod3(idrawObject_19, idrawObject_20);
+                    foreach (CAMShapeTool item12 in nestedShapes)
                     {
                         if (!Smethod11(item12.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_10, curveParameter11, lineParameter9))
                         {
@@ -3663,8 +3667,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     CurveParameter curveParameter12 = new(leadPoint0.LeadOutArcCenterPoint, radius20, unitPoint4, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
                     IDrawObject idrawObject_21 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter10);
                     IDrawObject idrawObject_22 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter12);
-                    RectangleF rectangleF_11 = smethod_3(idrawObject_21, idrawObject_22);
-                    foreach (CAMShapeTool item13 in ienumerable0)
+                    RectangleF rectangleF_11 = Smethod3(idrawObject_21, idrawObject_22);
+                    foreach (CAMShapeTool item13 in nestedShapes)
                     {
                         if (!Smethod12(item13.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_11, lineParameter10, curveParameter12))
                         {
@@ -3701,8 +3705,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     LineParameter lineParameter12 = new(unitPoint4, leadPoint0.LeadOutPoint);
                     IDrawObject idrawObject_23 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter11);
                     IDrawObject idrawObject_24 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter12);
-                    RectangleF rectangleF_12 = smethod_3(idrawObject_23, idrawObject_24);
-                    foreach (CAMShapeTool item14 in ienumerable0)
+                    RectangleF rectangleF_12 = Smethod3(idrawObject_23, idrawObject_24);
+                    foreach (CAMShapeTool item14 in nestedShapes)
                     {
                         if (!Smethod13(item14.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_12, lineParameter11, lineParameter12))
                         {
@@ -3733,8 +3737,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         return true;
                     }
                 }
-                IEnumerable<CAMShapeTool> source3 = ienumerable0.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideExtended(leadPoint0.CamShape.CenterOfGravityPoint));
-                if (source3.Any())
+                CAMShapeTool[] source3 = [.. nestedShapes.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideExtended(leadPoint0.CamShape.CenterOfGravityPoint))];
+                if (source3.Length > 0)
                 {
                     foreach (CAMShapeTool item15 in source3.OrderBy(camshapeTool_0 => camshapeTool_0.Area()))
                     {
@@ -3805,8 +3809,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     CurveParameter curveParameter14 = new(leadPoint0.LeadOutArcCenterPoint, radius26, unitPoint6, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
                     IDrawObject idrawObject_25 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter13);
                     IDrawObject idrawObject_26 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter14);
-                    RectangleF rectangleF_13 = smethod_3(idrawObject_25, idrawObject_26);
-                    foreach (CAMShapeTool item16 in ienumerable0)
+                    RectangleF rectangleF_13 = Smethod3(idrawObject_25, idrawObject_26);
+                    foreach (CAMShapeTool item16 in nestedShapes)
                     {
                         if (!Smethod10(item16.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_13, curveParameter13, curveParameter14))
                         {
@@ -3844,8 +3848,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     LineParameter lineParameter13 = new(unitPoint6, leadPoint0.LeadOutPoint);
                     IDrawObject idrawObject_27 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter15);
                     IDrawObject idrawObject_28 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter13);
-                    RectangleF rectangleF_14 = smethod_3(idrawObject_27, idrawObject_28);
-                    foreach (CAMShapeTool item17 in ienumerable0)
+                    RectangleF rectangleF_14 = Smethod3(idrawObject_27, idrawObject_28);
+                    foreach (CAMShapeTool item17 in nestedShapes)
                     {
                         if (!Smethod11(item17.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_14, curveParameter15, lineParameter13))
                         {
@@ -3883,8 +3887,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     CurveParameter curveParameter16 = new(leadPoint0.LeadOutArcCenterPoint, radius28, unitPoint6, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
                     IDrawObject idrawObject_29 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter14);
                     IDrawObject idrawObject_30 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter16);
-                    RectangleF rectangleF_15 = smethod_3(idrawObject_29, idrawObject_30);
-                    foreach (CAMShapeTool item18 in ienumerable0)
+                    RectangleF rectangleF_15 = Smethod3(idrawObject_29, idrawObject_30);
+                    foreach (CAMShapeTool item18 in nestedShapes)
                     {
                         if (!Smethod12(item18.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_15, lineParameter14, curveParameter16))
                         {
@@ -3921,8 +3925,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     LineParameter lineParameter16 = new(unitPoint6, leadPoint0.LeadOutPoint);
                     IDrawObject idrawObject_31 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter15);
                     IDrawObject idrawObject_32 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter16);
-                    RectangleF rectangleF_16 = smethod_3(idrawObject_31, idrawObject_32);
-                    foreach (CAMShapeTool item19 in ienumerable0)
+                    RectangleF rectangleF_16 = Smethod3(idrawObject_31, idrawObject_32);
+                    foreach (CAMShapeTool item19 in nestedShapes)
                     {
                         if (!Smethod13(item19.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_16, lineParameter15, lineParameter16))
                         {
@@ -3953,8 +3957,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         return true;
                     }
                 }
-                IEnumerable<CAMShapeTool> source4 = ienumerable0.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideExtended(leadPoint0.CamShape.CenterOfGravityPoint));
-                if (source4.Any())
+                CAMShapeTool[] source4 = [.. nestedShapes.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideExtended(leadPoint0.CamShape.CenterOfGravityPoint))];
+                if (source4.Length > 0)
                 {
                     foreach (CAMShapeTool item20 in source4.OrderBy(camshapeTool_0 => camshapeTool_0.Area()))
                     {
@@ -4027,8 +4031,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         CurveParameter curveParameter18 = new(leadPoint0.LeadOutArcCenterPoint, radius34, unitPoint8, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
                         IDrawObject idrawObject_33 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter17);
                         IDrawObject idrawObject_34 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter18);
-                        RectangleF rectangleF_17 = smethod_3(idrawObject_33, idrawObject_34);
-                        foreach (CAMShapeTool item21 in ienumerable0)
+                        RectangleF rectangleF_17 = Smethod3(idrawObject_33, idrawObject_34);
+                        foreach (CAMShapeTool item21 in nestedShapes)
                         {
                             if (!Smethod10(item21.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_17, curveParameter17, curveParameter18))
                             {
@@ -4066,8 +4070,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         LineParameter lineParameter17 = new(unitPoint8, leadPoint0.LeadOutPoint);
                         IDrawObject idrawObject_35 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter19);
                         IDrawObject idrawObject_36 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter17);
-                        RectangleF rectangleF_18 = smethod_3(idrawObject_35, idrawObject_36);
-                        foreach (CAMShapeTool item22 in ienumerable0)
+                        RectangleF rectangleF_18 = Smethod3(idrawObject_35, idrawObject_36);
+                        foreach (CAMShapeTool item22 in nestedShapes)
                         {
                             if (!Smethod11(item22.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_18, curveParameter19, lineParameter17))
                             {
@@ -4105,8 +4109,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         CurveParameter curveParameter20 = new(leadPoint0.LeadOutArcCenterPoint, radius36, unitPoint8, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
                         IDrawObject idrawObject_37 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter18);
                         IDrawObject idrawObject_38 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter20);
-                        RectangleF rectangleF_19 = smethod_3(idrawObject_37, idrawObject_38);
-                        foreach (CAMShapeTool item23 in ienumerable0)
+                        RectangleF rectangleF_19 = Smethod3(idrawObject_37, idrawObject_38);
+                        foreach (CAMShapeTool item23 in nestedShapes)
                         {
                             if (!Smethod12(item23.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_19, lineParameter18, curveParameter20))
                             {
@@ -4143,8 +4147,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         LineParameter lineParameter20 = new(unitPoint8, leadPoint0.LeadOutPoint);
                         IDrawObject idrawObject_39 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter19);
                         IDrawObject idrawObject_40 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter20);
-                        RectangleF rectangleF_20 = smethod_3(idrawObject_39, idrawObject_40);
-                        foreach (CAMShapeTool item24 in ienumerable0)
+                        RectangleF rectangleF_20 = Smethod3(idrawObject_39, idrawObject_40);
+                        foreach (CAMShapeTool item24 in nestedShapes)
                         {
                             if (!Smethod13(item24.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_20, lineParameter19, lineParameter20))
                             {
@@ -4175,8 +4179,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             return true;
                         }
                     }
-                    IEnumerable<CAMShapeTool> source5 = ienumerable0.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideExtended(leadPoint0.CamShape.CenterOfGravityPoint));
-                    if (source5.Any())
+                    CAMShapeTool[] source5 = [.. nestedShapes.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideExtended(leadPoint0.CamShape.CenterOfGravityPoint))];
+                    if (source5.Length > 0)
                     {
                         foreach (CAMShapeTool item25 in source5.OrderBy(camshapeTool_0 => camshapeTool_0.Area()))
                         {
@@ -4250,8 +4254,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         CurveParameter curveParameter22 = new(leadPoint0.LeadOutArcCenterPoint, radius42, unitPoint10, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
                         IDrawObject idrawObject_41 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter21);
                         IDrawObject idrawObject_42 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter22);
-                        RectangleF rectangleF_21 = smethod_3(idrawObject_41, idrawObject_42);
-                        foreach (CAMShapeTool item26 in ienumerable0)
+                        RectangleF rectangleF_21 = Smethod3(idrawObject_41, idrawObject_42);
+                        foreach (CAMShapeTool item26 in nestedShapes)
                         {
                             if (!Smethod10(item26.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_21, curveParameter21, curveParameter22))
                             {
@@ -4289,8 +4293,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         LineParameter lineParameter21 = new(unitPoint10, leadPoint0.LeadOutPoint);
                         IDrawObject idrawObject_43 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter23);
                         IDrawObject idrawObject_44 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter21);
-                        RectangleF rectangleF_22 = smethod_3(idrawObject_43, idrawObject_44);
-                        foreach (CAMShapeTool item27 in ienumerable0)
+                        RectangleF rectangleF_22 = Smethod3(idrawObject_43, idrawObject_44);
+                        foreach (CAMShapeTool item27 in nestedShapes)
                         {
                             if (!Smethod11(item27.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_22, curveParameter23, lineParameter21))
                             {
@@ -4328,8 +4332,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         CurveParameter curveParameter24 = new(leadPoint0.LeadOutArcCenterPoint, radius44, unitPoint10, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
                         IDrawObject idrawObject_45 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter22);
                         IDrawObject idrawObject_46 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter24);
-                        RectangleF rectangleF_23 = smethod_3(idrawObject_45, idrawObject_46);
-                        foreach (CAMShapeTool item28 in ienumerable0)
+                        RectangleF rectangleF_23 = Smethod3(idrawObject_45, idrawObject_46);
+                        foreach (CAMShapeTool item28 in nestedShapes)
                         {
                             if (!Smethod12(item28.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_23, lineParameter22, curveParameter24))
                             {
@@ -4366,8 +4370,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         LineParameter lineParameter24 = new(unitPoint10, leadPoint0.LeadOutPoint);
                         IDrawObject idrawObject_47 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter23);
                         IDrawObject idrawObject_48 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter24);
-                        RectangleF rectangleF_24 = smethod_3(idrawObject_47, idrawObject_48);
-                        foreach (CAMShapeTool item29 in ienumerable0)
+                        RectangleF rectangleF_24 = Smethod3(idrawObject_47, idrawObject_48);
+                        foreach (CAMShapeTool item29 in nestedShapes)
                         {
                             if (!Smethod13(item29.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_24, lineParameter23, lineParameter24))
                             {
@@ -4398,8 +4402,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             return true;
                         }
                     }
-                    IEnumerable<CAMShapeTool> source6 = ienumerable0.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideExtended(leadPoint0.CamShape.CenterOfGravityPoint));
-                    if (source6.Any())
+                    CAMShapeTool[] source6 = [.. nestedShapes.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideExtended(leadPoint0.CamShape.CenterOfGravityPoint))];
+                    if (source6.Length > 0)
                     {
                         foreach (CAMShapeTool item30 in source6.OrderBy(camshapeTool_0 => camshapeTool_0.Area()))
                         {
@@ -4463,7 +4467,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 rectangleF_25 = closeShapeTool.CurrentLocation;
             }
-            List<CAMShapeTool> list7 = [.. ienumerable0.Where(camshapeTool_0 => rectangleF_25.Contains(camshapeTool_0.BoundingBox))];
+            List<CAMShapeTool> list7 = [.. nestedShapes.Where(camshapeTool_0 => rectangleF_25.Contains(camshapeTool_0.BoundingBox))];
             if (list7.Count > 0)
             {
                 if (isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
@@ -4522,7 +4526,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return false;
         }
 
-        private static RectangleF smethod_3(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
+        private static RectangleF Smethod3(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
         {
             double num = 0.001;
             List<IDrawObject> list = [idrawObject_0, idrawObject_1];
@@ -4560,13 +4564,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         switch (ShapeIntersectionHelperExtended.CurveLineIntersectionExtended(curve, line, tolerance, ref iP, ref iP2))
                         {
                             case 1:
-                                if (!smethod_4(iP, leadInOutPoint))
+                                if (!Smethod4(iP, leadInOutPoint))
                                 {
                                     return true;
                                 }
                                 break;
                             case 2:
-                                if (!smethod_4(iP, leadInOutPoint) || !smethod_4(iP2, leadInOutPoint))
+                                if (!Smethod4(iP, leadInOutPoint) || !Smethod4(iP2, leadInOutPoint))
                                 {
                                     return true;
                                 }
@@ -4589,13 +4593,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         switch (ShapeIntersectionHelperExtended.CurveCurveIntersectionExtended(first, second, tolerance, ref iP3, ref iP4, ref ciP, ref ciP2))
                         {
                             case 1:
-                                if (!smethod_4(iP3, leadInOutPoint))
+                                if (!Smethod4(iP3, leadInOutPoint))
                                 {
                                     return true;
                                 }
                                 break;
                             case 2:
-                                if (!smethod_4(iP3, leadInOutPoint) || !smethod_4(iP4, leadInOutPoint))
+                                if (!Smethod4(iP3, leadInOutPoint) || !Smethod4(iP4, leadInOutPoint))
                                 {
                                     return true;
                                 }
@@ -4613,7 +4617,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         LineParameter lineParameter = (LineParameter)leadShapeParameter;
                         LightLineParameter lightLineParameter = (LightLineParameter)lstShapeParameter2;
                         UnitPoint unitPoint_ = LineHelper.LinesIntersectPoint(lineParameter.StartPoint, lineParameter.EndPoint, new UnitPoint(lightLineParameter.X1, lightLineParameter.Y1), new UnitPoint(lightLineParameter.X2, lightLineParameter.Y2));
-                        if (!unitPoint_.IsEmpty && !smethod_4(unitPoint_, leadInOutPoint))
+                        if (!unitPoint_.IsEmpty && !Smethod4(unitPoint_, leadInOutPoint))
                         {
                             return true;
                         }
@@ -4632,13 +4636,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         switch (ShapeIntersectionHelperExtended.CurveLineIntersectionExtended(curve2, line2, tolerance, ref iP5, ref iP6))
                         {
                             case 1:
-                                if (!smethod_4(iP5, leadInOutPoint))
+                                if (!Smethod4(iP5, leadInOutPoint))
                                 {
                                     return true;
                                 }
                                 break;
                             case 2:
-                                if (!smethod_4(iP5, leadInOutPoint) || !smethod_4(iP6, leadInOutPoint))
+                                if (!Smethod4(iP5, leadInOutPoint) || !Smethod4(iP6, leadInOutPoint))
                                 {
                                     return true;
                                 }
@@ -4650,7 +4654,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return false;
         }
 
-        private static bool smethod_4(UnitPoint unitPoint_0, UnitPoint unitPoint_1)
+        private static bool Smethod4(UnitPoint unitPoint_0, UnitPoint unitPoint_1)
         {
             if (unitPoint_0.IsEmpty)
             {
@@ -4684,7 +4688,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 : !bool_0 && bool_1 && IsLeadIntersectWithShape(ishapeParameter_1, list, unitPoint_0);
         }
 
-        private static bool smethod_6(CloseShapeTool closeShapeTool_0, IShapeParameter ishapeParameter_0, IShapeParameter ishapeParameter_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_0, bool bool_1)
+        private static bool Smethod6(CloseShapeTool closeShapeTool_0, IShapeParameter ishapeParameter_0, IShapeParameter ishapeParameter_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_0, bool bool_1)
         {
             List<IShapeParameter> list = [];
             if (closeShapeTool_0.IsCircle)

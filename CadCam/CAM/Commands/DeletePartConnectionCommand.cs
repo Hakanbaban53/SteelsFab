@@ -38,7 +38,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_0(UnitPoint unitPoint_1)
         {
-            CAMShapeTool cAMShapeTool = method_1(CurrentCanvas, unitPoint_1, out ConnectionData connectionData_);
+            CAMShapeTool? cAMShapeTool = method_1(CurrentCanvas, unitPoint_1, out ConnectionData connectionData_);
             if (connectionData_ == null)
             {
                 DeletePartConnectionCommandOld deletePartConnectionCommand_old = new()
@@ -55,7 +55,7 @@ namespace SteelsCAM.CadCam.Command
             List<CAMShapeTool> list = ConnectPartCommandHelper.DeletePartConnectionV2(cAMShapeTool2, connectionData_2);
             if (!list.IsNullOrEmpty())
             {
-                list.ForEach(method_6);
+                list.ForEach(Method6);
                 ToolPath toolPath = (CurrentCanvas as CamCanvas).ToolPath;
                 int num = toolPath.FindLeadPointIndex(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer);
                 CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -105,14 +105,14 @@ namespace SteelsCAM.CadCam.Command
             return null;
         }
 
-        private void method_6(CAMShapeTool camshapeTool_0)
+        private void Method6(CAMShapeTool camshapeTool_0)
         {
             CamCanvas? camCanvas = CurrentCanvas as CamCanvas;
             if (!camCanvas.PartsCollection.Any(ipartInfo_0 => Equals(ipartInfo_0.Data, camshapeTool_0.Data)))
             {
                 CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool_0.Clone();
                 List<CAMShapeTool> participantCamShapes = cAMShapeTool.CAMShapeParam.ConnectionDataContainer.ParticipantCamShapes;
-                List<LineTool> list_ = [.. cAMShapeTool.CAMShapeParam.ConnectionDataContainer.ConnectionsList.SelectMany(method_7)];
+                List<LineTool> list_ = [.. cAMShapeTool.CAMShapeParam.ConnectionDataContainer.ConnectionsList.SelectMany(Method7)];
                 ConnectedPartInfo connectedPartInfo_0 = PartPanelHelper.CreateConnectedPart(cAMShapeTool, participantCamShapes, list_, camCanvas);
                 connectedPartInfo_0.NestedParts = 1;
                 CommonCanvas.Dispatcher.EnsureUIThread(() =>
@@ -122,7 +122,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private List<LineTool> method_7(ConnectionData connectionData_0)
+        private List<LineTool> Method7(ConnectionData connectionData_0)
         {
             List<LineTool> list = [connectionData_0.ConnectionLine1, connectionData_0.ConnectionLine2];
             return list;

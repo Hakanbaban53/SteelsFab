@@ -155,12 +155,7 @@ internal class Class1542
     {
         public bool Equals(LeadPoint? x, LeadPoint? y)
         {
-            if (x is null || y is null)
-            {
-                return ReferenceEquals(x, y);
-            }
-
-            return x.OriginalDrawObject == y.OriginalDrawObject;
+            return x is null || y is null ? ReferenceEquals(x, y) : x.OriginalDrawObject == y.OriginalDrawObject;
         }
 
         public int GetHashCode(LeadPoint obj)
@@ -303,7 +298,7 @@ internal class Class1542
             UnitPoint unitPoint_1 = unitPoint2 + unitPoint_0;
             Smethod5(ref closeShapeTool_, mirroredCommonCut.RefLine);
             unitPoint2 = new UnitPoint(closeShapeTool_.GetBoundingRectangle().Location);
-            UnitPoint unitPoint3 = smethod_3(unitPoint_1, mirroredCommonCut.RefLine);
+            UnitPoint unitPoint3 = Smethod3(unitPoint_1, mirroredCommonCut.RefLine);
             UnitPoint unitPoint4 = dictionary_0[mirroredCommonCut] = unitPoint3 - unitPoint2;
             UnitPoint unitPoint6 = new(commonCutType_0.ModifiedShape.CurrentLocation.Location);
             return unitPoint6 + unitPoint4;
@@ -340,7 +335,7 @@ internal class Class1542
             CAMShapeTool modifiedShape = commonCutType_0.ModifiedShape;
             CloseShapeTool closedShapeOuterLayer = modifiedShape.CAMShapeParam.ClosedShapeOuterLayer;
             _ = new UnitPoint(closedShapeOuterLayer.GetBoundingRectangle().Location);
-            UnitPoint unitPoint4 = smethod_3(unitPoint_0, mirroredCommonCut.RefLine);
+            UnitPoint unitPoint4 = Smethod3(unitPoint_0, mirroredCommonCut.RefLine);
             return mirroredCommonCut.Parent != null ? Smethod2(commonCutType_0.Parent, unitPoint4) : unitPoint4;
         }
         if (commonCutType_0 is RotatedCommonCut rotatedCommonCut)
@@ -361,30 +356,30 @@ internal class Class1542
         return UnitPoint.Empty;
     }
 
-    private static UnitPoint smethod_3(UnitPoint unitPoint_0, LineTool lineTool_0)
+    private static UnitPoint Smethod3(UnitPoint unitPoint_0, LineTool lineTool_0)
     {
         LineTool lineTool = (LineTool)lineTool_0.Clone();
         double xWhole;
         if (lineTool.LineParam.StartPoint.XWhole.EqualsInPrecision4(lineTool.LineParam.EndPoint.XWhole))
         {
             xWhole = LineHelper.LineMidpoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint).XWhole;
-            return smethod_4(xWhole, unitPoint_0, CommonEnums.eFlipType.XFlip);
+            return Smethod4(xWhole, unitPoint_0, CommonEnums.eFlipType.XFlip);
         }
         if (lineTool.LineParam.StartPoint.YWhole.EqualsInPrecision4(lineTool.LineParam.EndPoint.YWhole))
         {
             xWhole = LineHelper.LineMidpoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint).YWhole;
-            return smethod_4(xWhole, unitPoint_0, CommonEnums.eFlipType.YFlip);
+            return Smethod4(xWhole, unitPoint_0, CommonEnums.eFlipType.YFlip);
         }
         double num = LineHelper.LineAngle(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
         UnitPoint startPoint = lineTool.LineParam.StartPoint;
         lineTool.RotateShape(0.0 - num, startPoint);
         unitPoint_0 = PointHelper.GetRotatedPoint(unitPoint_0, startPoint, 0.0 - num);
         xWhole = LineHelper.LineMidpoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint).YWhole;
-        UnitPoint unitPoint_1 = smethod_4(xWhole, unitPoint_0, CommonEnums.eFlipType.YFlip);
+        UnitPoint unitPoint_1 = Smethod4(xWhole, unitPoint_0, CommonEnums.eFlipType.YFlip);
         return PointHelper.GetRotatedPoint(unitPoint_1, startPoint, num);
     }
 
-    private static UnitPoint smethod_4(double double_0, UnitPoint unitPoint_0, CommonEnums.eFlipType eFlipType_0)
+    private static UnitPoint Smethod4(double double_0, UnitPoint unitPoint_0, CommonEnums.eFlipType eFlipType_0)
     {
         return PointHelper.GetRotatedPoint(unitPoint1: (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(unitPoint_0.X, double_0) : new UnitPoint(double_0, unitPoint_0.Y), unitPoint0: unitPoint_0, double0: 180.0);
     }
@@ -392,24 +387,24 @@ internal class Class1542
     private static void Smethod5(ref CloseShapeTool closeShapeTool_0, LineTool lineTool_0)
     {
         List<IDrawObject> list_ = closeShapeTool_0.CloseShapeParam.DrawingObjects;
-        smethod_6(ref list_, lineTool_0);
+        Smethod6(ref list_, lineTool_0);
         closeShapeTool_0.CloseShapeParam.DrawingObjects = list_;
     }
 
-    private static void smethod_6(ref List<IDrawObject> list_0, LineTool lineTool_0)
+    private static void Smethod6(ref List<IDrawObject> list_0, LineTool lineTool_0)
     {
         LineTool lineTool = (LineTool)lineTool_0.Clone();
         double xWhole;
         if (lineTool.LineParam.StartPoint.XWhole.EqualsInPrecision4(lineTool.LineParam.EndPoint.XWhole))
         {
             xWhole = LineHelper.LineMidpoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint).XWhole;
-            smethod_7(xWhole, list_0, CommonEnums.eFlipType.XFlip);
+            Smethod7(xWhole, list_0, CommonEnums.eFlipType.XFlip);
             return;
         }
         if (lineTool.LineParam.StartPoint.YWhole.EqualsInPrecision4(lineTool.LineParam.EndPoint.YWhole))
         {
             xWhole = LineHelper.LineMidpoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint).YWhole;
-            smethod_7(xWhole, list_0, CommonEnums.eFlipType.YFlip);
+            Smethod7(xWhole, list_0, CommonEnums.eFlipType.YFlip);
             return;
         }
         double double_0 = LineHelper.LineAngle(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
@@ -420,14 +415,14 @@ internal class Class1542
             idrawObject_0.RotateShape(0.0 - double_0, unitPoint_0);
         });
         xWhole = LineHelper.LineMidpoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint).YWhole;
-        smethod_7(xWhole, list_0, CommonEnums.eFlipType.YFlip);
+        Smethod7(xWhole, list_0, CommonEnums.eFlipType.YFlip);
         list_0.ForEach(idrawObject_0 =>
         {
             idrawObject_0.RotateShape(double_0, unitPoint_0);
         });
     }
 
-    private static void smethod_7(double double_0, IEnumerable<IDrawObject> ienumerable_0, CommonEnums.eFlipType eFlipType_0)
+    private static void Smethod7(double double_0, IEnumerable<IDrawObject> ienumerable_0, CommonEnums.eFlipType eFlipType_0)
     {
         foreach (IDrawObject item in ienumerable_0)
         {
@@ -511,7 +506,7 @@ internal class Class1542
                     {
                         CloseShapeTool targetShape = closedShapeInnerObjects[num2];
                         newLeadPointInput_0.TargetShape = targetShape;
-                        LeadPoint leadPoint = LeadPointFactory.smethod_6(newLeadPointInput_0);
+                        LeadPoint? leadPoint = LeadPointFactory.smethod_6(newLeadPointInput_0);
                         if (leadPoint != null)
                         {
                             list.Add(leadPoint);
@@ -534,7 +529,7 @@ internal class Class1542
                     foreach (CloseShapeTool item2 in item.List_1)
                     {
                         NewLeadPointInput newLeadPointInput_1 = new(item2, newLeadPointInput_0.TargetCamShape, newLeadPointInput_0.NestedShapes, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration);
-                        LeadPoint leadPoint2 = LeadPointFactory.smethod_0(newLeadPointInput_1);
+                        LeadPoint? leadPoint2 = LeadPointFactory.smethod_0(newLeadPointInput_1);
                         if (leadPoint2 != null)
                         {
                             list.Add(leadPoint2);
@@ -549,7 +544,7 @@ internal class Class1542
                     {
                         CloseShapeTool targetShape2 = innerCloseShapesInCuttingOrder[num3];
                         newLeadPointInput_0.TargetShape = targetShape2;
-                        LeadPoint leadPoint3 = LeadPointFactory.smethod_6(newLeadPointInput_0);
+                        LeadPoint? leadPoint3 = LeadPointFactory.smethod_6(newLeadPointInput_0);
                         if (leadPoint3 != null)
                         {
                             list.Add(leadPoint3);
@@ -561,7 +556,7 @@ internal class Class1542
                     foreach (CloseShapeTool item3 in item.List_2)
                     {
                         NewLeadPointInput newLeadPointInput_2 = new(item3, newLeadPointInput_0.TargetCamShape, newLeadPointInput_0.NestedShapes, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration);
-                        LeadPoint leadPoint4 = LeadPointFactory.smethod_3(newLeadPointInput_2);
+                        LeadPoint? leadPoint4 = LeadPointFactory.smethod_3(newLeadPointInput_2);
                         if (leadPoint4 != null)
                         {
                             list.Add(leadPoint4);
@@ -569,7 +564,7 @@ internal class Class1542
                     }
                 }
                 newLeadPointInput_0.TargetShape = item.CloseShapeTool_0;
-                LeadPoint leadPoint5 = LeadPointFactory.smethod_20(bool_0: false, newLeadPointInput_0, null, list5[num++]);
+                LeadPoint? leadPoint5 = LeadPointFactory.smethod_20(bool_0: false, newLeadPointInput_0, null, list5[num++]);
                 if (leadPoint5 != null)
                 {
                     list.Add(leadPoint5);
@@ -799,7 +794,7 @@ internal class Class1542
         return list;
     }
 
-    private static List<Class1550> Smethod18(CloseShapeTool closeShapeTool_0, List<CommonCutType> list_0, UnitPoint unitPoint_0)
+    private static List<Class1550> Smethod18(CloseShapeTool? closeShapeTool_0, List<CommonCutType> list_0, UnitPoint unitPoint_0)
     {
         List<Class1550> list = [];
         if (closeShapeTool_0 == null)
@@ -1052,7 +1047,7 @@ internal class Class1542
                 CommonCutCommand.GetMirroredShape(ref camshapeTool_0, mirroredCommonCut.RefLine);
                 UnitPoint unitPoint_2 = new UnitPoint(camshapeTool_1.CurrentLocation.Location) - new UnitPoint(camshapeTool_0.CurrentLocation.Location);
                 camshapeTool_0 = Smethod23(camshapeTool_0, unitPoint_2);
-                smethod_24(ref unitPoint_0, mirroredCommonCut.RefLine);
+                Smethod24(ref unitPoint_0, mirroredCommonCut.RefLine);
                 unitPoint_1 = unitPoint_0;
             }
             else if (commonCutType_0 is RotatedCommonCut rotatedCommonCut)
@@ -1075,7 +1070,7 @@ internal class Class1542
             CommonCutCommand.GetMirroredShape(ref camshapeTool_0, mirroredCommonCut2.RefLine);
             UnitPoint unitPoint_5 = new UnitPoint(camshapeTool_1.CurrentLocation.Location) - new UnitPoint(camshapeTool_0.CurrentLocation.Location);
             camshapeTool_0 = Smethod23(camshapeTool_0, unitPoint_5);
-            smethod_24(ref unitPoint_0, mirroredCommonCut2.RefLine);
+            Smethod24(ref unitPoint_0, mirroredCommonCut2.RefLine);
             unitPoint_1 = unitPoint_0;
         }
         else if (commonCutType_1 is RotatedCommonCut rotatedCommonCut2)
@@ -1115,7 +1110,7 @@ internal class Class1542
         return camshapeTool_0;
     }
 
-    private static void smethod_24(ref UnitPoint unitPoint_0, LineTool lineTool_0)
+    private static void Smethod24(ref UnitPoint unitPoint_0, LineTool lineTool_0)
     {
         double xWhole;
         if (lineTool_0.LineParam.StartPoint.XWhole.EqualsInPrecision4(lineTool_0.LineParam.EndPoint.XWhole))
@@ -1190,7 +1185,7 @@ internal class Class1542
                                     select cAMShapeTool];
         if (num2 < 0)
         {
-            LeadPoint leadPoint2 = LeadHelper.Smethod10(idrawObject_0, camshapeTool_0, unitPoint_0, toolPath_0, out int int_, num, bool_0, list_, configurationSettings, leadPointValidityInput_0);
+            LeadPoint? leadPoint2 = LeadHelper.Smethod10(idrawObject_0, camshapeTool_0, unitPoint_0, toolPath_0, out int int_, num, bool_0, list_, configurationSettings, leadPointValidityInput_0);
             if (leadPoint2 != null)
             {
                 toolPath_0.Insert(int_, leadPoint2);
@@ -1199,7 +1194,7 @@ internal class Class1542
         }
         else
         {
-            LeadPoint leadPoint3 = LeadHelper.smethod_6(leadPoint, camshapeTool_0, unitPoint_0, toolPath_0, num, bool_0, list_, leadPointValidityInput_0);
+            LeadPoint? leadPoint3 = LeadHelper.smethod_6(leadPoint, camshapeTool_0, unitPoint_0, toolPath_0, num, bool_0, list_, leadPointValidityInput_0);
             if (leadPoint3 != null)
             {
                 toolPath_0[num2] = leadPoint3;

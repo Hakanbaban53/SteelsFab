@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.Rendering;
 using Avalonia.Media;
+using SteelsCAM.CadCam.CAM.Rendering;
 
 namespace SteelsCAM.CadCam
 {
@@ -11,7 +12,7 @@ namespace SteelsCAM.CadCam
         {
             CanvasRenderTarget renderTargetD2D = renderTarget;
             float strokeWidth = renderTarget.StrokeWidth;
-            method_4(renderTargetD2D, strokeWidth);
+            Method4(renderTargetD2D, strokeWidth);
         }
 
         internal override void DrawOnBitmap(DrawingContext context, DisplayColors colors, float strokeWidth)
@@ -31,16 +32,16 @@ namespace SteelsCAM.CadCam
             layerToDraw.ClearSelectedObjects();
         }
 
-        private void method_2(ICanvasLayer icanvasLayer_0)
+        private void Method2(ICanvasLayer icanvasLayer_0)
         {
             icanvasLayer_0.IsDirty = false;
             if (!icanvasLayer_0.Objects.IsNullOrEmpty())
             {
-                method_3(icanvasLayer_0);
+                Method3(icanvasLayer_0);
             }
         }
 
-        private void method_3(ICanvasLayer icanvasLayer_0)
+        private void Method3(ICanvasLayer icanvasLayer_0)
         {
             foreach (CAMShapeTool shape in icanvasLayer_0.Objects.Cast<CAMShapeTool>())
             {
@@ -48,11 +49,11 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private void method_4(CanvasRenderTarget renderTargetD2D_0, float float_0)
+        private void Method4(CanvasRenderTarget renderTargetD2D_0, float float_0)
         {
             if (layerToDraw.IsDirty)
             {
-                method_2(layerToDraw);
+                Method2(layerToDraw);
             }
             DisplayColors colors = renderTargetD2D_0.DisplayBrush.DisplayColor;
             CamGeometry.DrawLayer(renderTargetD2D_0, GetParts(), float_0,

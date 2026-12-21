@@ -107,11 +107,11 @@ namespace SteelsCAM.CadCam.Rendering
                     CanvasD2D.PanImage?.Dispose();
                     CanvasD2D.PanImage = null;
                 }
-                method_3(renderTarget, bitmaps);
+                Method3(renderTarget, bitmaps);
             }
         }
 
-        protected override void CanvasD2DOnMouseMiddleDown(object sender, EventArgs e)
+        protected override void CanvasD2DOnMouseMiddleDown(object? sender, EventArgs e)
         {
             if (CanvasD2D.IsPanning && CanvasD2D.PanImage == null)
             {
@@ -152,7 +152,7 @@ namespace SteelsCAM.CadCam.Rendering
             target.DrawGrid();
         }
 
-        private void method_3(CanvasRenderTarget renderTargetD2D_0, DrawingCanvasSurface.Bitmaps bitmaps_0)
+        private void Method3(CanvasRenderTarget renderTargetD2D_0, DrawingCanvasSurface.Bitmaps bitmaps_0)
         {
             if (LicenseManager.UsageMode == LicenseUsageMode.Designtime || CurrentCanvas == null)
             {
@@ -174,7 +174,7 @@ namespace SteelsCAM.CadCam.Rendering
                     return;
                 }
                 Vector2 scale = new(renderTarget.Transform.M11, renderTarget.Transform.M22);
-                bool flag = method_9(scale, BitmapScaling);
+                bool flag = Method9(scale, BitmapScaling);
                 bool flag3 = method_12();
                 Bitmap activeLayerBitmap = bitmaps_0.ActiveLayerBitmap;
                 if (flag || flag3 || _IsBitmapRefreshRequired || activeLayerBitmap == null)
@@ -185,7 +185,7 @@ namespace SteelsCAM.CadCam.Rendering
                         {
                             DrawLayerObjects(CurrentCanvas.DataModel.ImageLayer);
                         }
-                        method_14();
+                        Method14();
                     });
                     activeLayerBitmap?.Dispose();
                     activeLayerBitmap = bitmaps_0.ActiveLayerBitmap = snapshot;
@@ -292,7 +292,7 @@ namespace SteelsCAM.CadCam.Rendering
             }
 
             Color color = target.UsesScreenColors ? target.DisplayBrush.DisplayColor.SnapPointColor : Colors.Blue;
-            target.DrawMarker(global::SteelsCAM.CadCam.Shared.Core.CanvasMarkerGeometry.OrientationIndicator, color, false, inset, size.Height - inset);
+            target.DrawMarker(Shared.Core.CanvasMarkerGeometry.OrientationIndicator, color, false, inset, size.Height - inset);
         }
 
         private void DrawTemporaryLayer(CanvasRenderTarget target, float strokeWidth)
@@ -340,12 +340,12 @@ namespace SteelsCAM.CadCam.Rendering
             preview.DrawGuideObjects();
         }
 
-        private static bool method_9(Vector2 vector2_3, Vector2 vector2_4)
+        private static bool Method9(Vector2 vector2_3, Vector2 vector2_4)
         {
             return vector2_3.X != vector2_4.X || vector2_3.Y != vector2_4.Y;
         }
 
-        private void method_10(List<ICanvasLayer> list_0)
+        private void Method10(List<ICanvasLayer> list_0)
         {
             ICanvasLayer? canvasLayer = null;
             foreach (ICanvasLayer item in list_0)
@@ -356,16 +356,16 @@ namespace SteelsCAM.CadCam.Rendering
                 }
                 else
                 {
-                    method_11(item);
+                    Method11(item);
                 }
             }
             if (canvasLayer != null)
             {
-                method_11(canvasLayer);
+                Method11(canvasLayer);
             }
         }
 
-        private void method_11(ICanvasLayer icanvasLayer_0)
+        private void Method11(ICanvasLayer icanvasLayer_0)
         {
             icanvasLayer_0.LayerGeometry ??= LayerFactory.CreateLayerGeometry(CanvasD2D.CanvasRenderTarget, CurrentCanvas, icanvasLayer_0);
             if (!dictionary_0.TryGetValue(icanvasLayer_0.Type, out LayerGeometryBase? value))
@@ -384,15 +384,15 @@ namespace SteelsCAM.CadCam.Rendering
             {
                 return false;
             }
-            if (method_13(CurrentCanvas.DataModel.ImageLayer))
+            if (Method13(CurrentCanvas.DataModel.ImageLayer))
             {
                 return true;
             }
-            if (method_13(CurrentCanvas.DataModel.DimensionLayer))
+            if (Method13(CurrentCanvas.DataModel.DimensionLayer))
             {
                 return true;
             }
-            if (method_13(CurrentCanvas.DataModel.BackgroundLayer))
+            if (Method13(CurrentCanvas.DataModel.BackgroundLayer))
             {
                 return true;
             }
@@ -406,25 +406,25 @@ namespace SteelsCAM.CadCam.Rendering
             return false;
         }
 
-        private static bool method_13(ICanvasLayer icanvasLayer_0)
+        private static bool Method13(ICanvasLayer icanvasLayer_0)
         {
             return icanvasLayer_0 != null && (icanvasLayer_0.IsDirty || icanvasLayer_0.IsSelectionDirty);
         }
 
-        private void method_14()
+        private void Method14()
         {
             if (CurrentCanvas.DataModel == null || CurrentCanvas.DataModel.CanvasLayers.Count <= 0)
             {
                 return;
             }
-            method_10(CurrentCanvas.DataModel.CanvasLayers);
+            Method10(CurrentCanvas.DataModel.CanvasLayers);
             if (CurrentCanvas.DataModel.DimensionLayer != null)
             {
-                method_11(CurrentCanvas.DataModel.DimensionLayer);
+                Method11(CurrentCanvas.DataModel.DimensionLayer);
             }
             if (CurrentCanvas.DataModel.BackgroundLayer != null)
             {
-                method_11(CurrentCanvas.DataModel.BackgroundLayer);
+                Method11(CurrentCanvas.DataModel.BackgroundLayer);
             }
             foreach (KeyValuePair<CommonEnums.CanvasLayers, LayerGeometryBase> item in dictionary_0)
             {

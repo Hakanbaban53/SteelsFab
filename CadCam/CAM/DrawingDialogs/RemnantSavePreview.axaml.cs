@@ -13,6 +13,7 @@ using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Localization;
 using Avalonia.Media;
+using SteelsCAM.CadCam.CAM.Rendering;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
@@ -183,7 +184,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     return;
                 }
                 RectangleF remainingSheetBoundingBox = item.RemainingSheetBoundingBox;
-                CAMShapeTool cAMShapeTool = RemnantHelper.Smethod36(remainingSheetBoundingBox, configuration.BackgroundColor);
+                CAMShapeTool? cAMShapeTool = RemnantHelper.Smethod36(remainingSheetBoundingBox, configuration.BackgroundColor);
                 if (cAMShapeTool == null)
                 {
                     continue;
@@ -215,7 +216,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         }
                     }
                 }
-                List<UsedPortionTool> list4 = FindOverlappingUsedPortions(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, list_);
+                List<UsedPortionTool>? list4 = FindOverlappingUsedPortions(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, list_);
                 if (!list4.IsNullOrEmpty())
                 {
                     region.UsedPortions.AddRange(list4);
@@ -240,12 +241,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     continue;
                 }
                 StockUsedSheetInfo stockUsedSheetInfo = detail.Stock;
-                CloseShapeTool closeShapeTool = RemnantHelper.Smethod61(stockUsedSheetInfo.RemainingSheetBoundingBox, contours);
+                CloseShapeTool? closeShapeTool = RemnantHelper.Smethod61(stockUsedSheetInfo.RemainingSheetBoundingBox, contours);
                 if (closeShapeTool == null)
                 {
                     continue;
                 }
-                CAMShapeTool cAMShapeTool2 = RemnantHelper.Smethod36(stockUsedSheetInfo.RemainingSheetBoundingBox, configuration.BackgroundColor);
+                CAMShapeTool? cAMShapeTool2 = RemnantHelper.Smethod36(stockUsedSheetInfo.RemainingSheetBoundingBox, configuration.BackgroundColor);
                 if (cAMShapeTool2 == null)
                 {
                     continue;
@@ -313,7 +314,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             RectangleF sheetBounds = source.SheetRectangle;
             Rect sheet = new(sheetBounds.Left, -sheetBounds.Bottom, sheetBounds.Width, sheetBounds.Height);
             bool rotated = configuration.SheetPosition == CommonEnums.SheetPosition.Type2;
-            previewTransform = global::SteelsCAM.CadCam.CAM.DrawingDialogs.StockSheetPreview.CreateTransform(sheet, viewport, rotated, out double scale);
+            previewTransform = CAM.DrawingDialogs.StockSheetPreview.CreateTransform(sheet, viewport, rotated, out double scale);
             previewReady = double.IsFinite(scale) && scale > 0;
             if (!previewReady)
             {
@@ -412,7 +413,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void OpenEditor(RemnantRegion region)
         {
             StockUsedPortionInfo? stockUsedPortionInfo = null;
-            CAMShapeTool cAMShapeTool = RemnantHelper.Smethod36(region.Stock.RemainingSheetBoundingBox, Colors.White);
+            CAMShapeTool? cAMShapeTool = RemnantHelper.Smethod36(region.Stock.RemainingSheetBoundingBox, Colors.White);
             if (cAMShapeTool != null)
             {
                 using SKPath pathGeometry = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool));
@@ -422,7 +423,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     List<CloseShapeTool> list = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(pathGeometry));
                     if (list != null && list.Count > 0)
                     {
-                        List<UsedPortionTool> list2 = StockHelper.Smethod10(list, null);
+                        List<UsedPortionTool>? list2 = StockHelper.Smethod10(list, null);
                         if (list2 != null && list2.Count > 0)
                         {
                             stockUsedPortionInfo = StockHelper.CreateUsedPortionInfo(list2);

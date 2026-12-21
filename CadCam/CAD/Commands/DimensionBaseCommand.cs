@@ -103,11 +103,11 @@ namespace SteelsCAM.CadCam.Command
         {
             if (idrawObject0 != null && wpfcommonCanvas1 != null)
             {
-                switch (idrawObject0.ObjectType)
+                switch (idrawObject0)
                 {
-                    case CommonEnums.eShape.JoinTool:
+                    case JoinTool join when join.ObjectType == CommonEnums.eShape.JoinTool:
                         {
-                            IDrawObject drawObject2 = method_0(unitPoint1, wpfcommonCanvas1, ((JoinTool)idrawObject0).JointToolParameter.DrawingObjects);
+                            IDrawObject? drawObject2 = method_0(unitPoint1, wpfcommonCanvas1, join.JointToolParameter.DrawingObjects);
                             if (drawObject2 != null)
                             {
                                 switch (drawObject2.ObjectType)
@@ -122,10 +122,10 @@ namespace SteelsCAM.CadCam.Command
                             }
                             return drawObject2;
                         }
-                    case CommonEnums.eShape.CAMShape:
+                    case CAMShapeTool camShape when camShape.ObjectType == CommonEnums.eShape.CAMShape:
                         {
-                            CAMShapeTool cAMShapeTool = (CAMShapeTool)idrawObject0;
-                            IDrawObject drawObject = method_1(unitPoint1, cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, wpfcommonCanvas1);
+                            CAMShapeTool cAMShapeTool = camShape;
+                            IDrawObject? drawObject = method_1(unitPoint1, cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, wpfcommonCanvas1);
                             if (drawObject != null)
                             {
                                 return drawObject;
@@ -150,9 +150,9 @@ namespace SteelsCAM.CadCam.Command
                         }
                     default:
                         return null;
-                    case CommonEnums.eShape.Rectangle:
-                    case CommonEnums.eShape.PolyLine:
-                    case CommonEnums.eShape.Polygon:
+                    case { ObjectType: CommonEnums.eShape.Rectangle }:
+                    case { ObjectType: CommonEnums.eShape.PolyLine }:
+                    case { ObjectType: CommonEnums.eShape.Polygon }:
                         {
                             List<IDrawObject> lines = PolyLineTool.GetLines(idrawObject0.GetPolylinePoints(isAllPoints: true));
                             if (lines.IsNullOrEmpty())
@@ -198,27 +198,27 @@ namespace SteelsCAM.CadCam.Command
             return drawObject;
         }
 
-        private static IDrawObject? method_1(UnitPoint unitPoint_1, CloseShapeTool closeShapeTool_0, CommonCanvas wpfcommonCanvas_1)
+        private static IDrawObject? method_1(UnitPoint unitPoint_1, CloseShapeTool? closeShapeTool_0, CommonCanvas wpfcommonCanvas_1)
         {
             if (closeShapeTool_0 == null)
             {
                 return null;
             }
-            IDrawObject drawObject = method_2(unitPoint_1, closeShapeTool_0, wpfcommonCanvas_1);
+            IDrawObject? drawObject = Method2(unitPoint_1, closeShapeTool_0, wpfcommonCanvas_1);
             if (drawObject != null)
             {
                 return drawObject;
             }
-            drawObject = method_2(unitPoint_1, closeShapeTool_0.TopBevelCloseShape, wpfcommonCanvas_1);
+            drawObject = Method2(unitPoint_1, closeShapeTool_0.TopBevelCloseShape, wpfcommonCanvas_1);
             if (drawObject != null)
             {
                 return drawObject;
             }
-            drawObject = method_2(unitPoint_1, closeShapeTool_0.BottomBevelCloseShape, wpfcommonCanvas_1);
+            drawObject = Method2(unitPoint_1, closeShapeTool_0.BottomBevelCloseShape, wpfcommonCanvas_1);
             return drawObject ?? null;
         }
 
-        private static IDrawObject? method_2(UnitPoint unitPoint_1, CloseShapeTool closeShapeTool_0, CommonCanvas wpfcommonCanvas_1)
+        private static IDrawObject? Method2(UnitPoint unitPoint_1, CloseShapeTool closeShapeTool_0, CommonCanvas wpfcommonCanvas_1)
         {
             return closeShapeTool_0 == null ? null : method_0(unitPoint_1, wpfcommonCanvas_1, closeShapeTool_0.CloseShapeParam.DrawingObjects);
         }

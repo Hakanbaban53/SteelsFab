@@ -305,14 +305,14 @@ namespace SteelsCAM.CadCam.CAM.Nesting
                                 if (!cancellationToken0.IsCancellationRequested)
                                 {
                                     double num5 = 0.0;
-                                    if (smethod_3(closedShapeOuterLayer, closeShapeTool_, cancellationToken0))
+                                    if (Smethod3(closedShapeOuterLayer, closeShapeTool_, cancellationToken0))
                                     {
                                         num5 = closeShapeTool_.CurrentLocation.Left;
                                         rectangleF = RectangleF.Union(closedShapeOuterLayer.CurrentLocation, closeShapeTool_.CurrentLocation);
                                         num4 = Smethod1(rectangleF, SheetRectangle);
                                         if (num4 > num3)
                                         {
-                                            smethod_4(closedShapeOuterLayer, closeShapeTool_, double1);
+                                            Smethod4(closedShapeOuterLayer, closeShapeTool_, double1);
                                             MoveAndUpdateShape(ref closeShapeTool_, closeShapeTool_.DistanceOffset);
                                             closeShapeTool2 = (CloseShapeTool)closeShapeTool_.Clone();
                                             rectangleF_2 = rectangleF;
@@ -321,7 +321,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
                                         }
                                         else if (rectangleF.Area() < rectangleF_2.Area())
                                         {
-                                            smethod_4(closedShapeOuterLayer, closeShapeTool_, double1);
+                                            Smethod4(closedShapeOuterLayer, closeShapeTool_, double1);
                                             MoveAndUpdateShape(ref closeShapeTool_, closeShapeTool_.DistanceOffset);
                                             closeShapeTool2 = (CloseShapeTool)closeShapeTool_.Clone();
                                             rectangleF_2 = rectangleF;
@@ -419,7 +419,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             return !(num > num2) ? num2 : num;
         }
 
-        private static bool smethod_3(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, CancellationToken cancellationToken_0)
+        private static bool Smethod3(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, CancellationToken cancellationToken_0)
         {
             ShapeIntersectionResult shapeIntersectionResult = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(closeShapeTool_0, closeShapeTool_1);
             if (shapeIntersectionResult.IntersectionResult != CommonEnums.eIntersectionResult.NotIntersect)
@@ -449,7 +449,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             return true;
         }
 
-        private static void smethod_4(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, double double_1)
+        private static void Smethod4(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, double double_1)
         {
             double num = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394;
             RectangleF sheetRectangle = SheetRectangle;
@@ -603,14 +603,14 @@ namespace SteelsCAM.CadCam.CAM.Nesting
 
         public static CAMShapeTool GetBestRotation(CAMShapeTool camshapeTool0)
         {
-            return smethod_6(camshapeTool0);
+            return Smethod6(camshapeTool0);
         }
 
-        private static CAMShapeTool smethod_6(CAMShapeTool camshapeTool_0)
+        private static CAMShapeTool Smethod6(CAMShapeTool camshapeTool_0)
         {
             if (ApplicationInfo.IsPipeCAM())
             {
-                return smethod_7(camshapeTool_0);
+                return Smethod7(camshapeTool_0);
             }
             UnitPoint boundingBoxCenter = camshapeTool_0.BoundingBoxCenter;
             CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool_0.Clone();
@@ -648,7 +648,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             return cAMShapeTool;
         }
 
-        private static CAMShapeTool smethod_7(CAMShapeTool camshapeTool_0)
+        private static CAMShapeTool Smethod7(CAMShapeTool camshapeTool_0)
         {
             UnitPoint boundingBoxCenter = camshapeTool_0.BoundingBoxCenter;
             CloseShapeTool closeShapeTool = (CloseShapeTool)camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.Clone();

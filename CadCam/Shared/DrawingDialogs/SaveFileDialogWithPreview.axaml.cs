@@ -80,7 +80,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 FileFilter[CommonEnums.FileExtension.ESSI] = "ESSI (*.MPG)";
             }
-            method_5();
+            Method5();
         }
 
         internal CommonEnums.FileExtension? SelectedFormat { get; private set; }
@@ -382,7 +382,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 fileName += extension;
             }
             mFilePath = Path.Combine(directory, fileName);
-            if (saveToStock || method_3())
+            if (saveToStock || Method3())
             {
                 if (!SelectPathOnly)
                 {
@@ -396,7 +396,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private bool method_3()
+        private bool Method3()
         {
             if (IsExecuteDefaultConfirmSave)
             {
@@ -408,18 +408,18 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
                 if (!File.Exists(mFilePath))
                 {
-                    return pathOnly || method_4(mFilePath);
+                    return pathOnly || Method4(mFilePath);
                 }
                 string fileName = Path.GetFileName(mFilePath);
                 string message = $"{fileName} {ResourceText("FileAlreadyExists")}{Environment.NewLine}{ResourceText("DoYouWantToReplaceIt")}";
                 MessageBoxResult dialogResult = DialogHelper.ShowMessage(this, message, ResourceText("ConfirmSave"),
                     MessageBoxButtons.YesNo, MessageBoxIcon.Warning, noIsCancel: true);
-                return dialogResult == MessageBoxResult.Yes && (pathOnly || method_4(mFilePath));
+                return dialogResult == MessageBoxResult.Yes && (pathOnly || Method4(mFilePath));
             }
             return FuncCustomConfirmSave != null && FuncCustomConfirmSave(this);
         }
 
-        private bool method_4(string string_6)
+        private bool Method4(string string_6)
         {
             try
             {
@@ -437,7 +437,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return false;
         }
 
-        private void method_5()
+        private void Method5()
         {
             Configuration configuration = Configuration.GetConfiguration();
             if (ApplicationMode == CommonEnums.eApplicationMode.CAD)

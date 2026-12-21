@@ -70,7 +70,7 @@ namespace SteelsCAM.CadCam.CAMHelper
             return PreparedGeometryFactory.Prepare(ToPolygonalRegion(path));
         }
 
-        internal static Region CreateRegion(CanvasContour contour, double tolerance)
+        internal static Region CreateRegion(CanvasContour? contour, double tolerance)
         {
             if (contour == null)
             {

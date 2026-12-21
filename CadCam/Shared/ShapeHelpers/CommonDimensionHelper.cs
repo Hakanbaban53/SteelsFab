@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
     {
         private const double double_0 = 2.5;
 
-        public static double ArrowAngle = 30.0;
+        public static readonly double ArrowAngle = 30.0;
 
         private const double double_1 = 10.0;
 

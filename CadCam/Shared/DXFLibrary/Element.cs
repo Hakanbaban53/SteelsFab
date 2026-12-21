@@ -132,11 +132,9 @@ namespace DXFLibrary
             {
                 return data2.data.GetType().ToString() == "System.Boolean";
             }
-            if (data2.code is (>= 60 and <= 79) or (>= 270 and <= 289) or (>= 370 and <= 389) or (>= 170 and <= 179))
-            {
-                return data2.data.GetType().ToString() == "System.Int16";
-            }
-            return data2.code is (>= 90 and <= 99) or 1071
+            return data2.code is (>= 60 and <= 79) or (>= 270 and <= 289) or (>= 370 and <= 389) or (>= 170 and <= 179)
+                ? data2.data.GetType().ToString() == "System.Int16"
+                : data2.code is (>= 90 and <= 99) or 1071
                 ? data2.data.GetType().ToString() == "System.Int32"
                 : data2.code is (>= 10 and <= 59) or (>= 110 and <= 149) or (>= 210 and <= 239) or (>= 1010 and <= 1059)
                 ? data2.data.GetType().ToString() is "System.Double" or "System.Single"

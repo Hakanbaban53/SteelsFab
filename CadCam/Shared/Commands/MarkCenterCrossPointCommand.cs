@@ -79,7 +79,7 @@ namespace SteelsCAM.CadCam.Command
                         {
                             continue;
                         }
-                        IDrawObject drawObject = (closeShapeTool.ShapeParam as CloseShapeParameter).DrawingObjects.First();
+                        IDrawObject drawObject = closeShapeTool.CloseShapeParam.DrawingObjects.First();
                         CircleParameter? circleParameter = drawObject.ShapeParam as CircleParameter;
                         UnitPoint centerPoint = circleParameter.CenterPoint;
                         double radius = circleParameter.Radius;
@@ -139,7 +139,7 @@ namespace SteelsCAM.CadCam.Command
                 Dictionary<string, List<IDrawObject>> dictionary2 = [];
                 foreach (IDrawObject item3 in list4)
                 {
-                    List<IDrawObject> list5 = AddMark(item3);
+                    List<IDrawObject>? list5 = AddMark(item3);
                     if (list5 != null)
                     {
                         dictionary2.Add(item3.Id, list5);

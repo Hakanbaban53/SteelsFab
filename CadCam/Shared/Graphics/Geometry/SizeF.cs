@@ -175,12 +175,7 @@ namespace SteelsCAM.DrawingGeometry
 
         public override readonly bool Equals(object? obj)
         {
-            if (obj is null)
-            {
-                return false;
-            }
-
-            return obj is SizeF ? Equals((SizeF)obj) : base.Equals(obj);
+            return obj is not null && (obj is SizeF ? Equals((SizeF)obj) : base.Equals(obj));
         }
 
         public readonly bool Equals(SizeF sizeF_0)

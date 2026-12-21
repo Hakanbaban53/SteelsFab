@@ -53,7 +53,7 @@ namespace SteelsCAM.CadCam.Command
                 MousePoint = mousePoint;
                 if (CurrentCanvas is CadCanvas)
                 {
-                    method_5(commandSenderType);
+                    Method5(commandSenderType);
                 }
                 ShowCommandStatus();
             }
@@ -66,7 +66,7 @@ namespace SteelsCAM.CadCam.Command
                 MousePoint = mousePoint;
                 if (CurrentCanvas is CadCanvas)
                 {
-                    method_5(commandSenderType);
+                    Method5(commandSenderType);
                 }
                 ShowCommandStatus();
             }
@@ -79,14 +79,14 @@ namespace SteelsCAM.CadCam.Command
                 MousePoint = mousePoint;
                 if (keySenderType == CommandEnums.KeySenderType.KeyDown)
                 {
-                    method_9(key);
+                    Method9(key);
                 }
             }
         }
 
         public override void Complete()
         {
-            method_9(Key.Enter);
+            Method9(Key.Enter);
         }
 
         public override void Cancel()
@@ -448,7 +448,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_2()
+        private void Method2()
         {
             if (CurrentCanvas.NewDrawingObject == null)
             {
@@ -524,7 +524,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_3()
+        private void Method3()
         {
             DeleteGuideLine();
             if (textTool_0 != null)
@@ -534,7 +534,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_4()
+        private void Method4()
         {
             List<UnitPoint>? list = TemporaryTrackSnapPointHelper.smethod_6(CurrentCanvas, bool_0: true);
             if (list != null && list.Count != 0)
@@ -548,15 +548,15 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_5(CommandEnums.CommandSenderType commandSenderType_0)
+        private void Method5(CommandEnums.CommandSenderType commandSenderType_0)
         {
             switch (commandSenderType_0)
             {
                 case CommandEnums.CommandSenderType.MouseDown:
-                    method_6();
+                    Method6();
                     break;
                 case CommandEnums.CommandSenderType.MouseMove:
-                    method_7();
+                    Method7();
                     break;
                 case CommandEnums.CommandSenderType.MouseUp:
                     method_8();
@@ -568,7 +568,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_6()
+        private void Method6()
         {
             if (radiusSlotInputOpen)
             {
@@ -576,10 +576,10 @@ namespace SteelsCAM.CadCam.Command
             }
 
             bool_4 = false;
-            method_4();
+            Method4();
             if (CurrentCanvas.NewDrawingObject == null)
             {
-                method_10();
+                Method10();
             }
             else
             {
@@ -587,7 +587,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_7()
+        private void Method7()
         {
             switch (CurrentCanvas.CurrentShape)
             {
@@ -662,7 +662,7 @@ namespace SteelsCAM.CadCam.Command
                 CurrentCanvas.DoInvalidate();
                 return;
             }
-            method_2();
+            Method2();
             CurrentCanvas.NewDrawingObject.OnMouseMove(CurrentCanvas, MousePoint);
             ucDrawingInputControlBase_0?.SynchronizeFromDrawingObject(CurrentCanvas.NewDrawingObject);
             CurrentCanvas.DoInvalidate();
@@ -685,22 +685,22 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_9(Key key_0)
+        private void Method9(Key key_0)
         {
             if (key_0 == Key.Enter)
             {
                 if (CurrentCanvas.NewDrawingObject == null)
                 {
-                    method_11(key_0);
+                    Method11(key_0);
                 }
                 else
                 {
-                    method_13(key_0);
+                    Method13(key_0);
                 }
             }
         }
 
-        private void method_10()
+        private void Method10()
         {
             switch (CurrentCanvas.CurrentShape)
             {
@@ -745,22 +745,22 @@ namespace SteelsCAM.CadCam.Command
                     CurrentCanvas.SetCommand(new DrawCommand());
                     break;
                 case CommonEnums.eShape.LineUsingInputDialog:
-                    method_14();
+                    Method14();
                     CurrentOperationStatus = CommandEnums.CommandStatus.DrawWithInputDialog;
                     CurrentCanvas.SetCommand(new DrawCommand());
                     break;
                 case CommonEnums.eShape.CircleUsingInputDialog:
-                    method_18();
+                    Method18();
                     CurrentOperationStatus = CommandEnums.CommandStatus.DrawWithInputDialog;
                     CurrentCanvas.SetCommand(new DrawCommand());
                     break;
                 case CommonEnums.eShape.PolygonUsingInputDialog:
-                    method_16();
+                    Method16();
                     CurrentOperationStatus = CommandEnums.CommandStatus.DrawWithInputDialog;
                     CurrentCanvas.SetCommand(new DrawCommand());
                     break;
                 case CommonEnums.eShape.EllipseUsingInputDialog:
-                    method_17();
+                    Method17();
                     CurrentOperationStatus = CommandEnums.CommandStatus.DrawWithInputDialog;
                     CurrentCanvas.SetCommand(new DrawCommand());
                     break;
@@ -821,7 +821,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_11(Key key_0)
+        private void Method11(Key key_0)
         {
             switch (CurrentCanvas.CurrentShape)
             {
@@ -831,7 +831,7 @@ namespace SteelsCAM.CadCam.Command
                         ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key_0);
                         if (ucDrawingInputControlBase_0.CanStartOnKeyDown())
                         {
-                            method_6();
+                            Method6();
                         }
                     }
                     break;
@@ -841,7 +841,7 @@ namespace SteelsCAM.CadCam.Command
                         ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key_0);
                         if (ucDrawingInputControlBase_0.CanStartOnKeyDown())
                         {
-                            method_6();
+                            Method6();
                         }
                     }
                     break;
@@ -851,7 +851,7 @@ namespace SteelsCAM.CadCam.Command
                         ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key_0);
                         if (ucDrawingInputControlBase_0.CanStartOnKeyDown())
                         {
-                            method_6();
+                            Method6();
                         }
                     }
                     break;
@@ -861,7 +861,7 @@ namespace SteelsCAM.CadCam.Command
                         ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key_0);
                         if (ucDrawingInputControlBase_0.CanStartOnKeyDown())
                         {
-                            method_6();
+                            Method6();
                         }
                     }
                     break;
@@ -871,7 +871,7 @@ namespace SteelsCAM.CadCam.Command
                         ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key_0);
                         if (ucDrawingInputControlBase_0.CanStartOnKeyDown())
                         {
-                            method_6();
+                            Method6();
                         }
                     }
                     break;
@@ -881,7 +881,7 @@ namespace SteelsCAM.CadCam.Command
                         ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key_0);
                         if (ucDrawingInputControlBase_0.CanStartOnKeyDown())
                         {
-                            method_6();
+                            Method6();
                         }
                     }
                     break;
@@ -891,7 +891,7 @@ namespace SteelsCAM.CadCam.Command
                         ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key_0);
                         if (ucDrawingInputControlBase_0.CanStartOnKeyDown())
                         {
-                            method_6();
+                            Method6();
                         }
                     }
                     break;
@@ -905,7 +905,7 @@ namespace SteelsCAM.CadCam.Command
                         }
                         if (ucDrawingInputControlBase_0.CanStartOnKeyDown())
                         {
-                            method_6();
+                            Method6();
                         }
                     }
                     break;
@@ -919,7 +919,7 @@ namespace SteelsCAM.CadCam.Command
                         ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key_0);
                         if (ucDrawingInputControlBase_0.CanStartOnKeyDown())
                         {
-                            method_6();
+                            Method6();
                         }
                     }
                     break;
@@ -1048,7 +1048,7 @@ namespace SteelsCAM.CadCam.Command
             CommonEnums.eDrawObjectMouseDown eDrawObjectMouseDown = CurrentCanvas.NewDrawingObject.OnMouseDown(CurrentCanvas, MousePoint);
             if (eDrawObjectMouseDown != CommonEnums.eDrawObjectMouseDown.Continue)
             {
-                method_3();
+                Method3();
             }
             switch (eDrawObjectMouseDown)
             {
@@ -1153,7 +1153,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_13(Key key_0)
+        private void Method13(Key key_0)
         {
             switch (CurrentCanvas.CurrentShape)
             {
@@ -1165,7 +1165,7 @@ namespace SteelsCAM.CadCam.Command
                     ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key_0);
                     if (ucDrawingInputControlBase_0.CanContinueOnKeyDown(CurrentCommandStatusExtended))
                     {
-                        method_6();
+                        Method6();
                     }
                     else if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown() && CurrentCanvas.NewDrawingObject is SplineTool splineTool)
                     {
@@ -1181,7 +1181,7 @@ namespace SteelsCAM.CadCam.Command
                         ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, Key.Enter);
                         if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown())
                         {
-                            method_6();
+                            Method6();
                         }
                     }
                     break;
@@ -1192,7 +1192,7 @@ namespace SteelsCAM.CadCam.Command
                         ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, Key.Enter);
                         if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown())
                         {
-                            method_6();
+                            Method6();
                         }
                     }
                     break;
@@ -1202,7 +1202,7 @@ namespace SteelsCAM.CadCam.Command
                         ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key_0);
                         if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown() || ucDrawingInputControlBase_0.CanContinueOnKeyDown(CurrentCommandStatusExtended))
                         {
-                            method_6();
+                            Method6();
                         }
                     }
                     break;
@@ -1213,7 +1213,7 @@ namespace SteelsCAM.CadCam.Command
                         ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, Key.Enter);
                         if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown())
                         {
-                            method_6();
+                            Method6();
                             break;
                         }
                         Method21();
@@ -1227,7 +1227,7 @@ namespace SteelsCAM.CadCam.Command
                         ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, Key.Enter);
                         if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown())
                         {
-                            method_6();
+                            Method6();
                         }
                     }
                     break;
@@ -1237,7 +1237,7 @@ namespace SteelsCAM.CadCam.Command
                         ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key_0);
                         if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown() || ucDrawingInputControlBase_0.CanContinueOnKeyDown(CurrentCommandStatusExtended))
                         {
-                            method_6();
+                            Method6();
                         }
                     }
                     break;
@@ -1248,14 +1248,14 @@ namespace SteelsCAM.CadCam.Command
                         ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, Key.Enter);
                         if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown() || ucDrawingInputControlBase_0.CanContinueOnKeyDown(CurrentCommandStatusExtended))
                         {
-                            method_6();
+                            Method6();
                         }
                     }
                     break;
             }
         }
 
-        private void method_14()
+        private void Method14()
         {
             LineInputDialog dialogInput = DialogHelper.GetDialogInput(new LineInputDialog(MousePoint));
             if (dialogInput != null)
@@ -1281,7 +1281,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_16()
+        private void Method16()
         {
             PolygonParameter dialogInput = DialogHelper.GetDialogInput(new PolygonParameter(MousePoint, 100.0, 3));
             if (dialogInput != null)
@@ -1305,7 +1305,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_17()
+        private void Method17()
         {
             EllipseWithWidthHeight dialogInput = DialogHelper.GetDialogInput(new EllipseWithWidthHeight(MousePoint, 100.0, 50.0));
             if (dialogInput != null)
@@ -1316,7 +1316,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_18()
+        private void Method18()
         {
             CircleParameter dialogInput = DialogHelper.GetDialogInput(new CircleParameter(MousePoint, 100.0));
             if (dialogInput != null)

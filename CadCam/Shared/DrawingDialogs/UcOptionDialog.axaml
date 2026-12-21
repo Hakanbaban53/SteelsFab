@@ -147,10 +147,10 @@
   </UserControl.Styles>
   <DockPanel LastChildFill="True">
     <WrapPanel Name="workflowActions" DockPanel.Dock="Bottom" HorizontalAlignment="Right">
-      <Button Classes="application-dialog" Name="btnBack" MinWidth="80" Margin="4,5,0,0" Content="{DynamicResource Back}" Click="btnBack_Click" />
-      <Button Classes="application-dialog" Name="btnNext" MinWidth="80" Margin="4,5,0,0" IsDefault="True" Content="{DynamicResource Next}" Click="btnNext_Click" />
-      <Button Classes="application-dialog" Name="btnUpdate" MinWidth="80" Margin="4,5,0,0" IsDefault="True" Content="{DynamicResource Apply}" Click="btnUpdate_Click" />
-      <Button Classes="application-dialog" Name="btnCancel" MinWidth="80" Margin="4,5,0,0" Content="{DynamicResource Cancel}" Click="btnCancel_Click" />
+      <Button Classes="application-dialog" Name="btnBack" MinWidth="80" Margin="4,5,0,0" Content="{DynamicResource Back}" Click="OnBackClicked" />
+      <Button Classes="application-dialog" Name="btnNext" MinWidth="80" Margin="4,5,0,0" IsDefault="True" Content="{DynamicResource Next}" Click="OnNextClicked" />
+      <Button Classes="application-dialog" Name="btnUpdate" MinWidth="80" Margin="4,5,0,0" IsDefault="True" Content="{DynamicResource Apply}" Click="OnApplyClicked" />
+      <Button Classes="application-dialog" Name="btnCancel" MinWidth="80" Margin="4,5,0,0" Content="{DynamicResource Cancel}" Click="OnCancelClicked" />
     </WrapPanel>
     <Border Name="settingsActions" DockPanel.Dock="Bottom" IsVisible="False" Padding="14,7"
             Background="{DynamicResource ThemeRaised}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0">
@@ -159,10 +159,10 @@
                    Foreground="{DynamicResource ThemeMuted}" VerticalAlignment="Center" />
         <TextBlock Name="settingsSaveStatus" VerticalAlignment="Center" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
         <Button Name="btnCloseSettings" Classes="application-dialog" IsVisible="False" MinHeight="44" MinWidth="80"
-                Margin="8,0,0,0" Content="{DynamicResource CloseSettings}" Click="btnCancel_Click" />
+                Margin="8,0,0,0" Content="{DynamicResource CloseSettings}" Click="OnCancelClicked" />
       </WrapPanel>
     </Border>
-    <TabControl Name="tabControl" SelectionChanged="tabControl_SelectionChanged">
+    <TabControl Name="tabControl" SelectionChanged="OnSettingsTabChanged">
       <TabItem Classes="settings-category" Name="tabDisplay" Header="{DynamicResource Display}">
         <local:DisplaySettings x:Name="displaySettings" />
       </TabItem>

@@ -61,7 +61,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 foreach (CAMShapeTool item in ienumerable_0.Cast<CAMShapeTool>())
                 {
-                    UnitPoint unitPoint = smethod_0(item.CAMShapeParam.ClosedShapeOuterLayer, unitPoint_1);
+                    UnitPoint unitPoint = Smethod0(item.CAMShapeParam.ClosedShapeOuterLayer, unitPoint_1);
                     if (!(unitPoint == UnitPoint.Empty))
                     {
                         unitPoint_1 = unitPoint;
@@ -73,7 +73,7 @@ namespace SteelsCAM.CadCam.Command
             if (cAMShapeTool != null)
             {
                 LeadHelper.SetLeadValidationParameters();
-                UnitPoint unitPoint2 = smethod_0(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, unitPoint_1);
+                UnitPoint unitPoint2 = Smethod0(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, unitPoint_1);
                 if (!(unitPoint2 == UnitPoint.Empty))
                 {
                     wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -86,7 +86,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private static UnitPoint smethod_0(CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_1)
+        private static UnitPoint Smethod0(CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_1)
         {
             RectangleF boundingBox = closeShapeTool_0.BoundingBox;
             double double_ = (boundingBox.Height > boundingBox.Width) ? boundingBox.Height : boundingBox.Width;

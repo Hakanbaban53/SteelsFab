@@ -143,30 +143,29 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            foreach (IDrawObject item in from offsetData_0 in data.OffsetDrawObjs
-                                         select new Class2615<OffsetCadParameter.OffsetData, IDrawObject>(offsetData_0, offsetData_0.DrawingObject) into class2615_0
-                                         select smethod_0(class2615_0.drawObj, class2615_0.offsetLine.OffsetBy, class2615_0.offsetLine.OffsetSide, CurrentCanvas) into idrawObject_0
-                                         where idrawObject_0 != null
-                                         select idrawObject_0)
+            foreach (OffsetCadParameter.OffsetData offset in data.OffsetDrawObjs)
             {
-                item.IsSelected = false;
-                CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, item);
+                if (Smethod0(offset.DrawingObject, offset.OffsetBy, offset.OffsetSide, CurrentCanvas) is { } shape)
+                {
+                    shape.IsSelected = false;
+                    CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, shape);
+                }
             }
         }
 
-        private static IDrawObject? smethod_0(IDrawObject idrawObject_0, double double_0, UnitPoint unitPoint_1, ICanvas icanvas_0)
+        private static IDrawObject? Smethod0(IDrawObject idrawObject_0, double double_0, UnitPoint unitPoint_1, ICanvas icanvas_0)
         {
             return idrawObject_0.ObjectType switch
             {
-                CommonEnums.eShape.Point => smethod_9(idrawObject_0 as PointTool, double_0, unitPoint_1),
-                CommonEnums.eShape.Oval => smethod_6(idrawObject_0 as OvalTool, double_0, unitPoint_1, icanvas_0),
+                CommonEnums.eShape.Point => Smethod9(idrawObject_0 as PointTool, double_0, unitPoint_1),
+                CommonEnums.eShape.Oval => Smethod6(idrawObject_0 as OvalTool, double_0, unitPoint_1, icanvas_0),
                 CommonEnums.eShape.Spline => Smethod1(idrawObject_0 as SplineTool, double_0, unitPoint_1),
                 CommonEnums.eShape.Line => Smethod2(idrawObject_0 as LineTool, double_0, unitPoint_1),
-                CommonEnums.eShape.Arc => smethod_3(idrawObject_0 as ArcTool, double_0, unitPoint_1),
+                CommonEnums.eShape.Arc => Smethod3(idrawObject_0 as ArcTool, double_0, unitPoint_1),
                 CommonEnums.eShape.Rectangle => Smethod5(idrawObject_0 as RectangleTool, double_0, unitPoint_1, icanvas_0),
                 CommonEnums.eShape.PolyLine => Smethod8(idrawObject_0 as PolyLineTool, double_0, unitPoint_1),
-                CommonEnums.eShape.Circle or CommonEnums.eShape.Ellipse or CommonEnums.eShape.Polygon or CommonEnums.eShape.ClosedShape => smethod_7(idrawObject_0, double_0, unitPoint_1),
-                CommonEnums.eShape.Arc3 => smethod_4(idrawObject_0 as Arc3Tool, double_0, unitPoint_1),
+                CommonEnums.eShape.Circle or CommonEnums.eShape.Ellipse or CommonEnums.eShape.Polygon or CommonEnums.eShape.ClosedShape => Smethod7(idrawObject_0, double_0, unitPoint_1),
+                CommonEnums.eShape.Arc3 => Smethod4(idrawObject_0 as Arc3Tool, double_0, unitPoint_1),
                 CommonEnums.eShape.Text => throw new NotImplementedException(),
                 CommonEnums.eShape.LeadInLeadOut => throw new NotImplementedException(),
                 CommonEnums.eShape.CAMShape => throw new NotImplementedException(),
@@ -252,7 +251,7 @@ namespace SteelsCAM.CadCam.Command
                 double double_2 = ConversionHelper.DegressToRadians(lineParam.Angle) + double_1;
                 UnitPoint unitPoint4 = LineHelper.LineMidpoint(lineParam.StartPoint, lineParam.EndPoint);
                 UnitPoint unitPoint_4 = HitUtil.LineEndpoint(unitPoint4, double_2, double_0);
-                LineTool item2 = Smethod2(lineTool5, double_0, unitPoint_4);
+                LineTool? item2 = Smethod2(lineTool5, double_0, unitPoint_4);
                 list_0.Add(item2);
             });
             UnitPoint startPoint = list_0.First().LineParam.StartPoint;
@@ -312,14 +311,14 @@ namespace SteelsCAM.CadCam.Command
             return null;
         }
 
-        private static ArcTool smethod_3(ArcTool arcTool_0, double double_0, UnitPoint unitPoint_1)
+        private static ArcTool Smethod3(ArcTool arcTool_0, double double_0, UnitPoint unitPoint_1)
         {
             double num = PointHelper.Distance(arcTool_0.ArcParam.CenterPoint, unitPoint_1);
             CloseShapeTool closeShape = CloseShapeTool.CreateCloseShapeFromDrawObject(arcTool_0);
             return arcTool_0.Offset(double_0, num < arcTool_0.ArcParam.Radius, closeShape) as ArcTool;
         }
 
-        private static Arc3Tool smethod_4(Arc3Tool arc3Tool_0, double double_0, UnitPoint unitPoint_1)
+        private static Arc3Tool Smethod4(Arc3Tool arc3Tool_0, double double_0, UnitPoint unitPoint_1)
         {
             double num = PointHelper.Distance(arc3Tool_0.Arc3Param.CenterPoint, unitPoint_1);
             CloseShapeTool closeShape = CloseShapeTool.CreateCloseShapeFromDrawObject(arc3Tool_0);
@@ -332,13 +331,13 @@ namespace SteelsCAM.CadCam.Command
             return rectangleTool_0.Offset(double_0, isInsideOffset, null) as RectangleTool;
         }
 
-        private static OvalTool? smethod_6(OvalTool ovalTool_0, double double_0, UnitPoint unitPoint_1, ICanvas icanvas_0)
+        private static OvalTool? Smethod6(OvalTool ovalTool_0, double double_0, UnitPoint unitPoint_1, ICanvas icanvas_0)
         {
             bool isInsideOffset = Smethod11(ovalTool_0, unitPoint_1, icanvas_0.CoOrdinateSys.GetHitWidth());
             return ovalTool_0.Offset(double_0, isInsideOffset, null) as OvalTool;
         }
 
-        private static IDrawObject? smethod_7(IDrawObject idrawObject_0, double double_0, UnitPoint unitPoint_1)
+        private static IDrawObject? Smethod7(IDrawObject idrawObject_0, double double_0, UnitPoint unitPoint_1)
         {
             if (idrawObject_0 is CloseShapeTool closeShapeTool)
             {
@@ -361,7 +360,7 @@ namespace SteelsCAM.CadCam.Command
             return polyLineTool_0.Offset(double_0, isInsideOffset, closeShapeTool) as PolyLineTool;
         }
 
-        private static PointTool smethod_9(PointTool pointTool_0, double double_0, UnitPoint unitPoint_1)
+        private static PointTool Smethod9(PointTool pointTool_0, double double_0, UnitPoint unitPoint_1)
         {
             PointTool pointTool = (PointTool)pointTool_0.Clone();
             double double_1 = LineHelper.LineAngleR(pointTool.PointParam.Point, unitPoint_1, 0.0);

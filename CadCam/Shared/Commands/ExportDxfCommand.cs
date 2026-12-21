@@ -10,6 +10,8 @@ namespace SteelsCAM.CadCam.Command
 {
     public class ExportDxfCommand : GenerateFileBaseCommand
     {
+        private readonly object saveLock = new();
+
         private CamCanvas camCanvas;
 
         public override void Execute()
@@ -19,12 +21,12 @@ namespace SteelsCAM.CadCam.Command
                 CurrentCanvas.SetCommand(new NoneCommand());
                 camCanvas = CurrentCanvas as CamCanvas;
                 camCanvas.DisableMouseMove();
-                method_2(IsQuickExport);
+                Method2(IsQuickExport);
                 camCanvas.EnableMouseMove();
             }
         }
 
-        private void method_2(bool bool_4 = false)
+        private void Method2(bool bool_4 = false)
         {
             camCanvas.NewDrawingObject = null;
             camCanvas.MCommandHelper.HandleCancelMove();
@@ -54,32 +56,31 @@ namespace SteelsCAM.CadCam.Command
                     camCanvas.RebuildCanvasGeometry();
                     string_3 = GenerateFileNameToSave(wpfcamCanvas_0, string_1, int_0, flag, "dxf", sheetInfo_0);
                 }
-                method_3(wpfcamCanvas_0, string_3);
+                Method3(wpfcamCanvas_0, string_3);
             }, (wpfcamCanvas_0, sheetInfo_0, int_0) =>
             {
                 SheetHelper.LoadCanvasFromSheetInfo(sheetInfo_0, wpfcamCanvas_0);
                 camCanvas.RebuildCanvasGeometry();
                 bool bool_5 = wpfcamCanvas_0.MultiSheetFileNames.Count > 1;
                 string string_3 = GenerateFileNameToSave(wpfcamCanvas_0, string_1, int_0, bool_5, "dxf", sheetInfo_0);
-                method_3(wpfcamCanvas_0, string_3);
+                Method3(wpfcamCanvas_0, string_3);
             }, bool0: true);
             Avalonia.Controls.Window? parentWindow = CurrentCanvas.GetOwnerWindow();
             _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
         }
 
-        private void method_3(CamCanvas wpfcamCanvas_0, string string_3)
+        private void Method3(CamCanvas wpfcamCanvas_0, string string_3)
         {
             if (wpfcamCanvas_0.CurrentSheetReplicateCount == 0 || string.IsNullOrEmpty(string_3))
             {
                 return;
             }
-            lock (this)
+            lock (saveLock)
             {
-                List<IDrawObject> list_0 = [.. wpfcamCanvas_0.DataModel.ActiveDrawingObjects.Where(idrawObject_0 => idrawObject_0 is CAMShapeTool).SelectMany(idrawObject_0 =>
+                List<IDrawObject> list_0 = [.. wpfcamCanvas_0.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>().SelectMany(shape =>
                 {
-                    CAMShapeTool? cAMShapeTool = idrawObject_0 as CAMShapeTool;
-                    List<IDrawObject> drawingObjects = cAMShapeTool.GetDrawingObjects();
-                    drawingObjects.AddRange(BevelShapeHelper.Smethod15(cAMShapeTool));
+                    List<IDrawObject> drawingObjects = shape.GetDrawingObjects();
+                    drawingObjects.AddRange(BevelShapeHelper.Smethod15(shape));
                     return drawingObjects;
                 })];
                 if (!wpfcamCanvas_0.DataModel.DimensionLayer.Objects.IsNullOrEmpty())

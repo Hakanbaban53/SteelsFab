@@ -19,7 +19,7 @@ namespace SteelsCAM.CadCam.Command
                         method_1();
                         break;
                     case CommandEnums.CommandSenderType.MouseUp:
-                        method_2();
+                        Method2();
                         break;
                     case CommandEnums.CommandSenderType.None:
                     case CommandEnums.CommandSenderType.MouseDownRight:
@@ -37,7 +37,7 @@ namespace SteelsCAM.CadCam.Command
                 MousePoint = mousePoint;
                 if (commandSenderType == CommandEnums.CommandSenderType.MouseUp)
                 {
-                    method_2();
+                    Method2();
                 }
                 CurrentCanvas.DoInvalidate();
             }
@@ -68,15 +68,15 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_2()
+        private void Method2()
         {
             if (CurrentCanvas.SelectionRectangle != null)
             {
-                method_3(CurrentCanvas.SelectionRectangle.ScreenRect());
+                Method3(CurrentCanvas.SelectionRectangle.ScreenRect());
             }
         }
 
-        private void method_3(RectangleF rectangleF_0)
+        private void Method3(RectangleF rectangleF_0)
         {
             CurrentCanvas.DirectXCanvas.FitToWindow(rectangleF_0);
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
@@ -86,7 +86,7 @@ namespace SteelsCAM.CadCam.Command
 
         public void ZoomParticularBoundingArea(RectangleF rectangleF0)
         {
-            method_3(rectangleF0);
+            Method3(rectangleF0);
         }
     }
 }

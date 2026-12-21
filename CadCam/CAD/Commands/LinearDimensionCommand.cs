@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam.Command
             private UnitPoint unitPoint_0;
 
             [field: CompilerGenerated]
-            public IDrawObject IDrawObject_0
+            public required IDrawObject IDrawObject_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -68,12 +68,12 @@ namespace SteelsCAM.CadCam.Command
 
         public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
         {
-            method_3(mousePoint, commandSenderType);
+            Method3(mousePoint, commandSenderType);
         }
 
         public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
         {
-            method_3(mousePoint, commandSenderType);
+            Method3(mousePoint, commandSenderType);
         }
 
         public override void Cancel()
@@ -86,7 +86,7 @@ namespace SteelsCAM.CadCam.Command
             if (IsEditMode)
             {
                 CurrentCanvas.NewDrawingObject = ExistingObject.Clone();
-                method_13();
+                Method13();
             }
         }
 
@@ -119,17 +119,17 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.SetStatusBarMessage(empty, string_);
         }
 
-        private void method_3(UnitPoint unitPoint_4, CommandEnums.CommandSenderType commandSenderType_0)
+        private void Method3(UnitPoint unitPoint_4, CommandEnums.CommandSenderType commandSenderType_0)
         {
             if (CanExecute())
             {
                 switch (commandSenderType_0)
                 {
                     case CommandEnums.CommandSenderType.MouseMove:
-                        method_5(unitPoint_4);
+                        Method5(unitPoint_4);
                         break;
                     case CommandEnums.CommandSenderType.MouseUp:
-                        method_4(unitPoint_4);
+                        Method4(unitPoint_4);
                         break;
                     case CommandEnums.CommandSenderType.None:
                     case CommandEnums.CommandSenderType.MouseDown:
@@ -142,22 +142,22 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_4(UnitPoint unitPoint_4)
+        private void Method4(UnitPoint unitPoint_4)
         {
             if (!IsEditMode)
             {
                 switch (CurrentCommandStatusExtended)
                 {
                     case CommandEnums.CommandStatusExtended.Step1:
-                        if (method_6(unitPoint_4, CommandEnums.CommandStatusExtended.Step1))
+                        if (Method6(unitPoint_4, CommandEnums.CommandStatusExtended.Step1))
                         {
                             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
                         }
                         break;
                     case CommandEnums.CommandStatusExtended.Step2:
-                        if (method_6(unitPoint_4, CommandEnums.CommandStatusExtended.Step2))
+                        if (Method6(unitPoint_4, CommandEnums.CommandStatusExtended.Step2))
                         {
-                            method_7(unitPoint_4);
+                            Method7(unitPoint_4);
                             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step3;
                         }
                         break;
@@ -180,13 +180,13 @@ namespace SteelsCAM.CadCam.Command
                 switch (CurrentCommandStatusExtended)
                 {
                     case CommandEnums.CommandStatusExtended.Step1:
-                        method_14(unitPoint_4);
+                        Method14(unitPoint_4);
                         break;
                     case CommandEnums.CommandStatusExtended.Step2:
                         Method15(unitPoint_4);
                         break;
                     case CommandEnums.CommandStatusExtended.Step3:
-                        method_16(unitPoint_4);
+                        Method16(unitPoint_4);
                         break;
                     case CommandEnums.CommandStatusExtended.None:
                     case CommandEnums.CommandStatusExtended.Select:
@@ -199,23 +199,23 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_5(UnitPoint unitPoint_4)
+        private void Method5(UnitPoint unitPoint_4)
         {
             if (!IsEditMode)
             {
                 if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3)
                 {
-                    method_9(unitPoint_4);
+                    Method9(unitPoint_4);
                 }
             }
             else if (CurrentCanvas.NewDrawingObject != null && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3)
             {
-                method_10(unitPoint_4);
+                Method10(unitPoint_4);
             }
             unitPoint_3 = unitPoint_4;
         }
 
-        private bool method_6(UnitPoint unitPoint_4, CommandEnums.CommandStatusExtended commandStatusExtended_1)
+        private bool Method6(UnitPoint unitPoint_4, CommandEnums.CommandStatusExtended commandStatusExtended_1)
         {
             IDrawObject drawingObjectToMeasure = GetDrawingObjectToMeasure(unitPoint_4, CurrentCanvas);
             IDrawObject childDrawingObject = GetChildDrawingObject(unitPoint_4, drawingObjectToMeasure, CurrentCanvas);
@@ -251,7 +251,7 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private void method_7(UnitPoint unitPoint_4)
+        private void Method7(UnitPoint unitPoint_4)
         {
             if (class981_0 != null && class981_1 != null)
             {
@@ -318,7 +318,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_9(UnitPoint unitPoint_4)
+        private void Method9(UnitPoint unitPoint_4)
         {
             if (CurrentCanvas.NewDrawingObject == null)
             {
@@ -332,7 +332,7 @@ namespace SteelsCAM.CadCam.Command
                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                 return;
             }
-            CommonEnums.DimensionType dimensionType2 = method_11(dimensionType, unitPoint_4, unitPoint_1, unitPoint_2);
+            CommonEnums.DimensionType dimensionType2 = Method11(dimensionType, unitPoint_4, unitPoint_1, unitPoint_2);
             if (dimensionType == dimensionType2)
             {
                 dimensionToolV.UpdateDimensionTool(unitPoint_4);
@@ -343,11 +343,11 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_10(UnitPoint unitPoint_4)
+        private void Method10(UnitPoint unitPoint_4)
         {
             if (CurrentCanvas.NewDrawingObject is CompositeDimensionTool { DimensionType: var dimensionType } dimensionToolV)
             {
-                CommonEnums.DimensionType dimensionType2 = method_11(dimensionType, unitPoint_4, unitPoint_1, unitPoint_2);
+                CommonEnums.DimensionType dimensionType2 = Method11(dimensionType, unitPoint_4, unitPoint_1, unitPoint_2);
                 if (dimensionType == dimensionType2)
                 {
                     dimensionToolV.UpdateDimensionTool(unitPoint_4);
@@ -359,7 +359,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private CommonEnums.DimensionType method_11(CommonEnums.DimensionType dimensionType_0, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
+        private CommonEnums.DimensionType Method11(CommonEnums.DimensionType dimensionType_0, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
         {
             if (!bool_4)
             {
@@ -392,7 +392,7 @@ namespace SteelsCAM.CadCam.Command
             bool_4 = true;
         }
 
-        private void method_13()
+        private void Method13()
         {
             try
             {
@@ -407,7 +407,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_14(UnitPoint unitPoint_4)
+        private void Method14(UnitPoint unitPoint_4)
         {
             try
             {
@@ -417,7 +417,7 @@ namespace SteelsCAM.CadCam.Command
                     unitPoint_1 = unitPoint_4;
                     unitPoint_2 = new UnitPoint(LocalDimensionInputParameter.Xe, LocalDimensionInputParameter.Ye);
                     unitPoint_3 = new UnitPoint(LocalDimensionInputParameter.XLocationPoint, LocalDimensionInputParameter.YLocationPoint);
-                    class981_0 = method_17(unitPoint_1);
+                    class981_0 = Method17(unitPoint_1);
                     LocalDimensionInputParameter.Xs = unitPoint_4.XWhole;
                     LocalDimensionInputParameter.Ys = unitPoint_4.YWhole;
                     newDimensionTool = Method19(unitPoint_3);
@@ -449,7 +449,7 @@ namespace SteelsCAM.CadCam.Command
                     unitPoint_1 = new UnitPoint(LocalDimensionInputParameter.Xs, LocalDimensionInputParameter.Ys);
                     unitPoint_2 = unitPoint_4;
                     unitPoint_3 = new UnitPoint(LocalDimensionInputParameter.XLocationPoint, LocalDimensionInputParameter.YLocationPoint);
-                    class981_1 = method_17(unitPoint_2);
+                    class981_1 = Method17(unitPoint_2);
                     LocalDimensionInputParameter.Xe = unitPoint_4.XWhole;
                     LocalDimensionInputParameter.Ye = unitPoint_4.YWhole;
                     newDimensionTool = Method19(unitPoint_3);
@@ -471,7 +471,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_16(UnitPoint unitPoint_4)
+        private void Method16(UnitPoint unitPoint_4)
         {
             try
             {
@@ -505,11 +505,11 @@ namespace SteelsCAM.CadCam.Command
             unitPoint_1 = unitPoint;
             unitPoint_2 = unitPoint2;
             unitPoint_3 = unitPoint3;
-            class981_0 = method_17(unitPoint_1);
-            class981_1 = method_17(unitPoint_2);
+            class981_0 = Method17(unitPoint_1);
+            class981_1 = Method17(unitPoint_2);
         }
 
-        private Class981 method_17(UnitPoint unitPoint_4)
+        private Class981 Method17(UnitPoint unitPoint_4)
         {
             IDrawObject drawingObjectToMeasure = GetDrawingObjectToMeasure(unitPoint_4, CurrentCanvas);
             IDrawObject childDrawingObject = GetChildDrawingObject(unitPoint_4, drawingObjectToMeasure, CurrentCanvas);
@@ -559,13 +559,13 @@ namespace SteelsCAM.CadCam.Command
             bool result = false;
             if (IsPointChanged(step1, unitPoint_))
             {
-                class981_0 = method_17(unitPoint_);
+                class981_0 = Method17(unitPoint_);
                 unitPoint_1 = unitPoint_;
                 result = true;
             }
             if (IsPointChanged(step2, unitPoint_2))
             {
-                class981_1 = method_17(unitPoint_2);
+                class981_1 = Method17(unitPoint_2);
                 this.unitPoint_2 = unitPoint_2;
                 result = true;
             }
@@ -577,7 +577,7 @@ namespace SteelsCAM.CadCam.Command
             return result;
         }
 
-        private static void method_18(CompositeDimensionTool dimensionToolV7_1, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
+        private static void Method18(CompositeDimensionTool dimensionToolV7_1, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
         {
             if (dimensionToolV7_1.ShapeParam is HorizontalDimensionParameter)
             {
@@ -606,7 +606,7 @@ namespace SteelsCAM.CadCam.Command
                 unitPoint_1 = class981_0.Point;
                 unitPoint_2 = class981_1.Point;
                 CommonEnums.DimensionType dimensionType = ExistingObject.DimensionType;
-                CommonEnums.DimensionType dimensionType_ = method_11(dimensionType, unitPoint_4, unitPoint_1, unitPoint_2);
+                CommonEnums.DimensionType dimensionType_ = Method11(dimensionType, unitPoint_4, unitPoint_1, unitPoint_2);
                 return Method20(dimensionType_, unitPoint_4);
             }
             return null;
@@ -644,7 +644,7 @@ namespace SteelsCAM.CadCam.Command
             if (newDimensionTool != null)
             {
                 CurrentCanvas.NewDrawingObject = newDimensionTool;
-                method_18(newDimensionTool, unitPoint_1, unitPoint_2, unitPoint_3);
+                Method18(newDimensionTool, unitPoint_1, unitPoint_2, unitPoint_3);
                 if (LocalDimensionInputParameter.DimensionType != newDimensionTool.DimensionType)
                 {
                     LocalDimensionInputParameter.DimensionType = newDimensionTool.DimensionType;

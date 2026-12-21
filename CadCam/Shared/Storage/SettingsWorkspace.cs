@@ -60,11 +60,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             finishTextEdit?.Invoke();
             if (tabPdfSettings.IsSelected)
             {
-                _ = dgvShapeDetails.CommitEdit();
+                _ = DgvShapeDetails.CommitEdit();
             }
             else if (tabExcelSettings.IsSelected)
             {
-                _ = dgvExShapeDetails.CommitEdit();
+                _ = DgvExShapeDetails.CommitEdit();
             }
 
             if (workspaceChanged)
@@ -111,14 +111,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             ConnectSnapSettings();
             ConnectCuttingSettings();
             ConnectTolerancesAndFiles();
-            if (tabLeadInLeadOut.IsEnabled && tabLeadInLeadOut.IsVisible && leadSettings.MaterialThicknessId >= 0)
+            if (tabLeadInLeadOut.IsEnabled && tabLeadInLeadOut.IsVisible && LeadSettings.MaterialThicknessId >= 0)
             {
                 ConnectLeadSettings(alternative: false);
                 ConnectLeadSettings(alternative: true);
-                leadSettings.RestoreWorkspaceFormulas = RestoreWorkspaceLeadFormulas;
+                LeadSettings.RestoreWorkspaceFormulas = RestoreWorkspaceLeadFormulas;
             }
-            dgvShapeDetails.CellEditEnded += PartNotesEdited;
-            dgvExShapeDetails.CellEditEnded += PartNotesEdited;
+            DgvShapeDetails.CellEditEnded += PartNotesEdited;
+            DgvExShapeDetails.CellEditEnded += PartNotesEdited;
         }
 
         internal void UseTouchLayout()
@@ -148,11 +148,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             if (e.EditAction == Av.DataGridEditAction.Commit)
             {
-                method_39();
+                Method39();
             }
         }
 
-        private void SetSettingsStatus(string message, bool error = false)
+        private void SetSettingsStatus(string? message, bool error = false)
         {
             settingsSaveStatus.Text = message;
             Av.ToolTip.SetTip(settingsSaveStatus, null);
@@ -219,7 +219,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     {
                         workspaceChanged = true;
                         onCommitted?.Invoke();
-                        SetSettingsStatus(workspaceUnitChanged && ReferenceEquals(editor, cmbMeasurementUnit)
+                        SetSettingsStatus(workspaceUnitChanged && ReferenceEquals(editor, CmbMeasurementUnit)
                             && tabLeadInLeadOut.IsVisible
                             ? SettingsText("Settings.ReopenForNewLeadUnits")
                             : SettingsText("Settings.Saved"));
@@ -317,13 +317,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }, read, write, defaultValue: defaultValue, scope: scope, onCommitted: onCommitted);
         }
 
-        private static (bool Valid, double Value) ReadNumber(string text, double minimum = 0, double maximum = double.MaxValue)
+        private static (bool Valid, double Value) ReadNumber(string? text, double minimum = 0, double maximum = double.MaxValue)
         {
             bool valid = TryReadNumber(text, out double value) && value >= minimum && value <= maximum;
             return (valid, value);
         }
 
-        private static bool TryReadNumber(string text, out double value)
+        private static bool TryReadNumber(string? text, out double value)
         {
             return double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out value) ||
             double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentUICulture, out value) ||
@@ -356,13 +356,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void ApplyWorkspaceLanguage()
         {
-            currentLanguage = Configuration.GetConfiguration().CurrentLanguage.ToString();
+            CurrentLanguage = Configuration.GetConfiguration().CurrentLanguage.ToString();
             synchronizingSettings = true;
             try
             {
-                ApplyOptionLanguage(currentLanguage);
+                ApplyOptionLanguage(CurrentLanguage);
                 Method26();
-                cmbLanguage.SelectedValue = currentLanguage;
+                CmbLanguage.SelectedValue = CurrentLanguage;
             }
             finally { synchronizingSettings = false; }
             UpdateWorkspaceResetHint();
@@ -383,25 +383,25 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     SceneRenderingPreference.Save(mode);
                     return true;
                 });
-            Check(chkShowRuler, s => s.IsRulerVisible, (s, v) => s.IsRulerVisible = v);
-            Check(chkShowCrossHairLines, s => s.IsCrossHairLinesVisible, (s, v) => s.IsCrossHairLinesVisible = v);
-            Check(chkIsFillPartsDisplay, s => s.IsFillPartsWithColor, (s, v) => s.IsFillPartsWithColor = v);
-            Check(chkReverseZoom, s => s.IsReverseZoom, (s, v) => s.IsReverseZoom = v);
-            Number(txtPointRadius, s => s.PointRadius, (s, v) => s.PointRadius = v);
+            Check(ChkShowRuler, s => s.IsRulerVisible, (s, v) => s.IsRulerVisible = v);
+            Check(ChkShowCrossHairLines, s => s.IsCrossHairLinesVisible, (s, v) => s.IsCrossHairLinesVisible = v);
+            Check(ChkIsFillPartsDisplay, s => s.IsFillPartsWithColor, (s, v) => s.IsFillPartsWithColor = v);
+            Check(ChkReverseZoom, s => s.IsReverseZoom, (s, v) => s.IsReverseZoom = v);
+            Number(TxtPointRadius, s => s.PointRadius, (s, v) => s.PointRadius = v);
             if (Classes.Contains("touch"))
             {
-                TextInputOptions.SetContentType(txtZoomFactor, TextInputContentType.Number);
+                TextInputOptions.SetContentType(TxtZoomFactor, TextInputContentType.Number);
             }
 
-            Text(txtZoomFactor, ReadPositiveInteger, s => s.ZoomFactor, (s, v) => s.ZoomFactor = v);
-            Choice(cmbRulerStyle, () => cmbRulerStyle.SelectedIndex == 0 ? CommonEnums.RulerStyle.Thin : CommonEnums.RulerStyle.Thick,
-                value => cmbRulerStyle.SelectedIndex = value == CommonEnums.RulerStyle.Thin ? 0 : 1,
+            Text(TxtZoomFactor, ReadPositiveInteger, s => s.ZoomFactor, (s, v) => s.ZoomFactor = v);
+            Choice(CmbRulerStyle, () => CmbRulerStyle.SelectedIndex == 0 ? CommonEnums.RulerStyle.Thin : CommonEnums.RulerStyle.Thick,
+                value => CmbRulerStyle.SelectedIndex = value == CommonEnums.RulerStyle.Thin ? 0 : 1,
                 s => s.RulerStyle, (s, v) => s.RulerStyle = v);
-            Choice(cmbLanguage, () => (CommonEnums.eLanguare)Enum.Parse(typeof(CommonEnums.eLanguare), (string?)cmbLanguage.SelectedValue),
-                value => cmbLanguage.SelectedValue = value.ToString(), s => s.CurrentLanguage, (s, v) => s.CurrentLanguage = v,
+            Choice(CmbLanguage, () => (CommonEnums.eLanguare)Enum.Parse(typeof(CommonEnums.eLanguare), (string?)CmbLanguage.SelectedValue),
+                value => CmbLanguage.SelectedValue = value.ToString(), s => s.CurrentLanguage, (s, v) => s.CurrentLanguage = v,
                 onCommitted: ApplyWorkspaceLanguage);
-            Choice(cmbMeasurementUnit, () => (CommonEnums.eMeasurementUnit)cmbMeasurementUnit.SelectedIndex,
-                value => cmbMeasurementUnit.SelectedIndex = (int)value, s => s.MeasurementUnit, null,
+            Choice(CmbMeasurementUnit, () => (CommonEnums.eMeasurementUnit)CmbMeasurementUnit.SelectedIndex,
+                value => CmbMeasurementUnit.SelectedIndex = (int)value, s => s.MeasurementUnit, null,
                 () => CommonEnums.eMeasurementUnit.MM, unit =>
                 {
                     if (!preferenceSession.CommitUnit(unit))
@@ -418,12 +418,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     }
                     finally { synchronizingSettings = false; }
                     workspaceUnitChanged = true;
-                    leadSettings.IsEnabled = false;
+                    LeadSettings.IsEnabled = false;
                     return true;
                 });
-            Text(txtExportDirectoryPath, ReadDirectory, s => s.ExportDirectoryPath, (s, v) => s.ExportDirectoryPath = v,
+            Text(TxtExportDirectoryPath, ReadDirectory, s => s.ExportDirectoryPath, (s, v) => s.ExportDirectoryPath = v,
                 onExternalEdit: save => saveExportDirectory = save);
-            Text(txtNestFileLocation, ReadDirectory, s => s.SheetStockHoldingDirectoryPath, (s, v) => s.SheetStockHoldingDirectoryPath = v,
+            Text(TxtNestFileLocation, ReadDirectory, s => s.SheetStockHoldingDirectoryPath, (s, v) => s.SheetStockHoldingDirectoryPath = v,
                 onExternalEdit: save => saveNestDirectory = save);
             ConnectCanvasColors();
         }
@@ -441,15 +441,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void ConnectReportSettings()
         {
-            Text(txtCustomerName, value => (true, value), s => s.PdfExportSettings.CustomerName, (s, v) => s.PdfExportSettings.CustomerName = v);
-            Connect(cpPdfNumberColor, () => cpPdfNumberColor.Color, value => cpPdfNumberColor.Color = value,
-                save => cpPdfNumberColor.ColorChanged += (sender, args) => save(),
+            Text(TxtCustomerName, value => (true, value), s => s.PdfExportSettings.CustomerName, (s, v) => s.PdfExportSettings.CustomerName = v);
+            Connect(CpPdfNumberColor, () => CpPdfNumberColor.Color, value => CpPdfNumberColor.Color = value,
+                save => CpPdfNumberColor.ColorChanged += (sender, args) => save(),
                 s => s.PdfExportSettings.NumbersFillColor, (s, v) => s.PdfExportSettings.NumbersFillColor = v);
-            Connect(cpExcelNumberColor, () => cpExcelNumberColor.Color, value => cpExcelNumberColor.Color = value,
-                save => cpExcelNumberColor.ColorChanged += (sender, args) => save(),
+            Connect(CpExcelNumberColor, () => CpExcelNumberColor.Color, value => CpExcelNumberColor.Color = value,
+                save => CpExcelNumberColor.ColorChanged += (sender, args) => save(),
                 s => s.ExcelExportSettings.NumbersFillColor, (s, v) => s.ExcelExportSettings.NumbersFillColor = v);
             ConnectReportChecks();
-            setLogoResetEnabled = AddResetMenu(btnLogo, () => SaveWorkspaceLogo(null));
+            setLogoResetEnabled = AddResetMenu(BtnLogo, () => SaveWorkspaceLogo(null));
             setLogoResetEnabled(!string.IsNullOrEmpty(Configuration.GetConfiguration().PdfExportSettings.GetCustomerLogoLocalValue()));
         }
 
@@ -487,17 +487,17 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void ConnectSnapSettings()
         {
             ConnectSnapChecks();
-            RadioPair(rbAutomatic, rbShiftToAcquire, s => s.SnapPointSettings.IsAcquisitionModeAutomatic,
+            RadioPair(RbAutomatic, RbShiftToAcquire, s => s.SnapPointSettings.IsAcquisitionModeAutomatic,
                 (s, v) => s.SnapPointSettings.IsAcquisitionModeAutomatic = v);
-            RadioPair(rbTrackOrthogonalOnly, rbTrackAllPolarAngles, s => s.SnapPointSettings.TrackOrthogonallyOnly,
+            RadioPair(RbTrackOrthogonalOnly, RbTrackAllPolarAngles, s => s.SnapPointSettings.TrackOrthogonallyOnly,
                 (s, v) => s.SnapPointSettings.TrackOrthogonallyOnly = v);
-            Number(txtPolarDistance, s => s.SnapPointSettings.PolarDistance, (s, v) => s.SnapPointSettings.PolarDistance = v);
-            Connect(lbIncrementTrackAngles, () => EncodeAngles(lbIncrementTrackAngles.Items.Cast<double>()), encoded =>
+            Number(TxtPolarDistance, s => s.SnapPointSettings.PolarDistance, (s, v) => s.SnapPointSettings.PolarDistance = v);
+            Connect(LbIncrementTrackAngles, () => EncodeAngles(LbIncrementTrackAngles.Items.Cast<double>()), encoded =>
             {
-                lbIncrementTrackAngles.Items.Clear();
+                LbIncrementTrackAngles.Items.Clear();
                 foreach (double value in DecodeAngles(encoded))
                 {
-                    _ = lbIncrementTrackAngles.Items.Add(value);
+                    _ = LbIncrementTrackAngles.Items.Add(value);
                 }
             }, save => saveAngleList = save, s => EncodeAngles(s.SnapPointSettings.IncrementAngles),
                 (s, v) => s.SnapPointSettings.IncrementAngles = DecodeAngles(v));
@@ -530,44 +530,44 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void ConnectCuttingSettings()
         {
-            Check(chkAllowLeadInOutPointOutsideCanvas, s => s.AllowLeadOutsideSheet, (s, v) => s.AllowLeadOutsideSheet = v);
-            Connect(udLeadThickness, () => (double?)udLeadThickness.Value ?? 0, value => udLeadThickness.Value = (decimal)value,
-                save => udLeadThickness.ValueChanged += (sender, args) => save(), s => s.LeadInOutThickness,
+            Check(ChkAllowLeadInOutPointOutsideCanvas, s => s.AllowLeadOutsideSheet, (s, v) => s.AllowLeadOutsideSheet = v);
+            Connect(UdLeadThickness, () => (double?)UdLeadThickness.Value ?? 0, value => UdLeadThickness.Value = (decimal)value,
+                save => UdLeadThickness.ValueChanged += (sender, args) => save(), s => s.LeadInOutThickness,
                 (s, v) => s.LeadInOutThickness = v);
-            Check(chkShowTopBevelObjects, s => s.ShowBevelTopObjects, (s, v) => s.ShowBevelTopObjects = v);
-            Check(chkShowSideBevelObjects, s => s.ShowBevelSideObjects, (s, v) => s.ShowBevelSideObjects = v);
-            Check(chkShowBottomBevelObjects, s => s.ShowBevelBottomObjects, (s, v) => s.ShowBevelBottomObjects = v);
-            Check(chkFillPartsWithColor, s => s.IsFillPartsWithColor, (s, v) => s.IsFillPartsWithColor = v);
-            Connect(chkNewTorchType, () => chkNewTorchType.IsChecked == true, value =>
+            Check(ChkShowTopBevelObjects, s => s.ShowBevelTopObjects, (s, v) => s.ShowBevelTopObjects = v);
+            Check(ChkShowSideBevelObjects, s => s.ShowBevelSideObjects, (s, v) => s.ShowBevelSideObjects = v);
+            Check(ChkShowBottomBevelObjects, s => s.ShowBevelBottomObjects, (s, v) => s.ShowBevelBottomObjects = v);
+            Check(ChkFillPartsWithColor, s => s.IsFillPartsWithColor, (s, v) => s.IsFillPartsWithColor = v);
+            Connect(ChkNewTorchType, () => ChkNewTorchType.IsChecked == true, value =>
             {
-                chkNewTorchType.IsChecked = value;
-                chkOldTorchType.IsChecked = !value;
+                ChkNewTorchType.IsChecked = value;
+                ChkOldTorchType.IsChecked = !value;
             }, save =>
             {
-                chkNewTorchType.IsCheckedChanged += (_, _) => { if (chkNewTorchType.IsChecked == true) { save(); } };
-                chkOldTorchType.IsCheckedChanged += (_, _) => { if (chkOldTorchType.IsChecked == true) { save(); } };
+                ChkNewTorchType.IsCheckedChanged += (_, _) => { if (ChkNewTorchType.IsChecked == true) { save(); } };
+                ChkOldTorchType.IsCheckedChanged += (_, _) => { if (ChkOldTorchType.IsChecked == true) { save(); } };
             }, s => s.IsNewTorch, (s, v) => s.IsNewTorch = v);
-            chkOldTorchType.ContextMenu = chkNewTorchType.ContextMenu;
+            ChkOldTorchType.ContextMenu = ChkNewTorchType.ContextMenu;
 
             if (cuttingPreferenceSession == null)
             {
-                chkManualLeadInput.IsEnabled = chkZeroLeadInOut.IsEnabled = chkUseOffsetFromDatabase.IsEnabled =
-                    txtCuttingOffset.IsEnabled = cmbSimulationKurf.IsEnabled = false;
+                ChkManualLeadInput.IsEnabled = ChkZeroLeadInOut.IsEnabled = ChkUseOffsetFromDatabase.IsEnabled =
+                    TxtCuttingOffset.IsEnabled = CmbSimulationKurf.IsEnabled = false;
                 return;
             }
-            Check(chkManualLeadInput, s => s.UseManualLeadInLeadOutSettings, (s, v) => s.UseManualLeadInLeadOutSettings = v, cuttingPreferenceSession);
-            Check(chkZeroLeadInOut, s => s.PipeZeroLeadInOut, (s, v) => s.PipeZeroLeadInOut = v, cuttingPreferenceSession);
-            Check(chkUseOffsetFromDatabase, s => !s.UseOffsetFromDatabase, (s, v) =>
+            Check(ChkManualLeadInput, s => s.UseManualLeadInLeadOutSettings, (s, v) => s.UseManualLeadInLeadOutSettings = v, cuttingPreferenceSession);
+            Check(ChkZeroLeadInOut, s => s.PipeZeroLeadInOut, (s, v) => s.PipeZeroLeadInOut = v, cuttingPreferenceSession);
+            Check(ChkUseOffsetFromDatabase, s => !s.UseOffsetFromDatabase, (s, v) =>
             {
                 s.UseOffsetFromDatabase = !v;
                 s.CuttingOffset = CatalogKerf(s);
-            }, cuttingPreferenceSession, () => refreshSettings[txtCuttingOffset]());
-            Text(txtCuttingOffset, value => ReadNumber(value), s => s.CuttingOffset, (s, v) => s.CuttingOffset = v,
+            }, cuttingPreferenceSession, () => refreshSettings[TxtCuttingOffset]());
+            Text(TxtCuttingOffset, value => ReadNumber(value), s => s.CuttingOffset, (s, v) => s.CuttingOffset = v,
                 scope: cuttingPreferenceSession, defaultValue: () => CatalogKerf(Configuration.GetConfiguration()));
-            Connect(cmbSimulationKurf, () => double.TryParse(((Av.ComboBoxItem?)cmbSimulationKurf.SelectedItem).Content.ToString(), out double value) ? value : -1,
-                SetSimulationKerfInEditor, save => cmbSimulationKurf.SelectionChanged += (_, _) =>
+            Connect(CmbSimulationKurf, () => double.TryParse(((Av.ComboBoxItem?)CmbSimulationKurf.SelectedItem).Content.ToString(), out double value) ? value : -1,
+                SetSimulationKerfInEditor, save => CmbSimulationKurf.SelectionChanged += (_, _) =>
                 {
-                    if (cmbSimulationKurf.SelectedIndex >= 0)
+                    if (CmbSimulationKurf.SelectedIndex >= 0)
                     {
                         save();
                     }
@@ -585,8 +585,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void ConnectLeadSettings(bool alternative)
         {
-            int thicknessId = leadSettings.MaterialThicknessId;
-            DataRow row = leadSettings.GetLeadRow(alternative);
+            int thicknessId = LeadSettings.MaterialThicknessId;
+            DataRow row = LeadSettings.GetLeadRow(alternative);
             if (row == null)
             {
                 return;
@@ -663,13 +663,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return row.Table.Columns.Cast<DataColumn>()
             .Where(column => column.DataType == typeof(double))
             .ToDictionary(column => column.ColumnName,
-                column => Av.ControlExtensions.FindControl<Av.TextBox>(leadSettings, (alternative ? "txtAlter" : "txtDefault") + column.ColumnName));
+                column => Av.ControlExtensions.FindControl<Av.TextBox>(LeadSettings, (alternative ? "txtAlter" : "txtDefault") + column.ColumnName));
         }
 
         private async void RestoreWorkspaceLeadFormulas()
         {
-            MaterialDataSet.MaterialLeadSettingsRow standard = (MaterialDataSet.MaterialLeadSettingsRow)leadSettings.GetLeadRow(false);
-            MaterialDataSet.MaterialAlternativeLeadSettingsRow alternative = (MaterialDataSet.MaterialAlternativeLeadSettingsRow)leadSettings.GetLeadRow(true);
+            MaterialDataSet.MaterialLeadSettingsRow standard = (MaterialDataSet.MaterialLeadSettingsRow)LeadSettings.GetLeadRow(false);
+            MaterialDataSet.MaterialAlternativeLeadSettingsRow alternative = (MaterialDataSet.MaterialAlternativeLeadSettingsRow)LeadSettings.GetLeadRow(true);
             if (standard == null || alternative == null || workspaceUnitChanged)
             {
                 return;
@@ -681,7 +681,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             synchronizingSettings = true;
             try
             {
-                leadSettings.LoadCalculatedLeadValues();
+                LeadSettings.LoadCalculatedLeadValues();
                 if (!TryReadLeadValues(standardEditors, out Dictionary<string, double> standardValues) ||
                     !TryReadLeadValues(alternativeEditors, out Dictionary<string, double> alternativeValues))
                 {
@@ -689,7 +689,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     return;
                 }
                 saved = await ValidateLeadSpacing().ConfigureAwait(false) && TrySaveSetting(() => MaterialDataProvider.SaveCalculatedLeadValues(
-                    standard, alternative, leadSettings.MaterialThicknessId, standardValues, alternativeValues));
+                    standard, alternative, LeadSettings.MaterialThicknessId, standardValues, alternativeValues));
                 if (saved)
                 {
                     foreach (Action refresh in refreshLeadEditors)
@@ -738,13 +738,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void PublishWorkspaceLeadValues()
         {
             Configuration active = Configuration.GetConfiguration();
-            active.DefaultLeadSettings.InitializeSettingsFromDB(leadSettings.MaterialThicknessId, false, active.IsLaserMachine);
-            active.AlternativeLeadSettings.InitializeSettingsFromDB(leadSettings.MaterialThicknessId, true, active.IsLaserMachine);
+            active.DefaultLeadSettings.InitializeSettingsFromDB(LeadSettings.MaterialThicknessId, false, active.IsLaserMachine);
+            active.AlternativeLeadSettings.InitializeSettingsFromDB(LeadSettings.MaterialThicknessId, true, active.IsLaserMachine);
         }
 
         private IReadOnlyDictionary<string, double> LeadFormulaDefaults()
         {
-            LeadValues formula = leadSettings.ReadLeadFormulaValues() ?? new LeadValues();
+            LeadValues formula = LeadSettings.ReadLeadFormulaValues() ?? new LeadValues();
             int digits = Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM ? 1 : 3;
             return new Dictionary<string, double>
             {
@@ -769,12 +769,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void SetSimulationKerfInEditor(double value)
         {
-            foreach (Av.ComboBoxItem item in cmbSimulationKurf.Items.Cast<Av.ComboBoxItem>())
+            foreach (Av.ComboBoxItem item in CmbSimulationKurf.Items.Cast<Av.ComboBoxItem>())
             {
                 bool numeric = double.TryParse(item.Content.ToString(), out double width);
                 if (numeric ? width.Equals(value) : value < 0)
                 {
-                    cmbSimulationKurf.SelectedItem = item;
+                    CmbSimulationKurf.SelectedItem = item;
                     return;
                 }
             }
@@ -782,107 +782,107 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void ConnectTolerancesAndFiles()
         {
-            Number(txtEssiTolerance, s => s.EssiCodeXYTolerance, (s, v) => s.EssiCodeXYTolerance = v.RoundToSmallPrecision(), double.Epsilon);
-            Number(txtConvertToArcsTolerance, s => s.ConvertToArcsTolerance, (s, v) => s.ConvertToArcsTolerance = v, double.Epsilon);
-            Number(txtDetectErrorTolerance, s => s.ToleranceValue, (s, v) => s.ToleranceValue = v, double.Epsilon);
-            Number(txtReduceNodesTolerance, s => s.ReduceNodesTolerance, (s, v) => s.ReduceNodesTolerance = v, double.Epsilon);
-            Number(txtCAxis, s => s.PipeCAxis, (s, v) => s.PipeCAxis = v, -90, 450);
-            Number(txtDAxisMinvalue, s => s.PipeMinDAxis, (s, v) => s.PipeMinDAxis = v, double.MinValue);
-            Number(txtDAxisMaxvalue, s => s.PipeMaxDAxis, (s, v) => s.PipeMaxDAxis = v, double.MinValue);
+            Number(TxtEssiTolerance, s => s.EssiCodeXYTolerance, (s, v) => s.EssiCodeXYTolerance = v.RoundToSmallPrecision(), double.Epsilon);
+            Number(TxtConvertToArcsTolerance, s => s.ConvertToArcsTolerance, (s, v) => s.ConvertToArcsTolerance = v, double.Epsilon);
+            Number(TxtDetectErrorTolerance, s => s.ToleranceValue, (s, v) => s.ToleranceValue = v, double.Epsilon);
+            Number(TxtReduceNodesTolerance, s => s.ReduceNodesTolerance, (s, v) => s.ReduceNodesTolerance = v, double.Epsilon);
+            Number(TxtCAxis, s => s.PipeCAxis, (s, v) => s.PipeCAxis = v, -90, 450);
+            Number(TxtDAxisMinvalue, s => s.PipeMinDAxis, (s, v) => s.PipeMinDAxis = v, double.MinValue);
+            Number(TxtDAxisMaxvalue, s => s.PipeMaxDAxis, (s, v) => s.PipeMaxDAxis = v, double.MinValue);
             if (cuttingPreferenceSession != null)
             {
-                Number(txtDAIBValue, s => s.DAngleIncreaseByValue, (s, v) => s.DAngleIncreaseByValue = v,
+                Number(TxtDAIBValue, s => s.DAngleIncreaseByValue, (s, v) => s.DAngleIncreaseByValue = v,
                     double.Epsilon, scope: cuttingPreferenceSession);
-                Check(chkMergeLinesHavingSameDangle, s => s.MergeLinesHavingSameDAngle,
+                Check(ChkMergeLinesHavingSameDangle, s => s.MergeLinesHavingSameDAngle,
                     (s, v) => s.MergeLinesHavingSameDAngle = v, cuttingPreferenceSession);
             }
             else
             {
-                txtDAIBValue.IsEnabled = chkMergeLinesHavingSameDangle.IsEnabled = false;
+                TxtDAIBValue.IsEnabled = ChkMergeLinesHavingSameDangle.IsEnabled = false;
             }
-            Number(txtSegmentLength, s => s.PipeSegmentLength, (s, v) => s.PipeSegmentLength = v, double.Epsilon);
-            Check(chkAddNumberCounterForFileName, s => s.PdfExportSettings.IsAddNumberCounterForFileName,
+            Number(TxtSegmentLength, s => s.PipeSegmentLength, (s, v) => s.PipeSegmentLength = v, double.Epsilon);
+            Check(ChkAddNumberCounterForFileName, s => s.PdfExportSettings.IsAddNumberCounterForFileName,
                 (s, v) => s.PdfExportSettings.IsAddNumberCounterForFileName = v, onCommitted: UpdateFilenamePreview);
-            Check(chkExcludeFirstfileFromCounting, s => s.PdfExportSettings.IsExcludeFirstFileFromCounting,
+            Check(ChkExcludeFirstfileFromCounting, s => s.PdfExportSettings.IsExcludeFirstFileFromCounting,
                 (s, v) => s.PdfExportSettings.IsExcludeFirstFileFromCounting = v, onCommitted: UpdateFilenamePreview);
-            Text(txtFileCounter, ReadPositiveInteger, s => s.PdfExportSettings.FileCounterV7,
+            Text(TxtFileCounter, ReadPositiveInteger, s => s.PdfExportSettings.FileCounterV7,
                 (s, v) => s.PdfExportSettings.FileCounterV7 = v, onCommitted: UpdateFilenamePreview);
-            Text(txtSymbolBetweenFileNameAndNumber, text => (text.IndexOfAny(Path.GetInvalidFileNameChars()) < 0, text.Trim()),
+            Text(TxtSymbolBetweenFileNameAndNumber, text => (text.IndexOfAny(Path.GetInvalidFileNameChars()) < 0, text.Trim()),
                 s => s.PdfExportSettings.SymbolBetweenFileNameAndNumber ?? string.Empty,
                 (s, v) => s.PdfExportSettings.SymbolBetweenFileNameAndNumber = v, onCommitted: UpdateFilenamePreview);
         }
 
         private void ConnectCanvasColors()
         {
-            CanvasColor(cpDwColor, "Drawing", s => s.DrawingColor, (s, v) => s.DrawingColor = v);
-            CanvasColor(cpBGColor, "Background", s => s.BackgroundColor, (s, v) => s.BackgroundColor = v);
-            CanvasColor(cpSelColor, "Selection", s => s.SelectedObjectColor, (s, v) => s.SelectedObjectColor = v);
-            CanvasColor(cpMarColor, "Marking", s => s.MarkingColor, (s, v) => s.MarkingColor = v);
-            CanvasColor(cpOpenShapeColor, "OpenShape", s => s.OpenShapeColor, (s, v) => s.OpenShapeColor = v);
-            CanvasColor(cpToolPathColor, "ToolPath", s => s.ToolPathColor, (s, v) => s.ToolPathColor = v);
-            CanvasColor(cpRemnantColor, "Remnant", s => s.RemnantColor, (s, v) => s.RemnantColor = v);
-            CanvasColor(cpInvalidRemnantColor, "InvalidRemnant", s => s.InvalidRemnantColor, (s, v) => s.InvalidRemnantColor = v);
-            CanvasColor(cpSnapPointColor, "SnapPoint", s => s.SnapPointColor, (s, v) => s.SnapPointColor = v);
-            CanvasColor(cpAcquiredSnapPointColor, "AcquiredSnapPoint", s => s.AcquiredSnapPointColor, (s, v) => s.AcquiredSnapPointColor = v);
-            CanvasColor(cpTrackLineColor, "TrackingLine", s => s.TrackLineColor, (s, v) => s.TrackLineColor = v);
-            CanvasColor(cpLeadInColor, "LeadIn", s => s.LeadInColor, (s, v) => s.LeadInColor = v);
-            CanvasColor(cpLeadOutColor, "LeadOut", s => s.LeadOutColor, (s, v) => s.LeadOutColor = v);
-            CanvasColor(cpDimensionColor, "Dimension", s => s.DimensionColor, (s, v) => s.DimensionColor = v);
-            CanvasColor(cpGuideLineColor, "GuideLine", s => s.GuideLineColor, (s, v) => s.GuideLineColor = v);
-            CanvasColor(cpPiercingHoleColor, "Piercing", s => s.PiercingHoleColor, (s, v) => s.PiercingHoleColor = v);
-            CanvasColor(cpBevelPiercingHoleColor, "BevelPiercing", s => s.BevelPiercingHoleColor, (s, v) => s.BevelPiercingHoleColor = v);
-            CanvasColor(cpZeroPiercingHoleColor, "ZeroPiercing", s => s.ZeroPiercingHoleColor, (s, v) => s.ZeroPiercingHoleColor = v);
-            CanvasColor(cpCrossHairLinesColor, "CrossHairLines", s => s.CrossHairLinesColor, (s, v) => s.CrossHairLinesColor = v);
-            CanvasColor(cpTopBevelColor, "TopBevel", s => s.TopBevelColor, (s, v) => s.TopBevelColor = v);
-            CanvasColor(cpBottomBevelColor, "BottomBevel", s => s.BottomBevelColor, (s, v) => s.BottomBevelColor = v);
-            CanvasColor(cpCutEdgeColor, "CutEdge", s => s.CutEdgeColor, (s, v) => s.CutEdgeColor = v);
-            CanvasColor(cpNotCutEdgeColor, "NotCutEdge", s => s.NotCutEdgeColor, (s, v) => s.NotCutEdgeColor = v);
+            CanvasColor(CpDwColor, "Drawing", s => s.DrawingColor, (s, v) => s.DrawingColor = v);
+            CanvasColor(CpBGColor, "Background", s => s.BackgroundColor, (s, v) => s.BackgroundColor = v);
+            CanvasColor(CpSelColor, "Selection", s => s.SelectedObjectColor, (s, v) => s.SelectedObjectColor = v);
+            CanvasColor(CpMarColor, "Marking", s => s.MarkingColor, (s, v) => s.MarkingColor = v);
+            CanvasColor(CpOpenShapeColor, "OpenShape", s => s.OpenShapeColor, (s, v) => s.OpenShapeColor = v);
+            CanvasColor(CpToolPathColor, "ToolPath", s => s.ToolPathColor, (s, v) => s.ToolPathColor = v);
+            CanvasColor(CpRemnantColor, "Remnant", s => s.RemnantColor, (s, v) => s.RemnantColor = v);
+            CanvasColor(CpInvalidRemnantColor, "InvalidRemnant", s => s.InvalidRemnantColor, (s, v) => s.InvalidRemnantColor = v);
+            CanvasColor(CpSnapPointColor, "SnapPoint", s => s.SnapPointColor, (s, v) => s.SnapPointColor = v);
+            CanvasColor(CpAcquiredSnapPointColor, "AcquiredSnapPoint", s => s.AcquiredSnapPointColor, (s, v) => s.AcquiredSnapPointColor = v);
+            CanvasColor(CpTrackLineColor, "TrackingLine", s => s.TrackLineColor, (s, v) => s.TrackLineColor = v);
+            CanvasColor(CpLeadInColor, "LeadIn", s => s.LeadInColor, (s, v) => s.LeadInColor = v);
+            CanvasColor(CpLeadOutColor, "LeadOut", s => s.LeadOutColor, (s, v) => s.LeadOutColor = v);
+            CanvasColor(CpDimensionColor, "Dimension", s => s.DimensionColor, (s, v) => s.DimensionColor = v);
+            CanvasColor(CpGuideLineColor, "GuideLine", s => s.GuideLineColor, (s, v) => s.GuideLineColor = v);
+            CanvasColor(CpPiercingHoleColor, "Piercing", s => s.PiercingHoleColor, (s, v) => s.PiercingHoleColor = v);
+            CanvasColor(CpBevelPiercingHoleColor, "BevelPiercing", s => s.BevelPiercingHoleColor, (s, v) => s.BevelPiercingHoleColor = v);
+            CanvasColor(CpZeroPiercingHoleColor, "ZeroPiercing", s => s.ZeroPiercingHoleColor, (s, v) => s.ZeroPiercingHoleColor = v);
+            CanvasColor(CpCrossHairLinesColor, "CrossHairLines", s => s.CrossHairLinesColor, (s, v) => s.CrossHairLinesColor = v);
+            CanvasColor(CpTopBevelColor, "TopBevel", s => s.TopBevelColor, (s, v) => s.TopBevelColor = v);
+            CanvasColor(CpBottomBevelColor, "BottomBevel", s => s.BottomBevelColor, (s, v) => s.BottomBevelColor = v);
+            CanvasColor(CpCutEdgeColor, "CutEdge", s => s.CutEdgeColor, (s, v) => s.CutEdgeColor = v);
+            CanvasColor(CpNotCutEdgeColor, "NotCutEdge", s => s.NotCutEdgeColor, (s, v) => s.NotCutEdgeColor = v);
         }
 
         private void ConnectReportChecks()
         {
-            Check(chbIsFillColorAllowed, s => s.PdfExportSettings.IsFillColorAllowed, (s, v) => s.PdfExportSettings.IsFillColorAllowed = v);
-            Check(chbIsDrawToolPathAllowed, s => s.PdfExportSettings.IsDrawToolPathAllowed, (s, v) => s.PdfExportSettings.IsDrawToolPathAllowed = v);
-            Check(chbIsAddNumbersAllowed, s => s.PdfExportSettings.IsAddNumbersAllowed, (s, v) => s.PdfExportSettings.IsAddNumbersAllowed = v);
-            Check(chbShowCost, s => s.PdfExportSettings.ShowCuttingCost, (s, v) => s.PdfExportSettings.ShowCuttingCost = v);
-            Check(chbTotalCutList, s => s.PdfExportSettings.ShowTotalCutList, (s, v) => s.PdfExportSettings.ShowTotalCutList = v);
-            Check(chbShowExtraCutting, s => s.PdfExportSettings.ShowExtraCutting, (s, v) => s.PdfExportSettings.ShowExtraCutting = v);
-            Check(chbShowOnlyLeadGeneratedObjects, s => s.PdfExportSettings.ShowOnlyLeadGeneratedParts ?? true, (s, v) => s.PdfExportSettings.ShowOnlyLeadGeneratedParts = v);
-            Check(chbSavePdfSeparately, s => s.PdfExportSettings.SavePdfSeparately, (s, v) => s.PdfExportSettings.SavePdfSeparately = v);
-            Check(chbShowPartBarcode, s => s.PdfExportSettings.ShowPartBarcodeCode, (s, v) => s.PdfExportSettings.ShowPartBarcodeCode = v);
-            Check(chbPartCuttingTime, s => s.PdfExportSettings.ShowPartCuttingTime ?? true, (s, v) => s.PdfExportSettings.ShowPartCuttingTime = v);
-            Check(chbLeadInOutTime, s => s.PdfExportSettings.ShowLeadInOutCuttingTime ?? true, (s, v) => s.PdfExportSettings.ShowLeadInOutCuttingTime = v);
-            Check(chbRapidTraverseTime, s => s.PdfExportSettings.ShowRapidTraverseTime ?? true, (s, v) => s.PdfExportSettings.ShowRapidTraverseTime = v);
-            Check(chbPdfShowTotalJobList, s => s.PdfExportSettings.ShowTotalJobList, (s, v) => s.PdfExportSettings.ShowTotalJobList = v);
-            Check(chbExIsFillColorAllowed, s => s.ExcelExportSettings.IsFillColorAllowed, (s, v) => s.ExcelExportSettings.IsFillColorAllowed = v);
-            Check(chbExIsDrawToolPathAllowed, s => s.ExcelExportSettings.IsDrawToolPathAllowed, (s, v) => s.ExcelExportSettings.IsDrawToolPathAllowed = v);
-            Check(chbExIsAddNumbersAllowed, s => s.ExcelExportSettings.IsAddNumbersAllowed, (s, v) => s.ExcelExportSettings.IsAddNumbersAllowed = v);
-            Check(chbExShowCost, s => s.ExcelExportSettings.ShowCuttingCost, (s, v) => s.ExcelExportSettings.ShowCuttingCost = v);
-            Check(chbExTotalCutList, s => s.ExcelExportSettings.ShowTotalCutList, (s, v) => s.ExcelExportSettings.ShowTotalCutList = v);
-            Check(chbExShowExtraCutting, s => s.ExcelExportSettings.ShowExtraCutting, (s, v) => s.ExcelExportSettings.ShowExtraCutting = v);
-            Check(chbExShowOnlyLeadGeneratedObjects, s => s.ExcelExportSettings.ShowOnlyLeadGeneratedParts ?? true, (s, v) => s.ExcelExportSettings.ShowOnlyLeadGeneratedParts = v);
-            Check(chbExShowPartBarcode, s => s.ExcelExportSettings.ShowPartBarcodeCode, (s, v) => s.ExcelExportSettings.ShowPartBarcodeCode = v);
-            Check(chbExPartCuttingTime, s => s.ExcelExportSettings.ShowPartCuttingTime ?? true, (s, v) => s.ExcelExportSettings.ShowPartCuttingTime = v);
-            Check(chbExLeadInOutTime, s => s.ExcelExportSettings.ShowLeadInOutCuttingTime ?? true, (s, v) => s.ExcelExportSettings.ShowLeadInOutCuttingTime = v);
-            Check(chbExRapidTraverseTime, s => s.ExcelExportSettings.ShowRapidTraverseTime ?? true, (s, v) => s.ExcelExportSettings.ShowRapidTraverseTime = v);
-            Check(chbExShowTotalJobList, s => s.ExcelExportSettings.ShowTotalJobList, (s, v) => s.ExcelExportSettings.ShowTotalJobList = v);
-            Check(chbSaveExcelSeparately, s => s.ExcelExportSettings.SavePdfSeparately, (s, v) => s.ExcelExportSettings.SavePdfSeparately = v);
+            Check(ChbIsFillColorAllowed, s => s.PdfExportSettings.IsFillColorAllowed, (s, v) => s.PdfExportSettings.IsFillColorAllowed = v);
+            Check(ChbIsDrawToolPathAllowed, s => s.PdfExportSettings.IsDrawToolPathAllowed, (s, v) => s.PdfExportSettings.IsDrawToolPathAllowed = v);
+            Check(ChbIsAddNumbersAllowed, s => s.PdfExportSettings.IsAddNumbersAllowed, (s, v) => s.PdfExportSettings.IsAddNumbersAllowed = v);
+            Check(ChbShowCost, s => s.PdfExportSettings.ShowCuttingCost, (s, v) => s.PdfExportSettings.ShowCuttingCost = v);
+            Check(ChbTotalCutList, s => s.PdfExportSettings.ShowTotalCutList, (s, v) => s.PdfExportSettings.ShowTotalCutList = v);
+            Check(ChbShowExtraCutting, s => s.PdfExportSettings.ShowExtraCutting, (s, v) => s.PdfExportSettings.ShowExtraCutting = v);
+            Check(ChbShowOnlyLeadGeneratedObjects, s => s.PdfExportSettings.ShowOnlyLeadGeneratedParts ?? true, (s, v) => s.PdfExportSettings.ShowOnlyLeadGeneratedParts = v);
+            Check(ChbSavePdfSeparately, s => s.PdfExportSettings.SavePdfSeparately, (s, v) => s.PdfExportSettings.SavePdfSeparately = v);
+            Check(ChbShowPartBarcode, s => s.PdfExportSettings.ShowPartBarcodeCode, (s, v) => s.PdfExportSettings.ShowPartBarcodeCode = v);
+            Check(ChbPartCuttingTime, s => s.PdfExportSettings.ShowPartCuttingTime ?? true, (s, v) => s.PdfExportSettings.ShowPartCuttingTime = v);
+            Check(ChbLeadInOutTime, s => s.PdfExportSettings.ShowLeadInOutCuttingTime ?? true, (s, v) => s.PdfExportSettings.ShowLeadInOutCuttingTime = v);
+            Check(ChbRapidTraverseTime, s => s.PdfExportSettings.ShowRapidTraverseTime ?? true, (s, v) => s.PdfExportSettings.ShowRapidTraverseTime = v);
+            Check(ChbPdfShowTotalJobList, s => s.PdfExportSettings.ShowTotalJobList, (s, v) => s.PdfExportSettings.ShowTotalJobList = v);
+            Check(ChbExIsFillColorAllowed, s => s.ExcelExportSettings.IsFillColorAllowed, (s, v) => s.ExcelExportSettings.IsFillColorAllowed = v);
+            Check(ChbExIsDrawToolPathAllowed, s => s.ExcelExportSettings.IsDrawToolPathAllowed, (s, v) => s.ExcelExportSettings.IsDrawToolPathAllowed = v);
+            Check(ChbExIsAddNumbersAllowed, s => s.ExcelExportSettings.IsAddNumbersAllowed, (s, v) => s.ExcelExportSettings.IsAddNumbersAllowed = v);
+            Check(ChbExShowCost, s => s.ExcelExportSettings.ShowCuttingCost, (s, v) => s.ExcelExportSettings.ShowCuttingCost = v);
+            Check(ChbExTotalCutList, s => s.ExcelExportSettings.ShowTotalCutList, (s, v) => s.ExcelExportSettings.ShowTotalCutList = v);
+            Check(ChbExShowExtraCutting, s => s.ExcelExportSettings.ShowExtraCutting, (s, v) => s.ExcelExportSettings.ShowExtraCutting = v);
+            Check(ChbExShowOnlyLeadGeneratedObjects, s => s.ExcelExportSettings.ShowOnlyLeadGeneratedParts ?? true, (s, v) => s.ExcelExportSettings.ShowOnlyLeadGeneratedParts = v);
+            Check(ChbExShowPartBarcode, s => s.ExcelExportSettings.ShowPartBarcodeCode, (s, v) => s.ExcelExportSettings.ShowPartBarcodeCode = v);
+            Check(ChbExPartCuttingTime, s => s.ExcelExportSettings.ShowPartCuttingTime ?? true, (s, v) => s.ExcelExportSettings.ShowPartCuttingTime = v);
+            Check(ChbExLeadInOutTime, s => s.ExcelExportSettings.ShowLeadInOutCuttingTime ?? true, (s, v) => s.ExcelExportSettings.ShowLeadInOutCuttingTime = v);
+            Check(ChbExRapidTraverseTime, s => s.ExcelExportSettings.ShowRapidTraverseTime ?? true, (s, v) => s.ExcelExportSettings.ShowRapidTraverseTime = v);
+            Check(ChbExShowTotalJobList, s => s.ExcelExportSettings.ShowTotalJobList, (s, v) => s.ExcelExportSettings.ShowTotalJobList = v);
+            Check(ChbSaveExcelSeparately, s => s.ExcelExportSettings.SavePdfSeparately, (s, v) => s.ExcelExportSettings.SavePdfSeparately = v);
         }
 
         private void ConnectSnapChecks()
         {
-            Check(cbVertexSnapPoint, s => s.SnapPointSettings.VertexSnapPointEnable, (s, v) => s.SnapPointSettings.VertexSnapPointEnable = v);
-            Check(cbMidSnapPoint, s => s.SnapPointSettings.MidPointSnapPointEnable, (s, v) => s.SnapPointSettings.MidPointSnapPointEnable = v);
-            Check(cbIntersectSnapPoint, s => s.SnapPointSettings.IntersectSnapPointEnable, (s, v) => s.SnapPointSettings.IntersectSnapPointEnable = v);
-            Check(cbCenterSnapPoint, s => s.SnapPointSettings.CenterSnapPointEnable, (s, v) => s.SnapPointSettings.CenterSnapPointEnable = v);
-            Check(cbQuadrantSnapPoint, s => s.SnapPointSettings.QuadrantSnapPointEnable, (s, v) => s.SnapPointSettings.QuadrantSnapPointEnable = v);
-            Check(cbDivisionSnapPoint, s => s.SnapPointSettings.DivisionSnapPointEnable, (s, v) => s.SnapPointSettings.DivisionSnapPointEnable = v);
-            Check(cbPerpendicularSnapPoint, s => s.SnapPointSettings.PerpendicularSnapPointEnable, (s, v) => s.SnapPointSettings.PerpendicularSnapPointEnable = v);
-            Check(cbTangentSnapPoint, s => s.SnapPointSettings.TangentSnapPointEnable, (s, v) => s.SnapPointSettings.TangentSnapPointEnable = v);
-            Check(cbNearestSnapPoint, s => s.SnapPointSettings.NearestSnapPointEnable, (s, v) => s.SnapPointSettings.NearestSnapPointEnable = v);
-            Check(cbNodeSnapPoint, s => s.SnapPointSettings.NodeSnapPointEnable, (s, v) => s.SnapPointSettings.NodeSnapPointEnable = v);
-            Check(cbTemporaryTrackSnapPoint, s => s.SnapPointSettings.TemporaryTrackSnapPointEnable, (s, v) => s.SnapPointSettings.TemporaryTrackSnapPointEnable = v);
-            Check(cbExtensionSnapPoint, s => s.SnapPointSettings.ExtensionSnapPointEnable, (s, v) => s.SnapPointSettings.ExtensionSnapPointEnable = v);
+            Check(CbVertexSnapPoint, s => s.SnapPointSettings.VertexSnapPointEnable, (s, v) => s.SnapPointSettings.VertexSnapPointEnable = v);
+            Check(CbMidSnapPoint, s => s.SnapPointSettings.MidPointSnapPointEnable, (s, v) => s.SnapPointSettings.MidPointSnapPointEnable = v);
+            Check(CbIntersectSnapPoint, s => s.SnapPointSettings.IntersectSnapPointEnable, (s, v) => s.SnapPointSettings.IntersectSnapPointEnable = v);
+            Check(CbCenterSnapPoint, s => s.SnapPointSettings.CenterSnapPointEnable, (s, v) => s.SnapPointSettings.CenterSnapPointEnable = v);
+            Check(CbQuadrantSnapPoint, s => s.SnapPointSettings.QuadrantSnapPointEnable, (s, v) => s.SnapPointSettings.QuadrantSnapPointEnable = v);
+            Check(CbDivisionSnapPoint, s => s.SnapPointSettings.DivisionSnapPointEnable, (s, v) => s.SnapPointSettings.DivisionSnapPointEnable = v);
+            Check(CbPerpendicularSnapPoint, s => s.SnapPointSettings.PerpendicularSnapPointEnable, (s, v) => s.SnapPointSettings.PerpendicularSnapPointEnable = v);
+            Check(CbTangentSnapPoint, s => s.SnapPointSettings.TangentSnapPointEnable, (s, v) => s.SnapPointSettings.TangentSnapPointEnable = v);
+            Check(CbNearestSnapPoint, s => s.SnapPointSettings.NearestSnapPointEnable, (s, v) => s.SnapPointSettings.NearestSnapPointEnable = v);
+            Check(CbNodeSnapPoint, s => s.SnapPointSettings.NodeSnapPointEnable, (s, v) => s.SnapPointSettings.NodeSnapPointEnable = v);
+            Check(CbTemporaryTrackSnapPoint, s => s.SnapPointSettings.TemporaryTrackSnapPointEnable, (s, v) => s.SnapPointSettings.TemporaryTrackSnapPointEnable = v);
+            Check(CbExtensionSnapPoint, s => s.SnapPointSettings.ExtensionSnapPointEnable, (s, v) => s.SnapPointSettings.ExtensionSnapPointEnable = v);
         }
     }
 }

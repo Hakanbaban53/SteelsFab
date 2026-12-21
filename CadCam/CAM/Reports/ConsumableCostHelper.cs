@@ -68,7 +68,7 @@ namespace SteelsCAM.CadCam
                 double num3 = propane * totalHours2;
                 return (num2 + num3) / 2000.0;
             }
-            int num4 = smethod_0(MaterialTypeDataProvider.GetMaterialTypeName(configuration.MaterialTypeId));
+            int num4 = Smethod0(MaterialTypeDataProvider.GetMaterialTypeName(configuration.MaterialTypeId));
             int materialArcVoltage = MaterialThicknessDataProvider.GetMaterialArcVoltage(configuration.MaterialThicknessId);
             double materialGasFlow = MaterialThicknessDataProvider.GetMaterialGasFlow(configuration.MaterialThicknessId);
             double num5 = totalHours * (num4 * materialArcVoltage) / 1000.0;
@@ -95,7 +95,7 @@ namespace SteelsCAM.CadCam
             return num16 + num15 + num17 + num18 + num19 + num20 + num21 + num22 + num23 + num24;
         }
 
-        public static double GetMetalCost(NestingReportSheet nestingReportSheet0)
+        public static double GetMetalCost(NestingReportSheet? nestingReportSheet0)
         {
             if (nestingReportSheet0 == null)
             {
@@ -144,7 +144,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static int smethod_0(string string_0)
+        private static int Smethod0(string string_0)
         {
             string text = string.Empty;
             bool flag = false;

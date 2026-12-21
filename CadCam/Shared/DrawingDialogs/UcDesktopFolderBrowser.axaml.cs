@@ -195,7 +195,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             if (ReferenceEquals(e.Source, sender))
             {
-                ExpandFolder((TreeViewItem)sender);
+                ExpandFolder((TreeViewItem?)sender);
             }
         }
 
@@ -235,7 +235,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void foldersItem_SelectedItemChanged(object sender, SelectionChangedEventArgs e)
+        private void foldersItem_SelectedItemChanged(object? sender, SelectionChangedEventArgs e)
         {
             if (!selectingFolder && MainTreeView.SelectedItem is TreeViewItem { Tag: string path } && Directory.Exists(path))
             {
@@ -246,7 +246,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void ExpandFolderOnTextChanged(string path)
         {
             string? root = Path.GetPathRoot(path);
-            TreeViewItem node = FindChildByPath(drives, root);
+            TreeViewItem? node = FindChildByPath(drives, root);
             if (node == null)
             {
                 node = CreateFolderNode(root, root, "diskdrive");
@@ -265,7 +265,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 ExpandFolder(node);
                 node.IsExpanded = true;
                 childPath = Path.Combine(childPath, segment);
-                TreeViewItem child = FindChildByPath(node, childPath);
+                TreeViewItem? child = FindChildByPath(node, childPath);
                 if (child == null)
                 {
                     child = CreateFolderNode(segment, childPath);
@@ -291,7 +291,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 string.Equals(Path.TrimEndingDirectorySeparator(candidate), Path.TrimEndingDirectorySeparator(path), PathComparison));
         }
 
-        private void MainTreeView_TextInput(object sender, TextInputEventArgs e)
+        private void MainTreeView_TextInput(object? sender, TextInputEventArgs e)
         {
             if (string.IsNullOrEmpty(e.Text))
             {
@@ -647,7 +647,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public void CancelTask()
         {
-            CancellationTokenSource source = previewCancellation;
+            CancellationTokenSource? source = previewCancellation;
             previewCancellation = null;
             source?.Cancel();
             busyIndicator.IsVisible = false;

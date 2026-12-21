@@ -14,20 +14,20 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             List<IDrawObject> list = [];
             CurveTool? curveTool = null;
             ArgumentNullException.ThrowIfNull(idrawObject0);
-            switch (idrawObject0.ObjectType)
+            switch (idrawObject0)
             {
-                case CommonEnums.eShape.Curve:
-                    curveTool = idrawObject0 as CurveTool;
+                case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
+                    curveTool = curve;
                     break;
-                case CommonEnums.eShape.Circle:
+                case CircleTool circle2 when circle2.ObjectType == CommonEnums.eShape.Circle:
                     {
-                        CircleTool circleTool = (CircleTool)idrawObject0;
+                        CircleTool circleTool = circle2;
                         curveTool = CurveTool.GetCurve(new CurveParameter(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, 0.0, 360.0));
                         break;
                     }
-                case CommonEnums.eShape.Arc:
+                case ArcTool arc when arc.ObjectType == CommonEnums.eShape.Arc:
                     {
-                        ArcTool arcTool = (ArcTool)idrawObject0;
+                        ArcTool arcTool = arc;
                         CurveParameter curveParameter = new(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, arcTool.ArcParam.StartAngle, arcTool.ArcParam.EndAngle)
                         {
                             Direction = arcTool.ArcParam.Direction

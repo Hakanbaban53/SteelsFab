@@ -109,7 +109,7 @@ namespace SteelsCAM.CadCam
                     list.Add(item);
                 }
             }
-            smethod_0(ref sheetInfo_, wpfcamCanvas0);
+            Smethod0(ref sheetInfo_, wpfcamCanvas0);
             bool result = SaveSheet(sheetInfo_);
             foreach (IPartInfo part in sheetInfo_.PartsColletion)
             {
@@ -125,7 +125,7 @@ namespace SteelsCAM.CadCam
             return result;
         }
 
-        private static void smethod_0(ref SheetInfo sheetInfo_0, CamCanvas wpfcamCanvas_0)
+        private static void Smethod0(ref SheetInfo sheetInfo_0, CamCanvas wpfcamCanvas_0)
         {
             List<CAMShapeTool> currentCamShapes = wpfcamCanvas_0.GetCurrentCamShapes();
             Dictionary<SinglePartInfo, int> singlePartInfosFromCamShapes = PartPanelHelper.GetSinglePartInfosFromCamShapes(currentCamShapes, wpfcamCanvas_0);
@@ -482,7 +482,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static SheetMargins GetSheetMarginsFromCanvas(CamCanvas wpfcamCanvas0)
+        public static SheetMargins GetSheetMarginsFromCanvas(CamCanvas? wpfcamCanvas0)
         {
             if (wpfcamCanvas0 == null)
             {

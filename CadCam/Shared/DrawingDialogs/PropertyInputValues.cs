@@ -26,7 +26,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         internal static string? SetValue(object input, PropertyDescriptor property, object value)
         {
-            string error = Validate(property, value);
+            string? error = Validate(property, value);
             if (error != null)
             {
                 return error;

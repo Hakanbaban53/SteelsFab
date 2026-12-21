@@ -33,13 +33,13 @@ internal class Class202
 
     internal static List<IDrawObject> Smethod1(List<UnitPoint> list_0)
     {
-        List<IDrawObject> list = smethod_4(list_0);
+        List<IDrawObject> list = Smethod4(list_0);
         return list.IsNullOrEmpty() ? list : Smethod5(list);
     }
 
     internal static List<IDrawObject> Smethod2(bool bool_0, List<UnitPoint> list_0)
     {
-        List<IDrawObject> list = smethod_4(list_0);
+        List<IDrawObject> list = Smethod4(list_0);
         return list.IsNullOrEmpty() ? list : !bool_0 ? list : Smethod5(list);
     }
 
@@ -48,7 +48,7 @@ internal class Class202
         return Smethod5(list_0);
     }
 
-    private static List<IDrawObject> smethod_4(List<UnitPoint> list_0)
+    private static List<IDrawObject> Smethod4(List<UnitPoint> list_0)
     {
         List<IDrawObject> list = [];
         if (list_0.Count < 2)
@@ -80,7 +80,7 @@ internal class Class202
                     }
                     empty = list_0[num2];
                 }
-                ArcParameter validArcParamFromThreePoints = GetValidArcParamFromThreePoints(unitPoint, unitPoint2, empty, checkStraightLine: true);
+                ArcParameter? validArcParamFromThreePoints = GetValidArcParamFromThreePoints(unitPoint, unitPoint2, empty, checkStraightLine: true);
                 if (validArcParamFromThreePoints != null)
                 {
                     IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, validArcParamFromThreePoints);
@@ -126,7 +126,7 @@ internal class Class202
                 unitPoint = list_0[num];
                 unitPoint2 = list_0[i];
                 empty = list_0[num2];
-                ArcParameter validArcParamFromPreviousPoints = GetValidArcParamFromPreviousPoints(unitPoint, unitPoint2, empty);
+                ArcParameter? validArcParamFromPreviousPoints = GetValidArcParamFromPreviousPoints(unitPoint, unitPoint2, empty);
                 if (validArcParamFromPreviousPoints != null)
                 {
                     IDrawObject item3 = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, validArcParamFromPreviousPoints);
@@ -240,7 +240,7 @@ internal class Class202
         return new ArcParameter(unitPoint2, r, sAngle, eAngle);
     }
 
-    private static bool smethod_6(UnitPoint unitPoint_0, UnitPoint unitPoint_1)
+    private static bool Smethod6(UnitPoint unitPoint_0, UnitPoint unitPoint_1)
     {
         double num = 0.45;
         double num2 = LineHelper.LineAngle(unitPoint_0, unitPoint_1) % 90.0;
@@ -256,7 +256,7 @@ internal class Class202
         {
             return null;
         }
-        if ((checkStraightLine && smethod_6(p1, p2)) || smethod_6(p2, p3))
+        if ((checkStraightLine && Smethod6(p1, p2)) || Smethod6(p2, p3))
         {
             return null;
         }
@@ -288,7 +288,7 @@ internal class Class202
 
     private static ArcParameter? GetValidArcParamFromPreviousPoints(UnitPoint p1, UnitPoint p2, UnitPoint p3)
     {
-        ArcParameter validArcParamFromThreePoints = GetValidArcParamFromThreePoints(p1, p2, p3, checkStraightLine: false);
+        ArcParameter? validArcParamFromThreePoints = GetValidArcParamFromThreePoints(p1, p2, p3, checkStraightLine: false);
         if (validArcParamFromThreePoints != null && ArcHelper.IsPointOnArc(validArcParamFromThreePoints, p2))
         {
             List<UnitPoint> list = [p1, p2, p3, validArcParamFromThreePoints.CenterPoint, p1];
@@ -301,7 +301,7 @@ internal class Class202
             {
                 validArcParamFromThreePoints.StartPoint = p2;
             }
-            if (!smethod_6(validArcParamFromThreePoints.StartPoint, validArcParamFromThreePoints.EndPoint))
+            if (!Smethod6(validArcParamFromThreePoints.StartPoint, validArcParamFromThreePoints.EndPoint))
             {
                 return validArcParamFromThreePoints;
             }

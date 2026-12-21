@@ -1,5 +1,4 @@
 using System.Drawing;
-using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Interfaces;
 using SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData;
 using SteelsCAM.CadCam.UndoRedo;
@@ -75,24 +74,7 @@ namespace SteelsCAM.CadCam
                 .AddSubType(222, runtimeTypeModel.Add<OvalTool>().Type);
             NativeDrawingModel.RegisterParts(runtimeTypeModel);
             NativeDrawingModel.RegisterSheetHistory(runtimeTypeModel);
-            MetaType metaType10 = runtimeTypeModel.Add<LeadPoint>();
-            MetaType metaType11 = runtimeTypeModel.Add<CloseShapeLeadPoint>().AddSubType(201, runtimeTypeModel.Add<InnerCloseShapeLeadPoint>().Type).AddSubType(202, runtimeTypeModel.Add<OuterCloseShapeLeadPoint>().Type);
-            MetaType metaType12 = runtimeTypeModel.Add<CommonCutLeadPoint>().AddSubType(201, runtimeTypeModel.Add<AutoCommonCutLeadPoint>().Type).AddSubType(202, runtimeTypeModel.Add<ManualCommonCutLeadPoint>().Type);
-            MetaType metaType13 = runtimeTypeModel.Add<OpenShapeLeadPoint>().AddSubType(201, runtimeTypeModel.Add<GroupedCommonCutLeadPoint>().Type);
-            MetaType metaType14 = runtimeTypeModel.Add<MarkingShapeLeadPoint>().AddSubType(201, metaType13.Type);
-            _ = metaType10.AddSubType(201, runtimeTypeModel.Add<BevelLeadPoint>().Type).AddSubType(202, runtimeTypeModel.Add<BevelCloseShapeLeadPoint>().Type).AddSubType(203, metaType11.Type)
-                .AddSubType(204, metaType12.Type)
-                .AddSubType(205, runtimeTypeModel.Add<AutoOrderedCommonCutCloseShapeLeadPoint>().Type)
-                .AddSubType(206, runtimeTypeModel.Add<AutoOrderedCommonCutLeadPoint>().Type)
-                .AddSubType(207, metaType14.Type)
-                .AddSubType(208, runtimeTypeModel.Add<CutEdgeNotCutEdgeCloseShapeLeadPoint>().Type)
-                .AddSubType(209, runtimeTypeModel.Add<CutEdgeNotCutEdgeLeadPoint>().Type)
-                .AddSubType(210, runtimeTypeModel.Add<LastCutCloseShapeLeadPoint>().Type)
-                .AddSubType(211, runtimeTypeModel.Add<LastCutEdgeLeadPoint>().Type)
-                .AddSubType(212, runtimeTypeModel.Add<MicroJointCloseShapeLeadPoint>().Type)
-                .AddSubType(213, runtimeTypeModel.Add<MicroJointLeadPoint>().Type)
-                .AddSubType(214, runtimeTypeModel.Add<OriginLeadPoint>().Type)
-                .AddSubType(215, runtimeTypeModel.Add<RemnantLeadPoint>().Type);
+            NativeDrawingModel.RegisterToolpaths(runtimeTypeModel);
             MetaType metaType15 = runtimeTypeModel.Add<IUndoRedoLeadBase>().AddSubType(201, runtimeTypeModel.Add<UndoRedoLeadAdd>().Type).AddSubType(202, runtimeTypeModel.Add<UndoRedoLeadRemove>().Type)
                 .AddSubType(203, runtimeTypeModel.Add<UndoRedoLeadUpdate>().Type)
                 .AddSubType(204, runtimeTypeModel.Add<UndoRedoRemnantAdd>().Type)

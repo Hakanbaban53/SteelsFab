@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.CAM.Rendering;
 
 namespace SteelsCAM.CadCam
 {
@@ -41,7 +42,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        protected void RemoveGeometry(IDrawObject shape)
+        protected void RemoveGeometry(IDrawObject? shape)
         {
             if (shape != null)
             {

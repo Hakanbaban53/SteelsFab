@@ -100,7 +100,7 @@ namespace SteelsCAM.CadCam
             return true;
         }
 
-        public static StockUsedPortionInfo CreateNew(List<IDrawObject> list2, List<List<UnitPoint>> list3)
+        public static StockUsedPortionInfo CreateNew(IReadOnlyList<IDrawObject> list2, IReadOnlyList<List<UnitPoint>> list3)
         {
             StockUsedPortionInfo stockUsedPortionInfo = new()
             {

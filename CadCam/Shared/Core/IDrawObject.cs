@@ -17,8 +17,6 @@ namespace SteelsCAM.CadCam
     [Serializable]
     public abstract partial class IDrawObject
     {
-        public static int BoundingRectCount;
-
         [NonSerialized]
         private RTreeNode _RTreeNode;
 
@@ -50,6 +48,11 @@ namespace SteelsCAM.CadCam
         public virtual string Id
         {
             get => mId; set => mId = value;
+        }
+
+        public bool IsParent
+        {
+            get => mIsParent; set => mIsParent = value;
         }
 
         public string FamilyId
@@ -502,7 +505,6 @@ namespace SteelsCAM.CadCam
 
         public virtual RectangleF GetBoundingRectWOThreshold()
         {
-            BoundingRectCount++;
             return GetRectangle();
         }
 

@@ -113,7 +113,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                         }
                         if (flag)
                         {
-                            List<IDrawObject> list4 = method_1(list2, connectionLine1, connectionLine2, shapeData);
+                            List<IDrawObject>? list4 = method_1(list2, connectionLine1, connectionLine2, shapeData);
                             if (list4 != null)
                             {
                                 ShapeHelper.ConvertCurveToArc(list4, bool0: true);
@@ -122,7 +122,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                         }
                         else
                         {
-                            List<IDrawObject> list5 = method_1(list3, connectionLine1, connectionLine2, shapeData);
+                            List<IDrawObject>? list5 = method_1(list3, connectionLine1, connectionLine2, shapeData);
                             if (list5 != null)
                             {
                                 ShapeHelper.ConvertCurveToArc(list5, bool0: true);
@@ -176,23 +176,23 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                 {
                     if (ShapeHelper.Smethod105(shapeData_0.EffectiveObject1, drawObject2.ShapeParam.Points.First(), CommonConstants.MeetTolerance) || ShapeHelper.Smethod105(shapeData_0.EffectiveObject1, drawObject2.ShapeParam.Points.Last(), CommonConstants.MeetTolerance))
                     {
-                        method_4(drawObject3, idrawObject_, MeetingPoint2, MeetingPoint1, unitPoint_, unitPoint_2);
+                        Method4(drawObject3, idrawObject_, MeetingPoint2, MeetingPoint1, unitPoint_, unitPoint_2);
                     }
                 }
                 else
                 {
-                    method_4(drawObject3, idrawObject_, MeetingPoint1, MeetingPoint2, unitPoint_, unitPoint_2);
+                    Method4(drawObject3, idrawObject_, MeetingPoint1, MeetingPoint2, unitPoint_, unitPoint_2);
                 }
                 if (!ShapeHelper.Smethod105(shapeData_0.EffectiveObject2, drawObject.ShapeParam.Points.First(), CommonConstants.CheckCloseShapeTolerance) && !ShapeHelper.Smethod105(shapeData_0.EffectiveObject2, drawObject.ShapeParam.Points.Last(), CommonConstants.CheckCloseShapeTolerance))
                 {
                     if (ShapeHelper.Smethod105(shapeData_0.EffectiveObject2, drawObject2.ShapeParam.Points.First(), CommonConstants.MeetTolerance) || ShapeHelper.Smethod105(shapeData_0.EffectiveObject2, drawObject2.ShapeParam.Points.Last(), CommonConstants.MeetTolerance))
                     {
-                        method_4(drawObject3, idrawObject_, MeetingPoint2, MeetingPoint1, unitPoint_, unitPoint_2);
+                        Method4(drawObject3, idrawObject_, MeetingPoint2, MeetingPoint1, unitPoint_, unitPoint_2);
                     }
                 }
                 else
                 {
-                    method_4(drawObject3, idrawObject_, MeetingPoint2, MeetingPoint1, unitPoint_, unitPoint_2);
+                    Method4(drawObject3, idrawObject_, MeetingPoint2, MeetingPoint1, unitPoint_, unitPoint_2);
                 }
                 return list_0;
             }
@@ -228,12 +228,12 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             MeetingPoint2 = MirrorHelper.MirrorPoint(MeetingPoint2, flipType, axisForFlip);
         }
 
-        private static void method_4(IDrawObject idrawObject_0, IDrawObject idrawObject_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, UnitPoint unitPoint_3)
+        private static void Method4(IDrawObject idrawObject_0, IDrawObject idrawObject_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, UnitPoint unitPoint_3)
         {
-            method_6(idrawObject_0, idrawObject_1, unitPoint_0, unitPoint_1, unitPoint_2, unitPoint_3);
+            Method6(idrawObject_0, idrawObject_1, unitPoint_0, unitPoint_1, unitPoint_2, unitPoint_3);
         }
 
-        private static void method_6(IDrawObject idrawObject_0, IDrawObject idrawObject_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, UnitPoint unitPoint_3)
+        private static void Method6(IDrawObject idrawObject_0, IDrawObject idrawObject_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, UnitPoint unitPoint_3)
         {
             if (idrawObject_0 is LineTool && idrawObject_1 is LineTool)
             {

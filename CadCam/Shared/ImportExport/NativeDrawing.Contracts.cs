@@ -170,7 +170,7 @@ namespace SteelsCAM.CadCam
         private ICanvasLayer _ICanvasLayer;
 
         [ProtoMember(13, AsReference = true)]
-        private IBevel _Bevel;
+        private IBevel? _Bevel;
 
         [ProtoMember(1)]
         public double SpExtendedDistance { get; set; }

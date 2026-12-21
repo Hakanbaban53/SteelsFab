@@ -37,12 +37,12 @@ namespace SteelsCAM.CadCam.UndoRedo
         {
             if (_originalShapes.Count > 0)
             {
-                CloseShapeTool closeShapeTool = Smethod1(imodel_0, _camShapeUniqId, _closeShapeId);
+                CloseShapeTool? closeShapeTool = Smethod1(imodel_0, _camShapeUniqId, _closeShapeId);
                 if (closeShapeTool == null)
                 {
                     return false;
                 }
-                CAMShapeTool cAMShapeTool = smethod_0(imodel_0, _camShapeUniqId);
+                CAMShapeTool cAMShapeTool = Smethod0(imodel_0, _camShapeUniqId);
                 _modifiedShapes = closeShapeTool.CloseShapeParam.DrawingObjects;
                 closeShapeTool.CloseShapeParam.DrawingObjects = _originalShapes;
                 closeShapeTool.ForceUpdate();
@@ -58,12 +58,12 @@ namespace SteelsCAM.CadCam.UndoRedo
         {
             if (_modifiedShapes.Count > 0)
             {
-                CloseShapeTool closeShapeTool = Smethod1(imodel_0, _camShapeUniqId, _closeShapeId);
+                CloseShapeTool? closeShapeTool = Smethod1(imodel_0, _camShapeUniqId, _closeShapeId);
                 if (closeShapeTool == null)
                 {
                     return false;
                 }
-                CAMShapeTool cAMShapeTool = smethod_0(imodel_0, _camShapeUniqId);
+                CAMShapeTool cAMShapeTool = Smethod0(imodel_0, _camShapeUniqId);
                 _originalShapes = closeShapeTool.CloseShapeParam.DrawingObjects;
                 closeShapeTool.CloseShapeParam.DrawingObjects = _modifiedShapes;
                 closeShapeTool.ForceUpdate();
@@ -75,14 +75,14 @@ namespace SteelsCAM.CadCam.UndoRedo
             return false;
         }
 
-        private static CAMShapeTool smethod_0(IModel imodel_0, string string_0)
+        private static CAMShapeTool Smethod0(IModel imodel_0, string string_0)
         {
             return imodel_0.DrawingObjects.Find(idrawObject_0 => idrawObject_0 is CAMShapeTool && (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
         }
 
         private static CloseShapeTool? Smethod1(IModel imodel_0, string string_0, string string_1)
         {
-            CAMShapeTool cAMShapeTool = smethod_0(imodel_0, string_0);
+            CAMShapeTool cAMShapeTool = Smethod0(imodel_0, string_0);
             if (cAMShapeTool != null)
             {
                 CloseShapeTool? result = null;

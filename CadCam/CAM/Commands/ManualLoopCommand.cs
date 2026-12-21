@@ -131,7 +131,7 @@ namespace SteelsCAM.CadCam.Command
             List<CAMShapeTool> list_ = [.. from cAMShapeTool in wPFCamCanvas.GetCamShapes()
                                         where cAMShapeTool.UniqueID != camshapeTool_0.UniqueID
                                         select cAMShapeTool];
-            int32_ = smethod_0(closeShapeTool_, int32_, MousePoint);
+            int32_ = Smethod0(closeShapeTool_, int32_, MousePoint);
             bool flag = LoopHelper.CreateLoopsManually(@class.BevelCuttingType_0, closeShapeTool_, loopSetting, int32_, list_);
             ShapeHelper.ConvertCurveToArc(closeShapeTool_.CloseShapeParam.DrawingObjects, bool0: true);
             wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -162,7 +162,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 num = 3.0;
             }
-            SelectedLeadPoint leadPointBasedOnLeadDrawingObjects = LeadSelectionHelper.GetLeadPointBasedOnLeadDrawingObjects(wPFCamCanvas, MousePoint);
+            SelectedLeadPoint? leadPointBasedOnLeadDrawingObjects = LeadSelectionHelper.GetLeadPointBasedOnLeadDrawingObjects(wPFCamCanvas, MousePoint);
             if (leadPointBasedOnLeadDrawingObjects == null)
             {
                 method_0();
@@ -209,7 +209,7 @@ namespace SteelsCAM.CadCam.Command
                 if (flag && flag2)
                 {
                     bool flag3;
-                    if (!(flag3 = method_2(wPFCamCanvas, leadPointBasedOnLeadDrawingObjects, MousePoint, num, list_)))
+                    if (!(flag3 = Method2(wPFCamCanvas, leadPointBasedOnLeadDrawingObjects, MousePoint, num, list_)))
                     {
                         return;
                     }
@@ -222,7 +222,7 @@ namespace SteelsCAM.CadCam.Command
                     closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                     closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(collection);
                     int int32_ = class2.Int32_0;
-                    int32_ = smethod_0(closeShapeTool, int32_, MousePoint);
+                    int32_ = Smethod0(closeShapeTool, int32_, MousePoint);
                     bool flag4 = LoopHelper.CreateLoopsManually(@class.BevelCuttingType_0, closeShapeTool, loopSetting, int32_, list_);
                     ShapeHelper.ConvertCurveToArc(closeShapeTool.CloseShapeParam.DrawingObjects, bool0: true);
                     wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -247,7 +247,7 @@ namespace SteelsCAM.CadCam.Command
                 else if (flag)
                 {
                     bool flag5;
-                    if (!(flag5 = method_2(wPFCamCanvas, leadPointBasedOnLeadDrawingObjects, MousePoint, num, list_)))
+                    if (!(flag5 = Method2(wPFCamCanvas, leadPointBasedOnLeadDrawingObjects, MousePoint, num, list_)))
                     {
                         return;
                     }
@@ -262,7 +262,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private static bool method_2(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, UnitPoint unitPoint_1, double double_0, List<CAMShapeTool> list_0)
+        private static bool Method2(CamCanvas wpfcamCanvas_0, SelectedLeadPoint? selectedLeadPoint_0, UnitPoint unitPoint_1, double double_0, List<CAMShapeTool> list_0)
         {
             if (selectedLeadPoint_0 == null)
             {
@@ -302,7 +302,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return false;
             }
-            num = smethod_0(closeShapeTool, num, unitPoint_1);
+            num = Smethod0(closeShapeTool, num, unitPoint_1);
             if (flag && !Smethod2(closeShapeTool, num))
             {
                 return false;
@@ -321,7 +321,7 @@ namespace SteelsCAM.CadCam.Command
             return result;
         }
 
-        private static int smethod_0(CloseShapeTool closeShapeTool_0, int int_0, UnitPoint unitPoint_1)
+        private static int Smethod0(CloseShapeTool closeShapeTool_0, int int_0, UnitPoint unitPoint_1)
         {
             List<IDrawObject> drawingObjects = closeShapeTool_0.CloseShapeParam.DrawingObjects;
             IDrawObject idrawObject_ = drawingObjects[int_0];

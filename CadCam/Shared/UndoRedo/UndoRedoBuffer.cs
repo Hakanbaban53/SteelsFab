@@ -59,7 +59,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             set
             {
                 _canUndo = value;
-                method_3("CanUndo");
+                Method3("CanUndo");
             }
         }
 
@@ -69,7 +69,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             set
             {
                 _canRedo = value;
-                method_3("CanRedo");
+                Method3("CanRedo");
             }
         }
 
@@ -78,7 +78,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public UndoRedoBuffer()
         {
-            method_2();
+            Method2();
         }
 
         public void Clear()
@@ -86,7 +86,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             _undoBuffer = [];
             _redoBuffer = [];
             geometryRevision++;
-            method_2();
+            Method2();
         }
 
         public void EnableCapture()
@@ -106,7 +106,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 {
                     _undoBuffer.Add(iundoRedoBase0);
                     _redoBuffer = [];
-                    method_2();
+                    Method2();
                 }
                 Dirty = true;
                 RecordGeometryChange(iundoRedoBase0);
@@ -124,7 +124,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 else
                 {
                     _redoBuffer.Add(iundoRedoBase0);
-                    method_2();
+                    Method2();
                 }
                 Dirty = true;
                 RecordGeometryChange(iundoRedoBase0);
@@ -142,7 +142,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 else
                 {
                     _undoBuffer.Add(iundoRedoBase0);
-                    method_2();
+                    Method2();
                 }
                 Dirty = true;
                 RecordGeometryChange(iundoRedoBase0);
@@ -176,7 +176,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
             destination.Add(command);
             source.RemoveAt(source.Count - 1);
-            method_2();
+            Method2();
             Dirty = true;
             RecordGeometryChange(command);
             return true;
@@ -246,7 +246,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             _canCapture = false;
             action_0();
             _canCapture = true;
-            method_2();
+            Method2();
             Dirty = true;
         }
 
@@ -301,13 +301,13 @@ namespace SteelsCAM.CadCam.UndoRedo
             }
         }
 
-        private void method_2()
+        private void Method2()
         {
             CanUndo = _undoBuffer.Count > 0;
             CanRedo = _redoBuffer.Count > 0;
         }
 
-        private void method_3(string string_0)
+        private void Method3(string string_0)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string_0));
         }

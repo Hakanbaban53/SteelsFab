@@ -7,7 +7,6 @@ using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.Converters;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
@@ -77,7 +76,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void OnPartChanged(object sender, PropertyChangedEventArgs e)
+        private void OnPartChanged(object? sender, PropertyChangedEventArgs e)
         {
             if (!Dispatcher.UIThread.CheckAccess())
             {
@@ -115,7 +114,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             if (PartSizeCaption != null)
             {
-                PartSizeCaption.Text = global::SteelsCAM.CadCam.Shared.Converters.PartSizeToString.Format(GenericPartInfo?.Part, brackets: true);
+                PartSizeCaption.Text = Shared.Converters.PartSizeToString.Format(GenericPartInfo?.Part, brackets: true);
             }
 
             List<IDrawObject>? shapes = (GenericPartInfo as BasePartInfo)?.PreviewParts;

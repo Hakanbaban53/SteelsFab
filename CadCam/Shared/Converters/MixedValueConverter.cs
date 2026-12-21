@@ -7,14 +7,14 @@ namespace SteelsCAM.CadCam.Converters
 {
     public sealed class MixedValueConverter : IValueConverter
     {
-        internal static string Label => LocalizedText.Get("Common.MixedValues");
+        internal static string Label => LocalizedText.GetRequired("Common.MixedValues");
 
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
             return value is TextToolInputDataParameter.VARIES ? Label : value;
         }
 
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
             return value is string text && text == Label ? TextToolInputDataParameter.VARIES : value;
         }

@@ -16,11 +16,9 @@ namespace SteelsCAM.CadCam.Command
         {
             public static IDrawObjDimension GetDrawObjDimension(IShapeParameter shapeParameter)
             {
-                if (shapeParameter is LineParameter)
-                {
-                    return new LineToolDimension(shapeParameter as LineParameter);
-                }
-                return shapeParameter is RectangleParameter
+                return shapeParameter is LineParameter
+                    ? new LineToolDimension(shapeParameter as LineParameter)
+                    : shapeParameter is RectangleParameter
                     ? new RectangleToolDimension(shapeParameter as RectangleParameter)
                     : shapeParameter is CircleParameter
                     ? new CircleToolDimension(shapeParameter as CircleParameter)
@@ -302,14 +300,14 @@ namespace SteelsCAM.CadCam.Command
                 CurrentCanvas.DataModel.RemoveSelectedObjects();
                 CurrentCanvas.DataModel.AddObjectToSelectedList(hitList.First());
                 CurrentCanvas.DoInvalidate();
-                smethod_0(CurrentCanvas.DataModel.DrawingObjects.Find(idrawObject_0 => idrawObject_0.Id.Equals(hitList.First().Id, System.StringComparison.Ordinal)));
+                Smethod0(CurrentCanvas.DataModel.DrawingObjects.Find(idrawObject_0 => idrawObject_0.Id.Equals(hitList.First().Id, System.StringComparison.Ordinal)));
                 CurrentOperationStatus = CommandEnums.CommandStatus.ShapeDimensionStartSelect;
                 CurrentCanvas.DoInvalidate();
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
             }
         }
 
-        private static void smethod_0(IDrawObject idrawObject_0)
+        private static void Smethod0(IDrawObject idrawObject_0)
         {
             IShapeParameter shapeParameter = idrawObject_0.ShapeParam;
             IDrawObjDimension drawObjDimension = ShapeDimensionAdapter.GetDrawObjDimension(shapeParameter);

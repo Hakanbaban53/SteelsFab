@@ -42,7 +42,7 @@ namespace SteelsCAM.CadCam.Command
                 AddedCamShapes = list0
             };
             ConnectionStrategyInput connectionStrategyInput_ = connectionStrategyInput;
-            return smethod_0(connectionStrategyInput_);
+            return Smethod0(connectionStrategyInput_);
         }
 
         public static CAMShapeTool CreateValidShape(CAMShapeTool camshapeTool0, CAMShapeTool camshapeTool1, CAMShapeTool camshapeTool2)
@@ -76,7 +76,7 @@ namespace SteelsCAM.CadCam.Command
             return cAMShapeTool;
         }
 
-        private static CAMShapeTool smethod_0(ConnectionStrategyInput connectionStrategyInput_1)
+        private static CAMShapeTool Smethod0(ConnectionStrategyInput connectionStrategyInput_1)
         {
             bool isClickedOnSPorEP = connectionStrategyInput_1.ConnectingResult1.IsClickedOnSPorEP;
             bool isClickedOnSPorEP2 = connectionStrategyInput_1.ConnectingResult2.IsClickedOnSPorEP;
@@ -239,7 +239,7 @@ namespace SteelsCAM.CadCam.Command
                     num2 = num4;
                     connectingResult2.OuterCloseShapeDrawObjects = list4;
                 }
-                num2 = smethod_3(closeShapeTool, num2, unitPoint_0, num);
+                num2 = Smethod3(closeShapeTool, num2, unitPoint_0, num);
                 IDrawObject drawObject = list2[num2];
                 if (drawObject.ShapeParam.IsGeneratedObject())
                 {
@@ -320,11 +320,11 @@ namespace SteelsCAM.CadCam.Command
             return connectingResult2;
         }
 
-        private static int smethod_3(CloseShapeTool closeShapeTool_0, int int_1, UnitPoint unitPoint_0, double double_0)
+        private static int Smethod3(CloseShapeTool closeShapeTool_0, int int_1, UnitPoint unitPoint_0, double double_0)
         {
             List<IDrawObject> drawingObjects = closeShapeTool_0.CloseShapeParam.DrawingObjects;
             IDrawObject idrawObject_ = drawingObjects[int_1];
-            if (smethod_4(idrawObject_))
+            if (Smethod4(idrawObject_))
             {
                 return int_1;
             }
@@ -349,15 +349,15 @@ namespace SteelsCAM.CadCam.Command
             if (num2 < num3)
             {
                 IDrawObject idrawObject_2 = drawingObjects[num];
-                _ = smethod_4(idrawObject_2);
+                _ = Smethod4(idrawObject_2);
                 return num;
             }
             int nextIndex = ShapeHelper.GetNextIndex(int_1, drawingObjects.Count);
             IDrawObject idrawObject_3 = drawingObjects[nextIndex];
-            return smethod_4(idrawObject_3) ? nextIndex : int_1;
+            return Smethod4(idrawObject_3) ? nextIndex : int_1;
         }
 
-        private static bool smethod_4(IDrawObject idrawObject_0)
+        private static bool Smethod4(IDrawObject idrawObject_0)
         {
             return idrawObject_0.ShapeParam.IsGeneratedObject() && (idrawObject_0 is CurveTool || idrawObject_0 is ArcTool);
         }
@@ -523,18 +523,18 @@ namespace SteelsCAM.CadCam.Command
             CollisionStatus collisionStatus = new();
             foreach (IDrawObject drawingObject in drawingObjects)
             {
-                switch (drawingObject.ObjectType)
+                switch (drawingObject)
                 {
-                    case CommonEnums.eShape.Curve:
+                    case { ObjectType: CommonEnums.eShape.Curve }:
                         collisionStatus = ShapeIntersectionHelperExtended.LineCurveIntersection(lineParameter, drawingObject.ShapeParam as CurveParameter, CommonConstants.IntersectionTestTolerance);
                         break;
-                    case CommonEnums.eShape.Line:
+                    case { ObjectType: CommonEnums.eShape.Line }:
                         collisionStatus = ShapeIntersectionHelperExtended.LineLineIntersection(drawingObject.ShapeParam as LineParameter, lineParameter, CommonConstants.LineIntersectionTestTolerance);
                         break;
-                    case CommonEnums.eShape.Circle:
+                    case { ObjectType: CommonEnums.eShape.Circle }:
                         collisionStatus = ShapeIntersectionHelperExtended.LineCircleIntersection(lineParameter, drawingObject.ShapeParam as CircleParameter, CommonConstants.IntersectionTestTolerance);
                         break;
-                    case CommonEnums.eShape.Arc:
+                    case { ObjectType: CommonEnums.eShape.Arc }:
                         {
                             CurveParameter curveParameter = (drawingObject.ShapeParam as ArcParameter).GetCurveParameter();
                             collisionStatus = ShapeIntersectionHelperExtended.LineCurveIntersection(lineParameter, curveParameter, CommonConstants.IntersectionTestTolerance);
@@ -554,9 +554,9 @@ namespace SteelsCAM.CadCam.Command
                             }
                             break;
                         }
-                    case CommonEnums.eShape.PolyLine:
+                    case PolyLineTool polyLine when polyLine.ObjectType == CommonEnums.eShape.PolyLine:
                         {
-                            PolyLineTool polyLineTool = (PolyLineTool)drawingObject;
+                            PolyLineTool polyLineTool = polyLine;
                             List<UnitPoint> polylinePoints = polyLineTool.PolyLineParam.PolylinePoints;
                             for (int i = 0; i < polylinePoints.Count - 1; i++)
                             {
@@ -653,9 +653,9 @@ namespace SteelsCAM.CadCam.Command
             List<UnitPoint> list_0 = [];
             LightLineParameter lightLineParameter = new(lineParam);
             ArgumentNullException.ThrowIfNull(drawObject);
-            switch (drawObject.ObjectType)
+            switch (drawObject)
             {
-                case CommonEnums.eShape.Line:
+                case { ObjectType: CommonEnums.eShape.Line }:
                     {
                         LineParameter? lineParameter = drawObject.ShapeParam as LineParameter;
                         ArgumentNullException.ThrowIfNull(lineParam);
@@ -666,7 +666,7 @@ namespace SteelsCAM.CadCam.Command
                         }
                         break;
                     }
-                case CommonEnums.eShape.Circle:
+                case { ObjectType: CommonEnums.eShape.Circle }:
                     {
                         double double_ = 0.0;
                         double double_2 = 0.0;
@@ -681,8 +681,8 @@ namespace SteelsCAM.CadCam.Command
                         }
                         break;
                     }
-                case CommonEnums.eShape.Arc:
-                case CommonEnums.eShape.Curve:
+                case { ObjectType: CommonEnums.eShape.Arc }:
+                case { ObjectType: CommonEnums.eShape.Curve }:
                     {
                         LightCurveParameter curve;
                         if (drawObject.ObjectType == CommonEnums.eShape.Arc)
@@ -708,9 +708,9 @@ namespace SteelsCAM.CadCam.Command
                         }
                         break;
                     }
-                case CommonEnums.eShape.Ellipse:
+                case EllipseTool ellipse when ellipse.ObjectType == CommonEnums.eShape.Ellipse:
                     {
-                        EllipseTool ellipseTool_ = (EllipseTool)drawObject;
+                        EllipseTool ellipseTool_ = ellipse;
                         List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint(ellipseTool_, LineTool.GetLine(lineParam), bool0: true, bool1: true);
                         if (intersectionPoint.Count > 0)
                         {
@@ -719,9 +719,9 @@ namespace SteelsCAM.CadCam.Command
                         }
                         break;
                     }
-                case CommonEnums.eShape.PolyLine:
+                case PolyLineTool polyLine when polyLine.ObjectType == CommonEnums.eShape.PolyLine:
                     {
-                        PolyLineTool polyLineTool = (PolyLineTool)drawObject;
+                        PolyLineTool polyLineTool = polyLine;
                         List<UnitPoint> list_1 = polyLineTool.PolyLineParam.PolylinePoints;
                         _ = Parallel.For(0, list_1.Count - 1, int_0 =>
                         {

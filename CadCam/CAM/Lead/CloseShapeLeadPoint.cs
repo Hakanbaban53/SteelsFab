@@ -39,7 +39,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             DrawObjects = MergeBevelToSideWhileSideIsZero(closeShapeTool);
             OriginalDrawObject = closeShapeTool;
             LeadCuttingDirection.SetDirection(CuttingDirection);
-            if (smethod_24(this, closeShapeTool, ref unitPoint_, bool0, double0, null, updateLeadPointInput0))
+            if (Smethod24(this, closeShapeTool, ref unitPoint_, bool0, double0, null, updateLeadPointInput0))
             {
                 if ((updateLeadPointInput0.IsValid.HasValue && updateLeadPointInput0.IsValid.Value) || !updateLeadPointInput0.IsAllowedToValidate)
                 {
@@ -73,7 +73,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             IsOuterLead = !bool0;
             DrawObjects = MergeBevelToSideWhileSideIsZero(closeShapeTool);
             OriginalDrawObject = closeShapeTool;
-            if (smethod_24(this, closeShapeTool, ref unitPoint_, bool0, double0, newLeadPointManuallyInput0))
+            if (Smethod24(this, closeShapeTool, ref unitPoint_, bool0, double0, newLeadPointManuallyInput0))
             {
                 if ((newLeadPointManuallyInput0.IsValid.HasValue && newLeadPointManuallyInput0.IsValid.Value) || !newLeadPointManuallyInput0.IsAllowedToValidate)
                 {
@@ -96,7 +96,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private static bool smethod_24(LeadPoint leadPoint_0, CloseShapeTool closeShapeTool_0, ref UnitPoint unitPoint_0, bool bool_0, double double_0, NewLeadPointManuallyInput? newLeadPointManuallyInput_0 = null, UpdateLeadPointInput? updateLeadPointInput_0 = null)
+        private static bool Smethod24(LeadPoint leadPoint_0, CloseShapeTool closeShapeTool_0, ref UnitPoint unitPoint_0, bool bool_0, double double_0, NewLeadPointManuallyInput? newLeadPointManuallyInput_0 = null, UpdateLeadPointInput? updateLeadPointInput_0 = null)
         {
             bool flag = closeShapeTool_0.CloseShapeParam.DrawingObjects[0].ObjectType == CommonEnums.eShape.Ellipse;
             bool flag2 = true;
@@ -579,9 +579,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 while (true)
                 {
                     bool flag17;
-                    switch (drawObject5.ObjectType)
+                    switch (drawObject5)
                     {
-                        case CommonEnums.eShape.Line:
+                        case { ObjectType: CommonEnums.eShape.Line }:
                             {
                                 UnitPoint unitPoint_6 = drawObject5.ShapeParam.Points[0];
                                 UnitPoint unitPoint_7 = drawObject5.ShapeParam.Points[1];
@@ -853,7 +853,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 }
                                 goto IL_2ba0;
                             }
-                        case CommonEnums.eShape.Curve:
+                        case { ObjectType: CommonEnums.eShape.Curve }:
                             {
                                 bool flag18 = false;
                                 CurveTool curveTool = (CurveTool)drawObject5;
@@ -1112,7 +1112,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 }
                                 goto IL_2ba0;
                             }
-                        case CommonEnums.eShape.Circle:
+                        case { ObjectType: CommonEnums.eShape.Circle }:
                             {
                                 CircleParameter circleParameter2 = (CircleParameter)drawObject5.ShapeParam;
                                 unitPoint = CircleHelper.NearestPointOnCircle(circleParameter2.CenterPoint, circleParameter2.Radius, unitPoint_0, 0.0001);
@@ -1356,9 +1356,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 }
                                 goto IL_2ba0;
                             }
-                        case CommonEnums.eShape.Ellipse:
+                        case EllipseTool ellipse when ellipse.ObjectType == CommonEnums.eShape.Ellipse:
                             {
-                                EllipseTool? ellipseTool = drawObject5 as EllipseTool;
+                                EllipseTool? ellipseTool = ellipse;
                                 CommonEnums.eArc3PDirection eArc3PDirection_ = bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
                                 num = LineHelper.LineAngle(ellipseTool.EllipseParam.CenterPoint, unitPoint_0);
                                 double num15 = (ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius;

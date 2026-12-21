@@ -159,7 +159,7 @@ namespace SteelsCAM.Tests
                 JoinTool reference = Assert.IsType<JoinTool>(Assert.Single(drawing.SelectMany(shape => shape.VisibleDxfObjects()),
                     shape => shape.DxfLayerName == "Shading"));
                 Assert.False(reference.IsProductionGeometry);
-                Geometry geometry = CanvasContour.CreateGeometry(reference);
+                Geometry geometry = Assert.IsAssignableFrom<Geometry>(CanvasContour.CreateGeometry(reference));
                 Assert.True(geometry.FillContains(ToCanvas(1.5, 1.5, offset)));
                 Assert.False(geometry.FillContains(ToCanvas(2, 1.5, offset)));
                 List<IDrawObject> production = drawing.ExpandInsertsForTransfer();
@@ -2666,6 +2666,42 @@ namespace SteelsCAM.Tests
         }
 
         [Fact]
+        public async Task BevelHistoryRestoresSideGeometryAndAllowsAContourOnlyEntry()
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                CamCanvas canvas = new();
+                canvas.Initialize();
+                canvas.DirectXCanvas = new CamCanvasControl { CurrentCanvas = canvas };
+                CAMShapeTool? part = CAMShapeTool.CreateCAMShape([
+                    LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(50, 0))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(50, 0), new UnitPoint(50, 40))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(50, 40), new UnitPoint(0, 40))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(0, 40), new UnitPoint(0, 0)))]);
+                Assert.NotNull(part);
+                part.UniqueID = IDrawObject.GenerateNewID("UID");
+                canvas.DataModel.AddObject(part);
+                CloseShapeTool contour = part.CAMShapeParam.ClosedShapeOuterLayer;
+                List<IDrawObject> sideBefore = contour.CloseShapeParam.DrawingObjects;
+                List<IDrawObject> sideAfter = [.. sideBefore];
+                contour.CloseShapeParam.DrawingObjects = sideAfter;
+
+                UndoRedoBevelOffsetExtended geometryEntry = new(part.UniqueID, contour.Id, null, null, sideBefore);
+                Assert.True(geometryEntry.DoUndo(canvas));
+                Assert.Same(sideBefore, contour.CloseShapeParam.DrawingObjects);
+                Assert.True(geometryEntry.DoRedo(canvas));
+                Assert.Same(sideAfter, contour.CloseShapeParam.DrawingObjects);
+
+                UndoRedoBevelOffsetExtended contourEntry = new(part.UniqueID, contour.Id, null, null, null);
+                Assert.True(contourEntry.DoUndo(canvas));
+                Assert.True(contourEntry.DoRedo(canvas));
+                Assert.Same(sideAfter, contour.CloseShapeParam.DrawingObjects);
+                return true;
+            }, CancellationToken.None);
+        }
+
+        [Fact]
         public async Task MicroJointWithAnExistingLeadWarnsAndKeepsTheToolPath()
         {
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
@@ -3163,10 +3199,23 @@ namespace SteelsCAM.Tests
                     host.Width = 768;
                     host.Height = 1024;
                     host.UpdateLayout();
+                    SheetMarginSettings margins = Assert.IsType<SheetMarginSettings>(options.FindControl<SheetMarginSettings>("sheetMarginSettings"));
+                    TextBox leftMargin = Assert.IsAssignableFrom<TextBox>(margins.FindControl<TextBox>("txtSheetLeftMargin"));
+                    string? originalLeftMargin = leftMargin.Text;
+                    leftMargin.Text = null;
+                    Assert.False(options.TrySaveAllConfig());
                     Assert.Null(options.PreparedJob);
+
+                    leftMargin.Text = originalLeftMargin;
+                    LeadInOutSettings leadSettings = Assert.IsType<LeadInOutSettings>(options.FindControl<LeadInOutSettings>("leadInOutSettings"));
+                    CheckBox manualKerf = Assert.IsAssignableFrom<CheckBox>(leadSettings.FindControl<CheckBox>("chkUseOffsetFromDatabase"));
+                    manualKerf.IsChecked = null;
                     Assert.True(options.TrySaveAllConfig());
-                    Assert.Equal(875, options.PreparedJob.SheetWidth);
-                    Assert.Equal(425, options.PreparedJob.SheetHeight);
+                    Configuration prepared = Assert.IsType<Configuration>(options.PreparedJob);
+                    Assert.Equal(875, prepared.SheetWidth);
+                    Assert.Equal(425, prepared.SheetHeight);
+                    Assert.True(prepared.UseOffsetFromDatabase);
+                    Assert.Equal(Data.MaterialThickness.GetOffSetValueforSelectedThicknessId(prepared.MaterialThicknessId).ConvertToDouble(), prepared.CuttingOffset);
                     Assert.Equal(previousWidth, active.SheetWidth);
                     Assert.Equal(previousHeight, active.SheetHeight);
                 }

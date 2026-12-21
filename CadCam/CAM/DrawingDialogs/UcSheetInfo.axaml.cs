@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             wpfcamCanvas_0 = wpfcamCanvas1;
             Name = string1;
-            method_2(string1);
+            Method2(string1);
         }
 
         public void SetDynamicSheetImage()
@@ -169,9 +169,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             ((TextBox)sender).SelectAll();
         }
 
-        private void SheetDimension_TextInput(object sender, TextInputEventArgs e)
+        private void SheetDimension_TextInput(object? sender, TextInputEventArgs e)
         {
-            TextBox field = (TextBox)sender;
+            if (sender is not TextBox field)
+            {
+                return;
+            }
+
             string text = field.Text ?? string.Empty;
             int start = Math.Min(field.SelectionStart, field.SelectionEnd);
             int length = Math.Abs(field.SelectionStart - field.SelectionEnd);
@@ -184,7 +188,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             e.Handled = proposed.StartsWith('-', StringComparison.Ordinal) || !double.TryParse(proposed, out _);
         }
 
-        private void txtRepeatCount_TextChanged(object sender, TextChangingEventArgs e)
+        private void txtRepeatCount_TextChanged(object? sender, TextChangingEventArgs e)
         {
             string? proposed = txtRepeatCount.Text;
             bool valid = int.TryParse(proposed, out int repeatCount) && repeatCount >= 0;
@@ -211,11 +215,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 lastRepeatCount = repeatCount;
                 SheetRepeatCountChanged?.Invoke(this);
-                method_5();
+                Method5();
             }
         }
 
-        private void method_2(string string_1)
+        private void Method2(string string_1)
         {
             if (SheetHelper.LoadSheet(string_1, out SheetInfo sheetInfo_))
             {
@@ -236,21 +240,21 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 {
                     stockSheetInfo_0 = null;
                 }
-                method_5();
+                Method5();
             }
         }
 
         private void txtSheetWidth_LostFocus(object sender, RoutedEventArgs e)
         {
-            method_3();
+            Method3();
         }
 
         private void txtSheetHeight_LostFocus(object sender, RoutedEventArgs e)
         {
-            method_3();
+            Method3();
         }
 
-        private void method_3()
+        private void Method3()
         {
             if (!double.TryParse(txtSheetWidth.Text, out double width) || !(width > 0.0) || double.IsInfinity(width) ||
                 !double.TryParse(txtSheetHeight.Text, out double height) || !(height > 0.0) || double.IsInfinity(height))
@@ -260,7 +264,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             double num = width.RoundToThreePrecision();
             double num2 = height.RoundToThreePrecision();
-            if (!method_4(num, num2))
+            if (!Method4(num, num2))
             {
                 return;
             }
@@ -284,12 +288,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private bool method_4(double double_0, double double_1)
+        private bool Method4(double double_0, double double_1)
         {
             return !SheetSize.Width.EqualsInPrecision4(double_0) || !SheetSize.Height.EqualsInPrecision4(double_1);
         }
 
-        private void method_5()
+        private void Method5()
         {
             ToolTip.SetTip(this, "[ " + SheetSize.Width + " X " + SheetSize.Height + " ] X " + SheetRepeatCount);
         }

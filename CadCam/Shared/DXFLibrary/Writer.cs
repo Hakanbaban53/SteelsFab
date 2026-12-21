@@ -40,47 +40,47 @@ namespace DXFLibrary
             using StreamWriter streamWriter = new(stream0);
             Smethod5(new Data(999, $"Created By {ProductIdentity.Name} Version {ProductIdentity.Version}"), streamWriter);
             ArgumentNullException.ThrowIfNull(document0);
-            smethod_0(document0.header_0, streamWriter);
-            smethod_3(document0.tables_0, streamWriter);
+            Smethod0(document0.header_0, streamWriter);
+            Smethod3(document0.tables_0, streamWriter);
             Smethod2(document0.blocks_0, streamWriter);
             Smethod1(document0.entities, streamWriter);
             Smethod5(new Data(0, "EOF"), streamWriter);
             streamWriter.Close();
         }
 
-        private static void smethod_0(Header header_0, StreamWriter streamWriter_0)
+        private static void Smethod0(Header? header_0, StreamWriter streamWriter_0)
         {
             if (header_0 != null)
             {
-                smethod_4(header_0, streamWriter_0);
+                Smethod4(header_0, streamWriter_0);
             }
         }
 
-        private static void Smethod1(Entities entities_0, StreamWriter streamWriter_0)
+        private static void Smethod1(Entities? entities_0, StreamWriter streamWriter_0)
         {
             if (entities_0 != null)
             {
-                smethod_4(entities_0, streamWriter_0);
+                Smethod4(entities_0, streamWriter_0);
             }
         }
 
-        private static void Smethod2(Blocks blocks_0, StreamWriter streamWriter_0)
+        private static void Smethod2(Blocks? blocks_0, StreamWriter streamWriter_0)
         {
             if (blocks_0 != null)
             {
-                smethod_4(blocks_0, streamWriter_0);
+                Smethod4(blocks_0, streamWriter_0);
             }
         }
 
-        private static void smethod_3(Tables tables_0, StreamWriter streamWriter_0)
+        private static void Smethod3(Tables? tables_0, StreamWriter streamWriter_0)
         {
             if (tables_0 != null)
             {
-                smethod_4(tables_0, streamWriter_0);
+                Smethod4(tables_0, streamWriter_0);
             }
         }
 
-        private static void smethod_4(Element element_0, StreamWriter streamWriter_0)
+        private static void Smethod4(Element? element_0, StreamWriter streamWriter_0)
         {
             if (element_0 == null)
             {
@@ -98,7 +98,7 @@ namespace DXFLibrary
             }
             for (int j = 0; j < element_0.method_4(); j++)
             {
-                smethod_4(element_0.method_3(j), streamWriter_0);
+                Smethod4(element_0.method_3(j), streamWriter_0);
             }
             Smethod5(element_0.data_1, streamWriter_0);
         }

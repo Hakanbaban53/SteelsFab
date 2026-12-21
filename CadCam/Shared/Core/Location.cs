@@ -29,12 +29,7 @@ namespace SteelsCAM.CadCam
 
         public override bool Equals(object? obj)
         {
-            if (obj is null)
-            {
-                return false;
-            }
-
-            throw new NotImplementedException();
+            return obj is null ? false : throw new NotImplementedException();
         }
 
         public override int GetHashCode()

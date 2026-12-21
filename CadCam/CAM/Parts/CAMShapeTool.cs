@@ -14,6 +14,7 @@ using netDxf.Entities;
 using DXFLibrary;
 using ProtoBuf;
 using Avalonia.Media;
+using SteelsCAM.CadCam.CAM.Rendering;
 
 namespace SteelsCAM.CadCam
 {
@@ -105,6 +106,13 @@ namespace SteelsCAM.CadCam
         public int HoleIndex
         {
             get => mHoleIndex; set => mHoleIndex = value;
+        }
+
+        /// <summary>Gets or sets the part index stored independently of its hole index.</summary>
+        public int IDIndex
+        {
+            get => mIDIndex;
+            set => mIDIndex = value;
         }
 
         public string UniqueID
@@ -255,13 +263,13 @@ namespace SteelsCAM.CadCam
             method_0(double_0, list_1, list_2, list_3, null, bool_0, camshapeToolOptions_0);
         }
 
-        public CAMShapeTool(List<CloseShapeTool> list0, IEnumerable<CloseShapeTool> ienumerable0, IEnumerable<CloseShapeTool> ienumerable1, IEnumerable<IDrawObject>? ienumerable2 = null, bool bool0 = false, CAMShapeToolOptions? camshapeToolOptions0 = null)
+        public CAMShapeTool(List<CloseShapeTool> list0, IEnumerable<CloseShapeTool>? ienumerable0, IEnumerable<CloseShapeTool>? ienumerable1, IEnumerable<IDrawObject>? ienumerable2 = null, bool bool0 = false, CAMShapeToolOptions? camshapeToolOptions0 = null)
         {
-            smethod_0(list0);
+            Smethod0(list0);
             method_1(list0, ienumerable0, ienumerable1, ienumerable2, bool0, camshapeToolOptions0);
         }
 
-        private static void smethod_0(List<CloseShapeTool> list_0)
+        private static void Smethod0(List<CloseShapeTool> list_0)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -331,7 +339,7 @@ namespace SteelsCAM.CadCam
             method_1(list_4, markingCloseShapes, openCloseShapes, list_3, bool_0, camshapeToolOptions_0);
         }
 
-        private void method_1(List<CloseShapeTool> list_0, IEnumerable<CloseShapeTool> ienumerable_0, IEnumerable<CloseShapeTool> ienumerable_1, IEnumerable<IDrawObject>? ienumerable_2 = null, bool bool_0 = false, CAMShapeToolOptions? camshapeToolOptions_0 = null)
+        private void method_1(List<CloseShapeTool> list_0, IEnumerable<CloseShapeTool>? ienumerable_0, IEnumerable<CloseShapeTool>? ienumerable_1, IEnumerable<IDrawObject>? ienumerable_2 = null, bool bool_0 = false, CAMShapeToolOptions? camshapeToolOptions_0 = null)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -372,12 +380,12 @@ namespace SteelsCAM.CadCam
                 }
                 if (!ienumerable_0.IsNullOrEmpty())
                 {
-                    method_2(ienumerable_0);
+                    Method2(ienumerable_0);
                     CAMShapeParam.MarkingShapes.AddRange(ienumerable_0);
                 }
                 if (!ienumerable_1.IsNullOrEmpty())
                 {
-                    method_2(ienumerable_1);
+                    Method2(ienumerable_1);
                     CAMShapeParam.OpenShapes.AddRange(ienumerable_1);
                 }
                 if (!ienumerable_2.IsNullOrEmpty())
@@ -393,15 +401,15 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static void method_2(IEnumerable<CloseShapeTool> ienumerable_0)
+        private static void Method2(IEnumerable<CloseShapeTool> ienumerable_0)
         {
             foreach (CloseShapeTool item in ienumerable_0)
             {
-                method_3(item);
+                Method3(item);
             }
         }
 
-        private static void method_3(CloseShapeTool closeShapeTool_0)
+        private static void Method3(CloseShapeTool closeShapeTool_0)
         {
             for (int i = 0; i < closeShapeTool_0.CloseShapeParam.DrawingObjects.Count; i++)
             {
@@ -442,7 +450,7 @@ namespace SteelsCAM.CadCam
             return cAMShapeTool;
         }
 
-        public static CAMShapeTool CreateCAMShape(List<CloseShapeTool> list0, IEnumerable<CloseShapeTool> ienumerable0, IEnumerable<CloseShapeTool> ienumerable1, IEnumerable<IDrawObject>? ienumerable2 = null)
+        public static CAMShapeTool CreateCAMShape(List<CloseShapeTool> list0, IEnumerable<CloseShapeTool>? ienumerable0, IEnumerable<CloseShapeTool>? ienumerable1, IEnumerable<IDrawObject>? ienumerable2 = null)
         {
             if (list0.IsNullOrEmpty())
             {
@@ -459,7 +467,7 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        public static CAMShapeTool CreateCAMShapeV2(List<CloseShapeTool> list0, IEnumerable<CloseShapeTool> ienumerable0, IEnumerable<CloseShapeTool> ienumerable1, IEnumerable<IDrawObject>? ienumerable2 = null)
+        public static CAMShapeTool CreateCAMShapeV2(List<CloseShapeTool> list0, IEnumerable<CloseShapeTool>? ienumerable0, IEnumerable<CloseShapeTool>? ienumerable1, IEnumerable<IDrawObject>? ienumerable2 = null)
         {
             return CreateCAMShape(list0, ienumerable0, ienumerable1, ienumerable2);
         }
@@ -1107,7 +1115,7 @@ namespace SteelsCAM.CadCam
             return result;
         }
 
-        private static UnitPoint Smethod1(IList<UnitPoint> ilist_0, UnitPoint unitPoint_0, ICanvas icanvas_0, ref double double_0)
+        private static UnitPoint Smethod1(IList<UnitPoint>? ilist_0, UnitPoint unitPoint_0, ICanvas icanvas_0, ref double double_0)
         {
             if (ilist_0 == null)
             {
@@ -1149,7 +1157,7 @@ namespace SteelsCAM.CadCam
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
         {
-            return method_35(canvas) ? Method34(point, canvas) : Method36(canvas) ? Method37(point, canvas) : ContainsMaterialPoint(point);
+            return Method35(canvas) ? Method34(point, canvas) : Method36(canvas) ? Method37(point, canvas) : ContainsMaterialPoint(point);
         }
 
         internal bool ContainsMaterialPoint(UnitPoint point)
@@ -1174,7 +1182,7 @@ namespace SteelsCAM.CadCam
             return false;
         }
 
-        private static bool method_35(ICanvas icanvas_0)
+        private static bool Method35(ICanvas icanvas_0)
         {
             return icanvas_0 is CommonCanvas wPFCommonCanvas && (wPFCommonCanvas.CurrentCommand is BevelCommand || wPFCommonCanvas.CurrentCommand is DeleteBevelCommand);
         }

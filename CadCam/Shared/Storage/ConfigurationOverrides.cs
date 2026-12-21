@@ -251,7 +251,7 @@ namespace SteelsCAM.CadCam
                     continue;
                 }
 
-                byte[] encoded = Encode(member.Type, current);
+                byte[]? encoded = Encode(member.Type, current);
                 if (!EqualBytes(encoded, Encode(member.Type, original)))
                 {
                     differences[path] = encoded;
@@ -313,7 +313,7 @@ namespace SteelsCAM.CadCam
             return present == right.TryGetValue(key, out byte[]? rightBytes) && (!present || EqualBytes(leftBytes, rightBytes));
         }
 
-        private static byte[]? Encode(Type type, object value)
+        private static byte[]? Encode(Type type, object? value)
         {
             if (value == null)
             {
@@ -327,7 +327,7 @@ namespace SteelsCAM.CadCam
             return output.ToArray();
         }
 
-        private static object? Decode(Type type, byte[] bytes)
+        private static object? Decode(Type type, byte[]? bytes)
         {
             if (bytes == null)
             {

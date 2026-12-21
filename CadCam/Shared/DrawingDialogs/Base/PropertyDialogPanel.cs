@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.Base
             if (sender is Control field && FindLabel(field) is { } label)
             {
                 label.Classes.Set("property-focused", true);
-                SetPropertyNameAndDescription(label.Name);
+                SetPropertyNameAndDescription(label.Name ?? string.Empty);
             }
         }
 
@@ -47,7 +47,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.Base
             SetDescription(null, null);
         }
 
-        protected void SetDescription(string name, string description)
+        protected void SetDescription(string? name, string? description)
         {
             this.FindAncestorOfType<PropertyGridForm>()?.SetDescription(name, description);
         }

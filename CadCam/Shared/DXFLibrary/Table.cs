@@ -45,7 +45,7 @@ namespace DXFLibrary
                         {
                             if (reader0.IsSectionByCurrentLine(CommonEnums.eDXFSections.STYLE))
                             {
-                                table.AddTableEntry(smethod_0(reader0));
+                                table.AddTableEntry(Smethod0(reader0));
                                 break;
                             }
                             if (tableEntry != null)
@@ -119,7 +119,7 @@ namespace DXFLibrary
             }
         }
 
-        private static Style smethod_0(Reader reader_0)
+        private static Style Smethod0(Reader reader_0)
         {
             string? string_ = null;
             string? string_2 = null;

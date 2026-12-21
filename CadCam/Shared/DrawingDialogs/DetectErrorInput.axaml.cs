@@ -80,7 +80,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void Tolerance_TextInput(object sender, TextInputEventArgs e)
+        private void Tolerance_TextInput(object? sender, TextInputEventArgs e)
         {
             if (string.IsNullOrEmpty(e.Text))
             {

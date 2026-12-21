@@ -334,7 +334,7 @@ namespace DXFLibrary
             return declared ?? (legacySteelCam ? Encoding.UTF8 : LegacyEncoding);
         }
 
-        private static Encoding? ReadCodePage(string value)
+        private static Encoding? ReadCodePage(string? value)
         {
             if (value == null)
             {
@@ -558,7 +558,7 @@ namespace DXFLibrary
                 }
                 if (array.Length > 0)
                 {
-                    string[] array2 = method_2(array[0], char_);
+                    string[]? array2 = Method2(array[0], char_);
                     if (array2?.Length >= 3)
                     {
                         float x = ReadSingle(array2[1]);
@@ -568,7 +568,7 @@ namespace DXFLibrary
                 }
                 if (array.Length > 1)
                 {
-                    string[] array3 = method_2(array[1], char_);
+                    string[]? array3 = Method2(array[1], char_);
                     if (array3?.Length >= 3)
                     {
                         float x2 = ReadSingle(array3[1]);
@@ -578,7 +578,7 @@ namespace DXFLibrary
                 }
                 if (array.Length > 2)
                 {
-                    string[] array4 = method_2(array[2], char_);
+                    string[]? array4 = Method2(array[2], char_);
                     if (array4?.Length >= 3)
                     {
                         float x3 = ReadSingle(array4[1]);
@@ -593,7 +593,7 @@ namespace DXFLibrary
             }
         }
 
-        private static string[]? method_2(string string_1, char[] char_0)
+        private static string[]? Method2(string string_1, char[] char_0)
         {
             return !string.IsNullOrEmpty(string_1) ? string_1.Split(char_0, StringSplitOptions.RemoveEmptyEntries) : null;
         }

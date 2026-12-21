@@ -184,10 +184,10 @@ namespace SteelsCAM.CadCam.Command
 
         public static List<IDrawObject> ScaleShapes(IEnumerable<IDrawObject> ienumerable0, UnitPoint unitPoint2, double double0, double double1)
         {
-            return [.. ienumerable0.Select(idrawObject_0 => smethod_0(idrawObject_0, unitPoint2, double0, double1))];
+            return [.. ienumerable0.Select(idrawObject_0 => Smethod0(idrawObject_0, unitPoint2, double0, double1))];
         }
 
-        private static IDrawObject smethod_0(IDrawObject idrawObject_0, UnitPoint unitPoint_2, double double_0, double double_1)
+        private static IDrawObject Smethod0(IDrawObject idrawObject_0, UnitPoint unitPoint_2, double double_0, double double_1)
         {
             UnitPoint unitPoint_3 = unitPoint_2;
             if (idrawObject_0 is InsertTool insert)
@@ -199,7 +199,7 @@ namespace SteelsCAM.CadCam.Command
             }
             if (idrawObject_0 is JoinTool joinTool)
             {
-                List<IDrawObject> drawingObjects = [.. joinTool.JointToolParameter.DrawingObjects.Select(idrawObject_1 => smethod_0(idrawObject_1, unitPoint_2, double_0, double_1))];
+                List<IDrawObject> drawingObjects = [.. joinTool.JointToolParameter.DrawingObjects.Select(idrawObject_1 => Smethod0(idrawObject_1, unitPoint_2, double_0, double_1))];
                 JointToolParameter jointToolParameter = new()
                 {
                     DrawingObjects = drawingObjects

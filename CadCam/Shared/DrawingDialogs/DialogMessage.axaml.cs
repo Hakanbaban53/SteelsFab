@@ -26,7 +26,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             InitializeComponent();
         }
 
-        internal DialogMessage(string text, Buttons buttons, IconKind icon, string? verification = null,
+        internal DialogMessage(string? text, Buttons buttons, IconKind icon, string? verification = null,
             bool noIsCancel = false) : this()
         {
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;

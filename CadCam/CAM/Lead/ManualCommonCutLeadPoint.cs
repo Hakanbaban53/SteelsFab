@@ -17,16 +17,16 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public ManualCommonCutLeadPoint(NewLeadPointInput newLeadPointInput0)
             : base(newLeadPointInput0.GetLeadSettings())
         {
-            method_5(newLeadPointInput0, bool_0: false);
+            Method5(newLeadPointInput0, bool_0: false);
         }
 
         public ManualCommonCutLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool bool0)
             : base(updateLeadPointInput0.OldLeadPoint)
         {
-            method_5(updateLeadPointInput0, bool0);
+            Method5(updateLeadPointInput0, bool0);
         }
 
-        private void method_5(LeadPointInput leadPointInput_0, bool bool_0)
+        private void Method5(LeadPointInput leadPointInput_0, bool bool_0)
         {
             IDrawObject targetShape = leadPointInput_0.TargetShape;
             CAMShapeTool targetCamShape = leadPointInput_0.TargetCamShape;

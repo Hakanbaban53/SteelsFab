@@ -144,7 +144,7 @@ namespace SteelsCAM.CadCam
             return UnitPoint.Empty;
         }
 
-        internal static UnitPoint smethod_4(ICanvas icanvas_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1)
+        internal static UnitPoint smethod_4(ICanvas icanvas_0, IDrawObject? idrawObject_0, IDrawObject idrawObject_1)
         {
             if (idrawObject_0 == null)
             {
@@ -224,7 +224,7 @@ namespace SteelsCAM.CadCam
                     }
                     else if (idrawObject_0.ObjectType == CommonEnums.eShape.Line && item.ObjectType == CommonEnums.eShape.Arc)
                     {
-                        List<UnitPoint> list_ = Smethod27(idrawObject_0 as LineTool, (ArcTool)item);
+                        List<UnitPoint>? list_ = Smethod27(idrawObject_0 as LineTool, (ArcTool)item);
                         list_ = Smethod42(icanvas_0, idrawObject_0, list_);
                         list_ = Smethod42(icanvas_0, item, list_);
                         if (list_ != null && list_.Count != 0)
@@ -234,7 +234,7 @@ namespace SteelsCAM.CadCam
                     }
                     else if (idrawObject_0.ObjectType == CommonEnums.eShape.Line && (item.ObjectType == CommonEnums.eShape.Arc2 || item.ObjectType == CommonEnums.eShape.Arc3))
                     {
-                        List<UnitPoint> list_2 = Smethod28(idrawObject_0 as LineTool, item as Arc3Tool);
+                        List<UnitPoint>? list_2 = Smethod28(idrawObject_0 as LineTool, item as Arc3Tool);
                         list_2 = Smethod42(icanvas_0, idrawObject_0, list_2);
                         list_2 = Smethod42(icanvas_0, item, list_2);
                         if (list_2 != null && list_2.Count != 0)
@@ -244,7 +244,7 @@ namespace SteelsCAM.CadCam
                     }
                     else if (idrawObject_0.ObjectType == CommonEnums.eShape.Line && item.ObjectType == CommonEnums.eShape.Circle)
                     {
-                        List<UnitPoint> list_3 = Smethod29(idrawObject_0 as LineTool, (CircleTool)item);
+                        List<UnitPoint>? list_3 = Smethod29(idrawObject_0 as LineTool, (CircleTool)item);
                         list_3 = Smethod42(icanvas_0, idrawObject_0, list_3);
                         if (list_3 != null && list_3.Count != 0)
                         {
@@ -253,7 +253,7 @@ namespace SteelsCAM.CadCam
                     }
                     else if (idrawObject_0.ObjectType == CommonEnums.eShape.Line && (item.ObjectType == CommonEnums.eShape.Rectangle || item.ObjectType == CommonEnums.eShape.Polygon || item.ObjectType == CommonEnums.eShape.PolyLine))
                     {
-                        List<UnitPoint> list_4 = Smethod30(idrawObject_0 as LineTool, item.GetPolyLine());
+                        List<UnitPoint>? list_4 = Smethod30(idrawObject_0 as LineTool, item.GetPolyLine());
                         list_4 = Smethod42(icanvas_0, idrawObject_0, list_4);
                         if (list_4 != null && list_4.Count != 0)
                         {
@@ -270,7 +270,7 @@ namespace SteelsCAM.CadCam
                     }
                     else if (idrawObject_0.ObjectType == CommonEnums.eShape.Line && item.ObjectType == CommonEnums.eShape.Spline)
                     {
-                        List<UnitPoint> list2 = IntersectionHelper.Smethod11(idrawObject_0 as LineTool, (SplineTool)item);
+                        List<UnitPoint>? list2 = IntersectionHelper.Smethod11(idrawObject_0 as LineTool, (SplineTool)item);
                         if (list2 != null && list2.Count != 0)
                         {
                             list.AddRange(list2);
@@ -278,7 +278,7 @@ namespace SteelsCAM.CadCam
                     }
                     else if (idrawObject_0.ObjectType == CommonEnums.eShape.Arc && item.ObjectType == CommonEnums.eShape.Arc)
                     {
-                        List<UnitPoint> list_5 = Smethod31((ArcTool)idrawObject_0, (ArcTool)item);
+                        List<UnitPoint>? list_5 = Smethod31((ArcTool)idrawObject_0, (ArcTool)item);
                         list_5 = Smethod42(icanvas_0, idrawObject_0, list_5);
                         list_5 = Smethod42(icanvas_0, item, list_5);
                         if (list_5 != null && list_5.Count != 0)
@@ -288,7 +288,7 @@ namespace SteelsCAM.CadCam
                     }
                     else if (idrawObject_0.ObjectType == CommonEnums.eShape.Arc && item.ObjectType == CommonEnums.eShape.Line)
                     {
-                        List<UnitPoint> list_6 = Smethod27(item as LineTool, (ArcTool)idrawObject_0);
+                        List<UnitPoint>? list_6 = Smethod27(item as LineTool, (ArcTool)idrawObject_0);
                         list_6 = Smethod42(icanvas_0, idrawObject_0, list_6);
                         list_6 = Smethod42(icanvas_0, item, list_6);
                         if (list_6 != null && list_6.Count != 0)
@@ -298,7 +298,7 @@ namespace SteelsCAM.CadCam
                     }
                     else if (idrawObject_0.ObjectType == CommonEnums.eShape.Arc && (item.ObjectType == CommonEnums.eShape.Arc2 || item.ObjectType == CommonEnums.eShape.Arc3))
                     {
-                        List<UnitPoint> list_7 = Smethod32((ArcTool)idrawObject_0, item as Arc3Tool);
+                        List<UnitPoint>? list_7 = Smethod32((ArcTool)idrawObject_0, item as Arc3Tool);
                         list_7 = Smethod42(icanvas_0, idrawObject_0, list_7);
                         list_7 = Smethod42(icanvas_0, item, list_7);
                         if (list_7 != null && list_7.Count != 0)
@@ -308,7 +308,7 @@ namespace SteelsCAM.CadCam
                     }
                     else if (idrawObject_0.ObjectType == CommonEnums.eShape.Arc && item.ObjectType == CommonEnums.eShape.Circle)
                     {
-                        List<UnitPoint> list_8 = Smethod34((ArcTool)idrawObject_0, (CircleTool)item);
+                        List<UnitPoint>? list_8 = Smethod34((ArcTool)idrawObject_0, (CircleTool)item);
                         list_8 = Smethod42(icanvas_0, idrawObject_0, list_8);
                         list_8 = Smethod42(icanvas_0, item, list_8);
                         if (list_8 != null && list_8.Count != 0)
@@ -318,7 +318,7 @@ namespace SteelsCAM.CadCam
                     }
                     else if (idrawObject_0.ObjectType == CommonEnums.eShape.Arc && (item.ObjectType == CommonEnums.eShape.Rectangle || item.ObjectType == CommonEnums.eShape.Polygon || item.ObjectType == CommonEnums.eShape.PolyLine))
                     {
-                        List<UnitPoint> list_9 = Smethod36((ArcTool)idrawObject_0, item.GetPolyLine());
+                        List<UnitPoint>? list_9 = Smethod36((ArcTool)idrawObject_0, item.GetPolyLine());
                         list_9 = Smethod42(icanvas_0, idrawObject_0, list_9);
                         list_9 = Smethod42(icanvas_0, item, list_9);
                         if (list_9 != null && list_9.Count != 0)
@@ -338,7 +338,7 @@ namespace SteelsCAM.CadCam
                     {
                         if ((idrawObject_0.ObjectType == CommonEnums.eShape.Arc2 || idrawObject_0.ObjectType == CommonEnums.eShape.Arc3) && item.ObjectType == CommonEnums.eShape.Line)
                         {
-                            List<UnitPoint> list_10 = Smethod28(item as LineTool, idrawObject_0 as Arc3Tool);
+                            List<UnitPoint>? list_10 = Smethod28(item as LineTool, idrawObject_0 as Arc3Tool);
                             list_10 = Smethod42(icanvas_0, idrawObject_0, list_10);
                             list_10 = Smethod42(icanvas_0, item, list_10);
                             if (list_10 != null && list_10.Count != 0)
@@ -348,7 +348,7 @@ namespace SteelsCAM.CadCam
                         }
                         else if ((idrawObject_0.ObjectType == CommonEnums.eShape.Arc2 || idrawObject_0.ObjectType == CommonEnums.eShape.Arc3) && item.ObjectType == CommonEnums.eShape.Arc)
                         {
-                            List<UnitPoint> list_11 = Smethod32((ArcTool)item, idrawObject_0 as Arc3Tool);
+                            List<UnitPoint>? list_11 = Smethod32((ArcTool)item, idrawObject_0 as Arc3Tool);
                             list_11 = Smethod42(icanvas_0, idrawObject_0, list_11);
                             list_11 = Smethod42(icanvas_0, item, list_11);
                             if (list_11 != null && list_11.Count != 0)
@@ -358,7 +358,7 @@ namespace SteelsCAM.CadCam
                         }
                         else if ((idrawObject_0.ObjectType == CommonEnums.eShape.Arc2 || idrawObject_0.ObjectType == CommonEnums.eShape.Arc3) && item.ObjectType == CommonEnums.eShape.Circle)
                         {
-                            List<UnitPoint> list_12 = Smethod35(idrawObject_0 as Arc3Tool, (CircleTool)item);
+                            List<UnitPoint>? list_12 = Smethod35(idrawObject_0 as Arc3Tool, (CircleTool)item);
                             list_12 = Smethod42(icanvas_0, idrawObject_0, list_12);
                             list_12 = Smethod42(icanvas_0, item, list_12);
                             if (list_12 != null && list_12.Count != 0)
@@ -378,7 +378,7 @@ namespace SteelsCAM.CadCam
                             }
                             else if (idrawObject_0.ObjectType == CommonEnums.eShape.Circle && item.ObjectType == CommonEnums.eShape.Circle)
                             {
-                                List<UnitPoint> list3 = Smethod40((CircleTool)idrawObject_0, (CircleTool)item);
+                                List<UnitPoint>? list3 = Smethod40((CircleTool)idrawObject_0, (CircleTool)item);
                                 if (list3 != null && list3.Count != 0)
                                 {
                                     list.AddRange(list3);
@@ -386,7 +386,7 @@ namespace SteelsCAM.CadCam
                             }
                             else if (idrawObject_0.ObjectType == CommonEnums.eShape.Circle && item.ObjectType == CommonEnums.eShape.Line)
                             {
-                                List<UnitPoint> list_13 = Smethod29(item as LineTool, (CircleTool)idrawObject_0);
+                                List<UnitPoint>? list_13 = Smethod29(item as LineTool, (CircleTool)idrawObject_0);
                                 list_13 = Smethod42(icanvas_0, idrawObject_0, list_13);
                                 if (list_13 != null && list_13.Count != 0)
                                 {
@@ -395,7 +395,7 @@ namespace SteelsCAM.CadCam
                             }
                             else if (idrawObject_0.ObjectType == CommonEnums.eShape.Circle && item.ObjectType == CommonEnums.eShape.Arc)
                             {
-                                List<UnitPoint> list_14 = Smethod34((ArcTool)item, (CircleTool)idrawObject_0);
+                                List<UnitPoint>? list_14 = Smethod34((ArcTool)item, (CircleTool)idrawObject_0);
                                 list_14 = Smethod42(icanvas_0, idrawObject_0, list_14);
                                 list_14 = Smethod42(icanvas_0, item, list_14);
                                 if (list_14 != null && list_14.Count != 0)
@@ -405,7 +405,7 @@ namespace SteelsCAM.CadCam
                             }
                             else if (idrawObject_0.ObjectType == CommonEnums.eShape.Circle && (item.ObjectType == CommonEnums.eShape.Arc2 || item.ObjectType == CommonEnums.eShape.Arc3))
                             {
-                                List<UnitPoint> list_15 = Smethod35(item as Arc3Tool, (CircleTool)idrawObject_0);
+                                List<UnitPoint>? list_15 = Smethod35(item as Arc3Tool, (CircleTool)idrawObject_0);
                                 list_15 = Smethod42(icanvas_0, idrawObject_0, list_15);
                                 list_15 = Smethod42(icanvas_0, item, list_15);
                                 if (list_15 != null && list_15.Count != 0)
@@ -415,7 +415,7 @@ namespace SteelsCAM.CadCam
                             }
                             else if (idrawObject_0.ObjectType == CommonEnums.eShape.Circle && (item.ObjectType == CommonEnums.eShape.Rectangle || item.ObjectType == CommonEnums.eShape.Polygon || item.ObjectType == CommonEnums.eShape.PolyLine))
                             {
-                                List<UnitPoint> list_16 = Smethod38((CircleTool)idrawObject_0, item.GetPolyLine());
+                                List<UnitPoint>? list_16 = Smethod38((CircleTool)idrawObject_0, item.GetPolyLine());
                                 list_16 = Smethod42(icanvas_0, idrawObject_0, list_16);
                                 if (list_16 != null && list_16.Count != 0)
                                 {
@@ -434,7 +434,7 @@ namespace SteelsCAM.CadCam
                             {
                                 if ((idrawObject_0.ObjectType == CommonEnums.eShape.Rectangle || idrawObject_0.ObjectType == CommonEnums.eShape.Polygon || idrawObject_0.ObjectType == CommonEnums.eShape.PolyLine) && item.ObjectType == CommonEnums.eShape.Line)
                                 {
-                                    List<UnitPoint> list_17 = Smethod30(item as LineTool, idrawObject_0.GetPolyLine());
+                                    List<UnitPoint>? list_17 = Smethod30(item as LineTool, idrawObject_0.GetPolyLine());
                                     list_17 = Smethod42(icanvas_0, idrawObject_0, list_17);
                                     if (list_17 != null && list_17.Count != 0)
                                     {
@@ -443,7 +443,7 @@ namespace SteelsCAM.CadCam
                                 }
                                 else if ((idrawObject_0.ObjectType == CommonEnums.eShape.Rectangle || idrawObject_0.ObjectType == CommonEnums.eShape.Polygon || idrawObject_0.ObjectType == CommonEnums.eShape.PolyLine) && item.ObjectType == CommonEnums.eShape.Arc)
                                 {
-                                    List<UnitPoint> list_18 = Smethod36((ArcTool)item, idrawObject_0.GetPolyLine());
+                                    List<UnitPoint>? list_18 = Smethod36((ArcTool)item, idrawObject_0.GetPolyLine());
                                     list_18 = Smethod42(icanvas_0, idrawObject_0, list_18);
                                     list_18 = Smethod42(icanvas_0, item, list_18);
                                     if (list_18 != null && list_18.Count != 0)
@@ -455,7 +455,7 @@ namespace SteelsCAM.CadCam
                                 {
                                     if ((idrawObject_0.ObjectType == CommonEnums.eShape.Rectangle || idrawObject_0.ObjectType == CommonEnums.eShape.Polygon || idrawObject_0.ObjectType == CommonEnums.eShape.PolyLine) && item.ObjectType == CommonEnums.eShape.Circle)
                                     {
-                                        List<UnitPoint> list_19 = Smethod38((CircleTool)item, idrawObject_0.GetPolyLine());
+                                        List<UnitPoint>? list_19 = Smethod38((CircleTool)item, idrawObject_0.GetPolyLine());
                                         list_19 = Smethod42(icanvas_0, idrawObject_0, list_19);
                                         if (list_19 != null && list_19.Count != 0)
                                         {
@@ -513,7 +513,7 @@ namespace SteelsCAM.CadCam
                                 }
                                 else
                                 {
-                                    List<UnitPoint> list_20 = Smethod37(item as Arc3Tool, idrawObject_0.GetPolyLine());
+                                    List<UnitPoint>? list_20 = Smethod37(item as Arc3Tool, idrawObject_0.GetPolyLine());
                                     list_20 = Smethod42(icanvas_0, idrawObject_0, list_20);
                                     list_20 = Smethod42(icanvas_0, item, list_20);
                                     if (list_20 != null && list_20.Count != 0)
@@ -533,7 +533,7 @@ namespace SteelsCAM.CadCam
                         }
                         else
                         {
-                            List<UnitPoint> list_21 = Smethod37(idrawObject_0 as Arc3Tool, item.GetPolyLine());
+                            List<UnitPoint>? list_21 = Smethod37(idrawObject_0 as Arc3Tool, item.GetPolyLine());
                             list_21 = Smethod42(icanvas_0, idrawObject_0, list_21);
                             list_21 = Smethod42(icanvas_0, item, list_21);
                             if (list_21 != null && list_21.Count != 0)
@@ -544,7 +544,7 @@ namespace SteelsCAM.CadCam
                     }
                     else
                     {
-                        List<UnitPoint> list_22 = Smethod33(idrawObject_0 as Arc3Tool, item as Arc3Tool);
+                        List<UnitPoint>? list_22 = Smethod33(idrawObject_0 as Arc3Tool, item as Arc3Tool);
                         list_22 = Smethod42(icanvas_0, idrawObject_0, list_22);
                         list_22 = Smethod42(icanvas_0, item, list_22);
                         if (list_22 != null && list_22.Count != 0)
@@ -924,7 +924,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        private static List<UnitPoint>? Smethod42(ICanvas icanvas_0, IDrawObject idrawObject_0, List<UnitPoint> list_0)
+        private static List<UnitPoint>? Smethod42(ICanvas icanvas_0, IDrawObject idrawObject_0, List<UnitPoint>? list_0)
         {
             if (list_0.IsNullOrEmpty())
             {

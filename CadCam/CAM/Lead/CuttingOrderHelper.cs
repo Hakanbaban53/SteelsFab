@@ -262,7 +262,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             switch (configuration0.CuttingStrategy)
             {
                 case CommonEnums.CuttingStrategy.Strategy1:
-                    list = smethod_6(ienumerable0, configuration0);
+                    list = Smethod6(ienumerable0, configuration0);
                     break;
                 case CommonEnums.CuttingStrategy.Strategy2:
                     list = Smethod8(ienumerable0, configuration0);
@@ -306,10 +306,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 switch (cuttingStrategy_0)
                 {
                     case CommonEnums.CuttingStrategy.Strategy1:
-                        result = smethod_7(axisDirection_0, axisDirection_1, list_0);
+                        result = Smethod7(axisDirection_0, axisDirection_1, list_0);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy2:
-                        result = smethod_9(axisDirection_0, axisDirection_1, list_0);
+                        result = Smethod9(axisDirection_0, axisDirection_1, list_0);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy3:
                         result = Smethod11(axisDirection_0, axisDirection_1, list_0);
@@ -334,10 +334,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 switch (cuttingStrategy_0)
                 {
                     case CommonEnums.CuttingStrategy.Strategy1:
-                        result = smethod_7(axisDirection_0, axisDirection_1, list_0);
+                        result = Smethod7(axisDirection_0, axisDirection_1, list_0);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy2:
-                        result = smethod_9(axisDirection_0, axisDirection_1, list_0);
+                        result = Smethod9(axisDirection_0, axisDirection_1, list_0);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy3:
                         result = Smethod11(axisDirection_0, axisDirection_1, list_0);
@@ -386,7 +386,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return list_0;
         }
 
-        private static List<CAMShapeTool> smethod_6(IEnumerable<CAMShapeTool> ienumerable_0, Configuration configuration_0)
+        private static List<CAMShapeTool> Smethod6(IEnumerable<CAMShapeTool> ienumerable_0, Configuration configuration_0)
         {
             if (configuration_0.XAxisDirection == CommonEnums.AxisDirection.Positive)
             {
@@ -412,7 +412,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     select camshapeTool_0];
         }
 
-        private static List<CAMShapeTool> smethod_7(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CAMShapeTool> ienumerable_0)
+        private static List<CAMShapeTool> Smethod7(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CAMShapeTool> ienumerable_0)
         {
             if (axisDirection_0 == CommonEnums.AxisDirection.Positive)
             {
@@ -684,7 +684,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private static List<CAMShapeTool> smethod_9(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CAMShapeTool> ienumerable_0)
+        private static List<CAMShapeTool> Smethod9(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CAMShapeTool> ienumerable_0)
         {
             List<CAMShapeTool> list2;
             if (axisDirection_0 == CommonEnums.AxisDirection.Positive)
@@ -2241,31 +2241,31 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         continue;
                     }
-                    switch (item2.ObjectType)
+                    switch (item2)
                     {
-                        case CommonEnums.eShape.Curve:
-                            if (ArcHelper.IsPointOnCurve((item2 as CurveTool).CurveParam, item, 4.0))
+                        case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
+                            if (ArcHelper.IsPointOnCurve(curve.CurveParam, item, 4.0))
                             {
                                 list_1.Add(item2);
                             }
                             break;
-                        case CommonEnums.eShape.Line:
+                        case { ObjectType: CommonEnums.eShape.Line }:
                             if (LineHelper.IsPointInLine((item2 as LineTool).LineParam, item, 4.0))
                             {
                                 list_1.Add(item2);
                             }
                             break;
-                        case CommonEnums.eShape.Circle:
+                        case CircleTool circle when circle.ObjectType == CommonEnums.eShape.Circle:
                             {
-                                CircleParameter circleParam = ((CircleTool)item2).CircleParam;
+                                CircleParameter circleParam = circle.CircleParam;
                                 if (CircleHelper.IsPointInCircle(circleParam.CenterPoint, circleParam.Radius, item, 4.0))
                                 {
                                     list_1.Add(item2);
                                 }
                                 break;
                             }
-                        case CommonEnums.eShape.Arc:
-                            if (ArcHelper.IsPointOnArc((item2 as ArcTool).ArcParam, item, 4.0))
+                        case ArcTool arc when arc.ObjectType == CommonEnums.eShape.Arc:
+                            if (ArcHelper.IsPointOnArc(arc.ArcParam, item, 4.0))
                             {
                                 list_1.Add(item2);
                             }
@@ -2331,23 +2331,23 @@ namespace SteelsCAM.CadCam.CAM.Lead
         internal static UnitPoint smethod_37(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, IDrawObject idrawObject_0, CommonEnums.TryLeadAt tryLeadAt_0, bool bool_0 = false)
         {
             List<UnitPoint> list = [];
-            switch (idrawObject_0.ObjectType)
+            switch (idrawObject_0)
             {
-                case CommonEnums.eShape.Curve:
+                case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
                     {
                         if (bool_0)
                         {
-                            list.Add(((CurveTool)idrawObject_0).CurveParam.StartPoint);
-                            list.Add(((CurveTool)idrawObject_0).CurveParam.EndPoint);
+                            list.Add(curve.CurveParam.StartPoint);
+                            list.Add(curve.CurveParam.EndPoint);
                             break;
                         }
                         if (idrawObject_0.ShapeParam.IsGeneratedObject())
                         {
-                            list.Add(((CurveTool)idrawObject_0).CurveParam.StartPoint);
-                            list.Add(((CurveTool)idrawObject_0).CurveParam.EndPoint);
+                            list.Add(curve.CurveParam.StartPoint);
+                            list.Add(curve.CurveParam.EndPoint);
                             break;
                         }
-                        CurveParameter curveParam = ((CurveTool)idrawObject_0).CurveParam;
+                        CurveParameter curveParam = curve.CurveParam;
                         switch (tryLeadAt_0)
                         {
                             case CommonEnums.TryLeadAt.PointAt315Angle:
@@ -2360,7 +2360,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     break;
                                 }
                             case CommonEnums.TryLeadAt.MidPoint:
-                                return ((CurveTool)idrawObject_0).CurveParam.ArcCenter;
+                                return curve.CurveParam.ArcCenter;
                             case CommonEnums.TryLeadAt.StartPoint:
                             case CommonEnums.TryLeadAt.EndPoint:
                             case CommonEnums.TryLeadAt.IntersectionPoint:
@@ -2371,7 +2371,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         list.Add(curveParam.EndPoint);
                         break;
                     }
-                case CommonEnums.eShape.Line:
+                case { ObjectType: CommonEnums.eShape.Line }:
                     list.Add((idrawObject_0 as LineTool).LineParam.StartPoint);
                     list.Add((idrawObject_0 as LineTool).LineParam.EndPoint);
                     break;
@@ -2380,7 +2380,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return list.FirstOrDefault();
         }
 
-        internal static UnitPoint Smethod38(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, IDrawObject idrawObject_0)
+        internal static UnitPoint Smethod38(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, IDrawObject? idrawObject_0)
         {
             if (idrawObject_0 == null)
             {
@@ -2850,7 +2850,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     if (drawObject2.ShapeParam.IsGeneratedObject())
                     {
-                        IDrawObject drawObject3 = ShapeHelper.smethod_64(drawObject2, list0);
+                        IDrawObject? drawObject3 = ShapeHelper.smethod_64(drawObject2, list0);
                         if (drawObject3.ObjectType == CommonEnums.eShape.Line)
                         {
                             lineTool = drawObject as LineTool;
@@ -2860,7 +2860,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else if (drawObject.ObjectType == CommonEnums.eShape.Curve && drawObject2.ObjectType == CommonEnums.eShape.Line && drawObject.ShapeParam.IsGeneratedObject())
                 {
-                    IDrawObject drawObject4 = ShapeHelper.Smethod65(drawObject, list0);
+                    IDrawObject? drawObject4 = ShapeHelper.Smethod65(drawObject, list0);
                     if (drawObject4.ObjectType == CommonEnums.eShape.Line)
                     {
                         lineTool = drawObject4 as LineTool;

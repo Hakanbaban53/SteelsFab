@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             closeShapeTool2.Id = targetShape.Id;
             DrawObjects = [targetShape.Clone()];
             OriginalDrawObject = targetShape;
-            if (!((configuration.CommonCutStrategy != CommonEnums.CommonCutType.Type2) ? smethod_24(this, closeShapeTool) : Smethod26(this, closeShapeTool)))
+            if (!((configuration.CommonCutStrategy != CommonEnums.CommonCutType.Type2) ? Smethod24(this, closeShapeTool) : Smethod26(this, closeShapeTool)))
             {
                 throw new LeadPointFailedException();
             }
@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private static bool smethod_24(LeadPoint leadPoint_0, CloseShapeTool closeShapeTool_0)
+        private static bool Smethod24(LeadPoint leadPoint_0, CloseShapeTool closeShapeTool_0)
         {
             IDrawObject drawObject = leadPoint_0.DrawObjects.First();
             List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool_0.CloseShapeParam.DrawingObjects);

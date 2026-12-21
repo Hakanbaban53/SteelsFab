@@ -120,11 +120,11 @@ namespace SteelsCAM.CadCam.Command
                     }
                     else
                     {
-                        method_3();
+                        Method3();
                     }
                     break;
                 case CommandEnums.CommandSenderType.MouseUp:
-                    method_4();
+                    Method4();
                     break;
             }
             CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
@@ -157,11 +157,11 @@ namespace SteelsCAM.CadCam.Command
                     }
                     else
                     {
-                        method_3();
+                        Method3();
                     }
                     break;
                 case CommandEnums.CommandSenderType.MouseUp:
-                    method_4();
+                    Method4();
                     CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayEnd;
                     break;
             }
@@ -216,7 +216,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.TemporaryLayer, item.Clone());
             }
-            method_2(list);
+            Method2(list);
             bool_3 = true;
         }
 
@@ -225,7 +225,7 @@ namespace SteelsCAM.CadCam.Command
             return method_8(ienumerable_0);
         }
 
-        private void method_2(IEnumerable<CAMShapeTool> ienumerable_0)
+        private void Method2(IEnumerable<CAMShapeTool> ienumerable_0)
         {
             list_0 = [];
             Stopwatch stopwatch = new();
@@ -247,7 +247,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_3()
+        private void Method3()
         {
             if (list_1.IsNullOrEmpty())
             {
@@ -256,7 +256,7 @@ namespace SteelsCAM.CadCam.Command
             _ = icanvasLayer_0.Objects.Where(idrawObject_0 => idrawObject_0.IsCopyAsArrayObject).ToList();
             List<CAMShapeTool> list = [.. list_1];
             RectangleLight boundingRectangleLightIncludingBevel = RectangleHelper.GetBoundingRectangleLightIncludingBevel(list);
-            Dictionary<string, int> dictionary = method_7(list, out Dictionary<IPartInfo, int> dictionary_);
+            Dictionary<string, int> dictionary = Method7(list, out Dictionary<IPartInfo, int> dictionary_);
             Dictionary<string, int> dictionary2 = dictionary_.ToDictionary(keyValuePair_0 => keyValuePair_0.Key.Data, keyValuePair_0 => keyValuePair_0.Value);
             int num = dictionary.Min(keyValuePair_0 => keyValuePair_0.Value);
             for (int num2 = 0; num2 < dictionary.Count; num2++)
@@ -355,7 +355,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DoInvalidate();
         }
 
-        private void method_4()
+        private void Method4()
         {
             List<List<Tuple<string, UnitPoint>>> shapeOffsetsByGroup = CurrentCanvas.MCommandHelper.CopyArrayMouseMoveCommandData.ShapeOffsetsByGroup;
             if (shapeOffsetsByGroup == null || shapeOffsetsByGroup.Count == 0)
@@ -435,7 +435,7 @@ namespace SteelsCAM.CadCam.Command
                         cAMShapeTool5 = cAMShapeTool4;
                         cAMShapeTool6 = cAMShapeTool3;
                     }
-                    ManualNestingCollisionResult manualNestingCollisionResult = method_6(cAMShapeTool5.CAMShapeParam.ClosedShapeOuterLayer, cAMShapeTool5.OffsettedPart, cAMShapeTool6.CAMShapeParam.ClosedShapeOuterLayer, cAMShapeTool6.OffsettedPart);
+                    ManualNestingCollisionResult manualNestingCollisionResult = Method6(cAMShapeTool5.CAMShapeParam.ClosedShapeOuterLayer, cAMShapeTool5.OffsettedPart, cAMShapeTool6.CAMShapeParam.ClosedShapeOuterLayer, cAMShapeTool6.OffsettedPart);
                     if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                     {
                         continue;
@@ -455,7 +455,7 @@ namespace SteelsCAM.CadCam.Command
                             closeShapeTool.OffsettedInner.UpdateMeasurementsAndLocation();
                             CloseShapeTool offsettedPart = cAMShapeTool5.OffsettedPart;
                             CloseShapeTool offsettedInner = closeShapeTool.OffsettedInner;
-                            ManualNestingCollisionResult manualNestingCollisionResult2 = method_6(cAMShapeTool5.CAMShapeParam.ClosedShapeOuterLayer, offsettedPart, closeShapeTool, offsettedInner);
+                            ManualNestingCollisionResult manualNestingCollisionResult2 = Method6(cAMShapeTool5.CAMShapeParam.ClosedShapeOuterLayer, offsettedPart, closeShapeTool, offsettedInner);
                             if (manualNestingCollisionResult2.IntersectionResult != IntersectionDetectionHelper.IntersectionResult.Intersection)
                             {
                                 if (manualNestingCollisionResult2.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.IsInside)
@@ -541,7 +541,7 @@ namespace SteelsCAM.CadCam.Command
             list_1.Clear();
         }
 
-        private static ManualNestingCollisionResult method_6(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, CloseShapeTool closeShapeTool_2, CloseShapeTool closeShapeTool_3)
+        private static ManualNestingCollisionResult Method6(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, CloseShapeTool closeShapeTool_2, CloseShapeTool closeShapeTool_3)
         {
             CloseShapeTool? closeShapeTool_4 = null;
             bool flag = false;
@@ -639,7 +639,7 @@ namespace SteelsCAM.CadCam.Command
             return manualNestingCollisionResult;
         }
 
-        private Dictionary<string, int> method_7(IEnumerable<CAMShapeTool> ienumerable_0, out Dictionary<IPartInfo, int> dictionary_0)
+        private Dictionary<string, int> Method7(IEnumerable<CAMShapeTool> ienumerable_0, out Dictionary<IPartInfo, int> dictionary_0)
         {
             CamCanvas? camCanvas = CurrentCanvas as CamCanvas;
             int currentSheetReplicateCount = camCanvas.CurrentSheetReplicateCount;
@@ -713,7 +713,7 @@ namespace SteelsCAM.CadCam.Command
         {
             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             bool result = true;
-            Dictionary<string, int> dictionary = method_11(ienumerable_0);
+            Dictionary<string, int> dictionary = Method11(ienumerable_0);
             using (Dictionary<string, int>.Enumerator enumerator = dictionary.GetEnumerator())
             {
                 while (enumerator.MoveNext())
@@ -746,26 +746,26 @@ namespace SteelsCAM.CadCam.Command
             return result;
         }
 
-        private IEnumerable<string> method_9(IEnumerable<CAMShapeTool> ienumerable_0)
+        private IEnumerable<string> Method9(IEnumerable<CAMShapeTool> ienumerable_0)
         {
             List<string> list = [];
             foreach (CAMShapeTool item in ienumerable_0)
             {
-                list.AddRange(method_10(item.Data.ToString()));
+                list.AddRange(Method10(item.Data.ToString()));
             }
             return list;
         }
 
-        private IEnumerable<string> method_10(string string_0)
+        private IEnumerable<string> Method10(string string_0)
         {
             CamCanvas? wpfcamCanvas_ = CurrentCanvas as CamCanvas;
             return from keyValuePair_0 in PartPanelHelper.GetSingleParts(PartPanelHelper.GetPartInfoFromData(string_0, wpfcamCanvas_), 1)
                    select keyValuePair_0.Key.Data;
         }
 
-        private Dictionary<string, int> method_11(IEnumerable<CAMShapeTool> ienumerable_0)
+        private Dictionary<string, int> Method11(IEnumerable<CAMShapeTool> ienumerable_0)
         {
-            IEnumerable<string> enumerable = method_9(ienumerable_0);
+            IEnumerable<string> enumerable = Method9(ienumerable_0);
             Dictionary<string, int> dictionary = [];
             foreach (string item in enumerable)
             {

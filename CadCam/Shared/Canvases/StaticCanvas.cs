@@ -126,7 +126,7 @@ namespace SteelsCAM.CadCam.Canvases
                     LeadPoint? lead = toolPath?.FirstOrDefault(point => point.CamShape?.UniqueID == part.UniqueID);
                     lead ??= toolPath?.OfType<AutoOrderedCommonCutCloseShapeLeadPoint>().FirstOrDefault(point =>
                         point.IsSliceCut && point.ParticipatedCamShapesUniqueIds?.Contains(part.UniqueID) == true);
-                    if (settings.ShowOnlyLeadGeneratedParts.Value && lead == null)
+                    if ((settings.ShowOnlyLeadGeneratedParts ?? true) && lead == null)
                     {
                         continue;
                     }

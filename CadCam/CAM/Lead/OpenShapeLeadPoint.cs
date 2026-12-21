@@ -23,7 +23,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             IsOuterLead = true;
             OperationMode = CommonEnums.eOperationMode.OpenShape;
             ArgumentNullException.ThrowIfNull(newLeadPointInput0);
-            method_13(newLeadPointInput0.Configuration);
+            Method13(newLeadPointInput0.Configuration);
         }
 
         public OpenShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0)
@@ -32,7 +32,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             IsOuterLead = true;
             OperationMode = CommonEnums.eOperationMode.OpenShape;
             ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
-            method_13(updateLeadPointInput0.Configuration);
+            Method13(updateLeadPointInput0.Configuration);
         }
 
         public OpenShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool bool0)
@@ -41,10 +41,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             IsOuterLead = true;
             OperationMode = CommonEnums.eOperationMode.OpenShape;
             ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
-            method_13(updateLeadPointInput0.Configuration);
+            Method13(updateLeadPointInput0.Configuration);
         }
 
-        private void method_13(Configuration configuration_0)
+        private void Method13(Configuration configuration_0)
         {
             if (LeadHelper.Smethod108(this))
             {

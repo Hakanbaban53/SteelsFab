@@ -23,7 +23,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public MarkingShapeLeadPoint(NewLeadPointInput newLeadPointInput0)
             : base(newLeadPointInput0.GetLeadSettings(), bool0: false)
         {
-            method_5(newLeadPointInput0);
+            Method5(newLeadPointInput0);
         }
 
         public MarkingShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0)
@@ -33,17 +33,17 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public MarkingShapeLeadPoint(LeadPointInput leadPointInput0)
         {
-            method_5(leadPointInput0);
+            Method5(leadPointInput0);
         }
 
         public MarkingShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool bool0)
         {
             SetManualCuttingDirectionSettings(updateLeadPointInput0);
             updateLeadPointInput0.MousePoint = updateLeadPointInput0.OldLeadPoint.LiloPointOnShape;
-            method_6(updateLeadPointInput0);
+            Method6(updateLeadPointInput0);
         }
 
-        private void method_5(LeadPointInput leadPointInput_0)
+        private void Method5(LeadPointInput leadPointInput_0)
         {
             CloseShapeTool? closeShapeTool = leadPointInput_0.TargetShape as CloseShapeTool;
             CAMShapeTool targetCamShape = leadPointInput_0.TargetCamShape;
@@ -70,13 +70,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 configuration_ = updateLeadPointInput.Configuration;
                 unitPoint_ = updateLeadPointInput.MousePoint;
             }
-            if (!method_7(unitPoint_, this, configuration_))
+            if (!Method7(unitPoint_, this, configuration_))
             {
                 throw new LeadPointFailedException();
             }
         }
 
-        private void method_6(UpdateLeadPointInput updateLeadPointInput_0)
+        private void Method6(UpdateLeadPointInput updateLeadPointInput_0)
         {
             CloseShapeTool? originalDrawObject = updateLeadPointInput_0.TargetShape as CloseShapeTool;
             CAMShapeTool targetCamShape = updateLeadPointInput_0.TargetCamShape;
@@ -101,7 +101,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private static bool method_7(UnitPoint unitPoint_0, LeadPoint leadPoint_0, Configuration configuration_0)
+        private static bool Method7(UnitPoint unitPoint_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
             List<IDrawObject> drawObjects = leadPoint_0.DrawObjects;
             List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects);
@@ -125,16 +125,16 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 case CommonEnums.eShape.Curve:
                     leadPoint_0.IsLiloPointOnShapeDifferent = true;
                     leadPoint_0.LiPointOnShape = ShapeHelper.GetStartPoint(drawObject);
-                    method_10(drawObject, leadPoint_0, configuration_0);
+                    Method10(drawObject, leadPoint_0, configuration_0);
                     break;
                 case CommonEnums.eShape.Line:
                     leadPoint_0.IsLiloPointOnShapeDifferent = true;
                     leadPoint_0.LiPointOnShape = ShapeHelper.GetStartPoint(drawObject);
-                    method_9(drawObject, leadPoint_0, configuration_0);
+                    Method9(drawObject, leadPoint_0, configuration_0);
                     break;
                 case CommonEnums.eShape.Circle:
                     leadPoint_0.IsLiloPointOnShapeDifferent = false;
-                    method_11(drawObject, leadPoint_0, configuration_0);
+                    Method11(drawObject, leadPoint_0, configuration_0);
                     break;
                 default:
                     break;
@@ -179,16 +179,16 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 case CommonEnums.eShape.Curve:
                     leadPoint_0.IsLiloPointOnShapeDifferent = true;
                     leadPoint_0.LiPointOnShape = ShapeHelper.GetStartPoint(drawObject);
-                    method_10(drawObject, leadPoint_0, configuration_0);
+                    Method10(drawObject, leadPoint_0, configuration_0);
                     break;
                 case CommonEnums.eShape.Line:
                     leadPoint_0.IsLiloPointOnShapeDifferent = true;
                     leadPoint_0.LiPointOnShape = ShapeHelper.GetStartPoint(drawObject);
-                    method_9(drawObject, leadPoint_0, configuration_0);
+                    Method9(drawObject, leadPoint_0, configuration_0);
                     break;
                 case CommonEnums.eShape.Circle:
                     leadPoint_0.IsLiloPointOnShapeDifferent = false;
-                    method_11(drawObject, leadPoint_0, configuration_0);
+                    Method11(drawObject, leadPoint_0, configuration_0);
                     break;
                 default:
                     break;
@@ -213,7 +213,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private static void method_9(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
+        private static void Method9(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
             double shapeAngle = ShapeHelper.GetShapeAngle(idrawObject_0);
             bool isLeadInAsArcSelected = leadPoint_0.IsLeadInAsArcSelected;
@@ -282,7 +282,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private static void method_10(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
+        private static void Method10(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
             CurveTool? curveTool = idrawObject_0 as CurveTool;
             _ = leadPoint_0.LeadInLength;
@@ -350,7 +350,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private static void method_11(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
+        private static void Method11(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
             CircleTool? circleTool = idrawObject_0 as CircleTool;
             double num;

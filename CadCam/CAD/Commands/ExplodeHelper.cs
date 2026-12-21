@@ -15,15 +15,15 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
                 IDrawObject drawObject = list0[i];
                 if (drawObject is PolygonTool polygonTool)
                 {
-                    list.AddRange(smethod_0(polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Length - 1), bool_0: true));
+                    list.AddRange(Smethod0(polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Length - 1), bool_0: true));
                 }
                 else if (drawObject is PolyLineTool polyLineTool)
                 {
-                    list.AddRange(smethod_0(polyLineTool.PolyLineParam.Points, bool_0: false));
+                    list.AddRange(Smethod0(polyLineTool.PolyLineParam.Points, bool_0: false));
                 }
                 else if (drawObject is RectangleTool rectangleTool)
                 {
-                    list.AddRange(smethod_0(rectangleTool.RectangleParam.Points, bool_0: true));
+                    list.AddRange(Smethod0(rectangleTool.RectangleParam.Points, bool_0: true));
                 }
                 else if (drawObject is OvalTool ovalTool)
                 {
@@ -44,7 +44,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
                 else if (drawObject is EllipseTool ellipseTool)
                 {
                     UnitPoint[] polylinePoints = ellipseTool.GetPolylinePoints(isAllPoints: true);
-                    list.AddRange(smethod_0(polylinePoints, bool_0: false));
+                    list.AddRange(Smethod0(polylinePoints, bool_0: false));
                 }
                 else
                 {
@@ -59,7 +59,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
             return list;
         }
 
-        private static IEnumerable<LineTool> smethod_0(IEnumerable<UnitPoint> ienumerable_0, bool bool_0)
+        private static IEnumerable<LineTool> Smethod0(IEnumerable<UnitPoint> ienumerable_0, bool bool_0)
         {
             List<LineTool> list = [];
             if (!ienumerable_0.Any())
@@ -115,15 +115,15 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
                 }
                 else if (drawObject is PolygonTool polygonTool)
                 {
-                    list.AddRange(smethod_0(polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Length - 1), bool_0: true));
+                    list.AddRange(Smethod0(polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Length - 1), bool_0: true));
                 }
                 else if (drawObject is PolyLineTool polyLineTool)
                 {
-                    list.AddRange(smethod_0(polyLineTool.PolyLineParam.Points, bool_0: false));
+                    list.AddRange(Smethod0(polyLineTool.PolyLineParam.Points, bool_0: false));
                 }
                 else if (drawObject is RectangleTool rectangleTool)
                 {
-                    list.AddRange(smethod_0(rectangleTool.RectangleParam.Points, bool_0: true));
+                    list.AddRange(Smethod0(rectangleTool.RectangleParam.Points, bool_0: true));
                 }
                 else if (drawObject is OvalTool ovalTool)
                 {

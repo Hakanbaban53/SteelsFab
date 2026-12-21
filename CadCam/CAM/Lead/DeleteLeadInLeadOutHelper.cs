@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return false;
         }
 
-        public static bool DeleteLeadIn(ToolPath toolPath0, LeadPoint leadPoint0)
+        public static bool DeleteLeadIn(ToolPath toolPath0, LeadPoint? leadPoint0)
         {
             if (leadPoint0 == null)
             {
@@ -25,7 +25,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return true;
         }
 
-        public static bool DeleteLeadOut(LeadPoint leadPoint0)
+        public static bool DeleteLeadOut(LeadPoint? leadPoint0)
         {
             if (leadPoint0 == null)
             {

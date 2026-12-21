@@ -74,40 +74,40 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (CurrentCanvas.CurrentCommand is ManualNestingCommand)
                 {
-                    method_2(eFlipType_1);
+                    Method2(eFlipType_1);
                 }
                 else if (CurrentCanvas.CurrentCommand is MoveCommand)
                 {
                     switch ((CurrentCanvas.CurrentCommand as MoveCommand).ParentCommandType)
                     {
                         case CommonEnums.eCommandType.ManualNesting:
-                            method_2(eFlipType_1);
+                            Method2(eFlipType_1);
                             break;
                         case CommonEnums.eCommandType.Move:
-                            method_4(eFlipType_1);
-                            method_6(eFlipType_1);
+                            Method4(eFlipType_1);
+                            Method6(eFlipType_1);
                             break;
                         default:
-                            method_6(eFlipType_1);
+                            Method6(eFlipType_1);
                             break;
                         case CommonEnums.eCommandType.Copy:
-                            method_4(eFlipType_1);
+                            Method4(eFlipType_1);
                             break;
                         case CommonEnums.eCommandType.GroupObjects:
                         case CommonEnums.eCommandType.ConnectObjects:
-                            method_5(eFlipType_1);
+                            Method5(eFlipType_1);
                             break;
                     }
                 }
                 else if (CurrentCanvas.CurrentCommand is CopyAsArrayCommand)
                 {
-                    method_6(eFlipType_1);
+                    Method6(eFlipType_1);
                     List<CAMShapeTool> ienumerable_ = [.. CurrentCanvas.DataModel.TemporaryLayer.Objects.OfType<CAMShapeTool>()];
-                    method_7(ienumerable_, eFlipType_1);
+                    Method7(ienumerable_, eFlipType_1);
                 }
                 else
                 {
-                    method_6(eFlipType_1);
+                    Method6(eFlipType_1);
                 }
                 CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry.ForceUpdateGeometry();
                 CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.method_0();
@@ -125,28 +125,28 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_2(CommonEnums.eFlipType eFlipType_1)
+        private void Method2(CommonEnums.eFlipType eFlipType_1)
         {
-            method_3(eFlipType_1);
+            Method3(eFlipType_1);
         }
 
-        private void method_3(CommonEnums.eFlipType eFlipType_1)
+        private void Method3(CommonEnums.eFlipType eFlipType_1)
         {
             if (ManualNesting.CurrentShape == null)
             {
-                method_6(eFlipType_1);
+                Method6(eFlipType_1);
                 return;
             }
             CanvasCommandHelper.MoveExceptOuter(ManualNesting.CurrentShapeShadow, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
             CanvasCommandHelper.MoveExceptOuter(ManualNesting.CurrentShape, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
-            method_7([ManualNesting.CurrentShape], eFlipType_1);
-            method_7([ManualNesting.CurrentShapeShadow], eFlipType_1);
+            Method7([ManualNesting.CurrentShape], eFlipType_1);
+            Method7([ManualNesting.CurrentShapeShadow], eFlipType_1);
             UnitPoint offSet = ManualNesting.CurrentShapeShadow.BoundingBoxCenter - RectangleHelper.RectangleCenterPoint(ManualNesting.CurrentShapeOffsetted.BoundingBox);
             ManualNesting.CurrentShapeOffsetted.Move(offSet);
             ManualNesting.CurrentShapeOffsetted.UpdateMeasurementsAndLocation();
         }
 
-        private void method_4(CommonEnums.eFlipType eFlipType_1)
+        private void Method4(CommonEnums.eFlipType eFlipType_1)
         {
             CurrentCanvas.MCommandHelper.CopyOfCAMShapes.ForEach(camshapeTool_0 =>
             {
@@ -156,11 +156,11 @@ namespace SteelsCAM.CadCam.Command
             {
                 CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
             });
-            method_7(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, eFlipType_1);
-            method_7(CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes, eFlipType_1);
+            Method7(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, eFlipType_1);
+            Method7(CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes, eFlipType_1);
         }
 
-        private void method_5(CommonEnums.eFlipType eFlipType_1)
+        private void Method5(CommonEnums.eFlipType eFlipType_1)
         {
             CurrentCanvas.MCommandHelper.CopyOfCAMShapes.ForEach(camshapeTool_0 =>
             {
@@ -170,16 +170,16 @@ namespace SteelsCAM.CadCam.Command
             {
                 CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
             });
-            method_7(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, eFlipType_1);
-            method_7(CurrentCanvas.MCommandHelper.OriginalCAMShapes, eFlipType_1);
-            method_7(CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes, eFlipType_1);
+            Method7(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, eFlipType_1);
+            Method7(CurrentCanvas.MCommandHelper.OriginalCAMShapes, eFlipType_1);
+            Method7(CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes, eFlipType_1);
         }
 
-        private void method_6(CommonEnums.eFlipType eFlipType_1)
+        private void Method6(CommonEnums.eFlipType eFlipType_1)
         {
             CamCanvas? camCanvas = CurrentCanvas as CamCanvas;
             List<CAMShapeTool> list = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
-            method_7(list, eFlipType_1);
+            Method7(list, eFlipType_1);
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             List<int> list_0 = [];
 
@@ -205,7 +205,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        private void method_7(IEnumerable<CAMShapeTool> ienumerable_0, CommonEnums.eFlipType eFlipType_1)
+        private void Method7(IEnumerable<CAMShapeTool> ienumerable_0, CommonEnums.eFlipType eFlipType_1)
         {
             List<IDrawObject> list = [];
             foreach (CAMShapeTool item in ienumerable_0)
@@ -222,14 +222,14 @@ namespace SteelsCAM.CadCam.Command
             for (int i = 0; i < list.Count; i++)
             {
                 IDrawObject drawObject = list[i];
-                switch (drawObject.ObjectType)
+                switch (drawObject)
                 {
-                    case CommonEnums.eShape.ClosedShape:
-                        ((CloseShapeTool)drawObject).UpdateMeasurementsAndLocation();
+                    case CloseShapeTool closeShape when closeShape.ObjectType == CommonEnums.eShape.ClosedShape:
+                        closeShape.UpdateMeasurementsAndLocation();
                         break;
-                    case CommonEnums.eShape.CAMShape:
+                    case CAMShapeTool camShape when camShape.ObjectType == CommonEnums.eShape.CAMShape:
                         {
-                            CAMShapeTool cAMShapeTool = (CAMShapeTool)drawObject;
+                            CAMShapeTool cAMShapeTool = camShape;
                             cAMShapeTool.UpdateMeasurementsAndLocation();
                             cAMShapeTool.ResetDrawingGeometry();
                             drawObject.UpdateInRTree();

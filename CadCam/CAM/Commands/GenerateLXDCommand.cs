@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam.Command
 {
     public class GenerateLXDCommand : GenerateFileBaseCommand
     {
-        public static string mDefaultBevelString = " C{0} D{1}";
+        private const string DefaultBevelFormat = " C{0} D{1}";
 
         private static readonly Matrix ExportRotation = Matrix.CreateRotation(Math.PI / 2);
 
@@ -47,7 +47,7 @@ namespace SteelsCAM.CadCam.Command
                 else if (ExportHelper.IsValidToExport(CamCanvas))
                 {
                     CamCanvas.DisableMouseMove();
-                    method_2();
+                    Method2();
                     CamCanvas.EnableMouseMove();
                 }
             }
@@ -58,7 +58,7 @@ namespace SteelsCAM.CadCam.Command
             return CurrentCanvas != null && CurrentCanvas is CamCanvas && (CurrentCanvas as CamCanvas).ToolPath.Count > 1;
         }
 
-        private void method_2()
+        private void Method2()
         {
             CamCanvas.NewDrawingObject = null;
             CamCanvas.MCommandHelper.HandleCancelMove();
@@ -70,7 +70,7 @@ namespace SteelsCAM.CadCam.Command
                 if (sheetInfo_0.ReplicationCount != 0 && !sheetInfo_0.ToolPath.IsNullOrEmpty())
                 {
                     string string_1 = GenerateFileNameToSave(wpfcamCanvas_0, string_0, int_0, bool_0, CurrentFileExtension, sheetInfo_0);
-                    method_3(string_1, sheetInfo_0.ToolPath);
+                    Method3(string_1, sheetInfo_0.ToolPath);
                 }
             }, (wpfcamCanvas_0, sheetInfo_0, int_0) =>
             {
@@ -78,14 +78,14 @@ namespace SteelsCAM.CadCam.Command
                 {
                     bool bool_ = wpfcamCanvas_0.MultiSheetFileNames.Count > 1;
                     string string_1 = GenerateFileNameToSave(wpfcamCanvas_0, string_0, int_0, bool_, CurrentFileExtension, sheetInfo_0);
-                    method_3(string_1, sheetInfo_0.ToolPath);
+                    Method3(string_1, sheetInfo_0.ToolPath);
                 }
             }, bool0: true);
             Avalonia.Controls.Window? parentWindow = CurrentCanvas.GetOwnerWindow();
             _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
         }
 
-        private void method_3(string string_3, ToolPath toolPath_0)
+        private void Method3(string string_3, ToolPath toolPath_0)
         {
             if (string.IsNullOrEmpty(string_3) || toolPath_0.IsNullOrEmpty())
             {
@@ -117,20 +117,20 @@ namespace SteelsCAM.CadCam.Command
                     {
                         RemnantTool? remnantTool = item.DrawObjects.First() as RemnantTool;
                         List<LXDEntity> list = [];
-                        method_5(list, item.LeadInPoint);
+                        Method5(list, item.LeadInPoint);
                         remnantTool.GetLXDEntity(list, unitPoint);
                         UnitPoint unitPoint_ = remnantTool.RemnantParam.Points.Last();
-                        method_5(list, unitPoint_);
-                        method_5(list, item.LeadOutPoint);
-                        method_4(list, streamWriter);
+                        Method5(list, unitPoint_);
+                        Method5(list, item.LeadOutPoint);
+                        Method4(list, streamWriter);
                         continue;
                     }
                     if (item.OperationMode == CommonEnums.eOperationMode.Marking)
                     {
                         List<LXDEntity> list2 = [];
-                        method_5(list2, item.LeadInPoint);
+                        Method5(list2, item.LeadInPoint);
                         CloseShapeTool.CreateCloseShapeFromShapes(item.DrawObjects).GetLXDEntity(list2, unitPoint);
-                        method_4(list2, streamWriter, bool_4: true);
+                        Method4(list2, streamWriter, bool_4: true);
                         continue;
                     }
                     List<LXDEntity> list3 = [];
@@ -143,13 +143,13 @@ namespace SteelsCAM.CadCam.Command
                     else
                     {
                         _ = !(num >= 0.0) ? "-" + Math.Abs(num) : "+" + num;
-                        text = smethod_0(text, bool_, type);
+                        text = Smethod0(text, bool_, type);
                     }
                     if (string.IsNullOrEmpty(text))
                     {
-                        text = smethod_0(text, bool_, type);
+                        text = Smethod0(text, bool_, type);
                     }
-                    method_5(list3, item.LeadInPoint);
+                    Method5(list3, item.LeadInPoint);
                     if (item.IsLeadInAsArcSelected)
                     {
                         if (item.LeadInObject is ArcTool)
@@ -160,7 +160,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                     else
                     {
-                        method_5(list3, unitPoint);
+                        Method5(list3, unitPoint);
                     }
                     CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(item.DrawObjects);
                     List<IDrawObject> drawingObjects = ((CloseShapeParameter)closeShapeTool.ShapeParam).DrawingObjects;
@@ -182,11 +182,11 @@ namespace SteelsCAM.CadCam.Command
                     else
                     {
                         _ = !(num >= 0.0) ? "-" + Math.Abs(num) : "+" + num;
-                        text = smethod_0(text, bool_, type);
+                        text = Smethod0(text, bool_, type);
                     }
                     if (string.IsNullOrEmpty(text))
                     {
-                        text = smethod_0(text, bool_, type);
+                        text = Smethod0(text, bool_, type);
                     }
                     if (item.IsLeadOutAsArcSelected)
                     {
@@ -198,9 +198,9 @@ namespace SteelsCAM.CadCam.Command
                     }
                     else
                     {
-                        method_5(list3, item.LeadOutPoint);
+                        Method5(list3, item.LeadOutPoint);
                     }
-                    method_4(list3, streamWriter);
+                    Method4(list3, streamWriter);
                 }
                 streamWriter.WriteLine("</Entities></LXDDocument>");
                 streamWriter.Close();
@@ -208,7 +208,7 @@ namespace SteelsCAM.CadCam.Command
             fileStream.Close();
         }
 
-        private void method_4(List<LXDEntity> list_0, StreamWriter streamWriter_0, bool bool_4 = false)
+        private void Method4(List<LXDEntity> list_0, StreamWriter streamWriter_0, bool bool_4 = false)
         {
             List<LXDCordinates> list = [];
             int_1++;
@@ -250,18 +250,18 @@ namespace SteelsCAM.CadCam.Command
             list.Add(lXDEntity);
         }
 
-        private static void method_5(List<LXDEntity> list_0, UnitPoint unitPoint_1)
+        private static void Method5(List<LXDEntity> list_0, UnitPoint unitPoint_1)
         {
             LXDEntity lXDEntity = new(CommonEnums.eShape.Point);
             lXDEntity.AddCordinate(unitPoint_1);
             list_0.Add(lXDEntity);
         }
 
-        private static string smethod_0(string string_3, bool bool_4, BevelCuttingType bevelCuttingType_0)
+        private static string Smethod0(string string_3, bool bool_4, BevelCuttingType bevelCuttingType_0)
         {
             if (string.IsNullOrEmpty(string_3) && bool_4 && bevelCuttingType_0 == BevelCuttingType.Side)
             {
-                string_3 = string.Format(System.Globalization.CultureInfo.CurrentCulture, mDefaultBevelString, "+0", "+0");
+                string_3 = string.Format(System.Globalization.CultureInfo.CurrentCulture, DefaultBevelFormat, "+0", "+0");
             }
             return string_3;
         }
@@ -279,7 +279,7 @@ namespace SteelsCAM.CadCam.Command
                     double num2 = double_1;
                     string arg = (num >= 0.0) ? ("+" + num) : ("-" + Math.Abs(num));
                     string arg2 = (num2 >= 0.0) ? ("+" + num2) : ("-" + Math.Abs(num2));
-                    result = string.Format(System.Globalization.CultureInfo.CurrentCulture, mDefaultBevelString, arg, arg2);
+                    result = string.Format(System.Globalization.CultureInfo.CurrentCulture, DefaultBevelFormat, arg, arg2);
                 }
                 return result;
             }

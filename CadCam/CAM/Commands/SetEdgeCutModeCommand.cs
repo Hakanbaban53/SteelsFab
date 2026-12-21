@@ -65,7 +65,7 @@ namespace SteelsCAM.CadCam.Command
                         {
                             wPFCamCanvas.DataModel.RemoveSelectedObjects();
                         }
-                        method_4(wPFCamCanvas);
+                        Method4(wPFCamCanvas);
                         break;
                     case CommandEnums.CommandStatusExtended.Step2:
                         if (!SelectedEdges.IsNullOrEmpty())
@@ -82,8 +82,8 @@ namespace SteelsCAM.CadCam.Command
                             }
                             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
                         }
-                        method_5(wPFCamCanvas);
-                        method_4(wPFCamCanvas);
+                        Method5(wPFCamCanvas);
+                        Method4(wPFCamCanvas);
                         break;
                     case CommandEnums.CommandStatusExtended.None:
                     case CommandEnums.CommandStatusExtended.Select:
@@ -121,7 +121,7 @@ namespace SteelsCAM.CadCam.Command
                         break;
                     case CommonEnums.SelectionMode.Edge:
                     default:
-                        method_3();
+                        Method3();
                         break;
                 }
             }
@@ -168,7 +168,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            if (method_6(camshapeTool_0, wPFCamCanvas.ToolPath))
+            if (Method6(camshapeTool_0, wPFCamCanvas.ToolPath))
             {
                 wPFCamCanvas.DoInvalidate();
                 return;
@@ -181,7 +181,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             if (!LeadPoint.smethod_3(closedShapeOuterLayer))
             {
-                flag = method_2(camshapeTool_0, closedShapeOuterLayer);
+                flag = Method2(camshapeTool_0, closedShapeOuterLayer);
             }
             else
             {
@@ -199,7 +199,7 @@ namespace SteelsCAM.CadCam.Command
                         {
                             flag3 = true;
                         }
-                        else if (flag4 = method_2(camshapeTool_0, closeShapeTool))
+                        else if (flag4 = Method2(camshapeTool_0, closeShapeTool))
                         {
                             flag2 = flag4;
                         }
@@ -223,7 +223,7 @@ namespace SteelsCAM.CadCam.Command
                         }
                         CloseShapeTool closedShapeOuterLayer2 = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
                         List<CloseShapeTool> closedShapeInnerObjects2 = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects;
-                        _ = method_2(cAMShapeTool, closedShapeOuterLayer2);
+                        _ = Method2(cAMShapeTool, closedShapeOuterLayer2);
                         if (closedShapeInnerObjects2 == null || closedShapeInnerObjects2.Count <= 0)
                         {
                             continue;
@@ -233,7 +233,7 @@ namespace SteelsCAM.CadCam.Command
                             CloseShapeTool closeShapeTool2 = closedShapeInnerObjects2[num2];
                             if (closeShapeTool2 != null)
                             {
-                                _ = method_2(cAMShapeTool, closeShapeTool2);
+                                _ = Method2(cAMShapeTool, closeShapeTool2);
                             }
                         }
                     }
@@ -266,12 +266,12 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            if (method_6(class2133_0.CAMShapeTool_0, wPFCamCanvas.ToolPath))
+            if (Method6(class2133_0.CAMShapeTool_0, wPFCamCanvas.ToolPath))
             {
                 wPFCamCanvas.DoInvalidate();
                 return;
             }
-            if (method_10(class2133_0.BevelCuttingType_0))
+            if (Method10(class2133_0.BevelCuttingType_0))
             {
                 wPFCamCanvas.DoInvalidate();
                 return;
@@ -306,7 +306,7 @@ namespace SteelsCAM.CadCam.Command
             if (list != null && list.Count > 0)
             {
                 CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                if (!method_2(class2133_0.CAMShapeTool_0, closeShapeTool_))
+                if (!Method2(class2133_0.CAMShapeTool_0, closeShapeTool_))
                 {
                     CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
                     return;
@@ -320,7 +320,7 @@ namespace SteelsCAM.CadCam.Command
                         if (cAMShapeTool != null)
                         {
                             CloseShapeTool closedShapeOuterLayer = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
-                            if (closedShapeOuterLayer != null && !method_2(cAMShapeTool, closedShapeOuterLayer))
+                            if (closedShapeOuterLayer != null && !Method2(cAMShapeTool, closedShapeOuterLayer))
                             {
                                 break;
                             }
@@ -338,13 +338,13 @@ namespace SteelsCAM.CadCam.Command
                 }
                 CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             }
-            else if (method_2(class2133_0.CAMShapeTool_0, closeShapeTool_))
+            else if (Method2(class2133_0.CAMShapeTool_0, closeShapeTool_))
             {
                 class2133_0.CAMShapeTool_0.InvalidateOverlayGeometry();
             }
         }
 
-        private bool method_2(CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0)
+        private bool Method2(CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0)
         {
             List<IDrawObject> collection = closeShapeTool_0.CloseShapeParam.DrawingObjects.CloneWithSameId(bool0: true);
             if (!((!_IsCutEdgeMode) ? CutEdgeNotCutEdgeHelper.Smethod10(closeShapeTool_0) : CutEdgeNotCutEdgeHelper.smethod_9(closeShapeTool_0)))
@@ -358,7 +358,7 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private void method_3()
+        private void Method3()
         {
             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             ShapeFinder.Class2133? @class = ShapeFinder.smethod_9(wPFCamCanvas, MousePoint);
@@ -366,7 +366,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            if (method_7(@class.CAMShapeTool_0, wPFCamCanvas.ToolPath))
+            if (Method7(@class.CAMShapeTool_0, wPFCamCanvas.ToolPath))
             {
                 if (!bool_3)
                 {
@@ -376,7 +376,7 @@ namespace SteelsCAM.CadCam.Command
                 wPFCamCanvas.DoInvalidate();
                 return;
             }
-            if (method_10(@class.BevelCuttingType_0))
+            if (Method10(@class.BevelCuttingType_0))
             {
                 wPFCamCanvas.DoInvalidate();
                 return;
@@ -396,7 +396,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            if (method_9(closeShapeTool_))
+            if (Method9(closeShapeTool_))
             {
                 if (!bool_4)
                 {
@@ -523,7 +523,7 @@ namespace SteelsCAM.CadCam.Command
             wPFCamCanvas.DoInvalidate();
         }
 
-        private void method_4(CamCanvas wpfcamCanvas_0)
+        private void Method4(CamCanvas wpfcamCanvas_0)
         {
             wpfcamCanvas_0.SetCommand(new SelectCommand
             {
@@ -531,7 +531,7 @@ namespace SteelsCAM.CadCam.Command
             });
         }
 
-        private void method_5(CamCanvas wpfcamCanvas_0)
+        private void Method5(CamCanvas wpfcamCanvas_0)
         {
             if (wpfcamCanvas_0.CurrentCommand is SetEdgeCutModeCommand)
             {
@@ -542,7 +542,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private bool method_6(CAMShapeTool camshapeTool_0, ToolPath toolPath_0)
+        private bool Method6(CAMShapeTool camshapeTool_0, ToolPath toolPath_0)
         {
             List<CAMShapeTool> list = [camshapeTool_0];
             if (!LoopHelper.IsToolPathExist(list, toolPath_0))
@@ -553,7 +553,7 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private static bool method_7(CAMShapeTool camshapeTool_0, ToolPath toolPath_0)
+        private static bool Method7(CAMShapeTool camshapeTool_0, ToolPath toolPath_0)
         {
             List<CAMShapeTool> list = [camshapeTool_0];
             return LoopHelper.IsToolPathExist(list, toolPath_0);
@@ -569,12 +569,12 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private static bool method_9(CloseShapeTool closeShapeTool_0)
+        private static bool Method9(CloseShapeTool closeShapeTool_0)
         {
             return LeadPoint.smethod_3(closeShapeTool_0);
         }
 
-        private bool method_10(BevelCuttingType bevelCuttingType_0)
+        private bool Method10(BevelCuttingType bevelCuttingType_0)
         {
             if (bevelCuttingType_0 == BevelCuttingType.Side)
             {

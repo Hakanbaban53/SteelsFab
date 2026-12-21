@@ -1878,7 +1878,7 @@ namespace SteelsCAM.CadCam
             return collisionStatus.CollisionRemovalDistanceY;
         }
 
-        private static UnitPoint smethod_0(IEnumerable<IShapeParameter> ienumerable_0)
+        private static UnitPoint Smethod0(IEnumerable<IShapeParameter> ienumerable_0)
         {
             IEnumerable<UnitPoint> source = ienumerable_0.Select(CalculateLowestPointOfObjectExtended);
             double double_0 = source.Min(unitPoint_0 => unitPoint_0.YWhole);
@@ -1908,7 +1908,7 @@ namespace SteelsCAM.CadCam
         public static double LineCurveLineCurveInsideRemovalVerticalDistanceExtended(IEnumerable<IShapeParameter> ienumerable0, IEnumerable<IShapeParameter> ienumerable1, double double0, double double1)
         {
             List<double> list = [];
-            UnitPoint unitPoint = smethod_0(ienumerable1);
+            UnitPoint unitPoint = Smethod0(ienumerable1);
             LightLineParameter movingLine = new(unitPoint.XWhole, unitPoint.YWhole, unitPoint.XWhole, double0 + 1.0);
             foreach (IShapeParameter item in ienumerable0)
             {

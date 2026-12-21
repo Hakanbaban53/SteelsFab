@@ -282,7 +282,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 if (newLeadPointInput_0.CanUseAlternativeLeadSettings)
                 {
-                    LeadPoint leadPoint = Smethod49(newLeadPointInput_1 =>
+                    LeadPoint? leadPoint = Smethod49(newLeadPointInput_1 =>
                     {
                         newLeadPointInput_0.CanUseAlternativeLeadSettings = false;
                         OuterCloseShapeLeadPoint.TryAtBisectionalAngle = true;

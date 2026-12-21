@@ -198,7 +198,7 @@ namespace SteelsCAM.CadCam.Command
             if (drawObject != null && !LeadHelper.HasMicroJoint(drawObject) && drawObject.ObjectType == CommonEnums.eShape.Line)
             {
                 LineTool? lineTool = drawObject as LineTool;
-                if (!smethod_3(camshapeTool_0, lineTool))
+                if (!Smethod3(camshapeTool_0, lineTool))
                 {
                     Smethod5(wpfcommonCanvas_0, MGuideArrow);
                     wpfcommonCanvas_0.DoInvalidate();
@@ -206,23 +206,21 @@ namespace SteelsCAM.CadCam.Command
                 else if (MCommonCutCombination != null)
                 {
                     MCommonCutCombination.SelectedLine = lineTool;
-                    smethod_4(wpfcommonCanvas_0, camshapeTool_0, closedShapeOuterLayer, lineTool);
+                    Smethod4(wpfcommonCanvas_0, camshapeTool_0, closedShapeOuterLayer, lineTool);
                 }
             }
         }
 
-        private static bool smethod_3(CAMShapeTool camshapeTool_0, LineTool lineTool_0)
+        private static bool Smethod3(CAMShapeTool camshapeTool_0, LineTool lineTool_0)
         {
-            return MGuideArrow == null
-                ? true
-                : MCommonCutCombination == null || camshapeTool_0.UniqueID != MCommonCutCombination.SelectedCamShape.UniqueID || lineTool_0.Id != MCommonCutCombination.SelectedLine.Id || !MGuideArrow.GuideParam.ArrowReferencePoint.EqualsInPrecision(LineHelper.LineMidpoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint), 0.001);
+            return MGuideArrow == null || MCommonCutCombination == null || camshapeTool_0.UniqueID != MCommonCutCombination.SelectedCamShape.UniqueID || lineTool_0.Id != MCommonCutCombination.SelectedLine.Id || !MGuideArrow.GuideParam.ArrowReferencePoint.EqualsInPrecision(LineHelper.LineMidpoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint), 0.001);
         }
 
-        private static void smethod_4(CommonCanvas wpfcommonCanvas_0, CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, LineTool lineTool_0)
+        private static void Smethod4(CommonCanvas wpfcommonCanvas_0, CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, LineTool lineTool_0)
         {
             GuideTool guide = GuideTool.GetGuide(new GuideParameter(lineTool_0, closeShapeTool_0, CommonEnums.GuideType.CommonCutGuide));
             GuideTool.RemoveGuideFromCanvas(wpfcommonCanvas_0, CommonEnums.eShape.CommonCutGuide);
-            if (smethod_6(wpfcommonCanvas_0, camshapeTool_0, lineTool_0, guide))
+            if (Smethod6(wpfcommonCanvas_0, camshapeTool_0, lineTool_0, guide))
             {
                 MGuideArrow = guide;
                 Smethod5(wpfcommonCanvas_0, guide);
@@ -230,7 +228,7 @@ namespace SteelsCAM.CadCam.Command
             wpfcommonCanvas_0.DoInvalidate();
         }
 
-        private static void Smethod5(CommonCanvas wpfcommonCanvas_0, GuideTool guideTool_1)
+        private static void Smethod5(CommonCanvas wpfcommonCanvas_0, GuideTool? guideTool_1)
         {
             if (guideTool_1 != null)
             {
@@ -239,7 +237,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private static bool smethod_6(CommonCanvas wpfcommonCanvas_0, CAMShapeTool camshapeTool_0, LineTool lineTool_0, GuideTool guideTool_1)
+        private static bool Smethod6(CommonCanvas wpfcommonCanvas_0, CAMShapeTool camshapeTool_0, LineTool lineTool_0, GuideTool guideTool_1)
         {
             bool result = false;
             List<CAMShapeTool> list = [];
@@ -309,7 +307,7 @@ namespace SteelsCAM.CadCam.Command
                                     }
                                 }
                             }
-                            if (!smethod_7(camshapeTool_0, lineTool_0, cAMShapeTool, lineTool))
+                            if (!Smethod7(camshapeTool_0, lineTool_0, cAMShapeTool, lineTool))
                             {
                                 return result;
                             }
@@ -324,7 +322,7 @@ namespace SteelsCAM.CadCam.Command
             return result;
         }
 
-        private static bool smethod_7(CAMShapeTool camshapeTool_0, LineTool lineTool_0, CAMShapeTool camshapeTool_1, LineTool lineTool_1)
+        private static bool Smethod7(CAMShapeTool camshapeTool_0, LineTool lineTool_0, CAMShapeTool camshapeTool_1, LineTool lineTool_1)
         {
             double num = Smethod8(camshapeTool_0, lineTool_0);
             if (num == -1.0)
@@ -369,12 +367,12 @@ namespace SteelsCAM.CadCam.Command
                 {
                     int num = -1;
                     empty = UnitPoint.Empty;
-                    switch (drawingObject.ObjectType)
+                    switch (drawingObject)
                     {
-                        case CommonEnums.eShape.Curve:
+                        case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
                             {
                                 UnitPoint iP = UnitPoint.Empty;
-                                CurveTool curveTool = (CurveTool)drawingObject;
+                                CurveTool curveTool = curve;
                                 switch (IntersectionHelper.CurveLineIntersection(curveTool.CurveParam, lineTool_1.LineParam, CommonConstants.IntersectionTestTolerance, ref empty, ref iP))
                                 {
                                     case 1:
@@ -415,7 +413,7 @@ namespace SteelsCAM.CadCam.Command
                                 }
                                 break;
                             }
-                        case CommonEnums.eShape.Line:
+                        case { ObjectType: CommonEnums.eShape.Line }:
                             {
                                 LineTool? lineTool = drawingObject as LineTool;
                                 num = IntersectionHelper.LineLineIntersection(lineTool_1.LineParam, lineTool.LineParam, CommonConstants.IntersectionTestTolerance, ref empty);
@@ -433,12 +431,12 @@ namespace SteelsCAM.CadCam.Command
                                 }
                                 break;
                             }
-                        case CommonEnums.eShape.Circle:
+                        case CircleTool circle when circle.ObjectType == CommonEnums.eShape.Circle:
                             {
                                 UnitPoint iP = UnitPoint.Empty;
                                 UnitPoint ciP = UnitPoint.Empty;
                                 UnitPoint ciP2 = UnitPoint.Empty;
-                                CircleTool circleTool = (CircleTool)drawingObject;
+                                CircleTool circleTool = circle;
                                 switch (IntersectionHelper.CircleLineIntersection(circleTool.CircleParam, lineTool_1.LineParam, ref empty, ref iP, ref ciP, ref ciP2))
                                 {
                                     case 1:
@@ -479,10 +477,10 @@ namespace SteelsCAM.CadCam.Command
                                 }
                                 break;
                             }
-                        case CommonEnums.eShape.Arc:
+                        case ArcTool arc when arc.ObjectType == CommonEnums.eShape.Arc:
                             {
                                 UnitPoint iP = UnitPoint.Empty;
-                                CurveTool curveTool = ArcHelper.ConvertArcToCurve((ArcTool)drawingObject);
+                                CurveTool curveTool = ArcHelper.ConvertArcToCurve(arc);
                                 switch (IntersectionHelper.CurveLineIntersection(curveTool.CurveParam, lineTool_1.LineParam, CommonConstants.IntersectionTestTolerance, ref empty, ref iP))
                                 {
                                     case 1:

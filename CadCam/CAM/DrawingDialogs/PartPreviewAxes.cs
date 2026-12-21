@@ -4,7 +4,6 @@ using System.Linq;
 using System.Numerics;
 using Avalonia.Media;
 using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
-using SteelsCAM.CadCam.DrawingDialogs;
 
 namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {

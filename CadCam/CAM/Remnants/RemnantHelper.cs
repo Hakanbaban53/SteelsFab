@@ -145,7 +145,7 @@ namespace SteelsCAM.CadCam
             RectangleF rectangleF_1 = rectangleF0;
             Size size_ = new(rectangleF_1.Width, rectangleF_1.Height);
             Configuration configuration = Configuration.GetConfiguration();
-            List<UnitPoint> list = smethod_0(list0, configuration, rectangleF_1);
+            List<UnitPoint>? list = Smethod0(list0, configuration, rectangleF_1);
             if (list == null)
             {
                 return null;
@@ -210,7 +210,7 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        private static List<UnitPoint>? smethod_0(List<CAMShapeTool> list_0, Configuration configuration_0, RectangleF rectangleF_0)
+        private static List<UnitPoint>? Smethod0(List<CAMShapeTool> list_0, Configuration configuration_0, RectangleF rectangleF_0)
         {
             if (list_0.Count == 0)
             {
@@ -238,7 +238,7 @@ namespace SteelsCAM.CadCam
             if (!item.IsEmpty)
             {
                 list.Add(item);
-                smethod_6(item.YWhole, ref list_1);
+                Smethod6(item.YWhole, ref list_1);
             }
             while (list_1.Count > 0)
             {
@@ -260,7 +260,7 @@ namespace SteelsCAM.CadCam
                 {
                     _ = list_1.Remove(rectangleF_1);
                 }
-                smethod_6(item3.YWhole, ref list_1);
+                Smethod6(item3.YWhole, ref list_1);
                 if (item2.X > RemnantHelper.double_0 && item2.Y > RemnantHelper.double_0)
                 {
                     list.Add(item2);
@@ -338,7 +338,7 @@ namespace SteelsCAM.CadCam
             return result;
         }
 
-        private static void smethod_6(double double_1, ref List<RectangleF> list_0)
+        private static void Smethod6(double double_1, ref List<RectangleF> list_0)
         {
             _ = list_0.RemoveAll(rectangleF => rectangleF.Bottom.LessOrEqualsInPrecision4(double_1));
             for (int num = 0; num < list_0.Count; num++)
@@ -346,13 +346,13 @@ namespace SteelsCAM.CadCam
                 RectangleF rectangleF_ = list_0[num];
                 if (rectangleF_.Top.LessThanInP4(double_1))
                 {
-                    smethod_7(ref rectangleF_, double_1);
+                    Smethod7(ref rectangleF_, double_1);
                     list_0[num] = rectangleF_;
                 }
             }
         }
 
-        private static void smethod_7(ref RectangleF rectangleF_0, double double_1)
+        private static void Smethod7(ref RectangleF rectangleF_0, double double_1)
         {
             double height = rectangleF_0.Bottom - double_1;
             rectangleF_0.Y = double_1;
@@ -382,7 +382,7 @@ namespace SteelsCAM.CadCam
                     }
                     UnitPoint unitPoint_2 = list_0[num2 + 1];
                     UnitPoint unitPoint_3 = list_0[num2 - 2];
-                    UnitPoint item = smethod_9(unitPoint_2, unitPoint_3);
+                    UnitPoint item = Smethod9(unitPoint_2, unitPoint_3);
                     list_0.Insert(num2 + 1, item);
                     list_0.RemoveAt(num2);
                     list_0.RemoveAt(num2 - 1);
@@ -393,7 +393,7 @@ namespace SteelsCAM.CadCam
             while (flag);
         }
 
-        private static UnitPoint smethod_9(UnitPoint unitPoint_0, UnitPoint unitPoint_1)
+        private static UnitPoint Smethod9(UnitPoint unitPoint_0, UnitPoint unitPoint_1)
         {
             return new UnitPoint(unitPoint_0.X, unitPoint_1.Y);
         }
@@ -631,7 +631,7 @@ namespace SteelsCAM.CadCam
                         ShapeClippingHelper.Exclude(remaining, kerf);
                     }
                 }
-                List<CloseShapeTool> list = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(remaining));
+                List<CloseShapeTool>? list = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(remaining));
                 if (list.IsNullOrEmpty())
                 {
                     return null;
@@ -641,7 +641,7 @@ namespace SteelsCAM.CadCam
                 {
                     return null;
                 }
-                List<UnitPoint> list_3 = smethod_24(list_0);
+                List<UnitPoint> list_3 = Smethod24(list_0);
                 List<CloseShapeTool> list2 = [];
                 List<CloseShapeTool> list3 = [];
                 foreach (CloseShapeTool item3 in list)
@@ -675,7 +675,7 @@ namespace SteelsCAM.CadCam
                                 CloseShapeTool closeShapeTool = list5[j];
                                 if (closeShapeTool != null)
                                 {
-                                    CloseShapeTool closeShapeTool2 = Smethod22(list5[j], num3);
+                                    CloseShapeTool? closeShapeTool2 = Smethod22(list5[j], num3);
                                     if (closeShapeTool2 != null)
                                     {
                                         closeShapeTool2.FamilyId = list5[j].FamilyId;
@@ -812,7 +812,7 @@ namespace SteelsCAM.CadCam
             return ShapeClippingHelper.Widen(path, width);
         }
 
-        private static CloseShapeTool? Smethod22(CloseShapeTool closeShapeTool_0, double double_1)
+        private static CloseShapeTool? Smethod22(CloseShapeTool? closeShapeTool_0, double double_1)
         {
             if (closeShapeTool_0 == null)
             {
@@ -851,7 +851,7 @@ namespace SteelsCAM.CadCam
             return true;
         }
 
-        private static List<UnitPoint> smethod_24(List<CAMShapeTool> list_0)
+        private static List<UnitPoint> Smethod24(List<CAMShapeTool> list_0)
         {
             List<UnitPoint> list = [];
             foreach (CAMShapeTool item in list_0)
@@ -881,7 +881,7 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        private static bool Smethod35(IList<UnitPoint> ilist_0, UnitPoint unitPoint_0, ICanvas icanvas_0)
+        private static bool Smethod35(IList<UnitPoint>? ilist_0, UnitPoint unitPoint_0, ICanvas icanvas_0)
         {
             if (ilist_0 == null)
             {
@@ -954,7 +954,7 @@ namespace SteelsCAM.CadCam
             SKRect bounds = region.TightBounds;
             RectangleF rectangleF = new(bounds.Left * scale, Math.Abs(bounds.Top * scale),
                 bounds.Width * scale, bounds.Height * scale);
-            CloseShapeTool closeShapeTool = list.First();
+            CloseShapeTool? closeShapeTool = list.First();
             if (list.Count > 1)
             {
                 closeShapeTool = Smethod61(rectangleF, list);
@@ -971,7 +971,7 @@ namespace SteelsCAM.CadCam
             LineTool line = LineTool.GetLine(new LineParameter(p, p2));
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
             drawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects);
-            List<UnitPoint> list2 = Smethod44(line, drawingObjects, bool_0: true);
+            List<UnitPoint>? list2 = Smethod44(line, drawingObjects, bool_0: true);
             if (list2.IsNullOrEmpty())
             {
                 return null;
@@ -1044,7 +1044,7 @@ namespace SteelsCAM.CadCam
             return text;
         }
 
-        public static List<UsedPortionTool> GetExistingUsedPortionTools(CamCanvas wpfcamCanvas0)
+        public static List<UsedPortionTool> GetExistingUsedPortionTools(CamCanvas? wpfcamCanvas0)
         {
             if (wpfcamCanvas0 == null)
             {
@@ -1060,7 +1060,7 @@ namespace SteelsCAM.CadCam
                 : stockSheetInfo is not StockUsedSheetInfo stockUsedSheetInfo_ ? null : StockHelper.CreateUsedPortionTools(stockUsedSheetInfo_);
         }
 
-        public static List<RemnantTool> ResolveRemnants(RemnantTool remnantTool0, List<RemnantTool> list0, List<UsedPortionTool> list1, RectangleF rectangleF0, double double1)
+        public static List<RemnantTool> ResolveRemnants(RemnantTool? remnantTool0, List<RemnantTool>? list0, List<UsedPortionTool> list1, RectangleF rectangleF0, double double1)
         {
             List<RemnantTool> list = [];
             if (remnantTool0 != null)
@@ -1083,7 +1083,7 @@ namespace SteelsCAM.CadCam
             {
                 foreach (RemnantTool item in list.ToList())
                 {
-                    List<RemnantTool> list2 = Smethod40(item, list1);
+                    List<RemnantTool>? list2 = Smethod40(item, list1);
                     if (list2 != null && list2.Count != 0)
                     {
                         int num = list.IndexOf(item);
@@ -1113,7 +1113,7 @@ namespace SteelsCAM.CadCam
                 .Select(portion => portion?.CAMShapeParam.ClosedShapeOuterLayer?.CloseShapeParam.DrawingObjects)
                 .Where(objects => objects is { Count: > 0 })
                 .Select(objects => ShapeHelper.ConvertShapesToLinesAndCurves([.. objects]))];
-            CAMShapeTool cAMShapeTool2 = CreateCamShapeFromStock(remaining);
+            CAMShapeTool? cAMShapeTool2 = CreateCamShapeFromStock(remaining);
             if (cAMShapeTool2 == null)
             {
                 return list;
@@ -1127,7 +1127,7 @@ namespace SteelsCAM.CadCam
                 if (remnantTool_1 != null)
                 {
                     List<RemnantTool> list_2 = [.. list.Where(remnantTool2 => remnantTool2 != remnantTool_1)];
-                    RemnantTool remnantTool = Smethod50(remnantTool_1, drawingObjects, list_2, list3, piercingHoleRadius);
+                    RemnantTool? remnantTool = Smethod50(remnantTool_1, drawingObjects, list_2, list3, piercingHoleRadius);
                     if (remnantTool != null)
                     {
                         remnantTool.IsValidRemnant = true;
@@ -1142,7 +1142,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        private static List<RemnantTool>? Smethod40(RemnantTool remnantTool_0, List<UsedPortionTool> list_0)
+        private static List<RemnantTool>? Smethod40(RemnantTool? remnantTool_0, List<UsedPortionTool> list_0)
         {
             if (remnantTool_0 == null)
             {
@@ -1167,7 +1167,7 @@ namespace SteelsCAM.CadCam
             }
             List<RemnantTool> list5 = [];
             List<List<LineTool>> list6 = [list3];
-            List<List<LineTool>> list_1 = list6;
+            List<List<LineTool>>? list_1 = list6;
             list_1 = Smethod41(list_1, list_0);
             if (list_1.IsNullOrEmpty())
             {
@@ -1176,7 +1176,7 @@ namespace SteelsCAM.CadCam
             foreach (List<LineTool> item in list_1)
             {
                 _ = item.RemoveAll(lineTool_0 => lineTool_0.LineParam.Length.EqualsInPrecision4(0.0));
-                RemnantTool remnantTool = Smethod49(item);
+                RemnantTool? remnantTool = Smethod49(item);
                 if (remnantTool != null)
                 {
                     list5.Add(remnantTool);
@@ -1209,7 +1209,7 @@ namespace SteelsCAM.CadCam
                 List<LineTool> list2 = list_0[j];
                 foreach (KeyValuePair<CloseShapeTool, List<IDrawObject>> item2 in dictionary)
                 {
-                    Tuple<bool, List<List<LineTool>>> tuple = Smethod42(item2.Key, item2.Value, [.. list2]);
+                    Tuple<bool, List<List<LineTool>>>? tuple = Smethod42(item2.Key, item2.Value, [.. list2]);
                     if (tuple == null)
                     {
                         continue;
@@ -1253,7 +1253,7 @@ namespace SteelsCAM.CadCam
                 bool flag = closeShapeTool_0.IsPointInside(lineTool_0.LineParam.StartPoint);
                 bool flag2 = closeShapeTool_0.IsPointInside(lineTool_0.LineParam.EndPoint);
                 bool flag3 = closeShapeTool_0.IsPointInside(LineHelper.LineMidpoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint));
-                List<UnitPoint> list2 = Smethod44(lineTool_0, list_0);
+                List<UnitPoint>? list2 = Smethod44(lineTool_0, list_0);
                 if (list2 == null)
                 {
                     continue;
@@ -1332,7 +1332,7 @@ namespace SteelsCAM.CadCam
 
         private static bool Smethod43(LineTool lineTool_0, List<LineTool> list_0, List<List<LineTool>> list_1)
         {
-            List<List<LineTool>> list = Smethod46(lineTool_0, list_0);
+            List<List<LineTool>>? list = Smethod46(lineTool_0, list_0);
             if (list.IsNullOrEmpty())
             {
                 return false;
@@ -1407,7 +1407,7 @@ namespace SteelsCAM.CadCam
             list_1.Insert(0, lineTool_0.LineParam.StartPoint);
             list_1.Add(lineTool_0.LineParam.EndPoint);
             list_1 = [.. list_1.Distinct()];
-            List<LineTool> list2 = Smethod48(list_1);
+            List<LineTool>? list2 = Smethod48(list_1);
             if (!list2.IsNullOrEmpty())
             {
                 int num = list_0.IndexOf(lineTool_0);
@@ -1458,13 +1458,13 @@ namespace SteelsCAM.CadCam
             return !Smethod38(remnantShape) ? null : remnantShape;
         }
 
-        private static RemnantTool? Smethod50(RemnantTool remnantTool_0, List<IDrawObject> list_0, List<RemnantTool> list_1, List<List<IDrawObject>> list_2, double double_1)
+        private static RemnantTool? Smethod50(RemnantTool? remnantTool_0, List<IDrawObject> list_0, List<RemnantTool> list_1, List<List<IDrawObject>> list_2, double double_1)
         {
             if (remnantTool_0 == null)
             {
                 return null;
             }
-            List<LineTool> list = Smethod59(remnantTool_0);
+            List<LineTool>? list = Smethod59(remnantTool_0);
             if (list.IsNullOrEmpty())
             {
                 return null;
@@ -1497,7 +1497,7 @@ namespace SteelsCAM.CadCam
                         {
                             return remnantTool_0;
                         }
-                        LineTool lineTool3 = Smethod55(lineTool2, list_0, double_1, bool_0: false);
+                        LineTool? lineTool3 = Smethod55(lineTool2, list_0, double_1, bool_0: false);
                         if (lineTool3 == null)
                         {
                             lineTool3 = Smethod54(lineTool2, list_1, double_1, bool_0: false);
@@ -1515,7 +1515,7 @@ namespace SteelsCAM.CadCam
                         {
                             return remnantTool_0;
                         }
-                        LineTool lineTool4 = Smethod55(lineTool, list_0, double_1, bool_0: true);
+                        LineTool? lineTool4 = Smethod55(lineTool, list_0, double_1, bool_0: true);
                         if (lineTool4 == null)
                         {
                             lineTool4 = Smethod54(lineTool, list_1, double_1, bool_0: true);
@@ -1537,7 +1537,7 @@ namespace SteelsCAM.CadCam
                         }
                         if (flag3 && !flag4)
                         {
-                            LineTool lineTool5 = Smethod55(lineTool2, list_0, double_1, bool_0: false);
+                            LineTool? lineTool5 = Smethod55(lineTool2, list_0, double_1, bool_0: false);
                             if (lineTool5 == null)
                             {
                                 lineTool5 = Smethod54(lineTool2, list_1, double_1, bool_0: false);
@@ -1551,7 +1551,7 @@ namespace SteelsCAM.CadCam
                         }
                         else if (!flag3 && flag4)
                         {
-                            LineTool lineTool6 = Smethod55(lineTool, list_0, double_1, bool_0: true);
+                            LineTool? lineTool6 = Smethod55(lineTool, list_0, double_1, bool_0: true);
                             if (lineTool6 == null)
                             {
                                 lineTool6 = Smethod54(lineTool, list_1, double_1, bool_0: true);
@@ -1565,7 +1565,7 @@ namespace SteelsCAM.CadCam
                         }
                         else
                         {
-                            LineTool lineTool7 = Smethod55(lineTool, list_0, double_1, bool_0: true);
+                            LineTool? lineTool7 = Smethod55(lineTool, list_0, double_1, bool_0: true);
                             if (lineTool7 == null)
                             {
                                 lineTool7 = Smethod54(lineTool, list_1, double_1, bool_0: true);
@@ -1574,7 +1574,7 @@ namespace SteelsCAM.CadCam
                                     return null;
                                 }
                             }
-                            LineTool lineTool8 = Smethod55(lineTool2, list_0, double_1, bool_0: false);
+                            LineTool? lineTool8 = Smethod55(lineTool2, list_0, double_1, bool_0: false);
                             if (lineTool8 == null)
                             {
                                 lineTool8 = Smethod54(lineTool2, list_1, double_1, bool_0: false);
@@ -1596,7 +1596,7 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        private static bool Smethod51(LineTool lineTool_0, List<RemnantTool> list_0, bool bool_0)
+        private static bool Smethod51(LineTool lineTool_0, List<RemnantTool>? list_0, bool bool_0)
         {
             if (list_0 == null)
             {
@@ -1606,7 +1606,7 @@ namespace SteelsCAM.CadCam
             {
                 if (item != null)
                 {
-                    List<LineTool> list = Smethod59(item);
+                    List<LineTool>? list = Smethod59(item);
                     if (!list.IsNullOrEmpty() && Smethod53(lineTool_0, [.. list.Cast<IDrawObject>()], bool_0))
                     {
                         return true;
@@ -1666,7 +1666,7 @@ namespace SteelsCAM.CadCam
             return false;
         }
 
-        private static LineTool? Smethod54(LineTool lineTool_0, List<RemnantTool> list_0, double double_1, bool bool_0)
+        private static LineTool? Smethod54(LineTool lineTool_0, List<RemnantTool>? list_0, double double_1, bool bool_0)
         {
             if (list_0 == null)
             {
@@ -1678,10 +1678,10 @@ namespace SteelsCAM.CadCam
                 {
                     continue;
                 }
-                List<LineTool> list = Smethod59(item);
+                List<LineTool>? list = Smethod59(item);
                 if (!list.IsNullOrEmpty())
                 {
-                    LineTool lineTool = Smethod55(lineTool_0, [.. list.Cast<IDrawObject>()], double_1, bool_0);
+                    LineTool? lineTool = Smethod55(lineTool_0, [.. list.Cast<IDrawObject>()], double_1, bool_0);
                     if (lineTool != null)
                     {
                         return lineTool;
@@ -1771,13 +1771,13 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static bool Smethod57(RemnantTool remnantTool_0, List<RemnantTool> list_0, List<IDrawObject> list_1)
+        private static bool Smethod57(RemnantTool? remnantTool_0, List<RemnantTool> list_0, List<IDrawObject> list_1)
         {
             if (remnantTool_0 == null)
             {
                 return false;
             }
-            List<LineTool> list = Smethod59(remnantTool_0);
+            List<LineTool>? list = Smethod59(remnantTool_0);
             if (list.IsNullOrEmpty())
             {
                 return false;
@@ -1792,15 +1792,15 @@ namespace SteelsCAM.CadCam
             }
             if (flag && !flag2)
             {
-                List<RemnantTool> list2 = Smethod58(lineTool2.LineParam.EndPoint, list_0);
+                List<RemnantTool>? list2 = Smethod58(lineTool2.LineParam.EndPoint, list_0);
                 return !list2.IsNullOrEmpty() && list2.Any(remnantTool => remnantTool.IsValidRemnant);
             }
             if (!flag && flag2)
             {
-                List<RemnantTool> list3 = Smethod58(lineTool.LineParam.StartPoint, list_0);
+                List<RemnantTool>? list3 = Smethod58(lineTool.LineParam.StartPoint, list_0);
                 return !list3.IsNullOrEmpty() && list3.Any(remnantTool => remnantTool.IsValidRemnant);
             }
-            List<RemnantTool> list4 = Smethod58(lineTool.LineParam.StartPoint, list_0);
+            List<RemnantTool>? list4 = Smethod58(lineTool.LineParam.StartPoint, list_0);
             if (list4.IsNullOrEmpty())
             {
                 return false;
@@ -1813,7 +1813,7 @@ namespace SteelsCAM.CadCam
             return !list4.IsNullOrEmpty() && list4.Any(remnantTool => remnantTool.IsValidRemnant);
         }
 
-        private static List<RemnantTool>? Smethod58(UnitPoint unitPoint_0, List<RemnantTool> list_0)
+        private static List<RemnantTool>? Smethod58(UnitPoint unitPoint_0, List<RemnantTool>? list_0)
         {
             if (list_0 == null)
             {
@@ -1826,7 +1826,7 @@ namespace SteelsCAM.CadCam
                 {
                     continue;
                 }
-                List<LineTool> list2 = Smethod59(item);
+                List<LineTool>? list2 = Smethod59(item);
                 if (list2.IsNullOrEmpty())
                 {
                     continue;
@@ -1854,7 +1854,7 @@ namespace SteelsCAM.CadCam
 
         internal static CAMShapeTool? CreateCamShapeFromStock(SKPath remaining)
         {
-            List<CloseShapeTool> list = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(remaining));
+            List<CloseShapeTool>? list = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(remaining));
             if (list.IsNullOrEmpty())
             {
                 return null;

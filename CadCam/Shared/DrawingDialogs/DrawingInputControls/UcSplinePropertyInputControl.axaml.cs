@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
         {
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "ucsplineinputcontrol");
-            method_3(drawingObjectParameter.Points.Length);
+            Method3(drawingObjectParameter.Points.Length);
             SetButtonEvents(ucButtonsControl);
             DataContext = this;
         }
@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
             FocusControl(cbControlPointIndex, DispatcherPriority.Render);
         }
 
-        private void method_3(int int_0)
+        private void Method3(int int_0)
         {
             List<int> list = [];
             for (int i = 0; i < int_0; i++)

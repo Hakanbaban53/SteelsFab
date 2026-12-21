@@ -59,8 +59,8 @@ namespace SteelsCAM.CadCam.Command
             }
             CamShape = cAMShapeTool;
             CamCanvas? wpfcamCanvas_ = CurrentCanvas as CamCanvas;
-            method_3(wpfcamCanvas_, cAMShapeTool, mousePoint);
-            if (!method_2())
+            Method3(wpfcamCanvas_, cAMShapeTool, mousePoint);
+            if (!Method2())
             {
                 SecondObject = null;
                 return;
@@ -107,7 +107,7 @@ namespace SteelsCAM.CadCam.Command
             return FirstObject == null || SecondObject == null;
         }
 
-        private bool method_2()
+        private bool Method2()
         {
             if (FirstObject != null && SecondObject != null)
             {
@@ -129,22 +129,22 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private void method_3(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_1, UnitPoint unitPoint_1)
+        private void Method3(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_1, UnitPoint unitPoint_1)
         {
-            if ((camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape != null && method_4(wpfcamCanvas_0, camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape, unitPoint_1, BevelCuttingType.Top)) || (camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape != null && method_4(wpfcamCanvas_0, camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape, unitPoint_1, BevelCuttingType.Bottom)))
+            if ((camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape != null && Method4(wpfcamCanvas_0, camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape, unitPoint_1, BevelCuttingType.Top)) || (camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape != null && Method4(wpfcamCanvas_0, camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape, unitPoint_1, BevelCuttingType.Bottom)))
             {
                 return;
             }
             foreach (CloseShapeTool closedShapeInnerObject in camshapeTool_1.CAMShapeParam.ClosedShapeInnerObjects)
             {
-                if ((closedShapeInnerObject.TopBevelCloseShape != null && method_4(wpfcamCanvas_0, closedShapeInnerObject.TopBevelCloseShape, unitPoint_1, BevelCuttingType.Top)) || (closedShapeInnerObject.BottomBevelCloseShape != null && method_4(wpfcamCanvas_0, closedShapeInnerObject.BottomBevelCloseShape, unitPoint_1, BevelCuttingType.Bottom)))
+                if ((closedShapeInnerObject.TopBevelCloseShape != null && Method4(wpfcamCanvas_0, closedShapeInnerObject.TopBevelCloseShape, unitPoint_1, BevelCuttingType.Top)) || (closedShapeInnerObject.BottomBevelCloseShape != null && Method4(wpfcamCanvas_0, closedShapeInnerObject.BottomBevelCloseShape, unitPoint_1, BevelCuttingType.Bottom)))
                 {
                     break;
                 }
             }
         }
 
-        private bool method_4(CamCanvas wpfcamCanvas_0, CloseShapeTool closeShapeTool_1, UnitPoint unitPoint_1, BevelCuttingType bevelCuttingType_0)
+        private bool Method4(CamCanvas wpfcamCanvas_0, CloseShapeTool closeShapeTool_1, UnitPoint unitPoint_1, BevelCuttingType bevelCuttingType_0)
         {
             UnitPoint unitPoint_2 = UnitPoint.Empty;
             UnitPoint unitPoint_3 = UnitPoint.Empty;
@@ -153,7 +153,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (drawingObject.ObjectType != CommonEnums.eShape.Circle && drawingObject.PointInObject(wpfcamCanvas_0, unitPoint_1))
                 {
-                    method_5(drawingObject, unitPoint_1, ref unitPoint_2, ref unitPoint_3, ref bool_);
+                    Method5(drawingObject, unitPoint_1, ref unitPoint_2, ref unitPoint_3, ref bool_);
                     if (FirstObject == null)
                     {
                         FirstObject = new ExtendBevelObjectDetail
@@ -185,13 +185,13 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        private static void method_5(IDrawObject idrawObject_0, UnitPoint unitPoint_1, ref UnitPoint unitPoint_2, ref UnitPoint unitPoint_3, ref bool bool_3)
+        private static void Method5(IDrawObject idrawObject_0, UnitPoint unitPoint_1, ref UnitPoint unitPoint_2, ref UnitPoint unitPoint_3, ref bool bool_3)
         {
-            switch (idrawObject_0.ObjectType)
+            switch (idrawObject_0)
             {
-                case CommonEnums.eShape.Curve:
+                case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
                     {
-                        CurveTool curveTool = (CurveTool)idrawObject_0;
+                        CurveTool curveTool = curve;
                         double num = PointHelper.Distance(curveTool.CurveParam.StartPoint, unitPoint_1);
                         double num2 = PointHelper.Distance(curveTool.CurveParam.EndPoint, unitPoint_1);
                         if (num < num2)
@@ -208,7 +208,7 @@ namespace SteelsCAM.CadCam.Command
                         }
                         break;
                     }
-                case CommonEnums.eShape.Line:
+                case { ObjectType: CommonEnums.eShape.Line }:
                     {
                         LineTool? lineTool = idrawObject_0 as LineTool;
                         double num = PointHelper.Distance(lineTool.LineParam.StartPoint, unitPoint_1);
@@ -227,9 +227,9 @@ namespace SteelsCAM.CadCam.Command
                         }
                         break;
                     }
-                case CommonEnums.eShape.Arc:
+                case ArcTool arc when arc.ObjectType == CommonEnums.eShape.Arc:
                     {
-                        ArcTool arcTool = (ArcTool)idrawObject_0;
+                        ArcTool arcTool = arc;
                         double num = PointHelper.Distance(arcTool.ArcParam.StartPoint, unitPoint_1);
                         double num2 = PointHelper.Distance(arcTool.ArcParam.EndPoint, unitPoint_1);
                         if (num < num2)

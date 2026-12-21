@@ -11,6 +11,9 @@ namespace SteelsCAM.CadCam
 {
     public partial class ESSIImportExport
     {
+        [GeneratedRegex(@"\{[0-9]+\}")]
+        private static partial Regex LineNumberPlaceholder();
+
         public class EssiHeaderDetail
         {
             [CompilerGenerated]
@@ -81,8 +84,8 @@ namespace SteelsCAM.CadCam
                     {
                         string string_ = list0[1];
                         List<string> source = Smethod2("Sheet {0}X{1}", string_);
-                        essiHeaderDetail0.SheetWidth = smethod_0(source.First());
-                        essiHeaderDetail0.SheetHeight = smethod_0(source.Last());
+                        essiHeaderDetail0.SheetWidth = Smethod0(source.First());
+                        essiHeaderDetail0.SheetHeight = Smethod0(source.Last());
                     }
                     if (list0.Count > 2)
                     {
@@ -94,11 +97,11 @@ namespace SteelsCAM.CadCam
                     }
                     if (list0.Count > 4)
                     {
-                        essiHeaderDetail0.MaterialThickness = smethod_0(list0[4]);
+                        essiHeaderDetail0.MaterialThickness = Smethod0(list0[4]);
                     }
                     if (list0.Count > 5)
                     {
-                        essiHeaderDetail0.CuttingOffset = smethod_0(list0[5]);
+                        essiHeaderDetail0.CuttingOffset = Smethod0(list0[5]);
                     }
                     string? string_2 = list0.FirstOrDefault(text => text.Contains("Origin", StringComparison.Ordinal));
                     essiHeaderDetail0.OriginPoint = Smethod1(string_2);
@@ -111,7 +114,7 @@ namespace SteelsCAM.CadCam
                 return false;
             }
 
-            private static double? smethod_0(string string_2)
+            private static double? Smethod0(string string_2)
             {
                 return !TryReadNumber(string_2, out double result) ? null : result;
             }
@@ -134,7 +137,7 @@ namespace SteelsCAM.CadCam
 
             private static List<string> Smethod2(string string_2, string string_3)
             {
-                string pattern = "^" + Regex.Replace(string_2, "\\{[0-9]+\\}", "(.*?)") + "$";
+                string pattern = "^" + LineNumberPlaceholder().Replace(string_2, "(.*?)") + "$";
                 Regex regex = new(pattern);
                 Match match = regex.Match(string_3);
                 List<string> list = [];

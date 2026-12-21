@@ -43,7 +43,7 @@ namespace SteelsCAM.CadCam
             }
 
             [field: CompilerGenerated]
-            public IDrawObject IDrawObject_0
+            public required IDrawObject IDrawObject_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -76,7 +76,7 @@ namespace SteelsCAM.CadCam
                     startPointEdnPointPairCollection.RemoveAt(0);
                     list.Add(drawObject);
                 }
-                Class1249 @class = smethod_0(double0, startPointEndPointPair, startPointEdnPointPairCollection, list0, list3);
+                Class1249? @class = Smethod0(double0, startPointEndPointPair, startPointEdnPointPairCollection, list0, list3);
                 if (@class == null)
                 {
                     drawObject = null;
@@ -119,7 +119,7 @@ namespace SteelsCAM.CadCam
             return list2;
         }
 
-        private static Class1249? smethod_0(double double_0, StartPointEndPointPair startPointEndPointPair_0, List<StartPointEndPointPair> list_0, List<IDrawObject> list_1, List<UnitPoint> list_2)
+        private static Class1249? Smethod0(double double_0, StartPointEndPointPair startPointEndPointPair_0, List<StartPointEndPointPair> list_0, List<IDrawObject> list_1, List<UnitPoint> list_2)
         {
             if (list_1.IsNullOrEmpty())
             {
@@ -131,9 +131,9 @@ namespace SteelsCAM.CadCam
             {
                 IDrawObject idrawObject_ = list_1[int_0];
                 StartPointEndPointPair startPointEndPointPair_1 = list_0[int_0];
-                class1249_0[int_0] = smethod_3(int_0, double_0, startPointEndPointPair_0, startPointEndPointPair_1, idrawObject_);
+                class1249_0[int_0] = Smethod3(int_0, double_0, startPointEndPointPair_0, startPointEndPointPair_1, idrawObject_);
             });
-            return !Smethod2(class1249_0, list_2) ? null : smethod_4(class1249_0);
+            return !Smethod2(class1249_0, list_2) ? null : Smethod4(class1249_0);
         }
 
         private static bool Smethod2(Class1249[] class1249_0, List<UnitPoint> list_0)
@@ -160,7 +160,7 @@ namespace SteelsCAM.CadCam
             return false;
         }
 
-        private static Class1249? smethod_3(int int_0, double double_0, StartPointEndPointPair startPointEndPointPair_0, StartPointEndPointPair startPointEndPointPair_1, IDrawObject idrawObject_0)
+        private static Class1249? Smethod3(int int_0, double double_0, StartPointEndPointPair startPointEndPointPair_0, StartPointEndPointPair startPointEndPointPair_1, IDrawObject idrawObject_0)
         {
             UnitPoint startPoint = startPointEndPointPair_0.StartPoint;
             UnitPoint endPoint = startPointEndPointPair_0.EndPoint;
@@ -224,7 +224,7 @@ namespace SteelsCAM.CadCam
             return @class;
         }
 
-        private static Class1249 smethod_4(Class1249[] class1249_0)
+        private static Class1249 Smethod4(Class1249[] class1249_0)
         {
             Class1249? @class = null;
             foreach (Class1249 class2 in class1249_0)

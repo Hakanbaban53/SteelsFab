@@ -62,7 +62,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Finished?.Invoke();
         }
 
-        private void txtRadius_PreviewTextInput(object sender, TextInputEventArgs e)
+        private void txtRadius_PreviewTextInput(object? sender, TextInputEventArgs e)
         {
             if (e.Text is not { Length: > 0 } text)
             {

@@ -273,7 +273,7 @@ namespace SteelsCAM.CadCam
             return ApplyDxfDisplay(shape, shape.GetNetDXFEntity(), inBlock);
         }
 
-        private static netDxf.Entities.EntityObject? ApplyDxfDisplay(IDrawObject shape, netDxf.Entities.EntityObject entity, bool inBlock = false)
+        private static netDxf.Entities.EntityObject? ApplyDxfDisplay(IDrawObject shape, netDxf.Entities.EntityObject? entity, bool inBlock = false)
         {
             if (entity == null)
             {
@@ -455,14 +455,14 @@ namespace SteelsCAM.CadCam
                                     list_ = Smethod2(list_);
                                     list_.ForEach(idrawObject_0 =>
                                     {
-                                        smethod_3(entity_0.Comment, idrawObject_0);
+                                        Smethod3(entity_0.Comment, idrawObject_0);
                                     });
                                     JointToolParameter jointToolParameter = new();
                                     jointToolParameter.DrawingObjects.AddRange(list_);
                                     drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.JoinTool, jointToolParameter);
                                     if (drawObject != null && !string.IsNullOrEmpty(entity_0.Comment))
                                     {
-                                        smethod_3(entity_0.Comment, drawObject);
+                                        Smethod3(entity_0.Comment, drawObject);
                                     }
                                     break;
                                 }
@@ -620,7 +620,7 @@ namespace SteelsCAM.CadCam
                 label.Move((previousWidth - newWidth) * source.LabelHorizontalAlignment);
             }
 
-            IDrawObject scaled = CreateImportedDimension(source.DimensionType, first, second, Scale(source.DefinitionPoint), picture,
+            IDrawObject? scaled = CreateImportedDimension(source.DimensionType, first, second, Scale(source.DefinitionPoint), picture,
                 Scale(new UnitPoint(source.Step1Point.X, source.Step1Point.Y)), Scale(new UnitPoint(source.Step2Point.X, source.Step2Point.Y)),
                 source.Step3Point.IsEmpty ? UnitPoint.Empty : Scale(new UnitPoint(source.Step3Point.X, source.Step3Point.Y)));
             scaled.SetProperties(original);
@@ -710,12 +710,12 @@ namespace SteelsCAM.CadCam
             IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(line.StartX, line.StartY), new UnitPoint(line.EndX, line.EndY)), line.Color);
             if (drawObject != null && !string.IsNullOrEmpty(line.Comment))
             {
-                smethod_3(line.Comment, drawObject);
+                Smethod3(line.Comment, drawObject);
             }
             return drawObject;
         }
 
-        private static void smethod_3(string string_0, IDrawObject idrawObject_0)
+        private static void Smethod3(string string_0, IDrawObject idrawObject_0)
         {
             if (string.IsNullOrEmpty(string_0) || !string_0.Contains("MarkGroupId", StringComparison.Ordinal))
             {
@@ -745,7 +745,7 @@ namespace SteelsCAM.CadCam
             IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, arcParameter, arc.Color);
             if (drawObject != null && !string.IsNullOrEmpty(arc.Comment))
             {
-                smethod_3(arc.Comment, drawObject);
+                Smethod3(arc.Comment, drawObject);
             }
             return drawObject;
         }
@@ -1089,7 +1089,7 @@ namespace SteelsCAM.CadCam
             {
                 unitPoint_ = new UnitPoint(0.0, 0.0);
             }
-            IDrawObject drawing = CreateImportedDimension(dimensionType, unitPoint_2, unitPoint_3, unitPoint_, list, unitPoint_4, unitPoint_5, unitPoint_6);
+            IDrawObject? drawing = CreateImportedDimension(dimensionType, unitPoint_2, unitPoint_3, unitPoint_, list, unitPoint_4, unitPoint_5, unitPoint_6);
             if (drawing != null && !dimension.UsesAutomaticText)
             {
                 drawing.DxfDimensionTextOverride = Common.DecodeEncodedNonAsciiCharacters(dimension.UserText);
@@ -1255,7 +1255,7 @@ namespace SteelsCAM.CadCam
                     shape.DxfLayerPattern = lineType.Pattern;
                 }
 
-                DxfLinePattern displayPattern = ResolveLinetype(entity, layer, insertPattern);
+                DxfLinePattern? displayPattern = ResolveLinetype(entity, layer, insertPattern);
                 double? patternScale = displayPattern is { Segments.Length: > 0 } ? attributes.LinetypeScale * globalLinetypeScale : null;
                 if (patternScale is double lengthScale && (!double.IsFinite(lengthScale) || lengthScale <= 0 ||
                     !double.IsFinite(lengthScale * displayPattern.Segments.Sum(double.Abs))))
@@ -1324,7 +1324,7 @@ namespace SteelsCAM.CadCam
                 {
                     string layer = LayerVisibility.ResolveLayer(insert, inheritedLayer);
                     DxfColor color = visibility.ResolveColor(insert, layer, inheritedColor);
-                    DxfLinePattern pattern = visibility.ResolveLinetype(insert, layer, inheritedPattern);
+                    DxfLinePattern? pattern = visibility.ResolveLinetype(insert, layer, inheritedPattern);
                     List<IDrawObject> geometry = [];
                     foreach (object entity in definition.method_12())
                     {

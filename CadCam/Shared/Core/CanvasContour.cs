@@ -36,12 +36,13 @@ namespace SteelsCAM.CadCam
 
         private PathGeometry CreateFigurePath()
         {
-            PathFigure figure = new() { StartPoint = Start, IsFilled = true, IsClosed = IsClosed };
+            PathSegments segments = [];
+            PathFigure figure = new() { StartPoint = Start, IsFilled = true, IsClosed = IsClosed, Segments = segments };
             foreach (Segment segment in Segments)
             {
                 if (segment.Radius is double radius)
                 {
-                    figure.Segments.Add(new ArcSegment
+                    segments.Add(new ArcSegment
                     {
                         Point = segment.End,
                         Size = new Size(radius, segment.RadiusY ?? radius),
@@ -51,10 +52,10 @@ namespace SteelsCAM.CadCam
                 }
                 else
                 {
-                    figure.Segments.Add(new LineSegment { Point = segment.End });
+                    segments.Add(new LineSegment { Point = segment.End });
                 }
             }
-            return new PathGeometry { Figures = { figure } };
+            return new PathGeometry { Figures = [figure] };
         }
 
         private StreamGeometry CreatePath()
@@ -115,12 +116,12 @@ namespace SteelsCAM.CadCam
             path.AddPath(contour);
         }
 
-        internal static Geometry CreateGeometry(IDrawObject item, bool retainFigures = false)
+        internal static Geometry? CreateGeometry(IDrawObject item, bool retainFigures = false)
         {
             return CreateGeometry(DescribeCadContours(item), retainFigures);
         }
 
-        internal static Geometry CreateGeometry(IEnumerable<IDrawObject> objects, bool retainFigures = false)
+        internal static Geometry? CreateGeometry(IEnumerable<IDrawObject> objects, bool retainFigures = false)
         {
             return CreateGeometry(objects.Where(item => item != null).SelectMany(DescribeCadContours), retainFigures);
         }
@@ -255,7 +256,7 @@ namespace SteelsCAM.CadCam
 
         internal static IEnumerable<CanvasContour> DescribeCamContours(CAMShapeTool item)
         {
-            CanvasContour outerContour = PrepareContour(item.CAMShapeParam.ClosedShapeOuterLayer.GetCloseShapeDrawingObjectsToRender());
+            CanvasContour? outerContour = PrepareContour(item.CAMShapeParam.ClosedShapeOuterLayer.GetCloseShapeDrawingObjectsToRender());
             if (outerContour != null)
             {
                 yield return outerContour;

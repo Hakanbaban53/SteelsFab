@@ -10,6 +10,7 @@ using ProtoBuf;
 using ProtoBuf.Meta;
 using SkiaSharp;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -135,7 +136,7 @@ namespace SteelsCAM.Tests
         private sealed class LegacyDrawingFont
         {
             [ProtoMember(1)]
-            public string FontString { get; set; }
+            public string FontString { get; set; } = string.Empty;
         }
 
         [Fact]
@@ -172,6 +173,9 @@ namespace SteelsCAM.Tests
                 Assert.True(rectangle.IsClosed);
                 Assert.Equal(4, rectangle.Vertexes.Count);
                 Assert.Equal((14.0, 20.0), (rectangle.Vertexes[0].Position.X, rectangle.Vertexes[0].Position.Y));
+                updated.Position = 0;
+                PolyLineTool nativeRectangle = Assert.Single(NativeDrawingFile.Read(updated, token).OfType<PolyLineTool>());
+                Assert.True(nativeRectangle.IsParent);
             }
             finally
             {
@@ -406,6 +410,30 @@ namespace SteelsCAM.Tests
             finally
             {
                 Directory.Delete(directory, recursive: true);
+            }
+        }
+
+        /// <summary>Verifies that a NEST save restores the toolpath origin and an empty parts list.</summary>
+        [Fact]
+        public void NestRoundTripRestoresTheToolpathOrigin()
+        {
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-nest-toolpath-");
+            try
+            {
+                SheetInfo sheet = new() { SheetSize = new System.Drawing.SizeF(500, 300) };
+                sheet.ToolPath.Add(new OriginLeadPoint(new UnitPoint(12.5, -4.25)));
+                string path = Path.Combine(directory.FullName, "toolpath.NEST");
+                NativeDrawingFile.SaveSheet(path, sheet);
+
+                using FileStream input = File.OpenRead(path);
+                SheetInfo reopened = NativeDrawingFile.ReadSheet(input, TestContext.Current.CancellationToken);
+                OriginLeadPoint origin = Assert.IsType<OriginLeadPoint>(Assert.Single(reopened.ToolPath));
+                Assert.Equal((12.5, -4.25), (origin.LiloPointOnShape.XWhole, origin.LiloPointOnShape.YWhole));
+                Assert.Empty(reopened.PartsColletion);
+            }
+            finally
+            {
+                directory.Delete(recursive: true);
             }
         }
 

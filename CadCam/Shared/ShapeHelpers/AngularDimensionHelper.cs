@@ -41,12 +41,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             List<IDrawObject> result = [];
             if (Object1 != null && Object2 != null)
             {
-                result = smethod_0(Object1 as LineTool, Object2 as LineTool, MousePoint, dimensionParameter);
+                result = Smethod0(Object1 as LineTool, Object2 as LineTool, MousePoint, dimensionParameter);
             }
             return result;
         }
 
-        private static List<IDrawObject> smethod_0(LineTool lineTool_0, LineTool lineTool_1, UnitPoint unitPoint_0, DimensionParameter dimensionParameter_0)
+        private static List<IDrawObject> Smethod0(LineTool lineTool_0, LineTool lineTool_1, UnitPoint unitPoint_0, DimensionParameter dimensionParameter_0)
         {
             double num = CommonDimensionHelper.GetDimensionArrowLength();
             double dimensionTextSize = CommonDimensionHelper.GetDimensionTextSize();

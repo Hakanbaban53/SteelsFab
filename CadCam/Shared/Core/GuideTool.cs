@@ -212,7 +212,7 @@ namespace SteelsCAM.CadCam
             wpfcommonCanvas0.DataModel.TemporaryLayer.GuideObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == eShape0 || idrawObject_0 is GuideLineTool).ToList().ForEach(wpfcommonCanvas0.DataModel.TemporaryLayer.DeleteGuideObject);
         }
 
-        public static void RemoveGuideFromCanvas(CommonCanvas wpfcommonCanvas0, GuideTool guideTool0)
+        public static void RemoveGuideFromCanvas(CommonCanvas wpfcommonCanvas0, GuideTool? guideTool0)
         {
             if (guideTool0 != null)
             {

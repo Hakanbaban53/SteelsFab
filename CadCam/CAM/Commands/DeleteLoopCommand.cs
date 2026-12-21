@@ -111,7 +111,7 @@ namespace SteelsCAM.CadCam.Command
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
             CloseShapeTool? topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
             CloseShapeTool? bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
-            method_5(closeShapeTool_);
+            Method5(closeShapeTool_);
             _ = class2.Int32_0;
             CAMShapeTool cAMShapeTool_ = class2.CAMShapeTool_0;
             MousePoint = class2.UnitPoint_0;
@@ -161,7 +161,7 @@ namespace SteelsCAM.CadCam.Command
             }
 
             bool flag2 = false;
-            SelectedLeadPoint leadPointBasedOnLeadDrawingObjects = LeadSelectionHelper.GetLeadPointBasedOnLeadDrawingObjects(wPFCamCanvas, MousePoint);
+            SelectedLeadPoint? leadPointBasedOnLeadDrawingObjects = LeadSelectionHelper.GetLeadPointBasedOnLeadDrawingObjects(wPFCamCanvas, MousePoint);
             if (leadPointBasedOnLeadDrawingObjects == null)
             {
                 method_0();
@@ -203,11 +203,11 @@ namespace SteelsCAM.CadCam.Command
                 if (flag && flag2)
                 {
                     bool flag3;
-                    if (!(flag3 = method_2(wPFCamCanvas, leadPointBasedOnLeadDrawingObjects, MousePoint)))
+                    if (!(flag3 = Method2(wPFCamCanvas, leadPointBasedOnLeadDrawingObjects, MousePoint)))
                     {
                         return;
                     }
-                    if (!(_ = method_4(leadPointBasedOnLeadDrawingObjects.LeadPoint)))
+                    if (!(_ = Method4(leadPointBasedOnLeadDrawingObjects.LeadPoint)))
                     {
                         wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                         if (flag3)
@@ -224,7 +224,7 @@ namespace SteelsCAM.CadCam.Command
                     List<IDrawObject> drawingObjects = closeShapeTool2.CloseShapeParam.DrawingObjects;
                     CloseShapeTool? topBevelCloseShape = closeShapeTool2.TopBevelCloseShape;
                     CloseShapeTool? bottomBevelCloseShape = closeShapeTool2.BottomBevelCloseShape;
-                    method_5(closeShapeTool);
+                    Method5(closeShapeTool);
                     _ = class2.Int32_0;
                     CAMShapeTool cAMShapeTool_ = class2.CAMShapeTool_0;
                     List<List<IDrawObject>> loops = LoopHelper.GetLoops(closeShapeTool);
@@ -265,7 +265,7 @@ namespace SteelsCAM.CadCam.Command
                 else if (flag)
                 {
                     bool flag5;
-                    if (!(flag5 = method_3(wPFCamCanvas, leadPointBasedOnLeadDrawingObjects, MousePoint, out List<IDrawObject> list_)))
+                    if (!(flag5 = Method3(wPFCamCanvas, leadPointBasedOnLeadDrawingObjects, MousePoint, out List<IDrawObject> list_)))
                     {
                         return;
                     }
@@ -294,12 +294,12 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private bool method_2(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, UnitPoint unitPoint_1)
+        private bool Method2(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, UnitPoint unitPoint_1)
         {
-            return method_3(wpfcamCanvas_0, selectedLeadPoint_0, unitPoint_1, out _);
+            return Method3(wpfcamCanvas_0, selectedLeadPoint_0, unitPoint_1, out _);
         }
 
-        private bool method_3(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, UnitPoint unitPoint_1, out List<IDrawObject> list_1)
+        private bool Method3(CamCanvas wpfcamCanvas_0, SelectedLeadPoint? selectedLeadPoint_0, UnitPoint unitPoint_1, out List<IDrawObject> list_1)
         {
             list_1 = null;
             if (selectedLeadPoint_0 == null)
@@ -378,12 +378,12 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        private bool method_4(LeadPoint leadPoint_0)
+        private bool Method4(LeadPoint leadPoint_0)
         {
             return leadPoint_0 == null || leadPoint_0 is not OuterCloseShapeLeadPoint || (CurrentLoop != null && !CurrentLoop.Any(idrawObject_0 => idrawObject_0.BevelOperationMode == CommonEnums.BevelOperationMode.Bevel));
         }
 
-        private static void method_5(CloseShapeTool closeShapeTool_0)
+        private static void Method5(CloseShapeTool closeShapeTool_0)
         {
             List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool0: true);
             closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();

@@ -254,7 +254,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             double double_ = 0.0;
             double double_2 = 0.0;
-            return !smethod_0(unitPoint0.XWhole, unitPoint0.YWhole, unitPoint1.XWhole, unitPoint1.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, unitPoint3.XWhole, unitPoint3.YWhole, ref double_, ref double_2, bool_0: true, bool0, bool1)
+            return !Smethod0(unitPoint0.XWhole, unitPoint0.YWhole, unitPoint1.XWhole, unitPoint1.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, unitPoint3.XWhole, unitPoint3.YWhole, ref double_, ref double_2, bool_0: true, bool0, bool1)
                 ? UnitPoint.Empty
                 : new UnitPoint(double_, double_2);
         }
@@ -263,7 +263,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             double double_8 = 0.0;
             double double_9 = 0.0;
-            return !smethod_0(double0, double1, double2, double3, double4, double5, double6, double7, ref double_8, ref double_9, bool_0: true, bool_1: false, bool_2: false)
+            return !Smethod0(double0, double1, double2, double3, double4, double5, double6, double7, ref double_8, ref double_9, bool_0: true, bool_1: false, bool_2: false)
                 ? UnitPoint.Empty
                 : new UnitPoint(double_8, double_9);
         }
@@ -378,7 +378,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     : !bool0 && double0 > double4 && double2 > double4
                     ? new UnitPoint(Math.Min(double0, double2), double1)
                     : new UnitPoint(double4, double1)
-                : smethod_3(double0, double1, double2, double3, double4, double5, 0.0);
+                : Smethod3(double0, double1, double2, double3, double4, double5, 0.0);
         }
 
         public static UnitPoint NearestPointOnLine(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, bool bool0)
@@ -386,7 +386,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return NearestPointOnLine(unitPoint0.XWhole, unitPoint0.YWhole, unitPoint1.XWhole, unitPoint1.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, bool0);
         }
 
-        private static UnitPoint smethod_3(double double_0, double double_1, double double_2, double double_3, double double_4, double double_5, double double_6)
+        private static UnitPoint Smethod3(double double_0, double double_1, double double_2, double double_3, double double_4, double double_5, double double_6)
         {
             if (double_0 == double_4)
             {
@@ -409,7 +409,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return new UnitPoint(num7, num8);
         }
 
-        private static UnitPoint smethod_4(double double_0, double double_1, double double_2, double double_3, double double_4, double double_5, double double_6)
+        private static UnitPoint Smethod4(double double_0, double double_1, double double_2, double double_3, double double_4, double double_5, double double_6)
         {
             float num = (float)double_0;
             float num2 = (float)double_1;
@@ -458,7 +458,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     : !bool0 && double0 > double4 && double2 > double4
                     ? new UnitPoint(Math.Min(double0, double2), double1)
                     : new UnitPoint(double4, double1)
-                : smethod_4(double0, double1, double2, double3, double4, double5, 0.0);
+                : Smethod4(double0, double1, double2, double3, double4, double5, 0.0);
         }
 
         public static UnitPoint NearestPointOnLineShortExtended(ref UnitPoint unitPoint0, ref UnitPoint unitPoint1, ref UnitPoint unitPoint2, bool bool0)
@@ -481,7 +481,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     ? new UnitPoint(Math.Max(num, num3), num2)
                     : !bool0 && num > num5 && num3 > num5 ? new UnitPoint(Math.Min(num, num3), num2) : new UnitPoint(num5, num2);
             }
-            UnitPoint unitPoint = smethod_4(num, num2, num3, num4, num5, num6, 0.0);
+            UnitPoint unitPoint = Smethod4(num, num2, num3, num4, num5, num6, 0.0);
             if (!IsFloatingPointInLine(unitPoint0, unitPoint1, unitPoint, CommonConstants.PointTolerance))
             {
                 double num7 = PointHelper.Distance(unitPoint, unitPoint0);
@@ -746,7 +746,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             for (int i = 0; i < num2; i++)
             {
                 UnitPoint unitPoint2 = HitUtil.LineEndpointFloatingNoRoundOff(unitPoint.XWhole, unitPoint.YWhole, num, double_);
-                if (smethod_6(unitPoint2, lineTool0.LineParam.EndPoint, num))
+                if (Smethod6(unitPoint2, lineTool0.LineParam.EndPoint, num))
                 {
                     list.Add(unitPoint2);
                     unitPoint = unitPoint2;
@@ -764,17 +764,17 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return [.. list];
         }
 
-        private static bool smethod_6(UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_0)
+        private static bool Smethod6(UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_0)
         {
             return LineAngleR(unitPoint_0, unitPoint_1, 0.0).EqualsInPrecision4(double_0);
         }
 
-        public static double GetAngleBetweenLines(LineTool lineTool0, LineTool lineTool1)
+        public static double GetAngleBetweenLines(LineTool? lineTool0, LineTool? lineTool1)
         {
-            return GetAngleBetweenLines(lineTool0, lineTool1, smethod_7(lineTool0, lineTool1));
+            return GetAngleBetweenLines(lineTool0, lineTool1, Smethod7(lineTool0, lineTool1));
         }
 
-        public static double GetAngleBetweenLines(LineTool lineTool0, LineTool lineTool1, UnitPoint unitPoint0)
+        public static double GetAngleBetweenLines(LineTool? lineTool0, LineTool? lineTool1, UnitPoint unitPoint0)
         {
             if (!unitPoint0.IsEmpty && lineTool0 != null && lineTool1 != null)
             {
@@ -794,12 +794,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return -1.0;
         }
 
-        public static double GetAngleBetweenLines(bool bool0, bool bool1, LineTool lineTool0, LineTool lineTool1)
+        public static double GetAngleBetweenLines(bool bool0, bool bool1, LineTool? lineTool0, LineTool? lineTool1)
         {
-            return GetAngleBetweenLines(bool0, bool1, smethod_7(lineTool0, lineTool1), lineTool0, lineTool1);
+            return GetAngleBetweenLines(bool0, bool1, Smethod7(lineTool0, lineTool1), lineTool0, lineTool1);
         }
 
-        public static double GetAngleBetweenLines(bool bool0, bool bool1, UnitPoint unitPoint0, LineTool lineTool0, LineTool lineTool1)
+        public static double GetAngleBetweenLines(bool bool0, bool bool1, UnitPoint unitPoint0, LineTool? lineTool0, LineTool? lineTool1)
         {
             if (!unitPoint0.IsEmpty && lineTool0 != null && lineTool1 != null)
             {
@@ -834,10 +834,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static bool IsAngleInBetweenBasedOnDistance(double double0, double double1, double double2)
         {
-            return smethod_9(double1, double2) >= smethod_9(double1, double0);
+            return Smethod9(double1, double2) >= Smethod9(double1, double0);
         }
 
-        private static UnitPoint smethod_7(LineTool lineTool_0, LineTool lineTool_1)
+        private static UnitPoint Smethod7(LineTool? lineTool_0, LineTool? lineTool_1)
         {
             return lineTool_0 != null && lineTool_1 != null
                 ? LinesIntersectPoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint, lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint, bool0: true, bool1: true)
@@ -851,7 +851,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return !(num < num2);
         }
 
-        private static double smethod_9(double double_0, double double_1)
+        private static double Smethod9(double double_0, double double_1)
         {
             double num = double_1 - double_0;
             if (double_0 > double_1)

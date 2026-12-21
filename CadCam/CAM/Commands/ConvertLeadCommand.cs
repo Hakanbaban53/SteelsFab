@@ -72,8 +72,11 @@ namespace SteelsCAM.CadCam.Command
 
         private async Task ConvertAtPointer()
         {
-            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
-            SelectedLeadPoint leadPoint = LeadSelectionHelper.GetLeadPoint(wPFCamCanvas, MousePoint);
+            if (CurrentCanvas is not CamCanvas wPFCamCanvas)
+            {
+                return;
+            }
+            SelectedLeadPoint? leadPoint = LeadSelectionHelper.GetLeadPoint(wPFCamCanvas, MousePoint);
             if (leadPoint == null || leadPoint.OriginalLeadPoint is AutoOrderedCommonCutCloseShapeLeadPoint || leadPoint.OriginalLeadPoint is OpenShapeLeadPoint || leadPoint.OriginalLeadPoint is MarkingShapeLeadPoint || (leadPoint.OriginalLeadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint && CommonCutHelper.HasCommonCut(leadPoint.OriginalLeadPoint.OriginalDrawObject as CloseShapeTool)))
             {
                 return;
@@ -93,13 +96,13 @@ namespace SteelsCAM.CadCam.Command
             switch (MApplyOperationMode)
             {
                 case CommonEnums.ApplyOperationMode.OnlyCurrentPart:
-                    method_2(wPFCamCanvas, leadPoint);
+                    Method2(wPFCamCanvas, leadPoint);
                     break;
                 case CommonEnums.ApplyOperationMode.SamePositionParts:
-                    method_4(wPFCamCanvas, leadPoint, bool_3: true);
+                    Method4(wPFCamCanvas, leadPoint, bool_3: true);
                     break;
                 case CommonEnums.ApplyOperationMode.AllIdenticalParts:
-                    method_4(wPFCamCanvas, leadPoint, bool_3: false);
+                    Method4(wPFCamCanvas, leadPoint, bool_3: false);
                     break;
                 case CommonEnums.ApplyOperationMode.Cancel:
                 default:
@@ -109,7 +112,7 @@ namespace SteelsCAM.CadCam.Command
             CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
         }
 
-        private void method_2(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0)
+        private void Method2(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0)
         {
             bool flag;
             CommonEnums.CheckLeadPointValidation checkLeadPointValidation_ = (!selectedLeadPoint_0.IsLeadOutSelected) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly;
@@ -140,7 +143,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 if (isOuterShape && !flag2 && useManualLeadInLeadOutSettings && type == BevelCuttingType.Side)
                 {
-                    method_3(wpfcamCanvas_0, selectedLeadPoint_0);
+                    Method3(wpfcamCanvas_0, selectedLeadPoint_0);
                     return;
                 }
                 _ = LeadConvertionHelper.ConvertLastCutLead(selectedLeadPoint_0.LeadPoint as LastCutCloseShapeLeadPoint, selectedLeadPoint_0.ChildLeadPoint as LastCutEdgeLeadPoint, selectedLeadPoint_0.LeadObject, !selectedLeadPoint_0.IsLeadOutSelected);
@@ -166,7 +169,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 if (!flag3 && useManualLeadInLeadOutSettings2)
                 {
-                    method_3(wpfcamCanvas_0, selectedLeadPoint_0);
+                    Method3(wpfcamCanvas_0, selectedLeadPoint_0);
                     return;
                 }
                 _ = LeadConvertionHelper.ConvertMicroJointLead(selectedLeadPoint_0.LeadPoint as MicroJointCloseShapeLeadPoint, selectedLeadPoint_0.ChildLeadPoint as MicroJointLeadPoint, selectedLeadPoint_0.LeadObject, !selectedLeadPoint_0.IsLeadOutSelected);
@@ -182,7 +185,7 @@ namespace SteelsCAM.CadCam.Command
                 _ = selectedLeadPoint_0.OriginalLeadPoint.OriginalDrawObject;
                 if (useManualLeadInLeadOutSettings3)
                 {
-                    method_3(wpfcamCanvas_0, selectedLeadPoint_0);
+                    Method3(wpfcamCanvas_0, selectedLeadPoint_0);
                     return;
                 }
                 _ = LeadConvertionHelper.ConvertCutEdgeNotCutEdgeLead(selectedLeadPoint_0.LeadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint, selectedLeadPoint_0.ChildLeadPoint as CutEdgeNotCutEdgeLeadPoint, selectedLeadPoint_0.LeadObject, !selectedLeadPoint_0.IsLeadOutSelected);
@@ -208,7 +211,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 if (!flag4 && useManualLeadInLeadOutSettings4)
                 {
-                    method_3(wpfcamCanvas_0, selectedLeadPoint_0);
+                    Method3(wpfcamCanvas_0, selectedLeadPoint_0);
                     return;
                 }
                 _ = LeadConvertionHelper.ConvertLead(selectedLeadPoint_0.LeadPoint, selectedLeadPoint_0.LeadObject, !selectedLeadPoint_0.IsLeadOutSelected);
@@ -223,7 +226,7 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             bool flag5;
-            if (!(flag5 = method_6(selectedLeadPoint_0)))
+            if (!(flag5 = Method6(selectedLeadPoint_0)))
             {
                 _ = LeadHelper.WarnLeadIntersectsWithNestedShapes();
                 if (Class206.bool_3)
@@ -242,7 +245,7 @@ namespace SteelsCAM.CadCam.Command
             LeadHelper.Smethod90(wpfcamCanvas_0, wpfcamCanvas_0.ToolPath, selectedLeadPoint_0);
         }
 
-        private void method_3(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0)
+        private void Method3(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0)
         {
             _ = wpfcamCanvas_0.ConfigurationSettings.DefaultLeadSettings;
             CloseShapeTool? closeShapeTool = selectedLeadPoint_0.OriginalLeadPoint.OriginalDrawObject as CloseShapeTool;
@@ -258,7 +261,7 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             bool flag2;
-            if (!(flag2 = method_6(selectedLeadPoint_0)))
+            if (!(flag2 = Method6(selectedLeadPoint_0)))
             {
                 _ = LeadHelper.WarnLeadIntersectsWithNestedShapes();
                 if (Class206.bool_3)
@@ -286,7 +289,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     return;
                 }
-                if (!(flag2 = method_6(selectedLeadPoint_0)))
+                if (!(flag2 = Method6(selectedLeadPoint_0)))
                 {
                     _ = LeadHelper.WarnLeadIntersectsWithNestedShapes();
                     if (Class206.bool_3)
@@ -313,7 +316,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            if (!(flag2 = method_6(selectedLeadPoint_0)))
+            if (!(flag2 = Method6(selectedLeadPoint_0)))
             {
                 _ = LeadHelper.WarnLeadIntersectsWithNestedShapes();
                 if (Class206.bool_3)
@@ -332,14 +335,14 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_4(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, bool bool_3)
+        private void Method4(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, bool bool_3)
         {
-            method_2(wpfcamCanvas_0, selectedLeadPoint_0);
+            Method2(wpfcamCanvas_0, selectedLeadPoint_0);
             ToolPath toolPath = wpfcamCanvas_0.ToolPath;
             CAMShapeTool camShape = selectedLeadPoint_0.OriginalLeadPoint.CamShape;
             CloseShapeTool? closeShapeTool = selectedLeadPoint_0.OriginalLeadPoint.OriginalDrawObject as CloseShapeTool;
             List<CloseShapeTool>? list_ = ShapeHelper.Smethod72(camShape, closeShapeTool, selectedLeadPoint_0.Type);
-            method_5(wpfcamCanvas_0, toolPath, list_, selectedLeadPoint_0);
+            Method5(wpfcamCanvas_0, toolPath, list_, selectedLeadPoint_0);
             foreach (LeadPoint item in toolPath.ToList())
             {
                 if (item is OriginLeadPoint || item is RemnantLeadPoint || selectedLeadPoint_0.Type != item.Type || LeadHelper.Smethod89(selectedLeadPoint_0.OriginalLeadPoint) != LeadHelper.Smethod89(item) || (item.CamShape.UniqueID != camShape.UniqueID && item.CamShape.Id != camShape.Id && Convert.ToString(item.CamShape.Data) != Convert.ToString(camShape.Data)) || camShape == item.CamShape)
@@ -358,12 +361,12 @@ namespace SteelsCAM.CadCam.Command
                 if (item.OriginalDrawObject.FamilyId == closeShapeTool.FamilyId)
                 {
                     item.CamShape.UpdateMeasurementsAndLocation();
-                    SelectedLeadPoint selectedLeadPoint = LeadSelectionHelper.ConvertLeadPointToSelectedLeadPoint(selectedLeadPoint_0, item, toolPath, wpfcamCanvas_0);
+                    SelectedLeadPoint? selectedLeadPoint = LeadSelectionHelper.ConvertLeadPointToSelectedLeadPoint(selectedLeadPoint_0, item, toolPath, wpfcamCanvas_0);
                     if (selectedLeadPoint != null)
                     {
-                        method_2(wpfcamCanvas_0, selectedLeadPoint);
+                        Method2(wpfcamCanvas_0, selectedLeadPoint);
                         List<CloseShapeTool>? list_2 = ShapeHelper.Smethod75(item.CamShape, list_, selectedLeadPoint_0.Type);
-                        method_5(wpfcamCanvas_0, toolPath, list_2, selectedLeadPoint_0);
+                        Method5(wpfcamCanvas_0, toolPath, list_2, selectedLeadPoint_0);
                         ShapeHelper.Smethod79(list_2);
                     }
                 }
@@ -371,7 +374,7 @@ namespace SteelsCAM.CadCam.Command
             ShapeHelper.Smethod79(list_);
         }
 
-        private void method_5(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, List<CloseShapeTool> list_0, SelectedLeadPoint selectedLeadPoint_0)
+        private void Method5(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, List<CloseShapeTool> list_0, SelectedLeadPoint selectedLeadPoint_0)
         {
             if (list_0 == null || list_0.Count == 0)
             {
@@ -382,16 +385,16 @@ namespace SteelsCAM.CadCam.Command
                 LeadPoint leadPoint = toolPath_0.FindLeadPointByCloseShapeID(item.Id, selectedLeadPoint_0.Type);
                 if (leadPoint != null && LeadHelper.Smethod89(selectedLeadPoint_0.OriginalLeadPoint) == LeadHelper.Smethod89(leadPoint))
                 {
-                    SelectedLeadPoint selectedLeadPoint = LeadSelectionHelper.ConvertLeadPointToSelectedLeadPoint(selectedLeadPoint_0, leadPoint, toolPath_0, wpfcamCanvas_0);
+                    SelectedLeadPoint? selectedLeadPoint = LeadSelectionHelper.ConvertLeadPointToSelectedLeadPoint(selectedLeadPoint_0, leadPoint, toolPath_0, wpfcamCanvas_0);
                     if (selectedLeadPoint != null)
                     {
-                        method_2(wpfcamCanvas_0, selectedLeadPoint);
+                        Method2(wpfcamCanvas_0, selectedLeadPoint);
                     }
                 }
             }
         }
 
-        private bool method_6(SelectedLeadPoint selectedLeadPoint_0)
+        private bool Method6(SelectedLeadPoint selectedLeadPoint_0)
         {
             if (selectedLeadPoint_0.OriginalLeadPoint is BevelCloseShapeLeadPoint)
             {
@@ -406,7 +409,7 @@ namespace SteelsCAM.CadCam.Command
                     bool bool_ = !bevelCloseShapeLeadPoint.OriginalSideCloseShape.IsOuterShape;
                     CloseShapeTool closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromShapes(selectedLeadPoint_0.ChildLeadPoint.DrawObjects);
                     LeadPoint leadPoint_ = selectedLeadPoint_0.ChildLeadPoint;
-                    if (method_7(closeShapeTool_, ref leadPoint_, bool_, selectedLeadPoint_0.IsLeadOutSelected))
+                    if (Method7(closeShapeTool_, ref leadPoint_, bool_, selectedLeadPoint_0.IsLeadOutSelected))
                     {
                         List<CAMShapeTool> ienumerable_ = [.. from CAMShapeTool camshapeTool_0 in CurrentCanvas.DataModel.DrawingObjects.OfType<CAMShapeTool>()
                                                            where camshapeTool_0.UniqueID != selectedLeadPoint_0.LeadPoint.CamShape.UniqueID
@@ -427,7 +430,7 @@ namespace SteelsCAM.CadCam.Command
                 bool flag2 = !(selectedLeadPoint_0.LeadPoint.OriginalDrawObject as CloseShapeTool).IsOuterShape;
                 CloseShapeTool? closeShapeTool = MicroJointHelper.smethod_5(selectedLeadPoint_0.LeadPoint as MicroJointCloseShapeLeadPoint, bool_0: true);
                 closeShapeTool.IsOuterShape = !flag2;
-                if (method_7(closeShapeTool, ref leadPoint_2, flag2, selectedLeadPoint_0.IsLeadOutSelected))
+                if (Method7(closeShapeTool, ref leadPoint_2, flag2, selectedLeadPoint_0.IsLeadOutSelected))
                 {
                     List<CAMShapeTool> ienumerable_2 = [.. from CAMShapeTool camshapeTool_0 in CurrentCanvas.DataModel.DrawingObjects.OfType<CAMShapeTool>()
                                                         where camshapeTool_0.UniqueID != selectedLeadPoint_0.LeadPoint.CamShape.UniqueID
@@ -442,7 +445,7 @@ namespace SteelsCAM.CadCam.Command
                 bool flag3 = !(selectedLeadPoint_0.LeadPoint.OriginalDrawObject as CloseShapeTool).IsOuterShape;
                 CloseShapeTool? closeShapeTool2 = CutEdgeNotCutEdgeHelper.smethod_20(selectedLeadPoint_0.LeadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint);
                 closeShapeTool2.IsOuterShape = !flag3;
-                if (method_7(closeShapeTool2, ref leadPoint_3, flag3, selectedLeadPoint_0.IsLeadOutSelected))
+                if (Method7(closeShapeTool2, ref leadPoint_3, flag3, selectedLeadPoint_0.IsLeadOutSelected))
                 {
                     List<CAMShapeTool> ienumerable_3 = [.. from CAMShapeTool camshapeTool_0 in CurrentCanvas.DataModel.DrawingObjects.OfType<CAMShapeTool>()
                                                         where camshapeTool_0.UniqueID != selectedLeadPoint_0.LeadPoint.CamShape.UniqueID
@@ -454,7 +457,7 @@ namespace SteelsCAM.CadCam.Command
             CloseShapeTool closeShapeTool_2 = CloseShapeTool.CreateCloseShapeFromShapes(selectedLeadPoint_0.LeadPoint.DrawObjects);
             bool bool_2 = selectedLeadPoint_0.LeadPoint is not OuterCloseShapeLeadPoint;
             LeadPoint leadPoint_4 = selectedLeadPoint_0.LeadPoint;
-            if (method_7(closeShapeTool_2, ref leadPoint_4, bool_2, selectedLeadPoint_0.IsLeadOutSelected))
+            if (Method7(closeShapeTool_2, ref leadPoint_4, bool_2, selectedLeadPoint_0.IsLeadOutSelected))
             {
                 List<CAMShapeTool> ienumerable_4 = [.. from CAMShapeTool camshapeTool_0 in CurrentCanvas.DataModel.DrawingObjects.OfType<CAMShapeTool>()
                                                     where camshapeTool_0.UniqueID != selectedLeadPoint_0.LeadPoint.CamShape.UniqueID
@@ -464,7 +467,7 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        private static bool method_7(CloseShapeTool closeShapeTool_0, ref LeadPoint leadPoint_0, bool bool_3, bool bool_4)
+        private static bool Method7(CloseShapeTool closeShapeTool_0, ref LeadPoint leadPoint_0, bool bool_3, bool bool_4)
         {
             _ = Configuration.GetConfiguration().DefaultLeadSettings;
             bool flag = leadPoint_0.LeadOutLength > 0.0;

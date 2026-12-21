@@ -59,7 +59,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 if (key.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
                 {
-                    method_2(key, value);
+                    Method2(key, value);
                 }
                 else
                 {
@@ -90,7 +90,7 @@ namespace SteelsCAM.CadCam.Command
             });
         }
 
-        private void method_2(CAMShapeTool camshapeTool_0, ConnectedPartInfo connectedPartInfo_0)
+        private void Method2(CAMShapeTool camshapeTool_0, ConnectedPartInfo connectedPartInfo_0)
         {
             List<CAMShapeTool> list = ConnectPartCommandHelper.DeletePartConnection(camshapeTool_0, connectedPartInfo_0);
             if (list.Count == 0)

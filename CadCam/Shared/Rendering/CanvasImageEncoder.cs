@@ -36,7 +36,7 @@ namespace SteelsCAM.CadCam.Rendering
         }
 
         private static void DrawLayers(DrawingContext context, DisplayColors colors, float strokeWidth,
-            Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> layers, List<IDrawObject> newObjects, ICanvasLayer imageLayer)
+            Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase>? layers, List<IDrawObject>? newObjects, ICanvasLayer? imageLayer)
         {
             Pen pen = new(colors.GetBrush(colors.DrawingColor), strokeWidth);
             if (imageLayer != null)

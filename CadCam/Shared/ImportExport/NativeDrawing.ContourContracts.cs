@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using ProtoBuf;
+using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam
 {
@@ -54,6 +55,10 @@ namespace SteelsCAM.CadCam
 
         [ProtoMember(5, AsReference = true)]
         private CloseShapeTool? mBottomBevelCloseShape;
+
+        [ProtoMember(6)]
+        private RectangleF StoredLocation { get; set; } = RectangleF.Null;
+
         [ProtoMember(9)]
         private bool mIsCogAreaPositive = true;
 
@@ -154,6 +159,10 @@ namespace SteelsCAM.CadCam
 
         [ProtoMember(13)]
         private int mHoleIndex = -1;
+
+        [ProtoMember(14)]
+        private int mIDIndex = -1;
+
         [ProtoMember(15)]
         private string mUniqueID = string.Empty;
 

@@ -74,7 +74,7 @@ namespace SteelsCAM.Desktop
         private Configuration configuration_0;
 
         internal Configuration JobSettings { get; init; }
-        internal StockSheetInfo JobStock { get; init; }
+        internal StockSheetInfo? JobStock { get; init; }
 
         public List<NestingShapeGroup> lstNestingShapeGroup { get; private set; } = [];
 

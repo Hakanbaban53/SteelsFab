@@ -27,7 +27,7 @@ namespace SteelsCAM.CadCam
         public List<IDrawObject> Open(string FileName)
         {
             List<LeadPoint> list_ = [];
-            List<EssiCloseShape> list = method_3(FileName, ref list_, out EssiHeaderDetail _);
+            List<EssiCloseShape> list = Method3(FileName, ref list_, out EssiHeaderDetail _);
             List<IDrawObject> list_2 = [];
             list.ForEach(essiCloseShape_0 =>
             {
@@ -47,7 +47,7 @@ namespace SteelsCAM.CadCam
                 List<LeadPoint> list4 = [];
                 bool flag = false;
                 ToolPath toolPath = new(wpfcamCanvas0);
-                List<EssiCloseShape> list_2 = method_3(string3, ref list_, out EssiHeaderDetail essiHeaderDetail_0);
+                List<EssiCloseShape> list_2 = Method3(string3, ref list_, out EssiHeaderDetail essiHeaderDetail_0);
                 List<CAMShapeTool> list_3 = [];
                 bool bool_1 = false;
                 if (!list_2.IsNullOrEmpty() && list_2.FirstOrDefault().CamShapeId.Contains('|'))
@@ -294,7 +294,7 @@ namespace SteelsCAM.CadCam
         public static List<EssiCloseShape> OpenAllEssiShapes(string string3)
         {
             List<LeadPoint> list_ = [];
-            return method_3(string3, ref list_, out _);
+            return Method3(string3, ref list_, out _);
         }
 
         public static List<string> ResolvedESSIFileDAngleData(StringBuilder stringBuilder0)
@@ -480,7 +480,7 @@ namespace SteelsCAM.CadCam
                         dictionary2[i] = text;
                         if (!flag)
                         {
-                            flag = smethod_4(text);
+                            flag = Smethod4(text);
                         }
                     }
                     if (flag)
@@ -489,11 +489,11 @@ namespace SteelsCAM.CadCam
                     }
                     foreach (KeyValuePair<int, string> item in dictionary2)
                     {
-                        list[item.Key] = smethod_3(item.Value);
+                        list[item.Key] = Smethod3(item.Value);
                     }
                     foreach (KeyValuePair<int, string> item2 in dictionary)
                     {
-                        list[item2.Key] = smethod_3(item2.Value);
+                        list[item2.Key] = Smethod3(item2.Value);
                     }
                 }
                 else
@@ -504,7 +504,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        private static string smethod_3(string string_3)
+        private static string Smethod3(string string_3)
         {
             string[] array = string_3.Split(['#'], StringSplitOptions.RemoveEmptyEntries);
             if (array.Length != 2)
@@ -522,7 +522,7 @@ namespace SteelsCAM.CadCam
             return $"{arg}#{list[0]}{list[1]}";
         }
 
-        private static bool smethod_4(string string_3)
+        private static bool Smethod4(string string_3)
         {
             string[] array = string_3.Split(['#'], StringSplitOptions.RemoveEmptyEntries);
             if (array.Length != 2)
@@ -645,15 +645,15 @@ namespace SteelsCAM.CadCam
             return SReadMove(result, result2, string_4);
         }
 
-        private static string smethod_6(double double_0)
+        private static string Smethod6(double double_0)
         {
             return $"{double_0:0.###}";
         }
 
         private static string SReadMove(double double_0, double double_1, string string_3)
         {
-            string arg = (double_0 >= 0.0) ? ("+" + smethod_6(double_0)) : smethod_6(double_0);
-            string arg2 = (double_1 >= 0.0) ? ("+" + smethod_6(double_1)) : smethod_6(double_1);
+            string arg = (double_0 >= 0.0) ? ("+" + Smethod6(double_0)) : Smethod6(double_0);
+            string arg2 = (double_1 >= 0.0) ? ("+" + Smethod6(double_1)) : Smethod6(double_1);
             return string.IsNullOrEmpty(string_3.Trim()) ? $"{arg}{arg2}" : $"{arg}{arg2}#{string_3}";
         }
 
@@ -681,7 +681,7 @@ namespace SteelsCAM.CadCam
             }
             else
             {
-                List<UnitPoint> list2 = smethod_9(double_0, double_1, double_2, double_3);
+                List<UnitPoint> list2 = Smethod9(double_0, double_1, double_2, double_3);
                 foreach (UnitPoint item3 in list2)
                 {
                     double double_6 = item3.XWhole.RoundToSystemPrecision();
@@ -693,7 +693,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        private static List<UnitPoint> smethod_9(double double_0, double double_1, double double_2, double double_3)
+        private static List<UnitPoint> Smethod9(double double_0, double double_1, double double_2, double double_3)
         {
             UnitPoint unitPoint = new(0.0, 0.0);
             UnitPoint unitPoint2 = new(double_0, double_1);
@@ -920,7 +920,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static List<EssiCloseShape> method_3(string string_3, ref List<LeadPoint> list_0, out EssiHeaderDetail essiHeaderDetail_0)
+        private static List<EssiCloseShape> Method3(string string_3, ref List<LeadPoint> list_0, out EssiHeaderDetail essiHeaderDetail_0)
         {
             essiHeaderDetail_0 = null;
             List<EssiCloseShape> list = [];
@@ -960,7 +960,7 @@ namespace SteelsCAM.CadCam
                             List<UnitPoint> list5 = ReadMove(text, ref unitPoint_, out unitPoint_4);
                             if (list5.Count == 0)
                             {
-                                method_4();
+                                Method4();
                             }
                             else
                             {
@@ -984,7 +984,7 @@ namespace SteelsCAM.CadCam
                             List<UnitPoint> list6 = ReadMove(text, ref unitPoint_, out unitPoint_4);
                             if (list6.Count == 0)
                             {
-                                method_4();
+                                Method4();
                                 continue;
                             }
                             if (list6.Count == 1)
@@ -1065,7 +1065,7 @@ namespace SteelsCAM.CadCam
                             List<UnitPoint> list7 = ReadMove(text, ref unitPoint_, out unitPoint_4);
                             if (list7.Count == 0)
                             {
-                                method_4();
+                                Method4();
                             }
                             else if (list7.Count == 2)
                             {
@@ -1259,7 +1259,7 @@ namespace SteelsCAM.CadCam
                             List<UnitPoint> list9 = ReadMove(text, ref unitPoint_, out unitPoint_4);
                             if (list9.Count == 0)
                             {
-                                method_4();
+                                Method4();
                                 continue;
                             }
                             if (list9.Count == 1)
@@ -1331,7 +1331,7 @@ namespace SteelsCAM.CadCam
                             List<UnitPoint> list10 = ReadMove(text, ref unitPoint_, out unitPoint_4);
                             if (list10.Count == 0)
                             {
-                                method_4();
+                                Method4();
                             }
                             else if (list10.Count == 2)
                             {
@@ -1429,7 +1429,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        private static void method_4()
+        private static void Method4()
         {
         }
 

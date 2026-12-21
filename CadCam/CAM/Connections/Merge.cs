@@ -90,7 +90,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                             }
                             if (flag)
                             {
-                                List<IDrawObject> list2 = method_0(objectsBetweenIndexes, connectionLine1, connectionLine2);
+                                List<IDrawObject>? list2 = method_0(objectsBetweenIndexes, connectionLine1, connectionLine2);
                                 if (list2 != null)
                                 {
                                     return CloseShapeTool.CreateCloseShapeFromShapes(list2, bool0: false);
@@ -98,7 +98,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                             }
                             else
                             {
-                                List<IDrawObject> list3 = method_0(objectsBetweenIndexes2, connectionLine1, connectionLine2);
+                                List<IDrawObject>? list3 = method_0(objectsBetweenIndexes2, connectionLine1, connectionLine2);
                                 if (list3 != null)
                                 {
                                     return CloseShapeTool.CreateCloseShapeFromShapes(list3, bool0: false);
@@ -131,7 +131,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             }
             if (flag && flag2)
             {
-                List<IDrawObject> list = method_1(drawObject, drawObject2);
+                List<IDrawObject>? list = method_1(drawObject, drawObject2);
                 if (list.IsNullOrEmpty())
                 {
                     return null;

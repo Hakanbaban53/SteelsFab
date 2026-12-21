@@ -35,44 +35,44 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         private bool method_0(IModel imodel_0)
         {
-            CloseShapeTool closeShapeTool = method_3(imodel_0, _camShapeUniqId, _closeShapeId);
+            CloseShapeTool? closeShapeTool = Method3(imodel_0, _camShapeUniqId, _closeShapeId);
             if (closeShapeTool == null)
             {
                 return false;
             }
             if (_originalShapes.Count > 0)
             {
-                CAMShapeTool camshapeTool_ = method_2(imodel_0, _camShapeUniqId);
+                CAMShapeTool camshapeTool_ = Method2(imodel_0, _camShapeUniqId);
                 _modifiedShapes = [.. closeShapeTool.CloseShapeParam.DrawingObjects];
-                method_4(camshapeTool_, closeShapeTool, _originalShapes);
+                Method4(camshapeTool_, closeShapeTool, _originalShapes);
             }
             return true;
         }
 
         private bool method_1(IModel imodel_0)
         {
-            CloseShapeTool closeShapeTool = method_3(imodel_0, _camShapeUniqId, _closeShapeId);
+            CloseShapeTool? closeShapeTool = Method3(imodel_0, _camShapeUniqId, _closeShapeId);
             if (closeShapeTool == null)
             {
                 return false;
             }
             if (_modifiedShapes.Count > 0)
             {
-                CAMShapeTool camshapeTool_ = method_2(imodel_0, _camShapeUniqId);
+                CAMShapeTool camshapeTool_ = Method2(imodel_0, _camShapeUniqId);
                 _originalShapes = [.. closeShapeTool.CloseShapeParam.DrawingObjects];
-                method_4(camshapeTool_, closeShapeTool, _modifiedShapes);
+                Method4(camshapeTool_, closeShapeTool, _modifiedShapes);
             }
             return true;
         }
 
-        private static CAMShapeTool method_2(IModel imodel_0, string string_0)
+        private static CAMShapeTool Method2(IModel imodel_0, string string_0)
         {
             return imodel_0.DrawingObjects.Find(idrawObject_0 => idrawObject_0 is CAMShapeTool && (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
         }
 
-        private static CloseShapeTool? method_3(IModel imodel_0, string string_0, string string_1)
+        private static CloseShapeTool? Method3(IModel imodel_0, string string_0, string string_1)
         {
-            CAMShapeTool cAMShapeTool = method_2(imodel_0, string_0);
+            CAMShapeTool cAMShapeTool = Method2(imodel_0, string_0);
             if (cAMShapeTool != null)
             {
                 CloseShapeTool? result = null;
@@ -97,7 +97,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             return null;
         }
 
-        private static void method_4(CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, List<IDrawObject> list_0)
+        private static void Method4(CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, List<IDrawObject> list_0)
         {
             if (camshapeTool_0 != null && closeShapeTool_0 != null && list_0 != null)
             {

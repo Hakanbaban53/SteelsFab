@@ -1,5 +1,4 @@
 using System;
-using SteelsCAM.CadCam.Converters;
 
 namespace SteelsCAM.CadCam.Shared.Converters
 {

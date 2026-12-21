@@ -9,6 +9,66 @@ namespace SteelsCAM.Tests
 {
     public sealed class BevelOffsetLimitTests
     {
+        [Fact]
+        public void ClearingBevelReturnsTheEdgeToAnUnbeveledState()
+        {
+            LineParameter edge = new(new UnitPoint(0, 0), new UnitPoint(50, 0));
+            Assert.False(edge.HasBevel());
+            Assert.Null(BevelShapeHelper.CloneBevelParameters(edge.Bevel));
+
+            edge.Bevel = new BevelVGroove { TopAngle = 30, TopHeight = 2, TopOffsetValue = 1.5 };
+            Assert.True(edge.HasBevel(BevelCuttingType.Top));
+            Assert.False(edge.HasBevel(BevelCuttingType.Bottom));
+            IBevel copy = Assert.IsType<BevelVGroove>(BevelShapeHelper.CloneBevelParameters(edge.Bevel));
+            Assert.NotSame(edge.Bevel, copy);
+            Assert.Equal(1.5, copy.TopOffsetValue);
+
+            edge.Bevel = null;
+            Assert.False(edge.HasBevel(BevelCuttingType.Top));
+            Assert.Null(edge.Bevel);
+        }
+
+        [Theory]
+        [InlineData(BevelCuttingType.Top)]
+        [InlineData(BevelCuttingType.Bottom)]
+        public void UniformBevelRequiresMatchingParametersOnEveryOriginalEdge(BevelCuttingType type)
+        {
+            UnitPoint start = new(0, 0);
+            UnitPoint corner = new(50, 0);
+            UnitPoint end = new(50, 50);
+            CloseShapeTool contour = CloseShapeTool.CreateCloseShapeFromShapes([
+                LineTool.GetLine(new LineParameter(start, corner)),
+                LineTool.GetLine(new LineParameter(corner, end)),
+                LineTool.GetLine(new LineParameter(end, start))
+            ]);
+            foreach (IDrawObject edge in contour.CloseShapeParam.DrawingObjects)
+            {
+                edge.ShapeParam.Bevel = new BevelVGroove
+                {
+                    TopAngle = 30,
+                    TopHeight = 2,
+                    BottomAngle = 30,
+                    BottomHeight = 2
+                };
+            }
+
+            Assert.True(BevelOffset.HasUniformBevelParameters(type, contour));
+            Assert.False(BevelOffset.HasUniformBevelParameters(BevelCuttingType.Side, contour));
+
+            IShapeParameter first = contour.CloseShapeParam.DrawingObjects[0].ShapeParam;
+            first.Bevel = new BevelVGroove
+            {
+                TopAngle = 40,
+                TopHeight = 2,
+                BottomAngle = 40,
+                BottomHeight = 2
+            };
+            Assert.False(BevelOffset.HasUniformBevelParameters(type, contour));
+
+            first.Bevel = null;
+            Assert.False(BevelOffset.HasUniformBevelParameters(type, contour));
+        }
+
         [Theory]
         [InlineData(30, 0.1)]
         [InlineData(10, 0.5)]

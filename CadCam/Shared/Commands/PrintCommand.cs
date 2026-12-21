@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 if (flag)
                 {
-                    rectangleF = method_2(list_0);
+                    rectangleF = Method2(list_0);
                 }
                 else
                 {
@@ -104,7 +104,7 @@ namespace SteelsCAM.CadCam.Command
             return dialog.ShowForSave(owner) ? dialog.GetFilePath() : null;
         }
 
-        private static RectangleF method_2(List<IDrawObject> list_0)
+        private static RectangleF Method2(List<IDrawObject> list_0)
         {
             RectangleF rectangleF = RectangleHelper.GetFullBoundingRectangle(list_0);
             try

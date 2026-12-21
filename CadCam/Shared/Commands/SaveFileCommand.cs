@@ -38,7 +38,7 @@ namespace SteelsCAM.CadCam.Command
                         break;
                     case CommonEnums.eApplicationMode.CAM:
                     case CommonEnums.eApplicationMode.PipeCam:
-                        method_2();
+                        Method2();
                         break;
                     case CommonEnums.eApplicationMode.PipeCad:
                         break;
@@ -121,7 +121,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_2()
+        private void Method2()
         {
         }
     }

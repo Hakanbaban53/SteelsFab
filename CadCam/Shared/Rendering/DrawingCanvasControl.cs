@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam.Rendering
     {
         public delegate void delegateOnMeasurementChange();
 
-        public delegate void delOnMouseMoveHanldle(object sender, EventArgs e);
+        public delegate void delOnMouseMoveHanldle(object? sender, EventArgs e);
 
         protected bool _IsBitmapRefreshRequired;
 
@@ -349,7 +349,7 @@ namespace SteelsCAM.CadCam.Rendering
             _IsBitmapRefreshRequired = true;
         }
 
-        protected virtual void CanvasD2DOnMouseWheelHandle(object sender, EventArgs e)
+        protected virtual void CanvasD2DOnMouseWheelHandle(object? sender, EventArgs e)
         {
             MousePoint = new UnitPoint(CanvasD2D.MousePoint.X, CanvasD2D.MousePoint.Y);
             LastMouseWheelPoint = MousePoint;
@@ -357,19 +357,19 @@ namespace SteelsCAM.CadCam.Rendering
             delegateOnMeasurementChange_0?.Invoke();
         }
 
-        protected virtual void CanvasD2DOnMouseMiddleDownDoubleClick(object sender, EventArgs e)
+        protected virtual void CanvasD2DOnMouseMiddleDownDoubleClick(object? sender, EventArgs e)
         {
             FitSurface(CurrentCanvas.GetObjectsForFitToWindow());
             delegateOnMeasurementChange_0?.Invoke();
             DoInvalidate();
         }
 
-        protected virtual void CanvasD2DOnMouseLeftDownDoubleClick(object sender, EventArgs e)
+        protected virtual void CanvasD2DOnMouseLeftDownDoubleClick(object? sender, EventArgs e)
         {
             CurrentCanvas.OnMouseLeftButtonDownDoubleClick(UpdatePointerPosition());
         }
 
-        protected virtual void CanvasD2DOnMouseMoveHandle(object sender, EventArgs e)
+        protected virtual void CanvasD2DOnMouseMoveHandle(object? sender, EventArgs e)
         {
             if (CanvasD2D.IsPanning)
             {
@@ -389,14 +389,14 @@ namespace SteelsCAM.CadCam.Rendering
             delegateOnMeasurementChange_0?.Invoke();
         }
 
-        protected virtual void CanvasD2DOnMouseLeftUp(object sender, EventArgs e)
+        protected virtual void CanvasD2DOnMouseLeftUp(object? sender, EventArgs e)
         {
             DrawingGeometry.PointF position = UpdatePointerPosition();
             CurrentCanvas.MousePoint = MousePoint;
             CurrentCanvas.OnMouseLeftButtonUp(position);
         }
 
-        protected virtual void CanvasD2DOnMouseRightDown(object sender, EventArgs e)
+        protected virtual void CanvasD2DOnMouseRightDown(object? sender, EventArgs e)
         {
             if (CurrentCanvas?.CurrentCommand is ZoomCommand zoom)
             {
@@ -405,7 +405,7 @@ namespace SteelsCAM.CadCam.Rendering
             }
         }
 
-        protected virtual void CanvasD2DOnMouseRightUp(object sender, EventArgs e)
+        protected virtual void CanvasD2DOnMouseRightUp(object? sender, EventArgs e)
         {
             if (CurrentCanvas?.CurrentCommand is not ZoomCommand)
             {
@@ -424,11 +424,11 @@ namespace SteelsCAM.CadCam.Rendering
             OpenContextMenu?.Invoke();
         }
 
-        protected virtual void CanvasD2DOnMouseMiddleDown(object sender, EventArgs e)
+        protected virtual void CanvasD2DOnMouseMiddleDown(object? sender, EventArgs e)
         {
         }
 
-        protected virtual void CanvasD2DOnMouseLeftDown(object sender, EventArgs e)
+        protected virtual void CanvasD2DOnMouseLeftDown(object? sender, EventArgs e)
         {
             DrawingGeometry.PointF position = UpdatePointerPosition();
             CurrentCanvas.MousePoint = MousePoint;

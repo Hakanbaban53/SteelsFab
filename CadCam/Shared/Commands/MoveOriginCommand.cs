@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.Command
 
         public MoveOriginCommand()
         {
-            method_3();
+            Method3();
             CaptureSnapPoint = true;
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
@@ -60,7 +60,7 @@ namespace SteelsCAM.CadCam.Command
 
         public override void Cancel()
         {
-            method_3();
+            Method3();
         }
 
         public List<CloseShapeTool> GetSheetCloseShapes()
@@ -104,7 +104,7 @@ namespace SteelsCAM.CadCam.Command
                     ShowCommandStatus();
                     return;
                 }
-                if (method_2())
+                if (Method2())
                 {
                     CurrentCanvas.UpdateOriginPoint(_OriginDetails.NewOriginPoint);
                     CurrentCanvas.DoInvalidate();
@@ -113,7 +113,7 @@ namespace SteelsCAM.CadCam.Command
                 await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("INVALID_ORIGIN_POINT"),
                     CommonFunction.GetUIMessage("ORIGIN_POINT"), MessageBoxIcon.Warning).ConfigureAwait(false);
             }
-            method_3();
+            Method3();
             CurrentCanvas.SetCommand(new NoneCommand());
         }
 
@@ -123,14 +123,14 @@ namespace SteelsCAM.CadCam.Command
             return RemnantHelper.Smethod37(CurrentCanvas.CanvasRect, list);
         }
 
-        private bool method_2()
+        private bool Method2()
         {
             RectangleF canvasRect = CurrentCanvas.CanvasRect;
             UnitPoint newOriginPoint = _OriginDetails.NewOriginPoint;
             return !(newOriginPoint.X < canvasRect.Left) && newOriginPoint.X <= canvasRect.Right && !(newOriginPoint.Y < canvasRect.Top) && newOriginPoint.Y <= canvasRect.Bottom;
         }
 
-        private void method_3()
+        private void Method3()
         {
             _OriginDetails = null;
             list_0 = null;

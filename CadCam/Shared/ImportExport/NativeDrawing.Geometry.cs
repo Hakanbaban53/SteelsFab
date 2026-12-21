@@ -120,7 +120,7 @@ namespace SteelsCAM.CadCam
             };
             shape.mId = Guid.NewGuid().ToString("N");
             shape.mFamilyId = Guid.NewGuid().ToString("N");
-            shape.mIsParent = true;
+            shape.IsParent = true;
             shape.mShowNodePoint = true;
             OperationInfo operation = new(CommonEnums.eOperationMode.Cutting)
             {

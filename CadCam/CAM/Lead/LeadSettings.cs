@@ -186,7 +186,7 @@ namespace SteelsCAM.CadCam
                     }
                     else
                     {
-                        method_2(int0, bool1);
+                        Method2(int0, bool1);
                     }
                 }
                 return;
@@ -216,7 +216,7 @@ namespace SteelsCAM.CadCam
                 }
                 else
                 {
-                    method_2(int0, bool1);
+                    Method2(int0, bool1);
                 }
             }
         }
@@ -237,7 +237,7 @@ namespace SteelsCAM.CadCam
             mInnerLeadOutLength = configMeasurementUnitConverter_0.GetConvertedValue(mInnerLeadOutLength);
         }
 
-        private void method_2(int int_0, bool bool_0)
+        private void Method2(int int_0, bool bool_0)
         {
             LeadValues leadSettingsFromFormulas = LeadSettingsHelper.GetLeadSettingsFromFormulas(int_0, bool_0);
             if (leadSettingsFromFormulas != null)

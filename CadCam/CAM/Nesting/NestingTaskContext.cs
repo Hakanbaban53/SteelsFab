@@ -11,10 +11,10 @@ namespace SteelsCAM.CadCam.CAM.Nesting
 {
     public class NestingTaskContext : IDisposable
     {
-        public class NestingCompletedEventArgument(object object1, Stopwatch stopwatch1) : EventArgs
+        public class NestingCompletedEventArgument(object? object1, Stopwatch stopwatch1) : EventArgs
         {
             [field: CompilerGenerated]
-            public object AddedCamShapes
+            public object? AddedCamShapes
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -32,13 +32,13 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             public bool IsOutOfSheet { get; set; }
         }
 
-        public delegate void NestingProgressChangeHandler(double double0, string string0, string string1);
+        public delegate void NestingProgressChangeHandler(double double0, string? string0, string? string1);
 
         public delegate void NestingCancellationHandler();
 
         public delegate void NestingExceptionHandler(Exception exception0);
 
-        public delegate void NestingCompletionHandler(NestingCompletedEventArgument nestingCompletedEventArgument0);
+        public delegate void NestingCompletionHandler(NestingCompletedEventArgument? nestingCompletedEventArgument0);
 
         private readonly CancellationTokenSource cancellationTokenSource_0 = new();
 
@@ -65,7 +65,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         private Action? action_1;
 
         [field: CompilerGenerated]
-        public Task NestingTask
+        public Task? NestingTask
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -80,15 +80,15 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             set;
         }
 
-        public Exception Exception => NestingTask != null && NestingTask.Exception != null ? NestingTask.Exception : (Exception?)null;
+        public Exception? Exception => NestingTask?.Exception;
 
-        public Action OnShowProgressbar
+        public Action? OnShowProgressbar
         {
             set => action_1 = value;
         }
 
         [field: CompilerGenerated]
-        public NestingCompletedEventArgument NestingCompletedEventArg
+        public NestingCompletedEventArgument? NestingCompletedEventArg
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -323,14 +323,11 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         private void Start(Task task)
         {
             NestingTask = task;
-            _ = NestingTask.ContinueWith(task_1 =>
-            {
-                method_11();
-            }, TaskContinuationOptions.ExecuteSynchronously);
+            _ = task.ContinueWith(Method11, TaskContinuationOptions.ExecuteSynchronously);
             ReportProgress(0.0, "", CommonFunction.GetUIMessageByCurrentSettingLanguage("NESTING_PROGRESS_PLEASE_WAIT"));
         }
 
-        public void ReportProgress(double double0, string string0, string string1)
+        public void ReportProgress(double double0, string? string0, string? string1)
         {
             if (Debugger.IsAttached && double0 > 100.0)
             {
@@ -338,16 +335,16 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             }
             if (!(double0 > 100.0) && nestingProgressChangeHandler_0 != null)
             {
-                method_10(double0, string0, string1);
+                Method10(double0, string0, string1);
             }
         }
 
-        private void method_10(double double_0, string string_0, string string_1)
+        private void Method10(double double_0, string? string_0, string? string_1)
         {
             nestingProgressChangeHandler_0?.Invoke(double_0, string_0, string_1);
         }
 
-        internal void ReportProgressUsingDispatcher(double double_0, string string_0, string string_1)
+        internal void ReportProgressUsingDispatcher(double double_0, string? string_0, string? string_1)
         {
             if (Debugger.IsAttached && double_0 > 100.0)
             {
@@ -357,7 +354,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             {
                 Dispatcher.UIThread.EnsureUIThread(() =>
                 {
-                    method_10(double_0, string_0, string_1);
+                    Method10(double_0, string_0, string_1);
                 });
             }
         }
@@ -439,25 +436,25 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             RemoveAllEvents();
         }
 
-        public static void Dispose(NestingTaskContext nestingTaskContext0)
+        public static void Dispose(NestingTaskContext? nestingTaskContext0)
         {
             nestingTaskContext0?.Dispose();
         }
 
-        private void method_11()
+        private void Method11(Task task)
         {
-            _ = NestingTask.ContinueWith(task_1 =>
+            _ = task.ContinueWith(task_1 =>
             {
                 nestingCancellationHandler_0?.Invoke();
                 nestingCompletionHandler_0?.Invoke(NestingCompletedEventArg);
                 Dispose();
             }, TaskContinuationOptions.OnlyOnCanceled);
-            _ = NestingTask.ContinueWith(task_1 =>
+            _ = task.ContinueWith(task_1 =>
             {
                 nestingExceptionHandler_0?.Invoke(task_1.Exception);
                 Dispose();
             }, TaskContinuationOptions.OnlyOnFaulted);
-            _ = NestingTask.ContinueWith(task_1 =>
+            _ = task.ContinueWith(task_1 =>
             {
                 nestingCompletionHandler_0?.Invoke(NestingCompletedEventArg);
                 Dispose();

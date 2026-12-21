@@ -305,10 +305,10 @@ namespace SteelsCAM.CadCam.Canvases
 
         public void UpdateViewPort()
         {
-            ViewPort = method_47();
+            ViewPort = Method47();
         }
 
-        private RectangleF method_47()
+        private RectangleF Method47()
         {
             return DirectXCanvas.GetViewPort();
         }

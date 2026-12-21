@@ -102,7 +102,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         internal Control TakePointSelectionButton()
         {
-            Control button = pointSelectionButton;
+            Control? button = pointSelectionButton;
             pointSelectionButton = null;
             return button;
         }
@@ -123,9 +123,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             if (CurrentControl is UcDimensionInputControl dimension)
             {
-                dimension.OnFirstPointButton -= method_9;
-                dimension.OnSecondPointButton -= method_10;
-                dimension.OnThirdPointButton -= method_11;
+                dimension.OnFirstPointButton -= Method9;
+                dimension.OnSecondPointButton -= Method10;
+                dimension.OnThirdPointButton -= Method11;
             }
         }
 
@@ -141,7 +141,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             populating = true;
             try
             {
-                method_6();
+                Method6();
                 if (UpdateDrawingItems.Count > 0)
                 {
                     cmbSelectedObjects.SelectedIndex = 0;
@@ -178,18 +178,18 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     CommonEnums.DimensionType dimensionType = ucDimensionInputControl.DimensionType;
                     string string_0 = $"{CommonEnums.eShape.Dimension}-{dimensionType}";
                     UpdateDrawingItems.First(keyValuePair => keyValuePair.Key.StartsWith(CurrentControl.ShapeType.ToString()) && keyValuePair.Value.ShapeType == string_0).Value.MatchedObjectParameter = null;
-                    method_7(keyValuePair_);
+                    Method7(keyValuePair_);
                 }
                 else
                 {
                     UpdateDrawingItems.FirstOrDefault(keyValuePair => keyValuePair.Key.Equals(CurrentControl.ShapeType.ToString(), StringComparison.Ordinal)).Value.MatchedObjectParameter = null;
-                    method_7(keyValuePair_);
+                    Method7(keyValuePair_);
                 }
             }
             if (ucPropertyGridControlBase_0 != null)
             {
                 UpdateDrawingItems.FirstOrDefault(keyValuePair => keyValuePair.Key.Equals(ucPropertyGridControlBase_0.ShapeType.ToString(), StringComparison.Ordinal)).Value.MatchedObjectParameter = null;
-                method_7(keyValuePair_);
+                Method7(keyValuePair_);
             }
         }
 
@@ -206,8 +206,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 else
                 {
                     method_1(bool_2: true);
-                    method_14();
-                    method_7(keyValuePair_);
+                    Method14();
+                    Method7(keyValuePair_);
                 }
             }
         }
@@ -217,30 +217,30 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             BtnReset.IsEnabled = bool_2;
         }
 
-        public void SetButtonEvents(UcButtonsControl ucButtonsControl0)
+        public void SetButtonEvents(UcButtonsControl? ucButtonsControl0)
         {
             if (ucButtonsControl0 != null)
             {
-                ucButtonsControl0.OnOkButtonClcik -= method_3;
-                ucButtonsControl0.OnCancelButtonClcik -= method_4;
-                ucButtonsControl0.OnOkButtonClcik += method_3;
-                ucButtonsControl0.OnCancelButtonClcik += method_4;
+                ucButtonsControl0.OnOkButtonClcik -= Method3;
+                ucButtonsControl0.OnCancelButtonClcik -= Method4;
+                ucButtonsControl0.OnOkButtonClcik += Method3;
+                ucButtonsControl0.OnCancelButtonClcik += Method4;
             }
         }
 
-        private void method_3()
+        private void Method3()
         {
             if (!IsValid())
             {
                 return;
             }
 
-            method_14();
+            Method14();
             Accepted = true;
             Close();
         }
 
-        private void method_4()
+        private void Method4()
         {
             Close();
         }
@@ -262,7 +262,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return false;
         }
 
-        private string method_5(string key)
+        private string Method5(string key)
         {
             if (key.StartsWith("Dimension-", StringComparison.Ordinal))
             {
@@ -271,7 +271,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
             return Resources.TryGetResource(key, ActualThemeVariant, out object? value) ? value?.ToString() ?? string.Empty : string.Empty;
         }
-        private void method_6()
+        private void Method6()
         {
             try
             {
@@ -282,7 +282,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 DrawingItem drawingItem = new()
                 {
                     ObjectList = [],
-                    ShapeTypeAsPerCulture = method_5("All"),
+                    ShapeTypeAsPerCulture = Method5("All"),
                     ShapeType = "All",
                     Count = UpdateDrawingItems.Sum(keyValuePair_0 => keyValuePair_0.Value.ObjectList.Count)
                 };
@@ -300,7 +300,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                             ObjectList = [selectedIDrawObject],
                             ShapeType = Smethod2(selectedIDrawObject),
                             Count = 1,
-                            ShapeTypeAsPerCulture = method_5(text)
+                            ShapeTypeAsPerCulture = Method5(text)
                         };
                         DrawingItem drawingItem3 = drawingItem2;
                         if (selectedIDrawObject is CompositeDimensionTool)
@@ -308,11 +308,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                             CommonEnums.DimensionType dimensionType = (selectedIDrawObject as CompositeDimensionTool).DimensionType;
                             try
                             {
-                                drawingItem3.ShapeTypeAsPerCulture = $"{method_5(CommonEnums.eShape.Dimension.ToString())}-{method_5(dimensionType.ToString())}";
+                                drawingItem3.ShapeTypeAsPerCulture = $"{Method5(CommonEnums.eShape.Dimension.ToString())}-{Method5(dimensionType.ToString())}";
                             }
                             catch (Exception)
                             {
-                                drawingItem3.ShapeTypeAsPerCulture = $"{method_5(CommonEnums.eShape.Dimension.ToString())}-{dimensionType}";
+                                drawingItem3.ShapeTypeAsPerCulture = $"{Method5(CommonEnums.eShape.Dimension.ToString())}-{dimensionType}";
                             }
                         }
                         UpdateDrawingItems.Add(new KeyValuePair<string, DrawingItem>(text, drawingItem3));
@@ -329,7 +329,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     _ = UpdateDrawingItems.Remove(allShapes);
                     if (UpdateDrawingItems.Count == 0)
                     {
-                        method_4();
+                        Method4();
                         return;
                     }
                 }
@@ -380,7 +380,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return $"{string0} {arg}";
         }
 
-        private void method_7(KeyValuePair<string, DrawingItem> keyValuePair_0)
+        private void Method7(KeyValuePair<string, DrawingItem> keyValuePair_0)
         {
             List<IShapeParameter> list = [.. keyValuePair_0.Value.ObjectList.Select(dObj => dObj.ShapeParam)];
             DetachDimensionControls();
@@ -404,7 +404,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     }
                     return;
                 }
-                if (method_13(value))
+                if (Method13(value))
                 {
                     method_1(bool_2: false);
                     TextBlock textBlock = new()
@@ -422,9 +422,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     if (CurrentControl is UcDimensionInputControl)
                     {
                         UcDimensionInputControl? ucDimensionInputControl = CurrentControl as UcDimensionInputControl;
-                        ucDimensionInputControl.OnFirstPointButton += method_9;
-                        ucDimensionInputControl.OnSecondPointButton += method_10;
-                        ucDimensionInputControl.OnThirdPointButton += method_11;
+                        ucDimensionInputControl.OnFirstPointButton += Method9;
+                        ucDimensionInputControl.OnSecondPointButton += Method10;
+                        ucDimensionInputControl.OnThirdPointButton += Method11;
                     }
                     gridContainer.Children.Clear();
                     gridContainer.Children.Add(CurrentControl);
@@ -481,7 +481,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void method_9(object object_0)
+        private void Method9(object object_0)
         {
             if (CurrentCanvas != null)
             {
@@ -491,7 +491,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void method_10(object object_0)
+        private void Method10(object object_0)
         {
             if (CurrentCanvas != null)
             {
@@ -501,7 +501,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void method_11(object object_0)
+        private void Method11(object object_0)
         {
             if (CurrentCanvas != null)
             {
@@ -525,12 +525,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             SelectPoint?.Invoke();
         }
 
-        private static bool method_13(DrawingItem drawingItem_0)
+        private static bool Method13(DrawingItem drawingItem_0)
         {
             return drawingItem_0.ShapeType.Equals(CommonEnums.eShape.JoinTool.ToString(), StringComparison.Ordinal) || drawingItem_0.ShapeType.Equals(CommonEnums.eShape.PolyLine.ToString(), StringComparison.Ordinal) || drawingItem_0.ShapeType.Equals(CommonEnums.eShape.MText.ToString(), StringComparison.Ordinal);
         }
 
-        private void method_14()
+        private void Method14()
         {
             if (ucPropertyGridControlBase_0 != null)
             {
@@ -549,7 +549,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     CommonEnums.DimensionType dimensionType = (CurrentControl as UcDimensionInputControl).DimensionType;
                     string string_0 = $"{CommonEnums.eShape.Dimension}-{dimensionType}";
                     KeyValuePair<string, DrawingItem> keyValuePair = UpdateDrawingItems.First(keyValuePair_0 => keyValuePair_0.Key.StartsWith(CurrentControl.ShapeType.ToString()) && keyValuePair_0.Value.ShapeType == string_0);
-                    method_16(dimensionType);
+                    Method16(dimensionType);
                     keyValuePair.Value.MatchedObjectParameter = matchedObjectParameter;
                 }
                 else
@@ -1068,7 +1068,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void method_16(CommonEnums.DimensionType dimensionType_0)
+        private void Method16(CommonEnums.DimensionType dimensionType_0)
         {
             if (CurrentCanvas.CurrentCommand is not DimensionBaseCommand)
             {

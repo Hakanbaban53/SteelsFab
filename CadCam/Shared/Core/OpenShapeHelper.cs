@@ -43,7 +43,7 @@ namespace SteelsCAM.CadCam
                 if (item.CloseShapeParam.DrawingObjects.Count == 1)
                 {
                     IDrawObject idrawObject_ = item.CloseShapeParam.DrawingObjects[0];
-                    if (smethod_0(idrawObject_))
+                    if (Smethod0(idrawObject_))
                     {
                         list.Add(item);
                     }
@@ -65,7 +65,7 @@ namespace SteelsCAM.CadCam
                 if (closeShapeTool.CloseShapeParam.DrawingObjects.Count == 1)
                 {
                     IDrawObject idrawObject_ = closeShapeTool.CloseShapeParam.DrawingObjects[0];
-                    if (smethod_0(idrawObject_))
+                    if (Smethod0(idrawObject_))
                     {
                         list.RemoveAt(i);
                         i--;
@@ -75,7 +75,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        private static bool smethod_0(IDrawObject idrawObject_0)
+        private static bool Smethod0(IDrawObject idrawObject_0)
         {
             return idrawObject_0.ObjectTypePresentingFor == CommonEnums.eShape.Point && idrawObject_0.ObjectType == CommonEnums.eShape.Circle;
         }

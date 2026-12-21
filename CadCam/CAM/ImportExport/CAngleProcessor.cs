@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam.ImportExport
                 if (num < list.Count - 1)
                 {
                     double endAngle = list[num].EndAngle;
-                    if (!smethod_0(list[num].StartAngle) || !smethod_0(list[num].EndAngle))
+                    if (!Smethod0(list[num].StartAngle) || !Smethod0(list[num].EndAngle))
                     {
                         break;
                     }
@@ -57,7 +57,7 @@ namespace SteelsCAM.CadCam.ImportExport
                 {
                     if (num2 < list.Count)
                     {
-                        if (!smethod_0(list[num2].StartAngle) || !smethod_0(list[num2].EndAngle))
+                        if (!Smethod0(list[num2].StartAngle) || !Smethod0(list[num2].EndAngle))
                         {
                             break;
                         }
@@ -74,7 +74,7 @@ namespace SteelsCAM.CadCam.ImportExport
             return list0;
         }
 
-        private static bool smethod_0(double double_0)
+        private static bool Smethod0(double double_0)
         {
             Configuration configuration = Configuration.GetConfiguration();
             return configuration.IsNewTorch || (double_0 >= -90.0 && double_0 <= 450.0);
@@ -89,7 +89,7 @@ namespace SteelsCAM.CadCam.ImportExport
                 if (num > 0)
                 {
                     double startAngle = list[num].StartAngle;
-                    if (!smethod_0(list[num].StartAngle) || !smethod_0(list[num].EndAngle))
+                    if (!Smethod0(list[num].StartAngle) || !Smethod0(list[num].EndAngle))
                     {
                         break;
                     }
@@ -112,7 +112,7 @@ namespace SteelsCAM.CadCam.ImportExport
                 {
                     if (num2 < list.Count)
                     {
-                        if (!smethod_0(list[num2].StartAngle) || !smethod_0(list[num2].EndAngle))
+                        if (!Smethod0(list[num2].StartAngle) || !Smethod0(list[num2].EndAngle))
                         {
                             break;
                         }

@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam.CAMHelper
             {
                 int num = list0.Count - 1;
                 List<int> list_1 = [0, num];
-                smethod_0(list0, 0, num, double0, ref list_1);
+                Smethod0(list0, 0, num, double0, ref list_1);
                 List<UnitPoint> list = [];
                 list_1.Sort();
                 {
@@ -55,7 +55,7 @@ namespace SteelsCAM.CadCam.CAMHelper
             return list0;
         }
 
-        private static void smethod_0(List<UnitPoint> list_0, int int_0, int int_1, double double_0, ref List<int> list_1)
+        private static void Smethod0(List<UnitPoint> list_0, int int_0, int int_1, double double_0, ref List<int> list_1)
         {
             double num = 0.0;
             int num2 = 0;
@@ -71,8 +71,8 @@ namespace SteelsCAM.CadCam.CAMHelper
             if (num > double_0 && num2 != 0)
             {
                 list_1.Add(num2);
-                smethod_0(list_0, int_0, num2, double_0, ref list_1);
-                smethod_0(list_0, num2, int_1, double_0, ref list_1);
+                Smethod0(list_0, int_0, num2, double_0, ref list_1);
+                Smethod0(list_0, num2, int_1, double_0, ref list_1);
             }
         }
 

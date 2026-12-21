@@ -87,7 +87,7 @@ namespace SteelsCAM.CadCam.Command
             foreach (char c in array)
             {
                 double fontHeight = vectorTextParam1.FontHeight;
-                List<IDrawObject> list2 = vectorTextParam1.IsContinuousDrawing ? smethod_0(c, fontHeight) : Smethod1(c, fontHeight);
+                List<IDrawObject> list2 = vectorTextParam1.IsContinuousDrawing ? Smethod0(c, fontHeight) : Smethod1(c, fontHeight);
                 if (list2.Count != 0 || c == ' ')
                 {
                     list2.ForEach(idrawObject_0 =>
@@ -159,25 +159,25 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private static List<IDrawObject> smethod_0(char char_0, double double_0)
+        private static List<IDrawObject> Smethod0(char char_0, double double_0)
         {
             List<IDrawObject> list = [];
-            IEnumerable<IDrawObject> enumerable = smethod_3(char_0);
+            IEnumerable<IDrawObject> enumerable = Smethod3(char_0);
             foreach (IDrawObject item3 in enumerable)
             {
                 if (item3 is LineTool lineTool)
                 {
-                    UnitPoint p = smethod_4(lineTool.LineParam.StartPoint, double_0);
-                    UnitPoint p2 = smethod_4(lineTool.LineParam.EndPoint, double_0);
+                    UnitPoint p = Smethod4(lineTool.LineParam.StartPoint, double_0);
+                    UnitPoint p2 = Smethod4(lineTool.LineParam.EndPoint, double_0);
                     IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p, p2));
                     list.Add(item);
                 }
                 else if (item3 is ArcTool)
                 {
                     ArcParameter arcParam = (item3 as ArcTool).ArcParam;
-                    UnitPoint a = smethod_4(arcParam.StartPoint, double_0);
-                    UnitPoint a2 = smethod_4(arcParam.EndPoint, double_0);
-                    UnitPoint c = smethod_4(arcParam.CenterPoint, double_0);
+                    UnitPoint a = Smethod4(arcParam.StartPoint, double_0);
+                    UnitPoint a2 = Smethod4(arcParam.EndPoint, double_0);
+                    UnitPoint c = Smethod4(arcParam.CenterPoint, double_0);
                     double r = arcParam.Radius * double_0;
                     ArcTool item2 = (ArcTool)ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(c, r, a, a2, arcParam.Direction));
                     list.Add(item2);
@@ -194,17 +194,17 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (item4 is LineTool lineTool)
                 {
-                    UnitPoint p = smethod_4(lineTool.LineParam.StartPoint, double_0);
-                    UnitPoint p2 = smethod_4(lineTool.LineParam.EndPoint, double_0);
+                    UnitPoint p = Smethod4(lineTool.LineParam.StartPoint, double_0);
+                    UnitPoint p2 = Smethod4(lineTool.LineParam.EndPoint, double_0);
                     IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p, p2));
                     list.Add(item);
                 }
                 else if (item4 is ArcTool)
                 {
                     ArcParameter arcParam = (item4 as ArcTool).ArcParam;
-                    UnitPoint a = smethod_4(arcParam.StartPoint, double_0);
-                    UnitPoint a2 = smethod_4(arcParam.EndPoint, double_0);
-                    UnitPoint c = smethod_4(arcParam.CenterPoint, double_0);
+                    UnitPoint a = Smethod4(arcParam.StartPoint, double_0);
+                    UnitPoint a2 = Smethod4(arcParam.EndPoint, double_0);
+                    UnitPoint c = Smethod4(arcParam.CenterPoint, double_0);
                     double r = arcParam.Radius * double_0;
                     ArcTool item2 = (ArcTool)ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(c, r, a, a2, arcParam.Direction));
                     list.Add(item2);
@@ -212,9 +212,9 @@ namespace SteelsCAM.CadCam.Command
                 else if (item4 is CurveTool)
                 {
                     CurveParameter curveParam = (item4 as CurveTool).CurveParam;
-                    UnitPoint startPoint = smethod_4(curveParam.StartPoint, double_0);
-                    UnitPoint endPoint = smethod_4(curveParam.EndPoint, double_0);
-                    UnitPoint centerPoint = smethod_4(curveParam.CenterPoint, double_0);
+                    UnitPoint startPoint = Smethod4(curveParam.StartPoint, double_0);
+                    UnitPoint endPoint = Smethod4(curveParam.EndPoint, double_0);
+                    UnitPoint centerPoint = Smethod4(curveParam.CenterPoint, double_0);
                     double radius = curveParam.Radius * double_0;
                     IDrawObject item3 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, new CurveParameter(centerPoint, radius, startPoint, endPoint, curveParam.Direction));
                     list.Add(item3);
@@ -830,7 +830,7 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        private static IEnumerable<IDrawObject> smethod_3(char char_0)
+        private static IEnumerable<IDrawObject> Smethod3(char char_0)
         {
             List<IDrawObject> list = [];
             switch (char_0)
@@ -1799,7 +1799,7 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        private static UnitPoint smethod_4(UnitPoint unitPoint_2, double double_0)
+        private static UnitPoint Smethod4(UnitPoint unitPoint_2, double double_0)
         {
             return new UnitPoint(unitPoint_2.XWhole * double_0, unitPoint_2.YWhole * double_0);
         }

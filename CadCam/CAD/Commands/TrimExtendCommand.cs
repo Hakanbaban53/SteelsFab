@@ -133,12 +133,12 @@ namespace SteelsCAM.CadCam.Command
 
         private static void RunTrim(TrimExtendParameter trimOperationArgs)
         {
-            LineParameter? lineParameter = trimOperationArgs.Data.ReferenceShape.ShapeParam as LineParameter;
+            LineParameter? lineParameter = trimOperationArgs.Data.ReferenceShape.LineParam;
             foreach (KeyValuePair<LineTool, UnitPoint> originalLine in trimOperationArgs.Data.OriginalLines)
             {
                 LineTool key = originalLine.Key;
                 UnitPoint value = originalLine.Value;
-                LineParameter? lineParameter2 = key.ShapeParam as LineParameter;
+                LineParameter? lineParameter2 = key.LineParam;
                 UnitPoint unitPoint = new(lineParameter2.StartPoint);
                 UnitPoint unitPoint_ = new(lineParameter2.EndPoint);
                 UnitPoint unitPoint_2 = new(lineParameter.StartPoint);

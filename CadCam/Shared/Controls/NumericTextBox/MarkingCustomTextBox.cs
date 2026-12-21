@@ -7,9 +7,10 @@ using Avalonia.Input;
 
 namespace SteelsCAM.CadCam.Controls.NumericTextBox
 {
-    public sealed class MarkingCustomTextBox : TextBox
+    public sealed partial class MarkingCustomTextBox : TextBox
     {
-        private static readonly Regex NumberPattern = new(@"^[0-9]*(\.[0-9]{0,4})?$", RegexOptions.CultureInvariant);
+        [GeneratedRegex(@"^[0-9]*(\.[0-9]{0,4})?$", RegexOptions.CultureInvariant)]
+        private static partial Regex NumberPattern();
 
         public static readonly StyledProperty<string> UnitTypeProperty =
             AvaloniaProperty.Register<MarkingCustomTextBox, string>(nameof(UnitType), "MM");
@@ -60,7 +61,7 @@ namespace SteelsCAM.CadCam.Controls.NumericTextBox
 
         internal static bool IsValidTyping(string text, string unitType)
         {
-            return NumberPattern.IsMatch(StripUnit(text, unitType));
+            return NumberPattern().IsMatch(StripUnit(text, unitType));
         }
 
         internal static bool IsValidValue(string text, string unitType)

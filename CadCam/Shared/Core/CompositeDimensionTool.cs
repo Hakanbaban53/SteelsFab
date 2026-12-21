@@ -188,15 +188,15 @@ namespace SteelsCAM.CadCam
 
         public bool IsAssociated(IDrawObject idrawObject0)
         {
-            DimensionOwnerDetail dimensionOwnerDetail = method_0(idrawObject0);
+            DimensionOwnerDetail? dimensionOwnerDetail = method_0(idrawObject0);
             return dimensionOwnerDetail != null;
         }
 
-        public void UpdateOwnerObject(IDrawObject idrawObject0, IDrawObject idrawObject1)
+        public void UpdateOwnerObject(IDrawObject idrawObject0, IDrawObject? idrawObject1)
         {
             if (idrawObject1 != null)
             {
-                DimensionOwnerDetail dimensionOwnerDetail = method_0(idrawObject0);
+                DimensionOwnerDetail? dimensionOwnerDetail = method_0(idrawObject0);
                 if (dimensionOwnerDetail != null)
                 {
                     dimensionOwnerDetail.OwnerObject = idrawObject1;
@@ -204,7 +204,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public void UpdateOwnerObjects(IDrawObject idrawObject0, IDrawObject idrawObject1)
+        public void UpdateOwnerObjects(IDrawObject idrawObject0, IDrawObject? idrawObject1)
         {
             if (idrawObject1 == null)
             {
@@ -212,7 +212,7 @@ namespace SteelsCAM.CadCam
             }
             if (DimensionParameter.DimensionOwnerType == CommonEnums.DimensionOwnerType.SingleOwner)
             {
-                List<DimensionOwnerDetail> list = method_1(idrawObject0);
+                List<DimensionOwnerDetail>? list = method_1(idrawObject0);
                 if (!list.IsNullOrEmpty())
                 {
                     list.ForEach(dimensionOwnerDetail_0 =>
@@ -223,7 +223,7 @@ namespace SteelsCAM.CadCam
             }
             else
             {
-                DimensionOwnerDetail dimensionOwnerDetail = method_0(idrawObject0);
+                DimensionOwnerDetail? dimensionOwnerDetail = method_0(idrawObject0);
                 if (dimensionOwnerDetail != null)
                 {
                     dimensionOwnerDetail.OwnerObject = idrawObject1;

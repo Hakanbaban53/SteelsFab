@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Resources;
@@ -23,6 +24,14 @@ namespace SteelsCAM.CadCam
 {
     public static class ReportHelper
     {
+        internal static NumberFormatInfo GetReportCurrencyFormat(string cultureName)
+        {
+            NumberFormatInfo format = new CultureInfo(cultureName).NumberFormat;
+            format.CurrencyDecimalSeparator = ".";
+            format.CurrencyGroupSeparator = ",";
+            return format;
+        }
+
         private class Class2542
         {
             private int int_0;
@@ -41,7 +50,7 @@ namespace SteelsCAM.CadCam
                 {
                     return value;
                 }
-                value = int_0.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                value = int_0.ToString(CultureInfo.CurrentCulture);
                 dictionary_0.Add(string_0, value);
                 int_0++;
                 return value;
@@ -51,7 +60,7 @@ namespace SteelsCAM.CadCam
         private class Class2543
         {
             [field: CompilerGenerated]
-            public string String_0
+            public required string String_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -83,7 +92,7 @@ namespace SteelsCAM.CadCam
             }
 
             [field: CompilerGenerated]
-            public string MaterialName
+            public required string MaterialName
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -125,10 +134,10 @@ namespace SteelsCAM.CadCam
 
         private static readonly ResourceManager resourceManager_0 = CustomResourceManager.PDFResourceManager();
 
-        private static double smethod_0(string string_2)
+        private static double Smethod0(string string_2)
         {
             double result = 0.0;
-            switch (string_2.Trim().ToUpper(System.Globalization.CultureInfo.CurrentCulture))
+            switch (string_2.Trim().ToUpper(CultureInfo.CurrentCulture))
             {
                 case "PLASMA":
                 case "PLASMA 400AMP":
@@ -150,7 +159,7 @@ namespace SteelsCAM.CadCam
         private static double Smethod1(string string_2, string string_3)
         {
             double result = 6350.0;
-            switch (string_2.Trim().ToUpper(System.Globalization.CultureInfo.CurrentCulture))
+            switch (string_2.Trim().ToUpper(CultureInfo.CurrentCulture))
             {
                 case "FIB210":
                 case "FIB3000":
@@ -243,7 +252,7 @@ namespace SteelsCAM.CadCam
                             string_6 = Convert.ToString(dataSet2.Tables[0].Rows[0]["MaterialName"]);
                             double_1 = dataSet4.Tables[0].Rows[0]["Thickness"].ToString().ConvertToDoubleSafe();
                             double_2 = dataSet4.Tables[0].Rows[0]["CuttingSpeed"].ToString().ConvertToDoubleSafe();
-                            double_3 = smethod_0(string_4);
+                            double_3 = Smethod0(string_4);
                             double_4 = Smethod1(string_4, string_6);
                         }
                         else
@@ -274,7 +283,7 @@ namespace SteelsCAM.CadCam
                             string_6 = Convert.ToString(dataSet5.Tables[0].Rows[0]["MaterialName"]);
                             double_1 = dataSet6.Tables[0].Rows[0]["Thickness"].ToString().ConvertToDoubleSafe();
                             double_2 = dataSet6.Tables[0].Rows[0]["CuttingSpeed"].ToString().ConvertToDoubleSafe();
-                            double_3 = smethod_0(string_4);
+                            double_3 = Smethod0(string_4);
                             double_4 = Smethod1(string_4, string_6);
                         }
                         NestingReportHeader item = new()
@@ -285,7 +294,7 @@ namespace SteelsCAM.CadCam
                             SheetMaterial = string_6,
                             SheetAmperage = string_5,
                             CustomerName = wPFCamCanvas.ConfigurationSettings.PdfExportSettings.CustomerName,
-                            SheetThickness = double_1.ToString(System.Globalization.CultureInfo.CurrentCulture),
+                            SheetThickness = double_1.ToString(CultureInfo.CurrentCulture),
                             FileName = Path.GetFileNameWithoutExtension(string3),
                             LogoPath = pdfExportSettings0.CustomerLogo,
                             Repeats = wPFCamCanvas.CurrentSheetReplicateCount,
@@ -310,7 +319,7 @@ namespace SteelsCAM.CadCam
                             Double_1 = double_4,
                             Double_2 = num2
                         };
-                        smethod_4(wPFCamCanvas, configuration_0, class2543_, list_1, ref double_5, ref double_6, wpfcamCanvas0.GetCurrentCamShapes(), class2542_0, bool0 ? pdfExportSettings1 : pdfExportSettings0, sheetInfo_0);
+                        Smethod4(wPFCamCanvas, configuration_0, class2543_, list_1, ref double_5, ref double_6, wpfcamCanvas0.GetCurrentCamShapes(), class2542_0, bool0 ? pdfExportSettings1 : pdfExportSettings0, sheetInfo_0);
                         list_4.AddRange(wpfcamCanvas0.GetCurrentCamShapes());
                     }
                 }, (wPFCamCanvas, sheetInfo_0, int_0) =>
@@ -326,7 +335,7 @@ namespace SteelsCAM.CadCam
                         }
                     }
                 });
-                List<PartInfo> list = smethod_3(wpfcamCanvas0, list_4);
+                List<PartInfo>? list = Smethod3(wpfcamCanvas0, list_4);
                 if (!list.IsNullOrEmpty())
                 {
                     NestingReportSheet? nestingReportSheet = list_1.LastOrDefault();
@@ -400,8 +409,8 @@ namespace SteelsCAM.CadCam
         public static string CalculateHoursFrom(TimeSpan timeSpan0)
         {
             return timeSpan0.Days > 0
-                ? (timeSpan0.Hours + TimeSpan.FromDays(timeSpan0.Days).TotalHours).ToString(System.Globalization.CultureInfo.CurrentCulture)
-                : timeSpan0.Hours.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                ? (timeSpan0.Hours + TimeSpan.FromDays(timeSpan0.Days).TotalHours).ToString(CultureInfo.CurrentCulture)
+                : timeSpan0.Hours.ToString(CultureInfo.CurrentCulture);
         }
 
         public static string AppendUnit(string string2)
@@ -425,7 +434,7 @@ namespace SteelsCAM.CadCam
             return new TimeSpan(timeSpan0.Days, timeSpan0.Hours, timeSpan0.Minutes, seconds);
         }
 
-        private static List<PartInfo>? smethod_3(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0)
+        private static List<PartInfo>? Smethod3(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0)
         {
             if (ApplicationInfo.IsPipeCAM())
             {
@@ -445,7 +454,7 @@ namespace SteelsCAM.CadCam
                     partInfo.Name = item.Key.Title;
                     partInfo.Width = boundingRectWOThreshold.Width.Round(2);
                     partInfo.Height = boundingRectWOThreshold.Height.Round(2);
-                    smethod_7(item.Key, list_0, out List<CAMShapeTool> list_1);
+                    Smethod7(item.Key, list_0, out List<CAMShapeTool> list_1);
                     List<PartInfo> list2 = Smethod5(item.Key, partInfo, list_1, wpfcamCanvas_0, class2542_);
                     if (!list2.IsNullOrEmpty())
                     {
@@ -462,7 +471,7 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        private static void smethod_4(CamCanvas wpfcamCanvas_0, Configuration configuration_0, Class2543 class2543_0, List<NestingReportSheet> list_0, ref double double_2, ref double double_3, List<CAMShapeTool> list_1, Class2542 class2542_0, PdfExportSettings? pdfExportSettings_0 = null, SheetInfo? sheetInfo_0 = null)
+        private static void Smethod4(CamCanvas wpfcamCanvas_0, Configuration configuration_0, Class2543 class2543_0, List<NestingReportSheet> list_0, ref double double_2, ref double double_3, List<CAMShapeTool> list_1, Class2542 class2542_0, PdfExportSettings? pdfExportSettings_0 = null, SheetInfo? sheetInfo_0 = null)
         {
             double materialDensity = class2543_0.MaterialDensity;
             double materialThickness = class2543_0.MaterialThickness;
@@ -512,7 +521,7 @@ namespace SteelsCAM.CadCam
                 partInfo.Name = keyValuePair3.Key.Title;
                 KeyValuePair<SinglePartInfo, int> keyValuePair4 = keyValuePair_0;
                 int num6 = Utils.CalculateQuantity(wpfcamCanvas_0, keyValuePair4.Key.Part as CAMShapeTool, list_2);
-                if (pdfExportSettings_0 == null || !pdfExportSettings_0.ShowOnlyLeadGeneratedParts.Value || num6 != 0)
+                if (pdfExportSettings_0 == null || pdfExportSettings_0.ShowOnlyLeadGeneratedParts == false || num6 != 0)
                 {
                     KeyValuePair<SinglePartInfo, int> keyValuePair5 = keyValuePair_0;
                     list5.Add(keyValuePair5.Key);
@@ -684,7 +693,7 @@ namespace SteelsCAM.CadCam
                             }
                             foreach (IBevel item3 in value)
                             {
-                                partInfo.Note = !string.IsNullOrEmpty(partInfo.Note) ? $"{partInfo.Note} {Environment.NewLine} {smethod_6(item3)}" : $"{smethod_6(item3)}";
+                                partInfo.Note = !string.IsNullOrEmpty(partInfo.Note) ? $"{partInfo.Note} {Environment.NewLine} {Smethod6(item3)}" : $"{Smethod6(item3)}";
                             }
                             list.Add(partInfo);
                         }
@@ -698,27 +707,27 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        private static string smethod_6(IBevel ibevel_0)
+        private static string Smethod6(IBevel ibevel_0)
         {
             StringBuilder stringBuilder = new();
             if (ibevel_0.TopAngle != 0.0)
             {
-                _ = stringBuilder.Append(string.Format(System.Globalization.CultureInfo.CurrentCulture, " {0} : {1} ", Smethod47("Top_Bevel_Angle"), ibevel_0.TopAngle.ToString(System.Globalization.CultureInfo.CurrentCulture)));
-                _ = stringBuilder.Append(string.Format(System.Globalization.CultureInfo.CurrentCulture, " {0} : {1} ", Smethod47("Top_Bevel_Height"), ibevel_0.TopHeight.ToString(System.Globalization.CultureInfo.CurrentCulture)));
+                _ = stringBuilder.Append(string.Format(CultureInfo.CurrentCulture, " {0} : {1} ", Smethod47("Top_Bevel_Angle"), ibevel_0.TopAngle.ToString(CultureInfo.CurrentCulture)));
+                _ = stringBuilder.Append(string.Format(CultureInfo.CurrentCulture, " {0} : {1} ", Smethod47("Top_Bevel_Height"), ibevel_0.TopHeight.ToString(CultureInfo.CurrentCulture)));
             }
             if (ibevel_0.SideHeight != 0.0)
             {
-                _ = stringBuilder.Append(string.Format(System.Globalization.CultureInfo.CurrentCulture, " {0} : {1} ", Smethod47("Side_Height"), ibevel_0.SideHeight.ToString(System.Globalization.CultureInfo.CurrentCulture)));
+                _ = stringBuilder.Append(string.Format(CultureInfo.CurrentCulture, " {0} : {1} ", Smethod47("Side_Height"), ibevel_0.SideHeight.ToString(CultureInfo.CurrentCulture)));
             }
             if (ibevel_0.BottomAngle != 0.0)
             {
-                _ = stringBuilder.Append(string.Format(System.Globalization.CultureInfo.CurrentCulture, " {0} : {1} ", Smethod47("Bottom_Bevel_Angle"), ibevel_0.BottomAngle.ToString(System.Globalization.CultureInfo.CurrentCulture)));
-                _ = stringBuilder.Append(string.Format(System.Globalization.CultureInfo.CurrentCulture, " {0} : {1} ", Smethod47("Bottom_Bevel_Height"), ibevel_0.BottomHeight.ToString(System.Globalization.CultureInfo.CurrentCulture)));
+                _ = stringBuilder.Append(string.Format(CultureInfo.CurrentCulture, " {0} : {1} ", Smethod47("Bottom_Bevel_Angle"), ibevel_0.BottomAngle.ToString(CultureInfo.CurrentCulture)));
+                _ = stringBuilder.Append(string.Format(CultureInfo.CurrentCulture, " {0} : {1} ", Smethod47("Bottom_Bevel_Height"), ibevel_0.BottomHeight.ToString(CultureInfo.CurrentCulture)));
             }
             return stringBuilder.ToString();
         }
 
-        private static void smethod_7(SinglePartInfo singlePartInfo_0, List<CAMShapeTool> list_0, out List<CAMShapeTool> list_1)
+        private static void Smethod7(SinglePartInfo singlePartInfo_0, List<CAMShapeTool> list_0, out List<CAMShapeTool> list_1)
         {
             list_1 = [];
             try
@@ -744,7 +753,7 @@ namespace SteelsCAM.CadCam
                 List<IDrawObject> drawingObjects = camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
                 ArgumentNullException.ThrowIfNull(camshapeTool1);
                 List<IDrawObject> drawingObjects2 = camshapeTool1.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
-                bool result = smethod_9(drawingObjects, drawingObjects2);
+                bool result = Smethod9(drawingObjects, drawingObjects2);
                 List<CloseShapeTool> closedShapeInnerObjects = camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects;
                 List<CloseShapeTool> closedShapeInnerObjects2 = camshapeTool1.CAMShapeParam.ClosedShapeInnerObjects;
                 return (closedShapeInnerObjects.IsNullOrEmpty() || closedShapeInnerObjects2.IsNullOrEmpty() || Smethod8(closedShapeInnerObjects, closedShapeInnerObjects2)) && result;
@@ -787,10 +796,10 @@ namespace SteelsCAM.CadCam
             List<IDrawObject> drawingObjects = closeShapeTool0.CloseShapeParam.DrawingObjects;
             ArgumentNullException.ThrowIfNull(closeShapeTool1);
             List<IDrawObject> drawingObjects2 = closeShapeTool1.CloseShapeParam.DrawingObjects;
-            return smethod_9(drawingObjects, drawingObjects2);
+            return Smethod9(drawingObjects, drawingObjects2);
         }
 
-        private static bool smethod_9(List<IDrawObject> list_0, List<IDrawObject> list_1)
+        private static bool Smethod9(List<IDrawObject> list_0, List<IDrawObject> list_1)
         {
             if (list_1.Count != list_0.Count)
             {
@@ -846,32 +855,11 @@ namespace SteelsCAM.CadCam
                     CloseShapeTool closedShapeOuterLayer = item.CAMShapeParam.ClosedShapeOuterLayer;
                     if (BevelShapeHelper.HasBevelParameters(closedShapeOuterLayer))
                     {
-                        List<IBevel> source = [.. from idrawObject_0 in closedShapeOuterLayer.CloseShapeParam.DrawingObjects
-                                               where idrawObject_0.ShapeParam.HasBevel()
-                                               select idrawObject_0.ShapeParam.Bevel];
-                        IEnumerable<Class2618<double, double, List<IBevel>>> enumerable = from ibevel_0 in source
-                                                                                          where ibevel_0.BottomAngle != 0.0 && ibevel_0.TopAngle == 0.0
-                                                                                          group ibevel_0 by new Class2617<double, double>(ibevel_0.BottomAngle, ibevel_0.BottomHeight) into igrouping_0
-                                                                                          select new Class2618<double, double, List<IBevel>>(igrouping_0.Key.BottomAngle, igrouping_0.Key.BottomHeight, [igrouping_0.FirstOrDefault()]);
-                        IEnumerable<Class2620<double, double, List<IBevel>>> enumerable2 = from ibevel_0 in source
-                                                                                           where ibevel_0.TopAngle != 0.0 && ibevel_0.BottomAngle == 0.0
-                                                                                           group ibevel_0 by new Class2619<double, double>(ibevel_0.TopAngle, ibevel_0.TopHeight) into igrouping_0
-                                                                                           select new Class2620<double, double, List<IBevel>>(igrouping_0.Key.TopAngle, igrouping_0.Key.TopHeight, [igrouping_0.FirstOrDefault()]);
-                        IEnumerable<Class2622<double, double, double, double, List<IBevel>>> enumerable3 = from ibevel_0 in source
-                                                                                                           where ibevel_0.TopAngle != 0.0 && ibevel_0.BottomAngle != 0.0
-                                                                                                           group ibevel_0 by new Class2621<double, double, double, double>(ibevel_0.TopAngle, ibevel_0.TopHeight, ibevel_0.BottomAngle, ibevel_0.BottomHeight) into igrouping_0
-                                                                                                           select new Class2622<double, double, double, double, List<IBevel>>(igrouping_0.Key.TopAngle, igrouping_0.Key.TopHeight, igrouping_0.Key.BottomAngle, igrouping_0.Key.BottomHeight, [igrouping_0.FirstOrDefault()]);
-                        foreach (Class2618<double, double, List<IBevel>> item2 in enumerable)
+                        (IEnumerable<IBevel> bottomOnly, IEnumerable<IBevel> topOnly, IEnumerable<IBevel> doubleSided) =
+                            GroupContourBevels(closedShapeOuterLayer);
+                        foreach (IBevel bevel in bottomOnly.Concat(topOnly).Concat(doubleSided))
                         {
-                            Smethod13(item.FamilyId, item.UniqueID, item2.Angles, ref dictionary_1);
-                        }
-                        foreach (Class2620<double, double, List<IBevel>> item3 in enumerable2)
-                        {
-                            Smethod13(item.FamilyId, item.UniqueID, item3.Angles, ref dictionary_1);
-                        }
-                        foreach (Class2622<double, double, double, double, List<IBevel>> item4 in enumerable3)
-                        {
-                            Smethod13(item.FamilyId, item.UniqueID, item4.Angles, ref dictionary_1);
+                            Smethod13(item.FamilyId, item.UniqueID, [bevel], ref dictionary_1);
                         }
                     }
                     Dictionary<string, List<IBevel>> dictionary2 = Smethod11([.. item.CAMShapeParam.ClosedShapeInnerObjects.Distinct(new CloseShapeEqualityComparer())]);
@@ -911,58 +899,54 @@ namespace SteelsCAM.CadCam
         {
             if (BevelShapeHelper.HasBevelParameters(closeShapeTool_0))
             {
-                List<IBevel> source = [.. from idrawObject_0 in closeShapeTool_0.CloseShapeParam.DrawingObjects
-                                       where idrawObject_0.ShapeParam.HasBevel()
-                                       select idrawObject_0.ShapeParam.Bevel];
-                IEnumerable<Class2618<double, double, List<IBevel>>> enumerable = from ibevel_0 in source
-                                                                                  where ibevel_0.BottomAngle != 0.0 && ibevel_0.TopAngle == 0.0
-                                                                                  group ibevel_0 by new Class2617<double, double>(ibevel_0.BottomAngle, ibevel_0.BottomHeight) into igrouping_0
-                                                                                  select new Class2618<double, double, List<IBevel>>(igrouping_0.Key.BottomAngle, igrouping_0.Key.BottomHeight, [igrouping_0.FirstOrDefault()]);
-                IEnumerable<Class2620<double, double, List<IBevel>>> enumerable2 = from ibevel_0 in source
-                                                                                   where ibevel_0.TopAngle != 0.0 && ibevel_0.BottomAngle == 0.0
-                                                                                   group ibevel_0 by new Class2619<double, double>(ibevel_0.TopAngle, ibevel_0.TopHeight) into igrouping_0
-                                                                                   select new Class2620<double, double, List<IBevel>>(igrouping_0.Key.TopAngle, igrouping_0.Key.TopHeight, [igrouping_0.FirstOrDefault()]);
-                IEnumerable<Class2622<double, double, double, double, List<IBevel>>> enumerable3 = from ibevel_0 in source
-                                                                                                   where ibevel_0.TopAngle != 0.0 && ibevel_0.BottomAngle != 0.0
-                                                                                                   group ibevel_0 by new Class2621<double, double, double, double>(ibevel_0.TopAngle, ibevel_0.TopHeight, ibevel_0.BottomAngle, ibevel_0.BottomHeight) into igrouping_0
-                                                                                                   select new Class2622<double, double, double, double, List<IBevel>>(igrouping_0.Key.TopAngle, igrouping_0.Key.TopHeight, igrouping_0.Key.BottomAngle, igrouping_0.Key.BottomHeight, [igrouping_0.FirstOrDefault()]);
-                List<IBevel> ienumerable_ = dictionary_0[closeShapeTool_0.FamilyId];
-                if (ienumerable_.IsNullOrEmpty())
+                (IEnumerable<IBevel> bottomOnly, IEnumerable<IBevel> topOnly, IEnumerable<IBevel> doubleSided) =
+                    GroupContourBevels(closeShapeTool_0);
+                string familyId = closeShapeTool_0.FamilyId;
+                List<IBevel> existing = dictionary_0[familyId];
+                if (existing.IsNullOrEmpty())
                 {
-                    _ = enumerable.Select(class2618_0 => class2618_0).ToList();
-                    foreach (Class2618<double, double, List<IBevel>> item in enumerable)
+                    foreach (IBevel bevel in bottomOnly.Concat(topOnly).Concat(doubleSided))
                     {
-                        Smethod14(closeShapeTool_0.FamilyId, item.Angles, ref dictionary_0);
-                    }
-                    foreach (Class2620<double, double, List<IBevel>> item2 in enumerable2)
-                    {
-                        Smethod14(closeShapeTool_0.FamilyId, item2.Angles, ref dictionary_0);
-                    }
-                    foreach (Class2622<double, double, double, double, List<IBevel>> item3 in enumerable3)
-                    {
-                        Smethod14(closeShapeTool_0.FamilyId, item3.Angles, ref dictionary_0);
+                        Smethod14(familyId, [bevel], ref dictionary_0);
                     }
                 }
                 else
                 {
-                    List<IBevel> list = dictionary_0[closeShapeTool_0.FamilyId];
-                    foreach (Class2618<double, double, List<IBevel>> item4 in enumerable)
+                    existing.AddRange(bottomOnly);
+                    existing.AddRange(topOnly);
+                    foreach (IBevel bevel in doubleSided)
                     {
-                        list.AddRange(item4.Angles);
-                        dictionary_0[closeShapeTool_0.FamilyId] = list;
-                    }
-                    foreach (Class2620<double, double, List<IBevel>> item5 in enumerable2)
-                    {
-                        list.AddRange(item5.Angles);
-                        dictionary_0[closeShapeTool_0.FamilyId] = list;
-                    }
-                    foreach (Class2622<double, double, double, double, List<IBevel>> item6 in enumerable3)
-                    {
-                        Smethod14(closeShapeTool_0.FamilyId, item6.Angles, ref dictionary_0);
+                        Smethod14(familyId, [bevel], ref dictionary_0);
                     }
                 }
             }
             return dictionary_0;
+        }
+
+        private static (IEnumerable<IBevel> BottomOnly, IEnumerable<IBevel> TopOnly, IEnumerable<IBevel> DoubleSided)
+            GroupContourBevels(CloseShapeTool contour)
+        {
+            List<IBevel> bevels = [];
+            foreach (IDrawObject shape in contour.CloseShapeParam.DrawingObjects)
+            {
+                IShapeParameter parameters = shape.ShapeParam;
+                if (parameters.HasBevel())
+                {
+                    bevels.Add(parameters.Bevel);
+                }
+            }
+
+            IEnumerable<IBevel> bottomOnly = bevels.Where(bevel => bevel.BottomAngle != 0.0 && bevel.TopAngle == 0.0)
+                .GroupBy(bevel => (bevel.BottomAngle, bevel.BottomHeight))
+                .Select(group => group.First());
+            IEnumerable<IBevel> topOnly = bevels.Where(bevel => bevel.TopAngle != 0.0 && bevel.BottomAngle == 0.0)
+                .GroupBy(bevel => (bevel.TopAngle, bevel.TopHeight))
+                .Select(group => group.First());
+            IEnumerable<IBevel> doubleSided = bevels.Where(bevel => bevel.TopAngle != 0.0 && bevel.BottomAngle != 0.0)
+                .GroupBy(bevel => (bevel.TopAngle, bevel.TopHeight, bevel.BottomAngle, bevel.BottomHeight))
+                .Select(group => group.First());
+
+            return (bottomOnly, topOnly, doubleSided);
         }
 
         private static void Smethod13(string string_2, string string_3, List<IBevel> list_0, ref Dictionary<string, Dictionary<string, List<IBevel>>> dictionary_0)
@@ -1142,7 +1126,7 @@ namespace SteelsCAM.CadCam
                     {
                         continue;
                     }
-                    IPartInfo partInfoFromData = PartPanelHelper.GetPartInfoFromData(cAMShapeTool.Data.ToString(), wpfcamCanvas_0);
+                    IPartInfo? partInfoFromData = PartPanelHelper.GetPartInfoFromData(cAMShapeTool.Data.ToString(), wpfcamCanvas_0);
                     if (partInfoFromData != null)
                     {
                         TimeSpan timeSpan = TimeSpan.Zero;
@@ -1173,7 +1157,7 @@ namespace SteelsCAM.CadCam
                 {
                     continue;
                 }
-                IPartInfo partInfoFromData2 = PartPanelHelper.GetPartInfoFromData(cAMShapeTool2.Data.ToString(), wpfcamCanvas_0);
+                IPartInfo? partInfoFromData2 = PartPanelHelper.GetPartInfoFromData(cAMShapeTool2.Data.ToString(), wpfcamCanvas_0);
                 if (partInfoFromData2 == null)
                 {
                     continue;
@@ -1259,7 +1243,7 @@ namespace SteelsCAM.CadCam
                 LeadPoint leadPoint = list_0[num];
                 if (leadPoint is InnerCloseShapeLeadPoint)
                 {
-                    TimeSpan timeSpan = smethod_24(CommonEnums.eOperationMode.Cutting, double_2, leadPoint, list_1);
+                    TimeSpan timeSpan = Smethod24(CommonEnums.eOperationMode.Cutting, double_2, leadPoint, list_1);
                     if (timeSpan != TimeSpan.Zero)
                     {
                         result = result.Add(timeSpan);
@@ -1268,7 +1252,7 @@ namespace SteelsCAM.CadCam
                 }
                 if (leadPoint is OpenShapeLeadPoint)
                 {
-                    TimeSpan timeSpan2 = smethod_24(CommonEnums.eOperationMode.OpenShape, double_2, leadPoint, list_1);
+                    TimeSpan timeSpan2 = Smethod24(CommonEnums.eOperationMode.OpenShape, double_2, leadPoint, list_1);
                     if (timeSpan2 != TimeSpan.Zero)
                     {
                         result = result.Add(timeSpan2);
@@ -1296,7 +1280,7 @@ namespace SteelsCAM.CadCam
                     }
                     else
                     {
-                        TimeSpan timeSpan4 = smethod_24(CommonEnums.eOperationMode.Cutting, double_2, leadPoint, list_1);
+                        TimeSpan timeSpan4 = Smethod24(CommonEnums.eOperationMode.Cutting, double_2, leadPoint, list_1);
                         if (timeSpan4 != TimeSpan.Zero)
                         {
                             result = result.Add(timeSpan4);
@@ -1318,7 +1302,7 @@ namespace SteelsCAM.CadCam
             return result;
         }
 
-        private static TimeSpan smethod_24(CommonEnums.eOperationMode eOperationMode_0, double double_2, LeadPoint leadPoint_0, List<CAMShapeTool> list_0)
+        private static TimeSpan Smethod24(CommonEnums.eOperationMode eOperationMode_0, double double_2, LeadPoint leadPoint_0, List<CAMShapeTool> list_0)
         {
             int num = 0;
             TimeSpan timeSpan;
@@ -1342,7 +1326,7 @@ namespace SteelsCAM.CadCam
         private static TimeSpan Smethod25(CommonEnums.eOperationMode eOperationMode_0, double double_2, LeadPoint leadPoint_0, CAMShapeTool camshapeTool_0)
         {
             Configuration configuration = Configuration.GetConfiguration();
-            CloseShapeTool closeShapeTool_ = Smethod28(leadPoint_0.OriginalDrawObject as CloseShapeTool, camshapeTool_0);
+            CloseShapeTool? closeShapeTool_ = Smethod28(leadPoint_0.OriginalDrawObject as CloseShapeTool, camshapeTool_0);
             ExportEssiCommand generateEssiCommandV = new();
             if (leadPoint_0 is BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint)
             {
@@ -1373,7 +1357,7 @@ namespace SteelsCAM.CadCam
             return Smethod27(eOperationMode_0, double_2, closeShapeTool_);
         }
 
-        private static TimeSpan Smethod27(CommonEnums.eOperationMode eOperationMode_0, double double_2, CloseShapeTool closeShapeTool_0)
+        private static TimeSpan Smethod27(CommonEnums.eOperationMode eOperationMode_0, double double_2, CloseShapeTool? closeShapeTool_0)
         {
             if (closeShapeTool_0 == null)
             {
@@ -1383,7 +1367,7 @@ namespace SteelsCAM.CadCam
             return TimeSpan.FromMinutes(num / double_2);
         }
 
-        private static CloseShapeTool? Smethod28(CloseShapeTool closeShapeTool_0, CAMShapeTool camshapeTool_0)
+        private static CloseShapeTool? Smethod28(CloseShapeTool? closeShapeTool_0, CAMShapeTool camshapeTool_0)
         {
             if (closeShapeTool_0 == null)
             {
@@ -1491,7 +1475,7 @@ namespace SteelsCAM.CadCam
             {
                 return num;
             }
-            List<RemnantHelper.Class2260> list = RemnantHelper.smethod_19(wpfcamCanvas_0.CanvasRect, [.. wpfcamCanvas_0.GetCamShapes()], wpfcamCanvas_0.RemnantShapes, list_0);
+            List<RemnantHelper.Class2260>? list = RemnantHelper.smethod_19(wpfcamCanvas_0.CanvasRect, [.. wpfcamCanvas_0.GetCamShapes()], wpfcamCanvas_0.RemnantShapes, list_0);
             if (list.IsNullOrEmpty())
             {
                 return num;

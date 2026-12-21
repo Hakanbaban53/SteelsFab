@@ -130,7 +130,7 @@ namespace SteelsCAM.CadCam
             ChildQuadrants.Add(quadrant1);
         }
 
-        public void AddObject(QuadrantDrawingObject quadrantDrawingObject0)
+        public void AddObject(QuadrantDrawingObject? quadrantDrawingObject0)
         {
             if (quadrantDrawingObject0 != null)
             {

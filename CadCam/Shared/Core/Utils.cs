@@ -162,13 +162,13 @@ namespace SteelsCAM.CadCam
             {
                 foreach (CAMShapeTool item in list0)
                 {
-                    smethod_4(wpfcamCanvas0, item, ref perimeterDetail_);
+                    Smethod4(wpfcamCanvas0, item, ref perimeterDetail_);
                 }
             }
-            List<CAMShapeTool> list = Smethod5(wpfcamCanvas0, camshapeTool0);
+            List<CAMShapeTool>? list = Smethod5(wpfcamCanvas0, camshapeTool0);
             if (list != null && list.Count > 0)
             {
-                smethod_3(wpfcamCanvas0, camshapeTool0, list, ref perimeterDetail_);
+                Smethod3(wpfcamCanvas0, camshapeTool0, list, ref perimeterDetail_);
             }
             return perimeterDetail_;
         }
@@ -317,7 +317,7 @@ namespace SteelsCAM.CadCam
             return double_0;
         }
 
-        private static void smethod_3(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, ref PerimeterDetail perimeterDetail_0)
+        private static void Smethod3(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool>? list_0, ref PerimeterDetail perimeterDetail_0)
         {
             if (list_0 == null)
             {
@@ -452,7 +452,7 @@ namespace SteelsCAM.CadCam
             return perimeterDetail;
         }
 
-        private static void smethod_4(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, ref PerimeterDetail perimeterDetail_0)
+        private static void Smethod4(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, ref PerimeterDetail perimeterDetail_0)
         {
             ToolPath toolPath = wpfcamCanvas_0.ToolPath;
             List<LeadPoint> list = [.. toolPath.Where(leadPoint => leadPoint is not OriginLeadPoint && leadPoint.CamShape != null && leadPoint.CamShape.UniqueID == camshapeTool_0.UniqueID)];
@@ -570,14 +570,14 @@ namespace SteelsCAM.CadCam
         public static int CalculateQuantity(CamCanvas wpfcamCanvas0, CAMShapeTool camshapeTool0, List<CAMShapeTool>? list0 = null)
         {
             int int_ = 0;
-            smethod_6(wpfcamCanvas0, camshapeTool0, ref int_);
-            smethod_7(wpfcamCanvas0, list0, ref int_);
-            List<CAMShapeTool> list_1 = Smethod5(wpfcamCanvas0, camshapeTool0);
+            Smethod6(wpfcamCanvas0, camshapeTool0, ref int_);
+            Smethod7(wpfcamCanvas0, list0, ref int_);
+            List<CAMShapeTool>? list_1 = Smethod5(wpfcamCanvas0, camshapeTool0);
             Smethod8(wpfcamCanvas0, camshapeTool0, list_1, ref int_);
             return int_;
         }
 
-        private static void smethod_6(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, ref int int_0)
+        private static void Smethod6(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, ref int int_0)
         {
             List<CAMShapeTool> list = [.. from cAMShapeTool in wpfcamCanvas_0.GetCurrentCamShapes()
                                        where cAMShapeTool.Id == camshapeTool_0.Id
@@ -603,7 +603,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static void smethod_7(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0, ref int int_0)
+        private static void Smethod7(CamCanvas wpfcamCanvas_0, List<CAMShapeTool>? list_0, ref int int_0)
         {
             if (list_0 == null)
             {
@@ -628,7 +628,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static void Smethod8(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, ref int int_0)
+        private static void Smethod8(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool>? list_0, ref int int_0)
         {
             if (list_0 == null)
             {
@@ -670,14 +670,14 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static double CalculatePerimeter(IDrawObject idrawObject0)
+        public static double CalculatePerimeter(IDrawObject? idrawObject0)
         {
             if (idrawObject0 == null)
             {
                 return 0.0;
             }
             double num = 0.0;
-            switch (idrawObject0.ObjectType)
+            switch (idrawObject0)
             {
                 default:
                     {
@@ -688,21 +688,21 @@ namespace SteelsCAM.CadCam
                         }
                         break;
                     }
-                case CommonEnums.eShape.Curve:
+                case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
                     {
-                        CurveTool curveTool = (CurveTool)idrawObject0;
+                        CurveTool curveTool = curve;
                         num = Math.Abs(curveTool.CurveParam.SweepAngle) / 360.0 * 2.0 * Math.PI * curveTool.CurveParam.Radius;
                         break;
                     }
-                case CommonEnums.eShape.Line:
+                case { ObjectType: CommonEnums.eShape.Line }:
                     num = PointHelper.Distance(idrawObject0.ShapeParam.Points[0], idrawObject0.ShapeParam.Points[1]);
                     break;
-                case CommonEnums.eShape.Circle:
-                    num = Math.PI * 2.0 * ((CircleTool)idrawObject0).CircleParam.Radius;
+                case CircleTool circle when circle.ObjectType == CommonEnums.eShape.Circle:
+                    num = Math.PI * 2.0 * circle.CircleParam.Radius;
                     break;
-                case CommonEnums.eShape.Arc:
+                case ArcTool arc when arc.ObjectType == CommonEnums.eShape.Arc:
                     {
-                        ArcTool arcTool = (ArcTool)idrawObject0;
+                        ArcTool arcTool = arc;
                         num = arcTool.ArcParam.SweepAngle / 360.0 * 2.0 * Math.PI * arcTool.ArcParam.Radius;
                         break;
                     }
@@ -813,7 +813,7 @@ namespace SteelsCAM.CadCam
                         int num3 = num - i;
                         if (num3 > int0)
                         {
-                            num3 = smethod_9(string0, i, int0);
+                            num3 = Smethod9(string0, i, int0);
                         }
                         _ = stringBuilder.Append(string0, i, num3);
                         _ = stringBuilder.Append(Environment.NewLine);
@@ -832,7 +832,7 @@ namespace SteelsCAM.CadCam
             return stringBuilder.ToString();
         }
 
-        private static int smethod_9(string string_0, int int_0, int int_1)
+        private static int Smethod9(string string_0, int int_0, int int_1)
         {
             int num = int_1;
             while (num >= 0 && !char.IsWhiteSpace(string_0[int_0 + num]))

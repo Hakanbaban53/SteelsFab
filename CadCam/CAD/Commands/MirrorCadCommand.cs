@@ -50,7 +50,7 @@ namespace SteelsCAM.CadCam.Command
                         _ = SelectAxisPointAsync();
                         break;
                     case CommandEnums.CommandSenderType.MouseMove:
-                        method_2();
+                        Method2();
                         break;
                     case CommandEnums.CommandSenderType.MouseUp:
                     case CommandEnums.CommandSenderType.MouseDownRight:
@@ -176,7 +176,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_2()
+        private void Method2()
         {
             if (CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step2)
             {

@@ -27,7 +27,7 @@ namespace SteelsCAM.CadCam
             return new("STEELSCAM_" + name.TrimStart('*'));
         }
 
-        internal static void AddEntity(this DxfDocument document, EntityObject entity)
+        internal static void AddEntity(this DxfDocument document, EntityObject? entity)
         {
             if (entity == null)
             {

@@ -245,7 +245,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private async Task<bool> ValidateStockSelection()
         {
             Dictionary<int, string> machineMastersMachineNames = MachineMasterDataProvider.GetMachineMastersMachineNames();
-            if (!method_3(machineMastersMachineNames, out bool bool_, out string string_))
+            if (!Method3(machineMastersMachineNames, out bool bool_, out string string_))
             {
                 string? uIMessage = CustomResourceManager.GetUIMessage("VALUE_NOT_FOUND_DATABASE");
                 _ = await ShowMessage(string.Format(CultureInfo.CurrentCulture, uIMessage, SelectedStockSheetInfo.MachineName, SelectedStockSheetInfo.MachineId), CustomResourceManager.GetUIMessage("NOT_FOUND"), MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(false);
@@ -253,7 +253,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
 
             Dictionary<int, string> materialMasterByMachineId = MaterialMasterDataProvider.Instance.GetMaterialMasterByMachineId(SelectedStockSheetInfo.MachineId);
-            if (!method_4(materialMasterByMachineId, SelectedStockSheetInfo, out bool bool_2, out string string_2))
+            if (!Method4(materialMasterByMachineId, SelectedStockSheetInfo, out bool bool_2, out string string_2))
             {
                 string? uIMessage2 = CustomResourceManager.GetUIMessage("VALUE_NOT_FOUND_DATABASE4");
                 _ = await ShowMessage(string.Format(CultureInfo.CurrentCulture, uIMessage2, SelectedStockSheetInfo.MaterialName, SelectedStockSheetInfo.MachineName, SelectedStockSheetInfo.MachineId, SelectedStockSheetInfo.MaterialId), CustomResourceManager.GetUIMessage("NOT_FOUND"), MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(false);
@@ -296,7 +296,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
             }
             Dictionary<int, string> materialTypeNames = MaterialTypeDataProvider.Instance.GetMaterialTypeNames(SelectedStockSheetInfo.MaterialId, SelectedStockSheetInfo.MaterialThicknessId);
-            if (!method_5(materialTypeNames))
+            if (!Method5(materialTypeNames))
             {
                 string? uIMessage8 = CustomResourceManager.GetUIMessage("VALUE_NOT_FOUND_DATABASE5");
                 _ = await ShowMessage(string.Format(CultureInfo.CurrentCulture, uIMessage8, SelectedStockSheetInfo.MaterialName, SelectedStockSheetInfo.MaterialThickness), CustomResourceManager.GetUIMessage("NOT_FOUND"), MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(false);
@@ -305,7 +305,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return true;
         }
 
-        private bool method_3(Dictionary<int, string> dictionary_0, out bool bool_2, out string string_0)
+        private bool Method3(Dictionary<int, string> dictionary_0, out bool bool_2, out string string_0)
         {
             bool_2 = true;
             string_0 = string.Empty;
@@ -324,7 +324,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return false;
         }
 
-        private static bool method_4(Dictionary<int, string> dictionary_0, StockSheetInfo stockSheetInfo_0, out bool bool_2, out string string_0)
+        private static bool Method4(Dictionary<int, string> dictionary_0, StockSheetInfo stockSheetInfo_0, out bool bool_2, out string string_0)
         {
             bool_2 = true;
             string_0 = string.Empty;
@@ -343,7 +343,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return false;
         }
 
-        private static bool method_5(Dictionary<int, string> dictionary_0)
+        private static bool Method5(Dictionary<int, string> dictionary_0)
         {
             return dictionary_0.Count != 0;
         }
@@ -467,7 +467,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void btnMirrorH_Click(object sender, RoutedEventArgs e)
         {
-            if (method_11())
+            if (Method11())
             {
                 RectangleF rectangleF_ = new(0.0, 0.0, SelectedStockSheetInfo.Width, SelectedStockSheetInfo.Height);
                 if (SelectedStockSheetInfo is StockUsedSheetInfo)
@@ -475,7 +475,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     StockUsedSheetInfo? stockUsedSheetInfo = SelectedStockSheetInfo as StockUsedSheetInfo;
                     StockUsedPortionInfo usedPortionInfo = stockUsedSheetInfo.UsedPortionInfo;
                     method_8(stockUsedSheetInfo.RemnantMarkingTexts, CommonEnums.eFlipType.YFlip, rectangleF_);
-                    method_9(usedPortionInfo, CommonEnums.eFlipType.YFlip, rectangleF_);
+                    Method9(usedPortionInfo, CommonEnums.eFlipType.YFlip, rectangleF_);
                 }
                 RefreshPreview();
                 bool_0 = true;
@@ -485,14 +485,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void btnMirrorV_Click(object sender, RoutedEventArgs e)
         {
-            if (method_11())
+            if (Method11())
             {
                 RectangleF rectangleF_ = new(0.0, 0.0, SelectedStockSheetInfo.Width, SelectedStockSheetInfo.Height);
                 if (SelectedStockSheetInfo is StockUsedSheetInfo)
                 {
                     StockUsedSheetInfo? stockUsedSheetInfo = SelectedStockSheetInfo as StockUsedSheetInfo;
                     StockUsedPortionInfo usedPortionInfo = stockUsedSheetInfo.UsedPortionInfo;
-                    method_9(usedPortionInfo, CommonEnums.eFlipType.XFlip, rectangleF_);
+                    Method9(usedPortionInfo, CommonEnums.eFlipType.XFlip, rectangleF_);
                     method_8(stockUsedSheetInfo.RemnantMarkingTexts, CommonEnums.eFlipType.XFlip, rectangleF_);
                 }
                 RefreshPreview();
@@ -503,7 +503,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void btnRotateCW_Click(object sender, RoutedEventArgs e)
         {
-            if (!method_11())
+            if (!Method11())
             {
                 return;
             }
@@ -514,10 +514,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 StockUsedSheetInfo? stockUsedSheetInfo = SelectedStockSheetInfo as StockUsedSheetInfo;
                 StockUsedPortionInfo usedPortionInfo = stockUsedSheetInfo.UsedPortionInfo;
-                method_10(usedPortionInfo, num, unitPoint_);
+                Method10(usedPortionInfo, num, unitPoint_);
                 if (!stockUsedSheetInfo.RemnantMarkingTexts.IsNullOrEmpty())
                 {
-                    method_7(stockUsedSheetInfo.RemnantMarkingTexts, num, unitPoint_);
+                    Method7(stockUsedSheetInfo.RemnantMarkingTexts, num, unitPoint_);
                 }
             }
             RefreshPreview();
@@ -527,7 +527,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void btnRotateCCW_Click(object sender, RoutedEventArgs e)
         {
-            if (!method_11())
+            if (!Method11())
             {
                 return;
             }
@@ -538,10 +538,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 StockUsedSheetInfo? stockUsedSheetInfo = SelectedStockSheetInfo as StockUsedSheetInfo;
                 StockUsedPortionInfo usedPortionInfo = stockUsedSheetInfo.UsedPortionInfo;
-                method_10(usedPortionInfo, num, unitPoint_);
+                Method10(usedPortionInfo, num, unitPoint_);
                 if (!stockUsedSheetInfo.RemnantMarkingTexts.IsNullOrEmpty())
                 {
-                    method_7(stockUsedSheetInfo.RemnantMarkingTexts, num, unitPoint_);
+                    Method7(stockUsedSheetInfo.RemnantMarkingTexts, num, unitPoint_);
                 }
             }
             RefreshPreview();
@@ -549,13 +549,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             btnSave.IsEnabled = true;
         }
 
-        private void method_7(List<RemnantTextMarkInfo> list_0, double double_0, UnitPoint unitPoint_0)
+        private void Method7(List<RemnantTextMarkInfo> list_0, double double_0, UnitPoint unitPoint_0)
         {
             if (list_0.IsNullOrEmpty())
             {
                 return;
             }
-            List<TextMarkTool>? list = preview.RemnantTextTools ?? global::SteelsCAM.CadCam.CAM.DrawingDialogs.StockSheetPreview.GetRemnantTextTools(list_0);
+            List<TextMarkTool>? list = preview.RemnantTextTools ?? CAM.DrawingDialogs.StockSheetPreview.GetRemnantTextTools(list_0);
             if (list.IsNullOrEmpty())
             {
                 return;
@@ -578,7 +578,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return;
             }
             double axisForFlip = MirrorHelper.GetAxisForFlip(eFlipType_0, rectangleF_0);
-            List<TextMarkTool>? list = preview.RemnantTextTools ?? global::SteelsCAM.CadCam.CAM.DrawingDialogs.StockSheetPreview.GetRemnantTextTools(list_0);
+            List<TextMarkTool>? list = preview.RemnantTextTools ?? CAM.DrawingDialogs.StockSheetPreview.GetRemnantTextTools(list_0);
             if (list.IsNullOrEmpty())
             {
                 return;
@@ -625,13 +625,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             preview.RemnantTextTools = list;
         }
 
-        private static void method_9(StockUsedPortionInfo stockUsedPortionInfo_0, CommonEnums.eFlipType eFlipType_0, RectangleF rectangleF_0)
+        private static void Method9(StockUsedPortionInfo stockUsedPortionInfo_0, CommonEnums.eFlipType eFlipType_0, RectangleF rectangleF_0)
         {
             MirrorHelper.MirrorDrawingObjects(stockUsedPortionInfo_0.GetUsedSheetDrawObjs(), eFlipType_0, rectangleF_0);
             stockUsedPortionInfo_0.UsedSheetPoints = [.. stockUsedPortionInfo_0.UsedSheetPoints.Select(list_0 => MirrorHelper.MirrorPoints(list_0, eFlipType_0, rectangleF_0))];
         }
 
-        private static void method_10(StockUsedPortionInfo stockUsedPortionInfo_0, double double_0, UnitPoint unitPoint_0)
+        private static void Method10(StockUsedPortionInfo stockUsedPortionInfo_0, double double_0, UnitPoint unitPoint_0)
         {
             List<List<UnitPoint>> usedSheetPoints = stockUsedPortionInfo_0.UsedSheetPoints;
             usedSheetPoints = [.. usedSheetPoints.Select(list_0 => list_0.Select(unitPoint_1 =>
@@ -647,7 +647,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             });
         }
 
-        private bool method_11()
+        private bool Method11()
         {
             return SelectedStockSheetInfo != null;
         }

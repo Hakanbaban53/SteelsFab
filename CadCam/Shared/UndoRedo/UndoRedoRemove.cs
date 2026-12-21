@@ -65,7 +65,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         public bool DoRedo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            if (method_2(canvas.DataModel))
+            if (Method2(canvas.DataModel))
             {
                 if (canvas is CamCanvas camCanvas)
                 {
@@ -98,7 +98,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             return true;
         }
 
-        private bool method_2(IModel imodel_0)
+        private bool Method2(IModel imodel_0)
         {
             foreach (KeyValuePair<ICanvasLayer, List<IDrawObject>> drawObj in _drawObjs)
             {

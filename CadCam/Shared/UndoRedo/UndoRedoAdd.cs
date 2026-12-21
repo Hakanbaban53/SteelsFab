@@ -59,8 +59,8 @@ namespace SteelsCAM.CadCam.UndoRedo
                     IEnumerable<CAMShapeTool> ienumerable_ = _drawObjects.OfType<CAMShapeTool>();
                     if (!ienumerable_.IsNullOrEmpty())
                     {
-                        method_2(wpfcamCanvas_, ienumerable_);
-                        method_4(bool_0: true, wpfcamCanvas_, ienumerable_);
+                        Method2(wpfcamCanvas_, ienumerable_);
+                        Method4(bool_0: true, wpfcamCanvas_, ienumerable_);
                     }
                 }
                 return true;
@@ -83,8 +83,8 @@ namespace SteelsCAM.CadCam.UndoRedo
                     IEnumerable<CAMShapeTool> ienumerable_ = _drawObjects.OfType<CAMShapeTool>();
                     if (!ienumerable_.IsNullOrEmpty())
                     {
-                        method_3(wpfcamCanvas_);
-                        method_4(bool_0: false, wpfcamCanvas_, ienumerable_);
+                        Method3(wpfcamCanvas_);
+                        Method4(bool_0: false, wpfcamCanvas_, ienumerable_);
                     }
                 }
                 return true;
@@ -112,7 +112,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             return true;
         }
 
-        private void method_2(CamCanvas wpfcamCanvas_0, IEnumerable<CAMShapeTool> ienumerable_0)
+        private void Method2(CamCanvas wpfcamCanvas_0, IEnumerable<CAMShapeTool> ienumerable_0)
         {
             _leadObjs = [.. from camshapeTool_0 in ienumerable_0
                          select wpfcamCanvas_0.ToolPath.FindAll(leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID) into list_0
@@ -129,7 +129,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             });
         }
 
-        private void method_3(CamCanvas wpfcamCanvas_0)
+        private void Method3(CamCanvas wpfcamCanvas_0)
         {
             if (_leadObjs.IsNullOrEmpty())
             {
@@ -145,7 +145,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             _leadObjs.Clear();
         }
 
-        private static void method_4(bool bool_0, CamCanvas wpfcamCanvas_0, IEnumerable<CAMShapeTool> ienumerable_0)
+        private static void Method4(bool bool_0, CamCanvas wpfcamCanvas_0, IEnumerable<CAMShapeTool> ienumerable_0)
         {
             wpfcamCanvas_0.RaiseUndoRedoPartsQuantityChanged(ienumerable_0, !bool_0);
         }

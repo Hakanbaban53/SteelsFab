@@ -91,31 +91,31 @@ namespace SteelsCAM.CadCam.Command
             switch (SelectedObjectToTrim.ObjectType)
             {
                 case CommonEnums.eShape.Line:
-                    method_3();
+                    Method3();
                     break;
                 case CommonEnums.eShape.Rectangle:
-                    method_6();
+                    Method6();
                     break;
                 case CommonEnums.eShape.Ellipse:
-                    method_9();
+                    Method9();
                     break;
                 case CommonEnums.eShape.PolyLine:
                     method_8();
                     break;
                 case CommonEnums.eShape.Polygon:
-                    method_7();
+                    Method7();
                     break;
                 case CommonEnums.eShape.Arc2:
                 case CommonEnums.eShape.Arc3:
-                    method_4();
+                    Method4();
                     break;
                 case CommonEnums.eShape.Circle:
                 case CommonEnums.eShape.Arc:
                 case CommonEnums.eShape.Curve:
-                    method_5();
+                    Method5();
                     break;
                 case CommonEnums.eShape.Spline:
-                    method_2();
+                    Method2();
                     break;
                 case CommonEnums.eShape.Text:
                 case CommonEnums.eShape.ClosedShape:
@@ -131,7 +131,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_2()
+        private void Method2()
         {
             SplineTool? splineTool = SelectedObjectToTrim as SplineTool;
             List<UnitPoint> splinePoints = splineTool.SplineParam.SplinePoints;
@@ -139,10 +139,10 @@ namespace SteelsCAM.CadCam.Command
             List<IDrawObject> list = [polyLine];
             List<IDrawObject> ienumerable_ = CorrectContourCommand.CorrectShapesForCam(list);
             List<IDrawObject> list_ = [.. GetObjectInLineCurveForm(ienumerable_)];
-            method_10(list_, polyLine);
+            Method10(list_, polyLine);
         }
 
-        private void method_3()
+        private void Method3()
         {
             List<LineParameter> list = method_12(SelectedObjectToTrim as LineTool);
             if (list.Count == 0)
@@ -209,7 +209,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DoInvalidate();
         }
 
-        private void method_4()
+        private void Method4()
         {
             CommonEnums.eShape objectType = SelectedObjectToTrim.ObjectType;
             if (objectType is not CommonEnums.eShape.Arc2 and not CommonEnums.eShape.Arc3)
@@ -217,7 +217,7 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             Arc3Tool? arc3Tool = SelectedObjectToTrim as Arc3Tool;
-            List<Arc3Parameter> list = method_14(arc3Tool);
+            List<Arc3Parameter> list = Method14(arc3Tool);
             if (list.Count == 0)
             {
                 return;
@@ -285,12 +285,12 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DoInvalidate();
         }
 
-        private void method_5()
+        private void Method5()
         {
             List<ArcParameter> list = SelectedObjectToTrim.ObjectType switch
             {
-                CommonEnums.eShape.Circle => method_16(SelectedObjectToTrim as CircleTool),
-                CommonEnums.eShape.Arc => method_13(SelectedObjectToTrim as ArcTool),
+                CommonEnums.eShape.Circle => Method16(SelectedObjectToTrim as CircleTool),
+                CommonEnums.eShape.Arc => Method13(SelectedObjectToTrim as ArcTool),
                 CommonEnums.eShape.Line => throw new NotImplementedException(),
                 CommonEnums.eShape.Rectangle => throw new NotImplementedException(),
                 CommonEnums.eShape.Ellipse => throw new NotImplementedException(),
@@ -400,7 +400,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DoInvalidate();
         }
 
-        private void method_6()
+        private void Method6()
         {
             RectangleTool? item = SelectedObjectToTrim as RectangleTool;
             List<IDrawObject> list = [item];
@@ -413,10 +413,10 @@ namespace SteelsCAM.CadCam.Command
             });
             list_0.Add(list_0[0]);
             PolyLineTool polyLineTool_ = (PolyLineTool)ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(list_0));
-            method_10(objectInLineCurveForm, polyLineTool_);
+            Method10(objectInLineCurveForm, polyLineTool_);
         }
 
-        private void method_7()
+        private void Method7()
         {
             PolygonTool? item = SelectedObjectToTrim as PolygonTool;
             List<IDrawObject> list = [item];
@@ -429,7 +429,7 @@ namespace SteelsCAM.CadCam.Command
             });
             list_0.Add(list_0[0]);
             PolyLineTool polyLineTool_ = (PolyLineTool)ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(list_0));
-            method_10(objectInLineCurveForm, polyLineTool_);
+            Method10(objectInLineCurveForm, polyLineTool_);
         }
 
         private void method_8()
@@ -438,10 +438,10 @@ namespace SteelsCAM.CadCam.Command
             List<IDrawObject> list = [polyLineTool];
             List<IDrawObject> ienumerable_ = list;
             List<IDrawObject> list_ = [.. GetObjectInLineCurveForm(ienumerable_)];
-            method_10(list_, polyLineTool);
+            Method10(list_, polyLineTool);
         }
 
-        private void method_9()
+        private void Method9()
         {
             EllipseTool? item = SelectedObjectToTrim as EllipseTool;
             List<IDrawObject> list = [item];
@@ -454,10 +454,10 @@ namespace SteelsCAM.CadCam.Command
             });
             list_0.Add(list_0[0]);
             PolyLineTool polyLineTool_ = (PolyLineTool)ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(list_0));
-            method_10(objectInLineCurveForm, polyLineTool_);
+            Method10(objectInLineCurveForm, polyLineTool_);
         }
 
-        private void method_10(List<IDrawObject> list_1, PolyLineTool polyLineTool_0)
+        private void Method10(List<IDrawObject> list_1, PolyLineTool polyLineTool_0)
         {
             ShapeHelper.ArrangeShapesInStartEndFormat(ref list_1);
             List<IShapeParameter> list = [];
@@ -506,32 +506,32 @@ namespace SteelsCAM.CadCam.Command
                 {
                     break;
                 }
-                if (polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => method_17(unitPoint_0, lineTool_0.LineParam.StartPoint)))
+                if (polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => Method17(unitPoint_0, lineTool_0.LineParam.StartPoint)))
                 {
-                    if (method_17(line.LineParam.StartPoint, lineTool_0.LineParam.StartPoint) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => method_17(unitPoint_0, line.LineParam.StartPoint)))
+                    if (Method17(line.LineParam.StartPoint, lineTool_0.LineParam.StartPoint) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => Method17(unitPoint_0, line.LineParam.StartPoint)))
                     {
                         lineTool_0 = line;
                         num3 = num4;
                         continue;
                     }
-                    if (method_17(line.LineParam.EndPoint, lineTool_0.LineParam.StartPoint) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => method_17(unitPoint_0, line.LineParam.EndPoint)))
+                    if (Method17(line.LineParam.EndPoint, lineTool_0.LineParam.StartPoint) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => Method17(unitPoint_0, line.LineParam.EndPoint)))
                     {
                         lineTool_0 = line;
                         num3 = num4;
                         continue;
                     }
                 }
-                if (!polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => method_17(unitPoint_0, lineTool_0.LineParam.EndPoint)))
+                if (!polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => Method17(unitPoint_0, lineTool_0.LineParam.EndPoint)))
                 {
                     break;
                 }
-                if (method_17(line.LineParam.StartPoint, lineTool_0.LineParam.EndPoint) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => unitPoint_0.IsEqual(line.LineParam.StartPoint)) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => unitPoint_0.IsEqual(line.LineParam.StartPoint)))
+                if (Method17(line.LineParam.StartPoint, lineTool_0.LineParam.EndPoint) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => unitPoint_0.IsEqual(line.LineParam.StartPoint)) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => unitPoint_0.IsEqual(line.LineParam.StartPoint)))
                 {
                     lineTool_0 = line;
                     num3 = num4;
                     continue;
                 }
-                if (!method_17(line.LineParam.EndPoint, lineTool_0.LineParam.EndPoint) || !polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => method_17(unitPoint_0, line.LineParam.EndPoint)))
+                if (!Method17(line.LineParam.EndPoint, lineTool_0.LineParam.EndPoint) || !polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => Method17(unitPoint_0, line.LineParam.EndPoint)))
                 {
                     break;
                 }
@@ -547,32 +547,32 @@ namespace SteelsCAM.CadCam.Command
                     {
                         break;
                     }
-                    if (polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => method_17(unitPoint_0, lineTool_0.LineParam.StartPoint)))
+                    if (polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => Method17(unitPoint_0, lineTool_0.LineParam.StartPoint)))
                     {
-                        if (method_17(line2.LineParam.StartPoint, lineTool_0.LineParam.StartPoint) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => method_17(unitPoint_0, line2.LineParam.StartPoint)))
+                        if (Method17(line2.LineParam.StartPoint, lineTool_0.LineParam.StartPoint) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => Method17(unitPoint_0, line2.LineParam.StartPoint)))
                         {
                             lineTool_0 = list_2[num5] as LineTool;
                             list_2.RemoveAt(num5);
                             continue;
                         }
-                        if (method_17(line2.LineParam.EndPoint, lineTool_0.LineParam.StartPoint) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => method_17(unitPoint_0, line2.LineParam.EndPoint)))
+                        if (Method17(line2.LineParam.EndPoint, lineTool_0.LineParam.StartPoint) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => Method17(unitPoint_0, line2.LineParam.EndPoint)))
                         {
                             lineTool_0 = list_2[num5] as LineTool;
                             list_2.RemoveAt(num5);
                             continue;
                         }
                     }
-                    if (!polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => method_17(unitPoint_0, lineTool_0.LineParam.EndPoint)))
+                    if (!polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => Method17(unitPoint_0, lineTool_0.LineParam.EndPoint)))
                     {
                         break;
                     }
-                    if (method_17(line2.LineParam.StartPoint, lineTool_0.LineParam.EndPoint) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => method_17(unitPoint_0, line2.LineParam.StartPoint)))
+                    if (Method17(line2.LineParam.StartPoint, lineTool_0.LineParam.EndPoint) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => Method17(unitPoint_0, line2.LineParam.StartPoint)))
                     {
                         lineTool_0 = list_2[num5] as LineTool;
                         list_2.RemoveAt(num5);
                         continue;
                     }
-                    if (!method_17(line2.LineParam.EndPoint, lineTool_0.LineParam.EndPoint) || !polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => method_17(unitPoint_0, line2.LineParam.EndPoint)))
+                    if (!Method17(line2.LineParam.EndPoint, lineTool_0.LineParam.EndPoint) || !polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => Method17(unitPoint_0, line2.LineParam.EndPoint)))
                     {
                         break;
                     }
@@ -593,32 +593,32 @@ namespace SteelsCAM.CadCam.Command
                 {
                     break;
                 }
-                if (polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => method_17(unitPoint_0, lineTool_0.LineParam.StartPoint)))
+                if (polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => Method17(unitPoint_0, lineTool_0.LineParam.StartPoint)))
                 {
-                    if (method_17(line3.LineParam.StartPoint, lineTool_0.LineParam.StartPoint) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => method_17(unitPoint_0, line3.LineParam.StartPoint)))
+                    if (Method17(line3.LineParam.StartPoint, lineTool_0.LineParam.StartPoint) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => Method17(unitPoint_0, line3.LineParam.StartPoint)))
                     {
                         lineTool_0 = line3;
                         num6 = num7;
                         continue;
                     }
-                    if (method_17(line3.LineParam.EndPoint, lineTool_0.LineParam.StartPoint) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => method_17(unitPoint_0, line3.LineParam.EndPoint)))
+                    if (Method17(line3.LineParam.EndPoint, lineTool_0.LineParam.StartPoint) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => Method17(unitPoint_0, line3.LineParam.EndPoint)))
                     {
                         lineTool_0 = line3;
                         num6 = num7;
                         continue;
                     }
                 }
-                if (!polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => method_17(unitPoint_0, lineTool_0.LineParam.EndPoint)))
+                if (!polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => Method17(unitPoint_0, lineTool_0.LineParam.EndPoint)))
                 {
                     break;
                 }
-                if (method_17(line3.LineParam.StartPoint, lineTool_0.LineParam.EndPoint) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => method_17(unitPoint_0, line3.LineParam.StartPoint)))
+                if (Method17(line3.LineParam.StartPoint, lineTool_0.LineParam.EndPoint) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => Method17(unitPoint_0, line3.LineParam.StartPoint)))
                 {
                     lineTool_0 = line3;
                     num6 = num7;
                     continue;
                 }
-                if (!method_17(line3.LineParam.EndPoint, lineTool_0.LineParam.EndPoint) || !polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => method_17(unitPoint_0, line3.LineParam.EndPoint)))
+                if (!Method17(line3.LineParam.EndPoint, lineTool_0.LineParam.EndPoint) || !polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => Method17(unitPoint_0, line3.LineParam.EndPoint)))
                 {
                     break;
                 }
@@ -635,9 +635,9 @@ namespace SteelsCAM.CadCam.Command
                     {
                         break;
                     }
-                    if (polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => method_17(unitPoint_0, lineTool_0.LineParam.StartPoint)))
+                    if (polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => Method17(unitPoint_0, lineTool_0.LineParam.StartPoint)))
                     {
-                        if (method_17(line4.LineParam.StartPoint, lineTool_0.LineParam.StartPoint) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => method_17(unitPoint_0, line4.LineParam.StartPoint)))
+                        if (Method17(line4.LineParam.StartPoint, lineTool_0.LineParam.StartPoint) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => Method17(unitPoint_0, line4.LineParam.StartPoint)))
                         {
                             lineTool_0 = list_2[num8] as LineTool;
                             list_2.RemoveAt(num8);
@@ -648,7 +648,7 @@ namespace SteelsCAM.CadCam.Command
                             num8--;
                             continue;
                         }
-                        if (method_17(line4.LineParam.EndPoint, lineTool_0.LineParam.StartPoint) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => method_17(unitPoint_0, line4.LineParam.EndPoint)))
+                        if (Method17(line4.LineParam.EndPoint, lineTool_0.LineParam.StartPoint) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => Method17(unitPoint_0, line4.LineParam.EndPoint)))
                         {
                             lineTool_0 = list_2[num8] as LineTool;
                             list_2.RemoveAt(num8);
@@ -660,11 +660,11 @@ namespace SteelsCAM.CadCam.Command
                             continue;
                         }
                     }
-                    if (!polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => method_17(unitPoint_0, lineTool_0.LineParam.EndPoint)))
+                    if (!polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => Method17(unitPoint_0, lineTool_0.LineParam.EndPoint)))
                     {
                         break;
                     }
-                    if (method_17(line4.LineParam.StartPoint, lineTool_0.LineParam.EndPoint) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => method_17(unitPoint_0, line4.LineParam.StartPoint)))
+                    if (Method17(line4.LineParam.StartPoint, lineTool_0.LineParam.EndPoint) && polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => Method17(unitPoint_0, line4.LineParam.StartPoint)))
                     {
                         lineTool_0 = list_2[num8] as LineTool;
                         list_2.RemoveAt(num8);
@@ -675,7 +675,7 @@ namespace SteelsCAM.CadCam.Command
                         num8--;
                         continue;
                     }
-                    if (!method_17(line4.LineParam.EndPoint, lineTool_0.LineParam.EndPoint) || !polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => method_17(unitPoint_0, line4.LineParam.EndPoint)))
+                    if (!Method17(line4.LineParam.EndPoint, lineTool_0.LineParam.EndPoint) || !polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => Method17(unitPoint_0, line4.LineParam.EndPoint)))
                     {
                         break;
                     }
@@ -702,7 +702,7 @@ namespace SteelsCAM.CadCam.Command
             int int_0;
             for (int_0 = 1; int_0 < list_3.Count - 1; int_0++)
             {
-                if (!polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => method_17(unitPoint_0, list_3[int_0])))
+                if (!polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => Method17(unitPoint_0, list_3[int_0])))
                 {
                     list_3.RemoveAt(int_0);
                     int_0--;
@@ -721,7 +721,7 @@ namespace SteelsCAM.CadCam.Command
             int int_1;
             for (int_1 = 1; int_1 < list_4.Count - 1; int_1++)
             {
-                if (!polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => method_17(unitPoint_0, list_4[int_1])))
+                if (!polyLineTool_0.PolyLineParam.Points.Any(unitPoint_0 => Method17(unitPoint_0, list_4[int_1])))
                 {
                     list_4.RemoveAt(int_1);
                     int_1--;
@@ -729,11 +729,11 @@ namespace SteelsCAM.CadCam.Command
             }
             if (list_3.Count != 0 || list_4.Count != 0)
             {
-                method_11([list_3, list_4]);
+                Method11([list_3, list_4]);
             }
         }
 
-        private void method_11(IEnumerable<List<UnitPoint>> ienumerable_0)
+        private void Method11(IEnumerable<List<UnitPoint>> ienumerable_0)
         {
             CurrentCanvas.DataModel.UndoRedoBuffer.CanCapture = false;
             CurrentCanvas.DataModel.DeleteObject(SelectedObjectToTrim);
@@ -868,7 +868,7 @@ namespace SteelsCAM.CadCam.Command
                                     unitPoint = lineParameter.EndPoint;
                                 }
                             }
-                            if (!method_17(unitPoint, lineTool_1.LineParam.StartPoint) && !method_17(unitPoint, lineTool_1.LineParam.EndPoint))
+                            if (!Method17(unitPoint, lineTool_1.LineParam.StartPoint) && !Method17(unitPoint, lineTool_1.LineParam.EndPoint))
                             {
                                 num = 1;
                                 iP = unitPoint;
@@ -886,12 +886,12 @@ namespace SteelsCAM.CadCam.Command
                         {
                             CurveParameter? arc = (cuttingObject.ObjectType != CommonEnums.eShape.Arc) ? (cuttingObject.ShapeParam as CurveParameter) : (cuttingObject.ShapeParam as ArcParameter).GetCurveParameter();
                             num = IntersectionHelper.CurveLineIntersection(arc, lineTool_1.LineParam, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
-                            if (num > 0 && (method_17(iP, lineTool_1.LineParam.StartPoint) || method_17(iP, lineTool_1.LineParam.EndPoint)))
+                            if (num > 0 && (Method17(iP, lineTool_1.LineParam.StartPoint) || Method17(iP, lineTool_1.LineParam.EndPoint)))
                             {
                                 num--;
                                 iP = iP2;
                             }
-                            if (num > 0 && (method_17(iP2, lineTool_1.LineParam.StartPoint) || method_17(iP2, lineTool_1.LineParam.EndPoint)))
+                            if (num > 0 && (Method17(iP2, lineTool_1.LineParam.StartPoint) || Method17(iP2, lineTool_1.LineParam.EndPoint)))
                             {
                                 num--;
                             }
@@ -920,13 +920,13 @@ namespace SteelsCAM.CadCam.Command
             return list2;
         }
 
-        private List<ArcParameter> method_13(ArcTool arcTool_0)
+        private List<ArcParameter> Method13(ArcTool arcTool_0)
         {
             CurveTool curveTool_ = (CurveTool)ShapeFactory.CreateShape(CommonEnums.eShape.Curve, arcTool_0.ArcParam.GetCurveParameter());
             return Method15(curveTool_);
         }
 
-        private List<Arc3Parameter> method_14(Arc3Tool arc3Tool_0)
+        private List<Arc3Parameter> Method14(Arc3Tool arc3Tool_0)
         {
             CurveTool curveTool_ = (CurveTool)ShapeFactory.CreateShape(CommonEnums.eShape.Curve, arc3Tool_0.Arc3Param.GetCurveParameter());
             List<ArcParameter> list = Method15(curveTool_);
@@ -998,12 +998,12 @@ namespace SteelsCAM.CadCam.Command
                             break;
                         }
                 }
-                if (num > 0 && (method_17(iP, selectedCurveParam.StartPoint) || method_17(iP, selectedCurveParam.EndPoint)))
+                if (num > 0 && (Method17(iP, selectedCurveParam.StartPoint) || Method17(iP, selectedCurveParam.EndPoint)))
                 {
                     num--;
                     iP = iP2;
                 }
-                if (num > 0 && (method_17(iP2, selectedCurveParam.StartPoint) || method_17(iP2, selectedCurveParam.EndPoint)))
+                if (num > 0 && (Method17(iP2, selectedCurveParam.StartPoint) || Method17(iP2, selectedCurveParam.EndPoint)))
                 {
                     num--;
                 }
@@ -1092,7 +1092,7 @@ namespace SteelsCAM.CadCam.Command
             return list2;
         }
 
-        private List<ArcParameter> method_16(CircleTool circleTool_0)
+        private List<ArcParameter> Method16(CircleTool circleTool_0)
         {
             List<UnitPoint> list = [];
             CircleParameter selectedCircleParam = circleTool_0.CircleParam;
@@ -1189,7 +1189,7 @@ namespace SteelsCAM.CadCam.Command
             return list2;
         }
 
-        private static bool method_17(UnitPoint unitPoint_1, UnitPoint unitPoint_2)
+        private static bool Method17(UnitPoint unitPoint_1, UnitPoint unitPoint_2)
         {
             return unitPoint_1.IsConnected(unitPoint_2, CommonConstants.IntersectionTestTolerance);
         }

@@ -67,7 +67,7 @@ namespace SteelsCAM.CadCam.Command
                         {
                             LineTool? lineTool_ = drawObject2 as LineTool;
                             LineTool? lineTool_2 = drawObject as LineTool;
-                            list = smethod_0(lineTool_, lineTool_2);
+                            list = Smethod0(lineTool_, lineTool_2);
                         }
                         else if (drawObject2.ObjectType == CommonEnums.eShape.Arc)
                         {
@@ -94,7 +94,7 @@ namespace SteelsCAM.CadCam.Command
             return list0;
         }
 
-        private static List<IDrawObject> smethod_0(LineTool lineTool_0, LineTool lineTool_1)
+        private static List<IDrawObject> Smethod0(LineTool lineTool_0, LineTool lineTool_1)
         {
             List<IDrawObject> list = [];
             if (IsParallelLines(lineTool_0, lineTool_1, double_0))
@@ -295,7 +295,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        internal static CloseShapeTool? smethod_4(MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_0)
+        internal static CloseShapeTool? smethod_4(MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint_0)
         {
             if (microJointCloseShapeLeadPoint_0 == null)
             {
@@ -328,8 +328,8 @@ namespace SteelsCAM.CadCam.Command
             if (microJointCloseShapeLeadPoint_0.MicroJointLeadPoints != null && microJointCloseShapeLeadPoint_0.MicroJointLeadPoints.Count != 0)
             {
                 CloseShapeTool? closeShapeTool = microJointCloseShapeLeadPoint_0.OriginalDrawObject as CloseShapeTool;
-                CloseShapeTool closeShapeTool_ = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool0: true);
-                List<List<IDrawObject>> list = smethod_9(microJointCloseShapeLeadPoint_0, closeShapeTool_, bool_0);
+                CloseShapeTool? closeShapeTool_ = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool0: true);
+                List<List<IDrawObject>>? list = smethod_9(microJointCloseShapeLeadPoint_0, closeShapeTool_, bool_0);
                 if (list != null && list.Count != 0)
                 {
                     List<IDrawObject> list_0 = [];
@@ -343,7 +343,7 @@ namespace SteelsCAM.CadCam.Command
             return null;
         }
 
-        internal static List<IDrawObject>? smethod_6(MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_0)
+        internal static List<IDrawObject>? smethod_6(MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint_0)
         {
             if (microJointCloseShapeLeadPoint_0 == null)
             {
@@ -396,7 +396,7 @@ namespace SteelsCAM.CadCam.Command
                                 list_0.Add([.. item4.CloseShapeParam.DrawingObjects]);
                                 continue;
                             }
-                            LeadPoint leadPoint_0 = Smethod11(item4, microJointCloseShapeLeadPoint_0.MicroJointLeadPoints, list3);
+                            LeadPoint? leadPoint_0 = Smethod11(item4, microJointCloseShapeLeadPoint_0.MicroJointLeadPoints, list3);
                             if (leadPoint_0 != null && leadPoint_0.DrawObjects.Count < item4.CloseShapeParam.DrawingObjects.Count)
                             {
                                 List<IDrawObject> drawingObjects = item4.CloseShapeParam.DrawingObjects;
@@ -438,7 +438,7 @@ namespace SteelsCAM.CadCam.Command
                                 IDrawObject idrawObject_2 = list8.First();
                                 IDrawObject idrawObject_3 = list6.First();
                                 IDrawObject idrawObject_4 = list6.Last();
-                                IDrawObject drawObject = Smethod10(idrawObject_, idrawObject_3);
+                                IDrawObject? drawObject = Smethod10(idrawObject_, idrawObject_3);
                                 if (drawObject != null)
                                 {
                                     list5.Add(drawObject);
@@ -534,7 +534,7 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        internal static List<CloseShapeTool>? Smethod12(CloseShapeTool closeShapeTool_0)
+        internal static List<CloseShapeTool>? Smethod12(CloseShapeTool? closeShapeTool_0)
         {
             if (closeShapeTool_0 == null)
             {

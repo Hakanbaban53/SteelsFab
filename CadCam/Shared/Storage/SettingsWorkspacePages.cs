@@ -42,19 +42,19 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void BuildWorkspaceExcel()
         {
-            StackPanel calculations = WorkspaceChecks(chbExPartCuttingTime, chbExLeadInOutTime, chbExRapidTraverseTime,
-                chbExShowExtraCutting, chbExShowCost, chbExShowOnlyLeadGeneratedObjects);
-            StackPanel presentation = WorkspaceChecks(chbExIsAddNumbersAllowed, chbExIsFillColorAllowed, chbExIsDrawToolPathAllowed,
-                chbSaveExcelSeparately, chbExShowPartBarcode, chbExShowTotalJobList, chbExTotalCutList);
+            StackPanel calculations = WorkspaceChecks(ChbExPartCuttingTime, ChbExLeadInOutTime, ChbExRapidTraverseTime,
+                ChbExShowExtraCutting, ChbExShowCost, ChbExShowOnlyLeadGeneratedObjects);
+            StackPanel presentation = WorkspaceChecks(ChbExIsAddNumbersAllowed, ChbExIsFillColorAllowed, ChbExIsDrawToolPathAllowed,
+                ChbSaveExcelSeparately, ChbExShowPartBarcode, ChbExShowTotalJobList, ChbExTotalCutList);
 
-            AddWorkspaceRow(presentation, "FontColor", cpExcelNumberColor);
-            cpExcelNumberColor.Width = 54;
+            AddWorkspaceRow(presentation, "FontColor", CpExcelNumberColor);
+            CpExcelNumberColor.Width = 54;
 
-            MoveWorkspaceControl(dgvExShapeDetails);
-            dgvExShapeDetails.Height = 236;
-            dgvExShapeDetails.HeadersVisibility = DataGridHeadersVisibility.Column;
-            dgvExShapeDetails.GridLinesVisibility = DataGridGridLinesVisibility.Horizontal;
-            Border notesCard = WorkspaceCard(AvaloniaWorkspaceLabel("UserData"), dgvExShapeDetails);
+            MoveWorkspaceControl(DgvExShapeDetails);
+            DgvExShapeDetails.Height = 236;
+            DgvExShapeDetails.HeadersVisibility = DataGridHeadersVisibility.Column;
+            DgvExShapeDetails.GridLinesVisibility = DataGridGridLinesVisibility.Horizontal;
+            Border notesCard = WorkspaceCard(AvaloniaWorkspaceLabel("UserData"), DgvExShapeDetails);
             notesCard.IsVisible = MPartInfosList is { Count: > 0 };
 
             StackPanel page = new();
@@ -66,27 +66,27 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void BuildWorkspaceLeads()
         {
-            StackPanel kerf = WorkspaceChecks(chkUseOffsetFromDatabase, chkAllowLeadInOutPointOutsideCanvas);
-            AddWorkspaceRow(kerf, "CuttingOffset", txtCuttingOffset);
-            chkUseOffsetFromDatabase.Content = AvaloniaWorkspaceLabel("Settings.EnterKerfManually");
+            StackPanel kerf = WorkspaceChecks(ChkUseOffsetFromDatabase, ChkAllowLeadInOutPointOutsideCanvas);
+            AddWorkspaceRow(kerf, "CuttingOffset", TxtCuttingOffset);
+            ChkUseOffsetFromDatabase.Content = AvaloniaWorkspaceLabel("Settings.EnterKerfManually");
 
-            StackPanel settings = WorkspaceChecks(chkManualLeadInput, chkZeroLeadInOut);
-            AddWorkspaceRow(settings, "LeadInLineThickness", udLeadThickness);
-            chkManualLeadInput.Content = AvaloniaWorkspaceLabel("Settings.EditLeadValuesManually");
+            StackPanel settings = WorkspaceChecks(ChkManualLeadInput, ChkZeroLeadInOut);
+            AddWorkspaceRow(settings, "LeadInLineThickness", UdLeadThickness);
+            ChkManualLeadInput.Content = AvaloniaWorkspaceLabel("Settings.EditLeadValuesManually");
 
-            MoveWorkspaceControl(leadSettings);
-            leadSettings.IsLineArcSelectionVisible = false;
+            MoveWorkspaceControl(LeadSettings);
+            LeadSettings.IsLineArcSelectionVisible = false;
             StackPanel geometry = new();
             TextBlock automaticHint = AvaloniaWorkspaceLabel("Settings.AutomaticValuesHint", muted: true);
             void ShowAutomaticHint()
             {
-                automaticHint.IsVisible = chkManualLeadInput.IsChecked != true;
+                automaticHint.IsVisible = ChkManualLeadInput.IsChecked != true;
             }
 
             ShowAutomaticHint();
-            chkManualLeadInput.IsCheckedChanged += (_, _) => ShowAutomaticHint();
+            ChkManualLeadInput.IsCheckedChanged += (_, _) => ShowAutomaticHint();
             geometry.Children.Add(automaticHint);
-            geometry.Children.Add(leadSettings);
+            geometry.Children.Add(LeadSettings);
 
             StackPanel page = new();
             page.Children.Add(WorkspaceColumns(WorkspaceCard(AvaloniaWorkspaceLabel("CuttingOffset"), kerf),
@@ -97,17 +97,17 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void BuildWorkspaceBevel()
         {
-            StackPanel visibility = WorkspaceChecks(chkShowTopBevelObjects, chkShowSideBevelObjects, chkShowBottomBevelObjects, chkFillPartsWithColor);
+            StackPanel visibility = WorkspaceChecks(ChkShowTopBevelObjects, ChkShowSideBevelObjects, ChkShowBottomBevelObjects, ChkFillPartsWithColor);
             StackPanel torch = new();
-            foreach (RadioButton option in new[] { chkNewTorchType, chkOldTorchType })
+            foreach (RadioButton option in new[] { ChkNewTorchType, ChkOldTorchType })
             {
                 MoveWorkspaceControl(option);
                 option.Margin = new Avalonia.Thickness(0);
                 option.MinHeight = 30;
                 torch.Children.Add(option);
             }
-            chkNewTorchType.Content = AvaloniaWorkspaceLabel("Settings.NewTorch");
-            chkOldTorchType.Content = AvaloniaWorkspaceLabel("Settings.LegacyTorch");
+            ChkNewTorchType.Content = AvaloniaWorkspaceLabel("Settings.NewTorch");
+            ChkOldTorchType.Content = AvaloniaWorkspaceLabel("Settings.LegacyTorch");
 
             Grid page = WorkspaceColumns(
                 WorkspaceCard(AvaloniaWorkspaceLabel("Settings.CutDisplay"), visibility),
@@ -118,11 +118,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void BuildWorkspaceSimulation()
         {
             StackPanel simulation = new();
-            AddWorkspaceRow(simulation, "KerfWidtInSimulation", cmbSimulationKurf);
+            AddWorkspaceRow(simulation, "KerfWidtInSimulation", CmbSimulationKurf);
             simulation.Children.Add(AvaloniaWorkspaceLabel("Settings.KerfHint", muted: true));
 
             StackPanel essi = new();
-            AddWorkspaceRow(essi, "EssiCodeTolerance", txtEssiTolerance);
+            AddWorkspaceRow(essi, "EssiCodeTolerance", TxtEssiTolerance);
             StackPanel page = new();
             page.Children.Add(WorkspaceColumns(
                 WorkspaceCard(AvaloniaWorkspaceLabel("Settings.CutWidth"), simulation),
@@ -130,10 +130,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (CurrentApplicationMode == CommonEnums.eApplicationMode.PipeCam &&
                 new Control[] { simulationSettings.lblCAxis, simulationSettings.lblDAxisMinValue,
                     simulationSettings.lblDAxisMaxValue, simulationSettings.lblSegmentLength, simulationSettings.lblDAIBValue,
-                    chkMergeLinesHavingSameDangle }.Any(field => field.IsVisible))
+                    ChkMergeLinesHavingSameDangle }.Any(field => field.IsVisible))
             {
-                MoveWorkspaceControl(grdPipeFields);
-                page.Children.Add(grdPipeFields);
+                MoveWorkspaceControl(GrdPipeFields);
+                page.Children.Add(GrdPipeFields);
             }
             SetWorkspacePage(simulationSettings, page);
         }
@@ -141,9 +141,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void BuildWorkspaceTolerances()
         {
             StackPanel fields = new();
-            AddWorkspaceRow(fields, "ConvertToArcs", txtConvertToArcsTolerance);
-            AddWorkspaceRow(fields, "DetectErrorAndPartTolerance", txtDetectErrorTolerance);
-            AddWorkspaceRow(fields, "ReduceNodes", txtReduceNodesTolerance);
+            AddWorkspaceRow(fields, "ConvertToArcs", TxtConvertToArcsTolerance);
+            AddWorkspaceRow(fields, "DetectErrorAndPartTolerance", TxtDetectErrorTolerance);
+            AddWorkspaceRow(fields, "ReduceNodes", TxtReduceNodesTolerance);
             fields.Children.Add(AvaloniaWorkspaceLabel("Settings.MeasurementUnitHint", muted: true));
             Border card = WorkspaceCard(AvaloniaWorkspaceLabel("Settings.ToleranceValues"), fields);
             Grid page = new() { MaxWidth = 660, HorizontalAlignment = AvLayout.HorizontalAlignment.Left };
@@ -153,11 +153,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void BuildWorkspaceFilenames()
         {
-            StackPanel controls = WorkspaceChecks(chkAddNumberCounterForFileName, chkExcludeFirstfileFromCounting);
-            chkAddNumberCounterForFileName.Content = AvaloniaWorkspaceLabel("Settings.NumberFilesWhenExportingMultipleSheets");
-            chkExcludeFirstfileFromCounting.Content = AvaloniaWorkspaceLabel("Settings.LeaveTheFirstFileUnnumbered");
-            AddWorkspaceRow(controls, "StartCountingFileNameFromNumber", txtFileCounter);
-            AddWorkspaceRow(controls, "AddSymbolBetweenFileNameandNumbers", txtSymbolBetweenFileNameAndNumber);
+            StackPanel controls = WorkspaceChecks(ChkAddNumberCounterForFileName, ChkExcludeFirstfileFromCounting);
+            ChkAddNumberCounterForFileName.Content = AvaloniaWorkspaceLabel("Settings.NumberFilesWhenExportingMultipleSheets");
+            ChkExcludeFirstfileFromCounting.Content = AvaloniaWorkspaceLabel("Settings.LeaveTheFirstFileUnnumbered");
+            AddWorkspaceRow(controls, "StartCountingFileNameFromNumber", TxtFileCounter);
+            AddWorkspaceRow(controls, "AddSymbolBetweenFileNameandNumbers", TxtSymbolBetweenFileNameAndNumber);
             numberingPreview = new TextBlock
             {
                 Name = "workspaceFilenamePreview",
@@ -178,7 +178,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             PdfExportSettings options = Configuration.GetConfiguration().PdfExportSettings;
             bool numbered = options.IsAddNumberCounterForFileName;
-            chkExcludeFirstfileFromCounting.IsEnabled = txtFileCounter.IsEnabled = txtSymbolBetweenFileNameAndNumber.IsEnabled = numbered;
+            ChkExcludeFirstfileFromCounting.IsEnabled = TxtFileCounter.IsEnabled = TxtSymbolBetweenFileNameAndNumber.IsEnabled = numbered;
             string? stem = SettingsText("Settings.Part");
             numberingPreview.Text = numbered
                 ? string.Join(Environment.NewLine, Enumerable.Range(0, 3).Select(index =>

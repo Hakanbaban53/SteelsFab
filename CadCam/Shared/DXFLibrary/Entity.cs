@@ -53,7 +53,7 @@ namespace DXFLibrary
 
             reader.ThrowExceptionIfEOFBeforeExpected();
             reader.IncreaseCurrentLineNumberBy1();
-            Entity entity = type switch
+            Entity? entity = type switch
             {
                 "LINE" => Line.DxfLineRead(reader),
                 "ARC" => Arc.DxfArcRead(reader),

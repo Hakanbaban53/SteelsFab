@@ -115,7 +115,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else
                 {
-                    await method_2(list2[0], unitPoint_1).ConfigureAwait(false);
+                    await Method2(list2[0], unitPoint_1).ConfigureAwait(false);
                 }
             }
         }
@@ -125,9 +125,9 @@ namespace SteelsCAM.CadCam.Command
             return idrawObject_0.ObjectType is CommonEnums.eShape.Line or CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3;
         }
 
-        private async Task method_2(IDrawObject idrawObject_0, UnitPoint unitPoint_1)
+        private async Task Method2(IDrawObject idrawObject_0, UnitPoint unitPoint_1)
         {
-            method_4(idrawObject_0, unitPoint_1);
+            Method4(idrawObject_0, unitPoint_1);
             if (CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step3)
             {
                 return;
@@ -137,7 +137,7 @@ namespace SteelsCAM.CadCam.Command
             list.Add(item);
             IDrawObject item2 = CommandParam.SecondObject.CloneDrawingObjectWithSameId();
             list.Add(item2);
-            if (((CommandParam.FirstObject.ObjectType != CommonEnums.eShape.Line || CommandParam.SecondObject.ObjectType != CommonEnums.eShape.Line) ? await method_8().ConfigureAwait(false) : await method_7().ConfigureAwait(false)) && CommandParam.RoundCornerArc != null)
+            if (((CommandParam.FirstObject.ObjectType != CommonEnums.eShape.Line || CommandParam.SecondObject.ObjectType != CommonEnums.eShape.Line) ? await method_8().ConfigureAwait(false) : await Method7().ConfigureAwait(false)) && CommandParam.RoundCornerArc != null)
             {
                 CurrentCanvas.DataModel.AddObject(CommandParam.RoundCornerArc);
                 List<IDrawObject> list2 = [CommandParam.FirstObject, CommandParam.SecondObject];
@@ -153,21 +153,21 @@ namespace SteelsCAM.CadCam.Command
                 }
                 CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(shapeChangesInUndoRedoBunch);
             }
-            method_3();
+            Method3();
         }
 
-        private void method_3()
+        private void Method3()
         {
-            method_5();
+            Method5();
             CommandParam = new RoundCornerParam();
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
         }
 
-        private void method_4(IDrawObject idrawObject_0, UnitPoint unitPoint_1)
+        private void Method4(IDrawObject idrawObject_0, UnitPoint unitPoint_1)
         {
             if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
             {
-                method_5();
+                Method5();
                 CommandParam.FirstObject = idrawObject_0;
                 CommandParam.FirstLinePoint = unitPoint_1;
                 CurrentCanvas.DataModel.AddObjectToSelectedList(idrawObject_0);
@@ -187,7 +187,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_5()
+        private void Method5()
         {
             CurrentCanvas.DataModel.RemoveSelectedObjects();
         }
@@ -212,10 +212,10 @@ namespace SteelsCAM.CadCam.Command
             return roundCornerLinesInputValues;
         }
 
-        private async Task<bool> method_7()
+        private async Task<bool> Method7()
         {
-            LineParameter lineParameter = CommandParam.FirstObject.ShapeParam as LineParameter;
-            LineParameter lineParameter2 = CommandParam.SecondObject.ShapeParam as LineParameter;
+            LineParameter? lineParameter = CommandParam.FirstObject.ShapeParam as LineParameter;
+            LineParameter? lineParameter2 = CommandParam.SecondObject.ShapeParam as LineParameter;
             LineTool line = LineTool.GetLine((LineParameter)lineParameter.CloneParameter());
             LineTool line2 = LineTool.GetLine((LineParameter)lineParameter2.CloneParameter());
             double num = PointHelper.Distance(lineParameter.StartPoint, lineParameter.EndPoint).RoundToThreePrecision();
@@ -361,36 +361,36 @@ namespace SteelsCAM.CadCam.Command
             CommonEnums.eShape objectType2 = CommandParam.SecondObject.ObjectType;
             if (objectType == CommonEnums.eShape.Line && objectType2 == CommonEnums.eShape.Arc)
             {
-                LineTool lineTool_ = CommandParam.FirstObject as LineTool;
-                ArcTool arcTool_ = CommandParam.SecondObject as ArcTool;
-                return method_10(lineTool_, arcTool_, roundCornerLinesInputValues_0.Radius);
+                LineTool? lineTool_ = CommandParam.FirstObject as LineTool;
+                ArcTool? arcTool_ = CommandParam.SecondObject as ArcTool;
+                return Method10(lineTool_, arcTool_, roundCornerLinesInputValues_0.Radius);
             }
             if (objectType == CommonEnums.eShape.Line && objectType2 == CommonEnums.eShape.Arc3)
             {
-                LineTool lineTool_2 = CommandParam.FirstObject as LineTool;
-                Arc3Tool arc3Tool_ = CommandParam.SecondObject as Arc3Tool;
-                return method_9(lineTool_2, arc3Tool_, roundCornerLinesInputValues_0.Radius);
+                LineTool? lineTool_2 = CommandParam.FirstObject as LineTool;
+                Arc3Tool? arc3Tool_ = CommandParam.SecondObject as Arc3Tool;
+                return Method9(lineTool_2, arc3Tool_, roundCornerLinesInputValues_0.Radius);
             }
             if (objectType == CommonEnums.eShape.Arc3 && objectType2 == CommonEnums.eShape.Line)
             {
-                LineTool lineTool_3 = CommandParam.SecondObject as LineTool;
-                Arc3Tool arc3Tool_2 = CommandParam.FirstObject as Arc3Tool;
-                return method_9(lineTool_3, arc3Tool_2, roundCornerLinesInputValues_0.Radius);
+                LineTool? lineTool_3 = CommandParam.SecondObject as LineTool;
+                Arc3Tool? arc3Tool_2 = CommandParam.FirstObject as Arc3Tool;
+                return Method9(lineTool_3, arc3Tool_2, roundCornerLinesInputValues_0.Radius);
             }
             if (objectType == CommonEnums.eShape.Arc && objectType2 == CommonEnums.eShape.Line)
             {
-                LineTool lineTool_4 = CommandParam.SecondObject as LineTool;
-                ArcTool arcTool_2 = CommandParam.FirstObject as ArcTool;
-                return method_10(lineTool_4, arcTool_2, roundCornerLinesInputValues_0.Radius);
+                LineTool? lineTool_4 = CommandParam.SecondObject as LineTool;
+                ArcTool? arcTool_2 = CommandParam.FirstObject as ArcTool;
+                return Method10(lineTool_4, arcTool_2, roundCornerLinesInputValues_0.Radius);
             }
             return false;
         }
 
-        private bool method_9(LineTool lineTool_1, Arc3Tool arc3Tool_0, double double_0)
+        private bool Method9(LineTool lineTool_1, Arc3Tool arc3Tool_0, double double_0)
         {
             ArcTool arc = ArcTool.GetArc(arc3Tool_0.Arc3Param.GetArcParameter());
             bool result;
-            if (result = method_10(lineTool_1, arc, double_0))
+            if (result = Method10(lineTool_1, arc, double_0))
             {
                 if (arc3Tool_0.Arc3Param.Direction == CommonEnums.eArc3PDirection.kCCW)
                 {
@@ -406,7 +406,7 @@ namespace SteelsCAM.CadCam.Command
             return result;
         }
 
-        private bool method_10(LineTool lineTool_1, ArcTool arcTool_0, double double_0)
+        private bool Method10(LineTool lineTool_1, ArcTool arcTool_0, double double_0)
         {
             LineTool lineTool = method_12(arcTool_0, lineTool_1, double_0);
             CurveTool curveTool = ArcHelper.ConvertArcToCurve(arcTool_0);
@@ -431,10 +431,10 @@ namespace SteelsCAM.CadCam.Command
                 iP = iP2;
             }
             UnitPoint unitPoint = iP;
-            UnitPoint unitPoint2 = method_11(arcTool_0, lineTool_1);
+            UnitPoint unitPoint2 = Method11(arcTool_0, lineTool_1);
             if (ShapeHelper.Smethod66(arcTool_0, unitPoint2))
             {
-                UnitPoint unitPoint3 = method_13(arcTool_0, unitPoint);
+                UnitPoint unitPoint3 = Method13(arcTool_0, unitPoint);
                 UnitPoint unitPoint4 = Method15(lineTool_1, unitPoint, double_0);
                 ArcTool arc = ArcTool.GetArc(new ArcParameter(unitPoint, double_0, unitPoint3, unitPoint4, CommonEnums.eArc3PDirection.kCCW));
                 if (flag)
@@ -455,7 +455,7 @@ namespace SteelsCAM.CadCam.Command
             else
             {
                 UnitPoint unitPoint5 = Method15(lineTool_1, unitPoint, double_0);
-                UnitPoint unitPoint6 = method_13(arcTool_0, unitPoint);
+                UnitPoint unitPoint6 = Method13(arcTool_0, unitPoint);
                 ArcTool arc2 = ArcTool.GetArc(new ArcParameter(unitPoint, double_0, unitPoint5, unitPoint6, CommonEnums.eArc3PDirection.kCCW));
                 if (flag)
                 {
@@ -475,7 +475,7 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private UnitPoint method_11(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
+        private UnitPoint Method11(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
         {
             UnitPoint result = ShapeHelper.GetConnectionPoint(idrawObject_0, idrawObject_1);
             UnitPoint startPoint = ShapeHelper.GetStartPoint(idrawObject_0);
@@ -493,7 +493,7 @@ namespace SteelsCAM.CadCam.Command
         private LineTool method_12(ArcTool arcTool_0, LineTool lineTool_1, double double_0, bool bool_3 = false)
         {
             LineTool lineTool = (LineTool)lineTool_1.Clone();
-            UnitPoint unitPoint = method_11(arcTool_0, lineTool_1);
+            UnitPoint unitPoint = Method11(arcTool_0, lineTool_1);
             bool flag = ShapeHelper.Smethod66(arcTool_0, unitPoint);
             bool flag2 = ShapeHelper.Smethod66(lineTool, unitPoint);
             if (flag)
@@ -518,13 +518,13 @@ namespace SteelsCAM.CadCam.Command
             return LineTool.GetLine(new LineParameter(p, p2));
         }
 
-        private static UnitPoint method_13(ArcTool arcTool_0, UnitPoint unitPoint_1)
+        private static UnitPoint Method13(ArcTool arcTool_0, UnitPoint unitPoint_1)
         {
             CurveTool curveTool_ = ArcHelper.ConvertArcToCurve(arcTool_0);
-            return method_14(curveTool_, unitPoint_1);
+            return Method14(curveTool_, unitPoint_1);
         }
 
-        private static UnitPoint method_14(CurveTool curveTool_0, UnitPoint unitPoint_1)
+        private static UnitPoint Method14(CurveTool curveTool_0, UnitPoint unitPoint_1)
         {
             double angle = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, unitPoint_1);
             return ArcHelper.GetPointOnCurveAtAngle(curveTool_0.CurveParam, angle);

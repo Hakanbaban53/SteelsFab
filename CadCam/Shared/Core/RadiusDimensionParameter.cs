@@ -231,7 +231,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private List<IDrawObject>? GetRadiusDimensionObjects(UnitPoint centerPoint, IDrawObject targetObject)
+        private List<IDrawObject>? GetRadiusDimensionObjects(UnitPoint centerPoint, IDrawObject? targetObject)
         {
             if (targetObject == null)
             {

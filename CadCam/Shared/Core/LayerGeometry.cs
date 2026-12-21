@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam
 {
     public class LayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer) : LayerGeometryBase(target, canvas, layer)
     {
-        private readonly Dictionary<IDrawObject, Geometry> geometries = [];
+        private readonly Dictionary<IDrawObject, Geometry?> geometries = [];
         private readonly CanvasOperationPaths paths = new();
         private readonly Dictionary<DxfStroke, GeometryGroup> dxfPaths = [];
 
@@ -116,7 +116,7 @@ namespace SteelsCAM.CadCam
             void AddPath(IDrawObject item, OperationMode? groupMode = null)
             {
                 OperationMode mode = groupMode ?? item.OperationMode.Mode;
-                GeometryGroup group = paths.GetGroup(mode);
+                GeometryGroup? group = paths.GetGroup(mode);
                 bool point = item.ObjectType == CommonEnums.eShape.Point;
                 if (group == null && !point)
                 {

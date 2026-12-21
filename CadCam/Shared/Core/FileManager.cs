@@ -65,7 +65,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static Dictionary<CommonEnums.FileExtension, string> GetFilters(params CommonEnums.FileExtension[] fileExtension0)
+        public static Dictionary<CommonEnums.FileExtension, string> GetFilters(params CommonEnums.FileExtension[]? fileExtension0)
         {
             if (fileExtension0 == null)
             {
@@ -181,10 +181,10 @@ namespace SteelsCAM.CadCam
                 return string.Empty;
             }
             int separator = string0.LastIndexOfAny(['/', '\\']);
-            return smethod_0(string0[(separator + 1)..]);
+            return Smethod0(string0[(separator + 1)..]);
         }
 
-        private static string smethod_0(string string_0)
+        private static string Smethod0(string string_0)
         {
             if (string.IsNullOrEmpty(string_0))
             {
@@ -227,7 +227,7 @@ namespace SteelsCAM.CadCam
             return SelectSaveFile(null, null, initialDirectory, fileName, types);
         }
 
-        public static string SelectSaveFile(Window owner, string title, string initialDirectory, string fileName,
+        public static string SelectSaveFile(Window owner, string? title, string initialDirectory, string fileName,
             params CommonEnums.FileExtension[] types)
         {
             ArgumentNullException.ThrowIfNull(types);

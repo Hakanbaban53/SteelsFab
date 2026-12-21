@@ -7,12 +7,12 @@ namespace SteelsCAM.CadCam.Converters
 {
     public sealed class DrawingInputLockConverter : IValueConverter
     {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
             return value is CommandEnums.InputPropertyStatus.Locked;
         }
 
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
             throw new NotSupportedException();
         }
@@ -20,12 +20,12 @@ namespace SteelsCAM.CadCam.Converters
 
     public sealed class DrawingInputPrecisionConverter : IValueConverter
     {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
             return System.Convert.ToDouble(value, culture).RoundToThreePrecision().ToString(culture);
         }
 
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
             throw new NotSupportedException();
         }

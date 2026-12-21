@@ -96,8 +96,7 @@ namespace SteelsCAM.CadCam
 
                 try
                 {
-                    Geometry geometry = CanvasContour.CreateGeometry(item);
-                    if (geometry != null)
+                    if (CanvasContour.CreateGeometry(item) is { } geometry)
                     {
                         group.Children.Add(geometry);
                     }

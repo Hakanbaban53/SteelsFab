@@ -5,7 +5,6 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.DrawingDialogs;
 
 namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {

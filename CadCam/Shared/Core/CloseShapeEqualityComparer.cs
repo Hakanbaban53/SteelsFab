@@ -6,12 +6,7 @@ namespace SteelsCAM.CadCam
     {
         public bool Equals(CloseShapeTool? x, CloseShapeTool? y)
         {
-            if (x is null || y is null)
-            {
-                return ReferenceEquals(x, y);
-            }
-
-            return ReportHelper.CompareShapesForBevel(x, y);
+            return x is null || y is null ? ReferenceEquals(x, y) : ReportHelper.CompareShapesForBevel(x, y);
         }
 
         public int GetHashCode(CloseShapeTool obj)

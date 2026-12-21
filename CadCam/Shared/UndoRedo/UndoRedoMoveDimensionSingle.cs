@@ -16,7 +16,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
-            CompositeDimensionTool dimensionToolV = method_0(canvas);
+            CompositeDimensionTool? dimensionToolV = method_0(canvas);
             if (dimensionToolV == null)
             {
                 return false;
@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoRedo(ICanvas canvas)
         {
-            CompositeDimensionTool dimensionToolV = method_0(canvas);
+            CompositeDimensionTool? dimensionToolV = method_0(canvas);
             if (dimensionToolV == null)
             {
                 return false;

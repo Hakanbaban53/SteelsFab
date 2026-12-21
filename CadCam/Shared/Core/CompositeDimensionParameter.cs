@@ -236,7 +236,7 @@ namespace SteelsCAM.CadCam
 
         protected void SetDimensionTextAndFillMode()
         {
-            TextParameter dimensionTextParameter = GetDimensionTextParameter(DimensionObjects);
+            TextParameter? dimensionTextParameter = GetDimensionTextParameter(DimensionObjects);
             if (dimensionTextParameter != null)
             {
                 dimensionTextParameter.FillText = _FillDimensionText;

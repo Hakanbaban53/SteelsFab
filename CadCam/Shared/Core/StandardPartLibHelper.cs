@@ -9,7 +9,7 @@ namespace SteelsCAM.CadCam
 {
     public static partial class StandardPartLibHelper
     {
-        public static string Stdpartpath = ApplicationPaths.StandardPartsDirectory;
+        public static readonly string Stdpartpath = ApplicationPaths.StandardPartsDirectory;
 
         internal static IEnumerable<string> EnumeratePartFiles(string directory)
         {

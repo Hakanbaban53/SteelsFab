@@ -42,7 +42,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             e.Row.Classes.Set("alternate", e.Row.Index % 2 == 1);
         }
 
-        private void RawCommand_Click(object sender, PointerReleasedEventArgs e)
+        private void RawCommand_Click(object? sender, PointerReleasedEventArgs e)
         {
             if (e.InitialPressMouseButton == MouseButton.Left && e.Source is Control source &&
                 (source as DataGridRow ?? source.FindAncestorOfType<DataGridRow>())?.DataContext is MachineCode code)
@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void RawCommand_KeyDown(object sender, KeyEventArgs e)
+        private void RawCommand_KeyDown(object? sender, KeyEventArgs e)
         {
             if (e.Key == Key.Enter && dgvMain.SelectedItem is MachineCode code)
             {

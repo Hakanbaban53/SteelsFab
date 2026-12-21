@@ -136,11 +136,11 @@ namespace SteelsCAM.CadCam.Command
                 }
                 if (copyAsArrayByOptionCadInputParam_0.IsRectangularArray)
                 {
-                    method_2();
+                    Method2();
                 }
                 else
                 {
-                    method_3();
+                    Method3();
                 }
                 canvas.DataModel.RemoveSelectedObjects();
             }
@@ -157,10 +157,10 @@ namespace SteelsCAM.CadCam.Command
             _ = ShowOptions();
         }
 
-        private void method_2()
+        private void Method2()
         {
-            List<IDrawObject> list_ = [.. CurrentCanvas.DataModel.GetSelectedObjects(method_6())];
-            method_5(list_);
+            List<IDrawObject> list_ = [.. CurrentCanvas.DataModel.GetSelectedObjects(Method6())];
+            Method5(list_);
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, list_0);
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
@@ -168,10 +168,10 @@ namespace SteelsCAM.CadCam.Command
             list_0 = [];
         }
 
-        private void method_3()
+        private void Method3()
         {
-            List<IDrawObject> list_ = [.. CurrentCanvas.DataModel.GetSelectedObjects(method_6())];
-            method_4(list_);
+            List<IDrawObject> list_ = [.. CurrentCanvas.DataModel.GetSelectedObjects(Method6())];
+            Method4(list_);
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, list_0);
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
@@ -179,7 +179,7 @@ namespace SteelsCAM.CadCam.Command
             list_0 = [];
         }
 
-        private void method_4(List<IDrawObject> list_2)
+        private void Method4(List<IDrawObject> list_2)
         {
             decimal d = 360.0m;
             decimal d2 = copyAsArrayByOptionCadInputParam_0.PartsQty;
@@ -233,7 +233,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_5(List<IDrawObject> list_2)
+        private void Method5(List<IDrawObject> list_2)
         {
             double horizontalDistanceBetweenParts = copyAsArrayByOptionCadInputParam_0.HorizontalDistanceBetweenParts;
             double verticalDistanceBetweenParts = copyAsArrayByOptionCadInputParam_0.VerticalDistanceBetweenParts;
@@ -261,7 +261,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private static CommonEnums.eShape[] method_6()
+        private static CommonEnums.eShape[] Method6()
         {
             List<CommonEnums.eShape> list = [CommonEnums.eShape.Dimension, CommonEnums.eShape.Image];
             return [.. list];

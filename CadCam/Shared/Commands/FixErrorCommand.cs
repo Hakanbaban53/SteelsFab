@@ -42,7 +42,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 try
                 {
-                    RepairPlan plan = ProposeRepair(source, layer);
+                    RepairPlan? plan = ProposeRepair(source, layer);
                     await Canvases.CommonCanvas.Dispatcher.InvokeAsync(() => ReviewRepair(plan, model)).ConfigureAwait(false);
                 }
                 finally

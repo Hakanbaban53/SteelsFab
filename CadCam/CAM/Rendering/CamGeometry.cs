@@ -8,27 +8,27 @@ using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using static SteelsCAM.CadCam.CanvasContour;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Rendering
 {
     public class CamGeometry(CAMShapeTool shape, bool retainFigures = false)
     {
         private readonly bool _retainFigures = retainFigures;
-        private Geometry bottomFace;
-        private List<Geometry> outerBevelFaces;
-        private List<Geometry> innerBevelFaces;
-        private Geometry markingPoints;
-        private Geometry openPoints;
+        private Geometry? bottomFace;
+        private List<Geometry>? outerBevelFaces;
+        private List<Geometry> innerBevelFaces = [];
+        private Geometry? markingPoints;
+        private Geometry? openPoints;
         private Rect? bounds;
 
-        internal Geometry CloseShape { get; private set; }
-        private Geometry Marking { get; set; }
-        private Geometry Open { get; set; }
-        private Geometry Microjoint { get; set; }
-        private Geometry CutEdge { get; set; }
-        private Geometry NoCutEdge { get; set; }
-        private Geometry TopBevel { get; set; }
-        private Geometry BottomBevel { get; set; }
-        private Geometry MicroJointArrows { get; set; }
+        internal Geometry? CloseShape { get; private set; }
+        private Geometry? Marking { get; set; }
+        private Geometry? Open { get; set; }
+        private Geometry? Microjoint { get; set; }
+        private Geometry? CutEdge { get; set; }
+        private Geometry? NoCutEdge { get; set; }
+        private Geometry? TopBevel { get; set; }
+        private Geometry? BottomBevel { get; set; }
+        private Geometry? MicroJointArrows { get; set; }
         internal CAMShapeTool CamShape { get; } = shape;
 
         public void CreateCamGeometry()
@@ -38,29 +38,29 @@ namespace SteelsCAM.CadCam
             UpdateBounds();
         }
 
-        public void SetBevelGeometry(ToolPath toolPath0)
+        public void SetBevelGeometry(ToolPath? toolPath0)
         {
             CloseShapeTool closedShapeOuterLayer = CamShape.CAMShapeParam.ClosedShapeOuterLayer;
             List<IDrawObject> list = [];
             List<IDrawObject> list2 = [];
-            List<IDrawObject> list3 = method_1(BevelCuttingType.Bottom, toolPath0, closedShapeOuterLayer, closedShapeOuterLayer.BottomBevelCloseShape);
+            List<IDrawObject>? list3 = GetBevelContourObjects(BevelCuttingType.Bottom, toolPath0, closedShapeOuterLayer, closedShapeOuterLayer.BottomBevelCloseShape);
             if (list3 != null && list3.Count > 0)
             {
                 list.AddRange(list3);
             }
-            List<IDrawObject> list4 = method_1(BevelCuttingType.Top, toolPath0, closedShapeOuterLayer, closedShapeOuterLayer.TopBevelCloseShape);
+            List<IDrawObject>? list4 = GetBevelContourObjects(BevelCuttingType.Top, toolPath0, closedShapeOuterLayer, closedShapeOuterLayer.TopBevelCloseShape);
             if (list4 != null && list4.Count > 0)
             {
                 list2.AddRange(list4);
             }
             foreach (CloseShapeTool closedShapeInnerObject in CamShape.CAMShapeParam.ClosedShapeInnerObjects)
             {
-                List<IDrawObject> list5 = method_1(BevelCuttingType.Bottom, toolPath0, closedShapeInnerObject, closedShapeInnerObject.BottomBevelCloseShape);
+                List<IDrawObject>? list5 = GetBevelContourObjects(BevelCuttingType.Bottom, toolPath0, closedShapeInnerObject, closedShapeInnerObject.BottomBevelCloseShape);
                 if (list5 != null && list5.Count > 0)
                 {
                     list.AddRange(list5);
                 }
-                List<IDrawObject> list6 = method_1(BevelCuttingType.Top, toolPath0, closedShapeInnerObject, closedShapeInnerObject.TopBevelCloseShape);
+                List<IDrawObject>? list6 = GetBevelContourObjects(BevelCuttingType.Top, toolPath0, closedShapeInnerObject, closedShapeInnerObject.TopBevelCloseShape);
                 if (list6 != null && list6.Count > 0)
                 {
                     list2.AddRange(list6);
@@ -71,7 +71,7 @@ namespace SteelsCAM.CadCam
             UpdateBounds();
         }
 
-        private static List<IDrawObject>? method_1(BevelCuttingType bevelCuttingType_0, ToolPath toolPath_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1)
+        private static List<IDrawObject>? GetBevelContourObjects(BevelCuttingType bevelCuttingType_0, ToolPath? toolPath_0, CloseShapeTool closeShapeTool_0, CloseShapeTool? closeShapeTool_1)
         {
             if (closeShapeTool_1 == null)
             {
@@ -101,9 +101,9 @@ namespace SteelsCAM.CadCam
                 list.Clear();
                 if (leadPoint is BevelCloseShapeLeadPoint { BevelLeadPoints: not null } bevelCloseShapeLeadPoint)
                 {
-                    list = bevelCloseShapeLeadPoint.GetLeadPointDrawingObjectsToDraw(bevelCloseShapeLeadPoint.Type);
+                    list = bevelCloseShapeLeadPoint.GetLeadPointDrawingObjectsToDraw(bevelCloseShapeLeadPoint.Type) ?? [];
                 }
-                if (list == null || list.Count == 0)
+                if (list.Count == 0)
                 {
                     list.AddRange(closeShapeTool_1.CloseShapeParam.DrawingObjects);
                 }
@@ -165,18 +165,19 @@ namespace SteelsCAM.CadCam
             }
             if (list.Count != 0)
             {
-                List<IDrawObject> list5 = method_24(camShape.CAMShapeParam.ClosedShapeOuterLayer);
+                List<IDrawObject>? list5 = Method24(camShape.CAMShapeParam.ClosedShapeOuterLayer);
                 if (list5 != null && list5.Count != 0)
                 {
                     list4.AddRange(list5);
                 }
                 if (camShape.CAMShapeParam.ClosedShapeInnerObjects.Count > 0)
                 {
-                    foreach (List<IDrawObject> item in from list_4 in camShape.CAMShapeParam.ClosedShapeInnerObjects.Select(method_24)
-                                                       where list_4?.Any() ?? false
-                                                       select list_4)
+                    foreach (CloseShapeTool innerContour in camShape.CAMShapeParam.ClosedShapeInnerObjects)
                     {
-                        list4.AddRange(item);
+                        if (Method24(innerContour) is { Count: > 0 } arrows)
+                        {
+                            list4.AddRange(arrows);
+                        }
                     }
                 }
             }
@@ -193,10 +194,7 @@ namespace SteelsCAM.CadCam
             Microjoint = CreateGeometry(list, _retainFigures);
             CutEdge = CreateGeometry(list2, _retainFigures);
             NoCutEdge = CreateGeometry(list3, _retainFigures);
-            if (list4.Count != 0)
-            {
-                MicroJointArrows = CreateGeometry(list4, _retainFigures);
-            }
+            MicroJointArrows = CreateGeometry(list4, _retainFigures);
         }
 
 
@@ -232,7 +230,7 @@ namespace SteelsCAM.CadCam
         }
 
         internal void DrawShape(DrawingContext context, Configuration settings, DisplayColors colors, float strokeWidth,
-            bool screenColors, IBrush fill)
+            bool screenColors, IBrush? fill)
         {
             DrawShape(context.DrawGeometry, colors, strokeWidth, screenColors, fill,
                 (settings.IsFillPartsWithColor, settings.ShowBevelSideObjects, settings.ShowBevelTopObjects, settings.ShowBevelBottomObjects));
@@ -245,7 +243,7 @@ namespace SteelsCAM.CadCam
             DrawMicroJoints(context, colors, strokeWidth);
         }
 
-        internal void DrawPrint(Action<IBrush, IPen, Geometry> drawGeometry, DisplayColors colors, float strokeWidth, bool fillShape)
+        internal void DrawPrint(Action<IBrush?, IPen?, Geometry> drawGeometry, DisplayColors colors, float strokeWidth, bool fillShape)
         {
             IBrush? fill = CamShape.IsShadowShape || !fillShape ? null : PartBrush([], CamShape.DrawingFillColor);
             DrawShape(drawGeometry, colors, strokeWidth, screenColors: false, fill, (fillShape, true, true, true));
@@ -254,8 +252,8 @@ namespace SteelsCAM.CadCam
             DrawMicroJoints(drawGeometry, colors, strokeWidth);
         }
 
-        private void DrawShape(Action<IBrush, IPen, Geometry> drawGeometry, DisplayColors colors, float strokeWidth, bool screenColors,
-            IBrush fill, (bool Fill, bool Side, bool Top, bool Bottom) options)
+        private void DrawShape(Action<IBrush?, IPen?, Geometry> drawGeometry, DisplayColors colors, float strokeWidth, bool screenColors,
+            IBrush? fill, (bool Fill, bool Side, bool Top, bool Bottom) options)
         {
             bool interactiveSelection = screenColors && CamShape.IsSelected;
             bool filled = !CamShape.IsShadowShape && options.Fill;
@@ -269,9 +267,9 @@ namespace SteelsCAM.CadCam
                 Draw(drawGeometry, CloseShape, fill: highlight);
                 Stroke(CloseShape, outline, outlineWidth);
 
-                if (filled && !CamShape.IsSelected && outerBevelFaces != null)
+                if (filled && !CamShape.IsSelected && outerBevelFaces is { } faces)
                 {
-                    DrawBevelFaces(drawGeometry);
+                    DrawBevelFaces(drawGeometry, faces);
                 }
 
                 Stroke(CutEdge, colors.CutEdgeColor, 1.75f * strokeWidth);
@@ -291,7 +289,7 @@ namespace SteelsCAM.CadCam
                 Stroke(TopBevel, colors.TopBevelColor, strokeWidth);
             }
 
-            void Stroke(Geometry geometry, Color color, float width)
+            void Stroke(Geometry? geometry, Color color, float width)
             {
                 if (geometry == null)
                 {
@@ -312,16 +310,16 @@ namespace SteelsCAM.CadCam
             DrawMicroJoints(context.DrawGeometry, colors, strokeWidth);
         }
 
-        private void DrawMicroJoints(Action<IBrush, IPen, Geometry> drawGeometry, DisplayColors colors, float strokeWidth)
+        private void DrawMicroJoints(Action<IBrush?, IPen?, Geometry> drawGeometry, DisplayColors colors, float strokeWidth)
         {
             Draw(drawGeometry, Microjoint, new Pen(colors.GetBrush(colors.BackgroundColor), strokeWidth));
             Draw(drawGeometry, MicroJointArrows, new Pen(colors.GetBrush(CamShape.IsSelected ? colors.BackgroundColor : colors.SelectedObjectColor), strokeWidth));
         }
 
-        internal void DrawOutline(DrawingContext context, DisplayColors colors, float strokeWidth, IBrush fill)
+        internal void DrawOutline(DrawingContext context, DisplayColors colors, float strokeWidth, IBrush? fill)
         {
             Color outline = CamShape.IsShadowShape ? colors.ShadowShapeColor : colors.DrawingColor;
-            Action<IBrush, IPen, Geometry> drawGeometry = context.DrawGeometry;
+            Action<IBrush?, IPen?, Geometry> drawGeometry = context.DrawGeometry;
             Draw(drawGeometry, CloseShape, new Pen(colors.GetBrush(outline), strokeWidth), fill);
             Draw(drawGeometry, Microjoint, new Pen(colors.GetBrush(colors.BackgroundColor), strokeWidth));
             Draw(drawGeometry, CutEdge, new Pen(colors.GetBrush(colors.CutEdgeColor), strokeWidth));
@@ -358,17 +356,18 @@ namespace SteelsCAM.CadCam
 
             try
             {
-                System.Drawing.Color legacy = (System.Drawing.Color)new System.Drawing.ColorConverter().ConvertFromString(text);
-                return Color.FromArgb(legacy.A, legacy.R, legacy.G, legacy.B);
+                return new System.Drawing.ColorConverter().ConvertFromString(text) is System.Drawing.Color legacy
+                    ? Color.FromArgb(legacy.A, legacy.R, legacy.G, legacy.B)
+                    : Colors.Black;
             }
-            catch (Exception exception)
+            catch (Exception exception) when (exception is ArgumentException or FormatException or OverflowException or NotSupportedException)
             {
                 ExceptionHelper.LogError(exception);
                 return Colors.Black;
             }
         }
 
-        private static void Draw(Action<IBrush, IPen, Geometry> drawGeometry, Geometry geometry, IPen? pen = null, IBrush? fill = null)
+        private static void Draw(Action<IBrush?, IPen?, Geometry> drawGeometry, Geometry? geometry, IPen? pen = null, IBrush? fill = null)
         {
             if (geometry != null && (pen != null || fill != null))
             {
@@ -379,7 +378,7 @@ namespace SteelsCAM.CadCam
         private void UpdateBounds()
         {
             bounds = null;
-            foreach (Geometry geometry in new[] { CloseShape, Marking, Open, Microjoint, CutEdge, NoCutEdge, TopBevel,
+            foreach (Geometry? geometry in new[] { CloseShape, Marking, Open, Microjoint, CutEdge, NoCutEdge, TopBevel,
                 BottomBevel, MicroJointArrows, markingPoints, openPoints, bottomFace })
             {
                 Include(geometry);
@@ -392,15 +391,12 @@ namespace SteelsCAM.CadCam
                     Include(face);
                 }
             }
-            if (innerBevelFaces != null)
+            foreach (Geometry face in innerBevelFaces)
             {
-                foreach (Geometry face in innerBevelFaces)
-                {
-                    Include(face);
-                }
+                Include(face);
             }
 
-            void Include(Geometry geometry)
+            void Include(Geometry? geometry)
             {
                 if (geometry != null)
                 {
@@ -418,6 +414,9 @@ namespace SteelsCAM.CadCam
         {
             if (!BevelShapeHelper.HasAnyBevelCloseShape(CamShape))
             {
+                bottomFace = null;
+                outerBevelFaces = null;
+                innerBevelFaces.Clear();
                 return;
             }
 
@@ -429,7 +428,7 @@ namespace SteelsCAM.CadCam
             innerBevelFaces = [.. inner.Select(pair => CreateInnerBevelFace(pair[0], pair[1]))];
         }
 
-        private void DrawBevelFaces(Action<IBrush, IPen, Geometry> drawGeometry)
+        private void DrawBevelFaces(Action<IBrush?, IPen?, Geometry> drawGeometry, List<Geometry> faces)
         {
             Color fill = ParsePartColor(CamShape.DrawingFillColor);
             System.Drawing.Color baseColor = System.Drawing.Color.FromArgb(fill.A, fill.R, fill.G, fill.B);
@@ -445,9 +444,9 @@ namespace SteelsCAM.CadCam
             {
                 SolidColorBrush[] colors = [Solid(lighter), Solid(paler), Solid(palest)];
                 SolidColorBrush top = Solid(baseColor);
-                for (int i = 0; i < outerBevelFaces.Count; i++)
+                for (int i = 0; i < faces.Count; i++)
                 {
-                    Draw(drawGeometry, outerBevelFaces[i], fill: i == 0 ? top : colors[i % 3]);
+                    Draw(drawGeometry, faces[i], fill: i == 0 ? top : colors[i % 3]);
                 }
             }
             if (innerBevelFaces.Count != 0)
@@ -488,13 +487,13 @@ namespace SteelsCAM.CadCam
                 StartPoint = vertices[0],
                 IsFilled = true,
                 IsClosed = true,
-                Segments = { new PolyLineSegment { Points = [.. vertices.Skip(1)] } }
+                Segments = [new PolyLineSegment { Points = [.. vertices.Skip(1)] }]
             };
         }
 
-        private static Geometry CreateFace(IReadOnlyList<Point> vertices)
+        private static PathGeometry CreateFace(IReadOnlyList<Point> vertices)
         {
-            return new PathGeometry { Figures = { CreateFaceFigure(vertices) } };
+            return new PathGeometry { Figures = [CreateFaceFigure(vertices)] };
         }
 
         private static List<Geometry> CreateOuterBevelFaces(List<Preview3DBevelHelper.PointsData> list_4, List<Preview3DBevelHelper.PointsData> list_5)
@@ -575,9 +574,9 @@ namespace SteelsCAM.CadCam
             return [.. list.OrderByDescending(face => face.Bounds.Width)];
         }
 
-        private static Geometry CreateInnerBevelFace(List<Preview3DBevelHelper.PointsData> list_4, List<Preview3DBevelHelper.PointsData> list_5)
+        private static PathGeometry CreateInnerBevelFace(List<Preview3DBevelHelper.PointsData> list_4, List<Preview3DBevelHelper.PointsData> list_5)
         {
-            PathGeometry pathGeometry = new();
+            PathFigures figures = [];
             for (int num = 0; num < list_4.Count; num++)
             {
                 Preview3DBevelHelper.PointsData pointsData = list_4[num];
@@ -611,12 +610,12 @@ namespace SteelsCAM.CadCam
                 }
                 Point point = list[0];
                 list.Add(point);
-                pathGeometry.Figures.Add(CreateFaceFigure(list));
+                figures.Add(CreateFaceFigure(list));
             }
-            return pathGeometry;
+            return new PathGeometry { Figures = figures };
         }
 
-        private List<IDrawObject>? method_24(CloseShapeTool closeShapeTool_0)
+        private List<IDrawObject>? Method24(CloseShapeTool closeShapeTool_0)
         {
             List<IDrawObject> list = [];
             List<IDrawObject> list2 = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects];
@@ -689,19 +688,17 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        public static List<IDrawObject> CreateMicroJointArrowLines(UnitPoint unitPoint0, UnitPoint unitPoint1)
+        private static IDrawObject[] CreateMicroJointArrowLines(UnitPoint unitPoint0, UnitPoint unitPoint1)
         {
             double double_ = 5.0 * CommonConstants.MMScan;
             double num = ConversionHelper.DegressToRadians(45.0);
             double num2 = LineHelper.LineAngleR(unitPoint0, unitPoint1, 0.0);
             UnitPoint p = HitUtil.LineEndpointFloating(unitPoint0, num2 + num + Math.PI, double_, bool0: false);
             UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint0, num2 - num + Math.PI, double_, bool0: false);
-            List<IDrawObject> list =
-            [
+            return [
                 ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint0, p)),
                 ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint0, p2)),
             ];
-            return list;
         }
 
     }

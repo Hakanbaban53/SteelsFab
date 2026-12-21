@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam
                 }
                 using FileStream stream = new(text2, FileMode.Create, FileAccess.Write, FileShare.Read);
                 using StreamWriter streamWriter = new(stream);
-                string value = smethod_0(exception0);
+                string value = Smethod0(exception0);
                 streamWriter.Write(value);
                 streamWriter.Flush();
                 streamWriter.Close();
@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static string smethod_0(Exception exception_0)
+        private static string Smethod0(Exception exception_0)
         {
             Assembly assembly = Assembly.GetExecutingAssembly() ?? Assembly.GetEntryAssembly() ?? Assembly.GetCallingAssembly();
             string value = $"Version : {assembly.GetName().Version} {Environment.NewLine}";
@@ -78,7 +78,7 @@ namespace SteelsCAM.CadCam
 
         private static void Smethod1(Exception exception_0)
         {
-            string string_ = smethod_0(exception_0);
+            string string_ = Smethod0(exception_0);
             LogErrorWithCreateFileByDate(string_, bool0: true);
         }
 

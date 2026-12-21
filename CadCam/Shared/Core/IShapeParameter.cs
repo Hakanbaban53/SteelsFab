@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using SteelsCAM.CadCam.ShapeHelpers;
 
@@ -22,7 +23,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public IBevel Bevel
+        public IBevel? Bevel
         {
             get => _Bevel;
             set
@@ -140,11 +141,13 @@ namespace SteelsCAM.CadCam
             shapeParam.DAngle = DAngle;
         }
 
+        [MemberNotNullWhen(true, nameof(Bevel))]
         public bool HasBevel()
         {
             return Bevel != null && (Bevel.TopHeight > 0.0 || Bevel.BottomHeight > 0.0);
         }
 
+        [MemberNotNullWhen(true, nameof(Bevel))]
         public bool HasBevel(BevelCuttingType bevelType)
         {
             if (Bevel == null)

@@ -8,6 +8,7 @@ using Avalonia.Media.Imaging;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
+using SteelsCAM.CadCam.CAM.Rendering;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {

@@ -169,7 +169,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     _ = list.Count;
                 }
-                List<UnitPoint> list3 = smethod_0(ellipseTool0, lineTool.LineParam, bool0, isCloseShape);
+                List<UnitPoint> list3 = Smethod0(ellipseTool0, lineTool.LineParam, bool0, isCloseShape);
                 if (list3.Count != 0)
                 {
                     list2.AddRange(list3);
@@ -284,8 +284,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             LineParameter lineParameter_ = new(p, p2);
             LineParameter lineParameter_2 = new(p, p3);
-            List<UnitPoint> list = smethod_0(ellipseTool0, lineParameter_, bool_0: true, bool_1: true);
-            List<UnitPoint> list2 = smethod_0(ellipseTool0, lineParameter_2, bool_0: true, bool_1: true);
+            List<UnitPoint> list = Smethod0(ellipseTool0, lineParameter_, bool_0: true, bool_1: true);
+            List<UnitPoint> list2 = Smethod0(ellipseTool0, lineParameter_2, bool_0: true, bool_1: true);
             List<UnitPoint> list3 = [];
             if (list != null)
             {
@@ -317,12 +317,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             UnitPoint p3 = HitUtil.LineEndpointFloating(unitPoint0, ConversionHelper.DegressToRadians(double_), 1.0, bool0: false);
             LineParameter lineParameter_ = new(unitPoint0, p3);
-            List<UnitPoint> list = smethod_0(ellipseTool0, lineParameter_, bool_0: true, bool_1: false);
+            List<UnitPoint> list = Smethod0(ellipseTool0, lineParameter_, bool_0: true, bool_1: false);
             _ = (list?.RemoveAll(unitPoint => unitPoint == UnitPoint.Empty || unitPoint == UnitPoint.Null));
             return list;
         }
 
-        private static List<UnitPoint> smethod_0(EllipseTool ellipseTool_0, LineParameter lineParameter_0, bool bool_0, bool bool_1)
+        private static List<UnitPoint> Smethod0(EllipseTool ellipseTool_0, LineParameter lineParameter_0, bool bool_0, bool bool_1)
         {
             EllipseTool ellipseTool = (EllipseTool)ellipseTool_0.Clone();
             ellipseTool.RotateShape(0.0 - ellipseTool.EllipseParam.Angle, ellipseTool.EllipseParam.CenterPoint);
@@ -353,27 +353,27 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static IDrawObject Smethod1(IDrawObject idrawObject_0)
         {
-            switch (idrawObject_0.ObjectType)
+            switch (idrawObject_0)
             {
-                case CommonEnums.eShape.Curve:
+                case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
                     {
-                        CurveTool curveTool = (CurveTool)idrawObject_0;
+                        CurveTool curveTool = curve;
                         return CircleTool.GetCircle(new CircleParameter(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius));
                     }
-                case CommonEnums.eShape.Arc2:
-                case CommonEnums.eShape.Arc3:
+                case { ObjectType: CommonEnums.eShape.Arc2 }:
+                case { ObjectType: CommonEnums.eShape.Arc3 }:
                     {
                         Arc3Tool? arc3Tool = idrawObject_0 as Arc3Tool;
                         return CircleTool.GetCircle(new CircleParameter(arc3Tool.Arc3Param.CenterPoint, arc3Tool.Arc3Param.Radius));
                     }
-                case CommonEnums.eShape.Arc:
+                case ArcTool arc when arc.ObjectType == CommonEnums.eShape.Arc:
                     {
-                        ArcTool arcTool = (ArcTool)idrawObject_0;
+                        ArcTool arcTool = arc;
                         return CircleTool.GetCircle(new CircleParameter(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius));
                     }
                 default:
                     return idrawObject_0;
-                case CommonEnums.eShape.Ellipse:
+                case { ObjectType: CommonEnums.eShape.Ellipse }:
                     {
                         EllipseTool? ellipseTool = idrawObject_0.Clone() as EllipseTool;
                         ellipseTool.EllipseParam.StartAngleR = 0.0;

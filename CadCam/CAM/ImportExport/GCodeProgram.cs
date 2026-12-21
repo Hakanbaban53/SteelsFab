@@ -11,11 +11,13 @@ namespace SteelsCAM.CadCam
 {
     internal enum ProgramMotionKind { Rapid, Feed, Cut, Mark }
 
-    internal static class GCodeProgram
+    internal static partial class GCodeProgram
     {
-        private static readonly Regex Word = new(@"\G([A-Z])\s*([+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+))",
-            RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
-        private static readonly Regex Comments = new(@"\([^()]*\)|;.*$", RegexOptions.CultureInvariant);
+        [GeneratedRegex(@"\G([A-Z])\s*([+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+))", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)]
+        private static partial Regex Word();
+
+        [GeneratedRegex(@"\([^()]*\)|;.*$", RegexOptions.CultureInvariant)]
+        private static partial Regex Comments();
 
         internal static readonly CommonEnums.FileExtension[] FileTypes =
             [CommonEnums.FileExtension.ESSI, CommonEnums.FileExtension.XyGCode, CommonEnums.FileExtension.GCODE, CommonEnums.FileExtension.NC];
@@ -43,7 +45,7 @@ namespace SteelsCAM.CadCam
                 bool firstBlock = true;
                 while (lines.ReadLine() is { } raw)
                 {
-                    string block = Comments.Replace(raw, "").Trim();
+                    string block = Comments().Replace(raw, "").Trim();
                     if (block.Length == 0)
                     {
                         continue;
@@ -67,7 +69,7 @@ namespace SteelsCAM.CadCam
                             index++;
                         }
 
-                        Match word = Word.Match(block, index);
+                        Match word = Word().Match(block, index);
                         if (!word.Success)
                         {
                             break;
@@ -122,7 +124,7 @@ namespace SteelsCAM.CadCam
             while (input.ReadLine() is { } raw)
             {
                 lineNumber++;
-                string block = Comments.Replace(raw, "").Trim();
+                string block = Comments().Replace(raw, "").Trim();
                 if (block.Length == 0)
                 {
                     continue;
@@ -138,7 +140,7 @@ namespace SteelsCAM.CadCam
                 double? machineCode = null;
                 for (int index = 0; index < block.Length;)
                 {
-                    Match word = Word.Match(block, index);
+                    Match word = Word().Match(block, index);
                     if (!word.Success || !double.TryParse(word.Groups[2].Value,
                         NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint,
                         CultureInfo.InvariantCulture, out double value) || !double.IsFinite(value))

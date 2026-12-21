@@ -78,7 +78,7 @@ namespace SteelsCAM.CadCam
                     list2.Add(item);
                 }
             }
-            List<IDrawObject> list3 = preserveOperations ? [.. list.SelectMany(smethod_4)] : smethod_3(list);
+            List<IDrawObject> list3 = preserveOperations ? [.. list.SelectMany(Smethod4)] : Smethod3(list);
             if (!list3.IsNullOrEmpty())
             {
                 list2.AddRange(list3);
@@ -86,12 +86,12 @@ namespace SteelsCAM.CadCam
             return list2;
         }
 
-        private static List<IDrawObject> smethod_3(List<IDrawObject> list_0)
+        private static List<IDrawObject> Smethod3(List<IDrawObject> list_0)
         {
             List<IDrawObject> list = [];
             foreach (IDrawObject item in list_0)
             {
-                List<IDrawObject> list2 = smethod_4(item);
+                List<IDrawObject> list2 = Smethod4(item);
                 if (!list2.IsNullOrEmpty())
                 {
                     list.AddRange(list2);
@@ -100,7 +100,7 @@ namespace SteelsCAM.CadCam
             return list.FilterCloseShapeIDrawObjects();
         }
 
-        private static List<IDrawObject> smethod_4(IDrawObject idrawObject_0)
+        private static List<IDrawObject> Smethod4(IDrawObject idrawObject_0)
         {
             List<IDrawObject> list = [];
             if (idrawObject_0.ShapeParam is not InsertParameter { InsertObjects: var insertObjects })
@@ -116,7 +116,7 @@ namespace SteelsCAM.CadCam
 
                 if (item.ObjectType == CommonEnums.eShape.Insert)
                 {
-                    list.AddRange(smethod_4(item));
+                    list.AddRange(Smethod4(item));
                 }
                 else
                 {
@@ -217,7 +217,8 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        public static CloseShapeTool CloneWithSameId(this CloseShapeTool closeShapeTool0)
+        [return: NotNullIfNotNull(nameof(closeShapeTool0))]
+        public static CloseShapeTool? CloneWithSameId(this CloseShapeTool? closeShapeTool0)
         {
             if (closeShapeTool0 == null)
             {
@@ -233,7 +234,8 @@ namespace SteelsCAM.CadCam
             return closeShapeTool;
         }
 
-        public static CloseShapeTool CloneWithSameId(this CloseShapeTool closeShapeTool0, bool bool0)
+        [return: NotNullIfNotNull(nameof(closeShapeTool0))]
+        public static CloseShapeTool? CloneWithSameId(this CloseShapeTool? closeShapeTool0, bool bool0)
         {
             if (closeShapeTool0 == null)
             {
@@ -247,9 +249,9 @@ namespace SteelsCAM.CadCam
             closeShapeTool.Id = closeShapeTool0.Id;
             closeShapeTool.IsTopBevelDirty = closeShapeTool0.IsTopBevelDirty;
             closeShapeTool.IsBottomBevelDirty = closeShapeTool0.IsBottomBevelDirty;
-            CloseShapeTool topBevelCloseShape = closeShapeTool0.TopBevelCloseShape.CloneWithSameId();
+            CloseShapeTool? topBevelCloseShape = closeShapeTool0.TopBevelCloseShape.CloneWithSameId();
             closeShapeTool.SetTopBevelCloseShape(topBevelCloseShape);
-            CloseShapeTool bottomBevelCloseShape = closeShapeTool0.BottomBevelCloseShape.CloneWithSameId();
+            CloseShapeTool? bottomBevelCloseShape = closeShapeTool0.BottomBevelCloseShape.CloneWithSameId();
             closeShapeTool.SetBottomBevelCloseShape(bottomBevelCloseShape);
             List<IDrawObject> list = closeShapeTool0.CloseShapeParam.DrawingObjects.CloneWithSameId(bool0);
             if (list != null)
@@ -260,7 +262,8 @@ namespace SteelsCAM.CadCam
             return closeShapeTool;
         }
 
-        public static CAMShapeTool CloneWithSameId(this CAMShapeTool camshapeTool0)
+        [return: NotNullIfNotNull(nameof(camshapeTool0))]
+        public static CAMShapeTool? CloneWithSameId(this CAMShapeTool? camshapeTool0)
         {
             if (camshapeTool0 == null)
             {
@@ -280,18 +283,19 @@ namespace SteelsCAM.CadCam
             return cAMShapeTool;
         }
 
+        [GeneratedRegex(@"\d+")]
+        private static partial Regex DigitSequence();
+
         public static IEnumerable<T> OrderByNatural<T>(this IEnumerable<T> ienumerable0, Func<T, string> func3, StringComparer? stringComparer0 = null)
         {
-            Regex regex_0 = new("\\d+", RegexOptions.Compiled);
-            int int_0 = ienumerable0.SelectMany(gparam_0 => regex_0.Matches(func3(gparam_0)).Cast<Match>().Select((Func<Match, int?>)(match_0 => match_0.Value.Length))).Max() ?? 0;
-            return ienumerable0.OrderBy(gparam_0 => regex_0.Replace(func3(gparam_0), match_0 => match_0.Value.PadLeft(int_0, '0')), stringComparer0 ?? StringComparer.CurrentCulture);
+            int int_0 = ienumerable0.SelectMany(gparam_0 => DigitSequence().Matches(func3(gparam_0)).Cast<Match>().Select((Func<Match, int?>)(match_0 => match_0.Value.Length))).Max() ?? 0;
+            return ienumerable0.OrderBy(gparam_0 => DigitSequence().Replace(func3(gparam_0), match_0 => match_0.Value.PadLeft(int_0, '0')), stringComparer0 ?? StringComparer.CurrentCulture);
         }
 
         public static IEnumerable<T> OrderByNaturalDescending<T>(this IEnumerable<T> ienumerable0, Func<T, string> func3, StringComparer? stringComparer0 = null)
         {
-            Regex regex_0 = new("\\d+", RegexOptions.Compiled);
-            int int_0 = ienumerable0.SelectMany(gparam_0 => regex_0.Matches(func3(gparam_0)).Cast<Match>().Select((Func<Match, int?>)(match_0 => match_0.Value.Length))).Max() ?? 0;
-            return ienumerable0.OrderByDescending(gparam_0 => regex_0.Replace(func3(gparam_0), match_0 => match_0.Value.PadLeft(int_0, '0')), stringComparer0 ?? StringComparer.CurrentCulture);
+            int int_0 = ienumerable0.SelectMany(gparam_0 => DigitSequence().Matches(func3(gparam_0)).Cast<Match>().Select((Func<Match, int?>)(match_0 => match_0.Value.Length))).Max() ?? 0;
+            return ienumerable0.OrderByDescending(gparam_0 => DigitSequence().Replace(func3(gparam_0), match_0 => match_0.Value.PadLeft(int_0, '0')), stringComparer0 ?? StringComparer.CurrentCulture);
         }
 
         public static bool IsNullOrEmpty([NotNullWhen(false)] this ConnectionDataContainer? connectionDataContainer0)

@@ -29,7 +29,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static readonly List<Class1254> list_0 = [];
 
-        public static double AxisForFlip = -1.0;
+        public static double AxisForFlip { get; internal set; } = -1.0;
         [CompilerGenerated]
         private static UnitPoint unitPoint_0;
         [CompilerGenerated]

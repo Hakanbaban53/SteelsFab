@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam
 
         public static List<CloseShapeTool> GetMarkingCloseShapes(List<IDrawObject> list0)
         {
-            List<CloseShapeTool> list = smethod_0(list0, CommonConstants.CheckCloseShapeTolerance);
+            List<CloseShapeTool> list = Smethod0(list0, CommonConstants.CheckCloseShapeTolerance);
             if (!list.IsNullOrEmpty())
             {
                 list.ForEach(closeShapeTool_0 =>
@@ -26,7 +26,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        private static List<CloseShapeTool> smethod_0(List<IDrawObject> list_0, double double_0)
+        private static List<CloseShapeTool> Smethod0(List<IDrawObject> list_0, double double_0)
         {
             List<CloseShapeTool> list = [];
             List<IDrawObject> list2 = [];
@@ -126,7 +126,7 @@ namespace SteelsCAM.CadCam
 
         public static List<CloseShapeTool> GetConnectedShapes(List<IDrawObject> list0, double double0)
         {
-            return smethod_0(list0, double0);
+            return Smethod0(list0, double0);
         }
 
     }

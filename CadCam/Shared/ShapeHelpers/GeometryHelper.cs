@@ -17,8 +17,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 if (num <= list0.Count)
                 {
                     Point point = list0[num % list0.Count];
-                    Point point2 = smethod_3(result.X, result.Y, point.X, point.Y);
-                    double num2 = smethod_4(result.X, result.Y, point.X, point.Y, 0.0);
+                    Point point2 = Smethod3(result.X, result.Y, point.X, point.Y);
+                    double num2 = Smethod4(result.X, result.Y, point.X, point.Y, 0.0);
                     Point point3 = Smethod2(point2.X, point2.Y, num2 + (Math.PI / 2.0), double_, bool_0: false);
                     if (!Smethod5(list0, point3))
                     {
@@ -51,12 +51,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return new Point(double_0 + num3, double_1 + num4);
         }
 
-        private static Point smethod_3(double double_0, double double_1, double double_2, double double_3)
+        private static Point Smethod3(double double_0, double double_1, double double_2, double double_3)
         {
             return new Point((double_0 + double_2) / 2.0, (double_1 + double_3) / 2.0);
         }
 
-        private static double smethod_4(double double_0, double double_1, double double_2, double double_3, double double_4)
+        private static double Smethod4(double double_0, double double_1, double double_2, double double_3, double double_4)
         {
             if (double_0 == double_2)
             {
@@ -88,7 +88,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             for (int i = 1; i <= list_0.Count; i++)
             {
                 Point point2 = list_0[i % list_0.Count];
-                if (point_0.Y > smethod_6(point.Y, point2.Y) && point_0.Y <= smethod_7(point.Y, point2.Y) && point_0.X <= smethod_7(point.X, point2.X) && point.Y != point2.Y)
+                if (point_0.Y > Smethod6(point.Y, point2.Y) && point_0.Y <= Smethod7(point.Y, point2.Y) && point_0.X <= Smethod7(point.X, point2.X) && point.Y != point2.Y)
                 {
                     double num2 = ((point_0.Y - point.Y) * (point2.X - point.X) / (point2.Y - point.Y)) + point.X;
                     if (point.X == point2.X || point_0.X <= num2)
@@ -101,12 +101,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return num % 2 != 0;
         }
 
-        private static double smethod_6(double double_0, double double_1)
+        private static double Smethod6(double double_0, double double_1)
         {
             return !(double_0 < double_1) ? double_1 : double_0;
         }
 
-        private static double smethod_7(double double_0, double double_1)
+        private static double Smethod7(double double_0, double double_1)
         {
             return !(double_0 > double_1) ? double_1 : double_0;
         }

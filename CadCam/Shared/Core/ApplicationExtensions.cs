@@ -95,7 +95,7 @@ namespace SteelsCAM.CadCam
             int_0 = int1;
         }
 
-        public static void AddToDictionaryToIncrease<T>(this Dictionary<T, int> dictionary0, T gparam0, int int1)
+        public static void AddToDictionaryToIncrease<T>(this Dictionary<T, int> dictionary0, T gparam0, int int1) where T : notnull
         {
             ArgumentNullException.ThrowIfNull(dictionary0);
             if (!dictionary0.TryAdd(gparam0, int1))

@@ -313,7 +313,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return false;
         }
 
-        public static bool GenerateMicroJointLeadForCutEdgeNotCutEdgeV2(LeadPoint leadPoint0, List<CAMShapeTool> list0, ref bool bool0, bool bool1, CloseShapeTool closeShapeTool0, Configuration configuration0, bool bool2, Func<bool> func0)
+        public static bool GenerateMicroJointLeadForCutEdgeNotCutEdgeV2(LeadPoint leadPoint0, IReadOnlyList<CAMShapeTool> list0, ref bool bool0, bool bool1, CloseShapeTool closeShapeTool0, Configuration configuration0, bool bool2, Func<bool> func0)
         {
             ArgumentNullException.ThrowIfNull(leadPoint0);
             CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint0.CuttingDrawingObjects);
@@ -430,11 +430,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double num = leadPoint_0.LeadInLength;
             double num2 = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
             leadPoint_0.IsLeadInAsArcSelected = false;
-            switch (idrawObject_0.ObjectType)
+            switch (idrawObject_0)
             {
-                case CommonEnums.eShape.Curve:
+                case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
                     {
-                        CurveParameter curveParam = ((CurveTool)idrawObject_0).CurveParam;
+                        CurveParameter curveParam = curve.CurveParam;
                         if (!bool_1 && configuration_0 != null)
                         {
                             if (bool_0)
@@ -463,7 +463,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         }
                         double num8 = BevelShapeHelper.Smethod11(idrawObject_0);
                         num += num8;
-                        LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)idrawObject_0, bool0: true);
+                        LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, bool0: true);
                         double shapeAngle = lineSegmentFragmentFromCurve.LineParam.Angle;
                         double double_2 = shapeAngle + 90.0;
                         if ((leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CCW && !bool_0) || (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CW && bool_0))
@@ -475,7 +475,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         leadPoint_0.LeadInAngle = LineHelper.LineAngle(leadPoint_0.LeadInPoint, leadPoint_0.LiPointOnShape);
                         break;
                     }
-                case CommonEnums.eShape.Line:
+                case { ObjectType: CommonEnums.eShape.Line }:
                     {
                         if (!bool_1 && configuration_0 != null)
                         {
@@ -521,13 +521,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 num = 0.0;
             }
             leadPoint_0.LeadOutLength = num;
-            switch (idrawObject_0.ObjectType)
+            switch (idrawObject_0)
             {
-                case CommonEnums.eShape.Curve:
+                case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
                     {
                         if (!bool_1 && configuration_0 != null && bool_0 && num > 0.0)
                         {
-                            CurveParameter curveParam = ((CurveTool)idrawObject_0).CurveParam;
+                            CurveParameter curveParam = curve.CurveParam;
                             double num2 = curveParam.Radius * 2.0;
                             if (!bool_1 && num2.LessOrEqualsInPrecision4(25.0 * CommonConstants.MMScan))
                             {
@@ -541,7 +541,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             leadPoint_0.LeadOutArcCenterPoint = leadPoint_0.LoPointOnShape;
                             break;
                         }
-                        LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)idrawObject_0, bool0: false);
+                        LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, bool0: false);
                         double angle = lineSegmentFragmentFromCurve.LineParam.Angle;
                         double double_2 = angle + 180.0 - 90.0;
                         leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_0.LoPointOnShape, num, double_2, bool0: true);
@@ -549,7 +549,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         leadPoint_0.LeadOutAngle = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, leadPoint_0.LeadOutPoint);
                         break;
                     }
-                case CommonEnums.eShape.Line:
+                case { ObjectType: CommonEnums.eShape.Line }:
                     {
                         if (num == 0.0)
                         {

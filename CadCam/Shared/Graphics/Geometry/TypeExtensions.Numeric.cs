@@ -101,10 +101,10 @@ namespace SteelsCAM.CadCam
 
         public static double ConvertToDouble(this float float0)
         {
-            return smethod_0(float0.ToString(CultureInfo.CurrentCulture));
+            return Smethod0(float0.ToString(CultureInfo.CurrentCulture));
         }
 
-        private static double smethod_0(string string_0)
+        private static double Smethod0(string string_0)
         {
             return double.TryParse(string_0, NumberStyles.Any, CultureInfo.GetCultureInfo("en-US"), out double result)
                 ? result
@@ -183,7 +183,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static int ConvertToInt32Safe(this object object0)
+        public static int ConvertToInt32Safe(this object? object0)
         {
             if (object0 == null)
             {
@@ -203,7 +203,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static short ConvertToInt16Safe(this object object0)
+        public static short ConvertToInt16Safe(this object? object0)
         {
             if (object0 == null)
             {

@@ -54,7 +54,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 LineParameter lineParam = lineTool4.LineParam;
                 LineParameter lineParam2 = lineTool3.LineParam;
-                List<LineTool> list = method_1(cornerConnectingPoint, point, lineOffset, lineParam.StartPoint, lineParam.EndPoint, lineParam2.EndPoint, lineParam2.StartPoint, lineParam.Angle, lineParam2.Angle, ref list_2, out list_, connectingResult.OuterCloseShapeDrawObjects, connectingResult2.OuterCloseShapeDrawObjects, out bool_);
+                List<LineTool>? list = method_1(cornerConnectingPoint, point, lineOffset, lineParam.StartPoint, lineParam.EndPoint, lineParam2.EndPoint, lineParam2.StartPoint, lineParam.Angle, lineParam2.Angle, ref list_2, out list_, connectingResult.OuterCloseShapeDrawObjects, connectingResult2.OuterCloseShapeDrawObjects, out bool_);
                 if (list.IsNullOrEmpty())
                 {
                     return null;
@@ -73,7 +73,7 @@ namespace SteelsCAM.CadCam.Command
                 LineParameter lineParam3 = lineTool5.LineParam;
                 CurveParameter curveParam = curveTool.CurveParam;
                 LineTool lineTool6 = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(curveParam.ArcCenter, unitPoint_0));
-                List<LineTool> list2 = method_1(cornerConnectingPoint, point, lineOffset, lineParam3.StartPoint, lineParam3.EndPoint, lineTool6.LineParam.EndPoint, lineTool6.LineParam.StartPoint, lineParam3.Angle, lineTool6.LineParam.Angle, ref list_2, out list_, connectingResult.OuterCloseShapeDrawObjects, connectingResult2.OuterCloseShapeDrawObjects, out bool_);
+                List<LineTool>? list2 = method_1(cornerConnectingPoint, point, lineOffset, lineParam3.StartPoint, lineParam3.EndPoint, lineTool6.LineParam.EndPoint, lineTool6.LineParam.StartPoint, lineParam3.Angle, lineTool6.LineParam.Angle, ref list_2, out list_, connectingResult.OuterCloseShapeDrawObjects, connectingResult2.OuterCloseShapeDrawObjects, out bool_);
                 if (list2.IsNullOrEmpty())
                 {
                     return null;
@@ -92,7 +92,7 @@ namespace SteelsCAM.CadCam.Command
                 CurveParameter curveParam2 = curveTool2.CurveParam;
                 LineParameter lineParam4 = lineTool7.LineParam;
                 LineTool lineTool8 = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(curveParam2.ArcCenter, unitPoint_0));
-                List<LineTool> list3 = method_1(cornerConnectingPoint, point, lineOffset, lineTool8.LineParam.EndPoint, lineTool8.LineParam.StartPoint, lineParam4.EndPoint, lineParam4.StartPoint, lineParam4.Angle, lineTool8.LineParam.Angle, ref list_2, out list_, connectingResult.OuterCloseShapeDrawObjects, connectingResult2.OuterCloseShapeDrawObjects, out bool_);
+                List<LineTool>? list3 = method_1(cornerConnectingPoint, point, lineOffset, lineTool8.LineParam.EndPoint, lineTool8.LineParam.StartPoint, lineParam4.EndPoint, lineParam4.StartPoint, lineParam4.Angle, lineTool8.LineParam.Angle, ref list_2, out list_, connectingResult.OuterCloseShapeDrawObjects, connectingResult2.OuterCloseShapeDrawObjects, out bool_);
                 if (list3.IsNullOrEmpty())
                 {
                     return null;
@@ -364,7 +364,7 @@ namespace SteelsCAM.CadCam.Command
             lineTool3.RotateShape(degree, unitPoint_0);
             _ = list_0.First();
             _ = list_0.Last();
-            PossibleConnectionObject possibleConnectionObject = method_2(lineTool2, list_3, unitPoint_1);
+            PossibleConnectionObject? possibleConnectionObject = Method2(lineTool2, list_3, unitPoint_1);
             if (possibleConnectionObject == null)
             {
                 return null;
@@ -421,7 +421,7 @@ namespace SteelsCAM.CadCam.Command
             return null;
         }
 
-        private PossibleConnectionObject? method_2(LineTool lineTool_0, List<IDrawObject> list_0, UnitPoint unitPoint_1)
+        private PossibleConnectionObject? Method2(LineTool lineTool_0, List<IDrawObject> list_0, UnitPoint unitPoint_1)
         {
             LineParameter lineParam = new(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint);
             List<PossibleConnectionObject> list = [];

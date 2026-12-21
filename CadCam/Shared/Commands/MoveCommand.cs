@@ -126,7 +126,7 @@ namespace SteelsCAM.CadCam.Command
             set
             {
                 wpfcommonCanvas_1 = value;
-                method_10();
+                Method10();
             }
         }
 
@@ -267,7 +267,7 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             ShowCommandStatus();
-            if (!method_9())
+            if (!Method9())
             {
                 _ = Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 CurrentCanvas.SetCommand(new NoneCommand());
@@ -291,7 +291,7 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             ShowCommandStatus();
-            if (!method_9())
+            if (!Method9())
             {
                 _ = Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 CurrentCanvas.SetCommand(new NoneCommand());
@@ -309,7 +309,7 @@ namespace SteelsCAM.CadCam.Command
                     break;
                 case CommandEnums.CommandSenderType.MouseDownRight:
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
-                    method_3(CommandParam.MousePoint);
+                    Method3(CommandParam.MousePoint);
                     break;
             }
             CurrentCanvas.DoInvalidate();
@@ -321,7 +321,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            if (!method_9())
+            if (!Method9())
             {
                 _ = Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 CurrentCanvas.SetCommand(new NoneCommand());
@@ -339,7 +339,7 @@ namespace SteelsCAM.CadCam.Command
                     break;
                 case CommandEnums.CommandSenderType.MouseDownRight:
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
-                    method_3(CommandParam.MousePoint);
+                    Method3(CommandParam.MousePoint);
                     break;
             }
             CurrentCanvas.DoInvalidate();
@@ -353,7 +353,7 @@ namespace SteelsCAM.CadCam.Command
                 MousePoint = mousePoint;
                 if (keySenderType == CommandEnums.KeySenderType.KeyDown)
                 {
-                    method_2(key);
+                    Method2(key);
                 }
             }
         }
@@ -405,12 +405,12 @@ namespace SteelsCAM.CadCam.Command
 
         public override void Complete()
         {
-            method_2(Key.Enter);
+            Method2(Key.Enter);
         }
 
         public override void Cancel()
         {
-            method_14();
+            Method14();
         }
 
         public void ToggleRotation()
@@ -418,7 +418,7 @@ namespace SteelsCAM.CadCam.Command
             bool_3 = !bool_3;
             if (bool_3)
             {
-                if (method_6())
+                if (Method6())
                 {
                     CurrentCanvas.SetCommand(new RotateCommand(bool4: true));
                     CurrentCanvas.SetCursor(CommonEnums.CursorType.Rotate);
@@ -441,7 +441,7 @@ namespace SteelsCAM.CadCam.Command
                 CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, movingCamShapeData_0.ShadowOffset);
                 camshapeTool_0.UpdateMeasurementsAndLocation();
             });
-            method_4();
+            Method4();
             CurrentCanvas.SetCursor(CommonEnums.CursorType.Move);
             unitPoint_1 = UnitPoint.Empty;
             unitPoint_2 = UnitPoint.Empty;
@@ -472,7 +472,7 @@ namespace SteelsCAM.CadCam.Command
             }
             if (CurrentCanvas is CamCanvas)
             {
-                method_7(unitPoint_8);
+                Method7(unitPoint_8);
             }
             else
             {
@@ -518,7 +518,7 @@ namespace SteelsCAM.CadCam.Command
             UpdateGuideLine(bool3: false, unitPoint_8);
         }
 
-        private void method_2(Key key_0)
+        private void Method2(Key key_0)
         {
             if (key_0 == Key.Enter && ucDrawingInputControlBase_0 != null)
             {
@@ -537,7 +537,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_3(UnitPoint unitPoint_8)
+        private void Method3(UnitPoint unitPoint_8)
         {
             if ((ParentCommandType != CommonEnums.eCommandType.Copy && ParentCommandType != CommonEnums.eCommandType.Move) || CurrentCanvas is not CadCanvas)
             {
@@ -588,7 +588,7 @@ namespace SteelsCAM.CadCam.Command
             method_0(unitPoint_9);
         }
 
-        private void method_4()
+        private void Method4()
         {
             List<CAMShapeTool> shadowCopyOfCAMShapes = CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes;
             List<CAMShapeTool> copyOfCAMShapes = CurrentCanvas.MCommandHelper.CopyOfCAMShapes;
@@ -598,7 +598,7 @@ namespace SteelsCAM.CadCam.Command
             RotationHelper.RotateParts(CurrentCanvas as CamCanvas, copyOfCAMShapes, rotationAngle, unitPoint_2, bool0: false);
         }
 
-        private void method_5()
+        private void Method5()
         {
             UnitPoint mousePoint = CommandParam.MousePoint;
             double rotationAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint_1, mousePoint, 0.0));
@@ -608,12 +608,12 @@ namespace SteelsCAM.CadCam.Command
             UpdateGuideLine(bool3: false, MousePoint);
         }
 
-        private bool method_6()
+        private bool Method6()
         {
             return CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes.Count == 0;
         }
 
-        private void method_7(UnitPoint unitPoint_8)
+        private void Method7(UnitPoint unitPoint_8)
         {
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
             if (wPFCamCanvas.CrossSheetDragInProgress)
@@ -745,16 +745,16 @@ namespace SteelsCAM.CadCam.Command
             }
             else
             {
-                method_5();
+                Method5();
             }
         }
 
-        private static bool method_9()
+        private static bool Method9()
         {
             return true;
         }
 
-        private void method_10()
+        private void Method10()
         {
             if (CurrentCanvas is CadCanvas)
             {
@@ -762,7 +762,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_14()
+        private void Method14()
         {
             DeleteGuideLine();
             CurrentCanvas.DataModel.TemporaryLayer.DeleteAll();

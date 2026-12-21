@@ -57,7 +57,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             OriginalDrawObject = targetCloseShape;
             IsOuterLead = !isInnerCloseShape;
             cuttingOffset = Class208.smethod_1(newLeadPointInput0.Configuration, IsOuterLead);
-            if (!method_5(newLeadPointInput0, this, bool0, bool1))
+            if (!Method5(newLeadPointInput0, this, bool0, bool1))
             {
                 throw new LeadPointFailedException();
             }
@@ -101,7 +101,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 OriginalSideCloseShape = newLeadPointInput0.OriginalSideCloseShape,
                 BevelType = Type
             };
-            if (!method_6(newLeadPointInput_1, this, bool0, bool1))
+            if (!Method6(newLeadPointInput_1, this, bool0, bool1))
             {
                 CuttingDrawingObjects = null;
                 throw new LeadPointFailedException();
@@ -113,7 +113,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CuttingDrawingObjects = null;
         }
 
-        private bool method_5(NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0, bool bool_0, bool bool_1)
+        private bool Method5(NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0, bool bool_0, bool bool_1)
         {
             List<IDrawObject> drawObjects = leadPoint_0.DrawObjects;
             List<IDrawObject> drawObjects2 = drawObjects;
@@ -158,10 +158,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapes, ref bool_4, bool2: true)
                     : MicroJointLeadPoint.GetMicroJointLeadForCutEdgeNotCutEdge(this, newLeadPointInput_0.NestedShapes, ref bool_4, bool1: false, OriginalSideCloseShape, newLeadPointInput_0.Configuration, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction);
             }
-            return method_7(drawObject, drawObject2, leadPoint_0, startPoint, endPoint, isInnerCloseShape, configuration, newLeadPointInput_0.BevelType, ref bool_2, newLeadPointInput_0.NestedShapes, newLeadPointInput_0.WarnIntersectionAction);
+            return Method7(drawObject, drawObject2, leadPoint_0, startPoint, endPoint, isInnerCloseShape, configuration, newLeadPointInput_0.BevelType, ref bool_2, newLeadPointInput_0.NestedShapes, newLeadPointInput_0.WarnIntersectionAction);
         }
 
-        private bool method_6(NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0, bool bool_0, bool bool_1)
+        private bool Method6(NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0, bool bool_0, bool bool_1)
         {
             List<IDrawObject> cuttingDrawingObjects = leadPoint_0.CuttingDrawingObjects;
             bool bool_2 = true;
@@ -204,10 +204,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapes, ref bool_4, bool2: true)
                     : MicroJointLeadPoint.GenerateMicroJointLeadForCutEdgeNotCutEdgeV2(this, newLeadPointInput_0.NestedShapes, ref bool_4, bool1: false, OriginalSideCloseShape, newLeadPointInput_0.Configuration, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction);
             }
-            return method_7(drawObject, drawObject2, leadPoint_0, startPoint, endPoint, isInnerCloseShape, configuration, newLeadPointInput_0.BevelType, ref bool_2, newLeadPointInput_0.NestedShapes, newLeadPointInput_0.WarnIntersectionAction);
+            return Method7(drawObject, drawObject2, leadPoint_0, startPoint, endPoint, isInnerCloseShape, configuration, newLeadPointInput_0.BevelType, ref bool_2, newLeadPointInput_0.NestedShapes, newLeadPointInput_0.WarnIntersectionAction);
         }
 
-        private static void smethod_24(LeadPoint leadPoint_0, Configuration configuration_0)
+        private static void Smethod24(LeadPoint leadPoint_0, Configuration configuration_0)
         {
             if (LeadHelper.Smethod108(leadPoint_0))
             {
@@ -216,7 +216,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private bool method_7(IDrawObject idrawObject_0, IDrawObject idrawObject_1, LeadPoint leadPoint_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_0, Configuration configuration_0, BevelCuttingType bevelCuttingType_0, ref bool bool_1, List<CAMShapeTool> list_0, Func<bool> func_0)
+        private bool Method7(IDrawObject idrawObject_0, IDrawObject idrawObject_1, LeadPoint leadPoint_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_0, Configuration configuration_0, BevelCuttingType bevelCuttingType_0, ref bool bool_1, List<CAMShapeTool> list_0, Func<bool> func_0)
         {
             MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_0, bevelCuttingType_0);
             leadPoint_0.LiPointOnShape = unitPoint_0;
@@ -230,13 +230,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     throw new NotImplementedException();
                 }
-                method_10(idrawObject_0 as CurveTool, leadPoint_0, bool_0, configuration_0);
+                Method10(idrawObject_0 as CurveTool, leadPoint_0, bool_0, configuration_0);
             }
             MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_1, bevelCuttingType_0);
             leadPoint_0.LoPointOnShape = unitPoint_1;
             if (idrawObject_1 is LineTool)
             {
-                method_9(idrawObject_1 as LineTool, leadPoint_0, configuration_0);
+                Method9(idrawObject_1 as LineTool, leadPoint_0, configuration_0);
             }
             else
             {
@@ -244,7 +244,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     throw new NotImplementedException();
                 }
-                method_11(idrawObject_1 as CurveTool, leadPoint_0, bool_0, configuration_0);
+                Method11(idrawObject_1 as CurveTool, leadPoint_0, bool_0, configuration_0);
             }
             if (bool_1 && LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint_0, list_0) && func_0 != null)
             {
@@ -259,7 +259,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return false;
             }
-            smethod_24(leadPoint_0, configuration_0);
+            Smethod24(leadPoint_0, configuration_0);
             return true;
         }
 
@@ -336,7 +336,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             leadPoint_0.LeadInAngle = LineHelper.LineAngle(leadPoint_0.LeadInPoint, leadPoint_0.LiPointOnShape);
         }
 
-        private static void method_9(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
+        private static void Method9(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
             double shapeAngle = ShapeHelper.GetShapeAngle(idrawObject_0);
             bool isLeadOutAsArcSelected = leadPoint_0.IsLeadOutAsArcSelected;
@@ -405,7 +405,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             leadPoint_0.LeadOutAngle = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, leadPoint_0.LeadOutPoint);
         }
 
-        private void method_10(CurveTool curveTool_0, LeadPoint leadPoint_0, bool bool_0, Configuration configuration_0)
+        private void Method10(CurveTool curveTool_0, LeadPoint leadPoint_0, bool bool_0, Configuration configuration_0)
         {
             double double_ = leadPoint_0.LeadInLength;
             double double_2 = leadPoint_0.LeadInRadius;
@@ -576,7 +576,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private void method_11(CurveTool curveTool_0, LeadPoint leadPoint_0, bool bool_0, Configuration configuration_0)
+        private void Method11(CurveTool curveTool_0, LeadPoint leadPoint_0, bool bool_0, Configuration configuration_0)
         {
             double double_ = leadPoint_0.LeadOutLength;
             double double_2 = leadPoint_0.LeadOutRadius;
@@ -784,7 +784,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             leadPoint_0.IsLeadOutAsArcSelected = false;
             leadPoint_0.IsLeadInAsArcSelected = false;
             bool flag;
-            switch (drawObject.ObjectType)
+            switch (drawObject)
             {
                 default:
                     {
@@ -796,9 +796,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         flag = true;
                         break;
                     }
-                case CommonEnums.eShape.Curve:
+                case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
                     {
-                        CurveTool curveTool = (CurveTool)drawObject;
+                        CurveTool curveTool = curve;
                         leadPoint_0.LiPointOnShape = curveTool.CurveParam.StartPoint;
                         leadPoint_0.LeadInPoint = curveTool.CurveParam.StartPoint;
                         leadPoint_0.LeadOutPoint = drawObject2.GetPolylinePoints(isAllPoints: false).Last();
@@ -806,7 +806,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         flag = true;
                         break;
                     }
-                case CommonEnums.eShape.Circle:
+                case { ObjectType: CommonEnums.eShape.Circle }:
                     {
                         CircleParameter circleParameter = (CircleParameter)drawObject.ShapeParam;
                         leadPoint_0.LiloPointOnShape = CircleHelper.PointOnCircle(circleParameter.CenterPoint, circleParameter.Radius, 0.0, bool0: true);
@@ -818,7 +818,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             if (flag)
             {
-                smethod_24(leadPoint_0, null);
+                Smethod24(leadPoint_0, null);
             }
             return flag;
         }
@@ -835,7 +835,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             leadPoint_0.IsLeadOutAsArcSelected = false;
             leadPoint_0.IsLeadInAsArcSelected = false;
             bool flag;
-            switch (drawObject.ObjectType)
+            switch (drawObject)
             {
                 default:
                     {
@@ -847,9 +847,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         flag = true;
                         break;
                     }
-                case CommonEnums.eShape.Curve:
+                case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
                     {
-                        CurveTool curveTool = (CurveTool)drawObject;
+                        CurveTool curveTool = curve;
                         leadPoint_0.LiPointOnShape = curveTool.CurveParam.StartPoint;
                         leadPoint_0.LeadInPoint = curveTool.CurveParam.StartPoint;
                         leadPoint_0.LeadOutPoint = drawObject2.GetPolylinePoints(isAllPoints: false).Last();
@@ -857,7 +857,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         flag = true;
                         break;
                     }
-                case CommonEnums.eShape.Circle:
+                case { ObjectType: CommonEnums.eShape.Circle }:
                     {
                         CircleParameter circleParameter = (CircleParameter)drawObject.ShapeParam;
                         leadPoint_0.LiloPointOnShape = CircleHelper.PointOnCircle(circleParameter.CenterPoint, circleParameter.Radius, 0.0, bool0: true);
@@ -869,7 +869,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             if (flag)
             {
-                smethod_24(leadPoint_0, null);
+                Smethod24(leadPoint_0, null);
             }
             return flag;
         }
@@ -882,7 +882,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             leadPoint_0.LiPointOnShape = unitPoint_0;
             if (idrawObject_0 is LineTool)
             {
-                method_13(idrawObject_0 as LineTool, leadPoint_0, configuration_0);
+                Method13(idrawObject_0 as LineTool, leadPoint_0, configuration_0);
             }
             else
             {
@@ -890,7 +890,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     throw new NotImplementedException();
                 }
-                method_14(idrawObject_0 as CurveTool, leadPoint_0, configuration_0);
+                Method14(idrawObject_0 as CurveTool, leadPoint_0, configuration_0);
             }
             MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_1, bevelCuttingType_0);
             leadPoint_0.LoPointOnShape = unitPoint_1;
@@ -904,7 +904,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     throw new NotImplementedException();
                 }
-                method_16(idrawObject_1 as CurveTool, leadPoint_0, configuration_0);
+                Method16(idrawObject_1 as CurveTool, leadPoint_0, configuration_0);
             }
             if (bool_1 && LeadValidationHelper.CheckLeadPointCamShapeIntersectionV2(leadPoint_0, list_0) && func_0 != null)
             {
@@ -915,11 +915,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 bool_1 = false;
             }
-            smethod_24(leadPoint_0, configuration_0);
+            Smethod24(leadPoint_0, configuration_0);
             return true;
         }
 
-        private void method_13(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
+        private void Method13(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
             _ = ShapeHelper.GetShapeAngle(idrawObject_0);
             double double_ = leadPoint_0.LeadInLength;
@@ -988,7 +988,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             leadPoint_0.LeadInAngle = LineHelper.LineAngle(leadPoint_0.LeadInPoint, leadPoint_0.LiPointOnShape);
         }
 
-        private void method_14(CurveTool curveTool_0, LeadPoint leadPoint_0, Configuration configuration_0)
+        private void Method14(CurveTool curveTool_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
             double double_ = leadPoint_0.LeadInLength;
             double double_2 = leadPoint_0.LeadInRadius;
@@ -1108,7 +1108,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             leadPoint_0.LeadOutAngle = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, leadPoint_0.LeadOutPoint);
         }
 
-        private void method_16(CurveTool curveTool_0, LeadPoint leadPoint_0, Configuration configuration_0)
+        private void Method16(CurveTool curveTool_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
             double double_ = CommonConstants.MMScan;
             double double_2 = CommonConstants.MMScan;

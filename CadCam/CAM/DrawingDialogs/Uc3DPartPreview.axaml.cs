@@ -44,9 +44,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         public async void LoadPart(CommonCanvas canvas, BevelOffsetInput input, CAMShapeTool part,
-            double thickness, List<string> edgeIds)
+            double thickness, IReadOnlyList<string>? edgeIds)
         {
-            if (disposed || canvas == null || part == null || input == null || !method_4(input, thickness))
+            if (disposed || canvas == null || part == null || input == null || !Method4(input, thickness))
             {
                 return;
             }
@@ -107,7 +107,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Color color = (fill as ISolidColorBrush)?.Color ?? Colors.LightSlateGray;
             viewPort.CoordinateSystemLabelForeground = (text as ISolidColorBrush)?.Color ?? Colors.Black;
             viewPort.Meshes.Clear();
-            method_11(previewBounds);
+            Method11(previewBounds);
             SceneMaterial material = new(SceneMaterial.LinearRgb(color), default, default, 0);
             foreach (SceneMesh mesh in previewMeshes)
             {
@@ -115,7 +115,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private static bool method_4(BevelOffsetInput input, double thickness)
+        private static bool Method4(BevelOffsetInput input, double thickness)
         {
             if (input.TopAngle is >= 0.0 and <= 45.0)
             {
@@ -136,7 +136,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return false;
         }
 
-        private void method_11(RectangleF bounds)
+        private void Method11(RectangleF bounds)
         {
             if (bounds.IsEmpty)
             {
@@ -153,7 +153,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Vector3 endX = new((float)(bounds.Width / 2), y, z);
             Vector3 endY = new(x, (float)(bounds.Height / 2), z);
             Vector3 endZ = new(x, y, (float)(bounds.Height / 2));
-            global::SteelsCAM.CadCam.CAM.DrawingDialogs.PartPreviewAxes.Update(viewPort, origin, endX, endY, endZ, axisDiameter, viewPort.CoordinateSystemLabelForeground);
+            CAM.DrawingDialogs.PartPreviewAxes.Update(viewPort, origin, endX, endY, endZ, axisDiameter, viewPort.CoordinateSystemLabelForeground);
             viewPort.SceneLabels =
             [
                 ("X", endX + new Vector3(labelOffset, 0, 0)),

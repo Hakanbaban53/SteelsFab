@@ -3,7 +3,6 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using SteelsCAM.Localization;
-using DXFLibrary;
 
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {

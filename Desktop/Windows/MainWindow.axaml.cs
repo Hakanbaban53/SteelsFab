@@ -687,7 +687,7 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void method_13(object sender, EventArgs e)
+        private void method_13(object? sender, EventArgs e)
         {
             if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
             {
@@ -2748,12 +2748,12 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void method_56(double double_5, string string_1, string string_2)
+        private void method_56(double double_5, string? string_1, string? string_2)
         {
             method_57(double_5, string_1, string_2);
         }
 
-        private void method_57(double double_5, string string_1, string string_2)
+        private void method_57(double double_5, string? string_1, string? string_2)
         {
             int num = Convert.ToInt32(double_5);
             if (num <= 100)
@@ -2770,10 +2770,10 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void method_58(NestingTaskContext.NestingCompletedEventArgument nestingCompletedEventArgument_0)
+        private void method_58(NestingTaskContext.NestingCompletedEventArgument? nestingCompletedEventArgument_0)
         {
             ibusyIndicator_1.IsBusy = false;
-            if (nestingCompletedEventArgument_0.AddedCamShapes is AddPart addPart_0)
+            if (nestingCompletedEventArgument_0?.AddedCamShapes is AddPart addPart_0)
             {
                 nestingCompletedEventArgument_0.StopWatch.Stop();
                 camCanvas.EnableMouseMove();
@@ -3096,10 +3096,10 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void method_64(NestingTaskContext.NestingCompletedEventArgument nestingCompletedEventArgument_0)
+        private void method_64(NestingTaskContext.NestingCompletedEventArgument? nestingCompletedEventArgument_0)
         {
             ibusyIndicator_1.IsBusy = false;
-            if (nestingCompletedEventArgument_0.AddedCamShapes is List<CAMShapeTool> list)
+            if (nestingCompletedEventArgument_0?.AddedCamShapes is List<CAMShapeTool> list)
             {
                 nestingCompletedEventArgument_0.StopWatch.Stop();
                 Dictionary<SinglePartInfo, int> dictionary_0 = PartPanelHelper.GetSinglePartInfosFromCamShapes(list, camCanvas);
@@ -3112,10 +3112,10 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void method_65(NestingTaskContext.NestingCompletedEventArgument nestingCompletedEventArgument_0)
+        private void method_65(NestingTaskContext.NestingCompletedEventArgument? nestingCompletedEventArgument_0)
         {
             ibusyIndicator_1.IsBusy = false;
-            if (nestingCompletedEventArgument_0.AddedCamShapes is List<CAMShapeTool> list)
+            if (nestingCompletedEventArgument_0?.AddedCamShapes is List<CAMShapeTool> list)
             {
                 nestingCompletedEventArgument_0.StopWatch.Stop();
                 Dictionary<SinglePartInfo, int> dictionary_0 = PartPanelHelper.GetSinglePartInfosFromCamShapes(list, camCanvas);
@@ -3167,7 +3167,7 @@ namespace SteelsCAM.Desktop
 
         private async void btnStockManagment_Click(object sender, RoutedEventArgs e)
         {
-            StockSheetInfo selected;
+            StockSheetInfo? selected;
             if (OwnerWindow is { } owner)
             {
                 FrmStockSheetSelection dialog = new();
@@ -4415,9 +4415,14 @@ namespace SteelsCAM.Desktop
 
         private async void btnExportDirctoryBrowse_Click(object sender, RoutedEventArgs e)
         {
+            if (OwnerWindow is not { } owner)
+            {
+                return;
+            }
+
             Configuration configuration = Configuration.GetConfiguration();
-            string title = LocalizedText.Get("Wpf.ucoptiondialog.ExportDirectory");
-            string path = await DialogHelper.SelectDirectoryAsync(OwnerWindow, title, configuration.ExportDirectoryPath, allowNewFolder: false).ConfigureAwait(false);
+            string title = LocalizedText.Get("Wpf.ucoptiondialog.ExportDirectory") ?? ProductIdentity.Name;
+            string? path = await DialogHelper.SelectDirectoryAsync(owner, title, configuration.ExportDirectoryPath, allowNewFolder: false).ConfigureAwait(false);
             if (Directory.Exists(path))
             {
                 configuration.ExportDirectoryPath = path;
@@ -7173,7 +7178,7 @@ namespace SteelsCAM.Desktop
             }
             if (nestingTaskContext_0.NestingCompletedEventArg != null)
             {
-                object addedCamShapes = nestingTaskContext_0.NestingCompletedEventArg.AddedCamShapes;
+                object? addedCamShapes = nestingTaskContext_0.NestingCompletedEventArg.AddedCamShapes;
                 if (addedCamShapes is not null and AddPart and AddPart addPart)
                 {
                     addPart.Dispose();

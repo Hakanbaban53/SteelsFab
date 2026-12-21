@@ -74,7 +74,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             double inner = txtInnerRadius.Text.ConvertToDoubleSafe();
             double start = txtStartAngle.Text.ConvertToDoubleSafe();
             double end = txtEndAngle.Text.ConvertToDoubleSafe();
-            string error = Validate(outer, inner, start, end);
+            string? error = Validate(outer, inner, start, end);
             if (error != null)
             {
                 string? message = (string?)Resources[error];

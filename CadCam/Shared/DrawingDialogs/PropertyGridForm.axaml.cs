@@ -100,7 +100,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        internal void SetDescription(string name, string description)
+        internal void SetDescription(string? name, string? description)
         {
             helpName.Text = name;
             helpDescription.Text = description;

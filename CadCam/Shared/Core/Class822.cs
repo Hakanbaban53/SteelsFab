@@ -7,7 +7,7 @@ internal class Class822
 {
     internal static List<JoinTool> Join(List<IDrawObject> list_0)
     {
-        return smethod_6(Smethod2(list_0));
+        return Smethod6(Smethod2(list_0));
     }
 
     internal static List<IDrawObject> smethod_0(List<IDrawObject> list_0)
@@ -79,12 +79,12 @@ internal class Class822
         }
         list_0 = Smethod5(list_0);
         double num = 0.1;
-        List<List<IDrawObject>> list = smethod_3(num, list_0);
+        List<List<IDrawObject>> list = Smethod3(num, list_0);
         if (list.IsNullOrEmpty())
         {
             return list;
         }
-        list = smethod_4(num, list);
+        list = Smethod4(num, list);
         if (list.IsNullOrEmpty())
         {
             return null;
@@ -117,7 +117,7 @@ internal class Class822
         return list;
     }
 
-    private static List<List<IDrawObject>> smethod_3(double double_0, List<IDrawObject> list_0)
+    private static List<List<IDrawObject>> Smethod3(double double_0, List<IDrawObject> list_0)
     {
         List<List<IDrawObject>> list = [];
         for (int i = 0; i < list_0.Count; i++)
@@ -149,7 +149,7 @@ internal class Class822
         return list;
     }
 
-    private static List<List<IDrawObject>> smethod_4(double double_0, List<List<IDrawObject>> list_0)
+    private static List<List<IDrawObject>> Smethod4(double double_0, List<List<IDrawObject>> list_0)
     {
         bool flag;
         for (int i = 0; i < list_0.Count; i++)
@@ -251,7 +251,7 @@ internal class Class822
         return list;
     }
 
-    private static List<JoinTool>? smethod_6(List<List<IDrawObject>> list_0)
+    private static List<JoinTool>? Smethod6(List<List<IDrawObject>> list_0)
     {
         if (list_0.IsNullOrEmpty())
         {

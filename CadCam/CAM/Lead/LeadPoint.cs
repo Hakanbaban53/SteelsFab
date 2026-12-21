@@ -1294,7 +1294,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     : idrawObject0.ShapeParam.Bevel.TopHeight == 0.0 && idrawObject0.ShapeParam.Bevel.BottomHeight != 0.0);
         }
 
-        public static void IsAnyNonTransitBevelFound(CloseShapeTool closeShapeTool0, out bool bool0, out bool bool1)
+        public static void IsAnyNonTransitBevelFound(CloseShapeTool? closeShapeTool0, out bool bool0, out bool bool1)
         {
             bool1 = false;
             bool0 = false;
@@ -1373,7 +1373,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 : BevelCuttingType.Side;
         }
 
-        private static bool smethod_6(IDrawObject idrawObject_0, UnitPoint unitPoint_0)
+        private static bool Smethod6(IDrawObject idrawObject_0, UnitPoint unitPoint_0)
         {
             double num = 0.1;
             return idrawObject_0.ObjectType == CommonEnums.eShape.Line
@@ -1621,7 +1621,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 if (lineTool.LineParam.Length.RoundToThreePrecision() > 0.0)
                                 {
                                     SetMicroJointOperationMode(list_2[int_6], list_2[int_5], lineTool);
-                                    method_4(list_2[int_6], list_2[int_5], lineTool);
+                                    Method4(list_2[int_6], list_2[int_5], lineTool);
                                     list_2.Insert(int_5, lineTool);
                                     int_5++;
                                     if (int_7 > 0)
@@ -1654,7 +1654,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             if (lineTool2 != null && lineTool2.LineParam.Length.RoundToThreePrecision() > 0.0)
                             {
                                 SetMicroJointOperationMode(list_2[int_5], list_2[int_7], lineTool2);
-                                method_4(list_2[int_5], list_2[int_7], lineTool2);
+                                Method4(list_2[int_5], list_2[int_7], lineTool2);
                                 list_2.Insert(int_7, lineTool2);
                                 int_5++;
                                 if (int_7 > 0)
@@ -1704,7 +1704,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private static void method_4(IDrawObject idrawObject_0, IDrawObject idrawObject_1, IDrawObject idrawObject_2)
+        private static void Method4(IDrawObject idrawObject_0, IDrawObject idrawObject_1, IDrawObject idrawObject_2)
         {
             if (idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.CutEdge && idrawObject_1.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.CutEdge)
             {
@@ -1761,7 +1761,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         }
                         else
                         {
-                            unitPoint_ = smethod_7(meetingPoint0, idrawObject_2, idrawObject_3);
+                            unitPoint_ = Smethod7(meetingPoint0, idrawObject_2, idrawObject_3);
                             if (unitPoint_.IsEmpty)
                             {
                                 return false;
@@ -1783,7 +1783,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     double double_4 = 0.0;
                     if (CircleHelper.FindLineCircleIntersections(curveParam.CenterPoint.XWhole, curveParam.CenterPoint.YWhole, curveParam.Radius, lineParam3.StartPoint.XWhole, lineParam3.StartPoint.YWhole, lineParam3.EndPoint.XWhole, lineParam3.EndPoint.YWhole, ref double_, ref double_2, ref double_3, ref double_4) == 0)
                     {
-                        unitPoint_ = smethod_7(meetingPoint0, idrawObject_2, idrawObject_3);
+                        unitPoint_ = Smethod7(meetingPoint0, idrawObject_2, idrawObject_3);
                         if (unitPoint_.IsEmpty)
                         {
                             return false;
@@ -1796,11 +1796,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         double num = PointHelper.Distance(unitPoint, lineParam3.EndPoint);
                         double num2 = PointHelper.Distance(unitPoint2, lineParam3.EndPoint);
                         unitPoint_ = unitPoint;
-                        if (smethod_6(idrawObject_2, unitPoint2) && smethod_6(idrawObject_3, unitPoint2))
+                        if (Smethod6(idrawObject_2, unitPoint2) && Smethod6(idrawObject_3, unitPoint2))
                         {
                             unitPoint_ = unitPoint2;
                         }
-                        else if (num > num2 && (!smethod_6(idrawObject_2, unitPoint) || !smethod_6(idrawObject_3, unitPoint)))
+                        else if (num > num2 && (!Smethod6(idrawObject_2, unitPoint) || !Smethod6(idrawObject_3, unitPoint)))
                         {
                             unitPoint_ = unitPoint2;
                         }
@@ -1820,7 +1820,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     double double_8 = 0.0;
                     if (CircleHelper.FindLineCircleIntersections(curveParam2.CenterPoint.XWhole, curveParam2.CenterPoint.YWhole, curveParam2.Radius, lineParam4.StartPoint.XWhole, lineParam4.StartPoint.YWhole, lineParam4.EndPoint.XWhole, lineParam4.EndPoint.YWhole, ref double_5, ref double_6, ref double_7, ref double_8) == 0)
                     {
-                        unitPoint_ = smethod_7(meetingPoint0, idrawObject_2, idrawObject_3);
+                        unitPoint_ = Smethod7(meetingPoint0, idrawObject_2, idrawObject_3);
                         if (unitPoint_.IsEmpty)
                         {
                             return false;
@@ -1833,11 +1833,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         double num3 = PointHelper.Distance(unitPoint3, lineParam4.StartPoint);
                         double num4 = PointHelper.Distance(unitPoint4, lineParam4.StartPoint);
                         unitPoint_ = unitPoint3;
-                        if (smethod_6(idrawObject_2, unitPoint4) && smethod_6(idrawObject_3, unitPoint4))
+                        if (Smethod6(idrawObject_2, unitPoint4) && Smethod6(idrawObject_3, unitPoint4))
                         {
                             unitPoint_ = unitPoint4;
                         }
-                        else if (num3 > num4 && (!smethod_6(idrawObject_2, unitPoint3) || !smethod_6(idrawObject_3, unitPoint3)))
+                        else if (num3 > num4 && (!Smethod6(idrawObject_2, unitPoint3) || !Smethod6(idrawObject_3, unitPoint3)))
                         {
                             unitPoint_ = unitPoint4;
                         }
@@ -1857,7 +1857,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     double double_12 = 0.0;
                     if (CircleHelper.CircleCirlceIntersection(curveParam3.CenterPoint.XWhole, curveParam3.CenterPoint.YWhole, curveParam3.Radius, curveParam4.CenterPoint.XWhole, curveParam4.CenterPoint.YWhole, curveParam4.Radius, ref double_9, ref double_10, ref double_11, ref double_12) == 0)
                     {
-                        unitPoint_ = smethod_7(meetingPoint0, idrawObject_2, idrawObject_3);
+                        unitPoint_ = Smethod7(meetingPoint0, idrawObject_2, idrawObject_3);
                         if (unitPoint_.IsEmpty)
                         {
                             return false;
@@ -1870,11 +1870,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         double num5 = PointHelper.Distance(unitPoint5, curveParam4.StartPoint);
                         double num6 = PointHelper.Distance(unitPoint6, curveParam4.StartPoint);
                         unitPoint_ = unitPoint5;
-                        if (smethod_6(idrawObject_2, unitPoint6) && smethod_6(idrawObject_3, unitPoint6))
+                        if (Smethod6(idrawObject_2, unitPoint6) && Smethod6(idrawObject_3, unitPoint6))
                         {
                             unitPoint_ = unitPoint6;
                         }
-                        else if (num5 > num6 && (!smethod_6(idrawObject_2, unitPoint5) || !smethod_6(idrawObject_3, unitPoint5)))
+                        else if (num5 > num6 && (!Smethod6(idrawObject_2, unitPoint5) || !Smethod6(idrawObject_3, unitPoint5)))
                         {
                             unitPoint_ = unitPoint6;
                         }
@@ -1908,7 +1908,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return false;
         }
 
-        private static UnitPoint smethod_7(MeetingPoint meetingPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1)
+        private static UnitPoint Smethod7(MeetingPoint meetingPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1)
         {
             switch (meetingPoint_0)
             {
@@ -2102,7 +2102,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     LineParameter lineParam2 = (drawObject2 as LineTool).LineParam;
                     unitPoint_ = lineParam.EndPoint;
                     unitPoint_2 = lineParam2.StartPoint;
-                    smethod_9(lineParam.StartPoint, lineParam.EndPoint, lineParam2.StartPoint, lineParam2.EndPoint, ref unitPoint_, ref unitPoint_2, meetingPoint0);
+                    Smethod9(lineParam.StartPoint, lineParam.EndPoint, lineParam2.StartPoint, lineParam2.EndPoint, ref unitPoint_, ref unitPoint_2, meetingPoint0);
                 }
                 else if (drawObject is LineTool && drawObject2 is CurveTool)
                 {
@@ -2110,7 +2110,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     CurveParameter curveParam = (drawObject2 as CurveTool).CurveParam;
                     unitPoint_ = lineParam3.EndPoint;
                     unitPoint_2 = curveParam.StartPoint;
-                    smethod_9(lineParam3.StartPoint, lineParam3.EndPoint, curveParam.StartPoint, curveParam.EndPoint, ref unitPoint_, ref unitPoint_2, meetingPoint0);
+                    Smethod9(lineParam3.StartPoint, lineParam3.EndPoint, curveParam.StartPoint, curveParam.EndPoint, ref unitPoint_, ref unitPoint_2, meetingPoint0);
                 }
                 else if (drawObject is CurveTool && drawObject2 is LineTool)
                 {
@@ -2118,7 +2118,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     LineParameter lineParam4 = (drawObject2 as LineTool).LineParam;
                     unitPoint_ = curveParam2.EndPoint;
                     unitPoint_2 = lineParam4.StartPoint;
-                    smethod_9(curveParam2.StartPoint, curveParam2.EndPoint, lineParam4.StartPoint, lineParam4.EndPoint, ref unitPoint_, ref unitPoint_2, meetingPoint0);
+                    Smethod9(curveParam2.StartPoint, curveParam2.EndPoint, lineParam4.StartPoint, lineParam4.EndPoint, ref unitPoint_, ref unitPoint_2, meetingPoint0);
                 }
                 else if (drawObject is CurveTool && drawObject2 is CurveTool)
                 {
@@ -2126,7 +2126,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     CurveParameter curveParam4 = (drawObject2 as CurveTool).CurveParam;
                     unitPoint_ = curveParam3.EndPoint;
                     unitPoint_2 = curveParam4.StartPoint;
-                    smethod_9(curveParam3.StartPoint, curveParam3.EndPoint, curveParam4.StartPoint, curveParam4.EndPoint, ref unitPoint_, ref unitPoint_2, meetingPoint0);
+                    Smethod9(curveParam3.StartPoint, curveParam3.EndPoint, curveParam4.StartPoint, curveParam4.EndPoint, ref unitPoint_, ref unitPoint_2, meetingPoint0);
                 }
                 if (!unitPoint_.IsEmpty && !unitPoint_2.IsEmpty)
                 {
@@ -2153,7 +2153,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private static void smethod_9(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, UnitPoint unitPoint_3, ref UnitPoint unitPoint_4, ref UnitPoint unitPoint_5, MeetingPoint meetingPoint_0)
+        private static void Smethod9(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, UnitPoint unitPoint_3, ref UnitPoint unitPoint_4, ref UnitPoint unitPoint_5, MeetingPoint meetingPoint_0)
         {
             switch (meetingPoint_0)
             {
@@ -2186,7 +2186,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static bool Smethod11(IDrawObject idrawObject_0, IDrawObject idrawObject_1, UnitPoint unitPoint_0, MeetingPoint meetingPoint_0)
         {
-            if (smethod_6(idrawObject_0, unitPoint_0) && smethod_6(idrawObject_1, unitPoint_0))
+            if (Smethod6(idrawObject_0, unitPoint_0) && Smethod6(idrawObject_1, unitPoint_0))
             {
                 return true;
             }

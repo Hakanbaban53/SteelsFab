@@ -24,7 +24,7 @@ namespace SteelsCAM.CadCam.Command
             ConnectingResult connectingResult2 = connectionStrategyInput_1.ConnectingResult2;
             UnitPoint point = connectionStrategyInput_1.Point1;
             UnitPoint point2 = connectionStrategyInput_1.Point2;
-            ConnectionData connectionData_ = method_2(point, point2, connectingResult.OuterCloseShapeDrawObjects, connectingResult2.OuterCloseShapeDrawObjects);
+            ConnectionData? connectionData_ = Method2(point, point2, connectingResult.OuterCloseShapeDrawObjects, connectingResult2.OuterCloseShapeDrawObjects);
             if (connectionData_ == null)
             {
                 return null;
@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 LineTool connectionLine = connectionData_.ConnectionLine1;
                 LineTool connectionLine2 = connectionData_.ConnectionLine2;
-                if (!method_3(camShape, camShape2, connectionData_))
+                if (!Method3(camShape, camShape2, connectionData_))
                 {
                     return null;
                 }
@@ -114,7 +114,7 @@ namespace SteelsCAM.CadCam.Command
             return null;
         }
 
-        private ConnectionData? method_2(UnitPoint unitPoint_0, UnitPoint unitPoint_1, List<IDrawObject> list_0, List<IDrawObject> list_1)
+        private ConnectionData? Method2(UnitPoint unitPoint_0, UnitPoint unitPoint_1, List<IDrawObject> list_0, List<IDrawObject> list_1)
         {
             double lineOffset = ConnectionStrategyInput.LineOffset;
             ConnectionData connectionData = new();
@@ -200,7 +200,7 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        private bool method_3(CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, ConnectionData connectionData_0)
+        private bool Method3(CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, ConnectionData connectionData_0)
         {
             return IsValidConnectionData(connectionData_0, camshapeTool_0, camshapeTool_1);
         }

@@ -492,7 +492,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 curve.StartAngle, curve.EndAngle, curve.SweepAngle, curve.Direction == CommonEnums.eArc3PDirection.kCW, int0);
         }
 
-        public static List<ArcTool> BreakArcAtBisectionalAngle(ArcTool arcTool0)
+        public static List<ArcTool> BreakArcAtBisectionalAngle(ArcTool? arcTool0)
         {
             if (arcTool0 == null)
             {
@@ -521,7 +521,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list;
         }
 
-        public static List<CurveTool> BreakCurveAtBisectionalAngle(CurveTool curveTool0)
+        public static List<CurveTool> BreakCurveAtBisectionalAngle(CurveTool? curveTool0)
         {
             if (curveTool0 == null)
             {
@@ -587,7 +587,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return line;
         }
 
-        public static UnitPoint GetPointOnCurveAtAngle(CurveParameter curveParam, double angle, double pointOnShapeTolerance = 0.0)
+        public static UnitPoint GetPointOnCurveAtAngle(CurveParameter? curveParam, double angle, double pointOnShapeTolerance = 0.0)
         {
             if (curveParam == null)
             {
@@ -599,7 +599,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 : IsPointOnCurve(curveParam, unitPoint, pointOnShapeTolerance) ? unitPoint : UnitPoint.Empty;
         }
 
-        public static UnitPoint GetPointOnCurveAtAngle(CurveParameter curveParam, double angle, MidpointRounding midpointRounding)
+        public static UnitPoint GetPointOnCurveAtAngle(CurveParameter? curveParam, double angle, MidpointRounding midpointRounding)
         {
             if (curveParam == null)
             {

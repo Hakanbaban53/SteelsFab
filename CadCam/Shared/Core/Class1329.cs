@@ -9,12 +9,12 @@ internal class Class1329
     {
         if (list_0 != null && list_0.Count != 0)
         {
-            List<Class1335> list = smethod_6(list_0);
+            List<Class1335>? list = Smethod6(list_0);
             if (list != null && list.Count != 0)
             {
                 if (list.Count > 1)
                 {
-                    list = smethod_3(list);
+                    list = Smethod3(list);
                 }
                 return list;
             }
@@ -33,7 +33,7 @@ internal class Class1329
         return list_0.FirstOrDefault(class1335_0 => class1335_0.CloseShapeTool_0 == closeShapeTool_0)?.List_0;
     }
 
-    private static List<Class1335> smethod_3(List<Class1335> list_0)
+    private static List<Class1335> Smethod3(List<Class1335> list_0)
     {
         list_0 = [.. list_0.OrderByDescending(@class => @class.CloseShapeTool_0.BoundingBox.Area())];
         foreach (Class1335 class1335_0 in list_0.ToList())
@@ -42,17 +42,17 @@ internal class Class1329
             {
                 break;
             }
-            List<CloseShapeTool> list = smethod_4(class1335_0.CloseShapeTool_0, [.. list_0.Select(@class => @class.CloseShapeTool_0)]);
+            List<CloseShapeTool> list = Smethod4(class1335_0.CloseShapeTool_0, [.. list_0.Select(@class => @class.CloseShapeTool_0)]);
             if (list.Count == 0)
             {
                 continue;
             }
-            List<Class1335> list2 = smethod_6(list);
+            List<Class1335>? list2 = Smethod6(list);
             if (list2 != null && list2.Count != 0)
             {
                 if (list2.Count > 1)
                 {
-                    list2 = smethod_3(list2);
+                    list2 = Smethod3(list2);
                 }
                 Smethod5(list2, list_0);
                 list2.ForEach(class1335_0.List_0.Add);
@@ -61,7 +61,7 @@ internal class Class1329
         return list_0;
     }
 
-    private static List<CloseShapeTool> smethod_4(CloseShapeTool closeShapeTool_0, List<CloseShapeTool> list_0)
+    private static List<CloseShapeTool> Smethod4(CloseShapeTool closeShapeTool_0, List<CloseShapeTool> list_0)
     {
         double tolerance = 0.1;
         List<CloseShapeTool> list = [];
@@ -91,7 +91,7 @@ internal class Class1329
         }
     }
 
-    private static List<Class1335>? smethod_6(List<CloseShapeTool> list_0)
+    private static List<Class1335>? Smethod6(List<CloseShapeTool> list_0)
     {
         if (list_0 != null && list_0.Count != 0)
         {

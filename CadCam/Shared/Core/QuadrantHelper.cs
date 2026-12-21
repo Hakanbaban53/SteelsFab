@@ -32,8 +32,8 @@ namespace SteelsCAM.CadCam
                 return null;
             }
             double_2 = double3;
-            quadrant.SetSmallestQuadrantSize(smethod_0(rectangleF));
-            Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> dictionary = smethod_3(unitPoint, list0, quadrant.GetQuadrantBoundingBoxes(), quadrant.GetInnerQuadrantLines(), quadrant.GetOuterQuadrantLines());
+            quadrant.SetSmallestQuadrantSize(Smethod0(rectangleF));
+            Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> dictionary = Smethod3(unitPoint, list0, quadrant.GetQuadrantBoundingBoxes(), quadrant.GetInnerQuadrantLines(), quadrant.GetOuterQuadrantLines());
             if (!Smethod2(dictionary))
             {
                 return null;
@@ -46,7 +46,7 @@ namespace SteelsCAM.CadCam
             return quadrant;
         }
 
-        private static double smethod_0(RectangleF rectangleF_0)
+        private static double Smethod0(RectangleF rectangleF_0)
         {
             double num = 50.0 * CommonConstants.MMScan;
             if (rectangleF_0.IsEmpty)
@@ -75,10 +75,10 @@ namespace SteelsCAM.CadCam
                 List<LineTool> innerQuadrantLines = newChildQuadrant.GetInnerQuadrantLines();
                 List<List<LineTool>> outerQuadrantLines = newChildQuadrant.GetOuterQuadrantLines();
                 List<RectangleF> quadrantBoundingBoxes = newChildQuadrant.GetQuadrantBoundingBoxes();
-                Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> dictionary = smethod_3(newChildQuadrant.GetOriginPoint(), list_0, quadrantBoundingBoxes, innerQuadrantLines, outerQuadrantLines);
+                Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> dictionary = Smethod3(newChildQuadrant.GetOriginPoint(), list_0, quadrantBoundingBoxes, innerQuadrantLines, outerQuadrantLines);
                 if (!Smethod2(dictionary))
                 {
-                    smethod_9(quadrant_1, list_0);
+                    Smethod9(quadrant_1, list_0);
                     return;
                 }
                 innerQuadrantLines.Clear();
@@ -94,7 +94,7 @@ namespace SteelsCAM.CadCam
             }
             else
             {
-                smethod_9(quadrant_1, list_0);
+                Smethod9(quadrant_1, list_0);
             }
         }
 
@@ -103,7 +103,7 @@ namespace SteelsCAM.CadCam
             return !dictionary_0.IsNullOrEmpty() && dictionary_0.Any(keyValuePair_0 => !keyValuePair_0.Value.IsNullOrEmpty());
         }
 
-        private static Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> smethod_3(UnitPoint unitPoint_0, List<QuadrantDrawingObject> list_0, List<RectangleF> list_1, List<LineTool> list_2, List<List<LineTool>> list_3)
+        private static Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> Smethod3(UnitPoint unitPoint_0, List<QuadrantDrawingObject> list_0, List<RectangleF> list_1, List<LineTool> list_2, List<List<LineTool>> list_3)
         {
             int count = list_0.Count;
             bool[] bool_0 = new bool[count];
@@ -114,7 +114,7 @@ namespace SteelsCAM.CadCam
             _ = Parallel.For(0, count, int_0 =>
             {
                 QuadrantDrawingObject quadrantDrawingObject = list_0[int_0];
-                List<CommonEnums.Quadrant> list = smethod_4(quadrantDrawingObject, list_1, list_2, list_3);
+                List<CommonEnums.Quadrant> list = Smethod4(quadrantDrawingObject, list_1, list_2, list_3);
                 if (!list.IsNullOrEmpty())
                 {
                     bool_0[int_0] = true;
@@ -154,16 +154,16 @@ namespace SteelsCAM.CadCam
             return dictionary;
         }
 
-        private static List<CommonEnums.Quadrant> smethod_4(QuadrantDrawingObject quadrantDrawingObject_0, List<RectangleF> list_0, List<LineTool> list_1, List<List<LineTool>> list_2)
+        private static List<CommonEnums.Quadrant> Smethod4(QuadrantDrawingObject quadrantDrawingObject_0, List<RectangleF> list_0, List<LineTool> list_1, List<List<LineTool>> list_2)
         {
             IDrawObject drawingObject = quadrantDrawingObject_0.DrawingObject;
             bool bool_ = false;
-            List<CommonEnums.Quadrant> list = smethod_6(drawingObject.ShapeParam.Points.First(), drawingObject.ShapeParam.Points.Last(), quadrantDrawingObject_0.BoundingBox, list_0, ref bool_);
+            List<CommonEnums.Quadrant> list = Smethod6(drawingObject.ShapeParam.Points.First(), drawingObject.ShapeParam.Points.Last(), quadrantDrawingObject_0.BoundingBox, list_0, ref bool_);
             if (!bool_ && !list.IsNullOrEmpty())
             {
                 return [.. list.Distinct()];
             }
-            List<CommonEnums.Quadrant> list2 = smethod_7(drawingObject, quadrantDrawingObject_0.PolyPoints, list_1, list_2);
+            List<CommonEnums.Quadrant> list2 = Smethod7(drawingObject, quadrantDrawingObject_0.PolyPoints, list_1, list_2);
             List<CommonEnums.Quadrant> list3 = [];
             if (!list.IsNullOrEmpty())
             {
@@ -176,7 +176,7 @@ namespace SteelsCAM.CadCam
             return [.. list3.Distinct()];
         }
 
-        private static List<CommonEnums.Quadrant> smethod_6(UnitPoint unitPoint_0, UnitPoint unitPoint_1, RectangleF rectangleF_0, List<RectangleF> list_0, ref bool bool_0)
+        private static List<CommonEnums.Quadrant> Smethod6(UnitPoint unitPoint_0, UnitPoint unitPoint_1, RectangleF rectangleF_0, List<RectangleF> list_0, ref bool bool_0)
         {
             List<CommonEnums.Quadrant> list = [];
             if (rectangleF_0.IsEmpty)
@@ -228,7 +228,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        private static List<CommonEnums.Quadrant> smethod_7(IDrawObject idrawObject_0, List<UnitPoint> list_0, List<LineTool> list_1, List<List<LineTool>> list_2)
+        private static List<CommonEnums.Quadrant> Smethod7(IDrawObject idrawObject_0, List<UnitPoint> list_0, List<LineTool> list_1, List<List<LineTool>> list_2)
         {
             List<CommonEnums.Quadrant> list = [];
             for (int i = 0; i < list_1.Count; i++)
@@ -297,7 +297,7 @@ namespace SteelsCAM.CadCam
             return list_0.Any(unitPoint_0 => ShapeHelper.Smethod105(idrawObject_1, unitPoint_0, double_2)) || idrawObject_1.ShapeParam.Points.Any(unitPoint_0 => ShapeHelper.Smethod105(idrawObject_0, unitPoint_0, double_2));
         }
 
-        private static void smethod_9(Quadrant quadrant_0, List<QuadrantDrawingObject> list_0)
+        private static void Smethod9(Quadrant quadrant_0, List<QuadrantDrawingObject> list_0)
         {
             if (quadrant_0 == null || list_0.IsNullOrEmpty())
             {

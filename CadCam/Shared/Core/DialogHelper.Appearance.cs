@@ -36,7 +36,7 @@ namespace SteelsCAM.CadCam
             AppTheme.ApplyResources(control);
         }
 
-        internal static CommonEnums.MessageBoxResult ShowMessage(Window owner, string text, string? title = null,
+        internal static CommonEnums.MessageBoxResult ShowMessage(Window? owner, string? text, string? title = null,
             CommonEnums.MessageBoxButtons buttons = CommonEnums.MessageBoxButtons.Ok,
             CommonEnums.MessageBoxIcon icon = CommonEnums.MessageBoxIcon.None, bool noIsCancel = false)
         {
@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam
         }
 
         internal static async Task<CommonEnums.MessageBoxResult> ShowOwnedMessageAsync(Window owner,
-            string text, string title, CommonEnums.MessageBoxButtons buttons, CommonEnums.MessageBoxIcon icon)
+            string? text, string? title, CommonEnums.MessageBoxButtons buttons, CommonEnums.MessageBoxIcon icon)
         {
             FrmMessageBoxExtended dialog = CreateMessage(text, title, buttons, icon, noIsCancel: false);
             FitToWorkingArea(owner, dialog);
@@ -59,7 +59,7 @@ namespace SteelsCAM.CadCam
             return dialog.Outcome;
         }
 
-        private static FrmMessageBoxExtended CreateMessage(string text, string title, CommonEnums.MessageBoxButtons buttons,
+        private static FrmMessageBoxExtended CreateMessage(string? text, string? title, CommonEnums.MessageBoxButtons buttons,
             CommonEnums.MessageBoxIcon icon, bool noIsCancel)
         {
             FrmMessageBoxExtended dialog = new(text, title ?? ProductIdentity.Name, buttons, icon, noIsCancel: noIsCancel);
@@ -67,7 +67,7 @@ namespace SteelsCAM.CadCam
             return dialog;
         }
 
-        public static void ShowAvaloniaDialog(Window owner, Window dialog)
+        public static void ShowAvaloniaDialog(Window? owner, Window dialog)
         {
             if (owner is not { IsVisible: true }
                 && Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
@@ -78,7 +78,7 @@ namespace SteelsCAM.CadCam
             ShowOwnedAvaloniaDialog(owner is { IsVisible: true } ? owner : null, dialog);
         }
 
-        internal static void ShowOwnedAvaloniaDialog(Window owner, Window dialog, bool allowHide = false)
+        internal static void ShowOwnedAvaloniaDialog(Window? owner, Window dialog, bool allowHide = false)
         {
             if (dialog.Classes.Contains("fit-work-area"))
             {
@@ -139,7 +139,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        internal static void FitToWorkingArea(Window owner, Window dialog)
+        internal static void FitToWorkingArea(Window? owner, Window dialog)
         {
             Screen? screen = (owner?.Screens.ScreenFromWindow(owner))
                 ?? dialog.Screens.Primary ?? dialog.Screens.All.FirstOrDefault();

@@ -12,6 +12,7 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using Avalonia;
+using SteelsCAM.CadCam.CAM.Rendering;
 
 namespace SteelsCAM.CadCam
 {
@@ -21,7 +22,7 @@ namespace SteelsCAM.CadCam
         {
             CanvasRenderTarget renderTargetD2D = renderTarget;
             float strokeWidth = renderTarget.StrokeWidth;
-            method_5(renderTargetD2D, strokeWidth);
+            Method5(renderTargetD2D, strokeWidth);
         }
 
         internal override void DrawOnBitmap(AvMedia.DrawingContext context, DisplayColors colors, float strokeWidth)
@@ -68,7 +69,7 @@ namespace SteelsCAM.CadCam
             float strokeWidth = renderTarget.StrokeWidth;
             if (layerToDraw.IsDirty && !StopGeometryEditing)
             {
-                method_3(layerToDraw);
+                Method3(layerToDraw);
             }
             Matrix3x2 transform = renderTargetD2D.Transform;
             Matrix3x2 transform2 = transform;
@@ -110,24 +111,24 @@ namespace SteelsCAM.CadCam
         {
             if (layerToDraw.IsDirty && !StopGeometryEditing)
             {
-                method_3(layerToDraw);
+                Method3(layerToDraw);
             }
             using AvMedia.DrawingContext.PushedState options = context.PushRenderOptions(new AvMedia.RenderOptions { EdgeMode = AvMedia.EdgeMode.Antialias });
             DrawParts(context, colors, GetGeometrySnapshot().Where(shape => shape.CamShape.IsShadowShape), strokeWidth);
         }
 
-        private void method_3(ICanvasLayer icanvasLayer_0)
+        private void Method3(ICanvasLayer icanvasLayer_0)
         {
             ClearGeometry();
             icanvasLayer_0.IsDirty = false;
             if (!icanvasLayer_0.Objects.IsNullOrEmpty())
             {
-                method_4(icanvasLayer_0);
+                Method4(icanvasLayer_0);
                 StopGeometryEditing = true;
             }
         }
 
-        private void method_4(ICanvasLayer icanvasLayer_0)
+        private void Method4(ICanvasLayer icanvasLayer_0)
         {
             foreach (CAMShapeTool shape in icanvasLayer_0.Objects.Cast<CAMShapeTool>())
             {
@@ -135,18 +136,18 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private void method_5(CanvasRenderTarget renderTargetD2D_0, float float_0)
+        private void Method5(CanvasRenderTarget renderTargetD2D_0, float float_0)
         {
             if (layerToDraw.IsDirty && !StopGeometryEditing)
             {
-                method_3(layerToDraw);
+                Method3(layerToDraw);
             }
-            method_6(renderTargetD2D_0, float_0);
+            Method6(renderTargetD2D_0, float_0);
             layerToDraw.IsSelectionDirty = false;
             DrawGuideObjects();
         }
 
-        private void method_6(CanvasRenderTarget target, float strokeWidth)
+        private void Method6(CanvasRenderTarget target, float strokeWidth)
         {
             IEnumerable<CamGeometry> shapes = GetGeometrySnapshot().Where(shape => !shape.CamShape.IsShadowShape);
             CamGeometry.DrawLayer(target, shapes, strokeWidth,
@@ -175,7 +176,7 @@ namespace SteelsCAM.CadCam
             {
                 if (layerToDraw.IsDirty && !StopGeometryEditing)
                 {
-                    method_3(layerToDraw);
+                    Method3(layerToDraw);
                 }
 
                 CamGeometry[] shapes = [.. GetGeometrySnapshot().Where(shape => shape.CamShape.IsShadowShape == shadow)];

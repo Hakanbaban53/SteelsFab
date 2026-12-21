@@ -121,7 +121,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
             {
-                method_2();
+                Method2();
                 CommandParam.FirstLine = lineTool_1;
                 CommandParam.FirstLinePoint = unitPoint_1;
                 CurrentCanvas.DataModel.AddObjectToSelectedList(lineTool_1);
@@ -145,7 +145,7 @@ namespace SteelsCAM.CadCam.Command
             drawObject2.Id = CommandParam.SecondLine.Id;
             list.Add(drawObject2);
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
-            _ = await method_3().ConfigureAwait(false);
+            _ = await Method3().ConfigureAwait(false);
             if (CommandParam.NewLines != null && CommandParam.NewLines.Count > 0)
             {
                 CommandParam.NewLines.ForEach(CurrentCanvas.DataModel.AddObject);
@@ -162,20 +162,20 @@ namespace SteelsCAM.CadCam.Command
                 }
                 CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(shapeChangesInUndoRedoBunch);
             }
-            method_2();
+            Method2();
             CommandParam = new StepLinesParam();
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
         }
 
-        private void method_2()
+        private void Method2()
         {
             CurrentCanvas.DataModel.RemoveSelectedObjects();
         }
 
-        private async Task<bool> method_3()
+        private async Task<bool> Method3()
         {
-            LineParameter? lineParameter = CommandParam.FirstLine.ShapeParam as LineParameter;
-            LineParameter? lineParameter2 = CommandParam.SecondLine.ShapeParam as LineParameter;
+            LineParameter? lineParameter = CommandParam.FirstLine.LineParam;
+            LineParameter? lineParameter2 = CommandParam.SecondLine.LineParam;
             LineTool line = LineTool.GetLine((LineParameter)lineParameter.CloneParameter());
             LineTool line2 = LineTool.GetLine((LineParameter)lineParameter2.CloneParameter());
             double num = PointHelper.Distance(lineParameter.StartPoint, lineParameter.EndPoint).RoundToThreePrecision();

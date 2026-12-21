@@ -62,7 +62,7 @@ namespace SteelsCAM.CadCam
             method_1(rtreeNode1, rtreeNode_0.Height - 1);
             if (bool1)
             {
-                smethod_4(rtreeNode_0);
+                Smethod4(rtreeNode_0);
             }
         }
 
@@ -75,7 +75,7 @@ namespace SteelsCAM.CadCam
                 {
                     Insert(item, bool1: false);
                 }
-                smethod_4(rtreeNode_0);
+                Smethod4(rtreeNode_0);
                 return;
             }
             RTreeNode rTreeNode = method_0(list, 0, 0);
@@ -85,7 +85,7 @@ namespace SteelsCAM.CadCam
             }
             else if (rtreeNode_0.Height == rTreeNode.Height)
             {
-                method_4(rtreeNode_0, rTreeNode);
+                Method4(rtreeNode_0, rTreeNode);
             }
             else
             {
@@ -95,7 +95,7 @@ namespace SteelsCAM.CadCam
                 }
                 method_1(rTreeNode, rtreeNode_0.Height - rTreeNode.Height - 1);
             }
-            smethod_4(rtreeNode_0);
+            Smethod4(rtreeNode_0);
         }
 
         public void Remove(IDrawObject idrawObject0)
@@ -116,7 +116,7 @@ namespace SteelsCAM.CadCam
                 }
                 if (rTreeNode != null)
                 {
-                    method_6(rTreeNode);
+                    Method6(rTreeNode);
                 }
             }
         }
@@ -144,7 +144,7 @@ namespace SteelsCAM.CadCam
             }
             foreach (RTreeNode key in dictionary.Keys)
             {
-                method_6(key);
+                Method6(key);
             }
         }
 
@@ -177,7 +177,7 @@ namespace SteelsCAM.CadCam
                     }
                     else if (envelope0.method_1(envelope))
                     {
-                        smethod_0(rTreeNode2, list);
+                        Smethod0(rTreeNode2, list);
                     }
                     else
                     {
@@ -213,7 +213,7 @@ namespace SteelsCAM.CadCam
                         }
                         else if (envelope0.method_1(envelope))
                         {
-                            smethod_0(rTreeNode2, list);
+                            Smethod0(rTreeNode2, list);
                         }
                         else
                         {
@@ -250,7 +250,7 @@ namespace SteelsCAM.CadCam
                         }
                         else if (envelope0.method_1(envelope))
                         {
-                            smethod_0(rTreeNode2, list);
+                            Smethod0(rTreeNode2, list);
                         }
                         else
                         {
@@ -354,11 +354,11 @@ namespace SteelsCAM.CadCam
                     }
                 }
             }
-            smethod_4(rTreeNode2);
+            Smethod4(rTreeNode2);
             return rTreeNode2;
         }
 
-        private static void smethod_0(RTreeNode? rtreeNode_1, List<RTreeNode> list_1)
+        private static void Smethod0(RTreeNode? rtreeNode_1, List<RTreeNode> list_1)
         {
             Stack<RTreeNode> stack = new();
             while (rtreeNode_1 != null)
@@ -382,7 +382,7 @@ namespace SteelsCAM.CadCam
         {
             Envelope envelope = rtreeNode_1.Envelope;
             List<RTreeNode> list = [];
-            RTreeNode rTreeNode = method_2(envelope, rtreeNode_0, int_2, list);
+            RTreeNode? rTreeNode = Method2(envelope, rtreeNode_0, int_2, list);
             if (rTreeNode != null)
             {
                 rTreeNode.Children.Add(rtreeNode_1);
@@ -390,10 +390,10 @@ namespace SteelsCAM.CadCam
                 rtreeNode_1.Parent = rTreeNode;
                 while (int_2 >= 0 && list[int_2].Children.Count > int_0)
                 {
-                    method_3(list, int_2);
+                    Method3(list, int_2);
                     int_2--;
                 }
-                smethod_7(envelope, list, int_2);
+                Smethod7(envelope, list, int_2);
             }
         }
 
@@ -406,7 +406,7 @@ namespace SteelsCAM.CadCam
             return (num3 - num) * (num4 - num2);
         }
 
-        private static double smethod_3(Envelope envelope_0, Envelope envelope_1)
+        private static double Smethod3(Envelope envelope_0, Envelope envelope_1)
         {
             double num = Math.Max(envelope_0.X1, envelope_1.X1);
             double num2 = Math.Max(envelope_0.Y1, envelope_1.Y1);
@@ -415,7 +415,7 @@ namespace SteelsCAM.CadCam
             return Math.Max(0.0, num3 - num) * Math.Max(0.0, num4 - num2);
         }
 
-        private static RTreeNode? method_2(Envelope envelope_0, RTreeNode rtreeNode_1, int int_2, List<RTreeNode> list_1)
+        private static RTreeNode? Method2(Envelope envelope_0, RTreeNode? rtreeNode_1, int int_2, List<RTreeNode> list_1)
         {
             if (rtreeNode_1 == null)
             {
@@ -453,7 +453,7 @@ namespace SteelsCAM.CadCam
             return rtreeNode_1;
         }
 
-        private void method_3(List<RTreeNode> list_1, int int_2)
+        private void Method3(List<RTreeNode> list_1, int int_2)
         {
             RTreeNode rTreeNode = list_1[int_2];
             int count = rTreeNode.Children.Count;
@@ -462,7 +462,7 @@ namespace SteelsCAM.CadCam
             {
                 Height = rTreeNode.Height
             };
-            int num = method_5(rTreeNode, int_1, count);
+            int num = Method5(rTreeNode, int_1, count);
             List<RTreeNode> range = rTreeNode.Children.GetRange(num, rTreeNode.Children.Count - num);
             rtreeNode_0.Children.AddRange(range);
             range.ForEach(rTreeNode3 =>
@@ -474,8 +474,8 @@ namespace SteelsCAM.CadCam
             {
                 rtreeNode_0.IsLeaf = true;
             }
-            smethod_4(rTreeNode);
-            smethod_4(rtreeNode_0);
+            Smethod4(rTreeNode);
+            Smethod4(rtreeNode_0);
             if (int_2 > 0)
             {
                 RTreeNode rTreeNode2 = list_1[int_2 - 1];
@@ -484,11 +484,11 @@ namespace SteelsCAM.CadCam
             }
             else
             {
-                method_4(rTreeNode, rtreeNode_0);
+                Method4(rTreeNode, rtreeNode_0);
             }
         }
 
-        private void method_4(RTreeNode rtreeNode_1, RTreeNode rtreeNode_2)
+        private void Method4(RTreeNode rtreeNode_1, RTreeNode rtreeNode_2)
         {
             rtreeNode_0 = new RTreeNode
             {
@@ -497,19 +497,19 @@ namespace SteelsCAM.CadCam
             };
             rtreeNode_1.Parent = rtreeNode_0;
             rtreeNode_2.Parent = rtreeNode_0;
-            smethod_4(rtreeNode_0);
+            Smethod4(rtreeNode_0);
         }
 
-        private static int method_5(RTreeNode rtreeNode_1, int int_2, int int_3)
+        private static int Method5(RTreeNode rtreeNode_1, int int_2, int int_3)
         {
             double num = double.MaxValue;
             double num2 = double.MaxValue;
             int result = 0;
             for (int i = int_2; i <= int_3 - int_2; i++)
             {
-                Envelope envelope = smethod_6(rtreeNode_1, 0, i);
-                Envelope envelope2 = smethod_6(rtreeNode_1, i, int_3);
-                double num3 = smethod_3(envelope, envelope2);
+                Envelope envelope = Smethod6(rtreeNode_1, 0, i);
+                Envelope envelope2 = Smethod6(rtreeNode_1, i, int_3);
+                double num3 = Smethod3(envelope, envelope2);
                 double num4 = envelope.Area + envelope2.Area;
                 if (num3 < num)
                 {
@@ -526,7 +526,7 @@ namespace SteelsCAM.CadCam
             return result;
         }
 
-        private void method_6(RTreeNode rtreeNode_1)
+        private void Method6(RTreeNode rtreeNode_1)
         {
             RTreeNode rTreeNode = rtreeNode_1;
             while (true)
@@ -547,19 +547,19 @@ namespace SteelsCAM.CadCam
                 }
                 else
                 {
-                    smethod_4(rTreeNode);
+                    Smethod4(rTreeNode);
                     rTreeNode = rTreeNode.Parent;
                 }
             }
             Clear();
         }
 
-        private static void smethod_4(RTreeNode rtreeNode_1)
+        private static void Smethod4(RTreeNode rtreeNode_1)
         {
-            rtreeNode_1.Envelope = smethod_6(rtreeNode_1, 0, rtreeNode_1.Children.Count);
+            rtreeNode_1.Envelope = Smethod6(rtreeNode_1, 0, rtreeNode_1.Children.Count);
         }
 
-        private static Envelope smethod_6(RTreeNode rtreeNode_1, int int_2, int int_3)
+        private static Envelope Smethod6(RTreeNode rtreeNode_1, int int_2, int int_3)
         {
             Envelope envelope = new(rtreeNode_1.Children[int_2].Envelope);
             for (int i = int_2 + 1; i < int_3; i++)
@@ -569,7 +569,7 @@ namespace SteelsCAM.CadCam
             return envelope;
         }
 
-        private static void smethod_7(Envelope envelope_0, List<RTreeNode> list_1, int int_2)
+        private static void Smethod7(Envelope envelope_0, List<RTreeNode> list_1, int int_2)
         {
             for (int num = int_2; num >= 0; num--)
             {
@@ -582,21 +582,21 @@ namespace SteelsCAM.CadCam
             _ = Smethod11(rtreeNode_1, int_2, int_3, Smethod10);
         }
 
-        private static int smethod_9(double double_0, double double_1)
+        private static int Smethod9(double double_0, double double_1)
         {
             return double_0 < double_1 ? -1 : double_0 > double_1 ? 1 : 0;
         }
 
         private static int Smethod10(RTreeNode rtreeNode_1, RTreeNode rtreeNode_2)
         {
-            return smethod_9(rtreeNode_1.Envelope.X1, rtreeNode_2.Envelope.X1);
+            return Smethod9(rtreeNode_1.Envelope.X1, rtreeNode_2.Envelope.X1);
         }
 
         private static double Smethod11(RTreeNode rtreeNode_1, int int_2, int int_3, Comparison<RTreeNode> comparison_0)
         {
             rtreeNode_1.Children.Sort(comparison_0);
-            Envelope envelope = smethod_6(rtreeNode_1, 0, int_2);
-            Envelope envelope2 = smethod_6(rtreeNode_1, int_3 - int_2, int_3);
+            Envelope envelope = Smethod6(rtreeNode_1, 0, int_2);
+            Envelope envelope2 = Smethod6(rtreeNode_1, int_3 - int_2, int_3);
             double num = envelope.Margin + envelope2.Margin;
             for (int i = int_2; i < int_3 - int_2; i++)
             {

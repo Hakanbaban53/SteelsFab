@@ -337,7 +337,7 @@ namespace SteelsCAM.CadCam
                     double double_3 = LineHelper.LineAngle(secondCurveParameter.CenterPoint, iP);
                     double double_4 = LineHelper.LineAngle(secondCurveParameter.CenterPoint, iP2);
                     double double_5 = 0.1;
-                    if (!smethod_0(firstCurveParameter.StartAngle, firstCurveParameter.EndAngle, double_, double_2, double_5) || !smethod_0(secondCurveParameter.StartAngle, secondCurveParameter.EndAngle, double_3, double_4, double_5))
+                    if (!Smethod0(firstCurveParameter.StartAngle, firstCurveParameter.EndAngle, double_, double_2, double_5) || !Smethod0(secondCurveParameter.StartAngle, secondCurveParameter.EndAngle, double_3, double_4, double_5))
                     {
                         return true;
                     }
@@ -349,7 +349,7 @@ namespace SteelsCAM.CadCam
             return false;
         }
 
-        private static bool smethod_0(double double_0, double double_1, double double_2, double double_3, double double_4)
+        private static bool Smethod0(double double_0, double double_1, double double_2, double double_3, double double_4)
         {
             return (double_0.EqualsInPrecision(double_2, double_4) && double_0.EqualsInPrecision(double_3, double_4)) || (double_1.EqualsInPrecision(double_2, double_4) && double_1.EqualsInPrecision(double_3, double_4));
         }
@@ -2780,10 +2780,10 @@ namespace SteelsCAM.CadCam
             bool flag4 = ArcHelper.IsPointOnCurve(curveTool_0.CurveParam, unitPoint_1, CommonConstants.PointTolerance);
             bool flag5 = ArcHelper.IsPointOnCurve(curveTool_1.CurveParam, unitPoint_1, CommonConstants.PointTolerance);
             bool flag6 = flag4 && flag5;
-            return flag3 ? unitPoint_0 : flag6 ? unitPoint_1 : smethod_6(curveTool_0, curveTool_1, unitPoint_0, unitPoint_1);
+            return flag3 ? unitPoint_0 : flag6 ? unitPoint_1 : Smethod6(curveTool_0, curveTool_1, unitPoint_0, unitPoint_1);
         }
 
-        private static UnitPoint smethod_6(CurveTool curveTool_0, CurveTool curveTool_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1)
+        private static UnitPoint Smethod6(CurveTool curveTool_0, CurveTool curveTool_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1)
         {
             double num = PointHelper.Distance(curveTool_0.CurveParam.EndPoint, unitPoint_0);
             double num2 = PointHelper.Distance(curveTool_0.CurveParam.EndPoint, unitPoint_1);

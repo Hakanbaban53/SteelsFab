@@ -42,7 +42,7 @@ internal class Class208
 
     internal static LeadFormulaOutput? smethod_4(Class209 class209_0)
     {
-        return class209_0 == null ? null : class209_0.Boolean_0 ? smethod_9(class209_0) : Smethod12(class209_0);
+        return class209_0 == null ? null : class209_0.Boolean_0 ? Smethod9(class209_0) : Smethod12(class209_0);
     }
 
     internal static LeadFormulaOutput? smethod_5(Class209 class209_0)
@@ -87,7 +87,7 @@ internal class Class208
         return leadFormulaOutput;
     }
 
-    private static LeadFormulaOutput smethod_9(Class209 class209_0)
+    private static LeadFormulaOutput Smethod9(Class209 class209_0)
     {
         double num = 0.0;
         double num2 = 0.0;

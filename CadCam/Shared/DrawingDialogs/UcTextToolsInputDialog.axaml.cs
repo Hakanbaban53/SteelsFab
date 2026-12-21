@@ -48,7 +48,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void FontFamily_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void FontFamily_SelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
             if (cbFontFamily.SelectedItem is string name && name != input.FontFamily)
             {

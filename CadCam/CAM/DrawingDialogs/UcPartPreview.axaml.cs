@@ -6,7 +6,6 @@ using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.Converters;
 using SteelsCAM.Localization;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
@@ -82,7 +81,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 ? CanvasObjectDrawing.RenderPreview(shapes, (int)imgPreview.Width, (int)imgPreview.Height, screen: true, fillCamParts: FillPart)
                 : null);
             tbNoDataMessage.IsVisible = imgPreview.Source == null;
-            tbPartSize.Text = global::SteelsCAM.CadCam.Shared.Converters.PartSizeToString.Format(PartInfo?.Part, brackets: false);
+            tbPartSize.Text = Shared.Converters.PartSizeToString.Format(PartInfo?.Part, brackets: false);
             imgPreview.Opacity = PartInfo?.Exclude == true || PartInfo?.RemainingParts == 0 ? 0.45 : 1;
         }
 
@@ -93,7 +92,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             previous?.Dispose();
         }
 
-        private void PartInfoChanged(object sender, PropertyChangedEventArgs e)
+        private void PartInfoChanged(object? sender, PropertyChangedEventArgs e)
         {
             if (string.IsNullOrEmpty(e.PropertyName) || e.PropertyName is nameof(IPartInfo.Exclude) or nameof(IPartInfo.RemainingParts)
                 or nameof(IPartInfo.Part) or nameof(BasePartInfo.PreviewParts))

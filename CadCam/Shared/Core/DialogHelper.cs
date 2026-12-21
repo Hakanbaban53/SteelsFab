@@ -41,12 +41,12 @@ namespace SteelsCAM.CadCam
             return frmInputDialogV.Accepted ? gparam0 : null;
         }
 
-        internal static Task<string> SelectDirectoryAsync(Avalonia.Controls.Window owner, string title,
-            string initialDirectory, bool allowNewFolder = true)
+        internal static Task<string?> SelectDirectoryAsync(Avalonia.Controls.Window owner, string title,
+            string? initialDirectory, bool allowNewFolder = true)
         {
             FolderSelectionDialog dialog = new(title, initialDirectory, allowNewFolder);
             FitToWorkingArea(owner, dialog);
-            return dialog.ShowDialog<string>(owner);
+            return dialog.ShowDialog<string?>(owner);
         }
     }
 }

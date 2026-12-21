@@ -27,7 +27,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         public bool DoRedo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            if (method_2(canvas.DataModel))
+            if (Method2(canvas.DataModel))
             {
                 _dimensionObjects.Clear();
                 return true;
@@ -56,7 +56,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             return true;
         }
 
-        private bool method_2(IModel imodel_0)
+        private bool Method2(IModel imodel_0)
         {
             if (!_dimensionObjects.IsNullOrEmpty())
             {

@@ -57,15 +57,15 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     UndoRedoBuffer.AddCommand(iundoRedoBase_);
                 }
                 Smethod1(leadPoint);
-                method_7(leadPoint);
+                Method7(leadPoint);
                 base.SetItem(index, item);
                 ArgumentNullException.ThrowIfNull(item);
                 if (item.OriginalDrawObject != null)
                 {
                     _originalDrawingObjects[item.OriginalDrawObject.Id] = item;
-                    method_3(item, leadPoint);
+                    Method3(item, leadPoint);
                 }
-                smethod_0(item);
+                Smethod0(item);
                 UpdateToolPathDrawing();
             }
         }
@@ -110,7 +110,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (leadPoint.OriginalDrawObject != null)
                 {
                     _ = _originalDrawingObjects.Remove(leadPoint.OriginalDrawObject.Id);
-                    method_5(leadPoint);
+                    Method5(leadPoint);
                 }
                 base.RemoveItem(index);
                 UpdateToolPathDrawing();
@@ -302,7 +302,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         _originalDrawingObjects[item.OriginalDrawObject.Id] = item;
                     }
-                    method_4(item);
+                    Method4(item);
                 }
                 else
                 {
@@ -312,10 +312,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         leadPoint_ = value;
                     }
                     _originalDrawingObjects[item.OriginalDrawObject.Id] = item;
-                    method_3(item, leadPoint_);
+                    Method3(item, leadPoint_);
                 }
             }
-            smethod_0(item);
+            Smethod0(item);
             if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam) && (item is BevelCloseShapeLeadPoint || item is CutEdgeNotCutEdgeCloseShapeLeadPoint))
             {
                 (item.OriginalDrawObject as CloseShapeTool).LeadPoint = GetleadPointFromDictionary(item);
@@ -827,7 +827,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return list.Count != 1 ? null : list[0];
         }
 
-        public List<LeadPoint> GetLeadPoints(CAMShapeTool camshapeTool0)
+        public List<LeadPoint> GetLeadPoints(CAMShapeTool? camshapeTool0)
         {
             if (camshapeTool0 == null)
             {
@@ -869,7 +869,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return list;
         }
 
-        public List<LeadPoint> GetLeadPoints(CloseShapeTool closeShapeTool0)
+        public List<LeadPoint> GetLeadPoints(CloseShapeTool? closeShapeTool0)
         {
             if (closeShapeTool0 == null)
             {
@@ -905,7 +905,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             _toolPathGeometryDrawingObjects = null;
         }
 
-        private static void smethod_0(LeadPoint leadPoint_0)
+        private static void Smethod0(LeadPoint leadPoint_0)
         {
             if (leadPoint_0 is (CloseShapeLeadPoint or MarkingShapeLeadPoint) and not GroupedCommonCutLeadPoint)
             {
@@ -1019,7 +1019,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             _originalDrawingObjectsEx ??= [];
         }
 
-        private int method_2(LeadPoint leadPoint_0)
+        private int Method2(LeadPoint leadPoint_0)
         {
             if (leadPoint_0 != null && leadPoint_0.OriginalDrawObject != null)
             {
@@ -1053,7 +1053,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return -1;
         }
 
-        private void method_3(LeadPoint leadPoint_0, LeadPoint? leadPoint_1 = null)
+        private void Method3(LeadPoint leadPoint_0, LeadPoint? leadPoint_1 = null)
         {
             string id = leadPoint_0.OriginalDrawObject.Id;
             if (_originalDrawingObjectsEx.ContainsKey(id))
@@ -1061,11 +1061,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 int num = -1;
                 if (leadPoint_1 == null)
                 {
-                    num = method_2(leadPoint_0);
+                    num = Method2(leadPoint_0);
                 }
                 else if (leadPoint_1 is not MarkingShapeLeadPoint)
                 {
-                    num = method_2(leadPoint_0);
+                    num = Method2(leadPoint_0);
                 }
                 if (num > -1)
                 {
@@ -1082,12 +1082,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private void method_4(LeadPoint leadPoint_0, LeadPoint? leadPoint_1 = null)
+        private void Method4(LeadPoint leadPoint_0, LeadPoint? leadPoint_1 = null)
         {
             string id = leadPoint_0.OriginalDrawObject.Id;
             if (_originalDrawingObjectsEx.ContainsKey(id))
             {
-                int num = (leadPoint_1 != null) ? method_2(leadPoint_0) : method_2(leadPoint_0);
+                int num = (leadPoint_1 != null) ? Method2(leadPoint_0) : Method2(leadPoint_0);
                 if (num > -1)
                 {
                     if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam))
@@ -1127,14 +1127,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private void method_5(LeadPoint leadPoint_0)
+        private void Method5(LeadPoint leadPoint_0)
         {
             string id = leadPoint_0.OriginalDrawObject.Id;
             if (!_originalDrawingObjectsEx.TryGetValue(id, out List<LeadPoint>? value))
             {
                 return;
             }
-            int num = method_2(leadPoint_0);
+            int num = Method2(leadPoint_0);
             if (num > -1)
             {
                 value.RemoveAt(num);
@@ -1168,7 +1168,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             ParentCamCanvas.MarkToolPathCurrent();
         }
 
-        private void method_7(LeadPoint leadPoint_0)
+        private void Method7(LeadPoint leadPoint_0)
         {
             if (leadPoint_0 is RemnantLeadPoint && ParentCamCanvas != null)
             {

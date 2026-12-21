@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            string text = smethod_3(string_0);
+            string? text = Smethod3(string_0);
             return string.IsNullOrEmpty(text) ? Smethod1(string_0) : text;
         }
 
@@ -66,7 +66,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static string? smethod_3(string string_0)
+        private static string? Smethod3(string string_0)
         {
             try
             {

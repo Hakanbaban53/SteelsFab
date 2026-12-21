@@ -7,12 +7,7 @@ namespace SteelsCAM.CadCam
     {
         public bool Equals(IBevel? x, IBevel? y)
         {
-            if (x is null || y is null)
-            {
-                return ReferenceEquals(x, y);
-            }
-
-            return BevelShapeHelper.IsSameBevelData(x, y);
+            return x is null || y is null ? ReferenceEquals(x, y) : BevelShapeHelper.IsSameBevelData(x, y);
         }
 
         public int GetHashCode(IBevel obj)

@@ -43,10 +43,10 @@ namespace SteelsCAM.CadCam
                 unitPoint_2 = lineParameter0.EndPoint;
                 unitPoint_3 = lineParameter1.StartPoint;
             }
-            return smethod_0(unitPoint_, unitPoint_2, unitPoint_3);
+            return Smethod0(unitPoint_, unitPoint_2, unitPoint_3);
         }
 
-        private static Arc3Tool smethod_0(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2)
+        private static Arc3Tool Smethod0(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2)
         {
             return (Arc3Tool)ShapeFactory.CreateShape(CommonEnums.eShape.Arc3, new Arc3Parameter(CommonEnums.eArc3Type.kArc3P123, unitPoint_0, unitPoint_1, unitPoint_2));
         }

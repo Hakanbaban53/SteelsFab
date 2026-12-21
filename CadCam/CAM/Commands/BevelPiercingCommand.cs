@@ -39,8 +39,11 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_0(UnitPoint unitPoint_1)
         {
-            CamCanvas? camCanvas = CurrentCanvas as CamCanvas;
-            SelectedLeadPoint selectedLeadPoint_0 = LeadSelectionHelper.GetLeadPoint(camCanvas, unitPoint_1);
+            if (CurrentCanvas is not CamCanvas camCanvas)
+            {
+                return;
+            }
+            SelectedLeadPoint? selectedLeadPoint_0 = LeadSelectionHelper.GetLeadPoint(camCanvas, unitPoint_1);
             if (selectedLeadPoint_0 == null)
             {
                 return;
@@ -68,7 +71,7 @@ namespace SteelsCAM.CadCam.Command
             camCanvas.ToolPath[selectedLeadPoint_0.LeadPointIndex] = selectedLeadPoint_0.LeadPoint;
         }
 
-        private static bool method_1(LeadPoint leadPoint_0)
+        private static bool method_1(LeadPoint? leadPoint_0)
         {
             if (leadPoint_0 == null)
             {

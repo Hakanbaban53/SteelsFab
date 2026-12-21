@@ -167,17 +167,17 @@ namespace SteelsCAM.CadCam
         private void DrawTemporaryTracking(CadCanvas cadCanvas, Action<CommonEnums.eDrawingColorType> draw)
         {
             SetMouseHover(isTrue: false);
-            if (method_6(cadCanvas))
+            if (Method6(cadCanvas))
             {
                 SetMouseHover(isTrue: true);
                 draw(CommonEnums.eDrawingColorType.TrackLineColor);
-                method_9(cadCanvas);
+                Method9(cadCanvas);
             }
         }
 
         private void DrawCrossHair(CadCanvas cadCanvas, Action<CommonEnums.eDrawingColorType> draw)
         {
-            if (method_7(cadCanvas))
+            if (Method7(cadCanvas))
             {
                 TemporaryTrackSnapPointHelper.smethod_9(cadCanvas.ViewPort, this, cadCanvas.MousePoint, bool_0: true);
                 draw(CommonEnums.eDrawingColorType.CrossHairLinesColor);
@@ -223,7 +223,7 @@ namespace SteelsCAM.CadCam
             cadCanvas.ShowTrackingObjectDetails(double_, num, uIMessage);
         }
 
-        private bool method_6(CadCanvas wpfcadCanvas_0)
+        private bool Method6(CadCanvas? wpfcadCanvas_0)
         {
             if (wpfcadCanvas_0 == null)
             {
@@ -267,7 +267,7 @@ namespace SteelsCAM.CadCam
             return false;
         }
 
-        private static bool method_7(CadCanvas wpfcadCanvas_0)
+        private static bool Method7(CadCanvas? wpfcadCanvas_0)
         {
             if (wpfcadCanvas_0 == null)
             {
@@ -281,7 +281,7 @@ namespace SteelsCAM.CadCam
             return wpfcadCanvas_0.ViewPort != RectangleF.Empty && RectangleHelper.IsPointInsideRectangle(wpfcadCanvas_0.ViewPort, wpfcadCanvas_0.MousePoint);
         }
 
-        private bool method_8(CadCanvas wpfcadCanvas_0)
+        private bool method_8(CadCanvas? wpfcadCanvas_0)
         {
             if (wpfcadCanvas_0 == null)
             {
@@ -326,7 +326,7 @@ namespace SteelsCAM.CadCam
             return false;
         }
 
-        private void method_9(CadCanvas wpfcadCanvas_0)
+        private void Method9(CadCanvas? wpfcadCanvas_0)
         {
             if (wpfcadCanvas_0 == null)
             {

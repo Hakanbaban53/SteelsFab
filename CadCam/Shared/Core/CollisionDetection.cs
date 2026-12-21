@@ -10,7 +10,7 @@ namespace SteelsCAM.CadCam
     public static class CollisionDetection
     {
 
-        private static bool smethod_0(RectangleF rectangleF_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1)
+        private static bool Smethod0(RectangleF rectangleF_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1)
         {
             return IntersectionHelper.CheckIntersection(rectangleF_0.Left, rectangleF_0.Top, rectangleF_0.Right, rectangleF_0.Bottom, unitPoint_0.XWhole, unitPoint_0.YWhole, unitPoint_1.XWhole, unitPoint_1.YWhole);
         }
@@ -71,7 +71,7 @@ namespace SteelsCAM.CadCam
                     result.WillIntersect = false;
                     return result;
                 }
-                return smethod_7(collisionStatus);
+                return Smethod7(collisionStatus);
             }
             if (closeShapeTool1.IsCircle)
             {
@@ -108,7 +108,7 @@ namespace SteelsCAM.CadCam
             {
                 for (int i = 0; i < count; i++)
                 {
-                    if (smethod_0(closeShapeTool1.BoundingBox, edges[i].StartPoint, edges[i].EndPoint))
+                    if (Smethod0(closeShapeTool1.BoundingBox, edges[i].StartPoint, edges[i].EndPoint))
                     {
                         list.Add(edges[i]);
                     }
@@ -122,7 +122,7 @@ namespace SteelsCAM.CadCam
             {
                 for (int j = 0; j < count2; j++)
                 {
-                    if (smethod_0(closeShapeTool0.BoundingBox, edges2[j].StartPoint, edges2[j].EndPoint))
+                    if (Smethod0(closeShapeTool0.BoundingBox, edges2[j].StartPoint, edges2[j].EndPoint))
                     {
                         list2.Add(edges2[j]);
                     }
@@ -319,7 +319,7 @@ namespace SteelsCAM.CadCam
             return false;
         }
 
-        private static PolygonCollisionResult smethod_7(CollisionStatus collisionStatus_0)
+        private static PolygonCollisionResult Smethod7(CollisionStatus collisionStatus_0)
         {
             PolygonCollisionResult result = new(bool0: true)
             {

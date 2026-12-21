@@ -2,12 +2,7 @@ namespace SteelsCAM.CadCam
 {
     public static class ApplicationInfo
     {
-        public static CommonEnums.eApplicationMode applicationMode;
-
-        public static CommonEnums.eApplicationMode ApplicationMode
-        {
-            get => applicationMode; set => applicationMode = value;
-        }
+        public static CommonEnums.eApplicationMode ApplicationMode { get; set; }
 
         static ApplicationInfo()
         {

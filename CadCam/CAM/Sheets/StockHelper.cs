@@ -132,7 +132,7 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        private static bool smethod_3(CamCanvas wpfcamCanvas_0, SaveRemnantInput saveRemnantInput_0)
+        private static bool Smethod3(CamCanvas wpfcamCanvas_0, SaveRemnantInput saveRemnantInput_0)
         {
             StockUsedPortionInfo usedPortionInfo = saveRemnantInput_0.UsedPortionInfo;
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(usedPortionInfo.UsedSheetDrawObjs.ToList());
@@ -183,7 +183,7 @@ namespace SteelsCAM.CadCam
             return true;
         }
 
-        private static bool smethod_4(CamCanvas wpfcamCanvas_0, SaveRemnantInput saveRemnantInput_0, StockSheetInfo stockSheetInfo_0)
+        private static bool Smethod4(CamCanvas wpfcamCanvas_0, SaveRemnantInput saveRemnantInput_0, StockSheetInfo stockSheetInfo_0)
         {
             StockUsedPortionInfo usedPortionInfo = saveRemnantInput_0.UsedPortionInfo;
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(usedPortionInfo.UsedSheetDrawObjs.ToList());
@@ -229,7 +229,7 @@ namespace SteelsCAM.CadCam
 
         public static bool SaveStockUsedSheet(CamCanvas wpfcamCanvas0, SaveRemnantInput saveRemnantInput0)
         {
-            if (!smethod_3(wpfcamCanvas0, saveRemnantInput0))
+            if (!Smethod3(wpfcamCanvas0, saveRemnantInput0))
             {
                 return false;
             }
@@ -239,7 +239,7 @@ namespace SteelsCAM.CadCam
 
         public static bool SaveStockUsedSheet(CamCanvas wpfcamCanvas0, SaveRemnantInput saveRemnantInput0, StockSheetInfo stockSheetInfo0)
         {
-            if (!smethod_4(wpfcamCanvas0, saveRemnantInput0, stockSheetInfo0))
+            if (!Smethod4(wpfcamCanvas0, saveRemnantInput0, stockSheetInfo0))
             {
                 return false;
             }
@@ -346,7 +346,7 @@ namespace SteelsCAM.CadCam
             }
             List<UsedPortionTool> list = [.. from usedPortionTool_0 in wpfcamCanvas_0.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()
                                           select (UsedPortionTool)usedPortionTool_0.Clone()];
-            List<RemnantHelper.Class2260> list_0 = RemnantHelper.smethod_19(wpfcamCanvas_0.CanvasRect, [.. wpfcamCanvas_0.GetCamShapes()], wpfcamCanvas_0.RemnantShapes, list);
+            List<RemnantHelper.Class2260>? list_0 = RemnantHelper.smethod_19(wpfcamCanvas_0.CanvasRect, [.. wpfcamCanvas_0.GetCamShapes()], wpfcamCanvas_0.RemnantShapes, list);
             if (list_0 != null && list_0.Count != 0)
             {
                 List<IDrawObject> list_1 = [.. wpfcamCanvas_0.GetCamShapes().SelectMany(camshapeTool_0 => camshapeTool_0.GetDrawingObjects())];
@@ -355,7 +355,7 @@ namespace SteelsCAM.CadCam
                 for (int num = 0; num < list_0.Count; num++)
                 {
                     RemnantHelper.Class2260 @class = list_0[num];
-                    List<RemnantHelper.Class2260> list4 = Smethod8(@class, list_0);
+                    List<RemnantHelper.Class2260>? list4 = Smethod8(@class, list_0);
                     List<CloseShapeTool> list_2 = @class.List_0;
                     CloseShapeTool closeShapeTool_ = @class.CloseShapeTool_0;
                     if (list_2 == null || closeShapeTool_ == null)
@@ -364,7 +364,7 @@ namespace SteelsCAM.CadCam
                     }
                     RectangleF boundingBox = closeShapeTool_.BoundingBox;
                     List<UsedPortionTool> list5 = [];
-                    List<UsedPortionTool> list6 = Smethod10(list_2, list_1);
+                    List<UsedPortionTool>? list6 = Smethod10(list_2, list_1);
                     if (list6 != null)
                     {
                         list5.AddRange(list6);
@@ -542,7 +542,7 @@ namespace SteelsCAM.CadCam
             {
                 UsedPortionTool usedPortionTool = new();
                 usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer = item;
-                List<IDrawObject> list2 = Smethod2(list_1, item);
+                List<IDrawObject>? list2 = Smethod2(list_1, item);
                 if (list2 != null)
                 {
                     usedPortionTool.UsedIDrawObjs.AddRange(list2);

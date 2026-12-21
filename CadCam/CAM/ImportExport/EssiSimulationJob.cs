@@ -258,7 +258,7 @@ namespace SteelsCAM.CadCam
             }
 
             UnitPoint center = Center.Value;
-            double angle = StartAngle + (Sweep * fraction);
+            double angle = StartAngle(center) + (Sweep * fraction);
             double radius = Radius;
             return new UnitPoint(center.XWhole + (radius * Math.Cos(angle)), center.YWhole + (radius * Math.Sin(angle)));
         }
@@ -278,7 +278,7 @@ namespace SteelsCAM.CadCam
                 }
 
                 UnitPoint center = Center.Value;
-                double delta = Math.Atan2(End.YWhole - center.YWhole, End.XWhole - center.XWhole) - StartAngle;
+                double delta = Math.Atan2(End.YWhole - center.YWhole, End.XWhole - center.XWhole) - StartAngle(center);
                 if (CounterClockwise && delta < 0)
                 {
                     delta += Math.PI * 2;
@@ -292,16 +292,11 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private double StartAngle => Math.Atan2(Start.YWhole - Center.Value.YWhole, Start.XWhole - Center.Value.XWhole);
+        private double StartAngle(UnitPoint center) => Math.Atan2(Start.YWhole - center.YWhole, Start.XWhole - center.XWhole);
 
         public override bool Equals(object? obj)
         {
-            if (obj is null)
-            {
-                return false;
-            }
-
-            throw new NotImplementedException();
+            return obj is null ? false : throw new NotImplementedException();
         }
 
         public override int GetHashCode()

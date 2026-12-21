@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void txtStartPointX_LostFocus(object sender, RoutedEventArgs e)
         {
-            method_7();
+            Method7();
         }
 
         private void txtStartPointY_LostFocus(object sender, RoutedEventArgs e)
@@ -73,12 +73,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void txtLength_LostFocus(object sender, RoutedEventArgs e)
         {
-            method_9();
+            Method9();
         }
 
         private void txtAngle_LostFocus(object sender, RoutedEventArgs e)
         {
-            method_10();
+            Method10();
         }
 
         protected override void InitializeDrawingInputControl(CommandEnums.CommandStatusExtended commandStatus)
@@ -103,7 +103,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         {
                             if (focusedElement2.Equals(txtLength))
                             {
-                                MoveFocus(txtLength, txtAngle, method_5());
+                                MoveFocus(txtLength, txtAngle, Method5());
                             }
                             else if (focusedElement2.Equals(txtAngle))
                             {
@@ -122,7 +122,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         }
                         if (focusedElement.Equals(txtStartPointX))
                         {
-                            MoveFocus(txtStartPointX, txtStartPointY, method_3());
+                            MoveFocus(txtStartPointX, txtStartPointY, Method3());
                             if (StartPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked)
                             {
                                 MoveFocus(txtStartPointY, txtLength);
@@ -131,7 +131,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         }
                         else if (focusedElement.Equals(txtStartPointY))
                         {
-                            MoveFocus(txtStartPointY, txtLength, method_4());
+                            MoveFocus(txtStartPointY, txtLength, Method4());
                             if (StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked)
                             {
                                 StartPoint.SetPointXStatus(CommandEnums.InputPropertyStatus.Locked);
@@ -228,7 +228,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            method_2(bool_1: true);
+            Method2(bool_1: true);
             method_1(false);
             switch (commandStatus)
             {
@@ -289,7 +289,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             IsVisible = visible;
         }
 
-        private void method_2(bool bool_1)
+        private void Method2(bool bool_1)
         {
             txtStartPointX.IsEnabled = bool_1;
             txtStartPointY.IsEnabled = bool_1;
@@ -297,7 +297,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             txtAngle.IsEnabled = bool_1;
         }
 
-        private bool method_3()
+        private bool Method3()
         {
             if (!IsLostFocusEligible(txtStartPointX))
             {
@@ -307,7 +307,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return (StartPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || StartPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.X.EqualsInPrecision4(double_);
         }
 
-        private bool method_4()
+        private bool Method4()
         {
             if (!IsLostFocusEligible(txtStartPointY))
             {
@@ -317,7 +317,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return (StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.Y.EqualsInPrecision4(double_);
         }
 
-        private bool method_5()
+        private bool Method5()
         {
             if (!IsLostFocusEligible(txtLength))
             {
@@ -327,7 +327,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return (Length.Status == CommandEnums.InputPropertyStatus.Unlocked || Length.Status == CommandEnums.InputPropertyStatus.Locked) && !Length.Value.EqualsInPrecision4(double_);
         }
 
-        private void method_7()
+        private void Method7()
         {
             if (IsLostFocusEligible(txtStartPointX))
             {
@@ -343,7 +343,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void method_9()
+        private void Method9()
         {
             if (IsLostFocusEligible(txtLength))
             {
@@ -351,7 +351,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void method_10()
+        private void Method10()
         {
             if (IsLostFocusEligible(txtAngle))
             {

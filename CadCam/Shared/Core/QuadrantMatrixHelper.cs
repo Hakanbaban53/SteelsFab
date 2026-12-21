@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            QuadrantMatrix quadrantMatrix = smethod_0(rectangleF_);
+            QuadrantMatrix quadrantMatrix = Smethod0(rectangleF_);
             if (quadrantMatrix.Quadrants.IsNullOrEmpty())
             {
                 return null;
@@ -54,10 +54,10 @@ namespace SteelsCAM.CadCam
             return [.. dictionary.Values];
         }
 
-        private static QuadrantMatrix smethod_0(RectangleF rectangleF_0)
+        private static QuadrantMatrix Smethod0(RectangleF rectangleF_0)
         {
             Dictionary<string, Quadrant> dictionary = [];
-            SizeF sizeF_ = smethod_6(rectangleF_0);
+            SizeF sizeF_ = Smethod6(rectangleF_0);
             int num = Convert.ToInt32(Math.Ceiling(rectangleF_0.Height / sizeF_.Height));
             int num2 = Convert.ToInt32(Math.Ceiling(rectangleF_0.Width / sizeF_.Width));
             double x = rectangleF_0.Location.X;
@@ -68,7 +68,7 @@ namespace SteelsCAM.CadCam
                 for (int j = 0; j < num2; j++)
                 {
                     double double_2 = x + (j * sizeF_.Width);
-                    RectangleF rectangleF_1 = smethod_4(double_2, double_, sizeF_);
+                    RectangleF rectangleF_1 = Smethod4(double_2, double_, sizeF_);
                     Quadrant quadrant = new(i, j, rectangleF_1);
                     dictionary.Add(quadrant.Location.Key, quadrant);
                 }
@@ -92,7 +92,7 @@ namespace SteelsCAM.CadCam
             {
                 Quadrant quadrant2 = list_0[int_0];
                 RectangleF boundingBox = quadrant2.GetBoundingBox();
-                if (smethod_3(boundingBox, quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair.StartPoint) || smethod_3(boundingBox, quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair.EndPoint))
+                if (Smethod3(boundingBox, quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair.StartPoint) || Smethod3(boundingBox, quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair.EndPoint))
                 {
                     quadrant_0[int_0] = quadrant2;
                 }
@@ -114,12 +114,12 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static bool smethod_3(RectangleF rectangleF_0, UnitPoint unitPoint_0)
+        private static bool Smethod3(RectangleF rectangleF_0, UnitPoint unitPoint_0)
         {
             return rectangleF_0.Contains(new PointF(unitPoint_0.XWhole, unitPoint_0.YWhole));
         }
 
-        private static RectangleF smethod_4(double double_2, double double_3, SizeF sizeF_0)
+        private static RectangleF Smethod4(double double_2, double double_3, SizeF sizeF_0)
         {
             return new RectangleF(double_2, double_3, sizeF_0.Width, sizeF_0.Height);
         }
@@ -150,7 +150,7 @@ namespace SteelsCAM.CadCam
             return rectangleF;
         }
 
-        private static SizeF smethod_6(RectangleF rectangleF_0)
+        private static SizeF Smethod6(RectangleF rectangleF_0)
         {
             if (rectangleF_0.IsEmpty)
             {

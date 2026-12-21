@@ -8,8 +8,10 @@ using ProtoBuf;
 using SkiaSharp;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAMHelper;
+using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.RotatingCalipers;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
@@ -17,6 +19,7 @@ using SplineEntity = netDxf.Entities.Spline;
 using Xunit;
 using System.Runtime.Serialization.Formatters.Binary;
 using NetTopologySuite.Geometries.Prepared;
+using SteelsCAM.CadCam.CAM.Rendering;
 
 namespace SteelsCAM.Tests
 {
@@ -43,6 +46,146 @@ namespace SteelsCAM.Tests
             Assert.Contains(point, points);
             Assert.Contains(new UnitPoint(double.NaN, double.NaN), points);
             Assert.DoesNotContain(new UnitPoint(10.000001, 20), points);
+        }
+
+        [Fact]
+        public void EmptyContoursDoNotCreateGeometry()
+        {
+            Assert.Null(CanvasContour.CreateGeometry(Array.Empty<IDrawObject>(), retainFigures: true));
+
+            LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(10, 5)));
+            Assert.NotNull(CanvasContour.CreateGeometry(line, retainFigures: true));
+        }
+
+        [Fact]
+        public void RebuildingCamGeometryClearsRemovedMicroJointArrows()
+        {
+            UnitPoint lowerLeft = new(0, 0);
+            UnitPoint upperLeft = new(0, 25);
+            UnitPoint upperRight = new(50, 25);
+            UnitPoint lowerRight = new(50, 0);
+            CloseShapeTool outline = CloseShapeTool.CreateCloseShapeFromShapes([
+                LineTool.GetLine(new LineParameter(lowerLeft, upperLeft)),
+                LineTool.GetLine(new LineParameter(upperLeft, upperRight)),
+                LineTool.GetLine(new LineParameter(upperRight, lowerRight)),
+                LineTool.GetLine(new LineParameter(lowerRight, lowerLeft))
+            ]);
+            CAMShapeTool part = new([outline]);
+            IDrawObject edge = part.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects[1];
+            CommonEnums.eOperationMode originalMode = edge.OperationMode.Mode;
+            edge.OperationMode.Mode = CommonEnums.eOperationMode.MicroJoint;
+
+            CamGeometry geometry = new(part, retainFigures: true);
+            geometry.CreateCamGeometry();
+            int withMicroJoint = CountDrawnPaths(geometry);
+
+            edge.OperationMode.Mode = originalMode;
+            geometry.CreateCamGeometry();
+            int withoutMicroJoint = CountDrawnPaths(geometry);
+
+            Assert.True(withoutMicroJoint > 0);
+            Assert.Equal(withoutMicroJoint + 2, withMicroJoint);
+
+            static int CountDrawnPaths(CamGeometry geometry)
+            {
+                int count = 0;
+                DisplayColors colors = new(Configuration.GetConfiguration());
+                geometry.DrawPrint((_, _, _) => count++, colors, 1, fillShape: false);
+                return count;
+            }
+        }
+
+        [Theory]
+        [InlineData(false, 0)]
+        [InlineData(false, 1)]
+        [InlineData(true, 0)]
+        [InlineData(true, 1)]
+        public void GeneratedKerfCurveConnectsTrimmedEdges(bool extended, int distance)
+        {
+            UnitPoint lowerLeft = new(0, 0);
+            UnitPoint upperLeft = new(0, 25);
+            UnitPoint upperRight = new(50, 25);
+            UnitPoint lowerRight = new(50, 0);
+            LineParameter incoming = new(lowerLeft, upperLeft) { EpExtendedDistance = distance };
+            LineParameter outgoing = new(upperLeft, upperRight) { SpExtendedDistance = distance };
+            CloseShapeTool contour = CloseShapeTool.CreateCloseShapeFromShapes([
+                LineTool.GetLine(incoming),
+                LineTool.GetLine(outgoing),
+                LineTool.GetLine(new LineParameter(upperRight, lowerRight)),
+                LineTool.GetLine(new LineParameter(lowerRight, lowerLeft))
+            ]);
+
+            if (extended)
+            {
+                GeneratedCurveAddRemoveHelper.AddGeneratedCurvesExtended(contour, 2);
+            }
+            else
+            {
+                GeneratedCurveAddRemoveHelper.AddGeneratedCurves(contour, 2);
+            }
+
+            List<IDrawObject> objects = contour.CloseShapeParam.DrawingObjects;
+            Assert.Equal(4 + distance, objects.Count);
+            if (distance == 0)
+            {
+                Assert.DoesNotContain(objects, shape => shape.ShapeParam.IsGeneratedObject());
+                return;
+            }
+
+            ArcTool generated = Assert.IsType<ArcTool>(Assert.Single(objects.Where(shape => shape.ShapeParam.IsGeneratedObject())));
+            Assert.Equal(1, generated.ArcParam.Radius, 6);
+            UnitPoint[] endpoints = [generated.ArcParam.StartPoint, generated.ArcParam.EndPoint];
+            Assert.Contains(endpoints, point => point.IsEqual(new UnitPoint(0, 24)));
+            Assert.Contains(endpoints, point => point.IsEqual(new UnitPoint(1, 25)));
+            Assert.Contains(objects.OfType<LineTool>(), line => line.LineParam.EndPoint.IsEqual(new UnitPoint(0, 24)));
+            Assert.Contains(objects.OfType<LineTool>(), line => line.LineParam.StartPoint.IsEqual(new UnitPoint(1, 25)));
+        }
+
+        [Theory]
+        [InlineData(false, false)]
+        [InlineData(false, true)]
+        [InlineData(true, false)]
+        [InlineData(true, true)]
+        public void LeadIntersectionEnumeratesNestedPartsOnce(bool useManualDirection, bool intersects)
+        {
+            CAMShapeTool target = Rectangle(0, 0, 10, 10);
+            CAMShapeTool nestedPart = Rectangle(intersects ? 2 : 100, 12, 3, 5);
+            OuterCloseShapeLeadPoint lead = new()
+            {
+                CamShape = target,
+                LeadInPoint = new UnitPoint(4, 20),
+                LiloPointOnShape = new UnitPoint(4, 10),
+                LeadOutPoint = new UnitPoint(7, 20)
+            };
+            int enumerations = 0;
+
+            bool actual = useManualDirection
+                ? LeadValidationHelper.CheckLeadPointCamShapeIntersectionV2(lead, NestedParts())
+                : LeadValidationHelper.CheckLeadPointCamShapeIntersection(lead, NestedParts());
+
+            Assert.Equal(intersects, actual);
+            Assert.Equal(1, enumerations);
+
+            IEnumerable<CAMShapeTool> NestedParts()
+            {
+                enumerations++;
+                yield return nestedPart;
+            }
+
+            static CAMShapeTool Rectangle(double x, double y, double width, double height)
+            {
+                UnitPoint lowerLeft = new(x, y);
+                UnitPoint lowerRight = new(x + width, y);
+                UnitPoint upperRight = new(x + width, y + height);
+                UnitPoint upperLeft = new(x, y + height);
+                CAMShapeTool? shape = CAMShapeTool.CreateCAMShape([
+                    LineTool.GetLine(new LineParameter(lowerLeft, lowerRight)),
+                    LineTool.GetLine(new LineParameter(lowerRight, upperRight)),
+                    LineTool.GetLine(new LineParameter(upperRight, upperLeft)),
+                    LineTool.GetLine(new LineParameter(upperLeft, lowerLeft))]);
+                Assert.NotNull(shape);
+                return shape;
+            }
         }
 
         [Fact]

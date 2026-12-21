@@ -133,11 +133,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             {
                                 if (flag)
                                 {
-                                    smethod_3(item, list[0].Angle, list5[0].Angle);
+                                    Smethod3(item, list[0].Angle, list5[0].Angle);
                                 }
                                 else if (flag2)
                                 {
-                                    smethod_3(item, list3[0].StartAngle, list7[0].StartAngle);
+                                    Smethod3(item, list3[0].StartAngle, list7[0].StartAngle);
                                 }
                                 else if (flag3)
                                 {
@@ -160,14 +160,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 }
                                 if (flag5)
                                 {
-                                    if (!smethod_6(closeShapeTool_0, item, list, list5))
+                                    if (!Smethod6(closeShapeTool_0, item, list, list5))
                                     {
                                         continue;
                                     }
                                 }
                                 else if (flag6)
                                 {
-                                    if (!smethod_9(closeShapeTool_0, item, list3, list7))
+                                    if (!Smethod9(closeShapeTool_0, item, list3, list7))
                                     {
                                         continue;
                                     }
@@ -179,7 +179,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                         continue;
                                     }
                                 }
-                                else if (flag8 && !smethod_7(closeShapeTool_0, item, list4, list8))
+                                else if (flag8 && !Smethod7(closeShapeTool_0, item, list4, list8))
                                 {
                                     continue;
                                 }
@@ -275,12 +275,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             closeShapeTool_1.RotationAngle = num - num2;
         }
 
-        private static void smethod_3(CloseShapeTool closeShapeTool_1, double double_0, double double_1)
+        private static void Smethod3(CloseShapeTool closeShapeTool_1, double double_0, double double_1)
         {
             closeShapeTool_1.RotationAngle = double_0 - double_1;
         }
 
-        private static double smethod_4(double double_0, double double_1)
+        private static double Smethod4(double double_0, double double_1)
         {
             double num = (double_0 < double_1) ? (double_0 - (double_1 - 360.0)) : (double_0 - double_1);
             if (num < 0.0)
@@ -290,7 +290,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return num % 360.0;
         }
 
-        private static bool smethod_6(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CompareLineData> list_0, List<CompareLineData> list_1)
+        private static bool Smethod6(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CompareLineData> list_0, List<CompareLineData> list_1)
         {
             CompareLineData compareLineData = list_0[0];
             double angle = compareLineData.Angle;
@@ -303,11 +303,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     CompareLineData compareLineData2 = list_1[num];
                     double angle2 = compareLineData2.Angle;
-                    num2 = smethod_4(angle, angle2);
+                    num2 = Smethod4(angle, angle2);
                     if (compareLineData.Next != null && compareLineData2.Next != null)
                     {
                         angle2 = LineHelper.LineAngle(closeShapeTool_1.CenterOfGravityPoint, compareLineData2.Next.DrawingObject.ShapeParam.Points[0]);
-                        double double_2 = smethod_4(double_, angle2);
+                        double double_2 = Smethod4(double_, angle2);
                         if (double_2.EqualsInPrecision4Rounded(num2))
                         {
                             break;
@@ -322,7 +322,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return true;
         }
 
-        private static bool smethod_7(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CompareEllipseData> list_0, List<CompareEllipseData> list_1)
+        private static bool Smethod7(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CompareEllipseData> list_0, List<CompareEllipseData> list_1)
         {
             CompareEllipseData compareEllipseData = list_0[0];
             double double_ = LineHelper.LineAngle(closeShapeTool_0.CenterOfGravityPoint, compareEllipseData.DrawingObject.ShapeParam.Points[0]);
@@ -335,11 +335,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     CompareEllipseData compareEllipseData2 = list_1[num];
                     double double_3 = LineHelper.LineAngle(closeShapeTool_1.CenterOfGravityPoint, compareEllipseData2.DrawingObject.ShapeParam.Points[0]);
-                    num2 = smethod_4(double_, double_3);
+                    num2 = Smethod4(double_, double_3);
                     if (compareEllipseData.Next != null && compareEllipseData2.Next != null)
                     {
                         double_3 = LineHelper.LineAngle(closeShapeTool_1.CenterOfGravityPoint, compareEllipseData2.Next.DrawingObject.ShapeParam.Points[0]);
-                        double double_4 = smethod_4(double_2, double_3);
+                        double double_4 = Smethod4(double_2, double_3);
                         if (double_4.EqualsInPrecision4Rounded(num2))
                         {
                             break;
@@ -367,11 +367,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     CompareCircleData compareCircleData2 = list_1[num];
                     double double_3 = LineHelper.LineAngle(closeShapeTool_1.CenterOfGravityPoint, compareCircleData2.DrawingObject.ShapeParam.Points[0]);
-                    num2 = smethod_4(double_, double_3);
+                    num2 = Smethod4(double_, double_3);
                     if (compareCircleData.Next != null && compareCircleData2.Next != null)
                     {
                         double_3 = LineHelper.LineAngle(closeShapeTool_1.CenterOfGravityPoint, compareCircleData2.Next.DrawingObject.ShapeParam.Points[0]);
-                        double double_4 = smethod_4(double_2, double_3);
+                        double double_4 = Smethod4(double_2, double_3);
                         if (double_4.EqualsInPrecision4Rounded(num2))
                         {
                             break;
@@ -386,7 +386,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return true;
         }
 
-        private static bool smethod_9(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CompareCurveData> list_0, List<CompareCurveData> list_1)
+        private static bool Smethod9(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CompareCurveData> list_0, List<CompareCurveData> list_1)
         {
             CompareCurveData compareCurveData = list_0[0];
             double startAngle = compareCurveData.StartAngle;
@@ -399,11 +399,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     CompareCurveData compareCurveData2 = list_1[num];
                     double startAngle2 = compareCurveData2.StartAngle;
-                    num2 = smethod_4(startAngle, startAngle2);
+                    num2 = Smethod4(startAngle, startAngle2);
                     if (compareCurveData.Next != null && compareCurveData2.Next != null)
                     {
                         startAngle2 = LineHelper.LineAngle(closeShapeTool_1.CenterOfGravityPoint, compareCurveData2.Next.DrawingObject.ShapeParam.Points[0]);
-                        double double_2 = smethod_4(double_, startAngle2);
+                        double double_2 = Smethod4(double_, startAngle2);
                         if (double_2.EqualsInPrecision4Rounded(num2))
                         {
                             break;

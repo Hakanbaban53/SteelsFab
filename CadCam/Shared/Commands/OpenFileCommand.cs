@@ -208,7 +208,7 @@ namespace SteelsCAM.CadCam.Command
             if (CurrentCanvas is CamCanvas)
             {
                 SupportedFileTypes = eFileType.ESSI;
-                method_7();
+                Method7();
             }
         }
 
@@ -220,7 +220,7 @@ namespace SteelsCAM.CadCam.Command
                 switch (commandSenderType)
                 {
                     case CommandEnums.CommandSenderType.MouseDown:
-                        method_5();
+                        Method5();
                         CurrentOperationStatus = CommandEnums.CommandStatus.ImportDXFEnd;
                         break;
                     case CommandEnums.CommandSenderType.MouseMove:
@@ -386,7 +386,7 @@ namespace SteelsCAM.CadCam.Command
             return [CommonEnums.FileExtension.DXF, CommonEnums.FileExtension.IMAGE, .. GCodeProgram.FileTypes];
         }
 
-        internal static DrawingUnits? ResolveMissingDxfUnits(Window owner, RectangleF bounds, DrawingUnits target)
+        internal static DrawingUnits? ResolveMissingDxfUnits(Window? owner, RectangleF bounds, DrawingUnits target)
         {
             if (owner == null)
             {
@@ -449,7 +449,7 @@ namespace SteelsCAM.CadCam.Command
             return unit == DrawingUnits.Inches ? "in" : "mm";
         }
 
-        private void method_5()
+        private void Method5()
         {
             if (CurrentCanvas is CamCanvas)
             {
@@ -506,7 +506,7 @@ namespace SteelsCAM.CadCam.Command
             list_0 = null;
         }
 
-        private void method_7()
+        private void Method7()
         {
             ImportFiles = [];
             CommonEnums.FileExtension[] types = fileExtension_0 ?? [CommonEnums.FileExtension.ESSI];
@@ -527,7 +527,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                     else
                     {
-                        _ = method_9();
+                        _ = Method9();
                     }
                 }
                 return;
@@ -553,11 +553,11 @@ namespace SteelsCAM.CadCam.Command
                         method_8();
                         break;
                     case ".MPG":
-                        _ = method_9();
+                        _ = Method9();
                         break;
                     case ".CCA":
                     case ".NEST":
-                        method_10(openFileDialogWithPreview.SelectedSSHFilesStockInfo);
+                        Method10(openFileDialogWithPreview.SelectedSSHFilesStockInfo);
                         break;
                 }
             }
@@ -582,10 +582,10 @@ namespace SteelsCAM.CadCam.Command
         internal bool OpenCamEssi(string path)
         {
             ImportFiles = [path];
-            return method_9();
+            return Method9();
         }
 
-        private bool method_9()
+        private bool Method9()
         {
             string text = ImportFiles.First();
             CamCanvas? wpfcamCanvas_ = CurrentCanvas as CamCanvas;
@@ -613,7 +613,7 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private void method_10(List<SheetStockDetails> list_2)
+        private void Method10(List<SheetStockDetails> list_2)
         {
             eventHandler_1?.Invoke(this, new OpenNestingEventArgs
             {

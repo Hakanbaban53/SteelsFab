@@ -112,7 +112,7 @@ namespace SteelsCAM.CadCam.Command
                 MousePoint = mousePoint;
                 if (commandSenderType == CommandEnums.CommandSenderType.MouseDown)
                 {
-                    method_4();
+                    Method4();
                 }
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
                 CurrentCanvas.DoInvalidate();
@@ -126,7 +126,7 @@ namespace SteelsCAM.CadCam.Command
                 MousePoint = mousePoint;
                 if (commandSenderType == CommandEnums.CommandSenderType.MouseDown)
                 {
-                    method_4();
+                    Method4();
                 }
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
                 CurrentCanvas.DoInvalidate();
@@ -184,15 +184,15 @@ namespace SteelsCAM.CadCam.Command
             leadPoint_1 = leadPoint_2.Clone() as LeadPoint;
         }
 
-        private void method_2()
+        private void Method2()
         {
             if (int_0 != -1)
             {
-                method_3();
+                Method3();
             }
         }
 
-        private void method_3()
+        private void Method3()
         {
             if (bool_3)
             {
@@ -204,7 +204,7 @@ namespace SteelsCAM.CadCam.Command
             }
             CloseShapeTool closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint_0.DrawObjects);
             bool bool_ = leadPoint_0 is not OuterCloseShapeLeadPoint;
-            if (smethod_0(closeShapeTool_, ref leadPoint_0, bool_))
+            if (Smethod0(closeShapeTool_, ref leadPoint_0, bool_))
             {
                 List<CAMShapeTool> ienumerable_ = [.. from CAMShapeTool camshapeTool_0 in CurrentCanvas.DataModel.DrawingObjects
                                                    where camshapeTool_0.UniqueID != leadPoint_0.CamShape.UniqueID
@@ -226,7 +226,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private static bool smethod_0(CloseShapeTool closeShapeTool_0, ref LeadPoint leadPoint_2, bool bool_4)
+        private static bool Smethod0(CloseShapeTool closeShapeTool_0, ref LeadPoint leadPoint_2, bool bool_4)
         {
             LeadSettings defaultLeadSettings = Configuration.GetConfiguration().DefaultLeadSettings;
             bool flag = (defaultLeadSettings.IsInnerLeadOutAsArcSelected ? defaultLeadSettings.InnerLeadOutArcLength : defaultLeadSettings.InnerLeadOutLength) > 0.0;
@@ -253,7 +253,7 @@ namespace SteelsCAM.CadCam.Command
             return flag5 && !LeadValidationHelper.CheckLeadPointCloseShapeIntersection(leadPoint_2, (CloseShapeTool)closeShapeTool_0.Clone());
         }
 
-        private void method_4()
+        private void Method4()
         {
             if (!method_0())
             {
@@ -336,7 +336,7 @@ namespace SteelsCAM.CadCam.Command
                 UnitPoint a2 = CircleHelper.PointOnCircle(c2, dialogInput4.Radius, double_4, bool0: true);
                 SelectedLead.ShapeParam = new ArcParameter(c2, dialogInput4.Radius, a2, arcTool2.ArcParam.EndPoint, arcTool2.ArcParam.Direction);
             }
-            method_2();
+            Method2();
         }
 
     }

@@ -27,7 +27,7 @@ namespace SteelsCAM.CadCam.Command
                 case CommandEnums.CommandSenderType.MouseMove:
                     if (bool_3)
                     {
-                        method_2(mousePoint);
+                        Method2(mousePoint);
                     }
                     else
                     {
@@ -120,7 +120,7 @@ namespace SteelsCAM.CadCam.Command
             ManualNesting.CurrentShapeOffsetted.RotateShape(rotationAngle, unitPoint_3);
         }
 
-        private void method_2(UnitPoint unitPoint_4)
+        private void Method2(UnitPoint unitPoint_4)
         {
             _ = ManualNesting.CurrentShapeShadow;
             _ = ManualNesting.CurrentShape;

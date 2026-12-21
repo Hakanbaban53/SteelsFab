@@ -9,7 +9,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoBevelOffsetExtended(string string0, string string1, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, List<IDrawObject> list0, LeadPoint? leadPoint0 = null) : IUndoRedoBase
+    public class UndoRedoBevelOffsetExtended(string string0, string string1, CloseShapeTool? closeShapeTool0, CloseShapeTool? closeShapeTool1, IEnumerable<IDrawObject>? list0, LeadPoint? leadPoint0 = null) : IUndoRedoBase
     {
         [ProtoMember(1)]
         private readonly string _camShapeUniqId = string0;
@@ -18,54 +18,53 @@ namespace SteelsCAM.CadCam.UndoRedo
         private readonly string _closeShapeId = string1;
 
         [ProtoMember(3, AsReference = true)]
-        private List<IDrawObject> _modifiedShapes;
+        private List<IDrawObject>? _modifiedShapes;
 
         [ProtoMember(4, AsReference = true)]
-        private List<IDrawObject> _originalShapes = list0;
+        private List<IDrawObject>? _originalShapes = list0 as List<IDrawObject> ?? list0?.ToList();
 
         [ProtoMember(5, AsReference = true)]
-        private CloseShapeTool mOriginalTopBevelCloseShape = closeShapeTool0;
+        private CloseShapeTool? mOriginalTopBevelCloseShape = closeShapeTool0;
 
         [ProtoMember(6, AsReference = true)]
-        private CloseShapeTool mOriginalBottomBevelCloseShape = closeShapeTool1;
+        private CloseShapeTool? mOriginalBottomBevelCloseShape = closeShapeTool1;
 
         [ProtoMember(7, AsReference = true)]
-        private CloseShapeTool mModifiedTopBevelCloseShape;
+        private CloseShapeTool? mModifiedTopBevelCloseShape;
 
         [ProtoMember(8, AsReference = true)]
-        private CloseShapeTool mModifiedBottomBevelCloseShape;
+        private CloseShapeTool? mModifiedBottomBevelCloseShape;
 
         [ProtoMember(9, AsReference = true)]
-        private readonly LeadPoint mleadPoint = leadPoint0;
+        private readonly LeadPoint? mleadPoint = leadPoint0;
 
         public bool DoUndo(ICanvas canvas)
         {
-            method_4(canvas as CamCanvas);
             ArgumentNullException.ThrowIfNull(canvas);
-            return method_0(canvas.DataModel);
+            RestoreLeadSource(canvas as CamCanvas);
+            return RestoreBeforeOffset(canvas.DataModel);
         }
 
         public bool DoRedo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            return method_1(canvas.DataModel);
+            return RestoreAfterOffset(canvas.DataModel);
         }
 
-        private bool method_0(IModel imodel_0)
+        private bool RestoreBeforeOffset(IModel model)
         {
-            CloseShapeTool closeShapeTool = method_3(imodel_0, _camShapeUniqId, _closeShapeId);
-            if (closeShapeTool == null)
+            CAMShapeTool? camShape = FindPart(model, _camShapeUniqId);
+            if (camShape is null || FindContour(camShape, _closeShapeId) is not { } closeShapeTool)
             {
                 return false;
             }
-            if (_originalShapes.Count > 0)
+            if (_originalShapes is { Count: > 0 })
             {
-                CAMShapeTool cAMShapeTool = method_2(imodel_0, _camShapeUniqId);
                 _modifiedShapes = closeShapeTool.CloseShapeParam.DrawingObjects;
                 closeShapeTool.CloseShapeParam.DrawingObjects = _originalShapes;
                 closeShapeTool.ForceUpdate();
-                cAMShapeTool.InvalidateOverlayGeometry();
-                cAMShapeTool.ShapeParam.SetDirty(isDirty: true);
+                camShape.InvalidateOverlayGeometry();
+                camShape.ShapeParam.SetDirty(isDirty: true);
             }
             mModifiedTopBevelCloseShape = closeShapeTool.TopBevelCloseShape;
             closeShapeTool.SetTopBevelCloseShape(mOriginalTopBevelCloseShape);
@@ -74,21 +73,20 @@ namespace SteelsCAM.CadCam.UndoRedo
             return true;
         }
 
-        private bool method_1(IModel imodel_0)
+        private bool RestoreAfterOffset(IModel model)
         {
-            CloseShapeTool closeShapeTool = method_3(imodel_0, _camShapeUniqId, _closeShapeId);
-            if (closeShapeTool == null)
+            CAMShapeTool? camShape = FindPart(model, _camShapeUniqId);
+            if (camShape is null || FindContour(camShape, _closeShapeId) is not { } closeShapeTool)
             {
                 return false;
             }
-            if (_modifiedShapes.Count > 0)
+            if (_modifiedShapes is { Count: > 0 })
             {
-                CAMShapeTool cAMShapeTool = method_2(imodel_0, _camShapeUniqId);
                 _originalShapes = closeShapeTool.CloseShapeParam.DrawingObjects;
                 closeShapeTool.CloseShapeParam.DrawingObjects = _modifiedShapes;
                 closeShapeTool.ForceUpdate();
-                cAMShapeTool.InvalidateOverlayGeometry();
-                cAMShapeTool.ShapeParam.SetDirty(isDirty: true);
+                camShape.InvalidateOverlayGeometry();
+                camShape.ShapeParam.SetDirty(isDirty: true);
             }
             mOriginalTopBevelCloseShape = closeShapeTool.TopBevelCloseShape;
             closeShapeTool.SetTopBevelCloseShape(mModifiedTopBevelCloseShape);
@@ -97,52 +95,36 @@ namespace SteelsCAM.CadCam.UndoRedo
             return true;
         }
 
-        private static CAMShapeTool method_2(IModel imodel_0, string string_0)
+        private static CAMShapeTool? FindPart(IModel model, string partId)
         {
-            return imodel_0.DrawingObjects.Find(idrawObject_0 => idrawObject_0 is CAMShapeTool && (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
+            return model.DrawingObjects.OfType<CAMShapeTool>()
+                .FirstOrDefault(part => string.Equals(part.UniqueID, partId, StringComparison.OrdinalIgnoreCase));
         }
 
-        private static CloseShapeTool? method_3(IModel imodel_0, string string_0, string string_1)
+        private static CloseShapeTool? FindContour(CAMShapeTool part, string contourId)
         {
-            CAMShapeTool cAMShapeTool = method_2(imodel_0, string_0);
-            if (cAMShapeTool != null)
-            {
-                CloseShapeTool? result = null;
-                if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.Id == string_1)
-                {
-                    result = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
-                }
-                else if (cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Any(closeShapeTool_0 => closeShapeTool_0.Id == string_1))
-                {
-                    result = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Find(closeShapeTool_0 => closeShapeTool_0.Id == string_1);
-                }
-                else if (cAMShapeTool.CAMShapeParam.MarkingShapes.Any(closeShapeTool_0 => closeShapeTool_0.Id == string_1))
-                {
-                    result = cAMShapeTool.CAMShapeParam.MarkingShapes.Find(closeShapeTool_0 => closeShapeTool_0.Id == string_1);
-                }
-                else if (cAMShapeTool.CAMShapeParam.OpenShapes.Any(closeShapeTool_0 => closeShapeTool_0.Id == string_1))
-                {
-                    result = cAMShapeTool.CAMShapeParam.OpenShapes.Find(closeShapeTool_0 => closeShapeTool_0.Id == string_1);
-                }
-                return result;
-            }
-            return null;
+            CAMShapeParameter shape = part.CAMShapeParam;
+            return shape.ClosedShapeOuterLayer.Id == contourId
+                ? shape.ClosedShapeOuterLayer
+                : shape.ClosedShapeInnerObjects.Find(contour => contour.Id == contourId)
+                    ?? shape.MarkingShapes.Find(contour => contour.Id == contourId)
+                    ?? shape.OpenShapes.Find(contour => contour.Id == contourId);
         }
 
-        private void method_4(CamCanvas wpfcamCanvas_0)
+        private void RestoreLeadSource(CamCanvas? canvas)
         {
-            if (wpfcamCanvas_0 == null || mleadPoint == null)
+            if (canvas is null || mleadPoint?.OriginalDrawObject is not CloseShapeTool originalContour)
             {
                 return;
             }
 
-            List<IDrawObject> list = (mleadPoint.OriginalDrawObject as CloseShapeTool).CloseShapeParam.DrawingObjects;
-            if (list.IsNullOrEmpty())
+            List<IDrawObject> shapes = originalContour.CloseShapeParam.DrawingObjects;
+            if (shapes.IsNullOrEmpty())
             {
                 return;
             }
-            UnitPoint unitPoint_ = list.FirstOrDefault().ShapeParam.Points[0];
-            LeadPoint leadPoint = LeadSelectionHelper.FindBevelCloseShapeLeadpointBasedOnMousepoint(wpfcamCanvas_0, mleadPoint.Type, unitPoint_);
+            UnitPoint point = shapes[0].ShapeParam.Points[0];
+            LeadPoint? leadPoint = LeadSelectionHelper.FindBevelCloseShapeLeadpointBasedOnMousepoint(canvas, mleadPoint.Type, point);
             if (leadPoint != null && leadPoint.Type == mleadPoint.Type)
             {
                 if (leadPoint.Type == BevelCuttingType.Bottom)

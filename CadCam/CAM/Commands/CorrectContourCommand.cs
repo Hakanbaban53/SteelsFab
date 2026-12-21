@@ -155,10 +155,10 @@ namespace SteelsCAM.CadCam.Command
 
         public static List<IDrawObject> CorrectShapesForCam(List<IDrawObject> list1)
         {
-            return smethod_0(list1);
+            return Smethod0(list1);
         }
 
-        private static List<IDrawObject> smethod_0(List<IDrawObject> list_1)
+        private static List<IDrawObject> Smethod0(List<IDrawObject> list_1)
         {
             List<IDrawObject> list = [];
             foreach (IDrawObject idrawObject_0 in list_1)
@@ -238,10 +238,10 @@ namespace SteelsCAM.CadCam.Command
 
         private static List<IDrawObject> Smethod2(List<IDrawObject> list_1, double double_1, List<List<IDrawObject>> list_2, NestingTaskContext nestingTaskContext_1)
         {
-            return smethod_3(list_1, double_1, list_2, nestingTaskContext_1);
+            return Smethod3(list_1, double_1, list_2, nestingTaskContext_1);
         }
 
-        private static List<IDrawObject> smethod_3(List<IDrawObject> list_1, double double_1, List<List<IDrawObject>> list_2, NestingTaskContext nestingTaskContext_1)
+        private static List<IDrawObject> Smethod3(List<IDrawObject> list_1, double double_1, List<List<IDrawObject>> list_2, NestingTaskContext nestingTaskContext_1)
         {
             list_1 = list_1.ExcludeDrawingObjects(CommonEnums.eShape.Text, CommonEnums.eShape.Insert, CommonEnums.eShape.Dimension, CommonEnums.eShape.MText, CommonEnums.eShape.ErrorTool);
             List<IDrawObject> list_3 = [];
@@ -260,8 +260,8 @@ namespace SteelsCAM.CadCam.Command
             {
                 list_3.AddRange(DouglasPeucker.DouglasPeuckerSimplify(list, float_1));
             });
-            list_3 = smethod_6(list_3, nestingTaskContext_1);
-            list_2 = smethod_4(list_3, double_2, nestingTaskContext_1);
+            list_3 = Smethod6(list_3, nestingTaskContext_1);
+            list_2 = Smethod4(list_3, double_2, nestingTaskContext_1);
             list_3.Clear();
             list_3 = [];
             list_2.ForEach(list =>
@@ -271,7 +271,7 @@ namespace SteelsCAM.CadCam.Command
             return list_3;
         }
 
-        private static List<List<IDrawObject>> smethod_4(List<IDrawObject> list_1, double double_1, NestingTaskContext nestingTaskContext_1)
+        private static List<List<IDrawObject>> Smethod4(List<IDrawObject> list_1, double double_1, NestingTaskContext nestingTaskContext_1)
         {
             return Smethod5(list_1, double_1, nestingTaskContext_1);
         }
@@ -346,14 +346,14 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        private static List<IDrawObject> smethod_6(List<IDrawObject> list_1, NestingTaskContext nestingTaskContext_1)
+        private static List<IDrawObject> Smethod6(List<IDrawObject> list_1, NestingTaskContext nestingTaskContext_1)
         {
-            return smethod_7(list_1, nestingTaskContext_1);
+            return Smethod7(list_1, nestingTaskContext_1);
         }
 
-        private static List<IDrawObject> smethod_7(List<IDrawObject> list_1, NestingTaskContext nestingTaskContext_1)
+        private static List<IDrawObject> Smethod7(List<IDrawObject> list_1, NestingTaskContext nestingTaskContext_1)
         {
-            list_1 = smethod_9(list_1);
+            list_1 = Smethod9(list_1);
             double double_0 = 0.1 * CommonConstants.MMScan;
             int count = list_1.Count;
             string uIMessage = CommonFunction.GetUIMessage("RemovingOverlappingObjects");
@@ -416,14 +416,14 @@ namespace SteelsCAM.CadCam.Command
         private static bool Smethod8(IDrawObject idrawObject_0, UnitPoint unitPoint_1, double double_1)
         {
             bool result = false;
-            switch (idrawObject_0.ObjectType)
+            switch (idrawObject_0)
             {
-                case CommonEnums.eShape.Curve:
+                case { ObjectType: CommonEnums.eShape.Curve }:
                     result = ArcHelper.IsPointOnCurve(idrawObject_0.ShapeParam as CurveParameter, unitPoint_1, double_1);
                     break;
-                case CommonEnums.eShape.PolyLine:
+                case PolyLineTool polyLine when polyLine.ObjectType == CommonEnums.eShape.PolyLine:
                     {
-                        List<UnitPoint> polylinePoints = ((PolyLineTool)idrawObject_0).PolyLineParam.PolylinePoints;
+                        List<UnitPoint> polylinePoints = polyLine.PolyLineParam.PolylinePoints;
                         for (int i = 0; i < polylinePoints.Count - 1; i++)
                         {
                             if (result = LineHelper.IsPointInLine(polylinePoints[i], polylinePoints[i + 1], unitPoint_1, double_1))
@@ -433,17 +433,17 @@ namespace SteelsCAM.CadCam.Command
                         }
                         break;
                     }
-                case CommonEnums.eShape.Line:
+                case { ObjectType: CommonEnums.eShape.Line }:
                     result = LineHelper.IsPointInLine(idrawObject_0.ShapeParam as LineParameter, unitPoint_1, double_1);
                     break;
-                case CommonEnums.eShape.Arc:
+                case { ObjectType: CommonEnums.eShape.Arc }:
                     result = ArcHelper.IsPointOnArc(idrawObject_0.ShapeParam as ArcParameter, unitPoint_1, double_1);
                     break;
             }
             return result;
         }
 
-        private static List<IDrawObject> smethod_9(IEnumerable<IDrawObject> ienumerable_0)
+        private static List<IDrawObject> Smethod9(IEnumerable<IDrawObject> ienumerable_0)
         {
             Dictionary<IDrawObject, double> source = ienumerable_0.ToDictionary(idrawObject_0 => idrawObject_0, Smethod10);
             return [.. from keyValuePair_0 in source
@@ -482,7 +482,7 @@ namespace SteelsCAM.CadCam.Command
         private static List<List<IDrawObject>> Smethod11(List<IDrawObject> list_1, NestingTaskContext nestingTaskContext_1)
         {
             double double_ = 0.1 * CommonConstants.MMScan;
-            return smethod_4(list_1, double_, nestingTaskContext_1);
+            return Smethod4(list_1, double_, nestingTaskContext_1);
         }
 
         private static int Smethod12(List<IDrawObject> list_1)
@@ -490,29 +490,29 @@ namespace SteelsCAM.CadCam.Command
             int num = 0;
             foreach (IDrawObject item in list_1)
             {
-                switch (item.ObjectType)
+                switch (item)
                 {
-                    case CommonEnums.eShape.Spline:
-                        num += (item as SplineTool).SplineParam.ControlPoints.Count;
+                    case SplineTool spline when spline.ObjectType == CommonEnums.eShape.Spline:
+                        num += spline.SplineParam.ControlPoints.Count;
                         break;
-                    case CommonEnums.eShape.Line:
-                    case CommonEnums.eShape.Arc:
-                    case CommonEnums.eShape.Curve:
+                    case { ObjectType: CommonEnums.eShape.Line }:
+                    case { ObjectType: CommonEnums.eShape.Arc }:
+                    case { ObjectType: CommonEnums.eShape.Curve }:
                         num++;
                         break;
-                    case CommonEnums.eShape.Rectangle:
+                    case { ObjectType: CommonEnums.eShape.Rectangle }:
                         num += 4;
                         break;
                     default:
                         num += item.ShapeParam.Points.Length - 1;
                         break;
-                    case CommonEnums.eShape.PolyLine:
-                        num += (item as PolyLineTool).PolyLineParam.PolylinePoints.Count - 1;
+                    case PolyLineTool polyLine when polyLine.ObjectType == CommonEnums.eShape.PolyLine:
+                        num += polyLine.PolyLineParam.PolylinePoints.Count - 1;
                         break;
-                    case CommonEnums.eShape.Polygon:
-                        num += (item as PolygonTool).PolygonParam.Sides;
+                    case PolygonTool polygon when polygon.ObjectType == CommonEnums.eShape.Polygon:
+                        num += polygon.PolygonParam.Sides;
                         break;
-                    case CommonEnums.eShape.Circle:
+                    case { ObjectType: CommonEnums.eShape.Circle }:
                         break;
                 }
             }

@@ -1,4 +1,5 @@
 using System.Drawing;
+using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.UndoRedo;
 using ProtoBuf.Meta;
@@ -58,6 +59,28 @@ namespace SteelsCAM.CadCam
                 .AddSubType(202, model.Add<MirroredCommonCut>().Type)
                 .AddSubType(203, model.Add<RotatedCommonCut>().Type);
             _ = model.Add<ExtraInfo>();
+        }
+
+        internal static void RegisterToolpaths(RuntimeTypeModel model)
+        {
+            MetaType leadPoint = model.Add<LeadPoint>();
+            MetaType closedContour = model.Add<CloseShapeLeadPoint>().AddSubType(201, model.Add<InnerCloseShapeLeadPoint>().Type).AddSubType(202, model.Add<OuterCloseShapeLeadPoint>().Type);
+            MetaType commonCut = model.Add<CommonCutLeadPoint>().AddSubType(201, model.Add<AutoCommonCutLeadPoint>().Type).AddSubType(202, model.Add<ManualCommonCutLeadPoint>().Type);
+            MetaType openContour = model.Add<OpenShapeLeadPoint>().AddSubType(201, model.Add<GroupedCommonCutLeadPoint>().Type);
+            MetaType marking = model.Add<MarkingShapeLeadPoint>().AddSubType(201, openContour.Type);
+            _ = leadPoint.AddSubType(201, model.Add<BevelLeadPoint>().Type).AddSubType(202, model.Add<BevelCloseShapeLeadPoint>().Type).AddSubType(203, closedContour.Type)
+                .AddSubType(204, commonCut.Type)
+                .AddSubType(205, model.Add<AutoOrderedCommonCutCloseShapeLeadPoint>().Type)
+                .AddSubType(206, model.Add<AutoOrderedCommonCutLeadPoint>().Type)
+                .AddSubType(207, marking.Type)
+                .AddSubType(208, model.Add<CutEdgeNotCutEdgeCloseShapeLeadPoint>().Type)
+                .AddSubType(209, model.Add<CutEdgeNotCutEdgeLeadPoint>().Type)
+                .AddSubType(210, model.Add<LastCutCloseShapeLeadPoint>().Type)
+                .AddSubType(211, model.Add<LastCutEdgeLeadPoint>().Type)
+                .AddSubType(212, model.Add<MicroJointCloseShapeLeadPoint>().Type)
+                .AddSubType(213, model.Add<MicroJointLeadPoint>().Type)
+                .AddSubType(214, model.Add<OriginLeadPoint>().Type)
+                .AddSubType(215, model.Add<RemnantLeadPoint>().Type);
         }
 
         internal static void RegisterSheetHistory(RuntimeTypeModel model)

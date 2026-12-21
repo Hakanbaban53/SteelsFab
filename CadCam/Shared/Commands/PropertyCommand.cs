@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam.Command
                 await UpdateProperties(wPFCadCanvas, wPFCadCanvas.DataModel.SelectedObjects).ConfigureAwait(false);
                 if (CurrentCanvas.CurrentCommand is not DimensionBaseCommand)
                 {
-                    method_2();
+                    Method2();
                 }
             }
             else
@@ -131,12 +131,12 @@ namespace SteelsCAM.CadCam.Command
                     dialog.UpdateAllSelectedItems();
                 }
             }
-            method_2();
+            Method2();
             wpfcadCanvas_0.DoInvalidate();
             wpfcadCanvas_0.Focus();
         }
 
-        public bool ShowPropertyDialog(PropertyGridWindow frmPropertyDialogV20)
+        public bool ShowPropertyDialog(PropertyGridWindow? frmPropertyDialogV20)
         {
             if (frmPropertyDialogV20 == null)
             {
@@ -147,14 +147,14 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (!frmPropertyDialogV20.IsHidden)
                 {
-                    method_2();
+                    Method2();
                 }
                 return value;
             }
             return value;
         }
 
-        private void method_2()
+        private void Method2()
         {
             CurrentCanvas.CurrentCommand = null;
             CurrentCanvas.SetCommand(new SelectCommand());

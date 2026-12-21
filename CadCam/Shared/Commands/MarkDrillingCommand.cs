@@ -150,7 +150,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 foreach (IDrawObject item3 in list2)
                 {
-                    List<IDrawObject> list3 = AddMark(item3);
+                    List<IDrawObject>? list3 = AddMark(item3);
                     if (list3 != null)
                     {
                         dictionary2.Add(item3.Id, list3);

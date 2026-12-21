@@ -65,7 +65,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CanExecute())
             {
-                if (CurrentCanvas is CadCanvas && !smethod_0(ref int_0))
+                if (CurrentCanvas is CadCanvas && !Smethod0(ref int_0))
                 {
                     CurrentCanvas.SetCommand(new NoneCommand());
                     return;
@@ -86,10 +86,10 @@ namespace SteelsCAM.CadCam.Command
                         method_1();
                         break;
                     case CommandEnums.CommandSenderType.MouseMove:
-                        method_2();
+                        Method2();
                         break;
                     case CommandEnums.CommandSenderType.MouseDownRight:
-                        method_4(mousePoint);
+                        Method4(mousePoint);
                         break;
                     case CommandEnums.CommandSenderType.None:
                     case CommandEnums.CommandSenderType.MouseUp:
@@ -111,7 +111,7 @@ namespace SteelsCAM.CadCam.Command
                         method_1();
                         break;
                     case CommandEnums.CommandSenderType.MouseMove:
-                        method_2();
+                        Method2();
                         break;
                     case CommandEnums.CommandSenderType.None:
                     case CommandEnums.CommandSenderType.MouseUp:
@@ -201,7 +201,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_2()
+        private void Method2()
         {
             if (CurrentOperationStatus == CommandEnums.CommandStatus.CopyAsArrayCadInited && CurrentCanvas.DataModel.SelectedObjects.Any())
             {
@@ -210,14 +210,14 @@ namespace SteelsCAM.CadCam.Command
                     MousePoint = CanvasCommandHelper.GetAngleSnapPoints(lineTool_1.LineParam.StartPoint, MousePoint);
                 }
                 UnitPoint unitPoint_ = MousePoint - unitPoint_2;
-                method_3(list_0, unitPoint_, bool_3: true);
+                Method3(list_0, unitPoint_, bool_3: true);
                 lineTool_1.LineParam.EndPoint = MousePoint;
                 unitPoint_2 = MousePoint;
                 CurrentCanvas.DoInvalidate();
             }
         }
 
-        private static bool smethod_0(ref int int_1)
+        private static bool Smethod0(ref int int_1)
         {
             Class1959 @class = new()
             {
@@ -237,7 +237,7 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        private static void method_3(List<List<IDrawObject>> list_1, UnitPoint unitPoint_3, bool bool_3)
+        private static void Method3(List<List<IDrawObject>> list_1, UnitPoint unitPoint_3, bool bool_3)
         {
             for (int i = 1; i <= list_1.Count; i++)
             {
@@ -250,7 +250,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_4(UnitPoint unitPoint_3)
+        private void Method4(UnitPoint unitPoint_3)
         {
             MousePoint = unitPoint_3;
             Class1960 @class = new()
@@ -277,7 +277,7 @@ namespace SteelsCAM.CadCam.Command
                 UnitPoint mousePoint = HitUtil.LineEndpointFloating(unitPoint, double_2, double_, bool0: false);
                 unitPoint_2 = MousePoint;
                 MousePoint = mousePoint;
-                method_2();
+                Method2();
                 method_1();
             }
         }

@@ -5,7 +5,7 @@ using System.Threading;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
-    public class MarkingOptionValueModel : INotifyPropertyChanged
+    public partial class MarkingOptionValueModel : INotifyPropertyChanged
     {
         private readonly Configuration configuration_0 = Configuration.GetConfiguration();
 
@@ -100,17 +100,20 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             MarkigOptionSettingValue markigOptionSettingValue = new()
             {
-                MarkDrillingPoint = Convert.ToDouble(Regex.Replace(MarkDrillingPoint, "[^0-9.]", string.Empty), System.Globalization.CultureInfo.CurrentCulture),
-                PierceDrillingPoint = Convert.ToDouble(Regex.Replace(PierceDrillingPoint, "[^0-9.]", string.Empty), System.Globalization.CultureInfo.CurrentCulture),
-                MarkCirclePoint = Convert.ToDouble(Regex.Replace(MarkCirclePoint, "[^0-9.]", string.Empty), System.Globalization.CultureInfo.CurrentCulture),
-                MarkCenterCross = Convert.ToDouble(Regex.Replace(MarkCenterCross, "[^0-9.]", string.Empty), System.Globalization.CultureInfo.CurrentCulture)
+                MarkDrillingPoint = Convert.ToDouble(NonNumericCharacters().Replace(MarkDrillingPoint, string.Empty), System.Globalization.CultureInfo.CurrentCulture),
+                PierceDrillingPoint = Convert.ToDouble(NonNumericCharacters().Replace(PierceDrillingPoint, string.Empty), System.Globalization.CultureInfo.CurrentCulture),
+                MarkCirclePoint = Convert.ToDouble(NonNumericCharacters().Replace(MarkCirclePoint, string.Empty), System.Globalization.CultureInfo.CurrentCulture),
+                MarkCenterCross = Convert.ToDouble(NonNumericCharacters().Replace(MarkCenterCross, string.Empty), System.Globalization.CultureInfo.CurrentCulture)
             };
             return markigOptionSettingValue;
         }
 
+        [GeneratedRegex("[^0-9.]")]
+        private static partial Regex NonNumericCharacters();
+
         public static string GetValidValue(string string5)
         {
-            string text = Regex.Replace(string5, "[^0-9.]", string.Empty);
+            string text = NonNumericCharacters().Replace(string5, string.Empty);
             if (text.Length == 1 && !char.IsNumber(text[0]))
             {
                 text = "0" + text;

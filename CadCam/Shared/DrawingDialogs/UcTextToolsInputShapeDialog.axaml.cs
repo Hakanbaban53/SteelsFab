@@ -107,25 +107,25 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void cbTextStyle2_GotFocus(object sender, RoutedEventArgs e)
         {
-            method_2(sender);
+            Method2(sender);
         }
 
         private void cbTextStyle2_LostFocus(object sender, RoutedEventArgs e)
         {
-            method_3(sender);
+            Method3(sender);
         }
 
         private void cbFontFamily_GotFocus(object sender, RoutedEventArgs e)
         {
-            method_2(sender);
+            Method2(sender);
         }
 
         private void cbFontFamily_LostFocus(object sender, RoutedEventArgs e)
         {
-            method_3(sender);
+            Method3(sender);
         }
 
-        private void method_2(object sender)
+        private void Method2(object sender)
         {
             if (sender is ComboBox comboBox)
             {
@@ -140,7 +140,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void method_3(object sender)
+        private void Method3(object sender)
         {
             if (sender is not ComboBox comboBox)
             {

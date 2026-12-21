@@ -5,22 +5,18 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public class MachineCode : IEquatable<MachineCode>
     {
         public int LineNumber { get; set; }
-        public string MachineCodeLine { get; set; }
+        public string MachineCodeLine { get; set; } = string.Empty;
 
-        public bool Equals(MachineCode other)
+        public bool Equals(MachineCode? other)
         {
-            ArgumentNullException.ThrowIfNull(other);
-            return LineNumber.Equals(other.LineNumber);
+            return other is not null && LineNumber == other.LineNumber;
         }
 
         public override bool Equals(object? obj)
         {
-            if (obj is null)
-            {
-                return false;
-            }
-
-            return Equals(obj as MachineCode);
+            return obj is MachineCode other && Equals(other);
         }
+
+        public override int GetHashCode() => LineNumber.GetHashCode();
     }
 }

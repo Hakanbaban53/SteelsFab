@@ -12,6 +12,7 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 using Shape = SteelsCAM.CadCam.CommonEnums.eShape;
 using Operation = SteelsCAM.CadCam.CommonEnums.eOperationMode;
+using SteelsCAM.CadCam.CAM.Rendering;
 
 namespace SteelsCAM.CadCam
 {
@@ -30,7 +31,7 @@ namespace SteelsCAM.CadCam
             return drawing;
         }
 
-        internal static (DrawingGroup Drawing, Size Size) RecordPrint(IEnumerable<IDrawObject> objects, ToolPath toolPath,
+        internal static (DrawingGroup Drawing, Size Size) RecordPrint(IEnumerable<IDrawObject> objects, ToolPath? toolPath,
             RectangleF bounds, Configuration settings)
         {
             double scale = settings.MeasurementUnit == CommonEnums.eMeasurementUnit.MM ? 96.0 / 25.4 : 96.0;
@@ -42,7 +43,7 @@ namespace SteelsCAM.CadCam
                 Transform = new MatrixTransform(Matrix.CreateScale(scale, scale) *
                     Matrix.CreateTranslation(-bounds.Left * scale, bounds.Bottom * scale))
             };
-            void addGeometry(IBrush fill, IPen pen, Geometry geometry)
+            void addGeometry(IBrush? fill, IPen? pen, Geometry geometry)
             {
                 drawing.Children.Add(new GeometryDrawing { Brush = fill, Pen = pen, Geometry = geometry });
             }
@@ -107,7 +108,7 @@ namespace SteelsCAM.CadCam
             Draw(item, pen, context.DrawGeometry, image => image.DrawRaster(context, rotate: false), fillCamParts, retainFigures: false);
         }
 
-        private static void Draw(IDrawObject item, IPen pen, Action<IBrush, IPen, Geometry> drawGeometry,
+        private static void Draw(IDrawObject? item, IPen pen, Action<IBrush?, IPen?, Geometry> drawGeometry,
             Action<ImageTool> drawImage, bool fillCamParts, bool retainFigures)
         {
             switch (item)
@@ -194,7 +195,7 @@ namespace SteelsCAM.CadCam
                 drawGeometry(null, new Pen(DisplayColors.ErrorBrush, pen.Thickness, DashStyle.Dash), controlPolygon.CreateGeometry(retainFigures));
             }
 
-            void DrawChildren(IEnumerable<IDrawObject> children)
+            void DrawChildren(IEnumerable<IDrawObject>? children)
             {
                 if (children == null)
                 {
@@ -214,8 +215,8 @@ namespace SteelsCAM.CadCam
             DrawCamPart(context.DrawGeometry, part, pen, fillCamParts, operationColors, fillOverride, retainFigures: false);
         }
 
-        private static void DrawCamPart(Action<IBrush, IPen, Geometry> drawGeometry, CAMShapeTool part, IPen pen,
-            bool fillCamParts, DisplayColors operationColors, IBrush fillOverride, bool retainFigures)
+        private static void DrawCamPart(Action<IBrush?, IPen?, Geometry> drawGeometry, CAMShapeTool part, IPen pen,
+            bool fillCamParts, DisplayColors? operationColors, IBrush? fillOverride, bool retainFigures)
         {
             if (part.CAMShapeParam.ClosedShapeOuterLayer != null)
             {
@@ -236,17 +237,19 @@ namespace SteelsCAM.CadCam
             DrawContours(parameter.OpenShapes, operationColors?.OpenShapeColor);
             DrawContours(parameter.CommonCutObjects, operationColors?.CommonCutColor);
 
-            void DrawContours(IEnumerable<IDrawObject> objects, Color? color)
+            void DrawContours(IEnumerable<IDrawObject>? objects, Color? color)
             {
                 if (objects != null && CanvasContour.CreateGeometry(objects, retainFigures) is { } contours)
                 {
-                    drawGeometry(null, color is { } ink ? new Pen(operationColors.GetBrush(ink), pen.Thickness) : pen, contours);
+                    drawGeometry(null, color is { } ink && operationColors is { } palette
+                        ? new Pen(palette.GetBrush(ink), pen.Thickness)
+                        : pen, contours);
                 }
             }
         }
 
-        private static void DrawGeometry(Action<IBrush, IPen, Geometry> drawGeometry, IDrawObject item,
-            IBrush fill, IPen pen, bool retainFigures)
+        private static void DrawGeometry(Action<IBrush?, IPen?, Geometry> drawGeometry, IDrawObject item,
+            IBrush? fill, IPen? pen, bool retainFigures)
         {
             if (CanvasContour.CreateGeometry(item, retainFigures) is { } geometry)
             {

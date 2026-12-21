@@ -108,16 +108,16 @@ namespace SteelsCAM.CadCam.Rendering
         {
             if (!Design.IsDesignMode && CreateResourcesIfNeeded(renderTarget))
             {
-                method_3(renderTarget, bitmaps);
+                Method3(renderTarget, bitmaps);
             }
         }
 
-        protected override void CanvasD2DOnMouseRightDown(object sender, EventArgs e)
+        protected override void CanvasD2DOnMouseRightDown(object? sender, EventArgs e)
         {
             _ = CurrentCanvas.OnMouseRightButtonDown(UpdatePointerPosition());
         }
 
-        protected override void CanvasD2DOnMouseMiddleDown(object sender, EventArgs e)
+        protected override void CanvasD2DOnMouseMiddleDown(object? sender, EventArgs e)
         {
             if (CanvasD2D.IsPanning && CanvasD2D.PanImage == null)
             {
@@ -129,7 +129,7 @@ namespace SteelsCAM.CadCam.Rendering
             }
         }
 
-        protected override void CanvasD2DOnMouseMiddleDownDoubleClick(object sender, EventArgs e)
+        protected override void CanvasD2DOnMouseMiddleDownDoubleClick(object? sender, EventArgs e)
         {
             CanvasD2D.SetFitToWindow(new DrawingGeometry.RectangleF(0f - float_1, 0f - float_1, CurrentCanvas.Width + float_1, CurrentCanvas.Height + float_1));
             UpdateViewPort();
@@ -148,7 +148,7 @@ namespace SteelsCAM.CadCam.Rendering
             UpdateViewPort();
         }
 
-        private void method_3(CanvasRenderTarget renderTargetD2D_0, DrawingCanvasSurface.Bitmaps bitmaps_0)
+        private void Method3(CanvasRenderTarget renderTargetD2D_0, DrawingCanvasSurface.Bitmaps bitmaps_0)
         {
             if (LicenseManager.UsageMode == LicenseUsageMode.Designtime || CurrentCanvas == null || renderTargetD2D_0?.IsReady != true || bitmaps_0 == null)
             {
@@ -190,12 +190,12 @@ namespace SteelsCAM.CadCam.Rendering
                     if (scaleChanged || _IsBitmapRefreshRequired || bitmaps_0.TemporaryLayerBitmap == null || !geometry.StopGeometryEditing)
                     {
                         bitmaps_0.TemporaryLayerBitmap?.Dispose();
-                        bitmaps_0.TemporaryLayerBitmap = method_14();
+                        bitmaps_0.TemporaryLayerBitmap = Method14();
                         TempLayerBitmapTranslation = renderTarget.Transform.Translation;
                         if (CurrentCanvas.CurrentCommand is MoveCommand or ManualNestingCommand)
                         {
                             bitmaps_0.TemporaryLayerBitmapShadow?.Dispose();
-                            bitmaps_0.TemporaryLayerBitmapShadow = method_16();
+                            bitmaps_0.TemporaryLayerBitmapShadow = Method16();
                         }
                     }
                 }
@@ -338,7 +338,7 @@ namespace SteelsCAM.CadCam.Rendering
                                 renderTarget.Transform = transform5;
                                 Display.DrawImage(renderTargetD2D_0, bitmaps_0.TemporaryLayerBitmap, rectangleF3, float_0);
                                 renderTarget.Transform = transform4;
-                                bitmaps_0.TemporaryLayerBitmapShadow ??= method_16();
+                                bitmaps_0.TemporaryLayerBitmapShadow ??= Method16();
                                 if (bitmaps_0.TemporaryLayerBitmapShadow != null)
                                 {
                                     Display.DrawImage(renderTargetD2D_0, bitmaps_0.TemporaryLayerBitmapShadow, rectangleF2, float_0);
@@ -468,7 +468,7 @@ namespace SteelsCAM.CadCam.Rendering
             UpdateRuler(CanvasD2D.IsPanning);
         }
 
-        private UnitPoint method_9()
+        private UnitPoint Method9()
         {
             if (CurrentCanvas != null && CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData != null && CurrentCanvas.CurrentCommand is MoveCommand)
             {
@@ -519,7 +519,7 @@ namespace SteelsCAM.CadCam.Rendering
             }
         }
 
-        private Bitmap method_13()
+        private Bitmap Method13()
         {
             DrawingGeometry.RectangleF boundingRectangleIncludingBevel = RectangleHelper.GetBoundingRectangleIncludingBevel([.. GetTemporaryShapes(shadow: false)]);
             _ = new RectangleF((float)boundingRectangleIncludingBevel.Left, (float)boundingRectangleIncludingBevel.Top, (float)boundingRectangleIncludingBevel.Width, (float)boundingRectangleIncludingBevel.Height);
@@ -527,12 +527,12 @@ namespace SteelsCAM.CadCam.Rendering
             return tempCamLayerGeometry.CreatePreviewBitmap(CanvasD2D.CanvasRenderTarget, boundingRectangleIncludingBevel, out rectangleF_4);
         }
 
-        private Bitmap method_14()
+        private Bitmap Method14()
         {
-            RectangleF rectangleF = CalculateViewportForPan(method_9(), out rectangleF_0);
+            RectangleF rectangleF = CalculateViewportForPan(Method9(), out rectangleF_0);
             if (FitsInTemporaryPreview(shadow: false))
             {
-                return method_13();
+                return Method13();
             }
             Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> dictionary = new()
             {
@@ -549,9 +549,9 @@ namespace SteelsCAM.CadCam.Rendering
             return tempCamLayerGeometry.CreatePreviewBitmap(CanvasD2D.CanvasRenderTarget, boundingRectangleIncludingBevel, out rectangleF_5, shadow: true);
         }
 
-        private Bitmap method_16()
+        private Bitmap Method16()
         {
-            RectangleF rectangleF = CalculateViewportForPan(method_9(), out rectangleF_0);
+            RectangleF rectangleF = CalculateViewportForPan(Method9(), out rectangleF_0);
             if (FitsInTemporaryPreview(shadow: true))
             {
                 return Method15();
@@ -560,7 +560,7 @@ namespace SteelsCAM.CadCam.Rendering
             return CanvasImageEncoder.CreateShadowBitmap(CanvasD2D.CanvasRenderTarget, tempCamLayerGeometry_, rectangleF);
         }
 
-        private void method_18(ICanvasLayer icanvasLayer_0)
+        private void Method18(ICanvasLayer icanvasLayer_0)
         {
             icanvasLayer_0.LayerGeometry ??= LayerFactory.CreateLayerGeometry(CanvasD2D.CanvasRenderTarget, CurrentCanvas, icanvasLayer_0);
             if (!dictionary_0.TryGetValue(icanvasLayer_0.Type, out LayerGeometryBase? value))
@@ -581,15 +581,15 @@ namespace SteelsCAM.CadCam.Rendering
             }
             if (CurrentCanvas.DataModel.BackgroundLayer != null)
             {
-                method_18(CurrentCanvas.DataModel.BackgroundLayer);
+                Method18(CurrentCanvas.DataModel.BackgroundLayer);
             }
             foreach (ICanvasLayer layer in CurrentCanvas.DataModel.CanvasLayers)
             {
-                method_18(layer);
+                Method18(layer);
             }
             if (CurrentCanvas.DataModel.DimensionLayer != null)
             {
-                method_18(CurrentCanvas.DataModel.DimensionLayer);
+                Method18(CurrentCanvas.DataModel.DimensionLayer);
             }
             foreach (KeyValuePair<CommonEnums.CanvasLayers, LayerGeometryBase> item in dictionary_0)
             {
@@ -612,15 +612,15 @@ namespace SteelsCAM.CadCam.Rendering
             {
                 return false;
             }
-            if (method_22(CurrentCanvas.DataModel.ImageLayer))
+            if (Method22(CurrentCanvas.DataModel.ImageLayer))
             {
                 return true;
             }
-            if (method_22(CurrentCanvas.DataModel.DimensionLayer))
+            if (Method22(CurrentCanvas.DataModel.DimensionLayer))
             {
                 return true;
             }
-            if (method_22(CurrentCanvas.DataModel.BackgroundLayer))
+            if (Method22(CurrentCanvas.DataModel.BackgroundLayer))
             {
                 return true;
             }
@@ -634,7 +634,7 @@ namespace SteelsCAM.CadCam.Rendering
             return false;
         }
 
-        private static bool method_22(ICanvasLayer icanvasLayer_0)
+        private static bool Method22(ICanvasLayer icanvasLayer_0)
         {
             return icanvasLayer_0 != null && (icanvasLayer_0.IsDirty || icanvasLayer_0.IsSelectionDirty);
         }
@@ -757,7 +757,7 @@ namespace SteelsCAM.CadCam.Rendering
 
         private static void DrawRulerBand(CanvasRenderTarget target, float strokeWidth, AvRect bounds, enumOrientation orientation, double origin, double pointer)
         {
-            AvRect band = global::SteelsCAM.CadCam.Shared.Controls.RulerControl.RulerTracking.GetBand(bounds, orientation, origin, pointer);
+            AvRect band = Shared.Controls.RulerControl.RulerTracking.GetBand(bounds, orientation, origin, pointer);
             if (band.Width <= 0 || band.Height <= 0)
             {
                 return;
