@@ -1,6 +1,7 @@
 using System.Collections.Generic;
+using SteelsCAM.CadCam.Command;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class CommonCutLeadPatternSelectionCommand : BaseCommand
     {
@@ -13,7 +14,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (commandSenderType == CommandEnums.CommandSenderType.MouseMove && (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2 || CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3))
             {
-                CommonCutLeadPatternSelectionHelper.ModifyMouseCursor(mousePoint, CommonEnums.eShape.CommonCutLeadGuide);
+                CommonCutLeadPatternSelectionHelper.ModifyMouseCursor(CurrentCanvas, mousePoint);
             }
         }
 
@@ -25,30 +26,28 @@ namespace SteelsCAM.CadCam.Command
             }
             if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
             {
-                if (hitList != null && hitList.Count != 0 && CommonCutLeadPatternSelectionHelper.Initialize(CurrentCanvas, hitList, mousePoint))
+                if (CommonCutLeadPatternSelectionHelper.Initialize(hitList))
                 {
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
                 }
             }
             else if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
             {
-                CommonCutLeadPatternSelectionHelper.HitList = hitList;
-                if (CommonCutLeadPatternSelectionHelper.ProcessInitialObjectSelection(mousePoint))
+                if (CommonCutLeadPatternSelectionHelper.ProcessInitialObjectSelection(CurrentCanvas, hitList, mousePoint))
                 {
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
                 }
             }
             else if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3)
             {
-                CommonCutLeadPatternSelectionHelper.HitList = hitList;
-                CommonCutLeadPatternSelectionHelper.ProcessObject(mousePoint, CommonEnums.eShape.CommonCutLeadGuide);
+                CommonCutLeadPatternSelectionHelper.ProcessObject(CurrentCanvas, hitList, mousePoint);
             }
         }
 
         public override void Cancel()
         {
             CommonCutGuideHelper.SetArrowCursor(CurrentCanvas);
-            GuideTool.RemoveGuideFromCanvas(CurrentCanvas, CommonEnums.eShape.CommonCutLeadGuide);
+            CommonCutLeadPatternSelectionHelper.ClearSelectionGuides(CurrentCanvas);
             CommonCutLeadPatternSelectionHelper.Reset();
         }
 

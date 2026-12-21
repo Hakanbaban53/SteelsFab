@@ -300,7 +300,7 @@ namespace SteelsCAM.CadCam.Command
                 commonCutObjects.AddRange(camshapeTool_1.CAMShapeParam.CommonCutObjects);
                 _ = CurrentCanvas;
                 List<CloseShapeTool> closeShapes = ConnectPartCommandHelper.GetCloseShapes(list_0);
-                CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapes, markingShapes, openShapes, commonCutObjects);
+                CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapes, markingShapes, openShapes, commonCutObjects);
                 if (cAMShapeTool == null)
                 {
                     return null;

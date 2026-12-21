@@ -8,6 +8,7 @@ using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Command;
+using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.Localization;

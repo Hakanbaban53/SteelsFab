@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using SteelsCAM.CadCam.CAD.Commands;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.ShapeHelpers;

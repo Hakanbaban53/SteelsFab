@@ -157,7 +157,7 @@ namespace SteelsCAM.CadCam
             _objectTypePresentingFor = ObjectType;
         }
 
-        public abstract EntityObject GetNetDXFEntity();
+        public abstract EntityObject? GetNetDXFEntity();
 
         protected abstract IDrawObject CloneMembers();
 

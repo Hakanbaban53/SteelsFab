@@ -260,24 +260,18 @@ namespace SteelsCAM.CadCam
             return UnitPoint.Null;
         }
 
-        public override EntityObject GetNetDXFEntity()
+        public override EntityObject? GetNetDXFEntity()
         {
             return null;
         }
 
-        public EntityObject GetNetDxfDimension(string string0)
+        public EntityObject? GetNetDxfDimension(string string0)
         {
+            ArgumentNullException.ThrowIfNull(string0);
             netDxf.Blocks.Block block = DxfExportCompatibility.CreateDimensionBlock(string0);
-            foreach (IDrawObject dimensionObject in DimensionParam.DimensionObjects)
+            foreach (IDrawObject dimensionObject in DimensionParam.DimensionObjects ?? [])
             {
-                if (dimensionObject is TextTool textTool)
-                {
-                    block.Entities.Add(textTool.GetNetDimensionDXFEntity());
-                }
-                else
-                {
-                    block.Entities.Add(dimensionObject.GetNetDXFEntity());
-                }
+                DxfExportCompatibility.AddDimensionGeometry(block, dimensionObject);
             }
             switch (DimensionParam.DimensionType)
             {
@@ -306,10 +300,8 @@ namespace SteelsCAM.CadCam
                         return alignedDimension;
                     }
                 case CommonEnums.DimensionType.Angular:
-                    if (DimensionParam.Object1 is LineTool && DimensionParam.Object2 is LineTool)
+                    if (DimensionParam.Object1 is LineTool lineTool2 && DimensionParam.Object2 is LineTool lineTool3)
                     {
-                        LineTool? lineTool2 = DimensionParam.Object1 as LineTool;
-                        LineTool? lineTool3 = DimensionParam.Object2 as LineTool;
                         Angular2LineDimension angular2LineDimension = new(new netDxf.Entities.Line(new Vector2(lineTool2.LineParam.StartPoint.XWhole, lineTool2.LineParam.StartPoint.YWhole), new Vector2(lineTool2.LineParam.EndPoint.XWhole, lineTool2.LineParam.EndPoint.YWhole)), new netDxf.Entities.Line(new Vector2(lineTool3.LineParam.StartPoint.XWhole, lineTool3.LineParam.StartPoint.YWhole), new Vector2(lineTool3.LineParam.EndPoint.XWhole, lineTool3.LineParam.EndPoint.YWhole)), 1.0);
                         angular2LineDimension.SetDxfArcDefinitionPoint(new Vector3(DimensionParam.ArcCenterPoint.XWhole, DimensionParam.ArcCenterPoint.YWhole, 0.0));
                         angular2LineDimension.SetDxfDefinitionPoint(new Vector3(lineTool3.LineParam.EndPoint.XWhole, lineTool3.LineParam.EndPoint.YWhole, 0.0));
@@ -338,7 +330,6 @@ namespace SteelsCAM.CadCam
                             lineTool = (LineTool)DimensionParam.DimensionObjects[1];
                         }
 
-                        _ = new UnitPoint(0.0, 0.0);
                         double num;
                         UnitPoint unitPoint;
                         if (DimensionParam.Object1 is CircleTool circleTool)

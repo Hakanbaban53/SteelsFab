@@ -13,6 +13,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Lead;
+using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.CAM.Sheets;

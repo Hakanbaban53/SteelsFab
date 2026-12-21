@@ -2125,7 +2125,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return;
             }
-            IDrawObject middleLoopObject = LoopHelper.GetMiddleLoopObject(list);
+            IDrawObject? middleLoopObject = LoopHelper.GetMiddleLoopObject(list);
             if (middleLoopObject == null)
             {
                 return;

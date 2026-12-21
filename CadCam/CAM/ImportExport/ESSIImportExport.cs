@@ -252,7 +252,7 @@ namespace SteelsCAM.CadCam
                 CloseShapeTool closeShape2 = item.GetCloseShape();
                 list2.Add(closeShape2);
                 list5.Add(item);
-                CAMShapeTool camshapeTool_0 = CAMShapeTool.CreateCAMShape(list2, list3, list4);
+                CAMShapeTool? camshapeTool_0 = CAMShapeTool.CreateCAMShape(list2, list3, list4);
                 if (camshapeTool_0 != null)
                 {
                     if (!string.IsNullOrEmpty(item.CamShapeId))

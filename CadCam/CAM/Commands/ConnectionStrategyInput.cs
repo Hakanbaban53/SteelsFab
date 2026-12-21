@@ -83,7 +83,7 @@ namespace SteelsCAM.CadCam.Command
         }
 
         [field: CompilerGenerated]
-        public List<CAMShapeTool> AddedCamShapes
+        public IReadOnlyList<CAMShapeTool>? AddedCamShapes
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

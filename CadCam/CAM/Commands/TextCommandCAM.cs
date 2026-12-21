@@ -379,8 +379,8 @@ namespace SteelsCAM.CadCam.Command
             }
             foreach (CloseShapeTool reusableCloseShape in dummyUsedSheetInfo.ReusableCloseShapes)
             {
-                CAMShapeTool camshapeTool_ = CAMShapeTool.CreateCAMShape(reusableCloseShape);
-                if (Method5(boundingRectangleLightCached, camshapeTool_, out markingFailtype_0))
+                CAMShapeTool? camshapeTool_ = CAMShapeTool.CreateCAMShape(reusableCloseShape);
+                if (camshapeTool_ != null && Method5(boundingRectangleLightCached, camshapeTool_, out markingFailtype_0))
                 {
                     result = true;
                 }

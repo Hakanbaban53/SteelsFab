@@ -230,7 +230,7 @@ namespace SteelsCAM.CadCam
             ShapeParam = new OvalParameter(ovalParameter_0);
         }
 
-        public override EntityObject GetNetDXFEntity()
+        public override EntityObject? GetNetDXFEntity()
         {
             UnitPoint[] points = GetPolylinePoints(isAllPoints: true);
             if (points.Length < 2)

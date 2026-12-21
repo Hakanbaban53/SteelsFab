@@ -21,6 +21,147 @@ namespace SteelsCAM.Tests
 {
     public sealed class DxfExportTests
     {
+        [Fact]
+        public void SavesModernBlocksWithOnlyExportableChildren()
+        {
+            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelscam-dxf-block-children-");
+            try
+            {
+                UnitPoint origin = new(0, 0);
+                UnitPoint end = new(12, 0);
+                LineTool line = LineTool.GetLine(new LineParameter(origin, end));
+                GuideTool guide = GuideTool.GetGuide(new GuideParameter());
+                InsertTool insert = InsertTool.GetInsert(new InsertParameter(0, 0, [line, guide], moveObjects: false));
+                DXFImportExportExtended exporter = new(CommonEnums.eMeasurementUnit.INCH);
+                string output = Path.Combine(temporary.FullName, "nested", "drawing.dxf");
+
+                Assert.True(exporter.Save([insert, guide], output));
+
+                Insert saved = Assert.IsType<Insert>(Assert.Single(DxfDocument.Load(output).Entities.All));
+                Line savedLine = Assert.IsType<Line>(Assert.Single(saved.Block.Entities));
+                Assert.Equal(0, savedLine.StartPoint.X);
+                Assert.Equal(end.XWhole, savedLine.EndPoint.X);
+            }
+            finally
+            {
+                temporary.Delete(recursive: true);
+            }
+        }
+
+        [Fact]
+        public void BuildsDimensionBlocksWithoutNonExportableChildren()
+        {
+            UnitPoint first = new(10, 5);
+            UnitPoint second = new(60, 5);
+            UnitPoint location = new(10, 25);
+            LineTool line = LineTool.GetLine(new LineParameter(first, second));
+            GuideTool guide = GuideTool.GetGuide(new GuideParameter());
+            DimensionParameter parameters = new(first, second, location, CommonEnums.DimensionType.Horizontal,
+                [line, guide], "50");
+            DimensionTool dimension = DimensionTool.GetDimesion(parameters);
+
+            LinearDimension exported = Assert.IsType<LinearDimension>(dimension.GetNetDxfDimension("*D1"));
+
+            Line savedLine = Assert.IsType<Line>(Assert.Single(exported.Block.Entities));
+            Assert.Equal(first.XWhole, savedLine.StartPoint.X);
+            Assert.Equal(second.XWhole, savedLine.EndPoint.X);
+        }
+
+        [Fact]
+        public void HatchWithAnUnexportableBoundaryDoesNotFillTheRemainingLoops()
+        {
+            CircleTool circle = CircleTool.GetCircle(new CircleParameter(new UnitPoint(25, 25), 10));
+            GuideTool guide = GuideTool.GetGuide(new GuideParameter());
+            JoinTool outer = JoinTool.GetJoinTool(new JointToolParameter { DrawingObjects = [circle] });
+            JoinTool inner = JoinTool.GetJoinTool(new JointToolParameter { DrawingObjects = [guide] });
+            JoinTool hatch = JoinTool.GetJoinTool(new JointToolParameter { DrawingObjects = [outer, inner] });
+            hatch.IsDxfHatch = true;
+
+            Assert.Null(hatch.GetNetDXFEntity());
+
+            Assert.True(hatch.JointToolParameter.DrawingObjects.Remove(inner));
+            Hatch exported = Assert.IsType<Hatch>(hatch.GetNetDXFEntity());
+            _ = Assert.Single(exported.BoundaryPaths);
+        }
+
+        [Theory]
+        [InlineData("MarkGroupId|part-17", "part-17")]
+        [InlineData("MarkGroupId|", "")]
+        public void ImportsMarkingGroupsWithOrWithoutAnIdentifier(string comment, string expectedGroup)
+        {
+            DXFLibrary.Line source = new(0, 0, 30, 0, 7, comment);
+
+            LineTool line = Assert.IsType<LineTool>(DXFImportExportExtended.DrawLineDXF(source));
+
+            Assert.Equal(expectedGroup, line.MarkingGroupId ?? string.Empty);
+            Assert.Equal(new UnitPoint(30, 0), line.LineParam.EndPoint);
+        }
+
+        [Fact]
+        public void ConnectsReversedDxfEdgesAndSkipsGeometryWithoutPoints()
+        {
+            UnitPoint origin = new(0, 0);
+            UnitPoint corner = new(10, 0);
+            UnitPoint rightEnd = new(10, 10);
+            UnitPoint leftEnd = new(-5, 0);
+            LineTool first = LineTool.GetLine(new LineParameter(origin, corner));
+            LineTool reversedTail = LineTool.GetLine(new LineParameter(rightEnd, corner));
+            LineTool reversedHead = LineTool.GetLine(new LineParameter(origin, leftEnd));
+            GuideTool empty = GuideTool.GetGuide(new GuideParameter());
+
+            CloseShapeTool chain = Assert.Single(DXFImportExportExtended.GetConnectedShapes([empty, first, reversedTail, reversedHead], 0.01));
+            List<IDrawObject> edges = chain.CloseShapeParam.DrawingObjects;
+
+            Assert.Equal([reversedHead.Id, first.Id, reversedTail.Id], edges.Select(edge => edge.Id));
+            Assert.Equal(leftEnd, Assert.IsType<LineTool>(edges[0]).LineParam.StartPoint);
+            Assert.Equal(rightEnd, Assert.IsType<LineTool>(edges[^1]).LineParam.EndPoint);
+        }
+
+        [Fact]
+        public void OpensDxfCamPartWithCuttingContourAndSeparateMarking()
+        {
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-cam-part-");
+            try
+            {
+                UnitPoint lowerLeft = new(10, 10);
+                UnitPoint lowerRight = new(50, 10);
+                UnitPoint upperRight = new(50, 50);
+                UnitPoint upperLeft = new(10, 50);
+                LineTool mark = LineTool.GetLine(new LineParameter(new UnitPoint(22, 22), new UnitPoint(32, 22)));
+                mark.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+                LineTool leadIn = LineTool.GetLine(new LineParameter(new UnitPoint(4, 10), lowerLeft));
+                LineTool leadOut = LineTool.GetLine(new LineParameter(lowerLeft, new UnitPoint(4, 20)));
+                List<IDrawObject> drawing =
+                [
+                    mark, leadIn,
+                    LineTool.GetLine(new LineParameter(lowerLeft, lowerRight)),
+                    LineTool.GetLine(new LineParameter(lowerRight, upperRight)),
+                    LineTool.GetLine(new LineParameter(upperRight, upperLeft)),
+                    LineTool.GetLine(new LineParameter(upperLeft, lowerLeft)),
+                    leadOut
+                ];
+                string path = Path.Combine(directory.FullName, "part.dxf");
+                DXFImportExportExtended importer = new(CommonEnums.eMeasurementUnit.MM)
+                {
+                    CancellationToken_0 = TestContext.Current.CancellationToken
+                };
+                Assert.True(importer.Save(drawing, path));
+
+                CAMShapeTool part = Assert.Single(importer.OpenCamShapes(path));
+
+                Assert.Equal(4, part.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Count);
+                LineTool marking = Assert.IsType<LineTool>(Assert.Single(
+                    Assert.Single(part.CAMShapeParam.MarkingShapes).CloseShapeParam.DrawingObjects));
+                Assert.Equal(mark.LineParam.StartPoint, marking.LineParam.StartPoint);
+                Assert.Equal(mark.LineParam.EndPoint, marking.LineParam.EndPoint);
+                Assert.Equal(CommonEnums.eOperationMode.Marking, marking.OperationMode.Mode);
+            }
+            finally
+            {
+                directory.Delete(recursive: true);
+            }
+        }
+
         [Theory]
         [InlineData("230\n-1\n")]
         [InlineData("210\n0.6\n230\n0.8\n")]

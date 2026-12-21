@@ -1,98 +1,36 @@
-using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using Avalonia.Input;
+using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class EditDrawingNodesCommand : BaseCommand
     {
-        private class Class996
+        private sealed class JoinedNodeEdit(NodeEdit selected, IReadOnlyList<NodeEdit> startNeighbors, IReadOnlyList<NodeEdit> endNeighbors)
         {
-            [field: CompilerGenerated]
-            public required Class997 Class997_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            [field: CompilerGenerated]
-            public required List<Class997> List_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            [field: CompilerGenerated]
-            public required List<Class997> List_1
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public NodeEdit Selected { get; } = selected;
+            public IReadOnlyList<NodeEdit> StartNeighbors { get; } = startNeighbors;
+            public IReadOnlyList<NodeEdit> EndNeighbors { get; } = endNeighbors;
         }
 
-        private class Class997
+        private sealed class NodeEdit
         {
-            [CompilerGenerated]
-            private UnitPoint unitPoint_0;
-
-            [field: CompilerGenerated]
-            public int Int32_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            public UnitPoint UnitPoint_0
-            {
-                [CompilerGenerated]
-                get => unitPoint_0; [CompilerGenerated]
-                set => unitPoint_0 = value;
-            }
-
-            [field: CompilerGenerated]
-            public IDrawObject IDrawObject_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            public IShapeParameter ClonedShapeParameter { get; set; }
-
-            [field: CompilerGenerated]
-            public CommonEnums.eShape EShape_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            [field: CompilerGenerated]
-            public CommonEnums.DrawingObjectPointType DrawingObjectPointType_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required int PointIndex { get; init; }
+            public required UnitPoint OriginalPoint { get; init; }
+            public required IDrawObject DrawingObject { get; init; }
+            public required IShapeParameter OriginalParameter { get; init; }
+            public required CommonEnums.DrawingObjectPointType PointType { get; init; }
+            public CommonEnums.eShape ShapeType => DrawingObject.ObjectType;
         }
 
-        private Class997? class997_0;
-
-        private Class996? class996_0;
-
-        private UcDrawingInputControlBase? ucDrawingInputControlBase_0;
-
-        private bool bool_3;
-
-        private ICanvasLayer? icanvasLayer_0;
+        private NodeEdit? singleEdit;
+        private JoinedNodeEdit? joinedEdit;
+        private UcDrawingInputControlBase? inputControl;
+        private IDrawObject? editedDrawing;
+        private ICanvasLayer? originalLayer;
 
         public EditDrawingNodesCommand()
         {
@@ -100,17 +38,11 @@ namespace SteelsCAM.CadCam.Command
             CanCompleteExecution = true;
         }
 
-        public EditDrawingNodesCommand(UcDrawingInputControlBase ucDrawingInputControlBase1)
-            : this()
-        {
-            ucDrawingInputControlBase_0 = ucDrawingInputControlBase1;
-        }
-
         public override void Execute()
         {
             if (CanExecute())
             {
-                method_0();
+                BeginEdit();
             }
         }
 
@@ -122,10 +54,10 @@ namespace SteelsCAM.CadCam.Command
                 switch (commandSenderType)
                 {
                     case CommandEnums.CommandSenderType.MouseDown:
-                        Method7();
+                        CommitEdit();
                         break;
                     case CommandEnums.CommandSenderType.MouseMove:
-                        method_12();
+                        PreviewEdit();
                         break;
                     case CommandEnums.CommandSenderType.None:
                     case CommandEnums.CommandSenderType.MouseUp:
@@ -143,125 +75,110 @@ namespace SteelsCAM.CadCam.Command
                 MousePoint = mousePoint;
                 if (keySenderType == CommandEnums.KeySenderType.KeyDown)
                 {
-                    Method17(key);
+                    CompleteFromKey(key);
                 }
             }
         }
 
         public override void Complete()
         {
-            Method17(Key.Enter);
+            CompleteFromKey(Key.Enter);
         }
 
         public override void Cancel()
         {
-            if (bool_3)
+            if (singleEdit != null)
             {
-                Method18();
+                RestoreNode(singleEdit);
             }
-            else
+            else if (joinedEdit != null)
             {
-                Method19();
-            }
-            Method23();
-            Method24();
-        }
-
-        private void method_0()
-        {
-            icanvasLayer_0 = null;
-            if (CurrentCanvas.NewDrawingObject != null && CurrentCanvas.SetDrawingInputControl != null && CurrentCanvas.GetDrawingInputControl != null)
-            {
-                bool_3 = Method25(CurrentCanvas.NewDrawingObject.ObjectType);
-                if (bool_3)
+                RestoreNode(joinedEdit.Selected);
+                foreach (NodeEdit neighbor in joinedEdit.StartNeighbors)
                 {
-                    Method3();
+                    RestoreNode(neighbor);
                 }
-                else
+                foreach (NodeEdit neighbor in joinedEdit.EndNeighbors)
                 {
-                    Method4();
-                }
-                method_1(CurrentCanvas.NewDrawingObject);
-            }
-        }
-
-        private void method_1(IDrawObject idrawObject_0)
-        {
-            icanvasLayer_0 = idrawObject_0.ShapeParam.Layer;
-            if (icanvasLayer_0 != null)
-            {
-                idrawObject_0.ShapeParam.Layer.DeleteObject(idrawObject_0);
-            }
-        }
-
-        private void Method2(IDrawObject idrawObject_0)
-        {
-            icanvasLayer_0?.AddObject(idrawObject_0);
-        }
-
-        private void Method3()
-        {
-            class997_0 = Method35(CurrentCanvas.NewDrawingObject);
-            CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
-            CurrentCanvas.SetDrawingInputControl(class997_0.EShape_0, CommonEnums.eCommandType.EditNode, CurrentCommandStatusExtended);
-            ucDrawingInputControlBase_0 = CurrentCanvas.GetDrawingInputControl();
-            if (ucDrawingInputControlBase_0 != null)
-            {
-                Method5(class997_0);
-            }
-        }
-
-        private void Method4()
-        {
-            class996_0 = Method26();
-            if (class996_0 != null)
-            {
-                CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
-                CurrentCanvas.SetDrawingInputControl(CurrentCanvas.NewDrawingObject.ObjectType, CommonEnums.eCommandType.EditNode, CurrentCommandStatusExtended);
-                ucDrawingInputControlBase_0 = CurrentCanvas.GetDrawingInputControl();
-                if (ucDrawingInputControlBase_0 != null)
-                {
-                    Method6(class996_0.Class997_0);
+                    RestoreNode(neighbor);
                 }
             }
+            FinishEdit();
         }
 
-        private void Method5(Class997? class997_1)
+        private void BeginEdit()
         {
-            if (class997_1 == null)
+            if (editedDrawing != null || CurrentCanvas.NewDrawingObject is not { } drawing
+                || CurrentCanvas.SetDrawingInputControl is not { } setInputControl
+                || CurrentCanvas.GetDrawingInputControl is not { } getInputControl)
             {
                 return;
             }
-            switch (class997_1.EShape_0)
+
+            if (drawing.ObjectType == CommonEnums.eShape.JoinTool)
             {
-                case CommonEnums.eShape.Point:
+                if (drawing.ShapeParam is not JointToolParameter joint || FindJoinedEdit(joint.DrawingObjects) is not { } selected)
+                {
+                    return;
+                }
+                joinedEdit = selected;
+            }
+            else
+            {
+                singleEdit = CaptureNode(drawing);
+            }
+
+            CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
+            setInputControl(drawing.ObjectType, CommonEnums.eCommandType.EditNode, CurrentCommandStatusExtended);
+            if (getInputControl() is { } control)
+            {
+                inputControl = control;
+                if (singleEdit != null)
+                {
+                    ConfigureSingleInput(singleEdit, control);
+                }
+                else if (joinedEdit != null)
+                {
+                    ConfigureJoinedInput(joinedEdit.Selected, control);
+                }
+            }
+
+            editedDrawing = drawing;
+            originalLayer = drawing.ShapeParam.Layer;
+            originalLayer?.DeleteObject(drawing);
+        }
+
+        private void ConfigureSingleInput(NodeEdit node, UcDrawingInputControlBase control)
+        {
+            switch (node.DrawingObject)
+            {
+                case { ObjectType: CommonEnums.eShape.Point }:
                     CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                     break;
-                case CommonEnums.eShape.Spline:
+                case { ObjectType: CommonEnums.eShape.Spline }:
                     CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
-                    ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, class997_1.UnitPoint_0, CurrentCanvas.NewDrawingObject);
-                    CreateGuideLine(class997_1.UnitPoint_0);
+                    control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, node.OriginalPoint, node.DrawingObject);
+                    CreateGuideLine(node.OriginalPoint);
                     break;
-                case CommonEnums.eShape.Line:
+                case { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line }:
                     {
                         CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
-                        LineParameter? lineParameter = class997_1.IDrawObject_0.ShapeParam as LineParameter;
-                        ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, (class997_1.Int32_0 == 0) ? lineParameter.EndPoint : lineParameter.StartPoint, class997_1.IDrawObject_0);
-                        CreateGuideLine(class997_1.IDrawObject_0.ShapeParam.Points[class997_1.Int32_0]);
+                        control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, (node.PointIndex == 0) ? line.EndPoint : line.StartPoint, node.DrawingObject);
+                        CreateGuideLine(node.DrawingObject.ShapeParam.Points[node.PointIndex]);
                         break;
                     }
-                case CommonEnums.eShape.Circle:
+                case { ObjectType: CommonEnums.eShape.Circle, ShapeParam: CircleParameter circle }:
                     {
-                        UnitPoint centerPoint = (class997_1.IDrawObject_0.ShapeParam as CircleParameter).CenterPoint;
+                        UnitPoint centerPoint = circle.CenterPoint;
                         CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
-                        ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, class997_1.IDrawObject_0);
+                        control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, node.DrawingObject);
                         CreateGuideLine(centerPoint);
                         break;
                     }
-                case CommonEnums.eShape.Arc:
+                case { ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter arc }:
                     {
-                        UnitPoint centerPoint = (class997_1.IDrawObject_0.ShapeParam as ArcParameter).CenterPoint;
-                        switch (class997_1.Int32_0)
+                        UnitPoint centerPoint = arc.CenterPoint;
+                        switch (node.PointIndex)
                         {
                             case 1:
                                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
@@ -275,74 +192,72 @@ namespace SteelsCAM.CadCam.Command
                             default:
                                 break;
                         }
-                        ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, class997_1.IDrawObject_0);
+                        control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, node.DrawingObject);
                         CreateGuideLine(centerPoint);
                         break;
                     }
-                case CommonEnums.eShape.Rectangle:
+                case { ObjectType: CommonEnums.eShape.Rectangle, ShapeParam: RectangleParameter rectangle }:
                     {
                         UnitPoint mousePoint = UnitPoint.Empty;
-                        RectangleParameter? rectangleParameter = class997_1.IDrawObject_0.ShapeParam as RectangleParameter;
-                        switch (class997_1.Int32_0)
+                        switch (node.PointIndex)
                         {
                             case 0:
-                                mousePoint = rectangleParameter.EndPoint;
+                                mousePoint = rectangle.EndPoint;
                                 break;
                             case 1:
                             case 2:
-                                mousePoint = rectangleParameter.StartPoint;
+                                mousePoint = rectangle.StartPoint;
                                 break;
                             case 3:
-                                mousePoint = rectangleParameter.FirstPoint;
+                                mousePoint = rectangle.FirstPoint;
                                 break;
                             case 4:
-                                mousePoint = rectangleParameter.SecondPoint;
+                                mousePoint = rectangle.SecondPoint;
                                 break;
                             default:
                                 break;
                         }
                         CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
-                        ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, mousePoint, class997_1.IDrawObject_0);
+                        control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, mousePoint, node.DrawingObject);
                         break;
                     }
-                case CommonEnums.eShape.Ellipse:
+                case { ObjectType: CommonEnums.eShape.Ellipse, ShapeParam: EllipseParameter ellipse }:
                     {
-                        UnitPoint centerPoint = (class997_1.IDrawObject_0.ShapeParam as EllipseParameter).CenterPoint;
-                        CurrentCommandStatusExtended = class997_1.Int32_0 == 2 ? CommandEnums.CommandStatusExtended.Step3 : CommandEnums.CommandStatusExtended.Step2;
-                        ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, class997_1.IDrawObject_0);
+                        UnitPoint centerPoint = ellipse.CenterPoint;
+                        CurrentCommandStatusExtended = node.PointIndex == 2 ? CommandEnums.CommandStatusExtended.Step3 : CommandEnums.CommandStatusExtended.Step2;
+                        control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, node.DrawingObject);
                         break;
                     }
-                case CommonEnums.eShape.PolyLine:
+                case { ObjectType: CommonEnums.eShape.PolyLine }:
                     CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
-                    ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, class997_1.UnitPoint_0, class997_1.IDrawObject_0);
-                    CreateGuideLine(class997_1.UnitPoint_0);
+                    control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, node.OriginalPoint, node.DrawingObject);
+                    CreateGuideLine(node.OriginalPoint);
                     break;
-                case CommonEnums.eShape.Polygon:
+                case { ObjectType: CommonEnums.eShape.Polygon, ShapeParam: PolygonParameter polygon }:
                     {
-                        UnitPoint centerPoint = (class997_1.IDrawObject_0.ShapeParam as PolygonParameter).CenterPoint;
+                        UnitPoint centerPoint = polygon.CenterPoint;
                         CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
-                        ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, class997_1.IDrawObject_0);
+                        control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, node.DrawingObject);
                         CreateGuideLine(centerPoint);
                         break;
                     }
-                case CommonEnums.eShape.Arc3:
+                case { ObjectType: CommonEnums.eShape.Arc3, ShapeParam: Arc3Parameter arc3 }:
                     {
-                        Arc3Parameter? arc3Parameter = class997_1.IDrawObject_0.ShapeParam as Arc3Parameter;
-                        UnitPoint centerPoint = arc3Parameter.CenterPoint;
-                        if (arc3Parameter.IsArc2())
+                        UnitPoint centerPoint = arc3.CenterPoint;
+                        if (arc3.IsArc2())
                         {
-                            switch (class997_1.Int32_0)
+                            switch (node.PointIndex)
                             {
                                 case 0:
                                 case 1:
                                     CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
-                                    ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, class997_1.UnitPoint_0, class997_1.IDrawObject_0);
-                                    CreateGuideLine(class997_1.UnitPoint_0);
+                                    control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, node.OriginalPoint, node.DrawingObject);
+                                    CreateGuideLine(node.OriginalPoint);
                                     break;
                                 case 2:
                                 case 3:
                                     CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step3;
-                                    ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, class997_1.IDrawObject_0);
+                                    control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, node.DrawingObject);
                                     CreateGuideLine(centerPoint);
                                     break;
                                 default:
@@ -351,19 +266,19 @@ namespace SteelsCAM.CadCam.Command
                         }
                         else
                         {
-                            switch (class997_1.Int32_0)
+                            switch (node.PointIndex)
                             {
                                 case 1:
                                     CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step3;
-                                    ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, class997_1.IDrawObject_0);
+                                    control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, node.DrawingObject);
                                     CreateGuideLine(centerPoint);
                                     break;
                                 case 0:
                                 case 2:
                                 case 3:
                                     CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
-                                    ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, class997_1.UnitPoint_0, class997_1.IDrawObject_0);
-                                    CreateGuideLine(class997_1.UnitPoint_0);
+                                    control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, node.OriginalPoint, node.DrawingObject);
+                                    CreateGuideLine(node.OriginalPoint);
                                     break;
                                 default:
                                     break;
@@ -371,89 +286,85 @@ namespace SteelsCAM.CadCam.Command
                         }
                         break;
                     }
+                default:
+                    break;
             }
         }
 
-        private void Method6(Class997? class997_1)
+        private void ConfigureJoinedInput(NodeEdit node, UcDrawingInputControlBase control)
         {
-            if (class997_1 == null)
-            {
-                return;
-            }
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
-            switch (class997_1.EShape_0)
+            switch (node.DrawingObject)
             {
-                case CommonEnums.eShape.Spline:
-                    ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, class997_1.UnitPoint_0, CurrentCanvas.NewDrawingObject);
-                    CreateGuideLine(class997_1.UnitPoint_0);
+                case { ObjectType: CommonEnums.eShape.Spline }:
+                    control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, node.OriginalPoint, node.DrawingObject);
+                    CreateGuideLine(node.OriginalPoint);
                     break;
-                case CommonEnums.eShape.Line:
-                    _ = class997_1.IDrawObject_0.ShapeParam;
-                    ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, class997_1.UnitPoint_0, class997_1.IDrawObject_0);
-                    CreateGuideLine(class997_1.UnitPoint_0);
+                case { ObjectType: CommonEnums.eShape.Line }:
+                    control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, node.OriginalPoint, node.DrawingObject);
+                    CreateGuideLine(node.OriginalPoint);
                     break;
-                case CommonEnums.eShape.Circle:
+                case { ObjectType: CommonEnums.eShape.Circle, ShapeParam: CircleParameter circle }:
                     {
-                        UnitPoint centerPoint = (class997_1.IDrawObject_0.ShapeParam as CircleParameter).CenterPoint;
-                        ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, class997_1.IDrawObject_0);
+                        UnitPoint centerPoint = circle.CenterPoint;
+                        control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, node.DrawingObject);
                         CreateGuideLine(centerPoint);
                         break;
                     }
-                case CommonEnums.eShape.Arc:
+                case { ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter arc }:
                     {
-                        UnitPoint centerPoint = (class997_1.IDrawObject_0.ShapeParam as ArcParameter).CenterPoint;
-                        switch (class997_1.Int32_0)
+                        UnitPoint centerPoint = arc.CenterPoint;
+                        switch (node.PointIndex)
                         {
                             case 1:
-                                ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, class997_1.IDrawObject_0);
+                                control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, node.DrawingObject);
                                 CreateGuideLine(centerPoint);
                                 break;
                             case 2:
                             case 3:
-                                ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, class997_1.UnitPoint_0, class997_1.IDrawObject_0);
-                                CreateGuideLine(class997_1.UnitPoint_0);
+                                control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, node.OriginalPoint, node.DrawingObject);
+                                CreateGuideLine(node.OriginalPoint);
                                 break;
                             default:
                                 break;
                         }
                         break;
                     }
-                case CommonEnums.eShape.Rectangle:
-                    ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, class997_1.UnitPoint_0, class997_1.IDrawObject_0);
+                case { ObjectType: CommonEnums.eShape.Rectangle }:
+                    control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, node.OriginalPoint, node.DrawingObject);
                     break;
-                case CommonEnums.eShape.Ellipse:
+                case { ObjectType: CommonEnums.eShape.Ellipse, ShapeParam: EllipseParameter ellipse }:
                     {
-                        UnitPoint centerPoint = (class997_1.IDrawObject_0.ShapeParam as EllipseParameter).CenterPoint;
-                        ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, class997_1.IDrawObject_0);
+                        UnitPoint centerPoint = ellipse.CenterPoint;
+                        control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, node.DrawingObject);
                         break;
                     }
-                case CommonEnums.eShape.PolyLine:
-                    ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, class997_1.UnitPoint_0, class997_1.IDrawObject_0);
-                    CreateGuideLine(class997_1.UnitPoint_0);
+                case { ObjectType: CommonEnums.eShape.PolyLine }:
+                    control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, node.OriginalPoint, node.DrawingObject);
+                    CreateGuideLine(node.OriginalPoint);
                     break;
-                case CommonEnums.eShape.Polygon:
+                case { ObjectType: CommonEnums.eShape.Polygon, ShapeParam: PolygonParameter polygon }:
                     {
-                        UnitPoint centerPoint = (class997_1.IDrawObject_0.ShapeParam as PolygonParameter).CenterPoint;
-                        ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, class997_1.IDrawObject_0);
+                        UnitPoint centerPoint = polygon.CenterPoint;
+                        control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, node.DrawingObject);
                         CreateGuideLine(centerPoint);
                         break;
                     }
-                case CommonEnums.eShape.Arc3:
+                case { ObjectType: CommonEnums.eShape.Arc3, ShapeParam: Arc3Parameter arc3 }:
                     {
-                        Arc3Parameter? arc3Parameter = class997_1.IDrawObject_0.ShapeParam as Arc3Parameter;
-                        UnitPoint centerPoint = arc3Parameter.CenterPoint;
-                        if (arc3Parameter.IsArc2())
+                        UnitPoint centerPoint = arc3.CenterPoint;
+                        if (arc3.IsArc2())
                         {
-                            switch (class997_1.Int32_0)
+                            switch (node.PointIndex)
                             {
                                 case 0:
                                 case 1:
-                                    ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, class997_1.UnitPoint_0, class997_1.IDrawObject_0);
-                                    CreateGuideLine(class997_1.UnitPoint_0);
+                                    control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, node.OriginalPoint, node.DrawingObject);
+                                    CreateGuideLine(node.OriginalPoint);
                                     break;
                                 case 2:
                                 case 3:
-                                    ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, class997_1.IDrawObject_0);
+                                    control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, node.DrawingObject);
                                     CreateGuideLine(centerPoint);
                                     break;
                                 default:
@@ -462,17 +373,17 @@ namespace SteelsCAM.CadCam.Command
                         }
                         else
                         {
-                            switch (class997_1.Int32_0)
+                            switch (node.PointIndex)
                             {
                                 case 1:
-                                    ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, class997_1.IDrawObject_0);
+                                    control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, node.DrawingObject);
                                     CreateGuideLine(centerPoint);
                                     break;
                                 case 0:
                                 case 2:
                                 case 3:
-                                    ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, class997_1.UnitPoint_0, class997_1.IDrawObject_0);
-                                    CreateGuideLine(class997_1.UnitPoint_0);
+                                    control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, node.OriginalPoint, node.DrawingObject);
+                                    CreateGuideLine(node.OriginalPoint);
                                     break;
                                 default:
                                     break;
@@ -480,499 +391,294 @@ namespace SteelsCAM.CadCam.Command
                         }
                         break;
                     }
+                default:
+                    break;
             }
         }
 
-        private void Method7()
+        private void CommitEdit()
         {
-            if (bool_3)
-            {
-                Method8();
-            }
-            else
-            {
-                Method9();
-            }
-            CurrentCanvas.NewDrawingObject?.ShapeParam.SetDirty(isDirty: true);
-            Method23();
-            Method24();
-        }
-
-        private void Method8()
-        {
-            if (class997_0 != null)
-            {
-                UnitPoint unitPoint = UndoRedoHelper.GetPointToEdit(class997_0.IDrawObject_0.ShapeParam, class997_0.Int32_0);
-                if (ucDrawingInputControlBase_0 != null)
-                {
-                    unitPoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, class997_0.IDrawObject_0);
-                    _ = class997_0.IDrawObject_0.OnMouseDown(CurrentCanvas, unitPoint);
-                }
-                CurrentCanvas.DataModel.SetUndoRedoEditedNode(class997_0.IDrawObject_0.Id, class997_0.Int32_0, class997_0.UnitPoint_0, unitPoint);
-                class997_0.IDrawObject_0.UpdateInRTree();
-            }
-        }
-
-        private void Method9()
-        {
-            if (class996_0 != null && class996_0.Class997_0 != null)
-            {
-                CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                Class997 @class = class996_0.Class997_0;
-                UnitPoint unitPoint_ = UndoRedoHelper.GetPointToEdit(@class.IDrawObject_0.ShapeParam, @class.Int32_0);
-                if (ucDrawingInputControlBase_0 != null)
-                {
-                    unitPoint_ = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, null);
-                    Method11(unitPoint_, @class);
-                }
-                Method34(@class);
-                Method10(CommonEnums.DrawingObjectPointType.StartPoint, unitPoint_, @class, class996_0.List_0);
-                Method10(CommonEnums.DrawingObjectPointType.EndPoint, unitPoint_, @class, class996_0.List_1);
-                CurrentCanvas.DataModel.UpdateRTree();
-                CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-            }
-        }
-
-        private void Method10(CommonEnums.DrawingObjectPointType drawingObjectPointType_0, UnitPoint unitPoint_1, Class997 class997_1, List<Class997> list_0)
-        {
-            if (!list_0.IsNullOrEmpty())
-            {
-                unitPoint_1 = Method30(drawingObjectPointType_0, unitPoint_1, class997_1);
-                for (int i = 0; i < list_0.Count; i++)
-                {
-                    Class997 class997_2 = list_0[i];
-                    Method11(unitPoint_1, class997_2);
-                    Method34(class997_2);
-                }
-            }
-        }
-
-        private void Method11(UnitPoint unitPoint_1, Class997? class997_1)
-        {
-            if (class997_1 != null)
-            {
-                if (bool_3)
-                {
-                    _ = class997_1.IDrawObject_0.OnMouseDown(CurrentCanvas, unitPoint_1);
-                }
-                else if (class997_1.DrawingObjectPointType_0 == CommonEnums.DrawingObjectPointType.MidPoint)
-                {
-                    _ = class997_1.IDrawObject_0.OnMouseDown(CurrentCanvas, unitPoint_1);
-                }
-                else if (class997_1.EShape_0 == CommonEnums.eShape.Arc)
-                {
-                    class997_1.IDrawObject_0.ShapeParam = GetUpdatedArcParameter(class997_1.DrawingObjectPointType_0, unitPoint_1, class997_1.IDrawObject_0.ShapeParam as ArcParameter);
-                }
-                else
-                {
-                    _ = class997_1.IDrawObject_0.OnMouseDown(CurrentCanvas, unitPoint_1);
-                }
-            }
-        }
-
-        private void method_12()
-        {
-            if (bool_3)
-            {
-                Method13();
-            }
-            else
-            {
-                Method14();
-            }
-            UpdateGuideLine(bool3: false, MousePoint);
-            CurrentCanvas.SetStatusBarMessage(CurrentCanvas.NewDrawingObject.GetInfoAsString());
-            CurrentCanvas.DoInvalidate();
-        }
-
-        private void Method13()
-        {
-            if (class997_0 != null)
-            {
-                if (ucDrawingInputControlBase_0 != null)
-                {
-                    MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, class997_0.IDrawObject_0);
-                }
-                Method16(MousePoint, class997_0);
-            }
-        }
-
-        private void Method14()
-        {
-            if (class996_0 != null && class996_0.Class997_0 != null)
-            {
-                if (ucDrawingInputControlBase_0 != null)
-                {
-                    MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, class996_0.Class997_0.IDrawObject_0);
-                }
-                Method16(MousePoint, class996_0.Class997_0);
-                Method15(CommonEnums.DrawingObjectPointType.StartPoint, class996_0.Class997_0, class996_0.List_0);
-                Method15(CommonEnums.DrawingObjectPointType.EndPoint, class996_0.Class997_0, class996_0.List_1);
-            }
-        }
-
-        private void Method15(CommonEnums.DrawingObjectPointType drawingObjectPointType_0, Class997 class997_1, List<Class997> list_0)
-        {
-            if (!list_0.IsNullOrEmpty())
-            {
-                UnitPoint unitPoint_ = Method30(drawingObjectPointType_0, MousePoint, class997_1);
-                for (int i = 0; i < list_0.Count; i++)
-                {
-                    Method16(unitPoint_, list_0[i]);
-                }
-            }
-        }
-
-        private void Method16(UnitPoint unitPoint_1, Class997? class997_1)
-        {
-            if (class997_1 != null)
-            {
-                if (bool_3)
-                {
-                    class997_1.IDrawObject_0.OnMouseMove(CurrentCanvas, unitPoint_1);
-                }
-                else if (class997_1.DrawingObjectPointType_0 == CommonEnums.DrawingObjectPointType.MidPoint)
-                {
-                    class997_1.IDrawObject_0.OnMouseMove(CurrentCanvas, unitPoint_1);
-                }
-                else if (class997_1.EShape_0 == CommonEnums.eShape.Arc)
-                {
-                    class997_1.IDrawObject_0.ShapeParam = GetUpdatedArcParameter(class997_1.DrawingObjectPointType_0, unitPoint_1, class997_1.IDrawObject_0.ShapeParam as ArcParameter);
-                }
-                else
-                {
-                    class997_1.IDrawObject_0.OnMouseMove(CurrentCanvas, unitPoint_1);
-                }
-            }
-        }
-
-        private void Method17(Key key_0)
-        {
-            if (key_0 != Key.Enter || ucDrawingInputControlBase_0 == null || (class997_0 == null && class996_0 == null))
+            if (editedDrawing is not { } drawing)
             {
                 return;
             }
-            Class997? @class = bool_3 ? class997_0 : class996_0.Class997_0;
-            if (@class != null)
+
+            if (singleEdit is { } node)
             {
-                ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, @class.IDrawObject_0, Key.Enter);
-                if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown())
+                CommitSingleEdit(node);
+            }
+            else if (joinedEdit is { } joined)
+            {
+                CommitJoinedEdit(joined);
+            }
+
+            drawing.ShapeParam.SetDirty(isDirty: true);
+            FinishEdit();
+        }
+
+        private void CommitSingleEdit(NodeEdit node)
+        {
+            IDrawObject drawing = node.DrawingObject;
+            UnitPoint point = UndoRedoHelper.GetPointToEdit(drawing.ShapeParam, node.PointIndex);
+            if (inputControl is { } control)
+            {
+                point = control.GetMousePoint(CurrentCommandStatusExtended, MousePoint, drawing);
+                _ = drawing.OnMouseDown(CurrentCanvas, point);
+            }
+            CurrentCanvas.DataModel.SetUndoRedoEditedNode(drawing.Id, node.PointIndex, node.OriginalPoint, point);
+            drawing.UpdateInRTree();
+        }
+
+        private void CommitJoinedEdit(JoinedNodeEdit joined)
+        {
+            CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+            NodeEdit node = joined.Selected;
+            IDrawObject drawing = node.DrawingObject;
+            UnitPoint point = UndoRedoHelper.GetPointToEdit(drawing.ShapeParam, node.PointIndex);
+            if (inputControl is { } control)
+            {
+                point = control.GetMousePoint(CurrentCommandStatusExtended, MousePoint, drawing);
+                ApplyJoinedNode(node, point, commit: true);
+            }
+
+            RecordJoinedEdit(node);
+            ApplyNeighbors(joined.StartNeighbors, node, CommonEnums.DrawingObjectPointType.StartPoint, point, commit: true);
+            ApplyNeighbors(joined.EndNeighbors, node, CommonEnums.DrawingObjectPointType.EndPoint, point, commit: true);
+            CurrentCanvas.DataModel.UpdateRTree();
+            CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+        }
+
+        private void PreviewEdit()
+        {
+            if (editedDrawing is not { } drawing || (singleEdit ?? joinedEdit?.Selected) is not { } node)
+            {
+                return;
+            }
+
+            if (inputControl is { } control)
+            {
+                MousePoint = control.GetMousePoint(CurrentCommandStatusExtended, MousePoint, node.DrawingObject);
+            }
+            if (joinedEdit is { } joined)
+            {
+                ApplyJoinedNode(node, MousePoint, commit: false);
+                ApplyNeighbors(joined.StartNeighbors, node, CommonEnums.DrawingObjectPointType.StartPoint, MousePoint, commit: false);
+                ApplyNeighbors(joined.EndNeighbors, node, CommonEnums.DrawingObjectPointType.EndPoint, MousePoint, commit: false);
+            }
+            else
+            {
+                node.DrawingObject.OnMouseMove(CurrentCanvas, MousePoint);
+            }
+
+            UpdateGuideLine(bool3: false, MousePoint);
+            CurrentCanvas.SetStatusBarMessage(drawing.GetInfoAsString());
+            CurrentCanvas.DoInvalidate();
+        }
+
+        private void ApplyNeighbors(IReadOnlyList<NodeEdit> neighbors, NodeEdit selected,
+            CommonEnums.DrawingObjectPointType endpoint, UnitPoint point, bool commit)
+        {
+            if (neighbors.Count == 0)
+            {
+                return;
+            }
+
+            UnitPoint position = point;
+            if (selected.PointType == CommonEnums.DrawingObjectPointType.MidPoint && IsArc(selected.ShapeType))
+            {
+                position = endpoint == CommonEnums.DrawingObjectPointType.StartPoint
+                    ? ShapeHelper.GetStartPoint(selected.DrawingObject)
+                    : ShapeHelper.GetEndPoint(selected.DrawingObject);
+            }
+
+            foreach (NodeEdit node in neighbors)
+            {
+                ApplyJoinedNode(node, position, commit);
+                if (commit)
                 {
-                    Method7();
+                    RecordJoinedEdit(node);
                 }
             }
         }
 
-        private void Method18()
+        private void ApplyJoinedNode(NodeEdit node, UnitPoint point, bool commit)
         {
-            Method21(class997_0);
-        }
-
-        private void Method19()
-        {
-            if (class996_0 != null)
+            IDrawObject drawing = node.DrawingObject;
+            if (node.PointType != CommonEnums.DrawingObjectPointType.MidPoint
+                && drawing is { ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter arc })
             {
-                Method21(class996_0.Class997_0);
-                Method20(class996_0.List_0);
-                Method20(class996_0.List_1);
+                drawing.ShapeParam = GetUpdatedArcParameter(node.PointType, point, arc);
+            }
+            else if (commit)
+            {
+                _ = drawing.OnMouseDown(CurrentCanvas, point);
+            }
+            else
+            {
+                drawing.OnMouseMove(CurrentCanvas, point);
             }
         }
 
-        private static void Method20(List<Class997> list_0)
+        private void CompleteFromKey(Key key)
         {
-            if (!list_0.IsNullOrEmpty())
+            if (key != Key.Enter || inputControl is not { } control || (singleEdit ?? joinedEdit?.Selected) is not { } node)
             {
-                for (int i = 0; i < list_0.Count; i++)
-                {
-                    Method21(list_0[i]);
-                }
+                return;
+            }
+
+            control.OnKeyDown(CurrentCommandStatusExtended, MousePoint, node.DrawingObject, Key.Enter);
+            if (control.CanCompleteOnKeyDown())
+            {
+                CommitEdit();
             }
         }
 
-        private static void Method21(Class997 class997_1)
+        private static void RestoreNode(NodeEdit node)
         {
-            Method22(class997_1);
+            node.DrawingObject.ShapeParam = node.OriginalParameter;
         }
 
-        private static void Method22(Class997? class997_1)
+        private void FinishEdit()
         {
-            if (class997_1 != null)
+            if (editedDrawing is { } drawing)
             {
-                class997_1.IDrawObject_0.ShapeParam = class997_1.ClonedShapeParameter;
+                originalLayer?.AddObject(drawing);
             }
-        }
 
-        private void Method23()
-        {
-            Method2(CurrentCanvas.NewDrawingObject);
-            class997_0 = null;
-            class996_0 = null;
+            editedDrawing = null;
+            originalLayer = null;
+            singleEdit = null;
+            joinedEdit = null;
             CurrentCanvas.DataModel.ObjectToEdit = null;
             CurrentCanvas.SetCommand(new NoneCommand());
             DeleteGuideLine();
-        }
-
-        private void Method24()
-        {
-            ucDrawingInputControlBase_0 = null;
+            inputControl = null;
             CurrentCanvas.HideDrawingInputControl?.Invoke();
         }
 
-        private static bool Method25(CommonEnums.eShape eShape_0)
+        private JoinedNodeEdit? FindJoinedEdit(IReadOnlyList<IDrawObject> drawingObjects)
         {
-            return eShape_0 != CommonEnums.eShape.JoinTool;
-        }
-
-        private Class996? Method26()
-        {
-            List<IDrawObject>? list = Method33(CurrentCanvas.NewDrawingObject);
-            if (list.IsNullOrEmpty())
+            NodeEdit? selected = FindSelectedChild(drawingObjects);
+            if (selected == null)
             {
                 return null;
             }
-            Class997? @class = Method27(list);
-            if (@class == null)
-            {
-                return null;
-            }
-            _ = list.Remove(@class.IDrawObject_0);
-            CommonEnums.DrawingObjectPointType drawingObjectPointType_ = Method31(@class.UnitPoint_0, @class.IDrawObject_0);
-            Tuple<List<Class997>, List<Class997>> tuple = Method28(drawingObjectPointType_, @class, list);
-            Class996 class2 = new()
-            {
-                Class997_0 = @class,
-                List_0 = tuple.Item1,
-                List_1 = tuple.Item2
-            };
-            return class2;
-        }
 
-        private Class997? Method27(List<IDrawObject> list_0)
-        {
-            int num = 0;
-            IDrawObject drawObject;
-            while (true)
-            {
-                if (num < list_0.Count)
-                {
-                    drawObject = list_0[num];
-                    if (drawObject != null)
-                    {
-                        int editPoint = drawObject.GetEditPoint(CurrentCanvas, CurrentCanvas.MousePoint);
-                        if (editPoint >= 0)
-                        {
-                            break;
-                        }
-                    }
-                    num++;
-                    continue;
-                }
-                return null;
-            }
-            return Method35(drawObject);
-        }
-
-        private Tuple<List<Class997>, List<Class997>> Method28(CommonEnums.DrawingObjectPointType drawingObjectPointType_0, Class997 class997_1, List<IDrawObject> list_0)
-        {
-            List<Class997>? list = null;
-            List<Class997>? item = null;
-            switch (drawingObjectPointType_0)
+            List<IDrawObject> candidates = [.. drawingObjects];
+            _ = candidates.Remove(selected.DrawingObject);
+            List<NodeEdit> startNeighbors = [];
+            List<NodeEdit> endNeighbors = [];
+            switch (selected.PointType)
             {
                 case CommonEnums.DrawingObjectPointType.StartPoint:
-                    list = Method29(class997_1.UnitPoint_0, list_0);
+                    startNeighbors = FindConnectedNodes(selected.OriginalPoint, candidates);
+                    break;
+                case CommonEnums.DrawingObjectPointType.EndPoint:
+                    endNeighbors = FindConnectedNodes(selected.OriginalPoint, candidates);
+                    break;
+                case CommonEnums.DrawingObjectPointType.MidPoint when IsArc(selected.ShapeType):
+                    startNeighbors = FindConnectedNodes(ShapeHelper.GetStartPoint(selected.DrawingObject), candidates);
+                    foreach (NodeEdit neighbor in startNeighbors)
+                    {
+                        _ = candidates.Remove(neighbor.DrawingObject);
+                    }
+                    endNeighbors = FindConnectedNodes(ShapeHelper.GetEndPoint(selected.DrawingObject), candidates);
                     break;
                 case CommonEnums.DrawingObjectPointType.MidPoint:
-                    {
-                        if (!Method32(class997_1.EShape_0))
-                        {
-                            break;
-                        }
-                        IDrawObject iDrawObject_ = class997_1.IDrawObject_0;
-                        UnitPoint startPoint = ShapeHelper.GetStartPoint(iDrawObject_);
-                        UnitPoint endPoint = ShapeHelper.GetEndPoint(iDrawObject_);
-                        list = Method29(startPoint, list_0);
-                        if (!list.IsNullOrEmpty())
-                        {
-                            list.ForEach(@class =>
-                            {
-                                _ = list_0.Remove(@class.IDrawObject_0);
-                            });
-                        }
-                        item = Method29(endPoint, list_0);
-                        break;
-                    }
-                case CommonEnums.DrawingObjectPointType.EndPoint:
-                    item = Method29(class997_1.UnitPoint_0, list_0);
-                    break;
                 case CommonEnums.DrawingObjectPointType.CenterPoint:
                 default:
                     break;
             }
-            return Tuple.Create(list, item);
+
+            return new JoinedNodeEdit(selected, startNeighbors, endNeighbors);
         }
 
-        private List<Class997>? Method29(UnitPoint unitPoint_1, List<IDrawObject> list_0)
+        private NodeEdit? FindSelectedChild(IReadOnlyList<IDrawObject> drawingObjects)
         {
-            if (list_0.IsNullOrEmpty())
+            foreach (IDrawObject drawing in drawingObjects)
             {
-                return null;
-            }
-            List<Class997> list = [];
-            for (int i = 0; i < list_0.Count; i++)
-            {
-                IDrawObject drawObject = list_0[i];
-                if (drawObject == null)
+                if (drawing != null && drawing.GetEditPoint(CurrentCanvas, CurrentCanvas.MousePoint) >= 0)
                 {
-                    continue;
-                }
-                bool flag;
-                if (!(flag = ShapeHelper.IsObjectConnected(unitPoint_1, drawObject, bool0: false)))
-                {
-                    flag = ShapeHelper.IsObjectConnected(unitPoint_1, drawObject, bool0: true);
-                }
-                if (flag)
-                {
-                    int editPoint = drawObject.GetEditPoint(CurrentCanvas, unitPoint_1);
-                    if (editPoint >= 0)
-                    {
-                        list.Add(Method35(drawObject));
-                    }
+                    return CaptureNode(drawing);
                 }
             }
-            return list;
+            return null;
         }
 
-        private static UnitPoint Method30(CommonEnums.DrawingObjectPointType drawingObjectPointType_0, UnitPoint unitPoint_1, Class997 class997_1)
+        private List<NodeEdit> FindConnectedNodes(UnitPoint point, IReadOnlyList<IDrawObject> drawingObjects)
         {
-            if (class997_1.DrawingObjectPointType_0 == CommonEnums.DrawingObjectPointType.MidPoint && Method32(class997_1.EShape_0))
+            List<NodeEdit> nodes = [];
+            foreach (IDrawObject drawing in drawingObjects)
             {
-                switch (drawingObjectPointType_0)
+                if (drawing != null && (ShapeHelper.IsObjectConnected(point, drawing, bool0: false)
+                    || ShapeHelper.IsObjectConnected(point, drawing, bool0: true))
+                    && drawing.GetEditPoint(CurrentCanvas, point) >= 0)
                 {
-                    case CommonEnums.DrawingObjectPointType.StartPoint:
-                        return ShapeHelper.GetStartPoint(class997_1.IDrawObject_0);
-                    case CommonEnums.DrawingObjectPointType.EndPoint:
-                        return ShapeHelper.GetEndPoint(class997_1.IDrawObject_0);
-                    case CommonEnums.DrawingObjectPointType.MidPoint:
-                    case CommonEnums.DrawingObjectPointType.CenterPoint:
-                    default:
-                        break;
+                    nodes.Add(CaptureNode(drawing));
                 }
             }
-            return unitPoint_1;
+            return nodes;
         }
 
-        private static CommonEnums.DrawingObjectPointType Method31(UnitPoint unitPoint_1, IDrawObject idrawObject_0)
+        private static CommonEnums.DrawingObjectPointType ClassifyPoint(UnitPoint point, IDrawObject drawing)
         {
-            return ShapeHelper.Smethod66(idrawObject_0, unitPoint_1)
+            return ShapeHelper.Smethod66(drawing, point)
                 ? CommonEnums.DrawingObjectPointType.StartPoint
-                : ShapeHelper.Smethod67(idrawObject_0, unitPoint_1)
+                : ShapeHelper.Smethod67(drawing, point)
                 ? CommonEnums.DrawingObjectPointType.EndPoint
                 : CommonEnums.DrawingObjectPointType.MidPoint;
         }
 
-        private static bool Method32(CommonEnums.eShape eShape_0)
+        private static bool IsArc(CommonEnums.eShape shape)
         {
-            return eShape_0 switch
-            {
-                CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 => true,
-                CommonEnums.eShape.Line => throw new NotImplementedException(),
-                CommonEnums.eShape.Circle => throw new NotImplementedException(),
-                CommonEnums.eShape.Rectangle => throw new NotImplementedException(),
-                CommonEnums.eShape.Ellipse => throw new NotImplementedException(),
-                CommonEnums.eShape.PolyLine => throw new NotImplementedException(),
-                CommonEnums.eShape.Polygon => throw new NotImplementedException(),
-                CommonEnums.eShape.Text => throw new NotImplementedException(),
-                CommonEnums.eShape.ClosedShape => throw new NotImplementedException(),
-                CommonEnums.eShape.LeadInLeadOut => throw new NotImplementedException(),
-                CommonEnums.eShape.CAMShape => throw new NotImplementedException(),
-                CommonEnums.eShape.CuttingTool => throw new NotImplementedException(),
-                CommonEnums.eShape.BezierCurve => throw new NotImplementedException(),
-                CommonEnums.eShape.PolyBezierCurve => throw new NotImplementedException(),
-                CommonEnums.eShape.Remnant => throw new NotImplementedException(),
-                CommonEnums.eShape.Curve => throw new NotImplementedException(),
-                CommonEnums.eShape.Dimension => throw new NotImplementedException(),
-                CommonEnums.eShape.Insert => throw new NotImplementedException(),
-                CommonEnums.eShape.Spline => throw new NotImplementedException(),
-                CommonEnums.eShape.MText => throw new NotImplementedException(),
-                CommonEnums.eShape.RectangleUsingHeightWidth => throw new NotImplementedException(),
-                CommonEnums.eShape.RectangleUsingStartPointEndPoint => throw new NotImplementedException(),
-                CommonEnums.eShape.LineUsingInputDialog => throw new NotImplementedException(),
-                CommonEnums.eShape.CircleUsingInputDialog => throw new NotImplementedException(),
-                CommonEnums.eShape.PolygonUsingInputDialog => throw new NotImplementedException(),
-                CommonEnums.eShape.EllipseUsingInputDialog => throw new NotImplementedException(),
-                CommonEnums.eShape.ErrorTool => throw new NotImplementedException(),
-                CommonEnums.eShape.Point => throw new NotImplementedException(),
-                CommonEnums.eShape.Oval => throw new NotImplementedException(),
-                CommonEnums.eShape.RadiusSlot => throw new NotImplementedException(),
-                CommonEnums.eShape.CommonCutGuide => throw new NotImplementedException(),
-                CommonEnums.eShape.CommonCutLeadGuide => throw new NotImplementedException(),
-                CommonEnums.eShape.CommonCutLeadDirectionGuide => throw new NotImplementedException(),
-                CommonEnums.eShape.JoinTool => throw new NotImplementedException(),
-                CommonEnums.eShape.Square => throw new NotImplementedException(),
-                CommonEnums.eShape.EquilateralTriangle => throw new NotImplementedException(),
-                CommonEnums.eShape.Triangle => throw new NotImplementedException(),
-                CommonEnums.eShape.IrregularShape => throw new NotImplementedException(),
-                CommonEnums.eShape.Image => throw new NotImplementedException(),
-                CommonEnums.eShape.TextMark => throw new NotImplementedException(),
-                _ => false,
-            };
-        }
-
-        private static List<IDrawObject>? Method33(IDrawObject idrawObject_0)
-        {
-            CommonEnums.eShape objectType = idrawObject_0.ObjectType;
-            return objectType == CommonEnums.eShape.JoinTool ? [.. (idrawObject_0.ShapeParam as JointToolParameter).DrawingObjects] : null;
+            return shape is CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3;
         }
 
         private static ArcParameter GetUpdatedArcParameter(CommonEnums.DrawingObjectPointType pointToUpdate, UnitPoint newPoint, ArcParameter arcParameter)
         {
-            UnitPoint p = UnitPoint.Empty;
-            UnitPoint p2 = UnitPoint.Empty;
+            UnitPoint start = UnitPoint.Empty;
+            UnitPoint end = UnitPoint.Empty;
             switch (pointToUpdate)
             {
                 case CommonEnums.DrawingObjectPointType.StartPoint:
-                    p = newPoint;
-                    p2 = arcParameter.EndPoint;
+                    start = newPoint;
+                    end = arcParameter.EndPoint;
                     break;
                 case CommonEnums.DrawingObjectPointType.EndPoint:
-                    p = arcParameter.StartPoint;
-                    p2 = newPoint;
+                    start = arcParameter.StartPoint;
+                    end = newPoint;
                     break;
                 case CommonEnums.DrawingObjectPointType.MidPoint:
                 case CommonEnums.DrawingObjectPointType.CenterPoint:
                 default:
                     break;
             }
-            Arc3Parameter arc3Parameter = new(CommonEnums.eArc3Type.kArc3P132, p, newPoint, p2)
+            Arc3Parameter arc = new(CommonEnums.eArc3Type.kArc3P132, start, newPoint, end)
             {
                 Direction = arcParameter.Direction
             };
-            Arc3Parameter arc3Parameter2 = arc3Parameter;
-            return new ArcParameter(arc3Parameter2.CenterPoint, arc3Parameter2.Radius, arc3Parameter2.P1, arc3Parameter2.P3, arc3Parameter2.Direction);
+            return new ArcParameter(arc.CenterPoint, arc.Radius, arc.P1, arc.P3, arc.Direction);
         }
 
-        private void Method34(Class997? class997_1)
+        private void RecordJoinedEdit(NodeEdit node)
         {
-            if (class997_1 != null)
-            {
-                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoNodeMoveMultiple(class997_1.IDrawObject_0, class997_1.ClonedShapeParameter, class997_1.IDrawObject_0.ShapeParam));
-                class997_1.IDrawObject_0.UpdateInRTree();
-            }
+            IDrawObject drawing = node.DrawingObject;
+            CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoNodeMoveMultiple(drawing, node.OriginalParameter, drawing.ShapeParam));
+            drawing.UpdateInRTree();
         }
 
-        private static Class997 Method35(IDrawObject idrawObject_0)
+        private static NodeEdit CaptureNode(IDrawObject drawing)
         {
-            Class997 @class = new()
+            int pointIndex = drawing.PointToEdit;
+            UnitPoint point = UndoRedoHelper.GetPointToEdit(drawing.ShapeParam, pointIndex);
+            return new NodeEdit
             {
-                Int32_0 = idrawObject_0.PointToEdit,
-                UnitPoint_0 = UndoRedoHelper.GetPointToEdit(idrawObject_0.ShapeParam, idrawObject_0.PointToEdit),
-                IDrawObject_0 = idrawObject_0,
-                ClonedShapeParameter = idrawObject_0.ShapeParam.CloneParameter(),
-                EShape_0 = idrawObject_0.ObjectType
+                PointIndex = pointIndex,
+                OriginalPoint = point,
+                DrawingObject = drawing,
+                OriginalParameter = drawing.ShapeParam.CloneParameter(),
+                PointType = ClassifyPoint(point, drawing)
             };
-            Class997 class2 = @class;
-            class2.DrawingObjectPointType_0 = Method31(class2.UnitPoint_0, class2.IDrawObject_0);
-            return class2;
         }
     }
 }

@@ -2056,7 +2056,7 @@ namespace SteelsCAM.CadCam
         {
             if (!Offset(offsetBy, isInsideOffset, closeShape, closeShape.IsOuterShape, canResolveLoops))
             {
-                CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShape);
+                CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShape);
                 if (cAMShapeTool == null)
                 {
                     return null;
@@ -2804,7 +2804,7 @@ namespace SteelsCAM.CadCam
             _geomSyncLock = new object();
         }
 
-        public override EntityObject GetNetDXFEntity()
+        public override EntityObject? GetNetDXFEntity()
         {
             UnitPoint[] points = GetExportPoints();
             return points.Length < 2
@@ -2825,7 +2825,7 @@ namespace SteelsCAM.CadCam
         {
             if (!Method13(offsetBy, isInsideOffset, bool_1: false, closeShape, bool_2: true))
             {
-                CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShape);
+                CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShape);
                 if (cAMShapeTool == null)
                 {
                     return null;
@@ -2838,7 +2838,7 @@ namespace SteelsCAM.CadCam
         {
             if (!Method13(offsetBy, isInsideOffset, handleLoops, closeShape, bool_2: false))
             {
-                CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShape);
+                CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShape);
                 if (cAMShapeTool == null)
                 {
                     return null;

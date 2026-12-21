@@ -32,8 +32,8 @@ namespace SteelsCAM.CadCam.Canvases
         public static CAMShapeTool GetCamShapeFromFile(string string0)
         {
             List<IDrawObject> list_ = OpenFile(string0);
-            list_ = list_.FilterIdrawObjectsForInsertTool();
-            _ = list_.RemoveAll(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Insert or CommonEnums.eShape.Dimension or CommonEnums.eShape.ErrorTool);
+            list_ = [.. list_.FilterIdrawObjectsForInsertTool().Where(shape => shape.ObjectType is not
+                (CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Insert or CommonEnums.eShape.Dimension or CommonEnums.eShape.ErrorTool))];
             list_ = ShapeHelper.ConvertSplinesToPolylines(list_);
             if (Path.GetExtension(string0).Equals(".dxf", StringComparison.OrdinalIgnoreCase))
             {
@@ -157,7 +157,7 @@ namespace SteelsCAM.CadCam.Canvases
                 {
                     IBrush ink = colors.GetBrush(colors.OriginPointColor);
                     context.DrawGeometry(ink, new Pen(ink),
-                        global::SteelsCAM.CadCam.Shared.Core.CanvasMarkerGeometry.GetSnapPoint(CommonEnums.SnapPointType.OriginSnapPoint));
+                        Shared.Core.CanvasMarkerGeometry.GetSnapPoint(CommonEnums.SnapPointType.OriginSnapPoint));
                 }
                 if (showDimensions)
                 {

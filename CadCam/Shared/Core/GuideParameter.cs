@@ -26,16 +26,16 @@ namespace SteelsCAM.CadCam
         public double ArrowAngle { get; set; }
 
         [ProtoMember(6, AsReference = true)]
-        public LineTool SelectedLine { get; set; }
+        public LineTool? SelectedLine { get; set; }
 
         [ProtoMember(7, AsReference = true)]
-        public IDrawObject SelectedObject { get; set; }
+        public IDrawObject? SelectedObject { get; set; }
 
         [ProtoMember(8, AsReference = true)]
-        public CloseShapeTool SelectedCloseShape { get; set; }
+        public CloseShapeTool? SelectedCloseShape { get; set; }
 
         [ProtoMember(9, AsReference = true)]
-        public List<IDrawObject> GuideObjects { get; set; }
+        public List<IDrawObject>? GuideObjects { get; private set; }
 
         [ProtoMember(10)]
         public CommonEnums.GuideType GuideType { get; set; }
@@ -83,21 +83,14 @@ namespace SteelsCAM.CadCam
             SelectedObject = guideParameter.SelectedObject;
             SelectedCloseShape = guideParameter.SelectedCloseShape;
             ArrowDirection = guideParameter.ArrowDirection;
-            GuideObjects = [];
-            switch (guideParameter.GuideType)
+            GuideObjects = GuideType switch
             {
-                case CommonEnums.GuideType.CommonCutGuide:
-                    GuideObjects = method_0(guideParameter.SelectedCloseShape, guideParameter.SelectedLine);
-                    break;
-                case CommonEnums.GuideType.CommonCutLeadGuide:
-                    GuideObjects = GetCommonCutLeadGuide(guideParameter.SelectedObject);
-                    break;
-                case CommonEnums.GuideType.CommonCutLeadDirectionGuide:
-                    GuideObjects = GetCommonCutLeadDirectionGuide(guideParameter.SelectedObject);
-                    break;
-                default:
-                    break;
-            }
+                CommonEnums.GuideType.CommonCutGuide when SelectedCloseShape is { } contour && SelectedLine is { } line
+                    => CreateCommonCutGuide(contour, line),
+                CommonEnums.GuideType.CommonCutLeadGuide => CreateLeadGuide(SelectedObject, directionMarker: false),
+                CommonEnums.GuideType.CommonCutLeadDirectionGuide => CreateLeadGuide(SelectedObject, directionMarker: true),
+                _ => []
+            };
         }
 
         public override void ChangeParameterOrder()
@@ -147,16 +140,15 @@ namespace SteelsCAM.CadCam
                 SelectedLine = SelectedLine?.Clone() as LineTool,
                 SelectedObject = SelectedObject?.Clone(),
                 SelectedCloseShape = SelectedCloseShape?.Clone() as CloseShapeTool,
-                GuideObjects = GuideObjects?.ConvertAll(guideObject => guideObject.Clone())
+                GuideObjects = GuideObjects?.Where(guideObject => guideObject != null).Select(guideObject => guideObject.Clone()).ToList()
             };
             CloneExtraPropertiesTo(clone);
             return clone;
         }
 
-        private List<IDrawObject> method_0(CloseShapeTool closeShapeTool_0, LineTool lineTool_0)
+        private List<IDrawObject>? CreateCommonCutGuide(CloseShapeTool closeShapeTool_0, LineTool lineTool_0)
         {
             List<IDrawObject> list = [];
-            List<IDrawObject> list2 = [];
             double angle = lineTool_0.LineParam.Angle;
             UnitPoint unitPoint_ = ArrowReferencePoint = LineHelper.LineMidpoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint);
             UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(angle), GuideArrowTailWidth / 2.0, bool0: false);
@@ -203,40 +195,31 @@ namespace SteelsCAM.CadCam
             list.Add(line4);
             list.Add(line7);
             list.Add(line6);
-            CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(list);
-            if (cAMShapeTool != null)
-            {
-                cAMShapeTool.DrawingFillColor = "Black";
-            }
             ArrowAngle = LineHelper.LineAngle(line.LineParam.StartPoint, line.LineParam.EndPoint);
-            list2.Add(cAMShapeTool);
-            return list2;
+            return CreateFilledGuideShape(list) is { } guide ? [guide] : null;
         }
 
-        private List<IDrawObject> GetCommonCutLeadGuide(IDrawObject selectedObject)
+        private List<IDrawObject>? CreateLeadGuide(IDrawObject? selectedObject, bool directionMarker)
         {
-            List<IDrawObject>? result = null;
-            switch (selectedObject)
+            CAMShapeTool? guide = selectedObject switch
             {
-                case { ObjectType: CommonEnums.eShape.Curve }:
-                    {
-                        ArcTool arcTool_ = ArcHelper.ConvertCurveToArc(selectedObject.Clone() as CurveTool);
-                        result = Method2(arcTool_);
-                        break;
-                    }
-                case { ObjectType: CommonEnums.eShape.Line }:
-                    result = method_1(selectedObject as LineTool);
-                    break;
-                case ArcTool arc when arc.ObjectType == CommonEnums.eShape.Arc:
-                    result = Method2(arc);
-                    break;
-            }
-            return result;
+                LineTool { ObjectType: CommonEnums.eShape.Line } line
+                    => directionMarker ? CreateLineDirectionMarker(line) : CreateLineArrow(line),
+                CurveTool { ObjectType: CommonEnums.eShape.Curve } curve
+                    => CreateArcLeadGuide(ArcHelper.ConvertCurveToArc((CurveTool)curve.Clone()), directionMarker),
+                ArcTool { ObjectType: CommonEnums.eShape.Arc } arc => CreateArcLeadGuide(arc, directionMarker),
+                _ => null
+            };
+            return guide != null ? [guide] : null;
         }
 
-        private List<IDrawObject> method_1(LineTool lineTool_0)
+        private CAMShapeTool? CreateArcLeadGuide(ArcTool arc, bool directionMarker)
         {
-            List<IDrawObject>? list = [];
+            return directionMarker ? CreateArcDirectionMarker(arc) : CreateArcArrow(arc);
+        }
+
+        private CAMShapeTool? CreateLineArrow(LineTool lineTool_0)
+        {
             int num = 1;
             int num2 = 80;
             int num3 = 20;
@@ -273,21 +256,11 @@ namespace SteelsCAM.CadCam
                 default:
                     break;
             }
-            CAMShapeTool cAMShapeTool = Method5(num8, num9, unitPoint_, unitPoint_2, double_);
-            if (cAMShapeTool != null)
-            {
-                list.Add(cAMShapeTool);
-            }
-            else
-            {
-                list = null;
-            }
-            return list;
+            return Method5(num8, num9, unitPoint_, unitPoint_2, double_);
         }
 
-        private List<IDrawObject> Method2(ArcTool arcTool_0)
+        private CAMShapeTool? CreateArcArrow(ArcTool arcTool_0)
         {
-            List<IDrawObject>? list = [];
             int num = 1;
             int num2 = 80;
             int num3 = 5;
@@ -313,54 +286,21 @@ namespace SteelsCAM.CadCam
                     curveTool_ = CurveTool.GetCurve(new CurveParameter(arcTool_0.ArcParam.CenterPoint, arcTool_0.ArcParam.Radius, midPoint, arcTool_0.ArcParam.EndPoint, CommonEnums.eArc3PDirection.kCCW));
                     break;
                 case CommonCutLeadGuideArrowDirections.StartPointToMidPoint:
-                    _ = arcTool_0.ArcParam.StartPoint;
                     unitPoint_2 = midPoint;
                     curveTool_ = CurveTool.GetCurve(new CurveParameter(arcTool_0.ArcParam.CenterPoint, arcTool_0.ArcParam.Radius, arcTool_0.ArcParam.StartPoint, midPoint, CommonEnums.eArc3PDirection.kCCW));
                     break;
                 case CommonCutLeadGuideArrowDirections.EndPointToMidPoint:
-                    _ = arcTool_0.ArcParam.EndPoint;
                     unitPoint_2 = midPoint;
                     curveTool_ = CurveTool.GetCurve(new CurveParameter(arcTool_0.ArcParam.CenterPoint, arcTool_0.ArcParam.Radius, arcTool_0.ArcParam.EndPoint, midPoint, CommonEnums.eArc3PDirection.kCW));
                     break;
                 default:
                     break;
             }
-            CAMShapeTool? cAMShapeTool = Method6(curveTool_, double_, double_2, unitPoint_2, double_3);
-            if (cAMShapeTool != null)
-            {
-                list.Add(cAMShapeTool);
-            }
-            else
-            {
-                list = null;
-            }
-            return list;
+            return curveTool_ == null ? null : Method6(curveTool_, double_, double_2, unitPoint_2, double_3);
         }
 
-        private List<IDrawObject> GetCommonCutLeadDirectionGuide(IDrawObject selectedObject)
+        private CAMShapeTool? CreateLineDirectionMarker(LineTool lineTool_0)
         {
-            List<IDrawObject>? result = null;
-            switch (selectedObject)
-            {
-                case { ObjectType: CommonEnums.eShape.Curve }:
-                    {
-                        ArcTool arcTool_ = ArcHelper.ConvertCurveToArc(selectedObject.Clone() as CurveTool);
-                        result = Method4(arcTool_);
-                        break;
-                    }
-                case { ObjectType: CommonEnums.eShape.Line }:
-                    result = Method3(selectedObject as LineTool);
-                    break;
-                case ArcTool arc when arc.ObjectType == CommonEnums.eShape.Arc:
-                    result = Method4(arc);
-                    break;
-            }
-            return result;
-        }
-
-        private List<IDrawObject> Method3(LineTool lineTool_0)
-        {
-            List<IDrawObject>? list = [];
             double num = 10.0 * CommonConstants.MMScan;
             double num2 = 10.0 * CommonConstants.MMScan;
             int num3 = 5;
@@ -385,21 +325,11 @@ namespace SteelsCAM.CadCam
                 default:
                     break;
             }
-            CAMShapeTool cAMShapeTool = Method7(num5, num6, unitPoint_, unitPoint_2);
-            if (cAMShapeTool != null)
-            {
-                list.Add(cAMShapeTool);
-            }
-            else
-            {
-                list = null;
-            }
-            return list;
+            return Method7(num5, num6, unitPoint_, unitPoint_2);
         }
 
-        private List<IDrawObject>? Method4(ArcTool arcTool_0)
+        private CAMShapeTool? CreateArcDirectionMarker(ArcTool arcTool_0)
         {
-            List<IDrawObject>? list = [];
             double num = 10.0 * CommonConstants.MMScan;
             double num2 = 10.0 * CommonConstants.MMScan;
             int num3 = 5;
@@ -409,7 +339,6 @@ namespace SteelsCAM.CadCam
             num5 = (num5 > num) ? num : num5;
             double num6 = (arcLenght < num2) ? (num4 * arcLenght / 100.0) : num2;
             num6 = (num6 > num) ? num : num6;
-            _ = GetMidPoint(arcTool_0);
             UnitPoint midPoint2 = GetMidPoint(arcTool_0);
             CurveTool? curveTool = null;
             double num7 = 0.0;
@@ -492,6 +421,11 @@ namespace SteelsCAM.CadCam
                 default:
                     break;
             }
+            if (curveTool == null)
+            {
+                return null;
+            }
+
             UnitPoint unitPoint = CircleHelper.PointOnCircleAtAngle(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, num7);
             if (unitPoint == UnitPoint.Empty)
             {
@@ -499,44 +433,31 @@ namespace SteelsCAM.CadCam
             }
 
             UnitPoint empty = CircleHelper.PointOnCircleAtAngle(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, num8);
-            if (empty == UnitPoint.Empty)
-            {
-                return null;
-            }
-            CAMShapeTool cAMShapeTool = Method8(num6, unitPoint, empty, arcTool_0.ArcParam.CenterPoint);
-            if (cAMShapeTool != null)
-            {
-                list.Add(cAMShapeTool);
-            }
-            else
-            {
-                list = null;
-            }
-            return list;
+            return empty == UnitPoint.Empty ? null : Method8(num6, unitPoint, empty, arcTool_0.ArcParam.CenterPoint);
         }
 
         private static UnitPoint GetMidPoint(IDrawObject selectedObject)
         {
-            UnitPoint result = UnitPoint.Empty;
-            switch (selectedObject)
+            return selectedObject switch
             {
-                case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
-                    result = curve.CurveParam.ArcCenter;
-                    break;
-                case { ObjectType: CommonEnums.eShape.Line }:
-                    {
-                        LineTool? lineTool = selectedObject as LineTool;
-                        result = LineHelper.LineMidpoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
-                        break;
-                    }
-                case ArcTool arc when arc.ObjectType == CommonEnums.eShape.Arc:
-                    result = arc.ArcParam.ArcCenter;
-                    break;
-            }
-            return result;
+                CurveTool { ObjectType: CommonEnums.eShape.Curve } curve => curve.CurveParam.ArcCenter,
+                LineTool { ObjectType: CommonEnums.eShape.Line } line => LineHelper.LineMidpoint(line.LineParam.StartPoint, line.LineParam.EndPoint),
+                ArcTool { ObjectType: CommonEnums.eShape.Arc } arc => arc.ArcParam.ArcCenter,
+                _ => UnitPoint.Empty
+            };
         }
 
-        private CAMShapeTool Method5(double double_0, double double_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_2, string string_0 = "")
+        private static CAMShapeTool? CreateFilledGuideShape(List<IDrawObject> outline)
+        {
+            CAMShapeTool? guide = CAMShapeTool.CreateCAMShape(outline);
+            if (guide != null)
+            {
+                guide.DrawingFillColor = "Black";
+            }
+            return guide;
+        }
+
+        private CAMShapeTool? Method5(double double_0, double double_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_2)
         {
             List<IDrawObject> list = [];
             double num = LineHelper.LineAngle(unitPoint_0, unitPoint_1);
@@ -561,16 +482,11 @@ namespace SteelsCAM.CadCam
             list.Add(line5);
             list.Add(line6);
             list.Add(line7);
-            CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(list);
-            if (cAMShapeTool != null)
-            {
-                cAMShapeTool.DrawingFillColor = string.IsNullOrEmpty(string_0) ? "Black" : string_0;
-            }
             ArrowAngle = LineHelper.LineAngle(line2.LineParam.StartPoint, line2.LineParam.EndPoint);
-            return cAMShapeTool;
+            return CreateFilledGuideShape(list);
         }
 
-        private CAMShapeTool? Method6(CurveTool curveTool_0, double double_0, double double_1, UnitPoint unitPoint_1, double double_2, string string_0 = "")
+        private CAMShapeTool? Method6(CurveTool curveTool_0, double double_0, double double_1, UnitPoint unitPoint_1, double double_2)
         {
             List<IDrawObject> list = [];
             double arcSweepAngle = ArcHelper.GetArcSweepAngle(curveTool_0.CurveParam.Radius, double_2);
@@ -616,16 +532,11 @@ namespace SteelsCAM.CadCam
             list.Add(line3);
             list.Add(line4);
             list.Add(line5);
-            CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(list);
-            if (cAMShapeTool != null)
-            {
-                cAMShapeTool.DrawingFillColor = string.IsNullOrEmpty(string_0) ? "Black" : string_0;
-            }
             ArrowAngle = 0.0;
-            return cAMShapeTool;
+            return CreateFilledGuideShape(list);
         }
 
-        private CAMShapeTool Method7(double double_0, double double_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, string string_0 = "")
+        private CAMShapeTool? Method7(double double_0, double double_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1)
         {
             List<IDrawObject> list = [];
             double num = LineHelper.LineAngle(unitPoint_0, unitPoint_1);
@@ -639,16 +550,11 @@ namespace SteelsCAM.CadCam
             list.Add(line);
             list.Add(line2);
             list.Add(line3);
-            CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(list);
-            if (cAMShapeTool != null)
-            {
-                cAMShapeTool.DrawingFillColor = string.IsNullOrEmpty(string_0) ? "Black" : string_0;
-            }
             ArrowAngle = num;
-            return cAMShapeTool;
+            return CreateFilledGuideShape(list);
         }
 
-        private CAMShapeTool Method8(double double_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, string string_0 = "")
+        private CAMShapeTool? Method8(double double_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2)
         {
             List<IDrawObject> list = [];
             double num = LineHelper.LineAngle(unitPoint_0, unitPoint_2);
@@ -660,13 +566,8 @@ namespace SteelsCAM.CadCam
             list.Add(line);
             list.Add(line2);
             list.Add(line3);
-            CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(list);
-            if (cAMShapeTool != null)
-            {
-                cAMShapeTool.DrawingFillColor = string.IsNullOrEmpty(string_0) ? "Black" : string_0;
-            }
             ArrowAngle = 0.0;
-            return cAMShapeTool;
+            return CreateFilledGuideShape(list);
         }
     }
 }

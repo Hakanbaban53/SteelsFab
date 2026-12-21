@@ -860,7 +860,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     item.OperationMode.Mode = CommonEnums.eOperationMode.Cutting;
                 }
             }
-            CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(list_1);
+            CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(list_1);
             if (cAMShapeTool != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
             {
                 CloseShapeTool closedShapeOuterLayer = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
@@ -918,7 +918,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     continue;
                 }
-                LoopSetting loopSetting = LoopHelper.GetLoopSetting(item);
+                LoopSetting? loopSetting = LoopHelper.GetLoopSetting(item);
                 if (loopSetting == null)
                 {
                     continue;

@@ -1117,7 +1117,7 @@ namespace SteelsCAM.Desktop
             List<CAMShapeTool> list6 = [];
             foreach (List<CloseShapeTool> item in list)
             {
-                CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape([.. item.Where(closeShapeTool_0 => closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting).SelectMany(closeShapeTool_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects)]);
+                CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape([.. item.Where(closeShapeTool_0 => closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting).SelectMany(closeShapeTool_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects)]);
                 if (cAMShapeTool != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
                 {
                     list6.Add(cAMShapeTool);
@@ -1795,8 +1795,8 @@ namespace SteelsCAM.Desktop
                 list_2 = list_3;
                 return null;
             }
-            list_3 = list_3.FilterIdrawObjectsForInsertTool();
-            _ = list_3.RemoveAll(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Insert or CommonEnums.eShape.Dimension);
+            list_3 = [.. list_3.FilterIdrawObjectsForInsertTool().Where(shape => shape.ObjectType is not
+                (CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Insert or CommonEnums.eShape.Dimension))];
             list_3 = method_59(ShapeHelper.ConvertSplinesToPolylines(list_3, CurrentConfiguration.MeasurementUnit));
             list_3 = CorrectContourCommand.CorrectShapesForCam(list_3);
             list_3 = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(list_3, bool0: false);
@@ -1850,8 +1850,8 @@ namespace SteelsCAM.Desktop
                 list_3 = list_2;
                 return null;
             }
-            list_2 = list_2.FilterIdrawObjectsForInsertTool();
-            list_2 = list_2.ExcludeDrawingObjects(CommonEnums.eShape.MText, CommonEnums.eShape.Text, CommonEnums.eShape.Insert, CommonEnums.eShape.Dimension);
+            list_2 = [.. list_2.FilterIdrawObjectsForInsertTool().Where(shape => shape.ObjectType is not
+                (CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Insert or CommonEnums.eShape.Dimension))];
             list_2 = method_59(ShapeHelper.ConvertSplinesToPolylines(list_2, CurrentConfiguration.MeasurementUnit));
             list_2 = CorrectContourCommand.CorrectShapesForCam(list_2);
             list_2 = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(list_2, bool0: false);

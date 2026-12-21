@@ -221,7 +221,7 @@ namespace SteelsCAM.Desktop
                 {
                     return;
                 }
-                CAMShapeTool offset = null;
+                CAMShapeTool? offset = null;
                 if (mode == StandardPartWindowMode.CAM)
                 {
                     double double_ = Configuration.GetConfiguration().CuttingOffset / 2.0;

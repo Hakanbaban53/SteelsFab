@@ -1,275 +1,159 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.Command;
+using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public static class CommonCutLeadPatternSelectionHelper
     {
-        public class LeadObjectDetail
+        internal sealed class LeadObjectDetail
         {
-            [field: CompilerGenerated]
-            public Guid LeadGroupId
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public Guid LeadGroupId { get; init; }
 
-            [field: CompilerGenerated]
-            public IDrawObject LeadObject
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required IDrawObject LeadObject { get; init; }
 
-            [field: CompilerGenerated]
-            public GuideTool LeadDirectionGuideArrow
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public GuideTool? LeadDirectionGuideArrow { get; init; }
         }
 
-        public class CommonCutLeadDetail
+        internal sealed class CommonCutLeadDetail
         {
-            [field: CompilerGenerated]
-            public int CommonCutGroupId
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public int CommonCutGroupId { get; init; }
 
-            [field: CompilerGenerated]
-            public List<LeadObjectDetail> LeadObjects
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public List<LeadObjectDetail> LeadObjects { get; } = [];
         }
 
-        private class Class780
+        private sealed class PatternEdge
         {
-            [CompilerGenerated]
-            private UnitPoint unitPoint_0;
+            public required IDrawObject Geometry { get; init; }
 
-            [field: CompilerGenerated]
-            public IDrawObject IDrawObject_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public CommonCutLeadGuideArrowDirections Direction { get; init; }
 
-            [field: CompilerGenerated]
-            public CommonCutLeadGuideArrowDirections CommonCutLeadGuideArrowDirections_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            public UnitPoint UnitPoint_0
-            {
-                [CompilerGenerated]
-                get => unitPoint_0; [CompilerGenerated]
-                set => unitPoint_0 = value;
-            }
-
-            [field: CompilerGenerated]
-            public bool Boolean_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public bool IsGenerated { get; init; }
         }
 
-        private class Class781
+        private sealed class PatternPath
         {
-            public bool bool_0 = true;
+            public bool NeedsContinuation { get; set; } = true;
 
-            [field: CompilerGenerated]
-            public List<Class780> List_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required List<PatternEdge> Edges { get; init; }
         }
 
         internal static List<CommonCutLeadDetail> CommonCutLeadDetailList { get; } = [];
 
-        private static readonly List<Class781> list_0 = [];
+        private static readonly List<PatternPath> candidatePaths = [];
 
-        private static Guid guid_0 = Guid.Empty;
-        [CompilerGenerated]
-        private static UnitPoint unitPoint_0;
+        private static Guid guid_0;
 
-        [field: CompilerGenerated]
-        public static List<IDrawObject> HitList
+        private static List<CloseShapeTool> outerContours = [];
+
+        private static List<IDrawObject> availableEdges = [];
+
+        private static List<List<IDrawObject>> loops = [];
+
+        private static CommonCutLeadDetail? activePattern;
+
+        internal static bool Initialize(IReadOnlyList<IDrawObject>? hits)
         {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
-        [field: CompilerGenerated]
-        private static CommonCanvas MCurrentCanvas
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
-        private static UnitPoint MMousePoint
-        {
-            [CompilerGenerated]
-            get => unitPoint_0; [CompilerGenerated]
-            set => unitPoint_0 = value;
-        }
-
-        [field: CompilerGenerated]
-        private static List<CAMShapeTool>? MCommonCutShape
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
-        [field: CompilerGenerated]
-        private static List<CloseShapeTool>? MCommonCutOuterCloseShapes
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
-        [field: CompilerGenerated]
-        private static IDrawObject? MCurrentObject
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
-        [field: CompilerGenerated]
-        private static List<IDrawObject>? MAllDrawingObjects
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
-        [field: CompilerGenerated]
-        private static List<List<IDrawObject>>? MAllLoopObjects
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
-        [field: CompilerGenerated]
-        private static CommonCutLeadDetail? MCommonCutLeadDetail
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
-        public static bool Initialize(CommonCanvas wpfcommonCanvas1, List<IDrawObject> list6, UnitPoint unitPoint1)
-        {
-            if (list6 != null && list6.Count != 0)
-            {
-                MCurrentCanvas = wpfcommonCanvas1;
-                MMousePoint = unitPoint1;
-                SetNewLeadGroupId();
-                return Smethod3(list6);
-            }
-            return false;
-        }
-
-        public static bool ProcessInitialObjectSelection(UnitPoint unitPoint1)
-        {
-            if (MCommonCutShape == null)
+            List<CloseShapeTool> contours = [];
+            int groupId = CommonConstants.DefaultCommonCutGroupId;
+            if (hits == null || hits.Count == 0)
             {
                 return false;
             }
-            if (MCommonCutOuterCloseShapes != null && MCommonCutOuterCloseShapes.Count != 0)
+
+            foreach (IDrawObject hit in hits)
             {
-                if (!Smethod5(unitPoint1))
+                if (hit is not CAMShapeTool part || part.CommoncutGroupId == CommonConstants.DefaultCommonCutGroupId)
                 {
                     return false;
                 }
-                MMousePoint = unitPoint1;
-                IDrawObject? drawObject = null;
-                List<IDrawObject> list = [.. MAllDrawingObjects];
-                foreach (IDrawObject item in list)
+
+                if (contours.Count == 0)
                 {
-                    if (item.PointInObject(MCurrentCanvas, MMousePoint))
-                    {
-                        drawObject = item;
-                        break;
-                    }
+                    groupId = part.CommoncutGroupId;
                 }
-                return drawObject != null && drawObject.OperationMode.Mode != CommonEnums.eOperationMode.Loop && !Smethod13(drawObject) && Smethod15(drawObject);
+                contours.Add(part.CAMShapeParam.ClosedShapeOuterLayer);
             }
-            return false;
+
+            SetNewLeadGroupId();
+            candidatePaths.Clear();
+            outerContours = contours;
+            availableEdges = [.. contours.SelectMany(contour => contour.CloseShapeParam.DrawingObjects)
+                .Where(edge => edge.ObjectType != CommonEnums.eShape.Line || edge.OperationMode.Mode != CommonEnums.eOperationMode.CommoncutIgnore)];
+            loops = Smethod11(availableEdges);
+            activePattern = CommonCutLeadDetailList.Find(pattern => pattern.CommonCutGroupId == groupId)
+                ?? new CommonCutLeadDetail { CommonCutGroupId = groupId };
+            return true;
         }
 
-        public static void ProcessObject(UnitPoint unitPoint1, CommonEnums.eShape eShape0)
+        internal static bool ProcessInitialObjectSelection(CommonCanvas canvas, IReadOnlyList<IDrawObject>? hits, UnitPoint point)
         {
-            if (!Smethod5(unitPoint1))
+            if (activePattern == null || !ContinueCurrentSelection(canvas, hits, point))
+            {
+                return false;
+            }
+
+            IDrawObject? edge = availableEdges.Find(candidate => candidate.PointInObject(canvas, point));
+            if (edge == null || edge.OperationMode.Mode == CommonEnums.eOperationMode.Loop || Smethod13(edge))
+            {
+                return false;
+            }
+
+            ClearSelectionGuides(canvas);
+            AddGuide(canvas, GuideTool.GetGuide(new GuideParameter(edge, CommonEnums.GuideType.CommonCutLeadGuide,
+                CommonCutLeadGuideArrowDirections.MidPointToStartPoint)));
+            AddGuide(canvas, GuideTool.GetGuide(new GuideParameter(edge, CommonEnums.GuideType.CommonCutLeadGuide,
+                CommonCutLeadGuideArrowDirections.MidPointToEndPoint)));
+            return true;
+        }
+
+        internal static void ProcessObject(CommonCanvas canvas, IReadOnlyList<IDrawObject>? hits, UnitPoint point)
+        {
+            if (activePattern == null || !ContinueCurrentSelection(canvas, hits, point))
             {
                 return;
             }
-            GuideTool? guideTool = Smethod18(unitPoint1, eShape0);
-            if (guideTool != null)
+
+            GuideTool? guide = FindGuide(canvas, point);
+            if (guide?.GuideParam.SelectedObject is not IDrawObject edge)
             {
-                Class781? @class = Smethod33(guideTool.GuideParam.SelectedObject, list_0);
-                if (@class != null)
-                {
-                    MCurrentObject = @class.List_0.Last().IDrawObject_0;
-                    Smethod31(@class);
-                }
-                else
-                {
-                    MCurrentObject = guideTool.GuideParam.SelectedObject;
-                    Smethod32(guideTool.GuideParam.SelectedObject, guideTool.GuideParam.ArrowDirection);
-                }
-                Smethod16(MCurrentObject, guideTool.GuideParam.ArrowDirection);
+                return;
             }
+
+            CommonCutLeadGuideArrowDirections direction = guide.GuideParam.ArrowDirection;
+            PatternPath? path = candidatePaths.Find(candidate => candidate.Edges.Any(item => item.Geometry.Id == edge.Id));
+            if (path != null)
+            {
+                edge = path.Edges[^1].Geometry;
+                CommitPath(canvas, path);
+            }
+            else
+            {
+                CommitEdge(canvas, edge, direction, edge.ShapeParam.IsGenerated);
+                StorePattern();
+            }
+            Smethod16(canvas, edge, direction);
         }
 
-        public static void ModifyMouseCursor(UnitPoint unitPoint1, CommonEnums.eShape eShape0)
+        internal static void ModifyMouseCursor(CommonCanvas canvas, UnitPoint point)
         {
-            CommonCutGuideHelper.SetArrowCursor(MCurrentCanvas);
-            foreach (IDrawObject item in MCurrentCanvas.DataModel.InformerLayer.Objects.Where(idrawObject_0 => idrawObject_0.ObjectType == eShape0).ToList())
+            CommonCutGuideHelper.SetArrowCursor(canvas);
+            if (FindGuide(canvas, point) != null)
             {
-                if (CommonCutGuideHelper.IsMousePointInArrowRange(item as GuideTool, unitPoint1))
-                {
-                    CommonCutGuideHelper.SetHandCursor(MCurrentCanvas);
-                    break;
-                }
+                CommonCutGuideHelper.SetHandCursor(canvas);
             }
         }
 
         public static void Reset()
         {
-            MMousePoint = UnitPoint.Empty;
-            MCommonCutShape = null;
-            MCommonCutOuterCloseShapes = null;
-            MCurrentObject = null;
-            MAllDrawingObjects = null;
-            MAllLoopObjects = null;
-            MCommonCutLeadDetail = null;
+            candidatePaths.Clear();
+            outerContours.Clear();
+            availableEdges.Clear();
+            loops.Clear();
+            activePattern = null;
             SetNewLeadGroupId();
         }
 
@@ -281,22 +165,21 @@ namespace SteelsCAM.CadCam.Command
         public static void ClearCommonCutPattern()
         {
             CommonCutLeadDetailList.Clear();
+            Reset();
         }
 
-        public static void DeleteCommonCutPattern(CommonCanvas wpfcommonCanvas1, List<CAMShapeTool> list6)
+        public static void DeleteCommonCutPattern(CommonCanvas wpfcommonCanvas1, IReadOnlyList<CAMShapeTool> list6)
         {
             if (CommonCutLeadDetailList.Count == 0)
             {
                 return;
             }
+            ArgumentNullException.ThrowIfNull(wpfcommonCanvas1);
+            ArgumentNullException.ThrowIfNull(list6);
             List<int> list = [.. list6.Select(camshapeTool_0 => camshapeTool_0.CommoncutGroupId).Distinct()];
-            if (list == null)
-            {
-                return;
-            }
             foreach (int int_0 in list)
             {
-                if (int_0 == -1)
+                if (int_0 == CommonConstants.DefaultCommonCutGroupId)
                 {
                     continue;
                 }
@@ -307,7 +190,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 foreach (LeadObjectDetail leadObject in commonCutLeadDetail.LeadObjects)
                 {
-                    GuideTool.RemoveGuideFromCanvas(wpfcommonCanvas1, leadObject.LeadDirectionGuideArrow);
+                    RemoveDirectionGuide(wpfcommonCanvas1, leadObject.LeadDirectionGuideArrow);
                 }
                 _ = CommonCutLeadDetailList.Remove(commonCutLeadDetail);
             }
@@ -318,164 +201,50 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        public static bool IsPatternExist(List<CAMShapeTool> list6)
+        public static bool IsPatternExist(IReadOnlyList<CAMShapeTool> list6)
         {
-            if (CommonCutLeadDetailList.Count != 0)
-            {
-                List<int> list = [.. list6.Select(camshapeTool_0 => camshapeTool_0.CommoncutGroupId).Distinct()];
-                if (list == null)
-                {
-                    return false;
-                }
-                foreach (int int_0 in list)
-                {
-                    if (int_0 != -1 && CommonCutLeadDetailList.Any(commonCutLeadDetail_0 => commonCutLeadDetail_0.CommonCutGroupId == int_0))
-                    {
-                        return true;
-                    }
-                }
-                return false;
-            }
-            return false;
+            ArgumentNullException.ThrowIfNull(list6);
+            return CommonCutLeadDetailList.Count != 0
+                && list6.Any(part => part.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId
+                    && CommonCutLeadDetailList.Exists(pattern => pattern.CommonCutGroupId == part.CommoncutGroupId));
         }
 
-        private static bool Smethod3(List<IDrawObject> list_6)
+        private static bool ContinueCurrentSelection(CommonCanvas canvas, IReadOnlyList<IDrawObject>? hits, UnitPoint point)
         {
-            MCommonCutShape = [];
-            foreach (IDrawObject item in list_6)
-            {
-                CAMShapeTool? cAMShapeTool = item as CAMShapeTool;
-                if (cAMShapeTool.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
-                {
-                    MCommonCutShape.Add(cAMShapeTool);
-                    continue;
-                }
-                MCommonCutShape.Clear();
-                return false;
-            }
-            MCommonCutLeadDetail = Smethod4();
-            return MCommonCutLeadDetail != null && Smethod9();
-        }
-
-        private static CommonCutLeadDetail? Smethod4()
-        {
-            if (MCommonCutShape != null && MCommonCutShape.Count != 0)
-            {
-                int int_0 = MCommonCutShape.FirstOrDefault().CommoncutGroupId;
-                CommonCutLeadDetail? commonCutLeadDetail = CommonCutLeadDetailList.FirstOrDefault(commonCutLeadDetail_0 => commonCutLeadDetail_0.CommonCutGroupId == int_0);
-                if (commonCutLeadDetail == null)
-                {
-                    CommonCutLeadDetail commonCutLeadDetail2 = new()
-                    {
-                        CommonCutGroupId = int_0,
-                        LeadObjects = []
-                    };
-                    commonCutLeadDetail = commonCutLeadDetail2;
-                }
-                return commonCutLeadDetail;
-            }
-            return null;
-        }
-
-        private static bool Smethod5(UnitPoint unitPoint_1)
-        {
-            if (Smethod6(unitPoint_1))
+            if (outerContours.Exists(contour => contour.IsPointInside(point)) || hits == null || hits.Count == 0)
             {
                 return true;
             }
-            if (HitList != null && HitList.Count != 0)
-            {
-                CommonCutGuideHelper.SetArrowCursor(MCurrentCanvas);
-                GuideTool.RemoveGuideFromCanvas(MCurrentCanvas, CommonEnums.eShape.CommonCutLeadGuide);
-                if (HitList.Any(idrawObject_1 => (idrawObject_1 as CAMShapeTool).CommoncutGroupId == CommonConstants.DefaultCommonCutGroupId))
-                {
-                    Reset();
-                    (MCurrentCanvas.CurrentCommand as CommonCutLeadPatternSelectionCommand).ModifyCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-                    return false;
-                }
-                _ = Initialize(MCurrentCanvas, HitList, unitPoint_1);
-                (MCurrentCanvas.CurrentCommand as CommonCutLeadPatternSelectionCommand).ModifyCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-                return false;
-            }
-            return true;
-        }
 
-        private static bool Smethod6(UnitPoint unitPoint_1)
-        {
-            if (MCommonCutOuterCloseShapes != null && MCommonCutOuterCloseShapes.Count != 0)
+            CommonCutGuideHelper.SetArrowCursor(canvas);
+            ClearSelectionGuides(canvas);
+            bool initialized = Initialize(hits);
+            if (!initialized)
             {
-                foreach (CloseShapeTool mCommonCutOuterCloseShape in MCommonCutOuterCloseShapes)
-                {
-                    if (mCommonCutOuterCloseShape.IsPointInside(unitPoint_1))
-                    {
-                        return true;
-                    }
-                }
-                return false;
+                Reset();
             }
+            (canvas.CurrentCommand as CommonCutLeadPatternSelectionCommand)?.ModifyCommandStatus(initialized
+                ? CommandEnums.CommandStatusExtended.Step2
+                : CommandEnums.CommandStatusExtended.Step1);
             return false;
         }
 
-        private static bool Smethod7()
+        private static void StorePattern()
         {
-            if (MCommonCutLeadDetail == null)
+            if (activePattern is not { } pattern)
             {
-                return false;
+                return;
             }
-            if (CommonCutLeadDetailList.Count == 0)
+
+            int index = CommonCutLeadDetailList.FindIndex(existing => existing.CommonCutGroupId == pattern.CommonCutGroupId);
+            if (index < 0)
             {
-                CommonCutLeadDetailList.Add(MCommonCutLeadDetail);
+                CommonCutLeadDetailList.Add(pattern);
             }
             else
             {
-                if (CommonCutLeadDetailList.Any(commonCutLeadDetail_1 => commonCutLeadDetail_1.CommonCutGroupId == MCommonCutLeadDetail.CommonCutGroupId))
-                {
-                    int index = CommonCutLeadDetailList.IndexOf(CommonCutLeadDetailList.FirstOrDefault(commonCutLeadDetail_1 => commonCutLeadDetail_1.CommonCutGroupId == MCommonCutLeadDetail.CommonCutGroupId));
-                    _ = CommonCutLeadDetailList.Remove(CommonCutLeadDetailList.FirstOrDefault(commonCutLeadDetail_1 => commonCutLeadDetail_1.CommonCutGroupId == MCommonCutLeadDetail.CommonCutGroupId));
-                    CommonCutLeadDetailList.Insert(index, MCommonCutLeadDetail);
-                    return true;
-                }
-                CommonCutLeadDetailList.Add(MCommonCutLeadDetail);
+                CommonCutLeadDetailList[index] = pattern;
             }
-            return true;
-        }
-
-        private static bool Smethod9()
-        {
-            if (MCommonCutShape == null)
-            {
-                return false;
-            }
-            if (MCommonCutOuterCloseShapes == null)
-            {
-                MCommonCutOuterCloseShapes = [];
-            }
-            else
-            {
-                MCommonCutOuterCloseShapes.Clear();
-            }
-            foreach (CAMShapeTool item in MCommonCutShape)
-            {
-                MCommonCutOuterCloseShapes.Add(item.CAMShapeParam.ClosedShapeOuterLayer);
-            }
-            MAllDrawingObjects = Smethod10(CommonEnums.eOperationMode.CommoncutIgnore);
-            MAllLoopObjects = Smethod11(MAllDrawingObjects);
-            return true;
-        }
-
-        private static List<IDrawObject>? Smethod10(CommonEnums.eOperationMode eOperationMode_0)
-        {
-            if (MCommonCutShape == null)
-            {
-                return null;
-            }
-            List<IDrawObject> list = [];
-            foreach (CAMShapeTool item in MCommonCutShape)
-            {
-                list.AddRange(item.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects);
-                _ = list.RemoveAll(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Line && idrawObject_0.OperationMode.Mode == eOperationMode_0);
-            }
-            return list;
         }
 
         private static List<List<IDrawObject>> Smethod11(List<IDrawObject> list_6)
@@ -502,145 +271,124 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        private static void Smethod12(GuideTool? guideTool_0)
+        internal static void ClearSelectionGuides(CommonCanvas canvas)
         {
-            if (guideTool_0 != null)
+            GuideTool.RemoveGuideFromCanvas(canvas, CommonEnums.eShape.CommonCutLeadGuide);
+            ICanvasLayer layer = canvas.DataModel.InformerLayer;
+            layer.DeleteObjects(layer.Objects.Where(edge => edge.ObjectType == CommonEnums.eShape.CommonCutLeadGuide));
+        }
+
+        internal static void RemoveDirectionGuide(CommonCanvas canvas, GuideTool? guide)
+        {
+            ICanvasLayer layer = canvas.DataModel.InformerLayer;
+            if (guide != null && ReferenceEquals(guide.ShapeParam.Layer, layer))
             {
-                MCurrentCanvas.DataModel.InformerLayer.AddObject(guideTool_0);
-                MCurrentCanvas.DoInvalidate();
+                layer.DeleteObject(guide);
             }
         }
 
-        private static bool Smethod13(IDrawObject idrawObject_1)
+        private static void AddGuide(CommonCanvas canvas, GuideTool? guide)
         {
-            return idrawObject_1 == null || (MCommonCutLeadDetail != null && MCommonCutLeadDetail.LeadObjects != null && MCommonCutLeadDetail.LeadObjects.Count != 0 && MCommonCutLeadDetail.LeadObjects.Any(leadObjectDetail_0 => leadObjectDetail_0.LeadObject.Id == idrawObject_1.Id));
-        }
-
-        private static bool Smethod15(IDrawObject? idrawObject_1)
-        {
-            if (idrawObject_1 == null)
+            if (guide != null)
             {
-                return false;
+                canvas.DataModel.InformerLayer.AddObject(guide);
+                canvas.DoInvalidate();
             }
-            GuideTool.RemoveGuideFromCanvas(MCurrentCanvas, CommonEnums.eShape.CommonCutLeadGuide);
-            GuideTool guide = GuideTool.GetGuide(new GuideParameter(idrawObject_1, CommonEnums.GuideType.CommonCutLeadGuide, CommonCutLeadGuideArrowDirections.MidPointToStartPoint));
-            Smethod12(guide);
-            guide = GuideTool.GetGuide(new GuideParameter(idrawObject_1, CommonEnums.GuideType.CommonCutLeadGuide, CommonCutLeadGuideArrowDirections.MidPointToEndPoint));
-            Smethod12(guide);
-            return true;
         }
 
-        private static void Smethod16(IDrawObject? idrawObject_1, CommonCutLeadGuideArrowDirections commonCutLeadGuideArrowDirections_0)
+        private static bool Smethod13(IDrawObject edge)
         {
-            if (idrawObject_1 == null)
+            return activePattern?.LeadObjects.Exists(item => item.LeadObject.Id == edge.Id) == true;
+        }
+
+        private static void Smethod16(CommonCanvas canvas, IDrawObject edge, CommonCutLeadGuideArrowDirections direction)
+        {
+            UnitPoint endpoint = Smethod19(edge, direction);
+            if (endpoint == UnitPoint.Empty)
             {
                 return;
             }
-            MCurrentObject = idrawObject_1;
-            UnitPoint unitPoint = Smethod19(idrawObject_1, commonCutLeadGuideArrowDirections_0);
-            if (unitPoint == UnitPoint.Empty)
+
+            List<PatternPath> paths = Smethod24(Smethod23(Smethod20(endpoint)));
+            if (Smethod17(edge, direction, paths) is { } loopPath)
             {
+                paths = Smethod24([loopPath]);
+            }
+            candidatePaths.Clear();
+            candidatePaths.AddRange(paths);
+
+            if (paths.Count == 0)
+            {
+                SetNewLeadGroupId();
+                (canvas.CurrentCommand as CommonCutLeadPatternSelectionCommand)?.ModifyCommandStatus(CommandEnums.CommandStatusExtended.Step2);
+                ClearSelectionGuides(canvas);
                 return;
             }
-            List<Class780> list = Smethod20(unitPoint);
-            if (list != null && list.Count != 0)
+
+            if (paths.Count == 1)
             {
-                List<Class781> list2 = Smethod23(list);
-                if (list2 != null && list2.Count != 0)
-                {
-                    list2 = Smethod24(list2);
-                    Class781? @class = Smethod17(idrawObject_1, commonCutLeadGuideArrowDirections_0, list2);
-                    if (@class != null)
-                    {
-                        list2.Clear();
-                        list2.Add(@class);
-                        list2 = Smethod24(list2);
-                    }
-                    list_0.Clear();
-                    list_0.AddRange(list2);
-                    if (list2 != null && list2.Count != 0)
-                    {
-                        if (list2 != null && list2.Count != 1)
-                        {
-                            GuideTool.RemoveGuideFromCanvas(MCurrentCanvas, CommonEnums.eShape.CommonCutLeadGuide);
-                            {
-                                foreach (Class781 item in list2)
-                                {
-                                    foreach (Class780 item2 in item.List_0)
-                                    {
-                                        if (!item2.IDrawObject_0.ShapeParam.IsGenerated && item2.IDrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Loop)
-                                        {
-                                            GuideTool guide = GuideTool.GetGuide(new GuideParameter(item2.IDrawObject_0, CommonEnums.GuideType.CommonCutLeadGuide, item2.CommonCutLeadGuideArrowDirections_0));
-                                            if (guide != null)
-                                            {
-                                                Smethod12(guide);
-                                            }
-                                        }
-                                    }
-                                }
-                                return;
-                            }
-                        }
-                        Smethod31(list2.First());
-                        Smethod16(list2.First().List_0.Last().IDrawObject_0, list2.First().List_0.Last().CommonCutLeadGuideArrowDirections_0);
-                    }
-                    else
-                    {
-                        Smethod34();
-                    }
-                }
-                else
-                {
-                    Smethod34();
-                }
+                PatternPath path = paths[0];
+                PatternEdge tail = path.Edges[^1];
+                CommitPath(canvas, path);
+                Smethod16(canvas, tail.Geometry, tail.Direction);
+                return;
             }
-            else
+
+            ClearSelectionGuides(canvas);
+            foreach (PatternPath path in paths)
             {
-                Smethod34();
+                foreach (PatternEdge item in path.Edges)
+                {
+                    if (!item.Geometry.ShapeParam.IsGenerated && item.Geometry.OperationMode.Mode != CommonEnums.eOperationMode.Loop)
+                    {
+                        AddGuide(canvas, GuideTool.GetGuide(new GuideParameter(item.Geometry,
+                            CommonEnums.GuideType.CommonCutLeadGuide, item.Direction)));
+                    }
+                }
             }
         }
 
-        private static Class781? Smethod17(IDrawObject idrawObject_1, CommonCutLeadGuideArrowDirections commonCutLeadGuideArrowDirections_0, List<Class781> list_6)
+        private static PatternPath? Smethod17(IDrawObject idrawObject_1, CommonCutLeadGuideArrowDirections commonCutLeadGuideArrowDirections_0, List<PatternPath> list_6)
         {
             if (list_6.Count < 2)
             {
                 return null;
             }
-            if (list_6.Any(class781_0 => class781_0.List_0.Any(class2 => class2.IDrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Loop)))
+            if (list_6.Any(class781_0 => class781_0.Edges.Any(class2 => class2.Geometry.OperationMode.Mode == CommonEnums.eOperationMode.Loop)))
             {
-                foreach (Class781 item in list_6)
+                foreach (PatternPath item in list_6)
                 {
-                    foreach (Class780 item2 in item.List_0)
+                    foreach (PatternEdge item2 in item.Edges)
                     {
-                        if (item2.IDrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Loop)
+                        if (item2.Geometry.OperationMode.Mode != CommonEnums.eOperationMode.Loop)
                         {
                             continue;
                         }
-                        List<IDrawObject>? list = Smethod28(item2.IDrawObject_0, item2.CommonCutLeadGuideArrowDirections_0);
+                        List<IDrawObject>? list = Smethod28(item2.Geometry, item2.Direction);
                         if (list == null || list.Count == 0)
                         {
                             continue;
                         }
-                        List<Class780> list2 = [];
-                        Class780? @class = null;
+                        List<PatternEdge> list2 = [];
+                        PatternEdge? @class = null;
                         UnitPoint unitPoint_ = Smethod19(idrawObject_1, commonCutLeadGuideArrowDirections_0);
                         foreach (IDrawObject item3 in list)
                         {
-                            if (!(item3.Id == item2.IDrawObject_0.Id))
+                            if (!(item3.Id == item2.Geometry.Id))
                             {
                                 @class = Smethod22(unitPoint_, item3);
                                 if (@class != null)
                                 {
                                     list2.Add(@class);
-                                    unitPoint_ = Smethod19(@class.IDrawObject_0, @class.CommonCutLeadGuideArrowDirections_0);
+                                    unitPoint_ = Smethod19(@class.Geometry, @class.Direction);
                                 }
                             }
                         }
-                        foreach (Class780 class780_0 in list2)
+                        foreach (PatternEdge class780_0 in list2)
                         {
-                            if (!Smethod30(class780_0, list_6) && !Smethod13(class780_0.IDrawObject_0) && !item.List_0.Any(class2 => class2.IDrawObject_0.Id == class780_0.IDrawObject_0.Id))
+                            if (!Smethod30(class780_0, list_6) && !Smethod13(class780_0.Geometry) && !item.Edges.Any(class2 => class2.Geometry.Id == class780_0.Geometry.Id))
                             {
-                                item.List_0.Add(class780_0);
+                                item.Edges.Add(class780_0);
                             }
                         }
                         return item;
@@ -650,266 +398,146 @@ namespace SteelsCAM.CadCam.Command
             return null;
         }
 
-        private static GuideTool? Smethod18(UnitPoint unitPoint_1, CommonEnums.eShape eShape_0)
+        private static GuideTool? FindGuide(CommonCanvas canvas, UnitPoint point)
         {
-            foreach (IDrawObject item in MCurrentCanvas.DataModel.InformerLayer.Objects.Where(idrawObject_0 => idrawObject_0.ObjectType == eShape_0).ToList())
+            return canvas.DataModel.InformerLayer.Objects.OfType<GuideTool>()
+                .FirstOrDefault(guide => guide.ObjectType == CommonEnums.eShape.CommonCutLeadGuide
+                    && CommonCutGuideHelper.IsMousePointInArrowRange(guide, point));
+        }
+
+        private static (UnitPoint Start, UnitPoint End)? GetEndpoints(IDrawObject edge)
+        {
+            return edge switch
             {
-                GuideTool? guideTool = item as GuideTool;
-                if (CommonCutGuideHelper.IsMousePointInArrowRange(guideTool, unitPoint_1))
+                LineTool { ObjectType: CommonEnums.eShape.Line } line => (line.LineParam.StartPoint, line.LineParam.EndPoint),
+                CurveTool { ObjectType: CommonEnums.eShape.Curve } curve => (curve.CurveParam.StartPoint, curve.CurveParam.EndPoint),
+                ArcTool { ObjectType: CommonEnums.eShape.Arc } arc => (arc.ArcParam.StartPoint, arc.ArcParam.EndPoint),
+                _ => null
+            };
+        }
+
+        private static UnitPoint Smethod19(IDrawObject edge, CommonCutLeadGuideArrowDirections direction)
+        {
+            (UnitPoint Start, UnitPoint End)? endpoints = GetEndpoints(edge);
+            return direction switch
+            {
+                CommonCutLeadGuideArrowDirections.MidPointToEndPoint or CommonCutLeadGuideArrowDirections.StartPointToMidPoint
+                    => endpoints?.End ?? UnitPoint.Empty,
+                CommonCutLeadGuideArrowDirections.MidPointToStartPoint or CommonCutLeadGuideArrowDirections.EndPointToMidPoint
+                    => endpoints?.Start ?? UnitPoint.Empty,
+                _ => UnitPoint.Empty
+            };
+        }
+
+        private static List<PatternEdge> Smethod20(UnitPoint point, IDrawObject? excludedEdge = null)
+        {
+            List<PatternEdge> connected = [];
+            foreach (IDrawObject edge in availableEdges)
+            {
+                if ((excludedEdge == null || excludedEdge.Id != edge.Id) && Smethod22(point, edge) is { } connection)
                 {
-                    return guideTool;
+                    connected.Add(connection);
                 }
             }
-            return null;
+            return connected;
         }
 
-        private static UnitPoint Smethod19(IDrawObject idrawObject_1, CommonCutLeadGuideArrowDirections commonCutLeadGuideArrowDirections_0)
+        private static PatternEdge? Smethod22(UnitPoint point, IDrawObject edge)
         {
-            UnitPoint result = UnitPoint.Empty;
-            switch (idrawObject_1)
+            if (GetEndpoints(edge) is not { } endpoints)
             {
-                case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
-                    {
-                        CurveTool curveTool = curve;
-                        switch (commonCutLeadGuideArrowDirections_0)
-                        {
-                            case CommonCutLeadGuideArrowDirections.MidPointToEndPoint:
-                            case CommonCutLeadGuideArrowDirections.StartPointToMidPoint:
-                                result = curveTool.CurveParam.EndPoint;
-                                break;
-                            case CommonCutLeadGuideArrowDirections.MidPointToStartPoint:
-                            case CommonCutLeadGuideArrowDirections.EndPointToMidPoint:
-                                result = curveTool.CurveParam.StartPoint;
-                                break;
-                            default:
-                                break;
-                        }
-                        break;
-                    }
-                case { ObjectType: CommonEnums.eShape.Line }:
-                    {
-                        LineTool? lineTool = idrawObject_1 as LineTool;
-                        switch (commonCutLeadGuideArrowDirections_0)
-                        {
-                            case CommonCutLeadGuideArrowDirections.MidPointToEndPoint:
-                            case CommonCutLeadGuideArrowDirections.StartPointToMidPoint:
-                                result = lineTool.LineParam.EndPoint;
-                                break;
-                            case CommonCutLeadGuideArrowDirections.MidPointToStartPoint:
-                            case CommonCutLeadGuideArrowDirections.EndPointToMidPoint:
-                                result = lineTool.LineParam.StartPoint;
-                                break;
-                            default:
-                                break;
-                        }
-                        break;
-                    }
-                case ArcTool arc when arc.ObjectType == CommonEnums.eShape.Arc:
-                    {
-                        ArcTool arcTool = arc;
-                        switch (commonCutLeadGuideArrowDirections_0)
-                        {
-                            case CommonCutLeadGuideArrowDirections.MidPointToEndPoint:
-                            case CommonCutLeadGuideArrowDirections.StartPointToMidPoint:
-                                result = arcTool.ArcParam.EndPoint;
-                                break;
-                            case CommonCutLeadGuideArrowDirections.MidPointToStartPoint:
-                            case CommonCutLeadGuideArrowDirections.EndPointToMidPoint:
-                                result = arcTool.ArcParam.StartPoint;
-                                break;
-                            default:
-                                break;
-                        }
-                        break;
-                    }
+                return null;
             }
-            return result;
-        }
 
-        private static List<Class780> Smethod20(UnitPoint unitPoint_1, IDrawObject? idrawObject_1 = null)
-        {
-            return Smethod21(MAllDrawingObjects, unitPoint_1, idrawObject_1);
-        }
-
-        private static List<Class780> Smethod21(List<IDrawObject> list_6, UnitPoint unitPoint_1, IDrawObject? idrawObject_1 = null)
-        {
-            List<Class780> list = [];
-            foreach (IDrawObject item in list_6)
+            double tolerance = CommonConstants.CamCorrectCountourTolerance;
+            CommonCutLeadGuideArrowDirections direction;
+            if (point.IsConnected(endpoints.End, tolerance))
             {
-                if (idrawObject_1 == null || !(item.Id == idrawObject_1.Id))
+                direction = CommonCutLeadGuideArrowDirections.EndPointToMidPoint;
+            }
+            else if (point.IsConnected(endpoints.Start, tolerance))
+            {
+                direction = CommonCutLeadGuideArrowDirections.StartPointToMidPoint;
+            }
+            else
+            {
+                return null;
+            }
+
+            return new PatternEdge { Geometry = edge, Direction = direction, IsGenerated = edge.ShapeParam.IsGenerated };
+        }
+
+        private static List<PatternPath> Smethod23(List<PatternEdge> list_6)
+        {
+            List<PatternPath> list = [];
+            foreach (PatternEdge item in list_6)
+            {
+                PatternPath @class = new()
                 {
-                    Class780 @class = Smethod22(unitPoint_1, item);
-                    if (@class != null)
-                    {
-                        list.Add(@class);
-                    }
-                }
-            }
-            return list;
-        }
-
-        private static Class780 Smethod22(UnitPoint unitPoint_1, IDrawObject idrawObject_1)
-        {
-            Class780? result = null;
-            double camCorrectCountourTolerance = CommonConstants.CamCorrectCountourTolerance;
-            switch (idrawObject_1)
-            {
-                case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
-                    {
-                        CurveTool curveTool = curve;
-                        if (unitPoint_1.IsConnected(curveTool.CurveParam.StartPoint, camCorrectCountourTolerance))
-                        {
-                            Class780 class5 = new()
-                            {
-                                IDrawObject_0 = curveTool,
-                                UnitPoint_0 = curveTool.CurveParam.StartPoint,
-                                CommonCutLeadGuideArrowDirections_0 = CommonCutLeadGuideArrowDirections.StartPointToMidPoint,
-                                Boolean_0 = curveTool.CurveParam.IsGenerated
-                            };
-                            result = class5;
-                        }
-                        if (unitPoint_1.IsConnected(curveTool.CurveParam.EndPoint, camCorrectCountourTolerance))
-                        {
-                            Class780 class6 = new()
-                            {
-                                IDrawObject_0 = curveTool,
-                                UnitPoint_0 = curveTool.CurveParam.EndPoint,
-                                CommonCutLeadGuideArrowDirections_0 = CommonCutLeadGuideArrowDirections.EndPointToMidPoint,
-                                Boolean_0 = curveTool.CurveParam.IsGenerated
-                            };
-                            result = class6;
-                        }
-                        break;
-                    }
-                case { ObjectType: CommonEnums.eShape.Line }:
-                    {
-                        LineTool? lineTool = idrawObject_1 as LineTool;
-                        if (unitPoint_1.IsConnected(lineTool.LineParam.StartPoint, camCorrectCountourTolerance))
-                        {
-                            Class780 class3 = new()
-                            {
-                                IDrawObject_0 = lineTool,
-                                UnitPoint_0 = lineTool.LineParam.StartPoint,
-                                CommonCutLeadGuideArrowDirections_0 = CommonCutLeadGuideArrowDirections.StartPointToMidPoint,
-                                Boolean_0 = lineTool.LineParam.IsGenerated
-                            };
-                            result = class3;
-                        }
-                        if (unitPoint_1.IsConnected(lineTool.LineParam.EndPoint, camCorrectCountourTolerance))
-                        {
-                            Class780 class4 = new()
-                            {
-                                IDrawObject_0 = lineTool,
-                                UnitPoint_0 = lineTool.LineParam.EndPoint,
-                                CommonCutLeadGuideArrowDirections_0 = CommonCutLeadGuideArrowDirections.EndPointToMidPoint,
-                                Boolean_0 = lineTool.LineParam.IsGenerated
-                            };
-                            result = class4;
-                        }
-                        break;
-                    }
-                case ArcTool arc when arc.ObjectType == CommonEnums.eShape.Arc:
-                    {
-                        ArcTool arcTool = arc;
-                        if (unitPoint_1.IsConnected(arcTool.ArcParam.StartPoint, camCorrectCountourTolerance))
-                        {
-                            Class780 @class = new()
-                            {
-                                IDrawObject_0 = arcTool,
-                                UnitPoint_0 = arcTool.ArcParam.StartPoint,
-                                CommonCutLeadGuideArrowDirections_0 = CommonCutLeadGuideArrowDirections.StartPointToMidPoint,
-                                Boolean_0 = arcTool.ArcParam.IsGenerated
-                            };
-                            result = @class;
-                        }
-                        if (unitPoint_1.IsConnected(arcTool.ArcParam.EndPoint, camCorrectCountourTolerance))
-                        {
-                            Class780 class2 = new()
-                            {
-                                IDrawObject_0 = arcTool,
-                                UnitPoint_0 = arcTool.ArcParam.EndPoint,
-                                CommonCutLeadGuideArrowDirections_0 = CommonCutLeadGuideArrowDirections.EndPointToMidPoint,
-                                Boolean_0 = arcTool.ArcParam.IsGenerated
-                            };
-                            result = class2;
-                        }
-                        break;
-                    }
-            }
-            return result;
-        }
-
-        private static List<Class781> Smethod23(List<Class780> list_6)
-        {
-            List<Class781> list = [];
-            foreach (Class780 item in list_6)
-            {
-                Class781 @class = new()
-                {
-                    List_0 = [item]
+                    Edges = [item]
                 };
                 list.Add(@class);
             }
             return list;
         }
 
-        private static List<Class781> Smethod24(List<Class781> list_6)
+        private static List<PatternPath> Smethod24(List<PatternPath> list_6)
         {
             do
             {
                 for (int i = 0; i < list_6.ToList().Count; i++)
                 {
-                    if (list_6[i].bool_0)
+                    if (list_6[i].NeedsContinuation)
                     {
-                        Class781 class781_ = list_6[i];
+                        PatternPath class781_ = list_6[i];
                         Smethod25(class781_, list_6);
                     }
                 }
-                foreach (Class781 item in list_6.ToList())
+                foreach (PatternPath item in list_6.ToList())
                 {
-                    if (!item.bool_0 && (item.List_0.Count == 0 || !item.List_0.Any(class780_0 => !class780_0.IDrawObject_0.ShapeParam.IsGenerated)))
+                    if (!item.NeedsContinuation && (item.Edges.Count == 0 || !item.Edges.Any(class780_0 => !class780_0.Geometry.ShapeParam.IsGenerated)))
                     {
                         _ = list_6.Remove(item);
                     }
                 }
             }
-            while (list_6.Any(@class => @class.bool_0));
+            while (list_6.Any(@class => @class.NeedsContinuation));
             return list_6;
         }
 
-        private static void Smethod25(Class781 class781_0, List<Class781> list_6)
+        private static void Smethod25(PatternPath class781_0, List<PatternPath> list_6)
         {
-            Class780? @class = class781_0.List_0.LastOrDefault();
+            PatternEdge? @class = class781_0.Edges.LastOrDefault();
             if (@class == null)
             {
-                class781_0.bool_0 = false;
+                class781_0.NeedsContinuation = false;
                 return;
             }
-            if (!@class.IDrawObject_0.ShapeParam.IsGenerated)
+            if (!@class.Geometry.ShapeParam.IsGenerated)
             {
-                class781_0.bool_0 = false;
+                class781_0.NeedsContinuation = false;
                 return;
             }
-            UnitPoint unitPoint = Smethod19(@class.IDrawObject_0, @class.CommonCutLeadGuideArrowDirections_0);
+            UnitPoint unitPoint = Smethod19(@class.Geometry, @class.Direction);
             if (unitPoint == UnitPoint.Empty)
             {
-                class781_0.bool_0 = false;
+                class781_0.NeedsContinuation = false;
                 return;
             }
-            List<Class780> list = Smethod20(unitPoint, @class.IDrawObject_0);
+            List<PatternEdge> list = Smethod20(unitPoint, @class.Geometry);
             if (list != null && list.Count != 0)
             {
-                if (list.Any(class4 => class4.IDrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Loop) && Smethod27(class781_0, @class, list, list_6))
+                if (list.Any(class4 => class4.Geometry.OperationMode.Mode == CommonEnums.eOperationMode.Loop) && Smethod27(class781_0, @class, list, list_6))
                 {
                     Smethod25(class781_0, list_6);
                 }
                 bool flag = false;
                 bool flag2 = false;
-                foreach (Class780 class780_0 in list.ToList())
+                foreach (PatternEdge class780_0 in list.ToList())
                 {
-                    if (!Smethod30(class780_0, list_6) && !Smethod13(class780_0.IDrawObject_0) && !class781_0.List_0.Any(class4 => class4.IDrawObject_0.Id == class780_0.IDrawObject_0.Id))
+                    if (!Smethod30(class780_0, list_6) && !Smethod13(class780_0.Geometry) && !class781_0.Edges.Any(class4 => class4.Geometry.Id == class780_0.Geometry.Id))
                     {
-                        if (class780_0.IDrawObject_0.ShapeParam.IsGenerated)
+                        if (class780_0.Geometry.ShapeParam.IsGenerated)
                         {
                             if (list.Count != 1)
                             {
@@ -917,37 +545,37 @@ namespace SteelsCAM.CadCam.Command
                                 {
                                     continue;
                                 }
-                                Class781 class2 = new()
+                                PatternPath class2 = new()
                                 {
-                                    List_0 = []
+                                    Edges = []
                                 };
-                                foreach (Class780 item in class781_0.List_0)
+                                foreach (PatternEdge item in class781_0.Edges)
                                 {
-                                    if (item.Boolean_0)
+                                    if (item.IsGenerated)
                                     {
-                                        class2.List_0.Add(item);
+                                        class2.Edges.Add(item);
                                     }
                                 }
-                                class2.List_0.Add(class780_0);
+                                class2.Edges.Add(class780_0);
                                 list_6.Add(class2);
                                 continue;
                             }
-                            class781_0.List_0.Add(class780_0);
+                            class781_0.Edges.Add(class780_0);
                             flag2 = true;
                             break;
                         }
                         if (!flag)
                         {
                             flag = true;
-                            class781_0.List_0.Add(class780_0);
-                            class781_0.bool_0 = false;
+                            class781_0.Edges.Add(class780_0);
+                            class781_0.NeedsContinuation = false;
                             flag2 = true;
                             continue;
                         }
-                        Class781 class3 = new()
+                        PatternPath class3 = new()
                         {
-                            List_0 = [.. class781_0.List_0, class780_0],
-                            bool_0 = false
+                            Edges = [.. class781_0.Edges, class780_0],
+                            NeedsContinuation = false
                         };
                         list_6.Add(class3);
                     }
@@ -958,48 +586,48 @@ namespace SteelsCAM.CadCam.Command
                 }
                 if (!flag2)
                 {
-                    class781_0.bool_0 = false;
+                    class781_0.NeedsContinuation = false;
                 }
             }
             else
             {
-                class781_0.bool_0 = false;
+                class781_0.NeedsContinuation = false;
             }
         }
 
-        private static bool Smethod27(Class781 class781_0, Class780 class780_0, List<Class780> list_6, List<Class781> list_7)
+        private static bool Smethod27(PatternPath class781_0, PatternEdge class780_0, List<PatternEdge> list_6, List<PatternPath> list_7)
         {
-            UnitPoint unitPoint_ = Smethod19(class780_0.IDrawObject_0, class780_0.CommonCutLeadGuideArrowDirections_0);
-            foreach (Class780 item in list_6)
+            UnitPoint unitPoint_ = Smethod19(class780_0.Geometry, class780_0.Direction);
+            foreach (PatternEdge item in list_6)
             {
-                if (item.IDrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Loop)
+                if (item.Geometry.OperationMode.Mode != CommonEnums.eOperationMode.Loop)
                 {
                     continue;
                 }
-                List<IDrawObject>? list = Smethod28(item.IDrawObject_0, item.CommonCutLeadGuideArrowDirections_0);
+                List<IDrawObject>? list = Smethod28(item.Geometry, item.Direction);
                 if (list == null || list.Count == 0)
                 {
                     continue;
                 }
-                List<Class780> list2 = [];
-                Class780? @class = null;
+                List<PatternEdge> list2 = [];
+                PatternEdge? @class = null;
                 foreach (IDrawObject item2 in list)
                 {
-                    if (!(item2.Id == class780_0.IDrawObject_0.Id))
+                    if (!(item2.Id == class780_0.Geometry.Id))
                     {
                         @class = Smethod22(unitPoint_, item2);
                         if (@class != null)
                         {
                             list2.Add(@class);
-                            unitPoint_ = Smethod19(@class.IDrawObject_0, @class.CommonCutLeadGuideArrowDirections_0);
+                            unitPoint_ = Smethod19(@class.Geometry, @class.Direction);
                         }
                     }
                 }
-                foreach (Class780 class780_1 in list2)
+                foreach (PatternEdge class780_1 in list2)
                 {
-                    if (!Smethod30(class780_1, list_7) && !Smethod13(class780_1.IDrawObject_0) && !class781_0.List_0.Any(class2 => class2.IDrawObject_0.Id == class780_1.IDrawObject_0.Id))
+                    if (!Smethod30(class780_1, list_7) && !Smethod13(class780_1.Geometry) && !class781_0.Edges.Any(class2 => class2.Geometry.Id == class780_1.Geometry.Id))
                     {
-                        class781_0.List_0.Add(class780_1);
+                        class781_0.Edges.Add(class780_1);
                     }
                 }
                 return true;
@@ -1007,82 +635,31 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        private static List<IDrawObject>? Smethod28(IDrawObject idrawObject_1, CommonCutLeadGuideArrowDirections commonCutLeadGuideArrowDirections_0)
+        private static List<IDrawObject>? Smethod28(IDrawObject edge, CommonCutLeadGuideArrowDirections direction)
         {
-            foreach (List<IDrawObject> mAllLoopObject in MAllLoopObjects)
+            List<IDrawObject>? loop = loops.Find(candidate => candidate.Exists(item => item.Id == edge.Id));
+            if (loop != null)
             {
-                foreach (IDrawObject item in mAllLoopObject)
-                {
-                    if (item.Id == idrawObject_1.Id)
-                    {
-                        return mAllLoopObject;
-                    }
-                }
+                return loop;
             }
-            double camCorrectCountourTolerance = CommonConstants.CamCorrectCountourTolerance;
-            UnitPoint unitPoint = Smethod19(idrawObject_1, commonCutLeadGuideArrowDirections_0);
-            foreach (List<IDrawObject> mAllLoopObject2 in MAllLoopObjects)
-            {
-                foreach (IDrawObject item2 in mAllLoopObject2)
-                {
-                    switch (item2)
-                    {
-                        case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
-                            {
-                                CurveTool curveTool = curve;
-                                if (!unitPoint.IsConnected(curveTool.CurveParam.StartPoint, camCorrectCountourTolerance))
-                                {
-                                    if (unitPoint.IsConnected(curveTool.CurveParam.EndPoint, camCorrectCountourTolerance))
-                                    {
-                                        return mAllLoopObject2;
-                                    }
-                                    break;
-                                }
-                                return mAllLoopObject2;
-                            }
-                        case { ObjectType: CommonEnums.eShape.Line }:
-                            {
-                                LineTool? lineTool = item2 as LineTool;
-                                if (!unitPoint.IsConnected(lineTool.LineParam.StartPoint, camCorrectCountourTolerance))
-                                {
-                                    if (unitPoint.IsConnected(lineTool.LineParam.EndPoint, camCorrectCountourTolerance))
-                                    {
-                                        return mAllLoopObject2;
-                                    }
-                                    break;
-                                }
-                                return mAllLoopObject2;
-                            }
-                        case ArcTool arc when arc.ObjectType == CommonEnums.eShape.Arc:
-                            {
-                                ArcTool arcTool = arc;
-                                if (!unitPoint.IsConnected(arcTool.ArcParam.StartPoint, camCorrectCountourTolerance))
-                                {
-                                    if (unitPoint.IsConnected(arcTool.ArcParam.EndPoint, camCorrectCountourTolerance))
-                                    {
-                                        return mAllLoopObject2;
-                                    }
-                                    break;
-                                }
-                                return mAllLoopObject2;
-                            }
-                    }
-                }
-            }
-            return null;
+
+            UnitPoint endpoint = Smethod19(edge, direction);
+            double tolerance = CommonConstants.CamCorrectCountourTolerance;
+            return loops.Find(candidate => candidate.Exists(item => GetEndpoints(item) is { } endpoints
+                && (endpoint.IsConnected(endpoints.Start, tolerance) || endpoint.IsConnected(endpoints.End, tolerance))));
         }
 
-        private static bool Smethod30(Class780 class780_0, List<Class781> list_6)
+        private static bool Smethod30(PatternEdge class780_0, List<PatternPath> list_6)
         {
-            if (class780_0.IDrawObject_0.ShapeParam.IsGenerated)
+            if (class780_0.Geometry.ShapeParam.IsGenerated)
             {
                 return false;
             }
-            foreach (Class781 item in list_6)
+            foreach (PatternPath item in list_6)
             {
-                foreach (Class780 item2 in item.List_0)
+                foreach (PatternEdge item2 in item.Edges)
                 {
-                    if (item2.IDrawObject_0.Id == class780_0.IDrawObject_0.Id)
+                    if (item2.Geometry.Id == class780_0.Geometry.Id)
                     {
                         return true;
                     }
@@ -1091,84 +668,35 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        private static void Smethod31(Class781 class781_0)
+        private static void CommitPath(CommonCanvas canvas, PatternPath path)
         {
-            if (MCommonCutLeadDetail.LeadObjects == null)
+            foreach (PatternEdge edge in path.Edges)
             {
-                return;
+                CommitEdge(canvas, edge.Geometry, edge.Direction, edge.IsGenerated);
             }
-            foreach (Class780 item2 in class781_0.List_0)
-            {
-                GuideTool? guideTool = null;
-                if (!item2.Boolean_0 && item2.IDrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Loop)
-                {
-                    guideTool = GuideTool.GetGuide(new GuideParameter(item2.IDrawObject_0, CommonEnums.GuideType.CommonCutLeadDirectionGuide, item2.CommonCutLeadGuideArrowDirections_0));
-                    if (guideTool != null)
-                    {
-                        Smethod12(guideTool);
-                    }
-                }
-                LeadObjectDetail leadObjectDetail = new()
-                {
-                    LeadGroupId = guid_0,
-                    LeadObject = item2.IDrawObject_0,
-                    LeadDirectionGuideArrow = guideTool
-                };
-                LeadObjectDetail item = leadObjectDetail;
-                MCommonCutLeadDetail.LeadObjects.Add(item);
-                _ = MAllDrawingObjects.Remove(item2.IDrawObject_0);
-            }
-            _ = Smethod7();
+            StorePattern();
         }
 
-        private static void Smethod32(IDrawObject idrawObject_1, CommonCutLeadGuideArrowDirections commonCutLeadGuideArrowDirections_0)
+        private static void CommitEdge(CommonCanvas canvas, IDrawObject edge, CommonCutLeadGuideArrowDirections direction, bool isGenerated)
         {
-            if (MCommonCutLeadDetail.LeadObjects == null || idrawObject_1 == null)
+            if (activePattern is not { } pattern)
             {
                 return;
             }
-            GuideTool? guideTool = null;
-            if (!idrawObject_1.ShapeParam.IsGenerated && idrawObject_1.OperationMode.Mode != CommonEnums.eOperationMode.Loop)
+
+            GuideTool? guide = null;
+            if (!isGenerated && edge.OperationMode.Mode != CommonEnums.eOperationMode.Loop)
             {
-                guideTool = GuideTool.GetGuide(new GuideParameter(idrawObject_1, CommonEnums.GuideType.CommonCutLeadDirectionGuide, commonCutLeadGuideArrowDirections_0));
-                if (guideTool != null)
-                {
-                    Smethod12(guideTool);
-                }
+                guide = GuideTool.GetGuide(new GuideParameter(edge, CommonEnums.GuideType.CommonCutLeadDirectionGuide, direction));
+                AddGuide(canvas, guide);
             }
-            LeadObjectDetail leadObjectDetail = new()
+            pattern.LeadObjects.Add(new LeadObjectDetail
             {
                 LeadGroupId = guid_0,
-                LeadObject = idrawObject_1,
-                LeadDirectionGuideArrow = guideTool
-            };
-            LeadObjectDetail item = leadObjectDetail;
-            MCommonCutLeadDetail.LeadObjects.Add(item);
-            _ = MAllDrawingObjects.Remove(idrawObject_1);
-            _ = Smethod7();
+                LeadObject = edge,
+                LeadDirectionGuideArrow = guide
+            });
+            _ = availableEdges.Remove(edge);
         }
-
-        private static Class781? Smethod33(IDrawObject idrawObject_1, List<Class781> list_6)
-        {
-            foreach (Class781 item in list_6)
-            {
-                foreach (Class780 item2 in item.List_0)
-                {
-                    if (!(item2.IDrawObject_0.Id != idrawObject_1.Id))
-                    {
-                        return item;
-                    }
-                }
-            }
-            return null;
-        }
-
-        private static void Smethod34()
-        {
-            SetNewLeadGroupId();
-            (MCurrentCanvas.CurrentCommand as CommonCutLeadPatternSelectionCommand).ModifyCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-            GuideTool.RemoveGuideFromCanvas(MCurrentCanvas, CommonEnums.eShape.CommonCutLeadGuide);
-        }
-
     }
 }

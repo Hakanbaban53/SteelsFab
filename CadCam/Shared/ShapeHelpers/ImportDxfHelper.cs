@@ -54,8 +54,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             List<IDrawObject> list = reportInvalidFormat
                 ? StaticCanvas.OpenFile(string_0)
                 : new DXFImportExportExtended().Open(string_0, reportInvalidFormat: false);
-            list = list.FilterIdrawObjectsForInsertTool();
-            _ = list.RemoveAll(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Insert or CommonEnums.eShape.Dimension);
+            list = [.. list.FilterIdrawObjectsForInsertTool().Where(shape => shape.ObjectType is not
+                (CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Insert or CommonEnums.eShape.Dimension))];
             CAMShapeTool cAMShapeTool = new(list_0 = CorrectContourCommand.CorrectShapesForCam(list), bool_0)
             {
                 Data = string_0
@@ -220,10 +220,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             List<CAMShapeTool> list6 = [];
             foreach (List<CloseShapeTool> item in list)
             {
-                CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape([.. item.Where(closeShapeTool_0 => closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting).SelectMany(closeShapeTool_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects)]);
+                CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape([.. item.Where(closeShapeTool_0 => closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting).SelectMany(closeShapeTool_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects)]);
                 if (cAMShapeTool != null)
                 {
-                    if (cAMShapeTool != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
+                    if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
                     {
                         list6.Add(cAMShapeTool);
                     }

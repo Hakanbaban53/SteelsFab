@@ -1,131 +1,86 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public static class CommonCutGuideHelper
     {
-        private class Class777
-        {
-            [CompilerGenerated]
-            private UnitPoint unitPoint_0;
+        private sealed record GuideIntersection(CAMShapeTool Part, IDrawObject Edge, double Distance);
 
-            [field: CompilerGenerated]
-            public string String_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+        private static GuideTool? currentArrow;
 
-            [field: CompilerGenerated]
-            public IDrawObject IDrawObject_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            public UnitPoint UnitPoint_0
-            {
-                [CompilerGenerated]
-                get => unitPoint_0; [CompilerGenerated]
-                set => unitPoint_0 = value;
-            }
-
-            [field: CompilerGenerated]
-            public double Double_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-        }
-
-        [field: CompilerGenerated]
-        private static CommonCutCombination? MCommonCutCombination
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
-        [field: CompilerGenerated]
-        private static GuideTool? MGuideArrow
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
-        public static CommonCutCombination CommonCutCombination => Smethod13();
+        public static CommonCutCombination? CommonCutCombination { get; private set; }
 
         public static void Reset()
         {
-            MCommonCutCombination = null;
-            MGuideArrow = null;
+            CommonCutCombination = null;
+            currentArrow = null;
         }
 
-        public static void Initialize(CommonCanvas wpfcommonCanvas0, List<CAMShapeTool> list0, UnitPoint unitPoint0)
+        public static void Initialize(CommonCanvas wpfcommonCanvas0, IReadOnlyList<CAMShapeTool>? list0, UnitPoint unitPoint0)
         {
-            if (list0 != null && list0.Count != 0)
+            ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
+            if (list0 == null || list0.Count == 0)
             {
-                Reset();
-                CAMShapeTool cAMShapeTool = Smethod1(list0, unitPoint0);
-                if (cAMShapeTool != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint0))
-                {
-                    CommonCutCombination commonCutCombination = new()
-                    {
-                        SelectedCamShape = cAMShapeTool
-                    };
-                    MCommonCutCombination = commonCutCombination;
-                }
-                else
-                {
-                    GuideTool.RemoveGuideFromCanvas(wpfcommonCanvas0, CommonEnums.eShape.CommonCutGuide);
-                }
+                return;
+            }
+
+            Reset();
+            CAMShapeTool? part = list0.FirstOrDefault(candidate => candidate.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint0));
+            if (part != null)
+            {
+                CommonCutCombination = new CommonCutCombination { SelectedCamShape = part };
+            }
+            else
+            {
+                GuideTool.RemoveGuideFromCanvas(wpfcommonCanvas0, CommonEnums.eShape.CommonCutGuide);
             }
         }
 
-        public static CommonCutCombination GetCommonCutGuide(CommonCanvas wpfcommonCanvas0, UnitPoint unitPoint0)
+        public static CommonCutCombination? GetCommonCutGuide(CommonCanvas wpfcommonCanvas0, UnitPoint unitPoint0)
         {
-            if (MCommonCutCombination != null && MCommonCutCombination.SelectedCamShape != null)
+            ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
+            if (CommonCutCombination is not { SelectedCamShape: { } part } selection)
             {
-                CAMShapeTool selectedCamShape = MCommonCutCombination.SelectedCamShape;
-                SetArrowCursor(wpfcommonCanvas0);
-                if ((selectedCamShape == null || !selectedCamShape.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint0)) && !IsMousePointInArrowRange(MGuideArrow, unitPoint0))
-                {
-                    GuideTool.RemoveGuideFromCanvas(wpfcommonCanvas0, CommonEnums.eShape.CommonCutGuide);
-                    return CommonCutCombination;
-                }
-                if (IsMousePointInArrowRange(MGuideArrow, unitPoint0) && GuideTool.IsExistOnCanvas(wpfcommonCanvas0, CommonEnums.eShape.CommonCutGuide))
-                {
-                    SetHandCursor(wpfcommonCanvas0);
-                }
-                Smethod2(wpfcommonCanvas0, selectedCamShape, unitPoint0);
                 return CommonCutCombination;
             }
-            return CommonCutCombination;
+
+            SetArrowCursor(wpfcommonCanvas0);
+            bool onArrow = IsMousePointInArrowRange(currentArrow, unitPoint0);
+            if (onArrow && GuideTool.IsExistOnCanvas(wpfcommonCanvas0, CommonEnums.eShape.CommonCutGuide))
+            {
+                SetHandCursor(wpfcommonCanvas0);
+            }
+            else if (!part.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint0))
+            {
+                ClearPreview(wpfcommonCanvas0, selection);
+                return selection;
+            }
+
+            UpdatePreview(wpfcommonCanvas0, selection, part, unitPoint0, onArrow);
+            return selection;
         }
 
-        public static bool IsMousePointInArrowRange(GuideTool guideTool1, UnitPoint unitPoint0)
+        public static bool IsMousePointInArrowRange(GuideTool? guideTool1, UnitPoint unitPoint0)
         {
-            return guideTool1 != null && guideTool1.GuideParam.GuideObjects != null && guideTool1.GetRectangle().ContainsIn4Precision(unitPoint0.X, unitPoint0.Y);
+            return guideTool1?.GuideParam.GuideObjects is { Count: > 0 }
+                && guideTool1.GetRectangle().ContainsIn4Precision(unitPoint0.X, unitPoint0.Y);
         }
 
         public static void SetArrowCursor(CommonCanvas wpfcommonCanvas0)
         {
+            ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
             wpfcommonCanvas0.DirectXCanvas?.SetCursor(CommonEnums.CursorType.DefaultArrow);
             wpfcommonCanvas0.DoInvalidate();
         }
 
         public static void SetHandCursor(CommonCanvas wpfcommonCanvas0)
         {
+            ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
             wpfcommonCanvas0.DirectXCanvas?.SetCursor(CommonEnums.CursorType.Hand);
             wpfcommonCanvas0.DoInvalidate();
         }
@@ -164,84 +119,66 @@ namespace SteelsCAM.CadCam.Command
             return PointHelper.Distance(unitPoint_, lineTool.LineParam.EndPoint) <= 0.001;
         }
 
-        private static CAMShapeTool Smethod1(List<CAMShapeTool> list_0, UnitPoint unitPoint_0)
+        private static void ClearPreview(CommonCanvas canvas, CommonCutCombination selection)
         {
-            CAMShapeTool? result = null;
-            foreach (CAMShapeTool item in list_0)
-            {
-                if (item.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint_0))
-                {
-                    result = item;
-                    break;
-                }
-            }
-            return result;
+            currentArrow = null;
+            selection.SelectedLine = null;
+            selection.DestinationCamShape = null;
+            selection.DestinationLine = null;
+            GuideTool.RemoveGuideFromCanvas(canvas, CommonEnums.eShape.CommonCutGuide);
         }
 
-        private static void Smethod2(CommonCanvas wpfcommonCanvas_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0)
+        private static void UpdatePreview(CommonCanvas canvas, CommonCutCombination selection, CAMShapeTool part, UnitPoint point, bool onArrow)
         {
-            CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
-            if (closedShapeOuterLayer == null)
+            CloseShapeTool contour = part.CAMShapeParam.ClosedShapeOuterLayer;
+            int index = ShapeFinder.smethod_8(contour, point, canvas.MCoOrdinateSystem.GetHitWidth());
+            if (index < 0)
             {
-                return;
-            }
-            int num = ShapeFinder.smethod_8(closedShapeOuterLayer, unitPoint_0, wpfcommonCanvas_0.MCoOrdinateSystem.GetHitWidth());
-            if (num == -1)
-            {
-                if (!IsMousePointInArrowRange(MGuideArrow, unitPoint_0))
+                if (!onArrow)
                 {
-                    GuideTool.RemoveGuideFromCanvas(wpfcommonCanvas_0, CommonEnums.eShape.CommonCutGuide);
+                    ClearPreview(canvas, selection);
                 }
                 return;
             }
-            IDrawObject drawObject = closedShapeOuterLayer.CloseShapeParam.DrawingObjects[num];
-            if (drawObject != null && !LeadHelper.HasMicroJoint(drawObject) && drawObject.ObjectType == CommonEnums.eShape.Line)
+
+            if (contour.CloseShapeParam.DrawingObjects[index] is not LineTool sourceLine || LeadHelper.HasMicroJoint(sourceLine))
             {
-                LineTool? lineTool = drawObject as LineTool;
-                if (!Smethod3(camshapeTool_0, lineTool))
-                {
-                    Smethod5(wpfcommonCanvas_0, MGuideArrow);
-                    wpfcommonCanvas_0.DoInvalidate();
-                }
-                else if (MCommonCutCombination != null)
-                {
-                    MCommonCutCombination.SelectedLine = lineTool;
-                    Smethod4(wpfcommonCanvas_0, camshapeTool_0, closedShapeOuterLayer, lineTool);
-                }
+                ClearPreview(canvas, selection);
+                return;
+            }
+
+            UnitPoint midpoint = LineHelper.LineMidpoint(sourceLine.LineParam.StartPoint, sourceLine.LineParam.EndPoint);
+            if (currentArrow is { } existing && selection.SelectedLine?.Id == sourceLine.Id
+                && existing.GuideParam.ArrowReferencePoint.EqualsInPrecision(midpoint, 0.001))
+            {
+                PublishArrow(canvas, existing);
+                return;
+            }
+
+            ClearPreview(canvas, selection);
+            GuideTool guide = GuideTool.GetGuide(new GuideParameter(sourceLine, contour, CommonEnums.GuideType.CommonCutGuide));
+            if (guide.GuideParam.GuideObjects is { Count: > 0 } && FindDestination(canvas, selection, part, sourceLine, guide))
+            {
+                selection.SelectedLine = sourceLine;
+                currentArrow = guide;
+                PublishArrow(canvas, guide);
+            }
+            else
+            {
+                canvas.DoInvalidate();
             }
         }
 
-        private static bool Smethod3(CAMShapeTool camshapeTool_0, LineTool lineTool_0)
+        private static void PublishArrow(CommonCanvas canvas, GuideTool guide)
         {
-            return MGuideArrow == null || MCommonCutCombination == null || camshapeTool_0.UniqueID != MCommonCutCombination.SelectedCamShape.UniqueID || lineTool_0.Id != MCommonCutCombination.SelectedLine.Id || !MGuideArrow.GuideParam.ArrowReferencePoint.EqualsInPrecision(LineHelper.LineMidpoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint), 0.001);
+            GuideTool.RemoveGuideFromCanvas(canvas, CommonEnums.eShape.CommonCutGuide);
+            canvas.DataModel.TemporaryLayer.AddGuideObject(guide);
+            canvas.DoInvalidate();
         }
 
-        private static void Smethod4(CommonCanvas wpfcommonCanvas_0, CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, LineTool lineTool_0)
+        private static bool FindDestination(CommonCanvas wpfcommonCanvas_0, CommonCutCombination selection,
+            CAMShapeTool camshapeTool_0, LineTool lineTool_0, GuideTool guideTool_1)
         {
-            GuideTool guide = GuideTool.GetGuide(new GuideParameter(lineTool_0, closeShapeTool_0, CommonEnums.GuideType.CommonCutGuide));
-            GuideTool.RemoveGuideFromCanvas(wpfcommonCanvas_0, CommonEnums.eShape.CommonCutGuide);
-            if (Smethod6(wpfcommonCanvas_0, camshapeTool_0, lineTool_0, guide))
-            {
-                MGuideArrow = guide;
-                Smethod5(wpfcommonCanvas_0, guide);
-            }
-            wpfcommonCanvas_0.DoInvalidate();
-        }
-
-        private static void Smethod5(CommonCanvas wpfcommonCanvas_0, GuideTool? guideTool_1)
-        {
-            if (guideTool_1 != null)
-            {
-                GuideTool.RemoveGuideFromCanvas(wpfcommonCanvas_0, CommonEnums.eShape.CommonCutGuide);
-                wpfcommonCanvas_0.DataModel.TemporaryLayer.AddGuideObject(guideTool_1);
-            }
-        }
-
-        private static bool Smethod6(CommonCanvas wpfcommonCanvas_0, CAMShapeTool camshapeTool_0, LineTool lineTool_0, GuideTool guideTool_1)
-        {
-            bool result = false;
-            List<CAMShapeTool> list = [];
-            _ = new List<CAMShapeTool>();
             double arrowAngle = guideTool_1.GuideParam.ArrowAngle;
             double double_ = (wpfcommonCanvas_0.Width > wpfcommonCanvas_0.Height) ? wpfcommonCanvas_0.Width : wpfcommonCanvas_0.Height;
             UnitPoint p = HitUtil.LineEndpointFloating(lineTool_0.LineParam.StartPoint, ConversionHelper.DegressToRadians(arrowAngle), double_, bool0: false);
@@ -255,71 +192,66 @@ namespace SteelsCAM.CadCam.Command
             LineTool line4 = LineTool.GetLine(new LineParameter(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint));
             LineTool line5 = LineTool.GetLine(new LineParameter(line.LineParam.EndPoint, line3.LineParam.EndPoint));
             List<IDrawObject> list2 = [line, line4, line3, line5];
-            CloseShapeTool? closeShapeTool_ = CloseShapeTool.GetClosedShape(list2, 0.0, bool0: false, bool1: false).FirstOrDefault();
-            List<IDrawObject> list3 = [.. wpfcommonCanvas_0.DataModel.ActiveLayer.Objects.Where(idrawObject_0 => idrawObject_0 != camshapeTool_0)];
-            foreach (IDrawObject item in list3)
+            CloseShapeTool? searchArea = CloseShapeTool.GetClosedShape(list2, 0.0, bool0: false, bool1: false).FirstOrDefault();
+            if (searchArea == null)
             {
-                CAMShapeTool? camshapeTool_1 = item as CAMShapeTool;
-                ManualNestingCollisionResult manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingInsideCloseShapeIntersects(closeShapeTool_, camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer);
-                if ((manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.Intersection || manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.IsInside) && !list.Exists(cAMShapeTool2 => cAMShapeTool2 == camshapeTool_1))
+                return false;
+            }
+
+            List<CAMShapeTool> candidates = [];
+            foreach (CAMShapeTool candidate in wpfcommonCanvas_0.DataModel.ActiveLayer.Objects.OfType<CAMShapeTool>())
+            {
+                if (candidate == camshapeTool_0 || candidates.Contains(candidate))
                 {
-                    list.Add(camshapeTool_1);
+                    continue;
+                }
+
+                ManualNestingCollisionResult collision = ShapeIntersectionRemovalHelper.ManualNestingInsideCloseShapeIntersects(
+                    searchArea, candidate.CAMShapeParam.ClosedShapeOuterLayer);
+                if (collision.IntersectionResult is IntersectionDetectionHelper.IntersectionResult.Intersection
+                    or IntersectionDetectionHelper.IntersectionResult.IsInside)
+                {
+                    candidates.Add(candidate);
                 }
             }
-            List<Class777> list4 = Smethod12(list, line2);
-            if (list4 != null && list4.Count != 0)
+
+            GuideIntersection? nearest = FindIntersections(candidates, line2).MinBy(hit => hit.Distance);
+            if (nearest?.Edge is not LineTool destination || !CheckLinesAreParallelBasedOnGapDifference(lineTool_0, destination))
             {
-                Class777? class777_0 = list4.OrderBy(@class => @class.Double_0).FirstOrDefault();
-                if (class777_0 != null)
-                {
-                    CAMShapeTool? cAMShapeTool = wpfcommonCanvas_0.DataModel.ActiveLayer.Objects.First(idrawObject_0 => (idrawObject_0 as CAMShapeTool).UniqueID == class777_0.String_0) as CAMShapeTool;
-                    if (class777_0.IDrawObject_0.ObjectType == CommonEnums.eShape.Line)
-                    {
-                        LineTool? lineTool = class777_0.IDrawObject_0 as LineTool;
-                        if (CheckLinesAreParallelBasedOnGapDifference(lineTool_0, lineTool))
-                        {
-                            if (camshapeTool_0.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && camshapeTool_0.CommoncutGroupId == cAMShapeTool.CommoncutGroupId)
-                            {
-                                if (lineTool_0.OperationMode.Mode != CommonEnums.eOperationMode.Cutting && lineTool.OperationMode.Mode != CommonEnums.eOperationMode.Cutting)
-                                {
-                                    return result;
-                                }
-                                if (lineTool.LineParam.Length < lineTool_0.LineParam.Length)
-                                {
-                                    if (LineHelper.IsPointInLine(lineTool_0.LineParam, lineTool.LineParam.StartPoint, 0.0))
-                                    {
-                                        return result;
-                                    }
-                                    if (LineHelper.IsPointInLine(lineTool_0.LineParam, lineTool.LineParam.EndPoint, 0.0))
-                                    {
-                                        return result;
-                                    }
-                                }
-                                else
-                                {
-                                    if (LineHelper.IsPointInLine(lineTool.LineParam, lineTool_0.LineParam.StartPoint, 0.0))
-                                    {
-                                        return result;
-                                    }
-                                    if (LineHelper.IsPointInLine(lineTool.LineParam, lineTool_0.LineParam.EndPoint, 0.0))
-                                    {
-                                        return result;
-                                    }
-                                }
-                            }
-                            if (!Smethod7(camshapeTool_0, lineTool_0, cAMShapeTool, lineTool))
-                            {
-                                return result;
-                            }
-                            result = true;
-                            MCommonCutCombination.DestinationCamShape = cAMShapeTool;
-                            MCommonCutCombination.DestinationLine = lineTool;
-                        }
-                    }
-                }
-                return result;
+                return false;
             }
-            return result;
+
+            CAMShapeTool target = nearest.Part;
+            if (camshapeTool_0.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId
+                && camshapeTool_0.CommoncutGroupId == target.CommoncutGroupId)
+            {
+                if (lineTool_0.OperationMode.Mode != CommonEnums.eOperationMode.Cutting
+                    && destination.OperationMode.Mode != CommonEnums.eOperationMode.Cutting)
+                {
+                    return false;
+                }
+
+                LineParameter longer = lineTool_0.LineParam;
+                LineParameter shorter = destination.LineParam;
+                if (shorter.Length >= longer.Length)
+                {
+                    (longer, shorter) = (shorter, longer);
+                }
+                if (LineHelper.IsPointInLine(longer, shorter.StartPoint, 0.0)
+                    || LineHelper.IsPointInLine(longer, shorter.EndPoint, 0.0))
+                {
+                    return false;
+                }
+            }
+
+            if (!Smethod7(camshapeTool_0, lineTool_0, target, destination))
+            {
+                return false;
+            }
+
+            selection.DestinationCamShape = target;
+            selection.DestinationLine = destination;
+            return true;
         }
 
         private static bool Smethod7(CAMShapeTool camshapeTool_0, LineTool lineTool_0, CAMShapeTool camshapeTool_1, LineTool lineTool_1)
@@ -357,186 +289,50 @@ namespace SteelsCAM.CadCam.Command
                 : num is > 90.0 and <= 180.0 ? 2 : num is > 180.0 and <= 270.0 ? 3 : num is (> 270.0 and <= 360.0) or 0.0 ? 4 : -1;
         }
 
-        private static List<Class777> Smethod12(List<CAMShapeTool> list_0, LineTool lineTool_1)
+        private static List<GuideIntersection> FindIntersections(List<CAMShapeTool> candidates, LineTool ray)
         {
-            List<Class777> list = [];
-            UnitPoint empty = UnitPoint.Empty;
-            foreach (CAMShapeTool item8 in list_0.ToList())
+            List<GuideIntersection> intersections = [];
+            foreach (CAMShapeTool part in candidates)
             {
-                foreach (IDrawObject drawingObject in item8.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects)
+                foreach (IDrawObject edge in part.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects)
                 {
-                    int num = -1;
-                    empty = UnitPoint.Empty;
-                    switch (drawingObject)
+                    UnitPoint first = UnitPoint.Empty;
+                    UnitPoint second = UnitPoint.Empty;
+                    int count = 0;
+                    switch (edge)
                     {
-                        case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
-                            {
-                                UnitPoint iP = UnitPoint.Empty;
-                                CurveTool curveTool = curve;
-                                switch (IntersectionHelper.CurveLineIntersection(curveTool.CurveParam, lineTool_1.LineParam, CommonConstants.IntersectionTestTolerance, ref empty, ref iP))
-                                {
-                                    case 1:
-                                        {
-                                            Class777 class10 = new()
-                                            {
-                                                String_0 = item8.UniqueID,
-                                                IDrawObject_0 = drawingObject,
-                                                UnitPoint_0 = empty,
-                                                Double_0 = PointHelper.Distance(lineTool_1.LineParam.StartPoint, empty)
-                                            };
-                                            Class777 item7 = class10;
-                                            list.Add(item7);
-                                            break;
-                                        }
-                                    case 2:
-                                        {
-                                            Class777 class8 = new()
-                                            {
-                                                String_0 = item8.UniqueID,
-                                                IDrawObject_0 = drawingObject,
-                                                UnitPoint_0 = empty,
-                                                Double_0 = PointHelper.Distance(lineTool_1.LineParam.StartPoint, empty)
-                                            };
-                                            Class777 item6 = class8;
-                                            list.Add(item6);
-                                            Class777 class9 = new()
-                                            {
-                                                String_0 = item8.UniqueID,
-                                                IDrawObject_0 = drawingObject,
-                                                UnitPoint_0 = iP,
-                                                Double_0 = PointHelper.Distance(lineTool_1.LineParam.StartPoint, iP)
-                                            };
-                                            item6 = class9;
-                                            list.Add(item6);
-                                            break;
-                                        }
-                                    default:
-                                        break;
-                                }
-                                break;
-                            }
-                        case { ObjectType: CommonEnums.eShape.Line }:
-                            {
-                                LineTool? lineTool = drawingObject as LineTool;
-                                num = IntersectionHelper.LineLineIntersection(lineTool_1.LineParam, lineTool.LineParam, CommonConstants.IntersectionTestTolerance, ref empty);
-                                if (num == 1)
-                                {
-                                    Class777 class7 = new()
-                                    {
-                                        String_0 = item8.UniqueID,
-                                        IDrawObject_0 = drawingObject,
-                                        UnitPoint_0 = empty,
-                                        Double_0 = PointHelper.Distance(lineTool_1.LineParam.StartPoint, empty)
-                                    };
-                                    Class777 item5 = class7;
-                                    list.Add(item5);
-                                }
-                                break;
-                            }
-                        case CircleTool circle when circle.ObjectType == CommonEnums.eShape.Circle:
-                            {
-                                UnitPoint iP = UnitPoint.Empty;
-                                UnitPoint ciP = UnitPoint.Empty;
-                                UnitPoint ciP2 = UnitPoint.Empty;
-                                CircleTool circleTool = circle;
-                                switch (IntersectionHelper.CircleLineIntersection(circleTool.CircleParam, lineTool_1.LineParam, ref empty, ref iP, ref ciP, ref ciP2))
-                                {
-                                    case 1:
-                                        {
-                                            Class777 class6 = new()
-                                            {
-                                                String_0 = item8.UniqueID,
-                                                IDrawObject_0 = drawingObject,
-                                                UnitPoint_0 = empty,
-                                                Double_0 = PointHelper.Distance(lineTool_1.LineParam.StartPoint, empty)
-                                            };
-                                            Class777 item4 = class6;
-                                            list.Add(item4);
-                                            break;
-                                        }
-                                    case 2:
-                                        {
-                                            Class777 class4 = new()
-                                            {
-                                                String_0 = item8.UniqueID,
-                                                IDrawObject_0 = drawingObject,
-                                                UnitPoint_0 = empty,
-                                                Double_0 = PointHelper.Distance(lineTool_1.LineParam.StartPoint, empty)
-                                            };
-                                            Class777 item3 = class4;
-                                            list.Add(item3);
-                                            Class777 class5 = new()
-                                            {
-                                                String_0 = item8.UniqueID,
-                                                IDrawObject_0 = drawingObject,
-                                                UnitPoint_0 = iP,
-                                                Double_0 = PointHelper.Distance(lineTool_1.LineParam.StartPoint, iP)
-                                            };
-                                            item3 = class5;
-                                            list.Add(item3);
-                                            break;
-                                        }
-                                    default:
-                                        break;
-                                }
-                                break;
-                            }
-                        case ArcTool arc when arc.ObjectType == CommonEnums.eShape.Arc:
-                            {
-                                UnitPoint iP = UnitPoint.Empty;
-                                CurveTool curveTool = ArcHelper.ConvertArcToCurve(arc);
-                                switch (IntersectionHelper.CurveLineIntersection(curveTool.CurveParam, lineTool_1.LineParam, CommonConstants.IntersectionTestTolerance, ref empty, ref iP))
-                                {
-                                    case 1:
-                                        {
-                                            Class777 class3 = new()
-                                            {
-                                                String_0 = item8.UniqueID,
-                                                IDrawObject_0 = drawingObject,
-                                                UnitPoint_0 = empty,
-                                                Double_0 = PointHelper.Distance(lineTool_1.LineParam.StartPoint, empty)
-                                            };
-                                            Class777 item2 = class3;
-                                            list.Add(item2);
-                                            break;
-                                        }
-                                    case 2:
-                                        {
-                                            Class777 @class = new()
-                                            {
-                                                String_0 = item8.UniqueID,
-                                                IDrawObject_0 = drawingObject,
-                                                UnitPoint_0 = empty,
-                                                Double_0 = PointHelper.Distance(lineTool_1.LineParam.StartPoint, empty)
-                                            };
-                                            Class777 item = @class;
-                                            list.Add(item);
-                                            Class777 class2 = new()
-                                            {
-                                                String_0 = item8.UniqueID,
-                                                IDrawObject_0 = drawingObject,
-                                                UnitPoint_0 = iP,
-                                                Double_0 = PointHelper.Distance(lineTool_1.LineParam.StartPoint, iP)
-                                            };
-                                            item = class2;
-                                            list.Add(item);
-                                            break;
-                                        }
-                                    default:
-                                        break;
-                                }
-                                break;
-                            }
+                        case LineTool { ObjectType: CommonEnums.eShape.Line } line:
+                            count = IntersectionHelper.LineLineIntersection(ray.LineParam, line.LineParam,
+                                CommonConstants.IntersectionTestTolerance, ref first) == 1 ? 1 : 0;
+                            break;
+                        case CurveTool { ObjectType: CommonEnums.eShape.Curve } curve:
+                            count = IntersectionHelper.CurveLineIntersection(curve.CurveParam, ray.LineParam,
+                                CommonConstants.IntersectionTestTolerance, ref first, ref second);
+                            break;
+                        case ArcTool { ObjectType: CommonEnums.eShape.Arc } arc:
+                            CurveTool arcAsCurve = ArcHelper.ConvertArcToCurve(arc);
+                            count = IntersectionHelper.CurveLineIntersection(arcAsCurve.CurveParam, ray.LineParam,
+                                CommonConstants.IntersectionTestTolerance, ref first, ref second);
+                            break;
+                        case CircleTool { ObjectType: CommonEnums.eShape.Circle } circle:
+                            UnitPoint firstExtension = UnitPoint.Empty;
+                            UnitPoint secondExtension = UnitPoint.Empty;
+                            count = IntersectionHelper.CircleLineIntersection(circle.CircleParam, ray.LineParam,
+                                ref first, ref second, ref firstExtension, ref secondExtension);
+                            break;
+                    }
+
+                    if (count is 1 or 2)
+                    {
+                        intersections.Add(new GuideIntersection(part, edge, PointHelper.Distance(ray.LineParam.StartPoint, first)));
+                    }
+                    if (count == 2)
+                    {
+                        intersections.Add(new GuideIntersection(part, edge, PointHelper.Distance(ray.LineParam.StartPoint, second)));
                     }
                 }
             }
-            return list;
+            return intersections;
         }
-
-        private static CommonCutCombination Smethod13()
-        {
-            return MCommonCutCombination;
-        }
-
     }
 }

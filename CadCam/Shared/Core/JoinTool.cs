@@ -588,16 +588,32 @@ namespace SteelsCAM.CadCam
             mCenter = CenterOfGravity();
         }
 
-        public override EntityObject GetNetDXFEntity()
+        public override EntityObject? GetNetDXFEntity()
         {
             if (!IsDxfHatch)
             {
                 return Method6(JointToolParameter.DrawingObjects);
             }
 
-            IEnumerable<HatchBoundaryPath> paths = JointToolParameter.DrawingObjects.OfType<JoinTool>()
-                .Select(loop => new HatchBoundaryPath(loop.JointToolParameter.DrawingObjects.Select(edge => edge.GetNetDXFEntity())));
-            return new Hatch(HatchPattern.Solid, paths, associative: false);
+            List<HatchBoundaryPath> paths = [];
+            foreach (JoinTool loop in JointToolParameter.DrawingObjects.OfType<JoinTool>())
+            {
+                List<EntityObject> edges = [];
+                foreach (IDrawObject edge in loop.JointToolParameter.DrawingObjects)
+                {
+                    if (edge.GetNetDXFEntity() is not { } entity)
+                    {
+                        return null;
+                    }
+                    edges.Add(entity);
+                }
+                if (edges.Count == 0)
+                {
+                    return null;
+                }
+                paths.Add(new HatchBoundaryPath(edges));
+            }
+            return paths.Count == 0 ? null : new Hatch(HatchPattern.Solid, paths, associative: false);
         }
 
         private EntityObject? Method6(List<IDrawObject> list_0)

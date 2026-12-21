@@ -78,9 +78,9 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        public override EntityObject GetNetDxfDimension(string blockName)
+        public override EntityObject? GetNetDxfDimension(string blockName)
         {
-            Block dimensionBlock = GetDimensionBlock(blockName);
+            Block? dimensionBlock = GetDimensionBlock(blockName);
             if (dimensionBlock == null)
             {
                 return null;

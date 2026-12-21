@@ -339,7 +339,7 @@ namespace SteelsCAM.CadCam.Command
             }
             if (CurrentCanvas is CadCanvas)
             {
-                CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(list);
+                CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(list);
                 if (cAMShapeTool == null || cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer == null)
                 {
                     return;

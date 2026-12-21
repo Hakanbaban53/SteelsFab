@@ -137,7 +137,7 @@ namespace SteelsCAM.Desktop
 
         private void method_7(List<IDrawObject> shapes)
         {
-            CAMShapeTool part = CAMShapeTool.CreateCAMShape(shapes);
+            CAMShapeTool? part = CAMShapeTool.CreateCAMShape(shapes);
             previewShapes = part == null ? shapes : [part];
             RefreshPreview();
         }

@@ -13,13 +13,13 @@ namespace SteelsCAM.CadCam.Command
 
         private UnitPoint unitPoint_0 = UnitPoint.Empty;
 
-        protected override bool PerfromConnection(out CAMShapeTool resultCamshape)
+        protected override bool PerfromConnection(out CAMShapeTool? resultCamshape)
         {
             resultCamshape = ConnectShapesForCornerToNonCorner(cornerToEdgeConnectionStrategyInput_0);
             return resultCamshape != null;
         }
 
-        public CAMShapeTool ConnectShapesForCornerToNonCorner(CornerToEdgeConnectionStrategyInput cornerToEdgeConnectionStrategyInput1)
+        public CAMShapeTool? ConnectShapesForCornerToNonCorner(CornerToEdgeConnectionStrategyInput cornerToEdgeConnectionStrategyInput1)
         {
             ArgumentNullException.ThrowIfNull(cornerToEdgeConnectionStrategyInput1);
             CAMShapeTool camShape = cornerToEdgeConnectionStrategyInput1.CamShape1;
@@ -194,11 +194,11 @@ namespace SteelsCAM.CadCam.Command
                 UnitPoint unitPoint_ = LineHelper.LineMidpoint(connectionLine2.LineParam.StartPoint, connectionLine.LineParam.EndPoint);
                 UnitPoint unitPoint2 = UnitPoint.Null;
                 UnitPoint unitPoint3 = UnitPoint.Null;
-                List<PossibleConnectionObject> pointOnShapeV = GetPointOnShapeV2(unitPoint, unitPoint_, connectingResult.OuterCloseShapeDrawObjects, connectingResult2.OuterCloseShapeDrawObjects);
+                IReadOnlyList<PossibleConnectionObject> pointOnShapeV = GetPointOnShapeV2(unitPoint, unitPoint_, connectingResult.OuterCloseShapeDrawObjects, connectingResult2.OuterCloseShapeDrawObjects);
                 if (!pointOnShapeV.IsNullOrEmpty())
                 {
-                    unitPoint2 = pointOnShapeV.First().IntersectingPoint;
-                    unitPoint3 = pointOnShapeV.Last().IntersectingPoint;
+                    unitPoint2 = pointOnShapeV[0].IntersectingPoint;
+                    unitPoint3 = pointOnShapeV[^1].IntersectingPoint;
                 }
                 if (bool_)
                 {
@@ -254,7 +254,11 @@ namespace SteelsCAM.CadCam.Command
                 list_3.AddRange(list4);
                 list_3.Add(connectionLine);
                 list_3.Add(connectionLine2);
-                CAMShapeTool cAMShapeTool = CreateLightCamShape(list_3);
+                CAMShapeTool? cAMShapeTool = CreateLightCamShape(list_3);
+                if (cAMShapeTool == null)
+                {
+                    return null;
+                }
                 cAMShapeTool.UniqueID = IDrawObject.GenerateNewID("UID");
                 cAMShapeTool.DrawingFillColor = camShape.DrawingFillColor;
                 if (!camShape.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
@@ -371,44 +375,41 @@ namespace SteelsCAM.CadCam.Command
             }
             PossibleConnectionObject possibleConnectionObject2 = possibleConnectionObject;
             LineParameter p5 = new(unitPoint_1, possibleConnectionObject2.IntersectingPoint);
-            List<PossibleConnectionObject> pointOnShapeV = GetPointOnShapeV2(lineTool3.LineParam.EndPoint, lineTool3.LineParam.StartPoint, list_2, list_3);
-            if (pointOnShapeV != null && pointOnShapeV.Count != 0)
+            IReadOnlyList<PossibleConnectionObject> pointOnShapeV = GetPointOnShapeV2(lineTool3.LineParam.EndPoint, lineTool3.LineParam.StartPoint, list_2, list_3);
+            if (pointOnShapeV.Count != 0)
             {
-                if (!pointOnShapeV.IsNullOrEmpty())
+                PossibleConnectionObject possibleConnectionObject3 = pointOnShapeV[0];
+                PossibleConnectionObject possibleConnectionObject4 = pointOnShapeV[^1];
+                IDrawObject drawObject2;
+                if (num > num2)
                 {
-                    PossibleConnectionObject possibleConnectionObject3 = pointOnShapeV.First();
-                    PossibleConnectionObject possibleConnectionObject4 = pointOnShapeV.Last();
-                    IDrawObject drawObject2;
-                    if (num > num2)
-                    {
-                        list_1.Add(possibleConnectionObject2.DrawObject);
-                        list_1.Add(possibleConnectionObject4.DrawObject);
-                        IDrawObject drawObject = possibleConnectionObject3.DrawObject;
-                        list_0[0] = drawObject;
-                        List<LineTool> list = CreateConnectionLines(lineTool3, list_1.Last(), drawObject, unitPoint_2, unitPoint_1);
-                        lineTool3 = list[0];
-                        bool_0 = false;
-                    }
-                    else if (num < num2)
-                    {
-                        drawObject2 = possibleConnectionObject3.DrawObject;
-                        list_1.Add(possibleConnectionObject2.DrawObject);
-                        list_1.Add(possibleConnectionObject4.DrawObject);
-                        list_0[1] = drawObject2;
-                        List<LineTool> list2 = CreateConnectionLines(lineTool3, list_1.Last(), drawObject2, unitPoint_2, unitPoint_1);
-                        lineTool3 = list2[0];
-                        bool_0 = true;
-                    }
-                    else if (num.EqualsInPrecision4(num2))
-                    {
-                        drawObject2 = possibleConnectionObject3.DrawObject;
-                        list_1.Add(possibleConnectionObject2.DrawObject);
-                        list_1.Add(possibleConnectionObject4.DrawObject);
-                        list_0[1] = drawObject2;
-                        List<LineTool> list3 = CreateConnectionLines(lineTool3, list_1.First(), drawObject2, unitPoint_2, unitPoint_1);
-                        lineTool3 = list3[0];
-                        bool_0 = true;
-                    }
+                    list_1.Add(possibleConnectionObject2.DrawObject);
+                    list_1.Add(possibleConnectionObject4.DrawObject);
+                    IDrawObject drawObject = possibleConnectionObject3.DrawObject;
+                    list_0[0] = drawObject;
+                    List<LineTool> list = CreateConnectionLines(lineTool3, list_1.Last(), drawObject, unitPoint_2, unitPoint_1);
+                    lineTool3 = list[0];
+                    bool_0 = false;
+                }
+                else if (num < num2)
+                {
+                    drawObject2 = possibleConnectionObject3.DrawObject;
+                    list_1.Add(possibleConnectionObject2.DrawObject);
+                    list_1.Add(possibleConnectionObject4.DrawObject);
+                    list_0[1] = drawObject2;
+                    List<LineTool> list2 = CreateConnectionLines(lineTool3, list_1.Last(), drawObject2, unitPoint_2, unitPoint_1);
+                    lineTool3 = list2[0];
+                    bool_0 = true;
+                }
+                else if (num.EqualsInPrecision4(num2))
+                {
+                    drawObject2 = possibleConnectionObject3.DrawObject;
+                    list_1.Add(possibleConnectionObject2.DrawObject);
+                    list_1.Add(possibleConnectionObject4.DrawObject);
+                    list_0[1] = drawObject2;
+                    List<LineTool> list3 = CreateConnectionLines(lineTool3, list_1.First(), drawObject2, unitPoint_2, unitPoint_1);
+                    lineTool3 = list3[0];
+                    bool_0 = true;
                 }
                 lineTool2 = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p5));
                 if (!lineTool2.LineParam.StartPoint.EqualsInPrecision4(lineTool3.LineParam.EndPoint) && !lineTool2.LineParam.EndPoint.EqualsInPrecision4(lineTool3.LineParam.StartPoint))

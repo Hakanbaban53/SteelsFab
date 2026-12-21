@@ -43,8 +43,13 @@ namespace SteelsCAM.CadCam
             set;
         }
 
-        public static bool SaveOld(List<IDrawObject> list0, string string0)
+        public static bool SaveOld(IReadOnlyList<IDrawObject>? list0, string? string0)
         {
+            if (list0 == null || string0 == null)
+            {
+                return false;
+            }
+
             try
             {
                 if (list0.Any(ContainsSpline))
@@ -52,7 +57,7 @@ namespace SteelsCAM.CadCam
                     return false;
                 }
 
-                string path = (!string0.ToUpper(CultureInfo.CurrentCulture).EndsWith(".DXF")) ? (string0 + ".DXF") : (string0[..^3] + "DXF");
+                string path = string0.EndsWith(".dxf", StringComparison.OrdinalIgnoreCase) ? string0[..^3] + "DXF" : string0 + ".DXF";
                 Document document = Writer.CreateR12Document();
                 foreach (IDrawObject item in list0)
                 {
@@ -71,23 +76,8 @@ namespace SteelsCAM.CadCam
                         document.Add(((InsertTool)item).GetDXFBlock());
                     }
                 }
-                try
-                {
-                    using Stream stream = new FileStream(path, FileMode.Create);
-                    Writer.Write(document, stream);
-                    stream.Close();
-                }
-                catch (DirectoryNotFoundException)
-                {
-                    string? directoryName = Path.GetDirectoryName(path);
-                    if (!Directory.Exists(directoryName))
-                    {
-                        _ = Directory.CreateDirectory(directoryName);
-                    }
-                    using Stream stream2 = new FileStream(path, FileMode.Create);
-                    Writer.Write(document, stream2);
-                    stream2.Close();
-                }
+                EnsureOutputDirectory(path);
+                DxfExportCompatibility.SaveR12(document, path);
             }
             catch (Exception)
             {
@@ -98,6 +88,8 @@ namespace SteelsCAM.CadCam
 
         public bool Save(List<IDrawObject> lstObjects, string FileName)
         {
+            ArgumentNullException.ThrowIfNull(lstObjects);
+            ArgumentNullException.ThrowIfNull(FileName);
             if (lstObjects.Any(shape => shape is ContourErrorTool))
             {
                 lstObjects = [.. lstObjects.Where(shape => shape is not ContourErrorTool)];
@@ -147,8 +139,13 @@ namespace SteelsCAM.CadCam
                 insert.InsertParam.InsertObjects.Any(child => child is InsertTool || RequiresModernDxf(child))));
         }
 
-        public static bool SaveInOldFormat(List<IDrawObject> list0, string string0)
+        public static bool SaveInOldFormat(IReadOnlyList<IDrawObject>? list0, string? string0)
         {
+            if (list0 == null || string0 == null)
+            {
+                return false;
+            }
+
             try
             {
                 if (list0.Any(ContainsSpline))
@@ -186,7 +183,7 @@ namespace SteelsCAM.CadCam
                         document.Add(((InsertTool)item).GetDXFBlock());
                     }
                 }
-                _ = Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(string0)));
+                EnsureOutputDirectory(string0);
                 DxfExportCompatibility.SaveR12(document, string0);
             }
             catch (Exception exception_2)
@@ -243,13 +240,21 @@ namespace SteelsCAM.CadCam
                         dxfDocument.AddEntity(GetNetDxfEntityWithDisplay(item));
                     }
                 }
-                _ = Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(string_0)));
+                EnsureOutputDirectory(string_0);
                 return DxfExportCompatibility.Save(dxfDocument, string_0);
             }
             catch (Exception exception_)
             {
                 ExceptionHelper.LogError(exception_);
                 return false;
+            }
+        }
+
+        private static void EnsureOutputDirectory(string path)
+        {
+            if (Path.GetDirectoryName(Path.GetFullPath(path)) is { } directory)
+            {
+                _ = Directory.CreateDirectory(directory);
             }
         }
 
@@ -268,7 +273,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        internal static netDxf.Entities.EntityObject GetNetDxfEntityWithDisplay(IDrawObject shape, bool inBlock = false)
+        internal static netDxf.Entities.EntityObject? GetNetDxfEntityWithDisplay(IDrawObject shape, bool inBlock = false)
         {
             return ApplyDxfDisplay(shape, shape.GetNetDXFEntity(), inBlock);
         }
@@ -421,76 +426,66 @@ namespace SteelsCAM.CadCam
                         }
 
                         IDrawObject? drawObject = null;
-                        CommonEnums.eDXFSections type = entity_0 is SolidHatch ? CommonEnums.eDXFSections.HATCH
-                            : Enum.Parse<CommonEnums.eDXFSections>(entity_0.GetType().Name, ignoreCase: true);
-                        switch (type)
+                        switch (entity_0)
                         {
-                            case CommonEnums.eDXFSections.LINE:
-                                drawObject = DrawLineDXF(entity_0);
+                            case Line line:
+                                drawObject = DrawLineDXF(line);
                                 break;
-                            case CommonEnums.eDXFSections.ARC:
-                                drawObject = DrawArcDXF(entity_0);
+                            case Arc arc:
+                                drawObject = DrawArcDXF(arc);
                                 break;
-                            case CommonEnums.eDXFSections.CIRCLE:
-                                drawObject = DrawCircleDXF(entity_0);
+                            case Circle circle:
+                                drawObject = DrawCircleDXF(circle);
                                 break;
-                            case CommonEnums.eDXFSections.ELLIPSE:
-                                drawObject = DrawEllipseDxf(entity_0);
+                            case Ellipse ellipse:
+                                drawObject = DrawEllipseDxf(ellipse);
                                 break;
-                            case CommonEnums.eDXFSections.POLYLINE:
+                            case PolyLine polyline:
+                                foreach (IDrawObject item in DrawPolyLineDxf(polyline))
                                 {
-                                    List<IDrawObject> list2 = DrawPolyLineDxf(entity_0);
-                                    foreach (IDrawObject item in list2)
-                                    {
-                                        item.IsSelected = false;
-                                        visibility.Apply(entity_0, item);
-                                        list.Add(item);
-                                    }
-                                    break;
+                                    item.IsSelected = false;
+                                    visibility.Apply(polyline, item);
+                                    list.Add(item);
                                 }
-                            case CommonEnums.eDXFSections.LWPOLYLINE:
+                                break;
+                            case LWPolyLine polyline:
+                                List<IDrawObject> segments = Smethod2(DrawLWPolyLineDxfNew(polyline));
+                                foreach (IDrawObject segment in segments)
                                 {
-                                    List<IDrawObject> list_ = DrawLWPolyLineDxfNew(entity_0);
-                                    list_ = Smethod2(list_);
-                                    list_.ForEach(idrawObject_0 =>
-                                    {
-                                        Smethod3(entity_0.Comment, idrawObject_0);
-                                    });
-                                    JointToolParameter jointToolParameter = new();
-                                    jointToolParameter.DrawingObjects.AddRange(list_);
-                                    drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.JoinTool, jointToolParameter);
-                                    if (drawObject != null && !string.IsNullOrEmpty(entity_0.Comment))
-                                    {
-                                        Smethod3(entity_0.Comment, drawObject);
-                                    }
-                                    break;
+                                    ApplyMarkingGroup(polyline.Comment, segment);
                                 }
-                            case CommonEnums.eDXFSections.TEXT:
-                                drawObject = DrawTextDxf(entity_0, bool_);
+                                JointToolParameter joint = new();
+                                joint.DrawingObjects.AddRange(segments);
+                                drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.JoinTool, joint);
+                                ApplyMarkingGroup(polyline.Comment, drawObject);
                                 break;
-                            case CommonEnums.eDXFSections.SPLINE:
-                                drawObject = DrawSPLineDXF(entity_0);
+                            case Text text:
+                                drawObject = DrawTextDxf(text, bool_);
                                 break;
-                            case CommonEnums.eDXFSections.INSERT:
+                            case SpLine spline:
+                                drawObject = DrawSPLineDXF(spline);
+                                break;
+                            case Insert insert:
                                 blockExpansion ??= new BlockExpansion(reader.D.Blocks, visibility, bool_, CancellationToken_0);
-                                drawObject = blockExpansion.Expand((Insert)entity_0);
+                                drawObject = blockExpansion.Expand(insert);
                                 break;
-                            case CommonEnums.eDXFSections.DIMENSION:
-                                drawObject = DrawDimensionDXF(entity_0, reader.D.Blocks, reader.D.Tables, bool_);
+                            case Dimension dimension:
+                                drawObject = DrawDimensionDXF(dimension, reader.D.Blocks, reader.D.Tables, bool_);
                                 if (drawObject != null)
                                 {
-                                    dimensions.Add(drawObject, (Dimension)entity_0);
+                                    dimensions.Add(drawObject, dimension);
                                 }
-
                                 break;
-                            case CommonEnums.eDXFSections.MTEXT:
-                                drawObject = DrawMTextDxf(entity_0, bool_);
+                            case MText text:
+                                drawObject = DrawMTextDxf(text, bool_);
                                 break;
-                            case CommonEnums.eDXFSections.POINT:
-                                drawObject = DrawPointDXF(entity_0);
+                            case Point point:
+                                drawObject = DrawPointDXF(point);
                                 break;
-                            case CommonEnums.eDXFSections.HATCH:
-                                drawObject = ImportHatch((global::SteelsCAM.CadCam.Shared.DXFLibrary.SolidHatch)entity_0);
+                            case SolidHatch hatch:
+                                drawObject = ImportHatch(hatch);
+                                break;
+                            default:
                                 break;
                         }
                         if (drawObject != null)
@@ -615,9 +610,10 @@ namespace SteelsCAM.CadCam
                 label.Move((previousWidth - newWidth) * source.LabelHorizontalAlignment);
             }
 
-            IDrawObject? scaled = CreateImportedDimension(source.DimensionType, first, second, Scale(source.DefinitionPoint), picture,
+            IDrawObject scaled = CreateImportedDimension(source.DimensionType, first, second, Scale(source.DefinitionPoint), picture,
                 Scale(new UnitPoint(source.Step1Point.X, source.Step1Point.Y)), Scale(new UnitPoint(source.Step2Point.X, source.Step2Point.Y)),
-                source.Step3Point.IsEmpty ? UnitPoint.Empty : Scale(new UnitPoint(source.Step3Point.X, source.Step3Point.Y)));
+                source.Step3Point.IsEmpty ? UnitPoint.Empty : Scale(new UnitPoint(source.Step3Point.X, source.Step3Point.Y)))
+                ?? throw new InvalidDataException(LocalizedText.GetRequired("DxfImport.DimensionUnitChange"));
             scaled.SetProperties(original);
             return scaled;
 
@@ -629,71 +625,46 @@ namespace SteelsCAM.CadCam
 
         public List<IDrawObject> Open(string[] FileName)
         {
-            throw new Exception("The method or operation is not implemented.");
+            throw new NotImplementedException();
         }
 
-        private static List<IDrawObject> Smethod2(List<IDrawObject> list_0)
+        private static List<IDrawObject> Smethod2(IReadOnlyList<IDrawObject> segments)
         {
-            PolyLineParameter? polyLineParameter = null;
-            List<IDrawObject> list = [];
-            int count = list_0.Count;
-            for (int i = 0; i < count; i++)
+            List<IDrawObject> result = [];
+            PolyLineParameter? pending = null;
+            for (int index = 0; index < segments.Count; index++)
             {
-                IDrawObject drawObject = list_0[i];
-                short num = drawObject.OperationMode.ToColorCode();
-                switch (drawObject.ObjectType)
+                IDrawObject segment = segments[index];
+                if (segment is { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line })
                 {
-                    case CommonEnums.eShape.Line:
-                        {
-                            LineParameter lineParameter = (LineParameter)drawObject.ShapeParam;
-                            if (i != count - 1)
-                            {
-                                IDrawObject drawObject2 = list_0[i + 1];
-                                if (drawObject2.ObjectType == CommonEnums.eShape.Line)
-                                {
-                                    if (polyLineParameter == null)
-                                    {
-                                        polyLineParameter = new PolyLineParameter([lineParameter.StartPoint]);
-                                        polyLineParameter.PolylinePoints.Add(lineParameter.EndPoint);
-                                    }
-                                    else
-                                    {
-                                        polyLineParameter.PolylinePoints.Add(lineParameter.EndPoint);
-                                    }
-                                }
-                                else if (polyLineParameter == null)
-                                {
-                                    list.Add(drawObject);
-                                }
-                                else
-                                {
-                                    polyLineParameter.PolylinePoints.Add(lineParameter.EndPoint);
-                                    list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, polyLineParameter, num));
-                                    polyLineParameter = null;
-                                }
-                                break;
-                            }
-                            if (polyLineParameter == null)
-                            {
-                                list.Add(drawObject);
-                            }
-                            else
-                            {
-                                polyLineParameter.PolylinePoints.Add(lineParameter.EndPoint);
-                                list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, polyLineParameter, num));
-                            }
-                            return list;
-                        }
-                    case CommonEnums.eShape.Arc:
-                        list.Add(drawObject);
-                        break;
+                    bool nextIsLine = index + 1 < segments.Count && segments[index + 1].ObjectType == CommonEnums.eShape.Line;
+                    if (nextIsLine)
+                    {
+                        pending ??= new PolyLineParameter([line.StartPoint]);
+                        pending.PolylinePoints.Add(line.EndPoint);
+                    }
+                    else if (pending == null)
+                    {
+                        result.Add(segment);
+                    }
+                    else
+                    {
+                        pending.PolylinePoints.Add(line.EndPoint);
+                        result.Add(ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, pending, segment.OperationMode.ToColorCode()));
+                        pending = null;
+                    }
+                }
+                else if (segment.ObjectType == CommonEnums.eShape.Arc)
+                {
+                    result.Add(segment);
                 }
             }
-            return list;
+            return result;
         }
 
         public static IDrawObject DrawPointDXF(Entity entity0)
         {
+            ArgumentNullException.ThrowIfNull(entity0);
             Point point = (Point)entity0;
             // POINT uses world coordinates even when its extrusion direction differs.
             return ShapeFactory.CreateShape(CommonEnums.eShape.Point, new PointParameter(point.X, point.Y, point.Thickness), point.Color);
@@ -701,66 +672,58 @@ namespace SteelsCAM.CadCam
 
         public static IDrawObject DrawLineDXF(Entity entity0)
         {
-            Line? line = entity0 as Line;
-            IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(line.StartX, line.StartY), new UnitPoint(line.EndX, line.EndY)), line.Color);
-            if (drawObject != null && !string.IsNullOrEmpty(line.Comment))
-            {
-                Smethod3(line.Comment, drawObject);
-            }
-            return drawObject;
+            ArgumentNullException.ThrowIfNull(entity0);
+            Line line = (Line)entity0;
+            IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.eShape.Line,
+                new LineParameter(new UnitPoint(line.StartX, line.StartY), new UnitPoint(line.EndX, line.EndY)), line.Color);
+            ApplyMarkingGroup(line.Comment, shape);
+            return shape;
         }
 
-        private static void Smethod3(string? string_0, IDrawObject idrawObject_0)
+        private static void ApplyMarkingGroup(string? comment, IDrawObject shape)
         {
-            if (string.IsNullOrEmpty(string_0) || !string_0.Contains("MarkGroupId", StringComparison.Ordinal))
+            if (string.IsNullOrEmpty(comment) || !comment.Contains("MarkGroupId", StringComparison.Ordinal))
             {
                 return;
             }
-            char[] separator = ['|'];
-            try
+
+            string[] fields = comment.Split('|', StringSplitOptions.RemoveEmptyEntries);
+            if (fields.Length > 1)
             {
-                string[] array = string_0.Split(separator, StringSplitOptions.RemoveEmptyEntries);
-                if (array.Length > 0)
-                {
-                    string markingGroupId = array[1];
-                    idrawObject_0.MarkingGroupId = markingGroupId;
-                }
-            }
-            catch (Exception exception_)
-            {
-                ExceptionHelper.LogError(exception_);
+                shape.MarkingGroupId = fields[1];
             }
         }
 
         public static IDrawObject DrawArcDXF(Entity entity0)
         {
-            Arc? arc = entity0 as Arc;
+            ArgumentNullException.ThrowIfNull(entity0);
+            Arc arc = (Arc)entity0;
             (UnitPoint center, double startAngle, double endAngle) = DxfGeometry.ReadArc(arc);
-            ArcParameter arcParameter = new(center, arc.Radius, startAngle, endAngle);
-            IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, arcParameter, arc.Color);
-            if (drawObject != null && !string.IsNullOrEmpty(arc.Comment))
-            {
-                Smethod3(arc.Comment, drawObject);
-            }
-            return drawObject;
+            ArcParameter parameters = new(center, arc.Radius, startAngle, endAngle);
+            IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, parameters, arc.Color);
+            ApplyMarkingGroup(arc.Comment, shape);
+            return shape;
         }
 
         public static IDrawObject DrawCircleDXF(Entity entity0)
         {
-            Circle? circle = entity0 as Circle;
-            UnitPoint p = DxfGeometry.ReadCenter(circle.X, circle.Y, circle.ExtrusionX, circle.ExtrusionY, circle.ExtrusionZ);
-            return ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(p, circle.Radius), circle.Color);
+            ArgumentNullException.ThrowIfNull(entity0);
+            Circle circle = (Circle)entity0;
+            UnitPoint center = DxfGeometry.ReadCenter(circle.X, circle.Y, circle.ExtrusionX, circle.ExtrusionY, circle.ExtrusionZ);
+            return ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(center, circle.Radius), circle.Color);
         }
 
-        public static List<IDrawObject> DrawPolyLineDxf(Entity entity)
+        public static IReadOnlyList<IDrawObject> DrawPolyLineDxf(Entity entity)
         {
+            ArgumentNullException.ThrowIfNull(entity);
             PolyLine polyline = (PolyLine)entity;
             return Smethod2(ReadPolylineSegments(polyline.Vertices, polyline.PolyLineFlag, polyline.ExtrusionZ,
                 polyline.Color, "POLYLINE", polyline.SourceLine));
         }
 
-        public static List<IDrawObject> DrawLWPolyLineDxfNew(Entity entity0)
+        public static IReadOnlyList<IDrawObject> DrawLWPolyLineDxfNew(Entity entity0)
         {
+            ArgumentNullException.ThrowIfNull(entity0);
             LWPolyLine polyline = (LWPolyLine)entity0;
             return ReadPolylineSegments(polyline.Vertices, polyline.PolyLineFlag, polyline.ExtrusionZ, polyline.Color,
                 "LWPOLYLINE", polyline.SourceLine);
@@ -909,6 +872,7 @@ namespace SteelsCAM.CadCam
 
         public static IDrawObject DrawEllipseDxf(Entity entity0)
         {
+            ArgumentNullException.ThrowIfNull(entity0);
             Ellipse ellipse = (Ellipse)entity0;
             UnitPoint center = new(ellipse.StartX, ellipse.StartY);
             double majorRadius = double.Hypot(ellipse.EndX, ellipse.EndY);
@@ -932,9 +896,10 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static IDrawObject DrawTextDxf(Entity entity0, bool bool0)
+        public static IDrawObject? DrawTextDxf(Entity entity0, bool bool0)
         {
-            Text? text = entity0 as Text;
+            ArgumentNullException.ThrowIfNull(entity0);
+            Text text = (Text)entity0;
             string textString = text.TextString;
             UnitPoint unitPoint_ = new(text.X, text.Y);
             UnitPoint unitPoint = new(text.SecondAlignmentX, text.SecondAlignmentY);
@@ -964,8 +929,9 @@ namespace SteelsCAM.CadCam
             return ShapeFactory.CreateShape(CommonEnums.eShape.Text, textParameter2, text.Color);
         }
 
-        public static IDrawObject DrawMTextDxf(Entity entity, bool legacyTextPlacement)
+        public static IDrawObject? DrawMTextDxf(Entity entity, bool legacyTextPlacement)
         {
+            ArgumentNullException.ThrowIfNull(entity);
             MText text = (MText)entity;
             if (string.IsNullOrEmpty(text.TextString))
             {
@@ -1034,46 +1000,38 @@ namespace SteelsCAM.CadCam
                             throw unsupported.ImportError();
                         }
 
-                        switch (Enum.Parse<CommonEnums.eDXFSections>(item2.GetType().Name, ignoreCase: true))
+                        switch (item2)
                         {
-                            case CommonEnums.eDXFSections.POLYLINE:
-                                list.AddRange(DrawPolyLineDxf((PolyLine)item2));
+                            case PolyLine polyline:
+                                list.AddRange(DrawPolyLineDxf(polyline));
                                 break;
-                            case CommonEnums.eDXFSections.LINE:
-                                list.Add(DrawLineDXF((Line)item2));
+                            case Line line:
+                                list.Add(DrawLineDXF(line));
                                 break;
-                            case CommonEnums.eDXFSections.ARC:
-                                list.Add(DrawArcDXF((Arc)item2));
+                            case Arc arc:
+                                list.Add(DrawArcDXF(arc));
                                 break;
-                            case CommonEnums.eDXFSections.MTEXT:
+                            case MText text:
+                                if (ConvertDimensionMTextToText(text) is { } label)
                                 {
-                                    MText text = (MText)item2;
-                                    IDrawObject drawObject = ConvertDimensionMTextToText(text);
-                                    if (drawObject != null)
-                                    {
-                                        dimension.LabelHorizontalAlignment = (text.AttachmentPoint - 1) % 3 / 2.0;
-                                        list.Add(drawObject);
-                                    }
-                                    break;
+                                    dimension.LabelHorizontalAlignment = (text.AttachmentPoint - 1) % 3 / 2.0;
+                                    list.Add(label);
                                 }
-                            case CommonEnums.eDXFSections.INSERT:
+                                break;
+                            case Insert insert:
+                                if (DrawInsertDXF(insert, blocks0, bool0) is { } shape)
                                 {
-                                    IDrawObject drawObject2 = DrawInsertDXF((Insert)item2, blocks0, bool0);
-                                    if (drawObject2 != null)
-                                    {
-                                        list.Add(drawObject2);
-                                    }
-                                    break;
+                                    list.Add(shape);
                                 }
-                            case CommonEnums.eDXFSections.TEXT:
+                                break;
+                            case Text text:
+                                if (DrawDimensionTextDxf(text, tables0, bool0) is { } drawingText)
                                 {
-                                    IDrawObject? drawObject = DrawDimensionTextDxf((Text)item2, tables0, bool0);
-                                    if (drawObject != null)
-                                    {
-                                        list.Add(drawObject);
-                                    }
-                                    break;
+                                    list.Add(drawingText);
                                 }
+                                break;
+                            default:
+                                break;
                         }
                     }
                 }
@@ -1160,8 +1118,10 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static IDrawObject DrawInsertDXF(Entity entity0, Blocks blocks0, bool bool0)
+        public static IDrawObject? DrawInsertDXF(Entity entity0, Blocks blocks0, bool bool0)
         {
+            ArgumentNullException.ThrowIfNull(entity0);
+            ArgumentNullException.ThrowIfNull(blocks0);
             return new BlockExpansion(blocks0, new LayerVisibility(null), bool0, CancellationToken.None).Expand((Insert)entity0);
         }
 
@@ -1252,12 +1212,16 @@ namespace SteelsCAM.CadCam
                 }
 
                 DxfLinePattern? displayPattern = ResolveLinetype(entity, layer, insertPattern);
-                double? patternScale = displayPattern is { Segments.Length: > 0 } ? attributes.LinetypeScale * globalLinetypeScale : null;
-                if (patternScale is double lengthScale && (!double.IsFinite(lengthScale) || lengthScale <= 0 ||
-                    !double.IsFinite(lengthScale * displayPattern.Segments.Sum(double.Abs))))
+                double? patternScale = null;
+                if (displayPattern is { Segments.Length: > 0 } pattern)
                 {
-                    throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture,
-                        LocalizedText.GetRequired("DxfImport.UnsupportedLinetype"), displayPattern.Name, entity.SourceLine));
+                    double lengthScale = attributes.LinetypeScale * globalLinetypeScale;
+                    if (!double.IsFinite(lengthScale) || lengthScale <= 0 || !double.IsFinite(lengthScale * pattern.Segments.Sum(double.Abs)))
+                    {
+                        throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture,
+                            LocalizedText.GetRequired("DxfImport.UnsupportedLinetype"), pattern.Name, entity.SourceLine));
+                    }
+                    patternScale = lengthScale;
                 }
 
                 ApplyAppearance(shape);
@@ -1346,8 +1310,10 @@ namespace SteelsCAM.CadCam
                                 AddPolylines(polyline, DrawPolyLineDxf(polyline));
                                 continue;
                             case LWPolyLine polyline:
-                                AddPolylines(polyline, DrawLWPolyLineDxfNew(polyline) ?? []);
+                                AddPolylines(polyline, DrawLWPolyLineDxfNew(polyline));
                                 continue;
+                            default:
+                                break;
                         }
 
                         IDrawObject? shape = entity switch
@@ -1415,7 +1381,7 @@ namespace SteelsCAM.CadCam
                     visibility.Apply(insert, expanded, inheritedLayer, inheritedColor, inheritedPattern);
                     return expanded;
 
-                    void AddPolylines(Entity entity, List<IDrawObject> shapes)
+                    void AddPolylines(Entity entity, IReadOnlyList<IDrawObject> shapes)
                     {
                         foreach (IDrawObject shape in shapes)
                         {
@@ -1433,12 +1399,13 @@ namespace SteelsCAM.CadCam
 
             private static InvalidDataException BlockError(string key, string name)
             {
-                return new(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get(key), name));
+                return new(string.Format(CultureInfo.CurrentCulture, LocalizedText.GetRequired(key), name));
             }
         }
 
         public static IDrawObject DrawSPLineDXF(Entity entity0)
         {
+            ArgumentNullException.ThrowIfNull(entity0);
             SpLine spline = (SpLine)entity0;
             List<UnitPoint> controls = spline.PreciseControls ?? spline.ControlPoints.ConvertAll(point => new UnitPoint(point.X, point.Y));
             List<double> knots = spline.PreciseKnots ?? spline.KnotPoints.ConvertAll(value => (double)value);
@@ -1457,195 +1424,156 @@ namespace SteelsCAM.CadCam
             return ShapeFactory.CreateShape(CommonEnums.eShape.Spline, parameter, spline.Color);
         }
 
-        public List<CAMShapeTool> OpenCamShapes(string string0)
+        public IReadOnlyList<CAMShapeTool> OpenCamShapes(string string0)
         {
-            List<IDrawObject> list_ = Open(string0);
-            Configuration configuration = Configuration.GetConfiguration();
-            List<CloseShapeTool> connectedShapes = GetConnectedShapes(list_, configuration.ToleranceValue);
-            List<CAMShapeTool> list = [];
-            List<CloseShapeTool> list2 = [];
-            List<CloseShapeTool> list3 = [];
-            List<CloseShapeTool> list4 = [];
-            foreach (CloseShapeTool item3 in connectedShapes)
+            IReadOnlyList<CloseShapeTool> contours = GetConnectedShapes(Open(string0),
+                Configuration.GetConfiguration().ToleranceValue);
+            List<CAMShapeTool> parts = [];
+            List<CloseShapeTool> cuts = [];
+            List<CloseShapeTool> markings = [];
+            List<CloseShapeTool> openShapes = [];
+            foreach (CloseShapeTool contour in contours)
             {
-                if (item3.OperationMode.Mode == CommonEnums.eOperationMode.Marking)
+                List<IDrawObject> edges = contour.CloseShapeParam.DrawingObjects;
+                CommonEnums.eOperationMode mode = contour.OperationMode.Mode;
+                if (mode is CommonEnums.eOperationMode.Marking or CommonEnums.eOperationMode.OpenShape)
                 {
-                    item3.CloseShapeParam.DrawingObjects.ForEach(idrawObject_0 =>
+                    foreach (IDrawObject edge in edges)
                     {
-                        idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
-                    });
-                    list3.Add(item3);
-                    continue;
-                }
-                if (item3.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape)
-                {
-                    item3.CloseShapeParam.DrawingObjects.ForEach(idrawObject_0 =>
-                    {
-                        idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.OpenShape;
-                    });
-                    list4.Add(item3);
-                    continue;
-                }
-                bool flag = false;
-                IDrawObject drawObject = item3.CloseShapeParam.DrawingObjects.First().Clone();
-                IDrawObject drawObject2 = item3.CloseShapeParam.DrawingObjects.Last().Clone();
-                if (item3.CloseShapeParam.DrawingObjects.Count < 3)
-                {
-                    continue;
-                }
-                item3.CloseShapeParam.DrawingObjects.RemoveAt(0);
-                item3.CloseShapeParam.DrawingObjects.RemoveAt(item3.CloseShapeParam.DrawingObjects.Count - 1);
-                CloseShapeTool? closeShapeTool = CloseShapeTool.GetClosedShapes(item3.CloseShapeParam.DrawingObjects).FirstOrDefault();
-                if (closeShapeTool != null)
-                {
-                    if ((item3.IsPointInside(drawObject.ShapeParam.Points.First()) && item3.IsPointInside(drawObject.ShapeParam.Points.Last())) || (item3.IsPointInside(drawObject2.ShapeParam.Points.First()) && item3.IsPointInside(drawObject2.ShapeParam.Points.Last())))
-                    {
-                        flag = true;
+                        edge.OperationMode.Mode = mode;
                     }
-                    if (flag)
-                    {
-                        list2.Add(closeShapeTool);
-                        continue;
-                    }
-                    CloseShapeTool item = closeShapeTool;
-                    list2.Add(item);
-                    CAMShapeTool item2 = CAMShapeTool.CreateCAMShape(list2, list3, list4);
-                    list2.Clear();
-                    list3.Clear();
-                    list4.Clear();
-                    list.Add(item2);
+                    (mode == CommonEnums.eOperationMode.Marking ? markings : openShapes).Add(contour);
+                    continue;
+                }
+
+                if (edges.Count < 3)
+                {
+                    continue;
+                }
+                IDrawObject leadIn = edges[0];
+                IDrawObject leadOut = edges[^1];
+                edges.RemoveAt(edges.Count - 1);
+                edges.RemoveAt(0);
+                CloseShapeTool? cut = CloseShapeTool.GetClosedShapes(edges).FirstOrDefault();
+                if (cut == null)
+                {
+                    continue;
+                }
+
+                cuts.Add(cut);
+                if (LeadIsInside(leadIn, contour) || LeadIsInside(leadOut, contour))
+                {
+                    continue;
+                }
+
+                CAMShapeTool? part = CAMShapeTool.CreateCAMShape(cuts, markings, openShapes);
+                cuts.Clear();
+                markings.Clear();
+                openShapes.Clear();
+                if (part != null)
+                {
+                    part.UpdateMeasurementsAndLocation();
+                    part.UniqueID = IDrawObject.GenerateNewID("CAM");
+                    parts.Add(part);
                 }
             }
-            foreach (CAMShapeTool item4 in list)
-            {
-                if (item4.CAMShapeParam.ClosedShapeOuterLayer != null)
-                {
-                    item4.UpdateMeasurementsAndLocation();
-                }
-                item4.UniqueID = IDrawObject.GenerateNewID("CAM");
-            }
-            return list;
+            return parts;
         }
 
-        public static List<CloseShapeTool> GetConnectedShapes(List<IDrawObject> list0, double double0)
+        private static bool LeadIsInside(IDrawObject lead, CloseShapeTool contour)
         {
-            List<CloseShapeTool> list = [];
-            list0 = list0.FilterIdrawObjectsForInsertTool();
-            List<IDrawObject> list2 = [.. list0.Where(idrawObject_0 => idrawObject_0.ObjectType is not CommonEnums.eShape.MText and not CommonEnums.eShape.Text and not CommonEnums.eShape.Insert and not CommonEnums.eShape.Dimension and not CommonEnums.eShape.ErrorTool)];
-            List<IDrawObject> list3 = [];
-            for (int num = 0; num < list2.Count; num++)
+            UnitPoint[] points = lead.ShapeParam.Points;
+            return points.Length != 0 && contour.IsPointInside(points[0]) && contour.IsPointInside(points[^1]);
+        }
+
+        public static IReadOnlyList<CloseShapeTool> GetConnectedShapes(IReadOnlyList<IDrawObject> list0, double double0)
+        {
+            ArgumentNullException.ThrowIfNull(list0);
+            List<(IDrawObject Edge, UnitPoint Start, UnitPoint End)> remaining = [];
+            foreach (IDrawObject shape in list0.FilterIdrawObjectsForInsertTool())
             {
-                IDrawObject drawObject = list2[num];
-                switch (drawObject.ObjectType)
+                foreach (IDrawObject edge in GetConnectionEdges(shape))
                 {
-                    case CommonEnums.eShape.Arc:
-                        {
-                            ArcTool arcTool = (ArcTool)drawObject;
-                            OperationInfo operationMode = drawObject.OperationMode;
-                            string id = drawObject.Id;
-                            drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, new CurveParameter(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, arcTool.ArcParam.StartPoint, arcTool.ArcParam.EndPoint, arcTool.ArcParam.Direction));
-                            drawObject.Id = id;
-                            drawObject.OperationMode = operationMode;
-                            goto default;
-                        }
-                    default:
-                        list3.Add(drawObject);
-                        break;
-                    case CommonEnums.eShape.Rectangle:
-                    case CommonEnums.eShape.PolyLine:
-                        {
-                            UnitPoint[] polylinePoints = drawObject.GetPolylinePoints(isAllPoints: true);
-                            if (polylinePoints[0] == polylinePoints[^1])
-                            {
-                                List<UnitPoint> list4 = [.. polylinePoints.Take(polylinePoints.Length - 1).Distinct()];
-                                list4.Add(polylinePoints[0]);
-                                polylinePoints = [.. list4];
-                            }
-                            else
-                            {
-                                polylinePoints = [.. polylinePoints.Distinct()];
-                            }
-                            list3.AddRange(PolyLineTool.GetLines(polylinePoints));
-                            break;
-                        }
+                    if (edge.GetPolylinePoints(isAllPoints: false) is { Length: > 0 } points)
+                    {
+                        remaining.Add((edge, points[0], points[^1]));
+                    }
                 }
             }
-            List<IDrawObject> list5 = [.. list3];
-            if (list3.Count == 0)
+
+            List<CloseShapeTool> contours = [];
+            while (remaining.Count != 0)
             {
-                return list;
+                (IDrawObject first, UnitPoint start, UnitPoint end) = remaining[0];
+                remaining.RemoveAt(0);
+                List<IDrawObject> chain = [first];
+                for (int index = 0; index < remaining.Count; index++)
+                {
+                    (IDrawObject edge, UnitPoint edgeStart, UnitPoint edgeEnd) = remaining[index];
+                    if (end.IsConnected(edgeStart, double0))
+                    {
+                        chain.Add(edge);
+                        end = edgeEnd;
+                    }
+                    else if (end.IsConnected(edgeEnd, double0))
+                    {
+                        edge.ShapeParam.ChangeParameterOrder();
+                        chain.Add(edge);
+                        end = edgeStart;
+                    }
+                    else if (start.IsConnected(edgeEnd, double0))
+                    {
+                        chain.Insert(0, edge);
+                        start = edgeStart;
+                    }
+                    else if (start.IsConnected(edgeStart, double0))
+                    {
+                        edge.ShapeParam.ChangeParameterOrder();
+                        chain.Insert(0, edge);
+                        start = edgeEnd;
+                    }
+                    else
+                    {
+                        continue;
+                    }
+
+                    remaining.RemoveAt(index);
+                    index = -1;
+                }
+
+                List<IDrawObject> contourEdges = [.. chain.Select(edge => edge is CurveTool curve
+                    ? ArcHelper.ConvertCurveToArc(curve, bool0: true)
+                    : edge)];
+                contours.Add(CloseShapeTool.CreateCloseShapeFromShapes(contourEdges));
             }
-            List<IDrawObject> list6 = [];
-            for (int num2 = 0; num2 < list5.Count; num2++)
+            return contours;
+        }
+
+        private static List<IDrawObject> GetConnectionEdges(IDrawObject shape)
+        {
+            if (shape.ObjectType is CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Insert
+                or CommonEnums.eShape.Dimension or CommonEnums.eShape.ErrorTool)
             {
-                IDrawObject drawObject2 = list5[num2];
-                UnitPoint[] polylinePoints2 = drawObject2.GetPolylinePoints(isAllPoints: false);
-                UnitPoint unitPoint = polylinePoints2[0];
-                UnitPoint unitPoint2 = polylinePoints2[^1];
-                _ = list3.Remove(drawObject2);
-                list6.Add(drawObject2);
-                for (int num3 = 0; num3 < list3.Count; num3++)
-                {
-                    IDrawObject drawObject3 = list3[num3];
-                    UnitPoint[] polylinePoints3 = drawObject3.GetPolylinePoints(isAllPoints: false);
-                    UnitPoint unitPoint3 = polylinePoints3[0];
-                    UnitPoint unitPoint4 = polylinePoints3[^1];
-                    if (unitPoint2.IsConnected(unitPoint3, double0))
-                    {
-                        list6.Add(drawObject3);
-                        _ = list5.Remove(drawObject3);
-                        unitPoint2 = unitPoint4;
-                        _ = list3.Remove(drawObject3);
-                        num3 = -1;
-                    }
-                    else if (unitPoint2.IsConnected(unitPoint4, double0))
-                    {
-                        drawObject3.ShapeParam.ChangeParameterOrder();
-                        list6.Add(drawObject3);
-                        _ = list5.Remove(drawObject3);
-                        unitPoint2 = unitPoint3;
-                        _ = list3.Remove(drawObject3);
-                        num3 = -1;
-                    }
-                    else if (unitPoint.IsConnected(unitPoint4, double0))
-                    {
-                        list6.Insert(0, drawObject3);
-                        _ = list5.Remove(drawObject3);
-                        unitPoint = unitPoint3;
-                        _ = list3.Remove(drawObject3);
-                        num3 = -1;
-                    }
-                    else if (unitPoint.IsConnected(unitPoint3, double0))
-                    {
-                        drawObject3.ShapeParam.ChangeParameterOrder();
-                        list6.Insert(0, drawObject3);
-                        _ = list5.Remove(drawObject3);
-                        unitPoint = unitPoint4;
-                        _ = list3.Remove(drawObject3);
-                        num3 = -1;
-                    }
-                }
-                for (int num4 = 0; num4 < list6.Count; num4++)
-                {
-                    IDrawObject drawObject4 = list6[num4];
-                    if (drawObject4.ObjectType == CommonEnums.eShape.Curve)
-                    {
-                        CurveParameter curveParameter = (CurveParameter)drawObject4.ShapeParam;
-                        if (curveParameter.Direction == CommonEnums.eArc3PDirection.kCW)
-                        {
-                            curveParameter.ChangeParameterOrder();
-                        }
-                        string id2 = list6[num4].Id;
-                        OperationInfo operationMode2 = list6[num4].OperationMode;
-                        list6[num4] = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(curveParameter.CenterPoint, curveParameter.Radius, curveParameter.StartAngle, curveParameter.EndAngle));
-                        list6[num4].Id = id2;
-                        list6[num4].OperationMode = operationMode2;
-                    }
-                }
-                list.Add(CloseShapeTool.CreateCloseShapeFromShapes(list6));
-                list6.Clear();
+                return [];
             }
-            return list;
+
+            if (shape is ArcTool arc)
+            {
+                return [ArcHelper.ConvertArcToCurve(arc, bool0: true)];
+            }
+
+            if (shape.ObjectType is CommonEnums.eShape.Rectangle or CommonEnums.eShape.PolyLine)
+            {
+                UnitPoint[] points = shape.GetPolylinePoints(isAllPoints: true);
+                return points switch
+                {
+                    { Length: < 2 } => [],
+                    _ when points[0] == points[^1] => PolyLineTool.GetLines([.. points.SkipLast(1).Distinct(), points[0]]),
+                    _ => PolyLineTool.GetLines(points.Distinct())
+                };
+            }
+
+            return [shape];
         }
 
         private static void Smethod11(Document document_0)
@@ -1669,10 +1597,9 @@ namespace SteelsCAM.CadCam
                     }
                     for (int i = 0; i < item2.GetGroupCount(); i++)
                     {
-                        string text = item2.GetGroupAt(i).code.ToString();
-                        if (text == "3")
+                        if (item2.GetGroupAt(i).code == 3)
                         {
-                            return Convert.ToString(item2.GetGroupAt(i).data).Trim();
+                            return Convert.ToString(item2.GetGroupAt(i).data, CultureInfo.CurrentCulture)?.Trim() ?? string.Empty;
                         }
                     }
                 }
@@ -1680,8 +1607,9 @@ namespace SteelsCAM.CadCam
             return string.Empty;
         }
 
-        public static IDrawObject ConvertDimensionMTextToText(Entity entity)
+        public static IDrawObject? ConvertDimensionMTextToText(Entity entity)
         {
+            ArgumentNullException.ThrowIfNull(entity);
             MText text = (MText)entity;
             if (string.IsNullOrEmpty(text.TextString) || text.AttachmentPoint is < 1 or > 9)
             {

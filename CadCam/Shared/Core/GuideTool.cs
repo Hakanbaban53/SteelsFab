@@ -25,7 +25,13 @@ namespace SteelsCAM.CadCam
 
         public override bool IsCloseShape => false;
 
-        public override CommonEnums.eShape ObjectType => method_0();
+        public override CommonEnums.eShape ObjectType => mGuideType switch
+        {
+            CommonEnums.GuideType.CommonCutGuide => CommonEnums.eShape.CommonCutGuide,
+            CommonEnums.GuideType.CommonCutLeadGuide => CommonEnums.eShape.CommonCutLeadGuide,
+            CommonEnums.GuideType.CommonCutLeadDirectionGuide => CommonEnums.eShape.CommonCutLeadDirectionGuide,
+            _ => CommonEnums.eShape.CommonCutGuide
+        };
 
         public override int MaxDrawingPoints => -1;
 
@@ -38,18 +44,20 @@ namespace SteelsCAM.CadCam
         public static bool IsExistOnCanvas(CommonCanvas wpfcommonCanvas0, CommonEnums.eShape eShape0)
         {
             ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
-            return wpfcommonCanvas0.DataModel.TemporaryLayer.Objects.FirstOrDefault(idrawObject_0 => idrawObject_0.ObjectType == eShape0) != null;
+            ICanvasLayer layer = wpfcommonCanvas0.DataModel.TemporaryLayer;
+            return layer.GuideObjects.Exists(guide => guide.ObjectType == eShape0)
+                || layer.Objects.Any(guide => guide.ObjectType == eShape0);
         }
 
         public override List<EndPointsInfo> GetEndPointsInfo()
         {
-            if (GuideParam?.GuideObjects.IsNullOrEmpty() != false)
+            if (GuideParam?.GuideObjects is not { Count: > 0 } guides)
             {
                 return [];
             }
 
             List<EndPointsInfo> endpoints = [];
-            foreach (IDrawObject guideObject in GuideParam.GuideObjects)
+            foreach (IDrawObject guideObject in guides)
             {
                 if (guideObject?.GetEndPointsInfo() is { } childEndpoints)
                 {
@@ -59,7 +67,7 @@ namespace SteelsCAM.CadCam
             return endpoints;
         }
 
-        public override EntityObject GetNetDXFEntity()
+        public override EntityObject? GetNetDXFEntity()
         {
             return null;
         }
@@ -79,14 +87,15 @@ namespace SteelsCAM.CadCam
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, IBrush lineBrush, IDashStyle strokeStyle, float strokeWidth)
         {
-            if (GuideParam.GuideObjects == null)
+            if (GuideParam.GuideObjects is not { Count: > 0 } guides)
             {
                 return;
             }
 
+            ArgumentNullException.ThrowIfNull(lineBrush);
             Pen pen = new(lineBrush, strokeWidth);
             ImmutableSolidColorBrush fill = new(((ISolidColorBrush)lineBrush).Color, 0.5);
-            foreach (IDrawObject guideObject in GuideParam.GuideObjects)
+            foreach (IDrawObject guideObject in guides)
             {
                 if (guideObject is not (CAMShapeTool or CloseShapeTool))
                 {
@@ -114,8 +123,8 @@ namespace SteelsCAM.CadCam
 
         public override RectangleF GetRectangle()
         {
-            return GuideParam?.GuideObjects.IsNullOrEmpty() == false
-                ? RectangleHelper.GetFullBoundingRectangle(GuideParam.GuideObjects)
+            return GuideParam?.GuideObjects is { Count: > 0 } guides
+                ? RectangleHelper.GetFullBoundingRectangle(guides)
                 : RectangleF.Empty;
         }
 
@@ -131,14 +140,14 @@ namespace SteelsCAM.CadCam
 
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
-            if (GuideParam?.GuideObjects.IsNullOrEmpty() != false)
+            if (GuideParam?.GuideObjects is not { Count: > 0 } guides)
             {
                 return -1;
             }
 
-            for (int index = 0; index < GuideParam.GuideObjects.Count; index++)
+            for (int index = 0; index < guides.Count; index++)
             {
-                int pointIndex = GuideParam.GuideObjects[index]?.IsHitPoint(canvas, pointToCheck) ?? -1;
+                int pointIndex = guides[index]?.IsHitPoint(canvas, pointToCheck) ?? -1;
                 if (pointIndex >= 0)
                 {
                     return pointIndex;
@@ -164,21 +173,21 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
         {
-            return GuideParam?.GuideObjects.IsNullOrEmpty() != false
-                ? []
-                : [.. GuideParam.GuideObjects
+            return GuideParam?.GuideObjects is { Count: > 0 } guides
+                ? [.. guides
                 .Where(guideObject => guideObject != null)
-                .SelectMany(guideObject => guideObject.GetPolylinePoints(isAllPoints) ?? [])];
+                .SelectMany(guideObject => guideObject.GetPolylinePoints(isAllPoints) ?? [])]
+                : [];
         }
 
         public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
         {
-            if (GuideParam?.GuideObjects.IsNullOrEmpty() != false)
+            if (GuideParam?.GuideObjects is not { Count: > 0 } guides)
             {
                 return UnitPoint.Empty;
             }
 
-            List<UnitPoint> candidates = [.. GuideParam.GuideObjects
+            List<UnitPoint> candidates = [.. guides
                 .Where(guideObject => guideObject != null)
                 .Select(guideObject => guideObject.GetNearestPointOnShape(referencePoint, type))
                 .Where(point => !point.IsEmpty && !point.IsNull)];
@@ -203,6 +212,7 @@ namespace SteelsCAM.CadCam
 
         public static GuideTool GetGuide(GuideParameter guideParameter0)
         {
+            ArgumentNullException.ThrowIfNull(guideParameter0);
             return new GuideTool(guideParameter0);
         }
 
@@ -221,24 +231,5 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private CommonEnums.eShape method_0()
-        {
-            CommonEnums.eShape result = CommonEnums.eShape.CommonCutGuide;
-            switch (mGuideType)
-            {
-                case CommonEnums.GuideType.CommonCutGuide:
-                    result = CommonEnums.eShape.CommonCutGuide;
-                    break;
-                case CommonEnums.GuideType.CommonCutLeadGuide:
-                    result = CommonEnums.eShape.CommonCutLeadGuide;
-                    break;
-                case CommonEnums.GuideType.CommonCutLeadDirectionGuide:
-                    result = CommonEnums.eShape.CommonCutLeadDirectionGuide;
-                    break;
-                default:
-                    break;
-            }
-            return result;
-        }
     }
 }

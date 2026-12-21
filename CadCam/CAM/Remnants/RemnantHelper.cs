@@ -918,7 +918,7 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapeTool);
+            CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapeTool);
             if (cAMShapeTool == null)
             {
                 return null;
@@ -1855,17 +1855,7 @@ namespace SteelsCAM.CadCam
         internal static CAMShapeTool? CreateCamShapeFromStock(SKPath remaining)
         {
             List<CloseShapeTool>? list = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(remaining));
-            if (list.IsNullOrEmpty())
-            {
-                return null;
-            }
-            list = Smethod62(list);
-            if (list.IsNullOrEmpty())
-            {
-                return null;
-            }
-            CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(list, null, null);
-            return cAMShapeTool != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null ? cAMShapeTool : null;
+            return list.IsNullOrEmpty() ? null : CAMShapeTool.CreateCAMShape(Smethod62(list), null, null);
         }
 
         internal static CloseShapeTool? Smethod61(RectangleF rectangleF_0, List<CloseShapeTool> list_0)

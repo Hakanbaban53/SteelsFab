@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam
     {
         private sealed class EntityData
         {
-            internal string Comment;
+            internal string? Comment;
             internal Vector3? DefinitionPoint;
             internal Vector3? ArcDefinitionPoint;
             internal readonly Vector3[] Steps = new Vector3[3];
@@ -26,6 +26,15 @@ namespace SteelsCAM.CadCam
         internal static Block CreateDimensionBlock(string name)
         {
             return new("STEELSCAM_" + name.TrimStart('*'));
+        }
+
+        internal static void AddDimensionGeometry(Block block, IDrawObject shape)
+        {
+            EntityObject? entity = shape is TextTool text ? text.GetNetDimensionDXFEntity() : shape.GetNetDXFEntity();
+            if (entity != null)
+            {
+                block.Entities.Add(entity);
+            }
         }
 
         internal static void AddEntity(this DxfDocument document, EntityObject? entity)
@@ -44,6 +53,8 @@ namespace SteelsCAM.CadCam
                         break;
                     case LinearDimension linear when linear.FirstReferencePoint != linear.SecondReferencePoint:
                         linear.SetDimensionLinePosition(position);
+                        break;
+                    default:
                         break;
                 }
             }
@@ -79,6 +90,8 @@ namespace SteelsCAM.CadCam
                     break;
                 case DiametricDimension diametric:
                     diametric.CenterPoint = position;
+                    break;
+                default:
                     break;
             }
         }

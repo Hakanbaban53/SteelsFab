@@ -58,7 +58,7 @@ namespace SteelsCAM.CadCam
             return [.. list0.Where(idrawObject_0 => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension && idrawObject_0.ObjectType != CommonEnums.eShape.Text && idrawObject_0.ObjectType != CommonEnums.eShape.MText && idrawObject_0.ObjectType != CommonEnums.eShape.Insert && idrawObject_0.ObjectType != CommonEnums.eShape.ErrorTool && idrawObject_0.ObjectType != CommonEnums.eShape.Remnant && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Marking && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.OpenShape)];
         }
 
-        private static List<IDrawObject> Smethod2(List<IDrawObject> list_0, bool preserveOperations = false)
+        private static List<IDrawObject> Smethod2(IReadOnlyList<IDrawObject> list_0, bool preserveOperations = false)
         {
             List<IDrawObject> list = [];
             List<IDrawObject> list2 = [];
@@ -126,8 +126,9 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        public static List<IDrawObject> FilterIdrawObjectsForInsertTool(this List<IDrawObject> list0)
+        public static IReadOnlyList<IDrawObject> FilterIdrawObjectsForInsertTool(this IReadOnlyList<IDrawObject> list0)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             return Smethod2(list0);
         }
 

@@ -10,6 +10,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Threading;
 using SteelsCAM.CadCam.Command;
+using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ExceptionHandling;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -468,7 +469,7 @@ namespace SteelsCAM.CadCam.Canvases
             {
                 if (CurrentCommand is not CommonCutLeadPatternSelectionCommand)
                 {
-                    GuideTool.RemoveGuideFromCanvas(this, CommonEnums.eShape.CommonCutLeadGuide);
+                    CommonCutLeadPatternSelectionHelper.ClearSelectionGuides(this);
                 }
                 if (CurrentCommand is not CommonCutBySelectionCommand)
                 {

@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public UcStandardPartInfo(string filePath) : this()
         {
             List<IDrawObject> drawing = StandardPartLibHelper.ReadStandradPart(filePath);
-            CAMShapeTool part = CAMShapeTool.CreateCAMShape(drawing);
+            CAMShapeTool? part = CAMShapeTool.CreateCAMShape(drawing);
             if (part != null)
             {
                 part.DrawingFillColor = ShapeHelper.ConvertColotToHexString(Color.FromArgb(208, 0, 0));

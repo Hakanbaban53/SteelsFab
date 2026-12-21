@@ -26,6 +26,7 @@ using netDxf.Units;
 using SkiaSharp;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Lead;
+using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.CAM.Sheets;
@@ -2839,7 +2840,7 @@ namespace SteelsCAM.Tests
                     UnitPoint topLeft = new(x, y + height);
                     UnitPoint topRight = new(x + width, y + height);
                     UnitPoint bottomRight = new(x + width, y);
-                    CAMShapeTool shape = CAMShapeTool.CreateCAMShape([
+                    CAMShapeTool? shape = CAMShapeTool.CreateCAMShape([
                         LineTool.GetLine(new LineParameter(start, topLeft)),
                         LineTool.GetLine(new LineParameter(topLeft, topRight)),
                         LineTool.GetLine(new LineParameter(topRight, bottomRight)),
@@ -2897,7 +2898,8 @@ namespace SteelsCAM.Tests
                 CamCanvas canvas = new();
                 canvas.Initialize();
                 canvas.DirectXCanvas = new CamCanvasControl { CurrentCanvas = canvas };
-                CAMShapeTool part = CAMShapeTool.CreateCAMShape([CircleTool.GetCircle(new CircleParameter(new UnitPoint(80, 80), 30))]);
+                CAMShapeTool? part = CAMShapeTool.CreateCAMShape([CircleTool.GetCircle(new CircleParameter(new UnitPoint(80, 80), 30))]);
+                Assert.NotNull(part);
                 canvas.DataModel.AddObject(part);
                 CloseShapeTool contour = part.CAMShapeParam.ClosedShapeOuterLayer;
                 OuterCloseShapeLeadPoint lead = new() { OriginalDrawObject = contour, CamShape = part };
@@ -2934,7 +2936,8 @@ namespace SteelsCAM.Tests
                 CamCanvas canvas = new();
                 canvas.Initialize();
                 canvas.DirectXCanvas = new CamCanvasControl { CurrentCanvas = canvas };
-                CAMShapeTool part = CAMShapeTool.CreateCAMShape([CircleTool.GetCircle(new CircleParameter(new UnitPoint(80, 80), 30))]);
+                CAMShapeTool? part = CAMShapeTool.CreateCAMShape([CircleTool.GetCircle(new CircleParameter(new UnitPoint(80, 80), 30))]);
+                Assert.NotNull(part);
                 part.CommoncutGroupId = 3;
                 canvas.DataModel.AddObject(part);
                 canvas.DataModel.AddObjectToSelectedList(part);
@@ -2960,6 +2963,141 @@ namespace SteelsCAM.Tests
                 Assert.Equal(accepted ? CommonConstants.DefaultCommonCutGroupId : 3, part.CommoncutGroupId);
                 Assert.Equal(accepted ? CommonEnums.eOperationMode.Cutting : CommonEnums.eOperationMode.CommonCutConsider, edge.OperationMode.Mode);
                 Assert.Equal(accepted, canvas.DataModel.UndoRedoBuffer.CanUndo);
+                return true;
+            }, CancellationToken.None);
+        }
+
+        [Fact]
+        public async Task CommonCutGuideIgnoresNonPartsAndClearsThePreviousDestination()
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                CamCanvas canvas = new() { Width = 400, Height = 320 };
+                canvas.Initialize();
+                canvas.DirectXCanvas = new CamCanvasControl { CurrentCanvas = canvas };
+                CAMShapeTool source = AddPart(40);
+                CAMShapeTool target = AddPart(125);
+                canvas.DataModel.AddObject(LineTool.GetLine(new LineParameter(new UnitPoint(110, 60), new UnitPoint(110, 80))));
+
+                try
+                {
+                    CommonCutGuideHelper.Initialize(canvas, [source], new UnitPoint(80, 70));
+                    CommonCutCombination? candidate = CommonCutGuideHelper.GetCommonCutGuide(canvas, new UnitPoint(99.999, 70));
+                    Assert.NotNull(candidate);
+                    Assert.Same(source, candidate.SelectedCamShape);
+                    Assert.Same(target, candidate.DestinationCamShape);
+                    Assert.NotNull(candidate.SelectedLine);
+                    Assert.NotNull(candidate.DestinationLine);
+                    Assert.True(GuideTool.IsExistOnCanvas(canvas, CommonEnums.eShape.CommonCutGuide));
+
+                    candidate = CommonCutGuideHelper.GetCommonCutGuide(canvas, new UnitPoint(280, 250));
+                    Assert.NotNull(candidate);
+                    Assert.Null(candidate.SelectedLine);
+                    Assert.Null(candidate.DestinationCamShape);
+                    Assert.Null(candidate.DestinationLine);
+                    Assert.False(GuideTool.IsExistOnCanvas(canvas, CommonEnums.eShape.CommonCutGuide));
+                }
+                finally
+                {
+                    CommonCutGuideHelper.Reset();
+                }
+                return true;
+
+                CAMShapeTool AddPart(double x)
+                {
+                    UnitPoint first = new(x, 40);
+                    UnitPoint second = new(x, 100);
+                    UnitPoint third = new(x + 60, 100);
+                    UnitPoint fourth = new(x + 60, 40);
+                    CAMShapeTool? part = CAMShapeTool.CreateCAMShape([
+                        LineTool.GetLine(new LineParameter(first, second)),
+                        LineTool.GetLine(new LineParameter(second, third)),
+                        LineTool.GetLine(new LineParameter(third, fourth)),
+                        LineTool.GetLine(new LineParameter(fourth, first))]);
+                    Assert.NotNull(part);
+                    part.UniqueID = IDrawObject.GenerateNewID("UID");
+                    canvas.DataModel.AddObject(part);
+                    return part;
+                }
+            }, CancellationToken.None);
+        }
+
+        [Fact]
+        public async Task CommonCutLeadPatternKeepsOnlyGuidesForTheCurrentSelection()
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                CamCanvas canvas = new();
+                canvas.Initialize();
+                canvas.DirectXCanvas = new CamCanvasControl { CurrentCanvas = canvas };
+                UnitPoint bottomLeft = new(40, 40);
+                UnitPoint topLeft = new(40, 100);
+                UnitPoint topRight = new(100, 100);
+                UnitPoint bottomRight = new(100, 40);
+                CAMShapeTool? part = CAMShapeTool.CreateCAMShape([
+                    LineTool.GetLine(new LineParameter(bottomLeft, topLeft)),
+                    LineTool.GetLine(new LineParameter(topLeft, topRight)),
+                    LineTool.GetLine(new LineParameter(topRight, bottomRight)),
+                    LineTool.GetLine(new LineParameter(bottomRight, bottomLeft))]);
+                Assert.NotNull(part);
+                part.CommoncutGroupId = 37;
+                part.UniqueID = IDrawObject.GenerateNewID("UID");
+                canvas.DataModel.AddObject(part);
+                List<IDrawObject> edges = part.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
+                LineTool leftEdge = Assert.Single(edges.OfType<LineTool>(), edge =>
+                    edge.LineParam.StartPoint.X == bottomLeft.X && edge.LineParam.EndPoint.X == bottomLeft.X);
+                foreach (IDrawObject edge in edges.Where(edge => edge != leftEdge))
+                {
+                    edge.OperationMode.Mode = CommonEnums.eOperationMode.CommoncutIgnore;
+                }
+
+                CommonCutLeadPatternSelectionCommand command = new();
+                CommonCutLeadPatternSelectionHelper.ClearCommonCutPattern();
+                canvas.SetCommand(command);
+                const CommandEnums.CommandSenderType click = CommandEnums.CommandSenderType.MouseUp;
+                UnitPoint inside = new(70, 70);
+                UnitPoint nearEdge = new(40.001, 70);
+                try
+                {
+                    command.Execute(inside, [part, leftEdge], click);
+                    Assert.Equal(CommandEnums.CommandStatusExtended.Step1, command.CurrentCommandStatusExtended);
+
+                    command.Execute(inside, [part], click);
+                    command.Execute(nearEdge, [part], click);
+                    Assert.Equal(CommandEnums.CommandStatusExtended.Step3, command.CurrentCommandStatusExtended);
+                    Assert.Equal(2, canvas.DataModel.InformerLayer.Objects.OfType<GuideTool>().Count());
+
+                    command.Execute(new UnitPoint(140, 130), [leftEdge], click);
+                    Assert.Equal(CommandEnums.CommandStatusExtended.Step1, command.CurrentCommandStatusExtended);
+                    Assert.Empty(canvas.DataModel.InformerLayer.Objects.OfType<GuideTool>());
+
+                    command.Execute(inside, [part], click);
+                    command.Execute(nearEdge, [part], click);
+                    GuideTool arrow = canvas.DataModel.InformerLayer.Objects.OfType<GuideTool>().First();
+                    RectangleF bounds = arrow.GetRectangle();
+                    command.Execute(new UnitPoint(bounds.X + (bounds.Width / 2f), bounds.Y + (bounds.Height / 2f)), [], click);
+
+                    Assert.Equal(CommandEnums.CommandStatusExtended.Step2, command.CurrentCommandStatusExtended);
+                    Assert.True(CommonCutLeadPatternSelectionHelper.IsPatternExist([part]));
+                    GuideTool direction = Assert.Single(canvas.DataModel.InformerLayer.Objects.OfType<GuideTool>());
+                    Assert.Equal(CommonEnums.eShape.CommonCutLeadDirectionGuide, direction.ObjectType);
+
+                    canvas.DataModel.AddObjectToSelectedList(part);
+                    CommonCutLeadPatternRemoveCommand removal = new(bool4: false);
+                    canvas.SetCommand(removal);
+                    removal.Execute();
+                    removal.Execute(nearEdge, [part], click);
+
+                    Assert.False(CommonCutLeadPatternSelectionHelper.IsPatternExist([part]));
+                    Assert.Empty(canvas.DataModel.InformerLayer.Objects.OfType<GuideTool>());
+                }
+                finally
+                {
+                    command.Cancel();
+                    CommonCutLeadPatternSelectionHelper.ClearCommonCutPattern();
+                }
                 return true;
             }, CancellationToken.None);
         }

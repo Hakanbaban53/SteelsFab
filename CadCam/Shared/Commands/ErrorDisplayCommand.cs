@@ -625,11 +625,13 @@ namespace SteelsCAM.CadCam.Command
                             IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.PolygonUsingInputDialog, new PolygonParameter(unitPoint6, ErrorToolDimension.GetToolLength(), 3));
                             Smethod12(drawObject as PolygonTool);
                             CloseShapeTool closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromDrawObject(drawObject);
-                            CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapeTool_);
-                            cAMShapeTool.DrawingFillColor = "Red";
-                            List<IDrawObject> list4 = [cAMShapeTool];
-                            ErrorParameter errorParameter_ = new(list4, [idrawObject_0, idrawObject_1]);
-                            list.Add(new ErrorTool(errorParameter_, ErrorToolType.Overlapping, bool1: true));
+                            if (CAMShapeTool.CreateCAMShape(closeShapeTool_) is { } cAMShapeTool)
+                            {
+                                cAMShapeTool.DrawingFillColor = "Red";
+                                List<IDrawObject> list4 = [cAMShapeTool];
+                                ErrorParameter errorParameter_ = new(list4, [idrawObject_0, idrawObject_1]);
+                                list.Add(new ErrorTool(errorParameter_, ErrorToolType.Overlapping, bool1: true));
+                            }
                             break;
                         }
                     }
@@ -642,11 +644,13 @@ namespace SteelsCAM.CadCam.Command
                             IDrawObject drawObject2 = ShapeFactory.CreateShape(CommonEnums.eShape.PolygonUsingInputDialog, new PolygonParameter(unitPoint, ErrorToolDimension.GetToolLength(), 3));
                             Smethod12(drawObject2 as PolygonTool);
                             CloseShapeTool closeShapeTool_2 = CloseShapeTool.CreateCloseShapeFromDrawObject(drawObject2);
-                            CAMShapeTool cAMShapeTool2 = CAMShapeTool.CreateCAMShape(closeShapeTool_2);
-                            cAMShapeTool2.DrawingFillColor = "Red";
-                            List<IDrawObject> list5 = [cAMShapeTool2];
-                            ErrorParameter errorParameter_2 = new(list5, [idrawObject_0, idrawObject_1]);
-                            list.Add(new ErrorTool(errorParameter_2, ErrorToolType.Overlapping));
+                            if (CAMShapeTool.CreateCAMShape(closeShapeTool_2) is { } cAMShapeTool2)
+                            {
+                                cAMShapeTool2.DrawingFillColor = "Red";
+                                List<IDrawObject> list5 = [cAMShapeTool2];
+                                ErrorParameter errorParameter_2 = new(list5, [idrawObject_0, idrawObject_1]);
+                                list.Add(new ErrorTool(errorParameter_2, ErrorToolType.Overlapping));
+                            }
                             break;
                         }
                     }
@@ -1828,7 +1832,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         return null;
                     }
-                    CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapeTool);
+                    CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapeTool);
                     if (cAMShapeTool == null)
                     {
                         return null;

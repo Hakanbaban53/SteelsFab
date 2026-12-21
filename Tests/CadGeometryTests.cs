@@ -12,6 +12,7 @@ using SkiaSharp;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.CAM.Lead;
+using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Rendering;
@@ -21,6 +22,8 @@ using SteelsCAM.DrawingGeometry;
 using ConnectPartsAutomaticallyCommand = SteelsCAM.CadCam.Command.ConnectPartsAutomaticallyCommand;
 using ConnectPartsManuallyCommand = SteelsCAM.CadCam.Command.ConnectPartsManuallyCommand;
 using ConnectingResult = SteelsCAM.CadCam.Command.ConnectingResult;
+using ConnectionStrategyInput = SteelsCAM.CadCam.Command.ConnectionStrategyInput;
+using IConnectionStrategy = SteelsCAM.CadCam.Command.IConnectionStrategy;
 using ModifyLeadOnCanvasCommand = SteelsCAM.CadCam.Command.ModifyLeadOnCanvasCommand;
 using SplineEntity = netDxf.Entities.Spline;
 using Xunit;
@@ -753,6 +756,116 @@ namespace SteelsCAM.Tests
             Assert.Equal(guide.GetInfoAsString(), guide.Clone().GetInfoAsString());
             Assert.False(guide.GetNearestPointOnShape(new UnitPoint(50, 5), CommonEnums.eNearestPointType.NearestMidPoint).IsEmpty);
             Assert.NotNull(guide.GetEnvelope());
+        }
+
+        [Fact]
+        public void PartCreationDistinguishesNestedAndSeparateOutlines()
+        {
+            UnitPoint center = new(60, 60);
+            CloseShapeTool outer = CloseShapeTool.CreateCloseShapeFromDrawObject(
+                CircleTool.GetCircle(new CircleParameter(center, 25)));
+            CloseShapeTool hole = CloseShapeTool.CreateCloseShapeFromDrawObject(
+                CircleTool.GetCircle(new CircleParameter(center, 4)));
+            CloseShapeTool separate = CloseShapeTool.CreateCloseShapeFromDrawObject(
+                CircleTool.GetCircle(new CircleParameter(new UnitPoint(140, 60), 12)));
+
+            CAMShapeTool? part = CAMShapeTool.CreateCAMShape([outer, hole], null, null);
+
+            Assert.NotNull(part);
+            Assert.Equal(outer.Id, part.CAMShapeParam.ClosedShapeOuterLayer.Id);
+            Assert.Equal(hole.Id, Assert.Single(part.CAMShapeParam.ClosedShapeInnerObjects).Id);
+            Assert.Null(CAMShapeTool.CreateCAMShape([], null, null));
+            Assert.Null(CAMShapeTool.CreateCAMShape([outer, separate], null, null));
+        }
+
+        [Fact]
+        public void PartOffsetKeepsTheOuterContourWhenTheHoleIsTooSmall()
+        {
+            UnitPoint center = new(40, 40);
+            CloseShapeTool outer = CloseShapeTool.CreateCloseShapeFromDrawObject(
+                CircleTool.GetCircle(new CircleParameter(center, 20)));
+            CloseShapeTool hole = CloseShapeTool.CreateCloseShapeFromDrawObject(
+                CircleTool.GetCircle(new CircleParameter(center, 0.4)));
+            CAMShapeTool? part = CAMShapeTool.CreateCAMShape([outer, hole], null, null);
+            Assert.NotNull(part);
+
+            CAMShapeTool? offset = part.Offset(1, bool0: false, bool1: true);
+
+            Assert.NotNull(offset);
+            Assert.Empty(offset.CAMShapeParam.ClosedShapeInnerObjects);
+            CircleTool enlarged = Assert.IsType<CircleTool>(Assert.Single(offset.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects));
+            Assert.Equal(21, enlarged.CircleParam.Radius, precision: 7);
+            _ = Assert.Single(part.CAMShapeParam.ClosedShapeInnerObjects);
+        }
+
+        [Fact]
+        public void ConnectionIntersectionsKeepEveryPolylineCrossingInEdgeOrder()
+        {
+            UnitPoint[] vertices = [.. Enumerable.Range(0, 129)
+                .Select(index => new UnitPoint(index, index % 2 == 0 ? -2 : 2))];
+            PolyLineTool polyline = PolyLineTool.GetPolyLine(new PolyLineParameter(vertices));
+            LineParameter crossing = new(new UnitPoint(-1, 0), new UnitPoint(130, 0));
+            LineParameter separate = new(new UnitPoint(-1, 5), new UnitPoint(130, 5));
+            ConnectionIntersectionProbe probe = new(polyline);
+
+            List<UnitPoint> intersections = probe.Read(crossing);
+
+            Assert.Equal(Enumerable.Range(0, 128).Select(index => new UnitPoint(index + 0.5, 0)), intersections);
+            Assert.Empty(probe.Read(separate));
+        }
+
+        private sealed class ConnectionIntersectionProbe(PolyLineTool polyline) : IConnectionStrategy(new ConnectionStrategyInput())
+        {
+            internal List<UnitPoint> Read(LineParameter line)
+            {
+                return GetIntersectingPoint(polyline, line);
+            }
+
+            protected override bool PerfromConnection(out CAMShapeTool? resultCamshape)
+            {
+                resultCamshape = null;
+                return false;
+            }
+        }
+
+        [Fact]
+        public void MissingOrUnsupportedGuideGeometryCannotBeHit()
+        {
+            GuideTool empty = GuideTool.GetGuide(new GuideParameter
+            {
+                GuideType = CommonEnums.GuideType.CommonCutGuide
+            });
+            CircleTool unsupported = CircleTool.GetCircle(new CircleParameter(new UnitPoint(10, 10), 5));
+            GuideTool unsupportedDirection = GuideTool.GetGuide(new GuideParameter(
+                unsupported, CommonEnums.GuideType.CommonCutLeadDirectionGuide,
+                CommonCutLeadGuideArrowDirections.MidPointToEndPoint));
+
+            Assert.Empty(empty.GetPolylinePoints(isAllPoints: false));
+            Assert.Empty(unsupportedDirection.GetPolylinePoints(isAllPoints: false));
+            Assert.False(CommonCutGuideHelper.IsMousePointInArrowRange(empty, new UnitPoint(0, 0)));
+            Assert.False(CommonCutGuideHelper.IsMousePointInArrowRange(unsupportedDirection, new UnitPoint(10, 10)));
+        }
+
+        [Fact]
+        public void NativeGuideRoundTripPreservesTheShapeAndItsSelectedEdge()
+        {
+            ProtoBufInitializer.Init();
+            LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(10, 20), new UnitPoint(110, 20)));
+            GuideTool guide = GuideTool.GetGuide(new GuideParameter(
+                line, CommonEnums.GuideType.CommonCutLeadGuide, CommonCutLeadGuideArrowDirections.MidPointToStartPoint));
+            using MemoryStream stream = new();
+
+            Serializer.Serialize<IDrawObject>(stream, guide);
+            stream.Position = 0;
+            GuideTool reopened = Assert.IsType<GuideTool>(Serializer.Deserialize<IDrawObject>(stream));
+
+            Assert.Equal(guide.ObjectType, reopened.ObjectType);
+            Assert.Equal(guide.GuideParam.ArrowDirection, reopened.GuideParam.ArrowDirection);
+            LineTool selected = Assert.IsType<LineTool>(reopened.GuideParam.SelectedObject);
+            Assert.Equal(line.LineParam.StartPoint, selected.LineParam.StartPoint);
+            Assert.Equal(line.LineParam.EndPoint, selected.LineParam.EndPoint);
+            Assert.Equal(guide.GetRectangle(), reopened.GetRectangle());
+            Assert.NotEmpty(reopened.GetPolylinePoints(isAllPoints: false));
         }
 
         [Fact]
@@ -1499,6 +1612,91 @@ namespace SteelsCAM.Tests
             Assert.Equal(junction, ShapeHelper.GetEndPoint(loop[^1]));
             Assert.Equal(CommonEnums.eOperationMode.Cutting, incoming.OperationMode.Mode);
             Assert.Null(LoopHelper.CreateCornerLoop(incoming, unsupported, settings));
+        }
+
+        /// <summary>Checks that stale edge indices leave the contour unchanged.</summary>
+        [Theory]
+        [InlineData(-1)]
+        [InlineData(3)]
+        public void ManualLoopRejectsStaleEdgeIndices(int edgeIndex)
+        {
+            UnitPoint first = new(5, 5);
+            UnitPoint second = new(20, 5);
+            UnitPoint third = new(20, 20);
+            CloseShapeTool contour = CloseShapeTool.CreateCloseShapeFromShapes(
+            [
+                LineTool.GetLine(new LineParameter(first, second)),
+                LineTool.GetLine(new LineParameter(second, third)),
+                LineTool.GetLine(new LineParameter(third, first))
+            ]);
+            IDrawObject[] before = [.. contour.CloseShapeParam.DrawingObjects];
+
+            Assert.False(LoopHelper.CreateLoopsManually(BevelCuttingType.Side, contour, new LoopSetting(), edgeIndex, null));
+            Assert.Equal(before, contour.CloseShapeParam.DrawingObjects);
+        }
+
+        /// <summary>Checks that an absent bevel reference leaves the current lead drawing intact.</summary>
+        [Fact]
+        public void LoopUpdateRequiresTheOriginalBevelContour()
+        {
+            LineTool previous = LineTool.GetLine(new LineParameter(new UnitPoint(5, 5), new UnitPoint(20, 5)));
+            LineTool replacement = LineTool.GetLine(new LineParameter(new UnitPoint(10, 10), new UnitPoint(10, 20)));
+            CloseShapeTool contour = CloseShapeTool.CreateCloseShapeFromShapes([replacement]);
+            BevelLeadPoint child = new() { Type = BevelCuttingType.Top, DrawObjects = [previous] };
+            BevelCloseShapeLeadPoint parent = new();
+            parent.BevelLeadPoints.Add(child);
+            SelectedLeadPoint selection = new() { OriginalLeadPoint = parent, LeadPoint = parent, ChildLeadPoint = child };
+
+            LoopHelper.Smethod38(selection, contour);
+            LoopHelper.Smethod39(child, contour, BevelCuttingType.Top);
+
+            Assert.Same(previous, Assert.Single(child.DrawObjects));
+            Assert.False(LoopHelper.CanModifyLoopsOfLeadPoint(selection));
+
+            child.Type = BevelCuttingType.Side;
+            LoopHelper.Smethod38(selection, contour);
+
+            Assert.Same(contour.CloseShapeParam.DrawingObjects[0], Assert.Single(child.DrawObjects));
+        }
+
+        /// <summary>Checks that loop measurement and resizing require the expected neighboring geometry.</summary>
+        [Fact]
+        public void LoopMeasurementRejectsAnUnexpectedNeighbor()
+        {
+            UnitPoint origin = new(5, 5);
+            UnitPoint firstCorner = new(8, 8);
+            UnitPoint secondCorner = new(8, 2);
+            LineTool first = LineTool.GetLine(new LineParameter(origin, firstCorner));
+            LineTool middle = LineTool.GetLine(new LineParameter(firstCorner, secondCorner));
+            LineTool last = LineTool.GetLine(new LineParameter(secondCorner, origin));
+            List<IDrawObject> loop = [first, middle, last];
+
+            LoopSetting? settings = LoopHelper.GetLoopSetting(loop);
+            Assert.NotNull(settings);
+            Assert.False(settings.IsArc);
+            Assert.Equal(first.LineParam.Length, settings.Radius);
+
+            loop[0] = CircleTool.GetCircle(new CircleParameter(origin, 2));
+            Assert.Null(LoopHelper.GetLoopSetting(loop));
+            Assert.False(LoopHelper.ModifyLoopSize(loop, new UnitPoint(10, 5)));
+            Assert.Equal(firstCorner, middle.LineParam.StartPoint);
+            Assert.Equal(secondCorner, middle.LineParam.EndPoint);
+        }
+
+        /// <summary>Checks loop collision for either order of a straight edge and a curved edge.</summary>
+        [Theory]
+        [InlineData(7, true)]
+        [InlineData(11, false)]
+        public void LoopCollisionChecksBothLineAndCurveOrders(double height, bool intersects)
+        {
+            LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(7, height), new UnitPoint(11, height)));
+            ArcTool arc = ArcTool.GetArc(new ArcParameter(new UnitPoint(5, 5), 4, 0, 90));
+            CurveTool curve = ArcHelper.ConvertArcToCurve(arc);
+            CloseShapeTool straight = CloseShapeTool.CreateCloseShapeFromShapes([line]);
+            CloseShapeTool curved = CloseShapeTool.CreateCloseShapeFromShapes([curve]);
+
+            Assert.Equal(intersects, LoopHelper.Smethod22([straight], curved));
+            Assert.Equal(intersects, LoopHelper.Smethod22([curved], straight));
         }
 
         /// <summary>Checks that removing a bottom bevel loop requires its corresponding side contour.</summary>

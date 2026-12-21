@@ -188,7 +188,7 @@ namespace SteelsCAM.CadCam
             return new UnitPoint(RemnantParam.Points.Max(unitPoint_0 => unitPoint_0.XWhole), RemnantParam.Points.Max(unitPoint_0 => unitPoint_0.YWhole));
         }
 
-        public override EntityObject GetNetDXFEntity()
+        public override EntityObject? GetNetDXFEntity()
         {
             return RemnantParam.Remnant.GetNetDXFEntity();
         }

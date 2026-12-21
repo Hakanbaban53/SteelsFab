@@ -120,7 +120,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             if (!Smethod4(double_0, bool_0, closeShapeTool_0))
             {
-                CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapeTool_0);
+                CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapeTool_0);
                 if (cAMShapeTool == null)
                 {
                     return null;

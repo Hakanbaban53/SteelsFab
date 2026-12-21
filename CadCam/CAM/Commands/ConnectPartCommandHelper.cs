@@ -1574,7 +1574,11 @@ namespace SteelsCAM.CadCam.Command
             List<CAMShapeTool> list = [];
             for (int i = 0; i < closedShape.Count; i++)
             {
-                CAMShapeTool item = CAMShapeTool.CreateCAMShape(closedShape[i]);
+                CAMShapeTool? item = CAMShapeTool.CreateCAMShape(closedShape[i]);
+                if (item == null)
+                {
+                    return [];
+                }
                 list.Add(item);
             }
             return list;

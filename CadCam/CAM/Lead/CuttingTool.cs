@@ -208,7 +208,7 @@ namespace SteelsCAM.CadCam
             return GetRectangle().Width / 4.0;
         }
 
-        public override EntityObject GetNetDXFEntity()
+        public override EntityObject? GetNetDXFEntity()
         {
             return null;
         }

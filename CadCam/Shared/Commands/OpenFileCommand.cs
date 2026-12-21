@@ -567,7 +567,12 @@ namespace SteelsCAM.CadCam.Command
         private void Method8()
         {
             DXFImportExportExtended dXFImportExportExtended = new();
-            List<CAMShapeTool> list = dXFImportExportExtended.OpenCamShapes(ImportFiles.First());
+            IReadOnlyList<CAMShapeTool> list = dXFImportExportExtended.OpenCamShapes(ImportFiles.First());
+            if (list.Count == 0)
+            {
+                return;
+            }
+
             for (int i = 0; i < list.Count; i++)
             {
                 CAMShapeTool cAMShapeTool = list[i];

@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam
             return [];
         }
 
-        public override EntityObject GetNetDXFEntity()
+        public override EntityObject? GetNetDXFEntity()
         {
             return null;
         }
@@ -256,37 +256,35 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        public virtual EntityObject GetNetDxfDimension(string blockName)
+        public virtual EntityObject? GetNetDxfDimension(string blockName)
         {
             return null;
         }
 
-        protected netDxf.Blocks.Block GetDimensionBlock(string string0)
+        protected netDxf.Blocks.Block? GetDimensionBlock(string string0)
         {
             if (DimensionParameter.DimensionObjects.IsNullOrEmpty())
             {
                 return null;
             }
+
+            ArgumentNullException.ThrowIfNull(string0);
             netDxf.Blocks.Block block = DxfExportCompatibility.CreateDimensionBlock(string0);
-            List<IDrawObject> list = [.. DimensionParameter.DimensionObjects];
-            for (int i = 0; i < list.Count; i++)
+            foreach (IDrawObject shape in DimensionParameter.DimensionObjects)
             {
-                IDrawObject drawObject = list[i];
-                if (drawObject is TextTool text)
+                if (shape is CloseShapeTool contour)
                 {
-                    block.Entities.Add(text.GetNetDimensionDXFEntity());
-                }
-                else if (drawObject is CloseShapeTool closeShape)
-                {
-                    List<IDrawObject> drawingObjects = closeShape.CloseShapeParam.DrawingObjects;
-                    for (int j = 0; j < drawingObjects.Count; j++)
+                    foreach (IDrawObject edge in contour.CloseShapeParam.DrawingObjects)
                     {
-                        block.Entities.Add(drawingObjects[j].GetNetDXFEntity());
+                        if (edge.GetNetDXFEntity() is { } entity)
+                        {
+                            block.Entities.Add(entity);
+                        }
                     }
                 }
                 else
                 {
-                    block.Entities.Add(drawObject.GetNetDXFEntity());
+                    DxfExportCompatibility.AddDimensionGeometry(block, shape);
                 }
             }
             return block;

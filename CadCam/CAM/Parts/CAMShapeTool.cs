@@ -450,7 +450,7 @@ namespace SteelsCAM.CadCam
             return cAMShapeTool;
         }
 
-        public static CAMShapeTool CreateCAMShape(List<CloseShapeTool> list0, IEnumerable<CloseShapeTool>? ienumerable0, IEnumerable<CloseShapeTool>? ienumerable1, IEnumerable<IDrawObject>? ienumerable2 = null)
+        public static CAMShapeTool? CreateCAMShape(IReadOnlyList<CloseShapeTool>? list0, IEnumerable<CloseShapeTool>? ienumerable0, IEnumerable<CloseShapeTool>? ienumerable1, IEnumerable<IDrawObject>? ienumerable2 = null)
         {
             if (list0.IsNullOrEmpty())
             {
@@ -458,8 +458,8 @@ namespace SteelsCAM.CadCam
             }
             try
             {
-                CAMShapeTool cAMShapeTool = new(list0, ienumerable0, ienumerable1, ienumerable2);
-                return cAMShapeTool != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null ? cAMShapeTool : null;
+                CAMShapeTool part = new([.. list0], ienumerable0, ienumerable1, ienumerable2);
+                return part.CAMShapeParam.ClosedShapeOuterLayer != null ? part : null;
             }
             catch
             {
@@ -467,12 +467,12 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        public static CAMShapeTool CreateCAMShapeV2(List<CloseShapeTool> list0, IEnumerable<CloseShapeTool>? ienumerable0, IEnumerable<CloseShapeTool>? ienumerable1, IEnumerable<IDrawObject>? ienumerable2 = null)
+        public static CAMShapeTool? CreateCAMShapeV2(IReadOnlyList<CloseShapeTool>? list0, IEnumerable<CloseShapeTool>? ienumerable0, IEnumerable<CloseShapeTool>? ienumerable1, IEnumerable<IDrawObject>? ienumerable2 = null)
         {
             return CreateCAMShape(list0, ienumerable0, ienumerable1, ienumerable2);
         }
 
-        public static CAMShapeTool CreateCAMShape(List<IDrawObject> list0)
+        public static CAMShapeTool? CreateCAMShape(IReadOnlyList<IDrawObject>? list0)
         {
             if (list0.IsNullOrEmpty())
             {
@@ -480,8 +480,8 @@ namespace SteelsCAM.CadCam
             }
             try
             {
-                CAMShapeTool cAMShapeTool = new(list0);
-                return cAMShapeTool != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null ? cAMShapeTool : null;
+                CAMShapeTool part = new([.. list0]);
+                return part.CAMShapeParam.ClosedShapeOuterLayer != null ? part : null;
             }
             catch
             {
@@ -489,7 +489,7 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        public static CAMShapeTool CreateCAMShape(CloseShapeTool closeShapeTool0)
+        public static CAMShapeTool? CreateCAMShape(CloseShapeTool closeShapeTool0)
         {
             ArgumentNullException.ThrowIfNull(closeShapeTool0);
             return CreateCAMShape(closeShapeTool0.CloseShapeParam.DrawingObjects);
@@ -1400,10 +1400,14 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public CAMShapeTool Offset(double double0, bool bool0, bool bool1 = false)
+        public CAMShapeTool? Offset(double double0, bool bool0, bool bool1 = false)
         {
-            CloseShapeTool? closeShapeTool = bool1 ? ((CloseShapeTool)CAMShapeParam.ClosedShapeOuterLayer.Clone()) : CAMShapeParam.ClosedShapeOuterLayer;
-            CloseShapeTool closeShapeTool2 = closeShapeTool.Offset(double0, bool0, bool1);
+            if (CAMShapeParam?.ClosedShapeOuterLayer is not { } outer)
+            {
+                return null;
+            }
+            CloseShapeTool closeShapeTool = bool1 ? (CloseShapeTool)outer.Clone() : outer;
+            CloseShapeTool? closeShapeTool2 = closeShapeTool.Offset(double0, bool0, bool1);
             if (closeShapeTool2 == null)
             {
                 return null;
@@ -1414,7 +1418,7 @@ namespace SteelsCAM.CadCam
             List<CloseShapeTool> list = [closeShapeTool2];
             List<CloseShapeTool> list2 = list;
             bool0 = !bool0;
-            CloseShapeTool[] closeShapeTool_0 = new CloseShapeTool[int_0];
+            CloseShapeTool?[] closeShapeTool_0 = new CloseShapeTool?[int_0];
             _ = Parallel.For(0, int_0, num =>
             {
                 CloseShapeTool closeShapeTool3 = list_0[num];
@@ -1422,14 +1426,14 @@ namespace SteelsCAM.CadCam
                 if (!boundingBox.Height.LessOrEqualsInPrecision(double_1, 0.001) && !boundingBox.Width.LessOrEqualsInPrecision(double_1, 0.001))
                 {
                     closeShapeTool3.IsOuterShape = Data == null && int_0 > 1 && closeShapeTool3.IsOuterShape;
-                    CloseShapeTool closeShapeTool4 = closeShapeTool3.Offset(double0, bool0);
+                    CloseShapeTool? closeShapeTool4 = closeShapeTool3.Offset(double0, bool0);
                     if (closeShapeTool4 != null)
                     {
                         closeShapeTool_0[num] = closeShapeTool4;
                     }
                 }
             });
-            list2.AddRange([.. closeShapeTool_0]);
+            list2.AddRange(closeShapeTool_0.OfType<CloseShapeTool>());
             List<CloseShapeTool> list3 = CAMShapeParam.MarkingShapes;
             if (bool1 && !list3.IsNullOrEmpty())
             {
@@ -1445,7 +1449,7 @@ namespace SteelsCAM.CadCam
             {
                 list5 = [.. list5.Select(idrawObject_0 => idrawObject_0.Clone())];
             }
-            CAMShapeTool cAMShapeTool = CreateCAMShape(list2, list3, list4, list5);
+            CAMShapeTool? cAMShapeTool = CreateCAMShape(list2, list3, list4, list5);
             if (cAMShapeTool == null)
             {
                 return null;
@@ -1498,7 +1502,7 @@ namespace SteelsCAM.CadCam
             List<CloseShapeTool> list2 = [cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer];
             List<CloseShapeTool> list3 = list2;
             list3.AddRange([.. cAMShapeTool2.CAMShapeParam.ClosedShapeInnerObjects]);
-            CAMShapeTool cAMShapeTool3 = CreateCAMShapeV2(list3, cAMShapeTool2.CAMShapeParam.MarkingShapes, cAMShapeTool2.CAMShapeParam.OpenShapes, cAMShapeTool2.CAMShapeParam.CommonCutObjects);
+            CAMShapeTool? cAMShapeTool3 = CreateCAMShapeV2(list3, cAMShapeTool2.CAMShapeParam.MarkingShapes, cAMShapeTool2.CAMShapeParam.OpenShapes, cAMShapeTool2.CAMShapeParam.CommonCutObjects);
             return cAMShapeTool3 != null ? camshapeTool_0 : (IDrawObject?)null;
         }
 
@@ -1541,7 +1545,7 @@ namespace SteelsCAM.CadCam
             return closeShapeTool;
         }
 
-        public override EntityObject GetNetDXFEntity()
+        public override EntityObject? GetNetDXFEntity()
         {
             return null;
         }

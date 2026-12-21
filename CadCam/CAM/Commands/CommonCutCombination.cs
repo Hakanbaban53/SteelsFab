@@ -1,39 +1,13 @@
-using System.Runtime.CompilerServices;
-
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class CommonCutCombination
     {
-        [field: CompilerGenerated]
-        public CAMShapeTool SelectedCamShape
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CAMShapeTool? SelectedCamShape { get; set; }
 
-        [field: CompilerGenerated]
-        public LineTool SelectedLine
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public LineTool? SelectedLine { get; set; }
 
-        [field: CompilerGenerated]
-        public CAMShapeTool DestinationCamShape
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CAMShapeTool? DestinationCamShape { get; set; }
 
-        [field: CompilerGenerated]
-        public LineTool DestinationLine
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public LineTool? DestinationLine { get; set; }
     }
 }

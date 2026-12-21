@@ -207,7 +207,7 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             closeShapes.AddRange(list3);
-            CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapes, list4, list5, list6);
+            CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapes, list4, list5, list6);
             if (cAMShapeTool == null)
             {
                 Method25();
@@ -1192,7 +1192,7 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             closeShapes.AddRange(list6);
-            CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapes, list7, list8, list9);
+            CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapes, list7, list8, list9);
             if (cAMShapeTool == null)
             {
                 Method25();
@@ -1489,7 +1489,7 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             closeShapes.AddRange(list2);
-            CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapes, list3, list4, list5);
+            CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapes, list3, list4, list5);
             if (cAMShapeTool == null)
             {
                 Method25();

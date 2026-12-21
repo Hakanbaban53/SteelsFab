@@ -79,7 +79,7 @@ namespace SteelsCAM.CadCam
             return endpoints;
         }
 
-        public override EntityObject GetNetDXFEntity()
+        public override EntityObject? GetNetDXFEntity()
         {
             return null;
         }
