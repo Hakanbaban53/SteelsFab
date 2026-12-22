@@ -30,6 +30,7 @@ namespace SteelsCAM.CadCam
 
         public static void HandleRectangleSelectionWithEdges(IReadOnlyList<IDrawObject> list0, RectangleF rectangleF0, ref List<IDrawObject> list1)
         {
+            System.ArgumentNullException.ThrowIfNull(list0);
             for (int i = 0; i < list0.Count; i++)
             {
                 IDrawObject idrawObject_0 = list0[i];

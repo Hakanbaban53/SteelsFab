@@ -301,7 +301,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string0));
         }
 
-        public void LoadTabs(List<CommonEnums.PipeOptionDialogTabs>? list3)
+        public void LoadTabs(IReadOnlyList<CommonEnums.PipeOptionDialogTabs>? list3)
         {
             if (list3 == null)
             {

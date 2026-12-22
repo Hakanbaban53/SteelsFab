@@ -236,6 +236,8 @@ namespace SteelsCAM.CadCam.Command
                             drawObject.UpdateInRTree();
                             break;
                         }
+                    default:
+                        break;
                 }
             }
             CurrentCanvas.DataModel.UpdateRTree();

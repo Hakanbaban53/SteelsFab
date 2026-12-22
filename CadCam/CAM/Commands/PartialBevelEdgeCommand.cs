@@ -188,7 +188,7 @@ namespace SteelsCAM.CadCam.Command
                         Dictionary<IPartInfo, int> partInfosFromCamShapes = PartPanelHelper.GetPartInfosFromCamShapes(list2, wPFCamCanvas);
                         if (partInfosFromCamShapes != null && partInfosFromCamShapes.Count > 0 && partInfosFromCamShapes.Any(keyValuePair_0 => keyValuePair_0.Key is ConnectedPartInfo))
                         {
-                            await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("BEVEL_CAN_NOT_PERFORM_ON_CONNECTED_PARTS"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Information).ConfigureAwait(false);
+                            await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("BEVEL_CAN_NOT_PERFORM_ON_CONNECTED_PARTS"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Information).ConfigureAwait(true);
                             method_1(wPFCamCanvas, isBevelEdgeSelectionModeOn);
                             return;
                         }
@@ -231,7 +231,7 @@ namespace SteelsCAM.CadCam.Command
                         BevelOffset.CurrentCanvas ??= CurrentCanvas;
                         BevelOffset.FetchMaterialThicknessDetails();
                         BevelInputWithPreview form = new(wPFCamCanvas, bevelOffsetInput_, cAMShapeTool, text.ConvertToDoubleSafe(), list_0, bevelCuttingSequence_);
-                        await wPFCamCanvas.EditBevel(form).ConfigureAwait(false);
+                        await wPFCamCanvas.EditBevel(form).ConfigureAwait(true);
                         if (form.ApplyOperationMode == CommonEnums.ApplyOperationMode.Cancel)
                         {
                             Method0(wPFCamCanvas);

@@ -284,7 +284,7 @@ namespace SteelsCAM.CadCam.Command
             };
             double double_ = 0.0;
             double double_2 = 0.0;
-            List<LeadPoint> leadPointsForExport = LeadHelper.GetLeadPointsForExport(camCanvas.ToolPath);
+            IReadOnlyList<LeadPoint> leadPointsForExport = LeadHelper.GetLeadPointsForExport(camCanvas.ToolPath);
             for (int i = 0; i < leadPointsForExport.Count; i++)
             {
                 LeadPoint leadPoint = leadPointsForExport[i];
@@ -408,6 +408,8 @@ namespace SteelsCAM.CadCam.Command
                                 _ = stringBuilder.AppendLine(Smethod0(arcTool.ArcParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod1(arcTool.ArcParam.CenterPoint, ref unitPoint_6) + ((arcTool.ArcParam.Direction == CommonEnums.eArc3PDirection.kCW) ? "-" : "+"));
                                 continue;
                             }
+                        default:
+                            break;
                     }
                     UnitPoint[] polylinePoints2 = drawObject.GetPolylinePoints(isAllPoints: true);
                     for (int l = 0; l < polylinePoints2.Length - 1; l++)
@@ -644,7 +646,7 @@ namespace SteelsCAM.CadCam.Command
             double num = dataSet.Tables[0].Rows[0]["CuttingSpeed"].ToString().ConvertToDoubleSafe();
             double double_3 = -1.0;
             double double_4 = num;
-            List<LeadPoint> list = LeadHelper.GetLeadPointsForExport(camCanvas.ToolPath);
+            IReadOnlyList<LeadPoint> list = LeadHelper.GetLeadPointsForExport(camCanvas.ToolPath);
             if (list != null && list.Count > 0)
             {
                 Smethod9(double_3, double_4, ref stringBuilder_);
@@ -993,6 +995,8 @@ namespace SteelsCAM.CadCam.Command
                                         _ = stringBuilder_2.AppendLine(Smethod6(arcTool.ArcParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(arcTool.ArcParam.CenterPoint, ref unitPoint_5) + ((arcTool.ArcParam.Direction == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
                                         continue;
                                     }
+                                default:
+                                    break;
                             }
                             UnitPoint[] polylinePoints2 = drawObject3.GetPolylinePoints(isAllPoints: true);
                             for (int l = 0; l < polylinePoints2.Length - 1; l++)
@@ -1498,6 +1502,8 @@ namespace SteelsCAM.CadCam.Command
                                         }
                                         continue;
                                     }
+                                default:
+                                    break;
                             }
                             UnitPoint[] polylinePoints3 = drawObject6.GetPolylinePoints(isAllPoints: true);
                             for (int n = 0; n < polylinePoints3.Length - 1; n++)
@@ -1960,6 +1966,8 @@ namespace SteelsCAM.CadCam.Command
                                     }
                                     continue;
                                 }
+                            default:
+                                break;
                         }
                         UnitPoint[] polylinePoints4 = drawObject9.GetPolylinePoints(isAllPoints: true);
                         for (int num9 = 0; num9 < polylinePoints4.Length - 1; num9++)
@@ -2147,7 +2155,7 @@ namespace SteelsCAM.CadCam.Command
             };
             double double_ = 0.0;
             double double_2 = 0.0;
-            List<LeadPoint> leadPointsForExport = LeadHelper.GetLeadPointsForExport(camCanvas.ToolPath);
+            IReadOnlyList<LeadPoint> leadPointsForExport = LeadHelper.GetLeadPointsForExport(camCanvas.ToolPath);
             string empty2 = string.Empty;
             for (int i = 0; i < leadPointsForExport.Count; i++)
             {
@@ -2299,6 +2307,8 @@ namespace SteelsCAM.CadCam.Command
                                 _ = stringBuilder3.AppendLine(Smethod6(arcTool.ArcParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(arcTool.ArcParam.CenterPoint, ref unitPoint_5) + ((arcTool.ArcParam.Direction == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
                                 continue;
                             }
+                        default:
+                            break;
                     }
                     UnitPoint[] polylinePoints2 = drawObject.GetPolylinePoints(isAllPoints: true);
                     for (int l = 0; l < polylinePoints2.Length - 1; l++)

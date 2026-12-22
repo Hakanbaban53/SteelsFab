@@ -251,7 +251,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return false;
         }
 
-        public static bool CanBevelEdgesMakeCloseShapeBasedOnParametersNew(List<IDrawObject> drawingObjects, BevelCuttingType bevelType, bool considerGeneratedObjects = false)
+        public static bool CanBevelEdgesMakeCloseShapeBasedOnParametersNew(IReadOnlyList<IDrawObject> drawingObjects, BevelCuttingType bevelType, bool considerGeneratedObjects = false)
         {
             if (drawingObjects != null && drawingObjects.Count != 0)
             {
@@ -1171,6 +1171,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             ArgumentNullException.ThrowIfNull(ibevel0);
             double result = ibevel0.TopHeight + ibevel0.SideHeight + ibevel0.BottomHeight;
+            ArgumentNullException.ThrowIfNull(bevelSetting0);
             if (!bevelSetting0.BevelCuttingSequence.IsNullOrEmpty() && bevelSetting0.BevelCuttingSequence.Count >= 3)
             {
                 List<BevelCuttingType> bevelCuttingSequence = bevelSetting0.BevelCuttingSequence;

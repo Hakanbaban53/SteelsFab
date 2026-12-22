@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam
             return connectedShapes;
         }
 
-        public static List<CloseShapeTool> GetOpenShapesForPointTool(List<CloseShapeTool> list0)
+        public static List<CloseShapeTool> GetOpenShapesForPointTool(IReadOnlyList<CloseShapeTool> list0)
         {
             if (list0.IsNullOrEmpty())
             {
@@ -52,7 +52,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        public static List<CloseShapeTool> GetOpenShapesWithoutPointTool(List<CloseShapeTool> list0)
+        public static List<CloseShapeTool> GetOpenShapesWithoutPointTool(IReadOnlyList<CloseShapeTool> list0)
         {
             if (list0.IsNullOrEmpty())
             {

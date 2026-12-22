@@ -1,14 +1,154 @@
+using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Threading;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Command;
+using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.ShapeHelpers;
 using Xunit;
 
 namespace SteelsCAM.Tests
 {
+    [Collection(nameof(DialogInteractionTests))]
     public sealed class BevelOffsetLimitTests
     {
+        [Fact]
+        public void BevelFacesSampleACircularContourAndRejectGeneratedOnlyContours()
+        {
+            CircleParameter parameter = new(new UnitPoint(10, 10), 8);
+            CloseShapeTool contour = CloseShapeTool.CreateCloseShapeFromShapes([CircleTool.GetCircle(parameter)]);
+            CAMShapeTool part = new([contour], null, null);
+
+            try
+            {
+                Preview3DBevelHelper.BevelFaces? result = Preview3DBevelHelper.GetBevelFaces(part);
+                Assert.NotNull(result);
+                Assert.Empty(result.Inner);
+                Preview3DBevelHelper.PointsData side = Assert.Single(result.Outer.Side);
+                Preview3DBevelHelper.PointsData top = Assert.Single(result.Outer.Top);
+                Assert.Equal(CommonEnums.eShape.Circle, side.ObjectType);
+                Assert.Equal(side.Points, top.Points);
+
+                part.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects =
+                [
+                    LineTool.GetLine(new LineParameter(new UnitPoint(2, 2), new UnitPoint(8, 2), isGenerated: true))
+                ];
+                Assert.Null(Preview3DBevelHelper.GetBevelFaces(part));
+            }
+            finally
+            {
+                Preview3DBevelHelper.Dispose();
+            }
+        }
+
+        [Fact]
+        public void BevelFacesUseLineEndpointsAndKeepTheHoleSeparate()
+        {
+            UnitPoint start = new(0, 0);
+            UnitPoint right = new(18, 0);
+            UnitPoint upperRight = new(18, 14);
+            UnitPoint upperLeft = new(0, 14);
+            CloseShapeTool outer = CloseShapeTool.CreateCloseShapeFromShapes([
+                LineTool.GetLine(new LineParameter(start, right)),
+                LineTool.GetLine(new LineParameter(right, upperRight)),
+                LineTool.GetLine(new LineParameter(upperRight, upperLeft)),
+                LineTool.GetLine(new LineParameter(upperLeft, start))
+            ]);
+            CloseShapeTool hole = CloseShapeTool.CreateCloseShapeFromShapes([
+                CircleTool.GetCircle(new CircleParameter(new UnitPoint(8, 6), 2))
+            ]);
+            CAMShapeTool part = new([outer, hole], null, null);
+
+            try
+            {
+                Preview3DBevelHelper.BevelFaces? result = Preview3DBevelHelper.GetBevelFaces(part);
+                Assert.NotNull(result);
+                Assert.Equal(4, result.Outer.Side.Count);
+                Assert.Equal(4, result.Outer.Top.Count);
+                Assert.All(result.Outer.Side, edge =>
+                {
+                    Assert.Equal(CommonEnums.eShape.Line, edge.ObjectType);
+                    Assert.Equal(2, edge.Points.Count);
+                });
+                Preview3DBevelHelper.BevelFaceContours inner = Assert.Single(result.Inner);
+                Assert.Equal(CommonEnums.eShape.Circle, Assert.Single(inner.Side).ObjectType);
+            }
+            finally
+            {
+                Preview3DBevelHelper.Dispose();
+            }
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void BevelPreviewJoinsLineAndCurveEdgesWithoutChangingTheSource(bool useInternalJoin)
+        {
+            UnitPoint start = new(0, 0);
+            UnitPoint curveStart = new(8, 0);
+            UnitPoint curveEnd = new(10, 2);
+            UnitPoint upperRight = new(10, 10);
+            UnitPoint upperLeft = new(0, 10);
+            IDrawObject[] edges =
+            [
+                LineTool.GetLine(new LineParameter(start, curveStart)),
+                CurveTool.GetCurve(new CurveParameter(new UnitPoint(8, 2), 2, curveStart, curveEnd, CommonEnums.eArc3PDirection.kCCW)),
+                LineTool.GetLine(new LineParameter(curveEnd, upperRight)),
+                LineTool.GetLine(new LineParameter(upperRight, upperLeft)),
+                LineTool.GetLine(new LineParameter(upperLeft, start))
+            ];
+            UnitPoint[] expectedStarts = [start, curveStart, curveEnd, upperRight, upperLeft];
+
+            List<IDrawObject>? joined = Preview3DBevelHelper.JoinOffsetEdges(edges, edges,
+                useInternalJoin, CommonEnums.eArc3PDirection.kCCW);
+
+            Assert.NotNull(joined);
+            Assert.Equal(edges.Length, joined.Count);
+            for (int index = 0; index < edges.Length; index++)
+            {
+                int next = (index + 1) % edges.Length;
+                Assert.Equal(expectedStarts[index], ShapeHelper.GetStartPoint(joined[index]));
+                Assert.Equal(expectedStarts[next], ShapeHelper.GetEndPoint(joined[index]));
+                Assert.Equal(expectedStarts[index], ShapeHelper.GetStartPoint(edges[index]));
+                Assert.Equal(expectedStarts[next], ShapeHelper.GetEndPoint(edges[index]));
+                Assert.Equal(edges[index].Id, joined[index].Id);
+                Assert.NotSame(edges[index], joined[index]);
+            }
+        }
+
+        [Fact]
+        public void BevelPreviewRejectsAnIncompleteOrUnsupportedOffsetContour()
+        {
+            UnitPoint start = new(0, 0);
+            UnitPoint joint = new(10, 0);
+            LineTool first = LineTool.GetLine(new LineParameter(start, joint));
+            LineTool second = LineTool.GetLine(new LineParameter(joint, start));
+            GuideTool guide = GuideTool.GetGuide(new GuideParameter());
+
+            Assert.Null(Preview3DBevelHelper.JoinOffsetEdges([first, second], [first],
+                useInternalJoin: false, CommonEnums.eArc3PDirection.kCCW));
+            Assert.Null(Preview3DBevelHelper.JoinOffsetEdges([first, second, guide], [first, second, guide],
+                useInternalJoin: false, CommonEnums.eArc3PDirection.kCCW));
+            Assert.Equal(joint, first.LineParam.EndPoint);
+            Assert.Equal(joint, second.LineParam.StartPoint);
+        }
+
+        [Fact]
+        public void BevelPreviewTrimsCrossingEdgesWithoutEditingTheGuide()
+        {
+            GuideTool guide = GuideTool.GetGuide(new GuideParameter());
+            LineTool first = LineTool.GetLine(new LineParameter(new UnitPoint(-5, 0), new UnitPoint(5, 0)));
+            LineTool second = LineTool.GetLine(new LineParameter(new UnitPoint(0, -5), new UnitPoint(0, 5)));
+            List<IDrawObject> edges = [guide, first, second];
+
+            Preview3DBevelHelper.TrimOffsetIntersections(edges);
+
+            Assert.Collection(edges, edge => Assert.Same(guide, edge), edge => Assert.Same(first, edge), edge => Assert.Same(second, edge));
+            Assert.Equal(new UnitPoint(0, 0), first.LineParam.EndPoint);
+            Assert.Equal(new UnitPoint(0, 0), second.LineParam.StartPoint);
+        }
+
         [Fact]
         public void ClearingBevelReturnsTheEdgeToAnUnbeveledState()
         {
@@ -75,14 +215,14 @@ namespace SteelsCAM.Tests
         [InlineData(45, 0.099)]
         public void OffsetsBelowTheIntersectionToleranceAreExplained(double angle, double height)
         {
-            string top = BevelOffsetLimit.GetTooSmallOffsetMessage(BevelCuttingType.Top, height, angle);
-            string bottom = BevelOffsetLimit.GetTooSmallOffsetMessage(BevelCuttingType.Bottom, height, angle);
+            string? top = BevelOffsetLimit.GetTooSmallOffsetMessage(BevelCuttingType.Top, height, angle);
+            string? bottom = BevelOffsetLimit.GetTooSmallOffsetMessage(BevelCuttingType.Bottom, height, angle);
 
             Assert.NotNull(top);
             Assert.NotNull(bottom);
             Assert.NotEqual(top, bottom);
-            Assert.Contains("0.1", top);
-            Assert.DoesNotContain("{0}", top);
+            Assert.Contains(CommonConstants.LineIntersectionTestTolerance.ToString("0.######", CultureInfo.CurrentCulture), top, StringComparison.Ordinal);
+            Assert.DoesNotContain("{0}", top, StringComparison.Ordinal);
         }
 
         [Theory]
@@ -118,7 +258,7 @@ namespace SteelsCAM.Tests
                 {
                     string text = CommonFunction.GetUIMessage(key);
                     Assert.False(string.IsNullOrWhiteSpace(text), $"{key} missing for {culture}");
-                    Assert.Contains("{0}", text);
+                    Assert.Contains("{0}", text, StringComparison.Ordinal);
                 }
             }
             finally

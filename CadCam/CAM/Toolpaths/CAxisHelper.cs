@@ -236,7 +236,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 case CommonEnums.eShape.Arc:
                                     {
                                         ArcTool? arcTool2 = edge as ArcTool;
-                                        List<ArcTool> list3 = ArcHelper.BreakArcAtBisectionalAngle(arcTool2);
+                                        IReadOnlyList<ArcTool>? list3 = ArcHelper.BreakArcAtBisectionalAngle(arcTool2);
                                         if (list3 != null)
                                         {
                                             list0.InsertRange(num8, list3);
@@ -246,7 +246,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                             num = (num7 != 2) ? 0.0 : 360.0;
                                             if (drawObject == edge)
                                             {
-                                                drawObject = list3.First();
+                                                drawObject = list3[0];
                                             }
                                             goto IL_07f8;
                                         }
@@ -355,7 +355,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                     case CommonEnums.eShape.Arc:
                                         {
                                             ArcTool? arcTool = edge as ArcTool;
-                                            List<ArcTool> list3 = ArcHelper.BreakArcAtBisectionalAngle(arcTool);
+                                            IReadOnlyList<ArcTool>? list3 = ArcHelper.BreakArcAtBisectionalAngle(arcTool);
                                             if (list3 != null)
                                             {
                                                 list0.InsertRange(num, list3);
@@ -577,7 +577,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return true;
         }
 
-        public static void SetCAxisForIngoredObjects(List<IDrawObject> list0, List<IDrawObject> list1)
+        public static void SetCAxisForIngoredObjects(List<IDrawObject> list0, IReadOnlyList<IDrawObject> list1)
         {
             if (list1.IsNullOrEmpty())
             {
@@ -707,6 +707,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static void ReCalculateCAxis(BevelLeadPoint bevelLeadPoint0)
         {
+            ArgumentNullException.ThrowIfNull(bevelLeadPoint0);
             if (bevelLeadPoint0.DrawObjects != null && bevelLeadPoint0.DrawObjects.Count != 0 && bevelLeadPoint0.Type != BevelCuttingType.Side)
             {
                 Smethod5(bevelLeadPoint0, bevelLeadPoint0.Type, bevelLeadPoint0.CuttingDirection, bevelLeadPoint0.OriginalSideCloseShape.IsOuterShape);
@@ -715,6 +716,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static void ReCalculateCAxis(LastCutEdgeLeadPoint lastCutEdgeLeadPoint0)
         {
+            ArgumentNullException.ThrowIfNull(lastCutEdgeLeadPoint0);
             if (lastCutEdgeLeadPoint0.DrawObjects != null && lastCutEdgeLeadPoint0.DrawObjects.Count != 0 && lastCutEdgeLeadPoint0.Type != BevelCuttingType.Side)
             {
                 Smethod5(lastCutEdgeLeadPoint0, lastCutEdgeLeadPoint0.Type, lastCutEdgeLeadPoint0.CuttingDirection, lastCutEdgeLeadPoint0.OriginalSideCloseShape.IsOuterShape);
@@ -2001,7 +2003,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         list.Add(drawObject);
                         continue;
                     }
-                    List<IDrawObject> list2 = CircleHelper.ConvertCircleToArcs(drawObject as CircleTool, bool_2, 2);
+                    IReadOnlyList<IDrawObject> list2 = CircleHelper.ConvertCircleToArcs(drawObject as CircleTool, bool_2, 2);
                     if (list2 != null && list2.Count == 2)
                     {
                         list.AddRange(list2);

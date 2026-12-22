@@ -76,6 +76,7 @@ namespace SteelsCAM.CadCam
             {
                 return list;
             }
+            ArgumentNullException.ThrowIfNull(snapPointSettings);
             if (snapPointSettings.VertexSnapPointEnable && dicNonCalculativeSnapPoints.TryGetValue(CommonEnums.SnapPointType.VertexSnapPoint, out List<ISnapPoint>? value))
             {
                 list.AddRange(value);

@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.Serialization;
 using System.Threading.Tasks;
+using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Rendering;
@@ -235,6 +236,7 @@ namespace SteelsCAM.CadCam
 
         public void MoveShape(PointF pointF0, RectangleLight rectangleLight0)
         {
+            ArgumentNullException.ThrowIfNull(rectangleLight0);
             if (rectangleLight0.Left != pointF0.X || rectangleLight0.Top != pointF0.Y)
             {
                 UnitPoint unitPoint_ = new(0.0 - rectangleLight0.Left, 0.0 - rectangleLight0.Top);
@@ -290,7 +292,7 @@ namespace SteelsCAM.CadCam
                         List<IDrawObject> list2 = [];
                         foreach (ArcTool item2 in list_1)
                         {
-                            List<ArcTool> list3 = ArcHelper.BreakArcAtBisectionalAngle(item2);
+                            IReadOnlyList<ArcTool> list3 = ArcHelper.BreakArcAtBisectionalAngle(item2);
                             if (!list3.IsNullOrEmpty())
                             {
                                 list2.AddRange(list3);
@@ -421,7 +423,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static CAMShapeTool New(string string0, CloseShapeTool closeShapeTool0, List<CloseShapeTool> list0, List<CloseShapeTool> list1, List<CloseShapeTool> list2, List<IDrawObject>? list3 = null)
+        public static CAMShapeTool New(string string0, CloseShapeTool closeShapeTool0, IReadOnlyList<CloseShapeTool> list0, IReadOnlyList<CloseShapeTool> list1, IReadOnlyList<CloseShapeTool> list2, IReadOnlyList<IDrawObject>? list3 = null)
         {
             CAMShapeTool cAMShapeTool = new()
             {

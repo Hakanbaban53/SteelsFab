@@ -384,7 +384,7 @@ namespace SteelsCAM.CadCam
             return true;
         }
 
-        public static void LoadPartsToCamCanvas(List<CAMShapeTool> list0, CamCanvas wpfcamCanvas0, bool bool0 = true)
+        public static void LoadPartsToCamCanvas(IReadOnlyList<CAMShapeTool> list0, CamCanvas wpfcamCanvas0, bool bool0 = true)
         {
             Dictionary<string, int> dictionary = [];
             foreach (CAMShapeTool item in list0)
@@ -526,6 +526,7 @@ namespace SteelsCAM.CadCam
 
         public static void MergePartsCollection(IReadOnlyList<IPartInfo> list0, CamCanvas wpfcamCanvas0, double double0)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             for (int i = 0; i < list0.Count; i++)
             {
                 IPartInfo partInfo = list0[i];

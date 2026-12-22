@@ -437,7 +437,7 @@ namespace SteelsCAM.CadCam.Command
                  firstPoints.Zip(secondPoints.Reverse()).All(pair => pair.First.IsConnected(pair.Second, precision)));
         }
 
-        protected static List<IDrawObject> GetValidDrawingObjectsToErrorCheck(IEnumerable<IDrawObject> ienumerable0)
+        protected static IReadOnlyList<IDrawObject> GetValidDrawingObjectsToErrorCheck(IEnumerable<IDrawObject> ienumerable0)
         {
             List<IDrawObject> list = [];
             foreach (IDrawObject item in ienumerable0)
@@ -450,7 +450,7 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        protected static List<IDrawObject> ExplodeDrawingObjects(IReadOnlyList<IDrawObject> list0)
+        protected static IReadOnlyList<IDrawObject> ExplodeDrawingObjects(IReadOnlyList<IDrawObject> list0)
         {
             List<IDrawObject> list = [];
             foreach (IDrawObject idrawObject_0 in list0)
@@ -553,6 +553,8 @@ namespace SteelsCAM.CadCam.Command
                     case { ObjectType: CommonEnums.eShape.Ellipse }:
                     case { ObjectType: CommonEnums.eShape.Curve }:
                         list.Add(item);
+                        break;
+                    default:
                         break;
                 }
             }
@@ -1073,7 +1075,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 IsCancellationRequested(ErrorDisplayTaskContext);
                 ErrorDisplayTaskContext.ReportProgress((double_0 + 1.0) * 100.0 / double_1, string_0, string_1);
-                List<OverlapErrorTool> list2 = ErrorToolFactory.CreateOverlappingErrorToolV7(item.Value);
+                IReadOnlyList<OverlapErrorTool> list2 = ErrorToolFactory.CreateOverlappingErrorToolV7(item.Value);
                 if (!list2.IsNullOrEmpty())
                 {
                     list.AddRange(list2);
@@ -1095,7 +1097,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 IsCancellationRequested(ErrorDisplayTaskContext);
                 ErrorDisplayTaskContext.ReportProgress((double_0 + 1.0) * 100.0 / double_1, string_0, string_1);
-                List<IntersectionErrorTool> list2 = ErrorToolFactory.CreateIntersectionErrorToolsV7(item.Value);
+                IReadOnlyList<IntersectionErrorTool> list2 = ErrorToolFactory.CreateIntersectionErrorToolsV7(item.Value);
                 if (list2 != null)
                 {
                     list.AddRange(list2);
@@ -1119,7 +1121,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     IsCancellationRequested(ErrorDisplayTaskContext);
                     ErrorDisplayTaskContext.ReportProgress((double_0 + 1.0) * 100.0 / double_1, string_0, string_1);
-                    List<ConnectionErrorTool> list2 = ErrorToolFactory.CreateConnectionErrorToolV7(item2.Value);
+                    IReadOnlyList<ConnectionErrorTool> list2 = ErrorToolFactory.CreateConnectionErrorToolV7(item2.Value);
                     if (list2 != null)
                     {
                         list.AddRange(list2);

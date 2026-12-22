@@ -18,6 +18,7 @@ using SteelsCAM.Localization;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
+using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CommonResources;
@@ -628,7 +629,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return tabControl.Items[index] is TabItem { IsVisible: true, IsEnabled: true };
         }
 
-        public void LoadTabs(List<CommonEnums.OptionDialogTabs>? list3)
+        public void LoadTabs(IReadOnlyList<CommonEnums.OptionDialogTabs>? list3)
         {
             if (list3 == null)
             {
@@ -1939,7 +1940,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 return false;
             }
-            List<CloseShapeTool> usedOuterCloseShapes = ImportDxfHelper.GetUsedOuterCloseShapes(closeShapeTool, cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer);
+            IReadOnlyList<CloseShapeTool> usedOuterCloseShapes = ImportDxfHelper.GetUsedOuterCloseShapes(closeShapeTool, cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer);
             List<UsedPortionTool> list2 = [];
             for (int i = 0; i < usedOuterCloseShapes.Count; i++)
             {

@@ -42,6 +42,13 @@ namespace SteelsCAM.CadCam
                     case CommonEnums.eOperationMode.Marking:
                     case CommonEnums.eOperationMode.OpenShape:
                         continue;
+                    case CommonEnums.eOperationMode.Cutting:
+                    case CommonEnums.eOperationMode.Loop:
+                    case CommonEnums.eOperationMode.MicroJoint:
+                    case CommonEnums.eOperationMode.CommonCutConsider:
+                    case CommonEnums.eOperationMode.CommoncutIgnore:
+                    default:
+                        break;
                 }
                 list.Add(item);
             }
@@ -383,6 +390,11 @@ namespace SteelsCAM.CadCam
             {
                 switch (item.OperationMode.Mode)
                 {
+                    case CommonEnums.eOperationMode.Cutting:
+                    case CommonEnums.eOperationMode.Loop:
+                    case CommonEnums.eOperationMode.MicroJoint:
+                    case CommonEnums.eOperationMode.CommonCutConsider:
+                    case CommonEnums.eOperationMode.CommoncutIgnore:
                     default:
                         list1.Add(item);
                         break;
@@ -414,6 +426,12 @@ namespace SteelsCAM.CadCam
                     case CommonEnums.eOperationMode.OpenShape:
                         list3.Add(item);
                         break;
+                    case CommonEnums.eOperationMode.Loop:
+                    case CommonEnums.eOperationMode.MicroJoint:
+                    case CommonEnums.eOperationMode.CommonCutConsider:
+                    case CommonEnums.eOperationMode.CommoncutIgnore:
+                    default:
+                        break;
                 }
             }
         }
@@ -428,6 +446,7 @@ namespace SteelsCAM.CadCam
             try
             {
                 ShapeHelper.ConvertCurveToArc(list0, bool0: true);
+                ArgumentNullException.ThrowIfNull(list0);
                 for (int i = 0; i < list0.Count; i++)
                 {
                     IDrawObject idrawObject_0 = list0[i];

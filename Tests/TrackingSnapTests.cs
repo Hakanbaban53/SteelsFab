@@ -178,6 +178,40 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None);
         }
 
+        [Fact]
+        public async Task CanvasKeepsAnAcquiredSnapNearbyAndReleasesItWhenThePointerLeaves()
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                UnitPoint acquiredPoint = new(100, 110);
+                VertextSnapPoint acquired = new(null, acquiredPoint) { IsAcquired = true };
+                VertextSnapPoint candidate = new(null, new UnitPoint(101, 110));
+                CandidateSnapCanvas canvas = new(candidate);
+                canvas.Initialize();
+                canvas.CurrentCommand = new DrawCommand { CurrentCanvas = canvas };
+                canvas.ConfigurationSettings.SnapPointSettings.SnapPointEnable = true;
+                canvas.ConfigurationSettings.SnapPointSettings.VertexSnapPointEnable = true;
+                canvas.SetSnapPointStatus();
+                canvas.SnapPoint = acquired;
+
+                Assert.Equal(acquiredPoint, canvas.ResolveMousePoint(new PointF(101, -110)));
+                Assert.Same(acquired, canvas.SnapPoint);
+                Assert.True(acquired.IsAcquired);
+
+                UnitPoint farPoint = new(500, 500);
+                Assert.Equal(farPoint, canvas.ResolveMousePoint(new PointF(500, -500)));
+                Assert.Equal(farPoint, Assert.IsType<GridSnapPoint>(canvas.SnapPoint).SnapPoint);
+                Assert.False(acquired.IsAcquired);
+                Assert.Same(candidate, canvas.SuggestedSnapPoint);
+
+                canvas.ClearSuggestedSnapPoint();
+                Assert.Null(canvas.SnapPoint);
+                Assert.Null(canvas.SuggestedSnapPoint);
+                return true;
+            }, CancellationToken.None);
+        }
+
         private class TestCadCanvas : CadCanvas
         {
             public UnitPoint ResolveMousePoint(PointF point)
@@ -185,9 +219,17 @@ namespace SteelsCAM.Tests
                 return GetMousePoint(point);
             }
         }
+
+        private sealed class CandidateSnapCanvas(ISnapPoint candidate) : TestCadCanvas
+        {
+            public override SnapPointData? FindSnapCandidate(UnitPoint mousePoint)
+            {
+                return new SnapPointData { Mode = CommonEnums.SnapPointMode.Calculative, SnapPoint = candidate };
+            }
+        }
         private sealed class MissingSuggestedSnapCanvas : TestCadCanvas
         {
-            public override SnapPointData? GetSnapPoint(UnitPoint mousePoint)
+            public override SnapPointData? FindSnapCandidate(UnitPoint mousePoint)
             {
                 return new();
             }

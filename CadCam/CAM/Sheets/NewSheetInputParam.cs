@@ -124,7 +124,7 @@ namespace SteelsCAM.CadCam
             {
                 return false;
             }
-            List<CloseShapeTool> usedOuterCloseShapes = ImportDxfHelper.GetUsedOuterCloseShapes(closeShapeTool, cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer);
+            IReadOnlyList<CloseShapeTool> usedOuterCloseShapes = ImportDxfHelper.GetUsedOuterCloseShapes(closeShapeTool, cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer);
             List<UsedPortionTool> list2 = [];
             for (int i = 0; i < usedOuterCloseShapes.Count; i++)
             {

@@ -1,8 +1,8 @@
 using System;
+using System.Globalization;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Threading;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CommonResources;
@@ -39,7 +39,7 @@ namespace SteelsCAM.CadCam
 
         public override string GetInfoAsString()
         {
-            return string.Format(System.Globalization.CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("TEXT") + " : " + CustomResourceManager.GetUIMessage("START_POINT") + "= {0},{1} | " + CustomResourceManager.GetUIMessage("TEXT") + "= {2}", MTextParam.FirstPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), MTextParam.SecondPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), MTextParam.Text);
+            return string.Format(CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("TEXT") + " : " + CustomResourceManager.GetUIMessage("START_POINT") + "= {0},{1} | " + CustomResourceManager.GetUIMessage("TEXT") + "= {2}", MTextParam.FirstPoint.X.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), MTextParam.SecondPoint.Y.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), MTextParam.Text);
         }
 
         protected override IDrawObject CloneMembers()

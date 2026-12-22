@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         private class Class1254
         {
             [field: CompilerGenerated]
-            public string String_0
+            public required string String_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -19,7 +19,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
 
             [field: CompilerGenerated]
-            public string String_1
+            public required string String_1
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -157,6 +157,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static void MapOriginalCloneObject(IReadOnlyList<IDrawObject> list1, IReadOnlyList<IDrawObject> list2)
         {
+            ArgumentNullException.ThrowIfNull(list1);
             for (int i = 0; i < list1.Count; i++)
             {
                 Class1254 @class = new()
@@ -215,7 +216,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             list_0.Clear();
         }
 
-        public static List<IDrawObject> GetIDrawObjectsFromCamShape(List<IDrawObject> list1)
+        public static IReadOnlyList<IDrawObject> GetIDrawObjectsFromCamShape(IReadOnlyList<IDrawObject> list1)
         {
             List<IDrawObject> list = [];
             foreach (IDrawObject item in list1.ToList())

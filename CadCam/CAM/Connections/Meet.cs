@@ -66,6 +66,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                 List<IDrawObject> list3 = [.. ShapeHelper.GetObjectsBetweenIndexes(list_, num2, num)];
                 if (!list2.IsNullOrEmpty() && !list3.IsNullOrEmpty())
                 {
+                    ArgumentNullException.ThrowIfNull(shapeData);
                     if (shapeData.EffectiveObject1 != null && shapeData.EffectiveObject2 != null)
                     {
                         bool flag = false;

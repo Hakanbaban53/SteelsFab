@@ -147,7 +147,7 @@ namespace SteelsCAM.CadCam.Canvases
                 : CommonEnums.CursorType.Crosshair;
         }
 
-        public override SnapPointData? GetSnapPoint(UnitPoint mousePoint)
+        public override SnapPointData? FindSnapCandidate(UnitPoint mousePoint)
         {
             List<IDrawObject> list = [.. DataModel.MouseHoverObjects];
             if (list.IsNullOrEmpty())

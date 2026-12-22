@@ -406,6 +406,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             list.AddRange(list3);
                             break;
                         }
+                    default:
+                        break;
                 }
                 return list;
             }

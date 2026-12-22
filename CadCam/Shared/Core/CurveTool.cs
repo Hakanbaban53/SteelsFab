@@ -1,8 +1,8 @@
 using System;
+using System.Globalization;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Threading;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -67,7 +67,7 @@ namespace SteelsCAM.CadCam
 
         public override string GetInfoAsString()
         {
-            return string.Format(System.Globalization.CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("CURVE") + ": " + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("START_POINT") + "={2} : {3} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={4} : {5} | " + CustomResourceManager.GetUIMessage("RADIUS") + "={6} | SA={7} - {8} | Direction: {9} ", CurveParam.CenterPoint.Point.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), CurveParam.CenterPoint.Point.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), CurveParam.StartPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), CurveParam.StartPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), CurveParam.EndPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), CurveParam.EndPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), CurveParam.Radius.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), CurveParam.StartAngle.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), CurveParam.EndAngle.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), CurveParam.Direction);
+            return string.Format(CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("CURVE") + ": " + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("START_POINT") + "={2} : {3} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={4} : {5} | " + CustomResourceManager.GetUIMessage("RADIUS") + "={6} | SA={7} - {8} | Direction: {9} ", CurveParam.CenterPoint.Point.X.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), CurveParam.CenterPoint.Point.Y.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), CurveParam.StartPoint.X.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), CurveParam.StartPoint.Y.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), CurveParam.EndPoint.X.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), CurveParam.EndPoint.Y.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), CurveParam.Radius.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), CurveParam.StartAngle.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), CurveParam.EndAngle.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), CurveParam.Direction);
         }
 
         public override RectangleF GetRectangle()
@@ -458,7 +458,7 @@ namespace SteelsCAM.CadCam
             }
             if (string.IsNullOrEmpty(text) && hasBevelLead && bevelCutting == BevelCuttingType.Side)
             {
-                text = string.Format(System.Globalization.CultureInfo.CurrentCulture, ExportGCodeCommand.mDefaultBevelString, "+0", "+0");
+                text = string.Format(CultureInfo.CurrentCulture, ExportGCodeCommand.mDefaultBevelString, "+0", "+0");
             }
             string text2 = (CurveParam.Direction == CommonEnums.eArc3PDirection.kCCW) ? "G03 X" : "G02 X";
             UnitPoint unitPoint = CurveParam.CenterPoint.Subtract(CurveParam.StartPoint);

@@ -348,6 +348,7 @@ namespace SteelsCAM.CadCam
 
         protected static bool CanDrawCADSnapPoints(CadCanvas cadCanvas)
         {
+            ArgumentNullException.ThrowIfNull(cadCanvas);
             return cadCanvas.IsAnySnapPointActive && cadCanvas.DataModel.SelectedCount < 100 && cadCanvas.MCommandHelper.LstCopy.Count < 100;
         }
 

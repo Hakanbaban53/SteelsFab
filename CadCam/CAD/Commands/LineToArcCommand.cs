@@ -103,7 +103,7 @@ namespace SteelsCAM.CadCam.Command
             foreach (List<PointF> item2 in enumerable)
             {
                 List<PointF> list2 = item2;
-                List<PointF> list3 = LineToArcHelper.DouglasPeuckerReduction(list2, double0);
+                IReadOnlyList<PointF> list3 = LineToArcHelper.DouglasPeuckerReduction(list2, double0);
                 List<IDrawObject> list4 = [];
                 int num = list3.Count - 1;
                 for (int num2 = 0; num2 < num; num2++)

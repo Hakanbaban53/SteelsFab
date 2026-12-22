@@ -23,6 +23,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         protected override void OnClosing(WindowClosingEventArgs e)
         {
+            System.ArgumentNullException.ThrowIfNull(e);
             if (!e.IsProgrammatic && e.CloseReason is WindowCloseReason.WindowClosing or WindowCloseReason.Undefined)
             {
                 e.Cancel = true;

@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam.Command
 {
     public abstract class CadMarkingCommand(MarkingCommandArgs markingCommandArgs0) : MarkingCommand(markingCommandArgs0)
     {
-        protected List<CircleTool> GetDistinctCircles(List<CircleTool> list0)
+        protected List<CircleTool> GetDistinctCircles(IReadOnlyList<CircleTool> list0)
         {
             List<CircleTool> list = [];
             List<UnitPoint> list2 = [];
@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        protected static List<LineTool> GetCrossLinesOnCircle(CircleTool circleTool0, List<LineTool> list0)
+        protected static List<LineTool> GetCrossLinesOnCircle(CircleTool circleTool0, IReadOnlyList<LineTool> list0)
         {
             return list0.IsNullOrEmpty() ? null : [.. list0.Where((LineTool lineTool_0) => global::SteelsCAM.CadCam.Command.CadMarkingCommand.IsLineBelongToCircle(lineTool_0, circleTool0))];
         }

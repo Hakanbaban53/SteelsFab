@@ -983,9 +983,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return null;
             }
-            if (gparam_0 is NewLeadPointInput)
+            if (gparam_0 is NewLeadPointInput newLeadPointInput)
             {
-                (gparam_0 as NewLeadPointInput).CanUseAlternativeLeadSettings = false;
+                newLeadPointInput.CanUseAlternativeLeadSettings = false;
             }
             return func_19(gparam_0);
         }
@@ -997,9 +997,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return null;
             }
-            if (gparam_0 is NewLeadPointInput)
+            if (gparam_0 is NewLeadPointInput newLeadPointInput)
             {
-                (gparam_0 as NewLeadPointInput).CanUseAlternativeLeadSettings = false;
+                newLeadPointInput.CanUseAlternativeLeadSettings = false;
             }
             LeadPoint result;
             try

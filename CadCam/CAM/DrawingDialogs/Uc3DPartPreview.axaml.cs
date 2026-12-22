@@ -6,6 +6,7 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
+using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
@@ -14,7 +15,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class Uc3DPartPreview : UserControl, IDisposable
     {
-        private List<SceneMesh> previewMeshes = [];
+        private IReadOnlyList<SceneMesh> previewMeshes = [];
         private RectangleF previewBounds;
         private double sheetThickness;
         private int previewVersion;
@@ -56,14 +57,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 Preview3DBevelHelper.Initialize3DPreview(canvas, part, input.Mode, thickness, edgeIds,
                     canvas.ConfigurationSettings.CuttingOffset);
-                Func<List<SceneMesh>>? generateMeshes = Preview3DBevelHelper.Prepare3DMeshGeneration();
+                Func<IReadOnlyList<SceneMesh>?>? generateMeshes = Preview3DBevelHelper.Prepare3DMeshGeneration();
                 if (generateMeshes == null)
                 {
                     return;
                 }
 
                 RectangleF bounds = part.BoundingBox;
-                List<SceneMesh> meshes = await Task.Run(generateMeshes).ConfigureAwait(false);
+                IReadOnlyList<SceneMesh>? meshes = await Task.Run(generateMeshes).ConfigureAwait(false);
                 if (version != previewVersion || meshes == null)
                 {
                     return;
@@ -166,7 +167,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             disposed = true;
             previewVersion++;
-            previewMeshes.Clear();
+            previewMeshes = [];
             viewPort.Meshes.Clear();
             viewPort.Dispose();
         }

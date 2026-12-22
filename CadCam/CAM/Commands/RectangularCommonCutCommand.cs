@@ -143,6 +143,11 @@ namespace SteelsCAM.CadCam.Command
                 case CommandEnums.CommandSenderType.MouseUp:
                     Method0();
                     break;
+                case CommandEnums.CommandSenderType.None:
+                case CommandEnums.CommandSenderType.MouseDown:
+                case CommandEnums.CommandSenderType.MouseDownRight:
+                default:
+                    break;
             }
             CurrentCanvas.DoInvalidate();
             CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
@@ -1798,6 +1803,11 @@ namespace SteelsCAM.CadCam.Command
                                         CollisionStatus collisionStatus_ = new(CollisionStatus.IntersectionStatus.Intersection);
                                         return Smethod28(collisionStatus_);
                                     }
+                                case IntersectionDetectionHelper.IntersectionResult.NoIntersection:
+                                case IntersectionDetectionHelper.IntersectionResult.IsInside:
+                                case IntersectionDetectionHelper.IntersectionResult.Parallel:
+                                default:
+                                    break;
                             }
                         }
                         else if (item2 is LightCurveParameter lightCurveParameter_)
@@ -1927,6 +1937,7 @@ namespace SteelsCAM.CadCam.Command
                 if (lightLineParameter1.Points.Any(unitPoint_1 => Smethod27(unitPoint_1, unitPoint_0, 0.001)))
                 {
                     UnitPoint unitPoint = LineHelper.LineMidpoint(lightLineParameter1.Points[0], lightLineParameter1.Points[1]);
+                    ArgumentNullException.ThrowIfNull(closeShapeTool0);
                     result = (closeShapeTool0.IsPointInside(unitPoint) && !closeShapeTool0.IsPointOn(unitPoint, bool0: true)) ? IntersectionDetectionHelper.IntersectionResult.Intersection : ((IntersectionDetectionHelper.IntersectionResult)10);
                 }
                 else if (lightLineParameter0.Points.Any(unitPoint_1 => Smethod27(unitPoint_1, unitPoint_0, 0.001)))
@@ -1972,6 +1983,7 @@ namespace SteelsCAM.CadCam.Command
                     if (points.Any(func))
                     {
                         UnitPoint unitPoint = lightLineParameter0.Points.First(unitPoint_1 => !Smethod27(unitPoint_1, unitPoint_0, CommonConstants.IntersectionTestTolerance));
+                        ArgumentNullException.ThrowIfNull(closeShapeTool0);
                         if (!closeShapeTool0.IsPointInside(unitPoint) || closeShapeTool0.IsPointOn(unitPoint, bool0: true))
                         {
                             collisionStatus.Intersection = CollisionStatus.IntersectionStatus.NoIntersection;
@@ -2061,6 +2073,9 @@ namespace SteelsCAM.CadCam.Command
                         goto IL_00c7;
                     case IntersectionDetectionHelper.IntersectionResult.Parallel:
                         goto IL_00c9;
+                    case IntersectionDetectionHelper.IntersectionResult.NoIntersection:
+                    default:
+                        break;
                 }
             }
             if (intersectionResult2 != (IntersectionDetectionHelper.IntersectionResult)9)

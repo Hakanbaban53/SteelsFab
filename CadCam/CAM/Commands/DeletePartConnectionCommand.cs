@@ -1,11 +1,12 @@
 using System.Collections.Generic;
 using System.Linq;
+using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData;
 using SteelsCAM.CadCam.Canvases;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class DeletePartConnectionCommand : BaseCommand
     {
@@ -17,10 +18,10 @@ namespace SteelsCAM.CadCam.Command
         public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
         {
             ShowCommandStatus();
-            if (commandSenderType == CommandEnums.CommandSenderType.MouseDown)
+            if (commandSenderType == CommandEnums.CommandSenderType.MouseDown && CurrentCanvas is CamCanvas canvas)
             {
-                Method0(mousePoint);
-                CurrentCanvas.DoInvalidate();
+                DeleteConnectionAt(canvas, mousePoint);
+                canvas.DoInvalidate();
             }
         }
 
@@ -36,96 +37,85 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.SetStatusBarMessage(empty, string_);
         }
 
-        private void Method0(UnitPoint unitPoint_1)
+        private void DeleteConnectionAt(CamCanvas canvas, UnitPoint position)
         {
-            CAMShapeTool? cAMShapeTool = method_1(CurrentCanvas, unitPoint_1, out ConnectionData connectionData_);
-            if (connectionData_ == null)
+            if (FindConnectionAt(canvas, position) is not { } hit)
             {
-                DeletePartConnectionCommandOld deletePartConnectionCommand_old = new()
-                {
-                    CurrentCanvas = CurrentCanvas
-                };
-                DeletePartConnectionCommandOld deletePartConnectionCommand_old2 = deletePartConnectionCommand_old;
-                deletePartConnectionCommand_old2.Execute(unitPoint_1, CommandEnums.CommandSenderType.MouseDown);
+                DeletePartConnectionCommandOld legacyCommand = new() { CurrentCanvas = canvas };
+                legacyCommand.Execute(position, CommandEnums.CommandSenderType.MouseDown);
                 return;
             }
-            CAMShapeTool cAMShapeTool2 = (CAMShapeTool)cAMShapeTool.Clone();
-            int index = cAMShapeTool.CAMShapeParam.ConnectionDataContainer.ConnectionsList.IndexOf(connectionData_);
-            ConnectionData connectionData_2 = cAMShapeTool2.CAMShapeParam.ConnectionDataContainer.ConnectionsList[index];
-            List<CAMShapeTool> list = ConnectPartCommandHelper.DeletePartConnectionV2(cAMShapeTool2, connectionData_2);
-            if (!list.IsNullOrEmpty())
+
+            (CAMShapeTool part, int connectionIndex) = hit;
+            CAMShapeTool copy = (CAMShapeTool)part.Clone();
+            List<ConnectionData> connections = copy.CAMShapeParam.ConnectionDataContainer.ConnectionsList;
+            if (connectionIndex >= connections.Count ||
+                ConnectPartCommandHelper.DeletePartConnectionV2(copy, connections[connectionIndex]) is not { Count: > 0 } pieces)
             {
-                list.ForEach(Method6);
-                ToolPath toolPath = (CurrentCanvas as CamCanvas).ToolPath;
-                int num = toolPath.FindLeadPointIndex(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer);
-                CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                if (num != -1)
-                {
-                    toolPath.RemoveAt(num);
-                }
-                CurrentCanvas.DataModel.DeleteObject(cAMShapeTool);
-                CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, [.. (IEnumerable<IDrawObject>)list]);
-                list.ForEach(camshapeTool_0 =>
-                {
-                    camshapeTool_0.IsSelected = false;
-                });
-                CurrentCanvas.DataModel.RemoveSelectedObjects();
-                CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-                CurrentCanvas.DoInvalidate();
+                return;
             }
+
+            foreach (CAMShapeTool piece in pieces)
+            {
+                RegisterSplitPart(canvas, piece);
+            }
+            ToolPath toolPath = canvas.ToolPath;
+            int leadIndex = toolPath.FindLeadPointIndex(part.CAMShapeParam.ClosedShapeOuterLayer);
+            canvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+            if (leadIndex != -1)
+            {
+                toolPath.RemoveAt(leadIndex);
+            }
+            canvas.DataModel.DeleteObject(part);
+            canvas.DataModel.AddObjects(canvas.DataModel.ActiveLayer, [.. pieces]);
+            foreach (CAMShapeTool piece in pieces)
+            {
+                piece.IsSelected = false;
+            }
+            canvas.DataModel.RemoveSelectedObjects();
+            canvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+            canvas.DoInvalidate();
         }
 
-        private static CAMShapeTool? method_1(CommonCanvas wpfcommonCanvas_1, UnitPoint unitPoint_1, out ConnectionData connectionData_0)
+        private static (CAMShapeTool Part, int ConnectionIndex)? FindConnectionAt(CamCanvas canvas, UnitPoint position)
         {
-            connectionData_0 = null;
-            if (wpfcommonCanvas_1 is not CamCanvas wPFCamCanvas)
+            foreach (CAMShapeTool part in canvas.DataModel.DrawingObjects.OfType<CAMShapeTool>())
             {
-                return null;
-            }
-            for (int i = 0; i < wPFCamCanvas.DataModel.DrawingObjects.Count; i++)
-            {
-                if (wPFCamCanvas.DataModel.DrawingObjects[i] is not CAMShapeTool cAMShapeTool)
+                ConnectionDataContainer? container = part.CAMShapeParam.ConnectionDataContainer;
+                if (container.IsNullOrEmpty())
                 {
                     continue;
                 }
-                ConnectionDataContainer connectionDataContainer = cAMShapeTool.CAMShapeParam.ConnectionDataContainer;
-                if (connectionDataContainer.IsNullOrEmpty())
+                List<ConnectionData> connections = container.ConnectionsList;
+                for (int index = 0; index < connections.Count; index++)
                 {
-                    continue;
-                }
-                foreach (ConnectionData connections in connectionDataContainer.ConnectionsList)
-                {
-                    if (connections.ConnectionLine1.PointInObject(wPFCamCanvas, unitPoint_1) || connections.ConnectionLine2.PointInObject(wPFCamCanvas, unitPoint_1))
+                    ConnectionData connection = connections[index];
+                    if (connection.ConnectionLine1.PointInObject(canvas, position) || connection.ConnectionLine2.PointInObject(canvas, position))
                     {
-                        connectionData_0 = connections;
-                        return cAMShapeTool;
+                        return (part, index);
                     }
                 }
             }
             return null;
         }
 
-        private void Method6(CAMShapeTool camshapeTool_0)
+        private static void RegisterSplitPart(CamCanvas canvas, CAMShapeTool part)
         {
-            CamCanvas? camCanvas = CurrentCanvas as CamCanvas;
-            if (!camCanvas.PartsCollection.Any(ipartInfo_0 => Equals(ipartInfo_0.Data, camshapeTool_0.Data)))
+            if (canvas.PartsCollection.Any(info => Equals(info.Data, part.Data)))
             {
-                CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool_0.Clone();
-                List<CAMShapeTool> participantCamShapes = cAMShapeTool.CAMShapeParam.ConnectionDataContainer.ParticipantCamShapes;
-                List<LineTool> list_ = [.. cAMShapeTool.CAMShapeParam.ConnectionDataContainer.ConnectionsList.SelectMany(Method7)];
-                ConnectedPartInfo connectedPartInfo_0 = PartPanelHelper.CreateConnectedPart(cAMShapeTool, participantCamShapes, list_, camCanvas);
-                connectedPartInfo_0.NestedParts = 1;
-                CommonCanvas.Dispatcher.EnsureUIThread(() =>
-                {
-                    camCanvas.PartsCollection.Add(connectedPartInfo_0);
-                });
+                return;
             }
-        }
 
-        private List<LineTool> Method7(ConnectionData connectionData_0)
-        {
-            List<LineTool> list = [connectionData_0.ConnectionLine1, connectionData_0.ConnectionLine2];
-            return list;
+            CAMShapeTool copy = (CAMShapeTool)part.Clone();
+            ConnectionDataContainer? connections = copy.CAMShapeParam.ConnectionDataContainer;
+            if (connections.IsNullOrEmpty() || connections.ParticipantCamShapes is not { Count: > 0 } participants)
+            {
+                return;
+            }
+            List<LineTool> lines = [.. connections.ConnectionsList.SelectMany(connection => new[] { connection.ConnectionLine1, connection.ConnectionLine2 })];
+            ConnectedPartInfo partInfo = PartPanelHelper.CreateConnectedPart(copy, participants, lines, canvas);
+            partInfo.NestedParts = 1;
+            CommonCanvas.Dispatcher.EnsureUIThread(() => canvas.PartsCollection.Add(partInfo));
         }
     }
 }

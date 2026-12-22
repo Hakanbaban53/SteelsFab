@@ -43,7 +43,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
             public const string LXD = ".LXD";
 
-            public static List<string> GetAllExtensions()
+            public static IReadOnlyList<string> GetAllExtensions()
             {
                 List<string> list =
                 [

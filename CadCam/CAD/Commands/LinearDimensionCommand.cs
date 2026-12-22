@@ -23,7 +23,7 @@ namespace SteelsCAM.CadCam.Command
             }
 
             [field: CompilerGenerated]
-            public IDrawObject IDrawObject_1
+            public required IDrawObject IDrawObject_1
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]

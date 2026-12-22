@@ -393,6 +393,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             list2.Add(leadPoint7);
                         }
                         break;
+                    default:
+                        break;
                 }
             }
             if (int_ >= toolPath.Count)
@@ -1408,6 +1410,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     list2.Add(leadPoint5);
                                 }
                                 break;
+                            default:
+                                break;
                         }
                     }
                     if (list2 != null && list2.Count != 0)
@@ -1464,7 +1468,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return leadPoint0?.Rotate(double1, unitPoint0) ?? false;
         }
 
-        public static List<LeadPoint> GetLeadPointsForExport(ToolPath toolPath0)
+        public static IReadOnlyList<LeadPoint> GetLeadPointsForExport(ToolPath toolPath0)
         {
             List<LeadPoint> list = [];
             foreach (LeadPoint item in toolPath0)
@@ -1895,6 +1899,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     break;
                 case CommonEnums.CommonCutType.SliceCut:
                     list_1 = Smethod20(commonCutType_0, list_0, list_1);
+                    break;
+                case CommonEnums.CommonCutType.None:
+                case CommonEnums.CommonCutType.Type1:
+                case CommonEnums.CommonCutType.Type2:
+                default:
                     break;
             }
             return list_1;
@@ -2494,6 +2503,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     newLeadPointInput_0.OriginalSideCloseShape = closeShapeTool_0;
                     leadPoint = Smethod11<BevelCloseShapeLeadPoint>(newLeadPointInput_0);
                     break;
+                default:
+                    break;
             }
             leadPoint?.SetLeadObject();
             return leadPoint;
@@ -2562,6 +2573,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             int_0 = toolPath_0.IndexOf(leadPoint2);
                             flag = true;
                             break;
+                        default:
+                            break;
                     }
                     if (flag)
                     {
@@ -2608,6 +2621,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 {
                                     list3.Add(leadPoint4);
                                 }
+                                break;
+                            default:
                                 break;
                         }
                     }
@@ -4023,6 +4038,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             leadPoint = Smethod38(newLeadPointInput_0, closeShapeTool_0);
                         }
                         break;
+                    default:
+                        break;
                 }
                 if (leadPoint != null)
                 {
@@ -4082,6 +4099,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         {
                             leadPoint = Smethod38(newLeadPointInput_0, closeShapeTool_0);
                         }
+                        break;
+                    default:
                         break;
                 }
                 if (leadPoint != null)
@@ -4472,6 +4491,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     list2.Add(leadPoint5);
                                 }
                                 break;
+                            default:
+                                break;
                         }
                     }
                     if (list2 != null && list2.Count != 0)
@@ -4578,6 +4599,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 case CommonEnums.LeadPointType.RemnantLeadPoint:
                     result = Smethod11<RemnantLeadPoint>(newLeadPointInput_0);
                     break;
+                case CommonEnums.LeadPointType.OriginLeadPoint:
+                case CommonEnums.LeadPointType.CutEdgeNotCutEdgeCloseShapeLeadPoint:
+                case CommonEnums.LeadPointType.CutEdgeNotCutEdgeLeadPoint:
+                case CommonEnums.LeadPointType.TransitBevelLeadpoint:
+                default:
+                    break;
             }
             return result;
         }
@@ -4647,6 +4674,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static bool IsBevelMicroJoint(IDrawObject idrawObject0)
         {
+            ArgumentNullException.ThrowIfNull(idrawObject0);
             return idrawObject0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint && idrawObject0.ShapeParam.Bevel != null;
         }
 
@@ -4850,6 +4878,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     target.LeadInRadius = arc.Radius;
                     target.LeadInLength = ArcHelper.GetArcLenght(arc);
                     break;
+                default:
+                    break;
             }
 
             switch (source.LeadOutObject?.ShapeParam)
@@ -4864,6 +4894,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 case ArcParameter arc:
                     target.LeadOutRadius = arc.Radius;
                     target.LeadOutLength = ArcHelper.GetArcLenght(arc);
+                    break;
+                default:
                     break;
             }
         }

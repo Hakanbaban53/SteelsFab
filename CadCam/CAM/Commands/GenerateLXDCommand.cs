@@ -103,7 +103,7 @@ namespace SteelsCAM.CadCam.Command
                 _ = toolPath_0.FirstOrDefault();
                 string text = string.Empty;
                 double num = double.NaN;
-                List<LeadPoint> leadPointsForExport = LeadHelper.GetLeadPointsForExport(toolPath_0);
+                IReadOnlyList<LeadPoint> leadPointsForExport = LeadHelper.GetLeadPointsForExport(toolPath_0);
                 bool bool_ = leadPointsForExport.Any(leadPoint_0 => leadPoint_0 is BevelLeadPoint);
                 foreach (LeadPoint item in leadPointsForExport)
                 {

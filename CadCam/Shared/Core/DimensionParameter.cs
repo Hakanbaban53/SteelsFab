@@ -174,6 +174,7 @@ namespace SteelsCAM.CadCam
             Object1 = object1;
             DimensionLocationPoint = dimensionLocationPoint;
             DimensionObjects = [];
+            ArgumentNullException.ThrowIfNull(dimensionObjects);
             if (dimensionObjects.Count > 0 && dimensionObjects[0] == null)
             {
                 dimensionObjects.Clear();

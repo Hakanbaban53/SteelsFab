@@ -74,6 +74,7 @@ namespace SteelsCAM.DrawingGeometry
 
         public bool Contains(RectangleLight rectangleLight0)
         {
+            ArgumentNullException.ThrowIfNull(rectangleLight0);
             return Contains(rectangleLight0.Left, rectangleLight0.Top) && Contains(rectangleLight0.Right, rectangleLight0.Bottom);
         }
 
@@ -105,11 +106,13 @@ namespace SteelsCAM.DrawingGeometry
 
         public bool IntersectsWith(RectangleLight rectangleLight0)
         {
+            ArgumentNullException.ThrowIfNull(rectangleLight0);
             return rectangleLight0.Left < Right && Left < rectangleLight0.Right && rectangleLight0.Top < Bottom && Top < rectangleLight0.Bottom;
         }
 
         public static RectangleLight Intersect(RectangleLight rectangleLight0, RectangleLight rectangleLight1)
         {
+            ArgumentNullException.ThrowIfNull(rectangleLight0);
             return rectangleLight0.IntersectsWith(rectangleLight1)
                 ? FromLTRB(Math.Max(rectangleLight0.Left, rectangleLight1.Left), Math.Max(rectangleLight0.Top, rectangleLight1.Top), Math.Min(rectangleLight0.Right, rectangleLight1.Right), Math.Min(rectangleLight0.Bottom, rectangleLight1.Bottom))
                 : Empty;

@@ -242,7 +242,7 @@ namespace SteelsCAM.CadCam
             return new SplineTool(splineParameter0);
         }
 
-        public static List<IDrawObject> GetLines(UnitPoint[] unitPoint0)
+        public static IReadOnlyList<IDrawObject> GetLines(UnitPoint[] unitPoint0)
         {
             List<IDrawObject> list = [];
             ArgumentNullException.ThrowIfNull(unitPoint0);

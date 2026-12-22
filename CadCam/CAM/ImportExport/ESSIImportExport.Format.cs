@@ -74,7 +74,7 @@ namespace SteelsCAM.CadCam
                 set => unitPoint_0 = value;
             }
 
-            public static bool TryParse(List<string> list0, out EssiHeaderDetail essiHeaderDetail0)
+            public static bool TryParse(IReadOnlyList<string> list0, out EssiHeaderDetail essiHeaderDetail0)
             {
                 try
                 {

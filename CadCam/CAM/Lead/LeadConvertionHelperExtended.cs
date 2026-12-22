@@ -89,6 +89,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 return Smethod5(closeShapeTool_0, leadPoint_0, idrawObject_0, curve, curve2, configuration, bool_0);
                             case { ObjectType: CommonEnums.eShape.Line }:
                                 return Smethod4(closeShapeTool_0, leadPoint_0, idrawObject_0, curve, idrawObject_2 as LineTool, configuration, bool_0);
+                            default:
+                                break;
                         }
                         break;
                     case { ObjectType: CommonEnums.eShape.Line }:
@@ -98,7 +100,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 return Smethod3(closeShapeTool_0, leadPoint_0, idrawObject_0, idrawObject_1 as LineTool, curve3, configuration, bool_0);
                             case { ObjectType: CommonEnums.eShape.Line }:
                                 return Smethod2(leadPoint_0, idrawObject_0, idrawObject_1 as LineTool, idrawObject_2 as LineTool, configuration, bool_0);
+                            default:
+                                break;
                         }
+                        break;
+                    default:
                         break;
                 }
                 return false;

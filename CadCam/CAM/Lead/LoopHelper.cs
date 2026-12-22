@@ -48,7 +48,7 @@ namespace SteelsCAM.CadCam
         private class Class1526
         {
             [field: CompilerGenerated]
-            public CloseShapeTool CloseShapeTool_0
+            public required CloseShapeTool CloseShapeTool_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -1459,7 +1459,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        public static List<IDrawObject> GetLoop(List<IDrawObject> list0, string string0)
+        public static List<IDrawObject> GetLoop(IReadOnlyList<IDrawObject> list0, string string0)
         {
             return [.. list0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Loop && idrawObject_0.LoopId == string0)];
         }
@@ -2395,6 +2395,7 @@ namespace SteelsCAM.CadCam
 
         public static bool IsValidLoop(CamCanvas wpfcamCanvas0, CAMShapeTool camshapeTool0, SelectedLeadPoint selectedLeadPoint0, List<IDrawObject> list0)
         {
+            ArgumentNullException.ThrowIfNull(selectedLeadPoint0);
             BevelCuttingType bevelCuttingType_ = (selectedLeadPoint0.ChildLeadPoint == null) ? selectedLeadPoint0.LeadPoint.Type : selectedLeadPoint0.ChildLeadPoint.Type;
             if (selectedLeadPoint0.LeadPoint is BevelCloseShapeLeadPoint)
             {
@@ -2425,11 +2426,11 @@ namespace SteelsCAM.CadCam
             };
         }
 
-        public static UnitPoint GetConnectionPoint(List<IDrawObject> list0)
+        public static UnitPoint GetConnectionPoint(IReadOnlyList<IDrawObject>? list0)
         {
             return list0 != null && list0.Count >= 3
                 ? list0.Count == 3
-                    ? ShapeHelper.GetStartPoint(list0.First())
+                    ? ShapeHelper.GetStartPoint(list0[0])
                     : list0.Count == 5 ? ShapeHelper.GetStartPoint(list0[1]) : UnitPoint.Empty
                 : UnitPoint.Empty;
         }

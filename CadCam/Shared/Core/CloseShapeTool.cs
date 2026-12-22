@@ -656,6 +656,8 @@ namespace SteelsCAM.CadCam
                             }
                             continue;
                         }
+                    default:
+                        break;
                 }
                 UnitPoint[] polylinePoints = drawObject.GetPolylinePoints(bool0);
                 List<IDrawObject> lines = PolyLineTool.GetLines(polylinePoints, bool0: true);
@@ -710,6 +712,8 @@ namespace SteelsCAM.CadCam
                             }
                             continue;
                         }
+                    default:
+                        break;
                 }
                 UnitPoint[] polylinePoints = drawObject.GetPolylinePoints(bool0);
                 List<IDrawObject> lines = PolyLineTool.GetLines(polylinePoints, bool0: true);
@@ -789,6 +793,8 @@ namespace SteelsCAM.CadCam
                             }
                             continue;
                         }
+                    default:
+                        break;
                 }
                 UnitPoint[] polylinePoints2 = drawObject.GetPolylinePoints(bool0);
                 for (int k = 0; k < polylinePoints2.Length - 1; k++)
@@ -954,6 +960,8 @@ namespace SteelsCAM.CadCam
                 case ContourRelation.Contains:
                     closeShapeTool0.mlstParentObjects.Add(this);
                     return false;
+                case ContourRelation.Disjoint:
+                case ContourRelation.Within:
                 default:
                     return false;
             }
@@ -1420,6 +1428,8 @@ namespace SteelsCAM.CadCam
                         case { ObjectType: CommonEnums.eShape.Insert }:
                         case { ObjectType: CommonEnums.eShape.MText }:
                             list0.RemoveAt(num2);
+                            break;
+                        default:
                             break;
                     }
                 }

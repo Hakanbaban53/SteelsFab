@@ -1,6 +1,6 @@
 using Avalonia.Interactivity;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.Command;
+using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.DrawingDialogs.Base;
 
 namespace SteelsCAM.CadCam.DrawingDialogs

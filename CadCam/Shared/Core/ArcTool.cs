@@ -1,8 +1,8 @@
 using System;
+using System.Globalization;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Threading;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -61,7 +61,7 @@ namespace SteelsCAM.CadCam
 
         public override string GetInfoAsString()
         {
-            return string.Format(System.Globalization.CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("ARC") + ": " + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("START_POINT") + "={2} : {3} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={4} : {5} | " + CustomResourceManager.GetUIMessage("RADIUS") + "={6} | SA={7} | EA={8} ", ArcParam.CenterPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), ArcParam.CenterPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), ArcParam.StartPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), ArcParam.StartPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), ArcParam.EndPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), ArcParam.EndPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), ArcParam.Radius.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), ArcParam.StartAngle.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), ArcParam.EndAngle.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
+            return string.Format(CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("ARC") + ": " + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("START_POINT") + "={2} : {3} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={4} : {5} | " + CustomResourceManager.GetUIMessage("RADIUS") + "={6} | SA={7} | EA={8} ", ArcParam.CenterPoint.X.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), ArcParam.CenterPoint.Y.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), ArcParam.StartPoint.X.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), ArcParam.StartPoint.Y.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), ArcParam.EndPoint.X.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), ArcParam.EndPoint.Y.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), ArcParam.Radius.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), ArcParam.StartAngle.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), ArcParam.EndAngle.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture));
         }
 
         public override RectangleF GetRectangle()

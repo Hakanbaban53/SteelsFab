@@ -327,6 +327,9 @@ namespace SteelsCAM.CadCam
                         case CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge:
                             cutEdgeNotCutEdgeMode_1 = CommonEnums.CutEdgeNotCutEdgeMode.CutEdge;
                             break;
+                        case CommonEnums.CutEdgeNotCutEdgeMode.None:
+                        default:
+                            break;
                     }
                     bool flag3 = false;
                     if (cutEdgeNotCutEdgeMode_1 == CommonEnums.CutEdgeNotCutEdgeMode.CutEdge)

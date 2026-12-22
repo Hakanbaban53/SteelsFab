@@ -6,8 +6,10 @@ using Point = Avalonia.Point;
 using System.Numerics;
 using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.ShapeHelpers;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.CAM.Bevel
 {
     public static class Preview3DBevelHelper
     {
@@ -73,15 +75,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         private class Class1310
         {
             [field: CompilerGenerated]
-            public string String_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            [field: CompilerGenerated]
-            public IDrawObject IDrawObject_0
+            public string? String_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -97,7 +91,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
 
             [field: CompilerGenerated]
-            public IBevel Bevel
+            public IBevel? Bevel
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -122,7 +116,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         private class Class1311
         {
             [field: CompilerGenerated]
-            public CloseShapeTool CloseShapeTool_0
+            public CloseShapeTool? CloseShapeTool_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -195,7 +189,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
 
             [field: CompilerGenerated]
-            public Class1314 Class1314_0
+            public required Class1314 Class1314_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -246,30 +240,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        public class PointsData
-        {
-            [field: CompilerGenerated]
-            public CommonEnums.eShape ObjectType
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+        internal sealed record PointsData(CommonEnums.eShape ObjectType, IReadOnlyList<UnitPoint> Points);
 
-            [field: CompilerGenerated]
-            public List<UnitPoint> Points
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+        internal sealed record BevelFaceContours(IReadOnlyList<PointsData> Side, IReadOnlyList<PointsData> Top);
 
-            public PointsData()
-            {
-                Points = [];
-                ObjectType = CommonEnums.eShape.Point;
-            }
-        }
+        internal sealed record BevelFaces(CAMShapeTool TopShape, BevelFaceContours Outer, IReadOnlyList<BevelFaceContours> Inner);
 
         private static double double_0;
 
@@ -353,7 +328,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             class1308_0 = null;
         }
 
-        public static List<CAMShapeTool> GetCamShapes(CAMShapeTool camshapeTool1, ref List<List<PointsData>> list1, ref List<List<List<PointsData>>> list2)
+        internal static BevelFaces? GetBevelFaces(CAMShapeTool camshapeTool1)
         {
             CAMShapeTool cAMShapeTool = ShapeHelper.CloneCamShapeWithSameId(camshapeTool1);
             if (LoopHelper.HasLoops(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer))
@@ -376,90 +351,76 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             MSideBevelCamShape = new Class1311();
             MTopBevelCamShape = new Class1311();
             MBottomBevelCamShape = new Class1311();
-            int int_ = 0;
-            if (!BevelShapeHelper.IsBevelAppliedOnEdges(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer))
+            try
             {
-                int_ = 2;
-            }
-            Smethod5(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, int_);
-            for (int i = 0; i < cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Count; i++)
-            {
-                CloseShapeTool closeShapeTool = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects[i];
-                if (closeShapeTool != null)
+                int int_ = 0;
+                if (!BevelShapeHelper.IsBevelAppliedOnEdges(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer))
                 {
-                    int_ = 0;
-                    if (!BevelShapeHelper.IsBevelAppliedOnEdges(closeShapeTool))
-                    {
-                        int_ = 2;
-                    }
-                    Smethod5(closeShapeTool, int_);
+                    int_ = 2;
                 }
-            }
-            List<CloseShapeTool> sideContours =
-            [
-                (CloseShapeTool)MSideBevelCamShape.CloseShapeTool_0.Clone(),
-                .. MSideBevelCamShape.List_0.Select(closeShapeTool2 => (CloseShapeTool)closeShapeTool2.Clone()),
-            ];
-            CAMShapeTool item = new(sideContours, null, null, null, bool0: true);
-            List<CloseShapeTool> list3 =
-            [
-                (CloseShapeTool)MTopBevelCamShape.CloseShapeTool_0.Clone(),
-                .. MTopBevelCamShape.List_0.Select(closeShapeTool2 => (CloseShapeTool)closeShapeTool2.Clone()),
-            ];
-            CAMShapeTool cAMShapeTool2 = new(list3, null, null, null, bool0: true);
-            if (ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.PipeCam)
-            {
-                cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer = list3[0];
-                cAMShapeTool2.CAMShapeParam.ClosedShapeInnerObjects = [.. list3.Skip(1)];
-            }
-            List<CloseShapeTool> list4 =
-            [
-                (CloseShapeTool)MBottomBevelCamShape.CloseShapeTool_0.Clone(),
-                .. MBottomBevelCamShape.List_0.Select(closeShapeTool2 => (CloseShapeTool)closeShapeTool2.Clone()),
-            ];
-            CAMShapeTool item2 = new(list4, null, null, null, bool0: true);
-            class1308_0 = new Class1308();
-            bool flag;
-            if (flag = Smethod7(MSideBevelCamShape.CloseShapeTool_0, MTopBevelCamShape.CloseShapeTool_0, MBottomBevelCamShape.CloseShapeTool_0))
-            {
-                for (int num = 0; num < MSideBevelCamShape.List_0.Count; num++)
+                Smethod5(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, int_);
+                for (int i = 0; i < cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Count; i++)
                 {
-                    CloseShapeTool closeShapeTool_ = MSideBevelCamShape.List_0[num];
-                    CloseShapeTool closeShapeTool_2 = MTopBevelCamShape.List_0[num];
-                    CloseShapeTool closeShapeTool_3 = MBottomBevelCamShape.List_0[num];
-                    if (!(flag = Smethod7(closeShapeTool_, closeShapeTool_2, closeShapeTool_3)))
+                    CloseShapeTool closeShapeTool = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects[i];
+                    if (closeShapeTool != null)
                     {
-                        break;
+                        int_ = 0;
+                        if (!BevelShapeHelper.IsBevelAppliedOnEdges(closeShapeTool))
+                        {
+                            int_ = 2;
+                        }
+                        Smethod5(closeShapeTool, int_);
                     }
                 }
-            }
-            if (flag && class1308_0 != null)
-            {
-                List<List<PointsData>> list5 = [];
-                List<List<List<PointsData>>> list6 = [];
-                List<PointsData> item3 = Smethod10(class1308_0.Class1309_0.List_1);
-                List<PointsData> item4 = Smethod10(class1308_0.Class1309_0.List_0);
-                List<PointsData> item5 = Smethod10(class1308_0.Class1309_0.List_2);
-                list5.Add(item3);
-                list5.Add(item4);
-                list5.Add(item5);
-                for (int num2 = 0; num2 < class1308_0.List_0.Count; num2++)
+                if (MSideBevelCamShape is not { CloseShapeTool_0: { } sideOuter } side ||
+                    MTopBevelCamShape is not { CloseShapeTool_0: { } topOuter } top ||
+                    MBottomBevelCamShape is not { CloseShapeTool_0: { } bottomOuter } bottom ||
+                    side.List_0.Count != top.List_0.Count || side.List_0.Count != bottom.List_0.Count)
                 {
-                    Class1309 @class = class1308_0.List_0[num2];
-                    item3 = Smethod10(@class.List_1);
-                    item4 = Smethod10(@class.List_0);
-                    item5 = Smethod10(@class.List_2);
-                    List<List<PointsData>> list7 = [item3, item4, item5];
-                    list6.Add(list7);
+                    return null;
                 }
-                list1 = list5;
-                list2 = list6;
+
+                List<CloseShapeTool> topContours =
+                [
+                    (CloseShapeTool)topOuter.Clone(),
+                    .. top.List_0.Select(contour => (CloseShapeTool)contour.Clone())
+                ];
+                CAMShapeTool topShape = new(topContours, null, null, null, bool0: true);
+                if (ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.PipeCam)
+                {
+                    topShape.CAMShapeParam.ClosedShapeOuterLayer = topContours[0];
+                    topShape.CAMShapeParam.ClosedShapeInnerObjects = [.. topContours.Skip(1)];
+                }
+
+                Class1308 preview = new();
+                if (!CollectBevelPoints(preview, sideOuter, topOuter, bottomOuter))
+                {
+                    return null;
+                }
+
+                for (int index = 0; index < side.List_0.Count; index++)
+                {
+                    if (!CollectBevelPoints(preview, side.List_0[index], top.List_0[index], bottom.List_0[index]))
+                    {
+                        return null;
+                    }
+                }
+
+                BevelFaceContours outer = ReadBevelFace(preview.Class1309_0);
+                IReadOnlyList<BevelFaceContours> inner = [.. preview.List_0.Select(ReadBevelFace)];
+                return new(topShape, outer, inner);
             }
-            MSideBevelCamShape = null;
-            MTopBevelCamShape = null;
-            MBottomBevelCamShape = null;
-            List<CAMShapeTool> list8 = [item, cAMShapeTool2, item2];
-            return list8;
+            finally
+            {
+                MSideBevelCamShape = null;
+                MTopBevelCamShape = null;
+                MBottomBevelCamShape = null;
+            }
+        }
+
+        private static BevelFaceContours ReadBevelFace(Class1309 contour)
+        {
+            return new(ReadBevelPoints(contour.List_1), ReadBevelPoints(contour.List_0));
         }
 
         internal static ViewportCamera GetDefaultPerspectiveCamera()
@@ -476,7 +437,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             camshapeTool_0 = ShapeHelper.CloneCamShapeWithSameId(camshapeTool_1);
             camshapeTool_0.Move(new UnitPoint(0.0 - camshapeTool_0.BoundingBoxCenter.X, 0.0 - camshapeTool_0.BoundingBoxCenter.Y));
             camshapeTool_0.UpdateMeasurementsAndLocation();
-            Smethod23(camshapeTool_1);
+            CopyOriginalBevelParameters(camshapeTool_1, camshapeTool_0);
             if (LoopHelper.HasLoops(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer))
             {
                 List<IDrawObject> list = ShapeHelper.ArrangeShapesInContinuousOrder(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool0: true);
@@ -643,17 +604,21 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     Smethod5(closeShapeTool, int_0);
                 }
             }
-            if (Smethod32(ibevel_0))
+            if (Smethod32(ibevel_0) &&
+                MSideBevelCamShape.CloseShapeTool_0 is { } sideOuter &&
+                MTopBevelCamShape.CloseShapeTool_0 is { } topOuter &&
+                MBottomBevelCamShape.CloseShapeTool_0 is { } bottomOuter)
             {
-                class1308_0 = new Class1308();
-                if (Smethod7(MSideBevelCamShape.CloseShapeTool_0, MTopBevelCamShape.CloseShapeTool_0, MBottomBevelCamShape.CloseShapeTool_0))
+                Class1308 preview = new();
+                class1308_0 = preview;
+                if (CollectBevelPoints(preview, sideOuter, topOuter, bottomOuter))
                 {
                     for (int j = 0; j < MSideBevelCamShape.List_0.Count; j++)
                     {
                         CloseShapeTool closeShapeTool_ = MSideBevelCamShape.List_0[j];
                         CloseShapeTool closeShapeTool_2 = MTopBevelCamShape.List_0[j];
                         CloseShapeTool closeShapeTool_3 = MBottomBevelCamShape.List_0[j];
-                        if (!Smethod7(closeShapeTool_, closeShapeTool_2, closeShapeTool_3))
+                        if (!CollectBevelPoints(preview, closeShapeTool_, closeShapeTool_2, closeShapeTool_3))
                         {
                             break;
                         }
@@ -672,14 +637,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             CloseShapeTool? closeShapeTool2 = null;
             closeShapeTool2 = (!bool_1) ? closeShapeTool : (closeShapeTool.ReverseOffset(double_0, isInsideOffset, closeShapeTool) as CloseShapeTool);
             CloseShapeTool closeShapeTool3 = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool2);
-            List<IDrawObject> drawingObjects = closeShapeTool3.CloseShapeParam.DrawingObjects;
-            drawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects);
-            while (drawingObjects.First().ShapeParam.IsGenerated)
+            List<IDrawObject> drawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool3.CloseShapeParam.DrawingObjects);
+            int firstOriginalEdge = drawingObjects.FindIndex(edge => !edge.ShapeParam.IsGenerated);
+            if (firstOriginalEdge < 0)
             {
-                int num = drawingObjects.IndexOf(drawingObjects.First());
-                num++;
-                List<IDrawObject> list = [.. drawingObjects.Skip(num), .. drawingObjects.Take(num)];
-                drawingObjects = list;
+                return;
+            }
+            if (firstOriginalEdge > 0)
+            {
+                drawingObjects = [.. drawingObjects.Skip(firstOriginalEdge), .. drawingObjects.Take(firstOriginalEdge)];
             }
             CommonEnums.eArc3PDirection eArc3PDirection_ = (!closeShapeTool_0.IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
             drawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(drawingObjects, eArc3PDirection_);
@@ -720,7 +686,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return idrawObject_0.ShapeParam.Bevel == null || idrawObject_0.ShapeParam.Bevel.AppliedOn != 0;
         }
 
-        private static bool Smethod7(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, CloseShapeTool closeShapeTool_2)
+        private static bool CollectBevelPoints(Class1308 preview,
+            CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, CloseShapeTool closeShapeTool_2)
         {
             bool bool_ = false;
             bool bool_2 = false;
@@ -735,8 +702,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     Class1310 class2 = new()
                     {
-                        String_0 = drawObject.Id,
-                        IDrawObject_0 = drawObject
+                        String_0 = drawObject.Id
                     };
                     class2.Points.AddRange(Smethod27(drawObject));
                     class2.Bevel = drawObject.ShapeParam.Bevel;
@@ -766,11 +732,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             Smethod9(list2, @class.List_2, closeShapeTool_2, closeShapeTool_0, @class.List_1, @class.List_0);
             if (closeShapeTool_0.IsOuterShape)
             {
-                class1308_0.Class1309_0 = @class;
+                preview.Class1309_0 = @class;
             }
             else
             {
-                class1308_0.List_0.Add(@class);
+                preview.List_0.Add(@class);
             }
             if (bool_ && bool_2)
             {
@@ -800,7 +766,6 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             if (drawObject != null)
             {
                 @class.String_0 = drawObject.Id;
-                @class.IDrawObject_0 = drawObject;
                 @class.EShape_0 = drawObject.ObjectType;
                 ShapeHelper.OrderShape(idrawObject_0, drawObject);
                 list_3.Add(drawObject);
@@ -824,7 +789,6 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             else
             {
                 @class.String_0 = idrawObject_0.Id;
-                @class.IDrawObject_0 = idrawObject_0;
                 Class1310? class2 = list_2.LastOrDefault();
                 if (class2 != null && class2.Points != null && class2.Points.Count > 0)
                 {
@@ -855,18 +819,18 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     continue;
                 }
-                int num = list_2.ToList().IndexOf(list_2.FirstOrDefault(class1310_0 => class1310_0.String_0 == idrawObject_1.Id));
+                int num = list_2.FindIndex(item => item.String_0 == idrawObject_1.Id);
                 if (num == -1)
                 {
                     continue;
                 }
-                int int_ = list_3.ToList().IndexOf(list_3.FirstOrDefault(class1310_0 => class1310_0.String_0 == idrawObject_1.Id));
+                int int_ = list_3.FindIndex(item => item.String_0 == idrawObject_1.Id);
                 int_ = ShapeHelper.GetPreviousIndex(int_, list_3.Count);
                 if (int_ == -1)
                 {
                     continue;
                 }
-                int int_2 = list_4.ToList().IndexOf(list_4.FirstOrDefault(class1310_0 => class1310_0.String_0 == idrawObject_1.Id));
+                int int_2 = list_4.FindIndex(item => item.String_0 == idrawObject_1.Id);
                 int_2 = ShapeHelper.GetPreviousIndex(int_2, list_4.Count);
                 if (int_2 != -1)
                 {
@@ -874,7 +838,6 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     Class1310 @class = new()
                     {
                         String_0 = drawObject.Id,
-                        IDrawObject_0 = drawObject,
                         Points = list,
                         EShape_0 = drawObject.ObjectType
                     };
@@ -902,21 +865,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        private static List<PointsData> Smethod10(List<Class1310> list_1)
+        private static IReadOnlyList<PointsData> ReadBevelPoints(IReadOnlyList<Class1310> edges)
         {
-            List<PointsData> list = [];
-            for (int i = 0; i < list_1.Count; i++)
-            {
-                Class1310 @class = list_1[i];
-                if (@class != null)
-                {
-                    PointsData pointsData = new();
-                    pointsData.Points.AddRange(@class.Points);
-                    pointsData.ObjectType = @class.EShape_0;
-                    list.Add(pointsData);
-                }
-            }
-            return list;
+            return [.. edges.Select(edge => new PointsData(edge.EShape_0, [.. edge.Points]))];
         }
 
         private static void Smethod11(CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0, CommonEnums.eArc3PDirection eArc3PDirection_0)
@@ -1031,10 +982,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 OneBlastingHelper.Smethod14(list2, closeShapeTool_1.CloseShapeParam.DrawingObjects);
             }
-            List<IDrawObject>? list_ = flag ? Smethod19(list, closeShapeTool_0.CloseShapeParam.DrawingObjects, flag, eArc3PDirection_0) : Smethod14(list, closeShapeTool_0.CloseShapeParam.DrawingObjects, flag, eArc3PDirection_0);
+            List<IDrawObject>? list_ = JoinOffsetEdges(list, closeShapeTool_0.CloseShapeParam.DrawingObjects,
+                flag, eArc3PDirection_0);
             if (list_ != null)
             {
-                Smethod20(ref list_);
+                TrimOffsetIntersections(list_);
                 closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();
                 closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange(list_);
             }
@@ -1042,161 +994,123 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             Smethod30(closeShapeTool_0, bevelCuttingType_0);
         }
 
-        private static List<IDrawObject>? Smethod14(List<IDrawObject> list_1, List<IDrawObject> list_2, bool bool_4, CommonEnums.eArc3PDirection eArc3PDirection_0)
+        internal static List<IDrawObject>? JoinOffsetEdges(IReadOnlyList<IDrawObject> offsetEdges,
+            IReadOnlyList<IDrawObject> referenceEdges, bool useInternalJoin, CommonEnums.eArc3PDirection direction)
         {
-            IDrawObject? drawObject = null;
-            List<IDrawObject>? list = null;
-            List<IDrawObject> list2 = [];
-            double double_ = 0.0;
-            int num = 0;
-            while (true)
+            List<IDrawObject> contour = [];
+            List<IDrawObject>? joined = null;
+            IDrawObject? previous = null;
+            for (int index = 0; index < offsetEdges.Count; index++)
             {
-                if (num < list_1.Count)
+                IDrawObject edge = offsetEdges[index];
+                IDrawObject next = offsetEdges[(index + 1) % offsetEdges.Count];
+                if (edge.ObjectType == next.ObjectType &&
+                    edge.ObjectType is CommonEnums.eShape.Circle or CommonEnums.eShape.Ellipse)
                 {
-                    int num2 = (num + 1) % list_1.Count;
-                    IDrawObject drawObject2 = list_1[num];
-                    IDrawObject drawObject3 = list_1[num2];
-                    if (drawObject2.ObjectType == CommonEnums.eShape.Line && drawObject3.ObjectType == CommonEnums.eShape.Line)
-                    {
-                        LineTool? lineTool = drawObject2.Clone() as LineTool;
-                        ShapeHelper.AssignExistingObjectId(drawObject2, lineTool);
-                        LineTool? lineTool2 = drawObject3.Clone() as LineTool;
-                        ShapeHelper.AssignExistingObjectId(drawObject3, lineTool2);
-                        if (list_2[num].ObjectType == CommonEnums.eShape.Line)
-                        {
-                            LineParameter lineParameter = (LineParameter)list_2[num].ShapeParam;
-                            list = MeetLines(lineTool, lineTool2, double_, bool_4, lineParameter.EndPoint, eArc3PDirection_0);
-                        }
-                        else if (list_2[num].ObjectType == CommonEnums.eShape.Curve)
-                        {
-                            CurveParameter curveParameter = (CurveParameter)list_2[num].ShapeParam;
-                            list = MeetLines(lineTool, lineTool2, double_, bool_4, curveParameter.EndPoint, eArc3PDirection_0);
-                        }
-                    }
-                    else if (drawObject2.ObjectType == CommonEnums.eShape.Line && drawObject3.ObjectType == CommonEnums.eShape.Curve)
-                    {
-                        LineTool? lineTool3 = drawObject2.Clone() as LineTool;
-                        ShapeHelper.AssignExistingObjectId(drawObject2, lineTool3);
-                        CurveTool? curveTool = drawObject3.Clone() as CurveTool;
-                        ShapeHelper.AssignExistingObjectId(drawObject3, curveTool);
-                        if (list_2[num].ObjectType == CommonEnums.eShape.Line)
-                        {
-                            LineParameter lineParameter2 = (LineParameter)list_2[num].ShapeParam;
-                            list = MeetLineCurve(lineTool3, curveTool, double_, bool_4, lineParameter2.EndPoint, eArc3PDirection_0);
-                        }
-                        else if (list_2[num].ObjectType == CommonEnums.eShape.Curve)
-                        {
-                            CurveParameter curveParameter2 = (CurveParameter)list_2[num].ShapeParam;
-                            list = MeetLineCurve(lineTool3, curveTool, double_, bool_4, curveParameter2.EndPoint, eArc3PDirection_0);
-                        }
-                    }
-                    else if (drawObject2.ObjectType == CommonEnums.eShape.Curve && drawObject3.ObjectType == CommonEnums.eShape.Line)
-                    {
-                        CurveTool? curveTool2 = drawObject2.Clone() as CurveTool;
-                        ShapeHelper.AssignExistingObjectId(drawObject2, curveTool2);
-                        LineTool? lineTool4 = drawObject3.Clone() as LineTool;
-                        ShapeHelper.AssignExistingObjectId(drawObject3, lineTool4);
-                        if (list_2[num].ObjectType == CommonEnums.eShape.Line)
-                        {
-                            LineParameter lineParameter3 = (LineParameter)list_2[num].ShapeParam;
-                            list = (drawObject == null) ? MeetCurveLine(curveTool2, lineTool4, double_, bool_4, lineParameter3.EndPoint, eArc3PDirection_0) : MeetCurveLine(drawObject as CurveTool, lineTool4, double_, bool_4, lineParameter3.EndPoint, eArc3PDirection_0);
-                        }
-                        else if (list_2[num].ObjectType == CommonEnums.eShape.Curve)
-                        {
-                            CurveParameter curveParameter3 = (CurveParameter)list_2[num].ShapeParam;
-                            list = (drawObject == null) ? MeetCurveLine(curveTool2, lineTool4, double_, bool_4, curveParameter3.EndPoint, eArc3PDirection_0) : MeetCurveLine(drawObject as CurveTool, lineTool4, double_, bool_4, curveParameter3.EndPoint, eArc3PDirection_0);
-                        }
-                    }
-                    else if (drawObject2.ObjectType == CommonEnums.eShape.Curve && drawObject3.ObjectType == CommonEnums.eShape.Curve)
-                    {
-                        CurveTool? curveTool3 = drawObject2.Clone() as CurveTool;
-                        ShapeHelper.AssignExistingObjectId(drawObject2, curveTool3);
-                        CurveTool? curveTool4 = drawObject3.Clone() as CurveTool;
-                        ShapeHelper.AssignExistingObjectId(drawObject3, curveTool4);
-                        if (list_2[num].ObjectType == CommonEnums.eShape.Line)
-                        {
-                            LineParameter lineParameter4 = (LineParameter)list_2[num].ShapeParam;
-                            list = MeetCurveCurve(curveTool3, curveTool4, double_, bool_4, lineParameter4.EndPoint, eArc3PDirection_0);
-                        }
-                        else if (list_2[num].ObjectType == CommonEnums.eShape.Curve)
-                        {
-                            CurveParameter curveParameter4 = (CurveParameter)list_2[num].ShapeParam;
-                            list = MeetCurveCurve(curveTool3, curveTool4, double_, bool_4, curveParameter4.EndPoint, eArc3PDirection_0);
-                        }
-                    }
-                    else if (drawObject2.ObjectType == CommonEnums.eShape.Circle && drawObject3.ObjectType == CommonEnums.eShape.Circle)
-                    {
-                        list ??= [];
-                        list.Add(drawObject2);
-                        list.Add(drawObject3);
-                    }
-                    else if (drawObject2.ObjectType == CommonEnums.eShape.Ellipse && drawObject3.ObjectType == CommonEnums.eShape.Ellipse)
-                    {
-                        list ??= [];
-                        list.Add(drawObject2);
-                        list.Add(drawObject3);
-                    }
-                    if (list == null || list.Count <= 0)
-                    {
-                        break;
-                    }
-                    if (num > 0)
-                    {
-                        UnitPoint[] array = list[0].ShapeParam.Points;
-                        if (drawObject2.ObjectType == CommonEnums.eShape.Curve && ((CurveParameter)drawObject2.ShapeParam).Direction == CommonEnums.eArc3PDirection.kCW)
-                        {
-                            array =
-                            [
-                                drawObject.ShapeParam.Points[2],
-                                array[1],
-                                array[0]
-                            ];
-                        }
-                        else
-                        {
-                            ref UnitPoint reference = ref array[0];
-                            reference = drawObject.ShapeParam.Points[0];
-                        }
-                        list[0].ShapeParam.Points = array;
-                    }
-                    if (list.Count == 2)
-                    {
-                        list2.Add(list[0]);
-                    }
-                    else if (list.Count > 2)
-                    {
-                        for (int i = 0; i < list.Count - 1; i++)
-                        {
-                            list2.Add(list[i]);
-                        }
-                    }
-                    drawObject = list.Last();
-                    if (num2 == 0)
-                    {
-                        IDrawObject drawObject4 = list2.First();
-                        UnitPoint[] array2 = drawObject4.ShapeParam.Points;
-                        if (drawObject4.ObjectType == CommonEnums.eShape.Curve && ((CurveParameter)drawObject4.ShapeParam).Direction == CommonEnums.eArc3PDirection.kCW)
-                        {
-                            array2 =
-                            [
-                                drawObject.ShapeParam.Points[2],
-                                array2[1],
-                                array2[0]
-                            ];
-                        }
-                        else
-                        {
-                            ref UnitPoint reference2 = ref array2[0];
-                            reference2 = drawObject.ShapeParam.Points[0];
-                        }
-                        drawObject4.ShapeParam.Points = array2;
-                    }
-                    num++;
-                    continue;
+                    joined ??= [];
+                    joined.Add(edge);
+                    joined.Add(next);
                 }
-                return list2;
+                else
+                {
+                    if (index >= referenceEdges.Count)
+                    {
+                        return null;
+                    }
+
+                    UnitPoint? joint = referenceEdges[index] switch
+                    {
+                        { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line } => line.EndPoint,
+                        { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter curve } => curve.EndPoint,
+                        _ => null
+                    };
+                    if (joint is not { } endPoint)
+                    {
+                        return null;
+                    }
+
+                    joined = JoinOffsetPair(edge, next, previous, endPoint, useInternalJoin, direction);
+                }
+
+                if (joined is not { Count: > 0 } ||
+                    (previous != null && !TryCarryJoinPoint(joined[0], previous, IsClockwiseCurve(edge))))
+                {
+                    return null;
+                }
+
+                for (int piece = 0; piece < joined.Count - 1; piece++)
+                {
+                    contour.Add(joined[piece]);
+                }
+                previous = joined[^1];
             }
-            return null;
+
+            return previous == null ||
+                (contour.Count != 0 && TryCarryJoinPoint(contour[0], previous, IsClockwiseCurve(contour[0])))
+                ? contour
+                : null;
+        }
+
+        private static List<IDrawObject>? JoinOffsetPair(IDrawObject edge, IDrawObject next, IDrawObject? previous,
+            UnitPoint joint, bool useInternalJoin, CommonEnums.eArc3PDirection direction)
+        {
+            if (edge.ObjectType is not (CommonEnums.eShape.Line or CommonEnums.eShape.Curve) ||
+                next.ObjectType is not (CommonEnums.eShape.Line or CommonEnums.eShape.Curve))
+            {
+                return null;
+            }
+
+            const double offset = 0.0;
+            return (edge.CloneDrawingObjectWithSameId(), next.CloneDrawingObjectWithSameId()) switch
+            {
+                (LineTool first, LineTool second) => useInternalJoin
+                    ? MeetLinesInternal(first, second, offset, useInternalJoin, joint, direction)
+                    : MeetLines(first, second, offset, useInternalJoin, joint, direction),
+                (LineTool first, CurveTool second) => useInternalJoin
+                    ? MeetLineCurveInternal(first, second, offset, useInternalJoin, joint, direction)
+                    : MeetLineCurve(first, second, offset, useInternalJoin, joint, direction),
+                (CurveTool first, LineTool second) when previous is null or CurveTool => useInternalJoin
+                    ? MeetCurveLineInternal(previous as CurveTool ?? first, second, offset, useInternalJoin, joint, direction)
+                    : MeetCurveLine(previous as CurveTool ?? first, second, offset, useInternalJoin, joint, direction),
+                (CurveTool first, CurveTool second) => useInternalJoin
+                    ? MeetCurveCurveInternal(first, second, offset, useInternalJoin, joint, direction)
+                    : MeetCurveCurve(first, second, offset, useInternalJoin, joint, direction),
+                _ => null
+            };
+        }
+
+        private static bool IsClockwiseCurve(IDrawObject edge)
+        {
+            return edge is
+            {
+                ObjectType: CommonEnums.eShape.Curve,
+                ShapeParam: CurveParameter { Direction: CommonEnums.eArc3PDirection.kCW }
+            };
+        }
+
+        private static bool TryCarryJoinPoint(IDrawObject edge, IDrawObject previous, bool clockwiseCurve)
+        {
+            UnitPoint[] points = edge.ShapeParam.Points;
+            UnitPoint[] previousPoints = previous.ShapeParam.Points;
+            if (points.Length == 0 || previousPoints.Length == 0)
+            {
+                return false;
+            }
+
+            if (clockwiseCurve)
+            {
+                if (points.Length < 2 || previousPoints.Length < 3)
+                {
+                    return false;
+                }
+                points = [previousPoints[2], points[1], points[0]];
+            }
+            else
+            {
+                points[0] = previousPoints[0];
+            }
+            edge.ShapeParam.Points = points;
+            return true;
         }
 
         public static List<IDrawObject> MeetLines(LineTool lineTool0, LineTool lineTool1, double double2, bool bool4, UnitPoint unitPoint0, CommonEnums.eArc3PDirection eArc3PDirection0)
@@ -1870,164 +1784,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return result3;
         }
 
-        private static List<IDrawObject>? Smethod19(List<IDrawObject> list_1, List<IDrawObject> list_2, bool bool_4, CommonEnums.eArc3PDirection eArc3PDirection_0)
-        {
-            IDrawObject? drawObject = null;
-            List<IDrawObject>? list = null;
-            List<IDrawObject> list2 = [];
-            double double_ = 0.0;
-            int num = 0;
-            while (true)
-            {
-                if (num < list_1.Count)
-                {
-                    int num2 = (num + 1) % list_1.Count;
-                    IDrawObject drawObject2 = list_1[num];
-                    IDrawObject drawObject3 = list_1[num2];
-                    if (drawObject2.ObjectType == CommonEnums.eShape.Line && drawObject3.ObjectType == CommonEnums.eShape.Line)
-                    {
-                        LineTool? lineTool = drawObject2.Clone() as LineTool;
-                        ShapeHelper.AssignExistingObjectId(drawObject2, lineTool);
-                        LineTool? lineTool2 = drawObject3.Clone() as LineTool;
-                        ShapeHelper.AssignExistingObjectId(drawObject3, lineTool2);
-                        if (list_2[num].ObjectType == CommonEnums.eShape.Line)
-                        {
-                            LineParameter lineParameter = (LineParameter)list_2[num].ShapeParam;
-                            list = MeetLinesInternal(lineTool, lineTool2, double_, bool_4, lineParameter.EndPoint, eArc3PDirection_0);
-                        }
-                        else if (list_2[num].ObjectType == CommonEnums.eShape.Curve)
-                        {
-                            CurveParameter curveParameter = (CurveParameter)list_2[num].ShapeParam;
-                            list = MeetLinesInternal(lineTool, lineTool2, double_, bool_4, curveParameter.EndPoint, eArc3PDirection_0);
-                        }
-                    }
-                    else if (drawObject2.ObjectType == CommonEnums.eShape.Line && drawObject3.ObjectType == CommonEnums.eShape.Curve)
-                    {
-                        LineTool? lineTool3 = drawObject2.Clone() as LineTool;
-                        ShapeHelper.AssignExistingObjectId(drawObject2, lineTool3);
-                        CurveTool? curveTool = drawObject3.Clone() as CurveTool;
-                        ShapeHelper.AssignExistingObjectId(drawObject3, curveTool);
-                        if (list_2[num].ObjectType == CommonEnums.eShape.Line)
-                        {
-                            LineParameter lineParameter2 = (LineParameter)list_2[num].ShapeParam;
-                            list = MeetLineCurveInternal(lineTool3, curveTool, double_, bool_4, lineParameter2.EndPoint, eArc3PDirection_0);
-                        }
-                        else if (list_2[num].ObjectType == CommonEnums.eShape.Curve)
-                        {
-                            CurveParameter curveParameter2 = (CurveParameter)list_2[num].ShapeParam;
-                            list = MeetLineCurveInternal(lineTool3, curveTool, double_, bool_4, curveParameter2.EndPoint, eArc3PDirection_0);
-                        }
-                    }
-                    else if (drawObject2.ObjectType == CommonEnums.eShape.Curve && drawObject3.ObjectType == CommonEnums.eShape.Line)
-                    {
-                        CurveTool? curveTool2 = drawObject2.Clone() as CurveTool;
-                        ShapeHelper.AssignExistingObjectId(drawObject2, curveTool2);
-                        LineTool? lineTool4 = drawObject3.Clone() as LineTool;
-                        ShapeHelper.AssignExistingObjectId(drawObject3, lineTool4);
-                        if (list_2[num].ObjectType == CommonEnums.eShape.Line)
-                        {
-                            LineParameter lineParameter3 = (LineParameter)list_2[num].ShapeParam;
-                            list = (drawObject == null) ? MeetCurveLineInternal(curveTool2, lineTool4, double_, bool_4, lineParameter3.EndPoint, eArc3PDirection_0) : MeetCurveLineInternal(drawObject as CurveTool, lineTool4, double_, bool_4, lineParameter3.EndPoint, eArc3PDirection_0);
-                        }
-                        else if (list_2[num].ObjectType == CommonEnums.eShape.Curve)
-                        {
-                            CurveParameter curveParameter3 = (CurveParameter)list_2[num].ShapeParam;
-                            list = (drawObject == null) ? MeetCurveLineInternal(curveTool2, lineTool4, double_, bool_4, curveParameter3.EndPoint, eArc3PDirection_0) : MeetCurveLineInternal(drawObject as CurveTool, lineTool4, double_, bool_4, curveParameter3.EndPoint, eArc3PDirection_0);
-                        }
-                    }
-                    else if (drawObject2.ObjectType == CommonEnums.eShape.Curve && drawObject3.ObjectType == CommonEnums.eShape.Curve)
-                    {
-                        CurveTool? curveTool3 = drawObject2.Clone() as CurveTool;
-                        ShapeHelper.AssignExistingObjectId(drawObject2, curveTool3);
-                        CurveTool? curveTool4 = drawObject3.Clone() as CurveTool;
-                        ShapeHelper.AssignExistingObjectId(drawObject3, curveTool4);
-                        if (list_2[num].ObjectType == CommonEnums.eShape.Line)
-                        {
-                            LineParameter lineParameter4 = (LineParameter)list_2[num].ShapeParam;
-                            list = MeetCurveCurveInternal(curveTool3, curveTool4, double_, bool_4, lineParameter4.EndPoint, eArc3PDirection_0);
-                        }
-                        else if (list_2[num].ObjectType == CommonEnums.eShape.Curve)
-                        {
-                            CurveParameter curveParameter4 = (CurveParameter)list_2[num].ShapeParam;
-                            list = MeetCurveCurveInternal(curveTool3, curveTool4, double_, bool_4, curveParameter4.EndPoint, eArc3PDirection_0);
-                        }
-                    }
-                    else if (drawObject2.ObjectType == CommonEnums.eShape.Circle && drawObject3.ObjectType == CommonEnums.eShape.Circle)
-                    {
-                        list ??= [];
-                        list.Add(drawObject2);
-                        list.Add(drawObject3);
-                    }
-                    else if (drawObject2.ObjectType == CommonEnums.eShape.Ellipse && drawObject3.ObjectType == CommonEnums.eShape.Ellipse)
-                    {
-                        list ??= [];
-                        list.Add(drawObject2);
-                        list.Add(drawObject3);
-                    }
-                    if (list == null || list.Count <= 0)
-                    {
-                        break;
-                    }
-                    if (num > 0)
-                    {
-                        UnitPoint[] array = list[0].ShapeParam.Points;
-                        if (drawObject2.ObjectType == CommonEnums.eShape.Curve && ((CurveParameter)drawObject2.ShapeParam).Direction == CommonEnums.eArc3PDirection.kCW)
-                        {
-                            array =
-                            [
-                                drawObject.ShapeParam.Points[2],
-                                array[1],
-                                array[0]
-                            ];
-                        }
-                        else
-                        {
-                            ref UnitPoint reference = ref array[0];
-                            reference = drawObject.ShapeParam.Points[0];
-                        }
-                        list[0].ShapeParam.Points = array;
-                    }
-                    if (list.Count == 2)
-                    {
-                        list2.Add(list[0]);
-                    }
-                    else if (list.Count > 2)
-                    {
-                        for (int i = 0; i < list.Count - 1; i++)
-                        {
-                            list2.Add(list[i]);
-                        }
-                    }
-                    drawObject = list.Last();
-                    if (num2 == 0)
-                    {
-                        IDrawObject drawObject4 = list2.First();
-                        UnitPoint[] array2 = drawObject4.ShapeParam.Points;
-                        if (drawObject4.ObjectType == CommonEnums.eShape.Curve && ((CurveParameter)drawObject4.ShapeParam).Direction == CommonEnums.eArc3PDirection.kCW)
-                        {
-                            array2 =
-                            [
-                                drawObject.ShapeParam.Points[2],
-                                array2[1],
-                                array2[0]
-                            ];
-                        }
-                        else
-                        {
-                            ref UnitPoint reference2 = ref array2[0];
-                            reference2 = drawObject.ShapeParam.Points[0];
-                        }
-                        drawObject4.ShapeParam.Points = array2;
-                    }
-                    num++;
-                    continue;
-                }
-                return list2;
-            }
-            return null;
-        }
-
-        public static List<IDrawObject> MeetLinesInternal(LineTool lineTool0, LineTool lineTool1, double double2, bool bool4, UnitPoint unitPoint0, CommonEnums.eArc3PDirection eArc3PDirection0)
+        private static List<IDrawObject> MeetLinesInternal(LineTool lineTool0, LineTool lineTool1, double double2, bool bool4, UnitPoint unitPoint0, CommonEnums.eArc3PDirection eArc3PDirection0)
         {
             List<IDrawObject> list = [];
             ArgumentNullException.ThrowIfNull(lineTool0);
@@ -2195,7 +1952,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list;
         }
 
-        public static List<IDrawObject> MeetLineCurveInternal(LineTool lineTool0, CurveTool curveTool0, double double2, bool bool4, UnitPoint unitPoint0, CommonEnums.eArc3PDirection eArc3PDirection0)
+        private static List<IDrawObject> MeetLineCurveInternal(LineTool lineTool0, CurveTool curveTool0, double double2, bool bool4, UnitPoint unitPoint0, CommonEnums.eArc3PDirection eArc3PDirection0)
         {
             List<IDrawObject> list = [];
             ArgumentNullException.ThrowIfNull(lineTool0);
@@ -2315,7 +2072,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list;
         }
 
-        public static List<IDrawObject> MeetCurveLineInternal(CurveTool curveTool0, LineTool lineTool0, double double2, bool bool4, UnitPoint unitPoint0, CommonEnums.eArc3PDirection eArc3PDirection0)
+        private static List<IDrawObject> MeetCurveLineInternal(CurveTool curveTool0, LineTool lineTool0, double double2, bool bool4, UnitPoint unitPoint0, CommonEnums.eArc3PDirection eArc3PDirection0)
         {
             List<IDrawObject> list = [];
             ArgumentNullException.ThrowIfNull(curveTool0);
@@ -2429,7 +2186,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list;
         }
 
-        public static List<IDrawObject> MeetCurveCurveInternal(CurveTool curveTool0, CurveTool curveTool1, double double2, bool bool4, UnitPoint unitPoint0, CommonEnums.eArc3PDirection eArc3PDirection0)
+        private static List<IDrawObject> MeetCurveCurveInternal(CurveTool curveTool0, CurveTool curveTool1, double double2, bool bool4, UnitPoint unitPoint0, CommonEnums.eArc3PDirection eArc3PDirection0)
         {
             List<IDrawObject> list = [];
             ArgumentNullException.ThrowIfNull(curveTool0);
@@ -2583,129 +2340,94 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list;
         }
 
-        private static void Smethod20(ref List<IDrawObject> list_1)
+        internal static void TrimOffsetIntersections(List<IDrawObject> edges)
         {
-            List<UnitPoint> list = [];
-            UnitPoint unitPoint_ = UnitPoint.Empty;
-            UnitPoint unitPoint_2 = UnitPoint.Empty;
-            LineTool? lineTool = null;
-            CurveTool? curveTool = null;
-            LineTool? lineTool2 = null;
-            CurveTool? curveTool2 = null;
-            _ = list_1.Count;
-            CommonEnums.eShape eShape = CommonEnums.eShape.Line;
-            HitUtil.ResolveIntersectionStatus resolveIntersectionStatus = HitUtil.ResolveIntersectionStatus.NonIntersecting;
-            bool flag = false;
-            for (int i = 0; i < list_1.Count - 1; i++)
+            for (int index = 0; index < edges.Count - 1; index++)
             {
-                int num = (i + 1) % list_1.Count;
-                IDrawObject drawObject = list_1[i];
-                switch (drawObject)
+                IDrawObject first = edges[index];
+                bool trimmed = false;
+                for (int otherIndex = index + 1; otherIndex < edges.Count; otherIndex++)
                 {
-                    case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
-                        curveTool = curve;
-                        eShape = CommonEnums.eShape.Curve;
-                        break;
-                    case { ObjectType: CommonEnums.eShape.Line }:
-                        lineTool = (LineTool)drawObject;
-                        eShape = CommonEnums.eShape.Line;
-                        break;
-                }
-                for (int j = num; j < list_1.Count; j++)
-                {
-                    flag = false;
-                    IDrawObject drawObject2 = list_1[j];
-                    switch (eShape)
+                    IDrawObject second = edges[otherIndex];
+                    UnitPoint intersection = UnitPoint.Empty;
+                    UnitPoint otherIntersection = UnitPoint.Empty;
+                    HitUtil.ResolveIntersectionStatus status = first switch
                     {
-                        case CommonEnums.eShape.Line:
-                            resolveIntersectionStatus = HitUtil.IsIntersectsWithLine(lineTool, drawObject2, ref unitPoint_, ref unitPoint_2, CommonConstants.ResolveTolerance);
-                            break;
-                        case CommonEnums.eShape.Curve:
-                            resolveIntersectionStatus = HitUtil.IsIntersectsWithCurve(curveTool, drawObject2, ref unitPoint_, ref unitPoint_2, CommonConstants.ResolveTolerance);
-                            break;
-                    }
-                    if (drawObject2.ObjectType == CommonEnums.eShape.Line)
-                    {
-                        lineTool2 = (LineTool)drawObject2;
-                    }
-                    else if (drawObject2.ObjectType == CommonEnums.eShape.Curve)
-                    {
-                        curveTool2 = (CurveTool)drawObject2;
-                    }
-                    switch (resolveIntersectionStatus)
+                        LineTool { ObjectType: CommonEnums.eShape.Line } line =>
+                            HitUtil.IsIntersectsWithLine(line, second, ref intersection, ref otherIntersection, CommonConstants.ResolveTolerance),
+                        CurveTool { ObjectType: CommonEnums.eShape.Curve } curve =>
+                            HitUtil.IsIntersectsWithCurve(curve, second, ref intersection, ref otherIntersection, CommonConstants.ResolveTolerance),
+                        _ => HitUtil.ResolveIntersectionStatus.NonIntersecting
+                    };
+                    switch (status)
                     {
                         case HitUtil.ResolveIntersectionStatus.ShapeClosed:
                             return;
-                        case HitUtil.ResolveIntersectionStatus.NonIntersecting:
-                        default:
-                            continue;
                         case HitUtil.ResolveIntersectionStatus.Shape1InsideShape2:
-                            list_1.RemoveAt(i);
-                            flag = true;
+                            edges.RemoveAt(index);
+                            trimmed = true;
                             break;
                         case HitUtil.ResolveIntersectionStatus.Parallel:
                         case HitUtil.ResolveIntersectionStatus.Shape2InsideShape1:
-                            list_1.RemoveAt(j);
-                            flag = true;
+                            edges.RemoveAt(otherIndex);
+                            trimmed = true;
                             break;
                         case HitUtil.ResolveIntersectionStatus.IsIntersecting:
                         case HitUtil.ResolveIntersectionStatus.Overlaps:
-                            if (Smethod21(list_1, i, j))
+                            if (Smethod21(edges, index, otherIndex))
                             {
-                                if (drawObject.ObjectType == CommonEnums.eShape.Line)
-                                {
-                                    lineTool.LineParam.EndPoint = unitPoint_;
-                                }
-                                else if (drawObject.ObjectType == CommonEnums.eShape.Curve)
-                                {
-                                    curveTool.CurveParam.EndPoint = unitPoint_;
-                                }
-                                if (drawObject2.ObjectType == CommonEnums.eShape.Line)
-                                {
-                                    lineTool2.LineParam.StartPoint = unitPoint_;
-                                }
-                                else if (drawObject2.ObjectType == CommonEnums.eShape.Curve)
-                                {
-                                    curveTool2.CurveParam.StartPoint = unitPoint_;
-                                }
-                                for (int k = i + 1; k < j; k++)
-                                {
-                                    list_1.RemoveAt(i + 1);
-                                }
+                                SetOffsetEndpoint(first, intersection, trimStart: false);
+                                SetOffsetEndpoint(second, intersection, trimStart: true);
+                                edges.RemoveRange(index + 1, otherIndex - index - 1);
                             }
                             else
                             {
-                                if (drawObject.ObjectType == CommonEnums.eShape.Line)
-                                {
-                                    lineTool.LineParam.StartPoint = unitPoint_;
-                                }
-                                else if (drawObject.ObjectType == CommonEnums.eShape.Curve)
-                                {
-                                    curveTool.CurveParam.StartPoint = unitPoint_;
-                                }
-                                if (drawObject2.ObjectType == CommonEnums.eShape.Line)
-                                {
-                                    lineTool2.LineParam.EndPoint = unitPoint_;
-                                }
-                                else if (drawObject2.ObjectType == CommonEnums.eShape.Curve)
-                                {
-                                    curveTool2.CurveParam.EndPoint = unitPoint_;
-                                }
-                                if (i == 0 && j == list_1.Count - 1)
+                                SetOffsetEndpoint(first, intersection, trimStart: true);
+                                SetOffsetEndpoint(second, intersection, trimStart: false);
+                                if (index == 0 && otherIndex == edges.Count - 1)
                                 {
                                     break;
                                 }
-                                Smethod22(list_1, i, j);
+                                Smethod22(edges, index, otherIndex);
                             }
-                            list.Add(unitPoint_);
-                            flag = true;
+                            trimmed = true;
                             break;
+                        case HitUtil.ResolveIntersectionStatus.NonIntersecting:
+                        default:
+                            continue;
                     }
                     break;
                 }
-                if (flag)
+
+                if (trimmed)
                 {
-                    i = -1;
+                    index = -1;
+                }
+            }
+        }
+
+        private static void SetOffsetEndpoint(IDrawObject edge, UnitPoint point, bool trimStart)
+        {
+            if (edge is LineTool { ObjectType: CommonEnums.eShape.Line } line)
+            {
+                if (trimStart)
+                {
+                    line.LineParam.StartPoint = point;
+                }
+                else
+                {
+                    line.LineParam.EndPoint = point;
+                }
+            }
+            else if (edge is CurveTool { ObjectType: CommonEnums.eShape.Curve } curve)
+            {
+                if (trimStart)
+                {
+                    curve.CurveParam.StartPoint = point;
+                }
+                else
+                {
+                    curve.CurveParam.EndPoint = point;
                 }
             }
         }
@@ -2735,6 +2457,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             num += PointHelper.Distance(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
                             break;
                         }
+                    default:
+                        break;
                 }
             }
             for (int j = int_1 + 1; j < list_1.Count; j++)
@@ -2754,6 +2478,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             num2 += PointHelper.Distance(lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint);
                             break;
                         }
+                    default:
+                        break;
                 }
             }
             if (int_0 > 0)
@@ -2775,6 +2501,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 num2 += PointHelper.Distance(lineTool3.LineParam.StartPoint, lineTool3.LineParam.EndPoint);
                                 break;
                             }
+                        default:
+                            break;
                     }
                 }
             }
@@ -2794,16 +2522,16 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        private static void Smethod23(CAMShapeTool camshapeTool_1)
+        private static void CopyOriginalBevelParameters(CAMShapeTool source, CAMShapeTool preview)
         {
-            if (camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects != null && camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Count > 0)
+            if (preview.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects != null && preview.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Count > 0)
             {
-                for (int i = 0; i < camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Count; i++)
+                for (int i = 0; i < source.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Count; i++)
                 {
-                    IDrawObject idrawObject_0 = camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects[i];
+                    IDrawObject idrawObject_0 = source.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects[i];
                     if (idrawObject_0 != null)
                     {
-                        IDrawObject? drawObject = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.FirstOrDefault(x => x.Id == idrawObject_0.Id);
+                        IDrawObject? drawObject = preview.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.FirstOrDefault(x => x.Id == idrawObject_0.Id);
                         if (drawObject != null)
                         {
                             drawObject.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(idrawObject_0.ShapeParam.Bevel);
@@ -2811,18 +2539,18 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     }
                 }
             }
-            if (camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects == null)
+            if (preview.CAMShapeParam.ClosedShapeInnerObjects == null)
             {
                 return;
             }
-            for (int num = 0; num < camshapeTool_1.CAMShapeParam.ClosedShapeInnerObjects.Count; num++)
+            for (int num = 0; num < source.CAMShapeParam.ClosedShapeInnerObjects.Count; num++)
             {
-                CloseShapeTool closeShapeTool_0 = camshapeTool_1.CAMShapeParam.ClosedShapeInnerObjects[num];
+                CloseShapeTool closeShapeTool_0 = source.CAMShapeParam.ClosedShapeInnerObjects[num];
                 if (closeShapeTool_0 == null)
                 {
                     continue;
                 }
-                CloseShapeTool? closeShapeTool = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault(closeShapeTool2 => closeShapeTool2.Id == closeShapeTool_0.Id);
+                CloseShapeTool? closeShapeTool = preview.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault(closeShapeTool2 => closeShapeTool2.Id == closeShapeTool_0.Id);
                 if (closeShapeTool == null)
                 {
                     continue;
@@ -2845,10 +2573,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         private static Class1310 Smethod24(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
         {
             Class1310 @class = new();
-            if (idrawObject_0.ObjectType == CommonEnums.eShape.Curve && idrawObject_1.ObjectType == CommonEnums.eShape.Line)
+            if (idrawObject_0.ObjectType == CommonEnums.eShape.Curve &&
+                idrawObject_1 is LineTool { ObjectType: CommonEnums.eShape.Line } line)
             {
                 List<UnitPoint> list = Smethod27(idrawObject_0);
-                UnitPoint[] polylinePoints = LineHelper.GetPolylinePoints(idrawObject_1 as LineTool, list.Count);
+                UnitPoint[] polylinePoints = LineHelper.GetPolylinePoints(line, list.Count);
                 @class.Points.AddRange(polylinePoints);
             }
             else if (idrawObject_0.ObjectType == CommonEnums.eShape.Curve && idrawObject_1.ObjectType == CommonEnums.eShape.Curve)
@@ -2909,55 +2638,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return result;
         }
 
-        private static List<UnitPoint> Smethod27(IDrawObject idrawObject_0)
+        private static List<UnitPoint> Smethod27(IDrawObject edge)
         {
-            int int_ = bool_0 ? 360 : 180;
-            int int_2 = bool_0 ? 360 : 180;
-            return idrawObject_0.ObjectType switch
+            int samplePoints = bool_0 ? 360 : 180;
+            return edge switch
             {
-                CommonEnums.eShape.Curve => [.. ArcHelper.GetPolylinePoints(idrawObject_0 as CurveTool, int_)],
-                CommonEnums.eShape.Circle => [.. CircleHelper.GetPolylinePoints(idrawObject_0 as CircleTool, int_2)],
-                CommonEnums.eShape.Line => throw new NotImplementedException(),
-                CommonEnums.eShape.Arc => throw new NotImplementedException(),
-                CommonEnums.eShape.Rectangle => throw new NotImplementedException(),
-                CommonEnums.eShape.Ellipse => throw new NotImplementedException(),
-                CommonEnums.eShape.PolyLine => throw new NotImplementedException(),
-                CommonEnums.eShape.Polygon => throw new NotImplementedException(),
-                CommonEnums.eShape.Text => throw new NotImplementedException(),
-                CommonEnums.eShape.ClosedShape => throw new NotImplementedException(),
-                CommonEnums.eShape.LeadInLeadOut => throw new NotImplementedException(),
-                CommonEnums.eShape.CAMShape => throw new NotImplementedException(),
-                CommonEnums.eShape.CuttingTool => throw new NotImplementedException(),
-                CommonEnums.eShape.Arc2 => throw new NotImplementedException(),
-                CommonEnums.eShape.Arc3 => throw new NotImplementedException(),
-                CommonEnums.eShape.BezierCurve => throw new NotImplementedException(),
-                CommonEnums.eShape.PolyBezierCurve => throw new NotImplementedException(),
-                CommonEnums.eShape.Remnant => throw new NotImplementedException(),
-                CommonEnums.eShape.Dimension => throw new NotImplementedException(),
-                CommonEnums.eShape.Insert => throw new NotImplementedException(),
-                CommonEnums.eShape.Spline => throw new NotImplementedException(),
-                CommonEnums.eShape.MText => throw new NotImplementedException(),
-                CommonEnums.eShape.RectangleUsingHeightWidth => throw new NotImplementedException(),
-                CommonEnums.eShape.RectangleUsingStartPointEndPoint => throw new NotImplementedException(),
-                CommonEnums.eShape.LineUsingInputDialog => throw new NotImplementedException(),
-                CommonEnums.eShape.CircleUsingInputDialog => throw new NotImplementedException(),
-                CommonEnums.eShape.PolygonUsingInputDialog => throw new NotImplementedException(),
-                CommonEnums.eShape.EllipseUsingInputDialog => throw new NotImplementedException(),
-                CommonEnums.eShape.ErrorTool => throw new NotImplementedException(),
-                CommonEnums.eShape.Point => throw new NotImplementedException(),
-                CommonEnums.eShape.Oval => throw new NotImplementedException(),
-                CommonEnums.eShape.RadiusSlot => throw new NotImplementedException(),
-                CommonEnums.eShape.CommonCutGuide => throw new NotImplementedException(),
-                CommonEnums.eShape.CommonCutLeadGuide => throw new NotImplementedException(),
-                CommonEnums.eShape.CommonCutLeadDirectionGuide => throw new NotImplementedException(),
-                CommonEnums.eShape.JoinTool => throw new NotImplementedException(),
-                CommonEnums.eShape.Square => throw new NotImplementedException(),
-                CommonEnums.eShape.EquilateralTriangle => throw new NotImplementedException(),
-                CommonEnums.eShape.Triangle => throw new NotImplementedException(),
-                CommonEnums.eShape.IrregularShape => throw new NotImplementedException(),
-                CommonEnums.eShape.Image => throw new NotImplementedException(),
-                CommonEnums.eShape.TextMark => throw new NotImplementedException(),
-                _ => [.. idrawObject_0.GetPolylinePoints(isAllPoints: true)],
+                CurveTool { ObjectType: CommonEnums.eShape.Curve } curve => [.. ArcHelper.GetPolylinePoints(curve, samplePoints)],
+                CircleTool { ObjectType: CommonEnums.eShape.Circle } circle => [.. CircleHelper.GetPolylinePoints(circle, samplePoints)],
+                _ => [.. edge.GetPolylinePoints(isAllPoints: true)]
             };
         }
 
@@ -2972,7 +2660,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return pointCollection;
         }
 
-        private static Class1314 Smethod29(IBevel ibevel_0, Class1314 class1314_0)
+        private static Class1314 Smethod29(IBevel? ibevel_0, Class1314? class1314_0)
         {
             if (ibevel_0 == null)
             {
@@ -3007,44 +2695,25 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static void Smethod30(CloseShapeTool? closeShapeTool_0, BevelCuttingType bevelCuttingType_0)
         {
-            if (closeShapeTool_0 == null)
+            Class1311? preview = bevelCuttingType_0 switch
+            {
+                BevelCuttingType.Side => MSideBevelCamShape,
+                BevelCuttingType.Top => MTopBevelCamShape,
+                BevelCuttingType.Bottom => MBottomBevelCamShape,
+                _ => null
+            };
+            if (closeShapeTool_0 == null || preview == null)
             {
                 return;
             }
-            switch (bevelCuttingType_0)
+
+            if (closeShapeTool_0.IsOuterShape)
             {
-                case BevelCuttingType.Side:
-                    if (closeShapeTool_0.IsOuterShape)
-                    {
-                        MSideBevelCamShape.CloseShapeTool_0 = closeShapeTool_0;
-                    }
-                    else
-                    {
-                        MSideBevelCamShape.List_0.Add(closeShapeTool_0);
-                    }
-                    break;
-                case BevelCuttingType.Top:
-                    if (closeShapeTool_0.IsOuterShape)
-                    {
-                        MTopBevelCamShape.CloseShapeTool_0 = closeShapeTool_0;
-                    }
-                    else
-                    {
-                        MTopBevelCamShape.List_0.Add(closeShapeTool_0);
-                    }
-                    break;
-                case BevelCuttingType.Bottom:
-                    if (closeShapeTool_0.IsOuterShape)
-                    {
-                        MBottomBevelCamShape.CloseShapeTool_0 = closeShapeTool_0;
-                    }
-                    else
-                    {
-                        MBottomBevelCamShape.List_0.Add(closeShapeTool_0);
-                    }
-                    break;
-                default:
-                    break;
+                preview.CloseShapeTool_0 = closeShapeTool_0;
+            }
+            else
+            {
+                preview.List_0.Add(closeShapeTool_0);
             }
         }
 
@@ -3118,6 +2787,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static bool Smethod34(Class1311 class1311_3)
         {
+            if (class1311_3.CloseShapeTool_0 is not { } outer)
+            {
+                return false;
+            }
+
             bool flag = false;
             bool flag2 = false;
             if (class1311_3.List_0.Count > 0)
@@ -3125,7 +2799,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 for (int i = 0; i < class1311_3.List_0.Count; i++)
                 {
                     CloseShapeTool closeShapeTool = class1311_3.List_0[i];
-                    if (closeShapeTool != null && ((flag = Smethod35(class1311_3.CloseShapeTool_0, closeShapeTool)) || (flag2 = Smethod36(class1311_3.CloseShapeTool_0, closeShapeTool))))
+                    if (closeShapeTool != null && ((flag = Smethod35(outer, closeShapeTool)) || (flag2 = Smethod36(outer, closeShapeTool))))
                     {
                         break;
                     }
@@ -3167,7 +2841,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return manualNestingCollisionResult.IntersectionResult != IntersectionDetectionHelper.IntersectionResult.IsInside;
         }
 
-        private static bool Smethod39(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
+        private static bool Smethod39(IDrawObject? idrawObject_0, IDrawObject? idrawObject_1)
         {
             return idrawObject_0 != null && idrawObject_1 != null && idrawObject_0.ObjectType == idrawObject_1.ObjectType;
         }
@@ -3183,17 +2857,21 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     {
                         return true;
                     }
+                    if (class1311_3.CloseShapeTool_0 is not { } sideOuter || class1311_4.CloseShapeTool_0 is not { } bevelOuter)
+                    {
+                        return false;
+                    }
                     if (ibevel_0.AppliedOn == 1)
                     {
-                        CloseShapeTool? closeShapeTool = class1311_3.CloseShapeTool_0.Id is null
-                            ? class1311_3.CloseShapeTool_0
+                        CloseShapeTool? closeShapeTool = sideOuter.Id is null
+                            ? sideOuter
                             : class1311_3.List_0.Find(contour => contour.Id is null);
                         if (closeShapeTool == null)
                         {
                             return false;
                         }
                         int num = class1311_3.List_0.IndexOf(closeShapeTool);
-                        CloseShapeTool closeShapeTool_ = class1311_4.CloseShapeTool_0;
+                        CloseShapeTool closeShapeTool_ = bevelOuter;
                         if (num > -1)
                         {
                             closeShapeTool_ = class1311_4.List_0[num];
@@ -3202,7 +2880,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     }
                     else
                     {
-                        if (!(flag = Smethod41(class1311_3.CloseShapeTool_0, class1311_4.CloseShapeTool_0, bevelCuttingType_0, ibevel_0)))
+                        if (!(flag = Smethod41(sideOuter, bevelOuter, bevelCuttingType_0, ibevel_0)))
                         {
                             return flag;
                         }
@@ -3212,7 +2890,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             CloseShapeTool closeShapeTool_2 = class1311_4.List_0[num2];
                             if (flag = Smethod41(closeShapeTool2, closeShapeTool_2, bevelCuttingType_0, ibevel_0))
                             {
-                                flag = Smethod42(class1311_4.CloseShapeTool_0, closeShapeTool2) && Smethod42(class1311_4.CloseShapeTool_0, closeShapeTool_2);
+                                flag = Smethod42(bevelOuter, closeShapeTool2) && Smethod42(bevelOuter, closeShapeTool_2);
                             }
                             if (!flag)
                             {
@@ -3339,7 +3017,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return false;
         }
 
-        private static bool Smethod45(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1)
+        private static bool Smethod45(CloseShapeTool? closeShapeTool_0, CloseShapeTool? closeShapeTool_1)
         {
             if (closeShapeTool_0 != null && closeShapeTool_1 != null)
             {
@@ -3381,7 +3059,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return true;
         }
 
-        internal static List<SceneMesh> Get3DMeshGeometries()
+        internal static IReadOnlyList<SceneMesh>? Get3DMeshGeometries()
         {
             List<SceneMesh>? meshes = Smethod56(Smethod53(), out bool topValid, out bool bottomValid);
             IsTopBevelProper &= topValid;
@@ -3389,7 +3067,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return meshes;
         }
 
-        internal static Func<List<SceneMesh>>? Prepare3DMeshGeneration()
+        internal static Func<IReadOnlyList<SceneMesh>?>? Prepare3DMeshGeneration()
         {
             if (!IsTopBevelProper || !IsBottomBevelProper)
             {
@@ -3520,7 +3198,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static int Smethod55(List<Class1310> list_1)
         {
-            int num = list_1.IndexOf(list_1.FirstOrDefault(class1310_0 => class1310_0.Bevel != null));
+            int num = list_1.FindIndex(edge => edge.Bevel != null);
             return num < 0 ? 0 : num;
         }
 
@@ -3626,8 +3304,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
             }
 
-            Surface3DHelper.Surface3DHelperData surface3DHelperData_ = new(list, list2, num);
-            return Surface3DHelper.CreateSurface(surface3DHelperData_);
+            return Surface3DHelper.CreateSurface(list, list2, num);
         }
 
         private static void Smethod59(Class1313 class1313_0, Class1313 class1313_1, List<Vector3> positions, List<int> indices)

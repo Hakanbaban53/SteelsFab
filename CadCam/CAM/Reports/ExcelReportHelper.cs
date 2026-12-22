@@ -53,8 +53,10 @@ namespace SteelsCAM.CadCam
                 WorksheetPart worksheetPart = workbookPart.AddNewPart<WorksheetPart>("rId1");
                 Worksheet worksheet = Method2();
                 SheetData sheetData = new();
+                ArgumentNullException.ThrowIfNull(nestingReport0);
                 Method3(worksheetPart, nestingReport0.Headers.IsNullOrEmpty() ? string.Empty : nestingReport0.Headers.First().LogoPath);
                 worksheetPart.Worksheet = worksheet;
+                ArgumentNullException.ThrowIfNull(pdfExportSettings0);
                 if (pdfExportSettings0.ShowTotalCutList || pdfExportSettings0.ShowTotalJobList)
                 {
                     _ = class2230_0.method_1(bool_0: true);
@@ -106,6 +108,7 @@ namespace SteelsCAM.CadCam
             SpreadsheetDocument? spreadsheetDocument = null;
             try
             {
+                ArgumentNullException.ThrowIfNull(nestingReport0);
                 for (int i = 0; i < nestingReport0.Content.Count; i++)
                 {
                     list_0 = [];
@@ -195,6 +198,7 @@ namespace SteelsCAM.CadCam
                 Method3(worksheetPart, nestingReport0.Headers.First().LogoPath);
                 worksheetPart.Worksheet = worksheet;
                 _ = class2230_0.method_1(bool_0: true);
+                ArgumentNullException.ThrowIfNull(pdfExportSettings0);
                 if (pdfExportSettings0.ShowTotalCutList || pdfExportSettings0.ShowTotalJobList)
                 {
                     method_12(nestingReport0, sheetData, pdfExportSettings0);

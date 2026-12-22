@@ -380,6 +380,8 @@ namespace SteelsCAM.CadCam
                         }
 
                         break;
+                    default:
+                        break;
                 }
             }
             return new CanvasContour(ToContourPoint(ShapeHelper.GetStartPoint(shapes[0]), useFullPrecision), segments);

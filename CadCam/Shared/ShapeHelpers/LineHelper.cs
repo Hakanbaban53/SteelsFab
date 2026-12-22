@@ -217,6 +217,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static HitUtil.ResolveIntersectionStatus GetParallelLinesIntersectionType(LineParameter line1, LineParameter line2, double tolerance, ref UnitPoint iP1)
         {
+            ArgumentNullException.ThrowIfNull(line1);
+            ArgumentNullException.ThrowIfNull(line2);
             if ((!line1.StartPoint.IsEqual(line2.StartPoint) && !line1.StartPoint.IsConnected(line2.StartPoint, tolerance)) || (!line1.EndPoint.IsEqual(line2.EndPoint) && !line1.EndPoint.IsConnected(line2.EndPoint, tolerance)))
             {
                 bool flag = IsPointInLine(line2, line1.StartPoint, 0.0);

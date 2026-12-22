@@ -1,8 +1,8 @@
 using System;
+using System.Globalization;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Threading;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CommonResources;
@@ -53,7 +53,7 @@ namespace SteelsCAM.CadCam
 
         public override string GetInfoAsString()
         {
-            return string.Format(System.Globalization.CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("RECTANGLE") + " : " + CustomResourceManager.GetUIMessage("START_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={2} : {3} | " + CustomResourceManager.GetUIMessage("HEIGHT") + "= {4} | " + CustomResourceManager.GetUIMessage("WIDTH") + "= {5}", RectangleParam.StartPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), RectangleParam.StartPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), RectangleParam.EndPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), RectangleParam.EndPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PointHelper.Distance(RectangleParam.FirstPoint, RectangleParam.EndPoint, bool0: true).RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PointHelper.Distance(RectangleParam.StartPoint, RectangleParam.FirstPoint, bool0: true).RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
+            return string.Format(CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("RECTANGLE") + " : " + CustomResourceManager.GetUIMessage("START_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={2} : {3} | " + CustomResourceManager.GetUIMessage("HEIGHT") + "= {4} | " + CustomResourceManager.GetUIMessage("WIDTH") + "= {5}", RectangleParam.StartPoint.X.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), RectangleParam.StartPoint.Y.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), RectangleParam.EndPoint.X.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), RectangleParam.EndPoint.Y.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), PointHelper.Distance(RectangleParam.FirstPoint, RectangleParam.EndPoint, bool0: true).RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), PointHelper.Distance(RectangleParam.StartPoint, RectangleParam.FirstPoint, bool0: true).RoundToThreePrecision().ToString(CultureInfo.CurrentCulture));
         }
 
         public override RectangleF GetRectangle()

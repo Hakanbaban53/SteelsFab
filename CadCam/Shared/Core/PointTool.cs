@@ -1,7 +1,7 @@
 using System;
+using System.Globalization;
 using System.Collections.Generic;
 using System.IO;
-using System.Threading;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CommonResources;
@@ -83,7 +83,7 @@ namespace SteelsCAM.CadCam
 
         public override string GetInfoAsString()
         {
-            return string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0}: X= {1} ,Y= {2}", CustomResourceManager.GetUIMessage("POINT"), PointParam.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PointParam.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
+            return string.Format(CultureInfo.CurrentCulture, "{0}: X= {1} ,Y= {2}", CustomResourceManager.GetUIMessage("POINT"), PointParam.X.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), PointParam.Y.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture));
         }
 
         public override DrawingGeometry.RectangleF GetRectangle()
@@ -103,6 +103,7 @@ namespace SteelsCAM.CadCam
 
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             return CircleHelper.CircleHitPoint(ShapeParam.Points[0], canvas.CoOrdinateSys.GetHitWidth(), pointToCheck) ? 0 : -1;
         }
 

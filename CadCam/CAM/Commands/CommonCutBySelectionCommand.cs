@@ -1170,7 +1170,7 @@ namespace SteelsCAM.CadCam.Command
             canvas.DataModel.RemoveSelectedObjects();
         }
 
-        public static void UpdateCommonCutGroupID(List<CAMShapeTool> list2)
+        public static void UpdateCommonCutGroupID(IReadOnlyList<CAMShapeTool> list2)
         {
             List<int> list = [.. from int_0 in list2.Select(camshapeTool_3 => camshapeTool_3.CommoncutGroupId).Distinct()
                               where int_0 != CommonConstants.DefaultCommonCutGroupId
@@ -1180,6 +1180,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 dictionary.Add(list[num], ApplicationExtensions.GetNextBaseIndex());
             }
+            ArgumentNullException.ThrowIfNull(list2);
             for (int num2 = 0; num2 < list2.Count; num2++)
             {
                 if (list2[num2].CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
@@ -1189,7 +1190,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        public static List<CAMShapeTool> FindCommonCutShapes(List<CAMShapeTool> list2, int int0)
+        public static List<CAMShapeTool> FindCommonCutShapes(IReadOnlyList<CAMShapeTool> list2, int int0)
         {
             return int0 <= CommonConstants.DefaultCommonCutGroupId
                 ? []

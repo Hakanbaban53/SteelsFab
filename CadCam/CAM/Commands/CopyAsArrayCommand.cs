@@ -125,6 +125,10 @@ namespace SteelsCAM.CadCam.Command
                 case CommandEnums.CommandSenderType.MouseUp:
                     Method4();
                     break;
+                case CommandEnums.CommandSenderType.None:
+                case CommandEnums.CommandSenderType.MouseDownRight:
+                default:
+                    break;
             }
             CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
         }
@@ -162,6 +166,10 @@ namespace SteelsCAM.CadCam.Command
                 case CommandEnums.CommandSenderType.MouseUp:
                     Method4();
                     CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayEnd;
+                    break;
+                case CommandEnums.CommandSenderType.None:
+                case CommandEnums.CommandSenderType.MouseDownRight:
+                default:
                     break;
             }
             CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);

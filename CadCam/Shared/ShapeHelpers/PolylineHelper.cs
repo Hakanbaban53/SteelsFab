@@ -24,6 +24,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         public static double GetLength(UnitPoint[] unitPoint0)
         {
             double num = 0.0;
+            System.ArgumentNullException.ThrowIfNull(unitPoint0);
             for (int i = 0; i < unitPoint0.Length - 1; i++)
             {
                 int num2 = i + 1;

@@ -1,8 +1,8 @@
 using System;
+using System.Globalization;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Threading;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CommonResources;
@@ -53,7 +53,7 @@ namespace SteelsCAM.CadCam
 
         public override string GetInfoAsString()
         {
-            return string.Format(System.Globalization.CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("CIRCLE") + " :" + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("RADIUS") + "={2}", CircleParam.CenterPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), CircleParam.CenterPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), CircleParam.Radius.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
+            return string.Format(CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("CIRCLE") + " :" + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("RADIUS") + "={2}", CircleParam.CenterPoint.X.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), CircleParam.CenterPoint.Y.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), CircleParam.Radius.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture));
         }
 
         public override RectangleF GetRectangle()

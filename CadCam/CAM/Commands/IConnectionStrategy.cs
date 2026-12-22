@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData;
 using SteelsCAM.CadCam.Canvases;
@@ -611,97 +612,9 @@ namespace SteelsCAM.CadCam.Command
             return closest;
         }
 
-        protected static List<UnitPoint> GetIntersectingPoint(IDrawObject drawObject, LineParameter lineParam)
+        protected static IReadOnlyList<UnitPoint> GetIntersectingPoint(IDrawObject drawObject, LineParameter lineParam)
         {
-            ArgumentNullException.ThrowIfNull(lineParam);
-            ArgumentNullException.ThrowIfNull(drawObject);
-            List<UnitPoint> list_0 = [];
-            LightLineParameter lightLineParameter = new(lineParam);
-            switch (drawObject)
-            {
-                case { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter lineParameter }:
-                    {
-                        UnitPoint unitPoint3 = LineHelper.FindApparentIntersectPoint(lineParameter.StartPoint, lineParameter.EndPoint, lineParam.StartPoint, lineParam.EndPoint, bool0: false, bool1: true);
-                        if (!(unitPoint3 == UnitPoint.Empty))
-                        {
-                            list_0.Add(unitPoint3);
-                        }
-                        break;
-                    }
-                case { ObjectType: CommonEnums.eShape.Circle, ShapeParam: CircleParameter circleParameter }:
-                    {
-                        double double_ = 0.0;
-                        double double_2 = 0.0;
-                        double double_3 = 0.0;
-                        double double_4 = 0.0;
-                        int num3 = CircleHelper.CircleLineIntersects(circleParameter.CenterPoint.XWhole, circleParameter.CenterPoint.YWhole, circleParameter.Radius, lightLineParameter.X1, lightLineParameter.Y1, lightLineParameter.X2, lightLineParameter.Y2, ref double_, ref double_2, ref double_3, ref double_4);
-                        if (num3 > 0)
-                        {
-                            list_0.Add(new UnitPoint(double_, double_2));
-                            list_0.Add(new UnitPoint(double_3, double_4));
-                        }
-                        break;
-                    }
-                case { ObjectType: CommonEnums.eShape.Arc }:
-                case { ObjectType: CommonEnums.eShape.Curve }:
-                    {
-                        LightCurveParameter curve;
-                        if (drawObject.ObjectType == CommonEnums.eShape.Arc)
-                        {
-                            curve = ((ArcTool)drawObject).ArcParam.GetLightCurveParameter();
-                        }
-                        else
-                        {
-                            if (drawObject.ShapeParam is not CurveParameter curveParameter)
-                            {
-                                break;
-                            }
-                            curve = new LightCurveParameter(curveParameter.CenterPoint.XWhole, curveParameter.CenterPoint.YWhole, curveParameter.Radius, curveParameter.StartPoint.XWhole, curveParameter.StartPoint.YWhole, curveParameter.EndPoint.XWhole, curveParameter.EndPoint.YWhole, curveParameter.StartAngle, curveParameter.EndAngle, curveParameter.Direction);
-                        }
-                        UnitPoint iP = UnitPoint.Empty;
-                        UnitPoint iP2 = UnitPoint.Empty;
-                        double num = LineHelper.LineAngleR(lightLineParameter.X1, lightLineParameter.Y1, lightLineParameter.X2, lightLineParameter.Y2, 0.0);
-                        UnitPoint unitPoint = HitUtil.LineEndpointFloating(lineParam.StartPoint, num, 10000.0, bool0: false);
-                        UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(lineParam.StartPoint, num + Math.PI, 10000.0, bool0: false);
-                        LightLineParameter line = new(unitPoint.XWhole, unitPoint.YWhole, unitPoint2.XWhole, unitPoint2.YWhole);
-                        int num2 = ShapeIntersectionHelperExtended.CurveLineIntersectionExtended(curve, line, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
-                        if (num2 > 0)
-                        {
-                            list_0.Add(iP);
-                            list_0.Add(iP2);
-                        }
-                        break;
-                    }
-                case EllipseTool ellipse when ellipse.ObjectType == CommonEnums.eShape.Ellipse:
-                    {
-                        EllipseTool ellipseTool_ = ellipse;
-                        List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint(ellipseTool_, LineTool.GetLine(lineParam), bool0: true, bool1: true);
-                        if (intersectionPoint.Count > 0)
-                        {
-                            UnitPoint item = intersectionPoint.OrderBy(unitPoint_0 => PointHelper.Distance(lineParam.StartPoint, unitPoint_0)).First();
-                            list_0.Add(item);
-                        }
-                        break;
-                    }
-                case PolyLineTool polyLine when polyLine.ObjectType == CommonEnums.eShape.PolyLine:
-                    {
-                        PolyLineTool polyLineTool = polyLine;
-                        List<UnitPoint> list_1 = polyLineTool.PolyLineParam.PolylinePoints;
-                        for (int index = 0; index < list_1.Count - 1; index++)
-                        {
-                            UnitPoint unitPoint_ = UnitPoint.Empty;
-                            _ = LineHelper.LinesIntersect(list_1[index], list_1[index + 1], lineParam.StartPoint, lineParam.EndPoint, ref unitPoint_, bool0: false, bool1: true);
-                            if (!unitPoint_.IsEmpty)
-                            {
-                                list_0.Add(unitPoint_);
-                            }
-                        }
-                        break;
-                    }
-                default:
-                    break;
-            }
-            return list_0;
+            return ConnectPartCommandHelper.FindBoundaryIntersections(drawObject, lineParam);
         }
 
         protected static double GetHitWidth(CommonCanvas wpfcommonCanvas0)
@@ -723,7 +636,7 @@ namespace SteelsCAM.CadCam.Command
             return GetHitWidth(ConnectionStrategyInput.CamCanvas);
         }
 
-        protected static List<IDrawObject> GetEffectingAndCornerShapes(ConnectingResult connectingResult0, UnitPoint unitPoint0, double double0)
+        protected static IList<IDrawObject>? GetEffectingAndCornerShapes(ConnectingResult connectingResult0, UnitPoint unitPoint0, double double0)
         {
             ArgumentNullException.ThrowIfNull(connectingResult0);
             int objectIndex = connectingResult0.ObjectIndex;
@@ -869,7 +782,7 @@ namespace SteelsCAM.CadCam.Command
             return UnitPoint.Null;
         }
 
-        protected static bool IsPossibleValidCornerConnectionBetween(List<IDrawObject> list0)
+        protected static bool IsPossibleValidCornerConnectionBetween(IList<IDrawObject> list0)
         {
             IDrawObject drawObject = list0.First();
             IDrawObject drawObject2 = list0.Last();
@@ -906,7 +819,38 @@ namespace SteelsCAM.CadCam.Command
             return double0.RoundToSmallPrecision() % 360.0;
         }
 
-        protected static List<LineTool> CreateConnectionLines(LineTool lineTool0, IDrawObject idrawObject0, IDrawObject idrawObject1, UnitPoint unitPoint0, UnitPoint unitPoint1)
+        internal static void UpdateMeetingPoints(ShapeData shape, Meet meeting, IDrawObject previousEdge, IDrawObject nextEdge)
+        {
+            if (previousEdge is LineTool previousLine)
+            {
+                meeting.MeetingPoint1 = previousLine.LineParam.EndPoint;
+            }
+            else if (previousEdge is CurveTool previousCurve)
+            {
+                meeting.MeetingPoint1 = previousCurve.CurveParam.EndPoint;
+                shape.EffectiveObject1 = previousCurve;
+            }
+
+            if (nextEdge is LineTool nextLine)
+            {
+                meeting.MeetingPoint2 = nextLine.LineParam.StartPoint;
+            }
+            else if (nextEdge is CurveTool nextCurve)
+            {
+                meeting.MeetingPoint2 = nextCurve.CurveParam.StartPoint;
+                shape.EffectiveObject2 = nextCurve;
+            }
+        }
+
+        internal static void RemoveDegenerateEdges(List<IDrawObject> edges)
+        {
+            _ = edges.RemoveAll(edge => edges.FirstOrDefault(candidate => candidate is LineTool line &&
+                line.LineParam.Length.EqualsInPrecision4(0.0))?.Id.Equals(edge.Id, StringComparison.Ordinal) ?? false);
+            _ = edges.RemoveAll(edge => edges.FirstOrDefault(candidate => candidate is CurveTool curve &&
+                GetRoundedSweepAngle(curve.CurveParam.SweepAngle).EqualsInPrecision4(0.0))?.Id.Equals(edge.Id, StringComparison.Ordinal) ?? false);
+        }
+
+        protected static IReadOnlyList<LineTool>? CreateConnectionLines(LineTool lineTool0, IDrawObject idrawObject0, IDrawObject idrawObject1, UnitPoint unitPoint0, UnitPoint unitPoint1)
         {
             ArgumentNullException.ThrowIfNull(lineTool0);
             LineParameter lineToConnect = ConnectPartCommandHelper.GetLineToConnect(idrawObject0, idrawObject1, lineTool0.LineParam, unitPoint0, unitPoint1);

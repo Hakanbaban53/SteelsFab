@@ -1075,6 +1075,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                             }
                             shapeIntersectionResult = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionInHolesQuicklyExtended(closeShapeTool0, camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
                         }
+                        ArgumentNullException.ThrowIfNull(list10);
                         for (int i = 0; i < list10.Count; i++)
                         {
                             Method3();
@@ -1230,6 +1231,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
             double num3 = 2.0 * ((Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394);
             while (num2 > num3)
             {
+                ArgumentNullException.ThrowIfNull(ilist0);
                 for (int i = int4; i < ilist0.Count; i++)
                 {
                     CAMShapeTool cAMShapeTool2 = ilist0[i];

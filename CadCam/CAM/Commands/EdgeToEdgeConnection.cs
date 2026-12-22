@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData;
 using SteelsCAM.CadCam.Canvases;
@@ -125,7 +126,7 @@ namespace SteelsCAM.CadCam.Command
             connectionData.ShapeData1.CamShapeId = ConnectionStrategyInput.CamShape1.UniqueID;
             connectionData.ShapeData2.CamShapeId = ConnectionStrategyInput.CamShape2.UniqueID;
             ConnectionData connectionData2 = connectionData;
-            List<LineTool> connectingLinesFromPoints = GetConnectingLinesFromPoints(unitPoint_0, unitPoint_1, lineOffset);
+            IReadOnlyList<LineTool> connectingLinesFromPoints = GetConnectingLinesFromPoints(unitPoint_0, unitPoint_1, lineOffset);
             LineTool lineTool = connectingLinesFromPoints[0];
             LineTool lineTool2 = connectingLinesFromPoints[1];
             IReadOnlyList<PossibleConnectionObject> pointOnShapeV = GetPointOnShapeV2(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, list_0, list_1);
@@ -181,7 +182,7 @@ namespace SteelsCAM.CadCam.Command
             return connectionData2;
         }
 
-        public static List<LineTool> GetConnectingLinesFromPoints(UnitPoint unitPoint0, UnitPoint unitPoint1, double double0)
+        public static IReadOnlyList<LineTool> GetConnectingLinesFromPoints(UnitPoint unitPoint0, UnitPoint unitPoint1, double double0)
         {
             double num = LineHelper.LineAngle(unitPoint0, unitPoint1);
             double0 /= 2.0;

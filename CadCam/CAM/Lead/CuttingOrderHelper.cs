@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
 
             [field: CompilerGenerated]
-            public IDrawObject IDrawObject_0
+            public required IDrawObject IDrawObject_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -2271,6 +2271,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 list_1.Add(item2);
                             }
                             break;
+                        default:
+                            break;
                     }
                 }
             }
@@ -2375,6 +2377,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 case { ObjectType: CommonEnums.eShape.Line }:
                     list.Add((idrawObject_0 as LineTool).LineParam.StartPoint);
                     list.Add((idrawObject_0 as LineTool).LineParam.EndPoint);
+                    break;
+                default:
                     break;
             }
             list = Smethod41(leadLocationStrategy_0, list);

@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Text.RegularExpressions;
 using System.Threading;
 
@@ -22,6 +23,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public string MarkDrillingPoint
         {
             get => string_1;
+            [MemberNotNull(nameof(string_1))]
             set
             {
                 string_1 = $"{GetValidValue(value)} {configuration_0.MeasurementUnit}";
@@ -32,6 +34,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public string PierceDrillingPoint
         {
             get => string_2;
+            [MemberNotNull(nameof(string_2))]
             set
             {
                 string_2 = $"{GetValidValue(value)} {configuration_0.MeasurementUnit}";
@@ -42,6 +45,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public string MarkCirclePoint
         {
             get => string_3;
+            [MemberNotNull(nameof(string_3))]
             set
             {
                 string_3 = $"{GetValidValue(value)} {configuration_0.MeasurementUnit}";
@@ -52,6 +56,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public string MarkCenterCross
         {
             get => string_4;
+            [MemberNotNull(nameof(string_4))]
             set
             {
                 string_4 = $"{GetValidValue(value)} {configuration_0.MeasurementUnit}";

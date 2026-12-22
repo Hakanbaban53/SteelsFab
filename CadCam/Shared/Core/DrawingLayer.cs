@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam
             _IsDirty = true;
         }
 
-        public void AddObject(List<IDrawObject> lstDrawObject)
+        public void AddObject(IReadOnlyList<IDrawObject>? lstDrawObject)
         {
             if (lstDrawObject.IsNullOrEmpty())
             {
@@ -235,7 +235,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private void Method2(List<IDrawObject> list_0)
+        private void Method2(IReadOnlyList<IDrawObject> list_0)
         {
             if (_CanUpdate)
             {

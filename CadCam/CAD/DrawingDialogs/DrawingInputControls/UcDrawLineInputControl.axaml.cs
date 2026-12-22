@@ -130,6 +130,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
                         }
                         break;
                     }
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step3:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
+                    break;
             }
         }
 
@@ -187,6 +194,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
                 case CommandEnums.CommandStatusExtended.Step1:
                     StartPoint.SetPoint(mousePoint.XWhole, mousePoint.YWhole);
                     mousePoint = StartPoint.Point;
+                    break;
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step3:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
                     break;
             }
             SelectAllText(GetFocusedElement());

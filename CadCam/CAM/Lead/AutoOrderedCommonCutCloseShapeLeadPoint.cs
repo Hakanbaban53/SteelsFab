@@ -336,6 +336,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             unitPoint = LineHelper.NearestPointOnLineShortExtended(ref unitPoint_1, ref unitPoint_2, ref unitPoint_0, bool0: false);
                         }
                         break;
+                    default:
+                        break;
                 }
                 if (drawObject != null)
                 {
@@ -577,7 +579,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return base.Mirror(axisForFlip, flipType);
         }
 
-        public static List<IDrawObject> GetOrderedShapeForCommoncutCutting(List<IDrawObject> list0)
+        public static List<IDrawObject> GetOrderedShapeForCommoncutCutting(IReadOnlyList<IDrawObject> list0)
         {
             List<IDrawObject> list = [.. list0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore)];
             List<IDrawObject> list2 = [.. list0];

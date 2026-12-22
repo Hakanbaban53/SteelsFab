@@ -27,6 +27,7 @@ namespace SteelsCAM.CadCam.RotatingCalipers
             double_0 = double.MaxValue;
             list_0 = [];
             list_1 = [];
+            ArgumentNullException.ThrowIfNull(list2);
             for (int i = 0; i < list2.Count; i++)
             {
                 list_1.Add(list2[(i + 1) % list2.Count].diff(list2[i]));

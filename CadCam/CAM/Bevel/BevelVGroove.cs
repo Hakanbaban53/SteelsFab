@@ -55,6 +55,7 @@ namespace SteelsCAM.CadCam
                 case BevelCuttingType.Side:
                     {
                         num = _ = TopHeight + SideHeight + BottomHeight;
+                        ArgumentNullException.ThrowIfNull(config);
                         if (config.BevelSetting.BevelCuttingSequence != null && config.BevelSetting.BevelCuttingSequence.Count > 0 && config.BevelSetting.BevelCuttingSequence[0] == BevelCuttingType.Bottom && config.BevelSetting.BevelCuttingSequence[1] == BevelCuttingType.Side && config.BevelSetting.BevelCuttingSequence[2] == BevelCuttingType.Top && BottomHeight != 0.0)
                         {
                             num = _ = TopHeight + SideHeight;

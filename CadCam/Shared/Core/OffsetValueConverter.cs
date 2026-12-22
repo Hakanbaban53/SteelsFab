@@ -1,7 +1,6 @@
 using System;
 using System.ComponentModel;
 using System.Globalization;
-using System.Threading;
 
 namespace SteelsCAM.CadCam
 {
@@ -12,16 +11,17 @@ namespace SteelsCAM.CadCam
             return sourceType == typeof(string) || base.CanConvertFrom(context, sourceType);
         }
 
-        public override object ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object value)
+        public override object? ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object value)
         {
+            CultureInfo numberCulture = culture ?? CultureInfo.CurrentCulture;
             if (value is not string)
             {
-                return base.ConvertFrom(context, Thread.CurrentThread.CurrentUICulture, value);
+                return base.ConvertFrom(context, numberCulture, value);
             }
             double num;
             try
             {
-                num = Convert.ToDouble(value, Thread.CurrentThread.CurrentUICulture);
+                num = Convert.ToDouble(value, numberCulture);
             }
             catch (FormatException innerException)
             {
@@ -30,12 +30,13 @@ namespace SteelsCAM.CadCam
             return num < 0.0 ? throw new FormatException("INVALID_OFFSET_BY_VALUE") : (object)num;
         }
 
-        public override object ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType)
+        public override object? ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType)
         {
             ArgumentNullException.ThrowIfNull(destinationType);
+            CultureInfo numberCulture = culture ?? CultureInfo.CurrentCulture;
             return destinationType == typeof(string)
-                ? Convert.ToDouble(value, Thread.CurrentThread.CurrentUICulture).ToString(Thread.CurrentThread.CurrentUICulture)
-                : base.ConvertTo(context, Thread.CurrentThread.CurrentUICulture, value, destinationType);
+                ? Convert.ToDouble(value, numberCulture).ToString(numberCulture)
+                : base.ConvertTo(context, numberCulture, value, destinationType);
         }
     }
 }

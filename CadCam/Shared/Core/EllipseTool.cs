@@ -1,7 +1,7 @@
 using System;
+using System.Globalization;
 using System.Collections.Generic;
 using System.IO;
-using System.Threading;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CommonResources;
@@ -69,7 +69,7 @@ namespace SteelsCAM.CadCam
             _ = EllipseParam.AnglePoint(90 + Angle, EllipseParam.YRadius);
             _ = EllipseParam.AnglePoint(180 + Angle, EllipseParam.XRadius);
             _ = EllipseParam.AnglePoint(270 + Angle, EllipseParam.YRadius);
-            return string.Format(System.Globalization.CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("ELLIPSE") + " : " + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("RADIUS") + "={2} : {3} ", EllipseParam.CenterPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), EllipseParam.CenterPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), EllipseParam.XRadius.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), EllipseParam.YRadius.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
+            return string.Format(CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("ELLIPSE") + " : " + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("RADIUS") + "={2} : {3} ", EllipseParam.CenterPoint.X.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), EllipseParam.CenterPoint.Y.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), EllipseParam.XRadius.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), EllipseParam.YRadius.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture));
         }
 
         public override RectangleF GetRectangle()

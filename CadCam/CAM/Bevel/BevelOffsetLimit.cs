@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         /// Returns the user message when the horizontal offset (height × tan(angle)) of the given bevel side is
         /// positive but below the smallest offset the toolpath checks can resolve; otherwise null.
         /// </summary>
-        public static string GetTooSmallOffsetMessage(BevelCuttingType side, double height, double angleDegrees)
+        public static string? GetTooSmallOffsetMessage(BevelCuttingType side, double height, double angleDegrees)
         {
             double offset = height * Math.Tan(ConversionHelper.DegressToRadians(angleDegrees));
             double minimum = CommonConstants.LineIntersectionTestTolerance;
@@ -24,7 +24,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
 
             string key = side == BevelCuttingType.Bottom ? "BOTTOM_BEVEL_OFFSET_TOO_SMALL" : "TOP_BEVEL_OFFSET_TOO_SMALL";
-            return string.Format(CultureInfo.CurrentUICulture, CommonFunction.GetUIMessage(key), minimum.ToString("0.######", CultureInfo.CurrentUICulture));
+            return string.Format(CultureInfo.CurrentCulture, CommonFunction.GetUIMessage(key), minimum.ToString("0.######", CultureInfo.CurrentCulture));
         }
     }
 }

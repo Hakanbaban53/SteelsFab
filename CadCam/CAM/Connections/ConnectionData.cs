@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             ParticipantCamShapes = [];
         }
 
-        public List<CloseShapeTool> RemoveConnection(CAMShapeTool camshapeTool0)
+        internal IReadOnlyList<CloseShapeTool>? RemoveConnection(CAMShapeTool camshapeTool0)
         {
             ArgumentNullException.ThrowIfNull(camshapeTool0);
             List<CAMShapeTool> participantCamShapes = camshapeTool0.CAMShapeParam.ConnectionDataContainer.ParticipantCamShapes;
@@ -48,12 +48,8 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             {
                 return null;
             }
-            if (ShapeData2.PeformRevertFor(camshapeTool0, participantCamShapes, ConnectionLine1, ConnectionLine2) is not CloseShapeTool item2)
-            {
-                return null;
-            }
-            List<CloseShapeTool> list = [item, item2];
-            return list;
+            return ShapeData2.PeformRevertFor(camshapeTool0, participantCamShapes, ConnectionLine1, ConnectionLine2) is CloseShapeTool item2
+                ? [item, item2] : null;
         }
 
         public void Rotate(double degree, UnitPoint referencePoint)

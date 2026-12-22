@@ -95,6 +95,7 @@ namespace SteelsCAM.CadCam
 
         public CloseShapeTestResult IsCloseShape(double double1, QuadrantMatrix quadrantMatrix0)
         {
+            System.ArgumentNullException.ThrowIfNull(quadrantMatrix0);
             return quadrantMatrix0.Quadrants.IsNullOrEmpty() ? new CloseShapeTestResult() : method_1(double1, quadrantMatrix0);
         }
 

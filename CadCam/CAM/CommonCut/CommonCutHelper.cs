@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam
             return list0 != null && list0.Count != 0 && list0.Any(idrawObject_0 => idrawObject_0.OperationMode.Mode is CommonEnums.eOperationMode.CommonCutConsider or CommonEnums.eOperationMode.CommoncutIgnore);
         }
 
-        public static bool GetTrimmedShapes(bool bool0, double double0, List<IDrawObject> list0)
+        public static bool GetTrimmedShapes(bool bool0, double double0, IList<IDrawObject> list0)
         {
             do
             {
@@ -86,6 +86,8 @@ namespace SteelsCAM.CadCam
                                 double0 = 0.0;
                                 break;
                             }
+                        default:
+                            break;
                     }
                     continue;
                 }

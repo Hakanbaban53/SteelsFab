@@ -12,6 +12,7 @@ using Avalonia.Controls;
 using Avalonia.Threading;
 using NetTopologySuite.Geometries.Prepared;
 using SteelsCAM.CadCam.CAMHelper;
+using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.CAM.Sheets;
@@ -78,13 +79,13 @@ namespace SteelsCAM.CadCam.Canvases
 
             if (PresentPartScope != null)
             {
-                await PresentPartScope(form).ConfigureAwait(false);
+                await PresentPartScope(form).ConfigureAwait(true);
             }
             else if ((owner ?? GetOwnerWindow()) is { IsVisible: true } visibleOwner)
             {
                 FrmPartsSelectionDialog dialog = new(form);
                 DialogHelper.FitToWorkingArea(visibleOwner, dialog);
-                await dialog.ShowDialog(visibleOwner).ConfigureAwait(false);
+                await dialog.ShowDialog(visibleOwner).ConfigureAwait(true);
             }
             else
             {
@@ -120,13 +121,13 @@ namespace SteelsCAM.CadCam.Canvases
             {
                 if (PresentBevelInput != null)
                 {
-                    await PresentBevelInput(form).ConfigureAwait(false);
+                    await PresentBevelInput(form).ConfigureAwait(true);
                 }
                 else if (GetOwnerWindow() is { IsVisible: true } owner)
                 {
                     FrmBevelInputDialogWithPriview dialog = new(form);
                     DialogHelper.FitToWorkingArea(owner, dialog);
-                    await dialog.ShowDialog(owner).ConfigureAwait(false);
+                    await dialog.ShowDialog(owner).ConfigureAwait(true);
                 }
                 else
                 {
@@ -135,7 +136,7 @@ namespace SteelsCAM.CadCam.Canvases
             }
             finally
             {
-                await form.ReleasePreview().ConfigureAwait(false);
+                await form.ReleasePreview().ConfigureAwait(true);
             }
         }
 
@@ -571,6 +572,11 @@ namespace SteelsCAM.CadCam.Canvases
                         {
                             SaveCam();
                         }
+                        break;
+                    case MessageBoxResult.None:
+                    case MessageBoxResult.Ok:
+                    case MessageBoxResult.No:
+                    default:
                         break;
                 }
             }
@@ -1365,7 +1371,7 @@ namespace SteelsCAM.CadCam.Canvases
             return CurrentCommand is RotateCommand ? CommonEnums.CursorType.Rotate : CommonEnums.CursorType.DefaultArrow;
         }
 
-        public override SnapPointData? GetSnapPoint(UnitPoint mousePoint)
+        public override SnapPointData? FindSnapCandidate(UnitPoint mousePoint)
         {
             bool flag = false;
             List<IDrawObject> list = Method66(mousePoint);

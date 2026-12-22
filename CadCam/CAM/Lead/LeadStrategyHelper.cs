@@ -3133,6 +3133,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 flag2 = updateLeadPointInput0.IsAllowedToValidate;
                 func = updateLeadPointInput0.WarnIntersectionAction;
             }
+            ArgumentNullException.ThrowIfNull(leadPoint1);
             List<IDrawObject> list = (leadPoint1.LeadCuttingDirection.ManualCuttingDirection != leadPoint1.CuttingDirection) ? closeShapeTool1.CloseShapeParam.DrawingObjects.CloneWithSameId() : leadPoint1.DrawObjects;
             bool flag3 = leadPoint1.DrawObjects.Any(drawObject4 => drawObject4.OperationMode.Mode == CommonEnums.eOperationMode.Loop);
             double num = 0.0;
@@ -12753,9 +12754,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             leadPoint1.DrawObjects.AddRange(closeShapeTool1.CloseShapeParam.DrawingObjects);
                             if (!(flag5 = CAxisHelper.CalculateCAxisForLeadPoint(leadPoint1, bevelCuttingType0, bool2: false, bool3: false, bool4: false)))
                             {
+                                ArgumentNullException.ThrowIfNull(closeShapeTool0);
                                 closeShapeTool1.CloseShapeParam.DrawingObjects.Clear();
                                 closeShapeTool1.CloseShapeParam.DrawingObjects.AddRange(list0);
-                                ArgumentNullException.ThrowIfNull(closeShapeTool0);
                                 closeShapeTool0.CloseShapeParam.DrawingObjects.Clear();
                                 closeShapeTool0.CloseShapeParam.DrawingObjects.AddRange(list0);
                                 return flag5;
@@ -12897,9 +12898,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             leadPoint1.DrawObjects.AddRange(closeShapeTool1.CloseShapeParam.DrawingObjects);
                             if (!(flag4 = CAxisHelper.CalculateCAxisForLeadPoint(leadPoint1, bevelCuttingType0, bool2: false, bool3: false, bool4: false)))
                             {
+                                ArgumentNullException.ThrowIfNull(closeShapeTool0);
                                 closeShapeTool1.CloseShapeParam.DrawingObjects.Clear();
                                 closeShapeTool1.CloseShapeParam.DrawingObjects.AddRange(list0);
-                                ArgumentNullException.ThrowIfNull(closeShapeTool0);
                                 closeShapeTool0.CloseShapeParam.DrawingObjects.Clear();
                                 closeShapeTool0.CloseShapeParam.DrawingObjects.AddRange(list0);
                                 return flag4;
@@ -12993,6 +12994,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             {
                                 list4.AddRange(list3.Take(num22));
                             }
+                            ArgumentNullException.ThrowIfNull(closeShapeTool1);
                             closeShapeTool1.CloseShapeParam.DrawingObjects.Clear();
                             closeShapeTool1.CloseShapeParam.DrawingObjects.AddRange(list4);
                             leadPoint1.DrawObjects.Clear();
@@ -13003,6 +13005,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 {
                                     j = -45;
                                 }
+                                ArgumentNullException.ThrowIfNull(closeShapeTool0);
                                 closeShapeTool1.CloseShapeParam.DrawingObjects.Clear();
                                 closeShapeTool1.CloseShapeParam.DrawingObjects.AddRange(closeShapeTool0.CloseShapeParam.DrawingObjects);
                                 continue;
@@ -15010,6 +15013,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             LineParameter? lineParameter = leadPoint1.LeadInObject.ShapeParam as LineParameter;
                             double4 = lineParameter.Length;
                             IDrawObject? drawObject = null;
+                            ArgumentNullException.ThrowIfNull(list0);
                             for (int i = 0; i < list0.Count; i++)
                             {
                                 bool flag = false;

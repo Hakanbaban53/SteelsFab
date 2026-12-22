@@ -336,7 +336,7 @@ namespace SteelsCAM.CadCam.Command
             return LeadPoint.smethod_3(closeShapeTool_0);
         }
 
-        public void PerformManualCutOnEachElligibleShapes(List<CloseShapeTool> list0, Dictionary<CloseShapeTool, List<IDrawObject>> dictionary0)
+        public void PerformManualCutOnEachElligibleShapes(IReadOnlyList<CloseShapeTool> list0, Dictionary<CloseShapeTool, List<IDrawObject>> dictionary0)
         {
             if (list0.IsNullOrEmpty())
             {

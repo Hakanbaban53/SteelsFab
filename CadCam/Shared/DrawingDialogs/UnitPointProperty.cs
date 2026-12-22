@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using Avalonia.Controls;
 using SteelsCAM.CadCam.Command;
@@ -26,6 +27,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public PointStatus Status
         {
             get => pointStatus_0;
+            [MemberNotNull(nameof(pointStatus_0))]
             private set
             {
                 pointStatus_0 = value;

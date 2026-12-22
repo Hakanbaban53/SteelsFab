@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam.Command
         private class Class2005
         {
             [field: CompilerGenerated]
-            public List<IDrawObject> List_0
+            public required List<IDrawObject> List_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -23,7 +23,7 @@ namespace SteelsCAM.CadCam.Command
             }
 
             [field: CompilerGenerated]
-            public List<IDrawObject> List_1
+            public required List<IDrawObject> List_1
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam.Command
             }
 
             [field: CompilerGenerated]
-            public List<IDrawObject> List_2
+            public required List<IDrawObject> List_2
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -39,7 +39,7 @@ namespace SteelsCAM.CadCam.Command
             }
 
             [field: CompilerGenerated]
-            public CloseShapeTool CloseShapeTool_0
+            public required CloseShapeTool CloseShapeTool_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -47,7 +47,7 @@ namespace SteelsCAM.CadCam.Command
             }
 
             [field: CompilerGenerated]
-            public CAMShapeTool CAMShapeTool_0
+            public required CAMShapeTool CAMShapeTool_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]

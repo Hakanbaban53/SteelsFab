@@ -726,6 +726,8 @@ namespace SteelsCAM.CadCam.Command
                         }
                         break;
                     }
+                default:
+                    break;
             }
             return result;
         }
@@ -1333,11 +1335,11 @@ namespace SteelsCAM.CadCam.Command
                         }
                         else
                         {
-                            if (drawObject2 is not CurveTool)
+                            if (drawObject2 is not CurveTool curveTool)
                             {
                                 continue;
                             }
-                            CurveParameter curveParam3 = (drawObject2 as CurveTool).CurveParam;
+                            CurveParameter curveParam3 = curveTool.CurveParam;
                             UnitPoint iP9 = UnitPoint.Empty;
                             UnitPoint iP10 = UnitPoint.Empty;
                             int num5 = IntersectionHelper.CurveCurveIntersection(curveParam2, curveParam3, double_4, ref iP9, ref iP10);
@@ -1554,11 +1556,11 @@ namespace SteelsCAM.CadCam.Command
                         }
                         else
                         {
-                            if (drawObject3 is not CurveTool)
+                            if (drawObject3 is not CurveTool curveTool)
                             {
                                 continue;
                             }
-                            CurveParameter curveParam3 = (drawObject3 as CurveTool).CurveParam;
+                            CurveParameter curveParam3 = curveTool.CurveParam;
                             UnitPoint iP9 = UnitPoint.Empty;
                             UnitPoint iP10 = UnitPoint.Empty;
                             int num9 = IntersectionHelper.CurveCurveIntersection(curveParam2, curveParam3, double4, ref iP9, ref iP10);
@@ -1585,11 +1587,11 @@ namespace SteelsCAM.CadCam.Command
                     }
                     else
                     {
-                        if (drawObject2 is not LineTool)
+                        if (drawObject2 is not LineTool lineTool)
                         {
                             continue;
                         }
-                        LineParameter lineParam3 = (drawObject2 as LineTool).LineParam;
+                        LineParameter lineParam3 = lineTool.LineParam;
                         if (drawObject3 is CircleTool circle10)
                         {
                             CircleParameter circleParam3 = circle10.CircleParam;

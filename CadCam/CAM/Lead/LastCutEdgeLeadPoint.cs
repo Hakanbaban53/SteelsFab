@@ -263,17 +263,17 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                if (idrawObject_0 is not CurveTool)
+                if (idrawObject_0 is not CurveTool curveTool)
                 {
                     throw new NotImplementedException();
                 }
                 if (bevelCuttingType == BevelCuttingType.Side)
                 {
-                    Method18(idrawObject_0 as CurveTool, leadPoint_0, bool_0, configuration_0);
+                    Method18(curveTool, leadPoint_0, bool_0, configuration_0);
                 }
                 else
                 {
-                    Method22(idrawObject_0 as CurveTool, leadPoint_0, configuration_0);
+                    Method22(curveTool, leadPoint_0, configuration_0);
                 }
             }
             MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_1, bevelCuttingType2);
@@ -291,17 +291,17 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                if (idrawObject_1 is not CurveTool)
+                if (idrawObject_1 is not CurveTool curveTool2)
                 {
                     throw new NotImplementedException();
                 }
                 if (bevelCuttingType2 == BevelCuttingType.Side)
                 {
-                    Method20(idrawObject_1 as CurveTool, leadPoint_0, bool_0, configuration_0);
+                    Method20(curveTool2, leadPoint_0, bool_0, configuration_0);
                 }
                 else
                 {
-                    Method24(idrawObject_1 as CurveTool, leadPoint_0, configuration_0);
+                    Method24(curveTool2, leadPoint_0, configuration_0);
                 }
             }
             if (bool_1 && LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint_0, list_0) && func_0 != null)
@@ -351,17 +351,17 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                if (idrawObject_0 is not CurveTool)
+                if (idrawObject_0 is not CurveTool curveTool)
                 {
                     throw new NotImplementedException();
                 }
                 if (bevelCuttingType == BevelCuttingType.Side)
                 {
-                    Method19(idrawObject_0 as CurveTool, leadPoint_0, bool_0, configuration_0);
+                    Method19(curveTool, leadPoint_0, bool_0, configuration_0);
                 }
                 else
                 {
-                    Method23(idrawObject_0 as CurveTool, leadPoint_0, configuration_0);
+                    Method23(curveTool, leadPoint_0, configuration_0);
                 }
             }
             MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_1, bevelCuttingType2);
@@ -379,17 +379,17 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                if (idrawObject_1 is not CurveTool)
+                if (idrawObject_1 is not CurveTool curveTool2)
                 {
                     throw new NotImplementedException();
                 }
                 if (bevelCuttingType2 == BevelCuttingType.Side)
                 {
-                    Method21(idrawObject_1 as CurveTool, leadPoint_0, bool_0, configuration_0);
+                    Method21(curveTool2, leadPoint_0, bool_0, configuration_0);
                 }
                 else
                 {
-                    Method25(idrawObject_1 as CurveTool, leadPoint_0, configuration_0);
+                    Method25(curveTool2, leadPoint_0, configuration_0);
                 }
             }
             if (bool_1 && LeadValidationHelper.CheckLeadPointCamShapeIntersectionV2(leadPoint_0, list_0) && func_0 != null)
@@ -1667,17 +1667,17 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                if (idrawObject_0 is not CurveTool)
+                if (idrawObject_0 is not CurveTool curveTool)
                 {
                     throw new NotImplementedException();
                 }
                 if (mIsNonTransitBevelEdgesCase)
                 {
-                    Method34(idrawObject_0 as CurveTool, leadPoint_0, configuration_0);
+                    Method34(curveTool, leadPoint_0, configuration_0);
                 }
                 else
                 {
-                    Method29(idrawObject_0 as CurveTool, leadPoint_0, configuration_0);
+                    Method29(curveTool, leadPoint_0, configuration_0);
                 }
             }
             MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_1, bevelCuttingType_0);
@@ -1695,17 +1695,17 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                if (idrawObject_1 is not CurveTool)
+                if (idrawObject_1 is not CurveTool curveTool2)
                 {
                     throw new NotImplementedException();
                 }
                 if (mIsNonTransitBevelEdgesCase)
                 {
-                    Method37(idrawObject_1 as CurveTool, leadPoint_0, configuration_0);
+                    Method37(curveTool2, leadPoint_0, configuration_0);
                 }
                 else
                 {
-                    Method31(idrawObject_1 as CurveTool, leadPoint_0, configuration_0);
+                    Method31(curveTool2, leadPoint_0, configuration_0);
                 }
             }
             if (bool_1 && LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint_0, list_0) && func_0 != null)
@@ -1742,17 +1742,17 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                if (idrawObject_0 is not CurveTool)
+                if (idrawObject_0 is not CurveTool curveTool)
                 {
                     throw new NotImplementedException();
                 }
                 if (mIsNonTransitBevelEdgesCase)
                 {
-                    Method34(idrawObject_0 as CurveTool, leadPoint_0, configuration_0);
+                    Method34(curveTool, leadPoint_0, configuration_0);
                 }
                 else
                 {
-                    Method29(idrawObject_0 as CurveTool, leadPoint_0, configuration_0);
+                    Method29(curveTool, leadPoint_0, configuration_0);
                 }
             }
             MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_1, bevelCuttingType_0);
@@ -1770,17 +1770,17 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                if (idrawObject_1 is not CurveTool)
+                if (idrawObject_1 is not CurveTool curveTool2)
                 {
                     throw new NotImplementedException();
                 }
                 if (mIsNonTransitBevelEdgesCase)
                 {
-                    Method37(idrawObject_1 as CurveTool, leadPoint_0, configuration_0);
+                    Method37(curveTool2, leadPoint_0, configuration_0);
                 }
                 else
                 {
-                    Method31(idrawObject_1 as CurveTool, leadPoint_0, configuration_0);
+                    Method31(curveTool2, leadPoint_0, configuration_0);
                 }
             }
             if (bool_1 && LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint_0, list_0) && func_0 != null)

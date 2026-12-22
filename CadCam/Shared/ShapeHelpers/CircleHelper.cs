@@ -214,7 +214,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             };
         }
 
-        public static List<IDrawObject> ConvertCircleToArcs(CircleTool circleTool0, bool bool0, int int0)
+        public static IReadOnlyList<IDrawObject> ConvertCircleToArcs(CircleTool circleTool0, bool bool0, int int0)
         {
             if (circleTool0 != null && !(circleTool0.CircleParam.Radius <= 0.0) && int0 != 0)
             {

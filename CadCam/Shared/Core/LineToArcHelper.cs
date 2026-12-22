@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam
             return (Arc3Tool)ShapeFactory.CreateShape(CommonEnums.eShape.Arc3, new Arc3Parameter(CommonEnums.eArc3Type.kArc3P123, unitPoint_0, unitPoint_1, unitPoint_2));
         }
 
-        public static List<PointF> DouglasPeuckerReduction(List<PointF> list0, double double0)
+        public static IReadOnlyList<PointF> DouglasPeuckerReduction(List<PointF> list0, double double0)
         {
             if (list0 != null && list0.Count >= 3)
             {

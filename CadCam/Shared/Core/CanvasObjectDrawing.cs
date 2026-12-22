@@ -183,6 +183,8 @@ namespace SteelsCAM.CadCam
                 case PointTool:
                 case null:
                     return;
+                default:
+                    break;
             }
             if (item.ObjectType == Shape.Dimension)
             {

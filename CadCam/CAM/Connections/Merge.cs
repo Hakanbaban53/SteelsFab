@@ -64,6 +64,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                     List<IDrawObject> objectsBetweenIndexes2 = ShapeHelper.GetObjectsBetweenIndexes(list_, num2, num);
                     if (!objectsBetweenIndexes.IsNullOrEmpty() && !objectsBetweenIndexes2.IsNullOrEmpty())
                     {
+                        ArgumentNullException.ThrowIfNull(shapeData);
                         if (shapeData.EffectiveObject1 != null && shapeData.EffectiveObject2 == null)
                         {
                             UnitPoint unitPoint_3 = shapeData.EffectiveObject1.GetPolylinePoints(isAllPoints: true).First();

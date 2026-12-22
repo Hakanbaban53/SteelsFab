@@ -1,8 +1,8 @@
 using System;
+using System.Globalization;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Threading;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CommonResources;
@@ -57,7 +57,7 @@ namespace SteelsCAM.CadCam
 
         public override string GetInfoAsString()
         {
-            return string.Format(System.Globalization.CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("ELLIPSE") + " : " + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("WIDTH") + "={2}  | " + CustomResourceManager.GetUIMessage("HEIGHT") + " {3} ", OvalParam.StartPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), OvalParam.StartPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), OvalParam.Width.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), OvalParam.Height.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
+            return string.Format(CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("ELLIPSE") + " : " + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("WIDTH") + "={2}  | " + CustomResourceManager.GetUIMessage("HEIGHT") + " {3} ", OvalParam.StartPoint.X.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), OvalParam.StartPoint.Y.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), OvalParam.Width.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), OvalParam.Height.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture));
         }
 
         public override RectangleF GetRectangle()

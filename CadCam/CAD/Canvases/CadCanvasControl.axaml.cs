@@ -3,6 +3,7 @@ using Vector2 = System.Numerics.Vector2;
 using Matrix3x2 = System.Numerics.Matrix3x2;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
@@ -246,7 +247,7 @@ namespace SteelsCAM.CadCam.Rendering
                     {
                         continue;
                     }
-                    IReadOnlyList<ISnapPoint> temporaryTrackPoints = temporaryTrackPointData.TemporaryTrackPoints;
+                    Collection<ISnapPoint> temporaryTrackPoints = temporaryTrackPointData.TemporaryTrackPoints;
                     for (int num3 = 0; num3 < temporaryTrackPoints.Count; num3++)
                     {
                         ISnapPoint isnapPoint_0 = temporaryTrackPoints[num3];
@@ -293,7 +294,7 @@ namespace SteelsCAM.CadCam.Rendering
             }
 
             Color color = target.UsesScreenColors ? target.DisplayBrush.DisplayColor.SnapPointColor : Colors.Blue;
-            target.DrawMarker(Shared.Core.CanvasMarkerGeometry.OrientationIndicator, color, false, inset, size.Height - inset);
+            target.DrawMarker(CanvasMarkerGeometry.OrientationIndicator, color, false, inset, size.Height - inset);
         }
 
         private void DrawTemporaryLayer(CanvasRenderTarget target, float strokeWidth)

@@ -210,7 +210,7 @@ internal class Class1542
         }
 
         [field: CompilerGenerated]
-        public CAMShapeTool CAMShapeTool_0
+        public required CAMShapeTool CAMShapeTool_0
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -218,7 +218,7 @@ internal class Class1542
         }
 
         [field: CompilerGenerated]
-        public CommonCutType CommonCutType_0
+        public required CommonCutType CommonCutType_0
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -240,7 +240,7 @@ internal class Class1542
         }
 
         [field: CompilerGenerated]
-        public CloseShapeTool CloseShapeTool_0
+        public required CloseShapeTool CloseShapeTool_0
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -248,7 +248,7 @@ internal class Class1542
         }
 
         [field: CompilerGenerated]
-        public CommonCutType CommonCutType_0
+        public required CommonCutType CommonCutType_0
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

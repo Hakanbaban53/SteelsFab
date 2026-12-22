@@ -6589,7 +6589,7 @@ namespace SteelsCAM.Desktop
         {
             BevelCommand bevelCommand = new();
             method_1(bevelCommand);
-            await bevelCommand.ApplyBevel().ConfigureAwait(false);
+            await bevelCommand.ApplyBevel().ConfigureAwait(true);
             if (!bevelCommand.IsCanceled)
             {
                 RefreshBevelCuttingSequence();

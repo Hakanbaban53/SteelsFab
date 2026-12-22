@@ -10,6 +10,7 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
+using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.Data.Providers;
@@ -21,7 +22,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     internal partial class BevelInputWithPreview : UserControl
     {
-        private Configuration configuration_0;
+        private readonly Configuration configuration_0;
 
         private bool bool_0;
 
@@ -31,15 +32,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private bool bool_3;
 
-        private CamCanvas wpfcommonCanvas_0;
+        private readonly CamCanvas wpfcommonCanvas_0;
 
-        private Task task_0;
+        private Task? task_0;
 
         private readonly DispatcherTimer timer_0 = new() { Interval = TimeSpan.FromMilliseconds(1200) };
         private bool closePending;
         private bool applying;
 
-        private double double_0;
+        private readonly double double_0;
 
         private double double_1;
 
@@ -55,17 +56,22 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
 
 
-        private List<SceneMesh> list_1;
+        private IReadOnlyList<SceneMesh>? previewMeshes;
         private SceneMaterial CurrentMaterial { get; set; }
 
-        internal string Title => (string?)Resources["Title"];
+        internal string Title => Resources["Title"] as string ?? string.Empty;
         internal CommonEnums.ApplyOperationMode ApplyOperationMode { get; private set; } = CommonEnums.ApplyOperationMode.Cancel;
-        internal BevelOffsetInput BevelOffsetInput { get; private set; }
+        internal BevelOffsetInput BevelOffsetInput { get; }
         internal event Action? Finished;
         internal Func<DialogMessage, string, Task>? PresentMessage { get; set; }
 
-        private BevelInputWithPreview()
+        internal BevelInputWithPreview(CamCanvas canvas, BevelOffsetInput input, CAMShapeTool part,
+            double thickness, List<string> edgeIds, BevelCuttingSequence? cuttingSequence)
         {
+            wpfcommonCanvas_0 = canvas;
+            configuration_0 = canvas.ConfigurationSettings;
+            BevelOffsetInput = input;
+            double_0 = thickness;
             InitializeComponent();
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             DialogHelper.ApplyLocalizedResources(this, "frmbevelinputdialogwithpriview");
@@ -83,15 +89,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 field.AddHandler(TextInputEvent, TextInput, RoutingStrategies.Tunnel);
             }
-        }
-
-        internal BevelInputWithPreview(CamCanvas wpfcommonCanvas_1, BevelOffsetInput bevelOffsetInput_1, CAMShapeTool camshapeTool_0, double double_6, List<string> list_2, BevelCuttingSequence bevelCuttingSequence_0)
-            : this()
-        {
             try
             {
-                Method3(wpfcommonCanvas_1, bevelOffsetInput_1, double_6, bevelCuttingSequence_0);
-                Preview3DBevelHelper.Initialize3DPreview(wpfcommonCanvas_1, camshapeTool_0, BevelOffsetInput.Mode, double_6, list_2, configuration_0.CuttingOffset);
+                InitializeCuttingSequence(cuttingSequence);
+                Preview3DBevelHelper.Initialize3DPreview(canvas, part, input.Mode, thickness, edgeIds, configuration_0.CuttingOffset);
             }
             catch (Exception exception_)
             {
@@ -122,11 +123,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             try
             {
                 Method5(bool_7: false);
-                if (configuration_0 == null)
-                {
-                    return;
-                }
-
                 Method17();
                 UpdatePreviewTheme();
                 if (BevelOffsetInput != null)
@@ -138,10 +134,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     txtBottomHeight.Text = BevelOffsetInput.BottomHeight.ToString(CultureInfo.CurrentCulture);
                     ddlMode.SelectedIndex = BevelOffsetInput.Mode;
                 }
-                txtTopAngle.TextChanging += txtBottomHeight_TextChanged;
-                txtTopHeight.TextChanging += txtBottomHeight_TextChanged;
-                txtBottomAngle.TextChanging += txtBottomHeight_TextChanged;
-                txtBottomHeight.TextChanging += txtBottomHeight_TextChanged;
+                txtTopAngle.TextChanging += OnBevelTextChanging;
+                txtTopHeight.TextChanging += OnBevelTextChanging;
+                txtBottomAngle.TextChanging += OnBevelTextChanging;
+                txtBottomHeight.TextChanging += OnBevelTextChanging;
                 if (wpfcommonCanvas_0 != null)
                 {
                     Configuration configurationSettings = wpfcommonCanvas_0.ConfigurationSettings;
@@ -216,7 +212,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private async void OnApplyClick(object sender, RoutedEventArgs e)
         {
-            await Apply().ConfigureAwait(false);
+            await Apply().ConfigureAwait(true);
         }
 
         private void OnCancelClick(object sender, RoutedEventArgs e)
@@ -234,32 +230,32 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void OnTopAngleMouseDown(object sender, PointerPressedEventArgs e)
         {
-            method_7(tbTopAngle, txtTopAngle, "Top_Bevel_Angle");
+            FocusProperty(tbTopAngle, txtTopAngle, "Top_Bevel_Angle");
         }
 
         private void OnTopHeightMouseDown(object sender, PointerPressedEventArgs e)
         {
-            method_7(tbTopHeight, txtTopHeight, "Top_Bevel_Height");
+            FocusProperty(tbTopHeight, txtTopHeight, "Top_Bevel_Height");
         }
 
         private void OnSideHeightMouseDown(object sender, PointerPressedEventArgs e)
         {
-            method_7(tbSideHeight, txtSideHeight, "Side_Height");
+            FocusProperty(tbSideHeight, txtSideHeight, "Side_Height");
         }
 
         private void OnBottomAngleMouseDown(object sender, PointerPressedEventArgs e)
         {
-            method_7(tbBottomAngle, txtBottomAngle, "Bottom_Bevel_Angle");
+            FocusProperty(tbBottomAngle, txtBottomAngle, "Bottom_Bevel_Angle");
         }
 
         private void OnBottomHeightMouseDown(object sender, PointerPressedEventArgs e)
         {
-            method_7(tbBottomHeight, txtBottomHeight, "Bottom_Bevel_Height");
+            FocusProperty(tbBottomHeight, txtBottomHeight, "Bottom_Bevel_Height");
         }
 
         private void OnModeMouseDown(object sender, PointerPressedEventArgs e)
         {
-            method_7(tbMode, ddlMode, "Bevel_Mode");
+            FocusProperty(tbMode, ddlMode, "Bevel_Mode");
         }
 
         internal bool TryClose()
@@ -274,50 +270,50 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             _ = TryClose();
             if (task_0 != null)
             {
-                await task_0.ConfigureAwait(false);
+                await task_0.ConfigureAwait(true);
             }
 
             Preview3DBevelHelper.Dispose();
             viewPort.Dispose();
-            txtTopAngle.TextChanging -= txtBottomHeight_TextChanged;
-            txtTopHeight.TextChanging -= txtBottomHeight_TextChanged;
-            txtBottomAngle.TextChanging -= txtBottomHeight_TextChanged;
-            txtBottomHeight.TextChanging -= txtBottomHeight_TextChanged;
+            txtTopAngle.TextChanging -= OnBevelTextChanging;
+            txtTopHeight.TextChanging -= OnBevelTextChanging;
+            txtBottomAngle.TextChanging -= OnBevelTextChanging;
+            txtBottomHeight.TextChanging -= OnBevelTextChanging;
         }
 
         private void OnTopAngleGotFocus(object sender, RoutedEventArgs e)
         {
-            method_8(tbTopAngle, "Top_Bevel_Angle");
+            HighlightProperty(tbTopAngle, "Top_Bevel_Angle");
         }
 
         private void OnTopHeightGotFocus(object sender, RoutedEventArgs e)
         {
-            method_8(tbTopHeight, "Top_Bevel_Height");
+            HighlightProperty(tbTopHeight, "Top_Bevel_Height");
         }
 
         private void OnSideHeightGotFocus(object sender, RoutedEventArgs e)
         {
-            method_8(tbSideHeight, "Side_Height");
+            HighlightProperty(tbSideHeight, "Side_Height");
         }
 
         private void OnBottomAngleGotFocus(object sender, RoutedEventArgs e)
         {
-            method_8(tbBottomAngle, "Bottom_Bevel_Angle");
+            HighlightProperty(tbBottomAngle, "Bottom_Bevel_Angle");
         }
 
         private void OnBottomHeightGotFocus(object sender, RoutedEventArgs e)
         {
-            method_8(tbBottomHeight, "Bottom_Bevel_Height");
+            HighlightProperty(tbBottomHeight, "Bottom_Bevel_Height");
         }
 
         private void OnDdlModeGotFocus(object sender, RoutedEventArgs e)
         {
-            method_8(tbMode, "Bevel_Mode");
+            HighlightProperty(tbMode, "Bevel_Mode");
         }
 
         private void OnDdlModeSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (ddlMode != null && BevelOffsetInput != null && ddlMode.SelectedIndex >= 0)
+            if (bool_0 && ddlMode != null && ddlMode.SelectedIndex >= 0)
             {
                 Method5(bool_7: false);
                 _ = Method10();
@@ -326,7 +322,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private new void TextInput(object? sender, TextInputEventArgs e)
         {
-            TextBox? field = (TextBox?)sender;
+            if (sender is not TextBox field)
+            {
+                return;
+            }
             string text = field.Text ?? string.Empty;
             int start = Math.Min(field.SelectionStart, field.SelectionEnd);
             int length = Math.Abs(field.SelectionEnd - field.SelectionStart);
@@ -338,17 +337,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return double.TryParse(string_0, out _);
         }
 
-        private void Method3(CamCanvas wpfcommonCanvas_1, BevelOffsetInput bevelOffsetInput_1, double double_6, BevelCuttingSequence bevelCuttingSequence_0)
+        private void InitializeCuttingSequence(BevelCuttingSequence? cuttingSequence)
         {
             bool_0 = true;
             bool_1 = true;
             bool_2 = true;
-            BevelOffsetInput = bevelOffsetInput_1;
-            double_0 = double_6;
-            wpfcommonCanvas_0 = wpfcommonCanvas_1;
-            configuration_0 = wpfcommonCanvas_0.ConfigurationSettings;
             ucBevelCuttingSequence.Configuration = configuration_0;
-            BevelCuttingSequence sequence = bevelCuttingSequence_0 ?? wpfcommonCanvas_0.CuttingSequence;
+            BevelCuttingSequence? sequence = cuttingSequence ?? wpfcommonCanvas_0.CuttingSequence;
             if (sequence != null)
             {
                 ucBevelCuttingSequence.CuttingSequence = new BevelCuttingSequence(sequence.First, sequence.Second, sequence.Third);
@@ -377,13 +372,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 if (!Method15())
                 {
-                    await ShowInvalidBevel().ConfigureAwait(false);
+                    await ShowInvalidBevel().ConfigureAwait(true);
                     return;
                 }
 
                 BevelScopePreview.Operation preview = ddlMode.SelectedIndex == 2 ? BevelScopePreview.Operation.AllEdges : BevelScopePreview.Operation.InnerEdge;
                 CommonEnums.ApplyOperationMode scope = await wpfcommonCanvas_0.SelectPartScope(CommonEnums.ApplyOperationMode.Cancel, preview,
-                    TopLevel.GetTopLevel(this) as Window).ConfigureAwait(false);
+                    TopLevel.GetTopLevel(this) as Window).ConfigureAwait(true);
                 if (scope == CommonEnums.ApplyOperationMode.Cancel || closePending)
                 {
                     return;
@@ -406,23 +401,23 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void method_7(TextBlock label, Control control, string resourceName)
+        private void FocusProperty(TextBlock label, Control control, string resourceName)
         {
             _ = control.Focus();
-            method_8(label, resourceName);
+            HighlightProperty(label, resourceName);
         }
 
-        private void method_8(TextBlock selected, string resourceName)
+        private void HighlightProperty(TextBlock selected, string resourceName)
         {
             foreach (TextBlock label in new[] { tbTopAngle, tbTopHeight, tbSideHeight, tbBottomAngle, tbBottomHeight, tbMode })
             {
                 label.Classes.Set("bevel-focused", label == selected);
             }
 
-            tbPropertyName.Text = Resources[resourceName].ToString();
+            tbPropertyName.Text = Resources[resourceName]?.ToString();
         }
 
-        private void txtBottomHeight_TextChanged(object? sender, TextChangingEventArgs e)
+        private void OnBevelTextChanging(object? sender, TextChangingEventArgs e)
         {
             Method5(bool_7: false);
             if (Method10())
@@ -438,7 +433,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 return false;
             }
-            if (txtTopAngle != null && txtTopHeight != null && txtSideHeight != null && txtBottomAngle != null && txtBottomHeight != null && ddlMode != null && configuration_0 != null)
+            if (txtTopAngle != null && txtTopHeight != null && txtSideHeight != null && txtBottomAngle != null && txtBottomHeight != null && ddlMode != null)
             {
                 int_0 = ddlMode.SelectedIndex;
                 double num = txtTopAngle.Text.ConvertToDoubleSafe();
@@ -461,10 +456,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         double_2 = num3;
                         double_5 = num4;
                         double_3 = double_0 - (double_2 + double_5);
-                        if (txtSideHeight != null)
-                        {
-                            txtSideHeight.Text = double_3.RoundToSmallPrecision().ToString();
-                        }
+                        txtSideHeight.Text = double_3.RoundToSmallPrecision().ToString(CultureInfo.CurrentCulture);
                         return true;
                     }
                     txtBottomAngle.Text = double_4.ToString(CultureInfo.CurrentCulture);
@@ -480,11 +472,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             if (!closePending && (task_0 == null || task_0.IsCompleted))
             {
-                task_0 = method_12(bool_7);
+                task_0 = RefreshPreview(bool_7);
             }
         }
 
-        private async Task method_12(bool bool_7)
+        private async Task RefreshPreview(bool bool_7)
         {
             bool_3 = false;
             if (bool_7 && !Classes.Contains("touch"))
@@ -503,7 +495,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             };
             try
             {
-                await Task.Run(() => Method13(input)).ConfigureAwait(false);
+                await Task.Run(() => Method13(input)).ConfigureAwait(true);
                 if (closePending || bool_3)
                 {
                     return;
@@ -511,16 +503,21 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
                 if (!Method15())
                 {
-                    await ShowInvalidBevel().ConfigureAwait(false);
+                    await ShowInvalidBevel().ConfigureAwait(true);
                     return;
                 }
-                if (!await Method16().ConfigureAwait(false) || closePending)
+                if (!await Method16().ConfigureAwait(true) || closePending)
+                {
+                    return;
+                }
+
+                if (previewMeshes is not { } meshes)
                 {
                     return;
                 }
 
                 Method18();
-                foreach (SceneMesh item in list_1)
+                foreach (SceneMesh item in meshes)
                 {
                     viewPort.AddMesh(item, CurrentMaterial);
                 }
@@ -535,7 +532,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             finally
             {
-                list_1?.Clear();
+                previewMeshes = null;
                 if (closePending)
                 {
                     Dispatcher.UIThread.Post(() => Finished?.Invoke());
@@ -559,7 +556,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private Task ShowInvalidBevel()
         {
             bool topFailed = !Preview3DBevelHelper.IsTopBevelProper;
-            string message = topFailed
+            string? message = topFailed
                 ? BevelOffsetLimit.GetTooSmallOffsetMessage(BevelCuttingType.Top, double_2, double_1)
                 : BevelOffsetLimit.GetTooSmallOffsetMessage(BevelCuttingType.Bottom, double_5, double_4);
             message ??= CommonFunction.GetUIMessage(topFailed
@@ -575,7 +572,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private async Task<bool> Method16()
         {
-            return !bool_1 ? bool_2 : Preview3DBevelHelper.ValidAdjacentEdges || await ConfirmBevelDistortion().ConfigureAwait(false);
+            return !bool_1 ? bool_2 : Preview3DBevelHelper.ValidAdjacentEdges || await ConfirmBevelDistortion().ConfigureAwait(true);
         }
 
         private async Task<bool> ConfirmBevelDistortion()
@@ -584,7 +581,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 CommonFunction.GetUIMessage("DO_YOU_WANT_TO_CONTINUE");
             DialogMessage confirmation = new(message, MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
                 CommonFunction.GetUIMessage("DO_NOT_SHOW_THIS_MESSAGE_AGAIN"));
-            await ShowMessage(confirmation).ConfigureAwait(false);
+            await ShowMessage(confirmation).ConfigureAwait(true);
             bool_2 = confirmation.Outcome == CommonEnums.MessageBoxResult.Yes;
             bool_1 = !confirmation.IsDoNotShowChecked;
             return bool_2;
@@ -618,7 +615,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void Method19()
         {
-            list_1 = Preview3DBevelHelper.Get3DMeshGeometries();
+            previewMeshes = Preview3DBevelHelper.Get3DMeshGeometries();
         }
 
         private void Method21()

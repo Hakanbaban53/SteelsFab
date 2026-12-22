@@ -23,6 +23,7 @@ using ConnectPartsAutomaticallyCommand = SteelsCAM.CadCam.Command.ConnectPartsAu
 using ConnectPartsManuallyCommand = SteelsCAM.CadCam.Command.ConnectPartsManuallyCommand;
 using ConnectingResult = SteelsCAM.CadCam.Command.ConnectingResult;
 using ConnectionStrategyInput = SteelsCAM.CadCam.Command.ConnectionStrategyInput;
+using CornerToCornerConnectionStrategyInput = SteelsCAM.CadCam.Command.CornerToCornerConnectionStrategyInput;
 using IConnectionStrategy = SteelsCAM.CadCam.Command.IConnectionStrategy;
 using ModifyLeadOnCanvasCommand = SteelsCAM.CadCam.Command.ModifyLeadOnCanvasCommand;
 using SplineEntity = netDxf.Entities.Spline;
@@ -36,6 +37,62 @@ namespace SteelsCAM.Tests
 {
     public sealed class CadGeometryTests
     {
+        [Fact]
+        public void ConnectionBoundarySplitsAtTheGuideEndpointWithoutChangingTheSourceLine()
+        {
+            UnitPoint start = new(0, 0);
+            UnitPoint join = new(4, 0);
+            UnitPoint end = new(10, 0);
+            LineTool boundary = LineTool.GetLine(new LineParameter(start, end));
+            LineTool guide = LineTool.GetLine(new LineParameter(join, new UnitPoint(4, 5)));
+            LineTool separate = LineTool.GetLine(new LineParameter(new UnitPoint(12, 0), new UnitPoint(12, 5)));
+
+            List<IDrawObject> pieces = ConnectPartCommandHelper.SplitBoundaryAtConnection(boundary, guide, separate, 0.01, out UnitPoint oppositeEnd);
+
+            Assert.Collection(pieces,
+                first => Assert.Equal((start, join), (ShapeHelper.GetStartPoint(first), ShapeHelper.GetEndPoint(first))),
+                second => Assert.Equal((join, end), (ShapeHelper.GetStartPoint(second), ShapeHelper.GetEndPoint(second))));
+            Assert.Equal(end, oppositeEnd);
+            Assert.Equal(start, boundary.LineParam.StartPoint);
+            Assert.Equal(end, boundary.LineParam.EndPoint);
+        }
+
+        [Fact]
+        public void ConnectionBoundaryWithNoMeetingPointOrAnUnsupportedLineTypeProducesNoSplit()
+        {
+            UnitPoint start = new(0, 0);
+            UnitPoint end = new(10, 0);
+            LineTool boundary = LineTool.GetLine(new LineParameter(start, end));
+            LineTool first = LineTool.GetLine(new LineParameter(new UnitPoint(2, 1), new UnitPoint(2, 5)));
+            LineTool second = LineTool.GetLine(new LineParameter(new UnitPoint(6, 1), new UnitPoint(6, 5)));
+            LineToolExtended extended = LineToolExtended.GetLine(new LineExtendedParameter(start, end));
+
+            Assert.Empty(ConnectPartCommandHelper.SplitBoundaryAtConnection(boundary, first, second, 0.01, out UnitPoint noMeetingPoint));
+            Assert.True(noMeetingPoint.IsNull);
+            Assert.Empty(ConnectPartCommandHelper.SplitBoundaryAtConnection(extended, first, second, 0.01, out UnitPoint unsupportedMeetingPoint));
+            Assert.True(unsupportedMeetingPoint.IsNull);
+        }
+
+        [Fact]
+        public void ArcConnectionBoundaryUsesTheSecondGuideAndRejectsGuidesOutsideTheArc()
+        {
+            UnitPoint center = new(0, 0);
+            ArcTool boundary = ArcTool.GetArc(new ArcParameter(center, 10, 0, 180));
+            UnitPoint firstJoint = new(6, 8);
+            UnitPoint secondJoint = new(-6, 8);
+            LineTool first = LineTool.GetLine(new LineParameter(firstJoint, new UnitPoint(6, 20)));
+            LineTool second = LineTool.GetLine(new LineParameter(secondJoint, new UnitPoint(-6, 20)));
+            LineTool separate = LineTool.GetLine(new LineParameter(new UnitPoint(11, 0), new UnitPoint(11, 5)));
+
+            List<IDrawObject> pieces = ConnectPartCommandHelper.SplitBoundaryAtConnection(boundary, first, second, 0.01, out UnitPoint oppositeEnd);
+
+            Assert.Equal(2, pieces.Count);
+            Assert.All(pieces, piece => Assert.True(ArcHelper.IsPointOnArc(Assert.IsType<ArcTool>(piece).ArcParam, secondJoint, 0.01)));
+            Assert.Equal(boundary.ArcParam.EndPoint, oppositeEnd);
+            Assert.Empty(ConnectPartCommandHelper.SplitBoundaryAtConnection(boundary, separate, separate, 0.01, out UnitPoint noMeetingPoint));
+            Assert.True(noMeetingPoint.IsNull);
+        }
+
         /// <summary>Verifies that missing parts sort before defined parts.</summary>
         [Fact]
         public void CamShapeAreaComparerOrdersMissingParts()
@@ -57,6 +114,43 @@ namespace SteelsCAM.Tests
             Assert.Contains(point, points);
             Assert.Contains(new UnitPoint(double.NaN, double.NaN), points);
             Assert.DoesNotContain(new UnitPoint(10.000001, 20), points);
+        }
+
+        [Fact]
+        public void ReadOnlyDrawingBatchesAreIndexedAndRecordedForUndo()
+        {
+            DataModel drawing = new();
+            ICanvasLayer layer = drawing.ActiveLayer;
+            drawing.UndoRedoBuffer.EnableCapture();
+            drawing.AddObjects(layer, null);
+            drawing.AddObjects(layer, []);
+            Assert.Empty(layer.Objects);
+            Assert.False(drawing.CanUndo());
+
+            LineTool first = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(10, 0)));
+            LineTool second = LineTool.GetLine(new LineParameter(new UnitPoint(0, 20), new UnitPoint(10, 20)));
+            IReadOnlyList<IDrawObject> batch = Array.AsReadOnly<IDrawObject>([first, second]);
+            drawing.AddObjects(layer, batch);
+
+            Assert.Equal(batch, layer.Objects);
+            Assert.Same(layer, first.ShapeParam.Layer);
+            Assert.Same(first, Assert.Single(layer.RTree.Search(5, 0, 0.1)).Data);
+            Assert.True(drawing.CanUndo());
+        }
+
+        [Fact]
+        public void RectangleIntersectionReturnsLineAndCurveIndicesAndSkipsOtherShapes()
+        {
+            RectangleF rectangle = new(0, 0, 6, 4);
+            GuideTool guide = GuideTool.GetGuide(new GuideParameter());
+            LineTool crossing = LineTool.GetLine(new LineParameter(new UnitPoint(-1, 1), new UnitPoint(8, 1)));
+            CurveTool curve = CurveTool.GetCurve(new CurveParameter(new UnitPoint(5, 0), 2, 0, 90));
+            LineTool outside = LineTool.GetLine(new LineParameter(new UnitPoint(-1, 7), new UnitPoint(8, 7)));
+            IReadOnlyList<IDrawObject> drawing = [guide, crossing, curve, outside];
+
+            Assert.Equal([1, 2], ShapeHelper.GetIndicesRectangleLineCurveIntersectionOnly(rectangle, drawing));
+            Assert.Equal(1, Assert.Single(ShapeHelper.GetIndicesRectangleLineCurveIntersectionOnly(rectangle, drawing, bool0: true)));
+            Assert.Empty(ShapeHelper.GetIndicesRectangleLineCurveIntersectionOnly(rectangle, [guide, outside]));
         }
 
         [Fact]
@@ -113,7 +207,7 @@ namespace SteelsCAM.Tests
             Assert.Null(ShapeHelper.GetStartPointEndPointPair(guide));
             Assert.Null(ShapeHelper.GetStartPointEndPointPair(null));
 
-            List<List<IDrawObject>> groups = ConnectionHelper.GetConnectedObjectsCollection(0.001, [first, guide, second]);
+            IReadOnlyList<List<IDrawObject>> groups = ConnectionHelper.GetConnectedObjectsCollection(0.001, [first, guide, second]);
 
             Assert.Collection(groups,
                 chain => Assert.Equal(new IDrawObject[] { first, second }, chain),
@@ -555,6 +649,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Checks that the readout matches the geometry and uses the numeric culture.</summary>
         [Fact]
         public void LineMeasurementsUseTheSameLengthAndAngleSource()
         {
@@ -562,9 +657,21 @@ namespace SteelsCAM.Tests
 
             Assert.Equal(1076.406, line.LineParam.Length, 3);
             Assert.Equal(2.929, line.LineParam.Angle, 3);
-            string info = line.GetInfoAsString();
-            Assert.Contains(line.LineParam.Length.ToString("0.000", Thread.CurrentThread.CurrentUICulture), info);
-            Assert.Contains(line.LineParam.Angle.ToString("0.000", Thread.CurrentThread.CurrentUICulture), info);
+            CultureInfo original = CultureInfo.CurrentCulture;
+            CultureInfo originalUi = CultureInfo.CurrentUICulture;
+            try
+            {
+                CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("de-DE");
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
+                string info = line.GetInfoAsString();
+                Assert.Contains("1076,406", info, StringComparison.Ordinal);
+                Assert.Contains("2,929", info, StringComparison.Ordinal);
+            }
+            finally
+            {
+                CultureInfo.CurrentCulture = original;
+                CultureInfo.CurrentUICulture = originalUi;
+            }
         }
 
         [Fact]
@@ -580,6 +687,17 @@ namespace SteelsCAM.Tests
             Assert.Equal(new UnitPoint(10, 5), error.GetCenterPoint());
             Assert.Equal(new UnitPoint(0, 0), error.GetNearestPointOnShape(new UnitPoint(-1, -1), CommonEnums.eNearestPointType.NearestMidPoint));
             Assert.Equal(string.Empty, error.GetInfoAsString());
+        }
+
+        /// <summary>Checks rectangle containment and validation of a missing candidate.</summary>
+        [Fact]
+        public void RectangleContainmentRequiresACandidate()
+        {
+            RectangleLight bounds = new(0, 0, 20, 20);
+            RectangleLight candidate = new(2, 3, 4, 5);
+
+            Assert.True(bounds.Contains(candidate));
+            _ = Assert.Throws<ArgumentNullException>("rectangleLight0", () => bounds.Contains(null!));
         }
 
         [Fact]
@@ -826,15 +944,21 @@ namespace SteelsCAM.Tests
             LineParameter separate = new(new UnitPoint(-1, 5), new UnitPoint(130, 5));
             ConnectionIntersectionProbe probe = new(polyline);
 
-            List<UnitPoint> intersections = probe.Read(crossing);
+            IReadOnlyList<UnitPoint> intersections = probe.Read(crossing);
 
             Assert.Equal(Enumerable.Range(0, 128).Select(index => new UnitPoint(index + 0.5, 0)), intersections);
             Assert.Empty(probe.Read(separate));
+
+            UnitPoint nearest = UnitPoint.Empty;
+            Assert.True(ConnectPartCommandHelper.GetIntersectingPoint(polyline, crossing, new UnitPoint(83.6, 0), ref nearest));
+            Assert.Equal(new UnitPoint(83.5, 0), nearest);
+            Assert.False(ConnectPartCommandHelper.GetIntersectingPoint(polyline, separate, new UnitPoint(83.6, 0), ref nearest));
+            Assert.Equal(new UnitPoint(83.5, 0), nearest);
         }
 
         private sealed class ConnectionIntersectionProbe(PolyLineTool polyline) : IConnectionStrategy(new ConnectionStrategyInput())
         {
-            internal List<UnitPoint> Read(LineParameter line)
+            internal IReadOnlyList<UnitPoint> Read(LineParameter line)
             {
                 return GetIntersectingPoint(polyline, line);
             }
@@ -1419,6 +1543,45 @@ namespace SteelsCAM.Tests
             Assert.NotNull(lines);
             Assert.Equal(2, lines.Count);
             Assert.False(keepFirstEdge);
+            Assert.Equal(from, lines[0].LineParam.StartPoint);
+            Assert.Equal(to, lines[0].LineParam.EndPoint);
+            Assert.Equal(new UnitPoint(30, 12), lines[1].LineParam.StartPoint);
+            Assert.Equal(new UnitPoint(10, 12), lines[1].LineParam.EndPoint);
+        }
+
+        [Fact]
+        public void AutomaticCornerConnectionUpdatesCornersOnlyAfterFindingTwoDistinctGuides()
+        {
+            UnitPoint from = new(10, 10);
+            UnitPoint to = new(30, 10);
+            LineTool firstPrevious = ConnectionTestLine(10, 20, 10, 10);
+            LineTool firstNext = ConnectionTestLine(10, 10, 0, 10);
+            LineTool secondPrevious = ConnectionTestLine(40, 10, 30, 10);
+            LineTool secondNext = ConnectionTestLine(30, 10, 30, 20);
+            LineTool firstContact = ConnectionTestLine(10, 20, 10, 10);
+            LineTool secondContact = ConnectionTestLine(30, 10, 30, 20);
+            List<IDrawObject> firstCorner = [firstPrevious, firstNext];
+            List<IDrawObject> secondCorner = [secondPrevious, secondNext];
+            CornerToCornerConnection strategy = new(new CornerToCornerConnectionStrategyInput
+            {
+                CamCanvas = new CadCam.Canvases.CamCanvas()
+            });
+
+            Assert.Null(strategy.GetConnectingLinesFromPointsV3(from, to, 0,
+                firstNext.LineParam.StartPoint, firstNext.LineParam.EndPoint, firstPrevious.LineParam.EndPoint, firstPrevious.LineParam.StartPoint,
+                firstNext.LineParam.Angle, firstPrevious.LineParam.Angle, firstCorner, secondCorner, [firstContact], [secondContact], out _));
+            Assert.Same(firstPrevious, firstCorner[0]);
+            Assert.Same(secondNext, secondCorner[1]);
+
+            IReadOnlyList<LineTool>? lines = strategy.GetConnectingLinesFromPointsV3(from, to, 2,
+                firstNext.LineParam.StartPoint, firstNext.LineParam.EndPoint, firstPrevious.LineParam.EndPoint, firstPrevious.LineParam.StartPoint,
+                firstNext.LineParam.Angle, firstPrevious.LineParam.Angle, firstCorner, secondCorner, [firstContact], [secondContact], out bool keepFirstEdge);
+
+            Assert.NotNull(lines);
+            Assert.Equal(2, lines.Count);
+            Assert.False(keepFirstEdge);
+            Assert.Same(firstContact, firstCorner[0]);
+            Assert.Same(secondContact, secondCorner[1]);
             Assert.Equal(from, lines[0].LineParam.StartPoint);
             Assert.Equal(to, lines[0].LineParam.EndPoint);
             Assert.Equal(new UnitPoint(30, 12), lines[1].LineParam.StartPoint);

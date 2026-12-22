@@ -195,7 +195,7 @@ namespace SteelsCAM.CadCam
             {
                 return string_0;
             }
-            List<string> allExtensions = CommonConstants.FileExtension.GetAllExtensions();
+            IReadOnlyList<string> allExtensions = CommonConstants.FileExtension.GetAllExtensions();
             return allExtensions != null && allExtensions.Count != 0
                 ? allExtensions.Any(text => text.ToLowerInvariant().Trim() == string_1.ToLowerInvariant().Trim())
                     ? Path.GetFileNameWithoutExtension(string_0)

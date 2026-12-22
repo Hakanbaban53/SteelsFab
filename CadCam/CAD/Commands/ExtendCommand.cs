@@ -215,6 +215,8 @@ namespace SteelsCAM.CadCam.Command
                             list2.ForEach(list_0.Add);
                             continue;
                         }
+                    default:
+                        break;
                 }
                 UnitPoint[] polylinePoints = drawObject.GetPolylinePoints(isAllPoints: true);
                 List<UnitPoint> list3;
@@ -303,6 +305,8 @@ namespace SteelsCAM.CadCam.Command
                             }
                             break;
                         }
+                    default:
+                        break;
                 }
                 if (num != 0)
                 {
@@ -433,6 +437,8 @@ namespace SteelsCAM.CadCam.Command
                             }
                             break;
                         }
+                    default:
+                        break;
                 }
                 if (num > 0 && (iP.IsEqual(selectedCurveParam.StartPoint) || iP.IsEqual(selectedCurveParam.EndPoint)))
                 {

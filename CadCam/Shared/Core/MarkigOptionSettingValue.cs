@@ -29,6 +29,7 @@ namespace SteelsCAM.CadCam
 
         public static MarkigOptionSettingValue GetDefaultSettingValue(ConfigMeasurementUnitConverter configMeasurementUnitConverter0)
         {
+            ArgumentNullException.ThrowIfNull(configMeasurementUnitConverter0);
             MarkigOptionSettingValue markigOptionSettingValue = new()
             {
                 MarkDrillingPoint = (configMeasurementUnitConverter0.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 30.0 : configMeasurementUnitConverter0.GetConvertedValue(30.0),

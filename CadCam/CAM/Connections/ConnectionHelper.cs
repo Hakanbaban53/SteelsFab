@@ -59,7 +59,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static List<List<IDrawObject>> GetConnectedObjectsCollection(double double0, List<IDrawObject> list0)
+        public static IReadOnlyList<List<IDrawObject>> GetConnectedObjectsCollection(double double0, List<IDrawObject> list0)
         {
             ArgumentNullException.ThrowIfNull(list0);
             IDrawObject? drawObject = null;

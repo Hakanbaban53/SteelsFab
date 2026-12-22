@@ -92,7 +92,7 @@ namespace SteelsCAM.CadCam
             {
                 double_0 = num / 2.0;
             }
-            List<List<IDrawObject>> connectedObjectsCollection = ConnectionHelper.GetConnectedObjectsCollection(double_0, list3);
+            IReadOnlyList<List<IDrawObject>> connectedObjectsCollection = ConnectionHelper.GetConnectedObjectsCollection(double_0, list3);
             if (connectedObjectsCollection.IsNullOrEmpty())
             {
                 return list;

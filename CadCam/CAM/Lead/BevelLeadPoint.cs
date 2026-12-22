@@ -304,11 +304,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                if (idrawObject_0 is not CurveTool)
+                if (idrawObject_0 is not CurveTool curveTool)
                 {
                     throw new NotImplementedException();
                 }
-                Method15(idrawObject_0 as CurveTool, leadPoint_0, configuration_0);
+                Method15(curveTool, leadPoint_0, configuration_0);
             }
             MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_1, bevelCuttingType_0);
             leadPoint_0.LoPointOnShape = unitPoint_1;
@@ -318,11 +318,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                if (idrawObject_1 is not CurveTool)
+                if (idrawObject_1 is not CurveTool curveTool2)
                 {
                     throw new NotImplementedException();
                 }
-                Method19(idrawObject_1 as CurveTool, leadPoint_0, configuration_0);
+                Method19(curveTool2, leadPoint_0, configuration_0);
             }
             if (bool_1 && LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint_0, list_1) && func_0 != null)
             {
@@ -355,11 +355,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                if (idrawObject_0 is not CurveTool)
+                if (idrawObject_0 is not CurveTool curveTool)
                 {
                     throw new NotImplementedException();
                 }
-                Method16(idrawObject_0 as CurveTool, leadPoint_0, configuration_0);
+                Method16(curveTool, leadPoint_0, configuration_0);
             }
             MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_1, bevelCuttingType_0);
             leadPoint_0.LoPointOnShape = unitPoint_1;
@@ -369,11 +369,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                if (idrawObject_1 is not CurveTool)
+                if (idrawObject_1 is not CurveTool curveTool2)
                 {
                     throw new NotImplementedException();
                 }
-                Method20(idrawObject_1 as CurveTool, leadPoint_0, configuration_0);
+                Method20(curveTool2, leadPoint_0, configuration_0);
             }
             if (bool_1 && LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint_0, list_1) && func_0 != null)
             {

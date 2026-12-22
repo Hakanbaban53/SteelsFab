@@ -1516,7 +1516,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 return null;
             }
             bool flag = LoopHelper.HasLoops(closeShapeTool_0);
-            List<IDrawObject> multipleLastCutEdgeClickOrder = LastCutEdgeHelper.GetMultipleLastCutEdgeClickOrder(bevelCuttingType_0, MMultipleLastCutEdgeClickOrder);
+            IReadOnlyList<IDrawObject> multipleLastCutEdgeClickOrder = LastCutEdgeHelper.GetMultipleLastCutEdgeClickOrder(bevelCuttingType_0, MMultipleLastCutEdgeClickOrder);
             List<IDrawObject> list_ = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects];
             if (flag)
             {
@@ -1526,7 +1526,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     list_ = list;
                 }
             }
-            List<List<List<IDrawObject>>> list2 = LastCutEdgeHelper.ArrangeShapesAsPerMultipleLastCut(list_, multipleLastCutEdgeClickOrder);
+            IReadOnlyList<List<List<IDrawObject>>> list2 = LastCutEdgeHelper.ArrangeShapesAsPerMultipleLastCut(list_, multipleLastCutEdgeClickOrder);
             if (list2 != null && list2.Count != 0)
             {
                 List<List<IDrawObject>> list3 = list2[0];

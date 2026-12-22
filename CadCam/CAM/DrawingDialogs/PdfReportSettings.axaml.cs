@@ -49,6 +49,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
         {
             base.OnPropertyChanged(change);
+            ArgumentNullException.ThrowIfNull(change);
             if (change.Property == DrawingShapeProperty || change.Property == DrawingShapesProperty)
             {
                 RefreshPreview();

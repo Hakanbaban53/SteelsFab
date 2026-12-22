@@ -80,7 +80,7 @@ namespace SteelsCAM.CadCam.Canvases
         public DelegateShowDrawingInputControl? ShowDrawingInputControl;
 
         public DelegateHideDrawingInputControl? HideDrawingInputControl;
-        private ICommand icommand_1;
+        private ICommand? icommand_1;
         private DataModel dataModel_0;
         private bool bool_4 = true;
         private DateTime lastMouseMoveErrorUtc;
@@ -93,8 +93,6 @@ namespace SteelsCAM.CadCam.Canvases
 
         protected IDrawObject currentBevelCamShape;
 
-
-        protected FrmInputDialog MFormInputDialog;
 
         public CommonEnums.eShape MCurrentShape { get; set; }
 
@@ -109,9 +107,9 @@ namespace SteelsCAM.CadCam.Canvases
 
         public Configuration ObjConfiguration = Configuration.GetConfigurationCloned();
 
-        public SelectionRectangle MSelectionRectangle { get; set; }
+        public SelectionRectangle? MSelectionRectangle { get; set; }
 
-        public ISnapPoint SnapPoint;
+        public ISnapPoint? SnapPoint { get; set; }
 
         public ResourceManager objResourceManager { get; set; } = CustomResourceManager.CResourceManager();
 
@@ -171,7 +169,7 @@ namespace SteelsCAM.CadCam.Canvases
 
         internal DrawingKeyModifiers InputModifiers => DirectXCanvas?.CanvasD2D.InputModifiers ?? DrawingKeyModifiers.None;
 
-        public ICommand PreviousCommand { get; protected set; }
+        public ICommand? PreviousCommand { get; protected set; }
 
         public ICommand CurrentCommand
         {
@@ -228,14 +226,14 @@ namespace SteelsCAM.CadCam.Canvases
         }
 
         [field: CompilerGenerated]
-        public ISnapPoint SuggestedSnapPoint
+        public ISnapPoint? SuggestedSnapPoint
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
         }
 
-        public SelectionRectangle SelectionRectangle
+        public SelectionRectangle? SelectionRectangle
         {
             get => MSelectionRectangle; set => MSelectionRectangle = value;
         }
@@ -586,18 +584,18 @@ namespace SteelsCAM.CadCam.Canvases
             if (eShape0 == CommonEnums.eShape.Text)
             {
                 TextString selectedObject = new();
-                MFormInputDialog = new FrmInputDialog
+                FrmInputDialog dialog = new()
                 {
                     SelectedObject = selectedObject
                 };
-                _ = MFormInputDialog.ShowModal();
-                if (!MFormInputDialog.IsOkClicked)
+                _ = dialog.ShowModal();
+                if (!dialog.IsOkClicked)
                 {
                     SetCommand(CommonEnums.eCommandType.Select);
                     CurrentCommand = new NoneCommand();
                     return;
                 }
-                selectedObject = (TextString)MFormInputDialog.SelectedObject;
+                selectedObject = (TextString)dialog.SelectedObject;
                 Other1 = selectedObject.Text;
                 if (string.IsNullOrEmpty(selectedObject.Text))
                 {
@@ -2085,15 +2083,16 @@ namespace SteelsCAM.CadCam.Canvases
                 return;
             }
             Size size = Class1276.GetCadImageSize(string4);
-            SelectionRectangle = new SelectionRectangle(new UnitPoint(0.0, 0.0))
+            SelectionRectangle imagePlacement = new(new UnitPoint(0.0, 0.0))
             {
                 EndPoint = MousePoint + new UnitPoint(size.Width, size.Height)
             };
+            SelectionRectangle = imagePlacement;
             if (File.Exists(string4))
             {
                 if (Class1276.Smethod1(string4))
                 {
-                    (this as CadCanvas).AddCadImage(string4, SelectionRectangle.Selection());
+                    (this as CadCanvas).AddCadImage(string4, imagePlacement.Selection());
                 }
                 SelectionRectangle?.Reset();
                 SetCommand(new NoneCommand());
@@ -2864,7 +2863,7 @@ namespace SteelsCAM.CadCam.Canvases
             IsAnySnapPointActive = ConfigurationSettings.SnapPointSettings.IsAnySnapPointActive();
         }
 
-        public virtual SnapPointData? GetSnapPoint(UnitPoint mousePoint)
+        public virtual SnapPointData? FindSnapCandidate(UnitPoint mousePoint)
         {
             return null;
         }
@@ -2886,7 +2885,7 @@ namespace SteelsCAM.CadCam.Canvases
             SuggestedSnapPoint = null;
         }
 
-        private void Method35(ISnapPoint isnapPoint_2)
+        private void Method35(ISnapPoint? isnapPoint_2)
         {
             if (isnapPoint_2 != null && isnapPoint_2.IsAcquired)
             {
@@ -2897,11 +2896,9 @@ namespace SteelsCAM.CadCam.Canvases
 
         private ISnapPoint? Method36(UnitPoint unitPoint_1)
         {
-            return SuggestedSnapPoint == null
-                ? null
-                : SnapPointHelper.IsInsideSnapArea(SuggestedSnapPoint.SnapPoint, unitPoint_1, CoOrdinateSys.CurrentSnapHitWidth)
-                ? SuggestedSnapPoint
-                : null;
+            return SuggestedSnapPoint is { } suggested &&
+                SnapPointHelper.IsInsideSnapArea(suggested.SnapPoint, unitPoint_1, CoOrdinateSys.CurrentSnapHitWidth)
+                ? suggested : null;
         }
 
         private bool Method37()
@@ -2915,82 +2912,61 @@ namespace SteelsCAM.CadCam.Canvases
             {
                 return unitPoint_1;
             }
-            bool flag = false;
-            bool flag2 = false;
-            ISnapPoint snapPoint = SnapPoint;
+            bool acquireSnap = false;
+            bool retainNearbySnap = false;
+            ISnapPoint? previousSnap = SnapPoint;
             double currentSnapHitWidth = CoOrdinateSys.CurrentSnapHitWidth;
-            CommonEnums.eApplicationMode eApplicationMode = (this is not CadCanvas) ? CommonEnums.eApplicationMode.CAM : CommonEnums.eApplicationMode.CAD;
-            ISnapPoint? snapPoint2 = null;
+            ISnapPoint? candidateSnap = null;
             SuggestedSnapPoint = null;
-            SnapPointData? snapPointData = IsAnySnapPointActive ? GetSnapPoint(unitPoint_1) : null;
+            SnapPointData? snapPointData = IsAnySnapPointActive ? FindSnapCandidate(unitPoint_1) : null;
             if (snapPointData?.SnapPoint is { } candidate)
             {
                 SuggestedSnapPoint = candidate;
-                snapPoint2 = Method36(unitPoint_1);
-                if (snapPoint2 != null)
-                {
-                    SuggestedSnapPoint = null;
-                }
-                if (snapPointData.Mode == CommonEnums.SnapPointMode.NonCalculative)
+                candidateSnap = Method36(unitPoint_1);
+                if (candidateSnap != null || snapPointData.Mode == CommonEnums.SnapPointMode.NonCalculative)
                 {
                     SuggestedSnapPoint = null;
                 }
             }
-            snapPoint2 ??= (!SnapPointHelper.IsInsideSnapArea(OriginPoint, unitPoint_1, currentSnapHitWidth)) ? new GridSnapPoint(unitPoint_1) : ((SnapPointBase)new OriginSnapPoint(OriginPoint));
-            if (SnapPoint != null)
+            ISnapPoint activeSnap = candidateSnap ??
+                (SnapPointHelper.IsInsideSnapArea(OriginPoint, unitPoint_1, currentSnapHitWidth)
+                    ? new OriginSnapPoint(OriginPoint)
+                    : new GridSnapPoint(unitPoint_1));
+            if (SnapPoint is { } currentSnap)
             {
-                if (snapPoint2 != null)
+                bool newSnapIsGrid = activeSnap.Type == CommonEnums.SnapPointType.GridSnapPoint;
+                bool currentSnapIsGrid = currentSnap.Type == CommonEnums.SnapPointType.GridSnapPoint;
+                retainNearbySnap = !newSnapIsGrid && !currentSnapIsGrid &&
+                    SnapPointHelper.IsInsideSnapArea(currentSnap.SnapPoint, activeSnap.SnapPoint, currentSnapHitWidth);
+                if (retainNearbySnap ||
+                    (currentSnap.Type == activeSnap.Type && currentSnap.SnapPoint == activeSnap.SnapPoint))
                 {
-                    bool flag3 = snapPoint2.Type == CommonEnums.SnapPointType.GridSnapPoint;
-                    bool flag4 = SnapPoint.Type == CommonEnums.SnapPointType.GridSnapPoint;
-                    if (!flag3 && !flag4 && SnapPointHelper.IsInsideSnapArea(SnapPoint.SnapPoint, snapPoint2.SnapPoint, currentSnapHitWidth))
-                    {
-                        flag2 = true;
-                        snapPoint2 = SnapPoint;
-                    }
-                    if (snapPoint2.Type == SnapPoint.Type)
-                    {
-                        if (snapPoint2.SnapPoint != SnapPoint.SnapPoint)
-                        {
-                            SnapPoint = snapPoint2;
-                        }
-                    }
-                    else
-                    {
-                        if (!flag3)
-                        {
-                            flag = true;
-                        }
-                        SnapPoint = snapPoint2;
-                    }
+                    activeSnap = currentSnap;
                 }
                 else
                 {
-                    SnapPoint = snapPoint2;
+                    acquireSnap = !newSnapIsGrid && currentSnap.Type != activeSnap.Type;
                 }
             }
-            else
-            {
-                SnapPoint = snapPoint2;
-            }
-            unitPoint_1 = SnapPoint.SnapPoint;
-            if (flag)
+            SnapPoint = activeSnap;
+            UnitPoint snappedPoint = activeSnap.SnapPoint;
+            if (acquireSnap)
             {
                 if (DirectXCanvas != null)
                 {
-                    SnapPoint.IsAcquired = true;
-                    DirectXCanvas.ShowCursorImage(SnapPoint.SnapPoint, SnapPoint.Text);
+                    activeSnap.IsAcquired = true;
+                    DirectXCanvas.ShowCursorImage(activeSnap.SnapPoint, activeSnap.Text);
                 }
-                if (eApplicationMode == CommonEnums.eApplicationMode.CAD && Method37())
+                if (this is CadCanvas && Method37())
                 {
-                    TemporaryTrackSnapPointHelper.ToggleTrackingForSnap(this, SnapPoint);
+                    TemporaryTrackSnapPointHelper.ToggleTrackingForSnap(this, activeSnap);
                 }
             }
-            else if (!flag2)
+            else if (!retainNearbySnap)
             {
-                Method35(snapPoint);
+                Method35(previousSnap);
             }
-            return unitPoint_1;
+            return snappedPoint;
         }
 
         public List<CompositeDimensionTool> GetAllDimensionShapes()

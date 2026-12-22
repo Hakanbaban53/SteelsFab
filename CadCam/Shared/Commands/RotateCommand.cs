@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam.Command
         private class Class2090
         {
             [field: CompilerGenerated]
-            public string String_0
+            public required string String_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam.Command
             }
 
             [field: CompilerGenerated]
-            public Dictionary<int, LeadPoint> Dictionary_0
+            public required Dictionary<int, LeadPoint> Dictionary_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]

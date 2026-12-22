@@ -153,7 +153,7 @@ namespace SteelsCAM.CadCam
             camshapeTool0.UpdateMeasurementsAndLocation();
         }
 
-        public static void MirrorRemnantMarkText(double double0, CommonEnums.eFlipType eFlipType0, List<TextMarkTool> list0)
+        public static void MirrorRemnantMarkText(double double0, CommonEnums.eFlipType eFlipType0, IReadOnlyList<TextMarkTool> list0)
         {
             if (list0.IsNullOrEmpty())
             {
@@ -717,6 +717,7 @@ namespace SteelsCAM.CadCam
 
         public static int FindIndexForFlyCutCommand(ToolPath toolPath0, LeadPoint leadPoint0)
         {
+            ArgumentNullException.ThrowIfNull(toolPath0);
             for (int i = 0; i < toolPath0.Count; i++)
             {
                 LeadPoint leadPoint = toolPath0[i];

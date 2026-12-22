@@ -244,6 +244,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             UnitPoint iP = UnitPoint.Empty;
             UnitPoint iP2 = UnitPoint.Empty;
+            ArgumentNullException.ThrowIfNull(idrawObject0);
             if (idrawObject0.ObjectType == CommonEnums.eShape.Line && idrawObject1.ObjectType == CommonEnums.eShape.Line)
             {
                 int num = IntersectionHelper.LineLineIntersection((idrawObject0 as LineTool).LineParam, (idrawObject1 as LineTool).LineParam, CommonConstants.IntersectionTestTolerance, ref iP);
@@ -464,7 +465,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return possibleCloseShape;
         }
 
-        public static List<CloseShapeTool> GetUsedOuterCloseShapes(CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1)
+        public static IReadOnlyList<CloseShapeTool> GetUsedOuterCloseShapes(CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1)
         {
             ArgumentNullException.ThrowIfNull(closeShapeTool0);
             List<IDrawObject> list_ = closeShapeTool0.CloseShapeParam.DrawingObjects.CloneWithSameId();

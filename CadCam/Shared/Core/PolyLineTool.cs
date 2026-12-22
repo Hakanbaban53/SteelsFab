@@ -1,8 +1,8 @@
 using System;
+using System.Globalization;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Threading;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CommonResources;
@@ -96,7 +96,7 @@ namespace SteelsCAM.CadCam
             string text = CustomResourceManager.GetUIMessage("POLY_LINE") + ":";
             for (int i = 0; i < PolyLineParam.PolylinePoints.Count; i++)
             {
-                text += string.Format(System.Globalization.CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("POINT") + i + "={0} : {1} ", PolyLineParam.PolylinePoints[i].X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PolyLineParam.PolylinePoints[i].Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
+                text += string.Format(CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("POINT") + i + "={0} : {1} ", PolyLineParam.PolylinePoints[i].X.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), PolyLineParam.PolylinePoints[i].Y.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture));
             }
             return text;
         }
@@ -113,7 +113,7 @@ namespace SteelsCAM.CadCam
             }
             for (int i = 0; i < list.Count; i++)
             {
-                text += string.Format(System.Globalization.CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("POINT") + i + "={0} : {1} ", list[i].X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), list[i].Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
+                text += string.Format(CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("POINT") + i + "={0} : {1} ", list[i].X.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), list[i].Y.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture));
             }
             return text;
         }

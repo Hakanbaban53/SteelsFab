@@ -1,7 +1,6 @@
 using System;
 using System.ComponentModel;
 using System.Globalization;
-using System.Threading;
 
 namespace SteelsCAM.CadCam
 {
@@ -12,16 +11,17 @@ namespace SteelsCAM.CadCam
             return sourceType == typeof(string) || base.CanConvertFrom(context, sourceType);
         }
 
-        public override object ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object value)
+        public override object? ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object value)
         {
+            CultureInfo numberCulture = culture ?? CultureInfo.CurrentCulture;
             if (value is not string)
             {
-                return base.ConvertFrom(context, Thread.CurrentThread.CurrentUICulture, value);
+                return base.ConvertFrom(context, numberCulture, value);
             }
             double num;
             try
             {
-                num = Convert.ToSingle(value, Thread.CurrentThread.CurrentUICulture);
+                num = Convert.ToSingle(value, numberCulture);
             }
             catch (FormatException innerException)
             {
@@ -30,12 +30,13 @@ namespace SteelsCAM.CadCam
             return num is < -36000.0 or > 36000.0 ? throw new FormatException("ROTATION_VALUE_MESSAGE") : (object)num;
         }
 
-        public override object ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType)
+        public override object? ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType)
         {
             ArgumentNullException.ThrowIfNull(destinationType);
+            CultureInfo numberCulture = culture ?? CultureInfo.CurrentCulture;
             return destinationType == typeof(string)
-                ? ((double)Convert.ToSingle(value, Thread.CurrentThread.CurrentUICulture)).ToString(CultureInfo.CurrentCulture)
-                : base.ConvertTo(context, Thread.CurrentThread.CurrentUICulture, value, destinationType);
+                ? ((double)Convert.ToSingle(value, numberCulture)).ToString(numberCulture)
+                : base.ConvertTo(context, numberCulture, value, destinationType);
         }
     }
 }

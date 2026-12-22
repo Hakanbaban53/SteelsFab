@@ -807,6 +807,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public List<LeadPoint> FindAllLeadPoint(IDrawObject idrawObject0)
         {
+            ArgumentNullException.ThrowIfNull(idrawObject0);
             return _originalDrawingObjectsEx.TryGetValue(idrawObject0.Id, out List<LeadPoint>? value) ? [.. value] : [];
         }
 
@@ -970,9 +971,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LeadHelper.Smethod98(bevelCloseShapeLeadPoint, bevelCloseShapeLeadPoint.OriginalSideCloseShape, CommonEnums.eOperationMode.Cutting);
                 }
-                else if (leadPoint_0 is OuterCloseShapeLeadPoint)
+                else if (leadPoint_0 is OuterCloseShapeLeadPoint outerCloseShapeLeadPoint)
                 {
-                    LeadHelper.Smethod99(leadPoint_0 as OuterCloseShapeLeadPoint, leadPoint_0.OriginalDrawObject as CloseShapeTool, CommonEnums.eOperationMode.MicroJoint);
+                    LeadHelper.Smethod99(outerCloseShapeLeadPoint, leadPoint_0.OriginalDrawObject as CloseShapeTool, CommonEnums.eOperationMode.MicroJoint);
                 }
                 (leadPoint_0.OriginalDrawObject as CloseShapeTool).LeadPoint = null;
                 leadPoint_0.CamShape.InvalidateOverlayGeometry();

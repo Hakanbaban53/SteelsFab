@@ -171,6 +171,8 @@ namespace SteelsCAM.CadCam.Command
                 case CurveParameter arc: arc.EndPoint = point; break;
                 case EllipseParameter ellipse when start: ellipse.StartAngleR = LineHelper.LineAngleR(ellipse.CenterPoint, point, 0); break;
                 case EllipseParameter ellipse: ellipse.EndAngleR = LineHelper.LineAngleR(ellipse.CenterPoint, point, 0); break;
+                default:
+                    break;
             }
         }
 

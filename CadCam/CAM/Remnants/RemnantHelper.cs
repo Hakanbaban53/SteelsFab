@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam
         internal class Class2260
         {
             [field: CompilerGenerated]
-            public CloseShapeTool CloseShapeTool_0
+            public required CloseShapeTool CloseShapeTool_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -25,7 +25,7 @@ namespace SteelsCAM.CadCam
             }
 
             [field: CompilerGenerated]
-            public List<CloseShapeTool> List_0
+            public required List<CloseShapeTool> List_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -1060,7 +1060,7 @@ namespace SteelsCAM.CadCam
                 : stockSheetInfo is not StockUsedSheetInfo stockUsedSheetInfo_ ? null : StockHelper.CreateUsedPortionTools(stockUsedSheetInfo_);
         }
 
-        public static List<RemnantTool> ResolveRemnants(RemnantTool? remnantTool0, List<RemnantTool>? list0, List<UsedPortionTool> list1, RectangleF rectangleF0, double double1)
+        public static List<RemnantTool> ResolveRemnants(RemnantTool? remnantTool0, IReadOnlyList<RemnantTool>? list0, List<UsedPortionTool> list1, RectangleF rectangleF0, double double1)
         {
             List<RemnantTool> list = [];
             if (remnantTool0 != null)
@@ -1860,7 +1860,7 @@ namespace SteelsCAM.CadCam
 
         internal static CloseShapeTool? Smethod61(RectangleF rectangleF_0, List<CloseShapeTool> list_0)
         {
-            List<UnitPoint> boundingBoxPoints = RectangleHelper.GetBoundingBoxPoints(rectangleF_0);
+            IReadOnlyList<UnitPoint> boundingBoxPoints = RectangleHelper.GetBoundingBoxPoints(rectangleF_0);
             int num = 0;
             CloseShapeTool closeShapeTool;
             while (true)
@@ -1868,7 +1868,7 @@ namespace SteelsCAM.CadCam
                 if (num < list_0.Count)
                 {
                     closeShapeTool = list_0[num];
-                    List<UnitPoint> boundingBoxPoints2 = RectangleHelper.GetBoundingBoxPoints(closeShapeTool.BoundingBox);
+                    IReadOnlyList<UnitPoint> boundingBoxPoints2 = RectangleHelper.GetBoundingBoxPoints(closeShapeTool.BoundingBox);
                     int num2 = 0;
                     for (int i = 0; i < boundingBoxPoints2.Count; i++)
                     {

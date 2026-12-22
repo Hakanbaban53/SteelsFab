@@ -439,6 +439,8 @@ namespace SteelsCAM.CadCam.Command
                 case { ObjectType: CommonEnums.eShape.Arc }:
                     result = ArcHelper.IsPointOnArc(idrawObject_0.ShapeParam as ArcParameter, unitPoint_1, double_1);
                     break;
+                default:
+                    break;
             }
             return result;
         }

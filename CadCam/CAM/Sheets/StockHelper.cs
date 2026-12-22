@@ -96,7 +96,7 @@ namespace SteelsCAM.CadCam
             return usedPortionTools != null && usedPortionTools.Count != 0 ? usedPortionTools : usedPortionTools;
         }
 
-        public static StockUsedPortionInfo CreateUsedPortionInfo(List<UsedPortionTool> list0)
+        public static StockUsedPortionInfo CreateUsedPortionInfo(IReadOnlyList<UsedPortionTool> list0)
         {
             return StockUsedPortionInfo.CreateNew([.. list0.SelectMany(usedPortionTool_0 => usedPortionTool_0.UsedIDrawObjs.Select(idrawObject_0 => idrawObject_0.Clone()))], [.. list0.Select(usedPortionTool_0 =>
             {

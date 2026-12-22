@@ -42,6 +42,8 @@ namespace SteelsCAM.CadCam.Command
 
         public static bool IsSimillarArcs(ArcTool arcTool0, ArcTool arcTool1, double double1)
         {
+            ArgumentNullException.ThrowIfNull(arcTool0);
+            ArgumentNullException.ThrowIfNull(arcTool1);
             return arcTool0.ArcParam.CenterPoint.IsConnected(arcTool1.ArcParam.CenterPoint, double1) && arcTool0.ArcParam.Radius.EqualsInPrecision(arcTool1.ArcParam.Radius, double1);
         }
 
@@ -240,7 +242,7 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        public static void GetIndexies(ref int int0, ref int int1, List<IDrawObject> list0, bool bool0)
+        public static void GetIndexies(ref int int0, ref int int1, IReadOnlyList<IDrawObject> list0, bool bool0)
         {
             if (int0 != -1)
             {

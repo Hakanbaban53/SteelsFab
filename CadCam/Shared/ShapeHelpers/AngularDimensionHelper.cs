@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         private class Class1253
         {
             [field: CompilerGenerated]
-            public LineTool Line
+            public required LineTool Line
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
 
             [field: CompilerGenerated]
-            public LineTool LineTool_0
+            public LineTool? LineTool_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -181,9 +181,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     }
                 }
             }
-            else if (list2[num8].LineTool_0 != null)
+            else if (list2[num8].LineTool_0 is { } startExtension)
             {
-                if (num12 > list2[num8].LineTool_0.LineParam.Length)
+                if (num12 > startExtension.LineParam.Length)
                 {
                     LineTool line5 = LineTool.GetLine(new LineParameter(list2[num8].Line.LineParam.StartPoint, curve.CurveParam.StartPoint));
                     list.Add(line5);
@@ -216,9 +216,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     }
                 }
             }
-            else if (list2[num9].LineTool_0 != null)
+            else if (list2[num9].LineTool_0 is { } endExtension)
             {
-                if (num12 > list2[num9].LineTool_0.LineParam.Length)
+                if (num12 > endExtension.LineParam.Length)
                 {
                     LineTool line9 = LineTool.GetLine(new LineParameter(list2[num9].Line.LineParam.StartPoint, curve.CurveParam.EndPoint));
                     list.Add(line9);

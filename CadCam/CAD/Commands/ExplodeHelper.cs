@@ -10,6 +10,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
         public static List<IDrawObject> ExplodeObjects(IList<IDrawObject> list0, bool bool0 = false)
         {
             List<IDrawObject> list = [];
+            System.ArgumentNullException.ThrowIfNull(list0);
             for (int i = 0; i < list0.Count; i++)
             {
                 IDrawObject drawObject = list0[i];

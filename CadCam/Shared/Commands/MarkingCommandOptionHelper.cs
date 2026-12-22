@@ -195,6 +195,8 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
                             }
                             break;
                         }
+                    default:
+                        break;
                 }
             }
             catch (Exception exception_)
@@ -270,6 +272,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
                                 dictionary.Add(keyValuePair2.Key, keyValuePair2.Value);
                                 if (dictionary.Count != 0)
                                 {
+                                    ArgumentNullException.ThrowIfNull(icanvas0);
                                     icanvas0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRemoveMarkingOption(MarkingOptions.MarkCirclePoint, dictionary));
                                 }
                             }
@@ -309,6 +312,8 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
                             }
                             break;
                         }
+                    default:
+                        break;
                 }
             }
             catch (Exception exception_)
@@ -426,7 +431,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
             return list;
         }
 
-        public static List<IDrawObject> FindElligibleMarkingCadObjects(List<IDrawObject> list0, double double0)
+        public static List<IDrawObject> FindElligibleMarkingCadObjects(IReadOnlyList<IDrawObject> list0, double double0)
         {
             ArgumentNullException.ThrowIfNull(list0);
             if (list0.Count <= 0)

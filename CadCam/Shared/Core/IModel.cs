@@ -249,9 +249,9 @@ namespace SteelsCAM.CadCam
 
         public abstract void AddObject(ICanvasLayer layer, IDrawObject drawobject);
 
-        public abstract void AddObjects(List<IDrawObject> drawObjects);
+        public abstract void AddObjects(IReadOnlyList<IDrawObject>? drawObjects);
 
-        public abstract void AddObjects(ICanvasLayer layer, List<IDrawObject> drawobjects);
+        public abstract void AddObjects(ICanvasLayer layer, IReadOnlyList<IDrawObject>? drawobjects);
 
         public abstract void DeleteSelectedObject(ICanvasLayer canvasLayer);
 
@@ -275,7 +275,7 @@ namespace SteelsCAM.CadCam
 
         public abstract void RemoveFromSelectedObjectList(IDrawObject drawobject);
 
-        public abstract void RemoveFromSelectedObjectList(List<IDrawObject> drawobject);
+        public abstract void RemoveFromSelectedObjectList(IEnumerable<IDrawObject> drawobject);
 
         public abstract void AddToMouseHoverList(IDrawObject drawobject);
 
@@ -299,7 +299,7 @@ namespace SteelsCAM.CadCam
 
         public abstract void AddObject(IDrawObject drawObject, UnitPoint offset);
 
-        public abstract void AddObject(List<IDrawObject> lstShapes);
+        public abstract void AddObject(IReadOnlyList<IDrawObject>? lstShapes);
 
         public abstract void Save(string filePath);
 

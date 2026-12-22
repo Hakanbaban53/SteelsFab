@@ -178,6 +178,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             unitPoint = LineHelper.NearestPointOnLineShortExtended(ref unitPoint_1, ref unitPoint_2, ref unitPoint_0, bool0: false);
                         }
                         break;
+                    default:
+                        break;
                 }
                 if (drawObject != null)
                 {
@@ -703,11 +705,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                if (idrawObject_0 is not CurveTool)
+                if (idrawObject_0 is not CurveTool curveTool)
                 {
                     throw new NotImplementedException();
                 }
-                Method25(idrawObject_0 as CurveTool, leadPoint_0, configuration_0, extraOffsetDistance, bool_3);
+                Method25(curveTool, leadPoint_0, configuration_0, extraOffsetDistance, bool_3);
             }
             return true;
         }
@@ -726,11 +728,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                if (idrawObject_0 is not CurveTool)
+                if (idrawObject_0 is not CurveTool curveTool)
                 {
                     throw new NotImplementedException();
                 }
-                Method25(idrawObject_0 as CurveTool, leadPoint_0, configuration_0, extraOffsetDistance, bool_0);
+                Method25(curveTool, leadPoint_0, configuration_0, extraOffsetDistance, bool_0);
             }
             return true;
         }
@@ -749,11 +751,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                if (idrawObject_0 is not CurveTool)
+                if (idrawObject_0 is not CurveTool curveTool)
                 {
                     throw new NotImplementedException();
                 }
-                Method25(idrawObject_0 as CurveTool, leadPoint_0, configuration_0, extraOffsetDistance, bool_0);
+                Method25(curveTool, leadPoint_0, configuration_0, extraOffsetDistance, bool_0);
             }
             return true;
         }
@@ -773,11 +775,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                if (idrawObject_0 is not CurveTool)
+                if (idrawObject_0 is not CurveTool curveTool)
                 {
                     throw new NotImplementedException();
                 }
-                Method26(idrawObject_0 as CurveTool, leadPoint_0, configuration_0, extraOffsetDistance, bool_3);
+                Method26(curveTool, leadPoint_0, configuration_0, extraOffsetDistance, bool_3);
             }
             return true;
         }
@@ -796,11 +798,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                if (idrawObject_0 is not CurveTool)
+                if (idrawObject_0 is not CurveTool curveTool)
                 {
                     throw new NotImplementedException();
                 }
-                Method26(idrawObject_0 as CurveTool, leadPoint_0, configuration_0, extraOffsetDistance, bool_0);
+                Method26(curveTool, leadPoint_0, configuration_0, extraOffsetDistance, bool_0);
             }
             return true;
         }
@@ -819,11 +821,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                if (idrawObject_0 is not CurveTool)
+                if (idrawObject_0 is not CurveTool curveTool)
                 {
                     throw new NotImplementedException();
                 }
-                Method26(idrawObject_0 as CurveTool, leadPoint_0, configuration_0, extraOffsetDistance, bool_0);
+                Method26(curveTool, leadPoint_0, configuration_0, extraOffsetDistance, bool_0);
             }
             return true;
         }

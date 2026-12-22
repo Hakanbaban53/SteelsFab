@@ -240,7 +240,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return IsPointInsideRectangle(rectangleF0, unitPoint0, double0);
         }
 
-        public static List<UnitPoint> GetBoundingBoxPoints(RectangleF rectangleF0)
+        public static IReadOnlyList<UnitPoint> GetBoundingBoxPoints(RectangleF rectangleF0)
         {
             List<UnitPoint> list =
             [

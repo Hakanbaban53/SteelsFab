@@ -39,7 +39,7 @@ namespace SteelsCAM.CadCam
 
         void AddObject(IDrawObject drawobject);
 
-        void AddObject(List<IDrawObject> lstDrawObject);
+        void AddObject(IReadOnlyList<IDrawObject>? lstDrawObject);
 
         void DeleteObject(IDrawObject drawobject);
 

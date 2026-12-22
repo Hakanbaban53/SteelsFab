@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using Point = Avalonia.Point;
 using System.Numerics;
 using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
@@ -9,109 +8,39 @@ using NetTopologySuite.Algorithm;
 using NetTopologySuite.Geometries;
 using NetTopologySuite.Triangulate.Polygon;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public static class Surface3DHelper
+    internal static class Surface3DHelper
     {
-        public class Surface3DHelperData
-        {
-            [field: CompilerGenerated]
-            public Surface OuterSurface
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            [field: CompilerGenerated]
-            public List<Surface> InnerSurfaces
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            [field: CompilerGenerated]
-            public double ZValue
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            public Surface3DHelperData()
-            {
-                InnerSurfaces = [];
-                OuterSurface = new Surface();
-                ZValue = 0.0;
-            }
-
-            public Surface3DHelperData(List<Point> list1, List<List<Point>> list2, double double1)
-            {
-                Action<List<Point>>? action = null;
-                InnerSurfaces = [];
-                OuterSurface = new Surface();
-                OuterSurface.SetPoints(list1);
-                action = list_3 =>
-                {
-                    InnerSurfaces.Add(Surface.Create(list_3));
-                };
-                ArgumentNullException.ThrowIfNull(list2);
-                list2.ForEach(action);
-                ZValue = double1;
-            }
-        }
-
-        public class Surface
-        {
-            [field: CompilerGenerated]
-            public List<Point> Points
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            public Surface()
-            {
-                Points = [];
-            }
-
-            public Surface(List<Point> list1)
-            {
-                Points = list1;
-            }
-
-            public void SetPoints(List<Point> list1)
-            {
-                Points = list1;
-            }
-
-            public static Surface Create(List<Point> list1)
-            {
-                return new Surface(list1);
-            }
-        }
-
-        internal static SceneMesh? CreateSurface(Surface3DHelperData surface3DHelperData_0)
+        internal static SceneMesh? CreateSurface(IReadOnlyList<Point> outer,
+            IReadOnlyList<IReadOnlyList<Point>> holes, double elevation)
         {
             try
             {
                 GeometryFactory factory = NtsGeometryServices.Instance.CreateGeometryFactory();
-                LinearRing shell = CreateRing(factory, surface3DHelperData_0.OuterSurface.Points);
-                List<LinearRing> holes = [];
-                foreach (Surface innerSurface in surface3DHelperData_0.InnerSurfaces)
+                LinearRing? shell = CreateRing(factory, outer);
+                if (shell == null)
                 {
-                    if (innerSurface.Points.Count == 0)
+                    return null;
+                }
+                List<LinearRing> holeRings = [];
+                foreach (IReadOnlyList<Point> inner in holes)
+                {
+                    if (inner.Count == 0)
                     {
                         break;
                     }
-                    holes.Add(CreateRing(factory, innerSurface.Points));
+                    LinearRing? hole = CreateRing(factory, inner);
+                    if (hole == null)
+                    {
+                        return null;
+                    }
+                    holeRings.Add(hole);
                 }
-                Polygon polygon = factory.CreatePolygon(shell, [.. holes]);
+                Polygon polygon = factory.CreatePolygon(shell, [.. holeRings]);
                 Geometry triangles = ConstrainedDelaunayTriangulator.Triangulate(polygon);
 
-                float z = (float)surface3DHelperData_0.ZValue;
+                float z = (float)elevation;
                 List<Vector3> positions = [];
                 Dictionary<(double X, double Y), int> vertexIndices = [];
                 List<int> indices = new(triangles.NumGeometries * 3);
@@ -136,22 +65,22 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 return new SceneMesh([.. positions], [], [.. indices]);
             }
-            catch (Exception exception_)
+            catch (Exception exception) when (exception is ArgumentException or InvalidOperationException or TopologyException)
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
                 return null;
             }
         }
 
-        private static LinearRing CreateRing(GeometryFactory factory, List<Point> points)
+        private static LinearRing? CreateRing(GeometryFactory factory, IReadOnlyList<Point> points)
         {
-            Coordinate[] coordinates = new Coordinate[points.Count + 1];
-            for (int i = 0; i < points.Count; i++)
+            CoordinateList coordinates = new(points.Count + 1);
+            foreach (Point point in points)
             {
-                coordinates[i] = new Coordinate(points[i].X, points[i].Y);
+                _ = coordinates.Add(new Coordinate(point.X, point.Y), allowRepeated: false);
             }
-            coordinates[points.Count] = coordinates[0].Copy();
-            return factory.CreateLinearRing(coordinates);
+            coordinates.CloseRing();
+            return coordinates.Count < 4 ? null : factory.CreateLinearRing(coordinates.ToCoordinateArray());
         }
     }
 }

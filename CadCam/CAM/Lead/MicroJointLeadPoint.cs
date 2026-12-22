@@ -345,6 +345,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 LeadHelper.smethod_4(bool_2: true);
             }
             flag = true;
+            ArgumentNullException.ThrowIfNull(configuration0);
             if (configuration0.UseManualLeadInLeadOutSettings && !bool1)
             {
                 bool flag2 = !IsSideAndBevelTransitionApplicable(idrawObject_);
@@ -514,6 +515,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         leadPoint_0.LeadInAngle = LineHelper.LineAngle(leadPoint_0.LeadInPoint, leadPoint_0.LiPointOnShape);
                         break;
                     }
+                default:
+                    break;
             }
         }
 
@@ -569,6 +572,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         leadPoint_0.LeadOutAngle = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, leadPoint_0.LeadOutPoint);
                         break;
                     }
+                default:
+                    break;
             }
         }
 

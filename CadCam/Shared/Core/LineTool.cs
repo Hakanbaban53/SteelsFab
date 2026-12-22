@@ -1,7 +1,7 @@
 using System;
+using System.Globalization;
 using System.Collections.Generic;
 using System.IO;
-using System.Threading;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -46,7 +46,7 @@ namespace SteelsCAM.CadCam
         public override string GetInfoAsString()
         {
             UnitPoint centerPoint = GetCenterPoint();
-            return string.Format(System.Globalization.CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("LINE") + " : " + CustomResourceManager.GetUIMessage("START_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={2} : {3} | " + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={4}  : {5} | " + CustomResourceManager.GetUIMessage("LENGTH") + "={6} | " + CustomResourceManager.GetUIMessage("ANGLE") + "={7}", LineParam.StartPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), LineParam.StartPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), LineParam.EndPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), LineParam.EndPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), centerPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), centerPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), LineParam.Length.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), LineParam.Angle.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
+            return string.Format(CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("LINE") + " : " + CustomResourceManager.GetUIMessage("START_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={2} : {3} | " + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={4}  : {5} | " + CustomResourceManager.GetUIMessage("LENGTH") + "={6} | " + CustomResourceManager.GetUIMessage("ANGLE") + "={7}", LineParam.StartPoint.X.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), LineParam.StartPoint.Y.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), LineParam.EndPoint.X.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), LineParam.EndPoint.Y.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), centerPoint.X.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), centerPoint.Y.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), LineParam.Length.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), LineParam.Angle.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture));
         }
 
         protected override IDrawObject CloneMembers()

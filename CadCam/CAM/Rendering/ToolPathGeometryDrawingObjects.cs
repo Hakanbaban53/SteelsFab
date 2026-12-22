@@ -103,12 +103,12 @@ namespace SteelsCAM.CadCam
 
         public ToolPathGeometryDrawingObjects()
         {
-            ToolPathGeometry = [];
-            LeadInDrawObjects = [];
-            LeadOutDrawObjects = [];
-            PiercingHoleDrawObjects = [];
-            BevelPiercingHoleDrawObjects = [];
-            ZeroLeadInPiercingHoleDrawObjects = [];
+            list_0 = [];
+            list_1 = [];
+            list_2 = [];
+            list_3 = [];
+            list_4 = [];
+            list_5 = [];
         }
 
         private ScreenPaths? screenPaths;

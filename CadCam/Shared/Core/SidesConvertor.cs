@@ -1,7 +1,6 @@
 using System;
 using System.ComponentModel;
 using System.Globalization;
-using System.Threading;
 using SteelsCAM.CommonResources.Properties;
 
 namespace SteelsCAM.CadCam
@@ -13,16 +12,17 @@ namespace SteelsCAM.CadCam
             return sourceType == typeof(string) || base.CanConvertFrom(context, sourceType);
         }
 
-        public override object ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object value)
+        public override object? ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object value)
         {
+            CultureInfo numberCulture = culture ?? CultureInfo.CurrentCulture;
             if (value is not string)
             {
-                return base.ConvertFrom(context, Thread.CurrentThread.CurrentUICulture, value);
+                return base.ConvertFrom(context, numberCulture, value);
             }
             int num;
             try
             {
-                num = Convert.ToInt32(value, Thread.CurrentThread.CurrentUICulture);
+                num = Convert.ToInt32(value, numberCulture);
             }
             catch (FormatException innerException)
             {
@@ -31,12 +31,13 @@ namespace SteelsCAM.CadCam
             return num is <= 2 or > 360 ? throw new FormatException("SIDES_VALUE_MESSAGE") : (object)num;
         }
 
-        public override object ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType)
+        public override object? ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType)
         {
             ArgumentNullException.ThrowIfNull(destinationType);
+            CultureInfo numberCulture = culture ?? CultureInfo.CurrentCulture;
             return destinationType == typeof(string)
-                ? Convert.ToInt32(value, Thread.CurrentThread.CurrentUICulture).ToString()
-                : base.ConvertTo(context, Thread.CurrentThread.CurrentUICulture, value, destinationType);
+                ? Convert.ToInt32(value, numberCulture).ToString(numberCulture)
+                : base.ConvertTo(context, numberCulture, value, destinationType);
         }
     }
 }

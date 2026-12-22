@@ -406,6 +406,7 @@ namespace SteelsCAM.CadCam
             try
             {
                 Document document = new();
+                ArgumentNullException.ThrowIfNull(pdfExportSettings0);
                 if (pdfExportSettings0.ShowTotalCutList || pdfExportSettings0.ShowTotalJobList)
                 {
                     Smethod10(nestingReport0, nestingReport0.Headers.IsNullOrEmpty() ? string.Empty : nestingReport0.Headers.First().LogoPath, document, pdfExportSettings0);

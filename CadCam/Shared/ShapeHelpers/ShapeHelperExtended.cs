@@ -140,6 +140,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             List<CloseShapeTool> list = [];
             bool bool_2 = !bool0;
+            ArgumentNullException.ThrowIfNull(camshapeTool0);
             for (int i = 0; i < camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects.Count; i++)
             {
                 CloseShapeTool closeShapeTool2 = camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects[i];
@@ -988,6 +989,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             ArgumentNullException.ThrowIfNull(lineTool0);
             bool flag = LineHelper.IsPointInLine(lineTool0.LineParam.StartPoint, lineTool0.LineParam.EndPoint, unitPoint0, 0.0);
             bool flag3;
+            ArgumentNullException.ThrowIfNull(curveTool0);
             bool flag2 = (flag3 = ArcHelper.IsPointOnCurve(curveTool0.CurveParam, unitPoint0, CommonConstants.PointTolerance)) && flag;
             bool flag4 = LineHelper.IsPointInLine(lineTool0.LineParam.StartPoint, lineTool0.LineParam.EndPoint, unitPoint1, 0.0);
             bool flag6;
@@ -1058,6 +1060,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     case { ObjectType: CommonEnums.eShape.Line }:
                         lineTool = (LineTool)drawObject;
                         eShape = CommonEnums.eShape.Line;
+                        break;
+                    default:
                         break;
                 }
                 for (int j = num; j < list0.Count; j++)
@@ -1193,6 +1197,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             num += PointHelper.Distance(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
                             break;
                         }
+                    default:
+                        break;
                 }
             }
             for (int j = int_1 + 1; j < list_0.Count; j++)
@@ -1212,6 +1218,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             num2 += PointHelper.Distance(lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint);
                             break;
                         }
+                    default:
+                        break;
                 }
             }
             if (int_0 > 0)
@@ -1233,6 +1241,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 num2 += PointHelper.Distance(lineTool3.LineParam.StartPoint, lineTool3.LineParam.EndPoint);
                                 break;
                             }
+                        default:
+                            break;
                     }
                 }
             }
@@ -1518,6 +1528,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         public static List<IDrawObject> ArrangeShapesInContinuousOrder(IReadOnlyList<IDrawObject> list0, CommonEnums.eArc3PDirection eArc3PDirection0)
         {
             List<IDrawObject> list_1 = [];
+            ArgumentNullException.ThrowIfNull(list0);
             for (int i = 0; i < list0.Count; i++)
             {
                 IDrawObject drawObject = list0[i];

@@ -180,7 +180,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list0 != null && list0.Count != 0 && list0.Any(idrawObject_0 => idrawObject_0.ShapeParam.IsLastCut);
         }
 
-        public static List<IDrawObject> ArrangeShapesAsPerLastCut(List<IDrawObject> list0, bool bool0 = true)
+        public static List<IDrawObject> ArrangeShapesAsPerLastCut(IList<IDrawObject> list0, bool bool0 = true)
         {
             System.ArgumentNullException.ThrowIfNull(list0);
             int num = list0.IndexOf(list0.FirstOrDefault(idrawObject_0 => idrawObject_0.ShapeParam.IsLastCut));
@@ -211,7 +211,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list2;
         }
 
-        public static List<List<List<IDrawObject>>> ArrangeShapesAsPerMultipleLastCut(List<IDrawObject> list0, IReadOnlyList<IDrawObject> list1)
+        public static IReadOnlyList<List<List<IDrawObject>>> ArrangeShapesAsPerMultipleLastCut(List<IDrawObject> list0, IReadOnlyList<IDrawObject> list1)
         {
             if (list0 != null && list0.Count != 0)
             {
@@ -465,6 +465,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 list_0.AddRange(list_1.CloneWithSameId());
                             });
                         break;
+                    default:
+                        break;
                 }
                 CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list_0);
                 closeShapeTool.IsOuterShape = isOuterShape;
@@ -585,11 +587,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         }
                     }
                     break;
+                default:
+                    break;
             }
             return multipleLastCutEdgeClickOrder0;
         }
 
-        public static List<IDrawObject> GetMultipleLastCutEdgeClickOrder(BevelCuttingType bevelCuttingType0, MultipleLastCutEdgeClickOrder multipleLastCutEdgeClickOrder0)
+        public static IReadOnlyList<IDrawObject> GetMultipleLastCutEdgeClickOrder(BevelCuttingType bevelCuttingType0, MultipleLastCutEdgeClickOrder multipleLastCutEdgeClickOrder0)
         {
             return multipleLastCutEdgeClickOrder0 == null
                 ? null

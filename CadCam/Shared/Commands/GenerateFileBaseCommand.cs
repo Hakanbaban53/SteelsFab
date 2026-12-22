@@ -60,6 +60,7 @@ namespace SteelsCAM.CadCam.Command
         protected string GenerateFileNameToSave(CamCanvas wpfcamCanvas0, string string3, int int1, bool bool4, string string4, SheetInfo sheetInfo0)
         {
             string empty = string.Empty;
+            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             if (wpfcamCanvas0.ConfigurationSettings.PdfExportSettings.IsAddNumberCounterForFileName && func_0 != null)
             {
                 ArgumentNullException.ThrowIfNull(string4);

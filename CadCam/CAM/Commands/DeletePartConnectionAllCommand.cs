@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Canvases;
 

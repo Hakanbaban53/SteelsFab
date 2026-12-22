@@ -320,6 +320,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             count = IntersectionHelper.CircleLineIntersection(circle.CircleParam, ray.LineParam,
                                 ref first, ref second, ref firstExtension, ref secondExtension);
                             break;
+                        default:
+                            break;
                     }
 
                     if (count is 1 or 2)

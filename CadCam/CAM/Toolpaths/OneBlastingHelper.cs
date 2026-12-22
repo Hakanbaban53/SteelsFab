@@ -494,6 +494,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     case { ObjectType: CommonEnums.eShape.Line }:
                         lineTool_ = (LineTool)drawObject;
                         break;
+                    default:
+                        break;
                 }
                 int num = (i + 1) % list_0.Count;
                 for (int j = num; j < list_0.Count; j++)

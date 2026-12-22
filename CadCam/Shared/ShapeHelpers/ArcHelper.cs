@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 
 namespace SteelsCAM.CadCam.ShapeHelpers
 {
@@ -396,6 +397,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static CircleTool ConvertArcToCircle(ArcTool arcTool0)
         {
+            ArgumentNullException.ThrowIfNull(arcTool0);
             if (!arcTool0.ArcParam.StartPoint.EqualsInPrecision4(arcTool0.ArcParam.EndPoint) && !(arcTool0.ArcParam.SweepAngle % 360.0).EqualsInPrecision(360.0, 0.1))
             {
                 return null;
@@ -492,7 +494,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 curve.StartAngle, curve.EndAngle, curve.SweepAngle, curve.Direction == CommonEnums.eArc3PDirection.kCW, int0);
         }
 
-        public static List<ArcTool> BreakArcAtBisectionalAngle(ArcTool? arcTool0)
+        [return: NotNullIfNotNull(nameof(arcTool0))]
+        public static IReadOnlyList<ArcTool>? BreakArcAtBisectionalAngle(ArcTool? arcTool0)
         {
             if (arcTool0 == null)
             {
@@ -552,11 +555,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static bool IsArcBecomeCircle(ArcTool arcTool0, double double0 = 0.01)
         {
+            ArgumentNullException.ThrowIfNull(arcTool0);
             return arcTool0.ArcParam.StartPoint.EqualsInPrecision(arcTool0.ArcParam.EndPoint, double0) && (Math.Abs(arcTool0.ArcParam.SweepAngle) % 360.0).EqualsInPrecision(360.0, 0.1);
         }
 
         public static bool IsCurveBecomeCircle(CurveTool curveTool0, double double0 = 0.01)
         {
+            ArgumentNullException.ThrowIfNull(curveTool0);
             return curveTool0.CurveParam.StartPoint.EqualsInPrecision(curveTool0.CurveParam.EndPoint, double0) && (Math.Abs(curveTool0.CurveParam.SweepAngle) % 360.0).EqualsInPrecision(360.0, 0.1);
         }
 

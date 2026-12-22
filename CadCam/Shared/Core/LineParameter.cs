@@ -178,6 +178,7 @@ namespace SteelsCAM.CadCam
 
         public bool IsConnected(LineParameter parameter, double tolerance)
         {
+            ArgumentNullException.ThrowIfNull(parameter);
             return StartPoint.IsConnected(parameter.StartPoint, tolerance) || StartPoint.IsConnected(parameter.EndPoint, tolerance) || EndPoint.IsConnected(parameter.StartPoint, tolerance) || EndPoint.IsConnected(parameter.EndPoint, tolerance);
         }
 

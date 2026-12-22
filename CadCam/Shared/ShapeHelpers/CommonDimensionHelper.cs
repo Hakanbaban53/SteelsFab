@@ -21,6 +21,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static bool GetMousePointDirection(LineTool lineTool0, UnitPoint unitPoint0)
         {
+            ArgumentNullException.ThrowIfNull(lineTool0);
             double degree = (lineTool0.LineParam.Angle > 90.0) ? (0.0 - (lineTool0.LineParam.Angle - 90.0)) : (90.0 - lineTool0.LineParam.Angle);
             UnitPoint startPoint = lineTool0.LineParam.StartPoint;
             lineTool0.RotateShape(degree, startPoint);
@@ -134,9 +135,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        public static List<IDrawObject> GetAssociatedDimensions(CommonCanvas wpfcommonCanvas0, List<IDrawObject>? list0 = null)
+        public static IReadOnlyList<IDrawObject> GetAssociatedDimensions(CommonCanvas wpfcommonCanvas0, IReadOnlyList<IDrawObject>? list0 = null)
         {
             List<IDrawObject> list = [];
+            ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
             if (wpfcommonCanvas0.DataModel.InactiveLayer.Objects != null && wpfcommonCanvas0.DataModel.InactiveLayer.Objects.Any())
             {
                 List<IDrawObject> list2 = (list0 == null) ? [.. wpfcommonCanvas0.DataModel.SelectedObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension)] : [.. list0.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension)];

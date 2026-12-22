@@ -103,7 +103,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                     else
                     {
-                        List<IDrawObject> associatedDimensions = CommonDimensionHelper.GetAssociatedDimensions(wpfcadCanvas_0);
+                        IReadOnlyList<IDrawObject> associatedDimensions = CommonDimensionHelper.GetAssociatedDimensions(wpfcadCanvas_0);
                         list.AddRange(associatedDimensions);
                         wpfcadCanvas_0.DataModel.Save(string_0, list);
                     }

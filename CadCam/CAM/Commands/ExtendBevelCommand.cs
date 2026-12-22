@@ -246,6 +246,8 @@ namespace SteelsCAM.CadCam.Command
                         }
                         break;
                     }
+                default:
+                    break;
             }
         }
     }

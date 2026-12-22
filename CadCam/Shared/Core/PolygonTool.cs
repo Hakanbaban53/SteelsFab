@@ -1,8 +1,8 @@
 using System;
+using System.Globalization;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Threading;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CommonResources;
@@ -104,7 +104,7 @@ namespace SteelsCAM.CadCam
 
         public override string GetInfoAsString()
         {
-            return string.Format(System.Globalization.CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("POLYGON") + " : " + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("RADIUS") + "={2} | " + CustomResourceManager.GetUIMessage("SIDES") + "={3} ", PolygonParam.CenterPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PolygonParam.CenterPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PolygonParam.Radius.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PolygonParam.Sides.ToString(Thread.CurrentThread.CurrentUICulture));
+            return string.Format(CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("POLYGON") + " : " + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("RADIUS") + "={2} | " + CustomResourceManager.GetUIMessage("SIDES") + "={3} ", PolygonParam.CenterPoint.X.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), PolygonParam.CenterPoint.Y.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), PolygonParam.Radius.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), PolygonParam.Sides.ToString(CultureInfo.CurrentCulture));
         }
 
         public override RectangleF GetRectangle()

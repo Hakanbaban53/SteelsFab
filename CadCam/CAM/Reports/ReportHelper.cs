@@ -84,7 +84,7 @@ namespace SteelsCAM.CadCam
             }
 
             [field: CompilerGenerated]
-            public string MaterialTypeName
+            public required string MaterialTypeName
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -354,6 +354,7 @@ namespace SteelsCAM.CadCam
                     ExcelReportHelper excelReportHelper = new();
                     string string_7 = string3;
                     bool bool_1 = wpfcamCanvas0.MultiSheetFileNames.Count > 1;
+                    ArgumentNullException.ThrowIfNull(pdfExportSettings1);
                     result = pdfExportSettings1.SavePdfSeparately ? excelReportHelper.CreateSheetPlanSheetBySheet(string_7, new NestingReport
                     {
                         Headers = list_2,
@@ -1927,6 +1928,7 @@ namespace SteelsCAM.CadCam
             TimeSpan totalExraCuttingCommonLinesTime = default;
             TimeSpan totalExraCuttingMarkingTime = default;
             TimeSpan totalCuttingTime = default;
+            ArgumentNullException.ThrowIfNull(nestingReport0);
             for (int i = 0; i < nestingReport0.Content.Count; i++)
             {
                 NestingReportSheet nestingReportSheet = nestingReport0.Content[i];

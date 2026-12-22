@@ -5,7 +5,7 @@ namespace SteelsCAM.CadCam.CAMHelper
 {
     public static class DouglasPeucker
     {
-        public static List<IDrawObject> DouglasPeuckerSimplify(IReadOnlyList<IDrawObject> list0, float float0)
+        public static IReadOnlyList<IDrawObject> DouglasPeuckerSimplify(IReadOnlyList<IDrawObject> list0, float float0)
         {
             List<UnitPoint> list = [];
             List<IDrawObject> list2 = [];

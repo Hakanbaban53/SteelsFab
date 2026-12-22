@@ -206,7 +206,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public override void AddObjects(List<IDrawObject> drawObjects)
+        public override void AddObjects(IReadOnlyList<IDrawObject>? drawObjects)
         {
             lock (drawingLock)
             {
@@ -219,7 +219,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public override void AddObjects(ICanvasLayer layer, List<IDrawObject> drawobjects)
+        public override void AddObjects(ICanvasLayer layer, IReadOnlyList<IDrawObject>? drawobjects)
         {
             lock (drawingLock)
             {
@@ -299,7 +299,7 @@ namespace SteelsCAM.CadCam
             AddObject(drawObject);
         }
 
-        public override void AddObject(List<IDrawObject> lstShapes)
+        public override void AddObject(IReadOnlyList<IDrawObject>? lstShapes)
         {
             lock (drawingLock)
             {
@@ -640,8 +640,9 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public override void RemoveFromSelectedObjectList(List<IDrawObject> drawobject)
+        public override void RemoveFromSelectedObjectList(IEnumerable<IDrawObject> drawobject)
         {
+            ArgumentNullException.ThrowIfNull(drawobject);
             lock (drawingLock)
             {
                 foreach (IDrawObject item in drawobject)
@@ -821,7 +822,7 @@ namespace SteelsCAM.CadCam
                 }
                 if (DimensionUpdateHelper.IsAnyDimensionExistOnCanvas(InactiveLayer))
                 {
-                    List<IDrawObject> iDrawObjectsFromCamShape = DimensionUpdateHelper.GetIDrawObjectsFromCamShape([.. list.Cast<IDrawObject>()]);
+                    IReadOnlyList<IDrawObject> iDrawObjectsFromCamShape = DimensionUpdateHelper.GetIDrawObjectsFromCamShape([.. list.Cast<IDrawObject>()]);
                     DimensionUpdateHelper.UpdateAssociatedDrawingObjectIds(this, iDrawObjectsFromCamShape);
                 }
                 if (UndoRedoBuffer.CanCapture)
@@ -923,6 +924,7 @@ namespace SteelsCAM.CadCam
         public override List<IDrawObject> GetHitObjectsQuick(ICanvas canvas, ICanvasLayer layer, UnitPoint point)
         {
             List<IDrawObject> list = [];
+            ArgumentNullException.ThrowIfNull(layer);
             if (layer.Visible && !layer.Objects.IsNullOrEmpty())
             {
                 IEnumerable<IDrawObject> enumerable = (layer.Type != CommonEnums.CanvasLayers.ActiveLayer || canvas is not CadCanvas) ? Method3(point, layer, canvas.CoOrdinateSys.GetHitWidth()) : MouseHoverObjects;

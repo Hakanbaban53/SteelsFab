@@ -66,7 +66,7 @@ namespace SteelsCAM.CadCam
                             List<EssiCloseShape> list6 = [.. source];
                             if (!list6.IsNullOrEmpty())
                             {
-                                List<CAMShapeTool> list7 = ProcessEssiCloseShapeToCreateCamShapes(list6, flag, out bool_1);
+                                IReadOnlyList<CAMShapeTool> list7 = ProcessEssiCloseShapeToCreateCamShapes(list6, flag, out bool_1);
                                 if (!list7.IsNullOrEmpty())
                                 {
                                     list_3.AddRange(list7);
@@ -86,7 +86,7 @@ namespace SteelsCAM.CadCam
                         {
                             _ = list_2.Remove(essiCloseShape_0);
                         });
-                        List<CAMShapeTool> list9 = ProcessEssiCloseShapeToCreateCamShapes(list8, bool0: false, out bool_1);
+                        IReadOnlyList<CAMShapeTool> list9 = ProcessEssiCloseShapeToCreateCamShapes(list8, bool0: false, out bool_1);
                         if (!list9.IsNullOrEmpty())
                         {
                             list_3.AddRange(list9);
@@ -214,7 +214,7 @@ namespace SteelsCAM.CadCam
             return true;
         }
 
-        public static List<CAMShapeTool> ProcessEssiCloseShapeToCreateCamShapes(IReadOnlyList<EssiCloseShape> list0, bool bool0, out bool bool1)
+        public static IReadOnlyList<CAMShapeTool> ProcessEssiCloseShapeToCreateCamShapes(IReadOnlyList<EssiCloseShape> list0, bool bool0, out bool bool1)
         {
             List<CAMShapeTool> list = [];
             bool1 = false;
@@ -297,7 +297,7 @@ namespace SteelsCAM.CadCam
             return Method3(string3, ref list_, out _);
         }
 
-        public static List<string> ResolvedESSIFileDAngleData(StringBuilder stringBuilder0)
+        public static IReadOnlyList<string> ResolvedESSIFileDAngleData(StringBuilder stringBuilder0)
         {
             double dAngleIncreaseByValue = Configuration.GetConfiguration().DAngleIncreaseByValue;
             try
@@ -427,6 +427,7 @@ namespace SteelsCAM.CadCam
         {
             List<string> list = [];
             Dictionary<int, string>? dictionary = null;
+            ArgumentNullException.ThrowIfNull(list0);
             for (int i = 0; i < list0.Count; i++)
             {
                 string text = list0[i];
@@ -560,6 +561,7 @@ namespace SteelsCAM.CadCam
             double num2 = configuration.PipeSegmentLength * 10.0;
             int selectedEssiFileMethodType = configuration.SelectedEssiFileMethodType;
             double num3 = double.NaN;
+            ArgumentNullException.ThrowIfNull(list0);
             for (int i = 0; i < list0.Count; i++)
             {
                 string text2 = list0[i];
@@ -661,6 +663,7 @@ namespace SteelsCAM.CadCam
         {
             string arg = (double0 >= 0.0) ? ("+" + double0) : double0.ToString(System.Globalization.CultureInfo.CurrentCulture);
             string arg2 = (double1 >= 0.0) ? ("+" + double1) : double1.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            ArgumentNullException.ThrowIfNull(string3);
             return string.IsNullOrEmpty(string3.Trim()) ? $"{arg}{arg2}" : $"{arg}{arg2}#{string3}";
         }
 

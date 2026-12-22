@@ -35,6 +35,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         curveTool = CurveTool.GetCurve(curveParameter);
                         break;
                     }
+                default:
+                    break;
             }
 
             CircleTool circle = CircleTool.GetCircle(new CircleParameter(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius));

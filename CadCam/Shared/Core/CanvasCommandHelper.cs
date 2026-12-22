@@ -483,6 +483,10 @@ namespace SteelsCAM.CadCam
                     ShadowCopyOfCAMShapes = [];
                     Method0();
                     break;
+                case CommonEnums.CanvasType.Static:
+                case CommonEnums.CanvasType.Preview:
+                default:
+                    break;
             }
             list_1 = [];
             list_3 = [];
@@ -1152,6 +1156,10 @@ namespace SteelsCAM.CadCam
                                         return true;
                                     case IntersectionDetectionHelper.IntersectionResult.Intersection:
                                         return true;
+                                    case IntersectionDetectionHelper.IntersectionResult.NoIntersection:
+                                    case IntersectionDetectionHelper.IntersectionResult.Parallel:
+                                    default:
+                                        break;
                                 }
                                 if (flag2)
                                 {
@@ -1167,6 +1175,10 @@ namespace SteelsCAM.CadCam
                         return true;
                     case IntersectionDetectionHelper.IntersectionResult.Intersection:
                         return true;
+                    case IntersectionDetectionHelper.IntersectionResult.NoIntersection:
+                    case IntersectionDetectionHelper.IntersectionResult.Parallel:
+                    default:
+                        break;
                 }
             }
             return false;
@@ -1446,6 +1458,8 @@ namespace SteelsCAM.CadCam
                                         num = -1;
                                         flag3 = true;
                                         goto default;
+                                    case IntersectionDetectionHelper.IntersectionResult.NoIntersection:
+                                    case IntersectionDetectionHelper.IntersectionResult.Parallel:
                                     default:
                                         if (!flag3 && intersectionResult != IntersectionDetectionHelper.IntersectionResult.IsInside)
                                         {
@@ -1465,6 +1479,10 @@ namespace SteelsCAM.CadCam
                         }
                     case IntersectionDetectionHelper.IntersectionResult.Intersection:
                         return true;
+                    case IntersectionDetectionHelper.IntersectionResult.NoIntersection:
+                    case IntersectionDetectionHelper.IntersectionResult.Parallel:
+                    default:
+                        break;
                 }
             }
             return false;
@@ -1555,6 +1573,7 @@ namespace SteelsCAM.CadCam
             ManualNestingCollisionResult manualNestingCollisionResult = (flag = closeShapeTool_1.BoundingArea < closeShapeTool_0.BoundingArea) ? ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_0, closeShapeTool_1, bool_1, bool_2) : ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_1, closeShapeTool_0, bool_2, bool_1);
             switch (manualNestingCollisionResult.IntersectionResult)
             {
+                case IntersectionDetectionHelper.IntersectionResult.Parallel:
                 default:
                     return IntersectionDetectionHelper.IntersectionResult.NoIntersection;
                 case IntersectionDetectionHelper.IntersectionResult.NoIntersection:
@@ -1810,6 +1829,9 @@ namespace SteelsCAM.CadCam
                     case BevelCuttingType.Bottom:
                         closeShapeTool_0.BottomBevelCloseShape.Move(unitPoint_3);
                         closeShapeTool_0.BottomBevelCloseShape.UpdateMeasurementsAndLocation();
+                        break;
+                    case BevelCuttingType.Side:
+                    default:
                         break;
                 }
             }

@@ -1,7 +1,7 @@
 using System;
+using System.Globalization;
 using System.Collections.Generic;
 using System.IO;
-using System.Threading;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam
 
         public override string GetInfoAsString()
         {
-            return $"Line : StartPoint= {LineExtendedParam.StartPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture)},{LineExtendedParam.StartPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture)} | EndPoint= {LineExtendedParam.EndPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture)},{LineExtendedParam.EndPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture)}";
+            return $"Line : StartPoint= {LineExtendedParam.StartPoint.X.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture)},{LineExtendedParam.StartPoint.Y.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture)} | EndPoint= {LineExtendedParam.EndPoint.X.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture)},{LineExtendedParam.EndPoint.Y.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture)}";
         }
 
         protected override IDrawObject CloneMembers()

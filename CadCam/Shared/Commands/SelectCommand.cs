@@ -3,6 +3,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using Avalonia.Input;
 using SteelsCAM.CadCam.CAD.Commands;
+using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
@@ -240,7 +241,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     if (Method14() && ParentCommand == null)
                     {
-                        RectangleF rectangleF = CurrentCanvas.SelectionRectangle.ScreenRect();
+                        RectangleF rectangleF = CurrentCanvas.SelectionRectangle?.ScreenRect() ?? RectangleF.Empty;
                         if (rectangleF != RectangleF.Empty)
                         {
                             CurrentCanvas.DataModel.RemoveSelectedObjects();

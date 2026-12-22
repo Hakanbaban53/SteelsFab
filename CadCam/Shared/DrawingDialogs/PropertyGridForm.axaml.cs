@@ -8,7 +8,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using SteelsCAM.CadCam.Command;
+using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.DrawingDialogs.Base;
 using SteelsCAM.Localization;
 using PropertyType = SteelsCAM.CadCam.CommonEnums.PropertyGridUserControlType;

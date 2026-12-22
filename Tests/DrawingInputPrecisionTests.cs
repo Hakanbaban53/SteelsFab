@@ -1,3 +1,4 @@
+using System;
 using System.Globalization;
 using System.Threading;
 using System.Threading.Tasks;
@@ -17,6 +18,19 @@ namespace SteelsCAM.Tests
     [Collection(nameof(DialogInteractionTests))]
     public sealed class DrawingInputPrecisionTests
     {
+        /// <summary>Checks the converter's explicit numeric culture and angle limits.</summary>
+        [Fact]
+        public void DegreeConverterUsesTheRequestedCulture()
+        {
+            CultureInfo culture = CultureInfo.GetCultureInfo("de-DE");
+            DegreeConverter converter = new();
+
+            double degrees = Assert.IsType<double>(converter.ConvertFrom(null, culture, "12,5"));
+            Assert.Equal(12.5, degrees);
+            Assert.Equal("12,5", Assert.IsType<string>(converter.ConvertTo(null, culture, degrees, typeof(string))));
+            _ = Assert.Throws<FormatException>(() => converter.ConvertFrom(null, culture, "36000,5"));
+        }
+
         [Fact]
         public void DoublePropertyKeepsModelPrecisionInsteadOfDisplayPrecision()
         {

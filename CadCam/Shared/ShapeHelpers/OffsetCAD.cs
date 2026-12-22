@@ -769,6 +769,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         lineTool = (LineTool)drawObject;
                         eShape = CommonEnums.eShape.Line;
                         break;
+                    default:
+                        break;
                 }
                 for (int j = num; j < list_0.Count; j++)
                 {
@@ -903,6 +905,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             num += PointHelper.Distance(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
                             break;
                         }
+                    default:
+                        break;
                 }
             }
             for (int j = int_1 + 1; j < list_0.Count; j++)
@@ -922,6 +926,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             num2 += PointHelper.Distance(lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint);
                             break;
                         }
+                    default:
+                        break;
                 }
             }
             if (int_0 > 0)
@@ -943,6 +949,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 num2 += PointHelper.Distance(lineTool3.LineParam.StartPoint, lineTool3.LineParam.EndPoint);
                                 break;
                             }
+                        default:
+                            break;
                     }
                 }
             }

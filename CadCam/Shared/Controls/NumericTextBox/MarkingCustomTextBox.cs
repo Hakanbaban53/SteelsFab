@@ -34,6 +34,7 @@ namespace SteelsCAM.CadCam.Controls.NumericTextBox
             int start = Math.Min(SelectionStart, SelectionEnd);
             int length = Math.Abs(SelectionEnd - SelectionStart);
             int insertAt = length == 0 ? CaretIndex : start;
+            ArgumentNullException.ThrowIfNull(e);
             string proposed = text.Remove(start, length).Insert(insertAt, e.Text ?? string.Empty);
             if (!IsValidTyping(proposed, UnitType))
             {

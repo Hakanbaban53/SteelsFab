@@ -5,6 +5,7 @@ using Avalonia;
 using Avalonia.Media;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Rendering;
+using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.ShapeHelpers;
 using static SteelsCAM.CadCam.CanvasContour;
 
@@ -412,7 +413,8 @@ namespace SteelsCAM.CadCam.CAM.Rendering
 
         private void CreateBevelFaces()
         {
-            if (!BevelShapeHelper.HasAnyBevelCloseShape(CamShape))
+            if (!BevelShapeHelper.HasAnyBevelCloseShape(CamShape) ||
+                Preview3DBevelHelper.GetBevelFaces(CamShape) is not { } faces)
             {
                 bottomFace = null;
                 outerBevelFaces = null;
@@ -420,12 +422,9 @@ namespace SteelsCAM.CadCam.CAM.Rendering
                 return;
             }
 
-            List<List<Preview3DBevelHelper.PointsData>> outer = [];
-            List<List<List<Preview3DBevelHelper.PointsData>>> inner = [];
-            List<CAMShapeTool> camShapes = Preview3DBevelHelper.GetCamShapes(CamShape, ref outer, ref inner);
-            bottomFace = CreateGeometry(camShapes[1], _retainFigures);
-            outerBevelFaces = CreateOuterBevelFaces(outer[0], outer[1]);
-            innerBevelFaces = [.. inner.Select(pair => CreateInnerBevelFace(pair[0], pair[1]))];
+            bottomFace = CreateGeometry(faces.TopShape, _retainFigures);
+            outerBevelFaces = CreateOuterBevelFaces(faces.Outer.Side, faces.Outer.Top);
+            innerBevelFaces = [.. faces.Inner.Select(pair => CreateInnerBevelFace(pair.Side, pair.Top))];
         }
 
         private void DrawBevelFaces(Action<IBrush?, IPen?, Geometry> drawGeometry, List<Geometry> faces)
@@ -496,7 +495,7 @@ namespace SteelsCAM.CadCam.CAM.Rendering
             return new PathGeometry { Figures = [CreateFaceFigure(vertices)] };
         }
 
-        private static List<Geometry> CreateOuterBevelFaces(List<Preview3DBevelHelper.PointsData> list_4, List<Preview3DBevelHelper.PointsData> list_5)
+        private static List<Geometry> CreateOuterBevelFaces(IReadOnlyList<Preview3DBevelHelper.PointsData> list_4, IReadOnlyList<Preview3DBevelHelper.PointsData> list_5)
         {
             List<Geometry> list = [];
             for (int num = 0; num < list_4.Count; num++)
@@ -574,7 +573,7 @@ namespace SteelsCAM.CadCam.CAM.Rendering
             return [.. list.OrderByDescending(face => face.Bounds.Width)];
         }
 
-        private static PathGeometry CreateInnerBevelFace(List<Preview3DBevelHelper.PointsData> list_4, List<Preview3DBevelHelper.PointsData> list_5)
+        private static PathGeometry CreateInnerBevelFace(IReadOnlyList<Preview3DBevelHelper.PointsData> list_4, IReadOnlyList<Preview3DBevelHelper.PointsData> list_5)
         {
             PathFigures figures = [];
             for (int num = 0; num < list_4.Count; num++)

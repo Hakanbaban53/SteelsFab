@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Numerics;
 using Avalonia;
 using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
-using SteelsCAM.CadCam.ShapeHelpers;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using Xunit;
 
 namespace SteelsCAM.Tests
@@ -13,10 +13,10 @@ namespace SteelsCAM.Tests
         [Fact]
         public void SquareWithHoleCoversExactlyTheMaterialArea()
         {
-            SceneMesh mesh = CreateSurface(
+            SceneMesh? mesh = Surface3DHelper.CreateSurface(
                 Square(0, 0, 100),
                 [Square(40, 40, 20)],
-                zValue: 7);
+                elevation: 7);
 
             Assert.NotNull(mesh);
             Assert.Equal(9600, TotalArea(mesh), 6);
@@ -32,7 +32,7 @@ namespace SteelsCAM.Tests
                 new(0, 0), new(200, 0), new(200, 80), new(80, 80), new(80, 200), new(0, 200)
             ];
 
-            SceneMesh mesh = CreateSurface(lShape, [Square(10, 10, 30), Square(120, 20, 40)], zValue: 0);
+            SceneMesh? mesh = Surface3DHelper.CreateSurface(lShape, [Square(10, 10, 30), Square(120, 20, 40)], elevation: 0);
 
             Assert.NotNull(mesh);
             double expected = (200 * 80) + (80 * 120) - (30 * 30) - (40 * 40);
@@ -43,8 +43,9 @@ namespace SteelsCAM.Tests
         [Fact]
         public void EveryTriangleFacesTheSameWayAsTheDrawing()
         {
-            SceneMesh mesh = CreateSurface(Square(0, 0, 100), [Square(40, 40, 20)], zValue: 0);
+            SceneMesh? mesh = Surface3DHelper.CreateSurface(Square(0, 0, 100), [Square(40, 40, 20)], elevation: 0);
 
+            Assert.NotNull(mesh);
             for (int i = 0; i < mesh.Triangles.Length; i += 3)
             {
                 Vector3 a = mesh.Vertices[mesh.Triangles[i]];
@@ -58,16 +59,18 @@ namespace SteelsCAM.Tests
         [Fact]
         public void PlateWithoutHolesIsTriangulated()
         {
-            SceneMesh mesh = CreateSurface(Square(5, 5, 50), [], zValue: 0);
+            SceneMesh? mesh = Surface3DHelper.CreateSurface(Square(5, 5, 50), [], elevation: 0);
 
             Assert.NotNull(mesh);
             Assert.Equal(2500, TotalArea(mesh), 6);
         }
 
-        private static SceneMesh CreateSurface(List<Point> outer, List<List<Point>> holes, double zValue)
+        [Fact]
+        public void AContourWithOnlyTwoDistinctPointsDoesNotProduceAMesh()
         {
-            Surface3DHelper.Surface3DHelperData data = new(outer, holes, zValue);
-            return Surface3DHelper.CreateSurface(data);
+            Point first = new(0, 0);
+            Point second = new(2, 0);
+            Assert.Null(Surface3DHelper.CreateSurface([first, first, second, second, first], [], 0));
         }
 
         private static List<Point> Square(double x, double y, double size)

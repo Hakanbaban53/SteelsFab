@@ -218,6 +218,8 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
 
                     readingProductionRole = false;
                     break;
+                default:
+                    break;
             }
 
             static bool IsNonzero(ReadOnlySpan<char> flag)
@@ -317,6 +319,8 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                         break;
                     case "3" when variable == "$DWGCODEPAGE":
                         declared = ReadCodePage(value);
+                        break;
+                    default:
                         break;
                 }
                 variable = null;

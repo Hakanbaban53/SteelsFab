@@ -139,6 +139,7 @@ namespace SteelsCAM.CadCam
 
         public static bool IsShapeSelfIntersectsForAll(IReadOnlyList<IDrawObject> list0, double double0, ref List<IDrawObject> list1)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             for (int i = 1; i < list0.Count; i++)
             {
                 IDrawObject drawObject = list0[i - 1];
@@ -212,6 +213,7 @@ namespace SteelsCAM.CadCam
 
         public static bool IsShapeSelfIntersectsForAllExtended(IReadOnlyList<IShapeParameter> list0, ref List<IShapeParameter> list1, double double0)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             for (int i = 1; i < list0.Count; i++)
             {
                 IShapeParameter shapeParameter = list0[i - 1];
@@ -341,6 +343,7 @@ namespace SteelsCAM.CadCam
             if (idrawObject0.ObjectType == CommonEnums.eShape.Curve)
             {
                 CurveParameter curveParameter = (CurveParameter)idrawObject0.ShapeParam;
+                ArgumentNullException.ThrowIfNull(lineTool0);
                 switch (IntersectionHelper.CurveLineIntersection(curveParameter, lineTool0.LineParam, double0, ref unitPoint0, ref unitPoint1))
                 {
                     case 0:

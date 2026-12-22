@@ -100,6 +100,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             path.AddPath(decoration);
                         }
                         break;
+                    default:
+                        break;
                 }
             }
 

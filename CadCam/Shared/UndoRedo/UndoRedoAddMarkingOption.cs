@@ -261,6 +261,8 @@ namespace SteelsCAM.CadCam.UndoRedo
                             }
                             break;
                         }
+                    default:
+                        break;
                 }
             }
             catch (Exception exception_)
@@ -451,6 +453,8 @@ namespace SteelsCAM.CadCam.UndoRedo
                             }
                             break;
                         }
+                    default:
+                        break;
                 }
             }
             catch (Exception exception_)

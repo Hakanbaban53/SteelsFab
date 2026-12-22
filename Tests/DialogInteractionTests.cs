@@ -25,6 +25,7 @@ using netDxf.Tables;
 using netDxf.Units;
 using SkiaSharp;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.CAM.Nesting;
@@ -34,6 +35,7 @@ using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.Rendering;
+using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.Data.Model;
@@ -2851,6 +2853,107 @@ namespace SteelsCAM.Tests
                     return shape;
                 }
             }, CancellationToken.None);
+        }
+
+        [Fact]
+        public async Task FullBevelPreviewTriangulatesThePlacedPlateAndItsHole()
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            CancellationToken token = TestContext.Current.CancellationToken;
+            _ = await session.Dispatch(() =>
+            {
+                string fixture = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "contours.NEST");
+                Assert.True(SheetHelper.LoadSheet(fixture, out SheetInfo sheet));
+                CamCanvas canvas = new();
+                canvas.Initialize();
+                canvas.DirectXCanvas = new CamCanvasControl { CurrentCanvas = canvas };
+                SheetHelper.LoadCanvasFromSheetInfo(sheet, canvas);
+                CAMShapeTool part = Assert.IsType<CAMShapeTool>(Assert.Single(canvas.DataModel.ActiveDrawingObjects));
+
+                try
+                {
+                    Preview3DBevelHelper.Initialize3DPreview(canvas, part, 2, 0.5, [], canvas.ConfigurationSettings.CuttingOffset);
+                    IReadOnlyList<SceneMesh>? initialMeshes = Preview3DBevelHelper.Get3DMeshGeometries();
+                    Assert.NotNull(initialMeshes);
+                    Assert.Equal(4, initialMeshes.Count);
+                    Assert.All(initialMeshes, mesh => Assert.NotEmpty(mesh.Triangles));
+                    Preview3DBevelHelper.GeneratePreviewDataOnDemand(new BevelVGroove
+                    {
+                        TopAngle = 30,
+                        TopHeight = 0.2,
+                        SideHeight = 0.3,
+                        AppliedOn = 2
+                    });
+                    IReadOnlyList<SceneMesh>? beveledMeshes = Preview3DBevelHelper.Get3DMeshGeometries();
+                    Assert.NotNull(beveledMeshes);
+                    Assert.Equal(4, beveledMeshes.Count);
+                    Assert.All(beveledMeshes, mesh => Assert.NotEmpty(mesh.Triangles));
+                }
+                finally
+                {
+                    Preview3DBevelHelper.Dispose();
+                }
+                return true;
+            }, token);
+        }
+
+        [Fact]
+        public async Task BevelScopeReadsTheSelectedPartAfterTheDialogCompletes()
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            CancellationToken token = TestContext.Current.CancellationToken;
+            _ = await session.Dispatch(async () =>
+            {
+                CamCanvas canvas = new()
+                {
+                    PresentPartScope = async form =>
+                    {
+                        await Task.Yield();
+                        form.Selection = CommonEnums.ApplyOperationMode.SamePositionParts;
+                        Button? apply = form.FindControl<Button>("btnApply");
+                        Assert.NotNull(apply);
+                        apply.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    }
+                };
+
+                CommonEnums.ApplyOperationMode result = await canvas.SelectPartScope(
+                    CommonEnums.ApplyOperationMode.Cancel, BevelScopePreview.Operation.AllEdges).ConfigureAwait(true);
+
+                Assert.Equal(CommonEnums.ApplyOperationMode.SamePositionParts, result);
+                return true;
+            }, token);
+        }
+
+        [Fact]
+        public async Task CancellingFullBevelRestoresTheSelectCommandAfterTheDialogCompletes()
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            CancellationToken token = TestContext.Current.CancellationToken;
+            _ = await session.Dispatch(async () =>
+            {
+                CamCanvas canvas = new();
+                canvas.Initialize();
+                canvas.DirectXCanvas = new CamCanvasControl { CurrentCanvas = canvas };
+                CAMShapeTool? part = CAMShapeTool.CreateCAMShape([
+                    CircleTool.GetCircle(new CircleParameter(new UnitPoint(80, 80), 30))]);
+                Assert.NotNull(part);
+                canvas.DataModel.AddObject(part);
+                canvas.DataModel.AddObjectToSelectedList(part);
+                BevelCommand command = new();
+                canvas.SetCommand(command);
+
+                TaskCompletionSource dismissed = new(TaskCreationOptions.RunContinuationsAsynchronously);
+                canvas.PresentBevelInput = _ => dismissed.Task;
+                Task pending = command.ApplyBevel();
+                Assert.False(pending.IsCompleted);
+                dismissed.SetResult();
+                await pending.WaitAsync(token).ConfigureAwait(true);
+
+                _ = Assert.IsType<SelectCommand>(canvas.CurrentCommand);
+                Assert.Same(part, Assert.Single(canvas.DataModel.ActiveDrawingObjects));
+                Assert.False(part.NeedToPreviewBevel);
+                return true;
+            }, token);
         }
 
         [Fact]
