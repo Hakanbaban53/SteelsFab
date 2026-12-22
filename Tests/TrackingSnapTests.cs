@@ -5,6 +5,7 @@ using Avalonia.Headless;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Command;
+using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.DrawingGeometry;
 using Xunit;
 
@@ -13,6 +14,61 @@ namespace SteelsCAM.Tests
     [Collection(nameof(DialogInteractionTests))]
     public sealed class TrackingSnapTests
     {
+        /// <summary>Verifies intersection snaps on stored line variants and skips missing candidates.</summary>
+        [Fact]
+        public async Task IntersectionSnapSupportsLegacyLines()
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                CadCanvas canvas = new();
+                canvas.Initialize();
+                LineTool horizontal = LineTool.GetLine(new LineParameter(new UnitPoint(0, 5), new UnitPoint(20, 5)));
+                LineToolExtended vertical = LineToolExtended.GetLine(new LineExtendedParameter(new UnitPoint(10, 0), new UnitPoint(10, 20)));
+                UnitPoint crossing = new(10, 5);
+
+                Assert.Equal(crossing, SnapPointHelper.FindIntersectionSnap(canvas, horizontal, [null, vertical], crossing));
+                Assert.Equal(crossing, SnapPointHelper.FindIntersectionSnap(canvas, vertical, [horizontal], crossing));
+                Assert.Equal(UnitPoint.Empty, SnapPointHelper.FindIntersectionSnap(canvas, horizontal, [null], crossing));
+                return true;
+            }, CancellationToken.None);
+        }
+
+        /// <summary>Verifies that temporary tracking cleanup preserves the extension guide and its snap.</summary>
+        [Fact]
+        public async Task ClearingTemporaryTrackingPreservesExtensionTracking()
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                CadCanvas canvas = new();
+                canvas.Initialize();
+                TrackLineTool temporary = TrackLineTool.GetTrackLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(20, 0)));
+                TrackLineTool extension = TrackLineTool.GetExtensionTrackLine(new LineParameter(new UnitPoint(0, 10), new UnitPoint(20, 10)));
+                TemporaryTrackingSnapPoint extensionSnap = new(null, new UnitPoint(5, 10), CommonEnums.SnapPointType.ExtensionSnapPoint);
+                canvas.TemporaryTrackPointData.Add(new TemporaryTrackPointData
+                {
+                    TrackObject = temporary,
+                    TemporaryTrackPoints = { new TemporaryTrackingSnapPoint(null, new UnitPoint(5, 0)) }
+                });
+                canvas.TemporaryTrackPointData.Add(new TemporaryTrackPointData
+                {
+                    TrackObject = extension,
+                    TemporaryTrackPoints = { extensionSnap }
+                });
+                canvas.DataModel.AddObject(canvas.DataModel.SnapPointLayer, temporary);
+                canvas.DataModel.AddObject(canvas.DataModel.SnapPointLayer, extension);
+
+                TemporaryTrackSnapPointHelper.ClearTemporaryTrackingPointsAndObjects(canvas);
+
+                TemporaryTrackPointData track = Assert.Single(canvas.TemporaryTrackPointData);
+                Assert.Same(extension, track.TrackObject);
+                Assert.Same(extensionSnap, Assert.Single(track.TemporaryTrackPoints));
+                Assert.Same(extension, Assert.Single(canvas.DataModel.SnapPointLayer.Objects));
+                return true;
+            }, CancellationToken.None);
+        }
+
         [Fact]
         public async Task TemporaryTrackingProjectsTheCurrentCursorPoint()
         {
@@ -25,18 +81,15 @@ namespace SteelsCAM.Tests
 
                 TrackLineTool track = TrackLineTool.GetTrackLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(100, 0)));
                 LineTool source = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(10, 0)));
-                canvas.TemporaryTrackPointData =
-                [
-                    new TemporaryTrackPointData
+                canvas.TemporaryTrackPointData.Add(new TemporaryTrackPointData
+                {
+                    TrackObject = track,
+                    PointOnTrackObject = new UnitPoint(90, 0),
+                    TemporaryTrackPoints =
                     {
-                        TrackObject = track,
-                        PointOnTrackObject = new UnitPoint(90, 0),
-                        TemporaryTrackPoints =
-                        [
-                            new TemporaryTrackingSnapPoint(source, new UnitPoint(10, 0))
-                        ]
+                        new TemporaryTrackingSnapPoint(source, new UnitPoint(10, 0))
                     }
-                ];
+                });
 
                 SnapPointSettings settings = new(true) { IntersectSnapPointEnable = true };
                 List<ISnapPoint> points = track.GetSnapPoints(CommonEnums.SnapPointMode.Calculative, canvas, settings, new UnitPoint(35, 0.5), null);
@@ -87,15 +140,11 @@ namespace SteelsCAM.Tests
                 command.Execute(new UnitPoint(0, 0), CommandEnums.CommandSenderType.MouseDown);
                 TrackLineTool track = TrackLineTool.GetTrackLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(100, 0)));
                 track.SetMouseHover(true);
-                canvas.TemporaryTrackPointData =
-                [
-                    new TemporaryTrackPointData
-                    {
-                        TrackObject = track,
-                        PointOnTrackObject = new UnitPoint(200, 0),
-                        TemporaryTrackPoints = []
-                    }
-                ];
+                canvas.TemporaryTrackPointData.Add(new TemporaryTrackPointData
+                {
+                    TrackObject = track,
+                    PointOnTrackObject = new UnitPoint(200, 0)
+                });
 
                 UnitPoint pointer = new(60, 10);
                 command.Execute(pointer, CommandEnums.CommandSenderType.MouseMove);
@@ -138,7 +187,7 @@ namespace SteelsCAM.Tests
         }
         private sealed class MissingSuggestedSnapCanvas : TestCadCanvas
         {
-            public override SnapPointData GetSnapPoint(UnitPoint mousePoint)
+            public override SnapPointData? GetSnapPoint(UnitPoint mousePoint)
             {
                 return new();
             }

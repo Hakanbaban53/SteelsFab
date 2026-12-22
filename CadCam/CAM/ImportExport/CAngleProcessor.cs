@@ -5,8 +5,9 @@ namespace SteelsCAM.CadCam.ImportExport
 {
     public static class CAngleProcessor
     {
-        public static bool Process(List<List<CAngleData>> list0)
+        public static bool Process(IList<List<CAngleData>> list0)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             bool result = false;
             for (int i = 0; i < list0.Count; i++)
             {

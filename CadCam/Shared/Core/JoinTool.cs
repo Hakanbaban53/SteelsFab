@@ -454,20 +454,19 @@ namespace SteelsCAM.CadCam
             return JointToolParameter.DrawingObjects.Count != 1 ? Method3() : JointToolParameter.DrawingObjects[0].CenterOfGravity();
         }
 
-        public static JoinTool CreateJoinToolFromShapes(List<IDrawObject> list0)
+        public static JoinTool? CreateJoinToolFromShapes(IReadOnlyList<IDrawObject> list0)
         {
             ArgumentNullException.ThrowIfNull(list0);
             if (list0.Count == 0)
             {
                 return null;
             }
-            JointToolParameter jointToolParameter_0 = new();
-            list0.ForEach(idrawObject_0 =>
+            JointToolParameter jointToolParameter = new();
+            foreach (IDrawObject drawing in list0)
             {
-                IDrawObject item = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_0);
-                jointToolParameter_0.DrawingObjects.Add(item);
-            });
-            JoinTool joinTool = (JoinTool)ShapeFactory.CreateShape(CommonEnums.eShape.JoinTool, jointToolParameter_0);
+                jointToolParameter.DrawingObjects.Add(ShapeHelper.CloneDrawingObjectWithSameId(drawing));
+            }
+            JoinTool joinTool = (JoinTool)ShapeFactory.CreateShape(CommonEnums.eShape.JoinTool, jointToolParameter);
             joinTool.OperationMode = list0[0].OperationMode;
             joinTool.MarkingGroupId = list0[0].MarkingGroupId;
             return joinTool;
@@ -517,7 +516,7 @@ namespace SteelsCAM.CadCam
             return new UnitPoint(polylinePoints.Max(unitPoint_0 => unitPoint_0.XWhole), polylinePoints.Max(unitPoint_0 => unitPoint_0.YWhole));
         }
 
-        protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
+        protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
             List<ISnapPoint> list = [];
             List<IDrawObject> drawingObjects = JointToolParameter.DrawingObjects;
@@ -545,7 +544,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        protected override void NonCalculativeSnapPoints(ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
+        protected override void NonCalculativeSnapPoints(ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
             List<ISnapPoint> list = [];
             List<IDrawObject> drawingObjects = JointToolParameter.DrawingObjects;

@@ -50,7 +50,7 @@ namespace SteelsCAM.CadCam
             return false;
         }
 
-        internal static bool smethod_2(CloseShapeTool closeShapeTool_0)
+        internal static bool Smethod2(CloseShapeTool closeShapeTool_0)
         {
             return closeShapeTool_0 != null && Smethod5(closeShapeTool_0.CloseShapeParam.DrawingObjects);
         }
@@ -122,7 +122,7 @@ namespace SteelsCAM.CadCam
             return closeShapeTool_0 != null && Smethod23(bool_0, cutEdgeNotCutEdgeMode_0, closeShapeTool_0.CloseShapeParam.DrawingObjects);
         }
 
-        internal static void smethod_14(IDrawObject idrawObject_0, IDrawObject idrawObject_1, List<IDrawObject> list_0)
+        internal static void Smethod14(IDrawObject idrawObject_0, IDrawObject idrawObject_1, List<IDrawObject> list_0)
         {
             CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode_0 = idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.Mode;
             if (idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.Mode != idrawObject_1.ShapeParam.CutEdgeNotCutEdgeInfo.Mode)
@@ -146,9 +146,9 @@ namespace SteelsCAM.CadCam
             });
         }
 
-        internal static void smethod_15(CloseShapeTool closeShapeTool_0)
+        internal static void Smethod15(CloseShapeTool closeShapeTool_0)
         {
-            if (closeShapeTool_0 != null && smethod_2(closeShapeTool_0))
+            if (closeShapeTool_0 != null && Smethod2(closeShapeTool_0))
             {
                 List<IDrawObject> list_ = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ShapeParam.IsGenerated)];
                 Smethod24(list_, closeShapeTool_0.CloseShapeParam.DrawingObjects);
@@ -271,7 +271,7 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        internal static CloseShapeTool? smethod_20(CutEdgeNotCutEdgeCloseShapeLeadPoint? cutEdgeNotCutEdgeCloseShapeLeadPoint_0)
+        internal static CloseShapeTool? Smethod20(CutEdgeNotCutEdgeCloseShapeLeadPoint? cutEdgeNotCutEdgeCloseShapeLeadPoint_0)
         {
             if (cutEdgeNotCutEdgeCloseShapeLeadPoint_0 == null)
             {
@@ -449,7 +449,7 @@ namespace SteelsCAM.CadCam
                     IDrawObject drawObject2 = list_1[ShapeHelper.GetNextIndex(num2, list_1.Count)];
                     if (drawObject2 != null)
                     {
-                        smethod_14(drawObject, drawObject2, list);
+                        Smethod14(drawObject, drawObject2, list);
                     }
                 }
             }
@@ -523,7 +523,7 @@ namespace SteelsCAM.CadCam
                                 IDrawObject? drawObject3 = ShapeHelper.Smethod52(idrawObject_2, bool_0: false, bool_1: true, list_0, CommonConstants.MeetTolerance);
                                 if (drawObject2 != null && drawObject3 != null)
                                 {
-                                    smethod_14(drawObject2, drawObject3, list6);
+                                    Smethod14(drawObject2, drawObject3, list6);
                                     continue;
                                 }
                                 list6.ForEach(drawObject8 =>

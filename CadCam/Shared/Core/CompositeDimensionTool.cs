@@ -127,7 +127,7 @@ namespace SteelsCAM.CadCam
             return UnitPoint.Null;
         }
 
-        protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
+        protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
             if (DimensionParameter != null && !DimensionParameter.DimensionObjects.IsNullOrEmpty())
             {
@@ -150,10 +150,10 @@ namespace SteelsCAM.CadCam
                     return list;
                 }
             }
-            return null;
+            return [];
         }
 
-        protected override void NonCalculativeSnapPoints(ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
+        protected override void NonCalculativeSnapPoints(ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
             if (DimensionParameter == null || DimensionParameter.DimensionObjects.IsNullOrEmpty())
             {
@@ -188,7 +188,7 @@ namespace SteelsCAM.CadCam
 
         public bool IsAssociated(IDrawObject idrawObject0)
         {
-            DimensionOwnerDetail? dimensionOwnerDetail = method_0(idrawObject0);
+            DimensionOwnerDetail? dimensionOwnerDetail = Method0(idrawObject0);
             return dimensionOwnerDetail != null;
         }
 
@@ -196,7 +196,7 @@ namespace SteelsCAM.CadCam
         {
             if (idrawObject1 != null)
             {
-                DimensionOwnerDetail? dimensionOwnerDetail = method_0(idrawObject0);
+                DimensionOwnerDetail? dimensionOwnerDetail = Method0(idrawObject0);
                 if (dimensionOwnerDetail != null)
                 {
                     dimensionOwnerDetail.OwnerObject = idrawObject1;
@@ -223,7 +223,7 @@ namespace SteelsCAM.CadCam
             }
             else
             {
-                DimensionOwnerDetail? dimensionOwnerDetail = method_0(idrawObject0);
+                DimensionOwnerDetail? dimensionOwnerDetail = Method0(idrawObject0);
                 if (dimensionOwnerDetail != null)
                 {
                     dimensionOwnerDetail.OwnerObject = idrawObject1;
@@ -294,7 +294,7 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        private DimensionOwnerDetail? method_0(IDrawObject idrawObject_0)
+        private DimensionOwnerDetail? Method0(IDrawObject idrawObject_0)
         {
             if (idrawObject_0 != null && !DimensionParameter.DimensionOwnerDetails.IsNullOrEmpty())
             {

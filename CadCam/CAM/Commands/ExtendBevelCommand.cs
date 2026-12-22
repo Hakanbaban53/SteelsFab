@@ -53,7 +53,7 @@ namespace SteelsCAM.CadCam.Command
             if (CamShape != null && cAMShapeTool.UniqueID != CamShape.UniqueID)
             {
                 _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("SELECT_BEVEL_OBJECTS_FROM_A_SAME_PART"), CommonFunction.GetUIMessage("BEVEL"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
-                method_0();
+                Method0();
                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                 return;
             }
@@ -95,7 +95,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.SetStatusBarMessage(empty, string_);
         }
 
-        private void method_0()
+        private void Method0()
         {
             CamShape = null;
             FirstObject = null;
@@ -114,14 +114,14 @@ namespace SteelsCAM.CadCam.Command
                 if (FirstObject.Object == SecondObject.Object)
                 {
                     _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("SELECT_DIFFERENT_BEVEL_OBJECTS"), CommonFunction.GetUIMessage("BEVEL"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
-                    method_0();
+                    Method0();
                     CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                     return false;
                 }
                 if (FirstObject.BevelCuttingType != SecondObject.BevelCuttingType)
                 {
                     _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("SELECT_BEVEL_OBJECTS_OF_SAME_BEVEL_CUTTING_TYPE"), CommonFunction.GetUIMessage("BEVEL"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
-                    method_0();
+                    Method0();
                     CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                     return false;
                 }

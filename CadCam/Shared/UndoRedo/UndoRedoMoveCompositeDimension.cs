@@ -37,15 +37,15 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
-            return method_0(new UnitPoint(0.0 - _Offset.X, 0.0 - _Offset.Y), canvas);
+            return Method0(new UnitPoint(0.0 - _Offset.X, 0.0 - _Offset.Y), canvas);
         }
 
         public bool DoRedo(ICanvas canvas)
         {
-            return method_0(_Offset, canvas);
+            return Method0(_Offset, canvas);
         }
 
-        private bool method_0(UnitPoint unitPoint_0, ICanvas icanvas_0)
+        private bool Method0(UnitPoint unitPoint_0, ICanvas icanvas_0)
         {
             if (_Dimensions.IsNullOrEmpty())
             {

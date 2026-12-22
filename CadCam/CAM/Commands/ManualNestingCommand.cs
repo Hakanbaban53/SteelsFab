@@ -35,7 +35,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                     break;
                 case CommandEnums.CommandSenderType.MouseUp:
-                    method_0(mousePoint);
+                    Method0(mousePoint);
                     break;
                 case CommandEnums.CommandSenderType.None:
                 case CommandEnums.CommandSenderType.MouseDown:
@@ -56,7 +56,7 @@ namespace SteelsCAM.CadCam.Command
                         _ = CurrentCanvas.MCommandHelper.HandleMouseMoveForManualNestingExtended(ref mousePoint);
                         break;
                     case CommandEnums.CommandSenderType.MouseUp:
-                        method_0(mousePoint);
+                        Method0(mousePoint);
                         break;
                     case CommandEnums.CommandSenderType.None:
                     case CommandEnums.CommandSenderType.MouseDown:
@@ -68,7 +68,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_0(UnitPoint unitPoint_4)
+        private void Method0(UnitPoint unitPoint_4)
         {
             if (bool_3)
             {

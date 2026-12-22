@@ -51,7 +51,7 @@ internal class Class2229
     }
 
     [field: CompilerGenerated]
-    public string String_0
+    public required string String_0
     {
         [CompilerGenerated]
         get; [CompilerGenerated]

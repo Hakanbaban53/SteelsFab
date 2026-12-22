@@ -141,7 +141,7 @@ namespace SteelsCAM.CadCam.Command
                 case CommandEnums.CommandStatusExtended.Step1:
                     if (wPFCamCanvas.DataModel.SelectedObjects.First() is not CAMShapeTool cAMShapeTool2)
                     {
-                        method_0(wPFCamCanvas);
+                        Method0(wPFCamCanvas);
                         method_1(wPFCamCanvas, isBevelEdgeSelectionModeOn);
                     }
                     else
@@ -234,7 +234,7 @@ namespace SteelsCAM.CadCam.Command
                         await wPFCamCanvas.EditBevel(form).ConfigureAwait(false);
                         if (form.ApplyOperationMode == CommonEnums.ApplyOperationMode.Cancel)
                         {
-                            method_0(wPFCamCanvas);
+                            Method0(wPFCamCanvas);
                             method_1(wPFCamCanvas, bool_5: false);
                             return;
                         }
@@ -322,7 +322,7 @@ namespace SteelsCAM.CadCam.Command
                         BevelShapeHelper.DisableSideCutting(cAMShapeTool);
                         Method7(wPFCamCanvas, cAMShapeTool);
                         CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-                        method_0(wPFCamCanvas);
+                        Method0(wPFCamCanvas);
                         method_1(wPFCamCanvas, bool_5: false);
                         cAMShapeTool.SetDirtyFlagOn();
                         BevelShapeHelper.AdjustCamShapeInsideSheet(wPFCamCanvas, cAMShapeTool);
@@ -331,11 +331,11 @@ namespace SteelsCAM.CadCam.Command
                         return;
                     }
             }
-            method_0(wPFCamCanvas);
+            Method0(wPFCamCanvas);
             method_1(wPFCamCanvas, bool_5: false);
         }
 
-        private void method_0(CamCanvas wpfcamCanvas_0)
+        private void Method0(CamCanvas wpfcamCanvas_0)
         {
             if (wpfcamCanvas_0.CurrentCommand is PartialBevelEdgeCommand)
             {

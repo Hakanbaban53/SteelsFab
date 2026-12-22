@@ -222,7 +222,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 num = 3.0;
             }
-            ShapeFinder.Class2134? class2 = ShapeFinder.smethod_7(@class, mousePoint, wpfcamCanvas_0, null, num);
+            ShapeFinder.Class2134? class2 = ShapeFinder.Smethod7(@class, mousePoint, wpfcamCanvas_0, null, num);
             if (class2 == null)
             {
                 return false;
@@ -265,7 +265,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return false;
             }
-            if (CutEdgeNotCutEdgeHelper.smethod_2(closeShapeTool_))
+            if (CutEdgeNotCutEdgeHelper.Smethod2(closeShapeTool_))
             {
                 _ = CurrentCanvas.ShowCommandMessage(CurrentCanvas.GetUIMessage("LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_CUT_EDGE_NOT_CUT_EDGE_SHAPE"), CurrentCanvas.GetUIMessage("LAST_CUT_EDGE"), MessageBoxIcon.Information);
                 wpfcamCanvas_0.DoInvalidate();
@@ -298,7 +298,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 num = 3.0;
             }
-            ShapeFinder.Class2134? class2 = ShapeFinder.smethod_7(@class, unitPoint_1, wpfcamCanvas_0, null, num);
+            ShapeFinder.Class2134? class2 = ShapeFinder.Smethod7(@class, unitPoint_1, wpfcamCanvas_0, null, num);
             if (class2 == null)
             {
                 return false;

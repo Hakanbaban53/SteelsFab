@@ -566,9 +566,9 @@ namespace SteelsCAM.CadCam.Command
             }
             if (leadPoint_0 is not RemnantLeadPoint and not MicroJointCloseShapeLeadPoint and not OpenShapeLeadPoint and not MarkingShapeLeadPoint and not CutEdgeNotCutEdgeCloseShapeLeadPoint)
             {
-                if (leadPoint_0 is BevelCloseShapeLeadPoint)
+                if (leadPoint_0 is BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint)
                 {
-                    return Method9(leadPoint_0 as BevelCloseShapeLeadPoint);
+                    return Method9(bevelCloseShapeLeadPoint);
                 }
                 if (leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint)
                 {

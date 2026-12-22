@@ -100,7 +100,7 @@ namespace SteelsCAM.CadCam.Command
                 switch (commandSenderType)
                 {
                     case CommandEnums.CommandSenderType.MouseDown:
-                        method_0();
+                        Method0();
                         break;
                     case CommandEnums.CommandSenderType.MouseMove:
                         method_1();
@@ -150,7 +150,7 @@ namespace SteelsCAM.CadCam.Command
             return CurrentCanvas is CamCanvas;
         }
 
-        private void method_0()
+        private void Method0()
         {
             CamCanvas? wpfcamCanvas_ = CurrentCanvas as CamCanvas;
             if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
@@ -264,7 +264,7 @@ namespace SteelsCAM.CadCam.Command
             }
             BevelType = @class.BevelCuttingType_0;
             CloseShapeTool? closeShapeTool = null;
-            ShapeFinder.Class2134? class2 = ShapeFinder.smethod_7(@class, MousePoint, wpfcamCanvas_0, null, num);
+            ShapeFinder.Class2134? class2 = ShapeFinder.Smethod7(@class, MousePoint, wpfcamCanvas_0, null, num);
             if (class2 != null && !class2.Boolean_0)
             {
                 closeShapeTool = class2.CloseShapeTool_0;

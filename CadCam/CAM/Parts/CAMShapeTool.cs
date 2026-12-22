@@ -260,7 +260,7 @@ namespace SteelsCAM.CadCam
         private CAMShapeTool(bool bool_0, double double_0, List<IDrawObject> list_0, CAMShapeToolOptions? camshapeToolOptions_0 = null)
         {
             list_0.FilterShapes(out List<IDrawObject> list_1, out List<IDrawObject> list_2, out List<IDrawObject> list_3);
-            method_0(double_0, list_1, list_2, list_3, null, bool_0, camshapeToolOptions_0);
+            Method0(double_0, list_1, list_2, list_3, null, bool_0, camshapeToolOptions_0);
         }
 
         public CAMShapeTool(List<CloseShapeTool> list0, IEnumerable<CloseShapeTool>? ienumerable0, IEnumerable<CloseShapeTool>? ienumerable1, IEnumerable<IDrawObject>? ienumerable2 = null, bool bool0 = false, CAMShapeToolOptions? camshapeToolOptions0 = null)
@@ -330,7 +330,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private void method_0(double double_0, List<IDrawObject> list_0, List<IDrawObject> list_1, List<IDrawObject> list_2, List<IDrawObject>? list_3 = null, bool bool_0 = false, CAMShapeToolOptions? camshapeToolOptions_0 = null)
+        private void Method0(double double_0, List<IDrawObject> list_0, List<IDrawObject> list_1, List<IDrawObject> list_2, List<IDrawObject>? list_3 = null, bool bool_0 = false, CAMShapeToolOptions? camshapeToolOptions_0 = null)
         {
             ContourChainBuilder closeShapeHelperV = new();
             List<CloseShapeTool> markingCloseShapes = MarkingHelper.GetMarkingCloseShapes(list_1);
@@ -657,6 +657,7 @@ namespace SteelsCAM.CadCam
                     }
                 }
             }
+            ArgumentNullException.ThrowIfNull(target);
             target.DrawAvaloniaLayer(drawing, strokeWidth, EdgeMode.Antialias);
         }
 

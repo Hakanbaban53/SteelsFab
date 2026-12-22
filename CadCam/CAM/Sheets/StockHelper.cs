@@ -106,7 +106,7 @@ namespace SteelsCAM.CadCam
             })]);
         }
 
-        public static StockUsedPortionInfo CreateUsedPortionInfo(List<List<UnitPoint>> list0, List<IDrawObject> list1)
+        public static StockUsedPortionInfo CreateUsedPortionInfo(IReadOnlyList<List<UnitPoint>> list0, IReadOnlyList<IDrawObject> list1)
         {
             return StockUsedPortionInfo.CreateNew(list1, list0);
         }
@@ -334,7 +334,7 @@ namespace SteelsCAM.CadCam
             : "SHEET_QUANTITY_IS_NOT_DEDUCTED_FROM_STOCK_MANAGEMENT");
         }
 
-        internal static DummyUsedSheetInfo? smethod_7(CamCanvas wpfcamCanvas_0)
+        internal static DummyUsedSheetInfo? Smethod7(CamCanvas wpfcamCanvas_0)
         {
             if (wpfcamCanvas_0.DataModel.ActiveDrawingObjects.Count == 0)
             {
@@ -346,7 +346,7 @@ namespace SteelsCAM.CadCam
             }
             List<UsedPortionTool> list = [.. from usedPortionTool_0 in wpfcamCanvas_0.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()
                                           select (UsedPortionTool)usedPortionTool_0.Clone()];
-            List<RemnantHelper.Class2260>? list_0 = RemnantHelper.smethod_19(wpfcamCanvas_0.CanvasRect, [.. wpfcamCanvas_0.GetCamShapes()], wpfcamCanvas_0.RemnantShapes, list);
+            List<RemnantHelper.Class2260>? list_0 = RemnantHelper.Smethod19(wpfcamCanvas_0.CanvasRect, [.. wpfcamCanvas_0.GetCamShapes()], wpfcamCanvas_0.RemnantShapes, list);
             if (list_0 != null && list_0.Count != 0)
             {
                 List<IDrawObject> list_1 = [.. wpfcamCanvas_0.GetCamShapes().SelectMany(camshapeTool_0 => camshapeTool_0.GetDrawingObjects())];

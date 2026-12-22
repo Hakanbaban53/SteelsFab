@@ -46,11 +46,11 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CanExecute())
             {
-                method_0();
+                Method0();
             }
         }
 
-        private void method_0()
+        private void Method0()
         {
             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             Dictionary<CAMShapeTool, List<CommonCutType>> autoCommonCutShapes = CommonCutCommand.GetAutoCommonCutShapes(ShapeToCommonCut);

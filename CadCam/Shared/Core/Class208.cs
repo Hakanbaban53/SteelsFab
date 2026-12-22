@@ -15,12 +15,12 @@ internal class Class208
 
     internal static double smethod_0(Configuration configuration_0)
     {
-        double num = smethod_1(configuration_0, bool_0: false);
+        double num = Smethod1(configuration_0, bool_0: false);
         double piercingHoleRadius = LeadHelper.GetPiercingHoleRadius(num);
         return piercingHoleRadius * 2.0 * 2.0;
     }
 
-    internal static double smethod_1(Configuration configuration_0, bool bool_0)
+    internal static double Smethod1(Configuration configuration_0, bool bool_0)
     {
         double result = configuration_0.LeadCuttingOffset;
         if (configuration_0.IsLaserMachine)
@@ -45,14 +45,14 @@ internal class Class208
         return class209_0 == null ? null : class209_0.Boolean_0 ? Smethod9(class209_0) : Smethod12(class209_0);
     }
 
-    internal static LeadFormulaOutput? smethod_5(Class209 class209_0)
+    internal static LeadFormulaOutput? Smethod5(Class209 class209_0)
     {
         return class209_0 == null ? null : class209_0.Boolean_0 ? Smethod10(class209_0) : Smethod13(class209_0);
     }
 
     internal static double smethod_6(Configuration configuration_0, bool bool_0)
     {
-        return smethod_1(configuration_0, bool_0) * 1.5 / 2.0;
+        return Smethod1(configuration_0, bool_0) * 1.5 / 2.0;
     }
 
     private static LeadFormulaOutput Smethod8(Class209 class209_0)

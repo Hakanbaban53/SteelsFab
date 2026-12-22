@@ -35,7 +35,7 @@ namespace SteelsCAM.CadCam.Command
             if (!confirming && CanExecute())
             {
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-                method_0();
+                Method0();
             }
         }
 
@@ -124,7 +124,7 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private void method_0()
+        private void Method0()
         {
             List<IDrawObject> list = [.. CurrentCanvas.DataModel.GetSelectedObjects(CommonEnums.eShape.Image, CommonEnums.eShape.Dimension)];
             if (list.IsNullOrEmpty())

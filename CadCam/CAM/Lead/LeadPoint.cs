@@ -290,8 +290,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             IsOuterLead = !bool0;
             if (bool0)
             {
-                LeadInAngle = smethod_2(leadSettings0.InnerLeadInAngle);
-                LeadOutAngle = smethod_2(leadSettings0.InnerLeadOutAngle);
+                LeadInAngle = Smethod2(leadSettings0.InnerLeadInAngle);
+                LeadOutAngle = Smethod2(leadSettings0.InnerLeadOutAngle);
                 LeadInRadius = LeadValidationHelper.HasLeadInOutLength(leadSettings0.InnerLeadInArcRadius) ? leadSettings0.InnerLeadInArcRadius : 0.0001;
                 LeadOutRadius = LeadValidationHelper.HasLeadInOutLength(leadSettings0.InnerLeadOutArcRadius) ? leadSettings0.InnerLeadOutArcRadius : 0.0001;
                 LeadInLength = leadSettings0.InnerLeadInLength;
@@ -309,8 +309,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                LeadInAngle = smethod_2(leadSettings0.OuterLeadInAngle);
-                LeadOutAngle = smethod_2(leadSettings0.OuterLeadOutAngle);
+                LeadInAngle = Smethod2(leadSettings0.OuterLeadInAngle);
+                LeadOutAngle = Smethod2(leadSettings0.OuterLeadOutAngle);
                 LeadInRadius = LeadValidationHelper.HasLeadInOutLength(leadSettings0.OuterLeadInArcRadius) ? leadSettings0.OuterLeadInArcRadius : 0.0001;
                 LeadOutRadius = LeadValidationHelper.HasLeadInOutLength(leadSettings0.OuterLeadOutArcRadius) ? leadSettings0.OuterLeadOutArcRadius : 0.0001;
                 LeadInLength = leadSettings0.OuterLeadInLength;
@@ -816,7 +816,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static double smethod_2(double double_0)
+        internal static double Smethod2(double double_0)
         {
             for (double_0 %= 180.0; double_0 < 0.0; double_0 += 360.0)
             {
@@ -1080,15 +1080,15 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         internal static bool smethod_3(CloseShapeTool? closeShapeTool_0)
         {
-            return closeShapeTool_0 != null && smethod_5(closeShapeTool_0.CloseShapeParam.DrawingObjects);
+            return closeShapeTool_0 != null && Smethod5(closeShapeTool_0.CloseShapeParam.DrawingObjects);
         }
 
         internal static bool smethod_4(LeadPoint leadPoint_0)
         {
-            return leadPoint_0 is OuterCloseShapeLeadPoint or MicroJointCloseShapeLeadPoint && smethod_5(leadPoint_0.DrawObjects);
+            return leadPoint_0 is OuterCloseShapeLeadPoint or MicroJointCloseShapeLeadPoint && Smethod5(leadPoint_0.DrawObjects);
         }
 
-        internal static bool smethod_5(List<IDrawObject> list_0)
+        internal static bool Smethod5(List<IDrawObject> list_0)
         {
             return list_0.Any(IsSideAndBevelTransitionApplicable);
         }
@@ -1195,7 +1195,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             try
             {
-                if (!smethod_5(list0))
+                if (!Smethod5(list0))
                 {
                     return list0;
                 }
@@ -2081,7 +2081,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return result;
         }
 
-        public static void PreparePossibleTransitLoopsData(List<List<IDrawObject>> list0, List<TransitLoopDetail> list1, List<IDrawObject> list2, IDrawObject idrawObject0, IDrawObject idrawObject1, IDrawObject idrawObject2, IDrawObject idrawObject3)
+        public static void PreparePossibleTransitLoopsData(List<List<IDrawObject>> list0, IList<TransitLoopDetail> list1, IList<IDrawObject> list2, IDrawObject idrawObject0, IDrawObject idrawObject1, IDrawObject idrawObject2, IDrawObject idrawObject3)
         {
             if (list0 == null || list2 == null || idrawObject0 == null || idrawObject1 == null || idrawObject2 == null || idrawObject3 == null || idrawObject2.OperationMode.Mode == CommonEnums.eOperationMode.Loop || idrawObject3.OperationMode.Mode == CommonEnums.eOperationMode.Loop || !ShapeHelper.IsObjectsConnected(idrawObject2, idrawObject3))
             {
@@ -2133,7 +2133,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             LoopSetting loopSetting = LoopSetting.DefaultSetting();
             if (middleLoopObject.ObjectType == CommonEnums.eShape.Line)
             {
-                IDrawObject? drawObject3 = ShapeHelper.smethod_64(middleLoopObject, list, bool_0: false);
+                IDrawObject? drawObject3 = ShapeHelper.Smethod64(middleLoopObject, list, bool_0: false);
                 if (drawObject3 == null || drawObject3.ObjectType != CommonEnums.eShape.Line)
                 {
                     return;

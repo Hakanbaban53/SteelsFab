@@ -65,7 +65,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CanExecute())
             {
-                method_0();
+                Method0();
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
             }
         }
@@ -81,7 +81,7 @@ namespace SteelsCAM.CadCam.Command
                         Method2(MousePoint);
                         break;
                     case CommandEnums.CommandSenderType.MouseUp:
-                        method_0();
+                        Method0();
                         break;
                     case CommandEnums.CommandSenderType.None:
                     case CommandEnums.CommandSenderType.MouseDown:
@@ -104,7 +104,7 @@ namespace SteelsCAM.CadCam.Command
                         Method2(MousePoint);
                         break;
                     case CommandEnums.CommandSenderType.MouseUp:
-                        method_0();
+                        Method0();
                         break;
                     case CommandEnums.CommandSenderType.None:
                     case CommandEnums.CommandSenderType.MouseDown:
@@ -265,7 +265,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.SetStatusBarMessage(string_2, string_);
         }
 
-        private void method_0()
+        private void Method0()
         {
             UnitPoint unitPoint = MousePoint;
             switch (CurrentCommandStatusExtended)

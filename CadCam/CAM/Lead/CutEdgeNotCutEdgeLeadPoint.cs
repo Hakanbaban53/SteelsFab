@@ -56,7 +56,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             DrawObjects = targetCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
             OriginalDrawObject = targetCloseShape;
             IsOuterLead = !isInnerCloseShape;
-            cuttingOffset = Class208.smethod_1(newLeadPointInput0.Configuration, IsOuterLead);
+            cuttingOffset = Class208.Smethod1(newLeadPointInput0.Configuration, IsOuterLead);
             if (!Method5(newLeadPointInput0, this, bool0, bool1))
             {
                 throw new LeadPointFailedException();
@@ -83,7 +83,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             DrawObjects = bool1 ? targetCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId() : cutEdgeNotCutEdgeLeadPoint.DrawObjects.CloneWithSameId();
             OriginalDrawObject = targetCloseShape;
             IsOuterLead = !isInnerCloseShape;
-            cuttingOffset = Class208.smethod_1(newLeadPointInput0.Configuration, IsOuterLead);
+            cuttingOffset = Class208.Smethod1(newLeadPointInput0.Configuration, IsOuterLead);
             List<IDrawObject> cuttingObjects = CuttingDrawingObjects ??= [];
             cuttingObjects.AddRange(DrawObjects.CloneWithSameId());
             if (leadPoint0 != null && leadPoint0.IsModified)
@@ -150,7 +150,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             if (bool_1)
             {
-                return Smethod25(leadPoint_0, Class208.smethod_1(newLeadPointInput_0.Configuration, leadPoint_0.IsOuterLead));
+                return Smethod25(leadPoint_0, Class208.Smethod1(newLeadPointInput_0.Configuration, leadPoint_0.IsOuterLead));
             }
             if (bool_0)
             {
@@ -199,7 +199,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             if (bool_1)
             {
-                return Smethod26(leadPoint_0, Class208.smethod_1(newLeadPointInput_0.Configuration, leadPoint_0.IsOuterLead));
+                return Smethod26(leadPoint_0, Class208.Smethod1(newLeadPointInput_0.Configuration, leadPoint_0.IsOuterLead));
             }
             if (bool_0)
             {
@@ -216,7 +216,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (LeadHelper.Smethod108(leadPoint_0))
             {
                 configuration_0 ??= Configuration.GetConfiguration();
-                LeadHelper.Smethod110(leadPoint_0, Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead), configuration_0.IsLaserMachine);
+                LeadHelper.Smethod110(leadPoint_0, Class208.Smethod1(configuration_0, leadPoint_0.IsOuterLead), configuration_0.IsLaserMachine);
             }
         }
 
@@ -283,7 +283,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 LeadStrategyHelper.GetLeadInOutLengthAndRadiusOnlyFromOldLeadPoint(leadPoint_0, ref double_2, ref double_, ref double_3, ref double_4, ref double_5, ref double_6);
             }
-            double num = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
+            double num = Class208.Smethod1(configuration_0, leadPoint_0.IsOuterLead);
             bool useManualLeadInLeadOutSettings;
             if (!(useManualLeadInLeadOutSettings = configuration_0.UseManualLeadInLeadOutSettings))
             {
@@ -347,7 +347,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double double_ = leadPoint_0.LeadOutLength;
             double double_2 = leadPoint_0.LeadOutRadius;
             double double_3 = leadPoint_0.LeadOutLength;
-            double num = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
+            double num = Class208.Smethod1(configuration_0, leadPoint_0.IsOuterLead);
             if (configuration_0.IsLaserMachine)
             {
                 LeadStrategyHelper.Smethod73(ref double_, ref double_2, ref double_3);
@@ -598,7 +598,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 LeadStrategyHelper.GetLeadInOutLengthAndRadiusOnlyFromOldLeadPoint(leadPoint_0, ref double_4, ref double_5, ref double_6, ref double_2, ref double_, ref double_3);
             }
-            double num = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
+            double num = Class208.Smethod1(configuration_0, leadPoint_0.IsOuterLead);
             bool useManualLeadInLeadOutSettings = configuration_0.UseManualLeadInLeadOutSettings;
             double num2 = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LoPointOnShape);
             CloseShapeTool originalSideCloseShape = OriginalSideCloseShape;
@@ -938,7 +938,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 LeadStrategyHelper.GetLeadInOutLengthAndRadiusOnlyFromOldLeadPoint(leadPoint_0, ref double_2, ref double_, ref double_3, ref double_4, ref double_5, ref double_6);
             }
-            double num = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
+            double num = Class208.Smethod1(configuration_0, leadPoint_0.IsOuterLead);
             _ = ShapeHelper.CloneCloseShapeWithSameId(OriginalDrawObject as CloseShapeTool);
             IDrawObject? drawObject = null;
             LineTool? lineTool = null;
@@ -1006,7 +1006,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 LeadStrategyHelper.GetLeadInOutLengthAndRadiusOnlyFromOldLeadPoint(leadPoint_0, ref double_2, ref double_, ref double_3, ref double_4, ref double_5, ref double_6);
             }
-            double num = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
+            double num = Class208.Smethod1(configuration_0, leadPoint_0.IsOuterLead);
             _ = ShapeHelper.CloneCloseShapeWithSameId(OriginalDrawObject as CloseShapeTool);
             LineTool? lineTool_ = null;
             LineTool lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve(curveTool_0, bool0: true);

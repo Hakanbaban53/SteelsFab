@@ -6,6 +6,7 @@ using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
+using SteelsCAM.CadCam.Shared.Core;
 
 namespace SteelsCAM.CadCam
 {
@@ -24,30 +25,26 @@ namespace SteelsCAM.CadCam
 
         public override void DrawDx(CanvasRenderTarget target, ICanvas canvas)
         {
-            DrawTracking(canvas, () => Display.DrawTrackingPath(target, CanvasContour.DescribeArc(ArcParam).CreateGeometry(),
-                CommonEnums.eDrawingColorType.TrackLineColor));
+            DrawTracking(canvas as CadCanvas, () => Display.DrawTrackingPath(target,
+                CanvasContour.DescribeArc(ArcParam).CreateGeometry(), CommonEnums.eDrawingColorType.TrackLineColor));
         }
 
-        protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
+        protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
             if (!IsVisibleOnCanvas)
             {
-                return null;
+                return [];
             }
             if (TrackingType == CommonEnums.TrackingTypes.CrossHairTracking)
             {
-                return null;
+                return [];
             }
-            if (snapPointMode == CommonEnums.SnapPointMode.Calculative && canvas is CadCanvas)
+            if (snapPointMode == CommonEnums.SnapPointMode.Calculative && canvas is CadCanvas wPFCadCanvas)
             {
-                if (canvas is not CadCanvas wPFCadCanvas)
-                {
-                    return null;
-                }
                 ArgumentNullException.ThrowIfNull(snapPointSettings);
                 if (!snapPointSettings.IntersectSnapPointEnable)
                 {
-                    return null;
+                    return [];
                 }
                 List<IDrawObject> list = [];
                 IEnumerable<IDrawObject> neighbourDrawingObjects = GetNeighbourDrawingObjects(excludeTargetDrawingObject: true);
@@ -65,35 +62,25 @@ namespace SteelsCAM.CadCam
                     }
                 }
                 List<ISnapPoint> list2 = [];
-                UnitPoint unitPoint = SnapPointHelper.Smethod5(canvas, this, list, mousePoint, canvas.CoOrdinateSys.GetHitWidth());
+                UnitPoint unitPoint = SnapPointHelper.FindIntersectionSnap(canvas, this, list, mousePoint);
                 if (unitPoint != UnitPoint.Empty)
                 {
                     list2.Add(new IntersectSnapPoint(null, unitPoint));
                 }
-                if (list2 != null && list2.Count > 0)
-                {
-                    for (int i = 0; i < list2.Count; i++)
-                    {
-                        ISnapPoint snapPoint = list2[i];
-                        if (snapPoint != null && TemporaryTrackSnapPointHelper.Smethod5(wPFCadCanvas, snapPoint.SnapPoint, this))
-                        {
-                            list2.RemoveAt(i);
-                            i--;
-                        }
-                    }
-                }
-                TemporaryTrackPointData? temporaryTrackPointData = TemporaryTrackSnapPointHelper.smethod_3(wPFCadCanvas, this);
-                if (temporaryTrackPointData != null && temporaryTrackPointData.TemporaryTrackPoints != null)
+                _ = list2.RemoveAll(snap => TemporaryTrackSnapPointHelper.HasTrackingPoint(wPFCadCanvas, snap.SnapPoint, this));
+                TemporaryTrackPointData? temporaryTrackPointData = TemporaryTrackSnapPointHelper.FindTrackData(wPFCadCanvas, this);
+                if (temporaryTrackPointData != null)
                 {
                     list2.InsertRange(0, temporaryTrackPointData.TemporaryTrackPoints);
                 }
                 return list2;
             }
-            return null;
+            return [];
         }
 
         private static TrackArcTool Smethod0(CommonEnums.TrackingTypes trackingTypes_0, ArcParameter arcParameter_0, bool bool_0, bool bool_1)
         {
+            ArgumentNullException.ThrowIfNull(arcParameter_0);
             TrackArcTool trackArcTool = new(arcParameter_0)
             {
                 IsSelected = bool_0,
@@ -108,7 +95,7 @@ namespace SteelsCAM.CadCam
             return trackArcTool2;
         }
 
-        private void DrawTracking(ICanvas canvas, Action draw)
+        private void DrawTracking(CadCanvas? wPFCadCanvas, Action draw)
         {
             if (ShapeParam.HasEmptyPoint || TrackingType != CommonEnums.TrackingTypes.ExtentionTracking)
             {
@@ -117,7 +104,6 @@ namespace SteelsCAM.CadCam
 
             IsVisibleOnCanvas = false;
             SetMouseHover(isTrue: false);
-            CadCanvas? wPFCadCanvas = canvas as CadCanvas;
             if (!Method2(wPFCadCanvas))
             {
                 return;
@@ -130,7 +116,7 @@ namespace SteelsCAM.CadCam
             else
             {
                 double double_ = LineHelper.LineAngle(ArcParam.CenterPoint, wPFCadCanvas.MousePoint);
-                UnitPoint unitPoint = SnapPointHelper.smethod_9(double_, ArcParam.Radius, ArcParam.CenterPoint, wPFCadCanvas.MousePoint);
+                UnitPoint unitPoint = SnapPointHelper.FindNearestRadialPoint(double_, ArcParam.Radius, ArcParam.CenterPoint, wPFCadCanvas.MousePoint);
                 empty = unitPoint;
             }
             if (empty == UnitPoint.Empty)
@@ -189,8 +175,8 @@ namespace SteelsCAM.CadCam
             {
                 return false;
             }
-            TemporaryTrackPointData? temporaryTrackPointData = TemporaryTrackSnapPointHelper.smethod_3(wpfcadCanvas_0, this);
-            if (temporaryTrackPointData != null && temporaryTrackPointData.TemporaryTrackPoints != null)
+            TemporaryTrackPointData? temporaryTrackPointData = TemporaryTrackSnapPointHelper.FindTrackData(wpfcadCanvas_0, this);
+            if (temporaryTrackPointData != null)
             {
                 temporaryTrackPointData.PointOnTrackObject = UnitPoint.Empty;
                 bool result = false;

@@ -134,7 +134,7 @@ namespace SteelsCAM.DrawingGeometry
             return Contains(rectangleF0.Location) && Contains(PointF.Add(rectangleF0.Location, rectangleF0.Size));
         }
 
-        public bool ContainsIn4Precision(RectangleF rectangleF0)
+        public readonly bool ContainsIn4Precision(RectangleF rectangleF0)
         {
             return ContainsIn4Precision(rectangleF0.Location) && ContainsIn4Precision(PointF.Add(rectangleF0.Location, rectangleF0.Size));
         }

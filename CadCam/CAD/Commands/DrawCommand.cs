@@ -6,6 +6,7 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
+using SteelsCAM.CadCam.Shared.Core;
 
 namespace SteelsCAM.CadCam.Command
 {
@@ -392,7 +393,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.SetStatusBarMessage(string_, text);
         }
 
-        private void method_0(IDrawObject idrawObject_0)
+        private void Method0(IDrawObject idrawObject_0)
         {
             if (idrawObject_0 == null || idrawObject_0.ShapeParam.Layer == null)
             {
@@ -539,14 +540,14 @@ namespace SteelsCAM.CadCam.Command
 
         private void Method4()
         {
-            List<UnitPoint>? list = TemporaryTrackSnapPointHelper.smethod_6(CurrentCanvas, bool_0: true);
+            List<UnitPoint>? list = TemporaryTrackSnapPointHelper.GetProjectedTrackingPoints(CurrentCanvas, hoveredOnly: true);
             if (list != null && list.Count != 0)
             {
-                UnitPoint unitPoint = SnapPointHelper.Smethod8(list, MousePoint);
+                UnitPoint unitPoint = SnapPointHelper.FindNearestPoint(list, MousePoint);
                 if (!(unitPoint == UnitPoint.Empty) && !(unitPoint == UnitPoint.Null))
                 {
                     MousePoint = unitPoint;
-                    TemporaryTrackSnapPointHelper.smethod_7(CurrentCanvas);
+                    TemporaryTrackSnapPointHelper.ClearProjectedTrackingPoints(CurrentCanvas);
                 }
             }
         }
@@ -1066,7 +1067,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, CurrentCanvas.NewDrawingObject);
                         CurrentCanvas.NewDrawingObject.CompleteDrawingOperation();
-                        method_0(CurrentCanvas.NewDrawingObject);
+                        Method0(CurrentCanvas.NewDrawingObject);
                         CurrentCanvas.NewDrawingObject = ShapeFactory.smethod_0(CurrentCanvas.CurrentShape, MousePoint);
                         _ = CurrentCanvas.NewDrawingObject.OnMouseDown(CurrentCanvas, MousePoint);
                         ucDrawingInputControlBase_0.OnCompleteAndRepeate(CurrentCommandStatusExtended);
@@ -1078,7 +1079,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, CurrentCanvas.NewDrawingObject);
                         CurrentCanvas.NewDrawingObject.CompleteDrawingOperation();
-                        method_0(CurrentCanvas.NewDrawingObject);
+                        Method0(CurrentCanvas.NewDrawingObject);
                         CurrentCanvas.NewDrawingObject = ShapeFactory.smethod_0(CurrentCanvas.CurrentShape, MousePoint);
                         _ = CurrentCanvas.NewDrawingObject.OnMouseDown(CurrentCanvas, MousePoint);
                         CurrentCanvas.ClearSnapPoint();
@@ -1394,7 +1395,7 @@ namespace SteelsCAM.CadCam.Command
         private void Method21()
         {
             CurrentCanvas.NewDrawingObject.CompleteDrawingOperation();
-            method_0(CurrentCanvas.NewDrawingObject);
+            Method0(CurrentCanvas.NewDrawingObject);
             CurrentCanvas.NewDrawingObject = null;
             CurrentCanvas.ClearSnapPoint();
             CurrentCanvas.DoInvalidate();

@@ -8,7 +8,7 @@ public struct PolygonCollisionResult
 
 	public bool Intersect = true;
 
-	public Vector2 MinimumTranslationVector = new Vector2(0f, 0f);
+	public Vector2 MinimumTranslationVector = new(0f, 0f);
 
 	public CommonEnums.eIntersectionResult IntersectionResult = CommonEnums.eIntersectionResult.IsIntersect;
 

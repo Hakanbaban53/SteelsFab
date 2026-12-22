@@ -78,7 +78,7 @@ internal class Class1542
             }
         }
 
-        public void method_0(List<LeadPoint> list_0)
+        public void Method0(List<LeadPoint> list_0)
         {
             list_0 = [.. list_0.Distinct(new Class1547())];
             Dictionary<int, List<LeadPoint>> dictionary = (from leadPoint in list_0
@@ -453,10 +453,10 @@ internal class Class1542
         }
     }
 
-    internal static void smethod_8(ToolPath toolPath_0, List<LeadPoint> list_0, CAMShapeTool camshapeTool_0)
+    internal static void Smethod8(ToolPath toolPath_0, List<LeadPoint> list_0, CAMShapeTool camshapeTool_0)
     {
         Class1543 @class = new(toolPath_0, camshapeTool_0);
-        @class.method_0(list_0);
+        @class.Method0(list_0);
         @class.method_1();
     }
 
@@ -564,7 +564,7 @@ internal class Class1542
                     }
                 }
                 newLeadPointInput_0.TargetShape = item.CloseShapeTool_0;
-                LeadPoint? leadPoint5 = LeadPointFactory.smethod_20(bool_0: false, newLeadPointInput_0, null, list5[num++]);
+                LeadPoint? leadPoint5 = LeadPointFactory.Smethod20(bool_0: false, newLeadPointInput_0, null, list5[num++]);
                 if (leadPoint5 != null)
                 {
                     list.Add(leadPoint5);
@@ -738,7 +738,7 @@ internal class Class1542
         return ShapeHelper.ConvertCurveToArc(list_1);
     }
 
-    public static ToolPath smethod_15(CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0, CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0, ToolPath toolPath_0)
+    public static ToolPath Smethod15(CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0, CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0, ToolPath toolPath_0)
     {
         List<Class1550> list = [];
         CommonCutPartInfo? commonCutPartInfo_ = Smethod16(camshapeTool_0, wpfcamCanvas_0).Clone() as CommonCutPartInfo;

@@ -315,7 +315,7 @@ namespace SteelsCAM.CadCam.Command
             return null;
         }
 
-        internal static CloseShapeTool? smethod_5(MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_0, bool bool_0)
+        internal static CloseShapeTool? Smethod5(MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_0, bool bool_0)
         {
             if (!bool_0)
             {

@@ -114,7 +114,7 @@ namespace SteelsCAM.CadCam.Command
                 switch (_SelectionMode)
                 {
                     case CommonEnums.SelectionMode.Part:
-                        method_0();
+                        Method0();
                         break;
                     case CommonEnums.SelectionMode.Contour:
                         method_1();
@@ -156,7 +156,7 @@ namespace SteelsCAM.CadCam.Command
             return _SelectionMode;
         }
 
-        private void method_0()
+        private void Method0()
         {
             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             List<IDrawObject> hitObjects = wPFCamCanvas.DataModel.GetHitObjects(wPFCamCanvas, MousePoint);
@@ -281,7 +281,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 num = 3.0;
             }
-            ShapeFinder.Class2134? @class = ShapeFinder.smethod_7(class2133_0, MousePoint, wPFCamCanvas, null, num, bool_0: false);
+            ShapeFinder.Class2134? @class = ShapeFinder.Smethod7(class2133_0, MousePoint, wPFCamCanvas, null, num, bool_0: false);
             if (@class == null || @class.Int32_0 < 0)
             {
                 return;
@@ -386,7 +386,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 num = 3.0;
             }
-            ShapeFinder.Class2134? class2 = ShapeFinder.smethod_7(@class, MousePoint, wPFCamCanvas, null, num, bool_0: false);
+            ShapeFinder.Class2134? class2 = ShapeFinder.Smethod7(@class, MousePoint, wPFCamCanvas, null, num, bool_0: false);
             if (class2 == null || class2.Int32_0 < 0)
             {
                 return;

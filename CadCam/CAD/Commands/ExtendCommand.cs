@@ -49,7 +49,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CanExecute())
             {
-                method_0(hitList, mousePoint);
+                Method0(hitList, mousePoint);
             }
         }
 
@@ -85,7 +85,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
 
-        private void method_0(List<IDrawObject> hits, UnitPoint unitPoint_1)
+        private void Method0(List<IDrawObject> hits, UnitPoint unitPoint_1)
         {
             if (hits.Count == 0)
             {

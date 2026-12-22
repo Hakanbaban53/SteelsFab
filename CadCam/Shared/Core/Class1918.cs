@@ -4,7 +4,7 @@ using SteelsCAM.CadCam;
 internal class Class1918
 {
     [field: CompilerGenerated]
-    public LineTool Line
+    public required LineTool Line
     {
         [CompilerGenerated]
         get; [CompilerGenerated]

@@ -185,7 +185,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DoInvalidate();
         }
 
-        private void method_0(CAMShapeTool? camshapeTool_0, bool bool_3 = true)
+        private void Method0(CAMShapeTool? camshapeTool_0, bool bool_3 = true)
         {
             if (camshapeTool_0 == null)
             {
@@ -239,7 +239,7 @@ namespace SteelsCAM.CadCam.Command
         {
             int_1 = 3;
             int_0 = 2;
-            method_0(camshapeTool0, bool_3: false);
+            Method0(camshapeTool0, bool_3: false);
             method_1(camshapeTool0);
             Method13(camshapeTool0);
         }
@@ -697,13 +697,13 @@ namespace SteelsCAM.CadCam.Command
                 switch (int_2)
                 {
                     case 0:
-                        method_0(camshapeTool_0);
+                        Method0(camshapeTool_0);
                         break;
                     case 2:
                         method_1(camshapeTool_0);
                         break;
                     case 3:
-                        method_0(camshapeTool_0);
+                        Method0(camshapeTool_0);
                         method_1(camshapeTool_0);
                         break;
                     case 1:

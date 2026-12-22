@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else
                 {
-                    method_0();
+                    Method0();
                 }
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
                 CurrentCanvas.EnableMouseMove();
@@ -29,7 +29,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_0()
+        private void Method0()
         {
             CamCanvas wpfcamCanvas_0 = (CamCanvas)CurrentCanvas;
             LeadHelper.smethod_4(bool_2: false, bool_3: true);

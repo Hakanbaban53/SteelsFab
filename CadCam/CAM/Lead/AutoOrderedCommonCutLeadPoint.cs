@@ -321,7 +321,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CamShape = targetCamShape;
             OriginalDrawObject = idrawObject_0;
             UnitPoint[] polylinePoints = closeShapeTool.GetPolylinePoints(isAllPoints: true);
-            if (!Smethod24(this, Class208.smethod_1(newLeadPointInput_0.Configuration, bool_0: true)))
+            if (!Smethod24(this, Class208.Smethod1(newLeadPointInput_0.Configuration, bool_0: true)))
             {
                 throw new LeadPointFailedException();
             }
@@ -414,7 +414,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             if (LeadHelper.Smethod108(this))
             {
-                LeadHelper.Smethod109(this, Class208.smethod_1(newLeadPointInput_0.Configuration, bool_0: true));
+                LeadHelper.Smethod109(this, Class208.Smethod1(newLeadPointInput_0.Configuration, bool_0: true));
             }
         }
 
@@ -837,7 +837,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double leadInAngle = leadPoint_0.LeadInAngle;
             double double_3 = leadPoint_0.LeadInLength;
             bool useManualLeadInLeadOutSettings = configuration_0.UseManualLeadInLeadOutSettings;
-            double num = Class208.smethod_1(configuration_0, bool_0: true);
+            double num = Class208.Smethod1(configuration_0, bool_0: true);
             bool isModified = leadPoint_0.IsModified;
             double double_4 = 0.0;
             double double_5 = 0.0;
@@ -919,7 +919,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double double_1 = leadPoint_0.LeadOutLength;
             double double_2 = leadPoint_0.LeadOutRadius;
             double double_3 = leadPoint_0.LeadOutLength;
-            double num = Class208.smethod_1(configuration_0, bool_0: true);
+            double num = Class208.Smethod1(configuration_0, bool_0: true);
             bool useManualLeadInLeadOutSettings;
             if (!(useManualLeadInLeadOutSettings = configuration_0.UseManualLeadInLeadOutSettings))
             {
@@ -999,7 +999,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double leadInAngle = leadPoint_0.LeadInAngle;
             double num3 = leadPoint_0.LeadInLength;
             bool useManualLeadInLeadOutSettings = configuration_0.UseManualLeadInLeadOutSettings;
-            double num4 = Class208.smethod_1(configuration_0, bool_0: true);
+            double num4 = Class208.Smethod1(configuration_0, bool_0: true);
             if (!useManualLeadInLeadOutSettings)
             {
                 leadPoint_0.IsLeadInAsArcSelected = true;
@@ -1072,7 +1072,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double double_1 = leadPoint_0.LeadOutLength;
             double double_2 = leadPoint_0.LeadOutRadius;
             double double_3 = leadPoint_0.LeadOutLength;
-            double num = Class208.smethod_1(configuration_0, bool_0: true);
+            double num = Class208.Smethod1(configuration_0, bool_0: true);
             bool useManualLeadInLeadOutSettings;
             if (!(useManualLeadInLeadOutSettings = configuration_0.UseManualLeadInLeadOutSettings))
             {
@@ -1140,7 +1140,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double leadInAngle = leadPoint_0.LeadInAngle;
             double num3 = leadPoint_0.LeadInLength;
             bool useManualLeadInLeadOutSettings = configuration_0.UseManualLeadInLeadOutSettings;
-            double num4 = Class208.smethod_1(configuration_0, bool_0: true);
+            double num4 = Class208.Smethod1(configuration_0, bool_0: true);
             if (!useManualLeadInLeadOutSettings)
             {
                 leadPoint_0.IsLeadInAsArcSelected = true;
@@ -1221,7 +1221,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double double_1 = leadPoint_0.LeadOutLength;
             double double_2 = leadPoint_0.LeadOutRadius;
             double double_3 = leadPoint_0.LeadOutLength;
-            double num = Class208.smethod_1(configuration_0, bool_0: true);
+            double num = Class208.Smethod1(configuration_0, bool_0: true);
             bool useManualLeadInLeadOutSettings;
             if (!(useManualLeadInLeadOutSettings = configuration_0.UseManualLeadInLeadOutSettings))
             {
@@ -1296,7 +1296,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             bool useManualLeadInLeadOutSettings = configuration_0.UseManualLeadInLeadOutSettings;
             double num = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LiPointOnShape);
             CloseShapeTool? closeShapeTool_ = leadPoint_0.OriginalDrawObject as CloseShapeTool;
-            double num2 = Class208.smethod_1(configuration_0, bool_0: true);
+            double num2 = Class208.Smethod1(configuration_0, bool_0: true);
             bool isModified = leadPoint_0.IsModified;
             double double_4 = 0.0;
             double double_5 = 0.0;
@@ -1406,7 +1406,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double double_2 = leadPoint_0.LeadOutRadius;
             double double_3 = leadPoint_0.LeadOutLength;
             bool useManualLeadInLeadOutSettings = configuration_0.UseManualLeadInLeadOutSettings;
-            double num = Class208.smethod_1(configuration_0, bool_0: true);
+            double num = Class208.Smethod1(configuration_0, bool_0: true);
             double num2 = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LoPointOnShape);
             CloseShapeTool? closeShapeTool_ = leadPoint_0.OriginalDrawObject as CloseShapeTool;
             bool isModified = leadPoint_0.IsModified;

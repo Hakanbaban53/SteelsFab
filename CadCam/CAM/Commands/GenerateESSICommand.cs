@@ -86,13 +86,13 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else
                 {
-                    method_0();
+                    Method0();
                 }
                 CurrentCanvas.EnableMouseMove();
             }
         }
 
-        private void method_0()
+        private void Method0()
         {
             camCanvas.NewDrawingObject = null;
             camCanvas.MCommandHelper.HandleCancelMove();
@@ -699,7 +699,7 @@ namespace SteelsCAM.CadCam.Command
                     CloseShapeTool? closeShapeTool = leadPoint2.OriginalDrawObject as CloseShapeTool;
                     if (closeShapeTool.IsOuterShape)
                     {
-                        flag2 = LeadPoint.smethod_5(leadPoint2.DrawObjects);
+                        flag2 = LeadPoint.Smethod5(leadPoint2.DrawObjects);
                     }
                     if (!flag2)
                     {

@@ -122,7 +122,7 @@ namespace SteelsCAM.CadCam
 
         public Quadrant GetNewChildQuadrant(CommonEnums.Quadrant quadrant1)
         {
-            return method_0(quadrant1);
+            return Method0(quadrant1);
         }
 
         public void AddChildQuadrant(Quadrant quadrant1)
@@ -228,7 +228,7 @@ namespace SteelsCAM.CadCam
             double_0 = double1;
         }
 
-        private Quadrant method_0(CommonEnums.Quadrant quadrant_1)
+        private Quadrant Method0(CommonEnums.Quadrant quadrant_1)
         {
             RectangleF rectangleF_ = RectangleF.Empty;
             double num = rectangleF_0.Width / 2.0;

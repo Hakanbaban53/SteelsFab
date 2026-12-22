@@ -146,7 +146,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
                         VectorTextType = item.TextInputParameter.VectorTextType
                     };
                     VectorTextParam vectorTextParam_ = vectorTextParam;
-                    list3 = method_0(location, vectorTextParam_);
+                    list3 = Method0(location, vectorTextParam_);
                     if (list3.IsNullOrEmpty())
                     {
                         return null;
@@ -173,7 +173,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
             return list;
         }
 
-        private static List<IDrawObject>? method_0(UnitPoint unitPoint_0, VectorTextParam vectorTextParam_0)
+        private static List<IDrawObject>? Method0(UnitPoint unitPoint_0, VectorTextParam vectorTextParam_0)
         {
             List<IDrawObject> vectorTextDrawObjs = VectorTextCommand.GetVectorTextDrawObjs(unitPoint_0, vectorTextParam_0);
             return vectorTextDrawObjs.Count == 0 ? null : vectorTextDrawObjs;

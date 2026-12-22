@@ -112,11 +112,11 @@ namespace SteelsCAM.CadCam
             }
             if (ClosedShapeOuterLayer.TopBevelCloseShape != null)
             {
-                method_0(BevelCuttingType.Top, cloneParameter.ClosedShapeOuterLayer, ClosedShapeOuterLayer.TopBevelCloseShape);
+                Method0(BevelCuttingType.Top, cloneParameter.ClosedShapeOuterLayer, ClosedShapeOuterLayer.TopBevelCloseShape);
             }
             if (ClosedShapeOuterLayer.BottomBevelCloseShape != null)
             {
-                method_0(BevelCuttingType.Bottom, cloneParameter.ClosedShapeOuterLayer, ClosedShapeOuterLayer.BottomBevelCloseShape);
+                Method0(BevelCuttingType.Bottom, cloneParameter.ClosedShapeOuterLayer, ClosedShapeOuterLayer.BottomBevelCloseShape);
             }
             for (int num3 = 0; num3 < ClosedShapeInnerObjects.Count; num3++)
             {
@@ -124,17 +124,17 @@ namespace SteelsCAM.CadCam
                 CloseShapeTool closeShapeTool_1 = cloneParameter.ClosedShapeInnerObjects[num3];
                 if (closeShapeTool3.TopBevelCloseShape != null)
                 {
-                    method_0(BevelCuttingType.Top, closeShapeTool_1, closeShapeTool3.TopBevelCloseShape);
+                    Method0(BevelCuttingType.Top, closeShapeTool_1, closeShapeTool3.TopBevelCloseShape);
                 }
                 if (closeShapeTool3.BottomBevelCloseShape != null)
                 {
-                    method_0(BevelCuttingType.Bottom, closeShapeTool_1, closeShapeTool3.BottomBevelCloseShape);
+                    Method0(BevelCuttingType.Bottom, closeShapeTool_1, closeShapeTool3.BottomBevelCloseShape);
                 }
             }
             return cloneParameter;
         }
 
-        private static void method_0(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1)
+        private static void Method0(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1)
         {
             CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_1);
             closeShapeTool.Id = IDrawObject.GenerateNewID(closeShapeTool.ObjectType.ToString());

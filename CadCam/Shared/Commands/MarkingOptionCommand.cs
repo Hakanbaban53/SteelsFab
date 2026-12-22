@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam.Command
             }
             try
             {
-                method_0(list);
+                Method0(list);
             }
             catch (Exception exception_)
             {
@@ -48,7 +48,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_0(List<IDrawObject> list_0)
+        private void Method0(List<IDrawObject> list_0)
         {
             if (list_0.Count == 0)
             {

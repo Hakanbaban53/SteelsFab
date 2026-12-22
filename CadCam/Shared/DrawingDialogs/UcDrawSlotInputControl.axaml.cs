@@ -83,7 +83,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         protected override void InitializeDrawingInputControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            method_0();
+            Method0();
             UpdateControl(commandStatus);
         }
 
@@ -166,7 +166,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public override void OnCompleteAndRepeateNew(CommandEnums.CommandStatusExtended commandStatus)
         {
-            method_0();
+            Method0();
             UpdateControl(commandStatus);
         }
 
@@ -256,7 +256,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void method_0()
+        private void Method0()
         {
             if (StartPoint == null)
             {

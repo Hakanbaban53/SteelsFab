@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam.Command
             set
             {
                 wpfcommonCanvas_1 = value;
-                method_0();
+                Method0();
             }
         }
 
@@ -175,7 +175,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.SetStatusBarMessage(string_, empty);
         }
 
-        private void method_0()
+        private void Method0()
         {
             if (CurrentCanvas is CadCanvas)
             {
@@ -343,7 +343,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     CommonEnums.SelectionRectangleType type = CurrentCanvas.SelectionRectangle.Type;
                     List<CAMShapeTool> list = [.. HitList.OfType<CAMShapeTool>()];
-                    list_ = (type != CommonEnums.SelectionRectangleType.LeftToRight) ? [.. CuttingOrderHelper.smethod_2(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Negetive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>()] : [.. CuttingOrderHelper.smethod_2(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>()];
+                    list_ = (type != CommonEnums.SelectionRectangleType.LeftToRight) ? [.. CuttingOrderHelper.Smethod2(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Negetive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>()] : [.. CuttingOrderHelper.Smethod2(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>()];
                     empty = CurrentCanvas.SelectionRectangle.ScreenRect();
                 }
                 else
@@ -443,8 +443,8 @@ namespace SteelsCAM.CadCam.Command
                 list_1 = [.. CurrentCanvas.DataModel.GetHitObjects(rectangleF_0, CommonEnums.SelectionRectangleType.RightToLeft, isSearchInnerEdgeInRange: true)];
                 List<CAMShapeTool> list = [.. list_1.OfType<CAMShapeTool>()];
                 list_1 = type == CommonEnums.SelectionRectangleType.LeftToRight
-                    ? [.. CuttingOrderHelper.smethod_2(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>()]
-                    : [.. CuttingOrderHelper.smethod_2(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Negetive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>()];
+                    ? [.. CuttingOrderHelper.Smethod2(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>()]
+                    : [.. CuttingOrderHelper.Smethod2(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Negetive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>()];
             }
         }
 

@@ -49,7 +49,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CanExecute())
             {
-                method_0(eFlipType_0);
+                Method0(eFlipType_0);
                 CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
             }
         }
@@ -69,7 +69,7 @@ namespace SteelsCAM.CadCam.Command
             return !CommonCutLeadPatternSelectionHelper.IsPatternExist();
         }
 
-        private void method_0(CommonEnums.eFlipType eFlipType_1)
+        private void Method0(CommonEnums.eFlipType eFlipType_1)
         {
             if (CurrentCanvas is CamCanvas)
             {

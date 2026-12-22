@@ -494,7 +494,7 @@ namespace SteelsCAM.CadCam.Command
             if (LeadHelper.Smethod108(leadPoint_0))
             {
                 configuration_0 ??= Configuration.GetConfiguration();
-                LeadHelper.Smethod110(leadPoint_0, Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead), configuration_0.IsLaserMachine);
+                LeadHelper.Smethod110(leadPoint_0, Class208.Smethod1(configuration_0, leadPoint_0.IsOuterLead), configuration_0.IsLaserMachine);
             }
         }
     }

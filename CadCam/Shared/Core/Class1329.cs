@@ -28,7 +28,7 @@ internal class Class1329
         return list_0?.Select(class1335_0 => class1335_0.CloseShapeTool_0).ToList();
     }
 
-    internal static List<Class1335>? smethod_2(CloseShapeTool closeShapeTool_0, List<Class1335> list_0)
+    internal static List<Class1335>? Smethod2(CloseShapeTool closeShapeTool_0, List<Class1335> list_0)
     {
         return list_0.FirstOrDefault(class1335_0 => class1335_0.CloseShapeTool_0 == closeShapeTool_0)?.List_0;
     }

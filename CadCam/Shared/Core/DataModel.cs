@@ -486,15 +486,15 @@ namespace SteelsCAM.CadCam
                         }
                     }
                 }
-                ICanvasLayer? canvasLayer = method_0(list);
-                ICanvasLayer? canvasLayer2 = method_0(list2);
-                _ = method_0(list3);
-                ICanvasLayer? canvasLayer3 = method_0(list4);
-                _ = method_0(list5);
-                _ = method_0(list6);
-                ICanvasLayer? canvasLayer4 = method_0(list7);
-                ICanvasLayer? canvasLayer5 = method_0(list8);
-                _ = method_0(list9);
+                ICanvasLayer? canvasLayer = Method0(list);
+                ICanvasLayer? canvasLayer2 = Method0(list2);
+                _ = Method0(list3);
+                ICanvasLayer? canvasLayer3 = Method0(list4);
+                _ = Method0(list5);
+                _ = Method0(list6);
+                ICanvasLayer? canvasLayer4 = Method0(list7);
+                ICanvasLayer? canvasLayer5 = Method0(list8);
+                _ = Method0(list9);
                 if (UndoRedoBuffer.CanCapture)
                 {
                     if (canvasLayer != null)
@@ -521,7 +521,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static ICanvasLayer? method_0(List<IDrawObject> list_3)
+        private static ICanvasLayer? Method0(List<IDrawObject> list_3)
         {
             IDrawObject? drawObject = list_3.FirstOrDefault();
             if (drawObject != null)

@@ -47,15 +47,15 @@ namespace SteelsCAM.CadCam
 
         public ConnectionStatus GetTargetObjectConnectionStatus()
         {
-            return method_0(quadrantDrawingObjectConnectionData_0);
+            return Method0(quadrantDrawingObjectConnectionData_0);
         }
 
         public ConnectionStatus GetIntersectingObjectConnectionStatus()
         {
-            return method_0(quadrantDrawingObjectConnectionData_1);
+            return Method0(quadrantDrawingObjectConnectionData_1);
         }
 
-        private static ConnectionStatus method_0(QuadrantDrawingObjectConnectionData quadrantDrawingObjectConnectionData_2)
+        private static ConnectionStatus Method0(QuadrantDrawingObjectConnectionData quadrantDrawingObjectConnectionData_2)
         {
             return quadrantDrawingObjectConnectionData_2 != null && quadrantDrawingObjectConnectionData_2.ConnectionStatus != null
                 ? quadrantDrawingObjectConnectionData_2.ConnectionStatus

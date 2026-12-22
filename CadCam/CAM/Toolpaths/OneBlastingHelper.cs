@@ -532,7 +532,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             break;
                         case HitUtil.ResolveIntersectionStatus.IsIntersecting:
                         case HitUtil.ResolveIntersectionStatus.Overlaps:
-                            if (ShapeHelper.smethod_7(list_0, i, j))
+                            if (ShapeHelper.Smethod7(list_0, i, j))
                             {
                                 ShapeHelper.Smethod71(drawObject, unitPoint_, bool_0: false);
                                 ShapeHelper.Smethod71(drawObject2, unitPoint_, bool_0: true);
@@ -563,7 +563,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        internal static void smethod_14(List<IDrawObject> list_0, List<IDrawObject> list_1)
+        internal static void Smethod14(List<IDrawObject> list_0, List<IDrawObject> list_1)
         {
             if (list_0 == null || list_1 == null)
             {
@@ -592,14 +592,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        internal static IDrawObject smethod_15(IDrawObject idrawObject_0, List<IDrawObject> list_0)
+        internal static IDrawObject Smethod15(IDrawObject idrawObject_0, List<IDrawObject> list_0)
         {
             if (idrawObject_0 != null && list_0 != null && idrawObject_0.ObjectType == CommonEnums.eShape.Line)
             {
                 IDrawObject? drawObject = list_0.FirstOrDefault(drawObject2 => drawObject2.Id == idrawObject_0.Id || drawObject2.FamilyId == idrawObject_0.FamilyId);
                 if (drawObject != null && drawObject.ObjectType == CommonEnums.eShape.Line)
                 {
-                    IDrawObject? idrawObject_1 = ShapeHelper.smethod_64(drawObject, list_0);
+                    IDrawObject? idrawObject_1 = ShapeHelper.Smethod64(drawObject, list_0);
                     IDrawObject? idrawObject_2 = ShapeHelper.Smethod65(drawObject, list_0);
                     LineTool? lineTool = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_0) as LineTool;
                     bool flag = Smethod16(lineTool, drawObject, idrawObject_1, bool_0: true);

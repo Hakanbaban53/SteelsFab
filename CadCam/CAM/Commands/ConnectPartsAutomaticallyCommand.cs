@@ -552,7 +552,7 @@ namespace SteelsCAM.CadCam.Command
             List<IDrawObject> edges = [.. shape.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects];
             if (skipNeighbors)
             {
-                IDrawObject? previous = ShapeHelper.smethod_64(contact, edges);
+                IDrawObject? previous = ShapeHelper.Smethod64(contact, edges);
                 IDrawObject? next = ShapeHelper.Smethod65(contact, edges);
                 if (previous != null)
                 {

@@ -73,7 +73,7 @@ namespace SteelsCAM.CadCam
             {
                 if (halfWidth == 0.0)
                 {
-                    halfWidth = method_0();
+                    halfWidth = Method0();
                 }
                 return halfWidth;
             }
@@ -203,7 +203,7 @@ namespace SteelsCAM.CadCam
             base.Move(offSet);
         }
 
-        private double method_0()
+        private double Method0()
         {
             return GetRectangle().Width / 4.0;
         }

@@ -44,15 +44,15 @@ namespace SteelsCAM.CadCam.UndoRedo
         public bool DoUndo(ICanvas canvas)
         {
             double double_ = (360.0 - _Degree) % 360.0;
-            return method_0(double_, _ReferencePoint, canvas);
+            return Method0(double_, _ReferencePoint, canvas);
         }
 
         public bool DoRedo(ICanvas canvas)
         {
-            return method_0(_Degree, _ReferencePoint, canvas);
+            return Method0(_Degree, _ReferencePoint, canvas);
         }
 
-        private bool method_0(double double_0, UnitPoint unitPoint_0, ICanvas icanvas_0)
+        private bool Method0(double double_0, UnitPoint unitPoint_0, ICanvas icanvas_0)
         {
             if (_Dimensions.IsNullOrEmpty())
             {

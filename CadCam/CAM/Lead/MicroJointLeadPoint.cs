@@ -426,14 +426,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (LeadHelper.Smethod108(leadPoint_0))
             {
                 configuration_0 ??= Configuration.GetConfiguration();
-                LeadHelper.Smethod110(leadPoint_0, Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead), configuration_0.IsLaserMachine);
+                LeadHelper.Smethod110(leadPoint_0, Class208.Smethod1(configuration_0, leadPoint_0.IsOuterLead), configuration_0.IsLaserMachine);
             }
         }
 
         private static void Smethod31(IDrawObject idrawObject_0, LeadPoint leadPoint_0, bool bool_0, Configuration configuration_0, bool bool_1)
         {
             double num = leadPoint_0.LeadInLength;
-            double num2 = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
+            double num2 = Class208.Smethod1(configuration_0, leadPoint_0.IsOuterLead);
             leadPoint_0.IsLeadInAsArcSelected = false;
             switch (idrawObject_0)
             {

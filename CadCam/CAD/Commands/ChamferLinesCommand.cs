@@ -55,7 +55,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 MousePoint = mousePoint;
                 HitList = hitList;
-                await method_0(HitList, MousePoint).ConfigureAwait(false);
+                await Method0(HitList, MousePoint).ConfigureAwait(false);
                 CurrentCanvas.DoInvalidate();
                 ShowCommandStatus(CurrentCommandStatusExtended);
             }
@@ -89,7 +89,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
         }
 
-        private async Task method_0(List<IDrawObject> list_3, UnitPoint unitPoint_1)
+        private async Task Method0(List<IDrawObject> list_3, UnitPoint unitPoint_1)
         {
             if (list_3 != null && list_3.Count != 0)
             {

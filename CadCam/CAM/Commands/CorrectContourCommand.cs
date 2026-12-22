@@ -92,7 +92,7 @@ namespace SteelsCAM.CadCam.Command
                 CorrectContourTaskContext.ReportProgress(0.0, null, null);
                 CorrectContourTaskContext.StartNestingTask(() =>
                 {
-                    _ = method_0();
+                    _ = Method0();
                 });
                 CurrentCanvas.SetCommand(new NoneCommand());
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
@@ -187,7 +187,7 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        private bool method_0()
+        private bool Method0()
         {
             int int_0 = NodesCount;
             try

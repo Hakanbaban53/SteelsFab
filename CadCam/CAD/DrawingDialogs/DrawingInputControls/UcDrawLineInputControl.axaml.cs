@@ -222,21 +222,21 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            method_0(false);
+            Method0(false);
             switch (commandStatus)
             {
                 case CommandEnums.CommandStatusExtended.Step1:
                     SetControlsVisibility(true, txtStartPointX, txtStartPointY);
                     break;
                 case CommandEnums.CommandStatusExtended.Step2:
-                    method_0(true);
+                    Method0(true);
                     EnableDisableControls(false, txtStartPointX, txtStartPointY);
                     SetFocus(txtLength);
                     break;
             }
         }
 
-        private void method_0(bool visible)
+        private void Method0(bool visible)
         {
             txtStartPointX.IsVisible = visible;
             txtStartPointY.IsVisible = visible;

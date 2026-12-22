@@ -131,7 +131,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? smethod_7(NewLeadPointInput newLeadPointInput_0, int int_0, UnitPoint unitPoint_0)
+        internal static LeadPoint? Smethod7(NewLeadPointInput newLeadPointInput_0, int int_0, UnitPoint unitPoint_0)
         {
             try
             {
@@ -153,7 +153,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? smethod_8(UpdateLeadPointInput updateLeadPointInput_0)
+        internal static LeadPoint? Smethod8(UpdateLeadPointInput updateLeadPointInput_0)
         {
             try
             {
@@ -265,7 +265,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? smethod_11(NewLeadPointInput newLeadPointInput_0, int int_0, UnitPoint unitPoint_0)
+        internal static LeadPoint? Smethod11(NewLeadPointInput newLeadPointInput_0, int int_0, UnitPoint unitPoint_0)
         {
             try
             {
@@ -329,7 +329,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? smethod_13(NewLeadPointManuallyInput newLeadPointManuallyInput_0, double double_0, bool bool_0)
+        internal static LeadPoint? Smethod13(NewLeadPointManuallyInput newLeadPointManuallyInput_0, double double_0, bool bool_0)
         {
             try
             {
@@ -351,7 +351,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? smethod_14(UpdateLeadPointInput updateLeadPointInput_0, double double_0, bool bool_0)
+        internal static LeadPoint? Smethod14(UpdateLeadPointInput updateLeadPointInput_0, double double_0, bool bool_0)
         {
             try
             {
@@ -380,7 +380,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? smethod_15(UpdateLeadPointInput updateLeadPointInput_0, double double_0, bool bool_0)
+        internal static LeadPoint? Smethod15(UpdateLeadPointInput updateLeadPointInput_0, double double_0, bool bool_0)
         {
             try
             {
@@ -409,7 +409,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? smethod_16(NewLeadPointInput newLeadPointInput_0)
+        internal static LeadPoint? Smethod16(NewLeadPointInput newLeadPointInput_0)
         {
             try
             {
@@ -438,7 +438,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? smethod_18(UpdateLeadPointInput updateLeadPointInput_0, bool bool_0 = false)
+        internal static LeadPoint? Smethod18(UpdateLeadPointInput updateLeadPointInput_0, bool bool_0 = false)
         {
             try
             {
@@ -450,7 +450,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? smethod_19(NewLeadPointInput newLeadPointInput_0, IDrawObject idrawObject_0)
+        internal static LeadPoint? Smethod19(NewLeadPointInput newLeadPointInput_0, IDrawObject idrawObject_0)
         {
             try
             {
@@ -462,7 +462,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? smethod_20(bool bool_0, NewLeadPointInput newLeadPointInput_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, List<IDrawObject>? list_0 = null)
+        internal static LeadPoint? Smethod20(bool bool_0, NewLeadPointInput newLeadPointInput_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, List<IDrawObject>? list_0 = null)
         {
             try
             {
@@ -636,7 +636,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? smethod_27(NewLeadPointInput newLeadPointInput_0, UnitPoint unitPoint_0)
+        internal static LeadPoint? Smethod27(NewLeadPointInput newLeadPointInput_0, UnitPoint unitPoint_0)
         {
             try
             {
@@ -678,7 +678,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? smethod_28(NewLeadPointInput newLeadPointInput_0)
+        internal static LeadPoint? Smethod28(NewLeadPointInput newLeadPointInput_0)
         {
             try
             {
@@ -701,7 +701,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? smethod_29(UpdateLeadPointInput updateLeadPointInput_0, double double_0)
+        internal static LeadPoint? Smethod29(UpdateLeadPointInput updateLeadPointInput_0, double double_0)
         {
             try
             {
@@ -816,7 +816,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? smethod_37(NewLeadPointInput newLeadPointInput_0)
+        internal static LeadPoint? Smethod37(NewLeadPointInput newLeadPointInput_0)
         {
             try
             {

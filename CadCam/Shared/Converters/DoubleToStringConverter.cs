@@ -14,10 +14,10 @@ namespace SteelsCAM.CadCam.Converters
 
         public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
-            return method_0(value);
+            return Method0(value);
         }
 
-        private static object method_0(object? object_0)
+        private static object Method0(object? object_0)
         {
             if (object_0 is string text)
             {

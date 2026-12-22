@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 return false;
             }
             Configuration configuration = Configuration.GetConfiguration();
-            CloseShapeTool? closeShapeTool_ = MicroJointHelper.smethod_5(microJointCloseShapeLeadPoint0, bool_0: true);
+            CloseShapeTool? closeShapeTool_ = MicroJointHelper.Smethod5(microJointCloseShapeLeadPoint0, bool_0: true);
             ArgumentNullException.ThrowIfNull(microJointLeadPoint0);
             if (idrawObject0 == null || closeShapeTool_ == null || microJointLeadPoint0.DrawObjects is not { Count: > 0 } drawObjects)
             {
@@ -75,7 +75,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 return false;
             }
             Configuration configuration = Configuration.GetConfiguration();
-            CloseShapeTool? closeShapeTool_ = CutEdgeNotCutEdgeHelper.smethod_20(cutEdgeNotCutEdgeCloseShapeLeadPoint0);
+            CloseShapeTool? closeShapeTool_ = CutEdgeNotCutEdgeHelper.Smethod20(cutEdgeNotCutEdgeCloseShapeLeadPoint0);
             ArgumentNullException.ThrowIfNull(cutEdgeNotCutEdgeLeadPoint0);
             if (idrawObject0 == null || closeShapeTool_ == null || cutEdgeNotCutEdgeLeadPoint0.DrawObjects is not { Count: > 0 } drawObjects)
             {
@@ -124,7 +124,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static bool Smethod3(LeadPoint leadPoint_0, IDrawObject idrawObject_0, LineTool lineTool_0, LineTool lineTool_1, Configuration configuration_0, bool bool_0)
         {
-            double num = Class208.smethod_1(configuration_0, bool_0: true);
+            double num = Class208.Smethod1(configuration_0, bool_0: true);
             if (idrawObject_0.ObjectType != CommonEnums.eShape.Line)
             {
                 if (bool_0)
@@ -194,7 +194,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static bool Smethod4(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, LineTool lineTool_0, CurveTool curveTool_0, Configuration configuration_0, bool bool_0)
         {
-            double num = Class208.smethod_1(configuration_0, bool_0: true);
+            double num = Class208.Smethod1(configuration_0, bool_0: true);
             bool flag = true;
             if (bool_0)
             {
@@ -281,7 +281,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         private static bool Smethod5(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, CurveTool curveTool_0, LineTool lineTool_0, Configuration configuration_0, bool bool_0)
         {
             bool flag = true;
-            double num = Class208.smethod_1(configuration_0, bool_0: true);
+            double num = Class208.Smethod1(configuration_0, bool_0: true);
             if (bool_0)
             {
                 if (idrawObject_0.ObjectType is CommonEnums.eShape.Arc or CommonEnums.eShape.Curve)
@@ -365,7 +365,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static bool Smethod6(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, CurveTool curveTool_0, CurveTool curveTool_1, Configuration configuration_0, bool bool_0)
         {
-            double num = Class208.smethod_1(configuration_0, bool_0: true);
+            double num = Class208.Smethod1(configuration_0, bool_0: true);
             bool flag = true;
             if (idrawObject_0.ObjectType is CommonEnums.eShape.Arc or CommonEnums.eShape.Curve)
             {
@@ -443,7 +443,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         private static bool Smethod7(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, bool bool_0)
         {
             Configuration configuration = Configuration.GetConfiguration();
-            double num = Class208.smethod_1(configuration, bool_0: true);
+            double num = Class208.Smethod1(configuration, bool_0: true);
             bool flag = true;
             if (idrawObject_0.ObjectType is CommonEnums.eShape.Arc or CommonEnums.eShape.Curve)
             {
@@ -574,7 +574,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static bool Smethod9(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, Configuration configuration_0)
         {
-            double num = Class208.smethod_1(configuration_0, bool_0: false);
+            double num = Class208.Smethod1(configuration_0, bool_0: false);
             bool flag = true;
             if (idrawObject_0.ObjectType is CommonEnums.eShape.Arc or CommonEnums.eShape.Curve)
             {
@@ -685,7 +685,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static bool Smethod10(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, Configuration configuration_0)
         {
-            double num = Class208.smethod_1(configuration_0, bool_0: false);
+            double num = Class208.Smethod1(configuration_0, bool_0: false);
             bool flag = true;
             if (idrawObject_0.ObjectType == CommonEnums.eShape.Line)
             {
@@ -792,7 +792,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static bool Smethod24(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, Configuration configuration_0, bool bool_0)
         {
-            double num = Class208.smethod_1(configuration_0, bool_0: true);
+            double num = Class208.Smethod1(configuration_0, bool_0: true);
             bool flag = true;
             if (idrawObject_0.ObjectType == CommonEnums.eShape.Line)
             {
@@ -1056,7 +1056,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static bool Smethod29(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, Configuration configuration_0)
         {
-            double num = Class208.smethod_1(configuration_0, bool_0: false);
+            double num = Class208.Smethod1(configuration_0, bool_0: false);
             bool flag = true;
             if (idrawObject_0.ObjectType == CommonEnums.eShape.Line)
             {
@@ -1426,7 +1426,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static bool Smethod36(CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint_0, IDrawObject idrawObject_0, LineTool lineTool_0, Configuration configuration_0, bool bool_0)
         {
-            double num = Class208.smethod_1(configuration_0, bool_0: true);
+            double num = Class208.Smethod1(configuration_0, bool_0: true);
             if (idrawObject_0.ObjectType != CommonEnums.eShape.Line)
             {
                 if (bool_0)
@@ -1496,7 +1496,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static bool Smethod37(CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint_0, IDrawObject idrawObject_0, CurveTool curveTool_0, Configuration configuration_0, bool bool_0)
         {
-            double num = Class208.smethod_1(configuration_0, bool_0: true);
+            double num = Class208.Smethod1(configuration_0, bool_0: true);
             bool flag = true;
             if (idrawObject_0.ObjectType is CommonEnums.eShape.Arc or CommonEnums.eShape.Curve)
             {
@@ -1608,7 +1608,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static bool Smethod39(CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint_0, IDrawObject idrawObject_0, LineTool lineTool_0, Configuration configuration_0, bool bool_0)
         {
-            double num = Class208.smethod_1(configuration_0, bool_0: false);
+            double num = Class208.Smethod1(configuration_0, bool_0: false);
             bool flag = true;
             if (idrawObject_0.ObjectType is CommonEnums.eShape.Arc or CommonEnums.eShape.Curve)
             {
@@ -1660,7 +1660,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static bool Smethod40(CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint_0, IDrawObject idrawObject_0, CurveTool curveTool_0, Configuration configuration_0, bool bool_0)
         {
-            double num = Class208.smethod_1(configuration_0, bool_0: false);
+            double num = Class208.Smethod1(configuration_0, bool_0: false);
             bool flag = true;
             if (idrawObject_0.ObjectType is CommonEnums.eShape.Arc or CommonEnums.eShape.Curve)
             {
@@ -1722,7 +1722,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             if (LeadHelper.Smethod108(leadPoint_0))
             {
-                LeadHelper.Smethod110(leadPoint_0, Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead), configuration_0.IsLaserMachine);
+                LeadHelper.Smethod110(leadPoint_0, Class208.Smethod1(configuration_0, leadPoint_0.IsOuterLead), configuration_0.IsLaserMachine);
             }
         }
 

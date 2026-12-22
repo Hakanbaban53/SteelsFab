@@ -260,12 +260,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             _ = MaterialLeadSettingsDataProvider.Instance;
             _ = MaterialAlternativeLeadSettingsDataProvider.Instance;
             Method9();
-            method_0();
+            Method0();
             LoadTabs(OptionDialogTabs);
             Method10();
         }
 
-        private void method_0()
+        private void Method0()
         {
             Configuration configuration_0 = Configuration.Clone();
             txtPipeSheetWidth.Text = configuration_0.SheetWidth.RoundToThreePrecision().ToString();

@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             {
                 mWorking.Clear();
                 mWorking.AddRange(mClone);
-                method_0(canvas);
+                Method0(canvas);
                 return true;
             }
             return false;
@@ -43,13 +43,13 @@ namespace SteelsCAM.CadCam.UndoRedo
             {
                 mWorking.Clear();
                 mWorking.AddRange(mUpdated);
-                method_0(canvas);
+                Method0(canvas);
                 return true;
             }
             return false;
         }
 
-        private void method_0(ICanvas icanvas_0)
+        private void Method0(ICanvas icanvas_0)
         {
             if (icanvas_0 is CamCanvas wpfcamCanvas_)
             {

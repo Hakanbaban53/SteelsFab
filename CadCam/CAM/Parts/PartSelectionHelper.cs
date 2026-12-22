@@ -22,9 +22,9 @@ namespace SteelsCAM.CadCam
 
         private static void Smethod1(CommonEnums.SelectionMode selectionMode_0, ICommand icommand_0)
         {
-            if (icommand_0 is CutEdgeNotCutEdgeCommand)
+            if (icommand_0 is CutEdgeNotCutEdgeCommand cutEdgeNotCutEdgeCommand)
             {
-                (icommand_0 as CutEdgeNotCutEdgeCommand).SetSelectionMode(selectionMode_0);
+                cutEdgeNotCutEdgeCommand.SetSelectionMode(selectionMode_0);
             }
         }
 

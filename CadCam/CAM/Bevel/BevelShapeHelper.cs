@@ -590,7 +590,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return null;
         }
 
-        internal static List<IDrawObject>? smethod_7(BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint_0)
+        internal static List<IDrawObject>? Smethod7(BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint_0)
         {
             if (bevelCloseShapeLeadPoint_0 == null)
             {
@@ -713,7 +713,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 : bevel.BottomHeight == 0.0 ? bevel.TopOffsetValue : 0.0;
         }
 
-        internal static bool smethod_12(BevelCuttingType bevelCuttingType_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1)
+        internal static bool Smethod12(BevelCuttingType bevelCuttingType_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1)
         {
             if (idrawObject_0 != null && idrawObject_1 != null)
             {

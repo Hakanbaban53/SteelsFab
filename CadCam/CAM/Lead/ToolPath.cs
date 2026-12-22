@@ -467,6 +467,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 ArgumentNullException.ThrowIfNull(camshapeTool0);
                 result = LeadHelper.MoveLeadPointManually(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer, camshapeTool0, liloPointOnShape, wpfcamCanvas0, bool2: false, ref bool_);
             }
+            ArgumentNullException.ThrowIfNull(camshapeTool0);
             if (camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape != null)
             {
                 int num2 = FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.OriginalDrawObject.Id == camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape.Id);
@@ -756,7 +757,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             _isToolPathDirty = false;
             _toolPathGeometryDrawingObjects = Count > 1
-                ? ShapeHelper.GetToolPathGeometryDrawingObjects([.. this], method_0(BevelCuttingType.Side), method_0(BevelCuttingType.Top), method_0(BevelCuttingType.Bottom))
+                ? ShapeHelper.GetToolPathGeometryDrawingObjects([.. this], Method0(BevelCuttingType.Side), Method0(BevelCuttingType.Top), Method0(BevelCuttingType.Bottom))
                 : null;
             return _toolPathGeometryDrawingObjects;
         }
@@ -1001,7 +1002,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             ParentCamCanvas.MarkToolPathCurrent();
         }
 
-        private bool method_0(BevelCuttingType bevelCuttingType_0)
+        private bool Method0(BevelCuttingType bevelCuttingType_0)
         {
             return ParentCamCanvas != null && bevelCuttingType_0 switch
             {

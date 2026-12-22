@@ -16,7 +16,7 @@ namespace SteelsCAM.CadCam.Command
             if (commandSenderType == CommandEnums.CommandSenderType.MouseDown)
             {
                 ShowCommandStatus();
-                method_0(mousePoint);
+                Method0(mousePoint);
             }
         }
 
@@ -37,7 +37,7 @@ namespace SteelsCAM.CadCam.Command
             return CurrentCanvas is not null and CamCanvas;
         }
 
-        private void method_0(UnitPoint unitPoint_1)
+        private void Method0(UnitPoint unitPoint_1)
         {
             if (CurrentCanvas is not CamCanvas camCanvas)
             {

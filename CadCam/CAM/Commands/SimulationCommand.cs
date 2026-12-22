@@ -12,11 +12,11 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CanExecute())
             {
-                method_0();
+                Method0();
             }
         }
 
-        private void method_0()
+        private void Method0()
         {
             if (CurrentCanvas is CamCanvas canvas && !canvas.IsToolPathCurrent)
             {

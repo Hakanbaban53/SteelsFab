@@ -950,7 +950,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             else
             {
+                ArgumentNullException.ThrowIfNull(lineTool1);
                 num = LineHelper.LineAngle(lineTool1.LineParam.StartPoint, lineTool1.LineParam.EndPoint);
+                ArgumentNullException.ThrowIfNull(lineTool0);
                 num2 = LineHelper.LineAngle(lineTool0.LineParam.EndPoint, lineTool0.LineParam.StartPoint);
             }
             if (num2 < num)

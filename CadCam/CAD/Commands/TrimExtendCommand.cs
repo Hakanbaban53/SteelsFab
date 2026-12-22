@@ -24,7 +24,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CanExecute())
             {
-                method_0();
+                Method0();
             }
         }
 
@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam.Command
             if (CanExecute() && commandSenderType != CommandEnums.CommandSenderType.MouseMove)
             {
                 MousePoint = mousePoint;
-                method_0();
+                Method0();
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
             }
         }
@@ -44,7 +44,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 MousePoint = mousePoint;
                 HitList = hitList;
-                method_0();
+                Method0();
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
             }
         }
@@ -54,7 +54,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentOperationStatus = CommandEnums.CommandStatus.TrimExtendStarted;
         }
 
-        private void method_0()
+        private void Method0()
         {
             if (HitList == null)
             {

@@ -267,7 +267,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 List<CloseShapeTool> list3 = [closeShapeTool];
                 List<CloseShapeTool> list_3 = list3;
                 List<IDrawObject>? list_4 = Smethod24(list_3);
-                if (LeadPointFactory.smethod_20(autoOrderedCommonCutCloseShapeLeadPoint_0.IsSliceCut, newLeadPointInput_1, this, closeShapeTool2, list_4) is AutoOrderedCommonCutLeadPoint item)
+                if (LeadPointFactory.Smethod20(autoOrderedCommonCutCloseShapeLeadPoint_0.IsSliceCut, newLeadPointInput_1, this, closeShapeTool2, list_4) is AutoOrderedCommonCutLeadPoint item)
                 {
                     autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints.Add(item);
                 }
@@ -756,7 +756,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 newLeadPointInput.OriginalSideCloseShape = tuple.Item1;
                             }
                         }
-                        if (LeadPointFactory.smethod_20(autoOrderedCommonCutCloseShapeLeadPoint_0.IsSliceCut, newLeadPointInput, autoOrderedCommonCutCloseShapeLeadPoint_0, closeShapeTool_1, list_1) is AutoOrderedCommonCutLeadPoint item)
+                        if (LeadPointFactory.Smethod20(autoOrderedCommonCutCloseShapeLeadPoint_0.IsSliceCut, newLeadPointInput, autoOrderedCommonCutCloseShapeLeadPoint_0, closeShapeTool_1, list_1) is AutoOrderedCommonCutLeadPoint item)
                         {
                             autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints.Add(item);
                         }
@@ -928,7 +928,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     continue;
                 }
-                IDrawObject? drawObject = ShapeHelper.smethod_64(item.First(), list, bool_0: false);
+                IDrawObject? drawObject = ShapeHelper.Smethod64(item.First(), list, bool_0: false);
                 if (drawObject == null)
                 {
                     continue;

@@ -246,6 +246,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
                                 dictionary.Add(keyValuePair3.Key, keyValuePair3.Value);
                                 if (dictionary.Count != 0)
                                 {
+                                    ArgumentNullException.ThrowIfNull(icanvas0);
                                     icanvas0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRemoveMarkingOption(undoRedoAddMarkingOption0.MarkingOptionType, dictionary));
                                 }
                             }

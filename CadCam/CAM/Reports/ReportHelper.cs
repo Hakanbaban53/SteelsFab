@@ -44,7 +44,7 @@ namespace SteelsCAM.CadCam
                 dictionary_0 = [];
             }
 
-            public string method_0(string string_0)
+            public string Method0(string string_0)
             {
                 if (dictionary_0.TryGetValue(string_0, out string? value))
                 {
@@ -1134,13 +1134,13 @@ namespace SteelsCAM.CadCam
                     if (partInfoFromData != null)
                     {
                         TimeSpan timeSpan = TimeSpan.Zero;
-                        if (partInfoFromData is SinglePartInfo)
+                        if (partInfoFromData is SinglePartInfo singlePartInfo)
                         {
-                            timeSpan = Smethod20(double_2, partInfoFromData as SinglePartInfo);
+                            timeSpan = Smethod20(double_2, singlePartInfo);
                         }
-                        else if (partInfoFromData is ConnectedPartInfo)
+                        else if (partInfoFromData is ConnectedPartInfo connectedPartInfo)
                         {
-                            timeSpan = Smethod22(double_2, partInfoFromData as ConnectedPartInfo);
+                            timeSpan = Smethod22(double_2, connectedPartInfo);
                         }
                         if (!(timeSpan == TimeSpan.Zero))
                         {
@@ -1167,13 +1167,13 @@ namespace SteelsCAM.CadCam
                     continue;
                 }
                 TimeSpan timeSpan2 = TimeSpan.Zero;
-                if (partInfoFromData2 is SinglePartInfo)
+                if (partInfoFromData2 is SinglePartInfo singlePartInfo2)
                 {
-                    timeSpan2 = Smethod21(double_2, partInfoFromData2 as SinglePartInfo, list3);
+                    timeSpan2 = Smethod21(double_2, singlePartInfo2, list3);
                 }
-                else if (partInfoFromData2 is ConnectedPartInfo)
+                else if (partInfoFromData2 is ConnectedPartInfo connectedPartInfo2)
                 {
-                    timeSpan2 = Smethod23(double_2, partInfoFromData2 as ConnectedPartInfo, list3);
+                    timeSpan2 = Smethod23(double_2, connectedPartInfo2, list3);
                 }
                 if (!(timeSpan2 == TimeSpan.Zero))
                 {
@@ -1479,7 +1479,7 @@ namespace SteelsCAM.CadCam
             {
                 return num;
             }
-            List<RemnantHelper.Class2260>? list = RemnantHelper.smethod_19(wpfcamCanvas_0.CanvasRect, [.. wpfcamCanvas_0.GetCamShapes()], wpfcamCanvas_0.RemnantShapes, list_0);
+            List<RemnantHelper.Class2260>? list = RemnantHelper.Smethod19(wpfcamCanvas_0.CanvasRect, [.. wpfcamCanvas_0.GetCamShapes()], wpfcamCanvas_0.RemnantShapes, list_0);
             if (list.IsNullOrEmpty())
             {
                 return num;
@@ -1519,17 +1519,17 @@ namespace SteelsCAM.CadCam
             int num2 = list.Count - list2.Count - num;
             foreach (LeadPoint item in list2)
             {
-                if (item is AutoOrderedCommonCutCloseShapeLeadPoint)
+                if (item is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint)
                 {
-                    num2 += (item as AutoOrderedCommonCutCloseShapeLeadPoint).AutoOrderedCommonCutLeadPoints.Count;
+                    num2 += autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints.Count;
                 }
-                else if (item is MicroJointCloseShapeLeadPoint)
+                else if (item is MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint)
                 {
-                    num2 += (item as MicroJointCloseShapeLeadPoint).MicroJointLeadPoints.Count;
+                    num2 += microJointCloseShapeLeadPoint.MicroJointLeadPoints.Count;
                 }
-                else if (item is CutEdgeNotCutEdgeCloseShapeLeadPoint)
+                else if (item is CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint)
                 {
-                    num2 += (item as CutEdgeNotCutEdgeCloseShapeLeadPoint).CutEdgeNotCutEdgeLeadPoints.Count;
+                    num2 += cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints.Count;
                 }
             }
             return num2;
@@ -1551,17 +1551,17 @@ namespace SteelsCAM.CadCam
                 list2 = [];
                 foreach (LeadPoint item in list3)
                 {
-                    if (item is MicroJointCloseShapeLeadPoint)
+                    if (item is MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint2)
                     {
-                        list2.AddRange((item as MicroJointCloseShapeLeadPoint).MicroJointLeadPoints);
+                        list2.AddRange(microJointCloseShapeLeadPoint2.MicroJointLeadPoints);
                     }
-                    else if (item is AutoOrderedCommonCutCloseShapeLeadPoint)
+                    else if (item is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint2)
                     {
-                        list2.AddRange((item as AutoOrderedCommonCutCloseShapeLeadPoint).AutoOrderedCommonCutLeadPoints);
+                        list2.AddRange(autoOrderedCommonCutCloseShapeLeadPoint2.AutoOrderedCommonCutLeadPoints);
                     }
-                    else if (item is CutEdgeNotCutEdgeCloseShapeLeadPoint)
+                    else if (item is CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint2)
                     {
-                        list2.AddRange((item as CutEdgeNotCutEdgeCloseShapeLeadPoint).CutEdgeNotCutEdgeLeadPoints);
+                        list2.AddRange(cutEdgeNotCutEdgeCloseShapeLeadPoint2.CutEdgeNotCutEdgeLeadPoints);
                     }
                     else
                     {
@@ -1646,9 +1646,9 @@ namespace SteelsCAM.CadCam
             foreach (LeadPoint item in list)
             {
                 double num3 = 0.0;
-                if (item is MicroJointCloseShapeLeadPoint)
+                if (item is MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint3)
                 {
-                    foreach (MicroJointLeadPoint microJointLeadPoint in (item as MicroJointCloseShapeLeadPoint).MicroJointLeadPoints)
+                    foreach (MicroJointLeadPoint microJointLeadPoint in microJointCloseShapeLeadPoint3.MicroJointLeadPoints)
                     {
                         if (microJointLeadPoint.LeadInObject != null)
                         {
@@ -1667,9 +1667,9 @@ namespace SteelsCAM.CadCam
                     result = result.Add(ts);
                     continue;
                 }
-                if (item is CutEdgeNotCutEdgeCloseShapeLeadPoint)
+                if (item is CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint3)
                 {
-                    foreach (CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint in (item as CutEdgeNotCutEdgeCloseShapeLeadPoint).CutEdgeNotCutEdgeLeadPoints)
+                    foreach (CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint in cutEdgeNotCutEdgeCloseShapeLeadPoint3.CutEdgeNotCutEdgeLeadPoints)
                     {
                         if (cutEdgeNotCutEdgeLeadPoint.LeadInObject != null)
                         {
@@ -1688,9 +1688,9 @@ namespace SteelsCAM.CadCam
                     result = result.Add(ts2);
                     continue;
                 }
-                if (item is AutoOrderedCommonCutCloseShapeLeadPoint)
+                if (item is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint3)
                 {
-                    foreach (AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint in (item as AutoOrderedCommonCutCloseShapeLeadPoint).AutoOrderedCommonCutLeadPoints)
+                    foreach (AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint in autoOrderedCommonCutCloseShapeLeadPoint3.AutoOrderedCommonCutLeadPoints)
                     {
                         if (autoOrderedCommonCutLeadPoint.LeadInObject != null)
                         {
@@ -1714,9 +1714,9 @@ namespace SteelsCAM.CadCam
                     num2++;
                     continue;
                 }
-                if (item is BevelCloseShapeLeadPoint)
+                if (item is BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint)
                 {
-                    foreach (BevelLeadPoint bevelLeadPoint in (item as BevelCloseShapeLeadPoint).BevelLeadPoints)
+                    foreach (BevelLeadPoint bevelLeadPoint in bevelCloseShapeLeadPoint.BevelLeadPoints)
                     {
                         num3 = 0.0;
                         if (bevelLeadPoint.LeadInObject != null)
@@ -1864,7 +1864,7 @@ namespace SteelsCAM.CadCam
             List<string> paths = [];
             foreach (CAMShapeTool part in parts.Select(info => info.Part).Cast<CAMShapeTool>())
             {
-                string name = filePrefix + indices.method_0(part.Id);
+                string name = filePrefix + indices.Method0(part.Id);
                 string path = Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, name + ".png");
                 using Bitmap bitmap = StaticCanvas.GetBitmapImageFromCamShapeForPdf(part, new Avalonia.PixelSize(50, 50), fill);
                 bitmap.Save(path, new JpegBitmapEncoderOptions { Quality = 90 });

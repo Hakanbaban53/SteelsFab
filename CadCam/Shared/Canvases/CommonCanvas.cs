@@ -28,6 +28,7 @@ using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 using netDxf.Units;
 using Avalonia;
+using SteelsCAM.CadCam.Shared.Core;
 
 namespace SteelsCAM.CadCam.Canvases
 {
@@ -438,7 +439,7 @@ namespace SteelsCAM.CadCam.Canvases
             GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error);
         }
 
-        private bool method_0(ICommand icommand_2)
+        private bool Method0(ICommand icommand_2)
         {
             if ((icommand_2 is MoveCommand || icommand_2 is DeleteCommand || icommand_2 is CopyAsArrayByOptionCadCommand || icommand_2 is CopyAsArrayCadCommand || icommand_2 is CopyAsArrayCommand || icommand_2 is MirrorCadCommand || icommand_2 is MirrorCommand || icommand_2 is RotateCadCommand || icommand_2 is RotateCommand || icommand_2 is OffsetCadCommand || icommand_2 is ScaleCommand || icommand_2 is ExplodeCommand || icommand_2 is MarkCommand || icommand_2 is OpenShapeCommand || icommand_2 is CorrectContourCommand || icommand_2 is ConnectPartsAutomaticallyCommand || icommand_2 is DeletePartConnectionAllCommand || icommand_2 is CommonCutCommand || icommand_2 is AutoCommonCutPartCuttingCommand || icommand_2 is AutoLoopCommand || icommand_2 is DeleteLoopAllCommand || icommand_2 is DeleteMicroJointAllCommand || icommand_2 is MakePartGroupCommand || icommand_2 is CommonCutLeadPatternRemoveCommand) && DataModel.SelectedCount == 0)
             {
@@ -656,7 +657,7 @@ namespace SteelsCAM.CadCam.Canvases
         {
             DirectXCanvas?.HideCursorToolTip();
             Method6(icommand2);
-            if (!method_0(icommand2))
+            if (!Method0(icommand2))
             {
                 return;
             }
@@ -1722,7 +1723,7 @@ namespace SteelsCAM.CadCam.Canvases
                     MCommandHelper.HandleRotate(Common.RotationAngle, empty, list);
                 }
                 MCommandHelper.mCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                MCommandHelper.mCanvas.DataModel.SetUndoRedoRotatedShapes([.. MCommandHelper.mCanvas.DataModel.SelectedObjects.Select(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? idrawObject_0.Id : (idrawObject_0 as CAMShapeTool).UniqueID)], isReverseRotate ? (0.0 - Common.RotationAngle) : Common.RotationAngle, empty);
+                MCommandHelper.mCanvas.DataModel.SetUndoRedoRotatedShapes([.. MCommandHelper.mCanvas.DataModel.SelectedObjects.Select(idrawObject_0 => (idrawObject_0 is not CAMShapeTool camShape) ? idrawObject_0.Id : camShape.UniqueID)], isReverseRotate ? (0.0 - Common.RotationAngle) : Common.RotationAngle, empty);
                 DimensionUpdateHelper.ReferencePoint = empty;
                 DimensionUpdateHelper.RotationAngle = isReverseRotate ? (0.0 - Common.RotationAngle) : Common.RotationAngle;
                 DimensionUpdateHelper.UpdateDimensions(MCommandHelper.mCanvas, [.. MCommandHelper.mCanvas.DataModel.SelectedObjects], CommonEnums.eCommandType.Rotate);
@@ -2646,7 +2647,7 @@ namespace SteelsCAM.CadCam.Canvases
                     }
                     break;
                 case DrawingKey.F10:
-                    TemporaryTrackSnapPointHelper.smethod_8(this);
+                    TemporaryTrackSnapPointHelper.ToggleAutomaticAcquisitionForDrawing(this);
                     (CurrentCommand as BaseCommand).ShowCommandStatus();
                     return true;
                 case DrawingKey.LeftShift:
@@ -2657,7 +2658,7 @@ namespace SteelsCAM.CadCam.Canvases
                         CanDrawStraight = false;
                         if (!ConfigurationSettings.SnapPointSettings.IsAcquisitionModeAutomatic)
                         {
-                            TemporaryTrackSnapPointHelper.Smethod1(this, SnapPoint, MousePoint);
+                            TemporaryTrackSnapPointHelper.ToggleTrackingAtCursor(this, SnapPoint, MousePoint);
                         }
                     }
                     return true;
@@ -2681,7 +2682,7 @@ namespace SteelsCAM.CadCam.Canvases
                     }
                     return true;
                 case DrawingKey.F9:
-                    TemporaryTrackSnapPointHelper.smethod_0(this);
+                    TemporaryTrackSnapPointHelper.ToggleTemporaryTrackingForDrawing(this);
                     return true;
             }
             return false;
@@ -2863,7 +2864,7 @@ namespace SteelsCAM.CadCam.Canvases
             IsAnySnapPointActive = ConfigurationSettings.SnapPointSettings.IsAnySnapPointActive();
         }
 
-        public virtual SnapPointData GetSnapPoint(UnitPoint mousePoint)
+        public virtual SnapPointData? GetSnapPoint(UnitPoint mousePoint)
         {
             return null;
         }
@@ -2898,7 +2899,7 @@ namespace SteelsCAM.CadCam.Canvases
         {
             return SuggestedSnapPoint == null
                 ? null
-                : SnapPointHelper.smethod_0(SuggestedSnapPoint.SnapPoint, unitPoint_1, CoOrdinateSys.CurrentSnapHitWidth)
+                : SnapPointHelper.IsInsideSnapArea(SuggestedSnapPoint.SnapPoint, unitPoint_1, CoOrdinateSys.CurrentSnapHitWidth)
                 ? SuggestedSnapPoint
                 : null;
         }
@@ -2922,9 +2923,9 @@ namespace SteelsCAM.CadCam.Canvases
             ISnapPoint? snapPoint2 = null;
             SuggestedSnapPoint = null;
             SnapPointData? snapPointData = IsAnySnapPointActive ? GetSnapPoint(unitPoint_1) : null;
-            if (snapPointData != null)
+            if (snapPointData?.SnapPoint is { } candidate)
             {
-                SuggestedSnapPoint = snapPointData.SnapPoint;
+                SuggestedSnapPoint = candidate;
                 snapPoint2 = Method36(unitPoint_1);
                 if (snapPoint2 != null)
                 {
@@ -2935,14 +2936,14 @@ namespace SteelsCAM.CadCam.Canvases
                     SuggestedSnapPoint = null;
                 }
             }
-            snapPoint2 ??= (!SnapPointHelper.smethod_0(OriginPoint, unitPoint_1, currentSnapHitWidth)) ? new GridSnapPoint(unitPoint_1) : ((SnapPointBase)new OriginSnapPoint(OriginPoint));
+            snapPoint2 ??= (!SnapPointHelper.IsInsideSnapArea(OriginPoint, unitPoint_1, currentSnapHitWidth)) ? new GridSnapPoint(unitPoint_1) : ((SnapPointBase)new OriginSnapPoint(OriginPoint));
             if (SnapPoint != null)
             {
                 if (snapPoint2 != null)
                 {
                     bool flag3 = snapPoint2.Type == CommonEnums.SnapPointType.GridSnapPoint;
                     bool flag4 = SnapPoint.Type == CommonEnums.SnapPointType.GridSnapPoint;
-                    if (!flag3 && !flag4 && SnapPointHelper.smethod_0(SnapPoint.SnapPoint, snapPoint2.SnapPoint, currentSnapHitWidth))
+                    if (!flag3 && !flag4 && SnapPointHelper.IsInsideSnapArea(SnapPoint.SnapPoint, snapPoint2.SnapPoint, currentSnapHitWidth))
                     {
                         flag2 = true;
                         snapPoint2 = SnapPoint;
@@ -2982,7 +2983,7 @@ namespace SteelsCAM.CadCam.Canvases
                 }
                 if (eApplicationMode == CommonEnums.eApplicationMode.CAD && Method37())
                 {
-                    TemporaryTrackSnapPointHelper.smethod_2(this, SnapPoint);
+                    TemporaryTrackSnapPointHelper.ToggleTrackingForSnap(this, SnapPoint);
                 }
             }
             else if (!flag2)

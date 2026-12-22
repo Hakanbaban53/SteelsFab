@@ -363,7 +363,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
+        protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
             if (DimensionParam != null && DimensionParam.DimensionObjects != null)
             {
@@ -386,10 +386,10 @@ namespace SteelsCAM.CadCam
                     return list;
                 }
             }
-            return null;
+            return [];
         }
 
-        protected override void NonCalculativeSnapPoints(ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
+        protected override void NonCalculativeSnapPoints(ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
             if (DimensionParam == null || DimensionParam.DimensionObjects == null)
             {

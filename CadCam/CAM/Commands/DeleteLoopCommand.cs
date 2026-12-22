@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else
                 {
-                    method_0();
+                    Method0();
                 }
             }
         }
@@ -73,7 +73,7 @@ namespace SteelsCAM.CadCam.Command
             return CurrentCanvas is CamCanvas;
         }
 
-        private void method_0()
+        private void Method0()
         {
             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             ShapeFinder.Class2133? @class = ShapeFinder.smethod_9(wPFCamCanvas, MousePoint);
@@ -97,7 +97,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 num = 3.0;
             }
-            ShapeFinder.Class2134? class2 = ShapeFinder.smethod_7(@class, MousePoint, wPFCamCanvas, null, num);
+            ShapeFinder.Class2134? class2 = ShapeFinder.Smethod7(@class, MousePoint, wPFCamCanvas, null, num);
             if (class2 == null || class2.Boolean_0)
             {
                 return;
@@ -164,7 +164,7 @@ namespace SteelsCAM.CadCam.Command
             SelectedLeadPoint? leadPointBasedOnLeadDrawingObjects = LeadSelectionHelper.GetLeadPointBasedOnLeadDrawingObjects(wPFCamCanvas, MousePoint);
             if (leadPointBasedOnLeadDrawingObjects == null)
             {
-                method_0();
+                Method0();
             }
             else
             {
@@ -179,7 +179,7 @@ namespace SteelsCAM.CadCam.Command
                     return;
                 }
                 CloseShapeTool? closeShapeTool = null;
-                ShapeFinder.Class2134? class2 = ShapeFinder.smethod_7(@class, MousePoint, wPFCamCanvas, null, num);
+                ShapeFinder.Class2134? class2 = ShapeFinder.Smethod7(@class, MousePoint, wPFCamCanvas, null, num);
                 if (class2 == null)
                 {
                     if (leadPointBasedOnLeadDrawingObjects.LeadPoint is OuterCloseShapeLeadPoint)
@@ -337,7 +337,7 @@ namespace SteelsCAM.CadCam.Command
                     CurrentLoop = clickedLoop;
                     if (selectedLeadPoint_0.IsOuterCloseShapeLead && LeadPoint.smethod_3(closeShapeTool))
                     {
-                        IDrawObject? idrawObject_0 = ShapeHelper.smethod_64(clickedLoop[0], closeShapeTool.CloseShapeParam.DrawingObjects, bool_0: false);
+                        IDrawObject? idrawObject_0 = ShapeHelper.Smethod64(clickedLoop[0], closeShapeTool.CloseShapeParam.DrawingObjects, bool_0: false);
                         IDrawObject? idrawObject_1 = ShapeHelper.Smethod65(clickedLoop.Last(), closeShapeTool.CloseShapeParam.DrawingObjects, bool_0: false);
                         bool flag = idrawObject_0.ShapeParam.HasBevel() || idrawObject_0.ShapeParam.Bevel.SideHeight == 0.0;
                         bool flag2 = idrawObject_1.ShapeParam.HasBevel() || idrawObject_1.ShapeParam.Bevel.SideHeight == 0.0;

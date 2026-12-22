@@ -48,6 +48,7 @@ using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 using Avalonia.Media;
+using SteelsCAM.CadCam.Shared.Core;
 
 namespace SteelsCAM.Desktop
 {

@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CanExecute())
             {
-                method_0();
+                Method0();
             }
         }
 
@@ -29,7 +29,7 @@ namespace SteelsCAM.CadCam.Command
             return CurrentCanvas != null && CurrentCanvas.DataModel.DrawingObjects.Count > 0;
         }
 
-        private void method_0()
+        private void Method0()
         {
             CurrentCanvas.SetCommand(new NoneCommand());
             RectangleF rectangleF = default;

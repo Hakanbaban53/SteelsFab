@@ -1015,7 +1015,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             {
                                 ShapeHelper.OrderShape(drawObject, drawObject2);
                                 ShapeHelper.AssignExistingObjectId(drawObject, drawObject2);
-                                drawObject2 = OneBlastingHelper.smethod_15(drawObject2, closeShapeTool_1.CloseShapeParam.DrawingObjects);
+                                drawObject2 = OneBlastingHelper.Smethod15(drawObject2, closeShapeTool_1.CloseShapeParam.DrawingObjects);
                                 if (drawObject2 != null)
                                 {
                                     list.Add(drawObject2);
@@ -1029,7 +1029,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             if (list2 != null && list2.Count > 0)
             {
-                OneBlastingHelper.smethod_14(list2, closeShapeTool_1.CloseShapeParam.DrawingObjects);
+                OneBlastingHelper.Smethod14(list2, closeShapeTool_1.CloseShapeParam.DrawingObjects);
             }
             List<IDrawObject>? list_ = flag ? Smethod19(list, closeShapeTool_0.CloseShapeParam.DrawingObjects, flag, eArc3PDirection_0) : Smethod14(list, closeShapeTool_0.CloseShapeParam.DrawingObjects, flag, eArc3PDirection_0);
             if (list_ != null)

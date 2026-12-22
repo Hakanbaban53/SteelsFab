@@ -6,14 +6,11 @@ namespace SteelsCAM.CadCam
 {
     public class SnapPointBase : ISnapPoint
     {
-        protected UnitPoint mSnapPoint;
-
-        protected RectangleF mBoundingRect;
-
-        protected IDrawObject mOwner;
+        private readonly UnitPoint snapPoint;
+        private readonly RectangleF boundingRect;
 
         [CompilerGenerated]
-        private string string_0;
+        private string string_0 = string.Empty;
 
         [CompilerGenerated]
         private CommonEnums.SnapPointType snapPointType_0;
@@ -21,11 +18,11 @@ namespace SteelsCAM.CadCam
         [CompilerGenerated]
         private bool bool_0;
 
-        public IDrawObject Owner => mOwner;
+        public IDrawObject? Owner { get; }
 
-        public virtual UnitPoint SnapPoint => mSnapPoint;
+        public virtual UnitPoint SnapPoint => snapPoint;
 
-        public virtual RectangleF BoundingRect => mBoundingRect;
+        public virtual RectangleF BoundingRect => boundingRect;
 
         public virtual string Text
         {
@@ -48,15 +45,17 @@ namespace SteelsCAM.CadCam
             set => bool_0 = value;
         }
 
-        public SnapPointBase(IDrawObject idrawObject0, UnitPoint unitPoint0)
+        public SnapPointBase(IDrawObject? owner, UnitPoint point)
         {
-            double num = 14.0;
-            mOwner = idrawObject0;
-            mSnapPoint = unitPoint0;
-            mBoundingRect.X = unitPoint0.X - 7.0;
-            mBoundingRect.Y = unitPoint0.Y - 7.0;
-            mBoundingRect.Width = num;
-            mBoundingRect.Height = num;
+            Owner = owner;
+            snapPoint = point;
+            boundingRect = new RectangleF
+            {
+                X = point.X - 7.0,
+                Y = point.Y - 7.0,
+                Width = 14.0,
+                Height = 14.0
+            };
         }
 
         protected void SetText(string string1)

@@ -11,6 +11,7 @@ using netDxf;
 using netDxf.Entities;
 using SteelsCAM.CadCam.Shared.DXFLibrary;
 using ProtoBuf;
+using SteelsCAM.CadCam.Shared.Core;
 
 namespace SteelsCAM.CadCam
 {
@@ -53,7 +54,7 @@ namespace SteelsCAM.CadCam
             if (canvas.CommandType == CommonEnums.eCommandType.Draw)
             {
                 PolygonParam.Radius = PointHelper.Distance(PolygonParam.CenterPoint, point);
-                method_0(point);
+                Method0(point);
             }
             return result;
         }
@@ -63,16 +64,16 @@ namespace SteelsCAM.CadCam
             PolygonParam.CenterPoint = PolygonParam.PolygonPoints[^1];
             PolygonParam.Radius = PointHelper.Distance(PolygonParam.CenterPoint, point);
             PolygonParam.InclinedAngle = LineHelper.LineAngle(PolygonParam.CenterPoint, point);
-            method_0(point);
+            Method0(point);
         }
 
         public void ReCalculatePolygonPoints()
         {
             UnitPoint unitPoint_ = PolygonParam.PolygonPoints[0];
-            method_0(unitPoint_);
+            Method0(unitPoint_);
         }
 
-        private void method_0(UnitPoint unitPoint_0)
+        private void Method0(UnitPoint unitPoint_0)
         {
             double[] array = new double[PolygonParam.Sides];
             double[] array2 = new double[PolygonParam.Sides];
@@ -97,7 +98,7 @@ namespace SteelsCAM.CadCam
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
         {
             PolygonParam.InclinedAngle = LineHelper.LineAngle(PolygonParam.CenterPoint, PolygonParam.PolygonPoints[0]);
-            method_0(PolygonParam.PolygonPoints[0]);
+            Method0(PolygonParam.PolygonPoints[0]);
             Display.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, [.. PolygonParam.PolygonPoints.Take(PolygonParam.PolygonPoints.Count - 1)], closed: true);
         }
 
@@ -197,6 +198,7 @@ namespace SteelsCAM.CadCam
                 sr.Write("G00 X" + PolygonParam.PolygonPoints[i - 1].X + " Y" + PolygonParam.PolygonPoints[i - 1].Y + " \n");
                 sr.Write("G01 X" + PolygonParam.PolygonPoints[i].X + " Y" + PolygonParam.PolygonPoints[i].Y + " \n");
             }
+            ArgumentNullException.ThrowIfNull(sr);
             sr.Write("G00 X" + PolygonParam.PolygonPoints[^2].X + " Y" + PolygonParam.PolygonPoints[^2].Y + " \n");
             sr.Write("G01 X" + PolygonParam.PolygonPoints[0].X + " Y" + PolygonParam.PolygonPoints[0].Y + " \n");
         }
@@ -302,7 +304,7 @@ namespace SteelsCAM.CadCam
             return polyline;
         }
 
-        protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
+        protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
             List<ISnapPoint> list = [];
             ArgumentNullException.ThrowIfNull(snapPointSettings);
@@ -343,7 +345,7 @@ namespace SteelsCAM.CadCam
             {
                 if (snapPointSettings.PerpendicularSnapPointEnable)
                 {
-                    UnitPoint unitPoint = SnapPointHelper.Smethod2(canvas, newDrawingObject, this, mousePoint);
+                    UnitPoint unitPoint = SnapPointHelper.FindPerpendicularSnap(canvas, newDrawingObject, this, mousePoint);
                     if (unitPoint != UnitPoint.Empty)
                     {
                         list.Add(new PerpendicularSnapPoint(this, unitPoint));
@@ -351,13 +353,13 @@ namespace SteelsCAM.CadCam
                 }
                 if (snapPointSettings.NearestSnapPointEnable)
                 {
-                    UnitPoint unitPoint2 = SnapPointHelper.smethod_4(canvas, newDrawingObject, this);
+                    UnitPoint unitPoint2 = SnapPointHelper.FindDirectionalSnap(canvas, newDrawingObject, this);
                     if (unitPoint2 != UnitPoint.Empty)
                     {
                         list.Add(new NearestSnapPoint(this, unitPoint2));
                     }
                 }
-                if (snapPointSettings.IntersectSnapPointEnable && canvas.DataModel.ActiveDrawingObjects.Count >= 2)
+                if (snapPointSettings.IntersectSnapPointEnable && canvas?.DataModel.ActiveDrawingObjects.Count >= 2)
                 {
                     list.AddRange(CalculateIntersectingSnapPoints(canvas, mousePoint));
                 }
@@ -365,7 +367,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        protected override void NonCalculativeSnapPoints(ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
+        protected override void NonCalculativeSnapPoints(ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
             List<ISnapPoint> list = [];
             IEnumerable<UnitPoint> enumerable = PolygonParam.Points.Take(PolygonParam.Points.Length - 1);

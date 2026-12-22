@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam.Command
             set;
         }
 
-        private void method_0()
+        private void Method0()
         {
             if (ErrorDisplayTaskContext.CancellationToken.IsCancellationRequested)
             {
@@ -215,7 +215,7 @@ namespace SteelsCAM.CadCam.Command
             List<ErrorTool> list2 = [];
             for (int i = 0; i < num; i++)
             {
-                method_0();
+                Method0();
                 ErrorDisplayTaskContext.ReportProgress((i + 1) * 100 / num, string_4, string_1);
                 IDrawObject idrawObject_ = list[i];
                 List<ErrorTool> list3 = Smethod4(idrawObject_, list, double_4);
@@ -470,7 +470,7 @@ namespace SteelsCAM.CadCam.Command
             foreach (IDrawObject idrawObject_0 in ienumerable_0)
             {
                 num2++;
-                method_0();
+                Method0();
                 ErrorDisplayTaskContext.ReportProgress(num2 * 100 / num, string_5, string_1);
                 if (idrawObject_0.IsCloseShape)
                 {
@@ -574,7 +574,7 @@ namespace SteelsCAM.CadCam.Command
             List<ErrorTool> list2 = [];
             for (int i = 0; i < num; i++)
             {
-                method_0();
+                Method0();
                 ErrorDisplayTaskContext.ReportProgress((i + 1) * 100 / num, string_3, string_1);
                 IDrawObject idrawObject_ = list[i];
                 List<ErrorTool> list3 = Smethod7(idrawObject_, list, double_4);
@@ -1200,7 +1200,7 @@ namespace SteelsCAM.CadCam.Command
                 Func<IDrawObject, bool>? func = null;
                 ErrorTool errorTool_0 = enumerator.Current;
                 num++;
-                method_0();
+                Method0();
                 ErrorDisplayTaskContext.ReportProgress(num * 100 / count, string_7, string_2);
                 func = drawObject => Smethod1(drawObject.Id, errorTool_0.ErrorParam.ShapesToCheckError.First().Id);
                 IDrawObject? idrawObject_0 = list_0.FirstOrDefault(func);
@@ -1262,12 +1262,12 @@ namespace SteelsCAM.CadCam.Command
             int count = list_0.Count;
             for (int i = 0; i < count; i++)
             {
-                method_0();
+                Method0();
                 ErrorDisplayTaskContext.ReportProgress((i + 100) / count, string_8, string_2);
                 IDrawObject drawObject = list_0[i];
                 for (int j = 0; j < count; j++)
                 {
-                    method_0();
+                    Method0();
                     IDrawObject drawObject2 = list_0[j];
                     if (i == j)
                     {

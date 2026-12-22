@@ -438,7 +438,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 LeadPoint leadPoint_2 = selectedLeadPoint_0.ChildLeadPoint;
                 bool flag2 = !(selectedLeadPoint_0.LeadPoint.OriginalDrawObject as CloseShapeTool).IsOuterShape;
-                CloseShapeTool? closeShapeTool = MicroJointHelper.smethod_5(selectedLeadPoint_0.LeadPoint as MicroJointCloseShapeLeadPoint, bool_0: true);
+                CloseShapeTool? closeShapeTool = MicroJointHelper.Smethod5(selectedLeadPoint_0.LeadPoint as MicroJointCloseShapeLeadPoint, bool_0: true);
                 closeShapeTool.IsOuterShape = !flag2;
                 if (Method7(closeShapeTool, ref leadPoint_2, flag2, selectedLeadPoint_0.IsLeadOutSelected))
                 {
@@ -453,7 +453,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 LeadPoint leadPoint_3 = selectedLeadPoint_0.ChildLeadPoint;
                 bool flag3 = !(selectedLeadPoint_0.LeadPoint.OriginalDrawObject as CloseShapeTool).IsOuterShape;
-                CloseShapeTool? closeShapeTool2 = CutEdgeNotCutEdgeHelper.smethod_20(selectedLeadPoint_0.LeadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint);
+                CloseShapeTool? closeShapeTool2 = CutEdgeNotCutEdgeHelper.Smethod20(selectedLeadPoint_0.LeadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint);
                 closeShapeTool2.IsOuterShape = !flag3;
                 if (Method7(closeShapeTool2, ref leadPoint_3, flag3, selectedLeadPoint_0.IsLeadOutSelected))
                 {

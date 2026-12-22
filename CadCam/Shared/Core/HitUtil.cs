@@ -315,6 +315,7 @@ namespace SteelsCAM.CadCam
             if (idrawObject0.ObjectType == CommonEnums.eShape.Line)
             {
                 LineParameter lineParameter = (LineParameter)idrawObject0.ShapeParam;
+                ArgumentNullException.ThrowIfNull(lineTool0);
                 ResolveIntersectionStatus resolveIntersectionStatus = LineHelper.LinesIntersect(lineTool0.LineParam.StartPoint, lineTool0.LineParam.EndPoint, lineParameter.StartPoint, lineParameter.EndPoint, ref unitPoint0, bool0: true, bool1: false, bool2: false);
                 switch (resolveIntersectionStatus)
                 {
@@ -397,6 +398,7 @@ namespace SteelsCAM.CadCam
                 }
             }
             LineParameter lineParameter = (LineParameter)idrawObject0.ShapeParam;
+            ArgumentNullException.ThrowIfNull(curveTool0);
             switch (IntersectionHelper.CurveLineIntersection(curveTool0.CurveParam, lineParameter, double0, ref unitPoint0, ref unitPoint1))
             {
                 case 0:

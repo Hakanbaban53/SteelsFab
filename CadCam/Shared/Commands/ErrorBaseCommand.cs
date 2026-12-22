@@ -227,7 +227,7 @@ namespace SteelsCAM.CadCam.Command
                 set;
             } = int_1;
 
-            public UnitPoint method_0()
+            public UnitPoint Method0()
             {
                 return Int32_0 switch
                 {
@@ -645,7 +645,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (@class != null && @class.Int32_0 != 0)
                 {
-                    Method7(dictionary_, @class, @class.method_0());
+                    Method7(dictionary_, @class, @class.Method0());
                 }
             }
             bool flag = false;

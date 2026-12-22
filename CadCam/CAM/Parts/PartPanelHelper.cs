@@ -449,17 +449,17 @@ namespace SteelsCAM.CadCam
             }
             foreach (IPartInfo dependentPart in ipartInfo0.DependentParts)
             {
-                if (dependentPart is SinglePartInfo)
+                if (dependentPart is SinglePartInfo singlePartInfo)
                 {
-                    (dependentPart as SinglePartInfo).UpdateTotalPartsQuantity();
+                    singlePartInfo.UpdateTotalPartsQuantity();
                 }
-                else if (dependentPart is ConnectedPartInfo)
+                else if (dependentPart is ConnectedPartInfo connectedPartInfo)
                 {
-                    (dependentPart as ConnectedPartInfo).UpdateTotalPartsQuantity();
+                    connectedPartInfo.UpdateTotalPartsQuantity();
                 }
-                else if (dependentPart is GroupedPartInfo)
+                else if (dependentPart is GroupedPartInfo groupedPartInfo)
                 {
-                    (dependentPart as GroupedPartInfo).UpdateTotalPartsQuantity();
+                    groupedPartInfo.UpdateTotalPartsQuantity();
                 }
             }
         }

@@ -193,7 +193,7 @@ namespace SteelsCAM.CadCam
                 }
                 if (IsVector)
                 {
-                    VectorTextParam? vectorTextParam = method_0(this);
+                    VectorTextParam? vectorTextParam = Method0(this);
                     if (vectorTextParam == null)
                     {
                         continue;
@@ -228,7 +228,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static VectorTextParam? method_0(TextToolInputDataParameter? textToolInputDataParameter_0)
+        private static VectorTextParam? Method0(TextToolInputDataParameter? textToolInputDataParameter_0)
         {
             if (textToolInputDataParameter_0 == null)
             {

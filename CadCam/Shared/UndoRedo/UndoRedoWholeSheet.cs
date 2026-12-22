@@ -17,15 +17,15 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
-            return method_0(canvas) && method_1(canvas as CamCanvas);
+            return Method0(canvas) && method_1(canvas as CamCanvas);
         }
 
         public bool DoRedo(ICanvas canvas)
         {
-            return method_0(canvas) && Method2(canvas as CamCanvas);
+            return Method0(canvas) && Method2(canvas as CamCanvas);
         }
 
-        private static bool method_0(ICanvas icanvas_0)
+        private static bool Method0(ICanvas icanvas_0)
         {
             return icanvas_0 is not null and CamCanvas;
         }

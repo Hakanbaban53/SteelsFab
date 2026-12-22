@@ -68,7 +68,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else if (ExportHelper.IsValidToExport(camCanvas))
                 {
-                    method_0();
+                    Method0();
                     CurrentCanvas.EnableMouseMove();
                 }
             }
@@ -85,7 +85,7 @@ namespace SteelsCAM.CadCam.Command
             ApplicationMode = eApplicationMode1;
         }
 
-        private void method_0()
+        private void Method0()
         {
             Configuration configuration = Configuration.GetConfiguration();
             PdfExportSettings pdfExportSettings = configuration.PdfExportSettings;

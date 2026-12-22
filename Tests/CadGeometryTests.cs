@@ -740,6 +740,24 @@ namespace SteelsCAM.Tests
             _ = Assert.Single(closed.GetEndPointsInfo());
         }
 
+        /// <summary>Verifies that joining preserves child geometry and returns no shape for empty input.</summary>
+        [Fact]
+        public void JoinFactoryCopiesShapesAndHandlesEmptyInput()
+        {
+            UnitPoint start = new(0, 0);
+            UnitPoint end = new(10, 0);
+            LineTool line = LineTool.GetLine(new LineParameter(start, end));
+            IReadOnlyList<IDrawObject> shapes = Array.AsReadOnly<IDrawObject>([line]);
+
+            JoinTool joined = Assert.IsType<JoinTool>(JoinTool.CreateJoinToolFromShapes(shapes));
+            LineTool child = Assert.IsType<LineTool>(Assert.Single(joined.JointToolParameter.DrawingObjects));
+            Assert.NotSame(line, child);
+            Assert.Equal(line.Id, child.Id);
+            Assert.Equal(start, child.LineParam.StartPoint);
+            Assert.Equal(end, child.LineParam.EndPoint);
+            Assert.Null(JoinTool.CreateJoinToolFromShapes([]));
+        }
+
         [Fact]
         public void GuideShapesExposeGeneratedGeometrySafely()
         {

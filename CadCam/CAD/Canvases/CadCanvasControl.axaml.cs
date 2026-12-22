@@ -17,6 +17,7 @@ using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 using Bitmap = Avalonia.Media.Imaging.Bitmap;
 using Point = Avalonia.Point;
 using Avalonia.Media;
+using SteelsCAM.CadCam.Shared.Core;
 
 namespace SteelsCAM.CadCam.Rendering
 {
@@ -129,9 +130,9 @@ namespace SteelsCAM.CadCam.Rendering
             {
                 RectangleF rectangleF = CalculateViewportForPan(MousePoint, out RectangleF panRect, allowRotation: false);
                 CanvasD2D.PanRect = panRect;
-                if (CurrentCanvas.CurrentCommand is DrawCommand)
+                if (CurrentCanvas.CurrentCommand is DrawCommand drawCommand)
                 {
-                    list0 = (CurrentCanvas.CurrentCommand as DrawCommand).NewAddedObjects;
+                    list0 = drawCommand.NewAddedObjects;
                 }
                 else
                 {
@@ -212,9 +213,9 @@ namespace SteelsCAM.CadCam.Rendering
                 {
                     DrawLayerObjects(CurrentCanvas.DataModel.CrossHairLinesLayer);
                 }
-                if (CurrentCanvas.CurrentCommand is DrawCommand)
+                if (CurrentCanvas.CurrentCommand is DrawCommand drawCommand)
                 {
-                    (CurrentCanvas.CurrentCommand as DrawCommand).NewAddedObjects.ForEach(idrawObject_0 =>
+                    drawCommand.NewAddedObjects.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.DrawDx(CanvasD2D.CanvasRenderTarget, CurrentCanvas);
                     });
@@ -233,7 +234,7 @@ namespace SteelsCAM.CadCam.Rendering
                 {
                     cadCanvas.DrawSnapPoints(point => Display.DrawSnapPoint(renderTarget, point));
                 }
-                if (CurrentCanvas is not CadCanvas { TemporaryTrackPointData: not null } wPFCadCanvas)
+                if (CurrentCanvas is not CadCanvas wPFCadCanvas)
                 {
                     return;
                 }
@@ -245,7 +246,7 @@ namespace SteelsCAM.CadCam.Rendering
                     {
                         continue;
                     }
-                    List<ISnapPoint> temporaryTrackPoints = temporaryTrackPointData.TemporaryTrackPoints;
+                    IReadOnlyList<ISnapPoint> temporaryTrackPoints = temporaryTrackPointData.TemporaryTrackPoints;
                     for (int num3 = 0; num3 < temporaryTrackPoints.Count; num3++)
                     {
                         ISnapPoint isnapPoint_0 = temporaryTrackPoints[num3];

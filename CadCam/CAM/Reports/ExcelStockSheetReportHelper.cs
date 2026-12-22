@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam
             {
                 spreadsheetDocument = SpreadsheetDocument.Create(string0, SpreadsheetDocumentType.Workbook);
                 WorkbookPart workbookPart = spreadsheetDocument.AddWorkbookPart();
-                method_0(workbookPart);
+                Method0(workbookPart);
                 method_1(workbookPart);
                 WorksheetPart worksheetPart = workbookPart.AddNewPart<WorksheetPart>("rId1");
                 Worksheet worksheet = Method2();
@@ -47,7 +47,7 @@ namespace SteelsCAM.CadCam
             return true;
         }
 
-        private static void method_0(WorkbookPart workbookPart_0)
+        private static void Method0(WorkbookPart workbookPart_0)
         {
             Workbook workbook = new();
             workbook.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");

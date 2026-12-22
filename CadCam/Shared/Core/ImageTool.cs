@@ -76,12 +76,12 @@ namespace SteelsCAM.CadCam
 
         public override void DrawDx(CanvasRenderTarget target, ICanvas canvas)
         {
-            method_0(target, canvas, target.StrokeWidth);
+            Method0(target, canvas, target.StrokeWidth);
         }
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, IBrush lineBrush, IDashStyle strokeStyle, float strokeWidth)
         {
-            method_0(target, canvas, strokeWidth);
+            Method0(target, canvas, strokeWidth);
         }
 
         public override string GetInfoAsString()
@@ -164,7 +164,7 @@ namespace SteelsCAM.CadCam
             return new UnitPoint(ImageParameter.Points.Max(unitPoint_0 => unitPoint_0.XWhole), ImageParameter.Points.Max(unitPoint_0 => unitPoint_0.YWhole));
         }
 
-        protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
+        protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
             List<ISnapPoint> list = [];
             if (snapPointSettings.VertexSnapPointEnable)
@@ -186,7 +186,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        protected override void NonCalculativeSnapPoints(ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
+        protected override void NonCalculativeSnapPoints(ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
             List<ISnapPoint> list = [];
             List<UnitPoint> list2 = [.. ShapeParam.Points];
@@ -280,7 +280,7 @@ namespace SteelsCAM.CadCam
             return (bounds, rotation, fill);
         }
 
-        private void method_0(CanvasRenderTarget target, ICanvas canvas, float float_0)
+        private void Method0(CanvasRenderTarget target, ICanvas canvas, float float_0)
         {
             if (ImageParameter?.CanvasImage == null)
             {

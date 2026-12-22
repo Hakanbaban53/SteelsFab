@@ -37,7 +37,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
             {
                 UnitPoint centerPoint = shapeParam.CenterPoint;
                 shapeParam.CenterPoint = new UnitPoint(value, shapeParam.CenterPoint.YWhole);
-                method_0(shapeParam.CenterPoint - centerPoint);
+                Method0(shapeParam.CenterPoint - centerPoint);
                 NotifyAll();
             }
         }
@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
             {
                 UnitPoint centerPoint = shapeParam.CenterPoint;
                 shapeParam.CenterPoint = new UnitPoint(shapeParam.CenterPoint.XWhole, value);
-                method_0(shapeParam.CenterPoint - centerPoint);
+                Method0(shapeParam.CenterPoint - centerPoint);
                 NotifyAll();
             }
         }
@@ -117,7 +117,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
             }
         }
 
-        private void method_0(UnitPoint unitPoint_0)
+        private void Method0(UnitPoint unitPoint_0)
         {
             shapeParam.StartPoint += unitPoint_0;
             shapeParam.EndPoint += unitPoint_0;

@@ -61,7 +61,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else
                 {
-                    method_0();
+                    Method0();
                 }
             }
             if (CaptureSnapPoint)
@@ -87,7 +87,7 @@ namespace SteelsCAM.CadCam.Command
             return CurrentCanvas is CamCanvas;
         }
 
-        private void method_0()
+        private void Method0()
         {
             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             LoopSetting loopSetting = Configuration.GetConfiguration().LoopSetting;
@@ -112,7 +112,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 num = 3.0;
             }
-            ShapeFinder.Class2134? class2 = ShapeFinder.smethod_7(@class, MousePoint, wPFCamCanvas, null, num);
+            ShapeFinder.Class2134? class2 = ShapeFinder.Smethod7(@class, MousePoint, wPFCamCanvas, null, num);
             if (class2 == null || class2.Boolean_0)
             {
                 return;
@@ -165,7 +165,7 @@ namespace SteelsCAM.CadCam.Command
             SelectedLeadPoint? leadPointBasedOnLeadDrawingObjects = LeadSelectionHelper.GetLeadPointBasedOnLeadDrawingObjects(wPFCamCanvas, MousePoint);
             if (leadPointBasedOnLeadDrawingObjects == null)
             {
-                method_0();
+                Method0();
             }
             else
             {
@@ -182,7 +182,7 @@ namespace SteelsCAM.CadCam.Command
                 bool flag = true;
                 bool flag2 = false;
                 CloseShapeTool? closeShapeTool = null;
-                ShapeFinder.Class2134? class2 = ShapeFinder.smethod_7(@class, MousePoint, wPFCamCanvas, null, num);
+                ShapeFinder.Class2134? class2 = ShapeFinder.Smethod7(@class, MousePoint, wPFCamCanvas, null, num);
                 if (class2 == null)
                 {
                     if (leadPointBasedOnLeadDrawingObjects.LeadPoint is OuterCloseShapeLeadPoint)
@@ -297,7 +297,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return false;
             }
-            int num = ShapeFinder.smethod_8(closeShapeTool, unitPoint_1, double_0);
+            int num = ShapeFinder.Smethod8(closeShapeTool, unitPoint_1, double_0);
             if (num < 0)
             {
                 return false;

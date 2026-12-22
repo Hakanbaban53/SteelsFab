@@ -26,6 +26,7 @@ using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 using SteelsCAM.Data;
 using SkiaSharp;
+using SteelsCAM.CadCam.Shared.Core;
 
 namespace SteelsCAM.CadCam.Canvases
 {
@@ -1230,7 +1231,7 @@ namespace SteelsCAM.CadCam.Canvases
             {
                 return;
             }
-            List<RemnantHelper.Class2260>? list3 = RemnantHelper.smethod_19(CanvasRect, [.. GetCamShapes()], RemnantShapes, list);
+            List<RemnantHelper.Class2260>? list3 = RemnantHelper.Smethod19(CanvasRect, [.. GetCamShapes()], RemnantShapes, list);
             if (list3 == null || list3.Count == 0)
             {
                 return;
@@ -1277,9 +1278,9 @@ namespace SteelsCAM.CadCam.Canvases
             {
                 stockSheetInfo0 = StockManager.GetStockSheetInfo();
             }
-            if (stockSheetInfo0 is StockUsedSheetInfo)
+            if (stockSheetInfo0 is StockUsedSheetInfo stockUsedSheetInfo)
             {
-                List<RemnantTextMarkInfo> remnantMarkingTexts = (stockSheetInfo0 as StockUsedSheetInfo).RemnantMarkingTexts;
+                List<RemnantTextMarkInfo> remnantMarkingTexts = stockUsedSheetInfo.RemnantMarkingTexts;
                 if (!remnantMarkingTexts.IsNullOrEmpty())
                 {
                     _ = new TextCommandCAM(TextCommand.TextToolsCommandType.VectorTextTool, CommonEnums.TextMarkOperationType.InsertTextMark);
@@ -1364,7 +1365,7 @@ namespace SteelsCAM.CadCam.Canvases
             return CurrentCommand is RotateCommand ? CommonEnums.CursorType.Rotate : CommonEnums.CursorType.DefaultArrow;
         }
 
-        public override SnapPointData GetSnapPoint(UnitPoint mousePoint)
+        public override SnapPointData? GetSnapPoint(UnitPoint mousePoint)
         {
             bool flag = false;
             List<IDrawObject> list = Method66(mousePoint);
@@ -1403,7 +1404,7 @@ namespace SteelsCAM.CadCam.Canvases
                     if (drawObject2 != null)
                     {
                         list3 = drawObject.GetSnapPoints(snapPointMode, this, snapPointSettings, mousePoint, drawObject2);
-                        if (list3.Any(isnapPoint_2 => isnapPoint_2 is PerpendicularSnapPoint))
+                        if (list3?.Any(isnapPoint_2 => isnapPoint_2 is PerpendicularSnapPoint) == true)
                         {
                             _ = list3.RemoveAll(isnapPoint_2 => isnapPoint_2 is not PerpendicularSnapPoint);
                         }
@@ -1436,7 +1437,7 @@ namespace SteelsCAM.CadCam.Canvases
             }
             if (flag && !HasDefaultOriginPoint())
             {
-                SnapPointData? snapPointData = list2.FirstOrDefault(snapPointData_0 => snapPointData_0.SnapPoint.SnapPoint.EqualsInPrecision4(OriginPoint));
+                SnapPointData? snapPointData = list2.FirstOrDefault(candidate => candidate.SnapPoint?.SnapPoint.EqualsInPrecision4(OriginPoint) == true);
                 if (snapPointData != null)
                 {
                     _ = list2.Remove(snapPointData);
@@ -1446,7 +1447,7 @@ namespace SteelsCAM.CadCam.Canvases
                     Mode = CommonEnums.SnapPointMode.Calculative,
                     SnapPoint = new OriginSnapPoint(OriginPoint)
                 });
-                if (!list2.Exists(snapPointData_0 => snapPointData_0.SnapPoint.SnapPoint.EqualsInPrecision4(DefaultOriginPoint)))
+                if (!list2.Exists(candidate => candidate.SnapPoint?.SnapPoint.EqualsInPrecision4(DefaultOriginPoint) == true))
                 {
                     list2.Add(new SnapPointData
                     {
@@ -1455,7 +1456,7 @@ namespace SteelsCAM.CadCam.Canvases
                     });
                 }
             }
-            return SnapPointHelper.smethod_7(list2, mousePoint);
+            return SnapPointHelper.FindNearestSnapCandidate(list2, mousePoint);
         }
 
         private List<IDrawObject> Method66(UnitPoint unitPoint_1)

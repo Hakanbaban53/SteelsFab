@@ -223,7 +223,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     CutEdgeNotCutEdgeLeadPoint current = enumerator.Current;
                     bool flag = !cutEdgeNotCutEdgeCloseShapeLeadPoint0.OriginalSideCloseShape.IsOuterShape;
-                    CloseShapeTool? closeShapeTool = CutEdgeNotCutEdgeHelper.smethod_20(cutEdgeNotCutEdgeCloseShapeLeadPoint0);
+                    CloseShapeTool? closeShapeTool = CutEdgeNotCutEdgeHelper.Smethod20(cutEdgeNotCutEdgeCloseShapeLeadPoint0);
                     closeShapeTool.IsOuterShape = !flag;
                     LeadPoint leadPoint_ = current;
                     return IsValidLeadPoints(closeShapeTool, ref leadPoint_, flag) && !LeadValidationHelper.CheckLeadPointCamShapeIntersectionV2(current, newLeadPointInput0.NestedShapes);

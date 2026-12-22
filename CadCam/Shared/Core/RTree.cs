@@ -78,7 +78,7 @@ namespace SteelsCAM.CadCam
                 Smethod4(rtreeNode_0);
                 return;
             }
-            RTreeNode rTreeNode = method_0(list, 0, 0);
+            RTreeNode rTreeNode = Method0(list, 0, 0);
             if (rtreeNode_0.Children.Count == 0)
             {
                 rtreeNode_0 = rTreeNode;
@@ -304,7 +304,7 @@ namespace SteelsCAM.CadCam
             };
         }
 
-        private RTreeNode method_0(List<RTreeNode> list_1, int int_2, int int_3)
+        private RTreeNode Method0(List<RTreeNode> list_1, int int_2, int int_3)
         {
             int count = list_1.Count;
             int num = int_0;
@@ -348,7 +348,7 @@ namespace SteelsCAM.CadCam
                     for (int j = 0; j < range.Count; j += num3)
                     {
                         int count3 = (j + num3 >= range.Count) ? (range.Count - j) : num3;
-                        RTreeNode rTreeNode4 = method_0(range.GetRange(j, count3), int_2 + 1, int_3 - 1);
+                        RTreeNode rTreeNode4 = Method0(range.GetRange(j, count3), int_2 + 1, int_3 - 1);
                         rTreeNode4.Parent = rTreeNode2;
                         rTreeNode2.Children.Add(rTreeNode4);
                     }

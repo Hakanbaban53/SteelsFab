@@ -52,7 +52,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             {
                 return false;
             }
-            if (method_0(layer, canvas.DataModel))
+            if (Method0(layer, canvas.DataModel))
             {
                 if (canvas is CamCanvas wpfcamCanvas_)
                 {
@@ -92,7 +92,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             return false;
         }
 
-        private bool method_0(ICanvasLayer icanvasLayer_0, IModel imodel_0)
+        private bool Method0(ICanvasLayer icanvasLayer_0, IModel imodel_0)
         {
             if (_drawObjects.IsNullOrEmpty())
             {

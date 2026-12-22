@@ -1,6 +1,7 @@
 using System;
 using System.Threading.Tasks;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAD.Commands;
@@ -8,6 +9,7 @@ using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
+using SteelsCAM.CadCam.Shared.Core;
 
 namespace SteelsCAM.CadCam.Canvases
 {
@@ -16,13 +18,7 @@ namespace SteelsCAM.CadCam.Canvases
         [CompilerGenerated]
         public override CommonEnums.CanvasType Type => CommonEnums.CanvasType.CAD;
 
-        [field: CompilerGenerated]
-        public List<TemporaryTrackPointData> TemporaryTrackPointData
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public Collection<TemporaryTrackPointData> TemporaryTrackPointData { get; } = [];
 
         public void AddCadImage(string string4, RectangleF rectangleF2)
         {
@@ -36,6 +32,7 @@ namespace SteelsCAM.CadCam.Canvases
 
         public void DrawSnapPoints(Action<ISnapPoint> action0)
         {
+            ArgumentNullException.ThrowIfNull(action0);
             if (SnapPoint != null)
             {
                 action0(SnapPoint);
@@ -43,10 +40,6 @@ namespace SteelsCAM.CadCam.Canvases
             if (SuggestedSnapPoint != null)
             {
                 action0(SuggestedSnapPoint);
-            }
-            if (TemporaryTrackPointData == null)
-            {
-                return;
             }
             List<ISnapPoint> list = [];
             for (int i = 0; i < TemporaryTrackPointData.Count; i++)
@@ -56,7 +49,7 @@ namespace SteelsCAM.CadCam.Canvases
                 {
                     continue;
                 }
-                List<ISnapPoint> temporaryTrackPoints = temporaryTrackPointData.TemporaryTrackPoints;
+                Collection<ISnapPoint> temporaryTrackPoints = temporaryTrackPointData.TemporaryTrackPoints;
                 for (int j = 0; j < temporaryTrackPoints.Count; j++)
                 {
                     ISnapPoint isnapPoint_0 = temporaryTrackPoints[j];
@@ -116,9 +109,9 @@ namespace SteelsCAM.CadCam.Canvases
 
             if (CurrentCommand is DrawCommand)
             {
-                if (newCurrentCommand is DrawCommand)
+                if (newCurrentCommand is DrawCommand drawCommand)
                 {
-                    (newCurrentCommand as DrawCommand).NewAddedObjects.AddRange((CurrentCommand as DrawCommand).NewAddedObjects);
+                    drawCommand.NewAddedObjects.AddRange((CurrentCommand as DrawCommand).NewAddedObjects);
                 }
                 else
                 {
@@ -154,7 +147,7 @@ namespace SteelsCAM.CadCam.Canvases
                 : CommonEnums.CursorType.Crosshair;
         }
 
-        public override SnapPointData GetSnapPoint(UnitPoint mousePoint)
+        public override SnapPointData? GetSnapPoint(UnitPoint mousePoint)
         {
             List<IDrawObject> list = [.. DataModel.MouseHoverObjects];
             if (list.IsNullOrEmpty())
@@ -224,7 +217,7 @@ namespace SteelsCAM.CadCam.Canvases
                     }
                 }
             }
-            return list3.IsNullOrEmpty() ? null : SnapPointHelper.smethod_7(list3, mousePoint);
+            return list3.IsNullOrEmpty() ? null : SnapPointHelper.FindNearestSnapCandidate(list3, mousePoint);
         }
 
         public bool CanDrawNonCalculativeSnapPoints(IDrawObject idrawObject0)

@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CanExecute())
             {
-                method_0();
+                Method0();
                 CurrentCanvas.SetCommand(new NoneCommand());
             }
         }
@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private void method_0()
+        private void Method0()
         {
             List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects];
             if (list.Count == 0)

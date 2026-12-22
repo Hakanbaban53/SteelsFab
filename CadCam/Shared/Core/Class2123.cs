@@ -11,7 +11,7 @@ internal class Class2123 : ExpandableObjectConverter
         return destinationType == typeof(PointF) || base.CanConvertTo(context, destinationType);
     }
 
-    public override object ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType)
+    public override object? ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType)
     {
         return base.ConvertTo(context, Thread.CurrentThread.CurrentUICulture, value, destinationType);
     }

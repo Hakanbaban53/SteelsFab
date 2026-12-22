@@ -19,7 +19,7 @@ namespace SteelsCAM.CadCam.Command
             ShowCommandStatus();
             if (commandSenderType == CommandEnums.CommandSenderType.MouseDown)
             {
-                method_0(mousePoint);
+                Method0(mousePoint);
                 CurrentCanvas.DoInvalidate();
             }
         }
@@ -36,7 +36,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.SetStatusBarMessage(empty, string_);
         }
 
-        private void method_0(UnitPoint unitPoint_1)
+        private void Method0(UnitPoint unitPoint_1)
         {
             CAMShapeTool? cAMShapeTool = method_1(CurrentCanvas, unitPoint_1, out ConnectionData connectionData_);
             if (connectionData_ == null)

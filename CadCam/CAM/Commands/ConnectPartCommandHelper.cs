@@ -69,6 +69,7 @@ namespace SteelsCAM.CadCam.Command
                     break;
                 }
             }
+            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             double connectPartOffset = wpfcamCanvas0.ConfigurationSettings.ConnectPartOffset;
             ConnectPartsManuallyCommand connectPartsManuallyCommand = new()
             {
@@ -1248,13 +1249,13 @@ namespace SteelsCAM.CadCam.Command
             });
             foreach (IShapeParameter item in shapeParameters)
             {
-                if (item is CircleParameter)
+                if (item is CircleParameter circleParameter)
                 {
-                    collisionStatus = ShapeIntersectionHelperExtended.CircleLineIntersectionOnly(item as CircleParameter, movingLine);
+                    collisionStatus = ShapeIntersectionHelperExtended.CircleLineIntersectionOnly(circleParameter, movingLine);
                 }
-                else if (item is LineParameter)
+                else if (item is LineParameter lineParameter)
                 {
-                    LightLineParameter fixedLine = new(item as LineParameter);
+                    LightLineParameter fixedLine = new(lineParameter);
                     collisionStatus = ShapeIntersectionHelperExtended.LineLineIntersectionOnly(fixedLine, movingLine);
                 }
                 else if (item is CurveParameter or ArcParameter)
@@ -1264,9 +1265,9 @@ namespace SteelsCAM.CadCam.Command
                     {
                         curveParameter = item as CurveParameter;
                     }
-                    else if (item is ArcParameter)
+                    else if (item is ArcParameter arcParameter)
                     {
-                        curveParameter = (item as ArcParameter).GetCurveParameter();
+                        curveParameter = arcParameter.GetCurveParameter();
                     }
                     if (curveParameter == null)
                     {

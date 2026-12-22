@@ -16,7 +16,7 @@ namespace SteelsCAM.CadCam.Command
             bool isMachining = role is ProductionRole.Cut or ProductionRole.Marking;
 
             return [.. Enumerate(roots)
-                .Where(entry => entry.Shape.CanEditInCad && (!byLayer || entry.Layer is { } layer && layers.Contains(layer)))
+                .Where(entry => entry.Shape.CanEditInCad && (!byLayer || (entry.Layer is { } layer && layers.Contains(layer))))
                 .Where(entry => !isMachining ||
                     ((CanMachine(entry.Shape) ||
                      (role == ProductionRole.Marking && !byLayer && selected.Contains(entry.Shape) && IsMarkableText(entry.Shape))) &&

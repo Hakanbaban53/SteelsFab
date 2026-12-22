@@ -56,9 +56,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             OriginalDrawObject = closeShapeTool;
             UnitPoint unitPoint_ = UnitPoint.Empty;
             Configuration? configuration_ = null;
-            if (leadPointInput_0 is NewLeadPointInput)
+            if (leadPointInput_0 is NewLeadPointInput newLeadPointInput)
             {
-                configuration_ = (leadPointInput_0 as NewLeadPointInput).Configuration;
+                configuration_ = newLeadPointInput.Configuration;
             }
             else if (leadPointInput_0 is NewLeadPointManuallyInput newLeadPointManuallyInput)
             {
@@ -219,7 +219,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double num2 = leadPoint_0.LeadInRadius;
             double leadInAngle = leadPoint_0.LeadInAngle;
             double num3 = leadPoint_0.LeadInLength;
-            double num4 = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
+            double num4 = Class208.Smethod1(configuration_0, leadPoint_0.IsOuterLead);
             bool useManualLeadInLeadOutSettings;
             if (!(useManualLeadInLeadOutSettings = configuration_0.UseManualLeadInLeadOutSettings))
             {
@@ -285,7 +285,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CurveTool? curveTool = idrawObject_0 as CurveTool;
             _ = leadPoint_0.LeadInLength;
             _ = leadPoint_0.LeadInRadius;
-            double num = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
+            double num = Class208.Smethod1(configuration_0, leadPoint_0.IsOuterLead);
             double num2 = LineHelper.LineAngle(curveTool.CurveParam.CenterPoint, leadPoint_0.LiPointOnShape);
             if (configuration_0.UseManualLeadInLeadOutSettings)
             {
@@ -354,7 +354,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double num;
             double num2;
             int num3 = 0;
-            double num4 = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
+            double num4 = Class208.Smethod1(configuration_0, leadPoint_0.IsOuterLead);
             if (configuration_0.UseManualLeadInLeadOutSettings)
             {
                 leadPoint_0.LiloPointOnShape = CircleHelper.PointOnCircle(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, num3, bool0: true);
@@ -424,7 +424,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double num;
             leadPoint_0.LeadInRadius = leadInRadius;
             int num2 = 0;
-            double num3 = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
+            double num3 = Class208.Smethod1(configuration_0, leadPoint_0.IsOuterLead);
             _ = configuration_0.UseManualLeadInLeadOutSettings;
             leadPoint_0.IsLeadInAsArcSelected = true;
             leadInRadius = 3.0 * num3;

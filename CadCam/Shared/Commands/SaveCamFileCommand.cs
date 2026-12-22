@@ -43,11 +43,11 @@ namespace SteelsCAM.CadCam.Command
             WorkspaceSaved = false;
             if (CurrentCanvas is CamCanvas)
             {
-                method_0(CurrentCanvas as CamCanvas);
+                Method0(CurrentCanvas as CamCanvas);
             }
         }
 
-        private void method_0(CamCanvas wpfcamCanvas_0)
+        private void Method0(CamCanvas wpfcamCanvas_0)
         {
             if (GCodeOnly && (!wpfcamCanvas_0.IsToolPathCurrent || wpfcamCanvas_0.SelectedPanel == null ||
                 ((ExportCurrentSheetOnly || wpfcamCanvas_0.MultiSheetFileNames.Count <= 1) &&

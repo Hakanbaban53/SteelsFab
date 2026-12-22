@@ -85,7 +85,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_0()
+        private void Method0()
         {
             Method17();
             Method18();
@@ -140,7 +140,7 @@ namespace SteelsCAM.CadCam.Command
             nestingTaskContext_0 = new NestingTaskContext(TaskScheduler.FromCurrentSynchronizationContext());
             nestingTaskContext_0.NestingProgressChanged += Method2;
             nestingTaskContext_0.NestingCompleted += Method3;
-            nestingTaskContext_0.NestingCancelled += method_0;
+            nestingTaskContext_0.NestingCancelled += Method0;
             nestingTaskContext_0.NestingErrorOccured += method_1;
             ibusyIndicator_0.OnCancel -= IbusyIndicator0OnCancel;
             ibusyIndicator_0.OnCancel += IbusyIndicator0OnCancel;

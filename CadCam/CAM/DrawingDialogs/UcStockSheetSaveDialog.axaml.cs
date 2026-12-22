@@ -99,7 +99,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Method3(_SelectedStockSheetInfo.UsedPortionInfo, -90.0, unitPoint_);
             if (!_SelectedStockSheetInfo.RemnantMarkingTexts.IsNullOrEmpty())
             {
-                method_0(_SelectedStockSheetInfo.RemnantMarkingTexts, num, unitPoint_);
+                Method0(_SelectedStockSheetInfo.RemnantMarkingTexts, num, unitPoint_);
             }
             imgPrev.Invalidate();
         }
@@ -112,12 +112,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Method3(_SelectedStockSheetInfo.UsedPortionInfo, 90.0, unitPoint_);
             if (!_SelectedStockSheetInfo.RemnantMarkingTexts.IsNullOrEmpty())
             {
-                method_0(_SelectedStockSheetInfo.RemnantMarkingTexts, num, unitPoint_);
+                Method0(_SelectedStockSheetInfo.RemnantMarkingTexts, num, unitPoint_);
             }
             imgPrev.Invalidate();
         }
 
-        private void method_0(List<RemnantTextMarkInfo> list_0, double double_0, UnitPoint unitPoint_0)
+        private void Method0(List<RemnantTextMarkInfo> list_0, double double_0, UnitPoint unitPoint_0)
         {
             if (list_0.IsNullOrEmpty())
             {

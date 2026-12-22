@@ -369,7 +369,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return false;
             }
-            StockHelper.DummyUsedSheetInfo? dummyUsedSheetInfo = StockHelper.smethod_7(wpfcamCanvas_0);
+            StockHelper.DummyUsedSheetInfo? dummyUsedSheetInfo = StockHelper.Smethod7(wpfcamCanvas_0);
             RectangleLight boundingRectangleLightCached = RectangleHelper.GetBoundingRectangleLightCached(list_0);
             bool result = false;
             if (dummyUsedSheetInfo == null)

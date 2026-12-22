@@ -46,7 +46,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CanExecute() && bool_3 && !unitPoint_1.IsEmpty)
             {
-                method_0(unitPoint_1);
+                Method0(unitPoint_1);
                 CurrentCanvas.SetCommand(new NoneCommand());
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
             }
@@ -68,7 +68,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else
                 {
-                    method_0(mousePoint);
+                    Method0(mousePoint);
                 }
                 CurrentCanvas.SetCommand(new NoneCommand());
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
@@ -1808,7 +1808,7 @@ namespace SteelsCAM.CadCam.Command
             return new UnitPoint(unitPoint_2.XWhole * double_0, unitPoint_2.YWhole * double_0);
         }
 
-        private void method_0(UnitPoint unitPoint_2)
+        private void Method0(UnitPoint unitPoint_2)
         {
             if (CommandParam != null)
             {

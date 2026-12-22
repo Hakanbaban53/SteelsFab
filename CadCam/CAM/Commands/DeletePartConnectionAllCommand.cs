@@ -9,10 +9,10 @@ namespace SteelsCAM.CadCam.Command
     {
         public override void Execute()
         {
-            method_0();
+            Method0();
         }
 
-        private void method_0()
+        private void Method0()
         {
             CurrentCanvas.SetCommand(CommonEnums.eCommandType.None);
             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
@@ -27,14 +27,14 @@ namespace SteelsCAM.CadCam.Command
                 {
                     continue;
                 }
-                if (partInfo is ConnectedPartInfo)
+                if (partInfo is ConnectedPartInfo connectedPartInfo)
                 {
                     int num = wPFCamCanvas.ToolPath.FindLeadPointIndex(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer);
                     if (num != -1)
                     {
                         dictionary2.Add(camshapeTool_0, num);
                     }
-                    dictionary.Add(camshapeTool_0, partInfo as ConnectedPartInfo);
+                    dictionary.Add(camshapeTool_0, connectedPartInfo);
                 }
                 else
                 {

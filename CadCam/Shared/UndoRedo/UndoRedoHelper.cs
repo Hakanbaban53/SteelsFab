@@ -8,25 +8,25 @@ namespace SteelsCAM.CadCam.UndoRedo
         {
             if (pointToEdit >= 0)
             {
-                if (shapeParameter is ArcParameter)
+                if (shapeParameter is ArcParameter arcParameter)
                 {
-                    return GetArcEditPoint(shapeParameter as ArcParameter, pointToEdit);
+                    return GetArcEditPoint(arcParameter, pointToEdit);
                 }
-                if (shapeParameter is Arc3Parameter)
+                if (shapeParameter is Arc3Parameter arc3Parameter)
                 {
-                    return GetArc3EditPoint(shapeParameter as Arc3Parameter, pointToEdit);
+                    return GetArc3EditPoint(arc3Parameter, pointToEdit);
                 }
                 if (shapeParameter is CircleParameter circleParameter)
                 {
                     return circleParameter.CenterPoint.Add(new UnitPoint(circleParameter.Radius, 0.0));
                 }
-                if (shapeParameter is RectangleParameter)
+                if (shapeParameter is RectangleParameter rectangleParameter)
                 {
-                    return GetRectangleEditPoint(shapeParameter as RectangleParameter, pointToEdit);
+                    return GetRectangleEditPoint(rectangleParameter, pointToEdit);
                 }
-                if (shapeParameter is EllipseParameter)
+                if (shapeParameter is EllipseParameter ellipseParameter)
                 {
-                    return GetEllipseEditPoint(shapeParameter as EllipseParameter, pointToEdit);
+                    return GetEllipseEditPoint(ellipseParameter, pointToEdit);
                 }
                 System.ArgumentNullException.ThrowIfNull(shapeParameter);
                 if (shapeParameter.Points.Length > pointToEdit)

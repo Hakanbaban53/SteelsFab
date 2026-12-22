@@ -276,7 +276,7 @@ namespace SteelsCAM.CadCam.Command
             switch (CurrentCommandStatusExtended)
             {
                 case CommandEnums.CommandStatusExtended.Step1:
-                    method_0(CommandParam.MousePoint);
+                    Method0(CommandParam.MousePoint);
                     break;
                 case CommandEnums.CommandStatusExtended.Step2:
                     method_1(CommandParam.MousePoint);
@@ -302,7 +302,7 @@ namespace SteelsCAM.CadCam.Command
             switch (commandSenderType)
             {
                 case CommandEnums.CommandSenderType.MouseDown:
-                    method_0(CommandParam.MousePoint);
+                    Method0(CommandParam.MousePoint);
                     break;
                 case CommandEnums.CommandSenderType.MouseMove:
                     method_1(CommandParam.MousePoint);
@@ -332,7 +332,7 @@ namespace SteelsCAM.CadCam.Command
             switch (commandSenderType)
             {
                 case CommandEnums.CommandSenderType.MouseDown:
-                    method_0(CommandParam.MousePoint);
+                    Method0(CommandParam.MousePoint);
                     break;
                 case CommandEnums.CommandSenderType.MouseMove:
                     method_1(CommandParam.MousePoint);
@@ -464,7 +464,7 @@ namespace SteelsCAM.CadCam.Command
             return MCanShowMoveCursor;
         }
 
-        private void method_0(UnitPoint unitPoint_8)
+        private void Method0(UnitPoint unitPoint_8)
         {
             if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
             {
@@ -526,12 +526,12 @@ namespace SteelsCAM.CadCam.Command
                 if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown())
                 {
                     method_1(CommandParam.MousePoint);
-                    method_0(CommandParam.MousePoint);
+                    Method0(CommandParam.MousePoint);
                 }
                 else if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1 && ucDrawingInputControlBase_0.CanStartOnKeyDown())
                 {
                     UnitPoint mousePoint = CommandParam.MousePoint;
-                    method_0(CommandParam.MousePoint);
+                    Method0(CommandParam.MousePoint);
                     method_1(mousePoint);
                 }
             }
@@ -585,7 +585,7 @@ namespace SteelsCAM.CadCam.Command
                 idrawObject_0.Move(unitPoint_10);
             });
             CommandParam.MousePoint = unitPoint_9;
-            method_0(unitPoint_9);
+            Method0(unitPoint_9);
         }
 
         private void Method4()

@@ -47,10 +47,10 @@ namespace SteelsCAM.CadCam.Command
                 undoRedoBunch.AddUndoRedoCommand(new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, list2));
                 CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(undoRedoBunch);
             }
-            method_0();
+            Method0();
         }
 
-        private void method_0()
+        private void Method0()
         {
             IEnumerable<IDrawObject> enumerable = CurrentCanvas.DataModel.DrawingObjects.Where(idrawObject_0 => idrawObject_0.IsSelected);
             foreach (IDrawObject item in enumerable)

@@ -386,6 +386,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     }
                     return -1.0;
                 }
+                ArgumentNullException.ThrowIfNull(configuration0);
                 DataRow[] array2 = MaterialThicknessDetails.Select("MaterialThicknessId = " + configuration0.MaterialThicknessId);
                 if (array2 != null && array2.Length != 0)
                 {

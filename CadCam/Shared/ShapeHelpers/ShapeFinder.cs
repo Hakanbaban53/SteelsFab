@@ -186,7 +186,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             if (@class != null && @class.IDrawObject_0 is CloseShapeTool)
             {
                 CloseShapeTool? closeShapeTool = @class.IDrawObject_0 as CloseShapeTool;
-                int num = smethod_8(closeShapeTool, unitPoint_0, hitWidth, func_1);
+                int num = Smethod8(closeShapeTool, unitPoint_0, hitWidth, func_1);
                 return num == -1 ? null : new Class2134(num, closeShapeTool, unitPoint_0, @class.CAMShapeTool_0, @class.Double_0, @class.Boolean_0);
             }
             return null;
@@ -201,24 +201,24 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             CloseShapeTool? closeShapeTool = @class.IDrawObject_0 as CloseShapeTool;
             double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
-            int num = smethod_8(closeShapeTool, unitPoint_0, hitWidth, func_1);
+            int num = Smethod8(closeShapeTool, unitPoint_0, hitWidth, func_1);
             return num == -1 ? null : new Class2134(num, closeShapeTool, unitPoint_0, @class.CAMShapeTool_0, @class.Double_0, @class.Boolean_0);
         }
 
-        internal static Class2134? smethod_7(Class2133 class2133_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<IDrawObject, bool>? func_0 = null, double double_0 = -1.0, bool bool_0 = true)
+        internal static Class2134? Smethod7(Class2133 class2133_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<IDrawObject, bool>? func_0 = null, double double_0 = -1.0, bool bool_0 = true)
         {
             if (double_0 == -1.0)
             {
                 double_0 = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
             }
             CloseShapeTool? closeShapeTool = class2133_0.IDrawObject_0 as CloseShapeTool;
-            int num = smethod_8(closeShapeTool, unitPoint_0, double_0, func_0, bool_0);
+            int num = Smethod8(closeShapeTool, unitPoint_0, double_0, func_0, bool_0);
             return num == -1
                 ? null
                 : new Class2134(num, closeShapeTool, unitPoint_0, class2133_0.CAMShapeTool_0, class2133_0.Double_0, class2133_0.Boolean_0);
         }
 
-        internal static int smethod_8(CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0, double double_0, Func<IDrawObject, bool>? func_0 = null, bool bool_0 = true)
+        internal static int Smethod8(CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0, double double_0, Func<IDrawObject, bool>? func_0 = null, bool bool_0 = true)
         {
             IDrawObject? drawObject = null;
             List<IDrawObject> drawingObjects = closeShapeTool_0.CloseShapeParam.DrawingObjects;

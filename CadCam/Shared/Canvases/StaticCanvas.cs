@@ -93,7 +93,7 @@ namespace SteelsCAM.CadCam.Canvases
 
                 if (canvas.RemnantShapes != null)
                 {
-                    List<RemnantHelper.Class2260>? regions = RemnantHelper.smethod_19(new RectangleF(0, 0, sheetSize.Width, sheetSize.Height),
+                    List<RemnantHelper.Class2260>? regions = RemnantHelper.Smethod19(new RectangleF(0, 0, sheetSize.Width, sheetSize.Height),
                         parts, canvas.RemnantShapes, usedPortions);
                     DrawingBrush hatch = CreateReportHatch();
                     Pen hatchOutline = new(Brushes.Black, 1);

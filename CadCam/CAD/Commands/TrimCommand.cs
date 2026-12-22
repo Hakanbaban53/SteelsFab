@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CanExecute())
             {
-                method_0(hitList, mousePoint);
+                Method0(hitList, mousePoint);
             }
         }
 
@@ -68,7 +68,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
 
-        private void method_0(List<IDrawObject> hits, UnitPoint unitPoint_1)
+        private void Method0(List<IDrawObject> hits, UnitPoint unitPoint_1)
         {
             if (hits.Count > 0)
             {
@@ -798,9 +798,9 @@ namespace SteelsCAM.CadCam.Command
             List<IDrawObject> list = [];
             foreach (IShapeParameter item2 in lineCurvesLightWeightWithoutOrder)
             {
-                if (item2 is LineParameter)
+                if (item2 is LineParameter lineParameter)
                 {
-                    IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Line, item2 as LineParameter);
+                    IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter);
                     list.Add(item);
                 }
                 else if (item2 is LightLineParameter lightLineParameter)
@@ -808,19 +808,19 @@ namespace SteelsCAM.CadCam.Command
                     IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(lightLineParameter.X1, lightLineParameter.Y1), new UnitPoint(lightLineParameter.X2, lightLineParameter.Y2)));
                     list.Add(item);
                 }
-                else if (item2 is ArcParameter)
+                else if (item2 is ArcParameter arcParameter)
                 {
-                    IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, item2 as ArcParameter);
+                    IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, arcParameter);
                     list.Add(item);
                 }
-                else if (item2 is Arc3Parameter)
+                else if (item2 is Arc3Parameter arc3Parameter)
                 {
-                    IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Arc3, item2 as Arc3Parameter);
+                    IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Arc3, arc3Parameter);
                     list.Add(item);
                 }
-                else if (item2 is CurveParameter)
+                else if (item2 is CurveParameter curveParameter)
                 {
-                    IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, item2 as CurveParameter);
+                    IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter);
                     list.Add(item);
                 }
                 else if (item2 is LightCurveParameter lightCurveParameter)
@@ -828,9 +828,9 @@ namespace SteelsCAM.CadCam.Command
                     IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, lightCurveParameter.GetCurveParameter());
                     list.Add(item);
                 }
-                else if (item2 is CircleParameter)
+                else if (item2 is CircleParameter circleParameter)
                 {
-                    IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Circle, item2 as CircleParameter);
+                    IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Circle, circleParameter);
                     list.Add(item);
                 }
             }

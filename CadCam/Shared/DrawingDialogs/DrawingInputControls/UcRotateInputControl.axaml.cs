@@ -205,7 +205,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
             method_1(bool_1: true);
-            method_0(false);
+            Method0(false);
             switch (commandStatus)
             {
                 case CommandEnums.CommandStatusExtended.Step1:
@@ -213,7 +213,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
                     SetFocus(txtReferencePointX);
                     break;
                 case CommandEnums.CommandStatusExtended.Step2:
-                    method_0(true);
+                    Method0(true);
                     EnableDisableControls(false, txtReferencePointX, txtReferencePointY);
                     if (enterAngleAsync == null)
                     {
@@ -236,7 +236,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
             }
         }
 
-        private void method_0(bool visible)
+        private void Method0(bool visible)
         {
             txtReferencePointX.IsVisible = visible;
             txtReferencePointY.IsVisible = visible;

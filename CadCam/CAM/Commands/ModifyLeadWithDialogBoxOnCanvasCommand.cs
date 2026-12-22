@@ -133,7 +133,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private bool method_0()
+        private bool Method0()
         {
             if (CurrentCanvas is not CamCanvas wPFCamCanvas)
             {
@@ -255,7 +255,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void Method4()
         {
-            if (!method_0())
+            if (!Method0())
             {
                 return;
             }

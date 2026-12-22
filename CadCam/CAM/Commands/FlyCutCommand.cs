@@ -18,7 +18,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CanExecute())
             {
-                method_0();
+                Method0();
                 CurrentCanvas.SetCommand(new NoneCommand());
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
             }
@@ -29,7 +29,7 @@ namespace SteelsCAM.CadCam.Command
             return CurrentCanvas != null && CurrentCanvas.DataModel.ActiveDrawingObjects.Count > 0;
         }
 
-        private void method_0()
+        private void Method0()
         {
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
             wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -270,7 +270,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     num = 3.0;
                 }
-                ShapeFinder.Class2134? class2 = ShapeFinder.smethod_7(@class, unitPoint_1, wPFCamCanvas, null, num, bool_0: false);
+                ShapeFinder.Class2134? class2 = ShapeFinder.Smethod7(@class, unitPoint_1, wPFCamCanvas, null, num, bool_0: false);
                 if (class2 == null || class2.Int32_0 < 0)
                 {
                     return;

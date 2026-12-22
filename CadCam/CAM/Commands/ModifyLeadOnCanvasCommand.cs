@@ -802,7 +802,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 bool flag6 = !contour.IsOuterShape;
                 // Rebuild the connecting geometry on the edited micro-joint lead.
-                _ = MicroJointHelper.smethod_5(microJointCloseShapeLeadPoint, bool_0: true);
+                _ = MicroJointHelper.Smethod5(microJointCloseShapeLeadPoint, bool_0: true);
                 LeadPoint? leadPoint_8 = null;
                 foreach (MicroJointLeadPoint microJointLeadPoint in microJointCloseShapeLeadPoint.MicroJointLeadPoints)
                 {
@@ -870,7 +870,7 @@ namespace SteelsCAM.CadCam.Command
                     return false;
                 }
                 bool flag8 = !contour.IsOuterShape;
-                _ = CutEdgeNotCutEdgeHelper.smethod_20(cutEdgeNotCutEdgeCloseShapeLeadPoint);
+                _ = CutEdgeNotCutEdgeHelper.Smethod20(cutEdgeNotCutEdgeCloseShapeLeadPoint);
                 LeadPoint? leadPoint_9 = null;
                 foreach (CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint in cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints)
                 {
@@ -1183,7 +1183,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 LeadPoint leadPoint_3 = selectedLeadPoint_1.ChildLeadPoint;
                 if (selectedLeadPoint_1.LeadPoint is not MicroJointCloseShapeLeadPoint { OriginalDrawObject: CloseShapeTool contour } edited
-                    || MicroJointHelper.smethod_5(edited, bool_0: true) is not { } closeShapeTool2)
+                    || MicroJointHelper.Smethod5(edited, bool_0: true) is not { } closeShapeTool2)
                 {
                     RestorePreview(wpfcamCanvas_0, selectedLeadPoint_1);
                     return false;
@@ -1240,7 +1240,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 LeadPoint leadPoint_4 = selectedLeadPoint_1.ChildLeadPoint;
                 if (selectedLeadPoint_1.LeadPoint is not CutEdgeNotCutEdgeCloseShapeLeadPoint { OriginalDrawObject: CloseShapeTool contour } edited
-                    || CutEdgeNotCutEdgeHelper.smethod_20(edited) is not { } closeShapeTool3)
+                    || CutEdgeNotCutEdgeHelper.Smethod20(edited) is not { } closeShapeTool3)
                 {
                     RestorePreview(wpfcamCanvas_0, selectedLeadPoint_1);
                     return false;
@@ -1902,7 +1902,7 @@ namespace SteelsCAM.CadCam.Command
             if (LeadHelper.Smethod108(leadPoint_4))
             {
                 configuration_0 ??= Configuration.GetConfiguration();
-                LeadHelper.Smethod110(leadPoint_4, Class208.smethod_1(configuration_0, leadPoint_4.IsOuterLead), configuration_0.IsLaserMachine);
+                LeadHelper.Smethod110(leadPoint_4, Class208.Smethod1(configuration_0, leadPoint_4.IsOuterLead), configuration_0.IsLaserMachine);
             }
         }
 

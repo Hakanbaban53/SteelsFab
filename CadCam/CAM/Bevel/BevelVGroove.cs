@@ -69,7 +69,7 @@ namespace SteelsCAM.CadCam
                         double_ = TopAngle;
                         num4 = ConversionHelper.DegressToRadians(TopAngle);
                         double cuttingOffset2 = BevelOffset.GetCuttingOffset(num, double_, config, mMScan, out cuttingSpeed);
-                        num2 = method_0(double_, cuttingAmperage, mMScan);
+                        num2 = Method0(double_, cuttingAmperage, mMScan);
                         result = (Math.Tan(num4) * (num3 + (workDistance - num2 + (cuttingOffset2 / 2.0 * (Math.Cos(num4) - (1.0 * mMScan)) / Math.Cos(num4))))) - (cuttingOffset2 / 2.0) + (1.0 * mMScan);
                         double topAngle = TopAngle;
                         if (topAngle >= 40.0 && cuttingAmperage < 260.0)
@@ -102,7 +102,7 @@ namespace SteelsCAM.CadCam
                         double_ = BottomAngle;
                         num4 = ConversionHelper.DegressToRadians(BottomAngle);
                         double cuttingOffset2 = BevelOffset.GetCuttingOffset(num, double_, config, mMScan, out cuttingSpeed);
-                        num2 = method_0(double_, cuttingAmperage, mMScan);
+                        num2 = Method0(double_, cuttingAmperage, mMScan);
                         result = (Math.Tan(num4) * (workDistance - num2)) + (cuttingOffset2 / 2.0 / Math.Cos(num4)) + (1.0 * mMScan);
                         if (double_ > 40.0)
                         {
@@ -124,7 +124,7 @@ namespace SteelsCAM.CadCam
             return result;
         }
 
-        private static double method_0(double double_0, double double_1, double double_2)
+        private static double Method0(double double_0, double double_1, double double_2)
         {
             double result = 0.0;
             double num = ConversionHelper.DegressToRadians(double_0);

@@ -836,11 +836,11 @@ namespace SteelsCAM.CadCam
                 bool flag = CircleHelper.IsPointInsideCircle(circleTool.CircleParam, unitPoint0);
                 return bool0 ? !flag : flag;
             }
-            ContourRelation intersectionDetail = method_0(unitPoint0);
+            ContourRelation intersectionDetail = Method0(unitPoint0);
             return bool0 ? intersectionDetail == ContourRelation.Disjoint : intersectionDetail == ContourRelation.Contains;
         }
 
-        private ContourRelation method_0(UnitPoint unitPoint_0)
+        private ContourRelation Method0(UnitPoint unitPoint_0)
         {
             lock (ContourLock)
             {
@@ -2771,7 +2771,7 @@ namespace SteelsCAM.CadCam
                     for (int num = 0; num < list.Count; num++)
                     {
                         IDrawObject drawObject = list[num];
-                        IDrawObject? idrawObject_ = ShapeHelper.smethod_64(drawObject, list, bool_0: false);
+                        IDrawObject? idrawObject_ = ShapeHelper.Smethod64(drawObject, list, bool_0: false);
                         IDrawObject? idrawObject_2 = ShapeHelper.Smethod65(drawObject, list, bool_0: false);
                         if (drawObject.ShapeParam.IsGeneratedObject() && (!ShapeHelper.IsObjectsConnected(drawObject, idrawObject_2) || !ShapeHelper.IsObjectsConnected(drawObject, idrawObject_)))
                         {
@@ -2988,9 +2988,9 @@ namespace SteelsCAM.CadCam
                         list = list_0;
                     }
                 }
-                else if (leadPoint is AutoOrderedCommonCutCloseShapeLeadPoint)
+                else if (leadPoint is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint)
                 {
-                    List<AutoOrderedCommonCutLeadPoint> autoOrderedCommonCutLeadPoints = (leadPoint as AutoOrderedCommonCutCloseShapeLeadPoint).AutoOrderedCommonCutLeadPoints;
+                    List<AutoOrderedCommonCutLeadPoint> autoOrderedCommonCutLeadPoints = autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints;
                     if (autoOrderedCommonCutLeadPoints.Count > 0)
                     {
                         _ = LoopHelper.GetLoops(this);

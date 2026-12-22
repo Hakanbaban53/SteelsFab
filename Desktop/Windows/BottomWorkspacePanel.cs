@@ -14,6 +14,7 @@ using AvaloniaDragDrop = Avalonia.Input.DragDrop;
 using DrawingKey = Avalonia.Input.Key;
 using DrawingModifiers = Avalonia.Input.KeyModifiers;
 using SteelsCAM.CadCam.Rendering;
+using SteelsCAM.CadCam.Shared.Core;
 
 namespace SteelsCAM.Desktop
 {

@@ -29,7 +29,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         public bool DoUndo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            if (method_0(canvas.DataModel))
+            if (Method0(canvas.DataModel))
             {
                 UnitPoint unitPoint_0 = default;
                 ref UnitPoint reference = ref unitPoint_0;
@@ -65,7 +65,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             return false;
         }
 
-        private bool method_0(IModel imodel_0)
+        private bool Method0(IModel imodel_0)
         {
             UnitPoint offSet = new(0.0 - _offset.X, 0.0 - _offset.Y);
             foreach (IDrawObject drawObject in _drawObjects)

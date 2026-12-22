@@ -63,11 +63,11 @@ namespace SteelsCAM.CadCam.Command
             switch (ApplyOperationMode)
             {
                 case CommonEnums.ApplyOperationMode.OnlyCurrentPart:
-                    _ = method_0(mousePoint);
+                    _ = Method0(mousePoint);
                     bool_3 = false;
                     break;
                 case CommonEnums.ApplyOperationMode.SamePositionParts:
-                    if (method_0(mousePoint))
+                    if (Method0(mousePoint))
                     {
                         bool_3 = false;
                         _ = Method10(ReferenceCamShapeDetail.CAMShapeTool_0, ReferenceCamShapeDetail.IDrawObject_0 as CloseShapeTool, ReferenceCamShapeDetail.BevelCuttingType_0);
@@ -78,7 +78,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                     break;
                 case CommonEnums.ApplyOperationMode.AllIdenticalParts:
-                    if (method_0(mousePoint))
+                    if (Method0(mousePoint))
                     {
                         bool_3 = false;
                         _ = Method10(ReferenceCamShapeDetail.CAMShapeTool_0, ReferenceCamShapeDetail.IDrawObject_0 as CloseShapeTool, ReferenceCamShapeDetail.BevelCuttingType_0);
@@ -99,7 +99,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CanExecute() && commandSenderType == CommandEnums.CommandSenderType.MouseDown)
             {
-                _ = method_0(mousePoint);
+                _ = Method0(mousePoint);
             }
         }
 
@@ -115,7 +115,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.SetStatusBarMessage(empty, string_);
         }
 
-        private bool method_0(UnitPoint unitPoint_1)
+        private bool Method0(UnitPoint unitPoint_1)
         {
             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             ShapeFinder.Class2133? @class = ShapeFinder.smethod_9(wPFCamCanvas, unitPoint_1);
@@ -136,7 +136,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 num = 3.0;
             }
-            ShapeFinder.Class2134? class2 = ShapeFinder.smethod_7(@class, unitPoint_1, wPFCamCanvas, null, num);
+            ShapeFinder.Class2134? class2 = ShapeFinder.Smethod7(@class, unitPoint_1, wPFCamCanvas, null, num);
             if (class2 == null)
             {
                 return false;
@@ -462,7 +462,7 @@ namespace SteelsCAM.CadCam.Command
                 CloseShapeTool closeShapeTool = list_0[i];
                 IDrawObject? idrawObject_ = closeShapeTool.CloseShapeParam.DrawingObjects.FirstOrDefault();
                 UnitPoint midPoint = ShapeHelper.GetMidPoint(idrawObject_);
-                _ = method_0(midPoint);
+                _ = Method0(midPoint);
             }
         }
 

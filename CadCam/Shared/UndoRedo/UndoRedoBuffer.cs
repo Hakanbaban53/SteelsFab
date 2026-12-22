@@ -205,7 +205,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             }
             bool bool_0 = false;
             IUndoRedoBase command = _undoBuffer[^1];
-            method_0(() =>
+            Method0(() =>
             {
                 bool_0 = command.DoUndo(icanvas0);
                 _undoBuffer.RemoveAt(_undoBuffer.Count - 1);
@@ -227,7 +227,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             }
             bool bool_0 = false;
             IUndoRedoBase command = _redoBuffer[^1];
-            method_0(() =>
+            Method0(() =>
             {
                 bool_0 = command.DoRedo(icanvas0);
                 _redoBuffer.RemoveAt(_redoBuffer.Count - 1);
@@ -241,7 +241,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             return bool_0;
         }
 
-        private void method_0(Action action_0)
+        private void Method0(Action action_0)
         {
             _canCapture = false;
             action_0();

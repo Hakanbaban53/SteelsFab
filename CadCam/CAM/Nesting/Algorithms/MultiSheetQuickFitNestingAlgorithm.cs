@@ -32,7 +32,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
 
             public List<Class384> List_0 { get; set; } = [];
 
-            public void method_0(List<Class384> list_1)
+            public void Method0(List<Class384> list_1)
             {
                 list_1.ForEach(method_1);
             }
@@ -58,7 +58,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
 
             public List<CAMShapeTool> List_0 { get; set; } = [];
 
-            public void method_0(List<CAMShapeTool> list_0)
+            public void Method0(List<CAMShapeTool> list_0)
             {
                 list_0.ForEach(method_1);
             }
@@ -134,7 +134,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
             set => rectangleF_1 = value;
         }
 
-        private void method_0(int int_4, string? string_0 = null, string? string_1 = null)
+        private void Method0(int int_4, string? string_0 = null, string? string_1 = null)
         {
             if (bool_0)
             {
@@ -174,7 +174,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
         {
             camshapeTool_0.IsSelected = false;
             wpfcamCanvas_1.DataModel.AddObject(camshapeTool_0);
-            method_0(wpfcamCanvas_1.CurrentSheetReplicateCount);
+            Method0(wpfcamCanvas_1.CurrentSheetReplicateCount);
         }
 
         private void Method6(CamCanvas wpfcamCanvas_1, List<CAMShapeTool> list_10)
@@ -184,7 +184,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                 camshapeTool_0.IsSelected = false;
             });
             list_10.ForEach(wpfcamCanvas_1.DataModel.AddObject);
-            method_0(list_10.Count * wpfcamCanvas_1.CurrentSheetReplicateCount);
+            Method0(list_10.Count * wpfcamCanvas_1.CurrentSheetReplicateCount);
         }
 
         public List<CAMShapeTool> GetNestedShapes(List<CAMShapeTool> lstCloseShapes, ICanvas canvas, NestingTaskContext nestingTaskContext)
@@ -1489,7 +1489,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                 method_1(int_, string.Empty, uIMessageByCurrentSettingLanguage);
             }
             Method2();
-            method_0(0, string.Empty, CommonFunction.GetUIMessageByCurrentSettingLanguage("NESTING_PROGRESS_PLEASE_WAIT"));
+            Method0(0, string.Empty, CommonFunction.GetUIMessageByCurrentSettingLanguage("NESTING_PROGRESS_PLEASE_WAIT"));
         }
 
         private List<CAMShapeTool> Method31(ICanvas icanvas_0, List<NestingShapeGroup> list_10, IEnumerable<CAMShapeTool> ienumerable_0, NestingTaskContext nestingTaskContext_1)
@@ -1674,7 +1674,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                         continue;
                     }
                     camCanvas.CurrentSheetReplicateCount = Method17(camCanvas, ref ienumerable_0);
-                    method_0(camCanvas.DataModel.ActiveDrawingObjects.Count * (camCanvas.CurrentSheetReplicateCount - 1));
+                    Method0(camCanvas.DataModel.ActiveDrawingObjects.Count * (camCanvas.CurrentSheetReplicateCount - 1));
                     camCanvas.DataModel.DeselectedAllShapes();
                     List<CAMShapeTool> list3 = Method39(ref camCanvas, list_10, ref ienumerable_0, out List<Class383> list_13, out List<CAMShapeTool> list_14);
                     NestingHelper.MoveShapesBySheetLeftBottomMargins(camCanvas, unitPoint_0, bool0: false);
@@ -2047,7 +2047,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                 {
                     NestingHelper.MoveShapesBySheetLeftBottomMargins(camCanvas, unitPoint_0, bool0: true);
                     camCanvas.CurrentSheetReplicateCount = Method17(camCanvas, ref ienumerable_0);
-                    method_0(camCanvas.DataModel.ActiveDrawingObjects.Count * (camCanvas.CurrentSheetReplicateCount - 1));
+                    Method0(camCanvas.DataModel.ActiveDrawingObjects.Count * (camCanvas.CurrentSheetReplicateCount - 1));
                     camCanvas.DataModel.DeselectedAllShapes();
                     bool flag4 = true;
                     if (list_11.Count > int_3 - 1)

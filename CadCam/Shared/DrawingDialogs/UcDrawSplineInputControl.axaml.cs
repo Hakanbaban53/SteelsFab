@@ -241,7 +241,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
             method_1(bool_1: true);
-            method_0(false);
+            Method0(false);
             switch (commandStatus)
             {
                 case CommandEnums.CommandStatusExtended.Step1:
@@ -249,7 +249,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     SetFocus(txtStartPointX);
                     break;
                 case CommandEnums.CommandStatusExtended.Step2:
-                    method_0(true);
+                    Method0(true);
                     EnableDisableControls(false, txtStartPointX, txtStartPointY);
                     SetFocus(txtLength);
                     break;
@@ -264,7 +264,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void method_0(bool visible)
+        private void Method0(bool visible)
         {
             txtStartPointX.IsVisible = visible;
             txtStartPointY.IsVisible = visible;

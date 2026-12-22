@@ -18,7 +18,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else
                 {
-                    method_0();
+                    Method0();
                 }
             }
         }
@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam.Command
             return CurrentCanvas is CamCanvas;
         }
 
-        private void method_0()
+        private void Method0()
         {
             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             foreach (IDrawObject selectedObject in wPFCamCanvas.DataModel.SelectedObjects)

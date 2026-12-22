@@ -1,34 +1,13 @@
-using System.Collections.Generic;
-using System.Runtime.CompilerServices;
+using System.Collections.ObjectModel;
 
 namespace SteelsCAM.CadCam
 {
     public class TemporaryTrackPointData
     {
-        [CompilerGenerated]
-        private UnitPoint unitPoint_0;
+        public required IDrawObject TrackObject { get; init; }
 
-        [field: CompilerGenerated]
-        public IDrawObject TrackObject
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public UnitPoint PointOnTrackObject { get; set; }
 
-        public UnitPoint PointOnTrackObject
-        {
-            [CompilerGenerated]
-            get => unitPoint_0; [CompilerGenerated]
-            set => unitPoint_0 = value;
-        }
-
-        [field: CompilerGenerated]
-        public List<ISnapPoint> TemporaryTrackPoints
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public Collection<ISnapPoint> TemporaryTrackPoints { get; } = [];
     }
 }

@@ -76,7 +76,7 @@ namespace SteelsCAM.CadCam.Command
                 switch (RemnantType)
                 {
                     case CommandEnums.CommandType.RemnantAuto:
-                        method_0();
+                        Method0();
                         CurrentOperationStatus = CommandEnums.CommandStatus.None;
                         break;
                     case CommandEnums.CommandType.RemnantManual:
@@ -146,7 +146,7 @@ namespace SteelsCAM.CadCam.Command
             CaptureSnapPoint = true;
         }
 
-        private void method_0()
+        private void Method0()
         {
             CamCanvas? wpfcamCanvas_0 = CurrentCanvas as CamCanvas;
             SheetHelper.ExecuteOnSheets(wpfcamCanvas_0, (wPFCamCanvas, sheetInfo_0, int_0, bool_0) =>
@@ -326,7 +326,7 @@ namespace SteelsCAM.CadCam.Command
             }
 
             _ = SheetHelper.SaveSheet(camCanvas);
-            StockHelper.DummyUsedSheetInfo? sheets = StockHelper.smethod_7(camCanvas);
+            StockHelper.DummyUsedSheetInfo? sheets = StockHelper.Smethod7(camCanvas);
             if (sheets?.LatestStockUsedSheetInfos is not { Count: > 0 })
             {
                 await camCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("FAILED_TO_SAVE_SHEET"), CommonFunction.GetUIMessage("ERROR"), MessageBoxIcon.Error).ConfigureAwait(false);

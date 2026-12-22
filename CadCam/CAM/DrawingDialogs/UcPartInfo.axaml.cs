@@ -27,7 +27,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 if (IsLoaded)
                 {
-                    method_0();
+                    Method0();
                 }
             };
             Unloaded += (_, _) =>
@@ -39,7 +39,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
-            method_0();
+            Method0();
         }
 
         private void UserControl_MouseLeftButtonDown(object sender, PointerPressedEventArgs e)
@@ -55,7 +55,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             PartSelected?.Invoke(GenericPartInfo);
         }
 
-        private void method_0()
+        private void Method0()
         {
             ObservePart(GenericPartInfo as INotifyPropertyChanged);
             UpdateCardButtons();

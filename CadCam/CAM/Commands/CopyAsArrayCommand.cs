@@ -86,7 +86,7 @@ namespace SteelsCAM.CadCam.Command
                     _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("INSUFFICIENT_COPYASARRAY_PARTS"), CommonFunction.GetUIMessage("INVALID_COPYASARRAY_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                     return;
                 }
-                method_0();
+                Method0();
                 CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayMove;
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
             }
@@ -115,7 +115,7 @@ namespace SteelsCAM.CadCam.Command
                 case CommandEnums.CommandSenderType.MouseMove:
                     if (!bool_3)
                     {
-                        method_0();
+                        Method0();
                     }
                     else
                     {
@@ -152,7 +152,7 @@ namespace SteelsCAM.CadCam.Command
                 case CommandEnums.CommandSenderType.MouseMove:
                     if (!bool_3)
                     {
-                        method_0();
+                        Method0();
                     }
                     else
                     {
@@ -202,7 +202,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayStart;
         }
 
-        private void method_0()
+        private void Method0()
         {
             List<CAMShapeTool> list = [.. list_1];
             if (list.Count == 0)

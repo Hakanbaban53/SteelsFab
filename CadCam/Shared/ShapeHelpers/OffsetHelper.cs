@@ -46,6 +46,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             else
             {
+                ArgumentNullException.ThrowIfNull(closeShapeTool0);
                 bool flag = closeShapeTool0.IsPointInside(unitPoint_3);
                 bool flag2 = closeShapeTool0.IsPointInside(unitPoint_4);
                 if (flag && flag2)

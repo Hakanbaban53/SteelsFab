@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam
             mBevelCuttingSequence = ienumerable_0;
         }
 
-        private void method_0(IEnumerable<BevelCuttingType> ienumerable_0)
+        private void Method0(IEnumerable<BevelCuttingType> ienumerable_0)
         {
             mBevelCuttingSequence = ienumerable_0;
         }
@@ -77,7 +77,7 @@ namespace SteelsCAM.CadCam
                 }
                 else
                 {
-                    closeShapeTool0.CloseShapeCuttingSequence.method_0(ienumerable0);
+                    closeShapeTool0.CloseShapeCuttingSequence.Method0(ienumerable0);
                 }
             }
         }

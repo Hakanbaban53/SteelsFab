@@ -89,7 +89,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CanExecute())
             {
-                method_0();
+                Method0();
             }
         }
 
@@ -100,7 +100,7 @@ namespace SteelsCAM.CadCam.Command
                 MousePoint = mousePoint;
                 if (commandSenderType == CommandEnums.CommandSenderType.MouseMove)
                 {
-                    method_0();
+                    Method0();
                 }
                 else
                 {
@@ -136,7 +136,7 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private void method_0()
+        private void Method0()
         {
             if (CurrentCanvas is not CamCanvas)
             {

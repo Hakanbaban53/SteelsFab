@@ -130,7 +130,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                     break;
                 case CommandEnums.CommandSenderType.MouseUp:
-                    method_0();
+                    Method0();
                     break;
             }
             CurrentCanvas.DoInvalidate();
@@ -269,7 +269,7 @@ namespace SteelsCAM.CadCam.Command
             return dictionary;
         }
 
-        private void method_0()
+        private void Method0()
         {
             switch (CurrentOperationStatus)
             {

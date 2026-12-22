@@ -276,7 +276,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 configuration = updateLeadPointInput_0.Configuration;
             }
-            double num12 = Class208.smethod_1(configuration, !bool_0);
+            double num12 = Class208.Smethod1(configuration, !bool_0);
             CommonEnums.eShape eShape_ = ShapeHelper.Smethod97(list_);
             _ = ShapeHelper.Smethod98(eShape_, list_);
             bool flag13 = false;
@@ -321,7 +321,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             {
                                 unitPoint_1 = unitPoint_0;
                             }
-                            LeadPoint? leadPoint = LeadPointFactory.smethod_11(newLeadPointManuallyInput_0, num11, unitPoint_1);
+                            LeadPoint? leadPoint = LeadPointFactory.Smethod11(newLeadPointManuallyInput_0, num11, unitPoint_1);
                             if (leadPoint != null)
                             {
                                 LeadHelper.Smethod105(ref leadPoint_0, leadPoint);
@@ -420,7 +420,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         }
                         if (newLeadPointManuallyInput_0 != null)
                         {
-                            LeadPoint? leadPoint3 = LeadPointFactory.smethod_7(newLeadPointManuallyInput_0, num11, unitPoint_3);
+                            LeadPoint? leadPoint3 = LeadPointFactory.Smethod7(newLeadPointManuallyInput_0, num11, unitPoint_3);
                             if (leadPoint3 != null)
                             {
                                 LeadHelper.Smethod105(ref leadPoint_0, leadPoint3);
@@ -1562,7 +1562,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 flag13 = true;
             }
-            LeadPoint? leadPoint5 = LeadPointFactory.smethod_8(updateLeadPointInput_0);
+            LeadPoint? leadPoint5 = LeadPointFactory.Smethod8(updateLeadPointInput_0);
             if (leadPoint5 == null)
             {
                 return false;

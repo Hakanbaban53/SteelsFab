@@ -80,7 +80,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return sheetStockDetails_0?.MaterialThicknessId ?? -1;
         }
 
-        private async Task method_0()
+        private async Task Method0()
         {
             SetBusy(LocalizedText.Get("Common.PleaseWait"));
             try
@@ -119,7 +119,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             dgSheetStock.Columns[0].IsVisible = CanDeleteRow;
             gbPreview.IsVisible = PreviewSheet;
             btnImport.IsVisible = btnExport.IsVisible = PreviewSheet;
-            await method_0().ConfigureAwait(true);
+            await Method0().ConfigureAwait(true);
         }
 
         private void OnMethod1(object sender, RoutedEventArgs e)
@@ -433,7 +433,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 _ = ShowMessage(completed, title, MessageBoxButtons.Ok, MessageBoxIcon.Information);
                 if (refresh)
                 {
-                    await method_0().ConfigureAwait(true);
+                    await Method0().ConfigureAwait(true);
                 }
             }
             catch (OperationCanceledException) when (cancellation.IsCancellationRequested)

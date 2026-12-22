@@ -13,7 +13,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public ISnapPoint SnapPoint
+        public ISnapPoint? SnapPoint
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

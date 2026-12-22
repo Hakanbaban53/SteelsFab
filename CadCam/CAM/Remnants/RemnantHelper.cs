@@ -617,7 +617,7 @@ namespace SteelsCAM.CadCam
             return PolyLineTool.GetPolyLine(new PolyLineParameter([.. list_0]));
         }
 
-        internal static List<Class2260>? smethod_19(RectangleF rectangleF_0, List<CAMShapeTool> list_0, List<RemnantTool> list_1, List<UsedPortionTool> list_2)
+        internal static List<Class2260>? Smethod19(RectangleF rectangleF_0, List<CAMShapeTool> list_0, List<RemnantTool> list_1, List<UsedPortionTool> list_2)
         {
             if (list_0 != null && list_0.Count != 0)
             {

@@ -87,7 +87,7 @@ namespace SteelsCAM.CadCam
             unitPoint_0 = new UnitPoint(0.0, 0.0);
             unitPoint_1 = new UnitPoint(0.0, 0.0);
             ManualNestingMovingCamShapeData = new MovingCamShapeData();
-            method_0();
+            Method0();
         }
 
         public bool HandleMouseMoveForManualNestingExtended(ref UnitPoint unitPoint3)
@@ -214,13 +214,13 @@ namespace SteelsCAM.CadCam
                     cAMShapeTool.UpdateMeasurementsAndLocation();
                 }
                 ManualNesting.ShapeLastPosition = UnitPoint.Empty;
-                method_0();
+                Method0();
             }
             mCanvas.DoInvalidate();
             return result;
         }
 
-        private void method_0()
+        private void Method0()
         {
             ManualNestingMovingCamShapeData.method_0();
             Smethod4();
@@ -481,7 +481,7 @@ namespace SteelsCAM.CadCam
                     }
                     ShadowCopyOfCAMShapes.Clear();
                     ShadowCopyOfCAMShapes = [];
-                    method_0();
+                    Method0();
                     break;
             }
             list_1 = [];
@@ -771,7 +771,7 @@ namespace SteelsCAM.CadCam
                 {
                     mCanvas.DataModel.DeleteObject(item2);
                 }
-                method_0();
+                Method0();
             }
             return result;
         }
@@ -1198,7 +1198,7 @@ namespace SteelsCAM.CadCam
         public void HandleRotate(double double0, UnitPoint unitPoint3)
         {
             HandleRotate(double0, unitPoint3, mCanvas.DataModel.SelectedObjects);
-            mCanvas.DataModel.SetUndoRedoRotatedShapes([.. mCanvas.DataModel.SelectedObjects.Select(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? idrawObject_0.Id : (idrawObject_0 as CAMShapeTool).UniqueID)], double0, unitPoint3);
+            mCanvas.DataModel.SetUndoRedoRotatedShapes([.. mCanvas.DataModel.SelectedObjects.Select(idrawObject_0 => (idrawObject_0 is not CAMShapeTool camShape) ? idrawObject_0.Id : camShape.UniqueID)], double0, unitPoint3);
         }
 
         public void HandleRotate(double double0, UnitPoint unitPoint3, IEnumerable<IDrawObject> ienumerable0)

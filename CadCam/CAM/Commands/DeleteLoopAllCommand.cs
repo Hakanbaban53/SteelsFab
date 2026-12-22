@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam.Command
             }
             else
             {
-                method_0();
+                Method0();
             }
             CurrentCanvas.DataModel.RemoveSelectedObjects();
         }
@@ -43,7 +43,7 @@ namespace SteelsCAM.CadCam.Command
             return CurrentCanvas is CamCanvas;
         }
 
-        private void method_0()
+        private void Method0()
         {
             if (CurrentCanvas is not CamCanvas wPFCamCanvas)
             {

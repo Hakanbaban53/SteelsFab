@@ -12,6 +12,7 @@ using netDxf;
 using netDxf.Entities;
 using SteelsCAM.CadCam.Shared.DXFLibrary;
 using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
+using SteelsCAM.CadCam.Shared.Core;
 
 namespace SteelsCAM.CadCam
 {
@@ -337,7 +338,7 @@ namespace SteelsCAM.CadCam
             return arc;
         }
 
-        protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
+        protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
             List<ISnapPoint> list = [];
             ArgumentNullException.ThrowIfNull(snapPointSettings);
@@ -385,7 +386,7 @@ namespace SteelsCAM.CadCam
                 {
                     if (snapPointSettings.PerpendicularSnapPointEnable)
                     {
-                        UnitPoint unitPoint = SnapPointHelper.Smethod2(canvas, newDrawingObject, this, mousePoint);
+                        UnitPoint unitPoint = SnapPointHelper.FindPerpendicularSnap(canvas, newDrawingObject, this, mousePoint);
                         if (unitPoint != UnitPoint.Empty)
                         {
                             list.Add(new PerpendicularSnapPoint(this, unitPoint));
@@ -393,7 +394,7 @@ namespace SteelsCAM.CadCam
                     }
                     if (snapPointSettings.TangentSnapPointEnable)
                     {
-                        UnitPoint unitPoint2 = SnapPointHelper.smethod_3(canvas, newDrawingObject, this, mousePoint);
+                        UnitPoint unitPoint2 = SnapPointHelper.FindTangentSnap(canvas, newDrawingObject, this, mousePoint);
                         if (unitPoint2 != UnitPoint.Empty)
                         {
                             list.Add(new TangentSnapPoint(this, unitPoint2));
@@ -401,13 +402,13 @@ namespace SteelsCAM.CadCam
                     }
                     if (snapPointSettings.NearestSnapPointEnable)
                     {
-                        UnitPoint unitPoint3 = SnapPointHelper.smethod_4(canvas, newDrawingObject, this);
+                        UnitPoint unitPoint3 = SnapPointHelper.FindDirectionalSnap(canvas, newDrawingObject, this);
                         if (unitPoint3 != UnitPoint.Empty)
                         {
                             list.Add(new NearestSnapPoint(this, unitPoint3));
                         }
                     }
-                    if (snapPointSettings.IntersectSnapPointEnable && canvas.DataModel.ActiveDrawingObjects.Count >= 2)
+                    if (snapPointSettings.IntersectSnapPointEnable && canvas?.DataModel.ActiveDrawingObjects.Count >= 2)
                     {
                         list.AddRange(CalculateIntersectingSnapPoints(canvas, mousePoint));
                     }
@@ -421,7 +422,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        protected override void NonCalculativeSnapPoints(ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
+        protected override void NonCalculativeSnapPoints(ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
             List<ISnapPoint> list = [];
             ArgumentNullException.ThrowIfNull(snapPointSettings);

@@ -48,7 +48,7 @@ namespace SteelsCAM.CadCam
             {
                 spreadsheetDocument = SpreadsheetDocument.Create(string4, SpreadsheetDocumentType.Workbook);
                 WorkbookPart workbookPart = spreadsheetDocument.AddWorkbookPart();
-                method_0(workbookPart);
+                Method0(workbookPart);
                 method_1(workbookPart);
                 WorksheetPart worksheetPart = workbookPart.AddNewPart<WorksheetPart>("rId1");
                 Worksheet worksheet = Method2();
@@ -122,7 +122,7 @@ namespace SteelsCAM.CadCam
                     nestingReportHeader.FileName = text;
                     spreadsheetDocument = SpreadsheetDocument.Create(empty, SpreadsheetDocumentType.Workbook);
                     WorkbookPart workbookPart = spreadsheetDocument.AddWorkbookPart();
-                    method_0(workbookPart);
+                    Method0(workbookPart);
                     method_1(workbookPart);
                     WorksheetPart worksheetPart = workbookPart.AddNewPart<WorksheetPart>("rId1");
                     Worksheet worksheet = Method2();
@@ -187,7 +187,7 @@ namespace SteelsCAM.CadCam
                     $"{fileNameWithoutExtension}{pdfExportSettings1.SymbolBetweenFileNameAndNumber}JobSummary.xlsx");
                 using SpreadsheetDocument spreadsheetDocument = SpreadsheetDocument.Create(summaryPath, SpreadsheetDocumentType.Workbook);
                 WorkbookPart workbookPart = spreadsheetDocument.AddWorkbookPart();
-                method_0(workbookPart);
+                Method0(workbookPart);
                 method_1(workbookPart);
                 WorksheetPart worksheetPart = workbookPart.AddNewPart<WorksheetPart>("rId1");
                 Worksheet worksheet = Method2();
@@ -237,7 +237,7 @@ namespace SteelsCAM.CadCam
                     $"{fileNameWithoutExtension}{pdfExportSettings1.SymbolBetweenFileNameAndNumber}BevelSummary.xlsx");
                 using SpreadsheetDocument spreadsheetDocument = SpreadsheetDocument.Create(summaryPath, SpreadsheetDocumentType.Workbook);
                 WorkbookPart workbookPart = spreadsheetDocument.AddWorkbookPart();
-                method_0(workbookPart);
+                Method0(workbookPart);
                 method_1(workbookPart);
                 WorksheetPart worksheetPart = workbookPart.AddNewPart<WorksheetPart>("rId1");
                 Worksheet worksheet = Method2();
@@ -281,7 +281,7 @@ namespace SteelsCAM.CadCam
             return text;
         }
 
-        private static void method_0(WorkbookPart workbookPart_0)
+        private static void Method0(WorkbookPart workbookPart_0)
         {
             Workbook workbook = new();
             workbook.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");

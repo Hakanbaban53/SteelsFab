@@ -11,6 +11,7 @@ using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
 using SteelsCAM.CadCam.Shared.DXFLibrary;
+using SteelsCAM.CadCam.Shared.Core;
 
 namespace SteelsCAM.CadCam
 {
@@ -360,8 +361,9 @@ namespace SteelsCAM.CadCam
             return this is CompositeDimensionTool && this != camCanvas.NewDrawingObject;
         }
 
-        public List<ISnapPoint> GetSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
+        public List<ISnapPoint> GetSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
+            ArgumentNullException.ThrowIfNull(snapPointSettings);
             if (IsDxfHidden && canvas is CadCanvas)
             {
                 return [];
@@ -380,7 +382,7 @@ namespace SteelsCAM.CadCam
             return ShapeParam.GetNonCalculativeSnapPoints(snapPointSettings);
         }
 
-        protected virtual List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
+        protected virtual List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
             List<ISnapPoint> list = [];
             ArgumentNullException.ThrowIfNull(snapPointSettings);
@@ -399,7 +401,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        protected virtual void NonCalculativeSnapPoints(ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
+        protected virtual void NonCalculativeSnapPoints(ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
             List<ISnapPoint> list = [];
             UnitPoint[] points = ShapeParam.Points;
@@ -413,14 +415,17 @@ namespace SteelsCAM.CadCam
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
         }
 
-        protected virtual List<ISnapPoint> CalculateIntersectingSnapPoints(ICanvas canvas, UnitPoint mousePoint)
+        protected virtual List<ISnapPoint> CalculateIntersectingSnapPoints(ICanvas? canvas, UnitPoint mousePoint)
         {
             List<ISnapPoint> list = [];
-            ArgumentNullException.ThrowIfNull(canvas);
+            if (canvas is null)
+            {
+                return list;
+            }
             IEnumerable<IDrawObject> mouseHoverObjects = canvas.DataModel.MouseHoverObjects;
             if (!mouseHoverObjects.IsNullOrEmpty() && mouseHoverObjects.Count() > 1)
             {
-                UnitPoint unitPoint = SnapPointHelper.Smethod5(canvas, this, mouseHoverObjects, mousePoint, canvas.CoOrdinateSys.GetHitWidth());
+                UnitPoint unitPoint = SnapPointHelper.FindIntersectionSnap(canvas, this, mouseHoverObjects, mousePoint);
                 if (unitPoint != UnitPoint.Empty)
                 {
                     list.Add(new IntersectSnapPoint(this, unitPoint));

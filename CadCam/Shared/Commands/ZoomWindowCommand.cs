@@ -13,7 +13,7 @@ namespace SteelsCAM.CadCam.Command
                 switch (commandSenderType)
                 {
                     case CommandEnums.CommandSenderType.MouseDown:
-                        method_0();
+                        Method0();
                         break;
                     case CommandEnums.CommandSenderType.MouseMove:
                         method_1();
@@ -49,7 +49,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.SetCommand(new SelectCommand());
         }
 
-        private void method_0()
+        private void Method0()
         {
             if (CurrentCanvas.DirectXCanvas is not { } canvas || canvas.GetZoomValue() >= CanvasViewport.MaxScale)
             {

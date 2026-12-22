@@ -170,10 +170,10 @@ namespace SteelsCAM.CadCam
                 return null;
             }
             QuadrantMatrix? quadrantMatrix = QuadrantMatrixHelper.DistributeDrawingObjects(ienumerable_2);
-            return quadrantMatrix == null ? null : method_0(double1, quadrantMatrix);
+            return quadrantMatrix == null ? null : Method0(double1, quadrantMatrix);
         }
 
-        private List<CloseShapeTool>? method_0(double double_1, QuadrantMatrix quadrantMatrix_0)
+        private List<CloseShapeTool>? Method0(double double_1, QuadrantMatrix quadrantMatrix_0)
         {
             CloseShapeTestResult closeShapeTestResult = method_1(double_1, quadrantMatrix_0);
             return closeShapeTestResult.IsPassed ? closeShapeTestResult.CloseShapes : null;

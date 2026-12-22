@@ -968,7 +968,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             CommonEnums.eShape drawingObjectType = CommonEnums.eShape.Arc;
             if (existingInputParam == null)
             {
-                ArcParameter? firstArcParam = (shapeParameter is Arc3Parameter) ? (shapeParameter as Arc3Parameter).GetArcParameter() : (shapeParameter as ArcParameter);
+                ArcParameter? firstArcParam = (shapeParameter is Arc3Parameter arc3Parameter) ? arc3Parameter.GetArcParameter() : (shapeParameter as ArcParameter);
                 if (selectedObjectShapeParamList.Count > 1)
                 {
                     if (firstArcParam == null)
@@ -1031,13 +1031,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     List<IShapeParameter> list = [];
                     List<IShapeParameter> collection = [.. updateDrawingItem.Value.ObjectList.Select(dObj => dObj.ShapeParam.CloneParameter())];
                     list.AddRange(collection);
-                    if (matchedObjectParameter is TextToolInputDataParameter)
+                    if (matchedObjectParameter is TextToolInputDataParameter textToolInputDataParameter)
                     {
-                        (matchedObjectParameter as TextToolInputDataParameter).UpdateOriginalObjects(updateDrawingItem.Value.ObjectList, CurrentCanvas);
+                        textToolInputDataParameter.UpdateOriginalObjects(updateDrawingItem.Value.ObjectList, CurrentCanvas);
                     }
-                    else if (matchedObjectParameter is DimensionInputParameter)
+                    else if (matchedObjectParameter is DimensionInputParameter dimensionInputParameter)
                     {
-                        (matchedObjectParameter as DimensionInputParameter).UpdateOriginalObjects(updateDrawingItem.Value.ObjectList, CurrentCanvas);
+                        dimensionInputParameter.UpdateOriginalObjects(updateDrawingItem.Value.ObjectList, CurrentCanvas);
                     }
                     else
                     {

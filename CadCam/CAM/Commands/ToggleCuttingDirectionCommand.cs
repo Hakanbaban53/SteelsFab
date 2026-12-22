@@ -321,7 +321,7 @@ namespace SteelsCAM.CadCam.Command
                 updateLeadPointInput_0.TargetShape = targetShape;
                 result = Method4(selectedLeadPoint2, updateLeadPointInput_0, double_0, bool_3);
             }
-            else if (leadPoint_0 is MicroJointCloseShapeLeadPoint)
+            else if (leadPoint_0 is MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint)
             {
                 int childLeadPointIndex = selectedLeadPoint_0.ChildLeadPointIndex;
                 if (childLeadPointIndex == -1)
@@ -330,7 +330,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 IDrawObject targetShape2 = (!bool_3) ? leadPoint_0.CamShape.CAMShapeParam.ClosedShapeOuterLayer : leadPoint_0.OriginalDrawObject;
                 updateLeadPointInput_0.TargetShape = targetShape2;
-                selectedLeadPoint2.ChildLeadPoint = (leadPoint_0 as MicroJointCloseShapeLeadPoint).MicroJointLeadPoints[childLeadPointIndex].Clone() as MicroJointLeadPoint;
+                selectedLeadPoint2.ChildLeadPoint = microJointCloseShapeLeadPoint.MicroJointLeadPoints[childLeadPointIndex].Clone() as MicroJointLeadPoint;
                 result = Method5(selectedLeadPoint2, updateLeadPointInput_0);
             }
             else if (leadPoint_0 is OpenShapeLeadPoint)
@@ -345,47 +345,47 @@ namespace SteelsCAM.CadCam.Command
                 updateLeadPointInput_0.TargetShape = targetShape4;
                 result = LeadPointFactory.Smethod2(updateLeadPointInput_0, bool_3);
             }
-            else if (leadPoint_0 is CutEdgeNotCutEdgeCloseShapeLeadPoint)
+            else if (leadPoint_0 is CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint)
             {
                 int childLeadPointIndex2 = selectedLeadPoint_0.ChildLeadPointIndex;
                 if (childLeadPointIndex2 == -1)
                 {
                     return null;
                 }
-                selectedLeadPoint2.ChildLeadPoint = (leadPoint_0 as CutEdgeNotCutEdgeCloseShapeLeadPoint).CutEdgeNotCutEdgeLeadPoints[childLeadPointIndex2].Clone() as CutEdgeNotCutEdgeLeadPoint;
+                selectedLeadPoint2.ChildLeadPoint = cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints[childLeadPointIndex2].Clone() as CutEdgeNotCutEdgeLeadPoint;
                 result = Method6(selectedLeadPoint2, updateLeadPointInput_0);
             }
-            else if (leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint)
+            else if (leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint)
             {
                 int childLeadPointIndex3 = selectedLeadPoint_0.ChildLeadPointIndex;
                 if (childLeadPointIndex3 == -1)
                 {
                     return null;
                 }
-                selectedLeadPoint2.ChildLeadPoint = (leadPoint_0 as AutoOrderedCommonCutCloseShapeLeadPoint).AutoOrderedCommonCutLeadPoints[childLeadPointIndex3].Clone() as AutoOrderedCommonCutLeadPoint;
+                selectedLeadPoint2.ChildLeadPoint = autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints[childLeadPointIndex3].Clone() as AutoOrderedCommonCutLeadPoint;
                 result = Method7(selectedLeadPoint2, updateLeadPointInput_0, wpfcamCanvas_0);
             }
-            else if (leadPoint_0 is BevelCloseShapeLeadPoint)
+            else if (leadPoint_0 is BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint)
             {
                 int childLeadPointIndex4 = selectedLeadPoint_0.ChildLeadPointIndex;
                 if (childLeadPointIndex4 == -1)
                 {
                     return null;
                 }
-                selectedLeadPoint2.ChildLeadPoint = (leadPoint_0 as BevelCloseShapeLeadPoint).BevelLeadPoints[childLeadPointIndex4].Clone() as BevelLeadPoint;
+                selectedLeadPoint2.ChildLeadPoint = bevelCloseShapeLeadPoint.BevelLeadPoints[childLeadPointIndex4].Clone() as BevelLeadPoint;
                 IDrawObject targetShape5 = (!bool_3) ? leadPoint_0.CamShape.CAMShapeParam.ClosedShapeOuterLayer : leadPoint_0.OriginalDrawObject;
                 updateLeadPointInput_0.TargetShape = targetShape5;
                 result = Method8(selectedLeadPoint2, updateLeadPointInput_0, bool_3);
             }
-            else if (leadPoint_0 is LastCutCloseShapeLeadPoint)
+            else if (leadPoint_0 is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint)
             {
                 int childLeadPointIndex5 = selectedLeadPoint_0.ChildLeadPointIndex;
                 if (childLeadPointIndex5 == -1)
                 {
                     return null;
                 }
-                selectedLeadPoint2.ChildLeadPoint = (leadPoint_0 as LastCutCloseShapeLeadPoint).LastCutEdgeLeadPoints[childLeadPointIndex5].Clone() as LastCutEdgeLeadPoint;
-                selectedLeadPoint2.OriginalChildLeadPoint = (leadPoint_0 as LastCutCloseShapeLeadPoint).LastCutEdgeLeadPoints[childLeadPointIndex5];
+                selectedLeadPoint2.ChildLeadPoint = lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints[childLeadPointIndex5].Clone() as LastCutEdgeLeadPoint;
+                selectedLeadPoint2.OriginalChildLeadPoint = lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints[childLeadPointIndex5];
                 IDrawObject targetShape6 = (!bool_3) ? leadPoint_0.CamShape.CAMShapeParam.ClosedShapeOuterLayer : leadPoint_0.OriginalDrawObject;
                 updateLeadPointInput_0.TargetShape = targetShape6;
                 result = Method9(selectedLeadPoint2, updateLeadPointInput_0);
@@ -399,7 +399,7 @@ namespace SteelsCAM.CadCam.Command
                 ? null
                 : selectedLeadPoint_0.LeadPoint is not CloseShapeLeadPoint
                 ? null
-                : LeadPointFactory.smethod_15(updateLeadPointInput_0, double_0, bool_3);
+                : LeadPointFactory.Smethod15(updateLeadPointInput_0, double_0, bool_3);
         }
 
         private static LeadPoint? Method5(SelectedLeadPoint? selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0)

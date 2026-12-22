@@ -10,7 +10,7 @@ namespace SteelsCAM.CadCam
             [CompilerGenerated]
             get; [CompilerGenerated]
             private set;
-        } = method_0(int2, int3);
+        } = Method0(int2, int3);
 
         [field: CompilerGenerated]
         public int Row
@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam
             private set;
         } = int3;
 
-        private static string method_0(int int_2, int int_3)
+        private static string Method0(int int_2, int int_3)
         {
             return int_2 >= 0 && int_3 >= 0 ? $"{int_2}-{int_3}" : string.Empty;
         }

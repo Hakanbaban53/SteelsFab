@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using SteelsCAM.CadCam;
 using Xunit;
+using SteelsCAM.CadCam.Shared.Core;
 
 namespace SteelsCAM.Tests
 {
@@ -28,12 +29,14 @@ namespace SteelsCAM.Tests
         [Fact]
         public void SnapPointSelectionSkipsEmptyCandidates()
         {
-            VertextSnapPoint nearest = new(null, new UnitPoint(2, 3));
-            SnapPointData result = SnapPointHelper.smethod_7(
-                [null, new SnapPointData(), new SnapPointData { SnapPoint = nearest }],
+            OriginSnapPoint nearest = new(new UnitPoint(2, 3));
+            SnapPointData nearestCandidate = new() { SnapPoint = nearest };
+            SnapPointData? result = SnapPointHelper.FindNearestSnapCandidate(
+                [null, new SnapPointData(), nearestCandidate, new SnapPointData { SnapPoint = nearest }],
                 new UnitPoint(2, 3));
 
-            Assert.Same(nearest, result.SnapPoint);
+            Assert.Same(nearestCandidate, result);
+            Assert.Null(SnapPointHelper.FindNearestSnapCandidate([null, new SnapPointData()], new UnitPoint(2, 3)));
         }
 
         [Fact]

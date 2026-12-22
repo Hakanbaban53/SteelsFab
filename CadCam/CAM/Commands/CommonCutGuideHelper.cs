@@ -131,7 +131,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         private static void UpdatePreview(CommonCanvas canvas, CommonCutCombination selection, CAMShapeTool part, UnitPoint point, bool onArrow)
         {
             CloseShapeTool contour = part.CAMShapeParam.ClosedShapeOuterLayer;
-            int index = ShapeFinder.smethod_8(contour, point, canvas.MCoOrdinateSystem.GetHitWidth());
+            int index = ShapeFinder.Smethod8(contour, point, canvas.MCoOrdinateSystem.GetHitWidth());
             if (index < 0)
             {
                 if (!onArrow)

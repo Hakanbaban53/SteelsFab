@@ -471,7 +471,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 {
                                     flag11 = smethod_3(closeShapeTool12);
                                 }
-                                LastCutEdgeLeadPoint.smethod_25(list);
+                                LastCutEdgeLeadPoint.Smethod25(list);
                                 for (int num9 = 0; num9 < list.Count; num9++)
                                 {
                                     CloseShapeTool closeShapeTool13 = list[num9];
@@ -643,7 +643,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     {
                                         break;
                                     }
-                                    LastCutEdgeLeadPoint.smethod_25(list);
+                                    LastCutEdgeLeadPoint.Smethod25(list);
                                     for (int num5 = 0; num5 < list.Count; num5++)
                                     {
                                         CloseShapeTool closeShapeTool8 = list[num5];
@@ -710,7 +710,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 {
                                     break;
                                 }
-                                LastCutEdgeLeadPoint.smethod_25(list);
+                                LastCutEdgeLeadPoint.Smethod25(list);
                                 for (int num7 = 0; num7 < list.Count; num7++)
                                 {
                                     CloseShapeTool closeShapeTool10 = list[num7];
@@ -790,7 +790,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     {
                                         break;
                                     }
-                                    LastCutEdgeLeadPoint.smethod_25(list);
+                                    LastCutEdgeLeadPoint.Smethod25(list);
                                     for (int num = 0; num < list.Count; num++)
                                     {
                                         CloseShapeTool closeShapeTool4 = list[num];
@@ -857,7 +857,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 {
                                     break;
                                 }
-                                LastCutEdgeLeadPoint.smethod_25(list);
+                                LastCutEdgeLeadPoint.Smethod25(list);
                                 for (int num3 = 0; num3 < list.Count; num3++)
                                 {
                                     CloseShapeTool closeShapeTool6 = list[num3];
@@ -992,7 +992,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 List<CloseShapeTool> list2 = [closeShapeTool_1];
                 list = list2;
             }
-            LastCutEdgeLeadPoint.smethod_25([.. list]);
+            LastCutEdgeLeadPoint.Smethod25([.. list]);
             if (!bool_1)
             {
                 _ = list.RemoveAll(LastCutEdgeHelper.IsLastCutApplied);
@@ -1035,7 +1035,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 List<CloseShapeTool> list2 = [closeShapeTool_1];
                 list = list2;
             }
-            LastCutEdgeLeadPoint.smethod_25([.. list]);
+            LastCutEdgeLeadPoint.Smethod25([.. list]);
             if (!bool_1)
             {
                 _ = list.RemoveAll(LastCutEdgeHelper.IsLastCutApplied);
@@ -1068,7 +1068,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 list2 = Method26(list2);
             }
-            LastCutEdgeLeadPoint.smethod_25([.. list2]);
+            LastCutEdgeLeadPoint.Smethod25([.. list2]);
             List<LastCutEdgeLeadPoint> list3 = [];
             foreach (CloseShapeTool item2 in list2)
             {
@@ -1705,7 +1705,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     list4.Clear();
                 }
                 IDrawObject? drawObject = list_0.FirstOrDefault(drawObject2 => drawObject2.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape);
-                IDrawObject? idrawObject_0 = ShapeHelper.smethod_64(drawObject, list_0);
+                IDrawObject? idrawObject_0 = ShapeHelper.Smethod64(drawObject, list_0);
                 if (idrawObject_0 != null)
                 {
                     int num = list3.IndexOf(list3.FirstOrDefault(source => source.Any(drawObject2 => drawObject2.Id == idrawObject_0.Id || drawObject2.FamilyId == idrawObject_0.FamilyId)));

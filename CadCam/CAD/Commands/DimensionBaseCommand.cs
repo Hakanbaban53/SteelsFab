@@ -90,9 +90,9 @@ namespace SteelsCAM.CadCam.Command
                         }
                     }
                 }
-                else if (wpfcommonCanvas1 is CamCanvas)
+                else if (wpfcommonCanvas1 is CamCanvas camCanvas)
                 {
-                    return ShapeFinder.smethod_9(wpfcommonCanvas1 as CamCanvas, unitPoint1)?.CAMShapeTool_0;
+                    return ShapeFinder.smethod_9(camCanvas, unitPoint1)?.CAMShapeTool_0;
                 }
                 return null;
             }
@@ -107,7 +107,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     case JoinTool join when join.ObjectType == CommonEnums.eShape.JoinTool:
                         {
-                            IDrawObject? drawObject2 = method_0(unitPoint1, wpfcommonCanvas1, join.JointToolParameter.DrawingObjects);
+                            IDrawObject? drawObject2 = Method0(unitPoint1, wpfcommonCanvas1, join.JointToolParameter.DrawingObjects);
                             if (drawObject2 != null)
                             {
                                 switch (drawObject2.ObjectType)
@@ -173,7 +173,7 @@ namespace SteelsCAM.CadCam.Command
             return null;
         }
 
-        private static IDrawObject? method_0(UnitPoint unitPoint_1, CommonCanvas wpfcommonCanvas_1, List<IDrawObject> list_0)
+        private static IDrawObject? Method0(UnitPoint unitPoint_1, CommonCanvas wpfcommonCanvas_1, List<IDrawObject> list_0)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -220,7 +220,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static IDrawObject? Method2(UnitPoint unitPoint_1, CloseShapeTool closeShapeTool_0, CommonCanvas wpfcommonCanvas_1)
         {
-            return closeShapeTool_0 == null ? null : method_0(unitPoint_1, wpfcommonCanvas_1, closeShapeTool_0.CloseShapeParam.DrawingObjects);
+            return closeShapeTool_0 == null ? null : Method0(unitPoint_1, wpfcommonCanvas_1, closeShapeTool_0.CloseShapeParam.DrawingObjects);
         }
 
         public virtual void UpdateRuntimeDimensionTool()

@@ -120,6 +120,7 @@ namespace SteelsCAM.CadCam
             {
                 for (int j = 0; j < SplineParam.SplinePoints.Count - 1; j++)
                 {
+                    ArgumentNullException.ThrowIfNull(canvas);
                     if (LineHelper.IsPointInLine(SplineParam.SplinePoints[j], SplineParam.SplinePoints[j + 1], point, canvas.CoOrdinateSys.GetHitWidth()))
                     {
                         flag = true;
@@ -286,7 +287,7 @@ namespace SteelsCAM.CadCam
             mLastMouseDownPoint = point;
         }
 
-        protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
+        protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
             List<ISnapPoint> list = [];
             ArgumentNullException.ThrowIfNull(snapPointSettings);
@@ -309,7 +310,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        protected override void NonCalculativeSnapPoints(ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
+        protected override void NonCalculativeSnapPoints(ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
             List<ISnapPoint> list = [];
             UnitPoint[] points = ShapeParam.Points;

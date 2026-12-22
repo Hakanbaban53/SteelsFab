@@ -5,12 +5,12 @@ using SteelsCAM.CadCam.ShapeHelpers;
 
 internal class Class822
 {
-    internal static List<JoinTool> Join(List<IDrawObject> list_0)
+    internal static List<JoinTool>? Join(List<IDrawObject> list_0)
     {
         return Smethod6(Smethod2(list_0));
     }
 
-    internal static List<IDrawObject> smethod_0(List<IDrawObject> list_0)
+    internal static List<IDrawObject> FilterJoinableShapes(List<IDrawObject> list_0)
     {
         if (list_0.IsNullOrEmpty())
         {
@@ -237,10 +237,9 @@ internal class Class822
             IDrawObject drawObject = list_0[i];
             if (drawObject != null)
             {
-                if (drawObject is JoinTool)
+                if (drawObject is JoinTool joinTool)
                 {
-                    JointToolParameter? jointToolParameter = drawObject.ShapeParam as JointToolParameter;
-                    list.AddRange(jointToolParameter.DrawingObjects);
+                    list.AddRange(joinTool.JointToolParameter.DrawingObjects);
                 }
                 else
                 {
@@ -251,7 +250,7 @@ internal class Class822
         return list;
     }
 
-    private static List<JoinTool>? Smethod6(List<List<IDrawObject>> list_0)
+    private static List<JoinTool>? Smethod6(List<List<IDrawObject>>? list_0)
     {
         if (list_0.IsNullOrEmpty())
         {
@@ -263,7 +262,7 @@ internal class Class822
             List<IDrawObject> list2 = list_0[i];
             if (!list2.IsNullOrEmpty())
             {
-                JoinTool joinTool = JoinTool.CreateJoinToolFromShapes(list2);
+                JoinTool? joinTool = JoinTool.CreateJoinToolFromShapes(list2);
                 if (joinTool != null)
                 {
                     list.Add(joinTool);

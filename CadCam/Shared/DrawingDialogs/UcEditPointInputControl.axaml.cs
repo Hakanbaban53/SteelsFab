@@ -100,10 +100,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            method_0(bool_1: true);
+            Method0(bool_1: true);
         }
 
-        private void method_0(bool bool_1)
+        private void Method0(bool bool_1)
         {
             txtCenterPointX.IsEnabled = bool_1;
             txtCenterPointY.IsEnabled = bool_1;

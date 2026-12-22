@@ -18,7 +18,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         public bool DoUndo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            return method_0(canvas.DataModel);
+            return Method0(canvas.DataModel);
         }
 
         public bool DoRedo(ICanvas canvas)
@@ -27,14 +27,14 @@ namespace SteelsCAM.CadCam.UndoRedo
             return method_1(canvas.DataModel);
         }
 
-        private bool method_0(IModel imodel_0)
+        private bool Method0(IModel imodel_0)
         {
             if (_drawObjectsIds.Count > 0)
             {
                 List<IDrawObject> list_0 = [];
                 _drawObjectsIds.ForEach(string_0 =>
                 {
-                    IDrawObject? drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? idrawObject_0.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase) : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase));
+                    IDrawObject? drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => (idrawObject_0 is not CAMShapeTool camShape) ? idrawObject_0.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase) : camShape.UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase));
                     if (drawObject != null)
                     {
                         list_0.Add(drawObject);
@@ -68,7 +68,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 List<IDrawObject> list_0 = [];
                 _drawObjectsIds.ForEach(string_0 =>
                 {
-                    IDrawObject? drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? idrawObject_0.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase) : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase));
+                    IDrawObject? drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => (idrawObject_0 is not CAMShapeTool camShape) ? idrawObject_0.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase) : camShape.UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase));
                     if (drawObject != null)
                     {
                         list_0.Add(drawObject);

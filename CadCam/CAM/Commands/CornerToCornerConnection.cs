@@ -402,7 +402,7 @@ namespace SteelsCAM.CadCam.Command
             return cAMShapeTool;
         }
 
-        public List<LineTool> GetConnectingLinesFromPointsV3(UnitPoint unitPoint0, UnitPoint unitPoint1, double double0, UnitPoint unitPoint2, UnitPoint unitPoint3, UnitPoint unitPoint4, UnitPoint unitPoint5, double double1, double double2, ref List<IDrawObject> list0, ref List<IDrawObject> list1, List<IDrawObject> list2, List<IDrawObject> list3, out bool bool0)
+        public List<LineTool> GetConnectingLinesFromPointsV3(UnitPoint unitPoint0, UnitPoint unitPoint1, double double0, UnitPoint unitPoint2, UnitPoint unitPoint3, UnitPoint unitPoint4, UnitPoint unitPoint5, double double1, double double2, ref List<IDrawObject> list0, ref List<IDrawObject> list1, IReadOnlyList<IDrawObject> list2, IReadOnlyList<IDrawObject> list3, out bool bool0)
         {
             bool0 = true;
             LineTool lineTool = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint0, unitPoint1));

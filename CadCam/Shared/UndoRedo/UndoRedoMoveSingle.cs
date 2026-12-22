@@ -19,7 +19,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         public bool DoUndo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            IDrawObject? drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? _shapeId.Contains(idrawObject_0.Id, StringComparison.Ordinal) : _shapeId.Contains((idrawObject_0 as CAMShapeTool).UniqueID, StringComparison.Ordinal));
+            IDrawObject? drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(idrawObject_0 => (idrawObject_0 is not CAMShapeTool camShape) ? _shapeId.Contains(idrawObject_0.Id, StringComparison.Ordinal) : _shapeId.Contains(camShape.UniqueID, StringComparison.Ordinal));
             if (drawObject == null)
             {
                 return false;
@@ -38,7 +38,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         public bool DoRedo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            IDrawObject? drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? _shapeId.Contains(idrawObject_0.Id, StringComparison.Ordinal) : _shapeId.Contains((idrawObject_0 as CAMShapeTool).UniqueID, StringComparison.Ordinal));
+            IDrawObject? drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(idrawObject_0 => (idrawObject_0 is not CAMShapeTool camShape) ? _shapeId.Contains(idrawObject_0.Id, StringComparison.Ordinal) : _shapeId.Contains(camShape.UniqueID, StringComparison.Ordinal));
             if (drawObject == null)
             {
                 return false;

@@ -76,7 +76,7 @@ namespace SteelsCAM.CadCam.Command
                     IsCloseShapeOffset = false;
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                     HitList = list;
-                    await method_0(UnitPoint.Empty).ConfigureAwait(false);
+                    await Method0(UnitPoint.Empty).ConfigureAwait(false);
                 }
             }
             else
@@ -99,7 +99,7 @@ namespace SteelsCAM.CadCam.Command
                 else
                 {
                     HitList = hitList;
-                    await method_0(MousePoint).ConfigureAwait(false);
+                    await Method0(MousePoint).ConfigureAwait(false);
                 }
                 ShowCommandStatus(CurrentCommandStatusExtended);
             }
@@ -409,7 +409,7 @@ namespace SteelsCAM.CadCam.Command
             return closeShapeTool.IsPointInside(unitPoint_1);
         }
 
-        private async Task method_0(UnitPoint unitPoint_1)
+        private async Task Method0(UnitPoint unitPoint_1)
         {
             switch (CurrentCommandStatusExtended)
             {

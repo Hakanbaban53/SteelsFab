@@ -25,7 +25,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (commandSenderType == CommandEnums.CommandSenderType.MouseUp)
             {
-                method_0();
+                Method0();
             }
             CurrentCanvas.DataModel.ObjectToEdit = null;
             CurrentCanvas.SetCommand(new NoneCommand());
@@ -36,7 +36,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.NewDrawingObject.OnMouseMove(CurrentCanvas, unitPoint_1);
         }
 
-        private void method_0()
+        private void Method0()
         {
             if (!unitPoint_1.IsNaN)
             {

@@ -80,7 +80,7 @@ namespace SteelsCAM.CadCam.RotatingCalipers
                 double num5 = array[0];
                 if (double.IsNaN(num5))
                 {
-                    method_0(list2[num], unitPoint_, list2[num2], unitPoint_2, list2[num3], unitPoint_3, list2[num4], unitPoint_4);
+                    Method0(list2[num], unitPoint_, list2[num2], unitPoint_2, list2[num3], unitPoint_3, list2[num4], unitPoint_4);
                     continue;
                 }
                 int num6 = 0;
@@ -146,12 +146,12 @@ namespace SteelsCAM.CadCam.RotatingCalipers
                     }
                     break;
                 }
-                method_0(list2[num], unitPoint_, list2[num2], unitPoint_2, list2[num3], unitPoint_3, list2[num4], unitPoint_4);
+                Method0(list2[num], unitPoint_, list2[num2], unitPoint_2, list2[num3], unitPoint_3, list2[num4], unitPoint_4);
             }
             return list_0;
         }
 
-        private void method_0(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, UnitPoint unitPoint_3, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6, UnitPoint unitPoint_7)
+        private void Method0(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, UnitPoint unitPoint_3, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6, UnitPoint unitPoint_7)
         {
             UnitPoint item = IntersectLines(unitPoint_0, unitPoint_1, unitPoint_4, unitPoint_5);
             UnitPoint unitPoint = IntersectLines(unitPoint_2, unitPoint_3, unitPoint_4, unitPoint_5);

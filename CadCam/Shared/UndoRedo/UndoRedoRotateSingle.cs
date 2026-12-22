@@ -46,7 +46,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         {
             double double_ = (360.0 - _degree) % 360.0;
             ArgumentNullException.ThrowIfNull(canvas);
-            IDrawObject? drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? _shapeId.Contains(idrawObject_0.Id, StringComparison.Ordinal) : _shapeId.Contains((idrawObject_0 as CAMShapeTool).UniqueID, StringComparison.Ordinal));
+            IDrawObject? drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(idrawObject_0 => (idrawObject_0 is not CAMShapeTool camShape) ? _shapeId.Contains(idrawObject_0.Id, StringComparison.Ordinal) : _shapeId.Contains(camShape.UniqueID, StringComparison.Ordinal));
             if (drawObject == null)
             {
                 return false;
@@ -61,7 +61,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 }
                 if (_rotateDimension)
                 {
-                    method_0(wPFCamCanvas, drawObject, double_);
+                    Method0(wPFCamCanvas, drawObject, double_);
                 }
             }
             drawObject.UpdateInRTreeDirect();
@@ -71,7 +71,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         public bool DoRedo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            IDrawObject? drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? _shapeId.Contains(idrawObject_0.Id, StringComparison.Ordinal) : _shapeId.Contains((idrawObject_0 as CAMShapeTool).UniqueID, StringComparison.Ordinal));
+            IDrawObject? drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(idrawObject_0 => (idrawObject_0 is not CAMShapeTool camShape) ? _shapeId.Contains(idrawObject_0.Id, StringComparison.Ordinal) : _shapeId.Contains(camShape.UniqueID, StringComparison.Ordinal));
             if (drawObject == null)
             {
                 return false;
@@ -86,14 +86,14 @@ namespace SteelsCAM.CadCam.UndoRedo
                 }
                 if (_rotateDimension)
                 {
-                    method_0(wPFCamCanvas, drawObject, _degree);
+                    Method0(wPFCamCanvas, drawObject, _degree);
                 }
             }
             drawObject.UpdateInRTreeDirect();
             return true;
         }
 
-        private void method_0(CamCanvas wpfcamCanvas_0, IDrawObject idrawObject_0, double double_0)
+        private void Method0(CamCanvas wpfcamCanvas_0, IDrawObject idrawObject_0, double double_0)
         {
             DimensionUpdateHelper.RotationAngle = double_0;
             DimensionUpdateHelper.ReferencePoint = _referencePoint;

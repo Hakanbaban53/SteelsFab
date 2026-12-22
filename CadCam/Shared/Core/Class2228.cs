@@ -16,19 +16,19 @@ internal class Class2228
 
     private readonly float float_1;
 
-    public int Int32_0 => method_0(int_0, float_1);
+    public int Int32_0 => Method0(int_0, float_1);
 
-    public int Int32_1 => method_0(int_1, float_0);
+    public int Int32_1 => Method0(int_1, float_0);
 
-    public int Width => method_0(int_2, float_1);
+    public int Width => Method0(int_2, float_1);
 
-    public int Height => method_0(int_3, float_0);
+    public int Height => Method0(int_3, float_0);
 
-    public int Int32_2 => method_0(int_4, float_1);
+    public int Int32_2 => Method0(int_4, float_1);
 
-    public int Int32_3 => method_0(int_5, float_0);
+    public int Int32_3 => Method0(int_5, float_0);
 
-    private static int method_0(int int_6, float float_2)
+    private static int Method0(int int_6, float float_2)
     {
         return (int)(914400 * int_6 / float_2);
     }

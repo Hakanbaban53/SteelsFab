@@ -24,7 +24,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void UserControlBase_Loaded(object sender, RoutedEventArgs e)
         {
             DataContext = originDetails_0;
-            method_0();
+            Method0();
             FocusControl(txtXShift);
             bool_0 = true;
         }
@@ -71,7 +71,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             SetDescription(propertyName, propertyDescription);
         }
 
-        private void method_0()
+        private void Method0()
         {
             if (txtXShift != null && txtYShift != null && originDetails_0 != null)
             {

@@ -70,7 +70,7 @@ namespace SteelsCAM.CadCam.Command
                     CurrentCanvas.SetCommand(new NoneCommand());
                     return;
                 }
-                method_0();
+                Method0();
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
             }
         }
@@ -153,7 +153,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayCadInit;
         }
 
-        private void method_0()
+        private void Method0()
         {
             CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayCadInit;
             for (int i = 0; i < int_0; i++)
@@ -267,7 +267,7 @@ namespace SteelsCAM.CadCam.Command
                 List<IDrawObject> list = [.. CurrentCanvas.DataModel.BackgroundLayer.Objects.Where(idrawObject_0 => idrawObject_0.IsCopyAsArrayObject)];
                 list.ForEach(CurrentCanvas.DataModel.BackgroundLayer.DeleteObject);
                 list_0.Clear();
-                method_0();
+                Method0();
                 CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayCadInit;
                 method_1();
                 CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayCadInited;

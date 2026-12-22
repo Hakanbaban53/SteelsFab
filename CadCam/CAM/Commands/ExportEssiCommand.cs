@@ -760,7 +760,7 @@ namespace SteelsCAM.CadCam.Command
                         continue;
                     }
                     _ = leadPoint2.OriginalDrawObject;
-                    if (!LeadPoint.smethod_5(leadPoint2.DrawObjects))
+                    if (!LeadPoint.Smethod5(leadPoint2.DrawObjects))
                     {
                         if (leadPoint2.DrawObjects.First().ShapeParam.HasBevel())
                         {

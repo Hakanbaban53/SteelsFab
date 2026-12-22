@@ -14,13 +14,13 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.ClearStatusBarMessage();
             if (CanExecute())
             {
-                method_0();
+                JoinSelectedShapes();
                 CurrentCanvas.DoInvalidate();
                 CurrentCanvas.SetCommand(new NoneCommand());
             }
         }
 
-        private void method_0()
+        private void JoinSelectedShapes()
         {
             List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects];
             if (list.Count == 0)
@@ -30,12 +30,12 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             CurrentCanvas.DataModel.RemoveSelectedObjects();
-            List<IDrawObject> list2 = Class822.smethod_0(list);
+            List<IDrawObject> list2 = Class822.FilterJoinableShapes(list);
             if (list2.IsNullOrEmpty())
             {
                 return;
             }
-            List<JoinTool> list3 = Class822.Join(list2);
+            List<JoinTool>? list3 = Class822.Join(list2);
             if (list3.IsNullOrEmpty())
             {
                 return;

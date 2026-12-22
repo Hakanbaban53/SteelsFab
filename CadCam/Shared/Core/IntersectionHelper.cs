@@ -2712,7 +2712,7 @@ namespace SteelsCAM.CadCam
             };
         }
 
-        internal static List<UnitPoint>? Smethod11(LineTool lineTool_0, SplineTool splineTool_0)
+        internal static List<UnitPoint>? GetLineSplineIntersections(LineParameter line, SplineTool splineTool_0)
         {
             List<UnitPoint> list = [];
             List<UnitPoint> controlPoints = splineTool_0.SplineParam.ControlPoints;
@@ -2758,7 +2758,7 @@ namespace SteelsCAM.CadCam
             }
             foreach (List<UnitPoint> item2 in list2)
             {
-                List<UnitPoint> list5 = Smethod12(item2, lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint);
+                List<UnitPoint> list5 = Smethod12(item2, line.StartPoint, line.EndPoint);
                 if (list5 != null && list5.Count != 0)
                 {
                     list.AddRange(list5);

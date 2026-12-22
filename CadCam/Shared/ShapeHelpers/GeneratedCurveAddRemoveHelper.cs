@@ -60,7 +60,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             closeShapeTool0.CloseShapeParam.DrawingObjects.Clear();
             closeShapeTool0.CloseShapeParam.DrawingObjects.AddRange(list2);
-            CutEdgeNotCutEdgeHelper.smethod_15(closeShapeTool0);
+            CutEdgeNotCutEdgeHelper.Smethod15(closeShapeTool0);
         }
 
         public static void AddGeneratedCurvesExtended(CloseShapeTool closeShapeTool0, double double1)

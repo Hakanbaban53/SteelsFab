@@ -91,7 +91,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 ListFonts.Insert(0, "*VARIES*");
                 TextToolInputData.FontFamilyValue = "*VARIES*";
             }
-            cbVectorType.ItemsSource = method_0();
+            cbVectorType.ItemsSource = Method0();
             DataContext = this;
         }
 
@@ -100,7 +100,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Dispatcher.UIThread.Post(() => txtText.Focus(), DispatcherPriority.Render);
         }
 
-        private static List<string> method_0()
+        private static List<string> Method0()
         {
             return [.. Enum.GetNames<VectorTextParam.VectorType>()];
         }

@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam.Command
                 switch (eApplicationMode_0)
                 {
                     case CommonEnums.eApplicationMode.CAD:
-                        method_0();
+                        Method0();
                         break;
                     case CommonEnums.eApplicationMode.CAM:
                     case CommonEnums.eApplicationMode.PipeCam:
@@ -48,7 +48,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_0()
+        private void Method0()
         {
             CadCanvas? wPFCadCanvas = CurrentCanvas as CadCanvas;
             string text = Path.GetExtension(wPFCadCanvas.FileName).ToUpperInvariant();

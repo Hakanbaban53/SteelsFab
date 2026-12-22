@@ -289,7 +289,7 @@ namespace SteelsCAM.CadCam.Command
                             if (key.IsOuterShape)
                             {
                                 val = new Dictionary<int, IDrawObject>();
-                                val = method_0(key, list_2);
+                                val = Method0(key, list_2);
                             }
                             else
                             {
@@ -381,7 +381,7 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private static Dictionary<int, IDrawObject> method_0(CloseShapeTool closeShapeTool_0, List<string> list_0)
+        private static Dictionary<int, IDrawObject> Method0(CloseShapeTool closeShapeTool_0, List<string> list_0)
         {
             Dictionary<int, IDrawObject> dictionary = [];
             for (int i = 0; i < closeShapeTool_0.CloseShapeParam.DrawingObjects.Count; i++)

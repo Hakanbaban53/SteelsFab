@@ -4,7 +4,7 @@ namespace SteelsCAM.CadCam
 {
     public interface ISnapPoint
     {
-        IDrawObject Owner { get; }
+        IDrawObject? Owner { get; }
 
         UnitPoint SnapPoint { get; }
 

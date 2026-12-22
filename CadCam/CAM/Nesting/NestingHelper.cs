@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
 
         public static void MoveShapesToZeroLocation(IEnumerable<CAMShapeTool> ienumerable0)
         {
-            RectangleLight boundingRectangleLight = RectangleHelper.GetBoundingRectangleLight(ienumerable0.ToList());
+            RectangleLight boundingRectangleLight = RectangleHelper.GetBoundingRectangleLight([.. ienumerable0]);
             UnitPoint offSet = new(0.0 - boundingRectangleLight.Left, 0.0 - boundingRectangleLight.Top);
             foreach (CAMShapeTool item in ienumerable0)
             {
@@ -195,6 +195,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
                 RectangleF rectangleF = new(boundingRectangle.Location, new SizeF(boundingRectangle.Height, boundingRectangle.Width));
                 if (!SheetRectangle.Contains(boundingRectangle) && !SheetRectangle.Contains(rectangleF))
                 {
+                    ArgumentNullException.ThrowIfNull(camshapeTool0);
                     List<CAMShapeTool> list5 = [(CAMShapeTool)camshapeTool0.Clone()];
                     return list5;
                 }

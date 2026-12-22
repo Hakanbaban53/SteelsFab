@@ -55,12 +55,12 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CanExecute())
             {
-                method_0();
+                Method0();
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
             }
         }
 
-        private void method_0()
+        private void Method0()
         {
             if (!method_1())
             {

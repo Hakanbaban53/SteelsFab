@@ -76,7 +76,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CanExecute() && commandSenderType == CommandEnums.CommandSenderType.MouseUp)
             {
-                method_0(CurrentCanvas, mousePoint);
+                Method0(CurrentCanvas, mousePoint);
             }
         }
 
@@ -92,7 +92,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.SetStatusBarMessage(empty, string_);
         }
 
-        private void method_0(ICanvas icanvas_0, UnitPoint unitPoint_1)
+        private void Method0(ICanvas icanvas_0, UnitPoint unitPoint_1)
         {
             CamCanvas? wPFCamCanvas = icanvas_0 as CamCanvas;
             double hitWidth = wPFCamCanvas.CoOrdinateSys.GetHitWidth();
@@ -112,7 +112,7 @@ namespace SteelsCAM.CadCam.Command
                 _ = CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Information);
                 return;
             }
-            ShapeFinder.Class2134? class2 = ShapeFinder.smethod_7(@class, unitPoint_1, wPFCamCanvas, null, hitWidth, bool_0: false);
+            ShapeFinder.Class2134? class2 = ShapeFinder.Smethod7(@class, unitPoint_1, wPFCamCanvas, null, hitWidth, bool_0: false);
             if (class2 == null || class2.Int32_0 < 0)
             {
                 return;

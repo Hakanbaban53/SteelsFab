@@ -70,7 +70,7 @@ namespace SteelsCAM.CadCam
             if (!(double_0 - 0.4000000059604645 < 0.4000000059604645))
             {
                 double_0 -= 0.4000000059604645;
-                method_0();
+                Method0();
             }
         }
 
@@ -95,7 +95,7 @@ namespace SteelsCAM.CadCam
             _ = GetViewRectangle();
             _ = (100.0 / int1) - double_0;
             double_0 = 100.0 / int1;
-            method_0();
+            Method0();
         }
 
         public void ZoomBy(double double2)
@@ -111,7 +111,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static void method_0()
+        private static void Method0()
         {
         }
 

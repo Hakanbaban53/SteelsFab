@@ -141,7 +141,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                     break;
                 case CommandEnums.CommandSenderType.MouseUp:
-                    method_0();
+                    Method0();
                     break;
             }
             CurrentCanvas.DoInvalidate();
@@ -166,7 +166,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_0()
+        private void Method0()
         {
             switch (CurrentOperationStatus)
             {
@@ -2360,7 +2360,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 return idrawObject_0 is CurveTool
                     ? (idrawObject_0 as CurveTool).CurveParam.ArcCenter
-                    : (idrawObject_0 is ArcTool) ? (idrawObject_0 as ArcTool).ArcParam.ArcCenter : idrawObject_0.GetPolylinePoints(isAllPoints: false).Last();
+                    : (idrawObject_0 is ArcTool arcTool) ? arcTool.ArcParam.ArcCenter : idrawObject_0.GetPolylinePoints(isAllPoints: false).Last();
             })];
             return IsIntersectWithOthers(ienumerable_);
         }
@@ -2380,7 +2380,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                     return idrawObject_0 is CurveTool
                         ? (idrawObject_0 as CurveTool).CurveParam.ArcCenter
-                        : (idrawObject_0 is ArcTool) ? (idrawObject_0 as ArcTool).ArcParam.ArcCenter : idrawObject_0.GetPolylinePoints(isAllPoints: false).Last();
+                        : (idrawObject_0 is ArcTool arcTool2) ? arcTool2.ArcParam.ArcCenter : idrawObject_0.GetPolylinePoints(isAllPoints: false).Last();
                 }).ToArray();
             }
             return IsIntersectWithOthersForMultiSelect(ienumerable_);

@@ -150,7 +150,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            method_0(false);
+            Method0(false);
             if (commandStatus == CommandEnums.CommandStatusExtended.Step2)
             {
                 SetControlsVisibility(true, txtDiameter, txtRadius);
@@ -159,7 +159,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void method_0(bool visible)
+        private void Method0(bool visible)
         {
             txtCenterPointX.IsVisible = visible;
             txtCenterPointY.IsVisible = visible;

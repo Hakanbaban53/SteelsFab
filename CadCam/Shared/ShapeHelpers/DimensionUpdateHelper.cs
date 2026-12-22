@@ -142,6 +142,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 else
                 {
+                    ArgumentNullException.ThrowIfNull(idrawObject0);
+                    ArgumentNullException.ThrowIfNull(idrawObject1);
                     Class1254 class4 = new()
                     {
                         String_0 = idrawObject0.Id,

@@ -105,7 +105,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 return idrawObject_0 is CurveTool
                     ? (idrawObject_0 as CurveTool).CurveParam.ArcCenter
-                    : (idrawObject_0 is ArcTool) ? (idrawObject_0 as ArcTool).ArcParam.ArcCenter : idrawObject_0.GetPolylinePoints(isAllPoints: false).Last();
+                    : (idrawObject_0 is ArcTool arcTool) ? arcTool.ArcParam.ArcCenter : idrawObject_0.GetPolylinePoints(isAllPoints: false).Last();
             })];
             return IsIntersectWithEntries(ienumerable_);
         }

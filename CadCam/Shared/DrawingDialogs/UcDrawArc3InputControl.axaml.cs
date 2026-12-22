@@ -83,7 +83,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         protected override void InitializeDrawingInputControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            method_0();
+            Method0();
             UpdateControl(commandStatus);
         }
 
@@ -150,7 +150,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public override void OnMouseLeftButtonDown(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject)
         {
-            method_0();
+            Method0();
             StartPoint.SetPoint(mousePoint.XWhole, mousePoint.YWhole);
             if (commandStatus == CommandEnums.CommandStatusExtended.Step2)
             {
@@ -162,7 +162,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public override void OnCompleteAndRepeateNew(CommandEnums.CommandStatusExtended commandStatus)
         {
-            method_0();
+            Method0();
             UpdateControl(commandStatus);
         }
 
@@ -252,7 +252,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void method_0()
+        private void Method0()
         {
             if (StartPoint == null)
             {

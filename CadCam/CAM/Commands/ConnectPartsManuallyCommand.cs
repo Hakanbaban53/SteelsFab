@@ -798,7 +798,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     num = 3.0;
                 }
-                ShapeFinder.Class2134? class2 = ShapeFinder.smethod_7(@class, MousePoint, wPFCamCanvas, null, num);
+                ShapeFinder.Class2134? class2 = ShapeFinder.Smethod7(@class, MousePoint, wPFCamCanvas, null, num);
                 if (class2 == null || class2.Boolean_0)
                 {
                     return connectingResult2;
@@ -814,7 +814,7 @@ namespace SteelsCAM.CadCam.Command
                         list2 = connectingResult2.OuterCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(list2, CommonEnums.eArc3PDirection.kCW, bool0: true);
                         closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                         closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list2);
-                        int num2 = ShapeFinder.smethod_8(closeShapeTool, unitPoint_5, num);
+                        int num2 = ShapeFinder.Smethod8(closeShapeTool, unitPoint_5, num);
                         int_ = num2;
                     }
                 }
@@ -823,7 +823,7 @@ namespace SteelsCAM.CadCam.Command
                     List<IDrawObject> list4 = ShapeHelper.ArrangeShapesInContinuousOrder(list2, CommonEnums.eArc3PDirection.kCW, bool0: true);
                     closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                     closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list4);
-                    int num3 = ShapeFinder.smethod_8(closeShapeTool, unitPoint_5, num);
+                    int num3 = ShapeFinder.Smethod8(closeShapeTool, unitPoint_5, num);
                     int_ = num3;
                     connectingResult2.OuterCloseShapeDrawObjects = list4;
                 }

@@ -18,7 +18,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             set
             {
                 cuttingSequence = value;
-                method_0();
+                Method0();
             }
         }
         public bool SaveCuttingSequenceOnSelectionChanged { get; set; }
@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public void UpdateControl()
         {
             DialogHelper.ApplyLocalizedResources(this, "ucbevelcuttingsequence");
-            method_0();
+            Method0();
         }
 
         public void SaveBevelCuttingSequesnce()
@@ -59,7 +59,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 ? [first.Key, second.Key, third.Key] : null;
         }
 
-        private void method_0()
+        private void Method0()
         {
             if (Configuration == null)
             {

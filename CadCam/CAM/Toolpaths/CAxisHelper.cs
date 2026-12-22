@@ -589,7 +589,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     continue;
                 }
-                IDrawObject? drawObject = ShapeHelper.smethod_64(item, list0, bool_0: false);
+                IDrawObject? drawObject = ShapeHelper.Smethod64(item, list0, bool_0: false);
                 IDrawObject? drawObject2 = ShapeHelper.Smethod65(item, list0, bool_0: false);
                 if (drawObject != null && drawObject2 != null && drawObject.ShapeParam.Bevel != null && drawObject2.ShapeParam.Bevel != null)
                 {
@@ -1154,7 +1154,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         drawObject4 ??= list_2.FirstOrDefault(drawObject6 => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
                         if (drawObject4 == null)
                         {
-                            IDrawObject? drawObject5 = ShapeHelper.smethod_64(idrawObject_4, list_3);
+                            IDrawObject? drawObject5 = ShapeHelper.Smethod64(idrawObject_4, list_3);
                             if (drawObject5 == null)
                             {
                                 continue;
@@ -1322,7 +1322,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         drawObject4 ??= list_2.FirstOrDefault(drawObject6 => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
                         if (drawObject4 == null)
                         {
-                            IDrawObject? drawObject5 = ShapeHelper.smethod_64(idrawObject_4, list_5);
+                            IDrawObject? drawObject5 = ShapeHelper.Smethod64(idrawObject_4, list_5);
                             if (drawObject5 == null)
                             {
                                 continue;
