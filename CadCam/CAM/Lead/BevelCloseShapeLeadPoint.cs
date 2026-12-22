@@ -356,7 +356,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         {
                             CircleTool circleTool = circle;
                             double double_2 = LineHelper.LineAngle(circleTool.CircleParam.CenterPoint, unitPoint_0);
-                            List<IDrawObject> list4 = CircleHelper.ConvertCircleToCurves(circleTool, IsOuterLead, 2, double_2);
+                            List<IDrawObject>? list4 = CircleHelper.ConvertCircleToCurves(circleTool, IsOuterLead, 2, double_2);
                             if (list4 != null && list4.Count > 0)
                             {
                                 list4.Reverse();
@@ -574,19 +574,16 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public static LeadPoint MirrorBevelLeadPoints(BevelCuttingType bevelCuttingType0, CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, Configuration configuration0, bool bool0, List<CAMShapeTool> list0, BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint0 = null)
         {
             LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
-            NewLeadPointInput newLeadPointInput = new(null, camshapeTool0, null, leadPointValidityInput_, null, configuration0)
+            NewLeadPointInput newLeadPointInput = new(closeShapeTool1, camshapeTool0, list0, leadPointValidityInput_, null, configuration0)
             {
                 BevelType = bevelCuttingType0,
                 OriginalSideCloseShape = closeShapeTool0,
-                IsAllowedToValidate = true,
-                TargetCamShape = camshapeTool0,
-                TargetShape = closeShapeTool1,
-                NestedShapes = list0
+                IsAllowedToValidate = true
             };
             NewLeadPointInput newLeadPointInput2 = newLeadPointInput;
             newLeadPointInput2.Validity.IsCheckIntersectionWithOtherShapes = !bool0;
             bool flag = false;
-            if (!bool0 && smethod_3(closeShapeTool0))
+            if (!bool0 && Smethod_3(closeShapeTool0))
             {
                 flag = true;
             }
@@ -616,19 +613,16 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public static LeadPoint RotateBevelLeadPoints(BevelCuttingType bevelCuttingType0, CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, Configuration configuration0, bool bool0, List<CAMShapeTool> list0, BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint0 = null)
         {
             LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
-            NewLeadPointInput newLeadPointInput = new(null, camshapeTool0, null, leadPointValidityInput_, null, configuration0)
+            NewLeadPointInput newLeadPointInput = new(closeShapeTool1, camshapeTool0, list0, leadPointValidityInput_, null, configuration0)
             {
                 BevelType = bevelCuttingType0,
                 OriginalSideCloseShape = closeShapeTool0,
-                IsAllowedToValidate = true,
-                TargetCamShape = camshapeTool0,
-                TargetShape = closeShapeTool1,
-                NestedShapes = list0
+                IsAllowedToValidate = true
             };
             NewLeadPointInput newLeadPointInput2 = newLeadPointInput;
             newLeadPointInput2.Validity.IsCheckIntersectionWithOtherShapes = !bool0;
             bool flag = false;
-            if (!bool0 && smethod_3(closeShapeTool0))
+            if (!bool0 && Smethod_3(closeShapeTool0))
             {
                 flag = true;
             }

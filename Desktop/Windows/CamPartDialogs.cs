@@ -7,7 +7,6 @@ using Avalonia.Controls;
 using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
 using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -17,6 +16,7 @@ using Buttons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using IconKind = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using Avalonia.Input;
 using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.Desktop
 {

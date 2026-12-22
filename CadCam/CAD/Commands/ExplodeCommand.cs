@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.Command.CommandHelper;
 using SteelsCAM.CadCam.UndoRedo;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class ExplodeCommand : BaseCommand
     {

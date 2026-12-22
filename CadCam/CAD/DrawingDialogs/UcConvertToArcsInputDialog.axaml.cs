@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class UcConvertToArcsInputDialog : PropertyDialogPanel
     {
         [field: CompilerGenerated]
-        private ConvertToArcsInputParam _ConvertToArcsInputParam
+        private ConvertToArcsInputParam ConvertToArcsInputParam
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -25,7 +25,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
             Configuration configuration = Configuration.GetConfiguration();
             tbMeasurementUnit.Text = configuration.MeasurementUnit.ToString().ToUpper(System.Globalization.CultureInfo.CurrentCulture);
-            _ConvertToArcsInputParam = convertToArcsInputParam1;
+            ConvertToArcsInputParam = convertToArcsInputParam1;
         }
 
         public override void SetPropertyNameAndDescription(string controlName)
@@ -81,7 +81,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void UcTextToolsInputDialog_Loaded(object sender, RoutedEventArgs e)
         {
-            DataContext = _ConvertToArcsInputParam;
+            DataContext = ConvertToArcsInputParam;
             FocusControl(txtTolerance);
         }
     }

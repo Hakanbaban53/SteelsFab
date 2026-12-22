@@ -52,19 +52,19 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return GetBoundingRectangleLight(closeShapeTool0.CloseShapeParam.DrawingObjects);
         }
 
-        public static RectangleLight GetBoundingRectangleLight(List<CAMShapeTool> list0)
+        public static RectangleLight GetBoundingRectangleLight(IReadOnlyList<CAMShapeTool> list0)
         {
             List<RectangleLight> list_1 = [.. list0.Select(camshapeTool_0 => GetBoundingRectangleLight(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects))];
             return RectangleLight.UnionAll(list_1);
         }
 
-        public static RectangleLight GetBoundingRectangleLightCached(List<CAMShapeTool> list0)
+        public static RectangleLight GetBoundingRectangleLightCached(IReadOnlyList<CAMShapeTool> list0)
         {
             List<RectangleLight> list_1 = [.. list0.Select(camshapeTool_0 => RectangleLight.New(camshapeTool_0.CurrentLocation))];
             return RectangleLight.UnionAll(list_1);
         }
 
-        public static RectangleLight GetBoundingRectangleLightCached(List<CloseShapeTool> list0)
+        public static RectangleLight GetBoundingRectangleLightCached(IReadOnlyList<CloseShapeTool> list0)
         {
             List<RectangleLight> list_1 = [.. list0.Select(closeShapeTool_0 => RectangleLight.New(closeShapeTool_0.CurrentLocation))];
             return RectangleLight.UnionAll(list_1);
@@ -331,6 +331,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         public static RectangleLight GetBoundingRectangleLightCachedIncludingBevel(IReadOnlyList<CAMShapeTool> list0)
         {
             List<RectangleLight> list = [];
+            ArgumentNullException.ThrowIfNull(list0);
             foreach (CAMShapeTool item in list0)
             {
                 RectangleLight rectangleLight = RectangleLight.New(item.CurrentLocation);
@@ -350,6 +351,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         public static RectangleLight GetBoundingRectangleLightCachedIncludingBevel(IReadOnlyList<CloseShapeTool> list0)
         {
             List<RectangleLight> list = [];
+            ArgumentNullException.ThrowIfNull(list0);
             foreach (CloseShapeTool item in list0)
             {
                 RectangleLight rectangleLight = RectangleLight.New(item.CurrentLocation);
@@ -369,6 +371,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         public static RectangleLight GetBoundingRectangleLightIncludingBevel(IReadOnlyList<CAMShapeTool> list0)
         {
             List<RectangleLight> list = [];
+            ArgumentNullException.ThrowIfNull(list0);
             foreach (CAMShapeTool item in list0)
             {
                 RectangleLight rectangleLight = GetBoundingRectangleLight(item.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects);

@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam.RotatingCalipers
 {
     public static partial class CCOMBBGenerator
     {
-        public static OBBData CreateOrientedBoundingBox(List<UnitPoint> list0)
+        public static OBBData CreateOrientedBoundingBox(IReadOnlyList<UnitPoint> list0)
         {
             try
             {
@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam.RotatingCalipers
             return null;
         }
 
-        private static OBBData Smethod0(List<UnitPoint> list_0)
+        private static OBBData Smethod0(IReadOnlyList<UnitPoint> list_0)
         {
             OBBData oBBData = new();
             Coordinate[] coordinates = [.. list_0.Select(point => new Coordinate(point.XWhole, point.YWhole))];

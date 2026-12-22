@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class CommonCutShapeDetails
     {

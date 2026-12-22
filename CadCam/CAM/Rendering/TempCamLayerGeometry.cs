@@ -6,13 +6,14 @@ using System.Linq;
 using AvMedia = Avalonia.Media;
 using IBrush = Avalonia.Media.IBrush;
 using RenderTargetBitmap = Avalonia.Media.Imaging.RenderTargetBitmap;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using Avalonia;
 using SteelsCAM.CadCam.CAM.Rendering;
+using SteelsCAM.CadCam.CAM.Commands;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam
 {
@@ -20,8 +21,8 @@ namespace SteelsCAM.CadCam
     {
         public override void Draw()
         {
-            CanvasRenderTarget renderTargetD2D = renderTarget;
-            float strokeWidth = renderTarget.StrokeWidth;
+            CanvasRenderTarget renderTargetD2D = RenderTarget;
+            float strokeWidth = RenderTarget.StrokeWidth;
             Method5(renderTargetD2D, strokeWidth);
         }
 
@@ -64,26 +65,26 @@ namespace SteelsCAM.CadCam
 
         public void DrawShadow()
         {
-            CanvasRenderTarget renderTargetD2D = renderTarget;
+            CanvasRenderTarget renderTargetD2D = RenderTarget;
             DisplayColors colors = renderTargetD2D.DisplayBrush.DisplayColor;
-            float strokeWidth = renderTarget.StrokeWidth;
+            float strokeWidth = RenderTarget.StrokeWidth;
             if (layerToDraw.IsDirty && !StopGeometryEditing)
             {
                 Method3(layerToDraw);
             }
             Matrix3x2 transform = renderTargetD2D.Transform;
             Matrix3x2 transform2 = transform;
-            if (drawingCanvas is CommonCanvas canvas && canvas.CurrentCommand is ManualNestingCommand or MoveCommand)
+            if (DrawingCanvas is CommonCanvas canvas && canvas.CurrentCommand is ManualNestingCommand or MoveCommand)
             {
                 MovingCamShapeData manualNestingMovingCamShapeData = canvas.MCommandHelper.ManualNestingMovingCamShapeData;
                 UnitPoint movingStartPoint = manualNestingMovingCamShapeData.MovingStartPoint;
-                System.Numerics.Vector2 point = renderTarget.ToScreenPoint(movingStartPoint.XWhole, movingStartPoint.YWhole);
+                System.Numerics.Vector2 point = RenderTarget.ToScreenPoint(movingStartPoint.XWhole, movingStartPoint.YWhole);
                 double num = ConversionHelper.DegressToRadians(0.0 - manualNestingMovingCamShapeData.RotationAngle);
                 UnitPoint shadowRotationReferencePoint = manualNestingMovingCamShapeData.ShadowRotationReferencePoint;
-                System.Numerics.Vector2 point2 = renderTarget.ToScreenPoint(shadowRotationReferencePoint.XWhole, shadowRotationReferencePoint.YWhole);
+                System.Numerics.Vector2 point2 = RenderTarget.ToScreenPoint(shadowRotationReferencePoint.XWhole, shadowRotationReferencePoint.YWhole);
                 Matrix3x2 matrix3x = Matrix3x2.CreateRotation((float)num, point2);
                 UnitPoint unitPoint = movingStartPoint + manualNestingMovingCamShapeData.ShadowOffset;
-                System.Numerics.Vector2 point3 = renderTarget.ToScreenPoint(unitPoint.XWhole, unitPoint.YWhole);
+                System.Numerics.Vector2 point3 = RenderTarget.ToScreenPoint(unitPoint.XWhole, unitPoint.YWhole);
                 Matrix3x2 matrix3x2 = Matrix3x2.CreateTranslation(point3 - point);
                 transform2 = transform * matrix3x2 * matrix3x;
             }
@@ -157,7 +158,7 @@ namespace SteelsCAM.CadCam
         private void DrawParts(AvMedia.DrawingContext context, DisplayColors colors, IEnumerable<CamGeometry> shapes, float strokeWidth)
         {
             Dictionary<string, IBrush> palette = [];
-            Configuration settings = drawingCanvas.ConfigurationSettings;
+            Configuration settings = DrawingCanvas.ConfigurationSettings;
             bool screen = colors.UsesScreenColors;
             foreach (CamGeometry shape in shapes)
             {

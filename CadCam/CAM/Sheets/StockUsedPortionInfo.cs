@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam
     {
 
         [XmlIgnore]
-        private List<IDrawObject> list_0;
+        private List<IDrawObject>? list_0;
 
         [XmlIgnore]
         private List<IDrawObject> SheetDrawObjs

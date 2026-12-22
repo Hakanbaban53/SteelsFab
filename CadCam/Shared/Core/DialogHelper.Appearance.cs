@@ -142,7 +142,7 @@ namespace SteelsCAM.CadCam
         internal static void FitToWorkingArea(Window? owner, Window dialog)
         {
             Screen? screen = (owner?.Screens.ScreenFromWindow(owner))
-                ?? dialog.Screens.Primary ?? dialog.Screens.All.FirstOrDefault();
+                ?? dialog.Screens.Primary ?? (dialog.Screens.All is { Count: > 0 } screens ? screens[0] : null);
             if (screen == null)
             {
                 return;

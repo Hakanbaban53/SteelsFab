@@ -3,18 +3,17 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
-using SteelsCAM.CadCam.Command.CommandHelper;
-using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class RoundCornerCommand : BaseCommand
     {
-        private RoundCornerLinesInputValues roundCornerLinesInputValues_0;
+        private RoundCornerLinesInputValues? roundCornerLinesInputValues_0;
 
         private List<IDrawObject> list_0 = [];
 
@@ -102,7 +101,7 @@ namespace SteelsCAM.CadCam.Command
                     list_1.AddRange([.. list]);
                 }
                 List<IDrawObject> list2 = [.. from idrawObject_0 in list
-                                           where method_1(idrawObject_0)
+                                           where Method_1(idrawObject_0)
                                            where idrawObject_0.PointInObject(CurrentCanvas, unitPoint_1)
                                            select idrawObject_0];
                 if (list2.Count == 0)
@@ -120,7 +119,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private static bool method_1(IDrawObject idrawObject_0)
+        private static bool Method_1(IDrawObject idrawObject_0)
         {
             return idrawObject_0.ObjectType is CommonEnums.eShape.Line or CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3;
         }
@@ -408,7 +407,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool Method10(LineTool lineTool_1, ArcTool arcTool_0, double double_0)
         {
-            LineTool lineTool = method_12(arcTool_0, lineTool_1, double_0);
+            LineTool lineTool = Method_12(arcTool_0, lineTool_1, double_0);
             CurveTool curveTool = ArcHelper.ConvertArcToCurve(arcTool_0);
             curveTool.CurveParam.Radius += double_0;
             UnitPoint iP = UnitPoint.Empty;
@@ -417,7 +416,7 @@ namespace SteelsCAM.CadCam.Command
             bool flag = false;
             if (num == 0)
             {
-                lineTool = method_12(arcTool_0, lineTool_1, double_0, bool_3: true);
+                lineTool = Method_12(arcTool_0, lineTool_1, double_0, bool_3: true);
                 curveTool.CurveParam.Radius -= double_0 * 2.0;
                 num = IntersectionHelper.CurveLineIntersection(curveTool.CurveParam, lineTool.LineParam, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
                 if (num == 0)
@@ -490,7 +489,7 @@ namespace SteelsCAM.CadCam.Command
             return result;
         }
 
-        private LineTool method_12(ArcTool arcTool_0, LineTool lineTool_1, double double_0, bool bool_3 = false)
+        private LineTool Method_12(ArcTool arcTool_0, LineTool lineTool_1, double double_0, bool bool_3 = false)
         {
             LineTool lineTool = (LineTool)lineTool_1.Clone();
             UnitPoint unitPoint = Method11(arcTool_0, lineTool_1);

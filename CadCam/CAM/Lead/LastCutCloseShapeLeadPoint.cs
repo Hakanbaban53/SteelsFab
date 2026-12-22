@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
+using SteelsCAM.CadCam.CAM.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
@@ -148,7 +148,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                 }
             }
-            LastCutEdgeLeadPoint.smethod_24([.. list2]);
+            LastCutEdgeLeadPoint.Smethod_24([.. list2]);
             _ = list2.RemoveAll(LastCutEdgeHelper.IsLastCutApplied);
             List<LastCutEdgeLeadPoint> list3 = [];
             foreach (CloseShapeTool item3 in list2)
@@ -178,7 +178,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return null;
             }
-            LastCutEdgeLeadPoint.smethod_24([.. splittedCloseShapesAccordingToCAxis]);
+            LastCutEdgeLeadPoint.Smethod_24([.. splittedCloseShapesAccordingToCAxis]);
             _ = splittedCloseShapesAccordingToCAxis.RemoveAll(LastCutEdgeHelper.IsLastCutApplied);
             List<LastCutEdgeLeadPoint> list = [];
             foreach (CloseShapeTool item2 in splittedCloseShapesAccordingToCAxis)
@@ -227,7 +227,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return LeadPointFactory.Smethod35(newLeadPointInput_1, closeShapeTool_0) as LastCutEdgeLeadPoint;
         }
 
-        private List<LastCutEdgeLeadPoint>? method_12(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_0, List<CloseShapeTool> list_0, NewLeadPointInput newLeadPointInput_0, bool bool_0)
+        private List<LastCutEdgeLeadPoint>? Method_12(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_0, List<CloseShapeTool> list_0, NewLeadPointInput newLeadPointInput_0, bool bool_0)
         {
             bool bool_1 = list_0.First().IsOuterShape;
             List<IDrawObject> list = [];
@@ -240,7 +240,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 drawObject.OperationMode.Mode = CommonEnums.eOperationMode.OpenShape;
             }
-            List<IDrawObject> list2 = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(list, CuttingDirection, bool_1);
+            List<IDrawObject>? list2 = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(list, CuttingDirection, bool_1);
             if (list2 == null)
             {
                 if (!CAxisHelper.GetCAxisStatus())
@@ -275,7 +275,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 list3 = Method26(list3);
             }
-            LastCutEdgeLeadPoint.smethod_24([.. list3]);
+            LastCutEdgeLeadPoint.Smethod_24([.. list3]);
             _ = list3.RemoveAll(LastCutEdgeHelper.IsLastCutApplied);
             List<LastCutEdgeLeadPoint> list4 = [];
             foreach (CloseShapeTool item3 in list3)
@@ -305,7 +305,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 list_0 = Method26(list_0);
             }
-            LastCutEdgeLeadPoint.smethod_24([.. list_0]);
+            LastCutEdgeLeadPoint.Smethod_24([.. list_0]);
             _ = list_0.RemoveAll(LastCutEdgeHelper.IsLastCutApplied);
             List<LastCutEdgeLeadPoint> list = [];
             foreach (CloseShapeTool item2 in list_0)
@@ -350,7 +350,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             if (flag4 && !bool_0)
             {
-                flag = smethod_3(newLeadPointInput_0.OriginalSideCloseShape);
+                flag = Smethod_3(newLeadPointInput_0.OriginalSideCloseShape);
             }
             if (flag4 && !flag)
             {
@@ -469,7 +469,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 bool flag11 = false;
                                 if (closeShapeTool12.IsOuterShape)
                                 {
-                                    flag11 = smethod_3(closeShapeTool12);
+                                    flag11 = Smethod_3(closeShapeTool12);
                                 }
                                 LastCutEdgeLeadPoint.Smethod25(list);
                                 for (int num9 = 0; num9 < list.Count; num9++)
@@ -552,9 +552,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             bool flag13 = false;
                             if (closeShapeTool12.IsOuterShape)
                             {
-                                flag13 = smethod_3(closeShapeTool12);
+                                flag13 = Smethod_3(closeShapeTool12);
                             }
-                            LastCutEdgeLeadPoint.smethod_24(list);
+                            LastCutEdgeLeadPoint.Smethod_24(list);
                             for (int num10 = 0; num10 < list.Count; num10++)
                             {
                                 CloseShapeTool closeShapeTool14 = list[num10];
@@ -571,7 +571,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                         }
                                         return false;
                                     }
-                                    List<LastCutEdgeLeadPoint>? list18 = method_12(BevelCuttingType.Side, closeShapeTool, [.. list], newLeadPointInput_0, flag3);
+                                    List<LastCutEdgeLeadPoint>? list18 = Method_12(BevelCuttingType.Side, closeShapeTool, [.. list], newLeadPointInput_0, flag3);
                                     if (list18 == null)
                                     {
                                         return false;
@@ -674,7 +674,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 {
                                     break;
                                 }
-                                LastCutEdgeLeadPoint.smethod_24(list);
+                                LastCutEdgeLeadPoint.Smethod_24(list);
                                 for (int num6 = 0; num6 < list.Count; num6++)
                                 {
                                     CloseShapeTool closeShapeTool9 = list[num6];
@@ -741,7 +741,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             {
                                 break;
                             }
-                            LastCutEdgeLeadPoint.smethod_24(list);
+                            LastCutEdgeLeadPoint.Smethod_24(list);
                             for (int num8 = 0; num8 < list.Count; num8++)
                             {
                                 CloseShapeTool closeShapeTool11 = list[num8];
@@ -821,7 +821,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 {
                                     break;
                                 }
-                                LastCutEdgeLeadPoint.smethod_24(list);
+                                LastCutEdgeLeadPoint.Smethod_24(list);
                                 for (int num2 = 0; num2 < list.Count; num2++)
                                 {
                                     CloseShapeTool closeShapeTool5 = list[num2];
@@ -888,7 +888,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             {
                                 break;
                             }
-                            LastCutEdgeLeadPoint.smethod_24(list);
+                            LastCutEdgeLeadPoint.Smethod_24(list);
                             for (int num4 = 0; num4 < list.Count; num4++)
                             {
                                 CloseShapeTool closeShapeTool7 = list[num4];
@@ -1843,7 +1843,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     bool flag = !lastCutCloseShapeLeadPoint_0.OriginalSideCloseShape.IsOuterShape;
                     if (lastCutEdgeLeadPoint.Type == BevelCuttingType.Side || !bool_0)
                     {
-                        CloseShapeTool? closeShapeTool = LastCutEdgeHelper.smethod_0(lastCutCloseShapeLeadPoint_0, lastCutEdgeLeadPoint.Type);
+                        CloseShapeTool? closeShapeTool = LastCutEdgeHelper.Smethod_0(lastCutCloseShapeLeadPoint_0, lastCutEdgeLeadPoint.Type);
                         closeShapeTool.IsOuterShape = !flag;
                         LeadPoint leadPoint_ = lastCutEdgeLeadPoint;
                         return Method28(closeShapeTool, ref leadPoint_, flag) && !LeadValidationHelper.CheckLeadPointCamShapeIntersection(lastCutEdgeLeadPoint, newLeadPointInput_0.NestedShapes);
@@ -2079,25 +2079,19 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public static LeadPoint MirrorLastCutCloseShapeLeadPoints(CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, Configuration configuration0, bool bool0, List<CAMShapeTool> list0, LastCutCloseShapeLeadPoint? lastCutCloseShapeLeadPoint0 = null)
         {
             LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
-            NewLeadPointInput newLeadPointInput = new(null, camshapeTool0, null, leadPointValidityInput_, null, configuration0)
+            NewLeadPointInput newLeadPointInput = new(closeShapeTool1, camshapeTool0, list0, leadPointValidityInput_, null, configuration0)
             {
                 BevelType = BevelCuttingType.Side,
                 OriginalSideCloseShape = closeShapeTool0,
-                IsAllowedToValidate = true,
-                TargetCamShape = camshapeTool0,
-                TargetShape = closeShapeTool1
+                IsAllowedToValidate = true
             };
             newLeadPointInput.Validity.IsCheckIntersectionWithOtherShapes = !bool0;
-            newLeadPointInput.NestedShapes = list0;
             try
             {
                 MOldLeadPoint = lastCutCloseShapeLeadPoint0;
                 LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint = new(newLeadPointInput, bool0);
                 MOldLeadPoint = null;
-                if (lastCutCloseShapeLeadPoint != null)
-                {
-                    lastCutCloseShapeLeadPoint.OriginalDrawObject = closeShapeTool0;
-                }
+                lastCutCloseShapeLeadPoint.OriginalDrawObject = closeShapeTool0;
                 return lastCutCloseShapeLeadPoint;
             }
             catch (LeadPointFailedException)
@@ -2115,25 +2109,19 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public static LeadPoint RotateLastCutCloseShapeLeadPoints(CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, Configuration configuration0, bool bool0, List<CAMShapeTool> list0, LastCutCloseShapeLeadPoint? lastCutCloseShapeLeadPoint0 = null)
         {
             LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
-            NewLeadPointInput newLeadPointInput = new(null, camshapeTool0, null, leadPointValidityInput_, null, configuration0)
+            NewLeadPointInput newLeadPointInput = new(closeShapeTool1, camshapeTool0, list0, leadPointValidityInput_, null, configuration0)
             {
                 BevelType = BevelCuttingType.Side,
                 OriginalSideCloseShape = closeShapeTool0,
-                IsAllowedToValidate = true,
-                TargetCamShape = camshapeTool0,
-                TargetShape = closeShapeTool1
+                IsAllowedToValidate = true
             };
             newLeadPointInput.Validity.IsCheckIntersectionWithOtherShapes = !bool0;
-            newLeadPointInput.NestedShapes = list0;
             try
             {
                 MOldLeadPoint = lastCutCloseShapeLeadPoint0;
                 LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint = new(newLeadPointInput, bool0);
                 MOldLeadPoint = null;
-                if (lastCutCloseShapeLeadPoint != null)
-                {
-                    lastCutCloseShapeLeadPoint.OriginalDrawObject = closeShapeTool0;
-                }
+                lastCutCloseShapeLeadPoint.OriginalDrawObject = closeShapeTool0;
                 return lastCutCloseShapeLeadPoint;
             }
             catch (LeadPointFailedException)

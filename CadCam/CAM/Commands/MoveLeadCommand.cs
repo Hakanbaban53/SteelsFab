@@ -5,8 +5,9 @@ using System.Threading.Tasks;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class MoveLeadCommand : BaseCommand
     {
@@ -62,7 +63,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            ShapeFinder.Class2133? @class = ShapeFinder.smethod_9(wPFCamCanvas, unitPoint_1);
+            ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(wPFCamCanvas, unitPoint_1);
             if (@class == null)
             {
                 return;
@@ -525,7 +526,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            LeadPoint leadPoint = toolPath_0.FindLeadPointByCloseShapeID(closeShapeTool.Id, BevelCuttingType.Side);
+            LeadPoint? leadPoint = toolPath_0.FindLeadPointByCloseShapeID(closeShapeTool.Id, BevelCuttingType.Side);
             if (leadPoint == null)
             {
                 return;

@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class DeleteLeadCommand : BaseCommand
     {

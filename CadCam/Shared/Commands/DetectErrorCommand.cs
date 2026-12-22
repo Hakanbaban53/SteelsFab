@@ -4,7 +4,7 @@ using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public class DetectErrorCommand : ErrorBaseCommand
     {

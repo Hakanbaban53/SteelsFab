@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class UcLeadLengthInputDialog : PropertyDialogPanel
     {
         [field: CompilerGenerated]
-        private LeadLengthInputParam _LeadLengthInputParam
+        private LeadLengthInputParam LeadLengthInputParam
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public UcLeadLengthInputDialog(LeadLengthInputParam leadLengthInputParam1) : this()
         {
-            _LeadLengthInputParam = leadLengthInputParam1;
+            LeadLengthInputParam = leadLengthInputParam1;
         }
 
         public override void SetPropertyNameAndDescription(string controlName)
@@ -39,7 +39,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void UcTextToolsInputDialog_Loaded(object sender, RoutedEventArgs e)
         {
-            DataContext = _LeadLengthInputParam;
+            DataContext = LeadLengthInputParam;
             Configuration configuration = Configuration.GetConfiguration();
             tbMeasurementUnit.Text = configuration.MeasurementUnit.ToString().ToUpper(System.Globalization.CultureInfo.CurrentCulture);
             FocusControl(txtLeadLength);

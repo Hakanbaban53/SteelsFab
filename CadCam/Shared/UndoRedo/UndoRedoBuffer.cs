@@ -264,7 +264,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             if (_canCapture && _isCommandBunchStarted)
             {
                 _isCommandBunchStarted = false;
-                method_1();
+                Method_1();
             }
         }
 
@@ -282,11 +282,11 @@ namespace SteelsCAM.CadCam.UndoRedo
                     _commandBunchBuffer.Reverse();
                 }
                 AddCommand(new UndoRedoBunch(_commandBunchBuffer));
-                method_1();
+                Method_1();
             }
         }
 
-        private void method_1()
+        private void Method_1()
         {
             _commandBunchBuffer = [];
         }

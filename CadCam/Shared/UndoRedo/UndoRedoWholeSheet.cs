@@ -17,59 +17,44 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
-            return Method0(canvas) && method_1(canvas as CamCanvas);
+            return canvas is CamCanvas camCanvas && RestoreSheet(camCanvas, undo: true);
         }
 
         public bool DoRedo(ICanvas canvas)
         {
-            return Method0(canvas) && Method2(canvas as CamCanvas);
+            return canvas is CamCanvas camCanvas && RestoreSheet(camCanvas, undo: false);
         }
 
-        private static bool Method0(ICanvas icanvas_0)
+        private bool RestoreSheet(CamCanvas canvas, bool undo)
         {
-            return icanvas_0 is not null and CamCanvas;
-        }
-
-        private bool method_1(CamCanvas wpfcamCanvas_0)
-        {
-            return Method3(bool_0: true, wpfcamCanvas_0);
-        }
-
-        private bool Method2(CamCanvas wpfcamCanvas_0)
-        {
-            return Method3(bool_0: false, wpfcamCanvas_0);
-        }
-
-        private bool Method3(bool bool_0, CamCanvas wpfcamCanvas_0)
-        {
-            if (wpfcamCanvas_0 != null && !string.IsNullOrEmpty(_OldSheetInfoPath))
+            if (!string.IsNullOrEmpty(_OldSheetInfoPath))
             {
-                using (new OverrideCursor(wpfcamCanvas_0))
+                using (new OverrideCursor(canvas))
                 {
-                    SheetInfo sheetInfo = SheetHelper.LoadSheet(_OldSheetInfoPath);
+                    SheetInfo? sheetInfo = SheetHelper.LoadSheet(_OldSheetInfoPath);
                     if (sheetInfo == null)
                     {
                         return false;
                     }
-                    string currentSheetName = wpfcamCanvas_0.CurrentSheetName;
+                    string currentSheetName = canvas.CurrentSheetName;
                     string fileName = SheetHelper.GetFileName();
-                    _ = SheetHelper.SaveSheet(wpfcamCanvas_0, fileName);
-                    SheetHelper.LoadCanvasFromSheetInfo(sheetInfo, wpfcamCanvas_0, bool0: true);
-                    ManualNesting.SetSheetRectange(wpfcamCanvas_0);
+                    _ = SheetHelper.SaveSheet(canvas, fileName);
+                    SheetHelper.LoadCanvasFromSheetInfo(sheetInfo, canvas, bool0: true);
+                    ManualNesting.SetSheetRectange(canvas);
                     _OldSheetInfoPath = string.Empty;
-                    wpfcamCanvas_0.DataModel.UndoRedoBuffer.EnableCapture();
-                    if (bool_0)
+                    canvas.DataModel.UndoRedoBuffer.EnableCapture();
+                    if (undo)
                     {
-                        wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddRedoCommand(new UndoRedoWholeSheet(fileName));
+                        canvas.DataModel.UndoRedoBuffer.AddRedoCommand(new UndoRedoWholeSheet(fileName));
                     }
                     else
                     {
-                        wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddUndoCommand(new UndoRedoWholeSheet(fileName));
+                        canvas.DataModel.UndoRedoBuffer.AddUndoCommand(new UndoRedoWholeSheet(fileName));
                     }
-                    if (wpfcamCanvas_0.SelectedPanel != null)
+                    if (canvas.SelectedPanel != null)
                     {
-                        wpfcamCanvas_0.SelectedPanel.UpdateSheetSize(sheetInfo.SheetSize);
-                        wpfcamCanvas_0.SelectedPanel.SetDynamicSheetImage();
+                        canvas.SelectedPanel.UpdateSheetSize(sheetInfo.SheetSize);
+                        canvas.SelectedPanel.SetDynamicSheetImage();
                     }
                     File.Delete(currentSheetName);
                 }

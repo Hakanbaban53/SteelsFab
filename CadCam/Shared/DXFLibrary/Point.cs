@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
-    public class Point : Entity
+    internal class Point : Entity
     {
         private static readonly int[] SupportedGroupCodes = [39, 10, 20, 30, 50, 210, 220, 230];
 
@@ -66,9 +66,9 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         public Point(string string3, double double6, double double7, double double8, short short1, double double9, double double10, double double11)
             : this(string3, double6, double7, double8, short1)
         {
-            _ = AddGroup(new Data(210, double9));
-            _ = AddGroup(new Data(220, double10));
-            _ = AddGroup(new Data(230, double11));
+            _ = AddGroup(new DxfGroup(210, double9));
+            _ = AddGroup(new DxfGroup(220, double10));
+            _ = AddGroup(new DxfGroup(230, double11));
         }
 
         public Point(string string3, double double6, double double7, double double8, short short1)

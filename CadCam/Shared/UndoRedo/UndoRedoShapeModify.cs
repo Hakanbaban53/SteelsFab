@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         public bool DoRedo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            return method_1(canvas.DataModel);
+            return Method_1(canvas.DataModel);
         }
 
         private bool Method0(IModel imodel_0)
@@ -53,7 +53,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             return false;
         }
 
-        private bool method_1(IModel imodel_0)
+        private bool Method_1(IModel imodel_0)
         {
             if (_modifiedShapes.Count > 0)
             {
@@ -75,7 +75,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         private static CAMShapeTool Smethod0(IModel imodel_0, string string_0)
         {
-            return imodel_0.DrawingObjects.Find(idrawObject_0 => idrawObject_0 is CAMShapeTool && (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
+            return imodel_0.DrawingObjects.Find(idrawObject_0 => idrawObject_0 is CAMShapeTool camShapeTool && camShapeTool.UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
         }
 
         private static CloseShapeTool? Smethod1(IModel imodel_0, string string_0, string string_1)

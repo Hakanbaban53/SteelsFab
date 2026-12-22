@@ -512,11 +512,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 {
                     return true;
                 }
-                if (leadSettings_2.OuterLeadInArcLength != leadSettings_3.OuterLeadInArcLength)
-                {
-                    return true;
-                }
-                return leadSettings_2.OuterLeadInArcRadius != leadSettings_3.OuterLeadInArcRadius || leadSettings_2.OuterLeadInLength != leadSettings_3.OuterLeadInLength || leadSettings_2.OuterLeadOutAngle != leadSettings_3.OuterLeadOutAngle || leadSettings_2.OuterLeadOutArcLength != leadSettings_3.OuterLeadOutArcLength || leadSettings_2.OuterLeadOutArcRadius != leadSettings_3.OuterLeadOutArcRadius || leadSettings_2.OuterLeadOutLength != leadSettings_3.OuterLeadOutLength;
+                return leadSettings_2.OuterLeadInArcLength != leadSettings_3.OuterLeadInArcLength
+                    || leadSettings_2.OuterLeadInArcRadius != leadSettings_3.OuterLeadInArcRadius
+                    || leadSettings_2.OuterLeadInLength != leadSettings_3.OuterLeadInLength
+                    || leadSettings_2.OuterLeadOutAngle != leadSettings_3.OuterLeadOutAngle
+                    || leadSettings_2.OuterLeadOutArcLength != leadSettings_3.OuterLeadOutArcLength
+                    || leadSettings_2.OuterLeadOutArcRadius != leadSettings_3.OuterLeadOutArcRadius
+                    || leadSettings_2.OuterLeadOutLength != leadSettings_3.OuterLeadOutLength;
             }
             return false;
         }

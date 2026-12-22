@@ -7,7 +7,7 @@ using SteelsCAM.CadCam;
 
 internal class Class1276
 {
-    public static bool smethod_0(string string_0)
+    public static bool Smethod_0(string string_0)
     {
         string_0 = string_0.ToLowerInvariant();
         return string_0 switch

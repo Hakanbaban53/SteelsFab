@@ -5,8 +5,9 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class DeleteMicroJointAllCommand : BaseCommand
     {
@@ -39,11 +40,11 @@ namespace SteelsCAM.CadCam.Command
             List<IDrawObject> list = [.. wPFCamCanvas.DataModel.SelectedObjects.Where(idrawObject_0 => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension)];
             foreach (CAMShapeTool item in list.Cast<CAMShapeTool>())
             {
-                bool flag = method_1(wPFCamCanvas, item, item.CAMShapeParam.ClosedShapeOuterLayer);
+                bool flag = Method_1(wPFCamCanvas, item, item.CAMShapeParam.ClosedShapeOuterLayer);
                 List<CloseShapeTool> closedShapeInnerObjects = item.CAMShapeParam.ClosedShapeInnerObjects;
                 foreach (CloseShapeTool item2 in closedShapeInnerObjects)
                 {
-                    bool flag2 = method_1(wPFCamCanvas, item, item2);
+                    bool flag2 = Method_1(wPFCamCanvas, item, item2);
                     if (!flag)
                     {
                         flag = flag2;
@@ -59,7 +60,7 @@ namespace SteelsCAM.CadCam.Command
             wPFCamCanvas.DoInvalidate();
         }
 
-        private bool method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0)
+        private bool Method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0)
         {
             bool flag;
             if (!(flag = MicroJointHelper.HasMicroJoint(closeShapeTool_0)))
@@ -150,7 +151,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 if (list.Count == 1 && list.First().ObjectType == CommonEnums.eShape.Arc)
                 {
-                    CircleTool circleTool = ArcHelper.ConvertArcToCircle(list.First() as ArcTool);
+                    CircleTool? circleTool = ArcHelper.ConvertArcToCircle(list.First() as ArcTool);
                     if (circleTool != null)
                     {
                         circleTool.Id = list.First().Id;
@@ -175,7 +176,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return flag2;
             }
-            MicroJointHelper.smethod_3(closeShapeTool_0, wpfcamCanvas_0.ToolPath);
+            MicroJointHelper.Smethod_3(closeShapeTool_0, wpfcamCanvas_0.ToolPath);
             UndoRedoMicroJoint iundoRedoBase_ = new(camshapeTool_0.UniqueID, closeShapeTool_0.Id, list, list_);
             CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(iundoRedoBase_);
             return flag2;

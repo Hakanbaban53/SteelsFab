@@ -9,8 +9,9 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class GenerateLXDCommand : GenerateFileBaseCommand
     {
@@ -273,7 +274,7 @@ namespace SteelsCAM.CadCam.Command
                 double double_1 = (bevelCuttingType0 == BevelCuttingType.Top) ? ibevel0.TopAngle : ibevel0.BottomAngle;
                 double_1 = BevelDAngleRange.ValidateDAngle(double_1);
                 string result = string.Empty;
-                if (ibevel0 != null && double_1 != 0.0)
+                if (double_1 != 0.0)
                 {
                     double num = double0;
                     double num2 = double_1;

@@ -104,7 +104,7 @@ namespace SteelsCAM.CadCam
             return OvalParam.StartPoint;
         }
 
-        public override Entity GetDXFEntity()
+        internal override Entity GetDXFEntity()
         {
             List<UnitPoint[]> list = [.. OvalParam.DrawingObjects.Select(idrawObject_0 => idrawObject_0.GetPolylinePoints(isAllPoints: true))];
             List<UnitPoint> list_0 = [];
@@ -114,7 +114,7 @@ namespace SteelsCAM.CadCam
             return polyLine.GetDXFEntity();
         }
 
-        public List<Entity> GetAllDXFEntity()
+        internal List<Entity> GetAllDXFEntity()
         {
             return [.. OvalParam.DrawingObjects.Select(idrawObject_0 => idrawObject_0.GetDXFEntity()).OfType<Entity>()];
         }

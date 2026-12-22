@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam
 {
     public class ContourErrorParameter : IShapeParameter
     {
-        private Avalonia.Media.Geometry overlayGeometry;
+        private Avalonia.Media.Geometry? overlayGeometry;
 
         public IDrawObject OuterDrawingObject { get; protected set; }
 
@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam
 
         public List<IDrawObject> ErrorDrawingObjects { get; protected set; }
 
-        internal Avalonia.Media.Geometry OverlayGeometry =>
+        internal Avalonia.Media.Geometry? OverlayGeometry =>
             OuterDrawingObject == null ? null : overlayGeometry ??= CanvasContour.CreateGeometry(OuterDrawingObject);
 
         public override UnitPoint[] Points

@@ -5,14 +5,15 @@ using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public abstract class DimensionBaseCommand : BaseCommand
     {
         protected DrawingProperties propertyDialog;
 
-        protected CompositeDimensionTool newDimensionTool;
+        protected CompositeDimensionTool? newDimensionTool;
 
         [field: CompilerGenerated]
         public CompositeDimensionTool ExistingObject
@@ -92,7 +93,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else if (wpfcommonCanvas1 is CamCanvas camCanvas)
                 {
-                    return ShapeFinder.smethod_9(camCanvas, unitPoint1)?.CAMShapeTool_0;
+                    return ShapeFinder.Smethod_9(camCanvas, unitPoint1)?.CAMShapeTool_0;
                 }
                 return null;
             }
@@ -118,6 +119,30 @@ namespace SteelsCAM.CadCam.Command
                                     case CommonEnums.eShape.CAMShape:
                                     case CommonEnums.eShape.JoinTool:
                                         return GetChildDrawingObject(unitPoint1, drawObject2, wpfcommonCanvas1);
+                                    case CommonEnums.eShape.Line or CommonEnums.eShape.Circle or
+                                        CommonEnums.eShape.Arc or CommonEnums.eShape.Ellipse or
+                                        CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or
+                                        CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CuttingTool or
+                                        CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or
+                                        CommonEnums.eShape.BezierCurve or CommonEnums.eShape.PolyBezierCurve or
+                                        CommonEnums.eShape.Remnant or CommonEnums.eShape.Curve or
+                                        CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or
+                                        CommonEnums.eShape.Spline or CommonEnums.eShape.MText or
+                                        CommonEnums.eShape.RectangleUsingHeightWidth or
+                                        CommonEnums.eShape.RectangleUsingStartPointEndPoint or
+                                        CommonEnums.eShape.LineUsingInputDialog or
+                                        CommonEnums.eShape.CircleUsingInputDialog or
+                                        CommonEnums.eShape.PolygonUsingInputDialog or
+                                        CommonEnums.eShape.EllipseUsingInputDialog or CommonEnums.eShape.ErrorTool or
+                                        CommonEnums.eShape.Point or CommonEnums.eShape.Oval or
+                                        CommonEnums.eShape.RadiusSlot or CommonEnums.eShape.CommonCutGuide or
+                                        CommonEnums.eShape.CommonCutLeadGuide or
+                                        CommonEnums.eShape.CommonCutLeadDirectionGuide or CommonEnums.eShape.Square or
+                                        CommonEnums.eShape.EquilateralTriangle or CommonEnums.eShape.Triangle or
+                                        CommonEnums.eShape.IrregularShape or CommonEnums.eShape.Image or
+                                        CommonEnums.eShape.TextMark:
+                                    default:
+                                        break;
                                 }
                             }
                             return drawObject2;
@@ -125,7 +150,7 @@ namespace SteelsCAM.CadCam.Command
                     case CAMShapeTool camShape when camShape.ObjectType == CommonEnums.eShape.CAMShape:
                         {
                             CAMShapeTool cAMShapeTool = camShape;
-                            IDrawObject? drawObject = method_1(unitPoint1, cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, wpfcommonCanvas1);
+                            IDrawObject? drawObject = Method_1(unitPoint1, cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, wpfcommonCanvas1);
                             if (drawObject != null)
                             {
                                 return drawObject;
@@ -139,7 +164,7 @@ namespace SteelsCAM.CadCam.Command
                                     return null;
                                 }
                                 CloseShapeTool closeShapeTool_ = closedShapeInnerObjects[num];
-                                drawObject = method_1(unitPoint1, closeShapeTool_, wpfcommonCanvas1);
+                                drawObject = Method_1(unitPoint1, closeShapeTool_, wpfcommonCanvas1);
                                 if (drawObject != null)
                                 {
                                     break;
@@ -198,7 +223,7 @@ namespace SteelsCAM.CadCam.Command
             return drawObject;
         }
 
-        private static IDrawObject? method_1(UnitPoint unitPoint_1, CloseShapeTool? closeShapeTool_0, CommonCanvas wpfcommonCanvas_1)
+        private static IDrawObject? Method_1(UnitPoint unitPoint_1, CloseShapeTool? closeShapeTool_0, CommonCanvas wpfcommonCanvas_1)
         {
             if (closeShapeTool_0 == null)
             {
@@ -218,7 +243,7 @@ namespace SteelsCAM.CadCam.Command
             return drawObject ?? null;
         }
 
-        private static IDrawObject? Method2(UnitPoint unitPoint_1, CloseShapeTool closeShapeTool_0, CommonCanvas wpfcommonCanvas_1)
+        private static IDrawObject? Method2(UnitPoint unitPoint_1, CloseShapeTool? closeShapeTool_0, CommonCanvas wpfcommonCanvas_1)
         {
             return closeShapeTool_0 == null ? null : Method0(unitPoint_1, wpfcommonCanvas_1, closeShapeTool_0.CloseShapeParam.DrawingObjects);
         }

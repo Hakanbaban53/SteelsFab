@@ -6,7 +6,7 @@ using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public class ExportDxfCommand : GenerateFileBaseCommand
     {

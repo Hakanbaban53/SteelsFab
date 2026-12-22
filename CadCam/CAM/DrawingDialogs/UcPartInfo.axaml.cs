@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcPartInfo : UserControl
     {
-        private INotifyPropertyChanged observedPart;
+        private INotifyPropertyChanged? observedPart;
         private IPartInfo GenericPartInfo => DataContext as IPartInfo;
 
         public event Action<IPartInfo>? PartSelected;
@@ -62,7 +62,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             RefreshPreview();
         }
 
-        private void ObservePart(INotifyPropertyChanged part)
+        private void ObservePart(INotifyPropertyChanged? part)
         {
             if (observedPart != null)
             {
@@ -129,7 +129,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             SetPreview(bitmap, shapes is not { Count: > 0 });
         }
 
-        private void SetPreview(Bitmap bitmap, bool showNoData)
+        private void SetPreview(Bitmap? bitmap, bool showNoData)
         {
             Bitmap? previous = imgPreviewCanvas.Source as Bitmap;
             imgPreviewCanvas.Source = bitmap;

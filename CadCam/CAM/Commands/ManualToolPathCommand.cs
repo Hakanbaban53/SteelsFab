@@ -3,8 +3,9 @@ using System.Linq;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class ManualToolPathCommand : BaseCommand
     {
@@ -37,7 +38,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            ShapeFinder.Class2133? @class = ShapeFinder.smethod_9(wPFCamCanvas, unitPoint1, bool_0: false, bool_1: true);
+            ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(wPFCamCanvas, unitPoint1, bool_0: false, bool_1: true);
             if (@class == null)
             {
                 return;
@@ -60,12 +61,12 @@ namespace SteelsCAM.CadCam.Command
             bool flag;
             if (num < 0)
             {
-                flag = (!Method0(@class)) ? LeadHelper.SetLeadPointManuallyAsPerSequence(iDrawObject_, cAMShapeTool_, unitPoint1, wPFCamCanvas, boolean_) : method_1(wPFCamCanvas, @class.CAMShapeTool_0, null, unitPoint1);
+                flag = (!Method0(@class)) ? LeadHelper.SetLeadPointManuallyAsPerSequence(iDrawObject_, cAMShapeTool_, unitPoint1, wPFCamCanvas, boolean_) : Method_1(wPFCamCanvas, @class.CAMShapeTool_0, null, unitPoint1);
             }
             else
             {
                 LeadPoint leadPoint2 = wPFCamCanvas.ToolPath[num];
-                flag = (!Method0(@class)) ? LeadHelper.SetLeadPointManuallyAsPerSequence(leadPoint2.OriginalDrawObject, cAMShapeTool_, unitPoint1, wPFCamCanvas, boolean_) : method_1(wPFCamCanvas, @class.CAMShapeTool_0, leadPoint2, unitPoint1);
+                flag = (!Method0(@class)) ? LeadHelper.SetLeadPointManuallyAsPerSequence(leadPoint2.OriginalDrawObject, cAMShapeTool_, unitPoint1, wPFCamCanvas, boolean_) : Method_1(wPFCamCanvas, @class.CAMShapeTool_0, leadPoint2, unitPoint1);
             }
             wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             wPFCamCanvas.DoInvalidate();
@@ -81,7 +82,7 @@ namespace SteelsCAM.CadCam.Command
             return class2133_0.CAMShapeTool_0.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && !class2133_0.Boolean_0 && !CutEdgeNotCutEdgeHelper.Smethod2(class2133_0.IDrawObject_0 as CloseShapeTool);
         }
 
-        private static bool method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, LeadPoint leadPoint_0, UnitPoint unitPoint_1)
+        private static bool Method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, LeadPoint? leadPoint_0, UnitPoint unitPoint_1)
         {
             ToolPath toolPath = wpfcamCanvas_0.ToolPath;
             List<CAMShapeTool> currentCamShapes = wpfcamCanvas_0.GetCurrentCamShapes();
@@ -98,7 +99,7 @@ namespace SteelsCAM.CadCam.Command
                     NewLeadPointManuallyInput newLeadPointInput_ = new(null, camshapeTool_0, currentCamShapes, leadPointValidityInput, null, wpfcamCanvas_0.ConfigurationSettings, unitPoint_1);
                     List<CAMShapeTool> source = [.. currentCamShapes.Where(cAMShapeTool3 => cAMShapeTool3.CommoncutGroupId == camshapeTool_0.CommoncutGroupId)];
                     List<CloseShapeTool> list_ = [.. source.Select(cAMShapeTool3 => cAMShapeTool3.CAMShapeParam.ClosedShapeOuterLayer)];
-                    LeadPoint leadPoint = LeadHelper.Smethod35(newLeadPointInput_, list_, UnitPoint.Empty, wpfcamCanvas_0);
+                    LeadPoint? leadPoint = LeadHelper.Smethod35(newLeadPointInput_, list_, UnitPoint.Empty, wpfcamCanvas_0);
                     if (leadPoint != null)
                     {
                         toolPath.Add(leadPoint);

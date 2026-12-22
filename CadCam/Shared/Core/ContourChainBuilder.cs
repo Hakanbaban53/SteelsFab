@@ -96,7 +96,7 @@ namespace SteelsCAM.CadCam
         public CloseShapeTestResult IsCloseShape(double double1, QuadrantMatrix quadrantMatrix0)
         {
             System.ArgumentNullException.ThrowIfNull(quadrantMatrix0);
-            return quadrantMatrix0.Quadrants.IsNullOrEmpty() ? new CloseShapeTestResult() : method_1(double1, quadrantMatrix0);
+            return quadrantMatrix0.Quadrants.IsNullOrEmpty() ? new CloseShapeTestResult() : Method_1(double1, quadrantMatrix0);
         }
 
         public List<List<IDrawObject>> GetContours(bool bool0, double double1, QuadrantMatrix quadrantMatrix0, CancellationToken cancellationToken0)
@@ -140,17 +140,17 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        public List<CloseShapeTool> GetCloseShapes(List<IDrawObject> list1)
+        public List<CloseShapeTool> GetCloseShapes(IReadOnlyList<IDrawObject> list1)
         {
             return GetCloseShapes(Configuration.GetConfiguration().ToleranceValue, list1);
         }
 
-        public List<CloseShapeTool> GetCloseShapes(double double1, List<IDrawObject> list1)
+        public List<CloseShapeTool> GetCloseShapes(double double1, IReadOnlyList<IDrawObject> list1)
         {
             return GetCloseShapes(double1, bool0: false, bool1: false, list1);
         }
 
-        public List<CloseShapeTool> GetCloseShapes(double double1, bool bool0, bool bool1, List<IDrawObject> list1)
+        public List<CloseShapeTool> GetCloseShapes(double double1, bool bool0, bool bool1, IReadOnlyList<IDrawObject> list1)
         {
             List<IDrawObject> ienumerable_ = list1.ExcludeDrawingObjects(CommonEnums.eShape.Dimension, CommonEnums.eShape.Insert, CommonEnums.eShape.MText);
             if (!bool0)
@@ -176,11 +176,11 @@ namespace SteelsCAM.CadCam
 
         private List<CloseShapeTool>? Method0(double double_1, QuadrantMatrix quadrantMatrix_0)
         {
-            CloseShapeTestResult closeShapeTestResult = method_1(double_1, quadrantMatrix_0);
+            CloseShapeTestResult closeShapeTestResult = Method_1(double_1, quadrantMatrix_0);
             return closeShapeTestResult.IsPassed ? closeShapeTestResult.CloseShapes : null;
         }
 
-        private CloseShapeTestResult method_1(double double_1, QuadrantMatrix quadrantMatrix_0)
+        private CloseShapeTestResult Method_1(double double_1, QuadrantMatrix quadrantMatrix_0)
         {
             CloseShapeTestResult closeShapeTestResult = new();
             dictionary_0 = [];

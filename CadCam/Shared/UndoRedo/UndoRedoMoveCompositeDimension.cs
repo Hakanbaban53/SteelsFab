@@ -29,6 +29,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         public UndoRedoMoveCompositeDimension(UnitPoint unitPoint0, IReadOnlyList<CompositeDimensionTool> list0)
             : this(unitPoint0)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             foreach (CompositeDimensionTool item in list0)
             {
                 _Dimensions.Add(item, Method2(item));
@@ -53,7 +54,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             }
             foreach (KeyValuePair<CompositeDimensionTool, List<DimensionOwnerDetail>> dimension in _Dimensions)
             {
-                method_1(unitPoint_0, dimension.Value);
+                Method_1(unitPoint_0, dimension.Value);
                 dimension.Key.MoveDimension(unitPoint_0, dimension.Value);
                 dimension.Key.UpdateInRTree();
             }
@@ -61,7 +62,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             return true;
         }
 
-        private static void method_1(UnitPoint unitPoint_0, List<DimensionOwnerDetail> list_0)
+        private static void Method_1(UnitPoint unitPoint_0, List<DimensionOwnerDetail> list_0)
         {
             if (list_0.IsNullOrEmpty())
             {

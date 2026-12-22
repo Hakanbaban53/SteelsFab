@@ -1,16 +1,16 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcEditEllipseInputControl : UcEllipseInputControlBase
     {
         [field: CompilerGenerated]
-        private CommandEnums.CommandStatusExtended _CommandStatus
+        private CommandEnums.CommandStatusExtended CommandStatus
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -31,11 +31,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
         {
             DataContext = this;
-            if (_CommandStatus == CommandEnums.CommandStatusExtended.Step2)
+            if (CommandStatus == CommandEnums.CommandStatusExtended.Step2)
             {
                 _ = txtYRadius.Focus();
             }
-            else if (_CommandStatus == CommandEnums.CommandStatusExtended.Step3)
+            else if (CommandStatus == CommandEnums.CommandStatusExtended.Step3)
             {
                 _ = txtXRadius.Focus();
             }
@@ -105,7 +105,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 case CommandEnums.CommandStatusExtended.Step2:
                     {
-                        Control focusedElement2 = GetFocusedElement();
+                        Control? focusedElement2 = GetFocusedElement();
                         if (focusedElement2 != null && focusedElement2.Equals(txtYRadius))
                         {
                             MoveFocus(txtYRadius, txtXRadius, CanMoveFocusFromYRadius(txtYRadius));
@@ -114,7 +114,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     }
                 case CommandEnums.CommandStatusExtended.Step3:
                     {
-                        Control focusedElement = GetFocusedElement();
+                        Control? focusedElement = GetFocusedElement();
                         if (focusedElement != null && focusedElement.Equals(txtXRadius))
                         {
                             OnXRadiusLostFocus(txtXRadius);
@@ -134,12 +134,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public override void OnMouseLeftButtonDown(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject)
         {
-            _CommandStatus = commandStatus;
+            CommandStatus = commandStatus;
             CenterPoint.SetPoint(mousePoint.X, mousePoint.Y);
             UpdateControl(commandStatus);
         }
 
-        public override UnitPoint GetMousePoint(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject)
+        public override UnitPoint GetMousePoint(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject? drawingObject)
         {
             switch (commandStatus)
             {
@@ -200,7 +200,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            method_1(bool_1: true);
+            Method_1(bool_1: true);
             Method0(false);
             switch (commandStatus)
             {
@@ -234,7 +234,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             IsVisible = visible;
         }
 
-        private void method_1(bool bool_1)
+        private void Method_1(bool bool_1)
         {
             txtCenterPointX.IsEnabled = bool_1;
             txtCenterPointY.IsEnabled = bool_1;

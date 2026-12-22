@@ -50,7 +50,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             {
                 if (settings.ShowTotalCutList || settings.ShowTotalJobList)
                 {
-                    _ = class2230_0.method_1(bool_0: true);
+                    _ = class2230_0.Method_1(bool_0: true);
                     AppendJobSummary(report, sheetData, settings);
                 }
 
@@ -58,7 +58,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 for (int i = 0; i < report.Content.Count; i++)
                 {
                     _ = i == 0 && !settings.ShowTotalCutList && !settings.ShowTotalJobList
-                        ? class2230_0.method_1(bool_0: true) : class2230_0.method_4();
+                        ? class2230_0.Method_1(bool_0: true) : class2230_0.Method_4();
                     AppendSheet(report, settings, sheetData, i);
                 }
 
@@ -90,7 +90,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     string fileName = PdfHelper.GenerateFileNameOnly(nameSettings, stem, i, multipleSheets) + ".xlsx";
                     if (!WriteWorkbook(System.IO.Path.Combine(directory, fileName), GetLogo(report), sheetData =>
                     {
-                        _ = class2230_0.method_1(bool_0: true);
+                        _ = class2230_0.Method_1(bool_0: true);
                         AppendSheet(report, settings, sheetData, sheetIndex);
                     }))
                     {
@@ -123,7 +123,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
         {
             return WriteWorkbook(GetSummaryPath(path, nameSettings, "JobSummary"), GetLogo(report), sheetData =>
             {
-                _ = class2230_0.method_1(bool_0: true);
+                _ = class2230_0.Method_1(bool_0: true);
                 if (settings.ShowTotalCutList || settings.ShowTotalJobList)
                 {
                     AppendJobSummary(report, sheetData, settings);
@@ -135,7 +135,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
         {
             return WriteWorkbook(GetSummaryPath(path, nameSettings, "BevelSummary"), GetLogo(report), sheetData =>
             {
-                _ = class2230_0.method_1(bool_0: true);
+                _ = class2230_0.Method_1(bool_0: true);
                 Method11(report, sheetData, bool_1: true);
             });
         }
@@ -170,11 +170,11 @@ namespace SteelsCAM.CadCam.CAM.Reports
 
             try
             {
-                AtomicUserFile.Replace(path, output =>
+                AtomicUserFile.Replace(path, FileAccess.ReadWrite, output =>
                 {
                     using SpreadsheetDocument document = SpreadsheetDocument.Create(output, SpreadsheetDocumentType.Workbook);
                     WorkbookPart workbookPart = document.AddWorkbookPart();
-                    Method0(workbookPart);
+                    Workbook workbook = Method0(workbookPart);
                     AddStyles(workbookPart);
                     WorksheetPart worksheetPart = workbookPart.AddNewPart<WorksheetPart>("rId1");
                     Worksheet worksheet = Method2();
@@ -195,7 +195,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                         worksheet.Append(Method22());
                     }
 
-                    workbookPart.Workbook.Save();
+                    workbook.Save();
                 });
                 return true;
             }
@@ -220,7 +220,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             return text;
         }
 
-        private static void Method0(WorkbookPart workbookPart_0)
+        private static Workbook Method0(WorkbookPart workbookPart_0)
         {
             Workbook workbook = new();
             workbook.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
@@ -246,6 +246,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             workbook.Append(bookViews);
             workbook.Append(sheets);
             workbookPart_0.Workbook = workbook;
+            return workbook;
         }
 
         private static void AddStyles(WorkbookPart workbookPart_0)
@@ -1102,19 +1103,19 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 DyDescent = 0.25
             };
             Row row2 = row;
-            row2.Append(Method27(class2230_0.method_0(), 1, Method33("CUSTOMER_NAME")));
-            row2.Append(Method27(class2230_0.method_3(), 3, nestingReportHeader_0.CustomerName));
-            row2.Append(Method26(class2230_0.method_3(), 3));
-            row2.Append(Method26(class2230_0.method_3(), 3));
-            row2.Append(Method27(class2230_0.method_3(), 1, Method33("MACHINE_TYPE")));
-            row2.Append(Method27(class2230_0.method_3(), 3, nestingReportHeader_0.MachineName));
-            row2.Append(Method27(class2230_0.method_3(), 1, Method33("FILE_NAME")));
-            row2.Append(Method27(class2230_0.method_3(), 3, nestingReportHeader_0.FileName));
-            row2.Append(Method26(class2230_0.method_3(), 3));
-            row2.Append(Method26(class2230_0.method_3(), 3));
+            row2.Append(Method27(class2230_0.Method_0(), 1, Method33("CUSTOMER_NAME")));
+            row2.Append(Method27(class2230_0.Method_3(), 3, nestingReportHeader_0.CustomerName));
+            row2.Append(Method26(class2230_0.Method_3(), 3));
+            row2.Append(Method26(class2230_0.Method_3(), 3));
+            row2.Append(Method27(class2230_0.Method_3(), 1, Method33("MACHINE_TYPE")));
+            row2.Append(Method27(class2230_0.Method_3(), 3, nestingReportHeader_0.MachineName));
+            row2.Append(Method27(class2230_0.Method_3(), 1, Method33("FILE_NAME")));
+            row2.Append(Method27(class2230_0.Method_3(), 3, nestingReportHeader_0.FileName));
+            row2.Append(Method26(class2230_0.Method_3(), 3));
+            row2.Append(Method26(class2230_0.Method_3(), 3));
             list_1.Add("B" + class2230_0.Int32_0 + ":D" + class2230_0.Int32_0);
             list_1.Add("H" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
-            _ = class2230_0.method_1(bool_0: true);
+            _ = class2230_0.Method_1(bool_0: true);
             Row row3 = new()
             {
                 RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -1127,17 +1128,17 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 DyDescent = 0.25
             };
             Row row4 = row3;
-            row4.Append(Method27(class2230_0.method_0(), 1, Method33("SHEET_SIZE")));
-            row4.Append(Method27(class2230_0.method_3(), 2, ReportHelper.AppendUnit((nestingReportHeader_0.SheetWidth.ToString("#.##", CultureInfo.CurrentCulture).Replace(" ", "", StringComparison.Ordinal) + "X" + nestingReportHeader_0.SheetHeight.ToString("#.##", CultureInfo.CurrentCulture)).Replace(" ", "", StringComparison.Ordinal))));
-            row4.Append(Method27(class2230_0.method_3(), 1, Method33("REPEAT_SHEET_NO")));
-            row4.Append(Method28(class2230_0.method_3(), 2, CellValues.Number, nestingReportHeader_0.Repeats.ToString(CultureInfo.CurrentCulture)));
-            row4.Append(Method27(class2230_0.method_3(), 1, ReportHelper.AppendUnitV2(Method33("THICKNESS"))));
-            row4.Append(Method27(class2230_0.method_3(), 2, nestingReportHeader_0.SheetThickness));
-            row4.Append(Method27(class2230_0.method_3(), 1, Method33("AMPERAGE")));
-            row4.Append(Method27(class2230_0.method_3(), 2, nestingReportHeader_0.SheetAmperage));
-            row4.Append(Method27(class2230_0.method_3(), 1, Method33("MATERIAL")));
-            row4.Append(Method27(class2230_0.method_3(), 2, nestingReportHeader_0.SheetMaterial));
-            _ = class2230_0.method_1(bool_0: true);
+            row4.Append(Method27(class2230_0.Method_0(), 1, Method33("SHEET_SIZE")));
+            row4.Append(Method27(class2230_0.Method_3(), 2, ReportHelper.AppendUnit((nestingReportHeader_0.SheetWidth.ToString("#.##", CultureInfo.CurrentCulture).Replace(" ", "", StringComparison.Ordinal) + "X" + nestingReportHeader_0.SheetHeight.ToString("#.##", CultureInfo.CurrentCulture)).Replace(" ", "", StringComparison.Ordinal))));
+            row4.Append(Method27(class2230_0.Method_3(), 1, Method33("REPEAT_SHEET_NO")));
+            row4.Append(Method28(class2230_0.Method_3(), 2, CellValues.Number, nestingReportHeader_0.Repeats.ToString(CultureInfo.CurrentCulture)));
+            row4.Append(Method27(class2230_0.Method_3(), 1, ReportHelper.AppendUnitV2(Method33("THICKNESS"))));
+            row4.Append(Method27(class2230_0.Method_3(), 2, nestingReportHeader_0.SheetThickness));
+            row4.Append(Method27(class2230_0.Method_3(), 1, Method33("AMPERAGE")));
+            row4.Append(Method27(class2230_0.Method_3(), 2, nestingReportHeader_0.SheetAmperage));
+            row4.Append(Method27(class2230_0.Method_3(), 1, Method33("MATERIAL")));
+            row4.Append(Method27(class2230_0.Method_3(), 2, nestingReportHeader_0.SheetMaterial));
+            _ = class2230_0.Method_1(bool_0: true);
             Row row5 = new()
             {
                 RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -1150,16 +1151,16 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 DyDescent = 0.25
             };
             Row row6 = row5;
-            row6.Append(Method27(class2230_0.method_0(), 1, Method33("LEFT_EDGE")));
-            row6.Append(Method27(class2230_0.method_3(), 2, ReportHelper.AppendUnit(nestingReportSheet_0.LeftMargin.ToString(CultureInfo.CurrentCulture))));
-            row6.Append(Method27(class2230_0.method_3(), 1, Method33("RIGHT_EDGE")));
-            row6.Append(Method27(class2230_0.method_3(), 2, ReportHelper.AppendUnit(nestingReportSheet_0.RightMargin.ToString(CultureInfo.CurrentCulture))));
-            row6.Append(Method27(class2230_0.method_3(), 1, Method33("BOTTOM_EDGE")));
-            row6.Append(Method27(class2230_0.method_3(), 2, ReportHelper.AppendUnit(nestingReportSheet_0.BottomMargin.ToString(CultureInfo.CurrentCulture))));
-            row6.Append(Method27(class2230_0.method_3(), 1, Method33("TOP_EDGE")));
-            row6.Append(Method27(class2230_0.method_3(), 2, ReportHelper.AppendUnit(nestingReportSheet_0.TopMargin.ToString(CultureInfo.CurrentCulture))));
-            row6.Append(Method27(class2230_0.method_3(), 1, Method33("PART_SPACING")));
-            row6.Append(Method27(class2230_0.method_3(), 2, ReportHelper.AppendUnit(nestingReportSheet_0.DistanceBetweenShapes.ToString(CultureInfo.CurrentCulture))));
+            row6.Append(Method27(class2230_0.Method_0(), 1, Method33("LEFT_EDGE")));
+            row6.Append(Method27(class2230_0.Method_3(), 2, ReportHelper.AppendUnit(nestingReportSheet_0.LeftMargin.ToString(CultureInfo.CurrentCulture))));
+            row6.Append(Method27(class2230_0.Method_3(), 1, Method33("RIGHT_EDGE")));
+            row6.Append(Method27(class2230_0.Method_3(), 2, ReportHelper.AppendUnit(nestingReportSheet_0.RightMargin.ToString(CultureInfo.CurrentCulture))));
+            row6.Append(Method27(class2230_0.Method_3(), 1, Method33("BOTTOM_EDGE")));
+            row6.Append(Method27(class2230_0.Method_3(), 2, ReportHelper.AppendUnit(nestingReportSheet_0.BottomMargin.ToString(CultureInfo.CurrentCulture))));
+            row6.Append(Method27(class2230_0.Method_3(), 1, Method33("TOP_EDGE")));
+            row6.Append(Method27(class2230_0.Method_3(), 2, ReportHelper.AppendUnit(nestingReportSheet_0.TopMargin.ToString(CultureInfo.CurrentCulture))));
+            row6.Append(Method27(class2230_0.Method_3(), 1, Method33("PART_SPACING")));
+            row6.Append(Method27(class2230_0.Method_3(), 2, ReportHelper.AppendUnit(nestingReportSheet_0.DistanceBetweenShapes.ToString(CultureInfo.CurrentCulture))));
             sheetData_0.Append(row2);
             sheetData_0.Append(row4);
             sheetData_0.Append(row6);
@@ -1179,23 +1180,23 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 DyDescent = 0.25
             };
             Row row2 = row;
-            row2.Append(Method27(class2230_0.method_0(), 14, string_4));
-            row2.Append(Method26(class2230_0.method_3(), 14));
-            row2.Append(Method27(class2230_0.method_3(), 15, string_5));
-            row2.Append(Method26(class2230_0.method_3(), 16));
-            row2.Append(Method26(class2230_0.method_3(), 16));
-            row2.Append(Method26(class2230_0.method_3(), 16));
-            row2.Append(Method27(class2230_0.method_3(), 14, string_6));
-            row2.Append(Method26(class2230_0.method_3(), 14));
-            row2.Append(Method27(class2230_0.method_3(), 15, string_7));
-            row2.Append(Method27(class2230_0.method_3(), 15, string_8));
+            row2.Append(Method27(class2230_0.Method_0(), 14, string_4));
+            row2.Append(Method26(class2230_0.Method_3(), 14));
+            row2.Append(Method27(class2230_0.Method_3(), 15, string_5));
+            row2.Append(Method26(class2230_0.Method_3(), 16));
+            row2.Append(Method26(class2230_0.Method_3(), 16));
+            row2.Append(Method26(class2230_0.Method_3(), 16));
+            row2.Append(Method27(class2230_0.Method_3(), 14, string_6));
+            row2.Append(Method26(class2230_0.Method_3(), 14));
+            row2.Append(Method27(class2230_0.Method_3(), 15, string_7));
+            row2.Append(Method27(class2230_0.Method_3(), 15, string_8));
             return row2;
         }
 
         private void Method6(NestingReportSheet nestingReportSheet_0, SheetData sheetData_0, PdfExportSettings pdfExportSettings_0)
         {
-            _ = class2230_0.method_1(bool_0: true);
-            _ = class2230_0.method_1(bool_0: true);
+            _ = class2230_0.Method_1(bool_0: true);
+            _ = class2230_0.Method_1(bool_0: true);
             Row row = new()
             {
                 RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -1208,16 +1209,16 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 DyDescent = 0.25
             };
             Row row2 = row;
-            row2.Append(Method26(class2230_0.method_0(), 7));
-            row2.Append(Method26(class2230_0.method_3(), 7));
-            row2.Append(Method26(class2230_0.method_3(), 7));
-            row2.Append(Method26(class2230_0.method_3(), 7));
-            row2.Append(Method26(class2230_0.method_3(), 7));
-            row2.Append(Method26(class2230_0.method_3(), 7));
-            row2.Append(Method26(class2230_0.method_3(), 7));
-            row2.Append(Method26(class2230_0.method_3(), 7));
-            row2.Append(Method26(class2230_0.method_3(), 7));
-            row2.Append(Method26(class2230_0.method_3(), 7));
+            row2.Append(Method26(class2230_0.Method_0(), 7));
+            row2.Append(Method26(class2230_0.Method_3(), 7));
+            row2.Append(Method26(class2230_0.Method_3(), 7));
+            row2.Append(Method26(class2230_0.Method_3(), 7));
+            row2.Append(Method26(class2230_0.Method_3(), 7));
+            row2.Append(Method26(class2230_0.Method_3(), 7));
+            row2.Append(Method26(class2230_0.Method_3(), 7));
+            row2.Append(Method26(class2230_0.Method_3(), 7));
+            row2.Append(Method26(class2230_0.Method_3(), 7));
+            row2.Append(Method26(class2230_0.Method_3(), 7));
             list_1.Add("A" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
             list_0.Add(new Class2229
             {
@@ -1233,8 +1234,8 @@ namespace SteelsCAM.CadCam.CAM.Reports
             double value = nestingReportSheet_0.TotalCuttingTime.TotalSeconds - nestingReportSheet_0.ExtraTime.CommonIgnoreLinesCuttingTime.TotalSeconds - nestingReportSheet_0.ExtraTime.CommonConsiderLinesCuttingTime.TotalSeconds - nestingReportSheet_0.ExtraTime.MicroJointCuttingTime.TotalSeconds - nestingReportSheet_0.ExtraTime.NotCutEdgesCuttingTime.TotalSeconds;
             TimeSpan timeSpan_ = TimeSpan.FromSeconds(value);
             DisplayTimeDetails displayTimeDetails = new(nestingReportSheet_0.PiercingTime, nestingReportSheet_0.LeadInLeadOutTime, timeSpan_, nestingReportSheet_0.RapidTraversingTime, nestingReportSheet_0.ExtraTime.LoopsCuttingTime, nestingReportSheet_0.ExtraTime.MicroJointCuttingTime, nestingReportSheet_0.ExtraTime.CommonConsiderLinesCuttingTime, nestingReportSheet_0.MarkingTime);
-            _ = class2230_0.method_1(bool_0: true);
-            _ = class2230_0.method_1(bool_0: true);
+            _ = class2230_0.Method_1(bool_0: true);
+            _ = class2230_0.Method_1(bool_0: true);
             if (pdfExportSettings_0.ShowPartCuttingTime ?? true)
             {
                 Row row3 = Method5(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("PART_CUTTING_TIME"), "="), ReportHelper.AppendTime(displayTimeDetails.TotalPartCuttingTime, bool0: false), string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("TOTAL_PIERCING"), "="), nestingReportSheet_0.PiercingNo.ToString(CultureInfo.CurrentCulture), string.Empty);
@@ -1253,12 +1254,12 @@ namespace SteelsCAM.CadCam.CAM.Reports
             double num9 = num4 / num6;
             NumberFormatInfo percentageFormat = (NumberFormatInfo)CultureInfo.CurrentCulture.NumberFormat.Clone();
             percentageFormat.PercentDecimalSeparator = ".";
-            _ = class2230_0.method_1(bool_0: true);
+            _ = class2230_0.Method_1(bool_0: true);
             Row row4 = Method5(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("TOTAL_PIERCING_TIME"), "="), ReportHelper.AppendTime(displayTimeDetails.TotalPiercingTime, bool0: false), string.Format(CultureInfo.CurrentCulture, "{0} {1} ", ReportHelper.AppendWeightV2(Method33("TOTAL_PARTS_WEIGHT"), nestingReportSheet_0.MeasurementUnit), "="), string.Format(CultureInfo.CurrentCulture, "{0}", num3.ToString("0.00", CultureInfo.CurrentCulture)), string.Format(CultureInfo.CurrentCulture, "% {0}", num7.ToString("P", percentageFormat).Trim('%')));
             list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
             list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
             sheetData_0.Append(row4);
-            _ = class2230_0.method_1(bool_0: true);
+            _ = class2230_0.Method_1(bool_0: true);
             if (pdfExportSettings_0.ShowLeadInOutCuttingTime ?? true)
             {
                 Row row5 = Method5(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("LEAD_IN_OUT_TIME"), "="), ReportHelper.AppendTime(displayTimeDetails.TotalLeadInOutTime, bool0: false), string.Format(CultureInfo.CurrentCulture, "{0} {1} ", ReportHelper.AppendWeightV2(Method33("REUSABLE"), nestingReportSheet_0.MeasurementUnit), "="), string.Format(CultureInfo.CurrentCulture, "{0}", num5.ToString("0.00", CultureInfo.CurrentCulture)), string.Format(CultureInfo.CurrentCulture, "% {0}", num8.ToString("P", percentageFormat).Trim('%')));
@@ -1266,7 +1267,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                 sheetData_0.Append(row5);
             }
-            _ = class2230_0.method_1(bool_0: true);
+            _ = class2230_0.Method_1(bool_0: true);
             if (pdfExportSettings_0.ShowRapidTraverseTime ?? true)
             {
                 Row row6 = Method5(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("RAPID_TRAVERSE_TIME"), "="), ReportHelper.AppendTime(displayTimeDetails.TotalRapidTraverseTime, bool0: false), string.Format(CultureInfo.CurrentCulture, "{0} {1} ", ReportHelper.AppendWeightV2(Method33("SCRAP"), nestingReportSheet_0.MeasurementUnit), "="), string.Format(CultureInfo.CurrentCulture, "{0}", num4.ToString("0.00", CultureInfo.CurrentCulture)), string.Format(CultureInfo.CurrentCulture, "% {0}", num9.ToString("P", percentageFormat).Trim('%')));
@@ -1276,7 +1277,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             }
             if (pdfExportSettings_0.ShowExtraCutting)
             {
-                _ = class2230_0.method_1(bool_0: true);
+                _ = class2230_0.Method_1(bool_0: true);
                 Row row7 = new()
                 {
                     RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -1289,21 +1290,21 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     DyDescent = 0.25
                 };
                 Row row8 = row7;
-                string text = class2230_0.method_0();
-                row8.Append(Method27(class2230_0.method_0(), 17, string.Format(CultureInfo.CurrentCulture, "{0} = ", Method33("EXTRA_CUTTING_TIME"))));
-                row8.Append(Method27(class2230_0.method_3(), 14, Method33("LOOPS")));
-                row8.Append(Method27(class2230_0.method_3(), 15, ReportHelper.AppendTime(displayTimeDetails.TotalLoopsCuttingTime, bool0: false)));
-                row8.Append(Method26(class2230_0.method_3(), 16));
-                row8.Append(Method26(class2230_0.method_3(), 16));
-                row8.Append(Method26(class2230_0.method_3(), 16));
-                row8.Append(Method27(class2230_0.method_3(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1} ", ReportHelper.AppendWeightV2(Method33("TOTAL_SHEET_WEIGHT"), nestingReportSheet_0.MeasurementUnit), "=")));
-                row8.Append(Method26(class2230_0.method_3(), 14));
-                row8.Append(Method27(class2230_0.method_3(), 15, num6.ToString("0.00", CultureInfo.CurrentCulture)));
-                row8.Append(Method26(class2230_0.method_3(), 15));
+                string text = class2230_0.Method_0();
+                row8.Append(Method27(class2230_0.Method_0(), 17, string.Format(CultureInfo.CurrentCulture, "{0} = ", Method33("EXTRA_CUTTING_TIME"))));
+                row8.Append(Method27(class2230_0.Method_3(), 14, Method33("LOOPS")));
+                row8.Append(Method27(class2230_0.Method_3(), 15, ReportHelper.AppendTime(displayTimeDetails.TotalLoopsCuttingTime, bool0: false)));
+                row8.Append(Method26(class2230_0.Method_3(), 16));
+                row8.Append(Method26(class2230_0.Method_3(), 16));
+                row8.Append(Method26(class2230_0.Method_3(), 16));
+                row8.Append(Method27(class2230_0.Method_3(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1} ", ReportHelper.AppendWeightV2(Method33("TOTAL_SHEET_WEIGHT"), nestingReportSheet_0.MeasurementUnit), "=")));
+                row8.Append(Method26(class2230_0.Method_3(), 14));
+                row8.Append(Method27(class2230_0.Method_3(), 15, num6.ToString("0.00", CultureInfo.CurrentCulture)));
+                row8.Append(Method26(class2230_0.Method_3(), 15));
                 list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                 list_1.Add("I" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
                 sheetData_0.Append(row8);
-                _ = class2230_0.method_1(bool_0: true);
+                _ = class2230_0.Method_1(bool_0: true);
                 Row row9 = new()
                 {
                     RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -1316,20 +1317,20 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     DyDescent = 0.25
                 };
                 Row row10 = row9;
-                row10.Append(Method26(class2230_0.method_0(), 14));
-                row10.Append(Method27(class2230_0.method_3(), 14, Method33("MICROJOINT")));
-                row10.Append(Method27(class2230_0.method_3(), 15, ReportHelper.AppendTime(displayTimeDetails.TotalMicroJointCuttingTime, bool0: false)));
-                row10.Append(Method26(class2230_0.method_3(), 16));
-                row10.Append(Method26(class2230_0.method_3(), 16));
-                row10.Append(Method26(class2230_0.method_3(), 16));
-                row10.Append(Method27(class2230_0.method_3(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1} ", ReportHelper.AppendUnitV2(Method33("CUTTING_PATH_LENGTH")), "=")));
-                row10.Append(Method26(class2230_0.method_3(), 14));
-                row10.Append(Method27(class2230_0.method_3(), 15, nestingReportSheet_0.CuttingLength.ToString("0.00", CultureInfo.CurrentCulture)));
-                row10.Append(Method26(class2230_0.method_3(), 15));
+                row10.Append(Method26(class2230_0.Method_0(), 14));
+                row10.Append(Method27(class2230_0.Method_3(), 14, Method33("MICROJOINT")));
+                row10.Append(Method27(class2230_0.Method_3(), 15, ReportHelper.AppendTime(displayTimeDetails.TotalMicroJointCuttingTime, bool0: false)));
+                row10.Append(Method26(class2230_0.Method_3(), 16));
+                row10.Append(Method26(class2230_0.Method_3(), 16));
+                row10.Append(Method26(class2230_0.Method_3(), 16));
+                row10.Append(Method27(class2230_0.Method_3(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1} ", ReportHelper.AppendUnitV2(Method33("CUTTING_PATH_LENGTH")), "=")));
+                row10.Append(Method26(class2230_0.Method_3(), 14));
+                row10.Append(Method27(class2230_0.Method_3(), 15, nestingReportSheet_0.CuttingLength.ToString("0.00", CultureInfo.CurrentCulture)));
+                row10.Append(Method26(class2230_0.Method_3(), 15));
                 list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                 list_1.Add("I" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
                 sheetData_0.Append(row10);
-                _ = class2230_0.method_1(bool_0: true);
+                _ = class2230_0.Method_1(bool_0: true);
                 Row row11 = new()
                 {
                     RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -1342,20 +1343,20 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     DyDescent = 0.25
                 };
                 Row row12 = row11;
-                row12.Append(Method26(class2230_0.method_0(), 14));
-                row12.Append(Method27(class2230_0.method_3(), 14, Method33("COMMON_LINES")));
-                row12.Append(Method27(class2230_0.method_3(), 15, ReportHelper.AppendTime(displayTimeDetails.TotalCommoncutLinesCuttingTime, bool0: false)));
-                row12.Append(Method26(class2230_0.method_3(), 16));
-                row12.Append(Method26(class2230_0.method_3(), 16));
-                row12.Append(Method26(class2230_0.method_3(), 16));
-                row12.Append(Method27(class2230_0.method_3(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1} ", ReportHelper.AppendUnitV2(Method33("MARKING_PATH_LENGTH")), "=")));
-                row12.Append(Method26(class2230_0.method_3(), 14));
-                row12.Append(Method27(class2230_0.method_3(), 15, nestingReportSheet_0.MarkingCuttingLength.ToString("0.00", CultureInfo.CurrentCulture)));
-                row12.Append(Method26(class2230_0.method_3(), 15));
+                row12.Append(Method26(class2230_0.Method_0(), 14));
+                row12.Append(Method27(class2230_0.Method_3(), 14, Method33("COMMON_LINES")));
+                row12.Append(Method27(class2230_0.Method_3(), 15, ReportHelper.AppendTime(displayTimeDetails.TotalCommoncutLinesCuttingTime, bool0: false)));
+                row12.Append(Method26(class2230_0.Method_3(), 16));
+                row12.Append(Method26(class2230_0.Method_3(), 16));
+                row12.Append(Method26(class2230_0.Method_3(), 16));
+                row12.Append(Method27(class2230_0.Method_3(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1} ", ReportHelper.AppendUnitV2(Method33("MARKING_PATH_LENGTH")), "=")));
+                row12.Append(Method26(class2230_0.Method_3(), 14));
+                row12.Append(Method27(class2230_0.Method_3(), 15, nestingReportSheet_0.MarkingCuttingLength.ToString("0.00", CultureInfo.CurrentCulture)));
+                row12.Append(Method26(class2230_0.Method_3(), 15));
                 list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                 list_1.Add("I" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
                 sheetData_0.Append(row12);
-                _ = class2230_0.method_1(bool_0: true);
+                _ = class2230_0.Method_1(bool_0: true);
                 Row row13 = new()
                 {
                     RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -1368,20 +1369,20 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     DyDescent = 0.25
                 };
                 Row row14 = row13;
-                string text2 = class2230_0.method_0();
-                row14.Append(Method26(class2230_0.method_0(), 14));
-                row14.Append(Method27(class2230_0.method_3(), 14, Method33("MARKING")));
-                row14.Append(Method27(class2230_0.method_3(), 15, ReportHelper.AppendTime(displayTimeDetails.TotalMarkingTime, bool0: false)));
-                row14.Append(Method26(class2230_0.method_3(), 16));
-                row14.Append(Method26(class2230_0.method_3(), 16));
-                row14.Append(Method26(class2230_0.method_3(), 16));
-                row14.Append(Method26(class2230_0.method_3(), 16));
-                row14.Append(Method26(class2230_0.method_3(), 16));
-                row14.Append(Method26(class2230_0.method_3(), 16));
-                row14.Append(Method26(class2230_0.method_3(), 16));
+                string text2 = class2230_0.Method_0();
+                row14.Append(Method26(class2230_0.Method_0(), 14));
+                row14.Append(Method27(class2230_0.Method_3(), 14, Method33("MARKING")));
+                row14.Append(Method27(class2230_0.Method_3(), 15, ReportHelper.AppendTime(displayTimeDetails.TotalMarkingTime, bool0: false)));
+                row14.Append(Method26(class2230_0.Method_3(), 16));
+                row14.Append(Method26(class2230_0.Method_3(), 16));
+                row14.Append(Method26(class2230_0.Method_3(), 16));
+                row14.Append(Method26(class2230_0.Method_3(), 16));
+                row14.Append(Method26(class2230_0.Method_3(), 16));
+                row14.Append(Method26(class2230_0.Method_3(), 16));
+                row14.Append(Method26(class2230_0.Method_3(), 16));
                 list_1.Add(text + ":" + text2);
                 sheetData_0.Append(row14);
-                _ = class2230_0.method_1(bool_0: true);
+                _ = class2230_0.Method_1(bool_0: true);
                 Row row15 = new()
                 {
                     RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -1394,16 +1395,16 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     DyDescent = 0.25
                 };
                 Row row16 = row15;
-                row16.Append(Method27(class2230_0.method_0(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("TOTAL_CUTTING_TIME"), "=")));
-                row16.Append(Method26(class2230_0.method_3(), 14));
-                row16.Append(Method27(class2230_0.method_3(), 15, ReportHelper.AppendTime(displayTimeDetails.TotalCuttingTime, bool0: false)));
-                row16.Append(Method26(class2230_0.method_3(), 16));
-                row16.Append(Method26(class2230_0.method_3(), 16));
-                row16.Append(Method26(class2230_0.method_3(), 16));
-                row16.Append(Method26(class2230_0.method_3(), 16));
-                row16.Append(Method26(class2230_0.method_3(), 16));
-                row16.Append(Method26(class2230_0.method_3(), 16));
-                row16.Append(Method26(class2230_0.method_3(), 16));
+                row16.Append(Method27(class2230_0.Method_0(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("TOTAL_CUTTING_TIME"), "=")));
+                row16.Append(Method26(class2230_0.Method_3(), 14));
+                row16.Append(Method27(class2230_0.Method_3(), 15, ReportHelper.AppendTime(displayTimeDetails.TotalCuttingTime, bool0: false)));
+                row16.Append(Method26(class2230_0.Method_3(), 16));
+                row16.Append(Method26(class2230_0.Method_3(), 16));
+                row16.Append(Method26(class2230_0.Method_3(), 16));
+                row16.Append(Method26(class2230_0.Method_3(), 16));
+                row16.Append(Method26(class2230_0.Method_3(), 16));
+                row16.Append(Method26(class2230_0.Method_3(), 16));
+                row16.Append(Method26(class2230_0.Method_3(), 16));
                 list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
                 list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                 list_1.Add("I" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
@@ -1411,13 +1412,13 @@ namespace SteelsCAM.CadCam.CAM.Reports
             }
             else
             {
-                _ = class2230_0.method_1(bool_0: true);
+                _ = class2230_0.Method_1(bool_0: true);
                 Row row17 = Method5(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("TOTAL_CUTTING_TIME"), "="), ReportHelper.AppendTime(displayTimeDetails.TotalCuttingTime, bool0: false), string.Format(CultureInfo.CurrentCulture, "{0} {1} ", ReportHelper.AppendWeightV2(Method33("TOTAL_SHEET_WEIGHT"), nestingReportSheet_0.MeasurementUnit), "="), num6.ToString("0.00", CultureInfo.CurrentCulture), string.Empty);
                 list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
                 list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                 list_1.Add("I" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
                 sheetData_0.Append(row17);
-                _ = class2230_0.method_1(bool_0: true);
+                _ = class2230_0.Method_1(bool_0: true);
                 Row row18 = new()
                 {
                     RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -1430,21 +1431,21 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     DyDescent = 0.25
                 };
                 Row row19 = row18;
-                row19.Append(Method26(class2230_0.method_3(), 16));
-                row19.Append(Method26(class2230_0.method_3(), 16));
-                row19.Append(Method26(class2230_0.method_3(), 16));
-                row19.Append(Method26(class2230_0.method_3(), 16));
-                row19.Append(Method26(class2230_0.method_3(), 16));
-                row19.Append(Method27(class2230_0.method_3(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1}", ReportHelper.AppendUnitV2(Method33("CUTTING_PATH_LENGTH")), "=")));
-                row19.Append(Method26(class2230_0.method_3(), 14));
-                row19.Append(Method27(class2230_0.method_3(), 15, nestingReportSheet_0.CuttingLength.ToString("0.00", CultureInfo.CurrentCulture)));
-                row19.Append(Method26(class2230_0.method_3(), 15));
+                row19.Append(Method26(class2230_0.Method_3(), 16));
+                row19.Append(Method26(class2230_0.Method_3(), 16));
+                row19.Append(Method26(class2230_0.Method_3(), 16));
+                row19.Append(Method26(class2230_0.Method_3(), 16));
+                row19.Append(Method26(class2230_0.Method_3(), 16));
+                row19.Append(Method27(class2230_0.Method_3(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1}", ReportHelper.AppendUnitV2(Method33("CUTTING_PATH_LENGTH")), "=")));
+                row19.Append(Method26(class2230_0.Method_3(), 14));
+                row19.Append(Method27(class2230_0.Method_3(), 15, nestingReportSheet_0.CuttingLength.ToString("0.00", CultureInfo.CurrentCulture)));
+                row19.Append(Method26(class2230_0.Method_3(), 15));
                 sheetData_0.Append(row19);
                 list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                 list_1.Add("I" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
             }
-            _ = class2230_0.method_1(bool_0: true);
-            _ = class2230_0.method_1(bool_0: true);
+            _ = class2230_0.Method_1(bool_0: true);
+            _ = class2230_0.Method_1(bool_0: true);
             Row row20 = new()
             {
                 RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -1457,16 +1458,16 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 DyDescent = 0.25
             };
             Row row21 = row20;
-            row21.Append(Method27(class2230_0.method_0(), 6, Method33("PART_NO")));
-            row21.Append(Method27(class2230_0.method_3(), 6, Method33("PART_NAME")));
-            row21.Append(Method26(class2230_0.method_3(), 6));
-            row21.Append(Method27(class2230_0.method_3(), 6, Method33("PART_SIZE")));
-            row21.Append(Method27(class2230_0.method_3(), 6, ReportHelper.AppendWeightV2(Method33("PART_WEIGHT"), nestingReportSheet_0.MeasurementUnit)));
-            row21.Append(Method27(class2230_0.method_3(), 6, Method33("PART_CUTTING_TIME")));
-            row21.Append(Method27(class2230_0.method_3(), 6, Method33("QNTY")));
-            row21.Append(Method27(class2230_0.method_3(), 6, ReportHelper.AppendUnitV2(Method33("PART_PERIMETER"))));
-            row21.Append(Method27(class2230_0.method_3(), 6, Method33("PART_NOTE")));
-            row21.Append(Method27(class2230_0.method_3(), 6, Method33("PART_NOTE_1")));
+            row21.Append(Method27(class2230_0.Method_0(), 6, Method33("PART_NO")));
+            row21.Append(Method27(class2230_0.Method_3(), 6, Method33("PART_NAME")));
+            row21.Append(Method26(class2230_0.Method_3(), 6));
+            row21.Append(Method27(class2230_0.Method_3(), 6, Method33("PART_SIZE")));
+            row21.Append(Method27(class2230_0.Method_3(), 6, ReportHelper.AppendWeightV2(Method33("PART_WEIGHT"), nestingReportSheet_0.MeasurementUnit)));
+            row21.Append(Method27(class2230_0.Method_3(), 6, Method33("PART_CUTTING_TIME")));
+            row21.Append(Method27(class2230_0.Method_3(), 6, Method33("QNTY")));
+            row21.Append(Method27(class2230_0.Method_3(), 6, ReportHelper.AppendUnitV2(Method33("PART_PERIMETER"))));
+            row21.Append(Method27(class2230_0.Method_3(), 6, Method33("PART_NOTE")));
+            row21.Append(Method27(class2230_0.Method_3(), 6, Method33("PART_NOTE_1")));
             list_1.Add("B" + class2230_0.Int32_0 + ":C" + class2230_0.Int32_0);
             sheetData_0.Append(row21);
             int int32_ = 80;
@@ -1478,7 +1479,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             int num11 = Method7(pdfExportSettings_0);
             for (int i = 0; i < nestingReportSheet_0.Parts.Count; i++)
             {
-                _ = class2230_0.method_1(bool_0: true);
+                _ = class2230_0.Method_1(bool_0: true);
                 PartInfo partInfo = nestingReportSheet_0.Parts[i];
                 string text3 = nestingReportSheet_0.Parts[i].Width.ToString(".##", CultureInfo.CurrentCulture) + "X" + nestingReportSheet_0.Parts[i].Height.ToString(".##", CultureInfo.CurrentCulture);
                 if (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM)
@@ -1498,16 +1499,16 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     DyDescent = 0.25
                 };
                 Row row23 = row22;
-                row23.Append(Method28(class2230_0.method_0(), 2, CellValues.Number, (i + 1).ToString(CultureInfo.CurrentCulture)));
-                row23.Append(Method26(class2230_0.method_3(), 8));
-                row23.Append(Method27(class2230_0.method_3(), 8, partInfo.Name));
-                row23.Append(Method27(class2230_0.method_3(), 2, text3));
-                row23.Append(Method27(class2230_0.method_3(), 2, nestingReportSheet_0.Parts[i].NetWeight.ToString("0.000", CultureInfo.CurrentCulture)));
-                row23.Append(Method27(class2230_0.method_3(), 2, ReportHelper.AppendTime(nestingReportSheet_0.Parts[i].CuttingTime)));
-                row23.Append(Method28(class2230_0.method_3(), 2, CellValues.Number, partInfo.Quantity.ToString(CultureInfo.CurrentCulture)));
-                row23.Append(Method27(class2230_0.method_3(), 2, nestingReportSheet_0.Parts[i].Perimeter.ToString("0.00", CultureInfo.CurrentCulture)));
-                row23.Append(Method27(class2230_0.method_3(), 2, partInfo.Note));
-                row23.Append(Method27(class2230_0.method_3(), 2, partInfo.Note1));
+                row23.Append(Method28(class2230_0.Method_0(), 2, CellValues.Number, (i + 1).ToString(CultureInfo.CurrentCulture)));
+                row23.Append(Method26(class2230_0.Method_3(), 8));
+                row23.Append(Method27(class2230_0.Method_3(), 8, partInfo.Name));
+                row23.Append(Method27(class2230_0.Method_3(), 2, text3));
+                row23.Append(Method27(class2230_0.Method_3(), 2, nestingReportSheet_0.Parts[i].NetWeight.ToString("0.000", CultureInfo.CurrentCulture)));
+                row23.Append(Method27(class2230_0.Method_3(), 2, ReportHelper.AppendTime(nestingReportSheet_0.Parts[i].CuttingTime)));
+                row23.Append(Method28(class2230_0.Method_3(), 2, CellValues.Number, partInfo.Quantity.ToString(CultureInfo.CurrentCulture)));
+                row23.Append(Method27(class2230_0.Method_3(), 2, nestingReportSheet_0.Parts[i].Perimeter.ToString("0.00", CultureInfo.CurrentCulture)));
+                row23.Append(Method27(class2230_0.Method_3(), 2, partInfo.Note));
+                row23.Append(Method27(class2230_0.Method_3(), 2, partInfo.Note1));
                 list_0.Add(new Class2229
                 {
                     String_0 = nestingReportSheet_0.ShapesImgFilePaths[i],
@@ -1521,7 +1522,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 sheetData_0.Append(row23);
                 if (pdfExportSettings_0.ShowPartBarcodeCode && Utils.IsStringASCII(partInfo.Name))
                 {
-                    _ = class2230_0.method_1(bool_0: true);
+                    _ = class2230_0.Method_1(bool_0: true);
                     Row row24 = new()
                     {
                         RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -1534,18 +1535,18 @@ namespace SteelsCAM.CadCam.CAM.Reports
                         DyDescent = 0.25
                     };
                     Row row25 = row24;
-                    row25.Append(Method26(class2230_0.method_0(), 2));
-                    row25.Append(Method26(class2230_0.method_3(), 8));
-                    row25.Append(Method26(class2230_0.method_3(), 8));
-                    row25.Append(Method26(class2230_0.method_3(), 2));
-                    row25.Append(Method26(class2230_0.method_3(), 2));
-                    row25.Append(Method26(class2230_0.method_3(), 2));
-                    row25.Append(Method26(class2230_0.method_3(), 2));
-                    row25.Append(Method26(class2230_0.method_3(), 2));
-                    row25.Append(Method26(class2230_0.method_3(), 2));
-                    row25.Append(Method26(class2230_0.method_3(), 2));
+                    row25.Append(Method26(class2230_0.Method_0(), 2));
+                    row25.Append(Method26(class2230_0.Method_3(), 8));
+                    row25.Append(Method26(class2230_0.Method_3(), 8));
+                    row25.Append(Method26(class2230_0.Method_3(), 2));
+                    row25.Append(Method26(class2230_0.Method_3(), 2));
+                    row25.Append(Method26(class2230_0.Method_3(), 2));
+                    row25.Append(Method26(class2230_0.Method_3(), 2));
+                    row25.Append(Method26(class2230_0.Method_3(), 2));
+                    row25.Append(Method26(class2230_0.Method_3(), 2));
+                    row25.Append(Method26(class2230_0.Method_3(), 2));
                     list_1.Add("E" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
-                    string item = System.IO.Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, Guid.NewGuid() + ".BMP");
+                    string item = System.IO.Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, Guid.NewGuid() + ".bmp");
                     BarcodeHelper.GenerateBarcode((partInfo.Name.Length > 15) ? partInfo.Name[..15] : partInfo.Name, item);
                     list_1.Add("A" + (class2230_0.Int32_0 - 1) + ":A" + class2230_0.Int32_0);
                     list_1.Add("B" + (class2230_0.Int32_0 - 1) + ":B" + class2230_0.Int32_0);
@@ -1589,7 +1590,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     bool_0 = false;
                 }
             }
-            _ = class2230_0.method_1(bool_0: true);
+            _ = class2230_0.Method_1(bool_0: true);
             Row row26 = new()
             {
                 RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -1602,16 +1603,16 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 DyDescent = 0.25
             };
             Row row27 = row26;
-            row27.Append(Method27(class2230_0.method_0(), 1, Method33("TOTAL")));
-            row27.Append(Method26(class2230_0.method_3(), 1));
-            row27.Append(Method26(class2230_0.method_3(), 1));
-            row27.Append(Method26(class2230_0.method_3(), 1));
-            row27.Append(Method27(class2230_0.method_3(), 1, nestingReportSheet_0.Parts.Sum(partInfo_0 => partInfo_0.NetWeight * partInfo_0.Quantity).ToString("0.000", CultureInfo.CurrentCulture)));
-            row27.Append(Method27(class2230_0.method_3(), 1, ReportHelper.AppendTime(displayTimeDetails.TotalCuttingTime, bool0: false)));
-            row27.Append(Method26(class2230_0.method_3(), 1));
-            row27.Append(Method27(class2230_0.method_3(), 1, nestingReportSheet_0.CuttingLength.ToString("0.00", CultureInfo.CurrentCulture)));
-            row27.Append(Method26(class2230_0.method_3(), 1));
-            row27.Append(Method26(class2230_0.method_3(), 1));
+            row27.Append(Method27(class2230_0.Method_0(), 1, Method33("TOTAL")));
+            row27.Append(Method26(class2230_0.Method_3(), 1));
+            row27.Append(Method26(class2230_0.Method_3(), 1));
+            row27.Append(Method26(class2230_0.Method_3(), 1));
+            row27.Append(Method27(class2230_0.Method_3(), 1, nestingReportSheet_0.Parts.Sum(partInfo_0 => partInfo_0.NetWeight * partInfo_0.Quantity).ToString("0.000", CultureInfo.CurrentCulture)));
+            row27.Append(Method27(class2230_0.Method_3(), 1, ReportHelper.AppendTime(displayTimeDetails.TotalCuttingTime, bool0: false)));
+            row27.Append(Method26(class2230_0.Method_3(), 1));
+            row27.Append(Method27(class2230_0.Method_3(), 1, nestingReportSheet_0.CuttingLength.ToString("0.00", CultureInfo.CurrentCulture)));
+            row27.Append(Method26(class2230_0.Method_3(), 1));
+            row27.Append(Method26(class2230_0.Method_3(), 1));
             list_1.Add("B" + class2230_0.Int32_0 + ":C" + class2230_0.Int32_0);
             list_1.Add("I" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
             sheetData_0.Append(row27);
@@ -1641,13 +1642,13 @@ namespace SteelsCAM.CadCam.CAM.Reports
             }
             if (pdfExportSettings_0.ShowCuttingCost && nestingReportSheet_0.TotalCuttingCost.Round(2) > 0.0)
             {
-                _ = class2230_0.method_1(bool_0: true);
+                _ = class2230_0.Method_1(bool_0: true);
                 string arg = Method33("CUTTING_COST");
                 string arg2 = Method33("METAL_COST");
                 string arg3 = Method33("SCRAP_METAL_COST");
                 string arg4 = Method33("TOTAL_COST");
                 NumberFormatInfo currencyFormat = ReportHelper.GetReportCurrencyFormat(nestingReportSheet_0.CurrencyCulture);
-                _ = class2230_0.method_1(bool_0: true);
+                _ = class2230_0.Method_1(bool_0: true);
                 Row row28 = new()
                 {
                     RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -1658,19 +1659,19 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     DyDescent = 0.25
                 };
                 Row row29 = row28;
-                row29.Append(Method26(class2230_0.method_0(), 16));
-                row29.Append(Method26(class2230_0.method_3(), 16));
-                row29.Append(Method26(class2230_0.method_3(), 16));
-                row29.Append(Method26(class2230_0.method_3(), 16));
-                row29.Append(Method26(class2230_0.method_3(), 16));
-                row29.Append(Method26(class2230_0.method_3(), 16));
-                row29.Append(Method26(class2230_0.method_3(), 16));
-                row29.Append(Method27(class2230_0.method_3(), 10, $"{arg} = "));
-                row29.Append(Method26(class2230_0.method_3(), 10));
-                row29.Append(Method27(class2230_0.method_3(), 10, nestingReportSheet_0.CuttingCost.Round(2).ToString("C", currencyFormat)));
+                row29.Append(Method26(class2230_0.Method_0(), 16));
+                row29.Append(Method26(class2230_0.Method_3(), 16));
+                row29.Append(Method26(class2230_0.Method_3(), 16));
+                row29.Append(Method26(class2230_0.Method_3(), 16));
+                row29.Append(Method26(class2230_0.Method_3(), 16));
+                row29.Append(Method26(class2230_0.Method_3(), 16));
+                row29.Append(Method26(class2230_0.Method_3(), 16));
+                row29.Append(Method27(class2230_0.Method_3(), 10, $"{arg} = "));
+                row29.Append(Method26(class2230_0.Method_3(), 10));
+                row29.Append(Method27(class2230_0.Method_3(), 10, nestingReportSheet_0.CuttingCost.Round(2).ToString("C", currencyFormat)));
                 list_1.Add("H" + class2230_0.Int32_0 + ":I" + class2230_0.Int32_0);
                 sheetData_0.Append(row29);
-                _ = class2230_0.method_1(bool_0: true);
+                _ = class2230_0.Method_1(bool_0: true);
                 Row row30 = new()
                 {
                     RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -1681,19 +1682,19 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     DyDescent = 0.25
                 };
                 Row row31 = row30;
-                row31.Append(Method26(class2230_0.method_0(), 16));
-                row31.Append(Method26(class2230_0.method_3(), 16));
-                row31.Append(Method26(class2230_0.method_3(), 16));
-                row31.Append(Method26(class2230_0.method_3(), 16));
-                row31.Append(Method26(class2230_0.method_3(), 16));
-                row31.Append(Method26(class2230_0.method_3(), 16));
-                row31.Append(Method26(class2230_0.method_3(), 16));
-                row31.Append(Method27(class2230_0.method_3(), 10, $"{arg2} = "));
-                row31.Append(Method26(class2230_0.method_3(), 10));
-                row31.Append(Method27(class2230_0.method_3(), 10, nestingReportSheet_0.MetalCost.Round(2).ToString("C", currencyFormat)));
+                row31.Append(Method26(class2230_0.Method_0(), 16));
+                row31.Append(Method26(class2230_0.Method_3(), 16));
+                row31.Append(Method26(class2230_0.Method_3(), 16));
+                row31.Append(Method26(class2230_0.Method_3(), 16));
+                row31.Append(Method26(class2230_0.Method_3(), 16));
+                row31.Append(Method26(class2230_0.Method_3(), 16));
+                row31.Append(Method26(class2230_0.Method_3(), 16));
+                row31.Append(Method27(class2230_0.Method_3(), 10, $"{arg2} = "));
+                row31.Append(Method26(class2230_0.Method_3(), 10));
+                row31.Append(Method27(class2230_0.Method_3(), 10, nestingReportSheet_0.MetalCost.Round(2).ToString("C", currencyFormat)));
                 list_1.Add("H" + class2230_0.Int32_0 + ":I" + class2230_0.Int32_0);
                 sheetData_0.Append(row31);
-                _ = class2230_0.method_1(bool_0: true);
+                _ = class2230_0.Method_1(bool_0: true);
                 Row row32 = new()
                 {
                     RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -1704,19 +1705,19 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     DyDescent = 0.25
                 };
                 Row row33 = row32;
-                row33.Append(Method26(class2230_0.method_0(), 16));
-                row33.Append(Method26(class2230_0.method_3(), 16));
-                row33.Append(Method26(class2230_0.method_3(), 16));
-                row33.Append(Method26(class2230_0.method_3(), 16));
-                row33.Append(Method26(class2230_0.method_3(), 16));
-                row33.Append(Method26(class2230_0.method_3(), 16));
-                row33.Append(Method26(class2230_0.method_3(), 16));
-                row33.Append(Method27(class2230_0.method_3(), 10, $"{arg3} = "));
-                row33.Append(Method26(class2230_0.method_3(), 10));
-                row33.Append(Method27(class2230_0.method_3(), 10, nestingReportSheet_0.ScrapMetalCost.Round(2).ToString("C", currencyFormat)));
+                row33.Append(Method26(class2230_0.Method_0(), 16));
+                row33.Append(Method26(class2230_0.Method_3(), 16));
+                row33.Append(Method26(class2230_0.Method_3(), 16));
+                row33.Append(Method26(class2230_0.Method_3(), 16));
+                row33.Append(Method26(class2230_0.Method_3(), 16));
+                row33.Append(Method26(class2230_0.Method_3(), 16));
+                row33.Append(Method26(class2230_0.Method_3(), 16));
+                row33.Append(Method27(class2230_0.Method_3(), 10, $"{arg3} = "));
+                row33.Append(Method26(class2230_0.Method_3(), 10));
+                row33.Append(Method27(class2230_0.Method_3(), 10, nestingReportSheet_0.ScrapMetalCost.Round(2).ToString("C", currencyFormat)));
                 list_1.Add("H" + class2230_0.Int32_0 + ":I" + class2230_0.Int32_0);
                 sheetData_0.Append(row33);
-                _ = class2230_0.method_1(bool_0: true);
+                _ = class2230_0.Method_1(bool_0: true);
                 Row row34 = new()
                 {
                     RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -1727,16 +1728,16 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     DyDescent = 0.25
                 };
                 Row row35 = row34;
-                row35.Append(Method26(class2230_0.method_0(), 16));
-                row35.Append(Method26(class2230_0.method_3(), 16));
-                row35.Append(Method26(class2230_0.method_3(), 16));
-                row35.Append(Method26(class2230_0.method_3(), 16));
-                row35.Append(Method26(class2230_0.method_3(), 16));
-                row35.Append(Method26(class2230_0.method_3(), 16));
-                row35.Append(Method26(class2230_0.method_3(), 16));
-                row35.Append(Method27(class2230_0.method_3(), 10, $"{arg4} = "));
-                row35.Append(Method26(class2230_0.method_3(), 10));
-                row35.Append(Method27(class2230_0.method_3(), 10, nestingReportSheet_0.TotalCuttingCost.Round(2).ToString("C", currencyFormat)));
+                row35.Append(Method26(class2230_0.Method_0(), 16));
+                row35.Append(Method26(class2230_0.Method_3(), 16));
+                row35.Append(Method26(class2230_0.Method_3(), 16));
+                row35.Append(Method26(class2230_0.Method_3(), 16));
+                row35.Append(Method26(class2230_0.Method_3(), 16));
+                row35.Append(Method26(class2230_0.Method_3(), 16));
+                row35.Append(Method26(class2230_0.Method_3(), 16));
+                row35.Append(Method27(class2230_0.Method_3(), 10, $"{arg4} = "));
+                row35.Append(Method26(class2230_0.Method_3(), 10));
+                row35.Append(Method27(class2230_0.Method_3(), 10, nestingReportSheet_0.TotalCuttingCost.Round(2).ToString("C", currencyFormat)));
                 list_1.Add("H" + class2230_0.Int32_0 + ":I" + class2230_0.Int32_0);
                 sheetData_0.Append(row35);
             }
@@ -1756,7 +1757,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
         {
             for (int i = 1; i <= int_2; i++)
             {
-                _ = class2230_0.method_1(bool_0: true);
+                _ = class2230_0.Method_1(bool_0: true);
             }
         }
 
@@ -1771,7 +1772,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             {
                 return;
             }
-            _ = !bool_1 ? class2230_0.method_4() : class2230_0.method_1(bool_0: true);
+            _ = !bool_1 ? class2230_0.Method_4() : class2230_0.Method_1(bool_0: true);
             Row row = new()
             {
                 RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -1784,19 +1785,19 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 DyDescent = 0.25
             };
             Row row2 = row;
-            row2.Append(Method27(class2230_0.method_0(), 9, Method33("Bevel_Operation_Report")));
-            row2.Append(Method26(class2230_0.method_3(), 3));
-            row2.Append(Method26(class2230_0.method_3(), 3));
-            row2.Append(Method26(class2230_0.method_3(), 3));
-            row2.Append(Method26(class2230_0.method_3(), 3));
-            row2.Append(Method26(class2230_0.method_3(), 3));
-            row2.Append(Method26(class2230_0.method_3(), 3));
-            row2.Append(Method26(class2230_0.method_3(), 3));
-            row2.Append(Method26(class2230_0.method_3(), 3));
-            row2.Append(Method26(class2230_0.method_3(), 3));
+            row2.Append(Method27(class2230_0.Method_0(), 9, Method33("Bevel_Operation_Report")));
+            row2.Append(Method26(class2230_0.Method_3(), 3));
+            row2.Append(Method26(class2230_0.Method_3(), 3));
+            row2.Append(Method26(class2230_0.Method_3(), 3));
+            row2.Append(Method26(class2230_0.Method_3(), 3));
+            row2.Append(Method26(class2230_0.Method_3(), 3));
+            row2.Append(Method26(class2230_0.Method_3(), 3));
+            row2.Append(Method26(class2230_0.Method_3(), 3));
+            row2.Append(Method26(class2230_0.Method_3(), 3));
+            row2.Append(Method26(class2230_0.Method_3(), 3));
             sheetData_0.Append(row2);
             list_1.Add("A" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
-            _ = class2230_0.method_1(bool_0: true);
+            _ = class2230_0.Method_1(bool_0: true);
             Row row3 = new()
             {
                 RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -1809,16 +1810,16 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 DyDescent = 0.25
             };
             Row row4 = row3;
-            row4.Append(Method27(class2230_0.method_0(), 6, Method33("PART_NO")));
-            row4.Append(Method27(class2230_0.method_3(), 6, Method33("PART_NAME")));
-            row4.Append(Method26(class2230_0.method_3(), 6));
-            row4.Append(Method27(class2230_0.method_3(), 6, Method33("PART_NOTE")));
-            row2.Append(Method26(class2230_0.method_3(), 6));
-            row2.Append(Method26(class2230_0.method_3(), 6));
-            row2.Append(Method26(class2230_0.method_3(), 6));
-            row2.Append(Method26(class2230_0.method_3(), 6));
-            row2.Append(Method26(class2230_0.method_3(), 6));
-            row2.Append(Method26(class2230_0.method_3(), 6));
+            row4.Append(Method27(class2230_0.Method_0(), 6, Method33("PART_NO")));
+            row4.Append(Method27(class2230_0.Method_3(), 6, Method33("PART_NAME")));
+            row4.Append(Method26(class2230_0.Method_3(), 6));
+            row4.Append(Method27(class2230_0.Method_3(), 6, Method33("PART_NOTE")));
+            row2.Append(Method26(class2230_0.Method_3(), 6));
+            row2.Append(Method26(class2230_0.Method_3(), 6));
+            row2.Append(Method26(class2230_0.Method_3(), 6));
+            row2.Append(Method26(class2230_0.Method_3(), 6));
+            row2.Append(Method26(class2230_0.Method_3(), 6));
+            row2.Append(Method26(class2230_0.Method_3(), 6));
             list_1.Add("B" + class2230_0.Int32_0 + ":C" + class2230_0.Int32_0);
             list_1.Add("D" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
             sheetData_0.Append(row4);
@@ -1839,7 +1840,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     }
                     for (int k = 0; k < bevelSummary[j].BevelParts.Count; k++)
                     {
-                        _ = class2230_0.method_1(bool_0: true);
+                        _ = class2230_0.Method_1(bool_0: true);
                         PartInfo partInfo = bevelSummary[j].BevelParts[k];
                         num++;
                         Row row5 = new()
@@ -1854,21 +1855,21 @@ namespace SteelsCAM.CadCam.CAM.Reports
                             DyDescent = 0.25
                         };
                         Row row6 = row5;
-                        row6.Append(Method28(class2230_0.method_0(), 2, CellValues.Number, num.ToString(CultureInfo.CurrentCulture)));
-                        row6.Append(Method26(class2230_0.method_3(), 8));
-                        row6.Append(Method27(class2230_0.method_3(), 8, partInfo.Name));
+                        row6.Append(Method28(class2230_0.Method_0(), 2, CellValues.Number, num.ToString(CultureInfo.CurrentCulture)));
+                        row6.Append(Method26(class2230_0.Method_3(), 8));
+                        row6.Append(Method27(class2230_0.Method_3(), 8, partInfo.Name));
                         string string_ = $"{partInfo.Note}";
                         if (!string.IsNullOrEmpty(partInfo.StrCirlceDiameters))
                         {
                             string_ = $"{partInfo.StrCirlceDiameters}{Environment.NewLine}{partInfo.Note}";
                         }
-                        row6.Append(Method27(class2230_0.method_3(), 15, string_));
-                        row6.Append(Method26(class2230_0.method_3(), 2));
-                        row6.Append(Method26(class2230_0.method_3(), 2));
-                        row6.Append(Method26(class2230_0.method_3(), 2));
-                        row6.Append(Method26(class2230_0.method_3(), 2));
-                        row6.Append(Method26(class2230_0.method_3(), 2));
-                        row6.Append(Method26(class2230_0.method_3(), 2));
+                        row6.Append(Method27(class2230_0.Method_3(), 15, string_));
+                        row6.Append(Method26(class2230_0.Method_3(), 2));
+                        row6.Append(Method26(class2230_0.Method_3(), 2));
+                        row6.Append(Method26(class2230_0.Method_3(), 2));
+                        row6.Append(Method26(class2230_0.Method_3(), 2));
+                        row6.Append(Method26(class2230_0.Method_3(), 2));
+                        row6.Append(Method26(class2230_0.Method_3(), 2));
                         string shapesImgFilePath = partInfo.ShapesImgFilePath;
                         list_0.Add(new Class2229
                         {
@@ -1882,7 +1883,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                         });
                         list_1.Add("D" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
                         sheetData_0.Append(row6);
-                        _ = class2230_0.method_1(bool_0: true);
+                        _ = class2230_0.Method_1(bool_0: true);
                     }
                 }
             }
@@ -1919,20 +1920,20 @@ namespace SteelsCAM.CadCam.CAM.Reports
                         DyDescent = 0.25
                     };
                     Row row2 = row;
-                    row2.Append(Method27(class2230_0.method_0(), 18, Method33("TOTAL_JOB_LIST")));
-                    row2.Append(Method26(class2230_0.method_3(), 3));
-                    row2.Append(Method26(class2230_0.method_3(), 3));
-                    row2.Append(Method26(class2230_0.method_3(), 3));
-                    row2.Append(Method26(class2230_0.method_3(), 3));
-                    row2.Append(Method26(class2230_0.method_3(), 3));
-                    row2.Append(Method26(class2230_0.method_3(), 3));
-                    row2.Append(Method26(class2230_0.method_3(), 3));
-                    row2.Append(Method26(class2230_0.method_3(), 3));
-                    row2.Append(Method26(class2230_0.method_3(), 3));
+                    row2.Append(Method27(class2230_0.Method_0(), 18, Method33("TOTAL_JOB_LIST")));
+                    row2.Append(Method26(class2230_0.Method_3(), 3));
+                    row2.Append(Method26(class2230_0.Method_3(), 3));
+                    row2.Append(Method26(class2230_0.Method_3(), 3));
+                    row2.Append(Method26(class2230_0.Method_3(), 3));
+                    row2.Append(Method26(class2230_0.Method_3(), 3));
+                    row2.Append(Method26(class2230_0.Method_3(), 3));
+                    row2.Append(Method26(class2230_0.Method_3(), 3));
+                    row2.Append(Method26(class2230_0.Method_3(), 3));
+                    row2.Append(Method26(class2230_0.Method_3(), 3));
                     sheetData_0.Append(row2);
                     list_1.Add("A" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
-                    _ = class2230_0.method_1(bool_0: true);
-                    _ = class2230_0.method_1(bool_0: true);
+                    _ = class2230_0.Method_1(bool_0: true);
+                    _ = class2230_0.Method_1(bool_0: true);
                     Row row3 = new()
                     {
                         RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -1945,19 +1946,19 @@ namespace SteelsCAM.CadCam.CAM.Reports
                         DyDescent = 0.25
                     };
                     Row row4 = row3;
-                    row4.Append(Method27(class2230_0.method_0(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("TOTAL_USED_SHEET"), "=")));
-                    row4.Append(Method26(class2230_0.method_3(), 14));
-                    row4.Append(Method27(class2230_0.method_3(), 15, jobSummary.TotalUsedSheets.ToString(CultureInfo.CurrentCulture)));
-                    row4.Append(Method26(class2230_0.method_3(), 16));
-                    row4.Append(Method26(class2230_0.method_3(), 16));
-                    row4.Append(Method26(class2230_0.method_3(), 16));
-                    row4.Append(Method26(class2230_0.method_3(), 16));
-                    row4.Append(Method26(class2230_0.method_3(), 16));
-                    row4.Append(Method26(class2230_0.method_3(), 16));
-                    row4.Append(Method26(class2230_0.method_3(), 16));
+                    row4.Append(Method27(class2230_0.Method_0(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("TOTAL_USED_SHEET"), "=")));
+                    row4.Append(Method26(class2230_0.Method_3(), 14));
+                    row4.Append(Method27(class2230_0.Method_3(), 15, jobSummary.TotalUsedSheets.ToString(CultureInfo.CurrentCulture)));
+                    row4.Append(Method26(class2230_0.Method_3(), 16));
+                    row4.Append(Method26(class2230_0.Method_3(), 16));
+                    row4.Append(Method26(class2230_0.Method_3(), 16));
+                    row4.Append(Method26(class2230_0.Method_3(), 16));
+                    row4.Append(Method26(class2230_0.Method_3(), 16));
+                    row4.Append(Method26(class2230_0.Method_3(), 16));
+                    row4.Append(Method26(class2230_0.Method_3(), 16));
                     list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
                     sheetData_0.Append(row4);
-                    _ = class2230_0.method_1(bool_0: true);
+                    _ = class2230_0.Method_1(bool_0: true);
                     if (pdfExportSettings_0.ShowPartCuttingTime ?? true)
                     {
                         Row row5 = Method5(string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", Method33("TOTAL"), Method33("PART_CUTTING_TIME"), "="), ReportHelper.AppendTime(jobSummary.TotalPartCuttingTime, bool0: false), string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("TOTAL_PIERCING_QTY"), "="), jobSummary.TotalSheetsPiericing.ToString(CultureInfo.CurrentCulture), string.Empty);
@@ -1965,13 +1966,13 @@ namespace SteelsCAM.CadCam.CAM.Reports
                         list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                         sheetData_0.Append(row5);
                     }
-                    _ = class2230_0.method_1(bool_0: true);
+                    _ = class2230_0.Method_1(bool_0: true);
                     double num2 = jobSummary.TotalPartsWeight / jobSummary.TotalSheetsWeight;
                     Row row6 = Method5(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("TOTAL_PIERCING_TIME"), "="), ReportHelper.AppendTime(jobSummary.TotalPiercingTime, bool0: false), string.Format(CultureInfo.CurrentCulture, "{0} {1} ", ReportHelper.AppendWeightV2(Method33("TOTAL_PARTS_WEIGHT"), configuration.MeasurementUnit), "="), string.Format(CultureInfo.CurrentCulture, "{0}", jobSummary.TotalPartsWeight.ToString("0.00", CultureInfo.CurrentCulture)), string.Format(CultureInfo.CurrentCulture, "% {0}", num2.ToString("P", CultureInfo.CurrentCulture).Trim('%')));
                     list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
                     list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                     sheetData_0.Append(row6);
-                    _ = class2230_0.method_1(bool_0: true);
+                    _ = class2230_0.Method_1(bool_0: true);
                     if (pdfExportSettings_0.ShowLeadInOutCuttingTime ?? true)
                     {
                         double num3 = jobSummary.TotalReusableSheetsWeight / jobSummary.TotalSheetsWeight;
@@ -1980,7 +1981,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                         list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                         sheetData_0.Append(row7);
                     }
-                    _ = class2230_0.method_1(bool_0: true);
+                    _ = class2230_0.Method_1(bool_0: true);
                     if (pdfExportSettings_0.ShowRapidTraverseTime ?? true)
                     {
                         double num4 = jobSummary.TotalWasteSheetsWeight / jobSummary.TotalSheetsWeight;
@@ -1991,7 +1992,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     }
                     if (pdfExportSettings_0.ShowExtraCutting)
                     {
-                        _ = class2230_0.method_1(bool_0: true);
+                        _ = class2230_0.Method_1(bool_0: true);
                         Row row9 = new()
                         {
                             RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -2004,21 +2005,21 @@ namespace SteelsCAM.CadCam.CAM.Reports
                             DyDescent = 0.25
                         };
                         Row row10 = row9;
-                        string text = class2230_0.method_0();
-                        row10.Append(Method27(class2230_0.method_0(), 17, string.Format(CultureInfo.CurrentCulture, "{0} {1} = ", Method33("TOTAL"), Method33("EXTRA_CUTTING_TIME"))));
-                        row10.Append(Method27(class2230_0.method_3(), 14, Method33("LOOPS")));
-                        row10.Append(Method27(class2230_0.method_3(), 15, ReportHelper.AppendTime(jobSummary.TotalExraCuttingLoopTime, bool0: false)));
-                        row10.Append(Method26(class2230_0.method_3(), 16));
-                        row10.Append(Method26(class2230_0.method_3(), 16));
-                        row10.Append(Method26(class2230_0.method_3(), 16));
-                        row10.Append(Method27(class2230_0.method_3(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1} ", ReportHelper.AppendWeightV2(Method33("TOTAL_SHEET_WEIGHT"), configuration.MeasurementUnit), "=")));
-                        row10.Append(Method26(class2230_0.method_3(), 14));
-                        row10.Append(Method27(class2230_0.method_3(), 15, jobSummary.TotalSheetsWeight.ToString("0.00", CultureInfo.CurrentCulture)));
-                        row10.Append(Method26(class2230_0.method_3(), 15));
+                        string text = class2230_0.Method_0();
+                        row10.Append(Method27(class2230_0.Method_0(), 17, string.Format(CultureInfo.CurrentCulture, "{0} {1} = ", Method33("TOTAL"), Method33("EXTRA_CUTTING_TIME"))));
+                        row10.Append(Method27(class2230_0.Method_3(), 14, Method33("LOOPS")));
+                        row10.Append(Method27(class2230_0.Method_3(), 15, ReportHelper.AppendTime(jobSummary.TotalExraCuttingLoopTime, bool0: false)));
+                        row10.Append(Method26(class2230_0.Method_3(), 16));
+                        row10.Append(Method26(class2230_0.Method_3(), 16));
+                        row10.Append(Method26(class2230_0.Method_3(), 16));
+                        row10.Append(Method27(class2230_0.Method_3(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1} ", ReportHelper.AppendWeightV2(Method33("TOTAL_SHEET_WEIGHT"), configuration.MeasurementUnit), "=")));
+                        row10.Append(Method26(class2230_0.Method_3(), 14));
+                        row10.Append(Method27(class2230_0.Method_3(), 15, jobSummary.TotalSheetsWeight.ToString("0.00", CultureInfo.CurrentCulture)));
+                        row10.Append(Method26(class2230_0.Method_3(), 15));
                         list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                         list_1.Add("I" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
                         sheetData_0.Append(row10);
-                        _ = class2230_0.method_1(bool_0: true);
+                        _ = class2230_0.Method_1(bool_0: true);
                         Row row11 = new()
                         {
                             RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -2031,20 +2032,20 @@ namespace SteelsCAM.CadCam.CAM.Reports
                             DyDescent = 0.25
                         };
                         Row row12 = row11;
-                        row12.Append(Method26(class2230_0.method_0(), 14));
-                        row12.Append(Method27(class2230_0.method_3(), 14, Method33("MICROJOINT")));
-                        row12.Append(Method27(class2230_0.method_3(), 15, ReportHelper.AppendTime(jobSummary.TotalExraCuttingMicroJointTime, bool0: false)));
-                        row12.Append(Method26(class2230_0.method_3(), 16));
-                        row12.Append(Method26(class2230_0.method_3(), 16));
-                        row12.Append(Method26(class2230_0.method_3(), 16));
-                        row12.Append(Method27(class2230_0.method_3(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1} ", Method33("TOTAL"), ReportHelper.AppendUnitV2(Method33("CUTTING_PATH_LENGTH")))));
-                        row12.Append(Method26(class2230_0.method_3(), 14));
-                        row12.Append(Method27(class2230_0.method_3(), 15, jobSummary.TotalCuttingPathLength.ToString("0.00", CultureInfo.CurrentCulture)));
-                        row12.Append(Method26(class2230_0.method_3(), 15));
+                        row12.Append(Method26(class2230_0.Method_0(), 14));
+                        row12.Append(Method27(class2230_0.Method_3(), 14, Method33("MICROJOINT")));
+                        row12.Append(Method27(class2230_0.Method_3(), 15, ReportHelper.AppendTime(jobSummary.TotalExraCuttingMicroJointTime, bool0: false)));
+                        row12.Append(Method26(class2230_0.Method_3(), 16));
+                        row12.Append(Method26(class2230_0.Method_3(), 16));
+                        row12.Append(Method26(class2230_0.Method_3(), 16));
+                        row12.Append(Method27(class2230_0.Method_3(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1} ", Method33("TOTAL"), ReportHelper.AppendUnitV2(Method33("CUTTING_PATH_LENGTH")))));
+                        row12.Append(Method26(class2230_0.Method_3(), 14));
+                        row12.Append(Method27(class2230_0.Method_3(), 15, jobSummary.TotalCuttingPathLength.ToString("0.00", CultureInfo.CurrentCulture)));
+                        row12.Append(Method26(class2230_0.Method_3(), 15));
                         list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                         list_1.Add("I" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
                         sheetData_0.Append(row12);
-                        _ = class2230_0.method_1(bool_0: true);
+                        _ = class2230_0.Method_1(bool_0: true);
                         Row row13 = new()
                         {
                             RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -2057,20 +2058,20 @@ namespace SteelsCAM.CadCam.CAM.Reports
                             DyDescent = 0.25
                         };
                         Row row14 = row13;
-                        row14.Append(Method26(class2230_0.method_0(), 14));
-                        row14.Append(Method27(class2230_0.method_3(), 14, Method33("COMMON_LINES")));
-                        row14.Append(Method27(class2230_0.method_3(), 15, ReportHelper.AppendTime(jobSummary.TotalExraCuttingCommonLinesTime, bool0: false)));
-                        row14.Append(Method26(class2230_0.method_3(), 16));
-                        row14.Append(Method26(class2230_0.method_3(), 16));
-                        row14.Append(Method26(class2230_0.method_3(), 16));
-                        row14.Append(Method27(class2230_0.method_3(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1} ", Method33("TOTAL"), ReportHelper.AppendUnitV2(Method33("MARKING_PATH_LENGTH")))));
-                        row14.Append(Method26(class2230_0.method_3(), 14));
-                        row14.Append(Method27(class2230_0.method_3(), 15, jobSummary.TotalMarkingCuttingLength.ToString("0.00", CultureInfo.CurrentCulture)));
-                        row14.Append(Method26(class2230_0.method_3(), 15));
+                        row14.Append(Method26(class2230_0.Method_0(), 14));
+                        row14.Append(Method27(class2230_0.Method_3(), 14, Method33("COMMON_LINES")));
+                        row14.Append(Method27(class2230_0.Method_3(), 15, ReportHelper.AppendTime(jobSummary.TotalExraCuttingCommonLinesTime, bool0: false)));
+                        row14.Append(Method26(class2230_0.Method_3(), 16));
+                        row14.Append(Method26(class2230_0.Method_3(), 16));
+                        row14.Append(Method26(class2230_0.Method_3(), 16));
+                        row14.Append(Method27(class2230_0.Method_3(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1} ", Method33("TOTAL"), ReportHelper.AppendUnitV2(Method33("MARKING_PATH_LENGTH")))));
+                        row14.Append(Method26(class2230_0.Method_3(), 14));
+                        row14.Append(Method27(class2230_0.Method_3(), 15, jobSummary.TotalMarkingCuttingLength.ToString("0.00", CultureInfo.CurrentCulture)));
+                        row14.Append(Method26(class2230_0.Method_3(), 15));
                         list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                         list_1.Add("I" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
                         sheetData_0.Append(row14);
-                        _ = class2230_0.method_1(bool_0: true);
+                        _ = class2230_0.Method_1(bool_0: true);
                         Row row15 = new()
                         {
                             RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -2083,20 +2084,20 @@ namespace SteelsCAM.CadCam.CAM.Reports
                             DyDescent = 0.25
                         };
                         Row row16 = row15;
-                        string text2 = class2230_0.method_0();
-                        row16.Append(Method26(class2230_0.method_0(), 14));
-                        row16.Append(Method27(class2230_0.method_3(), 14, Method33("MARKING")));
-                        row16.Append(Method27(class2230_0.method_3(), 15, ReportHelper.AppendTime(jobSummary.TotalExraCuttingMarkingTime, bool0: false)));
-                        row16.Append(Method26(class2230_0.method_3(), 16));
-                        row16.Append(Method26(class2230_0.method_3(), 16));
-                        row16.Append(Method26(class2230_0.method_3(), 16));
-                        row16.Append(Method26(class2230_0.method_3(), 16));
-                        row16.Append(Method26(class2230_0.method_3(), 16));
-                        row16.Append(Method26(class2230_0.method_3(), 16));
-                        row16.Append(Method26(class2230_0.method_3(), 16));
+                        string text2 = class2230_0.Method_0();
+                        row16.Append(Method26(class2230_0.Method_0(), 14));
+                        row16.Append(Method27(class2230_0.Method_3(), 14, Method33("MARKING")));
+                        row16.Append(Method27(class2230_0.Method_3(), 15, ReportHelper.AppendTime(jobSummary.TotalExraCuttingMarkingTime, bool0: false)));
+                        row16.Append(Method26(class2230_0.Method_3(), 16));
+                        row16.Append(Method26(class2230_0.Method_3(), 16));
+                        row16.Append(Method26(class2230_0.Method_3(), 16));
+                        row16.Append(Method26(class2230_0.Method_3(), 16));
+                        row16.Append(Method26(class2230_0.Method_3(), 16));
+                        row16.Append(Method26(class2230_0.Method_3(), 16));
+                        row16.Append(Method26(class2230_0.Method_3(), 16));
                         list_1.Add(text + ":" + text2);
                         sheetData_0.Append(row16);
-                        _ = class2230_0.method_1(bool_0: true);
+                        _ = class2230_0.Method_1(bool_0: true);
                         Row row17 = new()
                         {
                             RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -2109,23 +2110,23 @@ namespace SteelsCAM.CadCam.CAM.Reports
                             DyDescent = 0.25
                         };
                         Row row18 = row17;
-                        row18.Append(Method27(class2230_0.method_0(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("TOTAL_CUTTING_TIME"), "=")));
-                        row18.Append(Method26(class2230_0.method_3(), 14));
-                        row18.Append(Method27(class2230_0.method_3(), 15, ReportHelper.AppendTime(jobSummary.TotalCuttingTime, bool0: false)));
-                        row18.Append(Method26(class2230_0.method_3(), 16));
-                        row18.Append(Method26(class2230_0.method_3(), 16));
-                        row18.Append(Method26(class2230_0.method_3(), 16));
-                        row18.Append(Method26(class2230_0.method_3(), 16));
-                        row18.Append(Method26(class2230_0.method_3(), 16));
-                        row18.Append(Method26(class2230_0.method_3(), 16));
-                        row18.Append(Method26(class2230_0.method_3(), 16));
+                        row18.Append(Method27(class2230_0.Method_0(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("TOTAL_CUTTING_TIME"), "=")));
+                        row18.Append(Method26(class2230_0.Method_3(), 14));
+                        row18.Append(Method27(class2230_0.Method_3(), 15, ReportHelper.AppendTime(jobSummary.TotalCuttingTime, bool0: false)));
+                        row18.Append(Method26(class2230_0.Method_3(), 16));
+                        row18.Append(Method26(class2230_0.Method_3(), 16));
+                        row18.Append(Method26(class2230_0.Method_3(), 16));
+                        row18.Append(Method26(class2230_0.Method_3(), 16));
+                        row18.Append(Method26(class2230_0.Method_3(), 16));
+                        row18.Append(Method26(class2230_0.Method_3(), 16));
+                        row18.Append(Method26(class2230_0.Method_3(), 16));
                         list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
                         sheetData_0.Append(row18);
-                        _ = class2230_0.method_1(bool_0: true);
+                        _ = class2230_0.Method_1(bool_0: true);
                     }
                 }
             }
-            _ = class2230_0.method_1(bool_0: true);
+            _ = class2230_0.Method_1(bool_0: true);
             if (pdfExportSettings_0.ShowTotalCutList)
             {
                 Row row19 = new()
@@ -2140,19 +2141,19 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     DyDescent = 0.25
                 };
                 Row row20 = row19;
-                row20.Append(Method27(class2230_0.method_0(), 18, Method33("Total_Cut_List")));
-                row20.Append(Method26(class2230_0.method_3(), 3));
-                row20.Append(Method26(class2230_0.method_3(), 3));
-                row20.Append(Method26(class2230_0.method_3(), 3));
-                row20.Append(Method26(class2230_0.method_3(), 3));
-                row20.Append(Method26(class2230_0.method_3(), 3));
-                row20.Append(Method26(class2230_0.method_3(), 3));
-                row20.Append(Method26(class2230_0.method_3(), 3));
-                row20.Append(Method26(class2230_0.method_3(), 3));
-                row20.Append(Method26(class2230_0.method_3(), 3));
+                row20.Append(Method27(class2230_0.Method_0(), 18, Method33("Total_Cut_List")));
+                row20.Append(Method26(class2230_0.Method_3(), 3));
+                row20.Append(Method26(class2230_0.Method_3(), 3));
+                row20.Append(Method26(class2230_0.Method_3(), 3));
+                row20.Append(Method26(class2230_0.Method_3(), 3));
+                row20.Append(Method26(class2230_0.Method_3(), 3));
+                row20.Append(Method26(class2230_0.Method_3(), 3));
+                row20.Append(Method26(class2230_0.Method_3(), 3));
+                row20.Append(Method26(class2230_0.Method_3(), 3));
+                row20.Append(Method26(class2230_0.Method_3(), 3));
                 sheetData_0.Append(row20);
                 list_1.Add("A" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
-                _ = class2230_0.method_1(bool_0: true);
+                _ = class2230_0.Method_1(bool_0: true);
                 Row row21 = new()
                 {
                     RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -2165,16 +2166,16 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     DyDescent = 0.25
                 };
                 Row row22 = row21;
-                row22.Append(Method27(class2230_0.method_0(), 6, Method33("PAGE")));
-                row22.Append(Method27(class2230_0.method_3(), 6, Method33("PART_NAME")));
-                row22.Append(Method26(class2230_0.method_3(), 6));
-                row22.Append(Method27(class2230_0.method_3(), 6, Method33("PART_SIZE")));
-                row22.Append(Method27(class2230_0.method_3(), 6, ReportHelper.AppendWeightV2(Method33("PART_WEIGHT"), Configuration.GetConfiguration().MeasurementUnit)));
-                row22.Append(Method27(class2230_0.method_3(), 6, Method33("PART_CUTTING_TIME")));
-                row22.Append(Method27(class2230_0.method_3(), 6, Method33("QNTY")));
-                row22.Append(Method27(class2230_0.method_3(), 6, ReportHelper.AppendUnitV2(Method33("PART_PERIMETER"))));
-                row22.Append(Method27(class2230_0.method_3(), 6, Method33("PART_NOTE")));
-                row22.Append(Method27(class2230_0.method_3(), 6, Method33("PART_NOTE_1")));
+                row22.Append(Method27(class2230_0.Method_0(), 6, Method33("PAGE")));
+                row22.Append(Method27(class2230_0.Method_3(), 6, Method33("PART_NAME")));
+                row22.Append(Method26(class2230_0.Method_3(), 6));
+                row22.Append(Method27(class2230_0.Method_3(), 6, Method33("PART_SIZE")));
+                row22.Append(Method27(class2230_0.Method_3(), 6, ReportHelper.AppendWeightV2(Method33("PART_WEIGHT"), Configuration.GetConfiguration().MeasurementUnit)));
+                row22.Append(Method27(class2230_0.Method_3(), 6, Method33("PART_CUTTING_TIME")));
+                row22.Append(Method27(class2230_0.Method_3(), 6, Method33("QNTY")));
+                row22.Append(Method27(class2230_0.Method_3(), 6, ReportHelper.AppendUnitV2(Method33("PART_PERIMETER"))));
+                row22.Append(Method27(class2230_0.Method_3(), 6, Method33("PART_NOTE")));
+                row22.Append(Method27(class2230_0.Method_3(), 6, Method33("PART_NOTE_1")));
                 list_1.Add("B" + class2230_0.Int32_0 + ":C" + class2230_0.Int32_0);
                 sheetData_0.Append(row22);
                 List<PdfHelper.PartSummary> list = [];
@@ -2243,7 +2244,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 for (int num15 = 0; num15 < list.Count; num15++)
                 {
                     PdfHelper.PartSummary partSummary2 = list[num15];
-                    _ = class2230_0.method_1(bool_0: true);
+                    _ = class2230_0.Method_1(bool_0: true);
                     Row row23 = new()
                     {
                         RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -2256,16 +2257,16 @@ namespace SteelsCAM.CadCam.CAM.Reports
                         DyDescent = 0.25
                     };
                     Row row24 = row23;
-                    row24.Append(Method27(class2230_0.method_0(), 2, partSummary2.Page));
-                    row24.Append(Method26(class2230_0.method_3(), 8));
-                    row24.Append(Method27(class2230_0.method_3(), 8, partSummary2.PartName));
-                    row24.Append(Method27(class2230_0.method_3(), 2, partSummary2.Rectangle));
-                    row24.Append(Method27(class2230_0.method_3(), 2, partSummary2.NetWeight.ToString("N3", CultureInfo.CurrentCulture)));
-                    row24.Append(Method27(class2230_0.method_3(), 2, ReportHelper.AppendTime(partSummary2.CuttingTime)));
-                    row24.Append(Method28(class2230_0.method_3(), 2, CellValues.Number, partSummary2.Quantity.ToString(CultureInfo.CurrentCulture)));
-                    row24.Append(Method27(class2230_0.method_3(), 2, partSummary2.Perimeter.ToString("0.00", CultureInfo.CurrentCulture)));
-                    row24.Append(Method27(class2230_0.method_3(), 2, partSummary2.UserData));
-                    row24.Append(Method27(class2230_0.method_3(), 2, partSummary2.UserData2));
+                    row24.Append(Method27(class2230_0.Method_0(), 2, partSummary2.Page));
+                    row24.Append(Method26(class2230_0.Method_3(), 8));
+                    row24.Append(Method27(class2230_0.Method_3(), 8, partSummary2.PartName));
+                    row24.Append(Method27(class2230_0.Method_3(), 2, partSummary2.Rectangle));
+                    row24.Append(Method27(class2230_0.Method_3(), 2, partSummary2.NetWeight.ToString("N3", CultureInfo.CurrentCulture)));
+                    row24.Append(Method27(class2230_0.Method_3(), 2, ReportHelper.AppendTime(partSummary2.CuttingTime)));
+                    row24.Append(Method28(class2230_0.Method_3(), 2, CellValues.Number, partSummary2.Quantity.ToString(CultureInfo.CurrentCulture)));
+                    row24.Append(Method27(class2230_0.Method_3(), 2, partSummary2.Perimeter.ToString("0.00", CultureInfo.CurrentCulture)));
+                    row24.Append(Method27(class2230_0.Method_3(), 2, partSummary2.UserData));
+                    row24.Append(Method27(class2230_0.Method_3(), 2, partSummary2.UserData2));
                     list_0.Add(new Class2229
                     {
                         String_0 = partSummary2.Picture,
@@ -2277,7 +2278,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                         Int32_5 = 15
                     });
                     sheetData_0.Append(row24);
-                    _ = class2230_0.method_1(bool_0: true);
+                    _ = class2230_0.Method_1(bool_0: true);
                     if (pdfExportSettings_0.ShowPartBarcodeCode && Utils.IsStringASCII(partSummary2.PartName))
                     {
                         Row row25 = new()
@@ -2292,18 +2293,18 @@ namespace SteelsCAM.CadCam.CAM.Reports
                             DyDescent = 0.25
                         };
                         Row row26 = row25;
-                        row26.Append(Method26(class2230_0.method_0(), 2));
-                        row26.Append(Method26(class2230_0.method_3(), 8));
-                        row26.Append(Method26(class2230_0.method_3(), 8));
-                        row26.Append(Method26(class2230_0.method_3(), 2));
-                        row26.Append(Method26(class2230_0.method_3(), 2));
-                        row26.Append(Method26(class2230_0.method_3(), 2));
-                        row26.Append(Method26(class2230_0.method_3(), 2));
-                        row26.Append(Method26(class2230_0.method_3(), 2));
-                        row26.Append(Method26(class2230_0.method_3(), 2));
-                        row26.Append(Method26(class2230_0.method_3(), 2));
+                        row26.Append(Method26(class2230_0.Method_0(), 2));
+                        row26.Append(Method26(class2230_0.Method_3(), 8));
+                        row26.Append(Method26(class2230_0.Method_3(), 8));
+                        row26.Append(Method26(class2230_0.Method_3(), 2));
+                        row26.Append(Method26(class2230_0.Method_3(), 2));
+                        row26.Append(Method26(class2230_0.Method_3(), 2));
+                        row26.Append(Method26(class2230_0.Method_3(), 2));
+                        row26.Append(Method26(class2230_0.Method_3(), 2));
+                        row26.Append(Method26(class2230_0.Method_3(), 2));
+                        row26.Append(Method26(class2230_0.Method_3(), 2));
                         list_1.Add("E" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
-                        string item = System.IO.Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, Guid.NewGuid() + ".BMP");
+                        string item = System.IO.Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, Guid.NewGuid() + ".bmp");
                         BarcodeHelper.GenerateBarcode((partSummary2.PartName.Length > 15) ? partSummary2.PartName[..15] : partSummary2.PartName, item);
                         list_1.Add("A" + (class2230_0.Int32_0 - 1) + ":A" + class2230_0.Int32_0);
                         list_1.Add("B" + (class2230_0.Int32_0 - 1) + ":B" + class2230_0.Int32_0);
@@ -2351,7 +2352,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                         }
                         for (int num16 = class2230_0.Int32_0; num16 <= num13; num16++)
                         {
-                            _ = class2230_0.method_1(bool_0: true);
+                            _ = class2230_0.Method_1(bool_0: true);
                             if (class2230_0.Int32_0 == num13 - 1)
                             {
                                 Method13(sheetData_0);
@@ -2360,7 +2361,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                         }
                     }
                 }
-                _ = class2230_0.method_1(bool_0: true);
+                _ = class2230_0.Method_1(bool_0: true);
             }
             if (!pdfExportSettings_0.ShowTotalJobList || pdfExportSettings_0.ShowTotalCutList)
             {
@@ -2371,7 +2372,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             {
                 if (num17 < 44)
                 {
-                    _ = class2230_0.method_1(bool_0: true);
+                    _ = class2230_0.Method_1(bool_0: true);
                     if (num17 == 41)
                     {
                         break;
@@ -2386,7 +2387,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
 
         private void Method13(SheetData sheetData_0)
         {
-            _ = class2230_0.method_1(bool_0: true);
+            _ = class2230_0.Method_1(bool_0: true);
             string arg = Method33("PART_NOTE") + ":";
             string text = Method33("PAGE_NOTE");
             Row row = new()
@@ -2401,16 +2402,16 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 DyDescent = 0.25
             };
             Row row2 = row;
-            row2.Append(Method27(class2230_0.method_0(), 15, $"{arg}{text}"));
-            row2.Append(Method27(class2230_0.method_3(), 15, text));
-            row2.Append(Method26(class2230_0.method_3(), 3));
-            row2.Append(Method26(class2230_0.method_3(), 3));
-            row2.Append(Method26(class2230_0.method_3(), 3));
-            row2.Append(Method26(class2230_0.method_3(), 3));
-            row2.Append(Method26(class2230_0.method_3(), 3));
-            row2.Append(Method26(class2230_0.method_3(), 3));
-            row2.Append(Method26(class2230_0.method_3(), 3));
-            row2.Append(Method26(class2230_0.method_3(), 3));
+            row2.Append(Method27(class2230_0.Method_0(), 15, $"{arg}{text}"));
+            row2.Append(Method27(class2230_0.Method_3(), 15, text));
+            row2.Append(Method26(class2230_0.Method_3(), 3));
+            row2.Append(Method26(class2230_0.Method_3(), 3));
+            row2.Append(Method26(class2230_0.Method_3(), 3));
+            row2.Append(Method26(class2230_0.Method_3(), 3));
+            row2.Append(Method26(class2230_0.Method_3(), 3));
+            row2.Append(Method26(class2230_0.Method_3(), 3));
+            row2.Append(Method26(class2230_0.Method_3(), 3));
+            row2.Append(Method26(class2230_0.Method_3(), 3));
             list_1.Add("A" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
             sheetData_0.Append(row2);
         }
@@ -2457,7 +2458,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             return pageSetup;
         }
 
-        private HeaderFooter Method19(bool hasLogo)
+        private static HeaderFooter Method19(bool hasLogo)
         {
             HeaderFooter headerFooter = new();
             OddHeader oddHeader = new()
@@ -2473,7 +2474,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             return headerFooter;
         }
 
-        private static RowBreaks Method20(IReadOnlyList<int> list_2)
+        private static RowBreaks Method20(List<int> list_2)
         {
             UInt32Value max = 16383u;
             uint num = Convert.ToUInt32(list_2.Count);
@@ -2622,7 +2623,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             };
         }
 
-        private string Method33(string string_4)
+        private static string Method33(string string_4)
         {
             return Resources.GetString(string_4, CultureInfo.CurrentUICulture) ?? string.Empty;
         }

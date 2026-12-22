@@ -10,7 +10,7 @@ using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CommonResources;
 using SteelsCAM.Data;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public static class CommonFunction
     {
@@ -27,7 +27,7 @@ namespace SteelsCAM.CadCam.Command
             return resourceManager_0.GetString(string0, Thread.CurrentThread.CurrentUICulture);
         }
 
-        public static string GetUIMessageByCurrentSettingLanguage(string string0)
+        public static string? GetUIMessageByCurrentSettingLanguage(string string0)
         {
             return resourceManager_0.GetString(string0, GetInterfaceCulture(Configuration.GetConfiguration().CurrentLanguage));
         }
@@ -64,6 +64,7 @@ namespace SteelsCAM.CadCam.Command
             if (flag2 && num > 0)
             {
                 flag3 = true;
+                ArgumentNullException.ThrowIfNull(icollection0);
                 foreach (IDrawObject item in icollection0)
                 {
                     if (((DataModel)wpfcommonCanvas0.DataModel).IsObjectSelected(item))

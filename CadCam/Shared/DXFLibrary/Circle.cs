@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
-    public class Circle : Entity
+    internal class Circle : Entity
     {
         private static readonly int[] SupportedGroupCodes = [39, 10, 20, 30, 40, 210, 220, 230, 5];
 

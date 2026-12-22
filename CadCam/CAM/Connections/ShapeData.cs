@@ -75,7 +75,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             RevertConnectionType?.Mirror(axisForFlip, flipType);
         }
 
-        internal ShapeData method_0()
+        internal ShapeData Method_0()
         {
             ShapeData shapeData = new()
             {

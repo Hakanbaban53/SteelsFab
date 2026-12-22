@@ -2,8 +2,9 @@ using System.Threading.Tasks;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.ShapeHelpers;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class ModifyLeadParentCommand : BaseCommand
     {

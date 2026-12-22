@@ -2,18 +2,18 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using Avalonia.Input;
-using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class TrimExtendCommand : BaseCommand
     {
         public TrimExtendParameter CommandParam { get; set; }
 
         [field: CompilerGenerated]
-        public List<IDrawObject> HitList
+        public List<IDrawObject>? HitList
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam.Command
             List<LineTool> lines = LineHelper.GetLines(HitList);
             if (HitList.Count != 0)
             {
-                if (method_1(lines, MousePoint))
+                if (Method_1(lines, MousePoint))
                 {
                     CommonFunction.HandleSelection(HitList, CurrentCanvas);
                 }
@@ -71,7 +71,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private bool method_1(List<LineTool> ilist_0, UnitPoint unitPoint_1)
+        private bool Method_1(List<LineTool> ilist_0, UnitPoint unitPoint_1)
         {
             if (CurrentOperationStatus == CommandEnums.CommandStatus.TrimExtendStarted)
             {

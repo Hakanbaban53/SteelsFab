@@ -10,7 +10,7 @@ using SteelsCAM.CadCam.Rendering;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public class ErrorDisplayCommand(IBusyIndicator busyIndicator1, CommandEnums.ErrorDisplayCommandType errorDisplayCommandType1, double double4) : BaseCommand
     {
@@ -71,7 +71,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 ErrorDisplayTaskContext.StartNestingTask(() =>
                 {
-                    method_1(CurrentCanvas);
+                    Method_1(CurrentCanvas);
                     CommonCanvas.Dispatcher.EnsureUIThread(() =>
                     {
                         busyIndicator_0.IsBusy = false;
@@ -109,7 +109,7 @@ namespace SteelsCAM.CadCam.Command
             });
         }
 
-        private void method_1(ICanvas icanvas_0)
+        private void Method_1(ICanvas icanvas_0)
         {
             List<ErrorTool> list = [.. icanvas_0.DataModel.BackgroundLayer.Objects.OfType<ErrorTool>()];
             List<IDrawObject> list2 = [.. icanvas_0.DataModel.ActiveDrawingObjects.Where(idrawObject_0 => !idrawObject_0.IsSelected)];
@@ -1430,7 +1430,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        public static List<IDrawObject> CorrectObjectsForCloseshape(List<IDrawObject> list0, double double4)
+        public static List<IDrawObject>? CorrectObjectsForCloseshape(IList<IDrawObject> list0, double double4)
         {
             List<IDrawObject> collection = [.. list0.Where(drawObject4 => drawObject4.OperationMode.Mode is CommonEnums.eOperationMode.Marking or CommonEnums.eOperationMode.OpenShape)];
             List<IDrawObject> list = [.. from idrawObject_2 in list0.GetFilterCloseShapeIDrawObjects()
@@ -1830,25 +1830,13 @@ namespace SteelsCAM.CadCam.Command
                     LineTool lineTool2 = list.Last();
                     RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint));
                     CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromDrawObject(rectangle);
-                    if (closeShapeTool == null)
-                    {
-                        return null;
-                    }
                     CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapeTool);
                     if (cAMShapeTool == null)
                     {
                         return null;
                     }
-                    CloseShapeTool closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromDrawObject(lineTool);
-                    if (closeShapeTool2 != null)
-                    {
-                        cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Add(closeShapeTool2);
-                    }
-                    CloseShapeTool closeShapeTool3 = CloseShapeTool.CreateCloseShapeFromDrawObject(lineTool2);
-                    if (closeShapeTool3 != null)
-                    {
-                        cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Add(closeShapeTool3);
-                    }
+                    cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Add(CloseShapeTool.CreateCloseShapeFromDrawObject(lineTool));
+                    cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Add(CloseShapeTool.CreateCloseShapeFromDrawObject(lineTool2));
                     return cAMShapeTool;
                 }
                 return null;

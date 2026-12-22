@@ -79,17 +79,17 @@ namespace SteelsCAM.CadCam
             return $"({X1},{Y1}) | ({X2},{Y2})";
         }
 
-        internal bool method_0(Envelope envelope_0)
+        internal bool Method_0(Envelope envelope_0)
         {
             return envelope_0.X1 <= X2 && envelope_0.Y1 <= Y2 && envelope_0.X2 >= X1 && envelope_0.Y2 >= Y1;
         }
 
-        internal bool method_1(Envelope envelope_0)
+        internal bool Method_1(Envelope envelope_0)
         {
             return X1 <= envelope_0.X1 && Y1 <= envelope_0.Y1 && envelope_0.X2 <= X2 && envelope_0.Y2 <= Y2;
         }
 
-        internal bool method_3(double double_4, double double_5, double double_6)
+        internal bool Method_3(double double_4, double double_5, double double_6)
         {
             return double_4 >= X1 - double_6 && double_5 >= Y1 - double_6 && double_4 <= X2 + double_6 && double_5 <= Y2 + double_6;
         }

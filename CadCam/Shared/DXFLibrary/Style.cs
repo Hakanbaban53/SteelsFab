@@ -1,6 +1,6 @@
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
-    public class Style : TableEntry
+    internal class Style : TableEntry
     {
         private static readonly int[] SupportedGroupCodes = [2, 3, 4, 40, 41, 42, 50, 70, 71];
 

@@ -71,13 +71,13 @@ namespace SteelsCAM.Desktop
             camPartStrip.CopyToCadRequested += CopyCamPartToCad;
             camPartStrip.EditPartRequested += dialog => DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, dialog);
             camPartStrip.EmbeddedEditPartRequested += form => _ = PresentEditPartQuantity(form);
-            pnlMultiSheet.Children.CollectionChanged += (_, _) => method_0(nameof(CamSheetsCount));
+            pnlMultiSheet.Children.CollectionChanged += (_, _) => NotifyPropertyChanged(nameof(CamSheetsCount));
         }
 
         private void OnCamPartsCountChanged()
         {
-            method_0(nameof(CamPartsCount));
-            method_0(nameof(PartSortingAvailable));
+            NotifyPropertyChanged(nameof(CamPartsCount));
+            NotifyPropertyChanged(nameof(PartSortingAvailable));
         }
 
         private void ConnectWorkspaceFileDrops(Avalonia.Controls.Control workspace)

@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 {
     public static class LeadPointFactory
     {
-        internal static LeadPoint? smethod_0(NewLeadPointInput newLeadPointInput_0)
+        internal static LeadPoint? Smethod_0(NewLeadPointInput newLeadPointInput_0)
         {
             try
             {
@@ -58,7 +58,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? smethod_3(NewLeadPointInput newLeadPointInput_0)
+        internal static LeadPoint? Smethod_3(NewLeadPointInput newLeadPointInput_0)
         {
             try
             {
@@ -75,7 +75,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? smethod_4(UpdateLeadPointInput updateLeadPointInput_0)
+        internal static LeadPoint? Smethod_4(UpdateLeadPointInput updateLeadPointInput_0)
         {
             try
             {
@@ -109,7 +109,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? smethod_6(NewLeadPointInput newLeadPointInput_0)
+        internal static LeadPoint? Smethod_6(NewLeadPointInput newLeadPointInput_0)
         {
             try
             {
@@ -175,7 +175,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? smethod_9(UpdateLeadPointInput updateLeadPointInput_0, int int_0, UnitPoint unitPoint_0)
+        internal static LeadPoint? Smethod_9(UpdateLeadPointInput updateLeadPointInput_0, int int_0, UnitPoint unitPoint_0)
         {
             try
             {

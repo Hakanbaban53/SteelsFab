@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.Data;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam
 {

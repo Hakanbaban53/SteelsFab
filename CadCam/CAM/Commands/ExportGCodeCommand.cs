@@ -13,8 +13,9 @@ using SteelsCAM.Data.Providers;
 using SteelsCAM.Localization;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class ExportGCodeCommand : GenerateFileBaseCommand
     {

@@ -9,8 +9,9 @@ using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class ConvertToArcsCommand : BaseCommand, IDisposable
     {
@@ -93,7 +94,7 @@ namespace SteelsCAM.CadCam.Command
             Method20(CommonFunction.GetUIMessage("OperationCancelled"));
         }
 
-        private void method_1(Exception? exception_0)
+        private void Method_1(Exception? exception_0)
         {
             Method17();
             Method18();
@@ -130,6 +131,12 @@ namespace SteelsCAM.CadCam.Command
                         _ = CurrentCanvas.ShowCommandMessage(string.Concat(string.Format(System.Globalization.CultureInfo.CurrentCulture, CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO"), int_1, int_2), Environment.NewLine + Environment.NewLine, string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_ARCS"), int_4), Environment.NewLine, string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_LINES"), int_3)), string_0, MessageBoxIcon.Information);
                     });
                     break;
+                case CommandEnums.CommandStatusExtended.None or CommandEnums.CommandStatusExtended.Select or
+                    CommandEnums.CommandStatusExtended.OperationFailed or
+                    CommandEnums.CommandStatusExtended.EditProperty or CommandEnums.CommandStatusExtended.Step1 or
+                    CommandEnums.CommandStatusExtended.Step3 or CommandEnums.CommandStatusExtended.Step4:
+                default:
+                    break;
             }
             CurrentCanvas.DoInvalidate();
         }
@@ -141,7 +148,7 @@ namespace SteelsCAM.CadCam.Command
             nestingTaskContext_0.NestingProgressChanged += Method2;
             nestingTaskContext_0.NestingCompleted += Method3;
             nestingTaskContext_0.NestingCancelled += Method0;
-            nestingTaskContext_0.NestingErrorOccured += method_1;
+            nestingTaskContext_0.NestingErrorOccured += Method_1;
             ibusyIndicator_0.OnCancel -= IbusyIndicator0OnCancel;
             ibusyIndicator_0.OnCancel += IbusyIndicator0OnCancel;
         }
@@ -219,6 +226,22 @@ namespace SteelsCAM.CadCam.Command
                 IsCancellationRequested(nestingTaskContext_0);
                 switch (item.ObjectType)
                 {
+                    case CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or
+                        CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CAMShape or
+                        CommonEnums.eShape.CuttingTool or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or
+                        CommonEnums.eShape.BezierCurve or CommonEnums.eShape.PolyBezierCurve or
+                        CommonEnums.eShape.Remnant or CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or
+                        CommonEnums.eShape.MText or CommonEnums.eShape.RectangleUsingHeightWidth or
+                        CommonEnums.eShape.RectangleUsingStartPointEndPoint or
+                        CommonEnums.eShape.LineUsingInputDialog or CommonEnums.eShape.CircleUsingInputDialog or
+                        CommonEnums.eShape.PolygonUsingInputDialog or CommonEnums.eShape.EllipseUsingInputDialog or
+                        CommonEnums.eShape.ErrorTool or CommonEnums.eShape.Point or CommonEnums.eShape.Oval or
+                        CommonEnums.eShape.RadiusSlot or CommonEnums.eShape.CommonCutGuide or
+                        CommonEnums.eShape.CommonCutLeadGuide or CommonEnums.eShape.CommonCutLeadDirectionGuide or
+                        CommonEnums.eShape.JoinTool or CommonEnums.eShape.Square or
+                        CommonEnums.eShape.EquilateralTriangle or CommonEnums.eShape.Triangle or
+                        CommonEnums.eShape.IrregularShape or CommonEnums.eShape.Image or
+                        CommonEnums.eShape.TextMark:
                     default:
                         num += item.ShapeParam.Points.Length - 1;
                         break;
@@ -247,7 +270,7 @@ namespace SteelsCAM.CadCam.Command
         {
             List<IDrawObject> list = Method13(list_1);
             list_1.Clear();
-            Dictionary<CommonEnums.eOperationMode, List<IDrawObject>> source = method_12(list);
+            Dictionary<CommonEnums.eOperationMode, List<IDrawObject>> source = Method_12(list);
             list.Clear();
             List<List<IDrawObject>> list_2 = [];
             List<List<IDrawObject>> list_3 = [];
@@ -352,6 +375,26 @@ namespace SteelsCAM.CadCam.Command
                     case CommonEnums.eShape.Arc:
                         int_4++;
                         break;
+                    case CommonEnums.eShape.Circle or CommonEnums.eShape.Rectangle or CommonEnums.eShape.Ellipse or
+                        CommonEnums.eShape.Polygon or CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or
+                        CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CAMShape or
+                        CommonEnums.eShape.CuttingTool or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or
+                        CommonEnums.eShape.BezierCurve or CommonEnums.eShape.PolyBezierCurve or
+                        CommonEnums.eShape.Remnant or CommonEnums.eShape.Curve or CommonEnums.eShape.Dimension or
+                        CommonEnums.eShape.Insert or CommonEnums.eShape.Spline or CommonEnums.eShape.MText or
+                        CommonEnums.eShape.RectangleUsingHeightWidth or
+                        CommonEnums.eShape.RectangleUsingStartPointEndPoint or
+                        CommonEnums.eShape.LineUsingInputDialog or CommonEnums.eShape.CircleUsingInputDialog or
+                        CommonEnums.eShape.PolygonUsingInputDialog or CommonEnums.eShape.EllipseUsingInputDialog or
+                        CommonEnums.eShape.ErrorTool or CommonEnums.eShape.Point or CommonEnums.eShape.Oval or
+                        CommonEnums.eShape.RadiusSlot or CommonEnums.eShape.CommonCutGuide or
+                        CommonEnums.eShape.CommonCutLeadGuide or CommonEnums.eShape.CommonCutLeadDirectionGuide or
+                        CommonEnums.eShape.JoinTool or CommonEnums.eShape.Square or
+                        CommonEnums.eShape.EquilateralTriangle or CommonEnums.eShape.Triangle or
+                        CommonEnums.eShape.IrregularShape or CommonEnums.eShape.Image or
+                        CommonEnums.eShape.TextMark:
+                    default:
+                        break;
                 }
             }
             int_2 = Method8(list_0);
@@ -439,7 +482,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            list2 = Class202.smethod_3(list2);
+            list2 = Class202.Smethod_3(list2);
             foreach (IDrawObject item2 in list2)
             {
                 item2.IsSelected = false;
@@ -488,7 +531,7 @@ namespace SteelsCAM.CadCam.Command
             return num;
         }
 
-        private static Dictionary<CommonEnums.eOperationMode, List<IDrawObject>> method_12(List<IDrawObject> list_1)
+        private static Dictionary<CommonEnums.eOperationMode, List<IDrawObject>> Method_12(List<IDrawObject> list_1)
         {
             IDrawObject[]? idrawObject_0 = new IDrawObject[list_1.Count];
             IDrawObject[]? idrawObject_1 = new IDrawObject[list_1.Count];
@@ -566,6 +609,23 @@ namespace SteelsCAM.CadCam.Command
                     case CommonEnums.eShape.Spline:
                         list.Add(idrawObject_0);
                         continue;
+                    case CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or
+                        CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CAMShape or
+                        CommonEnums.eShape.CuttingTool or CommonEnums.eShape.Arc2 or CommonEnums.eShape.BezierCurve or
+                        CommonEnums.eShape.PolyBezierCurve or CommonEnums.eShape.Remnant or
+                        CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or CommonEnums.eShape.MText or
+                        CommonEnums.eShape.RectangleUsingHeightWidth or
+                        CommonEnums.eShape.RectangleUsingStartPointEndPoint or
+                        CommonEnums.eShape.LineUsingInputDialog or CommonEnums.eShape.CircleUsingInputDialog or
+                        CommonEnums.eShape.PolygonUsingInputDialog or CommonEnums.eShape.EllipseUsingInputDialog or
+                        CommonEnums.eShape.ErrorTool or CommonEnums.eShape.Point or CommonEnums.eShape.Oval or
+                        CommonEnums.eShape.RadiusSlot or CommonEnums.eShape.CommonCutGuide or
+                        CommonEnums.eShape.CommonCutLeadGuide or CommonEnums.eShape.CommonCutLeadDirectionGuide or
+                        CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
+                        CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or
+                        CommonEnums.eShape.Image or CommonEnums.eShape.TextMark:
+                    default:
+                        break;
                 }
                 UnitPoint[] polylinePoints = idrawObject_0.GetPolylinePoints(isAllPoints: true);
                 if (polylinePoints.Length > 0)

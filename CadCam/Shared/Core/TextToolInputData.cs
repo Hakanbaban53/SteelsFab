@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
+using SteelsCAM.CadCam.CAD.Commands;
 
 namespace SteelsCAM.CadCam
 {

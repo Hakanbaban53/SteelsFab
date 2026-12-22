@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     {
         private readonly List<Field> fields = [];
         private readonly List<Expander> groups = [];
-        private TextBox lastEditor;
+        private TextBox? lastEditor;
 
         public object SelectedObject { get; }
         internal bool Accepted { get; private set; }

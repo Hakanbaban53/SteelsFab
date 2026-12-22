@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command.CommandParameter
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class OffsetCadParameter : ICommandParameter
     {

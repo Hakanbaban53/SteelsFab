@@ -13,12 +13,12 @@ using Avalonia.Media.Imaging;
 using Avalonia.Styling;
 using SteelsCAM.Appearance;
 using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.Localization;
 using SteelsCAM.Data;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
@@ -216,7 +216,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 {
                     foreach (string link in Directory.EnumerateFiles(path, "*.lnk"))
                     {
-                        string target = ShortCutUtilExtended.smethod_0(link);
+                        string? target = ShortCutUtilExtended.Smethod_0(link);
                         if (Directory.Exists(target))
                         {
                             folders.Add((Path.GetFileNameWithoutExtension(link), target));
@@ -523,7 +523,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
 
             string extension = Path.GetExtension(filePath);
-            bool isImage = Class1276.smethod_0(extension);
+            bool isImage = Class1276.Smethod_0(extension);
             bool isNesting = CamSheetDocument.IsSheetPath(filePath) ||
                 (ShowLegacySheetPreview && extension.Equals(".cca", StringComparison.OrdinalIgnoreCase));
             btnEnlarge.IsVisible = !isNesting;

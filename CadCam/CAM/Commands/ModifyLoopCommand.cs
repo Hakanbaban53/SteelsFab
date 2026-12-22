@@ -4,8 +4,9 @@ using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class ModifyLoopCommand : BaseCommand
     {
@@ -103,7 +104,7 @@ namespace SteelsCAM.CadCam.Command
                         Method0();
                         break;
                     case CommandEnums.CommandSenderType.MouseMove:
-                        method_1();
+                        Method_1();
                         break;
                     case CommandEnums.CommandSenderType.None:
                     case CommandEnums.CommandSenderType.MouseUp:
@@ -198,7 +199,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_1()
+        private void Method_1()
         {
             if (CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step2 || (CloseShapeLoop == null && LeadPointLoop == null))
             {
@@ -209,7 +210,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (flag = LoopHelper.ModifyLoopSize(LeadPointLoop, MousePoint))
                 {
-                    if (FoundLeadPoint != null && LeadPoint.smethod_4(FoundLeadPoint.LeadPoint))
+                    if (FoundLeadPoint != null && LeadPoint.Smethod_4(FoundLeadPoint.LeadPoint))
                     {
                         flag = LoopHelper.ModifyLoopSize(CloseShapeLoop, MousePoint);
                     }
@@ -253,7 +254,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 num = 3.0;
             }
-            ShapeFinder.Class2133? @class = FoundLeadPoint != null ? LeadSelectionHelper.GetSelectedContour(FoundLeadPoint, MousePoint) : ShapeFinder.smethod_9(wpfcamCanvas_0, MousePoint);
+            ShapeFinder.Class2133? @class = FoundLeadPoint != null ? LeadSelectionHelper.GetSelectedContour(FoundLeadPoint, MousePoint) : ShapeFinder.Smethod_9(wpfcamCanvas_0, MousePoint);
             if (@class == null)
             {
                 return null;
@@ -323,10 +324,6 @@ namespace SteelsCAM.CadCam.Command
                 _ = FoundLeadPoint.ChildLeadPoint.Type;
                 closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                 closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(FoundLeadPoint.ChildLeadPoint.DrawObjects);
-            }
-            if (closeShapeTool == null)
-            {
-                return null;
             }
             List<List<IDrawObject>> loops = LoopHelper.GetLoops(closeShapeTool);
             return loops != null && loops.Count != 0 ? LoopHelper.GetClickedLoop(wpfcamCanvas_0, loops, MousePoint) : null;

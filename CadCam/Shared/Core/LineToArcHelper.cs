@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam
 {
     public static class LineToArcHelper
     {
-        public static Arc3Tool LineToArc(LineParameter lineParameter0, LineParameter lineParameter1)
+        public static Arc3Tool? LineToArc(LineParameter lineParameter0, LineParameter lineParameter1)
         {
             Arc3Tool? result = null;
             UnitPoint unitPoint_;
@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam
             return (Arc3Tool)ShapeFactory.CreateShape(CommonEnums.eShape.Arc3, new Arc3Parameter(CommonEnums.eArc3Type.kArc3P123, unitPoint_0, unitPoint_1, unitPoint_2));
         }
 
-        public static IReadOnlyList<PointF> DouglasPeuckerReduction(List<PointF> list0, double double0)
+        public static IReadOnlyList<PointF> DouglasPeuckerReduction(IReadOnlyList<PointF> list0, double double0)
         {
             if (list0 != null && list0.Count >= 3)
             {
@@ -76,7 +76,7 @@ namespace SteelsCAM.CadCam
             return list0;
         }
 
-        private static void Smethod1(List<PointF> list_0, int int_0, int int_1, double double_0, ref List<int> list_1)
+        private static void Smethod1(IReadOnlyList<PointF> list_0, int int_0, int int_1, double double_0, ref List<int> list_1)
         {
             double num = 0.0;
             int num2 = 0;

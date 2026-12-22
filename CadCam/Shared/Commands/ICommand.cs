@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Avalonia.Input;
 using SteelsCAM.CadCam.Canvases;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public interface ICommand
     {

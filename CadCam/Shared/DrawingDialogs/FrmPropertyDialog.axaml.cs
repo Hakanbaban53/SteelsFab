@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class FrmPropertyDialog : Window
     {
-        private readonly UcDrawingPropertyInputControlBase input;
+        private readonly UcDrawingPropertyInputControlBase? input;
 
         public FrmPropertyDialog()
         {
@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Title = LocalizedText.Get("Common.Properties");
         }
 
-        public FrmPropertyDialog(UcDrawingPropertyInputControlBase input) : this()
+        public FrmPropertyDialog(UcDrawingPropertyInputControlBase? input) : this()
         {
             this.input = input;
             if (input != null)

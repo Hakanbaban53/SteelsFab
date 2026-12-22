@@ -7,8 +7,9 @@ using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class DeleteLoopAllCommand : BaseCommand
     {
@@ -61,7 +62,7 @@ namespace SteelsCAM.CadCam.Command
             List<CAMShapeTool> selectedCAMShapes = wPFCamCanvas.GetSelectedCAMShapes();
             foreach (CAMShapeTool item in selectedCAMShapes)
             {
-                method_1(wPFCamCanvas, item);
+                Method_1(wPFCamCanvas, item);
                 if (item.CommoncutGroupId == CommonConstants.DefaultCommonCutGroupId && !BevelShapeHelper.HasBevelParameters(item.CAMShapeParam.ClosedShapeOuterLayer))
                 {
                     List<IDrawObject> list_ = item.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.CloneWithSameId();
@@ -77,7 +78,7 @@ namespace SteelsCAM.CadCam.Command
             wPFCamCanvas.DoInvalidate();
         }
 
-        private static void method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
+        private static void Method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
         {
             CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
             bool flag = LoopHelper.CanDeleteLoopsFromCloseShape(closedShapeOuterLayer);
@@ -140,7 +141,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private static bool Method3(CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0 = BevelCuttingType.Side, CloseShapeTool? closeShapeTool_1 = null)
+        private static bool Method3(CloseShapeTool? closeShapeTool_0, BevelCuttingType bevelCuttingType_0 = BevelCuttingType.Side, CloseShapeTool? closeShapeTool_1 = null)
         {
             bool result;
             if (!(result = LoopHelper.DeleteLoopsAutomatic(closeShapeTool_0, bevelCuttingType_0, closeShapeTool_1)))
@@ -184,11 +185,11 @@ namespace SteelsCAM.CadCam.Command
             ToolPath toolPath = wpfcamCanvas_0.ToolPath;
             CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
             LeadPoint leadPoint = toolPath.FindLeadPoint(closedShapeOuterLayer);
-            LeadPoint leadPoint2 = toolPath.FindLeadPointByCloseShapeID(closedShapeOuterLayer.TopBevelCloseShape, BevelCuttingType.Top);
-            LeadPoint leadPoint3 = toolPath.FindLeadPointByCloseShapeID(closedShapeOuterLayer.BottomBevelCloseShape, BevelCuttingType.Bottom);
+            LeadPoint? leadPoint2 = toolPath.FindLeadPointByCloseShapeID(closedShapeOuterLayer.TopBevelCloseShape, BevelCuttingType.Top);
+            LeadPoint? leadPoint3 = toolPath.FindLeadPointByCloseShapeID(closedShapeOuterLayer.BottomBevelCloseShape, BevelCuttingType.Bottom);
             if (leadPoint == null && leadPoint2 == null && leadPoint3 == null)
             {
-                method_1(wpfcamCanvas_0, camshapeTool_0);
+                Method_1(wpfcamCanvas_0, camshapeTool_0);
                 return;
             }
             LeadPoint? leadPoint4 = LeadHelper.Smethod94(leadPoint);

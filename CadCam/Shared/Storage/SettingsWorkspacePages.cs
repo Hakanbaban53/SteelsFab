@@ -6,6 +6,7 @@ using Av = Avalonia.Controls;
 using AvMedia = Avalonia.Media;
 using AvLayout = Avalonia.Layout;
 using Avalonia.Controls;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {

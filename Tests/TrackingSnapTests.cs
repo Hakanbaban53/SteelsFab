@@ -4,10 +4,11 @@ using System.Threading.Tasks;
 using Avalonia.Headless;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.DrawingGeometry;
 using Xunit;
+using SteelsCAM.CadCam.CAD.Commands;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.Tests
 {

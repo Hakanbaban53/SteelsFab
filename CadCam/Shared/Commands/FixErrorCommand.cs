@@ -10,7 +10,7 @@ using SteelsCAM.Localization;
 using Coordinate = NetTopologySuite.Geometries.Coordinate;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public class FixErrorCommand : ErrorBaseCommand
     {
@@ -194,7 +194,7 @@ namespace SteelsCAM.CadCam.Command
             return arc;
         }
 
-        private async Task ReviewRepair(RepairPlan plan, IModel model)
+        private async Task ReviewRepair(RepairPlan? plan, IModel model)
         {
             CancellationToken token = ErrorDisplayTaskContext.CancellationToken;
             token.ThrowIfCancellationRequested();

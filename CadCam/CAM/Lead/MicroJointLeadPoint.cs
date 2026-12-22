@@ -77,7 +77,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return Smethod27(leadPoint0, list0, ref bool0, bool1, closeShapeTool0, configuration0, bool2, func0);
         }
 
-        internal static bool smethod_24(bool bool_0, bool bool_1, NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0, CloseShapeTool closeShapeTool_0)
+        internal static bool Smethod_24(bool bool_0, bool bool_1, NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0, CloseShapeTool closeShapeTool_0)
         {
             bool bool_2 = newLeadPointInput_0.IsAllowedToValidate;
             if (newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings && !bool_1)
@@ -276,7 +276,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             if (!flag)
             {
-                LeadHelper.smethod_4(bool_2: true);
+                LeadHelper.Smethod_4(bool_2: true);
             }
             flag = true;
             if (configuration_0.UseManualLeadInLeadOutSettings && !bool_1)
@@ -342,7 +342,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             if (!flag)
             {
-                LeadHelper.smethod_4(bool_2: true);
+                LeadHelper.Smethod_4(bool_2: true);
             }
             flag = true;
             ArgumentNullException.ThrowIfNull(configuration0);
@@ -402,24 +402,24 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static UnitPoint Smethod28(IDrawObject idrawObject_0)
         {
-            return idrawObject_0 is LineTool
-                ? (idrawObject_0 as LineTool).LineParam.StartPoint
-                : idrawObject_0 is CurveTool
-                ? (idrawObject_0 as CurveTool).CurveParam.StartPoint
-                : idrawObject_0 is ArcTool
-                ? (idrawObject_0 as ArcTool).ArcParam.StartPoint
-                : idrawObject_0 is CircleTool ? (idrawObject_0 as CircleTool).CircleParam.CenterPoint : UnitPoint.Null;
+            return idrawObject_0 is LineTool lineTool
+                ? lineTool.LineParam.StartPoint
+                : idrawObject_0 is CurveTool curveTool
+                ? curveTool.CurveParam.StartPoint
+                : idrawObject_0 is ArcTool arcTool
+                ? arcTool.ArcParam.StartPoint
+                : idrawObject_0 is CircleTool circleTool ? circleTool.CircleParam.CenterPoint : UnitPoint.Null;
         }
 
         private static UnitPoint Smethod29(IDrawObject idrawObject_0)
         {
-            return idrawObject_0 is LineTool
-                ? (idrawObject_0 as LineTool).LineParam.EndPoint
-                : idrawObject_0 is CurveTool
-                ? (idrawObject_0 as CurveTool).CurveParam.EndPoint
-                : idrawObject_0 is ArcTool
-                ? (idrawObject_0 as ArcTool).ArcParam.EndPoint
-                : idrawObject_0 is CircleTool ? (idrawObject_0 as CircleTool).CircleParam.CenterPoint : UnitPoint.Null;
+            return idrawObject_0 is LineTool lineTool
+                ? lineTool.LineParam.EndPoint
+                : idrawObject_0 is CurveTool curveTool
+                ? curveTool.CurveParam.EndPoint
+                : idrawObject_0 is ArcTool arcTool
+                ? arcTool.ArcParam.EndPoint
+                : idrawObject_0 is CircleTool circleTool ? circleTool.CircleParam.CenterPoint : UnitPoint.Null;
         }
 
         private static void Smethod30(LeadPoint leadPoint_0, Configuration configuration_0)

@@ -4,7 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.Command;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {

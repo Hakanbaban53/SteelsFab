@@ -44,7 +44,7 @@ internal class Class209
     }
 
     [field: CompilerGenerated]
-    public IDrawObject IDrawObject_0
+    public IDrawObject? IDrawObject_0
     {
         [CompilerGenerated]
         get; [CompilerGenerated]
@@ -52,7 +52,7 @@ internal class Class209
     }
 
     [field: CompilerGenerated]
-    public IDrawObject IDrawObject_1
+    public IDrawObject? IDrawObject_1
     {
         [CompilerGenerated]
         get; [CompilerGenerated]
@@ -68,7 +68,7 @@ internal class Class209
         Boolean_1 = bool_3;
     }
 
-    public Class209(CommonEnums.LeadFormulaType leadFormulaType_1, double double_2, double double_3, IDrawObject idrawObject_2, IDrawObject idrawObject_3, bool bool_2, bool bool_3)
+    public Class209(CommonEnums.LeadFormulaType leadFormulaType_1, double double_2, double double_3, IDrawObject? idrawObject_2, IDrawObject? idrawObject_3, bool bool_2, bool bool_3)
     {
         LeadFormulaType_0 = leadFormulaType_1;
         Double_0 = double_2;

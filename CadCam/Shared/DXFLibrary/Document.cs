@@ -2,13 +2,11 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
-    public class Document
+    internal class Document
     {
         internal Header? header_0;
 
         public Entities Entities { get; private set; }
-
-        internal Objects? objects_0;
 
         public Blocks Blocks { get; private set; }
 
@@ -36,11 +34,6 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         public void SetEntities(Entities entities0)
         {
             Entities = entities0;
-        }
-
-        public void SetObjects(Objects objects1)
-        {
-            objects_0 = objects1;
         }
 
         public void SetBlocks(Blocks blocks1)

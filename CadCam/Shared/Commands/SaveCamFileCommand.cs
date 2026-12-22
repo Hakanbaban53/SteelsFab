@@ -6,12 +6,14 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using SteelsCAM.CadCam.CAM.Commands;
+using SteelsCAM.CadCam.CAM.Reports;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.Command
 {
@@ -42,9 +44,9 @@ namespace SteelsCAM.CadCam.Command
         public override void Execute()
         {
             WorkspaceSaved = false;
-            if (CurrentCanvas is CamCanvas)
+            if (CurrentCanvas is CamCanvas canvas)
             {
-                Method0(CurrentCanvas as CamCanvas);
+                Method0(canvas);
             }
         }
 
@@ -99,10 +101,10 @@ namespace SteelsCAM.CadCam.Command
             };
             using (SaveFileDialogWithPreview saveFileDialogWithPreview2 = saveFileDialogWithPreview)
             {
-                if (!ExportCurrentSheetOnly && CurrentCanvas.ConfigurationSettings.PdfExportSettings.IsAddNumberCounterForFileName)
+                if (!ExportCurrentSheetOnly && wpfcamCanvas_0.ConfigurationSettings.PdfExportSettings.IsAddNumberCounterForFileName)
                 {
                     saveFileDialogWithPreview2.IsExecuteDefaultConfirmSave = false;
-                    saveFileDialogWithPreview2.FuncCustomConfirmSave = method_1;
+                    saveFileDialogWithPreview2.FuncCustomConfirmSave = ConfirmSave;
                 }
                 saveFileDialogWithPreview2.SetStockDestination(ApplicationExtensions.SheetStockHoldingDirectory(), blankSheet);
                 if (sheetInfo != null)
@@ -119,7 +121,7 @@ namespace SteelsCAM.CadCam.Command
                 selectedFormat = saveFileDialogWithPreview2.SelectedFormat;
                 exportEssiOnly = saveFileDialogWithPreview2.ExportEssiOnly;
                 text = Path.GetExtension(path).ToUpperInvariant();
-                string_0 = Path.GetDirectoryName(path);
+                string_0 = Path.GetDirectoryName(path) ?? string.Empty;
             }
             try
             {
@@ -135,7 +137,7 @@ namespace SteelsCAM.CadCam.Command
                             ExportDxfCommand generateDXFCommandV = new()
                             {
                                 IsQuickExport = true,
-                                ExportDirectory = Path.GetDirectoryName(path),
+                                ExportDirectory = string_0,
                                 ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path)
                             };
                             generateDXFCommandV.SetFileNameUsingDialogMethod(Method7);
@@ -164,7 +166,7 @@ namespace SteelsCAM.CadCam.Command
                             ExportCamReportCommand generatePDFCommandV2 = new(ApplicationMode)
                             {
                                 IsQuickExport = true,
-                                ExportDirectory = Path.GetDirectoryName(path),
+                                ExportDirectory = string_0,
                                 ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path)
                             };
                             wpfcamCanvas_0.SetCommand(generatePDFCommandV2);
@@ -176,7 +178,7 @@ namespace SteelsCAM.CadCam.Command
                             ExportCamReportCommand generatePDFCommandV = new(ApplicationMode, bool5: true)
                             {
                                 IsQuickExport = true,
-                                ExportDirectory = Path.GetDirectoryName(path),
+                                ExportDirectory = string_0,
                                 ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path)
                             };
                             wpfcamCanvas_0.SetCommand(generatePDFCommandV);
@@ -193,7 +195,7 @@ namespace SteelsCAM.CadCam.Command
                                 OutputWritten = GCodeWritten,
                                 CurrentSheetOnly = ExportCurrentSheetOnly,
                                 IsQuickExport = true,
-                                ExportDirectory = Path.GetDirectoryName(path),
+                                ExportDirectory = string_0,
                                 ExportFileNameOnly = Path.GetFileNameWithoutExtension(path)
                             };
                             generateGCodeCommandV.SetFileNameUsingDialogMethod(Method7);
@@ -216,7 +218,7 @@ namespace SteelsCAM.CadCam.Command
                             GenerateLXDCommand generateLXDCommand = new()
                             {
                                 IsQuickExport = true,
-                                ExportDirectory = Path.GetDirectoryName(path),
+                                ExportDirectory = string_0,
                                 ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path)
                             };
                             generateLXDCommand.SetFileNameUsingDialogMethod(Method7);
@@ -244,15 +246,19 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private bool method_1(SaveFileDialogWithPreview saveFileDialogWithPreview_0)
+        private bool ConfirmSave(SaveFileDialogWithPreview dialog)
         {
             int_0 = 0;
-            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
-            string filePath = saveFileDialogWithPreview_0.GetFilePath();
+            if (CurrentCanvas is not CamCanvas canvas)
+            {
+                return false;
+            }
+
+            string filePath = dialog.GetFilePath();
             string extension = Path.GetExtension(filePath).ToUpperInvariant();
             return extension is ".PDF" or ".XLSX"
-                ? ConfirmReportSave(saveFileDialogWithPreview_0, wPFCamCanvas, filePath, extension == ".XLSX")
-                : Method2(saveFileDialogWithPreview_0, wPFCamCanvas.MultiSheetFileNames.Count, filePath, wPFCamCanvas.ConfigurationSettings.PdfExportSettings.SymbolBetweenFileNameAndNumber);
+                ? ConfirmReportSave(dialog, canvas, filePath, extension == ".XLSX")
+                : Method2(dialog, canvas.MultiSheetFileNames.Count, filePath, canvas.ConfigurationSettings.PdfExportSettings.SymbolBetweenFileNameAndNumber);
         }
 
         private static bool ConfirmReportSave(SaveFileDialogWithPreview dialog, CamCanvas canvas, string path, bool excel)
@@ -319,7 +325,7 @@ namespace SteelsCAM.CadCam.Command
         internal static string FindNumberedReportPath(string path, PdfExportSettings naming, PdfExportSettings report,
             int reportSheetCount, bool multipleSheets)
         {
-            string? directory = Path.GetDirectoryName(path);
+            string directory = Path.GetDirectoryName(path) ?? string.Empty;
             string stem = Path.GetFileNameWithoutExtension(path);
             string extension = Path.GetExtension(path);
             for (long number = Math.Max(1, naming.FileCounterV7); ; number++)
@@ -346,7 +352,7 @@ namespace SteelsCAM.CadCam.Command
                 return null;
             }
 
-            string? directory = Path.GetDirectoryName(path);
+            string directory = Path.GetDirectoryName(path) ?? string.Empty;
             string stem = Path.GetFileNameWithoutExtension(path);
             string extension = Path.GetExtension(path);
             for (int index = 0; index < reportSheetCount; index++)
@@ -564,7 +570,7 @@ namespace SteelsCAM.CadCam.Command
                 if (saveFileDialogWithPreview2.ShowForSave())
                 {
                     string filePath = saveFileDialogWithPreview2.GetFilePath();
-                    string_0 = Path.GetDirectoryName(filePath);
+                    string_0 = Path.GetDirectoryName(filePath) ?? string.Empty;
                     result = filePath;
                 }
             }

@@ -10,6 +10,7 @@ namespace SteelsCAM.CadCam.CAMHelper
         public static List<PolyLineTool> Simplify(IReadOnlyList<PolyLineTool> list0, float float0)
         {
             List<PolyLineTool> list = [];
+            System.ArgumentNullException.ThrowIfNull(list0);
             foreach (PolyLineTool item in list0)
             {
                 Vertices vertices =

@@ -3,8 +3,9 @@ using System.Collections.Generic;
 using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.DrawingDialogs;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class SmartDimensionCommand : DimensionBaseCommand
     {
@@ -150,12 +151,12 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
                 {
-                    method_12(unitPoint_4);
+                    Method_12(unitPoint_4);
                 }
             }
-            else if (CurrentCanvas.NewDrawingObject != null && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
+            else if (CurrentCanvas.NewDrawingObject is CompositeDimensionTool dimension && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
             {
-                (CurrentCanvas.NewDrawingObject as CompositeDimensionTool).UpdateDimensionTool(unitPoint_4);
+                dimension.UpdateDimensionTool(unitPoint_4);
                 unitPoint_3 = unitPoint_4;
             }
         }
@@ -218,6 +219,23 @@ namespace SteelsCAM.CadCam.Command
                 case CommonEnums.eShape.Curve:
                     Method10(unitPoint_4, idrawObject_2, idrawObject_3);
                     break;
+                case CommonEnums.eShape.Ellipse or CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or
+                    CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CAMShape or
+                    CommonEnums.eShape.CuttingTool or CommonEnums.eShape.BezierCurve or
+                    CommonEnums.eShape.PolyBezierCurve or CommonEnums.eShape.Remnant or
+                    CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or CommonEnums.eShape.Spline or
+                    CommonEnums.eShape.MText or CommonEnums.eShape.RectangleUsingHeightWidth or
+                    CommonEnums.eShape.RectangleUsingStartPointEndPoint or CommonEnums.eShape.LineUsingInputDialog or
+                    CommonEnums.eShape.CircleUsingInputDialog or CommonEnums.eShape.PolygonUsingInputDialog or
+                    CommonEnums.eShape.EllipseUsingInputDialog or CommonEnums.eShape.ErrorTool or
+                    CommonEnums.eShape.Point or CommonEnums.eShape.Oval or CommonEnums.eShape.RadiusSlot or
+                    CommonEnums.eShape.CommonCutGuide or CommonEnums.eShape.CommonCutLeadGuide or
+                    CommonEnums.eShape.CommonCutLeadDirectionGuide or CommonEnums.eShape.JoinTool or
+                    CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
+                    CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or CommonEnums.eShape.Image or
+                    CommonEnums.eShape.TextMark:
+                default:
+                    break;
             }
         }
 
@@ -258,6 +276,23 @@ namespace SteelsCAM.CadCam.Command
                 case CommonEnums.eShape.Arc3:
                 case CommonEnums.eShape.Curve:
                     Method10(unitPoint_4, idrawObject_2, idrawObject_3);
+                    break;
+                case CommonEnums.eShape.Ellipse or CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or
+                    CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CAMShape or
+                    CommonEnums.eShape.CuttingTool or CommonEnums.eShape.BezierCurve or
+                    CommonEnums.eShape.PolyBezierCurve or CommonEnums.eShape.Remnant or
+                    CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or CommonEnums.eShape.Spline or
+                    CommonEnums.eShape.MText or CommonEnums.eShape.RectangleUsingHeightWidth or
+                    CommonEnums.eShape.RectangleUsingStartPointEndPoint or CommonEnums.eShape.LineUsingInputDialog or
+                    CommonEnums.eShape.CircleUsingInputDialog or CommonEnums.eShape.PolygonUsingInputDialog or
+                    CommonEnums.eShape.EllipseUsingInputDialog or CommonEnums.eShape.ErrorTool or
+                    CommonEnums.eShape.Point or CommonEnums.eShape.Oval or CommonEnums.eShape.RadiusSlot or
+                    CommonEnums.eShape.CommonCutGuide or CommonEnums.eShape.CommonCutLeadGuide or
+                    CommonEnums.eShape.CommonCutLeadDirectionGuide or CommonEnums.eShape.JoinTool or
+                    CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
+                    CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or CommonEnums.eShape.Image or
+                    CommonEnums.eShape.TextMark:
+                default:
                     break;
             }
         }
@@ -340,7 +375,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_12(UnitPoint unitPoint_4)
+        private void Method_12(UnitPoint unitPoint_4)
         {
             if (CurrentCanvas.NewDrawingObject == null)
             {
@@ -553,17 +588,18 @@ namespace SteelsCAM.CadCam.Command
         {
             LocalDimensionInputParameter = GetDataFromPropertyDialog();
             bool flag = UpdateLocalMemberIfParameterChanged(unitPoint_3, LocalDimensionInputParameter);
-            if (CurrentCanvas.NewDrawingObject != null && flag)
+            if (CurrentCanvas.NewDrawingObject is not CompositeDimensionTool dimension)
             {
-                newDimensionTool = CurrentCanvas.NewDrawingObject as CompositeDimensionTool;
-                newDimensionTool.UpdateDimensionTool(unitPoint_3);
-                Method20(newDimensionTool, unitPoint_3);
-                SetUpdatedParameter(newDimensionTool);
+                return;
             }
-            else if (CurrentCanvas.NewDrawingObject != null)
+
+            if (flag)
             {
-                SetUpdatedParameter(CurrentCanvas.NewDrawingObject as CompositeDimensionTool);
+                newDimensionTool = dimension;
+                dimension.UpdateDimensionTool(unitPoint_3);
+                Method20(dimension, unitPoint_3);
             }
+            SetUpdatedParameter(dimension);
         }
 
         public override void UpdateRuntimeDimensionTool()
@@ -590,14 +626,12 @@ namespace SteelsCAM.CadCam.Command
 
         private static void Method20(CompositeDimensionTool dimensionToolV7_1, UnitPoint unitPoint_6)
         {
-            if (dimensionToolV7_1.ShapeParam is RadiusDimensionParameter)
+            if (dimensionToolV7_1.ShapeParam is RadiusDimensionParameter radiusDimensionParameter)
             {
-                RadiusDimensionParameter? radiusDimensionParameter = dimensionToolV7_1.ShapeParam as RadiusDimensionParameter;
                 radiusDimensionParameter.Step3point = unitPoint_6;
             }
-            if (dimensionToolV7_1.ShapeParam is DiameterDimensionParameter)
+            if (dimensionToolV7_1.ShapeParam is DiameterDimensionParameter diameterDimensionParameter)
             {
-                DiameterDimensionParameter? diameterDimensionParameter = dimensionToolV7_1.ShapeParam as DiameterDimensionParameter;
                 diameterDimensionParameter.Step3point = unitPoint_6;
             }
         }

@@ -240,7 +240,7 @@ namespace SteelsCAM.DrawingGeometry
             return Height * Width;
         }
 
-        internal void method_0()
+        internal void Method_0()
         {
             X = Math.Round(X);
             Y = Math.Round(Y);
@@ -248,7 +248,7 @@ namespace SteelsCAM.DrawingGeometry
             Width = Math.Round(Width);
         }
 
-        internal void method_1(int int_0)
+        internal void Method_1(int int_0)
         {
             X = Math.Round(X, int_0);
             Y = Math.Round(Y, int_0);

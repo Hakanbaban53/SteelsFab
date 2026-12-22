@@ -319,6 +319,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
 
         public override void UpdateOriginalObjects(List<IDrawObject> shapesToUpdate)
         {
+            System.ArgumentNullException.ThrowIfNull(shapesToUpdate);
             foreach (IDrawObject item in shapesToUpdate)
             {
                 if (item.ShapeParam is ArcParameter arcParameter)

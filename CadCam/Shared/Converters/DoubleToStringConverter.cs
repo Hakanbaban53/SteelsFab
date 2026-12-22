@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam.Converters
     {
         public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
-            object formatted = method_1(value);
+            object formatted = Method_1(value);
             return formatted is double number ? number.ToString(culture) : formatted;
         }
 
@@ -27,7 +27,7 @@ namespace SteelsCAM.CadCam.Converters
             return !double.IsInfinity(num) && !double.IsNaN(num) ? num : double.NaN;
         }
 
-        private static object method_1(object? object_0)
+        private static object Method_1(object? object_0)
         {
             if (object_0 is string text)
             {

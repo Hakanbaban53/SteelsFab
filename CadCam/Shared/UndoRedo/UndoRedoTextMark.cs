@@ -16,9 +16,8 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
-            if (((CommonCanvas)canvas).CurrentApplicationMode == CommonEnums.eApplicationMode.CAM)
+            if (canvas is CamCanvas { CurrentApplicationMode: CommonEnums.eApplicationMode.CAM } wPFCamCanvas)
             {
-                CamCanvas? wPFCamCanvas = canvas as CamCanvas;
                 foreach (KeyValuePair<string, List<CloseShapeTool>> item in _camShapeMarkingShapesPair)
                 {
                     string string_0 = item.Key;
@@ -37,9 +36,8 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoRedo(ICanvas canvas)
         {
-            if (((CommonCanvas)canvas).CurrentApplicationMode == CommonEnums.eApplicationMode.CAM)
+            if (canvas is CamCanvas { CurrentApplicationMode: CommonEnums.eApplicationMode.CAM } wPFCamCanvas)
             {
-                CamCanvas? wPFCamCanvas = canvas as CamCanvas;
                 foreach (KeyValuePair<string, List<CloseShapeTool>> item in _camShapeMarkingShapesPair)
                 {
                     string string_0 = item.Key;

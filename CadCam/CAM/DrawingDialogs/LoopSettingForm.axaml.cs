@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         internal bool Accepted { get; private set; }
         internal event Action? Finished;
-        internal static string Title => LocalizedText.Get("Wpf.frmloopsettingdialog.LoopCutSettingDialog");
+        internal static string? Title => LocalizedText.Get("Wpf.frmloopsettingdialog.LoopCutSettingDialog");
 
         internal LoopSettingForm(LoopSetting loopSetting)
         {
@@ -25,7 +25,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             txtRadius.Text = loopSetting.Radius.ToString(CultureInfo.CurrentCulture);
             rbtnStrategy1.IsChecked = loopSetting.IsArc;
             rbtnStrategy2.IsChecked = !loopSetting.IsArc;
-            txtRadius.AddHandler(TextInputEvent, txtRadius_PreviewTextInput, RoutingStrategies.Tunnel);
+            txtRadius.AddHandler(TextInputEvent, OnRadiusTextInput, RoutingStrategies.Tunnel);
         }
 
         internal void FocusRadius()
@@ -62,7 +62,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Finished?.Invoke();
         }
 
-        private void txtRadius_PreviewTextInput(object? sender, TextInputEventArgs e)
+        private void OnRadiusTextInput(object? sender, TextInputEventArgs e)
         {
             if (e.Text is not { Length: > 0 } text)
             {

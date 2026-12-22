@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
 
             [field: CompilerGenerated]
-            public IDrawObject IDrawObject_1
+            public IDrawObject? IDrawObject_1
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -179,7 +179,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return new Class2133(idrawObject_, unitPoint_0, cAMShapeTool, double_, bool_);
         }
 
-        internal static Class2134? smethod_3(UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null, Func<IDrawObject, bool>? func_1 = null)
+        internal static Class2134? Smethod_3(UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null, Func<IDrawObject, bool>? func_1 = null)
         {
             double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
             Class2133? @class = Smethod1(unitPoint_0, wpfcamCanvas_0, func_0);
@@ -192,7 +192,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return null;
         }
 
-        internal static Class2134? smethod_4(UnitPoint unitPoint_0, CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null, Func<IDrawObject, bool>? func_1 = null)
+        internal static Class2134? Smethod_4(UnitPoint unitPoint_0, CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null, Func<IDrawObject, bool>? func_1 = null)
         {
             Class2133? @class = Smethod2(unitPoint_0, camshapeTool_0, wpfcamCanvas_0, func_0);
             if (@class == null)
@@ -284,8 +284,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return num;
         }
 
-        internal static Class2133? smethod_9(CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0, bool bool_0 = true, bool bool_1 = false)
+        internal static Class2133? Smethod_9(CamCanvas? wpfcamCanvas_0, UnitPoint unitPoint_0, bool bool_0 = true, bool bool_1 = false)
         {
+            if (wpfcamCanvas_0 is null)
+            {
+                return null;
+            }
+
             List<CAMShapeTool> currentCamShapes = wpfcamCanvas_0.GetCurrentCamShapes();
             return currentCamShapes.IsNullOrEmpty() ? null : Smethod10(wpfcamCanvas_0, currentCamShapes, unitPoint_0, bool_0, bool_1);
         }
@@ -369,7 +374,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return null;
         }
 
-        internal static List<CloseShapeTool>? Smethod14(List<CAMShapeTool> list_0, UnitPoint unitPoint_0, bool bool_0 = true)
+        internal static List<CloseShapeTool>? Smethod14(List<CAMShapeTool>? list_0, UnitPoint unitPoint_0, bool bool_0 = true)
         {
             if (list_0 != null && list_0.Count != 0)
             {
@@ -436,14 +441,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     list.Add(topBevelCloseShape);
                 }
             }
-            if (closeShapeTool_0 != null && RectangleHelper.IsPointInsideRectangle(closeShapeTool_0.BoundingBox, unitPoint_0))
+            if (RectangleHelper.IsPointInsideRectangle(closeShapeTool_0.BoundingBox, unitPoint_0))
             {
                 list.Add(closeShapeTool_0);
             }
             return list;
         }
 
-        internal static List<IDrawObject>? Smethod17(ICanvas icanvas_0, List<CloseShapeTool> list_0, UnitPoint unitPoint_0)
+        internal static List<IDrawObject>? Smethod17(ICanvas icanvas_0, List<CloseShapeTool>? list_0, UnitPoint unitPoint_0)
         {
             if (list_0 != null && list_0.Count != 0)
             {
@@ -633,9 +638,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return null;
         }
 
-        internal static CAMShapeTool Smethod23(CamCanvas wpfcamCanvas_0, string string_0)
+        internal static CAMShapeTool? Smethod23(CamCanvas wpfcamCanvas_0, string string_0)
         {
-            return wpfcamCanvas_0.DataModel.DrawingObjects.Find(idrawObject_0 => idrawObject_0 is CAMShapeTool && (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
+            return wpfcamCanvas_0.DataModel.DrawingObjects.Find(idrawObject_0 => idrawObject_0 is CAMShapeTool camShapeTool && camShapeTool.UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
         }
     }
 }

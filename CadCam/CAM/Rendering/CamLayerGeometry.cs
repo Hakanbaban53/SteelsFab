@@ -14,14 +14,14 @@ namespace SteelsCAM.CadCam
 
         public override void Draw()
         {
-            CanvasRenderTarget renderTargetD2D = renderTarget;
-            float strokeWidth = renderTarget.StrokeWidth;
+            CanvasRenderTarget renderTargetD2D = RenderTarget;
+            float strokeWidth = RenderTarget.StrokeWidth;
             Method4(renderTargetD2D, strokeWidth);
         }
 
         internal override void DrawOnBitmap(DrawingContext context, DisplayColors colors, float strokeWidth)
         {
-            CamCanvas canvas = (CamCanvas)drawingCanvas;
+            CamCanvas canvas = (CamCanvas)DrawingCanvas;
             using (context.PushRenderOptions(new RenderOptions { EdgeMode = EdgeMode.Antialias }))
             {
                 DrawParts(context, GetGeometrySnapshot(), canvas.ConfigurationSettings, colors, strokeWidth);
@@ -93,7 +93,7 @@ namespace SteelsCAM.CadCam
         private void Method5(CanvasRenderTarget renderTargetD2D_0, float float_0)
         {
             DisplayColors colors = renderTargetD2D_0.DisplayBrush.DisplayColor;
-            CamCanvas canvas = (CamCanvas)drawingCanvas;
+            CamCanvas canvas = (CamCanvas)DrawingCanvas;
             CamGeometry.DrawLayer(renderTargetD2D_0, GetGeometrySnapshot(), float_0,
                 (context, shapes) => DrawParts(context, shapes, canvas.ConfigurationSettings, colors, float_0));
             if (hashSet_0.Count != 0)

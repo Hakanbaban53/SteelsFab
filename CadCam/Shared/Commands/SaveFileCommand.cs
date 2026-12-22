@@ -8,7 +8,7 @@ using SteelsCAM.CadCam.DrawingDialogs;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     [Obsolete]
     public class SaveFileCommand(CommonEnums.eApplicationMode eApplicationMode2, string string1, bool bool4 = true) : BaseCommand
@@ -54,19 +54,19 @@ namespace SteelsCAM.CadCam.Command
             string text = Path.GetExtension(wPFCadCanvas.FileName).ToUpperInvariant();
             if (text == ".DXF")
             {
-                method_1(wPFCadCanvas, CommonEnums.FileExtension.DXF, bool_4: false);
+                Method_1(wPFCadCanvas, CommonEnums.FileExtension.DXF, bool_4: false);
             }
             else if (text == ".CCA")
             {
-                method_1(wPFCadCanvas, CommonEnums.FileExtension.CCA, bool_4: false);
+                Method_1(wPFCadCanvas, CommonEnums.FileExtension.CCA, bool_4: false);
             }
             else
             {
-                method_1(wPFCadCanvas, CommonEnums.FileExtension.DXF, bool_4: true);
+                Method_1(wPFCadCanvas, CommonEnums.FileExtension.DXF, bool_4: true);
             }
         }
 
-        private void method_1(CadCanvas wpfcadCanvas_0, CommonEnums.FileExtension fileExtension_0, bool bool_4)
+        private void Method_1(CadCanvas wpfcadCanvas_0, CommonEnums.FileExtension fileExtension_0, bool bool_4)
         {
             if (bool_3 && fileExtension_0 == CommonEnums.FileExtension.DXF)
             {

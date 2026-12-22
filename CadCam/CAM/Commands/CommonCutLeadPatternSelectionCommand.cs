@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using SteelsCAM.CadCam.Command;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Commands
 {

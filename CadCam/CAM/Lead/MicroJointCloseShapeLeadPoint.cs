@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
+using SteelsCAM.CadCam.CAM.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
@@ -69,7 +69,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
             }
             bool flag;
-            if (flag = smethod_3(closeShapeTool))
+            if (flag = Smethod_3(closeShapeTool))
             {
                 List<IDrawObject> list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(DrawObjects, CuttingDirection, closeShapeTool.IsOuterShape, bool3: true) ?? throw new LeadPointFailedException();
                 DrawObjects = list;
@@ -115,7 +115,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
             }
             bool flag;
-            if (flag = smethod_3(closeShapeTool))
+            if (flag = Smethod_3(closeShapeTool))
             {
                 List<IDrawObject> list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(DrawObjects, CuttingDirection, closeShapeTool.IsOuterShape, bool3: true) ?? throw new LeadPointFailedException();
                 DrawObjects = list;
@@ -339,15 +339,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public static LeadPoint MirrorMicrojointLeadPoints(CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, Configuration configuration0, bool bool0, List<CAMShapeTool> list0)
         {
             LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
-            NewLeadPointInput newLeadPointInput = new(null, camshapeTool0, null, leadPointValidityInput_, null, configuration0)
+            NewLeadPointInput newLeadPointInput = new(closeShapeTool0, camshapeTool0, list0, leadPointValidityInput_, LeadHelper.WarnLeadIntersectsWithNestedShapes, configuration0)
             {
-                IsAllowedToValidate = true,
-                TargetCamShape = camshapeTool0,
-                TargetShape = closeShapeTool0
+                IsAllowedToValidate = true
             };
             newLeadPointInput.Validity.IsCheckIntersectionWithOtherShapes = !bool0;
-            newLeadPointInput.NestedShapes = list0;
-            newLeadPointInput.WarnIntersectionAction = LeadHelper.WarnLeadIntersectsWithNestedShapes;
             try
             {
                 return new MicroJointCloseShapeLeadPoint(newLeadPointInput, bool0);
@@ -366,15 +362,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public static LeadPoint RotateMicrojointLeadPoints(CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, Configuration configuration0, bool bool0, List<CAMShapeTool> list0)
         {
             LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
-            NewLeadPointInput newLeadPointInput = new(null, camshapeTool0, null, leadPointValidityInput_, null, configuration0)
+            NewLeadPointInput newLeadPointInput = new(closeShapeTool0, camshapeTool0, list0, leadPointValidityInput_, LeadHelper.WarnLeadIntersectsWithNestedShapes, configuration0)
             {
-                IsAllowedToValidate = true,
-                TargetCamShape = camshapeTool0,
-                TargetShape = closeShapeTool0
+                IsAllowedToValidate = true
             };
             newLeadPointInput.Validity.IsCheckIntersectionWithOtherShapes = !bool0;
-            newLeadPointInput.NestedShapes = list0;
-            newLeadPointInput.WarnIntersectionAction = LeadHelper.WarnLeadIntersectsWithNestedShapes;
             try
             {
                 return new MicroJointCloseShapeLeadPoint(newLeadPointInput, bool0);

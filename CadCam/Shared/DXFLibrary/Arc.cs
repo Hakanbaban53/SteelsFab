@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
-    public class Arc : Entity
+    internal class Arc : Entity
     {
         private static readonly int[] SupportedGroupCodes = [39, 10, 20, 30, 40, 50, 51, 210, 220, 230];
 
@@ -79,7 +79,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             set;
         }
 
-        public Arc(double double8, double double9, double double10, double double11, double double12, string string3, short short1, string string4 = "")
+        public Arc(double double8, double double9, double double10, double double11, double double12, string string3, short short1, string? string4 = "")
             : base(CommonEnums.eDXFSections.ARC.ToString(), string3)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);

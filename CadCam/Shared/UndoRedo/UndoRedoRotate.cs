@@ -57,7 +57,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 return true;
             }
             ArgumentNullException.ThrowIfNull(canvas);
-            return method_1(canvas.DataModel);
+            return Method_1(canvas.DataModel);
         }
 
         private bool Method0(IModel imodel_0)
@@ -81,7 +81,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             return result;
         }
 
-        private bool method_1(IModel imodel_0)
+        private bool Method_1(IModel imodel_0)
         {
             bool result = false;
             using IEnumerator<string> enumerator = _lstshapeIds.GetEnumerator();

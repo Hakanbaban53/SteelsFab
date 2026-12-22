@@ -8,7 +8,6 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Threading;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -17,6 +16,8 @@ using SteelsCAM.Data.Providers;
 using SteelsCAM.Localization;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.CAM.Commands;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {

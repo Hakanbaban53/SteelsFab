@@ -12,11 +12,16 @@ internal class Class775(Type type_1) : EnumConverter(type_1)
         return destType == typeof(string);
     }
 
-    public override object ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destType)
+    public override object? ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destType)
     {
-        FieldInfo? field = type_0.GetField(Enum.GetName(type_0, value));
-        DescriptionAttribute? descriptionAttribute = (DescriptionAttribute?)Attribute.GetCustomAttribute(field, typeof(DescriptionAttribute));
-        return descriptionAttribute != null ? descriptionAttribute.Description : (object?)value.ToString();
+        if (value == null)
+        {
+            return base.ConvertTo(context, culture, value, destType);
+        }
+
+        string? name = Enum.GetName(type_0, value);
+        DescriptionAttribute? description = name == null ? null : type_0.GetField(name)?.GetCustomAttribute<DescriptionAttribute>();
+        return description?.Description ?? value.ToString();
     }
 
     public override bool CanConvertFrom(ITypeDescriptorContext? context, Type srcType)

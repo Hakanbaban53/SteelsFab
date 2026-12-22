@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class ShapesMatrix
     {
@@ -103,8 +103,8 @@ namespace SteelsCAM.CadCam.Command
                     LineParameter lineParam = line.LineParam;
                     return LineHelper.LineMidpointWhole(lineParam.StartPoint, lineParam.EndPoint);
                 }
-                return idrawObject_0 is CurveTool
-                    ? (idrawObject_0 as CurveTool).CurveParam.ArcCenter
+                return idrawObject_0 is CurveTool curveTool
+                    ? curveTool.CurveParam.ArcCenter
                     : (idrawObject_0 is ArcTool arcTool) ? arcTool.ArcParam.ArcCenter : idrawObject_0.GetPolylinePoints(isAllPoints: false).Last();
             })];
             return IsIntersectWithEntries(ienumerable_);

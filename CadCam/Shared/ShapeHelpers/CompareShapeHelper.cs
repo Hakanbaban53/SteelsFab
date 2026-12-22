@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 {
     public static class CompareShapeHelper
     {
-        internal static List<CloseShapeTool> smethod_0(List<CloseShapeTool> list_0, CloseShapeTool closeShapeTool_0)
+        internal static List<CloseShapeTool> Smethod_0(List<CloseShapeTool> list_0, CloseShapeTool closeShapeTool_0)
         {
             if (closeShapeTool_0 != null && !list_0.IsNullOrEmpty())
             {

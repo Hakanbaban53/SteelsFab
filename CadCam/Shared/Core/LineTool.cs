@@ -2,7 +2,6 @@ using System;
 using System.Globalization;
 using System.Collections.Generic;
 using System.IO;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CommonResources;
@@ -12,6 +11,7 @@ using netDxf.Entities;
 using SteelsCAM.CadCam.Shared.DXFLibrary;
 using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
 using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.CAM.Commands;
 
 namespace SteelsCAM.CadCam
 {
@@ -68,7 +68,7 @@ namespace SteelsCAM.CadCam
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.smethod_0(LineParam.StartPoint, LineParam.EndPoint);
+            return ScreenUtils.Smethod_0(LineParam.StartPoint, LineParam.EndPoint);
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
@@ -109,7 +109,7 @@ namespace SteelsCAM.CadCam
             return LineHelper.LineMidpoint(LineParam.StartPoint, LineParam.EndPoint);
         }
 
-        public override Entity GetDXFEntity()
+        internal override Entity GetDXFEntity()
         {
             string markgroupIdInCommentFormat = GetMarkgroupIdInCommentFormat(MarkingGroupId);
             return new DXFLibrary.Line("0", LineParam.StartPoint.XWhole, LineParam.StartPoint.YWhole, LineParam.EndPoint.XWhole, LineParam.EndPoint.YWhole, OperationMode.ToColorCode(), markgroupIdInCommentFormat);

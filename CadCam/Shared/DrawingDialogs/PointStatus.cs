@@ -1,7 +1,7 @@
 using System;
 using System.ComponentModel;
 using System.Threading;
-using SteelsCAM.CadCam.Command;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {

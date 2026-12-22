@@ -4,10 +4,9 @@ using Avalonia;
 using Avalonia.Media;
 using SkiaSharp;
 using SteelsCAM.CadCam.CAMHelper;
-using SteelsCAM.CadCam.Command;
-using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.DrawingGeometry;
+using SteelsCAM.CadCam.CAD.Commands;
 
 namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
@@ -51,7 +50,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
             }
         }
 
-        internal DrawingImage? Render(List<UsedPortionTool> usedPortions, double width, double height,
+        internal DrawingImage? Render(List<UsedPortionTool>? usedPortions, double width, double height,
             Size viewport, bool rotated, bool showSheetSize = false)
         {
             Rect sheet = new(0, -height, width, height);
@@ -121,7 +120,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
             context.DrawGeometry(brush, null, geometry);
         }
 
-        internal static List<TextMarkTool>? GetRemnantTextTools(List<RemnantTextMarkInfo> list_2)
+        internal static List<TextMarkTool>? GetRemnantTextTools(IReadOnlyList<RemnantTextMarkInfo> list_2)
         {
             if (list_2.IsNullOrEmpty())
             {

@@ -36,6 +36,25 @@ namespace SteelsCAM.CadCam
                     case CommonEnums.eShape.MText:
                     case CommonEnums.eShape.ErrorTool:
                         continue;
+                    case CommonEnums.eShape.Line or CommonEnums.eShape.Circle or CommonEnums.eShape.Arc or
+                        CommonEnums.eShape.Rectangle or CommonEnums.eShape.Ellipse or CommonEnums.eShape.PolyLine or
+                        CommonEnums.eShape.Polygon or CommonEnums.eShape.ClosedShape or
+                        CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CAMShape or
+                        CommonEnums.eShape.CuttingTool or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or
+                        CommonEnums.eShape.BezierCurve or CommonEnums.eShape.PolyBezierCurve or
+                        CommonEnums.eShape.Curve or CommonEnums.eShape.Spline or
+                        CommonEnums.eShape.RectangleUsingHeightWidth or
+                        CommonEnums.eShape.RectangleUsingStartPointEndPoint or
+                        CommonEnums.eShape.LineUsingInputDialog or CommonEnums.eShape.CircleUsingInputDialog or
+                        CommonEnums.eShape.PolygonUsingInputDialog or CommonEnums.eShape.EllipseUsingInputDialog or
+                        CommonEnums.eShape.Point or CommonEnums.eShape.Oval or CommonEnums.eShape.RadiusSlot or
+                        CommonEnums.eShape.CommonCutGuide or CommonEnums.eShape.CommonCutLeadGuide or
+                        CommonEnums.eShape.CommonCutLeadDirectionGuide or CommonEnums.eShape.JoinTool or
+                        CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
+                        CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or
+                        CommonEnums.eShape.Image or CommonEnums.eShape.TextMark:
+                    default:
+                        break;
                 }
                 switch (mode)
                 {
@@ -60,7 +79,7 @@ namespace SteelsCAM.CadCam
             return Smethod1(list0);
         }
 
-        public static List<IDrawObject> GetFilterCloseShapeIDrawObjects(this List<IDrawObject> list0)
+        public static List<IDrawObject> GetFilterCloseShapeIDrawObjects(this IEnumerable<IDrawObject> list0)
         {
             return [.. list0.Where(idrawObject_0 => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension && idrawObject_0.ObjectType != CommonEnums.eShape.Text && idrawObject_0.ObjectType != CommonEnums.eShape.MText && idrawObject_0.ObjectType != CommonEnums.eShape.Insert && idrawObject_0.ObjectType != CommonEnums.eShape.ErrorTool && idrawObject_0.ObjectType != CommonEnums.eShape.Remnant && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Marking && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.OpenShape)];
         }
@@ -144,7 +163,7 @@ namespace SteelsCAM.CadCam
             return Smethod2(drawing, preserveOperations: true);
         }
 
-        public static List<IDrawObject> CloneWithSameId(this List<IDrawObject> list0)
+        public static List<IDrawObject> CloneWithSameId(this IReadOnlyList<IDrawObject> list0)
         {
             return [.. list0.Select(idrawObject_0 =>
             {
@@ -319,6 +338,7 @@ namespace SteelsCAM.CadCam
         public static List<T> ToList<T>(this T[] gparam0)
         {
             List<T> list = [];
+            ArgumentNullException.ThrowIfNull(gparam0);
             foreach (T val in gparam0)
             {
                 if (val != null)
@@ -345,7 +365,7 @@ namespace SteelsCAM.CadCam
             return cancellationToken0.CanBeCanceled && cancellationToken0.IsCancellationRequested;
         }
 
-        public static List<IDrawObject> ExcludeDrawingObjects(this List<IDrawObject> list0, params CommonEnums.eShape[] eShape0)
+        public static List<IDrawObject> ExcludeDrawingObjects(this IReadOnlyList<IDrawObject> list0, params CommonEnums.eShape[] eShape0)
         {
             List<IDrawObject> list = [];
             if (list0.IsNullOrEmpty())
@@ -363,7 +383,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        public static List<IDrawObject> ExcludeDrawingObjects(this List<IDrawObject> list0, params CommonEnums.eOperationMode[] eOperationMode0)
+        public static List<IDrawObject> ExcludeDrawingObjects(this IReadOnlyList<IDrawObject> list0, params CommonEnums.eOperationMode[] eOperationMode0)
         {
             List<IDrawObject> list = [];
             if (list0.IsNullOrEmpty())
@@ -386,6 +406,7 @@ namespace SteelsCAM.CadCam
             list1 = [];
             list2 = [];
             list3 = [];
+            ArgumentNullException.ThrowIfNull(list0);
             foreach (IDrawObject item in list0)
             {
                 switch (item.OperationMode.Mode)
@@ -413,6 +434,7 @@ namespace SteelsCAM.CadCam
             list1 = [];
             list2 = [];
             list3 = [];
+            ArgumentNullException.ThrowIfNull(list0);
             foreach (CloseShapeTool item in list0)
             {
                 switch (item.OperationMode.Mode)

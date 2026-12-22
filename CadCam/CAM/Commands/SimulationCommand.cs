@@ -1,8 +1,8 @@
 using Avalonia.Threading;
 using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Commands
 {

@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using NetTopologySuite.Index.Strtree;
 using SteelsCAM.CadCam.CAMHelper;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using NtsEnvelope = NetTopologySuite.Geometries.Envelope;
 using Region = NetTopologySuite.Geometries.Geometry;
 using Operation = SteelsCAM.CadCam.CommonEnums.eOperationMode;
+using SteelsCAM.CadCam.CAD.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Parts
 {
@@ -235,13 +235,10 @@ namespace SteelsCAM.CadCam.CAM.Parts
                 return false;
             }
 
-            if (sourceArc is { } originalArc && outputArc is { } transferredArc)
-            {
-                return SamePoint(originalArc.Center, transferredArc.Center) &&
-                    Math.Abs(originalArc.Radius - transferredArc.Radius) <= connectionTolerance;
-            }
-
-            return SamePoint(sourceEdge.Minimum(), outputEdge.Minimum()) && SamePoint(sourceEdge.Maximum(), outputEdge.Maximum());
+            return sourceArc is { } originalArc && outputArc is { } transferredArc
+                ? SamePoint(originalArc.Center, transferredArc.Center) &&
+                    Math.Abs(originalArc.Radius - transferredArc.Radius) <= connectionTolerance
+                : SamePoint(sourceEdge.Minimum(), outputEdge.Minimum()) && SamePoint(sourceEdge.Maximum(), outputEdge.Maximum());
         }
 
         private static (UnitPoint Center, double Radius)? CircularArc(IDrawObject shape)

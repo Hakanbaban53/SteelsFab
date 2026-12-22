@@ -25,7 +25,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        public static List<CompositeDimensionTool> FindAssociatedDimensions(IDrawObject idrawObject0, List<CompositeDimensionTool> list0)
+        public static List<CompositeDimensionTool> FindAssociatedDimensions(IDrawObject idrawObject0, IReadOnlyList<CompositeDimensionTool> list0)
         {
             if (idrawObject0 != null && !list0.IsNullOrEmpty())
             {

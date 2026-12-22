@@ -5,8 +5,9 @@ using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
 using SteelsCAM.CadCam.DrawingDialogs;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class AngularDimensionCommand : DimensionBaseCommand
     {
@@ -172,7 +173,7 @@ namespace SteelsCAM.CadCam.Command
                         }
                         if (idrawObject_1 != null)
                         {
-                            method_12(unitPoint_4);
+                            Method_12(unitPoint_4);
                         }
                         break;
                     case CommandEnums.CommandStatusExtended.Step3:
@@ -351,9 +352,9 @@ namespace SteelsCAM.CadCam.Command
                     Method15(unitPoint_4);
                 }
             }
-            else if (CurrentCanvas.NewDrawingObject != null && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3)
+            else if (CurrentCanvas.NewDrawingObject is CompositeDimensionTool dimension && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3)
             {
-                (CurrentCanvas.NewDrawingObject as CompositeDimensionTool).UpdateDimensionTool(unitPoint_4);
+                dimension.UpdateDimensionTool(unitPoint_4);
             }
             Step3Point = unitPoint_4;
         }
@@ -386,7 +387,7 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        private bool Method11(IDrawObject idrawObject_4, IDrawObject idrawObject_5, IDrawObject idrawObject_6, IDrawObject idrawObject_7)
+        private bool Method11(IDrawObject? idrawObject_4, IDrawObject? idrawObject_5, IDrawObject? idrawObject_6, IDrawObject? idrawObject_7)
         {
             if (idrawObject_4 != null && idrawObject_6 != null)
             {
@@ -419,7 +420,7 @@ namespace SteelsCAM.CadCam.Command
             return Convert.ToInt32(targetLineParameter1.Angle) % 180 == Convert.ToInt32(targetLineParameter2.Angle) % 180;
         }
 
-        private void method_12(UnitPoint unitPoint_4)
+        private void Method_12(UnitPoint unitPoint_4)
         {
             if (!Method10())
             {
@@ -545,7 +546,7 @@ namespace SteelsCAM.CadCam.Command
         public static void UpdateDimensionPointsOnly(CompositeDimensionTool dimensionToolV71, UnitPoint unitPoint4, UnitPoint unitPoint5, UnitPoint unitPoint6)
         {
             ArgumentNullException.ThrowIfNull(dimensionToolV71);
-            AngularDimensionParameter? angularDimensionParameter = dimensionToolV71.ShapeParam as AngularDimensionParameter;
+            AngularDimensionParameter angularDimensionParameter = (AngularDimensionParameter)dimensionToolV71.ShapeParam;
             angularDimensionParameter.Step1point = unitPoint4;
             angularDimensionParameter.Step2point = unitPoint5;
             angularDimensionParameter.Step3point = unitPoint6;

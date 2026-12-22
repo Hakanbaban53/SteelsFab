@@ -82,7 +82,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             set;
         }
 
-        public static void UpdateDimensions(CommonCanvas wpfcommonCanvas0, List<IDrawObject> list1, CommonEnums.eCommandType eCommandType0, bool bool3 = true)
+        public static void UpdateDimensions(CommonCanvas wpfcommonCanvas0, IReadOnlyList<IDrawObject> list1, CommonEnums.eCommandType eCommandType0, bool bool3 = true)
         {
         }
 
@@ -160,6 +160,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             ArgumentNullException.ThrowIfNull(list1);
             for (int i = 0; i < list1.Count; i++)
             {
+                ArgumentNullException.ThrowIfNull(list2);
                 Class1254 @class = new()
                 {
                     String_0 = list1[i].Id,
@@ -174,6 +175,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             for (int i = 0; i < list_0.Count; i++)
             {
+                ArgumentNullException.ThrowIfNull(list1);
                 list_0[i].String_1 = list1[i].Id;
             }
         }

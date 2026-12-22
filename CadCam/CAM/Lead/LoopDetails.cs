@@ -9,7 +9,7 @@ namespace SteelsCAM.CadCam
         private UnitPoint unitPoint_0;
 
         [field: CompilerGenerated]
-        public IDrawObject FirstLoopObject
+        public IDrawObject? FirstLoopObject
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public IDrawObject LastLoopObject
+        public IDrawObject? LastLoopObject
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

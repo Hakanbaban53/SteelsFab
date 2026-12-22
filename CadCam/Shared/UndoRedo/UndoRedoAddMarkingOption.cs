@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.UndoRedo
 {

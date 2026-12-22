@@ -9,8 +9,9 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class TextToVectorCommand : BaseCommand
     {
@@ -64,12 +65,12 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             CurrentCanvas.DataModel.DeleteObject(textTool);
             CurrentCanvas.DataModel.RemoveSelectedObjects();
-            List<IDrawObject> drawobjects = smethod_0(textTool, SkewAngle, TextSize);
+            List<IDrawObject> drawobjects = Smethod_0(textTool, SkewAngle, TextSize);
             CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, drawobjects);
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        internal static List<IDrawObject> smethod_0(TextTool textTool_0, double double_1 = 0.0, Size? nullable_1 = null)
+        internal static List<IDrawObject> Smethod_0(TextTool textTool_0, double double_1 = 0.0, Size? nullable_1 = null)
         {
             List<IDrawObject> list = textTool_0.TextParam.lstShapePolyLines;
             float float_ = 0.01f;
@@ -92,11 +93,11 @@ namespace SteelsCAM.CadCam.Command
             {
                 idrawObject_0.Move(unitPoint_0);
             });
-            List<IDrawObject> list2 = Class202.smethod_0(list);
-            list2?.ForEach(idrawObject_0 =>
+            List<IDrawObject> list2 = Class202.Smethod_0(list);
+            foreach (IDrawObject item in list2)
             {
-                idrawObject_0.IsSelected = false;
-            });
+                item.IsSelected = false;
+            }
             VectorTextCommand.AssignMarkGroupToText(list2);
             return list2;
         }

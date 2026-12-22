@@ -88,8 +88,8 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             {
                 ConnectionLine1 = (LineTool)ConnectionLine1.Clone(),
                 ConnectionLine2 = (LineTool)ConnectionLine2.Clone(),
-                ShapeData1 = ShapeData1.method_0(),
-                ShapeData2 = ShapeData2.method_0()
+                ShapeData1 = ShapeData1.Method_0(),
+                ShapeData2 = ShapeData2.Method_0()
             };
             return connectionData;
         }

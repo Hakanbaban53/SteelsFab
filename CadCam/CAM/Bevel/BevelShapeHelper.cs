@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return flag || flag2;
         }
 
-        public static bool HasAnyBevelCloseShape(CAMShapeTool camshapeTool0)
+        public static bool HasAnyBevelCloseShape(CAMShapeTool? camshapeTool0)
         {
             return camshapeTool0 != null && (HasBevelCloseShape(camshapeTool0, BevelCuttingType.Top) || HasBevelCloseShape(camshapeTool0, BevelCuttingType.Bottom));
         }
@@ -341,7 +341,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             bool result;
             if (!(result = CanBevelEdgesMakeCloseShapeBasedOnParameters(closeShapeTool0.CloseShapeParam.DrawingObjects, bevelCuttingType0, bool1)))
             {
-                CloseShapeTool bevelCloseShape = GetBevelCloseShape(closeShapeTool0, bevelCuttingType0);
+                CloseShapeTool? bevelCloseShape = GetBevelCloseShape(closeShapeTool0, bevelCuttingType0);
                 if (bevelCloseShape == null)
                 {
                     return false;
@@ -420,7 +420,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return true;
         }
 
-        public static CloseShapeTool GetBevelCloseShape(CloseShapeTool closeShapeTool0, BevelCuttingType bevelCuttingType0)
+        public static CloseShapeTool? GetBevelCloseShape(CloseShapeTool closeShapeTool0, BevelCuttingType bevelCuttingType0)
         {
             return bevelCuttingType0 != BevelCuttingType.Side && closeShapeTool0 != null
                 ? bevelCuttingType0 switch
@@ -460,7 +460,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        public static List<IDrawObject> GetDistinctBevelDrawingObjects(List<IDrawObject> list0, BevelCuttingType bevelCuttingType0)
+        public static List<IDrawObject> GetDistinctBevelDrawingObjects(IReadOnlyList<IDrawObject> list0, BevelCuttingType bevelCuttingType0)
         {
             return bevelCuttingType0 switch
             {
@@ -471,7 +471,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             };
         }
 
-        private static List<IDrawObject> Smethod3(List<IDrawObject> list_0)
+        private static List<IDrawObject> Smethod3(IReadOnlyList<IDrawObject> list_0)
         {
             List<IDrawObject> list = [];
             List<string> list2 = [];
@@ -500,7 +500,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list;
         }
 
-        private static List<IDrawObject> Smethod4(List<IDrawObject> list_0)
+        private static List<IDrawObject> Smethod4(IReadOnlyList<IDrawObject> list_0)
         {
             List<IDrawObject> list = [];
             List<string> list2 = [];
@@ -570,7 +570,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return currentBevel?.Clone();
         }
 
-        internal static CloseShapeTool? smethod_6(BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint_0)
+        internal static CloseShapeTool? Smethod_6(BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint_0)
         {
             if (bevelCloseShapeLeadPoint_0 == null)
             {
@@ -704,12 +704,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         internal static double Smethod11(IDrawObject idrawObject_0)
         {
-            if (idrawObject_0.ShapeParam.Bevel is not { } bevel || !LeadPoint.IsSideAndBevelTransitionApplicable(idrawObject_0))
-            {
-                return 0.0;
-            }
-
-            return bevel.TopHeight == 0.0 ? bevel.BottomOffsetValue
+            return idrawObject_0.ShapeParam.Bevel is not { } bevel || !LeadPoint.IsSideAndBevelTransitionApplicable(idrawObject_0)
+                ? 0.0
+                : bevel.TopHeight == 0.0 ? bevel.BottomOffsetValue
                 : bevel.BottomHeight == 0.0 ? bevel.TopOffsetValue : 0.0;
         }
 
@@ -1214,7 +1211,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return result;
         }
 
-        public static double GetSheetThicknessBasedOnCurrentCuttingSequence(IBevel ibevel0, BevelCuttingType bevelCuttingType0, List<BevelCuttingType> list0)
+        public static double GetSheetThicknessBasedOnCurrentCuttingSequence(IBevel ibevel0, BevelCuttingType bevelCuttingType0, IReadOnlyList<BevelCuttingType> list0)
         {
             ArgumentNullException.ThrowIfNull(ibevel0);
             double result = ibevel0.TopHeight + ibevel0.SideHeight + ibevel0.BottomHeight;

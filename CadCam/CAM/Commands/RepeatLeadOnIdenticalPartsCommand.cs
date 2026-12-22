@@ -7,8 +7,9 @@ using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.UndoRedo;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class RepeatLeadOnIdenticalPartsCommand : BaseCommand
     {
@@ -125,7 +126,7 @@ namespace SteelsCAM.CadCam.Command
             }
             else
             {
-                ShapeFinder.Class2133? @class = ShapeFinder.smethod_9(wpfcamCanvas_, unitPoint_1);
+                ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(wpfcamCanvas_, unitPoint_1);
                 if (@class != null && @class.BevelCuttingType_0 == BevelCuttingType.Side)
                 {
                     Method8(wpfcamCanvas_, @class, unitPoint_1);

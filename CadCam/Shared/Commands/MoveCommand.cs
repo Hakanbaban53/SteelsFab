@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using Key = Avalonia.Input.Key;
-using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
@@ -14,7 +13,7 @@ using Avalonia.Threading;
 using System.Threading.Tasks;
 using SteelsCAM.CadCam.CAM.Sheets;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public class MoveCommand : BaseCommand, IDisposable
     {
@@ -85,7 +84,7 @@ namespace SteelsCAM.CadCam.Command
 
         private UnitPoint unitPoint_2 = UnitPoint.Empty;
 
-        public CrossSheetCommands CrossSheetCommandHelper;
+        public CrossSheetCommands? CrossSheetCommandHelper;
 
         private EventHandler? eventHandler_0;
 
@@ -251,7 +250,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
 
-        public MoveCommand(CommonEnums.eCommandType eCommandType1, UcDrawingInputControlBase ucDrawingInputControlBase1)
+        public MoveCommand(CommonEnums.eCommandType eCommandType1, UcDrawingInputControlBase? ucDrawingInputControlBase1)
         {
             CommandParam = new MoveParameter();
             ParentCommandType = eCommandType1;
@@ -279,7 +278,15 @@ namespace SteelsCAM.CadCam.Command
                     Method0(CommandParam.MousePoint);
                     break;
                 case CommandEnums.CommandStatusExtended.Step2:
-                    method_1(CommandParam.MousePoint);
+                    Method_1(CommandParam.MousePoint);
+                    break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step3:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
                     break;
             }
         }
@@ -305,7 +312,7 @@ namespace SteelsCAM.CadCam.Command
                     Method0(CommandParam.MousePoint);
                     break;
                 case CommandEnums.CommandSenderType.MouseMove:
-                    method_1(CommandParam.MousePoint);
+                    Method_1(CommandParam.MousePoint);
                     break;
                 case CommandEnums.CommandSenderType.MouseDownRight:
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
@@ -339,7 +346,7 @@ namespace SteelsCAM.CadCam.Command
                     Method0(CommandParam.MousePoint);
                     break;
                 case CommandEnums.CommandSenderType.MouseMove:
-                    method_1(CommandParam.MousePoint);
+                    Method_1(CommandParam.MousePoint);
                     break;
                 case CommandEnums.CommandSenderType.MouseDownRight:
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
@@ -468,7 +475,7 @@ namespace SteelsCAM.CadCam.Command
             DeleteGuideLine();
             if (CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry is TempCamLayerGeometry tempCamLayerGeometry)
             {
-                CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.method_1();
+                CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Method_1();
                 tempCamLayerGeometry.UpdateGeometry();
             }
             CurrentCanvas.DoInvalidate();
@@ -522,7 +529,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_1(UnitPoint unitPoint_8)
+        private void Method_1(UnitPoint unitPoint_8)
         {
             unitPoint_8 = Method15(unitPoint_8);
             if (CurrentCanvas is CamCanvas)
@@ -545,14 +552,14 @@ namespace SteelsCAM.CadCam.Command
                 ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, CommandParam.MousePoint, null, Key.Enter);
                 if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown())
                 {
-                    method_1(CommandParam.MousePoint);
+                    Method_1(CommandParam.MousePoint);
                     Method0(CommandParam.MousePoint);
                 }
                 else if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1 && ucDrawingInputControlBase_0.CanStartOnKeyDown())
                 {
                     UnitPoint mousePoint = CommandParam.MousePoint;
                     Method0(CommandParam.MousePoint);
-                    method_1(mousePoint);
+                    Method_1(mousePoint);
                 }
             }
         }
@@ -575,7 +582,7 @@ namespace SteelsCAM.CadCam.Command
             if (dialogInputV == null)
             {
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-                method_1(unitPoint_9);
+                Method_1(unitPoint_9);
                 return;
             }
             if (CurrentCanvas.MCommandHelper.LstOriginals.Count == 0 && (ParentCommandType == CommonEnums.eCommandType.Copy || ParentCommandType == CommonEnums.eCommandType.Move))
@@ -707,7 +714,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         if (CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry is TempCamLayerGeometry tempCamLayerGeometry)
                         {
-                            CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.method_1();
+                            CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Method_1();
                             tempCamLayerGeometry.UpdateGeometry();
                         }
                         eventHandler_0?.Invoke(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, null);

@@ -5,7 +5,7 @@ using SteelsCAM.Localization;
 
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
-    public class Table : Element
+    internal class Table : Element
     {
         private static readonly int[] SupportedGroupCodes = [0, 2, 5, 102, 360, 102, 330, 100, 70];
 
@@ -13,8 +13,8 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             AddReplace(2, string2);
-            data_0 = new Data(0, CommonEnums.eDXFSections.TABLE.ToString());
-            data_1 = new Data(0, CommonEnums.eDXFSections.ENDTAB.ToString());
+            data_0 = new DxfGroup(0, CommonEnums.eDXFSections.TABLE.ToString());
+            data_1 = new DxfGroup(0, CommonEnums.eDXFSections.ENDTAB.ToString());
         }
 
         public void AddTableEntry(TableEntry tableEntry0)

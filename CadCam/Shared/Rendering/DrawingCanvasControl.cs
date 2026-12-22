@@ -9,10 +9,10 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
 using Avalonia.Media;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.Rendering
 {
@@ -172,12 +172,12 @@ namespace SteelsCAM.CadCam.Rendering
         }
 
         internal BusyIndicatorManager ProgressOverlay { get; private set; }
-        private UcCursorImage cursorOverlay;
-        private UcCursorToolTip cursorToolTipOverlay;
+        private UcCursorImage? cursorOverlay;
+        private UcCursorToolTip? cursorToolTipOverlay;
         private bool cursorToolTipUpdateQueued;
         private bool cursorToolTipRequestedVisible;
         private Point cursorToolTipRequestedLocation;
-        private string cursorToolTipRequestedText;
+        private string cursorToolTipRequestedText = string.Empty;
         private DateTime lastDrawErrorUtc;
 
         protected void AttachDrawingSurface(Decorator host, BusyIndicatorManager progressOverlay)

@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam
     public static class PartPanelHelper
     {
 
-        public static SinglePartInfo CreateSinglePart(CAMShapeTool camshapeTool0, CAMShapeTool camshapeTool1, int int0, string string0, string string1, string string2, ExtraInfo extraInfo0, bool bool0 = true)
+        public static SinglePartInfo? CreateSinglePart(CAMShapeTool camshapeTool0, CAMShapeTool camshapeTool1, int int0, string string0, string string1, string string2, ExtraInfo extraInfo0, bool bool0 = true)
         {
             SinglePartInfo singlePartInfo = new();
             camshapeTool0 ??= StaticCanvas.GetCamShapeFromFile(string1);
@@ -49,7 +49,7 @@ namespace SteelsCAM.CadCam
             return singlePartInfo;
         }
 
-        public static SinglePartInfo CreateSinglePart(int int0, string string0, string string1, CAMShapeTool camshapeTool0, string string2, bool bool0 = true)
+        public static SinglePartInfo? CreateSinglePart(int int0, string string0, string string1, CAMShapeTool? camshapeTool0, string string2, bool bool0 = true)
         {
             SinglePartInfo singlePartInfo = new();
             camshapeTool0 ??= StaticCanvas.GetCamShapeFromFile(string1);
@@ -192,6 +192,7 @@ namespace SteelsCAM.CadCam
         {
             string uniqueGroupPartFileName = ApplicationExtensions.GetUniqueGroupPartFileName();
             List<IDrawObject> list = [];
+            ArgumentNullException.ThrowIfNull(list0);
             foreach (CAMShapeTool item in list0)
             {
                 list.AddRange(item.GetDrawingObjects());
@@ -387,6 +388,7 @@ namespace SteelsCAM.CadCam
         public static void LoadPartsToCamCanvas(IReadOnlyList<CAMShapeTool> list0, CamCanvas wpfcamCanvas0, bool bool0 = true)
         {
             Dictionary<string, int> dictionary = [];
+            ArgumentNullException.ThrowIfNull(list0);
             foreach (CAMShapeTool item in list0)
             {
                 if (dictionary.TryGetValue(item.Id, out int value))
@@ -424,7 +426,7 @@ namespace SteelsCAM.CadCam
                 }
                 if (!flag)
                 {
-                    SinglePartInfo singlePartInfo2 = CreateSinglePart(dictionary[cAMShapeTool.Id], shapeName, text, null, cAMShapeTool.DrawingFillColor, bool0);
+                    SinglePartInfo? singlePartInfo2 = CreateSinglePart(dictionary[cAMShapeTool.Id], shapeName, text, null, cAMShapeTool.DrawingFillColor, bool0);
                     if (singlePartInfo2 != null)
                     {
                         singlePartInfo2.NestedParts = singlePartInfo2.TotalParts;
@@ -485,7 +487,7 @@ namespace SteelsCAM.CadCam
             return dictionary;
         }
 
-        public static Dictionary<IPartInfo, int> GetPartInfosFromCamShapes(List<CAMShapeTool> list0, CamCanvas wpfcamCanvas0)
+        public static Dictionary<IPartInfo, int> GetPartInfosFromCamShapes(IReadOnlyList<CAMShapeTool> list0, CamCanvas wpfcamCanvas0)
         {
             List<string> list_1 = [.. from camshapeTool_0 in list0
                                    where !string.IsNullOrEmpty(camshapeTool_0.Data as string)
@@ -504,7 +506,7 @@ namespace SteelsCAM.CadCam
             return dictionary2;
         }
 
-        public static Dictionary<SinglePartInfo, int> GetSinglePartInfosFromCamShapes(List<CAMShapeTool> list0, CamCanvas wpfcamCanvas0)
+        public static Dictionary<SinglePartInfo, int> GetSinglePartInfosFromCamShapes(IReadOnlyList<CAMShapeTool> list0, CamCanvas wpfcamCanvas0)
         {
             Dictionary<IPartInfo, int> partInfosFromCamShapes = GetPartInfosFromCamShapes(list0, wpfcamCanvas0);
             Dictionary<SinglePartInfo, int> dictionary = [];
@@ -532,7 +534,7 @@ namespace SteelsCAM.CadCam
                 IPartInfo partInfo = list0[i];
                 string string_0 = partInfo.Data;
                 string empty = string.Empty;
-                if (partInfo is GroupedPartInfo)
+                if (partInfo is GroupedPartInfo groupedPartInfo)
                 {
                     empty = ApplicationExtensions.GetUniqueTmpGroupPartFileName(Path.GetExtension(string_0));
                     if (partInfo.Part is CAMShapeTool)
@@ -540,7 +542,7 @@ namespace SteelsCAM.CadCam
                         (partInfo.Part as CAMShapeTool).Data = empty;
                     }
                     List<CAMShapeTool> list = [];
-                    List<IDrawObject> parts = (partInfo as GroupedPartInfo).Parts;
+                    List<IDrawObject> parts = groupedPartInfo.Parts;
                     foreach (IDrawObject item in parts)
                     {
                         list.Add(item as CAMShapeTool);
@@ -556,7 +558,7 @@ namespace SteelsCAM.CadCam
                         (partInfo.Part as CAMShapeTool).Data = empty;
                     }
                     list2.Add(partInfo.Part);
-                    _ = Class2453.smethod_0(string_0).Save(list2, empty);
+                    _ = Class2453.Smethod_0(string_0).Save(list2, empty);
                 }
                 else
                 {
@@ -585,7 +587,7 @@ namespace SteelsCAM.CadCam
                     {
                         list3.AddRange(cAMShapeTool.GetDrawingObjects());
                     }
-                    _ = Class2453.smethod_0(string_0).Save(list3, empty);
+                    _ = Class2453.Smethod_0(string_0).Save(list3, empty);
                 }
                 partInfo.Data = empty;
                 ArgumentNullException.ThrowIfNull(wpfcamCanvas0);

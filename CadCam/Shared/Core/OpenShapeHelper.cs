@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam
             return connectedShapes;
         }
 
-        public static List<CloseShapeTool> GetOpenCloseShapes(List<IDrawObject> list0)
+        public static List<CloseShapeTool> GetOpenCloseShapes(IReadOnlyList<IDrawObject> list0)
         {
             List<CloseShapeTool> connectedShapes = MarkingHelper.GetConnectedShapes(list0, CommonConstants.CheckCloseShapeTolerance);
             if (connectedShapes.IsNullOrEmpty())

@@ -4,8 +4,9 @@ using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.DrawingDialogs;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class CadMarkDrillingCommand(MarkingCommandArgs markingCommandArgs0) : CadMarkingCommand(markingCommandArgs0)
     {
@@ -103,7 +104,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                     continue;
                 }
-                List<LineTool> crossLinesOnCircle = GetCrossLinesOnCircle(circle, lines);
+                List<LineTool>? crossLinesOnCircle = GetCrossLinesOnCircle(circle, lines);
                 if (crossLinesOnCircle.IsNullOrEmpty())
                 {
                     continue;
@@ -167,10 +168,10 @@ namespace SteelsCAM.CadCam.Command
         {
             return list_0.IsNullOrEmpty()
                 ? null
-                : [.. list_0.Select((CircleTool circleTool_0) => global::SteelsCAM.CadCam.Command.CadMarkDrillingCommand.method_1(circleTool_0.CircleParam.CenterPoint))];
+                : [.. list_0.Select((CircleTool circleTool_0) => Method_1(circleTool_0.CircleParam.CenterPoint))];
         }
 
-        private static IDrawObject method_1(UnitPoint unitPoint_1)
+        private static IDrawObject Method_1(UnitPoint unitPoint_1)
         {
             PointTool pointTool = (PointTool)ShapeFactory.CreateShape(CommonEnums.eShape.Point, new PointParameter(unitPoint_1));
             pointTool.OperationMode.Mode = CommonEnums.eOperationMode.Marking;

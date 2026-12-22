@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam
         private static StockManager Smethod0()
         {
             IsStable = false;
-            StockManager stockManager = StockHelper.GetStockManager();
+            StockManager? stockManager = StockHelper.GetStockManager();
             if (stockManager == null)
             {
                 return new StockManager();
@@ -55,7 +55,7 @@ namespace SteelsCAM.CadCam
             StockSheetInfos.Add(stockSheetInfo1);
         }
 
-        public StockSheetInfo FindStockSheetInfo(int int0)
+        public StockSheetInfo? FindStockSheetInfo(int int0)
         {
             return StockSheetInfos.FirstOrDefault(stockSheetInfo_0 => stockSheetInfo_0.StockSheetInfoId == int0);
         }

@@ -115,7 +115,7 @@ namespace SteelsCAM.CadCam
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.smethod_4(GetPolylinePoints(isAllPoints: false));
+            return ScreenUtils.Smethod_4(GetPolylinePoints(isAllPoints: false));
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
@@ -147,7 +147,7 @@ namespace SteelsCAM.CadCam
             return bounds.IsEmpty ? UnitPoint.Empty : RectangleHelper.RectangleCenterPoint(bounds);
         }
 
-        public override Entity? GetDXFEntity()
+        internal override Entity? GetDXFEntity()
         {
             return null;
         }

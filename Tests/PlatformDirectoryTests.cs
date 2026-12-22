@@ -1,13 +1,17 @@
 using System;
-using System.IO;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using Avalonia.Headless;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
+using PdfSharp.Pdf.IO;
 using ProtoBuf;
-using SteelsCAM.CadCam.CAM.Reports;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.CAM.Reports;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.Data;
 using Xunit;
@@ -131,10 +135,10 @@ namespace SteelsCAM.Tests
                 {
                     Headers = [new NestingReportHeader { LogoPath = Path.Combine(directory.FullName, "missing.png") }]
                 };
-                Assert.Throws<FileNotFoundException>(() => exporter.CreateSheetPlan(path, report, settings));
+                _ = Assert.Throws<FileNotFoundException>(() => exporter.CreateSheetPlan(path, report, settings));
 
                 Assert.Equal(original, File.ReadAllBytes(path));
-                Assert.Single(directory.EnumerateFiles());
+                _ = Assert.Single(directory.EnumerateFiles());
             }
             finally
             {
@@ -153,8 +157,14 @@ namespace SteelsCAM.Tests
                 string path = Path.Combine(directory.FullName, "stock.xlsx");
                 ReportStockSheet entry = new()
                 {
-                    Code = "M1", MachineName = "Table", MaterialName = "Steel", MaterialThickness = 2.5,
-                    Width = 4.25, Height = 3.75, Quantity = 2, Cost = 1.2
+                    Code = "M1",
+                    MachineName = "Table",
+                    MaterialName = "Steel",
+                    MaterialThickness = 2.5,
+                    Width = 4.25,
+                    Height = 3.75,
+                    Quantity = 2,
+                    Cost = 1.2
                 };
                 string[] columns = ["Code", "Machine", "Material", "Thickness", "Length", "Width", "Quantity",
                     "TotalWeight", "UnitPrice", "TotalPrice", "Date", "UserNote", "Block"];
@@ -163,8 +173,9 @@ namespace SteelsCAM.Tests
 
                 using SpreadsheetDocument report = SpreadsheetDocument.Open(path, isEditable: false);
                 WorkbookPart workbook = Assert.IsType<WorkbookPart>(report.WorkbookPart);
-                WorksheetPart worksheet = Assert.Single(workbook.WorksheetParts);
-                Cell[] values = [.. worksheet.Worksheet.Descendants<Cell>().Where(cell => cell.DataType?.Value == CellValues.Number)];
+                WorksheetPart worksheetPart = Assert.Single(workbook.WorksheetParts);
+                Worksheet worksheet = Assert.IsType<Worksheet>(worksheetPart.Worksheet);
+                Cell[] values = [.. worksheet.Descendants<Cell>().Where(cell => cell.DataType?.Value == CellValues.Number)];
                 Assert.Equal(["1", "2.5", "4.25", "3.75", "2", "5", "1.2", "6"],
                     values.Select(cell => cell.CellValue?.InnerText));
             }
@@ -181,6 +192,44 @@ namespace SteelsCAM.Tests
             {
                 return 2.5;
             }
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public async Task PdfSheetReportReopensWithOrWithoutSeparateFiles(bool separate)
+        {
+            // Report fonts come from the Avalonia font manager, which needs a running application.
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-pdf-sheet-");
+                try
+                {
+                    string preview = Path.Combine(directory.FullName, "preview.png");
+                    File.WriteAllBytes(preview, Convert.FromBase64String(
+                        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aFrkAAAAASUVORK5CYII="));
+                    string path = Path.Combine(directory.FullName, "nesting.pdf");
+                    NestingReport report = new()
+                    {
+                        Headers = [new NestingReportHeader { SheetWidth = 100, SheetHeight = 200, Repeats = 1 }],
+                        Content = [new NestingReportSheet { Nesting = preview, EssiFileName = "nesting.mpg", SheetWeight = 1 }]
+                    };
+                    PdfExportSettings settings = PdfExportSettings.GetDefaultPdfExportSettings();
+                    settings.SavePdfSeparately = separate;
+
+                    Assert.True(separate ? PdfHelper.SavePdfSheetBySheet(path, report, settings, false, null)
+                        : PdfHelper.CreateSheetPlan(path, report, settings));
+                    using PdfSharp.Pdf.PdfDocument document = PdfReader.Open(path, PdfDocumentOpenMode.Import);
+                    Assert.NotEmpty(document.Pages);
+                    Assert.False(File.Exists(preview));
+                }
+                finally
+                {
+                    directory.Delete(recursive: true);
+                }
+                return true;
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         [Theory]

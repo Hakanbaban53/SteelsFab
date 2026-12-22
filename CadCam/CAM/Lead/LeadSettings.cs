@@ -221,7 +221,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        internal void method_0(ConfigMeasurementUnitConverter configMeasurementUnitConverter_0)
+        internal void Method_0(ConfigMeasurementUnitConverter configMeasurementUnitConverter_0)
         {
             mOuterLeadInArcLength = configMeasurementUnitConverter_0.GetConvertedValue(mOuterLeadInArcLength);
             mOuterLeadInArcRadius = configMeasurementUnitConverter_0.GetConvertedValue(mOuterLeadInArcRadius);

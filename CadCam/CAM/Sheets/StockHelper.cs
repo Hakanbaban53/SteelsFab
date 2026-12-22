@@ -5,7 +5,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.CAMHelper;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.Data.Providers;
@@ -15,6 +14,7 @@ using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 using SteelsCAM.Data.Storage;
 using SkiaSharp;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam
 {
@@ -57,7 +57,7 @@ namespace SteelsCAM.CadCam
             }
 
             [field: CompilerGenerated]
-            public List<TextMarkTool> RemnantMarkingTextInfos
+            public List<TextMarkTool>? RemnantMarkingTextInfos
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -74,7 +74,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static StockManager GetStockManager()
+        public static StockManager? GetStockManager()
         {
             if (!File.Exists(UserSettingsPaths.LegacySheetStock))
             {

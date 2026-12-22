@@ -60,11 +60,12 @@ namespace SteelsCAM.CadCam.Rendering
             return Matrix.CreateRotation(-ConversionHelper.DegressToRadians(angle), center);
         }
 
-        public static void DrawConnectedPoints(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, List<UnitPoint> points, bool closed)
+        public static void DrawConnectedPoints(CanvasRenderTarget target, IBrush brush, IDashStyle? style, float width, IReadOnlyList<UnitPoint>? points, bool closed)
         {
-            if (points is { Count: >= 2 })
+            if (points is { Count: >= 2 } && DescribePoints(points, isClosed: closed) is { } outline)
             {
-                DrawStroke(target, brush, style, width, DescribePoints(points, isClosed: closed).CreateGeometry());
+                ArgumentNullException.ThrowIfNull(target);
+                DrawStroke(target, brush, style, width, outline.CreateGeometry());
             }
         }
 
@@ -99,7 +100,7 @@ namespace SteelsCAM.CadCam.Rendering
             target.DrawSnapPoint(type, point.X, point.Y);
         }
 
-        public static void DrawImage(CanvasRenderTarget target, Bitmap bitmap, RectangleF rectangle, float opacity)
+        public static void DrawImage(CanvasRenderTarget target, Bitmap? bitmap, RectangleF rectangle, float opacity)
         {
             ArgumentNullException.ThrowIfNull(target);
             target.DrawBitmap(bitmap, rectangle, opacity);

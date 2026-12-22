@@ -11,7 +11,6 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.VisualTree;
 using SteelsCAM.CadCam.CAM.Reports;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CommonResources;
 using SteelsCAM.Data.Providers;
@@ -19,6 +18,7 @@ using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
@@ -50,7 +50,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 column.Header = TextFor((string)column.Header);
             }
 
-            method_12();
+            Method_12();
 
         }
 
@@ -105,7 +105,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             SheetViewer.Source = image;
         }
 
-        private static string method_1(Configuration configuration_0)
+        private static string Method_1(Configuration configuration_0)
         {
             string text = "SteelsCAM-1";
             if (Directory.Exists(configuration_0.ExportDirectoryPath.Trim()))
@@ -150,7 +150,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 busyIndicator.IsVisible = true;
                 StockWorkspace.IsEnabled = false;
                 List<StockSheetInfo> entries = stockManager_0.StockSheetInfos;
-                bool? saved = await ExportStock(method_1(configuration),
+                bool? saved = await ExportStock(Method_1(configuration),
                     path => Task.Run(() => new ExcelStockSheetReportHelper().CreateSheetPlan(path, entries, headers))).ConfigureAwait(false);
                 if (saved == null)
                 {
@@ -187,7 +187,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 stockManager_0.AddStockSheet(sheet);
                 stockManager_0.Save();
-                method_12();
+                Method_12();
             }
             _ = grdSheets.Focus();
         }
@@ -202,7 +202,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     int index = stockManager_0.StockSheetInfos.IndexOf(selected);
                     stockManager_0.StockSheetInfos[index] = sheet;
                     stockManager_0.Save();
-                    method_12();
+                    Method_12();
                 }
                 _ = grdSheets.Focus();
             }
@@ -234,7 +234,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 _ = stockSheetInfo.Delete();
                 _ = stockManager_0.StockSheetInfos.Remove(stockSheetInfo);
                 stockManager_0.Save();
-                method_12();
+                Method_12();
                 if (stockManager_0.StockSheetInfos.Count > 0)
                 {
                     grdSheets.SelectedIndex = 0;
@@ -260,7 +260,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 _ = await ShowMessage(string.Format(CultureInfo.CurrentCulture, uIMessage2, SelectedStockSheetInfo.MaterialName, SelectedStockSheetInfo.MachineName, SelectedStockSheetInfo.MachineId, SelectedStockSheetInfo.MaterialId), CustomResourceManager.GetUIMessage("NOT_FOUND"), MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(false);
                 return false;
             }
-            SelectedStockSheetInfo.method_0(materialMasterByMachineId);
+            SelectedStockSheetInfo.Method_0(materialMasterByMachineId);
             if (!bool_ || !bool_2)
             {
                 string? uIMessage3 = CustomResourceManager.GetUIMessage("VALUE_NOT_FOUND_DATABASE1");
@@ -302,7 +302,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 string? uIMessage8 = CustomResourceManager.GetUIMessage("VALUE_NOT_FOUND_DATABASE5");
                 _ = await ShowMessage(string.Format(CultureInfo.CurrentCulture, uIMessage8, SelectedStockSheetInfo.MaterialName, SelectedStockSheetInfo.MaterialThickness), CustomResourceManager.GetUIMessage("NOT_FOUND"), MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(false);
             }
-            SelectedStockSheetInfo.method_2(materialTypeNames);
+            SelectedStockSheetInfo.Method_2(materialTypeNames);
             return true;
         }
 
@@ -653,7 +653,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return SelectedStockSheetInfo != null;
         }
 
-        private void method_12()
+        private void Method_12()
         {
             StockManager.ReInit();
             stockManager_0 = StockManager.Current;

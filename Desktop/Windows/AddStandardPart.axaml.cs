@@ -14,11 +14,11 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.Localization;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using SteelsCAM.Data;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.Desktop
 {

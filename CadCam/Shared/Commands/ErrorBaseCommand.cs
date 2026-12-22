@@ -10,7 +10,7 @@ using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using System.Threading;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public class ErrorBaseCommand : BaseCommand
     {
@@ -274,7 +274,7 @@ namespace SteelsCAM.CadCam.Command
         {
         }
 
-        protected DetectErrorResult GetErrorTools(double double2, List<IDrawObject> list0, double? connectionTolerance = null)
+        protected DetectErrorResult GetErrorTools(double double2, IReadOnlyList<IDrawObject> list0, double? connectionTolerance = null)
         {
             DetectErrorResult detectErrorResult = new();
             double toleranceValue = connectionTolerance ?? _Tolerance;
@@ -330,7 +330,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         detectErrorResult.IsCloseShapeTestPassed = true;
                         CAMShapeTool cAMShapeTool = new(closeShapeTestResult.CloseShapes, MarkingHelper.GetMarkingShapes([.. list0]), OpenShapeHelper.GetOpenShapes([.. list0]), null, bool0: true);
-                        if (cAMShapeTool != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
+                        if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
                         {
                             detectErrorResult.IsCamShapeTestPassed = true;
                             detectErrorResult.IsPassed = true;
@@ -352,6 +352,7 @@ namespace SteelsCAM.CadCam.Command
             IEnumerable<OverlapErrorTool> markers, double precision)
         {
             HashSet<IDrawObject> retained = [.. geometry];
+            ArgumentNullException.ThrowIfNull(markers);
             foreach (OverlapErrorTool marker in markers)
             {
                 ErrorDisplayTaskContext.CancellationToken.ThrowIfCancellationRequested();
@@ -440,6 +441,7 @@ namespace SteelsCAM.CadCam.Command
         protected static IReadOnlyList<IDrawObject> GetValidDrawingObjectsToErrorCheck(IEnumerable<IDrawObject> ienumerable0)
         {
             List<IDrawObject> list = [];
+            ArgumentNullException.ThrowIfNull(ienumerable0);
             foreach (IDrawObject item in ienumerable0)
             {
                 if (Method2(item))
@@ -453,6 +455,7 @@ namespace SteelsCAM.CadCam.Command
         protected static IReadOnlyList<IDrawObject> ExplodeDrawingObjects(IReadOnlyList<IDrawObject> list0)
         {
             List<IDrawObject> list = [];
+            ArgumentNullException.ThrowIfNull(list0);
             foreach (IDrawObject idrawObject_0 in list0)
             {
                 switch (idrawObject_0.ObjectType)
@@ -499,6 +502,24 @@ namespace SteelsCAM.CadCam.Command
                     case CommonEnums.eShape.Curve:
                         list.Add(idrawObject_0);
                         continue;
+                    case CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or
+                        CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CAMShape or
+                        CommonEnums.eShape.CuttingTool or CommonEnums.eShape.Arc2 or CommonEnums.eShape.BezierCurve or
+                        CommonEnums.eShape.PolyBezierCurve or CommonEnums.eShape.Remnant or
+                        CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or CommonEnums.eShape.Spline or
+                        CommonEnums.eShape.MText or CommonEnums.eShape.RectangleUsingHeightWidth or
+                        CommonEnums.eShape.RectangleUsingStartPointEndPoint or
+                        CommonEnums.eShape.LineUsingInputDialog or CommonEnums.eShape.CircleUsingInputDialog or
+                        CommonEnums.eShape.PolygonUsingInputDialog or CommonEnums.eShape.EllipseUsingInputDialog or
+                        CommonEnums.eShape.ErrorTool or CommonEnums.eShape.Point or CommonEnums.eShape.Oval or
+                        CommonEnums.eShape.RadiusSlot or CommonEnums.eShape.CommonCutGuide or
+                        CommonEnums.eShape.CommonCutLeadGuide or CommonEnums.eShape.CommonCutLeadDirectionGuide or
+                        CommonEnums.eShape.JoinTool or CommonEnums.eShape.Square or
+                        CommonEnums.eShape.EquilateralTriangle or CommonEnums.eShape.Triangle or
+                        CommonEnums.eShape.IrregularShape or CommonEnums.eShape.Image or
+                        CommonEnums.eShape.TextMark:
+                    default:
+                        break;
                 }
                 UnitPoint[] polylinePoints2 = idrawObject_0.GetPolylinePoints(isAllPoints: true);
                 if (polylinePoints2.Length == 0)
@@ -529,6 +550,7 @@ namespace SteelsCAM.CadCam.Command
         protected static List<IDrawObject> ConvertArcsToCurves(IReadOnlyList<IDrawObject> list0)
         {
             List<IDrawObject> list = [];
+            ArgumentNullException.ThrowIfNull(list0);
             foreach (IDrawObject item in list0)
             {
                 switch (item)
@@ -561,8 +583,9 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        protected void AddErrorToolsToCanvas(List<IDrawObject> list0)
+        protected void AddErrorToolsToCanvas(IReadOnlyList<IDrawObject> list0)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             foreach (IDrawObject item in list0)
             {
                 item.IsSelected = false;
@@ -734,7 +757,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void Method9(QuadrantDrawingObject quadrantDrawingObject_0)
         {
-            method_12(quadrantDrawingObject_0);
+            Method_12(quadrantDrawingObject_0);
             if (!quadrantDrawingObject_0.DetectErrorData.ConnectionData.ConnectionStatus.IsConnected && !quadrantDrawingObject_0.DetectErrorData.ConnectionData.IsDataCollected)
             {
                 Dictionary<CommonEnums.DisConnectedPoint, UnitPoint> dictionary = [];
@@ -849,7 +872,7 @@ namespace SteelsCAM.CadCam.Command
             return list3;
         }
 
-        private void method_12(QuadrantDrawingObject quadrantDrawingObject_0)
+        private void Method_12(QuadrantDrawingObject quadrantDrawingObject_0)
         {
             string id = quadrantDrawingObject_0.Id;
             if (string.IsNullOrEmpty(id) || !dictionary_2.ContainsKey(id))
@@ -1075,7 +1098,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 IsCancellationRequested(ErrorDisplayTaskContext);
                 ErrorDisplayTaskContext.ReportProgress((double_0 + 1.0) * 100.0 / double_1, string_0, string_1);
-                IReadOnlyList<OverlapErrorTool> list2 = ErrorToolFactory.CreateOverlappingErrorToolV7(item.Value);
+                IReadOnlyList<OverlapErrorTool>? list2 = ErrorToolFactory.CreateOverlappingErrorToolV7(item.Value);
                 if (!list2.IsNullOrEmpty())
                 {
                     list.AddRange(list2);
@@ -1121,7 +1144,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     IsCancellationRequested(ErrorDisplayTaskContext);
                     ErrorDisplayTaskContext.ReportProgress((double_0 + 1.0) * 100.0 / double_1, string_0, string_1);
-                    IReadOnlyList<ConnectionErrorTool> list2 = ErrorToolFactory.CreateConnectionErrorToolV7(item2.Value);
+                    IReadOnlyList<ConnectionErrorTool>? list2 = ErrorToolFactory.CreateConnectionErrorToolV7(item2.Value);
                     if (list2 != null)
                     {
                         list.AddRange(list2);

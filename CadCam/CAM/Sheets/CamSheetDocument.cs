@@ -49,7 +49,7 @@ namespace SteelsCAM.CadCam
             return CopyMargins(Margins);
         }
 
-        private static SheetMargins CopyMargins(SheetMargins margins)
+        private static SheetMargins CopyMargins(SheetMargins? margins)
         {
             return new()
             {
@@ -219,7 +219,7 @@ namespace SteelsCAM.CadCam
             return sheet.UndoRedoBuffer?.TryApply(false, command => Apply(command, undo: false)) == true;
         }
 
-        private static bool CanApply(IUndoRedoBase command)
+        private static bool CanApply(IUndoRedoBase? command)
         {
             return command is UndoRedoSheetMargin or UndoRedoMove
             || (command is UndoRedoBunch group && group.Commands.Count > 0

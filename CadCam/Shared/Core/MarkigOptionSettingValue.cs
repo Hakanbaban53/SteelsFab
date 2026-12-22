@@ -19,7 +19,7 @@ namespace SteelsCAM.CadCam
         [ProtoMember(4)]
         public double MarkCenterCross { get; set; }
 
-        internal void method_0(ConfigMeasurementUnitConverter configMeasurementUnitConverter_0)
+        internal void Method_0(ConfigMeasurementUnitConverter configMeasurementUnitConverter_0)
         {
             MarkDrillingPoint = configMeasurementUnitConverter_0.GetConvertedValue(MarkDrillingPoint);
             PierceDrillingPoint = configMeasurementUnitConverter_0.GetConvertedValue(PierceDrillingPoint);

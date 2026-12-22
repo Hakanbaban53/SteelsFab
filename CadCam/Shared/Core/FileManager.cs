@@ -209,7 +209,7 @@ namespace SteelsCAM.CadCam
             return $"*{fileExtension}";
         }
 
-        public static string SelectFile(params CommonEnums.FileExtension[] types)
+        public static string? SelectFile(params CommonEnums.FileExtension[] types)
         {
             ArgumentNullException.ThrowIfNull(types);
             if (types.Length == 0)
@@ -227,7 +227,7 @@ namespace SteelsCAM.CadCam
             return SelectSaveFile(null, null, initialDirectory, fileName, types);
         }
 
-        public static string SelectSaveFile(Window owner, string? title, string initialDirectory, string fileName,
+        public static string SelectSaveFile(Window? owner, string? title, string initialDirectory, string fileName,
             params CommonEnums.FileExtension[] types)
         {
             ArgumentNullException.ThrowIfNull(types);

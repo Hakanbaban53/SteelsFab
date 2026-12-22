@@ -259,7 +259,7 @@ namespace SteelsCAM.CadCam
         {
             get
             {
-                _IncrementAngles ??= method_0();
+                _IncrementAngles ??= Method_0();
                 return _IncrementAngles;
             }
 
@@ -285,7 +285,7 @@ namespace SteelsCAM.CadCam
             return SnapPointEnable && (VertexSnapPointEnable || MidPointSnapPointEnable || CenterSnapPointEnable || QuadrantSnapPointEnable || DivisionSnapPointEnable || NodeSnapPointEnable || IntersectSnapPointEnable || PerpendicularSnapPointEnable || TangentSnapPointEnable || NearestSnapPointEnable || TemporaryTrackSnapPointEnable || ExtensionSnapPointEnable);
         }
 
-        internal static List<double> method_0()
+        internal static List<double> Method_0()
         {
             List<double> list = [90.0];
             return list;

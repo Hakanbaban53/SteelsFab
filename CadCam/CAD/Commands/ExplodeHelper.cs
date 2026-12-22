@@ -2,8 +2,9 @@ using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.CAM.Commands;
 
-namespace SteelsCAM.CadCam.Command.CommandHelper
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public static class ExplodeHelper
     {
@@ -89,7 +90,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
             return list;
         }
 
-        public static List<IDrawObject> ExplodeComplexToSimple(CommonCanvas wpfcommonCanvas0, List<IDrawObject> list0)
+        public static List<IDrawObject> ExplodeComplexToSimple(CommonCanvas wpfcommonCanvas0, IReadOnlyList<IDrawObject> list0)
         {
             List<IDrawObject> list = Smethod1(list0);
             if (list.Count > 0)
@@ -106,7 +107,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
             return list;
         }
 
-        private static List<IDrawObject> Smethod1(List<IDrawObject> list_0)
+        private static List<IDrawObject> Smethod1(IReadOnlyList<IDrawObject> list_0)
         {
             List<IDrawObject> list = [];
             for (int i = 0; i < list_0.Count; i++)

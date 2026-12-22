@@ -9,8 +9,9 @@ using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CommonResources;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class LastCutEdgeCommand : BaseCommand
     {
@@ -202,7 +203,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool Method7(CamCanvas wpfcamCanvas_0, UnitPoint mousePoint)
         {
-            ShapeFinder.Class2133? @class = ShapeFinder.smethod_9(wpfcamCanvas_0, mousePoint);
+            ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(wpfcamCanvas_0, mousePoint);
             if (@class == null)
             {
                 return false;
@@ -288,7 +289,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return false;
             }
-            ShapeFinder.Class2133? @class = ShapeFinder.smethod_9(wpfcamCanvas_0, unitPoint_1);
+            ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(wpfcamCanvas_0, unitPoint_1);
             if (@class == null)
             {
                 return false;
@@ -350,7 +351,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (closeShapeTool_.IsOuterShape)
                 {
-                    flag5 = LeadPoint.smethod_3(closeShapeTool_);
+                    flag5 = LeadPoint.Smethod_3(closeShapeTool_);
                 }
                 if (!flag5 && BevelShapeHelper.IsBevelAppliedOnEdges(closeShapeTool_))
                 {

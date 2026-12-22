@@ -6,7 +6,6 @@ using System.Runtime.Serialization;
 using System.Threading.Tasks;
 using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
@@ -268,7 +267,7 @@ namespace SteelsCAM.CadCam
         public CAMShapeTool(List<CloseShapeTool> list0, IEnumerable<CloseShapeTool>? ienumerable0, IEnumerable<CloseShapeTool>? ienumerable1, IEnumerable<IDrawObject>? ienumerable2 = null, bool bool0 = false, CAMShapeToolOptions? camshapeToolOptions0 = null)
         {
             Smethod0(list0);
-            method_1(list0, ienumerable0, ienumerable1, ienumerable2, bool0, camshapeToolOptions0);
+            Method_1(list0, ienumerable0, ienumerable1, ienumerable2, bool0, camshapeToolOptions0);
         }
 
         private static void Smethod0(List<CloseShapeTool> list_0)
@@ -312,7 +311,7 @@ namespace SteelsCAM.CadCam
                     List<IDrawObject> list4 = [];
                     foreach (CurveTool item3 in list_2)
                     {
-                        List<CurveTool> list5 = ArcHelper.BreakCurveAtBisectionalAngle(item3);
+                        List<CurveTool>? list5 = ArcHelper.BreakCurveAtBisectionalAngle(item3);
                         if (!list5.IsNullOrEmpty())
                         {
                             list4.AddRange(list5);
@@ -338,10 +337,10 @@ namespace SteelsCAM.CadCam
             List<CloseShapeTool> markingCloseShapes = MarkingHelper.GetMarkingCloseShapes(list_1);
             List<CloseShapeTool> openCloseShapes = OpenShapeHelper.GetOpenCloseShapes(list_2);
             List<CloseShapeTool> list_4 = double.IsNaN(double_0) ? closeShapeHelperV.GetCloseShapes(list_0) : closeShapeHelperV.GetCloseShapes(double_0, list_0);
-            method_1(list_4, markingCloseShapes, openCloseShapes, list_3, bool_0, camshapeToolOptions_0);
+            Method_1(list_4, markingCloseShapes, openCloseShapes, list_3, bool_0, camshapeToolOptions_0);
         }
 
-        private void method_1(List<CloseShapeTool> list_0, IEnumerable<CloseShapeTool>? ienumerable_0, IEnumerable<CloseShapeTool>? ienumerable_1, IEnumerable<IDrawObject>? ienumerable_2 = null, bool bool_0 = false, CAMShapeToolOptions? camshapeToolOptions_0 = null)
+        private void Method_1(List<CloseShapeTool> list_0, IEnumerable<CloseShapeTool>? ienumerable_0, IEnumerable<CloseShapeTool>? ienumerable_1, IEnumerable<IDrawObject>? ienumerable_2 = null, bool bool_0 = false, CAMShapeToolOptions? camshapeToolOptions_0 = null)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -1255,7 +1254,7 @@ namespace SteelsCAM.CadCam
             return bounds.IsEmpty ? UnitPoint.Empty : RectangleHelper.RectangleCenterPoint(bounds);
         }
 
-        public override Entity? GetDXFEntity()
+        internal override Entity? GetDXFEntity()
         {
             return null;
         }

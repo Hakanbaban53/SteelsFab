@@ -349,6 +349,7 @@ namespace SteelsCAM.CadCam
                 }
                 for (int num = 0; num < list_1.Count; num++)
                 {
+                    ArgumentNullException.ThrowIfNull(list0);
                     list_1[num].EssiFileName = Path.GetFileName(list0[num]);
                 }
                 if (bool0)
@@ -1116,7 +1117,7 @@ namespace SteelsCAM.CadCam
         private static TimeSpan Smethod19(double double_2, CamCanvas wpfcamCanvas_0, List<LeadPoint> list_0, List<CAMShapeTool> list_1)
         {
             TimeSpan result = TimeSpan.Zero;
-            List<AutoOrderedCommonCutCloseShapeLeadPoint> list = [.. list_0.Where(leadPoint_0 => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint && (leadPoint_0 as AutoOrderedCommonCutCloseShapeLeadPoint).IsSliceCut).Cast<AutoOrderedCommonCutCloseShapeLeadPoint>()];
+            List<AutoOrderedCommonCutCloseShapeLeadPoint> list = [.. list_0.Where(leadPoint_0 => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint && autoOrderedCommonCutCloseShapeLeadPoint.IsSliceCut).Cast<AutoOrderedCommonCutCloseShapeLeadPoint>()];
             List<LeadPoint> list_2 = [.. list_0.Except(list)];
             for (int num = 0; num < list.Count; num++)
             {
@@ -1592,7 +1593,7 @@ namespace SteelsCAM.CadCam
                 });
                 if (list_0.Count == 0)
                 {
-                    List<LeadPoint> list4 = [.. toolPath_0.Where(leadPoint_0 => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint && (leadPoint_0 as AutoOrderedCommonCutCloseShapeLeadPoint).IsSliceCut)];
+                    List<LeadPoint> list4 = [.. toolPath_0.Where(leadPoint_0 => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint && autoOrderedCommonCutCloseShapeLeadPoint.IsSliceCut)];
                     if (list4 == null || list4.Count == 0)
                     {
                         perimeterDetail_0 = new Utils.PerimeterDetail();
@@ -1910,12 +1911,12 @@ namespace SteelsCAM.CadCam
             return string.Concat(string_2, " (" + string_3 + ")");
         }
 
-        private static string Smethod47(string string_2)
+        private static string? Smethod47(string string_2)
         {
             return resourceManager_0.GetString(string_2, Thread.CurrentThread.CurrentUICulture);
         }
 
-        public static PdfHelper.NestedSheetSummary GetJobSummary(NestingReport nestingReport0)
+        internal static PdfHelper.NestedSheetSummary GetJobSummary(NestingReport nestingReport0)
         {
             PdfHelper.NestedSheetSummary nestedSheetSummary = new();
             double num = 0.0;

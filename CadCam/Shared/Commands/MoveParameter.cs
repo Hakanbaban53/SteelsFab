@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.Command.CommandParameter
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public class MoveParameter : ICommandParameter
     {

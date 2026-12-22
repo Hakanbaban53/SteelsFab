@@ -389,7 +389,7 @@ namespace SteelsCAM.CadCam
             return new UnitPoint(num / num3, num2 / num3);
         }
 
-        public override Entity GetDXFEntity()
+        internal override Entity GetDXFEntity()
         {
             return Method11(JointToolParameter.DrawingObjects);
         }
@@ -655,6 +655,22 @@ namespace SteelsCAM.CadCam
             UnitPoint startPoint = ShapeHelper.GetStartPoint(idrawObject_0);
             switch (idrawObject_0.ObjectType)
             {
+                case CommonEnums.eShape.Line or CommonEnums.eShape.Circle or CommonEnums.eShape.Rectangle or
+                    CommonEnums.eShape.Ellipse or CommonEnums.eShape.PolyLine or CommonEnums.eShape.Polygon or
+                    CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or CommonEnums.eShape.LeadInLeadOut or
+                    CommonEnums.eShape.CAMShape or CommonEnums.eShape.CuttingTool or CommonEnums.eShape.BezierCurve or
+                    CommonEnums.eShape.PolyBezierCurve or CommonEnums.eShape.Remnant or
+                    CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or CommonEnums.eShape.Spline or
+                    CommonEnums.eShape.MText or CommonEnums.eShape.RectangleUsingHeightWidth or
+                    CommonEnums.eShape.RectangleUsingStartPointEndPoint or CommonEnums.eShape.LineUsingInputDialog or
+                    CommonEnums.eShape.CircleUsingInputDialog or CommonEnums.eShape.PolygonUsingInputDialog or
+                    CommonEnums.eShape.EllipseUsingInputDialog or CommonEnums.eShape.ErrorTool or
+                    CommonEnums.eShape.Point or CommonEnums.eShape.Oval or CommonEnums.eShape.RadiusSlot or
+                    CommonEnums.eShape.CommonCutGuide or CommonEnums.eShape.CommonCutLeadGuide or
+                    CommonEnums.eShape.CommonCutLeadDirectionGuide or CommonEnums.eShape.JoinTool or
+                    CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
+                    CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or CommonEnums.eShape.Image or
+                    CommonEnums.eShape.TextMark:
                 default:
                     return new Polyline2DVertex(startPoint.XWhole, startPoint.YWhole);
                 case CommonEnums.eShape.Curve:
@@ -703,13 +719,13 @@ namespace SteelsCAM.CadCam
             List<IDrawObject> list = Method7(list_0);
             foreach (IDrawObject item in list)
             {
-                lWPolyLine.AddVertex(method_12(text, item, bool_0: true));
+                lWPolyLine.AddVertex(Method_12(text, item, bool_0: true));
             }
-            lWPolyLine.AddVertex(method_12(text, list.Last(), bool_0: true));
+            lWPolyLine.AddVertex(Method_12(text, list.Last(), bool_0: true));
             return lWPolyLine;
         }
 
-        private static Vertex method_12(string string_0, IDrawObject idrawObject_0, bool bool_0)
+        private static Vertex Method_12(string string_0, IDrawObject idrawObject_0, bool bool_0)
         {
             if (bool_0)
             {
@@ -719,6 +735,22 @@ namespace SteelsCAM.CadCam
             UnitPoint unitPoint2 = idrawObject_0.ShapeParam.Points.Last();
             switch (idrawObject_0.ObjectType)
             {
+                case CommonEnums.eShape.Line or CommonEnums.eShape.Circle or CommonEnums.eShape.Rectangle or
+                    CommonEnums.eShape.Ellipse or CommonEnums.eShape.PolyLine or CommonEnums.eShape.Polygon or
+                    CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or CommonEnums.eShape.LeadInLeadOut or
+                    CommonEnums.eShape.CAMShape or CommonEnums.eShape.CuttingTool or CommonEnums.eShape.BezierCurve or
+                    CommonEnums.eShape.PolyBezierCurve or CommonEnums.eShape.Remnant or CommonEnums.eShape.Curve or
+                    CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or CommonEnums.eShape.Spline or
+                    CommonEnums.eShape.MText or CommonEnums.eShape.RectangleUsingHeightWidth or
+                    CommonEnums.eShape.RectangleUsingStartPointEndPoint or CommonEnums.eShape.LineUsingInputDialog or
+                    CommonEnums.eShape.CircleUsingInputDialog or CommonEnums.eShape.PolygonUsingInputDialog or
+                    CommonEnums.eShape.EllipseUsingInputDialog or CommonEnums.eShape.ErrorTool or
+                    CommonEnums.eShape.Point or CommonEnums.eShape.Oval or CommonEnums.eShape.RadiusSlot or
+                    CommonEnums.eShape.CommonCutGuide or CommonEnums.eShape.CommonCutLeadGuide or
+                    CommonEnums.eShape.CommonCutLeadDirectionGuide or CommonEnums.eShape.JoinTool or
+                    CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
+                    CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or CommonEnums.eShape.Image or
+                    CommonEnums.eShape.TextMark:
                 default:
                     return new Vertex(unitPoint2.X, unitPoint2.Y, string_0);
                 case CommonEnums.eShape.Arc:

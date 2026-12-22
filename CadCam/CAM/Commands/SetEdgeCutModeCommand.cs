@@ -8,8 +8,9 @@ using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class SetEdgeCutModeCommand : BaseCommand
     {
@@ -26,7 +27,7 @@ namespace SteelsCAM.CadCam.Command
         }
 
         [field: CompilerGenerated]
-        private CommonEnums.SelectionMode _SelectionMode
+        private CommonEnums.SelectionMode SelectionMode
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -34,7 +35,7 @@ namespace SteelsCAM.CadCam.Command
         }
 
         [field: CompilerGenerated]
-        public List<IDrawObject> SelectedEdges
+        public List<IDrawObject>? SelectedEdges
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -44,7 +45,7 @@ namespace SteelsCAM.CadCam.Command
         public SetEdgeCutModeCommand(bool bool6)
         {
             _IsCutEdgeMode = bool6;
-            _SelectionMode = CommonEnums.SelectionMode.Edge;
+            SelectionMode = CommonEnums.SelectionMode.Edge;
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
 
@@ -111,13 +112,13 @@ namespace SteelsCAM.CadCam.Command
             MousePoint = mousePoint;
             if (commandSenderType == CommandEnums.CommandSenderType.MouseDown)
             {
-                switch (_SelectionMode)
+                switch (SelectionMode)
                 {
                     case CommonEnums.SelectionMode.Part:
                         Method0();
                         break;
                     case CommonEnums.SelectionMode.Contour:
-                        method_1();
+                        Method_1();
                         break;
                     case CommonEnums.SelectionMode.Edge:
                     default:
@@ -153,7 +154,7 @@ namespace SteelsCAM.CadCam.Command
 
         public CommonEnums.SelectionMode GetSelectionMode()
         {
-            return _SelectionMode;
+            return SelectionMode;
         }
 
         private void Method0()
@@ -179,7 +180,7 @@ namespace SteelsCAM.CadCam.Command
             CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
             List<CloseShapeTool> closedShapeInnerObjects = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects;
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            if (!LeadPoint.smethod_3(closedShapeOuterLayer))
+            if (!LeadPoint.Smethod_3(closedShapeOuterLayer))
             {
                 flag = Method2(camshapeTool_0, closedShapeOuterLayer);
             }
@@ -195,7 +196,7 @@ namespace SteelsCAM.CadCam.Command
                     if (closeShapeTool != null)
                     {
                         bool flag4;
-                        if (LeadPoint.smethod_3(closeShapeTool))
+                        if (LeadPoint.Smethod_3(closeShapeTool))
                         {
                             flag3 = true;
                         }
@@ -258,10 +259,14 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_1()
+        private void Method_1()
         {
-            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
-            ShapeFinder.Class2133? class2133_0 = ShapeFinder.smethod_9(wPFCamCanvas, MousePoint);
+            if (CurrentCanvas is not CamCanvas wPFCamCanvas)
+            {
+                return;
+            }
+
+            ShapeFinder.Class2133? class2133_0 = ShapeFinder.Smethod_9(wPFCamCanvas, MousePoint);
             if (class2133_0 == null)
             {
                 return;
@@ -347,7 +352,7 @@ namespace SteelsCAM.CadCam.Command
         private bool Method2(CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0)
         {
             List<IDrawObject> collection = closeShapeTool_0.CloseShapeParam.DrawingObjects.CloneWithSameId(bool0: true);
-            if (!((!_IsCutEdgeMode) ? CutEdgeNotCutEdgeHelper.Smethod10(closeShapeTool_0) : CutEdgeNotCutEdgeHelper.smethod_9(closeShapeTool_0)))
+            if (!((!_IsCutEdgeMode) ? CutEdgeNotCutEdgeHelper.Smethod10(closeShapeTool_0) : CutEdgeNotCutEdgeHelper.Smethod_9(closeShapeTool_0)))
             {
                 closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();
                 closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange(collection);
@@ -360,8 +365,12 @@ namespace SteelsCAM.CadCam.Command
 
         private void Method3()
         {
-            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
-            ShapeFinder.Class2133? @class = ShapeFinder.smethod_9(wPFCamCanvas, MousePoint);
+            if (CurrentCanvas is not CamCanvas wPFCamCanvas)
+            {
+                return;
+            }
+
+            ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(wPFCamCanvas, MousePoint);
             if (@class == null)
             {
                 return;
@@ -407,7 +416,7 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             IDrawObject drawObject = closeShapeTool_.CloseShapeParam.DrawingObjects[class2.Int32_0];
-            if (!CutEdgeNotCutEdgeHelper.smethod_0(drawObject))
+            if (!CutEdgeNotCutEdgeHelper.Smethod_0(drawObject))
             {
                 return;
             }
@@ -561,7 +570,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool Method8(CloseShapeTool closeShapeTool_0)
         {
-            if (!LeadPoint.smethod_3(closeShapeTool_0))
+            if (!LeadPoint.Smethod_3(closeShapeTool_0))
             {
                 return false;
             }
@@ -571,7 +580,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static bool Method9(CloseShapeTool closeShapeTool_0)
         {
-            return LeadPoint.smethod_3(closeShapeTool_0);
+            return LeadPoint.Smethod_3(closeShapeTool_0);
         }
 
         private bool Method10(BevelCuttingType bevelCuttingType_0)

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
@@ -9,7 +8,7 @@ namespace SteelsCAM.CadCam
 {
     public static class QuadrantMatrixHelper
     {
-        public static QuadrantMatrix? DistributeDrawingObjects(List<QuadrantDrawingObject>? list0)
+        public static QuadrantMatrix? DistributeDrawingObjects(IReadOnlyList<QuadrantDrawingObject>? list0)
         {
             if (list0.IsNullOrEmpty())
             {
@@ -76,7 +75,7 @@ namespace SteelsCAM.CadCam
             return new QuadrantMatrix(num, num2, dictionary);
         }
 
-        private static void Smethod1(Dictionary<string, Quadrant> dictionary_0, List<QuadrantDrawingObject> list_0)
+        private static void Smethod1(Dictionary<string, Quadrant> dictionary_0, IReadOnlyList<QuadrantDrawingObject> list_0)
         {
             List<Quadrant> list_1 = [.. dictionary_0.Values];
             foreach (QuadrantDrawingObject item in list_0)
@@ -124,13 +123,13 @@ namespace SteelsCAM.CadCam
             return new RectangleF(double_2, double_3, sizeF_0.Width, sizeF_0.Height);
         }
 
-        private static RectangleF Smethod5(List<QuadrantDrawingObject> list_0)
+        private static RectangleF Smethod5(IReadOnlyList<QuadrantDrawingObject>? list_0)
         {
-            if (list_0.IsNullOrEmpty())
+            if (list_0 is not { Count: > 0 })
             {
                 return RectangleF.Empty;
             }
-            RectangleF rectangleF = list_0.First().BoundingBox;
+            RectangleF rectangleF = list_0[0].BoundingBox;
             for (int i = 1; i < list_0.Count; i++)
             {
                 RectangleF boundingBox = list_0[i].BoundingBox;

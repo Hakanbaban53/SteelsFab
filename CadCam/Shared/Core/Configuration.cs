@@ -1484,8 +1484,8 @@ namespace SteelsCAM.CadCam
             mDistanceBetweenShapes = mMUnitConverter.GetConvertedValue(mDistanceBetweenShapes);
             mdblHorizontalScanningDistance = mMUnitConverter.GetConvertedValue(mdblHorizontalScanningDistance);
             mdblVerticalScanningDistance = (mMUnitConverter.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394;
-            DefaultLeadSettings.method_0(mMUnitConverter);
-            AlternativeLeadSettings.method_0(mMUnitConverter);
+            DefaultLeadSettings.Method_0(mMUnitConverter);
+            AlternativeLeadSettings.Method_0(mMUnitConverter);
             mSheetHeight = mMUnitConverter.GetConvertedValue(mSheetHeight);
             mSheetWidth = mMUnitConverter.GetConvertedValue(mSheetWidth);
             mSheetLeftMargin = mMUnitConverter.GetConvertedValue(mSheetLeftMargin);
@@ -1499,7 +1499,7 @@ namespace SteelsCAM.CadCam
             {
                 SnapPointSettings.PolarDistance = mMUnitConverter.GetConvertedValue(SnapPointSettings.PolarDistance, 1, 3);
             }
-            MarkigOptionValueSetting.method_0(mMUnitConverter);
+            MarkigOptionValueSetting.Method_0(mMUnitConverter);
             mPointRadius = mMUnitConverter.GetConvertedValue(mPointRadius, 1, 3);
             mPipeSegmentLength = mMUnitConverter.GetConvertedValue(mPipeSegmentLength, 1, 3);
             mOffsetInputCadParam.OffsetBy = mMUnitConverter.GetConvertedValue(mOffsetInputCadParam.OffsetBy);

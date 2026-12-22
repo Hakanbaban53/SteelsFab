@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private bool workspaceChanged;
         private bool workspaceUnitChanged;
         private Configuration.PreferenceSession preferenceSession;
-        private Configuration.PreferenceSession cuttingPreferenceSession;
+        private Configuration.PreferenceSession? cuttingPreferenceSession;
         private Action? finishTextEdit;
         private Action? saveAngleList;
         private Action? saveExportDirectory;

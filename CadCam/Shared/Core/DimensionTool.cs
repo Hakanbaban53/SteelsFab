@@ -128,7 +128,7 @@ namespace SteelsCAM.CadCam
             return UnitPoint.Empty;
         }
 
-        public Block GetDXFBlock()
+        internal Block GetDXFBlock()
         {
             Block block = new();
             block.SetHandle(blockID.ToString(System.Globalization.CultureInfo.CurrentCulture));
@@ -155,11 +155,11 @@ namespace SteelsCAM.CadCam
             _ = stringBuilder.Append("0\n");
             _ = stringBuilder.Append("100\n");
             _ = stringBuilder.Append("AcDbBlockEnd");
-            block.data_1 = new DXFLibrary.Data(0, stringBuilder.ToString());
+            block.data_1 = new DXFLibrary.DxfGroup(0, stringBuilder.ToString());
             return block;
         }
 
-        public override Entity? GetDXFEntity()
+        internal override Entity? GetDXFEntity()
         {
             blockID++;
             System.Drawing.PointF pointF_ = new((float)DimensionParam.DimensionReferencePoint1.XWhole, (float)DimensionParam.DimensionReferencePoint1.YWhole);

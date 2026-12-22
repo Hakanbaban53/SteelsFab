@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Controls;
+using SteelsCAM.CadCam.CAM.DrawingDialogs;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
@@ -14,7 +15,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public static readonly StyledProperty<bool> SetSheetPositionProperty =
             AvaloniaProperty.Register<UcStockSheetImage, bool>(nameof(SetSheetPosition));
 
-        private readonly global::SteelsCAM.CadCam.CAM.DrawingDialogs.StockSheetPreview preview = new();
+        private readonly StockSheetPreview preview = new();
 
         public StockSheetInfo SheetInfo
         {
@@ -111,9 +112,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        public static List<TextMarkTool> GetRemnantTextTools(List<RemnantTextMarkInfo> markings)
+        public static List<TextMarkTool>? GetRemnantTextTools(IReadOnlyList<RemnantTextMarkInfo> markings)
         {
-            return global::SteelsCAM.CadCam.CAM.DrawingDialogs.StockSheetPreview.GetRemnantTextTools(markings);
+            return StockSheetPreview.GetRemnantTextTools(markings);
         }
     }
 }

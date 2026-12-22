@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.DrawingDialogs.Base;
@@ -11,6 +10,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using SteelsCAM.Localization;
+using SteelsCAM.CadCam.CAD.Commands;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         [field: CompilerGenerated]
-        public string FontStyleOldValue
+        public string? FontStyleOldValue
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -49,7 +49,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         [field: CompilerGenerated]
-        public string FontFamilyOldValue
+        public string? FontFamilyOldValue
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

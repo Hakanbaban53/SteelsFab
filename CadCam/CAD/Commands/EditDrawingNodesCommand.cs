@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using Avalonia.Input;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAD.Commands
 {

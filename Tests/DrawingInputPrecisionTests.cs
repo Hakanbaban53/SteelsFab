@@ -6,12 +6,13 @@ using Avalonia.Headless;
 using Avalonia.Controls;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.Converters;
 using SteelsCAM.CadCam.DrawingDialogs;
 using Xunit;
+using SteelsCAM.CadCam.CAD.Commands;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.Tests
 {

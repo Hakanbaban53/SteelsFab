@@ -1,6 +1,6 @@
 using System;
 using System.Globalization;
-using SteelsCAM.CadCam.Command;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.ShapeHelpers
 {

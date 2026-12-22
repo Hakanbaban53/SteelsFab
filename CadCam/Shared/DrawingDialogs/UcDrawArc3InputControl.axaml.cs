@@ -1,8 +1,8 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
@@ -98,7 +98,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 case CommandEnums.CommandStatusExtended.Step2:
                 case CommandEnums.CommandStatusExtended.Step3:
                     {
-                        Control focusedElement2 = GetFocusedElement();
+                        Control? focusedElement2 = GetFocusedElement();
                         if (focusedElement2 != null)
                         {
                             if (focusedElement2.Equals(txtLength))
@@ -115,7 +115,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 case CommandEnums.CommandStatusExtended.None:
                 case CommandEnums.CommandStatusExtended.Step1:
                     {
-                        Control focusedElement = GetFocusedElement();
+                        Control? focusedElement = GetFocusedElement();
                         if (focusedElement == null)
                         {
                             break;
@@ -166,7 +166,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             UpdateControl(commandStatus);
         }
 
-        public override UnitPoint GetMousePoint(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject)
+        public override UnitPoint GetMousePoint(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject? drawingObject)
         {
             switch (commandStatus)
             {
@@ -229,7 +229,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
             Method2(bool_1: true);
-            method_1(false);
+            Method_1(false);
             switch (commandStatus)
             {
                 case CommandEnums.CommandStatusExtended.Step1:
@@ -238,7 +238,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     break;
                 case CommandEnums.CommandStatusExtended.Step2:
                 case CommandEnums.CommandStatusExtended.Step3:
-                    method_1(true);
+                    Method_1(true);
                     EnableDisableControls(false, txtStartPointX, txtStartPointY);
                     SetFocus(txtLength);
                     break;
@@ -280,7 +280,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void method_1(bool visible)
+        private void Method_1(bool visible)
         {
             txtStartPointX.IsVisible = visible;
             txtStartPointY.IsVisible = visible;

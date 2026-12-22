@@ -19,6 +19,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
         public CommonCutPartInfo(CAMShapeTool camshapeTool0, Dictionary<IPartInfo, int> dictionary0)
         {
             base.ParentParts = dictionary0;
+            ArgumentNullException.ThrowIfNull(dictionary0);
             foreach (KeyValuePair<IPartInfo, int> item in dictionary0)
             {
                 if (item.Key.DependentParts == null)

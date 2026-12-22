@@ -112,7 +112,7 @@ namespace SteelsCAM.DrawingGeometry
             localisNull = null;
         }
 
-        internal void method_4()
+        internal void Method_4()
         {
             localisEmpty = true;
         }
@@ -123,7 +123,7 @@ namespace SteelsCAM.DrawingGeometry
             IsNaNLocker = new object();
             IsNullLocker = new object();
             Empty = new SizeF(0.0, 0.0);
-            Empty.method_4();
+            Empty.Method_4();
         }
 
         public SizeF(PointF pointF0)

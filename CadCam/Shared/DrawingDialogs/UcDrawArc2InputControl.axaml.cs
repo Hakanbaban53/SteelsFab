@@ -2,9 +2,9 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using System;
 using System.Collections.Generic;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
@@ -104,7 +104,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 case CommandEnums.CommandStatusExtended.Step2:
                     {
-                        Control focusedElement2 = GetFocusedElement();
+                        Control? focusedElement2 = GetFocusedElement();
                         if (focusedElement2 != null)
                         {
                             if (focusedElement2.Equals(txtLength))
@@ -120,7 +120,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     }
                 case CommandEnums.CommandStatusExtended.Step3:
                     {
-                        Control focusedElement3 = GetFocusedElement();
+                        Control? focusedElement3 = GetFocusedElement();
                         if (focusedElement3 != null && focusedElement3.Equals(txtRadius) && IsValidRadius(txtRadius.Text.ConvertToDoubleSafe()))
                         {
                             OnRadiusLostFocus(txtRadius);
@@ -130,7 +130,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 case CommandEnums.CommandStatusExtended.None:
                 case CommandEnums.CommandStatusExtended.Step1:
                     {
-                        Control focusedElement = GetFocusedElement();
+                        Control? focusedElement = GetFocusedElement();
                         if (focusedElement == null)
                         {
                             break;
@@ -198,7 +198,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             UpdateControl(commandStatus);
         }
 
-        public override UnitPoint GetMousePoint(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject)
+        public override UnitPoint GetMousePoint(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject? drawingObject)
         {
             switch (commandStatus)
             {
@@ -325,7 +325,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            method_1(bool_1: true);
+            Method_1(bool_1: true);
             Method0(false);
             switch (commandStatus)
             {
@@ -363,7 +363,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             IsVisible = visible;
         }
 
-        private void method_1(bool bool_1)
+        private void Method_1(bool bool_1)
         {
             txtStartPointX.IsEnabled = bool_1;
             txtStartPointY.IsEnabled = bool_1;

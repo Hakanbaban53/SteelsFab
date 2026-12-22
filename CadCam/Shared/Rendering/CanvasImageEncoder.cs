@@ -9,9 +9,9 @@ namespace SteelsCAM.CadCam.Rendering
 {
     public static class CanvasImageEncoder
     {
-        internal static AvaloniaBitmap CreateCamPanBitmap(CanvasRenderTarget target, RectangleF sheet,
+        internal static AvaloniaBitmap? CreateCamPanBitmap(CanvasRenderTarget target, RectangleF sheet,
             List<UsedPortionTool> usedPortions, Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> layers,
-            List<IDrawObject> newObjects, ICanvasLayer imageLayer, RectangleF viewport)
+            IList<IDrawObject>? newObjects, ICanvasLayer? imageLayer, RectangleF viewport)
         {
             return RenderViewport(target, viewport, (context, colors, strokeWidth) =>
             {
@@ -21,22 +21,22 @@ namespace SteelsCAM.CadCam.Rendering
             });
         }
 
-        internal static AvaloniaBitmap CreatePanBitmap(CanvasRenderTarget target,
-            Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> layers, List<IDrawObject> newObjects,
-            ICanvasLayer imageLayer, RectangleF viewport)
+        internal static AvaloniaBitmap? CreatePanBitmap(CanvasRenderTarget target,
+            Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> layers, IList<IDrawObject>? newObjects,
+            ICanvasLayer? imageLayer, RectangleF viewport)
         {
             return RenderViewport(target, viewport, (context, colors, strokeWidth) =>
                 DrawLayers(context, colors, strokeWidth, layers, newObjects, imageLayer));
         }
 
-        internal static AvaloniaBitmap CreateShadowBitmap(CanvasRenderTarget target,
+        internal static AvaloniaBitmap? CreateShadowBitmap(CanvasRenderTarget target,
             TempCamLayerGeometry temporaryLayer, RectangleF viewport)
         {
             return RenderViewport(target, viewport, temporaryLayer.DrawShadowOnBitmap);
         }
 
         private static void DrawLayers(DrawingContext context, DisplayColors colors, float strokeWidth,
-            Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase>? layers, List<IDrawObject>? newObjects, ICanvasLayer? imageLayer)
+            Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase>? layers, IList<IDrawObject>? newObjects, ICanvasLayer? imageLayer)
         {
             Pen pen = new(colors.GetBrush(colors.DrawingColor), strokeWidth);
             if (imageLayer != null)

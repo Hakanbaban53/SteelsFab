@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.ShapeHelpers
 {
@@ -392,7 +392,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     leadPoint2.SetLeadObject();
                     dictionary.Add(num, leadPoint2);
                 }
-                else if (LeadPoint.smethod_4(leadPoint))
+                else if (LeadPoint.Smethod_4(leadPoint))
                 {
                     if (leadPoint is MicroJointCloseShapeLeadPoint)
                     {

@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
 using SteelsCAM.CadCam.ShapeHelpers;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class ManualNestingCommand : BaseCommand
     {
@@ -98,7 +99,7 @@ namespace SteelsCAM.CadCam.Command
             CanvasCommandHelper.MoveExceptOuter(ManualNesting.CurrentShapeShadow, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
             ManualNesting.CurrentShapeShadow.UpdateMeasurementsAndLocation();
             ManualNesting.CurrentShape.UpdateMeasurementsAndLocation();
-            method_1();
+            Method_1();
             ManualNesting.CurrentShapeShadow.UpdateMeasurementsAndLocation();
             ManualNesting.CurrentShape.UpdateMeasurementsAndLocation();
             ManualNesting.CurrentShapeOffsetted.UpdateMeasurementsAndLocation();
@@ -107,12 +108,12 @@ namespace SteelsCAM.CadCam.Command
             unitPoint_3 = UnitPoint.Empty;
             if (CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry is TempCamLayerGeometry tempCamLayerGeometry)
             {
-                CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.method_1();
+                CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Method_1();
                 tempCamLayerGeometry.UpdateGeometry();
             }
         }
 
-        private void method_1()
+        private void Method_1()
         {
             double rotationAngle = CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle;
             ManualNesting.CurrentShapeShadow.RotateShape(rotationAngle, unitPoint_1);

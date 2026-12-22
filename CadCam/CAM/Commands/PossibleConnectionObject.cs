@@ -1,4 +1,4 @@
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class PossibleConnectionObject(IDrawObject idrawObject0, UnitPoint unitPoint0)
     {

@@ -10,7 +10,7 @@ using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public class RotateCommand(bool bool4) : BaseCommand
     {
@@ -53,7 +53,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool bool_3;
 
-        private List<Class2090> list_0;
+        private List<Class2090>? list_0;
 
         private List<CAMShapeTool> list_1;
 
@@ -153,7 +153,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                     Method16(IsRotateWithMouse);
                     bool_3 = true;
-                    method_1();
+                    Method_1();
                 }
                 Method9();
             }
@@ -165,7 +165,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentOperationStatus = CommandEnums.CommandStatus.RotateCamShape;
         }
 
-        private void method_1()
+        private void Method_1()
         {
             List<CAMShapeTool> source = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
             List<IDrawObject> list = [.. source.Select(camshapeTool_0 => camshapeTool_0.Clone())];
@@ -174,7 +174,7 @@ namespace SteelsCAM.CadCam.Command
             if (unitPoint_3.IsNull)
             {
                 List<UnitPoint> list2 = [source.ElementAt(0).CenterOfGravityPoint];
-                for (int num = 1; num < source.Count(); num++)
+                for (int num = 1; num < source.Count; num++)
                 {
                     list2.Add(source.ElementAt(num).CenterOfGravityPoint);
                 }
@@ -199,7 +199,7 @@ namespace SteelsCAM.CadCam.Command
             if (unitPoint_3.IsNull)
             {
                 List<UnitPoint> list = [source.ElementAt(0).CenterOfGravityPoint];
-                for (int i = 1; i < source.Count(); i++)
+                for (int i = 1; i < source.Count; i++)
                 {
                     list.Add(source.ElementAt(i).CenterOfGravityPoint);
                 }
@@ -325,7 +325,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.SetCommand(new NoneCommand());
         }
 
-        private void Method15(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_2)
+        private void Method15(CamCanvas? wpfcamCanvas_0, List<CAMShapeTool> list_2)
         {
             list_0 = [];
             if (wpfcamCanvas_0 == null || list_2 == null)

@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         internal Func<StockUsedSheetInfo, Task<bool>>? SaveStock { get; set; }
         internal event Action? Finished;
-        internal static string Title => LocalizedText.Get("Wpf.frmstocksheetsavedialognew.SaveRemnant");
+        internal static string? Title => LocalizedText.Get("Wpf.frmstocksheetsavedialognew.SaveRemnant");
 
         internal RemnantSavePreview(StockHelper.DummyUsedSheetInfo sheets)
         {
@@ -50,7 +50,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             DialogHelper.ApplyLocalizedResources(this, "frmstocksheetsavedialognew");
         }
 
-        private async void btnOk_Click(object? sender, EventArgs e)
+        private async void OnSaveRequested(object? sender, EventArgs e)
         {
             if (saving || editor == null || SaveStock == null)
             {
@@ -80,7 +80,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void btnCancel_Click(object? sender, EventArgs e)
+        private void OnCancelRequested(object? sender, EventArgs e)
         {
             CloseEditor();
         }
@@ -378,7 +378,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return stockUsedSheetInfo_0;
         }
 
-        private static List<UsedPortionTool>? FindOverlappingUsedPortions(CloseShapeTool closeShapeTool_0, List<UsedPortionTool> list_1)
+        private static List<UsedPortionTool>? FindOverlappingUsedPortions(CloseShapeTool closeShapeTool_0, List<UsedPortionTool>? list_1)
         {
             if (list_1.IsNullOrEmpty())
             {
@@ -442,8 +442,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             pnlSaveDialog.IsVisible = true;
             editor = new UcStockSheetSaveDialog();
             editor.Classes.Set("touch", Classes.Contains("touch"));
-            editor.ExecuteOkMethod += btnOk_Click;
-            editor.ExecuteCancelMethod += btnCancel_Click;
+            editor.ExecuteOkMethod += OnSaveRequested;
+            editor.ExecuteCancelMethod += OnCancelRequested;
             editor.UpdateStockUsedSheetInfo(draft);
             pnlSaveDialog.Children.Add(editor);
         }
@@ -463,8 +463,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return;
             }
 
-            editor.ExecuteOkMethod -= btnOk_Click;
-            editor.ExecuteCancelMethod -= btnCancel_Click;
+            editor.ExecuteOkMethod -= OnSaveRequested;
+            editor.ExecuteCancelMethod -= OnCancelRequested;
             pnlSaveDialog.Children.Clear();
             editor = null;
             selectedRegion = null;

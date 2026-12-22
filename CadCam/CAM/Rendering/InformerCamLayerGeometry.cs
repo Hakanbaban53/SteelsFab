@@ -10,8 +10,8 @@ namespace SteelsCAM.CadCam
     {
         public override void Draw()
         {
-            CanvasRenderTarget renderTargetD2D = renderTarget;
-            float strokeWidth = renderTarget.StrokeWidth;
+            CanvasRenderTarget renderTargetD2D = RenderTarget;
+            float strokeWidth = RenderTarget.StrokeWidth;
             Method4(renderTargetD2D, strokeWidth);
         }
 
@@ -74,7 +74,7 @@ namespace SteelsCAM.CadCam
             {
                 CAMShapeTool part = shape.CamShape;
                 IBrush? fill = part.IsShadowShape || shape.CloseShape == null ? null : CamGeometry.PartBrush(palette,
-                    part.IsSelected ? drawingCanvas.ConfigurationSettings.SelectedObjectColor.ToString() : part.DrawingFillColor);
+                    part.IsSelected ? DrawingCanvas.ConfigurationSettings.SelectedObjectColor.ToString() : part.DrawingFillColor);
                 shape.DrawOutline(context, colors, strokeWidth, fill);
             }
         }

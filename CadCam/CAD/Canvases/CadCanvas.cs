@@ -5,11 +5,11 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAD.Commands;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.Canvases
 {
@@ -107,15 +107,15 @@ namespace SteelsCAM.CadCam.Canvases
                 dimension.CloseHiddenPropertyDialog();
             }
 
-            if (CurrentCommand is DrawCommand)
+            if (CurrentCommand is DrawCommand currentDrawCommand)
             {
                 if (newCurrentCommand is DrawCommand drawCommand)
                 {
-                    drawCommand.NewAddedObjects.AddRange((CurrentCommand as DrawCommand).NewAddedObjects);
+                    drawCommand.NewAddedObjects.AddRange(currentDrawCommand.NewAddedObjects);
                 }
                 else
                 {
-                    CurrentCommand.Cancel();
+                    currentDrawCommand.Cancel();
                 }
             }
         }
@@ -155,7 +155,7 @@ namespace SteelsCAM.CadCam.Canvases
                 list = ShapeFinder.Smethod20(this, DataModel.ImageLayer.Objects, mousePoint);
             }
             list ??= [];
-            bool flag = method_46();
+            bool flag = Method_46();
             SnapPointSettings snapPointSettings = ConfigurationSettings.SnapPointSettings;
             if (flag && !list.Exists(idrawObject_0 => idrawObject_0 == NewDrawingObject))
             {
@@ -292,7 +292,7 @@ namespace SteelsCAM.CadCam.Canvases
             return $"X={x} | Y={y} {ConfigurationSettings.MeasurementUnit}";
         }
 
-        private bool method_46()
+        private bool Method_46()
         {
             return CurrentCommand is EditNodeCommand or EditDrawingNodesCommand or DrawCommand && NewDrawingObject != null && NewDrawingObject.ObjectType is CommonEnums.eShape.Spline or CommonEnums.eShape.PolyLine;
         }

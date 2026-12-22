@@ -3,20 +3,20 @@ using System.Globalization;
 
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
-    public class Layer : TableEntry
+    internal class Layer : TableEntry
     {
         private static readonly int[] SupportedGroupCodes = [2, 70, 62, 6, 290, 370, 390];
 
         public const string DefaultLayer = "0";
 
-        internal bool IsOff => FindGroup(62).data is short color && color < 0;
-        internal bool IsFrozen => FindGroup(70).data is short flags && (flags & 1) != 0;
+        internal bool IsOff => FindGroup(62).Value is short color && color < 0;
+        internal bool IsFrozen => FindGroup(70).Value is short flags && (flags & 1) != 0;
 
-        internal string? Linetype => FindGroup(6).data as string;
+        internal string? Linetype => FindGroup(6).Value as string;
 
         internal DxfColor Color { get; private set; } = new(DxfColor.DefaultIndex);
 
-        internal bool IsLocked => FindGroup(70).data is short flags && (flags & 4) != 0;
+        internal bool IsLocked => FindGroup(70).Value is short flags && (flags & 4) != 0;
 
         public Layer(string string2, short short0, string string3)
             : base(CommonEnums.eDXFSections.LAYER.ToString())

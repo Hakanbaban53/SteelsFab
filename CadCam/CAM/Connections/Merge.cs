@@ -132,7 +132,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             }
             if (flag && flag2)
             {
-                List<IDrawObject>? list = method_1(drawObject, drawObject2);
+                List<IDrawObject>? list = Method_1(drawObject, drawObject2);
                 if (list.IsNullOrEmpty())
                 {
                     return null;
@@ -146,12 +146,12 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             return null;
         }
 
-        private static List<IDrawObject>? method_1(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
+        private static List<IDrawObject>? Method_1(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
         {
-            if (idrawObject_0 is CurveTool && idrawObject_1 is CurveTool)
+            if (idrawObject_0 is CurveTool curveTool4 && idrawObject_1 is CurveTool curveTool5)
             {
-                CurveTool? curveTool = idrawObject_0 as CurveTool;
-                CurveTool? curveTool2 = idrawObject_1 as CurveTool;
+                CurveTool? curveTool = curveTool4;
+                CurveTool? curveTool2 = curveTool5;
                 double radius = curveTool.CurveParam.Radius;
                 UnitPoint centerPoint = curveTool.CurveParam.CenterPoint;
                 if (idrawObject_0 == idrawObject_1)
@@ -165,10 +165,10 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                 List<IDrawObject> list2 = [curve];
                 return list2;
             }
-            if (idrawObject_0 is ArcTool && idrawObject_1 is ArcTool)
+            if (idrawObject_0 is ArcTool arcTool3 && idrawObject_1 is ArcTool arcTool4)
             {
-                ArcTool? arcTool = idrawObject_0 as ArcTool;
-                ArcTool? arcTool2 = idrawObject_1 as ArcTool;
+                ArcTool? arcTool = arcTool3;
+                ArcTool? arcTool2 = arcTool4;
                 double radius2 = arcTool.ArcParam.Radius;
                 UnitPoint centerPoint2 = arcTool.ArcParam.CenterPoint;
                 if (idrawObject_0 == idrawObject_1)
@@ -182,10 +182,10 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                 List<IDrawObject> list4 = [arc];
                 return list4;
             }
-            if (idrawObject_0 is LineTool && idrawObject_1 is LineTool)
+            if (idrawObject_0 is LineTool lineTool4 && idrawObject_1 is LineTool lineTool5)
             {
-                LineTool? lineTool = idrawObject_0 as LineTool;
-                LineTool? lineTool2 = idrawObject_1 as LineTool;
+                LineTool? lineTool = lineTool4;
+                LineTool? lineTool2 = lineTool5;
                 _ = ShapeHelper.GetStartPoint(idrawObject_0);
                 _ = ShapeHelper.GetEndPoint(idrawObject_1);
                 UnitPoint startPoint;
@@ -243,8 +243,8 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
         {
             Merge merge = new()
             {
-                ConnectionPoint1 = ConnectionPoint1.clone(),
-                ConnectionPoint2 = ConnectionPoint2.clone(),
+                ConnectionPoint1 = ConnectionPoint1.Clone(),
+                ConnectionPoint2 = ConnectionPoint2.Clone(),
                 RevertConnectionType = RevertConnectionType
             };
             return merge;

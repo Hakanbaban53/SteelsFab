@@ -14,7 +14,6 @@ using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Compat;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.Localization;
@@ -22,29 +21,30 @@ using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 using SteelsCAM.Data;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcSheetStockHolding : UserControl, IDisposable
     {
-        private readonly CamCanvas wpfcamCanvas_0;
+        private readonly CamCanvas? wpfcamCanvas_0;
         private ObservableCollection<SheetStockDetails> observableCollection_0 = [];
         private CancellationTokenSource? archiveCancellation;
-        private SheetStockDetails sheetStockDetails_0;
+        private SheetStockDetails? sheetStockDetails_0;
         private SheetInfo? previewSheet;
         private bool initialized;
         private bool disposed;
 
         public bool CanDeleteRow { get; set; } = true;
         public bool PreviewSheet { get; set; } = true;
-        public List<SheetStockDetails> SelectedSheetStockList { get; private set; }
+        public List<SheetStockDetails> SelectedSheetStockList { get; private set; } = [];
         internal bool IsBusy => busyIndicator.IsVisible;
 
         public UcSheetStockHolding() : this(null)
         {
         }
 
-        public UcSheetStockHolding(CamCanvas canvas)
+        public UcSheetStockHolding(CamCanvas? canvas)
         {
             wpfcamCanvas_0 = canvas;
             InitializeComponent();
@@ -59,10 +59,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private string ResourceText(string key)
         {
-            return (string?)Resources[key];
+            return (string?)Resources[key] ?? string.Empty;
         }
 
-        public List<string> GetSelectedSheets()
+        public List<string>? GetSelectedSheets()
         {
             if (dgSheetStock.SelectedItem is not SheetStockDetails selected || IsBusy)
             {
@@ -203,7 +203,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void SetPreviewBitmap(Bitmap bitmap)
+        private void SetPreviewBitmap(Bitmap? bitmap)
         {
             Bitmap? previous = imgPreviewCanvas.Source as Bitmap;
             imgPreviewCanvas.Source = bitmap;
@@ -216,10 +216,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             DirectoryInfo directory = new(ApplicationExtensions.SheetStockHoldingDirectory());
             return [.. directory.GetFiles("*.ssh").OrderBy(file => file.LastWriteTime)
                 .Where(file => File.Exists(file.FullName))
-                .Select(file => Smethod1(file.FullName)).Where(sheet => sheet != null)];
+                .Select(file => Smethod1(file.FullName)).OfType<SheetStockDetails>()];
         }
 
-        private static SheetStockDetails Smethod1(string path)
+        private static SheetStockDetails? Smethod1(string path)
         {
             return SerializationHelper.ProtoDeserialize<SheetStockDetails>(path);
         }
@@ -254,12 +254,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     return;
                 }
 
-                using IStorageFile? file = (await storage.OpenFilePickerAsync(new FilePickerOpenOptions
+                IReadOnlyList<IStorageFile> files = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
                 {
                     Title = title,
                     AllowMultiple = false,
                     FileTypeFilter = [ArchiveFileType]
-                }).ConfigureAwait(true)).FirstOrDefault();
+                }).ConfigureAwait(true);
+                using IStorageFile? file = files.Count > 0 ? files[0] : null;
                 if (file == null || !this.IsAttachedToVisualTree())
                 {
                     return;
@@ -457,7 +458,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void SetBusy(string title)
+        private void SetBusy(string? title)
         {
             busyTitle.Text = title;
             busyMessage.Text = string.Empty;
@@ -514,7 +515,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             int count = list.Count;
             foreach (FileInfo item in list)
             {
-                SheetStockDetails sheetStockDetails = Smethod1(item.FullName);
+                SheetStockDetails? sheetStockDetails = Smethod1(item.FullName);
                 if (sheetStockDetails == null)
                 {
                     num++;

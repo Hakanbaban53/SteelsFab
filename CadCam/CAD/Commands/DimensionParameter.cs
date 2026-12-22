@@ -1,4 +1,5 @@
-namespace SteelsCAM.CadCam.Command
+using SteelsCAM.CadCam.Shared.Commands;
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class DimensionParameter : BaseCommandParameter
     {

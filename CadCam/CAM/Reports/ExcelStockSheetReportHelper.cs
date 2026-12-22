@@ -24,11 +24,11 @@ namespace SteelsCAM.CadCam.CAM.Reports
             class2230_0 = new Class2230(0, 0);
             try
             {
-                AtomicUserFile.Replace(path, output =>
+                AtomicUserFile.Replace(path, FileAccess.ReadWrite, output =>
                 {
                     using SpreadsheetDocument document = SpreadsheetDocument.Create(output, SpreadsheetDocumentType.Workbook);
                     WorkbookPart workbookPart = document.AddWorkbookPart();
-                    Method0(workbookPart);
+                    Workbook workbook = Method0(workbookPart);
                     AddStyles(workbookPart);
                     WorksheetPart worksheetPart = workbookPart.AddNewPart<WorksheetPart>("rId1");
                     Worksheet worksheet = Method2();
@@ -36,7 +36,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     worksheetPart.Worksheet = worksheet;
                     Method3(entries, sheetData, headers);
                     worksheet.Append(sheetData);
-                    workbookPart.Workbook.Save();
+                    workbook.Save();
                 });
                 return true;
             }
@@ -48,7 +48,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             }
         }
 
-        private static void Method0(WorkbookPart workbookPart_0)
+        private static Workbook Method0(WorkbookPart workbookPart_0)
         {
             Workbook workbook = new();
             workbook.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
@@ -74,6 +74,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             workbook.Append(bookViews);
             workbook.Append(sheets);
             workbookPart_0.Workbook = workbook;
+            return workbook;
         }
 
         private static void AddStyles(WorkbookPart workbookPart_0)
@@ -594,8 +595,8 @@ namespace SteelsCAM.CadCam.CAM.Reports
 
         private void Method3(IReadOnlyList<StockSheetInfo> list_0, SheetData sheetData_0, IReadOnlyDictionary<string, string> dictionary_0)
         {
-            _ = class2230_0.method_1(bool_0: true);
-            _ = class2230_0.method_1(bool_0: true);
+            _ = class2230_0.Method_1(bool_0: true);
+            _ = class2230_0.Method_1(bool_0: true);
             Row row = new()
             {
                 RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -608,24 +609,24 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 DyDescent = 0.25
             };
             Row row2 = row;
-            row2.Append(Method5(class2230_0.method_0(), 1, "#"));
-            row2.Append(Method5(class2230_0.method_3(), 1, dictionary_0["Code"]));
-            row2.Append(Method5(class2230_0.method_3(), 1, dictionary_0["Machine"]));
-            row2.Append(Method5(class2230_0.method_3(), 1, dictionary_0["Material"]));
-            row2.Append(Method5(class2230_0.method_3(), 1, dictionary_0["Thickness"]));
-            row2.Append(Method5(class2230_0.method_3(), 1, dictionary_0["Length"]));
-            row2.Append(Method5(class2230_0.method_3(), 1, dictionary_0["Width"]));
-            row2.Append(Method5(class2230_0.method_3(), 1, dictionary_0["Quantity"]));
-            row2.Append(Method5(class2230_0.method_3(), 1, dictionary_0["TotalWeight"]));
-            row2.Append(Method5(class2230_0.method_3(), 1, dictionary_0["UnitPrice"]));
-            row2.Append(Method5(class2230_0.method_3(), 1, dictionary_0["TotalPrice"]));
-            row2.Append(Method5(class2230_0.method_3(), 1, dictionary_0["Date"]));
-            row2.Append(Method5(class2230_0.method_3(), 1, dictionary_0["UserNote"]));
-            row2.Append(Method5(class2230_0.method_3(), 1, dictionary_0["Block"]));
+            row2.Append(Method5(class2230_0.Method_0(), 1, "#"));
+            row2.Append(Method5(class2230_0.Method_3(), 1, dictionary_0["Code"]));
+            row2.Append(Method5(class2230_0.Method_3(), 1, dictionary_0["Machine"]));
+            row2.Append(Method5(class2230_0.Method_3(), 1, dictionary_0["Material"]));
+            row2.Append(Method5(class2230_0.Method_3(), 1, dictionary_0["Thickness"]));
+            row2.Append(Method5(class2230_0.Method_3(), 1, dictionary_0["Length"]));
+            row2.Append(Method5(class2230_0.Method_3(), 1, dictionary_0["Width"]));
+            row2.Append(Method5(class2230_0.Method_3(), 1, dictionary_0["Quantity"]));
+            row2.Append(Method5(class2230_0.Method_3(), 1, dictionary_0["TotalWeight"]));
+            row2.Append(Method5(class2230_0.Method_3(), 1, dictionary_0["UnitPrice"]));
+            row2.Append(Method5(class2230_0.Method_3(), 1, dictionary_0["TotalPrice"]));
+            row2.Append(Method5(class2230_0.Method_3(), 1, dictionary_0["Date"]));
+            row2.Append(Method5(class2230_0.Method_3(), 1, dictionary_0["UserNote"]));
+            row2.Append(Method5(class2230_0.Method_3(), 1, dictionary_0["Block"]));
             sheetData_0.Append(row2);
             for (int i = 0; i < list_0.Count; i++)
             {
-                _ = class2230_0.method_1(bool_0: true);
+                _ = class2230_0.Method_1(bool_0: true);
                 Row row3 = new()
                 {
                     RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
@@ -638,20 +639,20 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     DyDescent = 0.25
                 };
                 Row row4 = row3;
-                row4.Append(Method6(class2230_0.method_0(), 2, CellValues.Number, (i + 1).ToString(CultureInfo.InvariantCulture)));
-                row4.Append(Method5(class2230_0.method_3(), 2, list_0[i].Code));
-                row4.Append(Method5(class2230_0.method_3(), 2, list_0[i].MachineName));
-                row4.Append(Method5(class2230_0.method_3(), 2, list_0[i].MaterialName));
-                row4.Append(Method6(class2230_0.method_3(), 2, CellValues.Number, list_0[i].MaterialThickness.ToString(CultureInfo.InvariantCulture)));
-                row4.Append(Method6(class2230_0.method_3(), 2, CellValues.Number, Math.Round(list_0[i].Width, 4).ToString(CultureInfo.InvariantCulture)));
-                row4.Append(Method6(class2230_0.method_3(), 2, CellValues.Number, Math.Round(list_0[i].Height, 4).ToString(CultureInfo.InvariantCulture)));
-                row4.Append(Method6(class2230_0.method_3(), 2, CellValues.Number, list_0[i].Quantity.ToString(CultureInfo.InvariantCulture)));
-                row4.Append(Method6(class2230_0.method_3(), 2, CellValues.Number, Math.Round(list_0[i].Weight, 4).ToString(CultureInfo.InvariantCulture)));
-                row4.Append(Method6(class2230_0.method_3(), 2, CellValues.Number, Math.Round(list_0[i].Cost, 4).ToString(CultureInfo.InvariantCulture)));
-                row4.Append(Method6(class2230_0.method_3(), 2, CellValues.Number, Math.Round(list_0[i].TotalCost, 4).ToString(CultureInfo.InvariantCulture)));
-                row4.Append(Method5(class2230_0.method_3(), 2, list_0[i].Date.ToString(CultureInfo.CurrentCulture)));
-                row4.Append(Method5(class2230_0.method_3(), 2, string.IsNullOrEmpty(list_0[i].UserData) ? string.Empty : list_0[i].UserData.ToString()));
-                row4.Append(Method5(class2230_0.method_3(), 2, list_0[i].IsBlocked ? "Yes" : "No"));
+                row4.Append(Method6(class2230_0.Method_0(), 2, CellValues.Number, (i + 1).ToString(CultureInfo.InvariantCulture)));
+                row4.Append(Method5(class2230_0.Method_3(), 2, list_0[i].Code));
+                row4.Append(Method5(class2230_0.Method_3(), 2, list_0[i].MachineName));
+                row4.Append(Method5(class2230_0.Method_3(), 2, list_0[i].MaterialName));
+                row4.Append(Method6(class2230_0.Method_3(), 2, CellValues.Number, list_0[i].MaterialThickness.ToString(CultureInfo.InvariantCulture)));
+                row4.Append(Method6(class2230_0.Method_3(), 2, CellValues.Number, Math.Round(list_0[i].Width, 4).ToString(CultureInfo.InvariantCulture)));
+                row4.Append(Method6(class2230_0.Method_3(), 2, CellValues.Number, Math.Round(list_0[i].Height, 4).ToString(CultureInfo.InvariantCulture)));
+                row4.Append(Method6(class2230_0.Method_3(), 2, CellValues.Number, list_0[i].Quantity.ToString(CultureInfo.InvariantCulture)));
+                row4.Append(Method6(class2230_0.Method_3(), 2, CellValues.Number, Math.Round(list_0[i].Weight, 4).ToString(CultureInfo.InvariantCulture)));
+                row4.Append(Method6(class2230_0.Method_3(), 2, CellValues.Number, Math.Round(list_0[i].Cost, 4).ToString(CultureInfo.InvariantCulture)));
+                row4.Append(Method6(class2230_0.Method_3(), 2, CellValues.Number, Math.Round(list_0[i].TotalCost, 4).ToString(CultureInfo.InvariantCulture)));
+                row4.Append(Method5(class2230_0.Method_3(), 2, list_0[i].Date.ToString(CultureInfo.CurrentCulture)));
+                row4.Append(Method5(class2230_0.Method_3(), 2, string.IsNullOrEmpty(list_0[i].UserData) ? string.Empty : list_0[i].UserData.ToString()));
+                row4.Append(Method5(class2230_0.Method_3(), 2, list_0[i].IsBlocked ? "Yes" : "No"));
                 sheetData_0.Append(row4);
             }
         }

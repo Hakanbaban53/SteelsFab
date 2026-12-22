@@ -9,7 +9,7 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public class SelectCommand : BaseCommand
     {
@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam.Command
         }
 
         [field: CompilerGenerated]
-        public ICommand ParentCommand
+        public ICommand? ParentCommand
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -58,18 +58,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CanExecute())
             {
-                switch (CurrentOperationStatus)
-                {
-                    case CommandEnums.CommandStatus.SelectStart:
-                        method_1();
-                        break;
-                    case CommandEnums.CommandStatus.SelectMove:
-                        Method2();
-                        break;
-                    case CommandEnums.CommandStatus.SelectEnd:
-                        Method3();
-                        break;
-                }
+                ExecuteSelectionStep();
                 ShowCommandStatus();
             }
         }
@@ -79,20 +68,26 @@ namespace SteelsCAM.CadCam.Command
             if (CanExecute())
             {
                 MousePoint = mousePoint;
-                switch (CurrentOperationStatus)
-                {
-                    case CommandEnums.CommandStatus.SelectStart:
-                        method_1();
-                        break;
-                    case CommandEnums.CommandStatus.SelectMove:
-                        Method2();
-                        break;
-                    case CommandEnums.CommandStatus.SelectEnd:
-                        Method3();
-                        break;
-                }
+                ExecuteSelectionStep();
                 ShowCommandStatus();
                 CurrentCanvas.DoInvalidate();
+            }
+        }
+
+        private void ExecuteSelectionStep()
+        {
+            CommandEnums.CommandStatus status = CurrentOperationStatus;
+            if (status == CommandEnums.CommandStatus.SelectStart)
+            {
+                Method_1();
+            }
+            else if (status == CommandEnums.CommandStatus.SelectMove)
+            {
+                Method2();
+            }
+            else if (status == CommandEnums.CommandStatus.SelectEnd)
+            {
+                Method3();
             }
         }
 
@@ -104,7 +99,7 @@ namespace SteelsCAM.CadCam.Command
                 switch (commandSenderType)
                 {
                     case CommandEnums.CommandSenderType.MouseDown:
-                        method_1();
+                        Method_1();
                         break;
                     case CommandEnums.CommandSenderType.MouseMove:
                         Method2();
@@ -131,7 +126,7 @@ namespace SteelsCAM.CadCam.Command
                 switch (commandSenderType)
                 {
                     case CommandEnums.CommandSenderType.MouseDown:
-                        method_1();
+                        Method_1();
                         break;
                     case CommandEnums.CommandSenderType.MouseMove:
                         Method2();
@@ -184,7 +179,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_1()
+        private void Method_1()
         {
             bool flag = false;
             bool flag2 = false;
@@ -321,7 +316,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 Method18();
                 Method19();
-                method_12([.. HitList.Distinct()]);
+                Method_12([.. HitList.Distinct()]);
             }
             HitList = null;
         }
@@ -370,7 +365,7 @@ namespace SteelsCAM.CadCam.Command
                         {
                             IDrawObject idrawObject_ = CurrentCanvas.DataModel.SelectedObjects.First();
                             UnitPoint midPoint = ShapeHelper.GetMidPoint(idrawObject_);
-                            ShapeFinder.Class2133? @class = ShapeFinder.smethod_9(CurrentCanvas as CamCanvas, midPoint, bool_0: false);
+                            ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(CurrentCanvas as CamCanvas, midPoint, bool_0: false);
                             if (@class != null)
                             {
                                 wPFCamCanvas.CurrentBevelCamShapeId = @class.CAMShapeTool_0.UniqueID;
@@ -392,7 +387,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (HitList.IsNullOrEmpty())
                 {
-                    ShapeFinder.Class2133? class2 = ShapeFinder.smethod_9(CurrentCanvas as CamCanvas, MousePoint, bool_0: false);
+                    ShapeFinder.Class2133? class2 = ShapeFinder.Smethod_9(CurrentCanvas as CamCanvas, MousePoint, bool_0: false);
                     if (class2 == null)
                     {
                         return;
@@ -420,7 +415,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 Envelope envelope = new(rectangleF_0.X, rectangleF_0.Y, rectangleF_0.Right, rectangleF_0.Bottom);
                 Envelope envelope2 = drawObject.GetEnvelope();
-                if (RTreeExternalSearchMethods.IsDrawObjectIntersectsWithEnvelopeForSelection(drawObject, envelope, bool0: true) || envelope.method_1(envelope2))
+                if (RTreeExternalSearchMethods.IsDrawObjectIntersectsWithEnvelopeForSelection(drawObject, envelope, bool0: true) || envelope.Method_1(envelope2))
                 {
                     if (!((DataModel)CurrentCanvas.DataModel).IsObjectSelected(drawObject))
                     {
@@ -485,7 +480,7 @@ namespace SteelsCAM.CadCam.Command
                         {
                             IDrawObject idrawObject_ = CurrentCanvas.DataModel.SelectedObjects.First();
                             UnitPoint midPoint = ShapeHelper.GetMidPoint(idrawObject_);
-                            ShapeFinder.Class2133? @class = ShapeFinder.smethod_9(CurrentCanvas as CamCanvas, midPoint, bool_0: false);
+                            ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(CurrentCanvas as CamCanvas, midPoint, bool_0: false);
                             if (@class != null)
                             {
                                 wPFCamCanvas.CurrentBevelCamShapeId = @class.CAMShapeTool_0.UniqueID;
@@ -514,7 +509,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_12(ICollection<IDrawObject> icollection_0)
+        private void Method_12(ICollection<IDrawObject> icollection_0)
         {
             bool flag = CurrentCanvas.InputModifiers == KeyModifiers.Shift;
             bool flag2 = CurrentCanvas.InputModifiers == KeyModifiers.Control;
@@ -638,13 +633,9 @@ namespace SteelsCAM.CadCam.Command
                 {
                     CurrentCanvas = CurrentCanvas
                 };
-                ZoomWindowCommand zoomWindowCommand2 = zoomWindowCommand;
-                if (zoomWindowCommand2 != null)
-                {
-                    RectangleF boundingBox = cAMShapeTool.BoundingBox;
-                    boundingBox.Inflate(boundingBox.Width * 2.0, boundingBox.Height * 2.0);
-                    zoomWindowCommand2.ZoomParticularBoundingArea(boundingBox);
-                }
+                RectangleF boundingBox = cAMShapeTool.BoundingBox;
+                boundingBox.Inflate(boundingBox.Width * 2.0, boundingBox.Height * 2.0);
+                zoomWindowCommand.ZoomParticularBoundingArea(boundingBox);
             }
         }
 
@@ -661,13 +652,9 @@ namespace SteelsCAM.CadCam.Command
                 {
                     CurrentCanvas = CurrentCanvas
                 };
-                ZoomWindowCommand zoomWindowCommand2 = zoomWindowCommand;
-                if (zoomWindowCommand2 != null)
-                {
-                    RectangleF boundingRect = errorToolV.GetBoundingRect();
-                    boundingRect.Inflate(boundingRect.Width * 2.0, boundingRect.Height * 2.0);
-                    zoomWindowCommand2.ZoomParticularBoundingArea(boundingRect);
-                }
+                RectangleF boundingRect = errorToolV.GetBoundingRect();
+                boundingRect.Inflate(boundingRect.Width * 2.0, boundingRect.Height * 2.0);
+                zoomWindowCommand.ZoomParticularBoundingArea(boundingRect);
             }
         }
 

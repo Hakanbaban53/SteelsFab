@@ -17,12 +17,12 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using SteelsCAM.Appearance;
 using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.Localization;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.Desktop
 {

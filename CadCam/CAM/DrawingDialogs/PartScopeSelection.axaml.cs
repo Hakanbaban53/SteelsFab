@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     {
         private bool finished;
 
-        internal string Title => Resources["Title"] as string;
+        internal string? Title => Resources["Title"] as string;
         internal bool Applied { get; private set; }
         internal ApplyMode Result => Applied ? Selection : ApplyMode.Cancel;
         internal event Action? Finished;

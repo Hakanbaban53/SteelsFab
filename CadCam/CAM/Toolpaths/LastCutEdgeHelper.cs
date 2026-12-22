@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.Command;
+using SteelsCAM.CadCam.CAM.Commands;
 
 namespace SteelsCAM.CadCam.ShapeHelpers
 {
@@ -101,13 +101,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return false;
             }
-            if (lastCutCloseShapeLeadPoint0 != null && lastCutCloseShapeLeadPoint0.LastCutEdgeLeadPoints != null && lastCutCloseShapeLeadPoint0.LastCutEdgeLeadPoints.Count != 0)
+            if (lastCutCloseShapeLeadPoint0.LastCutEdgeLeadPoints != null && lastCutCloseShapeLeadPoint0.LastCutEdgeLeadPoints.Count != 0)
             {
                 bool flag = false;
                 bool flag2 = false;
                 bool flag3 = false;
                 if (bool0)
                 {
+                    System.ArgumentNullException.ThrowIfNull(multipleLastCutEdgeClickOrder0);
                     SetExistingMultipleLastCutParameter(multipleLastCutEdgeClickOrder0.SideLastCutEdges, closeShapeTool0.CloseShapeParam.DrawingObjects);
                     List<LastCutEdgeLeadPoint> list = [.. lastCutCloseShapeLeadPoint0.LastCutEdgeLeadPoints.Where(lastCutEdgeLeadPoint_0 => lastCutEdgeLeadPoint_0.Type == BevelCuttingType.Side && lastCutEdgeLeadPoint_0.HasLastCut)];
                     if (list != null && list.Count > 0)
@@ -170,12 +171,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return false;
         }
 
-        public static bool IsLastCutApplied(CloseShapeTool closeShapeTool0)
+        public static bool IsLastCutApplied(CloseShapeTool? closeShapeTool0)
         {
             return closeShapeTool0 != null && IsLastCutApplied(closeShapeTool0.CloseShapeParam.DrawingObjects);
         }
 
-        public static bool IsLastCutApplied(List<IDrawObject> list0)
+        public static bool IsLastCutApplied(IReadOnlyList<IDrawObject>? list0)
         {
             return list0 != null && list0.Count != 0 && list0.Any(idrawObject_0 => idrawObject_0.ShapeParam.IsLastCut);
         }
@@ -211,7 +212,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list2;
         }
 
-        public static IReadOnlyList<List<List<IDrawObject>>> ArrangeShapesAsPerMultipleLastCut(List<IDrawObject> list0, IReadOnlyList<IDrawObject> list1)
+        public static IReadOnlyList<List<List<IDrawObject>>> ArrangeShapesAsPerMultipleLastCut(IReadOnlyList<IDrawObject> list0, IReadOnlyList<IDrawObject> list1)
         {
             if (list0 != null && list0.Count != 0)
             {
@@ -434,7 +435,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return false;
         }
 
-        internal static CloseShapeTool? smethod_0(LastCutCloseShapeLeadPoint? lastCutCloseShapeLeadPoint_0, BevelCuttingType bevelCuttingType_0)
+        internal static CloseShapeTool? Smethod_0(LastCutCloseShapeLeadPoint? lastCutCloseShapeLeadPoint_0, BevelCuttingType bevelCuttingType_0)
         {
             if (lastCutCloseShapeLeadPoint_0 == null)
             {
@@ -488,7 +489,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list;
         }
 
-        public static MultipleLastCutEdgeClickOrder GetExistingMultipleLastCutEdgeClickOrder(LeadPoint leadPoint0)
+        public static MultipleLastCutEdgeClickOrder GetExistingMultipleLastCutEdgeClickOrder(LeadPoint? leadPoint0)
         {
             MultipleLastCutEdgeClickOrder multipleLastCutEdgeClickOrder = new();
             if (leadPoint0 is LastCutCloseShapeLeadPoint)

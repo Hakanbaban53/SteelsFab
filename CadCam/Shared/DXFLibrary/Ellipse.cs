@@ -6,7 +6,7 @@ using SteelsCAM.Localization;
 
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
-    public class Ellipse : Entity
+    internal class Ellipse : Entity
     {
         private static readonly int[] SupportedGroupCodes = [10, 20, 11, 21, 40, 41, 42, 210, 220, 230];
 

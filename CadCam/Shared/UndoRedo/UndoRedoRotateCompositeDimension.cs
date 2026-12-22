@@ -35,6 +35,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         public UndoRedoRotateCompositeDimension(double double0, UnitPoint unitPoint0, IReadOnlyList<CompositeDimensionTool> list0)
             : this(double0, unitPoint0)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             foreach (CompositeDimensionTool item in list0)
             {
                 _Dimensions.Add(item, Method2(item));
@@ -60,7 +61,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             }
             foreach (KeyValuePair<CompositeDimensionTool, List<DimensionOwnerDetail>> dimension in _Dimensions)
             {
-                method_1(double_0, unitPoint_0, dimension.Value);
+                Method_1(double_0, unitPoint_0, dimension.Value);
                 dimension.Key.RotateDimension(double_0, unitPoint_0, dimension.Value);
                 dimension.Key.UpdateInRTree();
             }
@@ -68,7 +69,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             return true;
         }
 
-        private static void method_1(double double_0, UnitPoint unitPoint_0, List<DimensionOwnerDetail> list_0)
+        private static void Method_1(double double_0, UnitPoint unitPoint_0, List<DimensionOwnerDetail> list_0)
         {
             if (list_0.IsNullOrEmpty())
             {

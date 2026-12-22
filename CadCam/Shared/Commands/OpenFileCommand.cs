@@ -18,7 +18,7 @@ using SteelsCAM.CadCam.UndoRedo;
 using Avalonia;
 using SteelsCAM.CadCam.Rendering;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public class OpenFileCommand : BaseCommand
     {
@@ -286,7 +286,7 @@ namespace SteelsCAM.CadCam.Command
             }
             else
             {
-                Interface0 importer = Class2453.smethod_0(file);
+                Interface0 importer = Class2453.Smethod_0(file);
                 DXFImportExportExtended? dxf = importer as DXFImportExportExtended;
                 try
                 {
@@ -511,7 +511,7 @@ namespace SteelsCAM.CadCam.Command
             CommonEnums.FileExtension[] types = fileExtension_0 ?? [CommonEnums.FileExtension.ESSI];
             if (!types.Contains(CommonEnums.FileExtension.CCA))
             {
-                string file = FileManager.SelectFile(types);
+                string? file = FileManager.SelectFile(types);
                 if (file == null)
                 {
                     return;

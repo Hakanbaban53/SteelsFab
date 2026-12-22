@@ -75,7 +75,7 @@ namespace SteelsCAM.CadCam
             return SerializationHelper.ProtoSerialize(list0, string0);
         }
 
-        public static List<CAMShapeTool> OpenCamShapes(string string0)
+        public static List<CAMShapeTool>? OpenCamShapes(string string0)
         {
             List<CAMShapeTool> list = SerializationHelper.ProtoDeserialize<List<CAMShapeTool>>(string0);
             list?.ForEach(camshapeTool_0 =>

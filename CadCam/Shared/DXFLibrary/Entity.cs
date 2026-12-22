@@ -5,7 +5,7 @@ using SteelsCAM.Localization;
 
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
-    public abstract class Entity : Element
+    internal abstract class Entity : Element
     {
         private static readonly int[] SupportedGroupCodes =
         [
@@ -26,15 +26,15 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
 
         public string DrawingLayerName
         {
-            get => FindGroup(8).data as string ?? Layer.DefaultLayer;
+            get => FindGroup(8).Value as string ?? Layer.DefaultLayer;
             set => AddReplace(8, value);
         }
 
         protected Entity(string string3, string string4)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
-            data_0 = new Data(0, string3);
-            _ = AddGroup(new Data(8, string4));
+            data_0 = new DxfGroup(0, string3);
+            _ = AddGroup(new DxfGroup(8, string4));
         }
 
         protected Entity()
@@ -69,7 +69,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                 "DIMENSION" => Dimension.DxfDimensionRead(reader),
                 "MTEXT" => MText.DxfTextRead(reader),
                 "POINT" => Point.DxfPointRead(reader),
-                "HATCH" => SolidHatch.Read(reader, line),
+                "HATCH" => SolidHatch.Read(reader) is { } hatch ? hatch : new UnsupportedEntity(type, line),
                 _ => ReadUnconvertedRecord(reader, type, line)
             };
             if (entity != null)

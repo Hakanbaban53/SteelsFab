@@ -92,7 +92,7 @@ namespace SteelsCAM.CadCam
                 (Minimum().YWhole + Maximum().YWhole) / 2.0);
         }
 
-        public override Entity? GetDXFEntity()
+        internal override Entity? GetDXFEntity()
         {
             return null;
         }

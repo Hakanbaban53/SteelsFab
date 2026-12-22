@@ -30,8 +30,8 @@ namespace SteelsCAM.CadCam.RotatingCalipers
             ArgumentNullException.ThrowIfNull(list2);
             for (int i = 0; i < list2.Count; i++)
             {
-                list_1.Add(list2[(i + 1) % list2.Count].diff(list2[i]));
-                list_1[i] = list_1[i].normalize();
+                list_1.Add(list2[(i + 1) % list2.Count].Difference(list2[i]));
+                list_1[i] = list_1[i].Normalize();
             }
             UnitPoint unitPoint = new(double.PositiveInfinity, double.PositiveInfinity);
             UnitPoint unitPoint2 = new(double.NegativeInfinity, double.NegativeInfinity);
@@ -107,39 +107,39 @@ namespace SteelsCAM.CadCam.RotatingCalipers
                     switch (num6)
                     {
                         case 0:
-                            unitPoint_ = list_1[num].clone();
-                            unitPoint_2 = unitPoint_.clone();
-                            unitPoint_2.negate();
-                            unitPoint_3 = unitPoint_.orthogonal();
-                            unitPoint_4 = unitPoint_3.clone();
-                            unitPoint_4.negate();
+                            unitPoint_ = list_1[num].Clone();
+                            unitPoint_2 = unitPoint_.Clone();
+                            unitPoint_2.Negate();
+                            unitPoint_3 = unitPoint_.Orthogonal();
+                            unitPoint_4 = unitPoint_3.Clone();
+                            unitPoint_4.Negate();
                             num = (num + 1) % list2.Count;
                             break;
                         case 1:
-                            unitPoint_2 = list_1[num2].clone();
-                            unitPoint_ = unitPoint_2.clone();
-                            unitPoint_.negate();
-                            unitPoint_3 = unitPoint_.orthogonal();
-                            unitPoint_4 = unitPoint_3.clone();
-                            unitPoint_4.negate();
+                            unitPoint_2 = list_1[num2].Clone();
+                            unitPoint_ = unitPoint_2.Clone();
+                            unitPoint_.Negate();
+                            unitPoint_3 = unitPoint_.Orthogonal();
+                            unitPoint_4 = unitPoint_3.Clone();
+                            unitPoint_4.Negate();
                             num2 = (num2 + 1) % list2.Count;
                             break;
                         case 2:
-                            unitPoint_3 = list_1[num3].clone();
-                            unitPoint_4 = unitPoint_3.clone();
-                            unitPoint_4.negate();
-                            unitPoint_ = unitPoint_4.orthogonal();
-                            unitPoint_2 = unitPoint_.clone();
-                            unitPoint_2.negate();
+                            unitPoint_3 = list_1[num3].Clone();
+                            unitPoint_4 = unitPoint_3.Clone();
+                            unitPoint_4.Negate();
+                            unitPoint_ = unitPoint_4.Orthogonal();
+                            unitPoint_2 = unitPoint_.Clone();
+                            unitPoint_2.Negate();
                             num3 = (num3 + 1) % list2.Count;
                             break;
                         case 3:
-                            unitPoint_4 = list_1[num4].clone();
-                            unitPoint_3 = unitPoint_4.clone();
-                            unitPoint_3.negate();
-                            unitPoint_ = unitPoint_4.orthogonal();
-                            unitPoint_2 = unitPoint_.clone();
-                            unitPoint_2.negate();
+                            unitPoint_4 = list_1[num4].Clone();
+                            unitPoint_3 = unitPoint_4.Clone();
+                            unitPoint_3.Negate();
+                            unitPoint_ = unitPoint_4.Orthogonal();
+                            unitPoint_2 = unitPoint_.Clone();
+                            unitPoint_2.Negate();
                             num4 = (num4 + 1) % list2.Count;
                             break;
                         default:
@@ -158,8 +158,8 @@ namespace SteelsCAM.CadCam.RotatingCalipers
             UnitPoint unitPoint = IntersectLines(unitPoint_2, unitPoint_3, unitPoint_4, unitPoint_5);
             UnitPoint unitPoint2 = IntersectLines(unitPoint_6, unitPoint_7, unitPoint_0, unitPoint_1);
             UnitPoint item2 = IntersectLines(unitPoint_6, unitPoint_7, unitPoint_2, unitPoint_3);
-            double num = item.distance(unitPoint);
-            double num2 = item.distance(unitPoint2);
+            double num = item.Distance(unitPoint);
+            double num2 = item.Distance(unitPoint2);
             double num3 = num * num2;
             if (num3 < double_0)
             {

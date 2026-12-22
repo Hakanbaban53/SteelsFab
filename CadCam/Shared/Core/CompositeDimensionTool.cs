@@ -212,7 +212,7 @@ namespace SteelsCAM.CadCam
             }
             if (DimensionParameter.DimensionOwnerType == CommonEnums.DimensionOwnerType.SingleOwner)
             {
-                List<DimensionOwnerDetail>? list = method_1(idrawObject0);
+                List<DimensionOwnerDetail>? list = Method_1(idrawObject0);
                 if (!list.IsNullOrEmpty())
                 {
                     list.ForEach(dimensionOwnerDetail_0 =>
@@ -251,7 +251,7 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        public override Entity? GetDXFEntity()
+        internal override Entity? GetDXFEntity()
         {
             return null;
         }
@@ -320,7 +320,7 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        private List<DimensionOwnerDetail>? method_1(IDrawObject idrawObject_0)
+        private List<DimensionOwnerDetail>? Method_1(IDrawObject idrawObject_0)
         {
             return idrawObject_0 != null && !DimensionParameter.DimensionOwnerDetails.IsNullOrEmpty()
                 ? [.. DimensionParameter.DimensionOwnerDetails.Where((DimensionOwnerDetail dimensionOwnerDetail_0) => dimensionOwnerDetail_0.OwnerObject == idrawObject_0)]

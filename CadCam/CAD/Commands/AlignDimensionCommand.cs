@@ -2,8 +2,9 @@ using System;
 using System.Collections.Generic;
 using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
 using SteelsCAM.CadCam.DrawingDialogs;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class AlignDimensionCommand : DimensionBaseCommand
     {
@@ -124,7 +125,7 @@ namespace SteelsCAM.CadCam.Command
                         Method9(unitPoint_4);
                         break;
                     case CommandEnums.CommandStatusExtended.Step3:
-                        method_12();
+                        Method_12();
                         CompleteDimensionTool(CurrentCanvas);
                         CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                         break;
@@ -245,9 +246,9 @@ namespace SteelsCAM.CadCam.Command
                     Method11(unitPoint_4);
                 }
             }
-            else if (CurrentCanvas.NewDrawingObject != null && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3)
+            else if (CurrentCanvas.NewDrawingObject is CompositeDimensionTool dimension && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3)
             {
-                (CurrentCanvas.NewDrawingObject as CompositeDimensionTool).UpdateDimensionTool(unitPoint_4);
+                dimension.UpdateDimensionTool(unitPoint_4);
                 unitPoint_3 = unitPoint_4;
             }
         }
@@ -271,7 +272,7 @@ namespace SteelsCAM.CadCam.Command
             }
             else
             {
-                method_12();
+                Method_12();
                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
             }
         }
@@ -285,12 +286,12 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CurrentCanvas.NewDrawingObject == null)
             {
-                method_12();
+                Method_12();
                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
             }
             else if (CurrentCanvas.NewDrawingObject is not CompositeDimensionTool dimensionToolV)
             {
-                method_12();
+                Method_12();
                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
             }
             else
@@ -299,7 +300,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_12()
+        private void Method_12()
         {
             unitPoint_1 = UnitPoint.Empty;
             unitPoint_2 = UnitPoint.Empty;
@@ -353,7 +354,7 @@ namespace SteelsCAM.CadCam.Command
 
         public void ResetCommandAndData()
         {
-            method_12();
+            Method_12();
             ResetData();
         }
 
@@ -377,7 +378,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static void Method14(CompositeDimensionTool dimensionToolV7_1, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
         {
-            AlignDimensionParameter? alignDimensionParameter = dimensionToolV7_1.ShapeParam as AlignDimensionParameter;
+            AlignDimensionParameter alignDimensionParameter = (AlignDimensionParameter)dimensionToolV7_1.ShapeParam;
             alignDimensionParameter.Step1point = unitPoint_4;
             alignDimensionParameter.Step2point = unitPoint_5;
             alignDimensionParameter.Step3point = unitPoint_6;

@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.DrawingGeometry;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class LineToArcCommand : BaseCommand
     {
@@ -33,7 +34,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.SetCommand(new NoneCommand());
         }
 
-        private IEnumerable<List<PointF>> method_1(List<IDrawObject> list_0)
+        private IEnumerable<List<PointF>> Method_1(List<IDrawObject> list_0)
         {
             List<List<PointF>> list = [];
             List<PointF> list2 = [];
@@ -99,7 +100,7 @@ namespace SteelsCAM.CadCam.Command
                 list.AddRange(item);
             }
             CurrentCanvas.DataModel.RemoveSelectedObjects();
-            IEnumerable<List<PointF>> enumerable = method_1(list);
+            IEnumerable<List<PointF>> enumerable = Method_1(list);
             foreach (List<PointF> item2 in enumerable)
             {
                 List<PointF> list2 = item2;

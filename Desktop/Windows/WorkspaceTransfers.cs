@@ -16,6 +16,8 @@ using SteelsCAM.CadCam.Command;
 using SteelsCAM.Localization;
 using MessageBoxIconKind = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using Avalonia.Input;
+using SteelsCAM.CadCam.CAD.Commands;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.Desktop
 {

@@ -6,8 +6,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 {
     public static class GeometryHelper
     {
-        public static Point GetAnyPointInside(List<Point> list0)
+        public static Point GetAnyPointInside(IReadOnlyList<Point> list0)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             Point result = list0[0];
             double double_ = 0.004;
             int num = 1;
@@ -81,7 +82,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return num3;
         }
 
-        private static bool Smethod5(List<Point> list_0, Point point_0)
+        private static bool Smethod5(IReadOnlyList<Point> list_0, Point point_0)
         {
             int num = 0;
             Point point = list_0[0];

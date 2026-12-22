@@ -4,16 +4,17 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 using SteelsCAM.CadCam.Rendering;
+using SteelsCAM.CadCam.Shared.Controls.RulerControl;
 using Vector2 = System.Numerics.Vector2;
 
 namespace SteelsCAM.CadCam.Controls.RulerControl
 {
-    internal sealed class RulerControl(DrawingCanvasSurface canvas, enumOrientation orientation, FontFamily fontFamily) : Control
+    internal sealed class RulerControl(DrawingCanvasSurface canvas, RulerOrientation orientation, FontFamily fontFamily) : Control
     {
         private readonly record struct Layout(Size Size, double Origin, double Scale, int Major, Color Background, Color Foreground, double FontSize);
         private static readonly CultureInfo LabelCulture = CultureInfo.GetCultureInfo("en-US");
         private Layout previousLayout;
-        private DrawingGroup ticks;
+        private DrawingGroup? ticks;
         private Geometry outline;
         private Color background;
         private Color foreground;
@@ -48,7 +49,7 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
 
             Vector2 translation = canvas.GetScreenPointFromCanvasPoint(Vector2.Zero);
             double dpi = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
-            bool horizontal = orientation == enumOrientation.orHorizontal;
+            bool horizontal = orientation == RulerOrientation.orHorizontal;
             double origin = horizontal ? (translation.X / dpi) + size.Height : translation.Y / dpi;
             int major = scale == .01f ? 10000 : SheetRulerDrawing.MajorIntervalAtZoom(scale);
             Layout layout = new(size, origin, scale / dpi, major, background, foreground, fontSize);
@@ -64,7 +65,7 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
 
             double pointer = horizontal ? canvas.MousePoint.X : canvas.MousePoint.Y;
             double position = origin + ((horizontal ? pointer : -pointer) * layout.Scale);
-            Rect band = global::SteelsCAM.CadCam.Shared.Controls.RulerControl.RulerTracking.GetBand(outline.Bounds, orientation, origin, position);
+            Rect band = RulerTracking.GetBand(outline.Bounds, orientation, origin, position);
             if (band.Width <= 0 || band.Height <= 0)
             {
                 return;

@@ -6,8 +6,9 @@ using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class ManualLoopCommand : BaseCommand
     {
@@ -57,7 +58,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (bool_3)
                 {
-                    method_1();
+                    Method_1();
                 }
                 else
                 {
@@ -89,9 +90,13 @@ namespace SteelsCAM.CadCam.Command
 
         private void Method0()
         {
-            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
+            if (CurrentCanvas is not CamCanvas wPFCamCanvas)
+            {
+                return;
+            }
+
             LoopSetting loopSetting = Configuration.GetConfiguration().LoopSetting;
-            ShapeFinder.Class2133? @class = ShapeFinder.smethod_9(wPFCamCanvas, MousePoint);
+            ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(wPFCamCanvas, MousePoint);
             if (@class == null || @class.Boolean_0)
             {
                 return;
@@ -152,7 +157,7 @@ namespace SteelsCAM.CadCam.Command
             wPFCamCanvas.DoInvalidate();
         }
 
-        private void method_1()
+        private void Method_1()
         {
             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             ToolPath toolPath = wPFCamCanvas.ToolPath;
@@ -188,7 +193,7 @@ namespace SteelsCAM.CadCam.Command
                     if (leadPointBasedOnLeadDrawingObjects.LeadPoint is OuterCloseShapeLeadPoint)
                     {
                         CloseShapeTool? closeShapeTool_ = leadPointBasedOnLeadDrawingObjects.LeadPoint.OriginalDrawObject as CloseShapeTool;
-                        if (LeadPoint.smethod_3(closeShapeTool_))
+                        if (LeadPoint.Smethod_3(closeShapeTool_))
                         {
                             return;
                         }

@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam
         private static readonly Color LightBackground = FromRgb(Light.Canvas);
         private static readonly Color DarkBackground = FromRgb(Dark.Canvas);
         [ThreadStatic]
-        private static Dictionary<(Color Ink, Color Background), Color> inkCache;
+        private static Dictionary<(Color Ink, Color Background), Color>? inkCache;
 
         public static Color Background(Color configured, bool dark)
         {

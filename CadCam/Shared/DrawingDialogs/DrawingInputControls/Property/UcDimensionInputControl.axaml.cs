@@ -145,7 +145,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property
                     break;
                 case CommonEnums.DimensionType.Diameter:
                 case CommonEnums.DimensionType.Radius:
-                    method_4(false, BtnFirstPoint, BtnSecondPoint, txtFirstPointY, txtFirstPointX, txtSecondPointY, txtSecondPointX);
+                    Method_4(false, BtnFirstPoint, BtnSecondPoint, txtFirstPointY, txtFirstPointX, txtSecondPointY, txtSecondPointX);
                     break;
                 case CommonEnums.DimensionType.Diagonal:
                     break;
@@ -156,11 +156,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property
 
         private void Method3(bool visibility_0)
         {
-            method_4(visibility_0, txtFirstPointX, txtFirstPointY, txtSecondPointX, txtSecondPointY, txtLocationPointX, txtLocationPointY);
-            method_4(BtnThirdPoint.IsVisible, BtnFirstPoint, BtnSecondPoint);
+            Method_4(visibility_0, txtFirstPointX, txtFirstPointY, txtSecondPointX, txtSecondPointY, txtLocationPointX, txtLocationPointY);
+            Method_4(BtnThirdPoint.IsVisible, BtnFirstPoint, BtnSecondPoint);
         }
 
-        private static void method_4(bool visibility_0, params Control[] frameworkElement_0)
+        private static void Method_4(bool visibility_0, params Control[] frameworkElement_0)
         {
             if (!frameworkElement_0.IsNullOrEmpty())
             {

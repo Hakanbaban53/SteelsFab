@@ -49,6 +49,8 @@ using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 using Avalonia.Media;
 using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.CAD.Commands;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.Desktop
 {
@@ -102,15 +104,11 @@ namespace SteelsCAM.Desktop
 
         private UcPipeOptionDialog ucPipeOptionDialog_0;
 
-        private UcDrawingInputControlBase ucDrawingInputControlBase_0;
+        private UcDrawingInputControlBase? ucDrawingInputControlBase_0;
 
         private CommonEnums.eLanguare eLanguare_0 = Configuration.GetConfiguration().CurrentLanguage;
 
         private CommonEnums.eMeasurementUnit eMeasurementUnit_0 = Configuration.GetConfiguration().MeasurementUnit;
-
-        private readonly Dictionary<SinglePartInfo, int> dictionary_0;
-
-        private PropertyChangedEventHandler propertyChangedEventHandler_0;
 
         private string string_0;
 
@@ -137,7 +135,7 @@ namespace SteelsCAM.Desktop
             set
             {
                 string_0 = value;
-                method_0("SheetInfoToopTip");
+                NotifyPropertyChanged(nameof(SheetInfoToopTip));
             }
         }
 
@@ -151,7 +149,7 @@ namespace SteelsCAM.Desktop
             private set
             {
                 camJobSummary = value;
-                method_0(nameof(CamJobSummary));
+                NotifyPropertyChanged(nameof(CamJobSummary));
             }
         }
 
@@ -161,7 +159,7 @@ namespace SteelsCAM.Desktop
             private set
             {
                 camPartSpacingError = value;
-                method_0(nameof(CamPartSpacingError));
+                NotifyPropertyChanged(nameof(CamPartSpacingError));
             }
         }
 
@@ -175,7 +173,7 @@ namespace SteelsCAM.Desktop
             set
             {
                 _ = SetValue(DistanceBwShapesProperty, value);
-                method_0(nameof(DistanceBwShapes));
+                NotifyPropertyChanged(nameof(DistanceBwShapes));
                 CamPartSpacingError = false;
             }
         }
@@ -215,42 +213,16 @@ namespace SteelsCAM.Desktop
             set
             {
                 ucSheetInfo_0 = value;
-                method_0(nameof(SelectedPanel));
-                method_0(nameof(CanAddCamPart));
+                NotifyPropertyChanged(nameof(SelectedPanel));
+                NotifyPropertyChanged(nameof(CanAddCamPart));
             }
         }
 
-        public event PropertyChangedEventHandler PropertyChanged
-        {
-            add
-            {
-                PropertyChangedEventHandler propertyChangedEventHandler = propertyChangedEventHandler_0;
-                PropertyChangedEventHandler propertyChangedEventHandler2;
-                do
-                {
-                    propertyChangedEventHandler2 = propertyChangedEventHandler;
-                    PropertyChangedEventHandler value2 = (PropertyChangedEventHandler)Delegate.Combine(propertyChangedEventHandler2, value);
-                    propertyChangedEventHandler = Interlocked.CompareExchange(ref propertyChangedEventHandler_0, value2, propertyChangedEventHandler2);
-                }
-                while ((object)propertyChangedEventHandler != propertyChangedEventHandler2);
-            }
-            remove
-            {
-                PropertyChangedEventHandler propertyChangedEventHandler = propertyChangedEventHandler_0;
-                PropertyChangedEventHandler propertyChangedEventHandler2;
-                do
-                {
-                    propertyChangedEventHandler2 = propertyChangedEventHandler;
-                    PropertyChangedEventHandler value2 = (PropertyChangedEventHandler)Delegate.Remove(propertyChangedEventHandler2, value);
-                    propertyChangedEventHandler = Interlocked.CompareExchange(ref propertyChangedEventHandler_0, value2, propertyChangedEventHandler2);
-                }
-                while ((object)propertyChangedEventHandler != propertyChangedEventHandler2);
-            }
-        }
+        public new event PropertyChangedEventHandler? PropertyChanged;
 
-        private void method_0([CallerMemberName] string string_1 = "")
+        private void NotifyPropertyChanged(string propertyName)
         {
-            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string_1));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
         private void method_1(ICommand icommand_0)
@@ -377,8 +349,8 @@ namespace SteelsCAM.Desktop
             camCanvas.DirectXCanvas = camCanvasDx;
             FontFamily rulerFont = FontFamily.Default;
             camCanvasDx.FontFamily = rulerFont;
-            hruler = new RulerControl(cadCanvasDx.CanvasD2D, enumOrientation.orHorizontal, rulerFont);
-            vruler = new RulerControl(cadCanvasDx.CanvasD2D, enumOrientation.orVertical, rulerFont);
+            hruler = new RulerControl(cadCanvasDx.CanvasD2D, RulerOrientation.orHorizontal, rulerFont);
+            vruler = new RulerControl(cadCanvasDx.CanvasD2D, RulerOrientation.orVertical, rulerFont);
             drawingSurface = new DrawingWorkspaceSurface();
             drawingSurface.SetSurfaces(cadCanvasDx, camCanvasDx, hruler, vruler);
             workspace.DrawingSurfaceHost.Child = drawingSurface;
@@ -479,7 +451,7 @@ namespace SteelsCAM.Desktop
             if (change.Property == CurrentAppModeProperty)
             {
                 cadCanvas.CurrentApplicationMode = camCanvas.CurrentApplicationMode = CurrentAppMode;
-                method_0(nameof(IsPipeCamPanel));
+                NotifyPropertyChanged(nameof(IsPipeCamPanel));
                 RefreshCamSheetActionCaptions();
                 ResetBottomCoordinates();
                 UpdateBottomZoom();
@@ -487,8 +459,8 @@ namespace SteelsCAM.Desktop
             }
             else if (change.Property == IsCamBusyProperty)
             {
-                method_0(nameof(IsCamBusy));
-                method_0(nameof(CanAddCamPart));
+                NotifyPropertyChanged(nameof(IsCamBusy));
+                NotifyPropertyChanged(nameof(CanAddCamPart));
             }
         }
 
@@ -2178,7 +2150,7 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void method_45(GroupedPartInfo groupedPartInfo_0, CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_2 = null)
+        private void method_45(GroupedPartInfo groupedPartInfo_0, CamCanvas wpfcamCanvas_0, List<CAMShapeTool>? list_2 = null)
         {
             bool flag = false;
             if (!PartPanelHelper.IsValidGroupPartForNesting(groupedPartInfo_0, ref flag))
@@ -2191,7 +2163,7 @@ namespace SteelsCAM.Desktop
             }
             wpfcamCanvas_0.DataModel.DeselectedAllShapes();
             List<CAMShapeTool> list_3 = [];
-            List<CAMShapeTool> list = list_2;
+            List<CAMShapeTool>? list = list_2;
             if (list == null)
             {
                 list = CCAImportExport.OpenCamShapes(groupedPartInfo_0.Data);
@@ -2442,7 +2414,7 @@ namespace SteelsCAM.Desktop
                 cAMShapeTool.RotateShape(0.0 - cAMShapeTool.RotationAngleAdjusted, cAMShapeTool.BoundingBoxCenter);
                 CAMShapeTool cAMShapeTool2 = addPartDataGrid.OffsetDrawingShapes.First() as CAMShapeTool;
                 cAMShapeTool2.RotateShape(0.0 - cAMShapeTool2.RotationAngleAdjusted, cAMShapeTool2.BoundingBoxCenter);
-                SinglePartInfo singlePartInfo = PartPanelHelper.CreateSinglePart(cAMShapeTool, cAMShapeTool2, addPartDataGrid.Quantity, addPartDataGrid.ShapeName, string_0, addPartDataGrid.DrawingFillColor, addPartDataGrid.Notes);
+                SinglePartInfo? singlePartInfo = PartPanelHelper.CreateSinglePart(cAMShapeTool, cAMShapeTool2, addPartDataGrid.Quantity, addPartDataGrid.ShapeName, string_0, addPartDataGrid.DrawingFillColor, addPartDataGrid.Notes);
                 if (singlePartInfo == null)
                 {
                     continue;
@@ -3023,14 +2995,6 @@ namespace SteelsCAM.Desktop
                     camCanvas.CurrentSheetIndex = 0;
                     _ = SheetHelper.LoadSheetToCanvas(list_1[camCanvas.CurrentSheetIndex], camCanvas);
                     DistanceBwShapes = camCanvas.ConfigurationSettings.DistanceBetweenShapes.ToString();
-                    if (dictionary_0 != null && dictionary_0.Count > 0)
-                    {
-                        foreach (KeyValuePair<SinglePartInfo, int> item in dictionary_0)
-                        {
-                            item.Key.NestedParts = item.Value;
-                        }
-                        dictionary_0.Clear();
-                    }
                 }
             }
             else if (list_1 != null)
@@ -4297,13 +4261,13 @@ namespace SteelsCAM.Desktop
             };
             ibusyIndicator_1.OnCancel -= ibusyIndicator_1_OnCancel;
             ibusyIndicator_1.OnCancel += ibusyIndicator_1_OnCancel;
-            nestingTaskContext_0.OnShowProgressbar = () =>
+            nestingTaskContext_0.SetShowProgressBarCallback(() =>
             {
                 Dispatcher.UIThread.EnsureUIThread(() =>
                 {
                     ibusyIndicator_1.IsBusy = true;
                 });
-            };
+            });
             connectPartsAutomaticallyCommand2.ConnectPartTaskContext = nestingTaskContext_0;
             CurrentCommand.Execute();
         }
@@ -4547,7 +4511,7 @@ namespace SteelsCAM.Desktop
                 return;
             }
 
-            string file = FileManager.SelectFile(GCodeProgram.FileTypes);
+            string? file = FileManager.SelectFile(GCodeProgram.FileTypes);
             if (file == null)
             {
                 return;
@@ -5296,7 +5260,7 @@ namespace SteelsCAM.Desktop
         private void method_163(CommonEnums.eMeasurementUnit eMeasurementUnit_1)
         {
             CommonConstants.Update(eMeasurementUnit_1);
-            method_0(nameof(CamPanelUnit));
+            NotifyPropertyChanged(nameof(CamPanelUnit));
             if (camWorkspacePanel != null)
             {
                 camWorkspacePanel.Resources["CamPanelUnit"] = CamPanelUnit;
@@ -6379,12 +6343,12 @@ namespace SteelsCAM.Desktop
             {
                 return;
             }
-            List<IPartInfo> sortedPartsCollection = frmSortPartsDialog.GetSortedPartsCollection();
+            List<IPartInfo>? sortedPartsCollection = frmSortPartsDialog.GetSortedPartsCollection();
             if (sortedPartsCollection == null || sortedPartsCollection.Count == 0)
             {
                 return;
             }
-            List<IPartInfo> deletedPartsCollection = frmSortPartsDialog.GetDeletedPartsCollection();
+            List<IPartInfo>? deletedPartsCollection = frmSortPartsDialog.GetDeletedPartsCollection();
             camCanvas.SetPartSort(CamCanvas.PartSort.Manual);
             camCanvas.PartsCollection.Clear();
             sortedPartsCollection.ForEach(camCanvas.PartsCollection.Add);
@@ -6400,7 +6364,7 @@ namespace SteelsCAM.Desktop
             {
                 list.ForEach(camCanvas.PartsCollection.Add);
             }
-            List<Tuple<string, string>> updatedPartsColorCollection = frmSortPartsDialog.GetUpdatedPartsColorCollection();
+            List<Tuple<string, string>>? updatedPartsColorCollection = frmSortPartsDialog.GetUpdatedPartsColorCollection();
             if (updatedPartsColorCollection != null && updatedPartsColorCollection.Count > 0)
             {
                 if (camCanvas.MultiSheetFileNames.Count > 1)
@@ -6926,7 +6890,7 @@ namespace SteelsCAM.Desktop
             drawingStatusBar?.SetCommandCancellation(canCancel);
         }
 
-        private UcDrawingInputControlBase method_282()
+        private UcDrawingInputControlBase? method_282()
         {
             return ucDrawingInputControlBase_0;
         }
@@ -7234,7 +7198,7 @@ namespace SteelsCAM.Desktop
 
         private void btnTestSimulation_Click(object sender, RoutedEventArgs e)
         {
-            string file = FileManager.SelectFile(CommonEnums.FileExtension.ESSI);
+            string? file = FileManager.SelectFile(CommonEnums.FileExtension.ESSI);
             if (file != null)
             {
                 ExportEssiCommand.TestsimulationFile(file);

@@ -7,8 +7,8 @@ namespace SteelsCAM.CadCam
     {
         protected object insertRemoveLock = new();
 
-        protected CanvasRenderTarget renderTarget { get; } = target;
-        protected ICanvas drawingCanvas { get; } = canvas;
+        protected CanvasRenderTarget RenderTarget { get; } = target;
+        protected ICanvas DrawingCanvas { get; } = canvas;
 
         protected ICanvasLayer layerToDraw = layer;
 
@@ -35,7 +35,7 @@ namespace SteelsCAM.CadCam
         {
             foreach (IDrawObject guideObject in layerToDraw.GuideObjects)
             {
-                guideObject.DrawDx(renderTarget, drawingCanvas);
+                guideObject.DrawDx(RenderTarget, DrawingCanvas);
             }
         }
 

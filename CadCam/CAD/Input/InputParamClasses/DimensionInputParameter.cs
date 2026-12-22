@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
 
         public CommonEnums.DimensionType DimensionType { get; set; }
 
-        public IShapeParameter UpdatedDimensionParameter { get; set; }
+        public IShapeParameter? UpdatedDimensionParameter { get; set; }
 
         [LocalizedDisplayName("StartPoint", "-X")]
         [LocCategory("COORDINATES")]
@@ -207,6 +207,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
 
         public override void UpdateOriginalObjects(List<IDrawObject> shapesToUpdate, ICanvas iCurrentCanvas)
         {
+            System.ArgumentNullException.ThrowIfNull(shapesToUpdate);
             foreach (IDrawObject idrawObject in shapesToUpdate)
             {
                 if (idrawObject.ObjectType != CommonEnums.eShape.Dimension)

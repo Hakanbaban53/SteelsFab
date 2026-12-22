@@ -1,6 +1,6 @@
 using System;
-using SteelsCAM.CadCam.Command.CommandParameter;
 using ProtoBuf;
+using SteelsCAM.CadCam.CAD.Commands;
 
 namespace SteelsCAM.CadCam
 {

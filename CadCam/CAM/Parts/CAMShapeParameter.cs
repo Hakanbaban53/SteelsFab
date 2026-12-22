@@ -150,7 +150,7 @@ namespace SteelsCAM.CadCam
                 default:
                     break;
             }
-            method_1(closeShapeTool_0, closeShapeTool, bevelCuttingType_0);
+            Method_1(closeShapeTool_0, closeShapeTool, bevelCuttingType_0);
         }
 
         private static List<CloseShapeTool> GetClonedCloseShapes(List<CloseShapeTool> closeShapes)
@@ -167,7 +167,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        private static void method_1(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, BevelCuttingType bevelCuttingType_0)
+        private static void Method_1(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, BevelCuttingType bevelCuttingType_0)
         {
             if (closeShapeTool_0 != null && closeShapeTool_1 != null)
             {

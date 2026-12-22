@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CommonResources;
@@ -11,6 +10,7 @@ using netDxf;
 using netDxf.Entities;
 using SteelsCAM.CadCam.Shared.DXFLibrary;
 using ProtoBuf;
+using SteelsCAM.CadCam.CAM.Commands;
 
 namespace SteelsCAM.CadCam
 {
@@ -98,7 +98,7 @@ namespace SteelsCAM.CadCam
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.smethod_4(IsSelected ? SplineParam.ControlPoints : CurvePoints);
+            return ScreenUtils.Smethod_4(IsSelected ? SplineParam.ControlPoints : CurvePoints);
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
@@ -171,7 +171,7 @@ namespace SteelsCAM.CadCam
             return new UnitPoint(num / points.Length, num2 / points.Length);
         }
 
-        public override Entity GetDXFEntity()
+        internal override Entity GetDXFEntity()
         {
             List<PointF> list = [];
             foreach (UnitPoint controlPoint in SplineParam.ControlPoints)

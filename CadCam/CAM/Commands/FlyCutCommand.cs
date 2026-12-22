@@ -7,8 +7,9 @@ using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class FlyCutCommand(CommonEnums.FlyCutAxisOption flyCutAxisOption1) : BaseCommand
     {
@@ -37,7 +38,7 @@ namespace SteelsCAM.CadCam.Command
             List<IDrawObject> activeDrawingObjects = wPFCamCanvas.DataModel.ActiveDrawingObjects;
             foreach (CAMShapeTool item in activeDrawingObjects.Cast<CAMShapeTool>())
             {
-                List<List<IDrawObject>>? list = method_1(item, out Dictionary<CloseShapeTool, List<IDrawObject>> dictionary_);
+                List<List<IDrawObject>>? list = Method_1(item, out Dictionary<CloseShapeTool, List<IDrawObject>> dictionary_);
                 if (!list.IsNullOrEmpty() && (!list[0].IsNullOrEmpty() || !list[1].IsNullOrEmpty()))
                 {
                     List<IDrawObject> list_ = list[0];
@@ -79,7 +80,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private List<List<IDrawObject>>? method_1(CAMShapeTool camshapeTool_0, out Dictionary<CloseShapeTool, List<IDrawObject>> dictionary_0)
+        private List<List<IDrawObject>>? Method_1(CAMShapeTool camshapeTool_0, out Dictionary<CloseShapeTool, List<IDrawObject>> dictionary_0)
         {
             dictionary_0 = [];
             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
@@ -257,10 +258,14 @@ namespace SteelsCAM.CadCam.Command
 
         private void Method7(UnitPoint unitPoint_1)
         {
-            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
+            if (CurrentCanvas is not CamCanvas wPFCamCanvas)
+            {
+                return;
+            }
+
             try
             {
-                ShapeFinder.Class2133? @class = ShapeFinder.smethod_9(wPFCamCanvas, unitPoint_1);
+                ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(wPFCamCanvas, unitPoint_1);
                 if (@class == null)
                 {
                     return;
@@ -286,7 +291,7 @@ namespace SteelsCAM.CadCam.Command
                     return;
                 }
                 IDrawObject idrawObject_ = closeShapeTool_.CloseShapeParam.DrawingObjects[class2.Int32_0];
-                if (!CutEdgeNotCutEdgeHelper.smethod_0(idrawObject_))
+                if (!CutEdgeNotCutEdgeHelper.Smethod_0(idrawObject_))
                 {
                     return;
                 }
@@ -333,7 +338,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static bool Method10(CloseShapeTool closeShapeTool_0)
         {
-            return LeadPoint.smethod_3(closeShapeTool_0);
+            return LeadPoint.Smethod_3(closeShapeTool_0);
         }
 
         public void PerformManualCutOnEachElligibleShapes(IReadOnlyList<CloseShapeTool> list0, Dictionary<CloseShapeTool, List<IDrawObject>> dictionary0)
@@ -357,7 +362,7 @@ namespace SteelsCAM.CadCam.Command
                     if (item.CloseShapeParam.DrawingObjects.FirstOrDefault() is LineTool { ObjectType: CommonEnums.eShape.Line } lineTool)
                     {
                         UnitPoint midPoint = ShapeHelper.GetMidPoint(lineTool);
-                        ShapeFinder.Class2133? @class = ShapeFinder.smethod_9(wPFCamCanvas, midPoint, bool_0: false, bool_1: true);
+                        ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(wPFCamCanvas, midPoint, bool_0: false, bool_1: true);
                         if (@class == null)
                         {
                             return;

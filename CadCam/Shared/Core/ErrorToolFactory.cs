@@ -25,7 +25,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        public static IReadOnlyList<ConnectionErrorTool> CreateConnectionErrorToolV7(ConnectionErrorToolData connectionErrorToolData0)
+        public static IReadOnlyList<ConnectionErrorTool>? CreateConnectionErrorToolV7(ConnectionErrorToolData connectionErrorToolData0)
         {
             System.ArgumentNullException.ThrowIfNull(connectionErrorToolData0);
             ConnectionErrorTool errorTool = ConnectionErrorTool.GetErrorTool(new ConnectionErrorParameter(connectionErrorToolData0.DisConnectedPointType, connectionErrorToolData0.TargetPoint, connectionErrorToolData0.ShapesToCheck.First(), connectionErrorToolData0.ConnectionStatus));
@@ -37,7 +37,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        public static IReadOnlyList<OverlapErrorTool> CreateOverlappingErrorToolV7(OverlapErrorToolData overlapErrorToolData0)
+        public static IReadOnlyList<OverlapErrorTool>? CreateOverlappingErrorToolV7(OverlapErrorToolData overlapErrorToolData0)
         {
             System.ArgumentNullException.ThrowIfNull(overlapErrorToolData0);
             OverlapErrorTool errorTool = OverlapErrorTool.GetErrorTool(new OverlapErrorParameter(overlapErrorToolData0.IsFullOverlap, overlapErrorToolData0.TargetPoint, overlapErrorToolData0.ShapesToCheck.First(), overlapErrorToolData0.ShapesToCheck.Last()));

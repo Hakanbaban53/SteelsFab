@@ -5,8 +5,9 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class CopyAsArrayCadCommand : BaseCommand
     {
@@ -83,7 +84,7 @@ namespace SteelsCAM.CadCam.Command
                 switch (commandSenderType)
                 {
                     case CommandEnums.CommandSenderType.MouseDown:
-                        method_1();
+                        Method_1();
                         break;
                     case CommandEnums.CommandSenderType.MouseMove:
                         Method2();
@@ -108,7 +109,7 @@ namespace SteelsCAM.CadCam.Command
                 switch (commandSenderType)
                 {
                     case CommandEnums.CommandSenderType.MouseDown:
-                        method_1();
+                        Method_1();
                         break;
                     case CommandEnums.CommandSenderType.MouseMove:
                         Method2();
@@ -164,7 +165,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_1()
+        private void Method_1()
         {
             if (CurrentOperationStatus == CommandEnums.CommandStatus.CopyAsArrayCadInit)
             {
@@ -269,7 +270,7 @@ namespace SteelsCAM.CadCam.Command
                 list_0.Clear();
                 Method0();
                 CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayCadInit;
-                method_1();
+                Method_1();
                 CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayCadInited;
                 double angle = dialogInputV.Angle;
                 double double_ = dialogInputV.Double_0;
@@ -278,7 +279,7 @@ namespace SteelsCAM.CadCam.Command
                 unitPoint_2 = MousePoint;
                 MousePoint = mousePoint;
                 Method2();
-                method_1();
+                Method_1();
             }
         }
 

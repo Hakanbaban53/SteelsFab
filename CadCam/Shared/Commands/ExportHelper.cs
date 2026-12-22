@@ -8,7 +8,7 @@ using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public static class ExportHelper
     {
@@ -53,7 +53,7 @@ namespace SteelsCAM.CadCam.Command
                     List<string> list_1 = [];
                     CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
                     bool flag2 = LeadHelper.Smethod43(closedShapeOuterLayer);
-                    bool flag3 = LeadPoint.smethod_3(closedShapeOuterLayer);
+                    bool flag3 = LeadPoint.Smethod_3(closedShapeOuterLayer);
                     if (flag2)
                     {
                         bool flag4 = true;

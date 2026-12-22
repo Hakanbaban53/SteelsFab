@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class UcSaveNestingInputDialog : PropertyDialogPanel
     {
         [field: CompilerGenerated]
-        private SheetFileName _SheetFileName
+        private SheetFileName SheetFileName
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -22,12 +22,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public UcSaveNestingInputDialog(SheetFileName sheetFileName1) : this()
         {
-            _SheetFileName = sheetFileName1;
+            SheetFileName = sheetFileName1;
         }
 
         private void UcTextToolsInputDialog_Loaded(object sender, RoutedEventArgs e)
         {
-            DataContext = _SheetFileName;
+            DataContext = SheetFileName;
             _ = txtSheetName.Focus();
         }
 

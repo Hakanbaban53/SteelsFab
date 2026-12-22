@@ -5,8 +5,9 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class ExtendBevelCommand : BaseCommand
     {
@@ -46,7 +47,7 @@ namespace SteelsCAM.CadCam.Command
 
         public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
         {
-            if (commandSenderType != CommandEnums.CommandSenderType.MouseUp || hitList == null || hitList.Count == 0 || hitList.First() is not CAMShapeTool cAMShapeTool || !method_1())
+            if (commandSenderType != CommandEnums.CommandSenderType.MouseUp || hitList == null || hitList.Count == 0 || hitList.First() is not CAMShapeTool cAMShapeTool || !Method_1())
             {
                 return;
             }
@@ -102,7 +103,7 @@ namespace SteelsCAM.CadCam.Command
             SecondObject = null;
         }
 
-        private bool method_1()
+        private bool Method_1()
         {
             return FirstObject == null || SecondObject == null;
         }

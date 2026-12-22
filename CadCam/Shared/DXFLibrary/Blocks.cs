@@ -1,14 +1,9 @@
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
-    public class Blocks : Section
+    internal class Blocks : Section
     {
         public Blocks()
             : base(CommonEnums.eDXFSections.BLOCKS.ToString())
-        {
-        }
-
-        public Blocks(string string2)
-            : base(string2, bool0: true)
         {
         }
 

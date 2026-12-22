@@ -3,7 +3,6 @@ using System.Globalization;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CommonResources;
@@ -13,6 +12,7 @@ using netDxf.Entities;
 using SteelsCAM.CadCam.Shared.DXFLibrary;
 using ProtoBuf;
 using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
+using SteelsCAM.CadCam.CAM.Commands;
 
 namespace SteelsCAM.CadCam
 {
@@ -435,7 +435,7 @@ namespace SteelsCAM.CadCam
             ];
         }
 
-        public override Entity GetDXFEntity()
+        internal override Entity GetDXFEntity()
         {
             return CurveParam.Direction != CommonEnums.eArc3PDirection.kCW
                 ? new DXFLibrary.Arc(CurveParam.CenterPoint.XWhole, CurveParam.CenterPoint.YWhole, CurveParam.Radius, CurveParam.StartAngle, CurveParam.EndAngle, "0", OperationMode.ToColorCode())

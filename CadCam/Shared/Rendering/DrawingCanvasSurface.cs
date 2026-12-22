@@ -20,11 +20,11 @@ namespace SteelsCAM.CadCam.Rendering
 
         public class Bitmaps
         {
-            public Bitmap ActiveLayerBitmap { get; set; }
-            public Bitmap TemporaryLayerBitmap { get; set; }
-            public Bitmap TemporaryLayerBitmapShadow { get; set; }
+            public Bitmap? ActiveLayerBitmap { get; set; }
+            public Bitmap? TemporaryLayerBitmap { get; set; }
+            public Bitmap? TemporaryLayerBitmapShadow { get; set; }
 
-            internal void method_0()
+            internal void Method_0()
             {
                 ActiveLayerBitmap?.Dispose();
                 TemporaryLayerBitmap?.Dispose();
@@ -42,7 +42,7 @@ namespace SteelsCAM.CadCam.Rendering
         private bool hasInitialView;
         private DrawingGeometry.RectangleF? pendingFit;
         private bool isReadyForRendering;
-        private Cursor canvasCursor;
+        private Cursor? canvasCursor;
         private CommonEnums.CursorType currentCursorType = CommonEnums.CursorType.DefaultArrow;
         private DateTime lastRenderErrorUtc;
         private readonly SolidColorBrush backgroundBrush = new(Colors.Transparent);
@@ -50,12 +50,12 @@ namespace SteelsCAM.CadCam.Rendering
         public System.Drawing.Size ClientSize { get; private set; }
         private static bool isCamInitialized;
         public static bool DisableResize { get; internal set; }
-        public string AppMode { get; set; }
-        public Bitmap PanImage { get; set; }
+        public string? AppMode { get; set; }
+        public Bitmap? PanImage { get; set; }
         public RectangleF PanRect { get; set; }
         public bool IsPanning { get; set; }
         public Vector2 MousePoint { get; private set; }
-        public Bitmaps bitmaps { get; } = new();
+        public Bitmaps LayerBitmaps { get; } = new();
         public RectangleF ViewPort { get; set; }
         public CanvasRenderTarget CanvasRenderTarget { get; } = new(screen: true);
         public bool IsReverseZoom { get; set; }
@@ -92,7 +92,7 @@ namespace SteelsCAM.CadCam.Rendering
         public event EventHandler? OnMouseWheelHandle;
         public event EventHandler? OnMouseLeftDown;
 
-        internal PointerPressedEventArgs CurrentPointerPress { get; private set; }
+        internal PointerPressedEventArgs? CurrentPointerPress { get; private set; }
         private readonly TwoFingerGesture touchGesture = new();
         private readonly DispatcherTimer touchLongPressTimer;
         private IPointer? pendingTouchPointer;
@@ -188,7 +188,7 @@ namespace SteelsCAM.CadCam.Rendering
 
         private void DrawScene()
         {
-            RenderFrame?.Invoke(CanvasRenderTarget, bitmaps);
+            RenderFrame?.Invoke(CanvasRenderTarget, LayerBitmaps);
         }
 
         private bool PrepareFrame()
@@ -231,7 +231,7 @@ namespace SteelsCAM.CadCam.Rendering
         {
             OnFrameBuffersReleased?.Invoke(CanvasRenderTarget);
             CanvasRenderTarget.DisplayBrush?.DisplayColor.PartFillBrushes.Clear();
-            bitmaps.method_0();
+            LayerBitmaps.Method_0();
             PanImage?.Dispose();
             PanImage = null;
             CanvasRenderTarget.Resize(default);
@@ -330,7 +330,7 @@ namespace SteelsCAM.CadCam.Rendering
                 PointerUpdateKind.Other => throw new NotImplementedException(),
                 _ => MouseButton.None,
             };
-            PointerPressedEventArgs previous = CurrentPointerPress;
+            PointerPressedEventArgs? previous = CurrentPointerPress;
             CurrentPointerPress = e;
             try
             {
@@ -362,7 +362,7 @@ namespace SteelsCAM.CadCam.Rendering
 
                 if (!claimed && !longPressTriggered && pendingTouchPointer == e.Pointer)
                 {
-                    PointerPressedEventArgs previousPress = CurrentPointerPress;
+                    PointerPressedEventArgs? previousPress = CurrentPointerPress;
                     CurrentPointerPress = null;
                     try
                     {
@@ -481,15 +481,19 @@ namespace SteelsCAM.CadCam.Rendering
             MousePoint = GetCanvasPointFromScreenPoint(position);
             switch (button)
             {
-                case MouseButton.Middle when clickCount == 1:
-                    lastPointer = position;
-                    hasPointer = true;
-                    IsPanning = true;
-                    capture();
-                    OnMouseMiddleDown?.Invoke(this, EventArgs.Empty);
-                    break;
-                case MouseButton.Middle when clickCount == 2:
-                    OnMouseMiddleDownDoubleClick?.Invoke(this, EventArgs.Empty);
+                case MouseButton.Middle:
+                    if (clickCount == 1)
+                    {
+                        lastPointer = position;
+                        hasPointer = true;
+                        IsPanning = true;
+                        capture();
+                        OnMouseMiddleDown?.Invoke(this, EventArgs.Empty);
+                    }
+                    else if (clickCount == 2)
+                    {
+                        OnMouseMiddleDownDoubleClick?.Invoke(this, EventArgs.Empty);
+                    }
                     break;
                 case MouseButton.Right:
                     OnMouseRightDown?.Invoke(this, EventArgs.Empty);
@@ -497,6 +501,11 @@ namespace SteelsCAM.CadCam.Rendering
                 case MouseButton.Left:
                     EventHandler? onDown = clickCount > 1 ? OnMouseLeftDownDoubleClick : OnMouseLeftDown;
                     onDown?.Invoke(this, EventArgs.Empty);
+                    break;
+                case MouseButton.None:
+                case MouseButton.XButton1:
+                case MouseButton.XButton2:
+                default:
                     break;
             }
             return true;
@@ -689,7 +698,7 @@ namespace SteelsCAM.CadCam.Rendering
                 CommonEnums.CursorType.DefaultArrow => throw new NotImplementedException(),
                 _ => new Cursor(StandardCursorType.Arrow),
             };
-            Cursor previous = canvasCursor;
+            Cursor? previous = canvasCursor;
             Cursor = canvasCursor = next;
             previous?.Dispose();
             currentCursorType = type;

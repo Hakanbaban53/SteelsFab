@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         internal double NormalZ { get; } = normalZ;
         internal int EdgeCount { get; } = edgeCount;
 
-        internal static Entity Read(Reader reader, int sourceLine)
+        internal static SolidHatch? Read(Reader reader)
         {
             const int maximumEdges = 100_000;
             int remaining = maximumEdges;
@@ -92,9 +92,9 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                 {
                     Advance();
                 }
-
-                return new UnsupportedEntity("HATCH", sourceLine);
             }
+
+            return null;
 
             List<HatchBoundaryPath.Edge> ReadPolyline()
             {

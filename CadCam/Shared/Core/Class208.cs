@@ -13,7 +13,7 @@ internal class Class208
 
     internal const double double_5 = 20.0;
 
-    internal static double smethod_0(Configuration configuration_0)
+    internal static double Smethod_0(Configuration configuration_0)
     {
         double num = Smethod1(configuration_0, bool_0: false);
         double piercingHoleRadius = LeadHelper.GetPiercingHoleRadius(num);
@@ -35,12 +35,12 @@ internal class Class208
         return bool_0 ? 0.3 * CommonConstants.MMScan : 0.1 * CommonConstants.MMScan;
     }
 
-    internal static LeadFormulaOutput? smethod_3(Class209 class209_0)
+    internal static LeadFormulaOutput? Smethod_3(Class209 class209_0)
     {
         return class209_0 == null ? null : class209_0.Boolean_0 ? Smethod8(class209_0) : Smethod11(class209_0);
     }
 
-    internal static LeadFormulaOutput? smethod_4(Class209 class209_0)
+    internal static LeadFormulaOutput? Smethod_4(Class209 class209_0)
     {
         return class209_0 == null ? null : class209_0.Boolean_0 ? Smethod9(class209_0) : Smethod12(class209_0);
     }
@@ -50,7 +50,7 @@ internal class Class208
         return class209_0 == null ? null : class209_0.Boolean_0 ? Smethod10(class209_0) : Smethod13(class209_0);
     }
 
-    internal static double smethod_6(Configuration configuration_0, bool bool_0)
+    internal static double Smethod_6(Configuration configuration_0, bool bool_0)
     {
         return Smethod1(configuration_0, bool_0) * 1.5 / 2.0;
     }
@@ -377,10 +377,10 @@ internal class Class208
             ? 0.0
             : idrawObject_0.ObjectType switch
             {
-                CommonEnums.eShape.Curve => (idrawObject_0.ShapeParam as CurveParameter).Radius,
-                CommonEnums.eShape.Arc3 => (idrawObject_0.ShapeParam as Arc3Parameter).Radius,
-                CommonEnums.eShape.Circle => (idrawObject_0.ShapeParam as CircleParameter).Radius,
-                CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 => (idrawObject_0.ShapeParam as ArcParameter).Radius,
+                CommonEnums.eShape.Curve => ((CurveParameter)idrawObject_0.ShapeParam).Radius,
+                CommonEnums.eShape.Arc3 => ((Arc3Parameter)idrawObject_0.ShapeParam).Radius,
+                CommonEnums.eShape.Circle => ((CircleParameter)idrawObject_0.ShapeParam).Radius,
+                CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 => ((ArcParameter)idrawObject_0.ShapeParam).Radius,
                 CommonEnums.eShape.Line => throw new NotImplementedException(),
                 CommonEnums.eShape.Rectangle => throw new NotImplementedException(),
                 CommonEnums.eShape.Ellipse => throw new NotImplementedException(),

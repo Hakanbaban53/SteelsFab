@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command.CommandParameter
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class StepLinesParam : ICommandParameter
     {
@@ -27,6 +28,6 @@ namespace SteelsCAM.CadCam.Command.CommandParameter
 
         public UnitPoint SecondLinePoint { get; set; }
 
-        public List<LineTool> NewLines { get; set; }
+        public List<LineTool>? NewLines { get; set; }
     }
 }

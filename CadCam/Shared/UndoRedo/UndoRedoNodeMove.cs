@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         public bool DoRedo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            return method_1(canvas.DataModel);
+            return Method_1(canvas.DataModel);
         }
 
         private bool Method0(IModel imodel_0)
@@ -50,7 +50,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             return false;
         }
 
-        private bool method_1(IModel imodel_0)
+        private bool Method_1(IModel imodel_0)
         {
             if (_pointToEdit >= 0)
             {

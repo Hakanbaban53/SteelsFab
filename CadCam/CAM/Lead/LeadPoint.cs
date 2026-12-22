@@ -606,7 +606,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 _LeadOutObject = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(leadOutConnection, LeadOutPoint));
             }
-            method_2();
+            Method_2();
         }
 
         public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetLeadPointIDrawObjs()
@@ -755,9 +755,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             List<IDrawObject> list_ = currentLeadPoint.DrawObjects.CloneWithSameId();
             if (list_ != null && currentLeadPoint.LeadCuttingDirection != null && currentLeadPoint.LeadCuttingDirection.ManualCuttingDirection != currentLeadPoint.CuttingDirection)
             {
-                if (smethod_3(OriginalDrawObject as CloseShapeTool))
+                if (Smethod_3(OriginalDrawObject as CloseShapeTool))
                 {
-                    List<IDrawObject> list = CAxisHelper.CalculateCAxisForTranistLeadPointObjectsV2(currentLeadPoint.DrawObjects, currentLeadPoint.LeadCuttingDirection.ManualCuttingDirection, bool2: true, bool3: false);
+                    List<IDrawObject>? list = CAxisHelper.CalculateCAxisForTranistLeadPointObjectsV2(currentLeadPoint.DrawObjects, currentLeadPoint.LeadCuttingDirection.ManualCuttingDirection, bool2: true, bool3: false);
                     return list ?? null;
                 }
                 ShapeHelper.ReverseShapes(ref list_);
@@ -824,7 +824,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return double_0;
         }
 
-        internal void method_1()
+        internal void Method_1()
         {
             if (DrawObjects == null || DrawObjects.Count == 0)
             {
@@ -893,11 +893,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal void method_2()
+        internal void Method_2()
         {
             if (CuttingDirection != LeadCuttingDirection.ManualCuttingDirection)
             {
-                method_3();
+                Method_3();
                 return;
             }
             List<IDrawObject> drawObjects = DrawObjects;
@@ -939,7 +939,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal void method_3()
+        internal void Method_3()
         {
             List<IDrawObject> drawObjects = DrawObjects;
             if (drawObjects == null || drawObjects.Count == 0)
@@ -1078,12 +1078,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static bool smethod_3(CloseShapeTool? closeShapeTool_0)
+        internal static bool Smethod_3(CloseShapeTool? closeShapeTool_0)
         {
             return closeShapeTool_0 != null && Smethod5(closeShapeTool_0.CloseShapeParam.DrawingObjects);
         }
 
-        internal static bool smethod_4(LeadPoint leadPoint_0)
+        internal static bool Smethod_4(LeadPoint leadPoint_0)
         {
             return leadPoint_0 is OuterCloseShapeLeadPoint or MicroJointCloseShapeLeadPoint && Smethod5(leadPoint_0.DrawObjects);
         }
@@ -1262,9 +1262,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 LineParameter? lineParameter = drawObject.ShapeParam as LineParameter;
                                 (lineParameter.EndPoint, lineParameter.StartPoint) = (lineParameter.StartPoint, lineParameter.EndPoint);
                             }
-                            else if (drawObject is ArcTool && idrawObject_0 is CurveTool)
+                            else if (drawObject is ArcTool && idrawObject_0 is CurveTool curveTool9)
                             {
-                                CurveTool? curveTool = idrawObject_0 as CurveTool;
+                                CurveTool? curveTool = curveTool9;
                                 CurveTool curveTool2 = ArcHelper.ConvertArcToCurve(drawObject as ArcTool);
                                 if (curveTool2.CurveParam.Direction != curveTool.CurveParam.Direction)
                                 {
@@ -1272,9 +1272,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 }
                                 drawObject = curveTool2;
                             }
-                            else if (drawObject is CurveTool && idrawObject_0 is CurveTool)
+                            else if (drawObject is CurveTool && idrawObject_0 is CurveTool curveTool10)
                             {
-                                CurveTool? curveTool3 = idrawObject_0 as CurveTool;
+                                CurveTool? curveTool3 = curveTool10;
                                 CurveTool? curveTool4 = drawObject as CurveTool;
                                 if (curveTool4.CurveParam.Direction != curveTool3.CurveParam.Direction)
                                 {
@@ -1332,9 +1332,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 LineParameter? lineParameter2 = drawObject2.ShapeParam as LineParameter;
                                 (lineParameter2.EndPoint, lineParameter2.StartPoint) = (lineParameter2.StartPoint, lineParameter2.EndPoint);
                             }
-                            else if (drawObject2 is ArcTool && idrawObject_0 is CurveTool)
+                            else if (drawObject2 is ArcTool && idrawObject_0 is CurveTool curveTool11)
                             {
-                                CurveTool? curveTool5 = idrawObject_0 as CurveTool;
+                                CurveTool? curveTool5 = curveTool11;
                                 CurveTool curveTool6 = ArcHelper.ConvertArcToCurve(drawObject2 as ArcTool);
                                 if (curveTool6.CurveParam.Direction != curveTool5.CurveParam.Direction)
                                 {
@@ -1342,9 +1342,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 }
                                 drawObject2 = curveTool6;
                             }
-                            else if (drawObject2 is CurveTool && idrawObject_0 is CurveTool)
+                            else if (drawObject2 is CurveTool && idrawObject_0 is CurveTool curveTool12)
                             {
-                                CurveTool? curveTool7 = idrawObject_0 as CurveTool;
+                                CurveTool? curveTool7 = curveTool12;
                                 CurveTool? curveTool8 = drawObject2 as CurveTool;
                                 if (curveTool8.CurveParam.Direction != curveTool7.CurveParam.Direction)
                                 {
@@ -1557,9 +1557,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             try
             {
                 UnitPoint unitPoint_ = UnitPoint.Empty;
-                if (idrawObject_2 is LineTool && idrawObject_3 is LineTool lineTool)
+                if (idrawObject_2 is LineTool lineTool3 && idrawObject_3 is LineTool lineTool)
                 {
-                    LineParameter lineParam = (idrawObject_2 as LineTool).LineParam;
+                    LineParameter lineParam = lineTool3.LineParam;
                     LineParameter lineParam2 = lineTool.LineParam;
                     unitPoint_ = LineHelper.LinesIntersectPoint(lineParam.StartPoint, lineParam.EndPoint, lineParam2.StartPoint, lineParam2.EndPoint, bool0: true, bool1: true);
                     if (unitPoint_.IsNaN)
@@ -1582,9 +1582,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         return false;
                     }
                 }
-                else if (idrawObject_2 is LineTool && idrawObject_3 is CurveTool curveTool3)
+                else if (idrawObject_2 is LineTool lineTool4 && idrawObject_3 is CurveTool curveTool3)
                 {
-                    LineParameter lineParam3 = (idrawObject_2 as LineTool).LineParam;
+                    LineParameter lineParam3 = lineTool4.LineParam;
                     CurveParameter curveParam = curveTool3.CurveParam;
                     double double_ = 0.0;
                     double double_2 = 0.0;
@@ -1619,9 +1619,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         return false;
                     }
                 }
-                else if (idrawObject_2 is CurveTool && idrawObject_3 is LineTool lineTool2)
+                else if (idrawObject_2 is CurveTool curveTool5 && idrawObject_3 is LineTool lineTool2)
                 {
-                    CurveParameter curveParam2 = (idrawObject_2 as CurveTool).CurveParam;
+                    CurveParameter curveParam2 = curveTool5.CurveParam;
                     LineParameter lineParam4 = lineTool2.LineParam;
                     double double_5 = 0.0;
                     double double_6 = 0.0;
@@ -1656,9 +1656,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         return false;
                     }
                 }
-                else if (idrawObject_2 is CurveTool && idrawObject_3 is CurveTool curveTool4)
+                else if (idrawObject_2 is CurveTool curveTool6 && idrawObject_3 is CurveTool curveTool4)
                 {
-                    CurveParameter curveParam3 = (idrawObject_2 as CurveTool).CurveParam;
+                    CurveParameter curveParam3 = curveTool6.CurveParam;
                     CurveParameter curveParam4 = curveTool4.CurveParam;
                     double double_9 = 0.0;
                     double double_10 = 0.0;
@@ -1698,6 +1698,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     return false;
                 }
                 Smethod8(idrawObject_2, idrawObject_3, unitPoint_, meetingPoint0);
+                ArgumentNullException.ThrowIfNull(list0);
                 int num7 = list0.FindIndex(drawObject => drawObject.Id == idrawObject_2.Id);
                 if (num7 > -1)
                 {
@@ -1759,9 +1760,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     return;
                 }
-                if (idrawObject_0 is LineTool && idrawObject_1 is LineTool lineTool)
+                if (idrawObject_0 is LineTool lineTool2 && idrawObject_1 is LineTool lineTool)
                 {
-                    LineParameter lineParam = (idrawObject_0 as LineTool).LineParam;
+                    LineParameter lineParam = lineTool2.LineParam;
                     LineParameter lineParam2 = lineTool.LineParam;
                     switch (meetingPoint_0)
                     {
@@ -1905,33 +1906,33 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 UnitPoint unitPoint_ = UnitPoint.Empty;
                 UnitPoint unitPoint_2 = UnitPoint.Empty;
-                if (drawObject is LineTool && drawObject2 is LineTool lineTool2)
+                if (drawObject is LineTool lineTool4 && drawObject2 is LineTool lineTool2)
                 {
-                    LineParameter lineParam = (drawObject as LineTool).LineParam;
+                    LineParameter lineParam = lineTool4.LineParam;
                     LineParameter lineParam2 = lineTool2.LineParam;
                     unitPoint_ = lineParam.EndPoint;
                     unitPoint_2 = lineParam2.StartPoint;
                     Smethod9(lineParam.StartPoint, lineParam.EndPoint, lineParam2.StartPoint, lineParam2.EndPoint, ref unitPoint_, ref unitPoint_2, meetingPoint0);
                 }
-                else if (drawObject is LineTool && drawObject2 is CurveTool curveTool3)
+                else if (drawObject is LineTool lineTool5 && drawObject2 is CurveTool curveTool3)
                 {
-                    LineParameter lineParam3 = (drawObject as LineTool).LineParam;
+                    LineParameter lineParam3 = lineTool5.LineParam;
                     CurveParameter curveParam = curveTool3.CurveParam;
                     unitPoint_ = lineParam3.EndPoint;
                     unitPoint_2 = curveParam.StartPoint;
                     Smethod9(lineParam3.StartPoint, lineParam3.EndPoint, curveParam.StartPoint, curveParam.EndPoint, ref unitPoint_, ref unitPoint_2, meetingPoint0);
                 }
-                else if (drawObject is CurveTool && drawObject2 is LineTool lineTool3)
+                else if (drawObject is CurveTool curveTool5 && drawObject2 is LineTool lineTool3)
                 {
-                    CurveParameter curveParam2 = (drawObject as CurveTool).CurveParam;
+                    CurveParameter curveParam2 = curveTool5.CurveParam;
                     LineParameter lineParam4 = lineTool3.LineParam;
                     unitPoint_ = curveParam2.EndPoint;
                     unitPoint_2 = lineParam4.StartPoint;
                     Smethod9(curveParam2.StartPoint, curveParam2.EndPoint, lineParam4.StartPoint, lineParam4.EndPoint, ref unitPoint_, ref unitPoint_2, meetingPoint0);
                 }
-                else if (drawObject is CurveTool && drawObject2 is CurveTool curveTool4)
+                else if (drawObject is CurveTool curveTool6 && drawObject2 is CurveTool curveTool4)
                 {
-                    CurveParameter curveParam3 = (drawObject as CurveTool).CurveParam;
+                    CurveParameter curveParam3 = curveTool6.CurveParam;
                     CurveParameter curveParam4 = curveTool4.CurveParam;
                     unitPoint_ = curveParam3.EndPoint;
                     unitPoint_2 = curveParam4.StartPoint;

@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class UcSheetSizeInputDialog : PropertyDialogPanel
     {
         [field: CompilerGenerated]
-        private NewSheetSize _NewSheetSize
+        private NewSheetSize NewSheetSize
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -22,12 +22,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public UcSheetSizeInputDialog(NewSheetSize newSheetSize1) : this()
         {
-            _NewSheetSize = newSheetSize1;
+            NewSheetSize = newSheetSize1;
         }
 
         private void UcTextToolsInputDialog_Loaded(object sender, RoutedEventArgs e)
         {
-            DataContext = _NewSheetSize;
+            DataContext = NewSheetSize;
             FocusControl(txtActualHeight);
         }
 

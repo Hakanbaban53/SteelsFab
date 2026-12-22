@@ -189,12 +189,12 @@ namespace SteelsCAM.CadCam
             localisZero = null;
         }
 
-        internal void method_5()
+        internal void Method_5()
         {
             localisEmpty = true;
         }
 
-        internal void method_6()
+        internal void Method_6()
         {
             localisNull = true;
         }
@@ -251,10 +251,10 @@ namespace SteelsCAM.CadCam
             IsNullLocker = new object();
             IsZeroLocker = new object();
             UnitPoint empty = new(double.NaN, double.NaN);
-            empty.method_5();
+            empty.Method_5();
             Empty = empty;
             UnitPoint missing = new(double.PositiveInfinity, double.PositiveInfinity);
-            missing.method_6();
+            missing.Method_6();
             Null = missing;
         }
 
@@ -353,14 +353,14 @@ namespace SteelsCAM.CadCam
             return IsEmpty || IsNull;
         }
 
-        public readonly UnitPoint clone()
+        public readonly UnitPoint Clone()
         {
             return this;
         }
 
-        public UnitPoint normalize()
+        public UnitPoint Normalize()
         {
-            double num = length();
+            double num = Length();
             if (!double.IsFinite(num) || num <= double.Epsilon)
             {
                 XWhole = 0.0;
@@ -372,70 +372,64 @@ namespace SteelsCAM.CadCam
             return this;
         }
 
-        public void negate()
+        public void Negate()
         {
             XWhole = 0.0 - XWhole;
             YWhole = 0.0 - YWhole;
         }
 
-        public readonly double sqrLength()
+        public readonly double SquaredLength()
         {
             return (XWhole * XWhole) + (YWhole * YWhole);
         }
 
-        public readonly double length()
+        public readonly double Length()
         {
             return Math.Sqrt((XWhole * XWhole) + (YWhole * YWhole));
         }
 
-        public void scale(double double0)
+        public void Scale(double double0)
         {
             XWhole *= double0;
             YWhole *= double0;
         }
 
-        public void add(UnitPoint unitPoint0)
-        {
-            XWhole += unitPoint0.XWhole;
-            YWhole += unitPoint0.YWhole;
-        }
-
-        public readonly UnitPoint diff(UnitPoint unitPoint0)
+        public readonly UnitPoint Difference(UnitPoint unitPoint0)
         {
             return new UnitPoint(XWhole - unitPoint0.XWhole, YWhole - unitPoint0.YWhole);
         }
 
-        public readonly double distance(UnitPoint unitPoint0)
+        public readonly double Distance(UnitPoint unitPoint0)
         {
             double num = XWhole - unitPoint0.XWhole;
             double num2 = YWhole - unitPoint0.YWhole;
             return Math.Sqrt((num * num) + (num2 * num2));
         }
 
-        public readonly double dot(UnitPoint unitPoint0)
+        public readonly double Dot(UnitPoint unitPoint0)
         {
             return (XWhole * unitPoint0.XWhole) + (YWhole * unitPoint0.YWhole);
         }
 
-        public readonly UnitPoint orthogonal()
+        public readonly UnitPoint Orthogonal()
         {
             return new UnitPoint(YWhole, 0.0 - XWhole);
         }
 
-        public readonly double distanceToLine(UnitPoint unitPoint0, UnitPoint unitPoint1)
+        public readonly double DistanceToLine(UnitPoint unitPoint0, UnitPoint unitPoint1)
         {
-            double num = unitPoint1.diff(unitPoint0).sqrLength();
+            double num = unitPoint1.Difference(unitPoint0).SquaredLength();
             if (!double.IsFinite(num) || num <= double.Epsilon)
             {
-                return distance(unitPoint0);
+                return Distance(unitPoint0);
             }
 
             double double_ = (((XWhole - unitPoint0.XWhole) * (unitPoint1.XWhole - unitPoint0.XWhole)) + ((YWhole - unitPoint0.YWhole) * (unitPoint1.YWhole - unitPoint0.YWhole))) / num;
-            UnitPoint unitPoint_2 = unitPoint1.diff(unitPoint0);
-            unitPoint_2.scale(double_);
-            UnitPoint unitPoint_3 = unitPoint0.clone();
-            unitPoint_3.add(unitPoint_2);
-            return distance(unitPoint_3);
+            UnitPoint unitPoint_2 = unitPoint1.Difference(unitPoint0);
+            unitPoint_2.Scale(double_);
+            UnitPoint unitPoint_3 = unitPoint0.Clone();
+            _ = unitPoint_3.Add(unitPoint_2);
+            return Distance(unitPoint_3);
         }
 
         public readonly bool Equals(UnitPoint other)

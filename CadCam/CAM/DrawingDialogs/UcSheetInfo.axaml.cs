@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class UcSheetInfo : UserControl
     {
         private SizeF sizeF_0;
-        private readonly CamCanvas wpfcamCanvas_0;
+        private readonly CamCanvas? wpfcamCanvas_0;
         private int lastRepeatCount;
         private StockSheetInfo? stockSheetInfo_0;
 
@@ -52,7 +52,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             InitializeComponent();
             lastRepeatCount = Convert.ToInt32(txtRepeatCount.Text);
-            txtRepeatCount.TextChanging += txtRepeatCount_TextChanged;
+            txtRepeatCount.TextChanging += OnRepeatCountTextChanging;
             txtSheetWidth.AddHandler(TextInputEvent, SheetDimension_TextInput, RoutingStrategies.Tunnel);
             txtSheetHeight.AddHandler(TextInputEvent, SheetDimension_TextInput, RoutingStrategies.Tunnel);
             Loaded += (_, _) => SetStaticSheetImage();
@@ -105,7 +105,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             SetPreviewBitmap(CanvasObjectDrawing.RenderSheetPreview(sheet, previewSize, new Vector(96 * scale, 96 * scale), settings, rotated));
         }
 
-        private void SetPreviewBitmap(Bitmap bitmap)
+        private void SetPreviewBitmap(Bitmap? bitmap)
         {
             Bitmap? previous = imgPreviewCanvas.Source as Bitmap;
             imgPreviewCanvas.Source = bitmap;
@@ -188,7 +188,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             e.Handled = proposed.StartsWith('-', StringComparison.Ordinal) || !double.TryParse(proposed, out _);
         }
 
-        private void txtRepeatCount_TextChanged(object? sender, TextChangingEventArgs e)
+        private void OnRepeatCountTextChanging(object? sender, TextChangingEventArgs e)
         {
             string? proposed = txtRepeatCount.Text;
             bool valid = int.TryParse(proposed, out int repeatCount) && repeatCount >= 0;

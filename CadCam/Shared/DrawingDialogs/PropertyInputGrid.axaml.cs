@@ -230,7 +230,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return error == null;
         }
 
-        private static string? Format(PropertyDescriptor property, object value)
+        private static string? Format(PropertyDescriptor property, object? value)
         {
             return value == null
                 ? property.PropertyType == typeof(string) ? string.Empty : LocalizedText.Get("Wpf.frminputdialog.None")

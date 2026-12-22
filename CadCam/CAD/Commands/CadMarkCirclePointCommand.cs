@@ -4,8 +4,9 @@ using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.DrawingDialogs;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class CadMarkCirclePointCommand(MarkingCommandArgs markingCommandArgs0) : CadMarkingCommand(markingCommandArgs0)
     {
@@ -85,7 +86,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                     continue;
                 }
-                List<LineTool> crossLinesOnCircle = GetCrossLinesOnCircle(circle, lines);
+                List<LineTool>? crossLinesOnCircle = GetCrossLinesOnCircle(circle, lines);
                 if (crossLinesOnCircle.IsNullOrEmpty())
                 {
                     continue;

@@ -8,8 +8,9 @@ using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class ModifyLeadWithDialogBoxOnCanvasCommand : BaseCommand
     {
@@ -158,7 +159,7 @@ namespace SteelsCAM.CadCam.Command
                             SelectedLead = leadPoint.LeadInObject;
                             bool_3 = false;
                             int_0 = num;
-                            method_1(leadPoint_0);
+                            Method_1(leadPoint_0);
                             return true;
                         }
                         if (leadPoint.LeadOutObject.PointInObject(wPFCamCanvas, MousePoint))
@@ -175,11 +176,11 @@ namespace SteelsCAM.CadCam.Command
             SelectedLead = leadPoint.LeadOutObject;
             bool_3 = true;
             int_0 = num;
-            method_1(leadPoint_0);
+            Method_1(leadPoint_0);
             return true;
         }
 
-        private void method_1(LeadPoint leadPoint_2)
+        private void Method_1(LeadPoint leadPoint_2)
         {
             leadPoint_1 = leadPoint_2.Clone() as LeadPoint;
         }

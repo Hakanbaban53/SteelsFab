@@ -78,7 +78,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void ReplacePreview(Bitmap bitmap)
+        private void ReplacePreview(Bitmap? bitmap)
         {
             Bitmap? previous = Source as Bitmap;
             Source = bitmap;

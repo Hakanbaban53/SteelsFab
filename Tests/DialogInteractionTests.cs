@@ -33,7 +33,6 @@ using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData;
@@ -57,6 +56,8 @@ using HatchBoundaryPath = netDxf.Entities.HatchBoundaryPath;
 using HatchFillType = netDxf.Entities.HatchFillType;
 using HatchPattern = netDxf.Entities.HatchPattern;
 using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
+using SteelsCAM.CadCam.CAD.Commands;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.Tests
 {
@@ -106,7 +107,7 @@ namespace SteelsCAM.Tests
                 line.IsChecked = false;
                 Assert.False(settings.CheckLeadInLeadOutLength(5));
                 return true;
-            }, CancellationToken.None).ConfigureAwait(false);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         static DialogInteractionTests()
@@ -1557,6 +1558,7 @@ namespace SteelsCAM.Tests
                     OverlapErrorTool duplicate = Assert.Single(model.BackgroundLayer.Objects.OfType<OverlapErrorTool>());
                     Assert.True(duplicate.OverlapErrorParameter.IsFullOverlap);
                     Assert.True(duplicate.HasCoincidentEdges);
+                    Assert.NotNull(duplicate.InspectedSources);
                     Assert.Equal(2, duplicate.InspectedSources.Count);
                     ConnectionErrorTool[] endpoints = [.. model.BackgroundLayer.Objects.OfType<ConnectionErrorTool>().OrderBy(marker => marker.ConnectionErrorParameter.TargetPoint.XWhole)];
                     Assert.Equal(2, endpoints.Length);
@@ -1564,7 +1566,11 @@ namespace SteelsCAM.Tests
                     Assert.Equal(0.08, endpoints[1].ConnectionErrorParameter.TargetPoint.XWhole, 8);
                     Assert.All(endpoints, marker => Assert.Equal(0.08, marker.ConnectionErrorParameter.GapDistance!.Value, 8));
                     Assert.Null(PartTransferGeometry.Check(drawing.ExpandInsertsForTransfer()));
-                    Assert.DoesNotContain(model.BackgroundLayer.Objects.OfType<ContourErrorTool>(), marker => marker.InspectedSources.Contains(mark));
+                    Assert.All(model.BackgroundLayer.Objects.OfType<ContourErrorTool>(), marker =>
+                    {
+                        Assert.NotNull(marker.InspectedSources);
+                        Assert.DoesNotContain(mark, marker.InspectedSources);
+                    });
                     Assert.Equal(drawing, model.ActiveDrawingObjects);
                     Assert.False(model.CanUndo());
 
@@ -2776,6 +2782,35 @@ namespace SteelsCAM.Tests
                 Assert.Empty(canvas.DataModel.DrawingObjects);
                 return true;
             }, CancellationToken.None);
+        }
+
+        /// <summary>Checks that CAM sheet history commands leave the CAD canvas alone.</summary>
+        [Fact]
+        public void SheetHistoryCommandsRejectCadCanvas()
+        {
+            CadCanvas canvas = new();
+            IUndoRedoBase[] sheetCommands = [new UndoRedoWholeSheet("unused"), new UndoRedoSheetMargin(CommonEnums.MarginType.Left, 0, 4)];
+
+            Assert.All(sheetCommands, command =>
+            {
+                Assert.False(command.DoUndo(canvas));
+                Assert.False(command.DoRedo(canvas));
+            });
+        }
+
+        /// <summary>Checks that the location action tolerates an editor constructed without text input.</summary>
+        [Fact]
+        public async Task TextLocationActionHandlesMissingInput()
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                UcTextToolsInputDialog dialog = new();
+                Button pickLocation = dialog.GetControl<Button>("btnPickLocation");
+
+                Assert.Null(Record.Exception(() => pickLocation.RaiseEvent(new RoutedEventArgs(Button.ClickEvent))));
+                return true;
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         [Fact]

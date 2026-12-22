@@ -62,7 +62,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoRedo(ICanvas canvas)
         {
-            if (method_1())
+            if (Method_1())
             {
                 if (canvas is CamCanvas camCanvas)
                 {
@@ -99,7 +99,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             return true;
         }
 
-        private bool method_1()
+        private bool Method_1()
         {
             foreach (IDrawObject drawObject in _drawObjects)
             {

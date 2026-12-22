@@ -229,6 +229,15 @@ namespace SteelsCAM.CadCam
                     }
 
                     goto default;
+                case CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CuttingTool or CommonEnums.eShape.BezierCurve or
+                    CommonEnums.eShape.PolyBezierCurve or CommonEnums.eShape.Remnant or CommonEnums.eShape.Dimension or
+                    CommonEnums.eShape.RectangleUsingHeightWidth or CommonEnums.eShape.RectangleUsingStartPointEndPoint or
+                    CommonEnums.eShape.LineUsingInputDialog or CommonEnums.eShape.CircleUsingInputDialog or
+                    CommonEnums.eShape.PolygonUsingInputDialog or CommonEnums.eShape.EllipseUsingInputDialog or
+                    CommonEnums.eShape.Oval or CommonEnums.eShape.RadiusSlot or CommonEnums.eShape.CommonCutGuide or
+                    CommonEnums.eShape.CommonCutLeadGuide or CommonEnums.eShape.CommonCutLeadDirectionGuide or
+                    CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or CommonEnums.eShape.Triangle or
+                    CommonEnums.eShape.IrregularShape or CommonEnums.eShape.TextMark:
                 default:
                     contour = DescribePoints(item.ShapeParam.Points);
                     break;

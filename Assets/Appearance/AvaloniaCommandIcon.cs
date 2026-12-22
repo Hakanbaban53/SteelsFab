@@ -9,20 +9,20 @@ namespace SteelsCAM.Appearance
 {
     public sealed class AvaloniaCommandIcon : Control
     {
-        public static readonly StyledProperty<string> IconNameProperty =
-            AvaloniaProperty.Register<AvaloniaCommandIcon, string>(nameof(IconName));
+        public static readonly StyledProperty<string?> IconNameProperty =
+            AvaloniaProperty.Register<AvaloniaCommandIcon, string?>(nameof(IconName));
         public static readonly StyledProperty<IBrush> ForegroundProperty =
             AvaloniaProperty.Register<AvaloniaCommandIcon, IBrush>(nameof(Foreground), Brushes.Black);
 
-        private string loadedName;
-        private CommandIconSvg design;
+        private string? loadedName;
+        private CommandIconSvg? design;
 
         static AvaloniaCommandIcon()
         {
             AffectsRender<AvaloniaCommandIcon>(IconNameProperty, ForegroundProperty);
         }
 
-        public string IconName
+        public string? IconName
         {
             get => GetValue(IconNameProperty);
             set => SetValue(IconNameProperty, value);
@@ -36,16 +36,17 @@ namespace SteelsCAM.Appearance
 
         public override void Render(DrawingContext context)
         {
-            if (string.IsNullOrEmpty(IconName) || Bounds.Width <= 0 || Bounds.Height <= 0)
+            string? name = IconName;
+            if (string.IsNullOrEmpty(name) || Bounds.Width <= 0 || Bounds.Height <= 0)
             {
                 return;
             }
 
-            if (loadedName != IconName)
+            if (design == null || loadedName != name)
             {
-                using Stream stream = AssetLoader.Open(new Uri($"avares://SteelsCAM.CadCam/CommandIcons/{IconName}.svg"));
+                using Stream stream = AssetLoader.Open(new Uri($"avares://SteelsCAM.CadCam/CommandIcons/{name}.svg"));
                 design = CommandIconSvg.Read(stream);
-                loadedName = IconName;
+                loadedName = name;
             }
 
             double[] box = design.ViewBox;
@@ -70,7 +71,7 @@ namespace SteelsCAM.Appearance
             }
         }
 
-        private IBrush Paint(string color)
+        private IBrush Paint(string? color)
         {
             return color == null ? Foreground : new SolidColorBrush(Color.Parse(color));
         }

@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam
 
         public override void Draw()
         {
-            CanvasRenderTarget target = renderTarget;
+            CanvasRenderTarget target = RenderTarget;
             DrawPreview(target, target.ViewTransform, 1f);
         }
 

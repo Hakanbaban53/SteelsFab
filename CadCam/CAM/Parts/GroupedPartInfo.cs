@@ -33,6 +33,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
         public GroupedPartInfo(string string0, Dictionary<IPartInfo, int> dictionary0)
         {
             base.ParentParts = dictionary0;
+            ArgumentNullException.ThrowIfNull(dictionary0);
             foreach (KeyValuePair<IPartInfo, int> item in dictionary0)
             {
                 if (item.Key.DependentParts == null)
@@ -44,7 +45,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
                     _ = item.Key.DependentParts.Add(this);
                 }
             }
-            List<CAMShapeTool> list = CCAImportExport.OpenCamShapes(string0);
+            List<CAMShapeTool>? list = CCAImportExport.OpenCamShapes(string0);
             if (list != null)
             {
                 Parts = [.. list.Cast<IDrawObject>()];

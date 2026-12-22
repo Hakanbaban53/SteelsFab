@@ -6,7 +6,7 @@ using SteelsCAM.Localization;
 
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
-    public class Block : Element
+    internal class Block : Element
     {
         private static readonly int[] SupportedGroupCodes =
         [
@@ -22,13 +22,13 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             set;
         } = string.Empty;
 
-        internal UnitPoint BasePoint => new(Convert.ToDouble(FindGroup(10).data, CultureInfo.InvariantCulture), Convert.ToDouble(FindGroup(20).data, CultureInfo.InvariantCulture));
-        internal double Elevation => Convert.ToDouble(FindGroup(30).data, CultureInfo.InvariantCulture);
+        internal UnitPoint BasePoint => new(Convert.ToDouble(FindGroup(10).Value, CultureInfo.InvariantCulture), Convert.ToDouble(FindGroup(20).Value, CultureInfo.InvariantCulture));
+        internal double Elevation => Convert.ToDouble(FindGroup(30).Value, CultureInfo.InvariantCulture);
 
         public Block()
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
-            data_0 = new Data(0, CommonEnums.eDXFSections.BLOCK.ToString());
+            data_0 = new DxfGroup(0, CommonEnums.eDXFSections.BLOCK.ToString());
         }
 
         public Block(string string3)
@@ -55,11 +55,11 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             if (num > -1)
             {
                 GroupValues.RemoveAt(num);
-                GroupValues.Insert(num, new Data(8, string3));
+                GroupValues.Insert(num, new DxfGroup(8, string3));
             }
             else
             {
-                _ = GroupValues.Add(new Data(8, string3));
+                _ = GroupValues.Add(new DxfGroup(8, string3));
             }
         }
 

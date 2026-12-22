@@ -1,8 +1,9 @@
 using System.Linq;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class BevelPiercingCommand : BaseCommand
     {
@@ -50,7 +51,7 @@ namespace SteelsCAM.CadCam.Command
             }
             if (selectedLeadPoint_0.ChildLeadPoint == null)
             {
-                if (!method_1(selectedLeadPoint_0.LeadPoint))
+                if (!Method_1(selectedLeadPoint_0.LeadPoint))
                 {
                     return;
                 }
@@ -58,7 +59,7 @@ namespace SteelsCAM.CadCam.Command
             }
             else
             {
-                if (!method_1(selectedLeadPoint_0.ChildLeadPoint))
+                if (!Method_1(selectedLeadPoint_0.ChildLeadPoint))
                 {
                     return;
                 }
@@ -71,7 +72,7 @@ namespace SteelsCAM.CadCam.Command
             camCanvas.ToolPath[selectedLeadPoint_0.LeadPointIndex] = selectedLeadPoint_0.LeadPoint;
         }
 
-        private static bool method_1(LeadPoint? leadPoint_0)
+        private static bool Method_1(LeadPoint? leadPoint_0)
         {
             if (leadPoint_0 == null)
             {

@@ -8,7 +8,8 @@ namespace SteelsCAM.CadCam
     {
         internal static bool ReadStartMarker(Stream stream)
         {
-            return stream.ReadByte() == 0xff && stream.ReadByte() == 0xd8;
+            int first = stream.ReadByte();
+            return first == 0xff && stream.ReadByte() == 0xd8;
         }
 
         internal static (double X, double Y)? Read(Stream stream)

@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 {
     public static class OneBlastingHelper
     {
-        internal static void smethod_0(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, BevelCuttingType bevelCuttingType_0)
+        internal static void Smethod_0(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, BevelCuttingType bevelCuttingType_0)
         {
             if (closeShapeTool_0 == null || closeShapeTool_1 == null || bevelCuttingType_0 == BevelCuttingType.Side || closeShapeTool_1.CloseShapeParam.DrawingObjects.Count == 0 || closeShapeTool_1.CloseShapeParam.DrawingObjects.Count == 1)
             {
@@ -57,7 +57,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        private static bool Smethod1(bool bool_0, List<IDrawObject> list_0, List<IDrawObject> list_1, BevelCuttingType bevelCuttingType_0)
+        private static bool Smethod1(bool bool_0, List<IDrawObject> list_0, List<IDrawObject>? list_1, BevelCuttingType bevelCuttingType_0)
         {
             if (list_0 != null && list_1 != null && bevelCuttingType_0 != BevelCuttingType.Side)
             {
@@ -551,7 +551,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 {
                                     break;
                                 }
-                                ShapeHelper.smethod_6(list_0, i, j);
+                                ShapeHelper.Smethod_6(list_0, i, j);
                             }
                             flag = true;
                             break;

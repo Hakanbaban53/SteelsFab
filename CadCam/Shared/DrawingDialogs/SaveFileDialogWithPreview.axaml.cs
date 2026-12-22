@@ -23,12 +23,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     {
         private readonly Dictionary<CommonEnums.FileExtension, string> fileNames = [];
         private UcDesktopFolderBrowser? fileBrowser;
-        private string stockDirectory;
+        private string? stockDirectory;
         private bool isBlankSheet;
         private string initialDirectory;
         private string mFilePath;
         private bool accepted;
-        private SheetInfo previewSheet;
+        private SheetInfo? previewSheet;
         private Configuration previewConfiguration;
         private bool previewRotated;
 
@@ -113,7 +113,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 settings.SheetPosition == CommonEnums.SheetPosition.Type2, null);
         }
 
-        private void SetOutputPreview(SheetInfo sheet, Configuration settings, bool rotated, string sheetSize)
+        private void SetOutputPreview(SheetInfo sheet, Configuration settings, bool rotated, string? sheetSize)
         {
             previewSheet = sheet;
             previewConfiguration = settings;
@@ -141,7 +141,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (fileBrowser != null)
             {
                 fileBrowser.SelectedItemChanged -= RefreshFileList;
-                fileBrowser.OnFileExplorerSelectionChanged -= wpfFileExplorerOnSelectionChanged;
+                fileBrowser.OnFileExplorerSelectionChanged -= OnFileExplorerSelectionChanged;
                 fileBrowser.CancelRequested -= Close;
                 fileBrowser.Dispose();
                 fileBrowserHost.Content = null;
@@ -245,7 +245,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void SetPreviewBitmap(Bitmap bitmap)
+        private void SetPreviewBitmap(Bitmap? bitmap)
         {
             Bitmap? previous = outputPreview.Source as Bitmap;
             outputPreview.Source = bitmap;
@@ -328,7 +328,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             fileBrowser.SetSelectedFilePath(Directory.Exists(initialDirectory) ? initialDirectory
                 : ApplicationPaths.DefaultUserDirectory());
             fileBrowser.SelectedItemChanged += RefreshFileList;
-            fileBrowser.OnFileExplorerSelectionChanged += wpfFileExplorerOnSelectionChanged;
+            fileBrowser.OnFileExplorerSelectionChanged += OnFileExplorerSelectionChanged;
         }
 
         private void RefreshFileList(object? sender = null, EventArgs? e = null)
@@ -339,7 +339,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        public void wpfFileExplorerOnSelectionChanged()
+        public void OnFileExplorerSelectionChanged()
         {
             if (!string.IsNullOrEmpty(fileBrowser.FileExplorer.SelectedFilePath))
             {

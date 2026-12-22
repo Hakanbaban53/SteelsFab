@@ -4,8 +4,9 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class ExtendCommand : BaseCommand
     {
@@ -108,12 +109,12 @@ namespace SteelsCAM.CadCam.Command
                 SelectedObjectToTrim = hits[0];
                 if (!CuttingObjects.Contains(SelectedObjectToTrim))
                 {
-                    method_1();
+                    Method_1();
                 }
             }
         }
 
-        private void method_1()
+        private void Method_1()
         {
             if (SelectedObjectToTrim.IsCloseShape)
             {
@@ -147,6 +148,23 @@ namespace SteelsCAM.CadCam.Command
                     break;
                 case CommonEnums.eShape.PolyLine:
                     flag = Method8(SelectedObjectToTrim as PolyLineTool);
+                    break;
+                case CommonEnums.eShape.Circle or CommonEnums.eShape.Rectangle or CommonEnums.eShape.Polygon or
+                    CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or CommonEnums.eShape.LeadInLeadOut or
+                    CommonEnums.eShape.CAMShape or CommonEnums.eShape.CuttingTool or CommonEnums.eShape.BezierCurve or
+                    CommonEnums.eShape.PolyBezierCurve or CommonEnums.eShape.Remnant or
+                    CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or CommonEnums.eShape.Spline or
+                    CommonEnums.eShape.MText or CommonEnums.eShape.RectangleUsingHeightWidth or
+                    CommonEnums.eShape.RectangleUsingStartPointEndPoint or CommonEnums.eShape.LineUsingInputDialog or
+                    CommonEnums.eShape.CircleUsingInputDialog or CommonEnums.eShape.PolygonUsingInputDialog or
+                    CommonEnums.eShape.EllipseUsingInputDialog or CommonEnums.eShape.ErrorTool or
+                    CommonEnums.eShape.Point or CommonEnums.eShape.Oval or CommonEnums.eShape.RadiusSlot or
+                    CommonEnums.eShape.CommonCutGuide or CommonEnums.eShape.CommonCutLeadGuide or
+                    CommonEnums.eShape.CommonCutLeadDirectionGuide or CommonEnums.eShape.JoinTool or
+                    CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
+                    CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or CommonEnums.eShape.Image or
+                    CommonEnums.eShape.TextMark:
+                default:
                     break;
             }
             if (flag)

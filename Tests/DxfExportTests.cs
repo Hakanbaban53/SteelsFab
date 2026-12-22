@@ -624,8 +624,8 @@ namespace SteelsCAM.Tests
             static double PointDistance(UnitPoint point, UnitPoint start, UnitPoint end)
             {
                 UnitPoint along = end - start;
-                double fraction = along.sqrLength() == 0 ? 0 : Math.Clamp((point - start).dot(along) / along.sqrLength(), 0, 1);
-                return (point - (start + (along * fraction))).length();
+                double fraction = along.SquaredLength() == 0 ? 0 : Math.Clamp((point - start).Dot(along) / along.SquaredLength(), 0, 1);
+                return (point - (start + (along * fraction))).Length();
             }
         }
 
@@ -951,6 +951,27 @@ namespace SteelsCAM.Tests
                 "10\n1\n20\n2\n11\n3\n21\n4\n0\nENDSEC\n0\nEOF\n";
             using MemoryStream stream = new(Encoding.ASCII.GetBytes(input));
             DXFLibrary.Document document = DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken);
+            DXFLibrary.Line line = Assert.IsType<DXFLibrary.Line>(Assert.Single(document.Entities.GetChildren()));
+            Assert.Equal((1d, 2d, 3d, 4d), (line.StartX, line.StartY, line.EndX, line.EndY));
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void LegacyReaderSkipsObjectsAndRequiresTheirSectionTerminator(bool truncated)
+        {
+            const string objects = "0\nSECTION\n2\nOBJECTS\n0\nDICTIONARY\n5\nA\n";
+            const string entities = "0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nLINE\n8\n0\n" +
+                "10\n1\n20\n2\n11\n3\n21\n4\n0\nENDSEC\n";
+            using MemoryStream stream = new(Encoding.ASCII.GetBytes(objects + (truncated ? string.Empty : entities) + "0\nEOF\n"));
+            CancellationToken token = TestContext.Current.CancellationToken;
+            if (truncated)
+            {
+                _ = Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(stream, token));
+                return;
+            }
+
+            DXFLibrary.Document document = DXFLibrary.Reader.Read(stream, token);
             DXFLibrary.Line line = Assert.IsType<DXFLibrary.Line>(Assert.Single(document.Entities.GetChildren()));
             Assert.Equal((1d, 2d, 3d, 4d), (line.StartX, line.StartY, line.EndX, line.EndY));
         }

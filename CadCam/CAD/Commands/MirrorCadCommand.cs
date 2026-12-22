@@ -6,8 +6,9 @@ using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class MirrorCadCommand : BaseCommand
     {
@@ -139,7 +140,7 @@ namespace SteelsCAM.CadCam.Command
             }
             List<IDrawObject> list_ = [.. list_1.Where(idrawObject_0 => string.IsNullOrEmpty(idrawObject_0.MarkingGroupId))];
             CanvasCommandHelper.HandleFlipForCAD(list_, eFlipType_0);
-            method_1();
+            Method_1();
             bool_4 = DimensionUpdateHelper.IsAnyDimensionExistOnCanvas(CurrentCanvas);
             if (bool_4)
             {
@@ -152,7 +153,7 @@ namespace SteelsCAM.CadCam.Command
             list = [];
         }
 
-        private void method_1()
+        private void Method_1()
         {
             IEnumerable<IGrouping<string, IDrawObject>> enumerable = from idrawObject_0 in list_1
                                                                      where !string.IsNullOrEmpty(idrawObject_0.MarkingGroupId)

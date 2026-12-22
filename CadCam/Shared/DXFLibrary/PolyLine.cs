@@ -1,10 +1,10 @@
-using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
-    public class PolyLine : Entity
+    internal class PolyLine : Entity
     {
         private static readonly int[] SupportedGroupCodes =
         [
@@ -44,22 +44,16 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             set;
         }
 
-        [field: CompilerGenerated]
-        public List<Vertex> Vertices
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = [];
+        public Collection<Vertex> Vertices { get; } = [];
 
         public int PolyLineFlag { get; set; }
 
         public PolyLine(string string3, short short1, double double3, double double4, double double5)
             : this(string3, short1)
         {
-            _ = AddGroup(new Data(210, double3));
-            _ = AddGroup(new Data(220, double4));
-            _ = AddGroup(new Data(230, double5));
+            _ = AddGroup(new DxfGroup(210, double3));
+            _ = AddGroup(new DxfGroup(220, double4));
+            _ = AddGroup(new DxfGroup(230, double5));
         }
 
         public PolyLine(string string3, short short1)

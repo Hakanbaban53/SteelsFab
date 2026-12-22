@@ -46,7 +46,7 @@ namespace SteelsCAM.CadCam
             mlstIdrawObjects.Insert(index, drawObject);
             ArgumentNullException.ThrowIfNull(drawObject);
             drawObject.ShapeParam.Layer = this;
-            method_1(drawObject);
+            Method_1(drawObject);
             Method5(drawObject);
             _IsDirty = true;
         }
@@ -67,7 +67,7 @@ namespace SteelsCAM.CadCam
             mlstIdrawObjects.Add(drawobject);
             ArgumentNullException.ThrowIfNull(drawobject);
             drawobject.ShapeParam.Layer = this;
-            method_1(drawobject);
+            Method_1(drawobject);
             Method5(drawobject);
             _IsDirty = true;
         }
@@ -176,6 +176,7 @@ namespace SteelsCAM.CadCam
 
         public static void ClearDrawingObjectsLayerReference(IEnumerable<IDrawObject> ienumerable0)
         {
+            ArgumentNullException.ThrowIfNull(ienumerable0);
             foreach (IDrawObject item in ienumerable0)
             {
                 ClearDrawingObjectLayerReference(item);
@@ -227,7 +228,7 @@ namespace SteelsCAM.CadCam
             _guideObjects = [];
         }
 
-        private void method_1(IDrawObject idrawObject_0)
+        private void Method_1(IDrawObject idrawObject_0)
         {
             if (_CanUpdate)
             {

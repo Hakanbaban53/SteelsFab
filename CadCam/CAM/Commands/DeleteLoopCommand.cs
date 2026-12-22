@@ -7,8 +7,9 @@ using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class DeleteLoopCommand : BaseCommand
     {
@@ -47,7 +48,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (bool_3)
                 {
-                    method_1();
+                    Method_1();
                 }
                 else
                 {
@@ -75,8 +76,12 @@ namespace SteelsCAM.CadCam.Command
 
         private void Method0()
         {
-            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
-            ShapeFinder.Class2133? @class = ShapeFinder.smethod_9(wPFCamCanvas, MousePoint);
+            if (CurrentCanvas is not CamCanvas wPFCamCanvas)
+            {
+                return;
+            }
+
+            ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(wPFCamCanvas, MousePoint);
             if (@class == null || @class.Boolean_0)
             {
                 return;
@@ -149,7 +154,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_1()
+        private void Method_1()
         {
             CurrentLoop = null;
             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
@@ -185,7 +190,7 @@ namespace SteelsCAM.CadCam.Command
                     if (leadPointBasedOnLeadDrawingObjects.LeadPoint is OuterCloseShapeLeadPoint)
                     {
                         CloseShapeTool? closeShapeTool_ = leadPointBasedOnLeadDrawingObjects.LeadPoint.OriginalDrawObject as CloseShapeTool;
-                        if (LeadPoint.smethod_3(closeShapeTool_))
+                        if (LeadPoint.Smethod_3(closeShapeTool_))
                         {
                             return;
                         }
@@ -324,10 +329,6 @@ namespace SteelsCAM.CadCam.Command
                 closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                 closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(selectedLeadPoint_0.ChildLeadPoint.DrawObjects);
             }
-            if (closeShapeTool == null)
-            {
-                return false;
-            }
             List<List<IDrawObject>> loops = LoopHelper.GetLoops(closeShapeTool);
             if (loops != null && loops.Count != 0)
             {
@@ -335,7 +336,7 @@ namespace SteelsCAM.CadCam.Command
                 if (clickedLoop != null && clickedLoop.Count >= 3)
                 {
                     CurrentLoop = clickedLoop;
-                    if (selectedLeadPoint_0.IsOuterCloseShapeLead && LeadPoint.smethod_3(closeShapeTool))
+                    if (selectedLeadPoint_0.IsOuterCloseShapeLead && LeadPoint.Smethod_3(closeShapeTool))
                     {
                         IDrawObject? idrawObject_0 = ShapeHelper.Smethod64(clickedLoop[0], closeShapeTool.CloseShapeParam.DrawingObjects, bool_0: false);
                         IDrawObject? idrawObject_1 = ShapeHelper.Smethod65(clickedLoop.Last(), closeShapeTool.CloseShapeParam.DrawingObjects, bool_0: false);

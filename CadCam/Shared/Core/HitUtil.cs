@@ -152,6 +152,7 @@ namespace SteelsCAM.CadCam
                         {
                             if (!ShapeIntersectionHelperExtended.IsValidLineCurveIntersetion((LineParameter)drawObject.ShapeParam, ((ArcParameter)drawObject2.ShapeParam).GetCurveParameter(), double0))
                             {
+                                ArgumentNullException.ThrowIfNull(list1);
                                 if (!list1.Contains(drawObject2))
                                 {
                                     list1.Add(drawObject2);
@@ -226,6 +227,7 @@ namespace SteelsCAM.CadCam
                         {
                             if (!ShapeIntersectionHelperExtended.IsValidLineCurveIntersetionExtended((LightLineParameter)shapeParameter, (LightCurveParameter)shapeParameter2, double0))
                             {
+                                ArgumentNullException.ThrowIfNull(list1);
                                 if (!list1.Contains(shapeParameter2))
                                 {
                                     list1.Add(shapeParameter2);

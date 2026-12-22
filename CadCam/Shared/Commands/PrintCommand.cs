@@ -10,7 +10,7 @@ using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Printing.Utils;
 using SteelsCAM.Printing.Views;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public class PrintCommand : BaseCommand
     {

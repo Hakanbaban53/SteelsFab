@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Threading;
-using SteelsCAM.CadCam.Command;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Nesting
 {
@@ -82,9 +82,9 @@ namespace SteelsCAM.CadCam.CAM.Nesting
 
         public Exception? Exception => NestingTask?.Exception;
 
-        public Action? OnShowProgressbar
+        public void SetShowProgressBarCallback(Action? callback)
         {
-            set => action_1 = value;
+            action_1 = callback;
         }
 
         [field: CompilerGenerated]
@@ -99,12 +99,12 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         {
             add
             {
-                method_0(value);
+                AddProgressHandler(value);
                 list_0.Add(value);
             }
             remove
             {
-                method_1(value);
+                RemoveProgressHandler(value);
                 _ = list_0.Remove(value);
             }
         }
@@ -113,12 +113,12 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         {
             add
             {
-                method_2(value);
+                AddCancellationHandler(value);
                 list_1.Add(value);
             }
             remove
             {
-                method_3(value);
+                RemoveCancellationHandler(value);
                 _ = list_1.Remove(value);
             }
         }
@@ -127,12 +127,12 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         {
             add
             {
-                method_4(value);
+                AddErrorHandler(value);
                 list_2.Add(value);
             }
             remove
             {
-                method_5(value);
+                RemoveErrorHandler(value);
                 _ = list_2.Remove(value);
             }
         }
@@ -141,12 +141,12 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         {
             add
             {
-                method_6(value);
+                AddCompletionHandler(value);
                 list_3.Add(value);
             }
             remove
             {
-                method_7(value);
+                RemoveCompletionHandler(value);
                 _ = list_3.Remove(value);
             }
         }
@@ -155,18 +155,18 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         {
             add
             {
-                method_8(value);
+                AddResetHandler(value);
                 list_4.Add(value);
             }
             remove
             {
-                method_9(value);
+                RemoveResetHandler(value);
                 _ = list_4.Remove(value);
             }
         }
 
         [SpecialName]
-        private void method_0(NestingProgressChangeHandler nestingProgressChangeHandler_1)
+        private void AddProgressHandler(NestingProgressChangeHandler nestingProgressChangeHandler_1)
         {
             NestingProgressChangeHandler? nestingProgressChangeHandler = nestingProgressChangeHandler_0;
             NestingProgressChangeHandler? nestingProgressChangeHandler2;
@@ -180,7 +180,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         }
 
         [SpecialName]
-        private void method_1(NestingProgressChangeHandler nestingProgressChangeHandler_1)
+        private void RemoveProgressHandler(NestingProgressChangeHandler nestingProgressChangeHandler_1)
         {
             NestingProgressChangeHandler? nestingProgressChangeHandler = nestingProgressChangeHandler_0;
             NestingProgressChangeHandler? nestingProgressChangeHandler2;
@@ -194,7 +194,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         }
 
         [SpecialName]
-        private void method_2(NestingCancellationHandler nestingCancellationHandler_1)
+        private void AddCancellationHandler(NestingCancellationHandler nestingCancellationHandler_1)
         {
             NestingCancellationHandler? nestingCancellationHandler = nestingCancellationHandler_0;
             NestingCancellationHandler? nestingCancellationHandler2;
@@ -208,7 +208,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         }
 
         [SpecialName]
-        private void method_3(NestingCancellationHandler nestingCancellationHandler_1)
+        private void RemoveCancellationHandler(NestingCancellationHandler nestingCancellationHandler_1)
         {
             NestingCancellationHandler? nestingCancellationHandler = nestingCancellationHandler_0;
             NestingCancellationHandler? nestingCancellationHandler2;
@@ -222,7 +222,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         }
 
         [SpecialName]
-        private void method_4(NestingExceptionHandler nestingExceptionHandler_1)
+        private void AddErrorHandler(NestingExceptionHandler nestingExceptionHandler_1)
         {
             NestingExceptionHandler? nestingExceptionHandler = nestingExceptionHandler_0;
             NestingExceptionHandler? nestingExceptionHandler2;
@@ -236,7 +236,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         }
 
         [SpecialName]
-        private void method_5(NestingExceptionHandler nestingExceptionHandler_1)
+        private void RemoveErrorHandler(NestingExceptionHandler nestingExceptionHandler_1)
         {
             NestingExceptionHandler? nestingExceptionHandler = nestingExceptionHandler_0;
             NestingExceptionHandler? nestingExceptionHandler2;
@@ -250,7 +250,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         }
 
         [SpecialName]
-        private void method_6(NestingCompletionHandler nestingCompletionHandler_1)
+        private void AddCompletionHandler(NestingCompletionHandler nestingCompletionHandler_1)
         {
             NestingCompletionHandler? nestingCompletionHandler = nestingCompletionHandler_0;
             NestingCompletionHandler? nestingCompletionHandler2;
@@ -264,7 +264,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         }
 
         [SpecialName]
-        private void method_7(NestingCompletionHandler nestingCompletionHandler_1)
+        private void RemoveCompletionHandler(NestingCompletionHandler nestingCompletionHandler_1)
         {
             NestingCompletionHandler? nestingCompletionHandler = nestingCompletionHandler_0;
             NestingCompletionHandler? nestingCompletionHandler2;
@@ -278,7 +278,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         }
 
         [SpecialName]
-        private void method_8(Action action_5)
+        private void AddResetHandler(Action action_5)
         {
             Action? action = action_0;
             Action? action2;
@@ -292,7 +292,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         }
 
         [SpecialName]
-        private void method_9(Action action_5)
+        private void RemoveResetHandler(Action action_5)
         {
             Action? action = action_0;
             Action? action2;
@@ -385,31 +385,31 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         {
             foreach (NestingProgressChangeHandler item in list_0)
             {
-                method_1(item);
+                RemoveProgressHandler(item);
             }
             list_0.Clear();
             list_0 = [];
             foreach (NestingCancellationHandler item2 in list_1)
             {
-                method_3(item2);
+                RemoveCancellationHandler(item2);
             }
             list_1.Clear();
             list_1 = [];
             foreach (NestingExceptionHandler item3 in list_2)
             {
-                method_5(item3);
+                RemoveErrorHandler(item3);
             }
             list_2.Clear();
             list_2 = [];
             foreach (NestingCompletionHandler item4 in list_3)
             {
-                method_7(item4);
+                RemoveCompletionHandler(item4);
             }
             list_3.Clear();
             list_3 = [];
             foreach (Action item5 in list_4)
             {
-                method_9(item5);
+                RemoveResetHandler(item5);
             }
             list_4.Clear();
             list_4 = [];
@@ -451,7 +451,10 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             }, TaskContinuationOptions.OnlyOnCanceled);
             _ = task.ContinueWith(task_1 =>
             {
-                nestingExceptionHandler_0?.Invoke(task_1.Exception);
+                if (task_1.Exception is { } error)
+                {
+                    nestingExceptionHandler_0?.Invoke(error);
+                }
                 Dispose();
             }, TaskContinuationOptions.OnlyOnFaulted);
             _ = task.ContinueWith(task_1 =>

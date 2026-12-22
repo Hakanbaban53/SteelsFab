@@ -20,7 +20,6 @@ using SteelsCAM.Localization;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
@@ -30,6 +29,8 @@ using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 using SteelsCAM.Data;
 using System.Collections;
+using SteelsCAM.CadCam.CAM.Commands;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.Desktop
 {
@@ -357,14 +358,14 @@ namespace SteelsCAM.Desktop
                     cAMShapeTool.Rotation = 1;
                     if (item3.OffsetDrawingShapes.IsNullOrEmpty())
                     {
-                        CAMShapeTool cAMShapeTool2 = ShapeHelperExtended.OffsetCamShape(double_1 / 2.0, cAMShapeTool.Clone() as CAMShapeTool);
+                        CAMShapeTool? cAMShapeTool2 = ShapeHelperExtended.OffsetCamShape(double_1 / 2.0, (CAMShapeTool)cAMShapeTool.Clone());
                         if (cAMShapeTool2 != null)
                         {
                             item3.OffsetDrawingShapes.Add(cAMShapeTool2);
                         }
                         else
                         {
-                            item3.OffsetDrawingShapes.Add(cAMShapeTool.Clone() as CAMShapeTool);
+                            item3.OffsetDrawingShapes.Add((CAMShapeTool)cAMShapeTool.Clone());
                         }
                     }
                     else
@@ -1212,7 +1213,7 @@ namespace SteelsCAM.Desktop
             List<(CAMShapeTool Shape, CAMShapeTool Offset)> prepared = [];
             foreach (CAMShapeTool part in parts)
             {
-                CAMShapeTool offset = ShapeHelperExtended.OffsetCamShape(method_39(), (CAMShapeTool)part.Clone());
+                CAMShapeTool? offset = ShapeHelperExtended.OffsetCamShape(method_39(), (CAMShapeTool)part.Clone());
                 if (offset == null)
                 {
                     return false;
@@ -1286,7 +1287,7 @@ namespace SteelsCAM.Desktop
         private readonly List<string> transferredFiles = [];
         private List<string> correctedFiles;
 
-        private Task AddFiles(List<string> paths)
+        private Task AddFiles(List<string>? paths)
         {
             return paths.IsNullOrEmpty() ? Task.CompletedTask : RunOperation(() => ImportFiles(paths));
         }
@@ -1499,7 +1500,7 @@ namespace SteelsCAM.Desktop
                 return;
             }
 
-            CAMShapeTool offset = await OffsetPart(shape).ConfigureAwait(false);
+            CAMShapeTool? offset = await OffsetPart(shape).ConfigureAwait(false);
             if (offset != null && !FormClosed)
             {
                 method_38(shape, offset, 1, null);
@@ -1577,9 +1578,9 @@ namespace SteelsCAM.Desktop
             return fileInfo.Length > 203776L;
         }
 
-        private async Task<CAMShapeTool> OffsetPart(CAMShapeTool shape)
+        private async Task<CAMShapeTool?> OffsetPart(CAMShapeTool shape)
         {
-            CAMShapeTool offset = ShapeHelperExtended.OffsetCamShape(method_39(), (CAMShapeTool)shape.Clone());
+            CAMShapeTool? offset = ShapeHelperExtended.OffsetCamShape(method_39(), (CAMShapeTool)shape.Clone());
             if (offset == null)
             {
                 _ = await ShowMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"), CommonFunction.GetUIMessage("Offset_Failure_Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(false);
@@ -1966,7 +1967,7 @@ namespace SteelsCAM.Desktop
 
         private static List<IDrawObject> smethod_4(List<IDrawObject> list_2)
         {
-            List<IDrawObject> list = ErrorDisplayCommand.CorrectObjectsForCloseshape(list_2, 0.001);
+            List<IDrawObject>? list = ErrorDisplayCommand.CorrectObjectsForCloseshape(list_2, 0.001);
             return list != null && list.Count > 0 ? list : list_2;
         }
 

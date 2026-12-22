@@ -5,8 +5,8 @@ using Avalonia.Input;
 using Avalonia.Input.TextInput;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.Localization;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private readonly DetectErrorInputParam input;
         private readonly bool usesInches;
         internal CommandEnums.ErrorDisplayCommandType CommandType { get; private set; }
-        internal string Title => (string?)Resources["DetectError"];
+        internal string? Title => (string?)Resources["DetectError"];
         internal event Action? Finished;
 
         public bool IsOkClicked { get; private set; }

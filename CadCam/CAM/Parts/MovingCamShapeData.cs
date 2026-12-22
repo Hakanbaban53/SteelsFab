@@ -40,10 +40,10 @@ namespace SteelsCAM.CadCam
 
         public MovingCamShapeData()
         {
-            method_0();
+            Method_0();
         }
 
-        internal void method_0()
+        internal void Method_0()
         {
             UnitPoint unitPoint = unitPoint_2 = unitPoint_1 = unitPoint_0 = new UnitPoint(0.0, 0.0);
             RotationAngle = 0.0;
@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam
             unitPoint_4 = unitPoint;
         }
 
-        internal void method_1()
+        internal void Method_1()
         {
             UnitPoint unitPoint = new(0.0, 0.0);
             unitPoint_0 += unitPoint_2;

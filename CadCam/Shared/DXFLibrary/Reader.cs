@@ -10,7 +10,7 @@ using SteelsCAM.Localization;
 
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
-    public partial class Reader : IDisposable
+    internal partial class Reader : IDisposable
     {
         private const int HeaderProbeBytes = 64 * 1024;
         private static readonly Encoding LegacyEncoding = CodePagesEncodingProvider.Instance.GetEncoding(1252) ?? Encoding.Latin1;
@@ -393,9 +393,6 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                                 break;
                             case Entities entities:
                                 D.SetEntities(Entities.ReadEntities(this, entities));
-                                break;
-                            case Objects objects:
-                                D.SetObjects(Objects.ReadObjects(this, objects));
                                 break;
                             default:
                                 break;

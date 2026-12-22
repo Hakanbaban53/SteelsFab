@@ -18,10 +18,10 @@ namespace SteelsCAM.CadCam
                 layerToDraw.IsDirty = false;
                 layerToDraw.IsSelectionDirty = false;
             }
-            DrawOnCanvas(renderTarget, renderTarget.StrokeWidth);
+            DrawOnCanvas(RenderTarget, RenderTarget.StrokeWidth);
             foreach (IDrawObject item in layerToDraw.SelectedObjects)
             {
-                item.DrawDx(renderTarget, drawingCanvas);
+                item.DrawDx(RenderTarget, DrawingCanvas);
             }
         }
 
@@ -79,7 +79,7 @@ namespace SteelsCAM.CadCam
             Rebuild(null);
         }
 
-        private void Rebuild(CompositeDimensionTool removed)
+        private void Rebuild(CompositeDimensionTool? removed)
         {
             Clear();
             foreach (IDrawObject item in layerToDraw.Objects)

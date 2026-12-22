@@ -98,7 +98,7 @@ namespace SteelsCAM.CadCam
             return RadiusSlotParameter.CenterPoint;
         }
 
-        public override Entity GetDXFEntity()
+        internal override Entity GetDXFEntity()
         {
             List<UnitPoint[]> list = [.. RadiusSlotParameter.DrawingObjects.Select(idrawObject_0 => idrawObject_0.GetPolylinePoints(isAllPoints: true))];
             List<UnitPoint> list_0 = [];

@@ -99,6 +99,7 @@ namespace SteelsCAM.CadCam
 
         public static double GetMinX(UnitPoint[] unitPoint0)
         {
+            ArgumentNullException.ThrowIfNull(unitPoint0);
             double x = unitPoint0[0].X;
             for (int i = 1; i < unitPoint0.Length; i++)
             {
@@ -112,6 +113,7 @@ namespace SteelsCAM.CadCam
 
         public static double GetMaxX(UnitPoint[] unitPoint0)
         {
+            ArgumentNullException.ThrowIfNull(unitPoint0);
             double x = unitPoint0[0].X;
             for (int i = 1; i < unitPoint0.Length; i++)
             {
@@ -125,6 +127,7 @@ namespace SteelsCAM.CadCam
 
         public static double GetMinY(UnitPoint[] unitPoint0)
         {
+            ArgumentNullException.ThrowIfNull(unitPoint0);
             double y = unitPoint0[0].Y;
             for (int i = 1; i < unitPoint0.Length; i++)
             {
@@ -138,6 +141,7 @@ namespace SteelsCAM.CadCam
 
         public static double GetMaxY(UnitPoint[] unitPoint0)
         {
+            ArgumentNullException.ThrowIfNull(unitPoint0);
             double y = unitPoint0[0].Y;
             for (int i = 1; i < unitPoint0.Length; i++)
             {
@@ -176,7 +180,7 @@ namespace SteelsCAM.CadCam
         private static void Smethod2(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, ref PerimeterDetail perimeterDetail_0)
         {
             List<LeadPoint> source = [.. wpfcamCanvas_0.ToolPath.Where(leadPoint_0 => leadPoint_0 is not OriginLeadPoint)];
-            List<LeadPoint> list_0 = [.. source.Where(leadPoint_0 => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint && (leadPoint_0 as AutoOrderedCommonCutCloseShapeLeadPoint).IsSliceCut)];
+            List<LeadPoint> list_0 = [.. source.Where(leadPoint_0 => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint && autoOrderedCommonCutCloseShapeLeadPoint.IsSliceCut)];
             List<LeadPoint> source2 = [.. source.Where(leadPoint_0 => !list_0.Contains(leadPoint_0) && leadPoint_0.CamShape != null && leadPoint_0.CamShape.Id == camshapeTool_0.Id)];
             CAMShapeTool? cAMShapeTool = (wpfcamCanvas_0.PartsCollection.First(ipartInfo_0 => ipartInfo_0 is SinglePartInfo && ipartInfo_0.Part.FamilyId.ToString().Equals(camshapeTool_0.FamilyId.ToString(), StringComparison.Ordinal)) as SinglePartInfo).RealPart as CAMShapeTool;
             List<CloseShapeTool> list =
@@ -556,7 +560,7 @@ namespace SteelsCAM.CadCam
                     {
                         foreach (IPartInfo item2 in item.ParentParts.Keys.ToList())
                         {
-                            if (item2 is SinglePartInfo && (item2 as SinglePartInfo).Part.Id == camshapeTool_0.Id)
+                            if (item2 is SinglePartInfo singlePartInfo && singlePartInfo.Part.Id == camshapeTool_0.Id)
                             {
                                 list2.Add(item.Part as CAMShapeTool);
                             }
@@ -584,7 +588,7 @@ namespace SteelsCAM.CadCam
                                        where cAMShapeTool.Id == camshapeTool_0.Id
                                        select cAMShapeTool];
             IEnumerable<LeadPoint> source = wpfcamCanvas_0.ToolPath.Where(leadPoint_0 => leadPoint_0 is not OriginLeadPoint);
-            List<AutoOrderedCommonCutCloseShapeLeadPoint> list_0 = [.. source.Where(leadPoint_0 => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint && (leadPoint_0 as AutoOrderedCommonCutCloseShapeLeadPoint).IsSliceCut).Cast<AutoOrderedCommonCutCloseShapeLeadPoint>()];
+            List<AutoOrderedCommonCutCloseShapeLeadPoint> list_0 = [.. source.Where(leadPoint_0 => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint && autoOrderedCommonCutCloseShapeLeadPoint.IsSliceCut).Cast<AutoOrderedCommonCutCloseShapeLeadPoint>()];
             List<LeadPoint> source2 = [.. source.Where(leadPoint_0 => !list_0.Contains(leadPoint_0))];
             using List<CAMShapeTool>.Enumerator enumerator = list.GetEnumerator();
             while (enumerator.MoveNext())

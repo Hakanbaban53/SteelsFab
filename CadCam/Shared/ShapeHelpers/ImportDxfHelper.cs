@@ -2,13 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Localization;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
+using SteelsCAM.CadCam.CAM.Commands;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.ShapeHelpers
 {
@@ -22,7 +23,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         internal static List<CAMShapeTool> RetriveCamShapesFromFilePath(string string_0, bool reportInvalidFormat)
         {
             List<CAMShapeTool> list_0 = [];
-            CAMShapeTool cAMShapeTool = RetriveCamShapeFromFilePath(string_0, out List<IDrawObject> list_1, bool_0: true, reportInvalidFormat);
+            CAMShapeTool? cAMShapeTool = RetriveCamShapeFromFilePath(string_0, out List<IDrawObject> list_1, bool_0: true, reportInvalidFormat);
             if (cAMShapeTool == null)
             {
                 return list_0;
@@ -48,7 +49,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list_0;
         }
 
-        private static CAMShapeTool RetriveCamShapeFromFilePath(string string_0, out List<IDrawObject> list_0, bool bool_0,
+        private static CAMShapeTool? RetriveCamShapeFromFilePath(string string_0, out List<IDrawObject> list_0, bool bool_0,
             bool reportInvalidFormat)
         {
             List<IDrawObject> list = reportInvalidFormat
@@ -60,22 +61,20 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 Data = string_0
             };
-            CAMShapeTool cAMShapeTool2 = cAMShapeTool;
-            if (cAMShapeTool2 != null && cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer != null)
+            if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
             {
                 double toleranceValue = Configuration.GetConfiguration().ToleranceValue;
                 double num = 0.1 * CommonConstants.MMScan;
                 if (toleranceValue > num)
                 {
-                    CAMShapeTool cAMShapeTool3 = new(cAMShapeTool2.GetDrawingObjects(), num, bool0: true)
+                    CAMShapeTool cAMShapeTool3 = new(cAMShapeTool.GetDrawingObjects(), num, bool0: true)
                     {
-                        Data = cAMShapeTool2.Data,
-                        DrawingFillColor = cAMShapeTool2.DrawingFillColor
+                        Data = cAMShapeTool.Data,
+                        DrawingFillColor = cAMShapeTool.DrawingFillColor
                     };
-                    CAMShapeTool cAMShapeTool4 = cAMShapeTool3;
-                    if (cAMShapeTool4 == null || cAMShapeTool4.CAMShapeParam.ClosedShapeOuterLayer == null)
+                    if (cAMShapeTool3.CAMShapeParam.ClosedShapeOuterLayer == null)
                     {
-                        list = GetAutoCorrectDrawObjects(cAMShapeTool2.GetDrawingObjects());
+                        list = GetAutoCorrectDrawObjects(cAMShapeTool.GetDrawingObjects());
                         CAMShapeTool cAMShapeTool5 = new(list, toleranceValue, bool_0)
                         {
                             Data = string_0
@@ -83,9 +82,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         return cAMShapeTool5;
                     }
                 }
-                return cAMShapeTool2;
             }
-            return cAMShapeTool2;
+            return cAMShapeTool;
         }
 
         public static List<CAMShapeTool> RetriveCamShapesFromFilePath(List<IDrawObject> list0)
@@ -95,7 +93,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static List<IDrawObject> GetAutoCorrectDrawObjects(List<IDrawObject> list0)
         {
-            List<IDrawObject> list = ErrorDisplayCommand.CorrectObjectsForCloseshape(list0, 0.001);
+            List<IDrawObject>? list = ErrorDisplayCommand.CorrectObjectsForCloseshape(list0, 0.001);
             return list != null && list.Count > 0 ? list : list0;
         }
 
@@ -176,7 +174,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list;
         }
 
-        public static List<CAMShapeTool> GetCamShapes(List<CloseShapeTool> list0)
+        public static List<CAMShapeTool> GetCamShapes(IReadOnlyList<CloseShapeTool> list0)
         {
             List<List<CloseShapeTool>> list = [];
             List<CloseShapeTool> list2 = [.. list0.OrderByDescending(closeShapeTool_0 => closeShapeTool_0.BoundingBox.Area())];
@@ -299,6 +297,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             UnitPoint empty = UnitPoint.Empty;
             bool flag = false;
+            ArgumentNullException.ThrowIfNull(list1);
             foreach (IDrawObject item in list1)
             {
                 foreach (IDrawObject item2 in list0)
@@ -357,6 +356,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             bool flag = false;
             double double_ = 0.01;
+            ArgumentNullException.ThrowIfNull(list1);
             foreach (IDrawObject item4 in list1)
             {
                 if (item4.ObjectType != CommonEnums.eShape.Line)
@@ -437,6 +437,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         {
                             possibleCloseShape0.SheetObjects.Insert(index, drawObject);
                             possibleCloseShape0.AllObjects.Add(drawObject);
+                            ArgumentNullException.ThrowIfNull(list0);
                             _ = list0.Remove(drawObject);
                         }
                     }
@@ -477,7 +478,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 if (bool_)
                 {
-                    List<IDrawObject> list2 = ErrorDisplayCommand.CorrectObjectsForCloseshape(list, 0.001);
+                    List<IDrawObject>? list2 = ErrorDisplayCommand.CorrectObjectsForCloseshape(list, 0.001);
                     if (list2 != null && list2.Count > 0)
                     {
                         list = list2;
@@ -702,10 +703,30 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         public static List<IDrawObject> ConvertShapes(IReadOnlyList<IDrawObject> list0, ref bool bool0)
         {
             List<IDrawObject> list = [];
+            ArgumentNullException.ThrowIfNull(list0);
             foreach (IDrawObject item in list0)
             {
                 switch (item.ObjectType)
                 {
+                    case CommonEnums.eShape.Line or CommonEnums.eShape.Circle or CommonEnums.eShape.Arc or
+                        CommonEnums.eShape.Rectangle or CommonEnums.eShape.PolyLine or CommonEnums.eShape.Polygon or
+                        CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or
+                        CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CAMShape or
+                        CommonEnums.eShape.CuttingTool or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or
+                        CommonEnums.eShape.BezierCurve or CommonEnums.eShape.PolyBezierCurve or
+                        CommonEnums.eShape.Remnant or CommonEnums.eShape.Curve or CommonEnums.eShape.Dimension or
+                        CommonEnums.eShape.Insert or CommonEnums.eShape.MText or
+                        CommonEnums.eShape.RectangleUsingHeightWidth or
+                        CommonEnums.eShape.RectangleUsingStartPointEndPoint or
+                        CommonEnums.eShape.LineUsingInputDialog or CommonEnums.eShape.CircleUsingInputDialog or
+                        CommonEnums.eShape.PolygonUsingInputDialog or CommonEnums.eShape.EllipseUsingInputDialog or
+                        CommonEnums.eShape.ErrorTool or CommonEnums.eShape.Point or CommonEnums.eShape.Oval or
+                        CommonEnums.eShape.RadiusSlot or CommonEnums.eShape.CommonCutGuide or
+                        CommonEnums.eShape.CommonCutLeadGuide or CommonEnums.eShape.CommonCutLeadDirectionGuide or
+                        CommonEnums.eShape.JoinTool or CommonEnums.eShape.Square or
+                        CommonEnums.eShape.EquilateralTriangle or CommonEnums.eShape.Triangle or
+                        CommonEnums.eShape.IrregularShape or CommonEnums.eShape.Image or
+                        CommonEnums.eShape.TextMark:
                     default:
                         list.Add(item);
                         break;

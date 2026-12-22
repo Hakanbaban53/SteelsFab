@@ -134,11 +134,28 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     leadPoint_0.IsLiloPointOnShapeDifferent = false;
                     Method11(drawObject, leadPoint_0, configuration_0);
                     break;
+                case CommonEnums.eShape.Arc or CommonEnums.eShape.Rectangle or CommonEnums.eShape.PolyLine or
+                    CommonEnums.eShape.Polygon or CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or
+                    CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CAMShape or
+                    CommonEnums.eShape.CuttingTool or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or
+                    CommonEnums.eShape.BezierCurve or CommonEnums.eShape.PolyBezierCurve or
+                    CommonEnums.eShape.Remnant or CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or
+                    CommonEnums.eShape.Spline or CommonEnums.eShape.MText or
+                    CommonEnums.eShape.RectangleUsingHeightWidth or
+                    CommonEnums.eShape.RectangleUsingStartPointEndPoint or CommonEnums.eShape.LineUsingInputDialog or
+                    CommonEnums.eShape.CircleUsingInputDialog or CommonEnums.eShape.PolygonUsingInputDialog or
+                    CommonEnums.eShape.EllipseUsingInputDialog or CommonEnums.eShape.ErrorTool or
+                    CommonEnums.eShape.Point or CommonEnums.eShape.Oval or CommonEnums.eShape.RadiusSlot or
+                    CommonEnums.eShape.CommonCutGuide or CommonEnums.eShape.CommonCutLeadGuide or
+                    CommonEnums.eShape.CommonCutLeadDirectionGuide or CommonEnums.eShape.JoinTool or
+                    CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
+                    CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or CommonEnums.eShape.Image or
+                    CommonEnums.eShape.TextMark:
                 default:
                     break;
                 case CommonEnums.eShape.Ellipse:
                     leadPoint_0.IsLiloPointOnShapeDifferent = false;
-                    method_12(drawObject, leadPoint_0, configuration_0);
+                    Method_12(drawObject, leadPoint_0, configuration_0);
                     break;
             }
             switch (drawObject2.ObjectType)
@@ -148,6 +165,23 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     leadPoint_0.LoPointOnShape = ShapeHelper.GetEndPoint(drawObject2);
                     leadPoint_0.LeadOutPoint = leadPoint_0.LoPointOnShape;
                     return true;
+                case CommonEnums.eShape.Arc or CommonEnums.eShape.Rectangle or CommonEnums.eShape.PolyLine or
+                    CommonEnums.eShape.Polygon or CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or
+                    CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CAMShape or
+                    CommonEnums.eShape.CuttingTool or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or
+                    CommonEnums.eShape.BezierCurve or CommonEnums.eShape.PolyBezierCurve or
+                    CommonEnums.eShape.Remnant or CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or
+                    CommonEnums.eShape.Spline or CommonEnums.eShape.MText or
+                    CommonEnums.eShape.RectangleUsingHeightWidth or
+                    CommonEnums.eShape.RectangleUsingStartPointEndPoint or CommonEnums.eShape.LineUsingInputDialog or
+                    CommonEnums.eShape.CircleUsingInputDialog or CommonEnums.eShape.PolygonUsingInputDialog or
+                    CommonEnums.eShape.EllipseUsingInputDialog or CommonEnums.eShape.ErrorTool or
+                    CommonEnums.eShape.Point or CommonEnums.eShape.Oval or CommonEnums.eShape.RadiusSlot or
+                    CommonEnums.eShape.CommonCutGuide or CommonEnums.eShape.CommonCutLeadGuide or
+                    CommonEnums.eShape.CommonCutLeadDirectionGuide or CommonEnums.eShape.JoinTool or
+                    CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
+                    CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or CommonEnums.eShape.Image or
+                    CommonEnums.eShape.TextMark:
                 default:
                     return false;
                 case CommonEnums.eShape.Circle:
@@ -188,11 +222,28 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     leadPoint_0.IsLiloPointOnShapeDifferent = false;
                     Method11(drawObject, leadPoint_0, configuration_0);
                     break;
+                case CommonEnums.eShape.Arc or CommonEnums.eShape.Rectangle or CommonEnums.eShape.PolyLine or
+                    CommonEnums.eShape.Polygon or CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or
+                    CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CAMShape or
+                    CommonEnums.eShape.CuttingTool or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or
+                    CommonEnums.eShape.BezierCurve or CommonEnums.eShape.PolyBezierCurve or
+                    CommonEnums.eShape.Remnant or CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or
+                    CommonEnums.eShape.Spline or CommonEnums.eShape.MText or
+                    CommonEnums.eShape.RectangleUsingHeightWidth or
+                    CommonEnums.eShape.RectangleUsingStartPointEndPoint or CommonEnums.eShape.LineUsingInputDialog or
+                    CommonEnums.eShape.CircleUsingInputDialog or CommonEnums.eShape.PolygonUsingInputDialog or
+                    CommonEnums.eShape.EllipseUsingInputDialog or CommonEnums.eShape.ErrorTool or
+                    CommonEnums.eShape.Point or CommonEnums.eShape.Oval or CommonEnums.eShape.RadiusSlot or
+                    CommonEnums.eShape.CommonCutGuide or CommonEnums.eShape.CommonCutLeadGuide or
+                    CommonEnums.eShape.CommonCutLeadDirectionGuide or CommonEnums.eShape.JoinTool or
+                    CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
+                    CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or CommonEnums.eShape.Image or
+                    CommonEnums.eShape.TextMark:
                 default:
                     break;
                 case CommonEnums.eShape.Ellipse:
                     leadPoint_0.IsLiloPointOnShapeDifferent = false;
-                    method_12(drawObject, leadPoint_0, configuration_0);
+                    Method_12(drawObject, leadPoint_0, configuration_0);
                     break;
             }
             switch (drawObject2.ObjectType)
@@ -202,6 +253,23 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     leadPoint_0.LoPointOnShape = ShapeHelper.GetEndPoint(drawObject2);
                     leadPoint_0.LeadOutPoint = leadPoint_0.LoPointOnShape;
                     return true;
+                case CommonEnums.eShape.Arc or CommonEnums.eShape.Rectangle or CommonEnums.eShape.PolyLine or
+                    CommonEnums.eShape.Polygon or CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or
+                    CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CAMShape or
+                    CommonEnums.eShape.CuttingTool or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or
+                    CommonEnums.eShape.BezierCurve or CommonEnums.eShape.PolyBezierCurve or
+                    CommonEnums.eShape.Remnant or CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or
+                    CommonEnums.eShape.Spline or CommonEnums.eShape.MText or
+                    CommonEnums.eShape.RectangleUsingHeightWidth or
+                    CommonEnums.eShape.RectangleUsingStartPointEndPoint or CommonEnums.eShape.LineUsingInputDialog or
+                    CommonEnums.eShape.CircleUsingInputDialog or CommonEnums.eShape.PolygonUsingInputDialog or
+                    CommonEnums.eShape.EllipseUsingInputDialog or CommonEnums.eShape.ErrorTool or
+                    CommonEnums.eShape.Point or CommonEnums.eShape.Oval or CommonEnums.eShape.RadiusSlot or
+                    CommonEnums.eShape.CommonCutGuide or CommonEnums.eShape.CommonCutLeadGuide or
+                    CommonEnums.eShape.CommonCutLeadDirectionGuide or CommonEnums.eShape.JoinTool or
+                    CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
+                    CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or CommonEnums.eShape.Image or
+                    CommonEnums.eShape.TextMark:
                 default:
                     return false;
                 case CommonEnums.eShape.Circle:
@@ -417,7 +485,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private static void method_12(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
+        private static void Method_12(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
             EllipseTool? ellipseTool = idrawObject_0 as EllipseTool;
             double leadInRadius = 0.0;

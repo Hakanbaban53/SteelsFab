@@ -202,6 +202,7 @@ namespace SteelsCAM.CadCam
             List<CloseShapeTool> list = [];
             List<CloseShapeTool> list2 = [];
             List<CloseShapeTool> list3 = [];
+            ArgumentNullException.ThrowIfNull(ienumerable0);
             foreach (CAMShapeTool item2 in ienumerable0)
             {
                 action0?.Invoke();

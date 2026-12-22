@@ -7,8 +7,10 @@ using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Command;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class ExportCamReportCommand : BaseCommand
     {
@@ -124,7 +126,7 @@ namespace SteelsCAM.CadCam.Command
             Func<int, string>? func_ = null;
             if (!pdfExportSettings.IsAddNumberCounterForFileName)
             {
-                func_ = method_1;
+                func_ = Method_1;
             }
             bool flag;
             using (new OverrideCursor(camCanvas))
@@ -144,7 +146,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private string method_1(int int_0)
+        private string Method_1(int int_0)
         {
             if (CurrentCanvas.ConfigurationSettings.PdfExportSettings.IsAddNumberCounterForFileName)
             {

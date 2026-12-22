@@ -1,13 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.Command.CommandHelper;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.DrawingDialogs;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public class PierceDrillingCommand(MarkingCommandArgs markingCommandArgs0) : MarkingCommand(markingCommandArgs0)
     {
@@ -81,7 +80,7 @@ namespace SteelsCAM.CadCam.Command
                         }
                         IDrawObject? drawObject = closeShapeTool.CloseShapeParam.DrawingObjects.FirstOrDefault();
                         CircleParameter? circleParameter = drawObject.ShapeParam as CircleParameter;
-                        IDrawObject drawObject2 = ShapeFactory.smethod_0(CommonEnums.eShape.Point, circleParameter.CenterPoint);
+                        IDrawObject drawObject2 = ShapeFactory.Smethod_0(CommonEnums.eShape.Point, circleParameter.CenterPoint);
                         if (drawObject2 == null)
                         {
                             continue;
@@ -89,10 +88,6 @@ namespace SteelsCAM.CadCam.Command
                         drawObject2.SetOperationMode(CommonEnums.eOperationMode.OpenShape);
                         drawObject2 = (drawObject2 as PointTool).GetIDrawForCAM();
                         CloseShapeTool closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromDrawObject(drawObject2);
-                        if (closeShapeTool2 == null)
-                        {
-                            continue;
-                        }
                         CAMShapeTool? cAMShapeTool = list.FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_0, StringComparison.Ordinal));
                         if (cAMShapeTool != null)
                         {
@@ -160,7 +155,7 @@ namespace SteelsCAM.CadCam.Command
 
         private List<IDrawObject>? AddMark(IDrawObject drawObject)
         {
-            IDrawObject drawObject2 = MarkingCommandOptionHelper.CreateShapeWithOperationType(drawObject, CommonEnums.eOperationMode.OpenShape, MarkingCommandArgs.IsCAD);
+            IDrawObject? drawObject2 = MarkingCommandOptionHelper.CreateShapeWithOperationType(drawObject, CommonEnums.eOperationMode.OpenShape, MarkingCommandArgs.IsCAD);
             if (drawObject2 == null)
             {
                 return null;

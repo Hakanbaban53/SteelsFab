@@ -750,10 +750,10 @@ namespace SteelsCAM.CadCam
 
         public override void DeleteSelectedObject(ICanvasLayer canvasLayer)
         {
-            method_1(canvasLayer);
+            Method_1(canvasLayer);
         }
 
-        private void method_1(ICanvasLayer icanvasLayer_9)
+        private void Method_1(ICanvasLayer icanvasLayer_9)
         {
             lock (drawingLock)
             {
@@ -840,6 +840,7 @@ namespace SteelsCAM.CadCam
                 {
                     UndoRedoBuffer.AddCommand(new UndoRedoMove(offset, objects));
                 }
+                ArgumentNullException.ThrowIfNull(objects);
                 foreach (IDrawObject @object in objects)
                 {
                     @object.Move(offset);
@@ -864,6 +865,7 @@ namespace SteelsCAM.CadCam
             {
                 RemoveSelectedObjects();
                 List<IDrawObject> list = [];
+                ArgumentNullException.ThrowIfNull(objects);
                 foreach (IDrawObject @object in objects)
                 {
                     list.Add(@object);
@@ -1146,7 +1148,7 @@ namespace SteelsCAM.CadCam
                 objects = [.. objects.Where(shape => !IsInspectionMarker(shape))];
             }
 
-            if (!Class2453.smethod_0(path).Save(objects, path))
+            if (!Class2453.Smethod_0(path).Save(objects, path))
             {
                 throw new IOException(string.Format(CultureInfo.CurrentCulture,
                     LocalizedText.GetRequired("Drawing.SaveFailed"), Path.GetFileName(path)));
@@ -1171,7 +1173,7 @@ namespace SteelsCAM.CadCam
         {
             lock (drawingLock)
             {
-                return Class2453.smethod_0(filePath).Open(filePath);
+                return Class2453.Smethod_0(filePath).Open(filePath);
             }
         }
 

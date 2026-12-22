@@ -79,7 +79,7 @@ namespace SteelsCAM.CadCam
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.smethod_4(GetPolylinePoints(isAllPoints: true));
+            return ScreenUtils.Smethod_4(GetPolylinePoints(isAllPoints: true));
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
@@ -290,7 +290,7 @@ namespace SteelsCAM.CadCam
             return new UnitPoint(xWhole, yWhole);
         }
 
-        public override Entity GetDXFEntity()
+        internal override Entity GetDXFEntity()
         {
             (double major, double minor, double angle, double shift) = DxfAxes();
             (double sin, double cos) = Math.SinCos(ConversionHelper.DegressToRadians(angle));

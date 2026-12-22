@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
-    public partial class Dimension : Entity
+    internal partial class Dimension : Entity
     {
         private static readonly int[] ExtendedGroupCodes =
         [
@@ -187,7 +187,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             : base(CommonEnums.eDXFSections.DIMENSION.ToString(), string5)
         {
             AcceptedGroupCodes.UnionWith(ExtendedGroupCodes);
-            InsertGroup(0, new Data(5, "0"));
+            InsertGroup(0, new DxfGroup(5, "0"));
             AddReplace(8, "Dimensions");
             AddReplace(2, string6);
             AddReplace(10, pointF12.X);
@@ -263,8 +263,8 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                     break;
             }
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
-            InsertGroup(0, new Data(5, "0"));
-            InsertGroup(1, new Data(100, "AcDbEntity"));
+            InsertGroup(0, new DxfGroup(5, "0"));
+            InsertGroup(1, new DxfGroup(100, "AcDbEntity"));
             AddReplace(8, "Dimensions");
             AddData(100, "AcDbDimension");
             AddReplace(2, string6);
@@ -288,7 +288,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             short color = 0;
             short flags = 0;
             double rotation = 0;
-            double?[,] coordinates = new double?[4, 3];
+            (double? X, double? Y, double? Z)[] coordinates = new (double?, double?, double?)[4];
             System.Drawing.PointF step1 = default, step2 = default, step3 = default;
             ArgumentNullException.ThrowIfNull(reader);
             while (!reader.IsStartElement())
@@ -319,7 +319,14 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                             break;
                         case 10 or 11 or 13 or 14 or 20 or 21 or 23 or 24 or 30 or 31 or 33 or 34:
                             int point = (group % 10) switch { 0 => 0, 1 => 1, 3 => 2, _ => 3 };
-                            coordinates[point, (group / 10) - 1] = ReadCoordinate(value);
+                            double coordinate = ReadCoordinate(value);
+                            switch (group / 10)
+                            {
+                                case 1: coordinates[point].X = coordinate; break;
+                                case 2: coordinates[point].Y = coordinate; break;
+                                case 3: coordinates[point].Z = coordinate; break;
+                                default: break;
+                            }
                             break;
                         default:
                             break;
@@ -354,13 +361,13 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
 
             UnitPoint PointAt(int point)
             {
-                return new(coordinates[point, 0] ?? 0, coordinates[point, 1] ?? 0);
+                return new(coordinates[point].X ?? 0, coordinates[point].Y ?? 0);
             }
 
             bool IsPlanar(int point)
             {
-                return double.IsFinite(coordinates[point, 0] ?? double.NaN) && double.IsFinite(coordinates[point, 1] ?? double.NaN) &&
-                            (coordinates[point, 2] ?? 0) == 0;
+                (double? x, double? y, double? z) = coordinates[point];
+                return double.IsFinite(x ?? double.NaN) && double.IsFinite(y ?? double.NaN) && (z ?? 0) == 0;
             }
 
             static System.Drawing.PointF LegacyPoint(UnitPoint point)

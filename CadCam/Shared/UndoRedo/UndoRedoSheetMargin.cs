@@ -20,6 +20,8 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public static IEnumerable<UndoRedoSheetMargin> Changes(SheetMargins previous, SheetMargins next)
         {
+            ArgumentNullException.ThrowIfNull(previous);
+            ArgumentNullException.ThrowIfNull(next);
             yield return new UndoRedoSheetMargin(CommonEnums.MarginType.Left, previous.Left, next.Left);
             yield return new UndoRedoSheetMargin(CommonEnums.MarginType.Top, previous.Top, next.Top);
             yield return new UndoRedoSheetMargin(CommonEnums.MarginType.Right, previous.Right, next.Right);
@@ -42,32 +44,17 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
-            return Method0(canvas) && method_1(canvas as CamCanvas);
+            return canvas is CamCanvas camCanvas && ApplyMargin(camCanvas, _oldMarginValue);
         }
 
         public bool DoRedo(ICanvas canvas)
         {
-            return Method0(canvas) && Method2(canvas as CamCanvas);
+            return canvas is CamCanvas camCanvas && ApplyMargin(camCanvas, _newMarginValue);
         }
 
-        private static bool Method0(ICanvas icanvas_0)
+        private bool ApplyMargin(CamCanvas canvas, double margin)
         {
-            return icanvas_0 is not null and CamCanvas;
-        }
-
-        private bool method_1(CamCanvas wpfcamCanvas_0)
-        {
-            return Method3(wpfcamCanvas_0, _oldMarginValue);
-        }
-
-        private bool Method2(CamCanvas wpfcamCanvas_0)
-        {
-            return Method3(wpfcamCanvas_0, _newMarginValue);
-        }
-
-        private bool Method3(CamCanvas wpfcamCanvas_0, double double_0)
-        {
-            Configuration configurationSettings = wpfcamCanvas_0.ConfigurationSettings;
+            Configuration configurationSettings = canvas.ConfigurationSettings;
             if (configurationSettings == null)
             {
                 return false;
@@ -75,21 +62,21 @@ namespace SteelsCAM.CadCam.UndoRedo
             switch (_marginType)
             {
                 case CommonEnums.MarginType.Left:
-                    configurationSettings.SheetLeftMargin = double_0;
+                    configurationSettings.SheetLeftMargin = margin;
                     break;
                 case CommonEnums.MarginType.Top:
-                    configurationSettings.SheetTopMargin = double_0;
+                    configurationSettings.SheetTopMargin = margin;
                     break;
                 case CommonEnums.MarginType.Right:
-                    configurationSettings.SheetRightMargin = double_0;
+                    configurationSettings.SheetRightMargin = margin;
                     break;
                 case CommonEnums.MarginType.Bottom:
-                    configurationSettings.SheetBottomMargin = double_0;
+                    configurationSettings.SheetBottomMargin = margin;
                     break;
                 default:
                     break;
             }
-            ManualNesting.SetSheetRectange(wpfcamCanvas_0);
+            ManualNesting.SetSheetRectange(canvas);
             return true;
         }
     }

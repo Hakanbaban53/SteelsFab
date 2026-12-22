@@ -50,7 +50,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             camshapeTool0.NeedToPreviewBevel = false;
             GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
             BevelShapeHelper.Smethod20(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
-            if (!smethod_0(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer, bool3, camshapeTool0.UniqueID, bool4))
+            if (!Smethod_0(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer, bool3, camshapeTool0.UniqueID, bool4))
             {
                 return false;
             }
@@ -58,7 +58,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(closedShapeInnerObject);
                 BevelShapeHelper.Smethod20(closedShapeInnerObject);
-                if (smethod_0(closedShapeInnerObject, bool3, camshapeTool0.UniqueID, bool4))
+                if (Smethod_0(closedShapeInnerObject, bool3, camshapeTool0.UniqueID, bool4))
                 {
                     Smethod1(closedShapeInnerObject);
                     continue;
@@ -69,7 +69,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return true;
         }
 
-        internal static bool smethod_0(CloseShapeTool? closeShapeTool_0, bool bool_3, string string_0, bool bool_4)
+        internal static bool Smethod_0(CloseShapeTool? closeShapeTool_0, bool bool_3, string string_0, bool bool_4)
         {
             if (closeShapeTool_0 == null)
             {
@@ -532,7 +532,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             Smethod8(idrawObject_, list, bevelCuttingType_0);
         }
 
-        private static void Smethod8(IDrawObject idrawObject_0, List<IDrawObject> list_0, BevelCuttingType bevelCuttingType_0)
+        private static void Smethod8(IDrawObject? idrawObject_0, List<IDrawObject> list_0, BevelCuttingType bevelCuttingType_0)
         {
             if (idrawObject_0 != null && !list_0.IsNullOrEmpty())
             {

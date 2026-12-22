@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.UndoRedo;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     internal static class CadProductionRoles
     {

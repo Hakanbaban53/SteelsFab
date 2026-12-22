@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using Avalonia.Input;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam
 {

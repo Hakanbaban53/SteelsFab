@@ -1,13 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.Command.CommandHelper;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.DrawingDialogs;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public class MarkDrillingCommand(MarkingCommandArgs markingCommandArgs0) : MarkingCommand(markingCommandArgs0)
     {
@@ -85,7 +84,7 @@ namespace SteelsCAM.CadCam.Command
                         }
                         IDrawObject? drawObject = closeShapeTool.CloseShapeParam.DrawingObjects.FirstOrDefault();
                         CircleParameter? circleParameter = drawObject.ShapeParam as CircleParameter;
-                        IDrawObject drawObject2 = ShapeFactory.smethod_0(CommonEnums.eShape.Point, circleParameter.CenterPoint);
+                        IDrawObject drawObject2 = ShapeFactory.Smethod_0(CommonEnums.eShape.Point, circleParameter.CenterPoint);
                         if (drawObject2 == null)
                         {
                             continue;
@@ -94,10 +93,6 @@ namespace SteelsCAM.CadCam.Command
                         drawObject2 = (drawObject2 as PointTool).GetIDrawForCAM();
                         drawObject2.IsMarkingCommandApplied = true;
                         CloseShapeTool closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromDrawObject(drawObject2);
-                        if (closeShapeTool2 == null)
-                        {
-                            continue;
-                        }
                         closeShapeTool2.IsMarkingCommandApplied = true;
                         CAMShapeTool? cAMShapeTool = CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>().FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_0, StringComparison.Ordinal));
                         if (cAMShapeTool != null)
@@ -166,7 +161,7 @@ namespace SteelsCAM.CadCam.Command
 
         private List<IDrawObject>? AddMark(IDrawObject drawObject)
         {
-            IDrawObject drawObject2 = MarkingCommandOptionHelper.CreateShapeWithOperationType(drawObject, CommonEnums.eOperationMode.Marking, MarkingCommandArgs.IsCAD);
+            IDrawObject? drawObject2 = MarkingCommandOptionHelper.CreateShapeWithOperationType(drawObject, CommonEnums.eOperationMode.Marking, MarkingCommandArgs.IsCAD);
             if (drawObject2 == null)
             {
                 return null;

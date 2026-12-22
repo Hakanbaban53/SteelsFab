@@ -237,7 +237,7 @@ namespace SteelsCAM.CadCam
             rectangleF_1 = new RectangleF(rectangleF_1.X, rectangleF_1.Y, rectangleF_1.Width, 0.0 - rectangleF_1.Height);
         }
 
-        internal RectangleF method_1()
+        internal RectangleF Method_1()
         {
             return rectangleF_0;
         }
@@ -245,7 +245,7 @@ namespace SteelsCAM.CadCam
         public void Reset()
         {
             ZoomNormal();
-            RectangleF rectangleF = method_1();
+            RectangleF rectangleF = Method_1();
             SetUnitRectangle(new RectangleF((0.0 - rectangleF.Width) / 2.0, (0.0 - rectangleF.Height) / 2.0, rectangleF.Width, rectangleF.Height));
         }
 

@@ -54,7 +54,7 @@ namespace SteelsCAM.CadCam
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.smethod_0(LineExtendedParam.StartPoint, LineExtendedParam.EndPoint);
+            return ScreenUtils.Smethod_0(LineExtendedParam.StartPoint, LineExtendedParam.EndPoint);
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
@@ -109,7 +109,7 @@ namespace SteelsCAM.CadCam
             return LineHelper.LineMidpoint(LineExtendedParam.StartPoint, LineExtendedParam.EndPoint);
         }
 
-        public override Entity GetDXFEntity()
+        internal override Entity GetDXFEntity()
         {
             return new DXFLibrary.Line("0", LineExtendedParam.StartPoint.XWhole, LineExtendedParam.StartPoint.YWhole, LineExtendedParam.EndPoint.XWhole, LineExtendedParam.EndPoint.YWhole, OperationMode.ToColorCode());
         }

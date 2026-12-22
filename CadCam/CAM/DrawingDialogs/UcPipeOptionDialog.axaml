@@ -27,7 +27,7 @@
     <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right">
       <Button Name="btnBack" Classes="application-dialog" MinWidth="80" Margin="4,5,0,0" Content="{DynamicResource Back}" Click="OnBackClick" />
       <Button Name="btnNext" Classes="application-dialog" MinWidth="80" Margin="4,5,0,0" IsDefault="True" Content="{DynamicResource Next}" Click="OnNextClick" />
-      <Button Name="btnUpdate" Classes="application-dialog" MinWidth="80" Margin="4,5,0,0" IsDefault="True" Content="{DynamicResource Apply}" Click="btnUpdate_Click" />
+      <Button Name="btnUpdate" Classes="application-dialog" MinWidth="80" Margin="4,5,0,0" IsDefault="True" Content="{DynamicResource Apply}" Click="OnUpdateClick" />
       <Button Name="btnCancel" Classes="application-dialog" MinWidth="80" Margin="4,5,0,0" Content="{DynamicResource Cancel}" Click="OnCancelClick" />
     </WrapPanel>
     <TabControl Name="tabControl">

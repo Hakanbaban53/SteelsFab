@@ -9,7 +9,7 @@ namespace SteelsCAM.CadCam
     [SupportedOSPlatform("windows")]
     internal class ShortCutUtilExtended
     {
-        public static string smethod_0(string string_0)
+        public static string? Smethod_0(string string_0)
         {
             if (!string.Equals(Path.GetExtension(string_0), ".lnk", StringComparison.OrdinalIgnoreCase))
             {

@@ -2,7 +2,7 @@ using System.Diagnostics;
 
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
-    public class Section : Element
+    internal class Section : Element
     {
         public Section()
             : this(string.Empty)
@@ -11,14 +11,9 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
 
         public Section(string string2)
         {
-            data_0 = new Data(0, CommonEnums.eDXFSections.SECTION.ToString());
-            data_1 = new Data(0, CommonEnums.eDXFSections.ENDSEC.ToString());
-            _ = GroupValues.Add(new Data(2, string2));
-        }
-
-        public Section(string string2, bool bool0)
-            : base(string2)
-        {
+            data_0 = new DxfGroup(0, CommonEnums.eDXFSections.SECTION.ToString());
+            data_1 = new DxfGroup(0, CommonEnums.eDXFSections.ENDSEC.ToString());
+            _ = GroupValues.Add(new DxfGroup(2, string2));
         }
 
         public static Element? ReadSection(Reader reader0)
@@ -55,12 +50,9 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                     reader0.IncreaseCurrentLineNumberBy2();
                     return new Entities();
                 }
-                if (reader0.IsSectionByNextLine(CommonEnums.eDXFSections.OBJECTS))
-                {
-                    reader0.IncreaseCurrentLineNumberBy2();
-                    return new Objects(CommonEnums.eDXFSections.OBJECTS.ToString());
-                }
-                if (reader0.IsSectionByNextLine(CommonEnums.eDXFSections.THUMBNAILIMAGE) || reader0.IsSectionByNextLine(CommonEnums.eDXFSections.ACDSDATA))
+                if (reader0.IsSectionByNextLine(CommonEnums.eDXFSections.OBJECTS) ||
+                    reader0.IsSectionByNextLine(CommonEnums.eDXFSections.THUMBNAILIMAGE) ||
+                    reader0.IsSectionByNextLine(CommonEnums.eDXFSections.ACDSDATA))
                 {
                     while (!reader0.IsEndSection())
                     {

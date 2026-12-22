@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using SteelsCAM.DrawingGeometry;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public class ZoomWindowCommand : BaseCommand
     {
@@ -16,7 +16,7 @@ namespace SteelsCAM.CadCam.Command
                         Method0();
                         break;
                     case CommandEnums.CommandSenderType.MouseMove:
-                        method_1();
+                        Method_1();
                         break;
                     case CommandEnums.CommandSenderType.MouseUp:
                         Method2();
@@ -60,7 +60,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
         }
 
-        private void method_1()
+        private void Method_1()
         {
             if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2 && CurrentCanvas.SelectionRectangle != null)
             {

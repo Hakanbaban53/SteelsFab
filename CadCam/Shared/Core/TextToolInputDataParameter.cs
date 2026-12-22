@@ -2,11 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.Command;
-using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.CAD.Commands;
 
 namespace SteelsCAM.CadCam
 {
@@ -156,6 +155,7 @@ namespace SteelsCAM.CadCam
 
         public override void UpdateOriginalObjects(List<IDrawObject> shapesToUpdate, ICanvas iCurrentCanvas)
         {
+            ArgumentNullException.ThrowIfNull(shapesToUpdate);
             foreach (IDrawObject item in shapesToUpdate)
             {
                 TextParameter? textParameter = item.ShapeParam as TextParameter;

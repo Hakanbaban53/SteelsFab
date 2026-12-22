@@ -1104,7 +1104,7 @@ namespace SteelsCAM.CadCam
 
         public static double RotationAngle => Configuration.GetConfiguration().RotationAngle;
 
-        public static CommonEnums.MessageBoxResult ShowMessage(string text, string? title = null,
+        public static CommonEnums.MessageBoxResult ShowMessage(string? text, string? title = null,
             CommonEnums.MessageBoxButtons buttons = CommonEnums.MessageBoxButtons.Ok,
             CommonEnums.MessageBoxIcon icon = CommonEnums.MessageBoxIcon.None)
         {

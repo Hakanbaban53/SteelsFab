@@ -61,7 +61,7 @@ namespace SteelsCAM.CadCam
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.smethod_4(TextParam.Points);
+            return ScreenUtils.Smethod_4(TextParam.Points);
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
@@ -148,7 +148,7 @@ namespace SteelsCAM.CadCam
             return TextParam.FirstPoint;
         }
 
-        public override Entity GetDXFEntity()
+        internal override Entity GetDXFEntity()
         {
             return new DXFLibrary.Text(TextParam.Text.Replace('°'.ToString(), "%%d", StringComparison.Ordinal).Replace('Ø'.ToString(), "%%c"), TextParam.FourthPoint.XWhole, TextParam.FourthPoint.YWhole, TextParam.FontSize, TextParam.XScaleFactor, TextParam.Angle, TextParam.ObliqueAngle, "0", OperationMode.ToColorCode());
         }
@@ -211,7 +211,7 @@ namespace SteelsCAM.CadCam
             return text;
         }
 
-        public Entity GetDimensionDXFEntity()
+        internal Entity GetDimensionDXFEntity()
         {
             return new DXFLibrary.Text(TextParam.Text.Replace('°'.ToString(), "%%d", StringComparison.Ordinal).Replace('Ø'.ToString(), "%%c"), TextParam.FourthPoint.XWhole, TextParam.FourthPoint.YWhole, Math.Abs(TextParam.FourthPoint.YWhole - TextParam.FirstPoint.YWhole), TextParam.XScaleFactor, TextParam.Angle, TextParam.ObliqueAngle, "0", OperationMode.ToColorCode(), "SerifStyle");
         }

@@ -1,10 +1,11 @@
-namespace SteelsCAM.CadCam.Command
+using SteelsCAM.CadCam.CAD.Commands;
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public abstract class MarkingCommand(MarkingCommandArgs markingCommandArgs0) : BaseCommand
     {
         protected MarkingCommandArgs MarkingCommandArgs = markingCommandArgs0;
 
-        public static MarkingCommand CreateInstance(MarkingOptions markingOptions0, MarkingCommandArgs markingCommandArgs0)
+        public static MarkingCommand? CreateInstance(MarkingOptions markingOptions0, MarkingCommandArgs markingCommandArgs0)
         {
             MarkingCommand? result = null;
             System.ArgumentNullException.ThrowIfNull(markingCommandArgs0);

@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
@@ -12,8 +11,10 @@ using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
+using SteelsCAM.CadCam.CAD.Commands;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class TextCommandCAM : BaseCommand
     {
@@ -133,7 +134,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                     else
                     {
-                        method_1(CurrentCanvas as CamCanvas);
+                        Method_1(CurrentCanvas as CamCanvas);
                     }
                 }
             }
@@ -179,7 +180,7 @@ namespace SteelsCAM.CadCam.Command
             }
             else if (!(InputParam as TextToolInputData).IsPickLocationPoint)
             {
-                method_1(CurrentCanvas as CamCanvas);
+                Method_1(CurrentCanvas as CamCanvas);
             }
         }
 
@@ -241,7 +242,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        private void method_1(CamCanvas wpfcamCanvas_0)
+        private void Method_1(CamCanvas wpfcamCanvas_0)
         {
             if (InputParam is not TextToolInputData textToolInputData)
             {
@@ -430,7 +431,7 @@ namespace SteelsCAM.CadCam.Command
                 double num = camshapeTool_0.RotationAngle + camshapeTool_0.RotationAngleAdjusted;
                 camshapeTool_0.RotateShape(0.0 - num, camshapeTool_0.CenterOfGravityPoint);
                 UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(unitPoint_1, camshapeTool_0.CenterOfGravityPoint, 0.0 - num);
-                list_0 = method_12(rotatedPoint);
+                list_0 = Method_12(rotatedPoint);
                 if (list_0.IsNullOrEmpty())
                 {
                     return false;
@@ -543,7 +544,7 @@ namespace SteelsCAM.CadCam.Command
                 camshapeTool_1.RotateShape(0.0 - num2, camshapeTool_1.CenterOfGravityPoint);
                 UnitPoint unitPoint3 = new(camshapeTool_1.BoundingBox.Left, camshapeTool_1.BoundingBox.Top);
                 UnitPoint unitPoint_2 = unitPoint3 + unitPoint2;
-                List<CloseShapeTool>? list = method_12(unitPoint_2);
+                List<CloseShapeTool>? list = Method_12(unitPoint_2);
                 if (list.IsNullOrEmpty())
                 {
                     return null;
@@ -563,7 +564,7 @@ namespace SteelsCAM.CadCam.Command
             return list_1;
         }
 
-        private List<CloseShapeTool>? method_12(UnitPoint unitPoint_1)
+        private List<CloseShapeTool>? Method_12(UnitPoint unitPoint_1)
         {
             if (InputParam == null)
             {
@@ -717,10 +718,10 @@ namespace SteelsCAM.CadCam.Command
             }
             CanvasCommandHelper.PreparedData preparedData = new()
             {
-                sideShape = closeShapeTool_1,
-                sideBevelShape = closeShapeTool,
-                checkBothSideShapes = checkBothSideShapes,
-                shapeHasBottomBevel = flag
+                SideShape = closeShapeTool_1,
+                SideBevelShape = closeShapeTool,
+                CheckBothSideShapes = checkBothSideShapes,
+                ShapeHasBottomBevel = flag
             };
             CanvasCommandHelper.PreparedData outer = preparedData;
             CanvasCommandHelper.PreparedDataShape preparedDataShape = new()
@@ -733,7 +734,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 CanvasCommandHelper.PreparedDataShape preparedDataShape2 = list[num];
                 CanvasCommandHelper.PreparedData outer2 = preparedDataShape2.Outer;
-                switch (CanvasCommandHelper.CheckIntersection(closeShapeTool_1, closeShapeTool, outer2.sideShape, outer2.sideBevelShape, checkBothSideShapes, flag, outer2.checkBothSideShapes, outer2.shapeHasBottomBevel))
+                switch (CanvasCommandHelper.CheckIntersection(closeShapeTool_1, closeShapeTool, outer2.SideShape, outer2.SideBevelShape, checkBothSideShapes, flag, outer2.CheckBothSideShapes, outer2.ShapeHasBottomBevel))
                 {
                     case IntersectionDetectionHelper.IntersectionResult.NoIntersection:
                         markingFailtype_0 = MarkingFailtype.MarkingShapeIsOutOfShape;
@@ -743,7 +744,7 @@ namespace SteelsCAM.CadCam.Command
                         result = true;
                         foreach (CanvasCommandHelper.PreparedData item in preparedDataShape2.Inner)
                         {
-                            switch (CanvasCommandHelper.CheckIntersection(closeShapeTool_1, closeShapeTool, item.sideShape, item.sideBevelShape, checkBothSideShapes, flag, item.checkBothSideShapes, item.shapeHasBottomBevel))
+                            switch (CanvasCommandHelper.CheckIntersection(closeShapeTool_1, closeShapeTool, item.SideShape, item.SideBevelShape, checkBothSideShapes, flag, item.CheckBothSideShapes, item.ShapeHasBottomBevel))
                             {
                                 case IntersectionDetectionHelper.IntersectionResult.NoIntersection:
                                     markingFailtype_0 = MarkingFailtype.None;

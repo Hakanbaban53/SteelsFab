@@ -5,8 +5,9 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class AutomaticCommonCut : BaseCommand
     {
@@ -53,13 +54,13 @@ namespace SteelsCAM.CadCam.Command
         private void Method0()
         {
             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
-            Dictionary<CAMShapeTool, List<CommonCutType>> autoCommonCutShapes = CommonCutCommand.GetAutoCommonCutShapes(ShapeToCommonCut);
+            Dictionary<CAMShapeTool, List<CommonCutType>>? autoCommonCutShapes = CommonCutCommand.GetAutoCommonCutShapes(ShapeToCommonCut);
             if (autoCommonCutShapes == null || autoCommonCutShapes.Count == 0)
             {
                 return;
             }
             CAMShapeTool cAMShapeTool = autoCommonCutShapes.Keys.OrderByDescending(camshapeTool_2 => camshapeTool_2.CAMShapeParam.CommonCutObjects.Sum(idrawObject_0 => PolylineHelper.GetLength((idrawObject_0 as PolyLineTool).PolyLineParam.Points))).First();
-            Tuple<CAMShapeTool, List<CommonCutType>> tuple = method_1(cAMShapeTool, autoCommonCutShapes[cAMShapeTool]);
+            Tuple<CAMShapeTool, List<CommonCutType>> tuple = Method_1(cAMShapeTool, autoCommonCutShapes[cAMShapeTool]);
             CAMShapeTool item = tuple.Item1;
             item.UniqueID = IDrawObject.GenerateNewID("UID");
             string fileName = (string)(item.Data = ApplicationExtensions.GetUniqueGroupPartFileName());
@@ -71,7 +72,7 @@ namespace SteelsCAM.CadCam.Command
             CommonCutTypes = tuple.Item2;
         }
 
-        private static Tuple<CAMShapeTool, List<CommonCutType>> method_1(CAMShapeTool camshapeTool_2, List<CommonCutType> list_1)
+        private static Tuple<CAMShapeTool, List<CommonCutType>> Method_1(CAMShapeTool camshapeTool_2, List<CommonCutType> list_1)
         {
             UnitPoint unitPoint_0 = camshapeTool_2.BoundingBoxCenter;
             CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool_2.Clone();

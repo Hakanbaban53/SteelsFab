@@ -48,6 +48,7 @@ namespace SteelsCAM.CadCam.ImportExport
         public static List<CAngleData> CloneCAngleDataList(IReadOnlyList<CAngleData> list0)
         {
             List<CAngleData> list = [];
+            System.ArgumentNullException.ThrowIfNull(list0);
             foreach (CAngleData item in list0)
             {
                 list.Add(item.Clone());

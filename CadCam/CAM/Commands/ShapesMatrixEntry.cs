@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class ShapesMatrixEntry
     {
@@ -86,7 +86,7 @@ namespace SteelsCAM.CadCam.Command
             set;
         }
 
-        public ShapesMatrixEntry(UnitPoint unitPoint1, List<string> list3, CloseShapeTool closeShapeTool1, CAMShapeTool camshapeTool1, CommonCutType commonCutType1, List<string> list4)
+        public ShapesMatrixEntry(UnitPoint unitPoint1, List<string> list3, CloseShapeTool closeShapeTool1, CAMShapeTool camshapeTool1, CommonCutType commonCutType1, List<string>? list4)
         {
             ShapesMatrixEntry shapesMatrixEntry_0 = this;
             AllotedCenterPoint = unitPoint1;

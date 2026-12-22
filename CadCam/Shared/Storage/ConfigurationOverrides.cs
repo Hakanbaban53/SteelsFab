@@ -362,7 +362,7 @@ namespace SteelsCAM.CadCam
                 return field != null ? field.GetValue(target) : property.GetValue(target);
             }
 
-            public void Set(object target, object value)
+            public void Set(object target, object? value)
             {
                 if (field != null)
                 {

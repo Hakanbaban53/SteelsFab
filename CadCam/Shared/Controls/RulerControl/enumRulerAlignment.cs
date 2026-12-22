@@ -1,6 +1,6 @@
 namespace SteelsCAM.CadCam.Controls.RulerControl
 {
-    public enum enumRulerAlignment
+    public enum RulerAlignment
     {
         raTopOrLeft,
         raMiddle,

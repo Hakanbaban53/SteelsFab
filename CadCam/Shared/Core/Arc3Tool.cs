@@ -339,7 +339,7 @@ namespace SteelsCAM.CadCam
             return !(arc3Parameter.Radius < 1.0) ? ShapeFactory.CreateShape(CommonEnums.eShape.Arc3, arc3Parameter) : null;
         }
 
-        public override Entity GetDXFEntity()
+        internal override Entity GetDXFEntity()
         {
             return Arc3Param.Direction == CommonEnums.eArc3PDirection.kCCW
                 ? new DXFLibrary.Arc(Arc3Param.CenterPoint.XWhole, Arc3Param.CenterPoint.YWhole, Arc3Param.Radius, Arc3Param.StartAngle, Arc3Param.EndAngle, "0", OperationMode.ToColorCode())

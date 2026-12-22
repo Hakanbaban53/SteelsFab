@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class FrmPropertyGridDialog : Window
     {
-        private readonly PropertyGridForm form;
+        private readonly PropertyGridForm? form;
 
         public FrmPropertyGridDialog()
         {

@@ -1748,7 +1748,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             ArgumentNullException.ThrowIfNull(leadPoint0);
             ArgumentNullException.ThrowIfNull(ienumerable0);
-            IReadOnlyList<CAMShapeTool> nestedShapes = ienumerable0 as IReadOnlyList<CAMShapeTool> ?? ienumerable0.ToArray();
+            IReadOnlyList<CAMShapeTool> nestedShapes = ienumerable0 as IReadOnlyList<CAMShapeTool> ?? [.. ienumerable0];
             bool isLeadInAsArcSelected = leadPoint0.IsLeadInAsArcSelected;
             bool isLeadOutAsArcSelected = leadPoint0.IsLeadOutAsArcSelected;
             bool isLeadInAsArcSelected2 = leadPoint0.IsLeadInAsArcSelected;
@@ -3142,7 +3142,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             ArgumentNullException.ThrowIfNull(leadPoint0);
             ArgumentNullException.ThrowIfNull(ienumerable0);
-            IReadOnlyList<CAMShapeTool> nestedShapes = ienumerable0 as IReadOnlyList<CAMShapeTool> ?? ienumerable0.ToArray();
+            IReadOnlyList<CAMShapeTool> nestedShapes = ienumerable0 as IReadOnlyList<CAMShapeTool> ?? [.. ienumerable0];
             bool isLeadInAsArcSelected = leadPoint0.IsLeadInAsArcSelected;
             bool isLeadOutAsArcSelected = leadPoint0.IsLeadOutAsArcSelected;
             bool isLeadInAsArcSelected2 = leadPoint0.IsLeadInAsArcSelected;

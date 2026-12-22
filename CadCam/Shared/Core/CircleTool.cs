@@ -99,7 +99,7 @@ namespace SteelsCAM.CadCam
             return CircleParam.CenterPoint;
         }
 
-        public override Entity GetDXFEntity()
+        internal override Entity GetDXFEntity()
         {
             return new DXFLibrary.Circle(CircleParam.CenterPoint.XWhole, CircleParam.CenterPoint.YWhole, CircleParam.Radius, "0", OperationMode.ToColorCode());
         }

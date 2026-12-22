@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         public bool DoUndo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            return method_1(canvas.DataModel);
+            return Method_1(canvas.DataModel);
         }
 
         public bool DoRedo(ICanvas canvas)
@@ -35,7 +35,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             return false;
         }
 
-        private bool method_1(IModel imodel_0)
+        private bool Method_1(IModel imodel_0)
         {
             if (!_ImageToolIds.IsNullOrEmpty())
             {

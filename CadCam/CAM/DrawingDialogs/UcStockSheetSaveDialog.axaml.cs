@@ -79,7 +79,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             RectangleF rectangleF_ = new(0.0, 0.0, _SelectedStockSheetInfo.Width, _SelectedStockSheetInfo.Height);
             _ = _SelectedStockSheetInfo.UsedPortionInfo;
             Method2(_SelectedStockSheetInfo.UsedPortionInfo, CommonEnums.eFlipType.YFlip, rectangleF_);
-            method_1(_SelectedStockSheetInfo.RemnantMarkingTexts, CommonEnums.eFlipType.YFlip, rectangleF_);
+            Method_1(_SelectedStockSheetInfo.RemnantMarkingTexts, CommonEnums.eFlipType.YFlip, rectangleF_);
             imgPrev.Invalidate();
         }
 
@@ -87,7 +87,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             RectangleF rectangleF_ = new(0.0, 0.0, _SelectedStockSheetInfo.Width, _SelectedStockSheetInfo.Height);
             Method2(_SelectedStockSheetInfo.UsedPortionInfo, CommonEnums.eFlipType.XFlip, rectangleF_);
-            method_1(_SelectedStockSheetInfo.RemnantMarkingTexts, CommonEnums.eFlipType.XFlip, rectangleF_);
+            Method_1(_SelectedStockSheetInfo.RemnantMarkingTexts, CommonEnums.eFlipType.XFlip, rectangleF_);
             imgPrev.Invalidate();
         }
 
@@ -123,7 +123,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 return;
             }
-            List<TextMarkTool> list = imgPrev.RemnantTextTools ?? UcStockSheetImage.GetRemnantTextTools(list_0);
+            List<TextMarkTool>? list = imgPrev.RemnantTextTools ?? UcStockSheetImage.GetRemnantTextTools(list_0);
             if (list.IsNullOrEmpty())
             {
                 return;
@@ -139,14 +139,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             imgPrev.RemnantTextTools = list;
         }
 
-        private void method_1(List<RemnantTextMarkInfo> list_0, CommonEnums.eFlipType eFlipType_0, RectangleF rectangleF_0)
+        private void Method_1(List<RemnantTextMarkInfo> list_0, CommonEnums.eFlipType eFlipType_0, RectangleF rectangleF_0)
         {
             if (list_0.IsNullOrEmpty())
             {
                 return;
             }
             double axisForFlip = MirrorHelper.GetAxisForFlip(eFlipType_0, rectangleF_0);
-            List<TextMarkTool> list = imgPrev.RemnantTextTools ?? UcStockSheetImage.GetRemnantTextTools(list_0);
+            List<TextMarkTool>? list = imgPrev.RemnantTextTools ?? UcStockSheetImage.GetRemnantTextTools(list_0);
             if (list.IsNullOrEmpty())
             {
                 return;

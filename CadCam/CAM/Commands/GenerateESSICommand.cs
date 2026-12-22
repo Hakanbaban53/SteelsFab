@@ -7,12 +7,12 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Toolpaths;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.Data;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Commands
 {
@@ -1192,7 +1192,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         List<IDrawObject> drawObjects = leadPoint2.DrawObjects;
                         bool flag5 = false;
                         bool bool_ = true;
-                        List<IDrawObject> middleLoopObjects = LoopHelper.GetMiddleLoopObjects(drawObjects);
+                        List<IDrawObject>? middleLoopObjects = LoopHelper.GetMiddleLoopObjects(drawObjects);
                         if (middleLoopObjects.IsNullOrEmpty())
                         {
                             bool_ = false;
@@ -1768,7 +1768,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     List<IDrawObject> drawObjects2 = leadPoint2.DrawObjects;
                     bool flag7;
                     bool bool_2 = true;
-                    List<IDrawObject> middleLoopObjects2 = LoopHelper.GetMiddleLoopObjects(drawObjects2);
+                    List<IDrawObject>? middleLoopObjects2 = LoopHelper.GetMiddleLoopObjects(drawObjects2);
                     if (middleLoopObjects2.IsNullOrEmpty())
                     {
                         bool_2 = false;

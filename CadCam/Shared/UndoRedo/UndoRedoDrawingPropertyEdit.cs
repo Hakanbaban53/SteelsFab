@@ -52,7 +52,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         public bool DoRedo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            bool result = method_1(canvas.DataModel);
+            bool result = Method_1(canvas.DataModel);
             canvas.DataModel.UpdateRTree();
             return result;
         }
@@ -85,7 +85,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             return true;
         }
 
-        private bool method_1(IModel imodel_0)
+        private bool Method_1(IModel imodel_0)
         {
             using List<ParameterePair>.Enumerator enumerator = ParameterePairs.GetEnumerator();
             while (enumerator.MoveNext())

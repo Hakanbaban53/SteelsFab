@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
         }
 
-        internal FrmMessageBoxExtended(DialogMessage message, string caption)
+        internal FrmMessageBoxExtended(DialogMessage message, string? caption)
         {
             InitializeComponent();
             Title = caption;

@@ -7,8 +7,9 @@ using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class ToggleCuttingDirectionCommand : BaseCommand
     {
@@ -64,11 +65,15 @@ namespace SteelsCAM.CadCam.Command
 
         private async Task ToggleAt(ICanvas icanvas_0, UnitPoint unitPoint_1)
         {
-            CamCanvas? wPFCamCanvas = icanvas_0 as CamCanvas;
+            if (icanvas_0 is not CamCanvas wPFCamCanvas)
+            {
+                return;
+            }
+
             try
             {
                 RemnantTool? remnantTool = null;
-                ShapeFinder.Class2133? @class = ShapeFinder.smethod_9(wPFCamCanvas, unitPoint_1);
+                ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(wPFCamCanvas, unitPoint_1);
                 if (@class == null)
                 {
                     remnantTool = RemnantHelper.Smethod34(wPFCamCanvas, unitPoint_1);
@@ -91,7 +96,7 @@ namespace SteelsCAM.CadCam.Command
                         return;
                     }
 
-                    LeadHelper.smethod_4(bool_2: false, bool_3: true);
+                    LeadHelper.Smethod_4(bool_2: false, bool_3: true);
                     LeadHelper.InitializeLeadValidationParameters(wPFCamCanvas);
                     await ChangeCuttingDirection(selectedLeadPoint, iDrawObject_, cAMShapeTool_, wPFCamCanvas, boolean_, unitPoint_1, @class.BevelCuttingType_0).ConfigureAwait(false);
                 }
@@ -105,7 +110,7 @@ namespace SteelsCAM.CadCam.Command
                         return;
                     }
 
-                    LeadHelper.smethod_4(bool_2: false, bool_3: true);
+                    LeadHelper.Smethod_4(bool_2: false, bool_3: true);
                     LeadHelper.InitializeLeadValidationParameters(wPFCamCanvas);
                     Method2(leadPointBasedOnLeadDrawingObjects, remnantTool, wPFCamCanvas, unitPoint_1);
                 }
@@ -476,7 +481,7 @@ namespace SteelsCAM.CadCam.Command
                     LeadPoint leadPoint_ = cutEdgeNotCutEdgeLeadPoint;
                     if (!CutEdgeNotCutEdgeCloseShapeLeadPoint.IsValidLeadPoints(cutEdgeNotCutEdgeLeadPoint.OriginalSideCloseShape, ref leadPoint_, leadPoint_.IsOuterLead ? (!leadPoint_.IsOuterLead) : leadPoint_.IsOuterLead))
                     {
-                        LeadHelper.smethod_4(bool_2: true);
+                        LeadHelper.Smethod_4(bool_2: true);
                     }
                 }
                 cutEdgeNotCutEdgeCloseShapeLeadPoint.LeadInPoint = cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints.First().LeadInPoint;
@@ -620,7 +625,7 @@ namespace SteelsCAM.CadCam.Command
             }
             if (flag3 && originalSideCloseShape.IsOuterShape)
             {
-                flag = LeadPoint.smethod_3(originalSideCloseShape);
+                flag = LeadPoint.Smethod_3(originalSideCloseShape);
             }
             if (flag3 && !flag)
             {

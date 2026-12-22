@@ -1,6 +1,6 @@
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
-    public class Entities : Section
+    internal class Entities : Section
     {
         public Entities()
             : base(CommonEnums.eDXFSections.ENTITIES.ToString())

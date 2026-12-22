@@ -6,9 +6,9 @@ using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.ImportExport;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.Simulator;
 using Xunit;
+using SteelsCAM.CadCam.CAM.Commands;
 
 namespace SteelsCAM.Tests
 {
@@ -36,7 +36,7 @@ namespace SteelsCAM.Tests
             {
                 string path = Path.Combine(folder.FullName, "legacy" + extension);
                 File.WriteAllText(path, LegacyTriangle);
-                LineTool[] edges = [.. Class2453.smethod_0(path).Open(path).Cast<LineTool>()];
+                LineTool[] edges = [.. Class2453.Smethod_0(path).Open(path).Cast<LineTool>()];
                 Assert.Equal(3, edges.Length);
                 Assert.Equal((10d, 20d), (edges[0].LineParam.StartPoint.XWhole, edges[0].LineParam.StartPoint.YWhole));
                 Assert.Equal(edges[0].LineParam.StartPoint, edges[^1].LineParam.EndPoint);

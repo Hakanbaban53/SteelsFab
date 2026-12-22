@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class UcRoundedCornerInputDialog : PropertyDialogPanel
     {
         [field: CompilerGenerated]
-        private DistanceInputParam _DistanceInputParam
+        private DistanceInputParam DistanceInputParam
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -22,12 +22,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public UcRoundedCornerInputDialog(DistanceInputParam distanceInputParam1) : this()
         {
-            _DistanceInputParam = distanceInputParam1;
+            DistanceInputParam = distanceInputParam1;
         }
 
         private void UserControlBase_Loaded(object sender, RoutedEventArgs e)
         {
-            DataContext = _DistanceInputParam;
+            DataContext = DistanceInputParam;
             FocusControl(txtRadius);
         }
 

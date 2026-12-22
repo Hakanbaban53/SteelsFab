@@ -52,7 +52,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static AppThemeMode ParseMode(object value)
+        private static AppThemeMode ParseMode(object? value)
         {
             return value switch
             {
@@ -94,7 +94,10 @@ namespace SteelsCAM.CadCam
             }
 
             application.ActualThemeVariantChanged -= OnThemeChanged;
-            _ = application.Resources.MergedDictionaries.Remove(palette);
+            if (palette != null)
+            {
+                _ = application.Resources.MergedDictionaries.Remove(palette);
+            }
             application = null;
             palette = null;
         }
@@ -109,7 +112,10 @@ namespace SteelsCAM.CadCam
             SaveMode(UserSettingsPaths.ThemePreference, mode, ApplicationPaths.HasProfileOverride);
 
             Mode = mode;
-            application.RequestedThemeVariant = GetRequestedVariant(mode);
+            if (application != null)
+            {
+                application.RequestedThemeVariant = GetRequestedVariant(mode);
+            }
         }
 
         internal static ThemeVariant GetRequestedVariant(AppThemeMode mode)
@@ -144,14 +150,19 @@ namespace SteelsCAM.CadCam
 
         private static void OnThemeChanged(object? sender, EventArgs args)
         {
-            bool dark = application.ActualThemeVariant == ThemeVariant.Dark;
+            if (application is not { } app)
+            {
+                return;
+            }
+
+            bool dark = app.ActualThemeVariant == ThemeVariant.Dark;
             if (palette != null && IsDark == dark)
             {
                 return;
             }
 
             ResourceDictionary next = CreatePalette(dark);
-            IList<IResourceProvider> dictionaries = application.Resources.MergedDictionaries;
+            IList<IResourceProvider> dictionaries = app.Resources.MergedDictionaries;
             if (palette == null)
             {
                 dictionaries.Add(next);

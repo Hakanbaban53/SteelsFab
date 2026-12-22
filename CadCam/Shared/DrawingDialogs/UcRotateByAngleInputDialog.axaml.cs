@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class UcRotateByAngleInputDialog : PropertyDialogPanel
     {
         [field: CompilerGenerated]
-        private Rotation _Rotation
+        private Rotation Rotation
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -22,12 +22,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public UcRotateByAngleInputDialog(Rotation rotation1) : this()
         {
-            _Rotation = rotation1;
+            Rotation = rotation1;
         }
 
         private void UcTextToolsInputDialog_Loaded(object sender, RoutedEventArgs e)
         {
-            DataContext = _Rotation;
+            DataContext = Rotation;
             FocusControl(txtAngle);
         }
 

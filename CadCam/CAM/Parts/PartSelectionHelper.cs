@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.DrawingGeometry;
+using SteelsCAM.CadCam.CAM.Commands;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam
 {
@@ -40,10 +41,11 @@ namespace SteelsCAM.CadCam
                 }
                 Envelope envelope = new(rectangleF0.X, rectangleF0.Y, rectangleF0.Right, rectangleF0.Bottom);
                 Envelope envelope2 = idrawObject_0.GetEnvelope();
-                if (RTreeExternalSearchMethods.IsDrawObjectIntersectsWithEnvelope(idrawObject_0, envelope) || envelope.method_1(envelope2))
+                if (RTreeExternalSearchMethods.IsDrawObjectIntersectsWithEnvelope(idrawObject_0, envelope) || envelope.Method_1(envelope2))
                 {
                     if (!list1.Any(drawObject => drawObject.Id == idrawObject_0.Id))
                     {
+                        System.ArgumentNullException.ThrowIfNull(list1);
                         list1.Add(idrawObject_0);
                     }
                     else

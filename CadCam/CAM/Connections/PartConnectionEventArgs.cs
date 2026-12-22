@@ -9,7 +9,7 @@ namespace SteelsCAM.CadCam
         public List<object> PartData { get; set; } = [];
 
         [field: CompilerGenerated]
-        public CAMShapeTool ConnectedShape
+        public CAMShapeTool? ConnectedShape
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

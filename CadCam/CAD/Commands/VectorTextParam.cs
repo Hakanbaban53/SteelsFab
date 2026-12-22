@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace SteelsCAM.CadCam.Command.CommandParameter
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     [Description("Expand to see the Text String")]
     [TypeConverter(typeof(OrderedPropertyObjectConverter))]

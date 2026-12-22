@@ -18,7 +18,7 @@ namespace SteelsCAM.CadCam.ImportExport
             IndexedCAnglePair = [];
         }
 
-        internal void method_0(int int_0, CAngleData cangleData_0)
+        internal void Method_0(int int_0, CAngleData cangleData_0)
         {
             _ = IndexedCAnglePair.TryAdd(int_0, cangleData_0);
         }

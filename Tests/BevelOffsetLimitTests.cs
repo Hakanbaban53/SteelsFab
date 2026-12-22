@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Threading;
 using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.ShapeHelpers;
 using Xunit;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.Tests
 {

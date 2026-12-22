@@ -112,7 +112,7 @@ namespace SteelsCAM.CadCam
                 : RectangleHelper.RectangleCenterPoint(RectangleHelper.GetBoundingRectangleLight(InsertParam.InsertObjects));
         }
 
-        public Block GetDXFBlock()
+        internal Block GetDXFBlock()
         {
             Block block = new();
             block.SetName("*U" + int_0);
@@ -122,11 +122,11 @@ namespace SteelsCAM.CadCam
             {
                 _ = block.AddChild(insertObject.GetDXFEntity());
             }
-            block.data_1 = new DXFLibrary.Data(0, CommonEnums.eDXFSections.ENDBLK);
+            block.data_1 = new DXFLibrary.DxfGroup(0, CommonEnums.eDXFSections.ENDBLK);
             return block;
         }
 
-        public override Entity GetDXFEntity()
+        internal override Entity GetDXFEntity()
         {
             int_0++;
             string string_ = "*U" + int_0;

@@ -5,7 +5,7 @@ using SteelsCAM.Localization;
 
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
-    public class Header : Section
+    internal class Header : Section
     {
         private static readonly int[] SupportedGroupCodes = [999, 10, 20, 30, 70];
 

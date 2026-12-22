@@ -10,7 +10,7 @@ namespace SteelsCAM.CadCam
     {
         private static double double_2;
 
-        public static Quadrant? DistributeDrawingObjectsAccordingToQuadrants(double double3, List<QuadrantDrawingObject>? list0)
+        public static Quadrant? DistributeDrawingObjectsAccordingToQuadrants(double double3, IReadOnlyList<QuadrantDrawingObject>? list0)
         {
             if (list0.IsNullOrEmpty())
             {
@@ -27,10 +27,6 @@ namespace SteelsCAM.CadCam
                 return null;
             }
             Quadrant quadrant = new(unitPoint, rectangleF);
-            if (quadrant == null)
-            {
-                return null;
-            }
             double_2 = double3;
             quadrant.SetSmallestQuadrantSize(Smethod0(rectangleF));
             Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> dictionary = Smethod3(unitPoint, list0, quadrant.GetQuadrantBoundingBoxes(), quadrant.GetInnerQuadrantLines(), quadrant.GetOuterQuadrantLines());
@@ -103,7 +99,7 @@ namespace SteelsCAM.CadCam
             return !dictionary_0.IsNullOrEmpty() && dictionary_0.Any(keyValuePair_0 => !keyValuePair_0.Value.IsNullOrEmpty());
         }
 
-        private static Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> Smethod3(UnitPoint unitPoint_0, List<QuadrantDrawingObject> list_0, List<RectangleF> list_1, List<LineTool> list_2, List<List<LineTool>> list_3)
+        private static Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> Smethod3(UnitPoint unitPoint_0, IReadOnlyList<QuadrantDrawingObject> list_0, List<RectangleF> list_1, List<LineTool> list_2, List<List<LineTool>> list_3)
         {
             int count = list_0.Count;
             bool[] bool_0 = new bool[count];
@@ -320,13 +316,13 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static RectangleF Smethod10(List<QuadrantDrawingObject> list_0)
+        private static RectangleF Smethod10(IReadOnlyList<QuadrantDrawingObject>? list_0)
         {
-            if (list_0.IsNullOrEmpty())
+            if (list_0 is not { Count: > 0 })
             {
                 return RectangleF.Empty;
             }
-            RectangleF rectangleF = list_0.First().BoundingBox;
+            RectangleF rectangleF = list_0[0].BoundingBox;
             for (int i = 1; i < list_0.Count; i++)
             {
                 RectangleF boundingBox = list_0[i].BoundingBox;

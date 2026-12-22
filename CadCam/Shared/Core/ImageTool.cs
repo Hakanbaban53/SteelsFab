@@ -134,7 +134,7 @@ namespace SteelsCAM.CadCam
             ImageParameter.Scale(unitPoint0, double0, double1);
         }
 
-        public override Entity? GetDXFEntity()
+        internal override Entity? GetDXFEntity()
         {
             return null;
         }
@@ -298,11 +298,11 @@ namespace SteelsCAM.CadCam
             target.DrawAvaloniaLayer(drawing, float_0);
             if (outline != null)
             {
-                method_1(target, canvas);
+                Method_1(target, canvas);
             }
         }
 
-        private void method_1(CanvasRenderTarget target, ICanvas canvas)
+        private void Method_1(CanvasRenderTarget target, ICanvas canvas)
         {
             if (canvas.Type != CommonEnums.CanvasType.CAD)
             {

@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam
         {
             foreach (IDrawObject @object in layerToDraw.Objects)
             {
-                @object.DrawDx(renderTarget, drawingCanvas);
+                @object.DrawDx(RenderTarget, DrawingCanvas);
             }
         }
 

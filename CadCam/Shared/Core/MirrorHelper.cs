@@ -58,7 +58,7 @@ namespace SteelsCAM.CadCam
                         if (cAMShapeTool2 != null)
                         {
                             bool bool_;
-                            if ((bool_ = !list.Contains(cAMShapeTool2.CommoncutGroupId)) && cAMShapeTool2.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && !CutEdgeNotCutEdgeHelper.smethod_3(cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer))
+                            if ((bool_ = !list.Contains(cAMShapeTool2.CommoncutGroupId)) && cAMShapeTool2.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && !CutEdgeNotCutEdgeHelper.Smethod_3(cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer))
                             {
                                 list.Add(cAMShapeTool2.CommoncutGroupId);
                             }
@@ -67,7 +67,7 @@ namespace SteelsCAM.CadCam
                             {
                                 LeadHelper.Smethod92(wpfcamCanvas0, wpfcamCanvas0.ToolPath, mirroredLeadPoints.Item2, bool_2: false);
                             }
-                            else if (!list.Contains(cAMShapeTool2.CommoncutGroupId) || CutEdgeNotCutEdgeHelper.smethod_3(cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer))
+                            else if (!list.Contains(cAMShapeTool2.CommoncutGroupId) || CutEdgeNotCutEdgeHelper.Smethod_3(cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer))
                             {
                                 wpfcamCanvas0.ToolPath.DeleteAllLeadsOfCamShape(cAMShapeTool2);
                             }
@@ -313,6 +313,7 @@ namespace SteelsCAM.CadCam
 
         public static void MirrorDrawingObjects(double double0, IReadOnlyList<IDrawObject> list0, CommonEnums.eFlipType eFlipType0)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             foreach (IDrawObject item in list0)
             {
                 MirrorDrawingObject(double0, eFlipType0, item);
@@ -350,11 +351,11 @@ namespace SteelsCAM.CadCam
                     }
                 }
             }
-            else if (idrawObject0 is ArcTool)
+            else if (idrawObject0 is ArcTool arcTool2)
             {
                 UnitPoint[] array = idrawObject0.ShapeParam.Points;
                 UnitPoint[] array2 = new UnitPoint[array.Length];
-                ArcTool? arcTool = idrawObject0 as ArcTool;
+                ArcTool? arcTool = arcTool2;
                 if (arcTool.ArcParam.ClockWise)
                 {
                     array = [.. array.Reverse()];
@@ -485,7 +486,7 @@ namespace SteelsCAM.CadCam
                     {
                         continue;
                     }
-                    if (LeadPoint.smethod_4(leadPoint) && leadPoint is OuterCloseShapeLeadPoint)
+                    if (LeadPoint.Smethod_4(leadPoint) && leadPoint is OuterCloseShapeLeadPoint)
                     {
                         LeadPoint leadPoint5 = OuterCloseShapeLeadPoint.MirrorOuterCloseShapeLeadPoint(camshapeTool0, camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer, configurationSettings, list0);
                         if (leadPoint5 != null)
@@ -503,7 +504,7 @@ namespace SteelsCAM.CadCam
                     {
                         num2 = 3.0;
                     }
-                    LeadPoint? leadPoint6 = LeadHelper.smethod_6(leadPoint, camshapeTool0, mirroredPoint, toolPath, num2, bool_2: false, list0, leadPointValidityInput_);
+                    LeadPoint? leadPoint6 = LeadHelper.Smethod_6(leadPoint, camshapeTool0, mirroredPoint, toolPath, num2, bool_2: false, list0, leadPointValidityInput_);
                     if (leadPoint6 == null)
                     {
                         return result;
@@ -648,7 +649,7 @@ namespace SteelsCAM.CadCam
                         {
                             num3 = 3.0;
                         }
-                        LeadPoint? leadPoint13 = LeadHelper.smethod_6(leadPoint9, camshapeTool0, mirroredPoint2, toolPath, num3, bool_2: true, [], leadPointValidityInput_2);
+                        LeadPoint? leadPoint13 = LeadHelper.Smethod_6(leadPoint9, camshapeTool0, mirroredPoint2, toolPath, num3, bool_2: true, [], leadPointValidityInput_2);
                         if (leadPoint13 == null)
                         {
                             return result;

@@ -9,7 +9,7 @@ using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
-namespace SteelsCAM.CadCam.Command.CommandHelper
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public static class MarkingCommandOptionHelper
     {
@@ -28,6 +28,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
                     case MarkingOptions.MarkDrillingPoint:
                         {
                             CamCanvas? wPFCamCanvas3 = icanvas0 as CamCanvas;
+                            ArgumentNullException.ThrowIfNull(dictionary0);
                             foreach (KeyValuePair<string, List<MappedData>> item in dictionary0)
                             {
                                 string string_2 = item.Key;
@@ -220,6 +221,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
                     case MarkingOptions.MarkDrillingPoint:
                     case MarkingOptions.PierceDrillingPoint:
                         {
+                            ArgumentNullException.ThrowIfNull(list0);
                             foreach (IDrawObject item in list0)
                             {
                                 dictionary = [];
@@ -295,6 +297,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
                                     {
                                         Predicate<IDrawObject>? predicate = null;
                                         IDrawObject idrawObject_0 = enumerator2.Current;
+                                        ArgumentNullException.ThrowIfNull(icanvas0);
                                         List<IDrawObject> activeDrawingObjects = icanvas0.DataModel.ActiveDrawingObjects;
                                         predicate = drawObject => drawObject.Id.Equals(idrawObject_0.Id, StringComparison.Ordinal);
                                         int index = activeDrawingObjects.FindIndex(predicate);
@@ -450,11 +453,11 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
             return list2;
         }
 
-        public static IDrawObject CreateShapeWithOperationType(IDrawObject idrawObject0, CommonEnums.eOperationMode eOperationMode0, bool bool0)
+        public static IDrawObject? CreateShapeWithOperationType(IDrawObject idrawObject0, CommonEnums.eOperationMode eOperationMode0, bool bool0)
         {
             ArgumentNullException.ThrowIfNull(idrawObject0);
             CircleParameter? circleParameter = idrawObject0.ShapeParam as CircleParameter;
-            IDrawObject drawObject = ShapeFactory.smethod_0(CommonEnums.eShape.Point, circleParameter.CenterPoint);
+            IDrawObject drawObject = ShapeFactory.Smethod_0(CommonEnums.eShape.Point, circleParameter.CenterPoint);
             if (drawObject == null)
             {
                 return null;
@@ -488,6 +491,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
             IList<IUndoRedoBase> allMarkingCommandsFromUndoRedoBunch = icanvas0.DataModel.UndoRedoBuffer.GetAllMarkingCommandsFromUndoRedoBunch();
             Dictionary<UndoRedoAddMarkingOption, List<string>> dictionary = [];
             List<string> list = [];
+            ArgumentNullException.ThrowIfNull(list0);
             foreach (IDrawObject idrawObject_0 in list0)
             {
                 List<IUndoRedoBase> list2 = [.. allMarkingCommandsFromUndoRedoBunch.Reverse()];
@@ -569,7 +573,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
             }
         }
 
-        public static void FindAndPeformRevertMarkingForCam(ICanvas icanvas0, bool bool0, List<Tuple<string, List<IDrawObject>>> list0)
+        public static void FindAndPeformRevertMarkingForCam(ICanvas icanvas0, bool bool0, IReadOnlyList<Tuple<string, List<IDrawObject>>> list0)
         {
             if (!HasAnyHoleFound(list0))
             {
@@ -577,6 +581,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
             }
             try
             {
+                ArgumentNullException.ThrowIfNull(list0);
                 foreach (Tuple<string, List<IDrawObject>> item2 in list0)
                 {
                     string string_0 = item2.Item1;
@@ -894,6 +899,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
 
         public static void IgnoreAlreadyPredefineMarkingShapes(IReadOnlyList<Tuple<string, List<IDrawObject>>> list0)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             foreach (Tuple<string, List<IDrawObject>> item in list0)
             {
                 for (int i = 0; i < item.Item2.Count; i++)
@@ -918,6 +924,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
             {
                 return true;
             }
+            ArgumentNullException.ThrowIfNull(list0);
             foreach (Tuple<string, List<IDrawObject>> item in list0)
             {
                 string string_0 = item.Item1;
@@ -937,7 +944,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
                 {
                     continue;
                 }
-                LeadPoint leadPoint = wPFCamCanvas.ToolPath.FindLeadPointByCloseShapeID(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.Id);
+                LeadPoint? leadPoint = wPFCamCanvas.ToolPath.FindLeadPointByCloseShapeID(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.Id);
                 if (leadPoint != null)
                 {
                     bool0 = true;
@@ -959,7 +966,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
                         flag2 = true;
                         flag = false;
                     }
-                    LeadPoint leadPoint2 = wPFCamCanvas.ToolPath.FindLeadPointByCloseShapeID(drawObject.Id);
+                    LeadPoint? leadPoint2 = wPFCamCanvas.ToolPath.FindLeadPointByCloseShapeID(drawObject.Id);
                     if (leadPoint2 != null)
                     {
                         bool0 = true;
@@ -982,6 +989,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
             {
                 return true;
             }
+            ArgumentNullException.ThrowIfNull(list0);
             foreach (Tuple<string, List<IDrawObject>> item in list0)
             {
                 Func<CAMShapeTool, bool>? func = null;
@@ -993,7 +1001,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
                 {
                     continue;
                 }
-                LeadPoint leadPoint = wPFCamCanvas.ToolPath.FindLeadPointByCloseShapeID(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.Id);
+                LeadPoint? leadPoint = wPFCamCanvas.ToolPath.FindLeadPointByCloseShapeID(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.Id);
                 if (leadPoint != null)
                 {
                     bool0 = true;
@@ -1016,7 +1024,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
                         flag2 = true;
                         flag = false;
                     }
-                    LeadPoint leadPoint2 = wPFCamCanvas.ToolPath.FindLeadPointByCloseShapeID(drawObject.Id);
+                    LeadPoint? leadPoint2 = wPFCamCanvas.ToolPath.FindLeadPointByCloseShapeID(drawObject.Id);
                     if (leadPoint2 != null)
                     {
                         bool0 = true;
@@ -1029,7 +1037,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
             return !flag || flag2;
         }
 
-        public static bool HasAnyHoleFound(List<Tuple<string, List<IDrawObject>>> list0)
+        public static bool HasAnyHoleFound(IReadOnlyList<Tuple<string, List<IDrawObject>>> list0)
         {
             return list0.Any(tuple_0 => tuple_0.Item2.Count != 0);
         }

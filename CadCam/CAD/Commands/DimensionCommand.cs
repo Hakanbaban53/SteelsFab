@@ -5,8 +5,9 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class DimensionCommand : BaseCommand
     {
@@ -52,6 +53,12 @@ namespace SteelsCAM.CadCam.Command
                     break;
                 case CommandEnums.CommandType.DimensionVertical:
                     DimensionType = CommonEnums.DimensionType.Vertical;
+                    break;
+                case CommandEnums.CommandType.DimensionDiagonal or CommandEnums.CommandType.MirrorHorizontal or
+                    CommandEnums.CommandType.MirroVertical or CommandEnums.CommandType.RemnantAuto or
+                    CommandEnums.CommandType.RemnantManual or CommandEnums.CommandType.RemnantDelete or
+                    CommandEnums.CommandType.RemnantDeleteAll or CommandEnums.CommandType.RemnantSave:
+                default:
                     break;
             }
         }
@@ -277,7 +284,7 @@ namespace SteelsCAM.CadCam.Command
                         case CommonEnums.DimensionType.Vertical:
                         case CommonEnums.DimensionType.Align:
                             {
-                                IDrawObject? drawObject3 = method_1(unitPoint);
+                                IDrawObject? drawObject3 = Method_1(unitPoint);
                                 if (drawObject3 != null)
                                 {
                                     string_0 = drawObject3.Id;
@@ -292,7 +299,7 @@ namespace SteelsCAM.CadCam.Command
                             }
                         case CommonEnums.DimensionType.Angular:
                             {
-                                IDrawObject? drawObject2 = method_1(unitPoint);
+                                IDrawObject? drawObject2 = Method_1(unitPoint);
                                 if (drawObject2 != null)
                                 {
                                     string_0 = drawObject2.Id;
@@ -309,7 +316,7 @@ namespace SteelsCAM.CadCam.Command
                             }
                         case CommonEnums.DimensionType.Diameter:
                             {
-                                IDrawObject? drawObject = method_1(unitPoint);
+                                IDrawObject? drawObject = Method_1(unitPoint);
                                 if (drawObject != null)
                                 {
                                     if (drawObject.ObjectType is not CommonEnums.eShape.Arc and not CommonEnums.eShape.Curve and not CommonEnums.eShape.Circle)
@@ -338,7 +345,7 @@ namespace SteelsCAM.CadCam.Command
                         case CommonEnums.DimensionType.Vertical:
                         case CommonEnums.DimensionType.Align:
                             {
-                                IDrawObject? drawObject5 = method_1(unitPoint);
+                                IDrawObject? drawObject5 = Method_1(unitPoint);
                                 if (drawObject5 != null)
                                 {
                                     string_1 = drawObject5.Id;
@@ -353,7 +360,7 @@ namespace SteelsCAM.CadCam.Command
                             }
                         case CommonEnums.DimensionType.Angular:
                             {
-                                IDrawObject? drawObject4 = method_1(unitPoint);
+                                IDrawObject? drawObject4 = Method_1(unitPoint);
                                 if (drawObject4 != null)
                                 {
                                     string_1 = drawObject4.Id;
@@ -394,7 +401,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private IDrawObject? method_1(UnitPoint unitPoint_1)
+        private IDrawObject? Method_1(UnitPoint unitPoint_1)
         {
             if (CurrentCanvas is CadCanvas)
             {
@@ -409,11 +416,10 @@ namespace SteelsCAM.CadCam.Command
             else if (CurrentCanvas is CamCanvas)
             {
                 List<IDrawObject> hitObjects = CurrentCanvas.DataModel.GetHitObjects(CurrentCanvas, CurrentCanvas.DataModel.ActiveLayer, unitPoint_1);
-                if (hitObjects.IsNullOrEmpty())
+                if (hitObjects.IsNullOrEmpty() || hitObjects[0] is not CAMShapeTool cAMShapeTool)
                 {
                     return null;
                 }
-                CAMShapeTool? cAMShapeTool = hitObjects.First() as CAMShapeTool;
                 foreach (IDrawObject drawingObject in cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects)
                 {
                     if (drawingObject.PointInObject(CurrentCanvas, unitPoint_1))
@@ -513,10 +519,6 @@ namespace SteelsCAM.CadCam.Command
         private IDrawObject? Method3(UnitPoint unitPoint_1)
         {
             CadCam.DimensionParameter dimensionParameter = new(CommandParam.Point1, CommandParam.Point2, unitPoint_1, DimensionType);
-            if (dimensionParameter == null)
-            {
-                return null;
-            }
             if (!string.IsNullOrEmpty(string_0))
             {
                 dimensionParameter.AssociatedIDrawObjects.Add(string_0);

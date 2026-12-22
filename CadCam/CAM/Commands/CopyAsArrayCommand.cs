@@ -11,8 +11,9 @@ using SteelsCAM.DrawingGeometry;
 using Vector2 = System.Numerics.Vector2;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class CopyAsArrayCommand : BaseCommand
     {
@@ -79,7 +80,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (list_1.IsNullOrEmpty())
                 {
-                    list_1 = [.. CurrentCanvas.DataModel.GetSelectedObjects(method_12()).Cast<CAMShapeTool>()];
+                    list_1 = [.. CurrentCanvas.DataModel.GetSelectedObjects(Method_12()).Cast<CAMShapeTool>()];
                 }
                 if (!ValidateSelectedParts())
                 {
@@ -100,7 +101,7 @@ namespace SteelsCAM.CadCam.Command
             }
             if (list_1.IsNullOrEmpty())
             {
-                list_1 = [.. CurrentCanvas.DataModel.GetSelectedObjects(method_12()).Cast<CAMShapeTool>()];
+                list_1 = [.. CurrentCanvas.DataModel.GetSelectedObjects(Method_12()).Cast<CAMShapeTool>()];
             }
             if (!ValidateSelectedParts())
             {
@@ -141,7 +142,7 @@ namespace SteelsCAM.CadCam.Command
             }
             if (list_1.IsNullOrEmpty())
             {
-                list_1 = [.. CurrentCanvas.DataModel.GetSelectedObjects(method_12()).Cast<CAMShapeTool>()];
+                list_1 = [.. CurrentCanvas.DataModel.GetSelectedObjects(Method_12()).Cast<CAMShapeTool>()];
             }
             if (!ValidateSelectedParts())
             {
@@ -770,7 +771,7 @@ namespace SteelsCAM.CadCam.Command
             return required.All(entry => PartPanelHelper.GetPartInfoFromData(entry.Key, canvas) is { } part && part.RemainingParts >= entry.Value);
         }
 
-        private static CommonEnums.eShape[] method_12()
+        private static CommonEnums.eShape[] Method_12()
         {
             List<CommonEnums.eShape> list = [CommonEnums.eShape.Dimension, CommonEnums.eShape.Image];
             return [.. list];

@@ -20,13 +20,14 @@ using SteelsCAM.CadCam.RotatingCalipers;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData;
 using SteelsCAM.DrawingGeometry;
-using ConnectPartsAutomaticallyCommand = SteelsCAM.CadCam.Command.ConnectPartsAutomaticallyCommand;
-using ConnectPartsManuallyCommand = SteelsCAM.CadCam.Command.ConnectPartsManuallyCommand;
-using ConnectingResult = SteelsCAM.CadCam.Command.ConnectingResult;
-using ConnectionStrategyInput = SteelsCAM.CadCam.Command.ConnectionStrategyInput;
-using CornerToCornerConnectionStrategyInput = SteelsCAM.CadCam.Command.CornerToCornerConnectionStrategyInput;
-using IConnectionStrategy = SteelsCAM.CadCam.Command.IConnectionStrategy;
-using ModifyLeadOnCanvasCommand = SteelsCAM.CadCam.Command.ModifyLeadOnCanvasCommand;
+using ConnectPartsAutomaticallyCommand = SteelsCAM.CadCam.CAM.Commands.ConnectPartsAutomaticallyCommand;
+using ConnectPartsManuallyCommand = SteelsCAM.CadCam.CAM.Commands.ConnectPartsManuallyCommand;
+using ConnectingResult = SteelsCAM.CadCam.CAM.Commands.ConnectingResult;
+using ConnectionStrategyInput = SteelsCAM.CadCam.CAM.Commands.ConnectionStrategyInput;
+using CornerToCornerConnectionStrategyInput = SteelsCAM.CadCam.CAM.Commands.CornerToCornerConnectionStrategyInput;
+using IConnectionStrategy = SteelsCAM.CadCam.CAM.Commands.IConnectionStrategy;
+using ModifyLeadOnCanvasCommand = SteelsCAM.CadCam.CAM.Commands.ModifyLeadOnCanvasCommand;
+using VectorTextCommand = SteelsCAM.CadCam.CAD.Commands.VectorTextCommand;
 using SplineEntity = netDxf.Entities.Spline;
 using Xunit;
 using System.Runtime.Serialization.Formatters.Binary;
@@ -371,7 +372,7 @@ namespace SteelsCAM.Tests
             {
                 VerifyMicroJointArrowsReset();
                 return true;
-            }, CancellationToken.None).ConfigureAwait(false);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         private static void VerifyMicroJointArrowsReset()
@@ -1252,7 +1253,7 @@ namespace SteelsCAM.Tests
         public void PreRenameBinaryDrawingKeepsItsDimensionGeometry()
         {
             string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "legacy-dimension.bin");
-            CompositeDimensionParameter dimension = SerializationHelper.ProtoDeserialize<CompositeDimensionParameter>(path);
+            CompositeDimensionParameter? dimension = SerializationHelper.ProtoDeserialize<CompositeDimensionParameter>(path);
 
             Assert.NotNull(dimension);
             Assert.Equal("Old drawing measurement", dimension.DimensionText);
@@ -1290,6 +1291,98 @@ namespace SteelsCAM.Tests
             Assert.Equal(-0.5, coordinate.Bulge);
         }
 
+        /// <summary>Checks common-cut and last-cut flags with read-only contours.</summary>
+        [Fact]
+        public void CuttingFlagsAreReadFromReadOnlyContours()
+        {
+            IReadOnlyList<IDrawObject> emptyContour = Array.Empty<IDrawObject>();
+            Assert.False(CommonCutHelper.HasCommonCut(emptyContour));
+            Assert.False(LastCutEdgeHelper.IsLastCutApplied(emptyContour));
+
+            LineTool edge = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(10, 0)));
+            IReadOnlyList<IDrawObject> contour = Array.AsReadOnly<IDrawObject>([edge]);
+            Assert.False(CommonCutHelper.HasCommonCut(contour));
+            Assert.False(LastCutEdgeHelper.IsLastCutApplied(contour));
+
+            edge.OperationMode.Mode = CommonEnums.eOperationMode.CommonCutConsider;
+            edge.ShapeParam.IsLastCut = true;
+            Assert.True(CommonCutHelper.HasCommonCut(contour));
+            Assert.True(LastCutEdgeHelper.IsLastCutApplied(contour));
+        }
+
+        /// <summary>Checks that an unregistered common-cut part leaves the toolpath unchanged.</summary>
+        [Fact]
+        public async Task MissingCommonCutPartKeepsTheExistingToolPath()
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                CadCam.Canvases.CamCanvas canvas = new();
+                CAMShapeTool part = new() { Data = "unregistered" };
+                CloseShapeTool contour = CollisionRectangle(0, 0, 10, 10);
+                ToolPath path = canvas.ToolPath;
+                int count = path.Count;
+
+                Assert.Same(path, Class1542.Smethod15(part, canvas, contour, new UnitPoint(1, 0), path));
+                Assert.Equal(count, path.Count);
+                return true;
+            }, CancellationToken.None).ConfigureAwait(true);
+        }
+
+        /// <summary>Checks that vector markings share a group and empty inputs are accepted.</summary>
+        [Fact]
+        public void VectorTextGroupingAcceptsEmptyAndReadOnlyInputs()
+        {
+            VectorTextCommand.AssignMarkGroupToText(null);
+            VectorTextCommand.AssignMarkGroupToText([]);
+            IDrawObject first = LineTool.GetLine(new LineParameter(new UnitPoint(1, 1), new UnitPoint(3, 1)));
+            IDrawObject second = LineTool.GetLine(new LineParameter(new UnitPoint(3, 1), new UnitPoint(3, 4)));
+
+            VectorTextCommand.AssignMarkGroupToText(Array.AsReadOnly([first, second]));
+
+            Assert.False(string.IsNullOrEmpty(first.MarkingGroupId));
+            Assert.Equal(first.MarkingGroupId, second.MarkingGroupId);
+        }
+
+        /// <summary>Checks that wrapping an object uses its existing drawing and cutting mode.</summary>
+        [Fact]
+        public void WrappingASingleDrawingObjectPreservesItsIdentityAndMode()
+        {
+            IDrawObject edge = LineTool.GetLine(new LineParameter(new UnitPoint(1, 1), new UnitPoint(3, 1)));
+            edge.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+
+            CloseShapeTool contour = CloseShapeTool.CreateCloseShapeFromDrawObject(edge);
+
+            Assert.Same(edge, Assert.Single(contour.CloseShapeParam.DrawingObjects));
+            Assert.Equal(CommonEnums.eOperationMode.Marking, contour.OperationMode.Mode);
+            _ = Assert.Throws<ArgumentNullException>(() => CloseShapeTool.CreateCloseShapeFromDrawObject(null!));
+        }
+
+        /// <summary>Checks that unmapped bevel modes can still be displayed as text.</summary>
+        [Fact]
+        public void BevelModeConverterHandlesUnnamedValues()
+        {
+            Class775 converter = new(typeof(BevelMode));
+            Assert.Equal("99", converter.ConvertTo(null, CultureInfo.InvariantCulture, (BevelMode)99, typeof(string)));
+            Assert.Equal(string.Empty, converter.ConvertTo(null, CultureInfo.InvariantCulture, null, typeof(string)));
+        }
+
+        /// <summary>Checks that a loop lookup returns no match for points outside the loop.</summary>
+        [Fact]
+        public void LoopLookupDistinguishesMatchingAndMissingPoints()
+        {
+            UnitPoint start = new(0, 0);
+            LineTool edge = LineTool.GetLine(new LineParameter(start, new UnitPoint(10, 0)));
+            edge.OperationMode.Mode = CommonEnums.eOperationMode.Loop;
+            LoopDetails loop = new() { MeetPoint = start, Loop = [edge] };
+
+            Assert.Same(loop, LeadHelper.FindLoopBasedOnLoopObject(edge, [loop]));
+            Assert.Same(loop, LeadHelper.FindLoopBasedOnLoopObjectMeetPoint(start, [loop]));
+            Assert.Same(loop, LeadHelper.FindLoopBasedOnPoint(new UnitPoint(5, 0), [loop], 0.1));
+            Assert.Null(LeadHelper.FindLoopBasedOnPoint(new UnitPoint(5, 20), [loop], 0.1));
+            Assert.Null(LeadHelper.FindLoopBasedOnLoopObject(edge, []));
+        }
+
         [Fact]
         public void BevelSurfaceHolePointLiesInsideAConcaveContourInEitherWinding()
         {
@@ -1300,6 +1393,12 @@ namespace SteelsCAM.Tests
 
             contour.Reverse();
             Assert.Equal(new Point(0.5, 4.996), GeometryHelper.GetAnyPointInside(contour));
+        }
+
+        [Fact]
+        public void BevelSurfaceHolePointRequiresAContour()
+        {
+            _ = Assert.Throws<ArgumentNullException>(() => GeometryHelper.GetAnyPointInside(null!));
         }
 
         [Fact]
@@ -1329,12 +1428,12 @@ namespace SteelsCAM.Tests
         [Fact]
         public void DegenerateUnitPointCalculationsRemainFinite()
         {
-            UnitPoint zero = new UnitPoint(0, 0).normalize();
+            UnitPoint zero = new UnitPoint(0, 0).Normalize();
             Assert.Equal(0, zero.XWhole);
             Assert.Equal(0, zero.YWhole);
-            Assert.Equal(Math.Sqrt(65), new UnitPoint(3, 4).distanceToLine(new UnitPoint(10, 0), new UnitPoint(10, 0)));
+            Assert.Equal(Math.Sqrt(65), new UnitPoint(3, 4).DistanceToLine(new UnitPoint(10, 0), new UnitPoint(10, 0)));
 
-            UnitPoint nonFinite = new UnitPoint(double.NaN, double.PositiveInfinity).normalize();
+            UnitPoint nonFinite = new UnitPoint(double.NaN, double.PositiveInfinity).Normalize();
             Assert.Equal(0, nonFinite.XWhole);
             Assert.Equal(0, nonFinite.YWhole);
         }
@@ -1571,42 +1670,47 @@ namespace SteelsCAM.Tests
         }
 
         [Fact]
-        public void AutomaticCornerConnectionUpdatesCornersOnlyAfterFindingTwoDistinctGuides()
+        public async Task AutomaticCornerConnectionUpdatesCornersOnlyAfterFindingTwoDistinctGuides()
         {
-            UnitPoint from = new(10, 10);
-            UnitPoint to = new(30, 10);
-            LineTool firstPrevious = ConnectionTestLine(10, 20, 10, 10);
-            LineTool firstNext = ConnectionTestLine(10, 10, 0, 10);
-            LineTool secondPrevious = ConnectionTestLine(40, 10, 30, 10);
-            LineTool secondNext = ConnectionTestLine(30, 10, 30, 20);
-            LineTool firstContact = ConnectionTestLine(10, 20, 10, 10);
-            LineTool secondContact = ConnectionTestLine(30, 10, 30, 20);
-            List<IDrawObject> firstCorner = [firstPrevious, firstNext];
-            List<IDrawObject> secondCorner = [secondPrevious, secondNext];
-            CornerToCornerConnection strategy = new(new CornerToCornerConnectionStrategyInput
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
             {
-                CamCanvas = new CadCam.Canvases.CamCanvas()
-            });
+                UnitPoint from = new(10, 10);
+                UnitPoint to = new(30, 10);
+                LineTool firstPrevious = ConnectionTestLine(10, 20, 10, 10);
+                LineTool firstNext = ConnectionTestLine(10, 10, 0, 10);
+                LineTool secondPrevious = ConnectionTestLine(40, 10, 30, 10);
+                LineTool secondNext = ConnectionTestLine(30, 10, 30, 20);
+                LineTool firstContact = ConnectionTestLine(10, 20, 10, 10);
+                LineTool secondContact = ConnectionTestLine(30, 10, 30, 20);
+                List<IDrawObject> firstCorner = [firstPrevious, firstNext];
+                List<IDrawObject> secondCorner = [secondPrevious, secondNext];
+                CornerToCornerConnection strategy = new(new CornerToCornerConnectionStrategyInput
+                {
+                    CamCanvas = new CadCam.Canvases.CamCanvas()
+                });
 
-            Assert.Null(strategy.GetConnectingLinesFromPointsV3(from, to, 0,
-                firstNext.LineParam.StartPoint, firstNext.LineParam.EndPoint, firstPrevious.LineParam.EndPoint, firstPrevious.LineParam.StartPoint,
-                firstNext.LineParam.Angle, firstPrevious.LineParam.Angle, firstCorner, secondCorner, [firstContact], [secondContact], out _));
-            Assert.Same(firstPrevious, firstCorner[0]);
-            Assert.Same(secondNext, secondCorner[1]);
+                Assert.Null(strategy.GetConnectingLinesFromPointsV3(from, to, 0,
+                    firstNext.LineParam.StartPoint, firstNext.LineParam.EndPoint, firstPrevious.LineParam.EndPoint, firstPrevious.LineParam.StartPoint,
+                    firstNext.LineParam.Angle, firstPrevious.LineParam.Angle, firstCorner, secondCorner, [firstContact], [secondContact], out _));
+                Assert.Same(firstPrevious, firstCorner[0]);
+                Assert.Same(secondNext, secondCorner[1]);
 
-            IReadOnlyList<LineTool>? lines = strategy.GetConnectingLinesFromPointsV3(from, to, 2,
-                firstNext.LineParam.StartPoint, firstNext.LineParam.EndPoint, firstPrevious.LineParam.EndPoint, firstPrevious.LineParam.StartPoint,
-                firstNext.LineParam.Angle, firstPrevious.LineParam.Angle, firstCorner, secondCorner, [firstContact], [secondContact], out bool keepFirstEdge);
+                IReadOnlyList<LineTool>? lines = strategy.GetConnectingLinesFromPointsV3(from, to, 2,
+                    firstNext.LineParam.StartPoint, firstNext.LineParam.EndPoint, firstPrevious.LineParam.EndPoint, firstPrevious.LineParam.StartPoint,
+                    firstNext.LineParam.Angle, firstPrevious.LineParam.Angle, firstCorner, secondCorner, [firstContact], [secondContact], out bool keepFirstEdge);
 
-            Assert.NotNull(lines);
-            Assert.Equal(2, lines.Count);
-            Assert.False(keepFirstEdge);
-            Assert.Same(firstContact, firstCorner[0]);
-            Assert.Same(secondContact, secondCorner[1]);
-            Assert.Equal(from, lines[0].LineParam.StartPoint);
-            Assert.Equal(to, lines[0].LineParam.EndPoint);
-            Assert.Equal(new UnitPoint(30, 12), lines[1].LineParam.StartPoint);
-            Assert.Equal(new UnitPoint(10, 12), lines[1].LineParam.EndPoint);
+                Assert.NotNull(lines);
+                Assert.Equal(2, lines.Count);
+                Assert.False(keepFirstEdge);
+                Assert.Same(firstContact, firstCorner[0]);
+                Assert.Same(secondContact, secondCorner[1]);
+                Assert.Equal(from, lines[0].LineParam.StartPoint);
+                Assert.Equal(to, lines[0].LineParam.EndPoint);
+                Assert.Equal(new UnitPoint(30, 12), lines[1].LineParam.StartPoint);
+                Assert.Equal(new UnitPoint(10, 12), lines[1].LineParam.EndPoint);
+                return true;
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         [Fact]
@@ -1722,6 +1826,39 @@ namespace SteelsCAM.Tests
                 LineTool.GetLine(new LineParameter(second, third)),
                 LineTool.GetLine(new LineParameter(third, fourth)),
                 LineTool.GetLine(new LineParameter(fourth, first))]);
+        }
+
+        [Fact]
+        public void NestingIntersectionUsesOnlyTheContoursSelectedByTheBevelMode()
+        {
+            CloseShapeTool first = CollisionRectangle(0, 0, 10, 10);
+            CloseShapeTool second = CollisionRectangle(25, 0, 10, 10);
+
+            Assert.Equal(IntersectionDetectionHelper.IntersectionResult.NoIntersection,
+                CanvasCommandHelper.CheckIntersection(first, null, second, null, bool1: false, bool2: false, bool3: false, bool4: false));
+            _ = Assert.Throws<ArgumentNullException>(() =>
+                CanvasCommandHelper.CheckIntersection(first, null, second, null, bool1: false, bool2: true, bool3: false, bool4: false));
+        }
+
+        [Fact]
+        public void CamHitTestReturnsNoShapeWithoutACanvas()
+        {
+            Assert.Null(ShapeFinder.Smethod_9(null, new UnitPoint(2, 3)));
+        }
+
+        [Fact]
+        public void ToolPathLookupDistinguishesAnAbsentContourFromAnIndexedLead()
+        {
+            ToolPath path = new();
+            CloseShapeTool contour = CollisionRectangle(0, 0, 10, 10);
+            Assert.Null(path.FindLeadPointByCloseShapeID(contour, BevelCuttingType.Side));
+            Assert.Null(path.FindLeadPointByCloseShapeID((CloseShapeTool?)null, BevelCuttingType.Side));
+
+            OuterCloseShapeLeadPoint lead = new() { OriginalDrawObject = contour, Type = BevelCuttingType.Side };
+            path.Add(lead);
+
+            Assert.Same(lead, path.FindLeadPointByCloseShapeID(contour, BevelCuttingType.Side));
+            Assert.Null(path.FindLeadPointByCloseShapeID(contour, BevelCuttingType.Top));
         }
 
         [Fact]
@@ -1965,41 +2102,46 @@ namespace SteelsCAM.Tests
         [InlineData(false, CommonEnums.eShape.Line)]
         [InlineData(true, CommonEnums.eShape.Arc)]
         [InlineData(false, CommonEnums.eShape.Arc)]
-        public void CopyingALeadPreservesTheTargetConnectionAndShapeId(bool leadIn, CommonEnums.eShape shape)
+        public async Task CopyingALeadPreservesTheTargetConnectionAndShapeId(bool leadIn, CommonEnums.eShape shape)
         {
-            UnitPoint originalLocation = new(3, 4);
-            UnitPoint targetLocation = new(20, 10);
-            IDrawObject originalGeometry;
-            IDrawObject editedGeometry;
-            IDrawObject targetGeometry;
-            if (shape == CommonEnums.eShape.Line)
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
             {
-                originalGeometry = LineTool.GetLine(new LineParameter(new UnitPoint(0, 4), originalLocation));
-                editedGeometry = LineTool.GetLine(new LineParameter(new UnitPoint(3, 0), originalLocation));
-                targetGeometry = LineTool.GetLine(new LineParameter(targetLocation, new UnitPoint(25, 10)));
-            }
-            else
-            {
-                originalGeometry = ArcTool.GetArc(new ArcParameter(originalLocation, 2, 0, 90));
-                editedGeometry = ArcTool.GetArc(new ArcParameter(originalLocation, 4, 0, 60));
-                targetGeometry = ArcTool.GetArc(new ArcParameter(targetLocation, 5, 90, 180));
-            }
+                UnitPoint originalLocation = new(3, 4);
+                UnitPoint targetLocation = new(20, 10);
+                IDrawObject originalGeometry;
+                IDrawObject editedGeometry;
+                IDrawObject targetGeometry;
+                if (shape == CommonEnums.eShape.Line)
+                {
+                    originalGeometry = LineTool.GetLine(new LineParameter(new UnitPoint(0, 4), originalLocation));
+                    editedGeometry = LineTool.GetLine(new LineParameter(new UnitPoint(3, 0), originalLocation));
+                    targetGeometry = LineTool.GetLine(new LineParameter(targetLocation, new UnitPoint(25, 10)));
+                }
+                else
+                {
+                    originalGeometry = ArcTool.GetArc(new ArcParameter(originalLocation, 2, 0, 90));
+                    editedGeometry = ArcTool.GetArc(new ArcParameter(originalLocation, 4, 0, 60));
+                    targetGeometry = ArcTool.GetArc(new ArcParameter(targetLocation, 5, 90, 180));
+                }
 
-            LeadPoint original = new OuterCloseShapeLeadPoint { LeadInObject = originalGeometry, LeadOutObject = originalGeometry };
-            LeadPoint edited = new OuterCloseShapeLeadPoint { LeadInObject = editedGeometry, LeadOutObject = editedGeometry };
-            LeadPoint target = new OuterCloseShapeLeadPoint { LeadInObject = targetGeometry, LeadOutObject = targetGeometry };
-            ModifyLeadOnCanvasCommand command = new() { CurrentCanvas = new CadCam.Canvases.CamCanvas() };
-            bool modified = command.TransferLeadGeometry(leadIn, original, edited, target);
+                LeadPoint original = new OuterCloseShapeLeadPoint { LeadInObject = originalGeometry, LeadOutObject = originalGeometry };
+                LeadPoint edited = new OuterCloseShapeLeadPoint { LeadInObject = editedGeometry, LeadOutObject = editedGeometry };
+                LeadPoint target = new OuterCloseShapeLeadPoint { LeadInObject = targetGeometry, LeadOutObject = targetGeometry };
+                ModifyLeadOnCanvasCommand command = new() { CurrentCanvas = new CadCam.Canvases.CamCanvas() };
+                bool modified = command.TransferLeadGeometry(leadIn, original, edited, target);
 
-            Assert.True(modified);
-            Assert.True(target.IsModified);
-            IDrawObject result = leadIn ? target.LeadInObject : target.LeadOutObject;
-            Assert.NotSame(targetGeometry, result);
-            Assert.Same(targetGeometry, leadIn ? target.LeadOutObject : target.LeadInObject);
-            Assert.Equal(targetGeometry.Id, result.Id);
-            Assert.Equal(ShapeHelper.Smethod86(editedGeometry), ShapeHelper.Smethod86(result), precision: 6);
-            Assert.Equal(leadIn ? ShapeHelper.GetEndPoint(targetGeometry) : ShapeHelper.GetStartPoint(targetGeometry),
-                leadIn ? ShapeHelper.GetEndPoint(result) : ShapeHelper.GetStartPoint(result));
+                Assert.True(modified);
+                Assert.True(target.IsModified);
+                IDrawObject result = leadIn ? target.LeadInObject : target.LeadOutObject;
+                Assert.NotSame(targetGeometry, result);
+                Assert.Same(targetGeometry, leadIn ? target.LeadOutObject : target.LeadInObject);
+                Assert.Equal(targetGeometry.Id, result.Id);
+                Assert.Equal(ShapeHelper.Smethod86(editedGeometry), ShapeHelper.Smethod86(result), precision: 6);
+                Assert.Equal(leadIn ? ShapeHelper.GetEndPoint(targetGeometry) : ShapeHelper.GetStartPoint(targetGeometry),
+                    leadIn ? ShapeHelper.GetEndPoint(result) : ShapeHelper.GetStartPoint(result));
+                return true;
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         /// <summary>Checks that mismatched lead shapes leave existing geometry untouched.</summary>

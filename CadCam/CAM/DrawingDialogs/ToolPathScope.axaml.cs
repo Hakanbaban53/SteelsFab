@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     internal partial class ToolPathScope : UserControl
     {
-        internal string Title => (string?)Resources["Title"];
+        internal string? Title => (string?)Resources["Title"];
         internal CommonEnums.SheetOperationMode Selection { get; private set; } = CommonEnums.SheetOperationMode.Cancel;
         internal event Action? Finished;
 

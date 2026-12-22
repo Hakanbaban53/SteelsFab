@@ -24,7 +24,7 @@ namespace SteelsCAM.CadCam
                 {
                     CamGeometry geometry = new(shape);
                     geometry.CreateCamGeometry();
-                    if (drawingCanvas is CamCanvas canvas)
+                    if (DrawingCanvas is CamCanvas canvas)
                     {
                         geometry.SetBevelGeometry(canvas.ToolPath);
                     }

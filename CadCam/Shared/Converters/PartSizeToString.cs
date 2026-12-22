@@ -4,7 +4,7 @@ namespace SteelsCAM.CadCam.Shared.Converters
 {
     internal static class PartSizeToString
     {
-        internal static string Format(object value, bool brackets)
+        internal static string Format(object? value, bool brackets)
         {
             return value is CAMShapeTool cAMShapeTool && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null
                 ? brackets

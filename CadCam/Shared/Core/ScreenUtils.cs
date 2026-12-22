@@ -212,7 +212,7 @@ namespace SteelsCAM.CadCam
             return new RectangleF(0.0, 0.0, 0.0, 0.0);
         }
 
-        internal static Envelope smethod_0(UnitPoint unitPoint_0, UnitPoint unitPoint_1)
+        internal static Envelope Smethod_0(UnitPoint unitPoint_0, UnitPoint unitPoint_1)
         {
             double double_ = Math.Min(unitPoint_0.XWhole, unitPoint_1.XWhole);
             double double_2 = Math.Min(unitPoint_0.YWhole, unitPoint_1.YWhole);
@@ -314,7 +314,7 @@ namespace SteelsCAM.CadCam
             return GetEnvelope(num, num3, num2, num4);
         }
 
-        internal static Envelope smethod_4(IList<UnitPoint> ilist_0)
+        internal static Envelope Smethod_4(IList<UnitPoint> ilist_0)
         {
             if (ilist_0.IsNullOrEmpty())
             {

@@ -11,8 +11,9 @@ using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class RemnantCommand : BaseCommand
     {
@@ -43,7 +44,7 @@ namespace SteelsCAM.CadCam.Command
         }
 
         [field: CompilerGenerated]
-        private bool updateSheetStock
+        private bool UpdateSheetStock
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -92,6 +93,12 @@ namespace SteelsCAM.CadCam.Command
                         CurrentOperationStatus = CommandEnums.CommandStatus.None;
                         break;
                     case CommandEnums.CommandType.RemnantDelete:
+                        break;
+                    case CommandEnums.CommandType.DimensionHorizontal or CommandEnums.CommandType.DimensionVertical or
+                        CommandEnums.CommandType.DimensionDiagonal or CommandEnums.CommandType.MirrorHorizontal or
+                        CommandEnums.CommandType.MirroVertical or CommandEnums.CommandType.DimensionPolar or
+                        CommandEnums.CommandType.DimensionAngular or CommandEnums.CommandType.DimensionDiameter:
+                    default:
                         break;
                 }
             }
@@ -168,7 +175,7 @@ namespace SteelsCAM.CadCam.Command
                 Method4();
                 sheetInfo_0.DeleteAllRemnant();
                 List<CAMShapeTool> list_ = [.. sheetInfo_0.ActiveLayer.Objects.OfType<CAMShapeTool>()];
-                List<RemnantTool> list_2 = method_1(list_, new RectangleF(0.0, 0.0, sheetInfo_0.SheetSize.Width, sheetInfo_0.SheetSize.Height));
+                List<RemnantTool> list_2 = Method_1(list_, new RectangleF(0.0, 0.0, sheetInfo_0.SheetSize.Width, sheetInfo_0.SheetSize.Height));
                 wPFCamCanvas.AddRemnants(list_2, bool12: true);
                 sheetInfo_0.AddRemnants(list_2);
                 if (wPFCamCanvas.RemnantShapes != null && wPFCamCanvas.RemnantShapes.Count > 0)
@@ -194,7 +201,7 @@ namespace SteelsCAM.CadCam.Command
                 Method4();
                 sheetInfo_0.DeleteAllRemnant();
                 List<CAMShapeTool> list_ = [.. sheetInfo_0.ActiveLayer.Objects.OfType<CAMShapeTool>()];
-                List<RemnantTool> list_2 = method_1(list_, new RectangleF(0.0, 0.0, sheetInfo_0.SheetSize.Width, sheetInfo_0.SheetSize.Height));
+                List<RemnantTool> list_2 = Method_1(list_, new RectangleF(0.0, 0.0, sheetInfo_0.SheetSize.Width, sheetInfo_0.SheetSize.Height));
                 wPFCamCanvas.AddRemnants(list_2, bool12: true);
                 sheetInfo_0.AddRemnants(list_2);
                 if (wPFCamCanvas.RemnantShapes != null && wPFCamCanvas.RemnantShapes.Count > 0)
@@ -209,7 +216,7 @@ namespace SteelsCAM.CadCam.Command
             wpfcamCanvas_0.DoInvalidate();
         }
 
-        private List<RemnantTool> method_1(List<CAMShapeTool> list_1, RectangleF rectangleF_1)
+        private List<RemnantTool> Method_1(List<CAMShapeTool> list_1, RectangleF rectangleF_1)
         {
             List<IDrawObject> list_2 = [.. (IEnumerable<IDrawObject>)camCanvas.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()];
             return RemnantHelper.CreateAutoRemnantOptimized(list_1, list_2, rectangleF_1);
@@ -333,7 +340,7 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
 
-            updateSheetStock = false;
+            UpdateSheetStock = false;
             using RemnantSavePreview preview = new(sheets) { SaveStock = SaveRemnant };
             if (camCanvas.PresentRemnantSavePreview is { } present)
             {
@@ -347,7 +354,7 @@ namespace SteelsCAM.CadCam.Command
 
         private async Task<bool> SaveRemnant(StockUsedSheetInfo stock)
         {
-            if (!updateSheetStock)
+            if (!UpdateSheetStock)
             {
                 if (camCanvas.PresentCommandDialog == null)
                 {
@@ -358,7 +365,7 @@ namespace SteelsCAM.CadCam.Command
                     return false;
                 }
 
-                updateSheetStock = true;
+                UpdateSheetStock = true;
             }
             if (Method8(camCanvas, stock))
             {
@@ -441,7 +448,7 @@ namespace SteelsCAM.CadCam.Command
             if (camCanvas.RemnantShape == null)
             {
                 camCanvas.RemnantShapes ??= [];
-                camCanvas.RemnantShape = ShapeFactory.smethod_0(CommonEnums.eShape.Remnant, unitPoint_1) as RemnantTool;
+                camCanvas.RemnantShape = ShapeFactory.Smethod_0(CommonEnums.eShape.Remnant, unitPoint_1) as RemnantTool;
                 _ = camCanvas.RemnantShape.OnMouseDown(camCanvas, unitPoint_1);
             }
             else
@@ -458,14 +465,14 @@ namespace SteelsCAM.CadCam.Command
         {
             if (camCanvas.RemnantShape != null)
             {
-                unitPoint_1 = method_12(unitPoint_1);
+                unitPoint_1 = Method_12(unitPoint_1);
                 unitPoint_1 = RemnantHelper.StickPointInsideRectBorder(SheetBoundRect, unitPoint_1);
                 camCanvas.RemnantShape.OnMouseMove(camCanvas, unitPoint_1);
                 camCanvas.DoInvalidate();
             }
         }
 
-        private UnitPoint method_12(UnitPoint unitPoint_1)
+        private UnitPoint Method_12(UnitPoint unitPoint_1)
         {
             RemnantTool remnantShape = camCanvas.RemnantShape;
             UnitPoint unitPoint = (remnantShape.PointToDraw < remnantShape.RemnantParam.Points.Length) ? remnantShape.RemnantParam.Points[^2] : remnantShape.RemnantParam.Points[^1];

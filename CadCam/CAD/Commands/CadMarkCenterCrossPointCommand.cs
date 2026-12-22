@@ -4,8 +4,9 @@ using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.DrawingDialogs;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class CadMarkCenterCrossPointCommand(MarkingCommandArgs markingCommandArgs0) : CadMarkingCommand(markingCommandArgs0)
     {
@@ -52,7 +53,7 @@ namespace SteelsCAM.CadCam.Command
             for (int num = 0; num < list.Count; num++)
             {
                 CircleTool circleTool_ = list[num];
-                List<LineTool> crossLinesOnCircle = GetCrossLinesOnCircle(circleTool_, list_0);
+                List<LineTool>? crossLinesOnCircle = GetCrossLinesOnCircle(circleTool_, list_0);
                 if (!crossLinesOnCircle.IsNullOrEmpty())
                 {
                     list2.AddRange(crossLinesOnCircle);
@@ -106,7 +107,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                     continue;
                 }
-                List<LineTool> crossLinesOnCircle = GetCrossLinesOnCircle(circle, lines);
+                List<LineTool>? crossLinesOnCircle = GetCrossLinesOnCircle(circle, lines);
                 if (crossLinesOnCircle.IsNullOrEmpty())
                 {
                     continue;

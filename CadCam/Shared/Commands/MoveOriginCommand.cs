@@ -6,14 +6,14 @@ using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public class MoveOriginCommand : BaseCommand
     {
         private List<CloseShapeTool>? list_0;
 
         [field: CompilerGenerated]
-        private OriginDetails? _OriginDetails
+        private OriginDetails? OriginDetails
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -42,8 +42,8 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (commandSenderType == CommandEnums.CommandSenderType.MouseDown && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
                 {
-                    _OriginDetails.PickOriginPoint = false;
-                    _OriginDetails.NewOriginPoint = mousePoint;
+                    OriginDetails.PickOriginPoint = false;
+                    OriginDetails.NewOriginPoint = mousePoint;
                     CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                     ShowCommandStatus();
                     await EditOrigin().ConfigureAwait(false);
@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam.Command
             Method3();
         }
 
-        public List<CloseShapeTool> GetSheetCloseShapes()
+        public List<CloseShapeTool>? GetSheetCloseShapes()
         {
             return list_0;
         }
@@ -94,19 +94,19 @@ namespace SteelsCAM.CadCam.Command
 
         private async Task EditOrigin()
         {
-            _OriginDetails ??= new OriginDetails(CurrentCanvas.OriginPoint);
-            while (await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.MoveOrigin, _OriginDetails).ConfigureAwait(false))
+            OriginDetails ??= new OriginDetails(CurrentCanvas.OriginPoint);
+            while (await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.MoveOrigin, OriginDetails).ConfigureAwait(false))
             {
-                if (_OriginDetails.PickOriginPoint)
+                if (OriginDetails.PickOriginPoint)
                 {
                     CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
-                    list_0 = method_1();
+                    list_0 = Method_1();
                     ShowCommandStatus();
                     return;
                 }
                 if (Method2())
                 {
-                    CurrentCanvas.UpdateOriginPoint(_OriginDetails.NewOriginPoint);
+                    CurrentCanvas.UpdateOriginPoint(OriginDetails.NewOriginPoint);
                     CurrentCanvas.DoInvalidate();
                     break;
                 }
@@ -117,7 +117,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.SetCommand(new NoneCommand());
         }
 
-        private List<CloseShapeTool> method_1()
+        private List<CloseShapeTool>? Method_1()
         {
             List<UsedPortionTool> list = [.. CurrentCanvas.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()];
             return RemnantHelper.Smethod37(CurrentCanvas.CanvasRect, list);
@@ -126,13 +126,13 @@ namespace SteelsCAM.CadCam.Command
         private bool Method2()
         {
             RectangleF canvasRect = CurrentCanvas.CanvasRect;
-            UnitPoint newOriginPoint = _OriginDetails.NewOriginPoint;
+            UnitPoint newOriginPoint = OriginDetails.NewOriginPoint;
             return !(newOriginPoint.X < canvasRect.Left) && newOriginPoint.X <= canvasRect.Right && !(newOriginPoint.Y < canvasRect.Top) && newOriginPoint.Y <= canvasRect.Bottom;
         }
 
         private void Method3()
         {
-            _OriginDetails = null;
+            OriginDetails = null;
             list_0 = null;
             CurrentCanvas?.ClearSuggestedSnapPoint();
         }

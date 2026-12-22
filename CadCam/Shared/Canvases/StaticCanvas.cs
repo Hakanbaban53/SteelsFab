@@ -14,6 +14,8 @@ using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
+using SteelsCAM.CadCam.CAM.Commands;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.Canvases
 {
@@ -21,7 +23,7 @@ namespace SteelsCAM.CadCam.Canvases
     {
         public static List<IDrawObject> OpenFile(string string0)
         {
-            return Class2453.smethod_0(string0).Open(string0);
+            return Class2453.Smethod_0(string0).Open(string0);
         }
 
         public static List<IDrawObject> OpenFile(string string0, CancellationToken cancellationToken1)

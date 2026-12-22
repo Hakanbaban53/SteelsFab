@@ -1,4 +1,4 @@
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public enum BevelMode
     {

@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam
 
         public ContourErrorParameter ErrorParameter => (ContourErrorParameter)ShapeParam;
 
-        internal IReadOnlyList<IDrawObject> InspectedSources { get; set; }
+        internal IReadOnlyList<IDrawObject>? InspectedSources { get; set; }
 
         public override bool IsCloseShape => false;
 
@@ -112,7 +112,7 @@ namespace SteelsCAM.CadCam
             return ErrorParameter?.OuterDrawingObject?.GetCenterPoint() ?? UnitPoint.Empty;
         }
 
-        public override Entity? GetDXFEntity()
+        internal override Entity? GetDXFEntity()
         {
             return null;
         }

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public class CopyCommand : BaseCommand
     {
@@ -24,16 +24,17 @@ namespace SteelsCAM.CadCam.Command
             if (CanExecute() && CurrentOperationStatus != CommandEnums.CommandStatus.CopyStart)
             {
                 CommandParam.MousePoint = mousePoint;
-                switch (CurrentOperationStatus)
+                CommandEnums.CommandStatus status = CurrentOperationStatus;
+                if (status == CommandEnums.CommandStatus.CopyMove)
                 {
-                    case CommandEnums.CommandStatus.CopyMove:
-                        _ = CurrentCanvas.MCommandHelper.HandleMouseMoveForMove(CommandParam.MousePoint);
-                        break;
-                    case CommandEnums.CommandStatus.CopyEnd:
-                        CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
-                        CurrentCanvas.CurrentCommand = new NoneCommand();
-                        break;
+                    _ = CurrentCanvas.MCommandHelper.HandleMouseMoveForMove(CommandParam.MousePoint);
                 }
+                else if (status == CommandEnums.CommandStatus.CopyEnd)
+                {
+                    CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
+                    CurrentCanvas.CurrentCommand = new NoneCommand();
+                }
+
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
             }
         }

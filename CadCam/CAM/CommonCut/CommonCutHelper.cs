@@ -7,12 +7,12 @@ namespace SteelsCAM.CadCam
 {
     public static class CommonCutHelper
     {
-        public static bool HasCommonCut(CloseShapeTool closeShapeTool0)
+        public static bool HasCommonCut(CloseShapeTool? closeShapeTool0)
         {
             return closeShapeTool0 != null && HasCommonCut(closeShapeTool0.CloseShapeParam.DrawingObjects);
         }
 
-        public static bool HasCommonCut(List<IDrawObject> list0)
+        public static bool HasCommonCut(IReadOnlyList<IDrawObject>? list0)
         {
             return list0 != null && list0.Count != 0 && list0.Any(idrawObject_0 => idrawObject_0.OperationMode.Mode is CommonEnums.eOperationMode.CommonCutConsider or CommonEnums.eOperationMode.CommoncutIgnore);
         }

@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Controls.RulerControl;
 using netDxf;
@@ -15,6 +15,7 @@ using SteelsCAM.CadCam.Shared.DXFLibrary;
 
 using SteelsCAM.Data;
 using SteelsCAM.Localization;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam
 {
@@ -662,7 +663,7 @@ namespace SteelsCAM.CadCam
             return result;
         }
 
-        public static IDrawObject DrawPointDXF(Entity entity0)
+        internal static IDrawObject DrawPointDXF(Entity entity0)
         {
             ArgumentNullException.ThrowIfNull(entity0);
             Point point = (Point)entity0;
@@ -670,7 +671,7 @@ namespace SteelsCAM.CadCam
             return ShapeFactory.CreateShape(CommonEnums.eShape.Point, new PointParameter(point.X, point.Y, point.Thickness), point.Color);
         }
 
-        public static IDrawObject DrawLineDXF(Entity entity0)
+        internal static IDrawObject DrawLineDXF(Entity entity0)
         {
             ArgumentNullException.ThrowIfNull(entity0);
             Line line = (Line)entity0;
@@ -694,7 +695,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static IDrawObject DrawArcDXF(Entity entity0)
+        internal static IDrawObject DrawArcDXF(Entity entity0)
         {
             ArgumentNullException.ThrowIfNull(entity0);
             Arc arc = (Arc)entity0;
@@ -705,7 +706,7 @@ namespace SteelsCAM.CadCam
             return shape;
         }
 
-        public static IDrawObject DrawCircleDXF(Entity entity0)
+        internal static IDrawObject DrawCircleDXF(Entity entity0)
         {
             ArgumentNullException.ThrowIfNull(entity0);
             Circle circle = (Circle)entity0;
@@ -713,7 +714,7 @@ namespace SteelsCAM.CadCam
             return ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(center, circle.Radius), circle.Color);
         }
 
-        public static IReadOnlyList<IDrawObject> DrawPolyLineDxf(Entity entity)
+        internal static IReadOnlyList<IDrawObject> DrawPolyLineDxf(Entity entity)
         {
             ArgumentNullException.ThrowIfNull(entity);
             PolyLine polyline = (PolyLine)entity;
@@ -721,7 +722,7 @@ namespace SteelsCAM.CadCam
                 polyline.Color, "POLYLINE", polyline.SourceLine));
         }
 
-        public static IReadOnlyList<IDrawObject> DrawLWPolyLineDxfNew(Entity entity0)
+        internal static IReadOnlyList<IDrawObject> DrawLWPolyLineDxfNew(Entity entity0)
         {
             ArgumentNullException.ThrowIfNull(entity0);
             LWPolyLine polyline = (LWPolyLine)entity0;
@@ -729,7 +730,7 @@ namespace SteelsCAM.CadCam
                 "LWPOLYLINE", polyline.SourceLine);
         }
 
-        private static List<IDrawObject> ReadPolylineSegments(List<Vertex> vertices, int flags, double normalZ, short color,
+        private static List<IDrawObject> ReadPolylineSegments(Collection<Vertex> vertices, int flags, double normalZ, short color,
             string entity, int sourceLine)
         {
             bool closed = (flags & 1) != 0;
@@ -870,7 +871,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static IDrawObject DrawEllipseDxf(Entity entity0)
+        internal static IDrawObject DrawEllipseDxf(Entity entity0)
         {
             ArgumentNullException.ThrowIfNull(entity0);
             Ellipse ellipse = (Ellipse)entity0;
@@ -896,7 +897,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static IDrawObject? DrawTextDxf(Entity entity0, bool bool0)
+        internal static IDrawObject? DrawTextDxf(Entity entity0, bool bool0)
         {
             ArgumentNullException.ThrowIfNull(entity0);
             Text text = (Text)entity0;
@@ -929,7 +930,7 @@ namespace SteelsCAM.CadCam
             return ShapeFactory.CreateShape(CommonEnums.eShape.Text, textParameter2, text.Color);
         }
 
-        public static IDrawObject? DrawMTextDxf(Entity entity, bool legacyTextPlacement)
+        internal static IDrawObject? DrawMTextDxf(Entity entity, bool legacyTextPlacement)
         {
             ArgumentNullException.ThrowIfNull(entity);
             MText text = (MText)entity;
@@ -956,7 +957,7 @@ namespace SteelsCAM.CadCam
             return ShapeFactory.CreateShape(CommonEnums.eShape.MText, parameter, text.Color);
         }
 
-        public static IDrawObject? DrawDimensionDXF(Entity entity0, Blocks blocks0, Tables? tables0, bool bool0)
+        internal static IDrawObject? DrawDimensionDXF(Entity entity0, Blocks blocks0, Tables? tables0, bool bool0)
         {
             if (entity0 is not Dimension dimension)
             {
@@ -1118,7 +1119,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static IDrawObject? DrawInsertDXF(Entity entity0, Blocks blocks0, bool bool0)
+        internal static IDrawObject? DrawInsertDXF(Entity entity0, Blocks blocks0, bool bool0)
         {
             ArgumentNullException.ThrowIfNull(entity0);
             ArgumentNullException.ThrowIfNull(blocks0);
@@ -1403,13 +1404,13 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static IDrawObject DrawSPLineDXF(Entity entity0)
+        internal static IDrawObject DrawSPLineDXF(Entity entity0)
         {
             ArgumentNullException.ThrowIfNull(entity0);
             SpLine spline = (SpLine)entity0;
-            List<UnitPoint> controls = spline.PreciseControls ?? spline.ControlPoints.ConvertAll(point => new UnitPoint(point.X, point.Y));
-            List<double> knots = spline.PreciseKnots ?? spline.KnotPoints.ConvertAll(value => (double)value);
-            List<double> weights = spline.PreciseWeights ?? spline.Weights.ConvertAll(value => (double)value);
+            List<UnitPoint> controls = spline.PreciseControls ?? [.. spline.ControlPoints.Select(point => new UnitPoint(point.X, point.Y))];
+            List<double> knots = spline.PreciseKnots ?? [.. spline.KnotPoints.Select(value => (double)value)];
+            List<double> weights = spline.PreciseWeights ?? [.. spline.Weights.Select(value => (double)value)];
             if (weights.Count == 0)
             {
                 weights = [.. Enumerable.Repeat(1.0, controls.Count)];
@@ -1597,9 +1598,9 @@ namespace SteelsCAM.CadCam
                     }
                     for (int i = 0; i < item2.GetGroupCount(); i++)
                     {
-                        if (item2.GetGroupAt(i).code == 3)
+                        if (item2.GetGroupAt(i).Code == 3)
                         {
-                            return Convert.ToString(item2.GetGroupAt(i).data, CultureInfo.CurrentCulture)?.Trim() ?? string.Empty;
+                            return Convert.ToString(item2.GetGroupAt(i).Value, CultureInfo.CurrentCulture)?.Trim() ?? string.Empty;
                         }
                     }
                 }
@@ -1607,7 +1608,7 @@ namespace SteelsCAM.CadCam
             return string.Empty;
         }
 
-        public static IDrawObject? ConvertDimensionMTextToText(Entity entity)
+        internal static IDrawObject? ConvertDimensionMTextToText(Entity entity)
         {
             ArgumentNullException.ThrowIfNull(entity);
             MText text = (MText)entity;
@@ -1633,7 +1634,7 @@ namespace SteelsCAM.CadCam
             return ShapeFactory.CreateShape(CommonEnums.eShape.Text, parameter, text.Color);
         }
 
-        public static IDrawObject? DrawDimensionTextDxf(Entity entity0, Tables? tables0, bool bool0)
+        internal static IDrawObject? DrawDimensionTextDxf(Entity entity0, Tables? tables0, bool bool0)
         {
             if (entity0 is not Text text || string.IsNullOrEmpty(text.TextString))
             {

@@ -6,7 +6,7 @@ using SteelsCAM.CadCam.ShapeHelpers;
 
 internal class Class202
 {
-    internal static List<IDrawObject> smethod_0(List<IDrawObject> list_0)
+    internal static List<IDrawObject> Smethod_0(List<IDrawObject> list_0)
     {
         List<IDrawObject> list = [];
         List<UnitPoint> list2 = [];
@@ -43,7 +43,7 @@ internal class Class202
         return list.IsNullOrEmpty() ? list : !bool_0 ? list : Smethod5(list);
     }
 
-    internal static List<IDrawObject> smethod_3(List<IDrawObject> list_0)
+    internal static List<IDrawObject> Smethod_3(List<IDrawObject> list_0)
     {
         return Smethod5(list_0);
     }
@@ -171,7 +171,7 @@ internal class Class202
             else if (item.ObjectType == CommonEnums.eShape.Arc && drawObject.ObjectType == CommonEnums.eShape.Arc)
             {
                 ArcParameter arcParam = ((ArcTool)item).ArcParam;
-                ArcParameter arcParam2 = (drawObject as ArcTool).ArcParam;
+                ArcParameter arcParam2 = ((ArcTool)drawObject).ArcParam;
                 bool flag = false;
                 if (arcParam.Radius.EqualsInPrecision4(arcParam2.Radius) && arcParam.CenterPoint.IsConnected(arcParam2.CenterPoint))
                 {
@@ -211,7 +211,7 @@ internal class Class202
         return list;
     }
 
-    internal static ArcParameter CreateArcParamFromThreePoints(UnitPoint p1, UnitPoint p2, UnitPoint p3)
+    internal static ArcParameter? CreateArcParamFromThreePoints(UnitPoint p1, UnitPoint p2, UnitPoint p3)
     {
         UnitPoint unitPoint_ = LineHelper.LineMidpointWhole(p1, p2);
         double num = LineHelper.LineAngle(p1, p2);
@@ -268,7 +268,7 @@ internal class Class202
         {
             num3 = num4 / 2.0;
         }
-        ArcParameter arcParameter = CreateArcParamFromThreePoints(p1, p2, p3);
+        ArcParameter? arcParameter = CreateArcParamFromThreePoints(p1, p2, p3);
         if (arcParameter == null)
         {
             return arcParameter;

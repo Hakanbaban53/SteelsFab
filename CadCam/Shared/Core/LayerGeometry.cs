@@ -21,8 +21,8 @@ namespace SteelsCAM.CadCam
 
         public override void Draw()
         {
-            CanvasRenderTarget target = renderTarget;
-            float strokeWidth = renderTarget.StrokeWidth;
+            CanvasRenderTarget target = RenderTarget;
+            float strokeWidth = RenderTarget.StrokeWidth;
             DrawScreenLayer(target, strokeWidth);
             layerToDraw.IsSelectionDirty = false;
             DrawSelection(target, strokeWidth);
@@ -49,7 +49,7 @@ namespace SteelsCAM.CadCam
             lock (insertRemoveLock)
             {
                 _ = geometries.Remove(objectToDelete);
-                if (drawingCanvas is CadCanvas && objectToDelete is InsertTool or JoinTool)
+                if (DrawingCanvas is CadCanvas && objectToDelete is InsertTool or JoinTool)
                 {
                     ArgumentNullException.ThrowIfNull(objectToDelete);
                     foreach (IDrawObject child in objectToDelete.VisibleDxfObjects())
@@ -81,7 +81,7 @@ namespace SteelsCAM.CadCam
         private void UpdatePaths()
         {
             ClearPaths();
-            bool cad = drawingCanvas is CadCanvas;
+            bool cad = DrawingCanvas is CadCanvas;
             foreach (IDrawObject item in layerToDraw.Objects)
             {
                 if (cad && item.IsDxfHidden)
@@ -306,7 +306,7 @@ namespace SteelsCAM.CadCam
                     continue;
                 }
                 DrawSplines();
-                item.DrawDx(renderTarget, drawingCanvas);
+                item.DrawDx(RenderTarget, DrawingCanvas);
             }
             DrawSplines();
 

@@ -9,7 +9,7 @@ using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public class MirrorCommand(CommonEnums.eFlipType eFlipType1) : BaseCommand
     {
@@ -77,27 +77,29 @@ namespace SteelsCAM.CadCam.Command
                 {
                     Method2(eFlipType_1);
                 }
-                else if (CurrentCanvas.CurrentCommand is MoveCommand)
+                else if (CurrentCanvas.CurrentCommand is MoveCommand moveCommand)
                 {
-                    switch ((CurrentCanvas.CurrentCommand as MoveCommand).ParentCommandType)
+                    CommonEnums.eCommandType command = moveCommand.ParentCommandType;
+                    if (command == CommonEnums.eCommandType.ManualNesting)
                     {
-                        case CommonEnums.eCommandType.ManualNesting:
-                            Method2(eFlipType_1);
-                            break;
-                        case CommonEnums.eCommandType.Move:
-                            Method4(eFlipType_1);
-                            Method6(eFlipType_1);
-                            break;
-                        default:
-                            Method6(eFlipType_1);
-                            break;
-                        case CommonEnums.eCommandType.Copy:
-                            Method4(eFlipType_1);
-                            break;
-                        case CommonEnums.eCommandType.GroupObjects:
-                        case CommonEnums.eCommandType.ConnectObjects:
-                            Method5(eFlipType_1);
-                            break;
+                        Method2(eFlipType_1);
+                    }
+                    else if (command == CommonEnums.eCommandType.Move)
+                    {
+                        Method4(eFlipType_1);
+                        Method6(eFlipType_1);
+                    }
+                    else if (command == CommonEnums.eCommandType.Copy)
+                    {
+                        Method4(eFlipType_1);
+                    }
+                    else if (command is CommonEnums.eCommandType.GroupObjects or CommonEnums.eCommandType.ConnectObjects)
+                    {
+                        Method5(eFlipType_1);
+                    }
+                    else
+                    {
+                        Method6(eFlipType_1);
                     }
                 }
                 else if (CurrentCanvas.CurrentCommand is CopyAsArrayCommand)
@@ -111,7 +113,7 @@ namespace SteelsCAM.CadCam.Command
                     Method6(eFlipType_1);
                 }
                 CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry.ForceUpdateGeometry();
-                CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.method_0();
+                CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Method_0();
             }
             else
             {
@@ -184,12 +186,12 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             List<int> list_0 = [];
 
-            LeadHelper.smethod_4(bool_2: false, bool_3: true);
+            LeadHelper.Smethod_4(bool_2: false, bool_3: true);
             LeadHelper.InitializeLeadValidationParameters(camCanvas);
             list.ForEach(camshapeTool_0 =>
             {
                 bool flag;
-                if ((flag = !list_0.Contains(camshapeTool_0.CommoncutGroupId)) && camshapeTool_0.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && !CutEdgeNotCutEdgeHelper.smethod_3(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer))
+                if ((flag = !list_0.Contains(camshapeTool_0.CommoncutGroupId)) && camshapeTool_0.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && !CutEdgeNotCutEdgeHelper.Smethod_3(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer))
                 {
                     list_0.Add(camshapeTool_0.CommoncutGroupId);
                 }

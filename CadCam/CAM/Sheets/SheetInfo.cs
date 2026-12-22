@@ -19,7 +19,7 @@ namespace SteelsCAM.CadCam.CAM.Sheets
         [ProtoMember(19, AsReference = true)]
         public List<TextMarkTool> RemnantTextMarkTools { get; set; }
 
-        public ToolPath ToolPath { get; set; } = new();
+        public ToolPath ToolPath { get; set; } = [];
 
         [ProtoMember(18, AsReference = true)]
         private Collection<LeadPoint>? SerializedToolPath { get; set; }

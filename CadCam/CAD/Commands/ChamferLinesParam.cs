@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command.CommandParameter
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class ChamferLinesParam : ICommandParameter
     {
@@ -27,7 +28,7 @@ namespace SteelsCAM.CadCam.Command.CommandParameter
         public UnitPoint SecondLinePoint { get; set; }
 
         [field: CompilerGenerated]
-        public LineTool NewLine
+        public LineTool? NewLine
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

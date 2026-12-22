@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class UcPipeMarginInputDialog : PropertyDialogPanel
     {
         [field: CompilerGenerated]
-        private SheetMargins _SheetMargins
+        private SheetMargins SheetMargins
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -22,12 +22,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public UcPipeMarginInputDialog(SheetMargins sheetMargins1) : this()
         {
-            _SheetMargins = sheetMargins1;
+            SheetMargins = sheetMargins1;
         }
 
         private void UcTextToolsInputDialog_Loaded(object sender, RoutedEventArgs e)
         {
-            DataContext = _SheetMargins;
+            DataContext = SheetMargins;
             FocusControl(txtLeft);
         }
 

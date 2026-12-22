@@ -85,6 +85,14 @@ namespace SteelsCAM.CadCam
                 case CommonEnums.eShape.JoinTool:
                     drawObject = JoinTool.GetJoinTool((JointToolParameter)shapeParam);
                     break;
+                case CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CAMShape or
+                    CommonEnums.eShape.ErrorTool or CommonEnums.eShape.CommonCutGuide or
+                    CommonEnums.eShape.CommonCutLeadGuide or CommonEnums.eShape.CommonCutLeadDirectionGuide or
+                    CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
+                    CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or CommonEnums.eShape.Image or
+                    CommonEnums.eShape.TextMark:
+                default:
+                    break;
             }
             if (drawObject == null)
             {
@@ -102,7 +110,7 @@ namespace SteelsCAM.CadCam
             return drawObject;
         }
 
-        internal static IDrawObject smethod_0(CommonEnums.eShape eShape_0, UnitPoint unitPoint_0)
+        internal static IDrawObject Smethod_0(CommonEnums.eShape eShape_0, UnitPoint unitPoint_0)
         {
             return eShape_0 switch
             {

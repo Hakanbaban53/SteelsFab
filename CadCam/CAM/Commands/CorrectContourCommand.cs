@@ -8,8 +8,9 @@ using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class CorrectContourCommand(IBusyIndicator ibusyIndicator1) : BaseCommand
     {
@@ -19,7 +20,7 @@ namespace SteelsCAM.CadCam.Command
 
         public DelAssignContourNodes? HandleAssignContourNodes { get; set; }
 
-        private Avalonia.Controls.Window window_0;
+        private Avalonia.Controls.Window? window_0;
 
         private readonly IBusyIndicator ibusyIndicator_0 = ibusyIndicator1;
         private List<List<IDrawObject>> list_0 = [];
@@ -40,7 +41,7 @@ namespace SteelsCAM.CadCam.Command
             set;
         } = 1.0;
 
-        private Avalonia.Controls.Window ParentWindow
+        private Avalonia.Controls.Window? ParentWindow
         {
             get
             {
@@ -75,14 +76,14 @@ namespace SteelsCAM.CadCam.Command
                 {
                     CorrectContourTaskContext.StartNestingTask(() =>
                     {
-                        method_1();
+                        Method_1();
                     });
                 }
                 else
                 {
                     CorrectContourTaskContext.StartNestingTask(() =>
                     {
-                        method_1([.. CurrentCanvas.DataModel.SelectedObjects]);
+                        Method_1([.. CurrentCanvas.DataModel.SelectedObjects]);
                     });
                 }
             }
@@ -145,20 +146,20 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CurrentCanvas.DataModel.SelectedCount == 0)
             {
-                method_1();
+                Method_1();
             }
             else
             {
-                method_1([.. CurrentCanvas.DataModel.SelectedObjects]);
+                Method_1([.. CurrentCanvas.DataModel.SelectedObjects]);
             }
         }
 
-        public static List<IDrawObject> CorrectShapesForCam(List<IDrawObject> list1)
+        public static List<IDrawObject> CorrectShapesForCam(IReadOnlyList<IDrawObject> list1)
         {
             return Smethod0(list1);
         }
 
-        private static List<IDrawObject> Smethod0(List<IDrawObject> list_1)
+        private static List<IDrawObject> Smethod0(IReadOnlyList<IDrawObject> list_1)
         {
             List<IDrawObject> list = [];
             foreach (IDrawObject idrawObject_0 in list_1)
@@ -200,7 +201,7 @@ namespace SteelsCAM.CadCam.Command
                 List<IDrawObject> list2 = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Text || idrawObject_0.ObjectType == CommonEnums.eShape.Insert || idrawObject_0.ObjectType == CommonEnums.eShape.Dimension || idrawObject_0.ObjectType == CommonEnums.eShape.MText || idrawObject_0.ObjectType == CommonEnums.eShape.ErrorTool || idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking || idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape)];
                 list2.ForEach(CurrentCanvas.DataModel.RemoveFromSelectedObjectList);
                 List<IDrawObject> list3 = Smethod2(list, Tolerance, list_0, CorrectContourTaskContext);
-                method_1(list3);
+                Method_1(list3);
                 CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                 list.ForEach(CurrentCanvas.DataModel.DeleteObject);
                 CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, list3);
@@ -224,7 +225,7 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private static void Smethod1(NestingTaskContext nestingTaskContext_1, Class2047 class2047_0)
+        private static void Smethod1(NestingTaskContext nestingTaskContext_1, Class2047? class2047_0)
         {
             if (nestingTaskContext_1 != null && nestingTaskContext_1.CancellationToken.IsCancellationRequested)
             {
@@ -464,7 +465,7 @@ namespace SteelsCAM.CadCam.Command
             return num;
         }
 
-        private void method_1(List<IDrawObject>? list_1 = null)
+        private void Method_1(List<IDrawObject>? list_1 = null)
         {
             List<IDrawObject> list = list_1 ?? [.. CurrentCanvas.DataModel.DrawingObjects];
             if (list.Count != 0)

@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcPreviewImage : UserControl
     {
-        private List<IDrawObject> drawingShapes;
+        private IReadOnlyList<IDrawObject>? drawingShapes;
 
         public UcPreviewImage()
         {
@@ -24,16 +24,16 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             try
             {
-                SetPreview(Class2453.smethod_0(filePath).Open(filePath));
+                SetPreview(Class2453.Smethod_0(filePath).Open(filePath));
             }
             catch (Exception exception)
             {
                 ExceptionHelper.LogError(exception);
-                SetPreview((List<IDrawObject>?)null);
+                SetPreview((IReadOnlyList<IDrawObject>?)null);
             }
         }
 
-        public void SetPreview(List<IDrawObject> shapes)
+        public void SetPreview(IReadOnlyList<IDrawObject>? shapes)
         {
             drawingShapes = shapes;
             UpdatePreview();
@@ -53,7 +53,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 : null);
         }
 
-        private void SetBitmap(Bitmap bitmap)
+        private void SetBitmap(Bitmap? bitmap)
         {
             Bitmap? previous = imgPreviewCanvas.Source as Bitmap;
             imgPreviewCanvas.Source = bitmap;

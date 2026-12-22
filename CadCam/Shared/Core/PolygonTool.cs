@@ -114,7 +114,7 @@ namespace SteelsCAM.CadCam
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.smethod_4(PolygonParam.Points);
+            return ScreenUtils.Smethod_4(PolygonParam.Points);
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
@@ -174,7 +174,7 @@ namespace SteelsCAM.CadCam
             return PolygonParam.CenterPoint;
         }
 
-        public override Entity GetDXFEntity()
+        internal override Entity GetDXFEntity()
         {
             PolyLine polyLine = new("0", OperationMode.ToColorCode());
             int num = PolygonParam.Points.Length - 1;

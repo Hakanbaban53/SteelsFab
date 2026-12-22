@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
         }
 
-        public FrmInvalidCAxisMessageBox(bool fillShape, CAMShapeTool shape)
+        public FrmInvalidCAxisMessageBox(bool fillShape, CAMShapeTool? shape)
         {
             InitializeComponent();
             DialogHelper.ApplyDialogResources(this);

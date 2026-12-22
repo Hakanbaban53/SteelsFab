@@ -395,7 +395,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return curveTool;
         }
 
-        public static CircleTool ConvertArcToCircle(ArcTool arcTool0)
+        public static CircleTool? ConvertArcToCircle(ArcTool arcTool0)
         {
             ArgumentNullException.ThrowIfNull(arcTool0);
             if (!arcTool0.ArcParam.StartPoint.EqualsInPrecision4(arcTool0.ArcParam.EndPoint) && !(arcTool0.ArcParam.SweepAngle % 360.0).EqualsInPrecision(360.0, 0.1))
@@ -524,7 +524,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list;
         }
 
-        public static List<CurveTool> BreakCurveAtBisectionalAngle(CurveTool? curveTool0)
+        public static List<CurveTool>? BreakCurveAtBisectionalAngle(CurveTool? curveTool0)
         {
             if (curveTool0 == null)
             {

@@ -48,7 +48,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
             }
         }
 
-        public IShapeParameter GetUpdatedParameter()
+        public IShapeParameter? GetUpdatedParameter()
         {
             return (IShapeParameter?)(object?)shapeParam;
         }

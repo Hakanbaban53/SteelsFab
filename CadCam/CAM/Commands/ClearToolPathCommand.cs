@@ -1,7 +1,8 @@
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class ClearToolPathCommand(CommonEnums.SheetOperationMode sheetOperationMode1) : BaseCommand
     {
@@ -16,7 +17,7 @@ namespace SteelsCAM.CadCam.Command
                 CurrentCanvas.DisableMouseMove();
                 if (sheetOperationMode_0 == CommonEnums.SheetOperationMode.Selected)
                 {
-                    method_1();
+                    Method_1();
                 }
                 else
                 {
@@ -32,7 +33,7 @@ namespace SteelsCAM.CadCam.Command
         private void Method0()
         {
             CamCanvas wpfcamCanvas_0 = (CamCanvas)CurrentCanvas;
-            LeadHelper.smethod_4(bool_2: false, bool_3: true);
+            LeadHelper.Smethod_4(bool_2: false, bool_3: true);
             SheetHelper.ExecuteOnSheets(wpfcamCanvas_0, (wPFCamCanvas, sheetInfo_0, int_0, bool_0) =>
             {
                 wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -68,10 +69,10 @@ namespace SteelsCAM.CadCam.Command
             CurrentOperationStatus = CommandEnums.CommandStatus.CleardToolPath;
         }
 
-        private void method_1()
+        private void Method_1()
         {
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
-            LeadHelper.smethod_4(bool_2: false, bool_3: true);
+            LeadHelper.Smethod_4(bool_2: false, bool_3: true);
             wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             wPFCamCanvas.ToolPath.Clear();
             wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch(bool0: true);

@@ -84,7 +84,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
             public const string FIB3000 = "FIB3000";
 
-            public static bool IsLaserMachine(string string0)
+            public static bool IsLaserMachine(string? string0)
             {
                 return !string.IsNullOrEmpty(string0) && string0.ToUpperInvariant() switch
                 {

@@ -64,7 +64,7 @@ namespace SteelsCAM.CadCam
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.smethod_4(RectangleParam.Points);
+            return ScreenUtils.Smethod_4(RectangleParam.Points);
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
@@ -139,7 +139,7 @@ namespace SteelsCAM.CadCam
             return new UnitPoint(num / 4.0, num2 / 4.0);
         }
 
-        public override Entity GetDXFEntity()
+        internal override Entity GetDXFEntity()
         {
             PolyLine polyLine = new("0", OperationMode.ToColorCode());
             polyLine.AddData(66, Convert.ToInt16(1));
@@ -188,7 +188,7 @@ namespace SteelsCAM.CadCam
 
         public override IDrawObject Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
         {
-            RectangleParameter rectangleParameter = OffsetHelper.OffsetRectangle(RectangleParam, offsetBy, isInsideOffset);
+            RectangleParameter? rectangleParameter = OffsetHelper.OffsetRectangle(RectangleParam, offsetBy, isInsideOffset);
             return rectangleParameter == null ? null : ShapeFactory.CreateShape(CommonEnums.eShape.Rectangle, rectangleParameter);
         }
 

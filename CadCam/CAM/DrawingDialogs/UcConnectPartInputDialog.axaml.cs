@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class UcConnectPartInputDialog : PropertyDialogPanel
     {
         [field: CompilerGenerated]
-        private ConnectPartCommandHelper _ConnectPartCommandHelper
+        private ConnectPartCommandHelper ConnectPartCommandHelper
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -23,7 +23,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public UcConnectPartInputDialog(ConnectPartCommandHelper connectPartCommandHelper1) : this()
         {
-            _ConnectPartCommandHelper = connectPartCommandHelper1;
+            ConnectPartCommandHelper = connectPartCommandHelper1;
         }
 
         public override void SetPropertyNameAndDescription(string controlName)
@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void UcTextToolsInputDialog_Loaded(object sender, RoutedEventArgs e)
         {
-            DataContext = _ConnectPartCommandHelper;
+            DataContext = ConnectPartCommandHelper;
             FocusControl(txtConnectionWidth);
         }
     }

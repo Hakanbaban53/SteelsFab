@@ -8,11 +8,11 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.Localization;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
@@ -22,10 +22,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private readonly CamCanvas wpfcamCanvas_0;
         private readonly UcDesktopFolderBrowser wPFExplorerTree1;
-        private UcSheetStockHolding ucSheetStockHolding_0;
+        private UcSheetStockHolding? ucSheetStockHolding_0;
         private bool closing;
         private readonly bool fileSystemOnly;
-        private string selectedDocument;
+        private string? selectedDocument;
         internal event Action? Finished;
 
         public List<string> SelectedFiles { get; } = [];
@@ -202,7 +202,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             AcceptSelection(selection, wPFExplorerTree1.SelectedImagePath);
         }
 
-        private void AcceptSelection(List<string> selection, string directory)
+        private void AcceptSelection(List<string> selection, string? directory)
         {
             foreach (string path in selection)
             {

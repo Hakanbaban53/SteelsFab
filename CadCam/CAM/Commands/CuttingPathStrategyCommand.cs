@@ -1,8 +1,9 @@
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class CuttingPathStrategyCommand(CommonEnums.CuttingPathStragtegyMode cuttingPathStragtegyMode1) : BaseCommand
     {
@@ -27,14 +28,14 @@ namespace SteelsCAM.CadCam.Command
         private void Method0()
         {
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
-            method_1(wPFCamCanvas);
+            Method_1(wPFCamCanvas);
             wPFCamCanvas.DoInvalidate();
         }
 
-        private void method_1(CamCanvas wpfcamCanvas_0)
+        private void Method_1(CamCanvas wpfcamCanvas_0)
         {
 
-            LeadHelper.smethod_4(bool_2: false, bool_3: true);
+            LeadHelper.Smethod_4(bool_2: false, bool_3: true);
             LeadHelper.InitializeLeadValidationParameters(wpfcamCanvas_0);
             SheetHelper.ExecuteOnSheets(wpfcamCanvas_0, (wPFCamCanvas, sheetInfo_0, int_0, bool_0) =>
             {
@@ -53,7 +54,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 wPFCamCanvas.UpdateOriginPoint(sheetInfo_0.OriginPoint);
                 wPFCamCanvas.ToolPath = sheetInfo_0.ToolPath;
-                wPFCamCanvas.ToolPath.method_6(cuttingPathStragtegyMode_0);
+                wPFCamCanvas.ToolPath.Method_6(cuttingPathStragtegyMode_0);
                 wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             }, (wPFCamCanvas, sheetInfo_0, int_0) =>
             {
@@ -69,7 +70,7 @@ namespace SteelsCAM.CadCam.Command
                 });
                 wPFCamCanvas.UpdateOriginPoint(sheetInfo_0.OriginPoint);
                 wPFCamCanvas.ToolPath = sheetInfo_0.ToolPath;
-                wPFCamCanvas.ToolPath.method_6(cuttingPathStragtegyMode_0);
+                wPFCamCanvas.ToolPath.Method_6(cuttingPathStragtegyMode_0);
                 wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             });
             LeadHelper.Smethod5(CurrentCanvas);

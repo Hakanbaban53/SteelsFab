@@ -2,12 +2,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.DrawingGeometry;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class VectorTextCommand : BaseCommand
     {
@@ -64,7 +64,7 @@ namespace SteelsCAM.CadCam.Command
                 MousePoint = mousePoint;
                 if (!bool_3)
                 {
-                    method_1(mousePoint);
+                    Method_1(mousePoint);
                 }
                 else
                 {
@@ -141,21 +141,21 @@ namespace SteelsCAM.CadCam.Command
                     idrawObject_0.RotateShape(vectorTextParam1.FontAngle, unitPoint2);
                 });
             }
-            List<IDrawObject> list4 = Class202.smethod_0(list);
+            List<IDrawObject> list4 = Class202.Smethod_0(list);
             AssignMarkGroupToText(list4);
             return list4;
         }
 
-        public static void AssignMarkGroupToText(List<IDrawObject> list0)
+        public static void AssignMarkGroupToText(IReadOnlyList<IDrawObject>? list0)
         {
-            if (!list0.IsNullOrEmpty())
+            if (list0 is { Count: > 0 })
             {
-                IDrawObject? idrawObject_0 = list0.FirstOrDefault();
-                idrawObject_0.AssignNewIdForgroup();
-                list0.ForEach(drawObject =>
+                IDrawObject first = list0[0];
+                first.AssignNewIdForgroup();
+                foreach (IDrawObject drawObject in list0)
                 {
-                    drawObject.MarkingGroupId = idrawObject_0.MarkingGroupId;
-                });
+                    drawObject.MarkingGroupId = first.MarkingGroupId;
+                }
             }
         }
 
@@ -1817,7 +1817,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_1(UnitPoint unitPoint_2)
+        private void Method_1(UnitPoint unitPoint_2)
         {
             VectorTextParam selectedObject = new();
             FrmInputDialog frmInputDialog = new()

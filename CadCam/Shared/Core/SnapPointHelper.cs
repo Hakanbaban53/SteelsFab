@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.CAD.Commands;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {

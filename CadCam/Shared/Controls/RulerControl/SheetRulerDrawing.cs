@@ -6,7 +6,7 @@ using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.Controls.RulerControl
 {
-    internal sealed class SheetRulerDrawing(Size size, enumOrientation orientation, enumRulerAlignment alignment,
+    internal sealed class SheetRulerDrawing(Size size, RulerOrientation orientation, RulerAlignment alignment,
         double zoom, double originOffset, int divisionMarkFactor, Typeface typeface, double fontSize, Color background, Color foreground)
     {
         private const int MidMarkFactor = 3;
@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
 
         internal void Draw(DrawingContext context, RectangleF viewport)
         {
-            bool horizontal = orientation == enumOrientation.orHorizontal;
+            bool horizontal = orientation == RulerOrientation.orHorizontal;
             Rect bounds = new(0, 0, horizontal ? size.Width * zoom : size.Width, horizontal ? size.Height : size.Height * zoom);
             Pen border = new(ink);
             context.DrawRectangle(new SolidColorBrush(background), border, bounds);
@@ -101,15 +101,15 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
             double markBottom = size.Height;
             switch (alignment)
             {
-                case enumRulerAlignment.raTopOrLeft:
+                case RulerAlignment.raTopOrLeft:
                     labelY = size.Height - text.Height;
                     markBottom = labelY;
                     break;
-                case enumRulerAlignment.raMiddle:
+                case RulerAlignment.raMiddle:
                     markTop = text.Height;
                     markBottom = size.Height - 2;
                     break;
-                case enumRulerAlignment.raBottomOrRight:
+                case RulerAlignment.raBottomOrRight:
                     markTop = text.Height;
                     break;
                 default:
@@ -133,16 +133,16 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
             double markRight = size.Width;
             switch (alignment)
             {
-                case enumRulerAlignment.raTopOrLeft:
+                case RulerAlignment.raTopOrLeft:
                     labelX = (int)(size.Width - text.Width - inset);
                     markRight = labelX - inset;
                     break;
-                case enumRulerAlignment.raMiddle:
+                case RulerAlignment.raMiddle:
                     labelX = (int)((size.Width / 2) - (text.Width / 2));
                     markLeft = labelX + text.Width + inset;
                     markRight = text.Width - inset;
                     break;
-                case enumRulerAlignment.raBottomOrRight:
+                case RulerAlignment.raBottomOrRight:
                     markLeft = size.Width;
                     markRight = text.Width + (inset * 3);
                     break;

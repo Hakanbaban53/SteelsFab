@@ -1,8 +1,8 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
 {
@@ -85,7 +85,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
             {
                 return;
             }
-            Control focusedElement = GetFocusedElement();
+            Control? focusedElement = GetFocusedElement();
             if (focusedElement != null)
             {
                 if (focusedElement.Equals(txtLength))
@@ -105,7 +105,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
             UpdateControl(commandStatus);
         }
 
-        public override UnitPoint GetMousePoint(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject)
+        public override UnitPoint GetMousePoint(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject? drawingObject)
         {
             if (commandStatus == CommandEnums.CommandStatusExtended.Step2)
             {

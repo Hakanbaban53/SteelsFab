@@ -145,6 +145,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public static List<CloseShapeTool> GetInnerCloseShapesInCuttingOrder(IEnumerable<CloseShapeTool> ienumerable0, Configuration configuration0)
         {
             _ = new List<CAMShapeTool>();
+            ArgumentNullException.ThrowIfNull(ienumerable0);
             foreach (CloseShapeTool item in ienumerable0)
             {
                 item.Children.Clear();
@@ -327,7 +328,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return list_0;
         }
 
-        internal static List<CAMShapeTool> smethod_3(CommonEnums.CuttingStrategy cuttingStrategy_0, CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, List<CAMShapeTool> list_0)
+        internal static List<CAMShapeTool> Smethod_3(CommonEnums.CuttingStrategy cuttingStrategy_0, CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, List<CAMShapeTool> list_0)
         {
             if (list_0 != null && list_0.Count >= 2)
             {
@@ -357,7 +358,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return list_0;
         }
 
-        internal static List<CloseShapeTool> smethod_4(CommonEnums.CuttingStrategy cuttingStrategy_0, CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, List<CloseShapeTool> list_0)
+        internal static List<CloseShapeTool> Smethod_4(CommonEnums.CuttingStrategy cuttingStrategy_0, CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, List<CloseShapeTool> list_0)
         {
             if (list_0 != null && list_0.Count >= 2)
             {
@@ -2202,10 +2203,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static void GetShapes(IEnumerable<CAMShapeTool> ienumerable0, ref List<CAMShapeTool> list0)
         {
+            ArgumentNullException.ThrowIfNull(ienumerable0);
             foreach (CAMShapeTool item in ienumerable0)
             {
                 if (!item.HasHoles)
                 {
+                    ArgumentNullException.ThrowIfNull(list0);
                     list0.Add(item);
                     continue;
                 }
@@ -2331,7 +2334,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return new UnitPoint(boundingRect.Left, boundingRect.Top);
         }
 
-        internal static UnitPoint Smethod37(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, IDrawObject idrawObject_0, CommonEnums.TryLeadAt tryLeadAt_0, bool bool_0 = false)
+        internal static UnitPoint Smethod37(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, IDrawObject? idrawObject_0, CommonEnums.TryLeadAt tryLeadAt_0, bool bool_0 = false)
         {
             List<UnitPoint> list = [];
             switch (idrawObject_0)

@@ -3,7 +3,6 @@ using System.Globalization;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CommonResources;
@@ -13,6 +12,7 @@ using netDxf.Entities;
 using SteelsCAM.CadCam.Shared.DXFLibrary;
 using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
 using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.CAM.Commands;
 
 namespace SteelsCAM.CadCam
 {
@@ -268,7 +268,7 @@ namespace SteelsCAM.CadCam
             ];
         }
 
-        public override Entity GetDXFEntity()
+        internal override Entity GetDXFEntity()
         {
             string markgroupIdInCommentFormat = GetMarkgroupIdInCommentFormat(MarkingGroupId);
             return new DXFLibrary.Arc(ArcParam.CenterPoint.XWhole, ArcParam.CenterPoint.YWhole, ArcParam.Radius, ArcParam.StartAngle, ArcParam.EndAngle, "0", OperationMode.ToColorCode(), markgroupIdInCommentFormat);

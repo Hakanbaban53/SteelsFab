@@ -45,7 +45,7 @@ namespace SteelsCAM.CadCam
 
         private static double double_0 = 10.0 * CommonConstants.MMScan;
 
-        public static List<UnitPoint> MegerPolyLineWithCloseShape(List<UnitPoint> list0, CloseShapeTool closeShapeTool0)
+        public static List<UnitPoint>? MegerPolyLineWithCloseShape(List<UnitPoint> list0, CloseShapeTool closeShapeTool0)
         {
             ArgumentNullException.ThrowIfNull(closeShapeTool0);
             if (closeShapeTool0.CloseShapeParam.DrawingObjects.First() is not PolyLineTool polyLineTool)
@@ -56,6 +56,7 @@ namespace SteelsCAM.CadCam
             lines = ShapeHelper.ArrangeShapesInContinuousOrder(lines, CommonEnums.eArc3PDirection.kCCW);
             List<LightLineParameter> list = [.. lines.Select(_ => new LightLineParameter(_.ShapeParam as LineParameter))];
             UnitPoint item = UnitPoint.Empty;
+            ArgumentNullException.ThrowIfNull(list0);
             foreach (UnitPoint item2 in list0)
             {
                 if (!closeShapeTool0.IsPointInside(item2))
@@ -139,7 +140,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        public static List<RemnantTool> CreateAutoRemnantOptimized(List<CAMShapeTool> list0, IReadOnlyList<IDrawObject> list1, RectangleF rectangleF0)
+        public static List<RemnantTool> CreateAutoRemnantOptimized(IReadOnlyList<CAMShapeTool> list0, IReadOnlyList<IDrawObject> list1, RectangleF rectangleF0)
         {
             double_0 = 10.0 * CommonConstants.MMScan;
             RectangleF rectangleF_1 = rectangleF0;
@@ -154,7 +155,7 @@ namespace SteelsCAM.CadCam
             {
                 list.Reverse();
             }
-            CAMShapeTool? cAMShapeTool = list0.FirstOrDefault();
+            CAMShapeTool? cAMShapeTool = list0.Count > 0 ? list0[0] : null;
             UnitPoint unitPoint_ = UnitPoint.Empty;
             if (cAMShapeTool != null)
             {
@@ -210,7 +211,7 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        private static List<UnitPoint>? Smethod0(List<CAMShapeTool> list_0, Configuration configuration_0, RectangleF rectangleF_0)
+        private static List<UnitPoint>? Smethod0(IReadOnlyList<CAMShapeTool> list_0, Configuration configuration_0, RectangleF rectangleF_0)
         {
             if (list_0.Count == 0)
             {
@@ -222,12 +223,12 @@ namespace SteelsCAM.CadCam
             {
                 RectangleF boundingRectangleIncludingBevel = RectangleHelper.GetBoundingRectangleIncludingBevel(camshapeTool_0);
                 boundingRectangleIncludingBevel.Inflate(double_0, double_0);
-                boundingRectangleIncludingBevel.method_0();
+                boundingRectangleIncludingBevel.Method_0();
                 if (configuration_0.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH)
                 {
                     boundingRectangleIncludingBevel = RectangleHelper.GetBoundingRectangleIncludingBevel(camshapeTool_0);
                     boundingRectangleIncludingBevel.Inflate(double_0, double_0);
-                    boundingRectangleIncludingBevel.method_1(4);
+                    boundingRectangleIncludingBevel.Method_1(4);
                 }
                 return boundingRectangleIncludingBevel;
             });
@@ -703,7 +704,7 @@ namespace SteelsCAM.CadCam
             return new(bounds.Left, -bounds.Bottom, bounds.Width, bounds.Height);
         }
 
-        internal static SKPath CreateStockBoundary(Rect bounds, List<UsedPortionTool> usedPortions, bool keepCoveredSheet = false)
+        internal static SKPath CreateStockBoundary(Rect bounds, List<UsedPortionTool>? usedPortions, bool keepCoveredSheet = false)
         {
             SKPath remaining = ShapeClippingHelper.Rectangle(bounds);
             try
@@ -914,10 +915,6 @@ namespace SteelsCAM.CadCam
         {
             RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(rectangleF_0.Left, rectangleF_0.Top), rectangleF_0.Width, rectangleF_0.Height));
             CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromDrawObject(rectangle);
-            if (closeShapeTool == null)
-            {
-                return null;
-            }
             CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapeTool);
             if (cAMShapeTool == null)
             {

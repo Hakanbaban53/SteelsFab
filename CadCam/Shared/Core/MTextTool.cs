@@ -59,7 +59,7 @@ namespace SteelsCAM.CadCam
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.smethod_4(MTextParam.Points);
+            return ScreenUtils.Smethod_4(MTextParam.Points);
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
@@ -150,7 +150,7 @@ namespace SteelsCAM.CadCam
             return MTextParam.FirstPoint;
         }
 
-        public override Entity GetDXFEntity()
+        internal override Entity GetDXFEntity()
         {
             return new DXFLibrary.MText(DxfContent, MTextParam.FirstPoint.XWhole, MTextParam.FirstPoint.YWhole,
                 MTextParam.FontSize, 1, MTextParam.Angle, "0", OperationMode.ToColorCode());

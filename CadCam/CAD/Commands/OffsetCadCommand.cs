@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class OffsetCadCommand : BaseCommand
     {
@@ -53,14 +53,14 @@ namespace SteelsCAM.CadCam.Command
                 IsCloseShapeOffset = true;
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                 HitList = list;
-                await method_1(UnitPoint.Empty).ConfigureAwait(false);
+                await Method_1(UnitPoint.Empty).ConfigureAwait(false);
             }
             else if (CurrentCanvas.DataModel.SelectedCount == 1 && list.First().IsCloseShape)
             {
                 IsCloseShapeOffset = true;
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                 HitList = list;
-                await method_1(UnitPoint.Empty).ConfigureAwait(false);
+                await Method_1(UnitPoint.Empty).ConfigureAwait(false);
             }
             else if (CurrentCanvas.DataModel.SelectedCount == 1)
             {
@@ -69,7 +69,7 @@ namespace SteelsCAM.CadCam.Command
                     IsCloseShapeOffset = true;
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                     HitList = list;
-                    await method_1(UnitPoint.Empty).ConfigureAwait(false);
+                    await Method_1(UnitPoint.Empty).ConfigureAwait(false);
                 }
                 else
                 {
@@ -94,7 +94,7 @@ namespace SteelsCAM.CadCam.Command
                 MousePoint = mousePoint;
                 if (IsCloseShapeOffset)
                 {
-                    await method_1(MousePoint).ConfigureAwait(false);
+                    await Method_1(MousePoint).ConfigureAwait(false);
                 }
                 else
                 {
@@ -311,14 +311,14 @@ namespace SteelsCAM.CadCam.Command
             return null;
         }
 
-        private static ArcTool Smethod3(ArcTool arcTool_0, double double_0, UnitPoint unitPoint_1)
+        private static ArcTool? Smethod3(ArcTool arcTool_0, double double_0, UnitPoint unitPoint_1)
         {
             double num = PointHelper.Distance(arcTool_0.ArcParam.CenterPoint, unitPoint_1);
             CloseShapeTool closeShape = CloseShapeTool.CreateCloseShapeFromDrawObject(arcTool_0);
             return arcTool_0.Offset(double_0, num < arcTool_0.ArcParam.Radius, closeShape) as ArcTool;
         }
 
-        private static Arc3Tool Smethod4(Arc3Tool arc3Tool_0, double double_0, UnitPoint unitPoint_1)
+        private static Arc3Tool? Smethod4(Arc3Tool arc3Tool_0, double double_0, UnitPoint unitPoint_1)
         {
             double num = PointHelper.Distance(arc3Tool_0.Arc3Param.CenterPoint, unitPoint_1);
             CloseShapeTool closeShape = CloseShapeTool.CreateCloseShapeFromDrawObject(arc3Tool_0);
@@ -352,7 +352,7 @@ namespace SteelsCAM.CadCam.Command
                 : null;
         }
 
-        private static PolyLineTool Smethod8(PolyLineTool polyLineTool_0, double double_0, UnitPoint unitPoint_1)
+        private static PolyLineTool? Smethod8(PolyLineTool polyLineTool_0, double double_0, UnitPoint unitPoint_1)
         {
             PolyLineTool idrawObject_ = (PolyLineTool)polyLineTool_0.Clone();
             CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromDrawObject(idrawObject_);
@@ -500,7 +500,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private async Task method_1(UnitPoint unitPoint_1)
+        private async Task Method_1(UnitPoint unitPoint_1)
         {
             switch (CurrentCommandStatusExtended)
             {
@@ -529,7 +529,7 @@ namespace SteelsCAM.CadCam.Command
                 case CommandEnums.CommandStatusExtended.Step2:
                     {
                         List<IDrawObject> list = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(HitList, bool0: false);
-                        CAMShapeTool cAMShapeTool = CommonCanvas.CreateCAMShape(list);
+                        CAMShapeTool? cAMShapeTool = CommonCanvas.CreateCAMShape(list);
                         if (cAMShapeTool == null)
                         {
                             await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"),

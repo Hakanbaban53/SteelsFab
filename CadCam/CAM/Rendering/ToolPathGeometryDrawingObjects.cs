@@ -12,24 +12,24 @@ namespace SteelsCAM.CadCam
     public class ToolPathGeometryDrawingObjects
     {
         [CompilerGenerated]
-        private List<IDrawObject> list_0;
+        private IReadOnlyList<IDrawObject> list_0;
 
         [CompilerGenerated]
-        private List<IDrawObject> list_1;
+        private IReadOnlyList<IDrawObject> list_1;
 
         [CompilerGenerated]
-        private List<IDrawObject> list_2;
+        private IReadOnlyList<IDrawObject> list_2;
 
         [CompilerGenerated]
-        private List<IDrawObject> list_3;
+        private IReadOnlyList<IDrawObject> list_3;
 
         [CompilerGenerated]
-        private List<IDrawObject> list_4;
+        private IReadOnlyList<IDrawObject> list_4;
 
         [CompilerGenerated]
-        private List<IDrawObject> list_5;
+        private IReadOnlyList<IDrawObject> list_5;
 
-        public List<IDrawObject> ToolPathGeometry
+        public IReadOnlyList<IDrawObject> ToolPathGeometry
         {
             [CompilerGenerated]
             get => list_0;
@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public List<IDrawObject> LeadInDrawObjects
+        public IReadOnlyList<IDrawObject> LeadInDrawObjects
         {
             [CompilerGenerated]
             get => list_1;
@@ -53,7 +53,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public List<IDrawObject> LeadOutDrawObjects
+        public IReadOnlyList<IDrawObject> LeadOutDrawObjects
         {
             [CompilerGenerated]
             get => list_2;
@@ -65,7 +65,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public List<IDrawObject> PiercingHoleDrawObjects
+        public IReadOnlyList<IDrawObject> PiercingHoleDrawObjects
         {
             [CompilerGenerated]
             get => list_3;
@@ -77,7 +77,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public List<IDrawObject> BevelPiercingHoleDrawObjects
+        public IReadOnlyList<IDrawObject> BevelPiercingHoleDrawObjects
         {
             [CompilerGenerated]
             get => list_4;
@@ -89,7 +89,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public List<IDrawObject> ZeroLeadInPiercingHoleDrawObjects
+        public IReadOnlyList<IDrawObject> ZeroLeadInPiercingHoleDrawObjects
         {
             [CompilerGenerated]
             get => list_5;
@@ -206,12 +206,12 @@ namespace SteelsCAM.CadCam
                 Bounds = bounds;
             }
 
-            private static Geometry[] HolesFor(List<IDrawObject> items)
+            private static Geometry[] HolesFor(IEnumerable<IDrawObject> items)
             {
                 return [.. items.Cast<CircleTool>().Select(hole => DescribeCircle(hole.CircleParam).CreateGeometry())];
             }
 
-            private static GeometryGroup[] StrokesFor(List<IDrawObject> items)
+            private static GeometryGroup[] StrokesFor(IReadOnlyList<IDrawObject> items)
             {
                 const int batchSize = 128;
                 GeometryGroup[] groups = new GeometryGroup[(items.Count + batchSize - 1) / batchSize];
@@ -243,7 +243,7 @@ namespace SteelsCAM.CadCam
             AddStrokes(LeadOutDrawObjects, colors.LeadOutColor, leadWidth);
             return drawing;
 
-            void AddPiercingHoles(List<IDrawObject> objects, Color color)
+            void AddPiercingHoles(IReadOnlyList<IDrawObject> objects, Color color)
             {
                 if (objects.Count == 0)
                 {
@@ -257,7 +257,7 @@ namespace SteelsCAM.CadCam
                 }
             }
 
-            void AddStrokes(List<IDrawObject> objects, Color color, float width)
+            void AddStrokes(IReadOnlyList<IDrawObject> objects, Color color, float width)
             {
                 if (objects.Count == 0)
                 {

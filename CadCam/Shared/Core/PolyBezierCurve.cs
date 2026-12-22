@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
 using SteelsCAM.CadCam.Shared.DXFLibrary;
 using netDxf;
+using SteelsCAM.CadCam.CAM.Commands;
 
 namespace SteelsCAM.CadCam
 {
@@ -78,7 +78,7 @@ namespace SteelsCAM.CadCam
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.smethod_4(PolybezierCurveParam.Points);
+            return ScreenUtils.Smethod_4(PolybezierCurveParam.Points);
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
@@ -124,7 +124,7 @@ namespace SteelsCAM.CadCam
             return GeometryMath.EvaluateBezier(PolybezierCurveParam.Points, 0.5);
         }
 
-        public override Entity GetDXFEntity()
+        internal override Entity GetDXFEntity()
         {
             if (PolybezierCurveParam.PolyBezierPoints.Count < 2)
             {
@@ -148,9 +148,7 @@ namespace SteelsCAM.CadCam
             {
                 Degree = controls.Count - 1,
                 KnotPointCount = knots.Count,
-                ControlPointCount = controlPoints.Count,
-                KnotPoints = knots.ConvertAll(value => (float)value),
-                ControlPoints = controlPoints
+                ControlPointCount = controlPoints.Count
             };
             return legacySpline;
         }

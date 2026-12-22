@@ -198,7 +198,7 @@ namespace SteelsCAM.Desktop
                 message.FocusPrimaryAction, width: 450, compact: true, canDismiss: () => !message.RequireChoice);
         }
 
-        private async Task ShowWorkspaceDialog(Control view, string title, Action<Action> subscribeToFinish,
+        private async Task ShowWorkspaceDialog(Control view, string? title, Action<Action> subscribeToFinish,
             Action focus, double width, bool compact = false, string titleResource = null, Func<bool> canDismiss = null)
         {
             if (Content is not Grid surface || TopLevel.GetTopLevel(this) is not { } topLevel)

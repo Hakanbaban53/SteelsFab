@@ -4,8 +4,9 @@ using System.IO;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.Command;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public abstract class GenerateFileBaseCommand : BaseCommand
     {
@@ -73,7 +74,7 @@ namespace SteelsCAM.CadCam.Command
             }
             else
             {
-                empty = func_0(wpfcamCanvas0, method_1(string4), sheetInfo0);
+                empty = func_0(wpfcamCanvas0, Method_1(string4), sheetInfo0);
                 if (string.IsNullOrEmpty(empty))
                 {
                     return string.Empty;
@@ -133,7 +134,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private static CommonEnums.FileExtension method_1(string string_3)
+        private static CommonEnums.FileExtension Method_1(string string_3)
         {
             return string_3.ToLowerInvariant() switch
             {

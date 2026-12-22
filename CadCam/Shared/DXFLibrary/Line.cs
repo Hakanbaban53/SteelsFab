@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
-    public class Line : Entity
+    internal class Line : Entity
     {
         private static readonly int[] SupportedGroupCodes = [39, 10, 20, 30, 11, 21, 31, 210, 220, 230];
 
@@ -50,12 +50,12 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         public Line(string string3, double double4, double double5, double double6, double double7, short short1, double double8, double double9, double double10)
             : this(string3, double4, double5, double6, double7, short1)
         {
-            _ = AddGroup(new Data(210, double8));
-            _ = AddGroup(new Data(220, double9));
-            _ = AddGroup(new Data(230, double10));
+            _ = AddGroup(new DxfGroup(210, double8));
+            _ = AddGroup(new DxfGroup(220, double9));
+            _ = AddGroup(new DxfGroup(230, double10));
         }
 
-        public Line(string string3, double double4, double double5, double double6, double double7, short short1, string string4 = "")
+        public Line(string string3, double double4, double double5, double double6, double double7, short short1, string? string4 = "")
             : base(CommonEnums.eDXFSections.LINE.ToString(), string3)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);

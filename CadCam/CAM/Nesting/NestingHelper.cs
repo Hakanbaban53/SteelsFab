@@ -16,9 +16,9 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         [CompilerGenerated]
         private static RectangleF rectangleF_0;
 
-        private static double _verticalScanDistance => 1.0 * CommonConstants.MMScan;
+        private static double VerticalScanDistance => 1.0 * CommonConstants.MMScan;
 
-        private static double _horizontalScanDistance => 1.0 * CommonConstants.MMScan;
+        private static double HorizontalScanDistance => 1.0 * CommonConstants.MMScan;
 
         [field: CompilerGenerated]
         private static double DistanceBetweenShapes
@@ -37,6 +37,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
 
         public static void MoveAndUpdateShape(ref CAMShapeTool camshapeTool0, UnitPoint unitPoint0)
         {
+            ArgumentNullException.ThrowIfNull(camshapeTool0);
             camshapeTool0.Move(unitPoint0);
             camshapeTool0.DistanceOffset = new UnitPoint(0.0, 0.0);
             camshapeTool0.UpdateMeasurements();
@@ -44,6 +45,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
 
         public static void MoveAndUpdateShape(ref CloseShapeTool closeShapeTool0, UnitPoint unitPoint0)
         {
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
             closeShapeTool0.Move(unitPoint0);
             closeShapeTool0.DistanceOffset = new UnitPoint(0.0, 0.0);
             closeShapeTool0.UpdateMeasurements();
@@ -53,6 +55,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         {
             RectangleLight boundingRectangleLight = RectangleHelper.GetBoundingRectangleLight([.. ienumerable0]);
             UnitPoint offSet = new(0.0 - boundingRectangleLight.Left, 0.0 - boundingRectangleLight.Top);
+            ArgumentNullException.ThrowIfNull(ienumerable0);
             foreach (CAMShapeTool item in ienumerable0)
             {
                 item.Move(offSet);
@@ -63,14 +66,18 @@ namespace SteelsCAM.CadCam.CAM.Nesting
 
         public static void MoveShapeTo(ref CAMShapeTool camshapeTool0, ref CAMShapeTool camshapeTool1)
         {
+            ArgumentNullException.ThrowIfNull(camshapeTool0);
             RectangleF currentLocation = camshapeTool0.CurrentLocation;
+            ArgumentNullException.ThrowIfNull(camshapeTool1);
             RectangleF currentLocation2 = camshapeTool1.CurrentLocation;
             camshapeTool0.MoveShape(new UnitPoint(0.0 - currentLocation.Left + currentLocation2.Left, 0.0 - currentLocation.Top + currentLocation2.Top));
         }
 
         public static void MoveShapeTo(ref CAMShapeTool camshapeTool0, ref CloseShapeTool closeShapeTool0)
         {
+            ArgumentNullException.ThrowIfNull(camshapeTool0);
             RectangleF currentLocation = camshapeTool0.CurrentLocation;
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
             RectangleF currentLocation2 = closeShapeTool0.CurrentLocation;
             camshapeTool0.MoveShape(new UnitPoint(0.0 - currentLocation.Left + currentLocation2.Left, 0.0 - currentLocation.Top + currentLocation2.Top));
         }
@@ -81,6 +88,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             UnitPoint unitPoint = new(boundingRectangleLight.Left + (boundingRectangleLight.Width / 2.0), boundingRectangleLight.Top + (boundingRectangleLight.Height / 2.0));
             UnitPoint offSet = unitPoint0 - unitPoint;
             List<CAMShapeTool> list = [];
+            ArgumentNullException.ThrowIfNull(list1);
             foreach (CAMShapeTool item in list1)
             {
                 item.UpdateMeasurements();
@@ -208,7 +216,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         public static List<CAMShapeTool> CreatePairWith180Angle(CAMShapeTool camshapeTool0, CAMShapeTool camshapeTool1, double double1, CancellationToken cancellationToken0)
         {
             UnitPoint distanceOffset = new(0.0, 0.0);
-            double horizontalScanDistance = _horizontalScanDistance;
+            double horizontalScanDistance = HorizontalScanDistance;
             ArgumentNullException.ThrowIfNull(camshapeTool0);
             CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool0.Clone();
             ArgumentNullException.ThrowIfNull(camshapeTool1);
@@ -335,7 +343,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
                                     {
                                         num6 = num5 - closeShapeTool_.CurrentLocation.Left;
                                     }
-                                    unitPoint = new UnitPoint(_horizontalScanDistance + num6, cAMShapeTool3.CurrentLocation.Top - closeShapeTool_.CurrentLocation.Top);
+                                    unitPoint = new UnitPoint(HorizontalScanDistance + num6, cAMShapeTool3.CurrentLocation.Top - closeShapeTool_.CurrentLocation.Top);
                                     closeShapeTool_.MoveShape(unitPoint);
                                     if (closeShapeTool_.CurrentLocation.Left > cAMShapeTool.CurrentLocation.Left)
                                     {
@@ -429,10 +437,10 @@ namespace SteelsCAM.CadCam.CAM.Nesting
                 {
                     if (!cancellationToken_0.IsCancellationRequested)
                     {
-                        closeShapeTool_1.MoveShape(new UnitPoint(0.0, (shapeIntersectionResult.VerticalDistance < _verticalScanDistance) ? _verticalScanDistance : shapeIntersectionResult.VerticalDistance));
+                        closeShapeTool_1.MoveShape(new UnitPoint(0.0, (shapeIntersectionResult.VerticalDistance < VerticalScanDistance) ? VerticalScanDistance : shapeIntersectionResult.VerticalDistance));
                         if (!SheetRectangle.ContainsIn4Precision(closeShapeTool_1.CurrentLocation))
                         {
-                            double num = closeShapeTool_1.CurrentLocation.Left + _horizontalScanDistance;
+                            double num = closeShapeTool_1.CurrentLocation.Left + HorizontalScanDistance;
                             PointF location = closeShapeTool_1.CurrentLocation.Location;
                             UnitPoint unitPoint_ = new(0.0 - location.X + num, 0.0 - location.Y + SheetRectangle.Location.Y);
                             closeShapeTool_1.MoveShape(unitPoint_);
@@ -528,6 +536,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
 
         public static List<CAMShapeTool> FilterRotations(List<CAMShapeTool> list1)
         {
+            ArgumentNullException.ThrowIfNull(list1);
             if (list1[0].CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(list1[0].CenterOfGravityPoint))
             {
                 for (int i = 0; i < list1.Count; i++)

@@ -4,8 +4,9 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.DrawingDialogs;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class LinearDimensionCommand : DimensionBaseCommand
     {
@@ -163,7 +164,7 @@ namespace SteelsCAM.CadCam.Command
                         break;
                     case CommandEnums.CommandStatusExtended.Step3:
                         CompleteDimensionTool(CurrentCanvas);
-                        method_12();
+                        Method_12();
                         CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                         break;
                     case CommandEnums.CommandStatusExtended.None:
@@ -322,13 +323,13 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CurrentCanvas.NewDrawingObject == null)
             {
-                method_12();
+                Method_12();
                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                 return;
             }
             if (CurrentCanvas.NewDrawingObject is not CompositeDimensionTool { DimensionType: var dimensionType } dimensionToolV)
             {
-                method_12();
+                Method_12();
                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                 return;
             }
@@ -382,7 +383,7 @@ namespace SteelsCAM.CadCam.Command
                 : flag ? CommonEnums.DimensionType.Horizontal : CommonEnums.DimensionType.Vertical;
         }
 
-        private void method_12()
+        private void Method_12()
         {
             class981_0 = null;
             class981_1 = null;
@@ -547,7 +548,7 @@ namespace SteelsCAM.CadCam.Command
 
         public void ResetCommandAndData()
         {
-            method_12();
+            Method_12();
             ResetData();
         }
 
@@ -579,16 +580,14 @@ namespace SteelsCAM.CadCam.Command
 
         private static void Method18(CompositeDimensionTool dimensionToolV7_1, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
         {
-            if (dimensionToolV7_1.ShapeParam is HorizontalDimensionParameter)
+            if (dimensionToolV7_1.ShapeParam is HorizontalDimensionParameter horizontalDimensionParameter)
             {
-                HorizontalDimensionParameter? horizontalDimensionParameter = dimensionToolV7_1.ShapeParam as HorizontalDimensionParameter;
                 horizontalDimensionParameter.Step1point = unitPoint_4;
                 horizontalDimensionParameter.Step2point = unitPoint_5;
                 horizontalDimensionParameter.Step3point = unitPoint_6;
             }
-            else if (dimensionToolV7_1.ShapeParam is VerticalDimensionParameter)
+            else if (dimensionToolV7_1.ShapeParam is VerticalDimensionParameter verticalDimensionParameter)
             {
-                VerticalDimensionParameter? verticalDimensionParameter = dimensionToolV7_1.ShapeParam as VerticalDimensionParameter;
                 verticalDimensionParameter.Step1point = unitPoint_4;
                 verticalDimensionParameter.Step2point = unitPoint_5;
                 verticalDimensionParameter.Step3point = unitPoint_6;

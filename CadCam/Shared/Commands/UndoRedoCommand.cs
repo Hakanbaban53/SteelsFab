@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public class UndoRedoCommand(CommonEnums.eCommandType eCommandType1) : BaseCommand
     {
@@ -18,25 +18,20 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            switch (ParentCommandType)
+            CommonEnums.eCommandType command = ParentCommandType;
+            if (command == CommonEnums.eCommandType.Undo && CurrentCanvas.DataModel.CanUndo())
             {
-                case CommonEnums.eCommandType.Undo:
-                    if (CurrentCanvas.DataModel.CanUndo())
-                    {
-                        _ = CurrentCanvas.DataModel.DoUndo(CurrentCanvas);
-                        CurrentCanvas.DataModel.ActiveLayer.IsDirty = true;
-                        CurrentCanvas.DoInvalidate();
-                    }
-                    break;
-                case CommonEnums.eCommandType.Redo:
-                    if (CurrentCanvas.DataModel.CanRedo())
-                    {
-                        _ = CurrentCanvas.DataModel.DoRedo(CurrentCanvas);
-                        CurrentCanvas.DataModel.ActiveLayer.IsDirty = true;
-                        CurrentCanvas.DoInvalidate();
-                    }
-                    break;
+                _ = CurrentCanvas.DataModel.DoUndo(CurrentCanvas);
+                CurrentCanvas.DataModel.ActiveLayer.IsDirty = true;
+                CurrentCanvas.DoInvalidate();
             }
+            else if (command == CommonEnums.eCommandType.Redo && CurrentCanvas.DataModel.CanRedo())
+            {
+                _ = CurrentCanvas.DataModel.DoRedo(CurrentCanvas);
+                CurrentCanvas.DataModel.ActiveLayer.IsDirty = true;
+                CurrentCanvas.DoInvalidate();
+            }
+
             CurrentCanvas.SetCommand(new NoneCommand());
         }
     }

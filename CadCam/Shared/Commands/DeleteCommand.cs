@@ -7,7 +7,7 @@ using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public class DeleteCommand : BaseCommand
     {
@@ -62,7 +62,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void Method0()
         {
-            if (!method_1())
+            if (!Method_1())
             {
                 _ = Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 CurrentCanvas.SetCommand(new NoneCommand());
@@ -104,7 +104,7 @@ namespace SteelsCAM.CadCam.Command
             Method8();
         }
 
-        private bool method_1()
+        private bool Method_1()
         {
             return CurrentCanvas.DataModel.SelectedCount > 0;
         }

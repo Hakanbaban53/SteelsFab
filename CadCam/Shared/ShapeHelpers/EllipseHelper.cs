@@ -198,6 +198,24 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         case CommonEnums.eShape.Arc:
                             flag = ArcHelper.IsPointOnArc(idrawObject0.ShapeParam as ArcParameter, list2[j]);
                             break;
+                        case CommonEnums.eShape.Circle or CommonEnums.eShape.Rectangle or
+                            CommonEnums.eShape.PolyLine or CommonEnums.eShape.Polygon or CommonEnums.eShape.Text or
+                            CommonEnums.eShape.ClosedShape or CommonEnums.eShape.LeadInLeadOut or
+                            CommonEnums.eShape.CAMShape or CommonEnums.eShape.CuttingTool or
+                            CommonEnums.eShape.BezierCurve or CommonEnums.eShape.PolyBezierCurve or
+                            CommonEnums.eShape.Remnant or CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or
+                            CommonEnums.eShape.Spline or CommonEnums.eShape.MText or
+                            CommonEnums.eShape.RectangleUsingHeightWidth or
+                            CommonEnums.eShape.RectangleUsingStartPointEndPoint or
+                            CommonEnums.eShape.LineUsingInputDialog or CommonEnums.eShape.CircleUsingInputDialog or
+                            CommonEnums.eShape.PolygonUsingInputDialog or
+                            CommonEnums.eShape.EllipseUsingInputDialog or CommonEnums.eShape.ErrorTool or
+                            CommonEnums.eShape.Point or CommonEnums.eShape.Oval or CommonEnums.eShape.RadiusSlot or
+                            CommonEnums.eShape.CommonCutGuide or CommonEnums.eShape.CommonCutLeadGuide or
+                            CommonEnums.eShape.CommonCutLeadDirectionGuide or CommonEnums.eShape.JoinTool or
+                            CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
+                            CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or
+                            CommonEnums.eShape.Image or CommonEnums.eShape.TextMark:
                         default:
                             flag2 = true;
                             break;

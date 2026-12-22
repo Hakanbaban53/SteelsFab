@@ -11,8 +11,9 @@ using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Data;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class PartialBevelEdgeCommand : BaseCommand
     {
@@ -106,7 +107,7 @@ namespace SteelsCAM.CadCam.Command
         public bool IsCanceled => MIsCanceled;
 
         [field: CompilerGenerated]
-        public List<IDrawObject> SelectedEdges
+        public List<IDrawObject>? SelectedEdges
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -129,7 +130,7 @@ namespace SteelsCAM.CadCam.Command
             bool isBevelEdgeSelectionModeOn;
             if (!(isBevelEdgeSelectionModeOn = wPFCamCanvas.IsBevelEdgeSelectionModeOn) && wPFCamCanvas.DataModel.SelectedCount > 1)
             {
-                method_1(wPFCamCanvas, isBevelEdgeSelectionModeOn);
+                Method_1(wPFCamCanvas, isBevelEdgeSelectionModeOn);
                 return;
             }
             CAMShapeTool? cAMShapeTool = null;
@@ -142,7 +143,7 @@ namespace SteelsCAM.CadCam.Command
                     if (wPFCamCanvas.DataModel.SelectedObjects.First() is not CAMShapeTool cAMShapeTool2)
                     {
                         Method0(wPFCamCanvas);
-                        method_1(wPFCamCanvas, isBevelEdgeSelectionModeOn);
+                        Method_1(wPFCamCanvas, isBevelEdgeSelectionModeOn);
                     }
                     else
                     {
@@ -189,7 +190,7 @@ namespace SteelsCAM.CadCam.Command
                         if (partInfosFromCamShapes != null && partInfosFromCamShapes.Count > 0 && partInfosFromCamShapes.Any(keyValuePair_0 => keyValuePair_0.Key is ConnectedPartInfo))
                         {
                             await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("BEVEL_CAN_NOT_PERFORM_ON_CONNECTED_PARTS"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Information).ConfigureAwait(true);
-                            method_1(wPFCamCanvas, isBevelEdgeSelectionModeOn);
+                            Method_1(wPFCamCanvas, isBevelEdgeSelectionModeOn);
                             return;
                         }
                         string text = MaterialThickness.FetchThicknessByMaterialThicknessID(CurrentCanvas.ConfigurationSettings.MaterialThicknessId);
@@ -235,7 +236,7 @@ namespace SteelsCAM.CadCam.Command
                         if (form.ApplyOperationMode == CommonEnums.ApplyOperationMode.Cancel)
                         {
                             Method0(wPFCamCanvas);
-                            method_1(wPFCamCanvas, bool_5: false);
+                            Method_1(wPFCamCanvas, bool_5: false);
                             return;
                         }
                         BevelVGroove bevelVGroove = new()
@@ -323,7 +324,7 @@ namespace SteelsCAM.CadCam.Command
                         Method7(wPFCamCanvas, cAMShapeTool);
                         CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
                         Method0(wPFCamCanvas);
-                        method_1(wPFCamCanvas, bool_5: false);
+                        Method_1(wPFCamCanvas, bool_5: false);
                         cAMShapeTool.SetDirtyFlagOn();
                         BevelShapeHelper.AdjustCamShapeInsideSheet(wPFCamCanvas, cAMShapeTool);
                         MIsCanceled = false;
@@ -332,7 +333,7 @@ namespace SteelsCAM.CadCam.Command
                     }
             }
             Method0(wPFCamCanvas);
-            method_1(wPFCamCanvas, bool_5: false);
+            Method_1(wPFCamCanvas, bool_5: false);
         }
 
         private void Method0(CamCanvas wpfcamCanvas_0)
@@ -356,7 +357,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private static void method_1(CamCanvas wpfcamCanvas_0, bool bool_5)
+        private static void Method_1(CamCanvas wpfcamCanvas_0, bool bool_5)
         {
             wpfcamCanvas_0.SetCommand(new SelectCommand());
             wpfcamCanvas_0.IsBevelEdgeSelectionModeOn = bool_5;
@@ -612,7 +613,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            List<LeadPoint> list2 = LeadHelper.Smethod44(wpfcamCanvas_0, camshapeTool_0);
+            List<LeadPoint>? list2 = LeadHelper.Smethod44(wpfcamCanvas_0, camshapeTool_0);
             if (list2.IsNullOrEmpty())
             {
                 return;
@@ -643,7 +644,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 _ = CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error);
                 CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
-                method_1(wPFCamCanvas, wPFCamCanvas.IsBevelEdgeSelectionModeOn);
+                Method_1(wPFCamCanvas, wPFCamCanvas.IsBevelEdgeSelectionModeOn);
                 return false;
             }
             return true;

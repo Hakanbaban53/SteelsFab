@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     internal static class PropertyInputValues
     {
-        internal static string SetFromText(object input, PropertyDescriptor property, string text)
+        internal static string? SetFromText(object input, PropertyDescriptor property, string text)
         {
             object? value;
             try

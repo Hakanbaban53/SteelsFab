@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.DrawingGeometry;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam
 {

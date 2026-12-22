@@ -12,8 +12,9 @@ using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class RectangularCommonCutCommand : BaseCommand
     {
@@ -183,7 +184,7 @@ namespace SteelsCAM.CadCam.Command
                         }
                         IDrawObject drawObject = CurrentCanvas.DataModel.SelectedObjects.ToList().First();
                         CAMShapeTool? camshapeTool_ = drawObject as CAMShapeTool;
-                        if (!method_1(wpfcamCanvas_, camshapeTool_))
+                        if (!Method_1(wpfcamCanvas_, camshapeTool_))
                         {
                             break;
                         }
@@ -256,7 +257,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private bool method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_1)
+        private bool Method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_1)
         {
             if (wpfcamCanvas_0.ToolPath.FindLeadPointIndex(camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer) != -1)
             {
@@ -666,7 +667,7 @@ namespace SteelsCAM.CadCam.Command
             list_1.Add(camshapeTool_0);
             RectangleF rectangleF_ = rectangleF_0;
             rectangleF_.Inflate(1.0, 1.0);
-            method_12(0, 1, list_1.Last(), rectangleF_, bool_7: false);
+            Method_12(0, 1, list_1.Last(), rectangleF_, bool_7: false);
             return true;
         }
 
@@ -700,7 +701,7 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private void method_12(int int_8, int int_9, CAMShapeTool camshapeTool_1, RectangleF rectangleF_2, bool bool_7)
+        private void Method_12(int int_8, int int_9, CAMShapeTool camshapeTool_1, RectangleF rectangleF_2, bool bool_7)
         {
             CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool_1.Clone();
             Configuration configurationSettings = CurrentCanvas.ConfigurationSettings;
@@ -786,7 +787,7 @@ namespace SteelsCAM.CadCam.Command
                 int_9 = 0;
                 camshapeTool_2 = list_1[num];
             }
-            method_12(int_8, int_9, camshapeTool_2, rectangleF_2, bool_7);
+            Method_12(int_8, int_9, camshapeTool_2, rectangleF_2, bool_7);
         }
 
         private void Method13(int int_8, List<CAMShapeTool> list_3, RectangleF rectangleF_2)
@@ -2234,6 +2235,7 @@ namespace SteelsCAM.CadCam.Command
 
         public static void GetMirroredShape(ref CAMShapeTool camshapeTool1, LineTool lineTool1)
         {
+            ArgumentNullException.ThrowIfNull(camshapeTool1);
             CloseShapeTool closeShapeTool_ = camshapeTool1.CAMShapeParam.ClosedShapeOuterLayer;
             ArgumentNullException.ThrowIfNull(lineTool1);
             Smethod31(ref closeShapeTool_, (LineTool)lineTool1.Clone());
@@ -2373,8 +2375,8 @@ namespace SteelsCAM.CadCam.Command
                     LineParameter lineParam = line2.LineParam;
                     return LineHelper.LineMidpointWhole(lineParam.StartPoint, lineParam.EndPoint);
                 }
-                return idrawObject_0 is CurveTool
-                    ? (idrawObject_0 as CurveTool).CurveParam.ArcCenter
+                return idrawObject_0 is CurveTool curveTool
+                    ? curveTool.CurveParam.ArcCenter
                     : (idrawObject_0 is ArcTool arcTool) ? arcTool.ArcParam.ArcCenter : idrawObject_0.GetPolylinePoints(isAllPoints: false).Last();
             })];
             return IsIntersectWithOthers(ienumerable_);
@@ -2393,8 +2395,8 @@ namespace SteelsCAM.CadCam.Command
                         LineParameter lineParam = line3.LineParam;
                         return LineHelper.LineMidpointWhole(lineParam.StartPoint, lineParam.EndPoint);
                     }
-                    return idrawObject_0 is CurveTool
-                        ? (idrawObject_0 as CurveTool).CurveParam.ArcCenter
+                    return idrawObject_0 is CurveTool curveTool
+                        ? curveTool.CurveParam.ArcCenter
                         : (idrawObject_0 is ArcTool arcTool2) ? arcTool2.ArcParam.ArcCenter : idrawObject_0.GetPolylinePoints(isAllPoints: false).Last();
                 }).ToArray();
             }

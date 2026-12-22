@@ -1,15 +1,15 @@
 using System;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.DrawingDialogs.Base;
+using SteelsCAM.CadCam.CAD.Commands;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcTextToolsInputDialog : PropertyDialogPanel
     {
-        private readonly TextToolInputData input;
+        private readonly TextToolInputData? input;
 
         public UcTextToolsInputDialog()
         {
@@ -50,7 +50,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void FontFamily_SelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
-            if (cbFontFamily.SelectedItem is string name && name != input.FontFamily)
+            if (input != null && cbFontFamily.SelectedItem is string name && name != input.FontFamily)
             {
                 input.FontFamily = name;
             }
@@ -58,6 +58,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void OnPickLocationClick(object sender, RoutedEventArgs e)
         {
+            if (input == null)
+            {
+                return;
+            }
+
             input.IsPickLocationPoint = true;
             if (!AcceptDialog())
             {

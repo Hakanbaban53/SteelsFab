@@ -4,7 +4,7 @@ using System.Linq;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public static class MicroJointHelper
     {
@@ -262,7 +262,7 @@ namespace SteelsCAM.CadCam.Command
             return HasMicroJoint(closeShapeTool0.CloseShapeParam.DrawingObjects);
         }
 
-        public static bool HasMicroJoint(List<IDrawObject> list0)
+        public static bool HasMicroJoint(IReadOnlyList<IDrawObject> list0)
         {
             return list0.Any(LeadHelper.HasMicroJoint);
         }
@@ -272,7 +272,7 @@ namespace SteelsCAM.CadCam.Command
             return IsValidObjectToGenerateMicroJoint(idrawObject_0);
         }
 
-        internal static void smethod_3(CloseShapeTool closeShapeTool_0, ToolPath toolPath_0)
+        internal static void Smethod_3(CloseShapeTool closeShapeTool_0, ToolPath toolPath_0)
         {
             LeadPoint leadPoint = toolPath_0.FindLeadPoint(closeShapeTool_0);
             if (leadPoint != null)
@@ -281,7 +281,7 @@ namespace SteelsCAM.CadCam.Command
             }
             if (closeShapeTool_0.TopBevelCloseShape != null)
             {
-                LeadPoint leadPoint2 = toolPath_0.FindLeadPointByCloseShapeID(closeShapeTool_0.TopBevelCloseShape, BevelCuttingType.Top);
+                LeadPoint? leadPoint2 = toolPath_0.FindLeadPointByCloseShapeID(closeShapeTool_0.TopBevelCloseShape, BevelCuttingType.Top);
                 if (leadPoint2 != null)
                 {
                     _ = toolPath_0.Remove(leadPoint2);
@@ -289,7 +289,7 @@ namespace SteelsCAM.CadCam.Command
             }
             if (closeShapeTool_0.BottomBevelCloseShape != null)
             {
-                LeadPoint leadPoint3 = toolPath_0.FindLeadPointByCloseShapeID(closeShapeTool_0.BottomBevelCloseShape, BevelCuttingType.Bottom);
+                LeadPoint? leadPoint3 = toolPath_0.FindLeadPointByCloseShapeID(closeShapeTool_0.BottomBevelCloseShape, BevelCuttingType.Bottom);
                 if (leadPoint3 != null)
                 {
                     _ = toolPath_0.Remove(leadPoint3);
@@ -297,7 +297,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        internal static CloseShapeTool? smethod_4(MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint_0)
+        internal static CloseShapeTool? Smethod_4(MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint_0)
         {
             if (microJointCloseShapeLeadPoint_0 == null)
             {
@@ -317,11 +317,11 @@ namespace SteelsCAM.CadCam.Command
             return null;
         }
 
-        internal static CloseShapeTool? Smethod5(MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_0, bool bool_0)
+        internal static CloseShapeTool? Smethod5(MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint_0, bool bool_0)
         {
             if (!bool_0)
             {
-                return smethod_4(microJointCloseShapeLeadPoint_0);
+                return Smethod_4(microJointCloseShapeLeadPoint_0);
             }
             if (microJointCloseShapeLeadPoint_0 == null)
             {
@@ -331,7 +331,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 CloseShapeTool? closeShapeTool = microJointCloseShapeLeadPoint_0.OriginalDrawObject as CloseShapeTool;
                 CloseShapeTool? closeShapeTool_ = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool0: true);
-                List<List<IDrawObject>>? list = smethod_9(microJointCloseShapeLeadPoint_0, closeShapeTool_, bool_0);
+                List<List<IDrawObject>>? list = Smethod_9(microJointCloseShapeLeadPoint_0, closeShapeTool_, bool_0);
                 if (list != null && list.Count != 0)
                 {
                     List<IDrawObject> list_0 = [];
@@ -345,7 +345,7 @@ namespace SteelsCAM.CadCam.Command
             return null;
         }
 
-        internal static List<IDrawObject>? smethod_6(MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint_0)
+        internal static List<IDrawObject>? Smethod_6(MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint_0)
         {
             if (microJointCloseShapeLeadPoint_0 == null)
             {
@@ -365,7 +365,7 @@ namespace SteelsCAM.CadCam.Command
             return null;
         }
 
-        internal static List<List<IDrawObject>>? smethod_9(MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_0, CloseShapeTool closeShapeTool_0, bool bool_0)
+        internal static List<List<IDrawObject>>? Smethod_9(MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_0, CloseShapeTool? closeShapeTool_0, bool bool_0)
         {
             if (microJointCloseShapeLeadPoint_0 != null && closeShapeTool_0 != null)
             {

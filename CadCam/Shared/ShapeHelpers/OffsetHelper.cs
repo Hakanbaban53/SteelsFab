@@ -168,7 +168,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return ellipseParameter;
         }
 
-        public static RectangleParameter OffsetRectangle(RectangleParameter rectParam, double offsetBy, bool isInsideOffset)
+        public static RectangleParameter? OffsetRectangle(RectangleParameter rectParam, double offsetBy, bool isInsideOffset)
         {
             ArgumentNullException.ThrowIfNull(rectParam);
             double minX = Utils.GetMinX(rectParam.Points);
@@ -213,7 +213,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static void MeetLines(ref LineParameter line1, ref LineParameter line2, bool changeLine1StartPoint, bool changeLine2StartPoint)
         {
+            ArgumentNullException.ThrowIfNull(line1);
             LineParameter lineParameter = new(line1.StartPoint, line1.EndPoint);
+            ArgumentNullException.ThrowIfNull(line2);
             LineParameter lineParameter2 = new(line2.StartPoint, line2.EndPoint);
             UnitPoint unitPoint = LineHelper.LinesIntersectPoint(lineParameter.StartPoint, lineParameter.EndPoint, lineParameter2.StartPoint, lineParameter2.EndPoint);
             if (unitPoint == UnitPoint.Empty)

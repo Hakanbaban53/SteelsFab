@@ -85,7 +85,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             imgPreview.Opacity = PartInfo?.Exclude == true || PartInfo?.RemainingParts == 0 ? 0.45 : 1;
         }
 
-        private void SetBitmap(Bitmap bitmap)
+        private void SetBitmap(Bitmap? bitmap)
         {
             Bitmap? previous = imgPreview.Source as Bitmap;
             imgPreview.Source = bitmap;

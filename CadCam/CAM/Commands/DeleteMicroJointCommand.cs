@@ -4,8 +4,9 @@ using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class DeleteMicroJointCommand : BaseCommand
     {
@@ -35,7 +36,7 @@ namespace SteelsCAM.CadCam.Command
                 MousePoint = mousePoint;
                 if (commandSenderType == CommandEnums.CommandSenderType.MouseUp)
                 {
-                    method_1();
+                    Method_1();
                 }
             }
         }
@@ -45,10 +46,10 @@ namespace SteelsCAM.CadCam.Command
             return CurrentCanvas is CamCanvas;
         }
 
-        private void method_1()
+        private void Method_1()
         {
             CamCanvas? camCanvas = CurrentCanvas as CamCanvas;
-            ShapeFinder.Class2134? class2134_0 = ShapeFinder.smethod_3(MousePoint, camCanvas, null, LeadHelper.HasMicroJoint);
+            ShapeFinder.Class2134? class2134_0 = ShapeFinder.Smethod_3(MousePoint, camCanvas, null, LeadHelper.HasMicroJoint);
             if (class2134_0 == null)
             {
                 return;
@@ -68,7 +69,7 @@ namespace SteelsCAM.CadCam.Command
             List<Class1132> list3 = [];
             foreach (CAMShapeTool item in list)
             {
-                class2134_0 = ShapeFinder.smethod_4(MousePoint, item, camCanvas, null, LeadHelper.HasMicroJoint);
+                class2134_0 = ShapeFinder.Smethod_4(MousePoint, item, camCanvas, null, LeadHelper.HasMicroJoint);
                 if (class2134_0 == null)
                 {
                     continue;
@@ -152,7 +153,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             list3.ForEach(class1132_0 =>
             {
-                MicroJointHelper.smethod_3(class1132_0.closeShapeTool_0, camCanvas.ToolPath);
+                MicroJointHelper.Smethod_3(class1132_0.closeShapeTool_0, camCanvas.ToolPath);
                 UndoRedoMicroJoint iundoRedoBase_ = new(class1132_0.camshapeTool_0.UniqueID, class1132_0.closeShapeTool_0.Id, class1132_0.list_0, class1132_0.list_1);
                 CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(iundoRedoBase_);
             });

@@ -13,7 +13,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     internal partial class ConsumableCostForm : UserControl
     {
         private readonly ConsumableCostInfo consumableCostInfo;
-        internal string Title => (string?)Resources["ConsumableCost"];
+        internal string? Title => (string?)Resources["ConsumableCost"];
         internal event Action? Finished;
 
         private sealed class CurrencyOption(string code, string culture, string name)

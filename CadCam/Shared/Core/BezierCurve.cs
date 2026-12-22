@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
 using SteelsCAM.CadCam.Shared.DXFLibrary;
+using SteelsCAM.CadCam.CAM.Commands;
 
 namespace SteelsCAM.CadCam
 {
@@ -99,7 +99,7 @@ namespace SteelsCAM.CadCam
             return GeometryMath.EvaluateBezier(BezierCurveParam.Points, 0.5);
         }
 
-        public override Entity GetDXFEntity()
+        internal override Entity GetDXFEntity()
         {
             UnitPoint[] controls = BezierCurveParam.Points;
             List<double> knots = GeometryMath.CreateClampedUnitKnots(controls.Length);
@@ -108,9 +108,7 @@ namespace SteelsCAM.CadCam
             {
                 Degree = 3,
                 KnotPointCount = knots.Count,
-                ControlPointCount = controlPoints.Count,
-                KnotPoints = knots.ConvertAll(value => (float)value),
-                ControlPoints = controlPoints
+                ControlPointCount = controlPoints.Count
             };
             return legacySpline;
         }

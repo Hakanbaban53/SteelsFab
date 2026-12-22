@@ -18,7 +18,7 @@ namespace SteelsCAM.CadCam
                 layerToDraw.IsDirty = false;
                 layerToDraw.IsSelectionDirty = false;
             }
-            DrawOnCanvas(renderTarget, renderTarget.StrokeWidth);
+            DrawOnCanvas(RenderTarget, RenderTarget.StrokeWidth);
         }
 
         internal override void DrawOnBitmap(DrawingContext context, DisplayColors colors, float strokeWidth)
@@ -68,7 +68,7 @@ namespace SteelsCAM.CadCam
             Rebuild(null);
         }
 
-        private void Rebuild(ContourErrorTool removed)
+        private void Rebuild(ContourErrorTool? removed)
         {
             Clear();
             foreach (IDrawObject item in layerToDraw.Objects)

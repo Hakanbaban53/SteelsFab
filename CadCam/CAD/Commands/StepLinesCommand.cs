@@ -2,17 +2,16 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
-using SteelsCAM.CadCam.Command.CommandHelper;
-using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class StepLinesCommand : BaseCommand
     {
-        private StepLinesInputValues stepLinesInputValues_0;
+        private StepLinesInputValues? stepLinesInputValues_0;
 
         private List<IDrawObject> list_0 = [];
 
@@ -112,12 +111,12 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else
                 {
-                    await method_1(list2[0], unitPoint_1).ConfigureAwait(false);
+                    await Method_1(list2[0], unitPoint_1).ConfigureAwait(false);
                 }
             }
         }
 
-        private async Task method_1(LineTool lineTool_1, UnitPoint unitPoint_1)
+        private async Task Method_1(LineTool lineTool_1, UnitPoint unitPoint_1)
         {
             if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
             {

@@ -146,7 +146,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         : MicroJointLeadPoint.GetMicroJointLeadForCutEdgeNotCutEdge(this, newLeadPointInput_0.NestedShapes, ref bool_3, bool1: true, OriginalSideCloseShape, newLeadPointInput_0.Configuration, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction)
                     : newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings
                     ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapes, ref bool_3, bool2: false)
-                    : method_12(drawObject, drawObject2, leadPoint_0, startPoint, endPoint, configuration, newLeadPointInput_0.BevelType, ref bool_2, newLeadPointInput_0.NestedShapes, newLeadPointInput_0.WarnIntersectionAction);
+                    : Method_12(drawObject, drawObject2, leadPoint_0, startPoint, endPoint, configuration, newLeadPointInput_0.BevelType, ref bool_2, newLeadPointInput_0.NestedShapes, newLeadPointInput_0.WarnIntersectionAction);
             }
             if (bool_1)
             {
@@ -195,7 +195,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         : MicroJointLeadPoint.GetMicroJointLeadForCutEdgeNotCutEdge(this, newLeadPointInput_0.NestedShapes, ref bool_3, bool1: true, OriginalSideCloseShape, newLeadPointInput_0.Configuration, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction)
                     : newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings
                     ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapes, ref bool_3, bool2: false)
-                    : method_12(drawObject, drawObject2, leadPoint_0, startPoint, endPoint, configuration, newLeadPointInput_0.BevelType, ref bool_2, newLeadPointInput_0.NestedShapes, newLeadPointInput_0.WarnIntersectionAction);
+                    : Method_12(drawObject, drawObject2, leadPoint_0, startPoint, endPoint, configuration, newLeadPointInput_0.BevelType, ref bool_2, newLeadPointInput_0.NestedShapes, newLeadPointInput_0.WarnIntersectionAction);
             }
             if (bool_1)
             {
@@ -879,7 +879,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return flag;
         }
 
-        private bool method_12(IDrawObject idrawObject_0, IDrawObject idrawObject_1, LeadPoint leadPoint_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, Configuration configuration_0, BevelCuttingType bevelCuttingType_0, ref bool bool_1, List<CAMShapeTool> list_0, Func<bool> func_0)
+        private bool Method_12(IDrawObject idrawObject_0, IDrawObject idrawObject_1, LeadPoint leadPoint_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, Configuration configuration_0, BevelCuttingType bevelCuttingType_0, ref bool bool_1, List<CAMShapeTool> list_0, Func<bool> func_0)
         {
             leadPoint_0.IsLeadInAsArcSelected = false;
             leadPoint_0.IsLeadOutAsArcSelected = false;

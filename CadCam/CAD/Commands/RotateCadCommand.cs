@@ -9,8 +9,9 @@ using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class RotateCadCommand : BaseCommand
     {
@@ -28,7 +29,7 @@ namespace SteelsCAM.CadCam.Command
         private UnitPoint unitPoint_1;
 
         [field: CompilerGenerated]
-        private double _ReferenceLineAngle
+        private double ReferenceLineAngle
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -36,14 +37,14 @@ namespace SteelsCAM.CadCam.Command
         }
 
         [field: CompilerGenerated]
-        private double _RotationAngle
+        private double RotationAngle
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
         }
 
-        private UnitPoint _ReferencePoint
+        private UnitPoint ReferencePoint
         {
             [CompilerGenerated]
             get => unitPoint_1; [CompilerGenerated]
@@ -67,7 +68,7 @@ namespace SteelsCAM.CadCam.Command
             if (CanExecute())
             {
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-                method_1();
+                Method_1();
             }
         }
 
@@ -149,7 +150,7 @@ namespace SteelsCAM.CadCam.Command
                     break;
                 case CommandEnums.CommandStatusExtended.Step2:
                     string prompt = CurrentCanvas.PresentPropertyGrid == null ? "RIGHT_CLICK_THE_MOUSE" : "INPUT_ROTATE_ANGLE";
-                    string_ = CurrentCanvas.GetStatusBarMessage(prompt) + " | " + CurrentCanvas.GetStatusBarMessage("REFERENCE_POINT") + " = " + _ReferencePoint.X.RoundToThreePrecision() + " : " + _ReferencePoint.Y.RoundToThreePrecision() + " | " + CurrentCanvas.GetStatusBarMessage("ROTATION_ANGLE") + ": " + _ReferenceLineAngle;
+                    string_ = CurrentCanvas.GetStatusBarMessage(prompt) + " | " + CurrentCanvas.GetStatusBarMessage("REFERENCE_POINT") + " = " + ReferencePoint.X.RoundToThreePrecision() + " : " + ReferencePoint.Y.RoundToThreePrecision() + " | " + CurrentCanvas.GetStatusBarMessage("ROTATION_ANGLE") + ": " + ReferenceLineAngle;
                     break;
                 case CommandEnums.CommandStatusExtended.Step3:
                     string_ = CurrentCanvas.GetStatusBarMessage("INPUT_ROTATE_ANGLE");
@@ -164,7 +165,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
         }
 
-        private void method_1()
+        private void Method_1()
         {
             List<IDrawObject> list = [.. CurrentCanvas.DataModel.GetSelectedObjects(CommonEnums.eShape.Dimension)];
             if (list.IsNullOrEmpty())
@@ -209,7 +210,7 @@ namespace SteelsCAM.CadCam.Command
                 CreateGuideLine(MousePoint, MousePoint);
                 if (GuideLine != null)
                 {
-                    _ReferencePoint = GuideLine.LineParam.StartPoint;
+                    ReferencePoint = GuideLine.LineParam.StartPoint;
                     double_0 = LineHelper.LineAngle(GuideLine.LineParam.StartPoint, GuideLine.LineParam.EndPoint);
                 }
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
@@ -247,7 +248,7 @@ namespace SteelsCAM.CadCam.Command
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
                     return false;
                 }
-                _RotationAngle = rotation.Degree;
+                RotationAngle = rotation.Degree;
                 Method14();
                 return true;
             }
@@ -294,8 +295,8 @@ namespace SteelsCAM.CadCam.Command
             double angle = GuideLine.LineParam.Angle;
             double num = angle - double_0;
             double_0 = angle;
-            _ReferenceLineAngle = Math.Round(angle, 0);
-            _RotationAngle += num;
+            ReferenceLineAngle = Math.Round(angle, 0);
+            RotationAngle += num;
             ShowCommandStatus(CurrentCommandStatusExtended);
             CurrentCanvas.DoInvalidate();
         }
@@ -328,17 +329,17 @@ namespace SteelsCAM.CadCam.Command
             foreach (IDrawObject item in list_0)
             {
                 item.IsRotateObject = false;
-                item.RotateShape(_RotationAngle, _ReferencePoint);
+                item.RotateShape(RotationAngle, ReferencePoint);
                 item.UpdateInRTree();
             }
             foreach (CompositeDimensionTool item2 in list_1)
             {
-                item2.RotateDimension(_RotationAngle, _ReferencePoint);
+                item2.RotateDimension(RotationAngle, ReferencePoint);
                 item2.UpdateInRTree();
             }
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateCAD(_RotationAngle, _ReferencePoint, list_0));
-            CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateCompositeDimension(_RotationAngle, _ReferencePoint, list_1));
+            CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateCAD(RotationAngle, ReferencePoint, list_0));
+            CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateCompositeDimension(RotationAngle, ReferencePoint, list_1));
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             CurrentCanvas.DataModel.RemoveSelectedObjects();
             CurrentCanvas.DataModel.UpdateRTree();

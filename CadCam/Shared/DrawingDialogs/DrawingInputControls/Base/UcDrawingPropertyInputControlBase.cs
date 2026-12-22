@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             buttons.OnCancelButtonClcik += Cancel;
         }
 
-        public IShapeParameter GetUpdatedShapeParameter()
+        public IShapeParameter? GetUpdatedShapeParameter()
         {
             return InputParameter?.GetUpdatedParameter();
         }

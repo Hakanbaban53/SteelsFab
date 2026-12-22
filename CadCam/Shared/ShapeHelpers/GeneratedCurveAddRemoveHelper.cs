@@ -824,7 +824,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static List<LineTool>? Smethod12(CurveTool curveTool_0)
         {
-            List<CurveTool> pieces = ArcHelper.BreakCurveAtBisectionalAngle(curveTool_0);
+            List<CurveTool>? pieces = ArcHelper.BreakCurveAtBisectionalAngle(curveTool_0);
             if (pieces is not { Count: > 1 })
             {
                 return null;

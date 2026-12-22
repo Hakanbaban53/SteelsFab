@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             if (bool_0)
             {
-                method_1();
+                Method_1();
             }
         }
 
@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             if (bool_0)
             {
-                method_1();
+                Method_1();
             }
         }
 
@@ -80,7 +80,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void method_1()
+        private void Method_1()
         {
             if (txtXShift != null && txtYShift != null)
             {

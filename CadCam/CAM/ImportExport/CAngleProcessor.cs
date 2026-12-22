@@ -132,6 +132,7 @@ namespace SteelsCAM.CadCam.ImportExport
 
         public static void UpdateNext(IReadOnlyList<CAngleData> list0, int int0)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             double startAngle = list0[int0].StartAngle;
             double endAngle = list0[int0 - 1].EndAngle;
             double num = Math.Abs(startAngle + 360.0 - endAngle);
@@ -166,6 +167,7 @@ namespace SteelsCAM.CadCam.ImportExport
 
         public static void UpdatePrev(IReadOnlyList<CAngleData> list0, int int0)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             double startAngle = list0[int0 + 1].StartAngle;
             double endAngle = list0[int0].EndAngle;
             double num = Math.Abs(endAngle + 360.0 - startAngle);

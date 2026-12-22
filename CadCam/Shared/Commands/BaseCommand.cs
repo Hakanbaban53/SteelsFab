@@ -6,7 +6,7 @@ using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public abstract class BaseCommand : ICommand
     {

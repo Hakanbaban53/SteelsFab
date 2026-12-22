@@ -114,7 +114,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                         }
                         if (flag)
                         {
-                            List<IDrawObject>? list4 = method_1(list2, connectionLine1, connectionLine2, shapeData);
+                            List<IDrawObject>? list4 = Method_1(list2, connectionLine1, connectionLine2, shapeData);
                             if (list4 != null)
                             {
                                 ShapeHelper.ConvertCurveToArc(list4, bool0: true);
@@ -123,7 +123,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                         }
                         else
                         {
-                            List<IDrawObject>? list5 = method_1(list3, connectionLine1, connectionLine2, shapeData);
+                            List<IDrawObject>? list5 = Method_1(list3, connectionLine1, connectionLine2, shapeData);
                             if (list5 != null)
                             {
                                 ShapeHelper.ConvertCurveToArc(list5, bool0: true);
@@ -138,7 +138,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             return null;
         }
 
-        private List<IDrawObject>? method_1(List<IDrawObject> list_0, LineTool lineTool_0, LineTool lineTool_1, ShapeData shapeData_0)
+        private List<IDrawObject>? Method_1(List<IDrawObject> list_0, LineTool lineTool_0, LineTool lineTool_1, ShapeData shapeData_0)
         {
             IDrawObject drawObject = list_0.First().Clone();
             IDrawObject drawObject2 = list_0.Last().Clone();
@@ -204,8 +204,8 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
         {
             Meet meet = new()
             {
-                MeetingPoint1 = MeetingPoint1.clone(),
-                MeetingPoint2 = MeetingPoint2.clone(),
+                MeetingPoint1 = MeetingPoint1.Clone(),
+                MeetingPoint2 = MeetingPoint2.Clone(),
                 RevertConnectionType = RevertConnectionType
             };
             return meet;
@@ -236,30 +236,25 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
 
         private static void Method6(IDrawObject idrawObject_0, IDrawObject idrawObject_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, UnitPoint unitPoint_3)
         {
-            if (idrawObject_0 is LineTool && idrawObject_1 is LineTool)
+            if (idrawObject_0 is LineTool lineTool && idrawObject_1 is LineTool lineTool2)
             {
-                LineTool? lineTool = idrawObject_0 as LineTool;
-                LineTool? lineTool2 = idrawObject_1 as LineTool;
                 LineParameter lineParam = lineTool.LineParam;
                 LineParameter lineParam2 = lineTool2.LineParam;
-                if (lineTool != null && idrawObject_1 is LineTool)
+                if (lineParam.StartPoint.EqualsInPrecision4(unitPoint_2))
                 {
-                    if (lineParam.StartPoint.EqualsInPrecision4(unitPoint_2))
-                    {
-                        lineParam.StartPoint = unitPoint_0;
-                    }
-                    else if (lineParam.EndPoint.EqualsInPrecision4(unitPoint_2))
-                    {
-                        lineParam.EndPoint = unitPoint_0;
-                    }
-                    if (lineParam2.StartPoint.EqualsInPrecision4(unitPoint_3))
-                    {
-                        lineParam2.StartPoint = unitPoint_1;
-                    }
-                    else if (lineParam2.EndPoint.EqualsInPrecision4(unitPoint_3))
-                    {
-                        lineParam2.EndPoint = unitPoint_1;
-                    }
+                    lineParam.StartPoint = unitPoint_0;
+                }
+                else if (lineParam.EndPoint.EqualsInPrecision4(unitPoint_2))
+                {
+                    lineParam.EndPoint = unitPoint_0;
+                }
+                if (lineParam2.StartPoint.EqualsInPrecision4(unitPoint_3))
+                {
+                    lineParam2.StartPoint = unitPoint_1;
+                }
+                else if (lineParam2.EndPoint.EqualsInPrecision4(unitPoint_3))
+                {
+                    lineParam2.EndPoint = unitPoint_1;
                 }
             }
             if ((idrawObject_0 is LineTool && idrawObject_1 is CurveTool) || (idrawObject_1 is LineTool && idrawObject_0 is CurveTool))
@@ -309,10 +304,8 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                     }
                 }
             }
-            if (idrawObject_0 is CurveTool && idrawObject_1 is CurveTool)
+            if (idrawObject_0 is CurveTool curveTool2 && idrawObject_1 is CurveTool curveTool3)
             {
-                CurveTool? curveTool2 = idrawObject_0 as CurveTool;
-                CurveTool? curveTool3 = idrawObject_1 as CurveTool;
                 CurveParameter curveParam2 = curveTool2.CurveParam;
                 CurveParameter curveParam3 = curveTool3.CurveParam;
                 if (curveParam2.StartPoint.EqualsInPrecision4(unitPoint_2))

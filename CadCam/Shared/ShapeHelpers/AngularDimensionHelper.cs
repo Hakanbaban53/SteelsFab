@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using Avalonia;
-using SteelsCAM.CadCam.Command.CommandHelper;
+using SteelsCAM.CadCam.CAD.Commands;
 
 namespace SteelsCAM.CadCam.ShapeHelpers
 {
@@ -344,7 +344,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        public static LineTool GetLineObjectFromIdrawObject(IDrawObject idrawObject0, UnitPoint unitPoint0, double double0)
+        public static LineTool? GetLineObjectFromIdrawObject(IDrawObject idrawObject0, UnitPoint unitPoint0, double double0)
         {
             LineTool? result = null;
             ArgumentNullException.ThrowIfNull(idrawObject0);
@@ -364,7 +364,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return result;
         }
 
-        private static LineTool Smethod2(List<IDrawObject> list_0, UnitPoint unitPoint_0, double double_0)
+        private static LineTool? Smethod2(List<IDrawObject> list_0, UnitPoint unitPoint_0, double double_0)
         {
             LineTool? result = null;
             List<IDrawObject> list = [.. list_0.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Line)];

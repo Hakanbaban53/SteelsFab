@@ -1,14 +1,16 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Localization;
 
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
-    public class SpLine : Entity
+    internal class SpLine : Entity
     {
         private static readonly int[] SupportedGroupCodes =
         [
@@ -56,29 +58,11 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             set;
         }
 
-        [field: CompilerGenerated]
-        public List<float> KnotPoints
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public Collection<float> KnotPoints { get; }
 
-        [field: CompilerGenerated]
-        public List<PointF> ControlPoints
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public Collection<PointF> ControlPoints { get; }
 
-        [field: CompilerGenerated]
-        public List<float> Weights
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public Collection<float> Weights { get; }
 
         [field: CompilerGenerated]
         public double ExtrusionX
@@ -104,26 +88,19 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             set;
         }
 
-        public SpLine(short short1, int int1, int int2, int int3, List<float> list2, List<PointF> list3, double double5, double double6, double double7)
+        private SpLine(short color, int degree, Collection<float> knots, Collection<PointF> controls,
+            Collection<float> weights, double normalX, double normalY, double normalZ)
         {
-            Color = short1;
-            Degree = int1;
-            KnotPointCount = int2;
-            ControlPointCount = int3;
-            KnotPoints = list2;
-            ControlPoints = list3;
-            Weights = [];
-            ExtrusionX = double5;
-            ExtrusionY = double6;
-            ExtrusionZ = double7;
-        }
-
-        public SpLine(double double5, int int1, int int2, IReadOnlyList<float> list2, IReadOnlyList<PointF> list3, string string3, double double6, double double7, double double8)
-            : this(double5, list2, list3, string3)
-        {
-            _ = AddGroup(new Data(210, double6));
-            _ = AddGroup(new Data(220, double7));
-            _ = AddGroup(new Data(230, double8));
+            Color = color;
+            Degree = degree;
+            KnotPointCount = knots.Count;
+            ControlPointCount = controls.Count;
+            KnotPoints = knots;
+            ControlPoints = controls;
+            Weights = weights;
+            ExtrusionX = normalX;
+            ExtrusionY = normalY;
+            ExtrusionZ = normalZ;
         }
 
         public SpLine(double double5, IReadOnlyList<float> list2, IReadOnlyList<PointF> list3, string string3, IReadOnlyList<float>? weights = null)
@@ -134,24 +111,23 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             KnotPoints = [.. list2];
             ControlPoints = [.. list3];
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
-            _ = GroupValues.Add(new Data(100, "AcDbSpline"));
-            _ = GroupValues.Add(new Data(70, 4));
-            _ = GroupValues.Add(new Data(71, double5));
+            _ = GroupValues.Add(new DxfGroup(100, "AcDbSpline"));
+            _ = GroupValues.Add(new DxfGroup(70, 4));
+            _ = GroupValues.Add(new DxfGroup(71, double5));
             Weights = weights == null ? [] : [.. weights];
             if (Weights.Count != 0 && Weights.Count != list3.Count)
             {
                 throw new ArgumentException("A SPLINE weight must be provided for every control point.", nameof(weights));
             }
-            if (Weights.Exists(weight => !float.IsFinite(weight) || weight <= 0f))
+            if (Weights.Any(weight => !float.IsFinite(weight) || weight <= 0f))
             {
                 throw new ArgumentException("SPLINE weights must be finite positive numbers.", nameof(weights));
             }
             if (Weights.Count == 0)
             {
-                Weights.AddRange(new float[list3.Count]);
-                for (int i = 0; i < Weights.Count; i++)
+                for (int i = 0; i < list3.Count; i++)
                 {
-                    Weights[i] = 1f;
+                    Weights.Add(1f);
                 }
             }
             for (int i = 0; i < list2.Count; i++)
@@ -274,10 +250,11 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                 throw InvalidDefinition(line);
             }
 
-            return new SpLine(color, degree, knots.Count, count, knots.ConvertAll(k => (float)k),
-                points.ConvertAll(point => new PointF(point.XWhole, point.YWhole)), nx, ny, nz)
+            return new SpLine(color, degree,
+                new Collection<float>(knots.ConvertAll(knot => (float)knot)),
+                new Collection<PointF>(points.ConvertAll(point => new PointF(point.XWhole, point.YWhole))),
+                new Collection<float>(weights.ConvertAll(weight => (float)weight)), nx, ny, nz)
             {
-                Weights = weights.ConvertAll(weight => (float)weight),
                 PreciseControls = points,
                 PreciseKnots = knots,
                 PreciseWeights = weights,

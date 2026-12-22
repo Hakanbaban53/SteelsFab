@@ -53,7 +53,17 @@ namespace SteelsCAM.Data.Storage
         /// <summary>Writes a staged file and atomically replaces the destination after flushing it.</summary>
         public static void Replace(string path, Action<Stream> write)
         {
+            Replace(path, FileAccess.Write, write);
+        }
+
+        /// <summary>Writes a staged file with the requested stream access and publishes it after a successful write.</summary>
+        public static void Replace(string path, FileAccess access, Action<Stream> write)
+        {
             ArgumentNullException.ThrowIfNull(write);
+            if (access is not (FileAccess.Write or FileAccess.ReadWrite))
+            {
+                throw new ArgumentOutOfRangeException(nameof(access));
+            }
 
             string directory = Path.GetDirectoryName(Path.GetFullPath(path))
                 ?? throw new ArgumentException("A file path is required.", nameof(path));
@@ -61,7 +71,7 @@ namespace SteelsCAM.Data.Storage
             string temporary = Path.Combine(directory, Guid.NewGuid().ToString("N") + ".tmp");
             try
             {
-                using (FileStream output = new(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                using (FileStream output = new(temporary, FileMode.CreateNew, access, FileShare.None))
                 {
                     write(output);
                     output.Flush(flushToDisk: true);

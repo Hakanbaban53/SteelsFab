@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private bool updating;
         private BevelCuttingSequence cuttingSequence;
 
-        public Configuration Configuration { get; set; }
+        public Configuration? Configuration { get; set; }
         public BevelCuttingSequence CuttingSequence
         {
             get => cuttingSequence;
@@ -39,7 +39,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public void SaveBevelCuttingSequesnce()
         {
-            List<BevelCuttingType> sequence = GetBevelCuttingSequence();
+            List<BevelCuttingType>? sequence = GetBevelCuttingSequence();
             if (Configuration == null || sequence == null)
             {
                 return;
@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             OnChangeCuttingSequence?.Invoke(sequence);
         }
 
-        public List<BevelCuttingType> GetBevelCuttingSequence()
+        public List<BevelCuttingType>? GetBevelCuttingSequence()
         {
             return cmbBevelSequence1.SelectedItem is KeyValuePair<BevelCuttingType, string> first &&
             cmbBevelSequence2.SelectedItem is KeyValuePair<BevelCuttingType, string> second &&
@@ -73,14 +73,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 cmbBevelSequence1.Items.Clear();
                 foreach (BevelCuttingType item in sequence)
                 {
-                    _ = cmbBevelSequence1.Items.Add(new KeyValuePair<BevelCuttingType, string>(item, method_1(item.ToString())));
+                    _ = cmbBevelSequence1.Items.Add(new KeyValuePair<BevelCuttingType, string>(item, Method_1(item.ToString())));
                 }
 
                 BevelCuttingType first = CuttingSequence?.First.Key ?? sequence[0];
                 BevelCuttingType second = CuttingSequence?.Second.Key ?? sequence[1];
-                cmbBevelSequence1.SelectedItem = new KeyValuePair<BevelCuttingType, string>(first, method_1(first.ToString()));
+                cmbBevelSequence1.SelectedItem = new KeyValuePair<BevelCuttingType, string>(first, Method_1(first.ToString()));
                 PopulateRemainingCuts(cmbBevelSequence1, cmbBevelSequence2);
-                cmbBevelSequence2.SelectedItem = new KeyValuePair<BevelCuttingType, string>(second, method_1(second.ToString()));
+                cmbBevelSequence2.SelectedItem = new KeyValuePair<BevelCuttingType, string>(second, Method_1(second.ToString()));
                 PopulateRemainingCuts(cmbBevelSequence2, cmbBevelSequence3);
                 cmbBevelSequence3.SelectedIndex = 0;
             }
@@ -90,7 +90,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private string method_1(string string_0)
+        private string Method_1(string string_0)
         {
             return Resources[string_0]?.ToString() ?? string_0;
         }

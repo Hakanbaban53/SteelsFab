@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
+using SteelsCAM.CadCam.CAM.Commands;
 
 namespace SteelsCAM.CadCam
 {
@@ -1439,6 +1439,7 @@ namespace SteelsCAM.CadCam
         {
             List<List<IDrawObject>> list = [];
             List<IDrawObject> list2 = [];
+            ArgumentNullException.ThrowIfNull(list0);
             foreach (IDrawObject item in list0)
             {
                 if (item.OperationMode.Mode == CommonEnums.eOperationMode.Loop)
@@ -2278,7 +2279,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static List<IDrawObject> GetMiddleLoopObjects(IReadOnlyList<IDrawObject> list0)
+        public static List<IDrawObject>? GetMiddleLoopObjects(IReadOnlyList<IDrawObject> list0)
         {
             if (list0 != null && list0.Count != 0)
             {
@@ -2317,7 +2318,7 @@ namespace SteelsCAM.CadCam
             };
         }
 
-        public static bool IsValidLoop(CamCanvas wpfcamCanvas0, CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, List<IDrawObject> list0)
+        public static bool IsValidLoop(CamCanvas wpfcamCanvas0, CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, IReadOnlyList<IDrawObject> list0)
         {
             if (list0 != null && camshapeTool0 != null)
             {
@@ -2393,7 +2394,7 @@ namespace SteelsCAM.CadCam
             return false;
         }
 
-        public static bool IsValidLoop(CamCanvas wpfcamCanvas0, CAMShapeTool camshapeTool0, SelectedLeadPoint selectedLeadPoint0, List<IDrawObject> list0)
+        public static bool IsValidLoop(CamCanvas wpfcamCanvas0, CAMShapeTool camshapeTool0, SelectedLeadPoint selectedLeadPoint0, IReadOnlyList<IDrawObject> list0)
         {
             ArgumentNullException.ThrowIfNull(selectedLeadPoint0);
             BevelCuttingType bevelCuttingType_ = (selectedLeadPoint0.ChildLeadPoint == null) ? selectedLeadPoint0.LeadPoint.Type : selectedLeadPoint0.ChildLeadPoint.Type;

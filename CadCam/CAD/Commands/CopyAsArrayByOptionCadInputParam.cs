@@ -1,7 +1,7 @@
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class CopyAsArrayByOptionCadInputParam
     {

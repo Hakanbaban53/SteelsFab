@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
-    public class Vertex : Entity
+    internal class Vertex : Entity
     {
         private static readonly int[] SupportedGroupCodes = [10, 20, 30, 70, 40, 41, 42, 50, 71, 72, 73, 74];
 

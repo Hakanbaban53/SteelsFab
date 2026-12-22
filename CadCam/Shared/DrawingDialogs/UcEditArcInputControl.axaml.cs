@@ -1,16 +1,16 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcEditArcInputControl : UcArcInputControlBase
     {
         [field: CompilerGenerated]
-        private CommandEnums.CommandStatusExtended _CommandStatus
+        private CommandEnums.CommandStatusExtended CommandStatus
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
         {
             DataContext = this;
-            _ = _CommandStatus switch
+            _ = CommandStatus switch
             {
                 CommandEnums.CommandStatusExtended.Step2 => txtRadius.Focus(),
                 CommandEnums.CommandStatusExtended.Step3 => txtStartAngle.Focus(),
@@ -122,7 +122,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 case CommandEnums.CommandStatusExtended.Step2:
                     {
-                        Control focusedElement3 = GetFocusedElement();
+                        Control? focusedElement3 = GetFocusedElement();
                         if (focusedElement3 != null && focusedElement3.Equals(txtRadius))
                         {
                             MoveFocus(txtRadius, txtStartAngle, CanMoveFocusFromRadius(txtRadius));
@@ -131,7 +131,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     }
                 case CommandEnums.CommandStatusExtended.Step3:
                     {
-                        Control focusedElement2 = GetFocusedElement();
+                        Control? focusedElement2 = GetFocusedElement();
                         if (focusedElement2 != null && focusedElement2.Equals(txtStartAngle))
                         {
                             MoveFocus(txtStartAngle, txtEndAngle, CanMoveFocusFromStartAngle(txtStartAngle));
@@ -140,7 +140,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     }
                 case CommandEnums.CommandStatusExtended.Step4:
                     {
-                        Control focusedElement = GetFocusedElement();
+                        Control? focusedElement = GetFocusedElement();
                         if (focusedElement != null && focusedElement.Equals(txtEndAngle))
                         {
                             OnEndAngleLostFocus(txtEndAngle);
@@ -159,12 +159,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public override void OnMouseLeftButtonDown(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject)
         {
-            _CommandStatus = commandStatus;
+            CommandStatus = commandStatus;
             CenterPoint.SetPoint(mousePoint.X, mousePoint.Y);
             UpdateControl(commandStatus);
         }
 
-        public override UnitPoint GetMousePoint(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject)
+        public override UnitPoint GetMousePoint(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject? drawingObject)
         {
             if (drawingObject == null)
             {
@@ -225,7 +225,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            method_1(bool_1: true);
+            Method_1(bool_1: true);
             Method0(false);
             switch (commandStatus)
             {
@@ -264,7 +264,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             IsVisible = visible;
         }
 
-        private void method_1(bool bool_1)
+        private void Method_1(bool bool_1)
         {
             txtCenterPointX.IsEnabled = bool_1;
             txtCenterPointY.IsEnabled = bool_1;

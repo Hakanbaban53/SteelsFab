@@ -47,7 +47,7 @@ namespace SteelsCAM.CadCam
                         }
                         if (collisionStatus.Intersection != CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            if (bool0 && envelope0.method_1(item3.GetEnvelope()))
+                            if (bool0 && envelope0.Method_1(item3.GetEnvelope()))
                             {
                                 return true;
                             }

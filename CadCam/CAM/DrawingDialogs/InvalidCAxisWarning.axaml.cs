@@ -18,10 +18,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private readonly CAMShapeTool original;
         private readonly CAMShapeTool rotated;
 
-        internal string Title => (string?)Resources["Warning"];
+        internal string? Title => (string?)Resources["Warning"];
         internal event Action? Finished;
 
-        internal InvalidCAxisWarning(bool fillShape, CAMShapeTool shape)
+        internal InvalidCAxisWarning(bool fillShape, CAMShapeTool? shape)
         {
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "frminvalidcaxismessagebox");

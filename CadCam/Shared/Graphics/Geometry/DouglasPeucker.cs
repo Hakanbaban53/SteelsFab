@@ -10,6 +10,7 @@ namespace SteelsCAM.CadCam.CAMHelper
             List<UnitPoint> list = [];
             List<IDrawObject> list2 = [];
             List<IDrawObject> list3 = [];
+            ArgumentNullException.ThrowIfNull(list0);
             foreach (IDrawObject item in list0)
             {
                 if (item is not LineTool and not PolyLineTool)

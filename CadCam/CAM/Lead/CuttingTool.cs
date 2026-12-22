@@ -131,7 +131,7 @@ namespace SteelsCAM.CadCam
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.smethod_4(CuttingToolParam.CAMShape.GetPolylinePoints(isAllPoints: true));
+            return ScreenUtils.Smethod_4(CuttingToolParam.CAMShape.GetPolylinePoints(isAllPoints: true));
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
@@ -149,7 +149,7 @@ namespace SteelsCAM.CadCam
             throw new Exception("The method or operation is not implemented.");
         }
 
-        public override Entity? GetDXFEntity()
+        internal override Entity? GetDXFEntity()
         {
             return null;
         }

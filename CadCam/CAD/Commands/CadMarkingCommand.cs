@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.ShapeHelpers;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public abstract class CadMarkingCommand(MarkingCommandArgs markingCommandArgs0) : MarkingCommand(markingCommandArgs0)
     {
@@ -28,9 +29,9 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        protected static List<LineTool> GetCrossLinesOnCircle(CircleTool circleTool0, IReadOnlyList<LineTool> list0)
+        protected static List<LineTool>? GetCrossLinesOnCircle(CircleTool circleTool0, IReadOnlyList<LineTool> list0)
         {
-            return list0.IsNullOrEmpty() ? null : [.. list0.Where((LineTool lineTool_0) => global::SteelsCAM.CadCam.Command.CadMarkingCommand.IsLineBelongToCircle(lineTool_0, circleTool0))];
+            return list0.IsNullOrEmpty() ? null : [.. list0.Where((LineTool lineTool_0) => IsLineBelongToCircle(lineTool_0, circleTool0))];
         }
 
         protected static bool IsLineBelongToCircle(LineTool lineTool1, CircleTool circleTool0)

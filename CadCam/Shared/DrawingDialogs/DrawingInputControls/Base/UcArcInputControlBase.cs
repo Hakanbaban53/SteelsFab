@@ -1,6 +1,6 @@
 using Avalonia.Controls;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 {

@@ -35,6 +35,8 @@ using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 using Avalonia;
 using Avalonia.Media.Imaging;
 using SkiaSharp;
+using SteelsCAM.CadCam.CAM.Commands;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
@@ -166,7 +168,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         [field: CompilerGenerated]
-        public CamCanvas CamCanvas
+        public CamCanvas? CamCanvas
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -269,7 +271,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         [field: CompilerGenerated]
-        private List<CommonEnums.OptionDialogTabs> OptionDialogTabs
+        private List<CommonEnums.OptionDialogTabs>? OptionDialogTabs
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -277,7 +279,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         [field: CompilerGenerated]
-        private List<IPartInfo> MPartInfos
+        private List<IPartInfo>? MPartInfos
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -285,7 +287,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         [field: CompilerGenerated]
-        private List<Class2439> MPartInfosList
+        private List<Class2439>? MPartInfosList
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -540,7 +542,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             displaySettings.RefreshLanguage();
             simulationSettings.Resources["MergeSameDAngle"] = LocalizedText.Get("Cam.MergeSameDAngle");
             fileNamingSettings.Resources["InvalidText"] = LocalizedText.Get("Common.InvalidText");
-            if (CmbSimulationKurf.Items.FirstOrDefault() is ComboBoxItem actualKerf)
+            if (CmbSimulationKurf.Items is { Count: > 0 } kerfItems && kerfItems[0] is ComboBoxItem actualKerf)
             {
                 actualKerf.Content = OptionText("Real");
             }
@@ -1839,7 +1841,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 CmbMateril.SelectedValue = stockSheetInfo_0.MaterialId;
                 MaterialTypeDataProvider.Flush();
                 CmbMaterilType.ItemsSource = MaterialTypeDataProvider.Instance.GetMaterialTypeNames(CurrentMaterialId);
-                Dictionary<int, string> dictionary_ = (Dictionary<int, string>)stockSheetInfo_0.method_1();
+                Dictionary<int, string> dictionary_ = (Dictionary<int, string>)stockSheetInfo_0.Method_1();
                 int num = Method22(dictionary_, out int int_);
                 if (num >= 0)
                 {
@@ -1936,10 +1938,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             RectangleF rectangleF = new(0.0, 0.0 - cAMShapeTool.BoundingBox.Height, cAMShapeTool.BoundingBox.Width, cAMShapeTool.BoundingBox.Height);
             RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(0.0, 0.0), rectangleF.Width, rectangleF.Height));
             CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromDrawObject(rectangle);
-            if (closeShapeTool == null)
-            {
-                return false;
-            }
             IReadOnlyList<CloseShapeTool> usedOuterCloseShapes = ImportDxfHelper.GetUsedOuterCloseShapes(closeShapeTool, cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer);
             List<UsedPortionTool> list2 = [];
             for (int i = 0; i < usedOuterCloseShapes.Count; i++)
@@ -2176,13 +2174,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             CbTemporaryTrackSnapPoint.IsChecked = bool_16;
         }
 
-        private void OnFillPartsWithColorChecked(object sender, RoutedEventArgs e)
+        private void OnFillPartsWithColorChecked(object? sender, RoutedEventArgs e)
         {
             ChkIsFillPartsDisplay.IsChecked = true;
             ChkFillPartsWithColor.IsChecked = true;
         }
 
-        private void ChkFillPartsWithColorUnchecked(object sender, RoutedEventArgs e)
+        private void ChkFillPartsWithColorUnchecked(object? sender, RoutedEventArgs e)
         {
             ChkIsFillPartsDisplay.IsChecked = false;
             ChkFillPartsWithColor.IsChecked = false;

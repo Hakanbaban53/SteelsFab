@@ -10,10 +10,10 @@ using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Data;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Commands
 {
@@ -681,7 +681,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 return;
             }
             List<CAMShapeTool> list2 = [.. list_0.Where(cAMShapeTool => dictionary_0.ContainsKey(cAMShapeTool.UniqueID))];
-            List<LeadPoint> list3 = LeadHelper.Smethod45(wpfcamCanvas_0, list2);
+            List<LeadPoint>? list3 = LeadHelper.Smethod45(wpfcamCanvas_0, list2);
             if (list3.IsNullOrEmpty())
             {
                 return;

@@ -6,12 +6,9 @@ namespace SteelsCAM.CadCam
     {
         public int Compare(CAMShapeTool? x, CAMShapeTool? y)
         {
-            if (x is null)
-            {
-                return y is null ? 0 : -1;
-            }
-
-            return y is null ? 1 : x.BoundingArea > y.BoundingArea ? -1 : x.BoundingArea < y.BoundingArea ? 1 : 0;
+            return x is null
+                ? y is null ? 0 : -1
+                : y is null ? 1 : x.BoundingArea > y.BoundingArea ? -1 : x.BoundingArea < y.BoundingArea ? 1 : 0;
         }
     }
 }

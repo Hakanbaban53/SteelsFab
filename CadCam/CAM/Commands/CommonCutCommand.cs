@@ -11,8 +11,9 @@ using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class CommonCutCommand : BaseCommand
     {
@@ -147,7 +148,7 @@ namespace SteelsCAM.CadCam.Command
             Execute(mousePoint, commandSenderType);
         }
 
-        public static Dictionary<CAMShapeTool, List<CommonCutType>> GetAutoCommonCutShapes(CAMShapeTool? camshapeTool1)
+        public static Dictionary<CAMShapeTool, List<CommonCutType>>? GetAutoCommonCutShapes(CAMShapeTool? camshapeTool1)
         {
             Dictionary<CAMShapeTool, List<CommonCutType>> dictionary = [];
             Configuration configuration = Configuration.GetConfiguration();
@@ -276,38 +277,35 @@ namespace SteelsCAM.CadCam.Command
 
         private void Method0()
         {
-            switch (CurrentOperationStatus)
+            CommandEnums.CommandStatus status = CurrentOperationStatus;
+            if (status == CommandEnums.CommandStatus.CommonCutEdgeSelected)
             {
-                case CommandEnums.CommandStatus.CommonCutEdgeSelect:
-                    {
-                        if (CurrentCanvas is not CamCanvas wpfcamCanvas_)
-                        {
-                            break;
-                        }
-                        IDrawObject drawObject = CurrentCanvas.DataModel.SelectedObjects.ToList().First();
-                        CAMShapeTool? camshapeTool_ = drawObject as CAMShapeTool;
-                        if (method_1(camshapeTool_, wpfcamCanvas_))
-                        {
-                            CurrentOperationStatus = CommandEnums.CommandStatus.CommonCutEdgeSelected;
-                            if (!bool_3)
-                            {
-                                Method3();
-                                bool_3 = true;
-                            }
-                        }
-                        break;
-                    }
-                case CommandEnums.CommandStatus.CommonCutEdgeSelected:
-                    if (bool_3)
-                    {
-                        Method5();
-                    }
-                    CurrentOperationStatus = CommandEnums.CommandStatus.None;
-                    break;
+                if (bool_3)
+                {
+                    Method5();
+                }
+                CurrentOperationStatus = CommandEnums.CommandStatus.None;
+                return;
+            }
+
+            if (status != CommandEnums.CommandStatus.CommonCutEdgeSelect || CurrentCanvas is not CamCanvas canvas)
+            {
+                return;
+            }
+
+            IDrawObject drawObject = CurrentCanvas.DataModel.SelectedObjects.ToList().First();
+            if (Method_1(drawObject as CAMShapeTool, canvas))
+            {
+                CurrentOperationStatus = CommandEnums.CommandStatus.CommonCutEdgeSelected;
+                if (!bool_3)
+                {
+                    Method3();
+                    bool_3 = true;
+                }
             }
         }
 
-        private bool method_1(CAMShapeTool? camshapeTool_1, CamCanvas wpfcamCanvas_0)
+        private bool Method_1(CAMShapeTool? camshapeTool_1, CamCanvas wpfcamCanvas_0)
         {
             if (camshapeTool_1 == null)
             {
@@ -397,7 +395,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DataModel.BackgroundLayer.DeleteAll();
             this.camshapeTool_0 = cAMShapeTool;
             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
-            _ = method_1(this.camshapeTool_0, wPFCamCanvas);
+            _ = Method_1(this.camshapeTool_0, wPFCamCanvas);
             this.camshapeTool_0 = Smethod39((CAMShapeTool)this.camshapeTool_0.Clone(), 3);
             CAMShapeTool? camshapeTool_0 = list.First() as CAMShapeTool;
             string? string_ = Convert.ToString(camshapeTool_0.Data);
@@ -712,11 +710,11 @@ namespace SteelsCAM.CadCam.Command
             bool bool_ = associatedCamShape.CAMShapeParam.CommonCutObjects.Count > 0;
             RectangleF rectangleF_ = rectangleF_0;
             rectangleF_.Inflate(1.0, 1.0);
-            method_12(shapesMatrix_1.ShapesMatrixEntries.Last().CommonCutType, shapesMatrix_1, bool_);
+            Method_12(shapesMatrix_1.ShapesMatrixEntries.Last().CommonCutType, shapesMatrix_1, bool_);
             return true;
         }
 
-        private void method_12(CommonCutType commonCutType_0, ShapesMatrix shapesMatrix_1, bool bool_6)
+        private void Method_12(CommonCutType commonCutType_0, ShapesMatrix shapesMatrix_1, bool bool_6)
         {
             CAMShapeTool camshapeTool_0 = commonCutType_0.ModifiedShape;
             UnitPoint centerOfGravityPoint = camshapeTool_0.CenterOfGravityPoint;
@@ -1381,7 +1379,7 @@ namespace SteelsCAM.CadCam.Command
                     closeShapeTool_0.ClearParentObjects();
                 });
                 CAMShapeTool cAMShapeTool = new(list2, list3, list4, list5, bool0: true);
-                if (cAMShapeTool != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
+                if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
                 {
                     cAMShapeTool.DrawingFillColor = shapesMatrix_1.DrawingFillColor;
                     return cAMShapeTool;
@@ -1395,7 +1393,7 @@ namespace SteelsCAM.CadCam.Command
         {
             PointF location = camshapeTool_1.CurrentLocation.Location;
             double rotationAngle = camshapeTool_1.RotationAngle;
-            List<IDrawObject> list = Class2453.smethod_0(camshapeTool_1.Data as string).Open(camshapeTool_1.Data as string);
+            List<IDrawObject> list = Class2453.Smethod_0(camshapeTool_1.Data as string).Open(camshapeTool_1.Data as string);
             if (list.OfType<CAMShapeTool>().Any())
             {
                 camshapeTool_1 = list.OfType<CAMShapeTool>().First();
@@ -2190,6 +2188,7 @@ namespace SteelsCAM.CadCam.Command
 
         public static void GetMirroredShape(ref CAMShapeTool camshapeTool1, LineTool lineTool1)
         {
+            ArgumentNullException.ThrowIfNull(camshapeTool1);
             CloseShapeTool closeShapeTool_ = camshapeTool1.CAMShapeParam.ClosedShapeOuterLayer;
             ArgumentNullException.ThrowIfNull(lineTool1);
             Smethod27(ref closeShapeTool_, (LineTool)lineTool1.Clone());

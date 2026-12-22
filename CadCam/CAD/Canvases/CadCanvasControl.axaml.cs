@@ -10,7 +10,6 @@ using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
@@ -19,6 +18,8 @@ using Bitmap = Avalonia.Media.Imaging.Bitmap;
 using Point = Avalonia.Point;
 using Avalonia.Media;
 using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.CAD.Commands;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.Rendering
 {
@@ -26,16 +27,16 @@ namespace SteelsCAM.CadCam.Rendering
     {
         private readonly Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> dictionary_0 = [];
 
-        private IModel renderedModel;
+        private IModel? renderedModel;
 
         private readonly float float_0 = 1f;
 
         public UcImageOpacity ImageOpacityControl => ucImageOpacity;
-        internal UcDrawingInputControlBase DrawingInputControl => drawingInputHost.Content as UcDrawingInputControlBase;
+        internal UcDrawingInputControlBase? DrawingInputControl => drawingInputHost.Content as UcDrawingInputControlBase;
 
-        public void SetDrawingInput(UcDrawingInputControlBase control)
+        public void SetDrawingInput(UcDrawingInputControlBase? control)
         {
-            UcDrawingInputControlBase previous = DrawingInputControl;
+            UcDrawingInputControlBase? previous = DrawingInputControl;
             if (previous == control)
             {
                 return;
@@ -105,7 +106,7 @@ namespace SteelsCAM.CadCam.Rendering
                     renderedModel = model;
                     dictionary_0.Clear();
                     ArgumentNullException.ThrowIfNull(bitmaps);
-                    bitmaps.method_0();
+                    bitmaps.Method_0();
                     CanvasD2D.PanImage?.Dispose();
                     CanvasD2D.PanImage = null;
                 }
@@ -125,7 +126,7 @@ namespace SteelsCAM.CadCam.Rendering
             }
         }
 
-        protected Bitmap GeneratePanningImage(List<IDrawObject> list0, Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> dictionary1)
+        protected Bitmap? GeneratePanningImage(IList<IDrawObject> list0, Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> dictionary1)
         {
             try
             {
@@ -177,8 +178,8 @@ namespace SteelsCAM.CadCam.Rendering
                 }
                 Vector2 scale = new(renderTarget.Transform.M11, renderTarget.Transform.M22);
                 bool flag = Method9(scale, BitmapScaling);
-                bool flag3 = method_12();
-                Bitmap activeLayerBitmap = bitmaps_0.ActiveLayerBitmap;
+                bool flag3 = Method_12();
+                Bitmap? activeLayerBitmap = bitmaps_0.ActiveLayerBitmap;
                 if (flag || flag3 || _IsBitmapRefreshRequired || activeLayerBitmap == null)
                 {
                     Avalonia.Media.Imaging.RenderTargetBitmap snapshot = renderTarget.Capture(() =>
@@ -380,7 +381,7 @@ namespace SteelsCAM.CadCam.Rendering
             }
         }
 
-        private bool method_12()
+        private bool Method_12()
         {
             if (CurrentCanvas.DataModel == null)
             {
@@ -446,7 +447,7 @@ namespace SteelsCAM.CadCam.Rendering
         public override void ResetToNew()
         {
             Method15();
-            CanvasD2D.bitmaps.method_0();
+            CanvasD2D.LayerBitmaps.Method_0();
         }
 
     }

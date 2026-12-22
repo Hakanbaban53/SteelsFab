@@ -17,6 +17,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return obj is MachineCode other && Equals(other);
         }
 
-        public override int GetHashCode() => LineNumber.GetHashCode();
+        public override int GetHashCode()
+        {
+            return LineNumber.GetHashCode();
+        }
     }
 }

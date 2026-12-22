@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             txtPathInfo.ItemsSource = FindSuggestedDirectories(e.Parameter);
         }
 
-        private static string[] FindSuggestedDirectories(string text)
+        private static string[] FindSuggestedDirectories(string? text)
         {
             if (string.IsNullOrEmpty(text) || !Path.IsPathFullyQualified(text))
             {

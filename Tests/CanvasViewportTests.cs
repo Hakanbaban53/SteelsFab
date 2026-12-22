@@ -9,6 +9,19 @@ namespace SteelsCAM.Tests
 {
     public sealed class CanvasViewportTests
     {
+        /// <summary>Checks that an invalid viewport does not allocate a preview bitmap.</summary>
+        [Theory]
+        [InlineData(0f, 20f)]
+        [InlineData(20f, -1f)]
+        [InlineData(float.NaN, 20f)]
+        public void InvalidPanningViewportReturnsNoBitmap(float width, float height)
+        {
+            CanvasRenderTarget target = new(screen: true);
+            System.Drawing.RectangleF viewport = new(0, 0, width, height);
+
+            Assert.Null(CanvasImageEncoder.CreatePanBitmap(target, [], null, null, viewport));
+        }
+
         [Theory]
         [InlineData(0xFF000000u, 0xFF3F3F3Fu, 0xFFADADADu)]
         [InlineData(0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu)]

@@ -303,17 +303,17 @@ namespace SteelsCAM.CadCam
             return Materials;
         }
 
-        internal void method_0(Dictionary<int, string> dictionary_2)
+        internal void Method_0(Dictionary<int, string> dictionary_2)
         {
             Materials = dictionary_2;
         }
 
-        internal IEnumerable method_1()
+        internal IEnumerable Method_1()
         {
             return MaterialTypes;
         }
 
-        internal void method_2(Dictionary<int, string> dictionary_2)
+        internal void Method_2(Dictionary<int, string> dictionary_2)
         {
             MaterialTypes = dictionary_2;
         }

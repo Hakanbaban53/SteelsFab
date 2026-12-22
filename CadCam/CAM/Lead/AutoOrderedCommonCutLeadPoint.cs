@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         internal AutoOrderedCommonCutLeadPoint(bool bool_0, NewLeadPointInput newLeadPointInput_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, List<IDrawObject>? list_0 = null)
-            : base(newLeadPointInput_0.GetLeadSettings(), idrawObject_0 is CloseShapeTool && !(idrawObject_0 as CloseShapeTool).IsOuterShape)
+            : base(newLeadPointInput_0.GetLeadSettings(), idrawObject_0 is CloseShapeTool closeShapeTool2 && !closeShapeTool2.IsOuterShape)
         {
             mIsSliceCut = bool_0;
             IsLiloPointOnShapeDifferent = true;
@@ -55,7 +55,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CamShape = targetCamShape;
             OriginalDrawObject = idrawObject_0;
             OriginalSideCloseShape = ShapeHelper.CloneCloseShapeWithSameId(newLeadPointInput_0.OriginalSideCloseShape);
-            double double_ = Class208.smethod_6(newLeadPointInput_0.Configuration, bool_0: true);
+            double double_ = Class208.Smethod_6(newLeadPointInput_0.Configuration, bool_0: true);
             if (closeShapeTool.IsOuterShape)
             {
                 if (!Method9(bool_0, this, double_, list_0))
@@ -97,7 +97,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CamShape = targetCamShape;
             OriginalDrawObject = idrawObject_0;
             OriginalSideCloseShape = ShapeHelper.CloneCloseShapeWithSameId(newLeadPointInput_0.OriginalSideCloseShape);
-            double double_ = Class208.smethod_6(newLeadPointInput_0.Configuration, bool_0: true);
+            double double_ = Class208.Smethod_6(newLeadPointInput_0.Configuration, bool_0: true);
             if (closeShapeTool.IsOuterShape)
             {
                 if (!Method9(bool_0, this, double_))
@@ -127,7 +127,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         internal AutoOrderedCommonCutLeadPoint(CamCanvas wpfcamCanvas_0, NewLeadPointInput newLeadPointInput_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, UnitPoint unitPoint_0, List<IDrawObject>? list_0 = null)
-            : base(newLeadPointInput_0.GetLeadSettings(), idrawObject_0 is CloseShapeTool && !(idrawObject_0 as CloseShapeTool).IsOuterShape)
+            : base(newLeadPointInput_0.GetLeadSettings(), idrawObject_0 is CloseShapeTool closeShapeTool2 && !closeShapeTool2.IsOuterShape)
         {
             mIsSliceCut = true;
             IsLiloPointOnShapeDifferent = true;
@@ -268,11 +268,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                 }
                 DrawObjects = list2;
-                double double_ = Class208.smethod_6(newLeadPointInput_0.Configuration, bool_0: true);
+                double double_ = Class208.Smethod_6(newLeadPointInput_0.Configuration, bool_0: true);
                 if (closeShapeTool.IsOuterShape)
                 {
                     IsOuterLead = true;
-                    if (!method_12(bool_0: true, flag2, this, double_, list_0))
+                    if (!Method_12(bool_0: true, flag2, this, double_, list_0))
                     {
                         throw new LeadPointFailedException();
                     }
@@ -331,7 +331,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         internal AutoOrderedCommonCutLeadPoint(NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0, bool bool_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, List<IDrawObject>? list_0 = null)
-            : base(newLeadPointInput_0.GetLeadSettings(), idrawObject_0 is CloseShapeTool && !(idrawObject_0 as CloseShapeTool).IsOuterShape)
+            : base(newLeadPointInput_0.GetLeadSettings(), idrawObject_0 is CloseShapeTool closeShapeTool2 && !closeShapeTool2.IsOuterShape)
         {
             mIsSliceCut = bool_0;
             IsLiloPointOnShapeDifferent = true;
@@ -350,7 +350,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 CopyValuesFromLeadPoint(leadPoint_0);
             }
-            double double_ = Class208.smethod_6(newLeadPointInput_0.Configuration, bool_0: true);
+            double double_ = Class208.Smethod_6(newLeadPointInput_0.Configuration, bool_0: true);
             SetManualCuttingDirectionSettings(newLeadPointInput_0);
             LeadCuttingDirection.SetDirection((LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CW) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW);
             IDrawObject idrawObject_1 = DrawObjects.First();
@@ -424,7 +424,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             ArgumentNullException.ThrowIfNull(newLeadPointInput0);
             CloseShapeTool? closeShapeTool = newLeadPointInput0.TargetShape as CloseShapeTool;
-            _ = Class208.smethod_6(newLeadPointInput0.Configuration, bool_0: true);
+            _ = Class208.Smethod_6(newLeadPointInput0.Configuration, bool_0: true);
             ArgumentNullException.ThrowIfNull(leadPoint0);
             DrawObjects = leadPoint0.DrawObjects.CloneWithSameId();
             if (closeShapeTool.IsOuterShape)
@@ -632,7 +632,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return true;
         }
 
-        private bool method_12(bool bool_0, bool bool_1, LeadPoint leadPoint_0, double double_0, List<IDrawObject>? list_0 = null)
+        private bool Method_12(bool bool_0, bool bool_1, LeadPoint leadPoint_0, double double_0, List<IDrawObject>? list_0 = null)
         {
             List<IDrawObject> drawObjects = leadPoint_0.DrawObjects;
             List<IDrawObject> list_1 = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects, bool0: true);
@@ -1610,7 +1610,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             leadPoint_0.IsOuterLead = false;
             leadPoint_0.IsLiloPointOnShapeDifferent = flag2;
             flag = flag2
-                ? MicroJointLeadPoint.smethod_24(bool_0: true, bool_1: false, newLeadPointInput_0, this, newLeadPointInput_0.OriginalSideCloseShape)
+                ? MicroJointLeadPoint.Smethod_24(bool_0: true, bool_1: false, newLeadPointInput_0, this, newLeadPointInput_0.OriginalSideCloseShape)
                 : (!newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings) ? LeadStrategyHelper.GetInnerCloseShapeLeadPoint(newLeadPointInput_0.BevelType, leadPoint_0, nestedShapes, newLeadPointInput_0.Configuration, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.IsAllowedToValidate, newLeadPointInput_0.CanUseAlternativeLeadSettings) : ManualLeadStrategyHelper.GetInnerCloseShapeLeadPoint(leadPoint_0, nestedShapes, newLeadPointInput_0.IsAllowedToValidate, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction);
             if (flag && !bool_0)
             {

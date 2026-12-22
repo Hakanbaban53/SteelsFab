@@ -214,7 +214,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             };
         }
 
-        public static IReadOnlyList<IDrawObject> ConvertCircleToArcs(CircleTool circleTool0, bool bool0, int int0)
+        public static IReadOnlyList<IDrawObject>? ConvertCircleToArcs(CircleTool? circleTool0, bool bool0, int int0)
         {
             if (circleTool0 != null && !(circleTool0.CircleParam.Radius <= 0.0) && int0 != 0)
             {
@@ -250,7 +250,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return null;
         }
 
-        public static List<IDrawObject> ConvertCircleToCurves(CircleTool circleTool0, bool bool0, int int0)
+        public static List<IDrawObject>? ConvertCircleToCurves(CircleTool? circleTool0, bool bool0, int int0)
         {
             if (circleTool0 != null && !(circleTool0.CircleParam.Radius <= 0.0) && int0 != 0)
             {
@@ -287,7 +287,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return null;
         }
 
-        public static List<IDrawObject> ConvertCircleToCurves(CircleTool circleTool0, bool bool0, int int0, double double0)
+        public static List<IDrawObject>? ConvertCircleToCurves(CircleTool circleTool0, bool bool0, int int0, double double0)
         {
             if (circleTool0 != null && !(circleTool0.CircleParam.Radius <= 0.0) && int0 != 0)
             {

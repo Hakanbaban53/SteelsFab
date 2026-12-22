@@ -23,7 +23,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoRedo(ICanvas canvas)
         {
-            return method_1();
+            return Method_1();
         }
 
         private bool Method0()
@@ -37,7 +37,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             return false;
         }
 
-        private bool method_1()
+        private bool Method_1()
         {
             if (_MovedShapeParameter != null)
             {

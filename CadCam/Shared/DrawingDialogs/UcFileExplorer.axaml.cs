@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public string SelectedFilePath => lstFiles.SelectedItem is KeyValuePair<string, string> file
             ? file.Key : string.Empty;
 
-        public List<string> SelectedFilePaths => lstFiles.SelectedItems.Count <= 0
+        public List<string>? SelectedFilePaths => lstFiles.SelectedItems.Count <= 0
                     ? null
                     : [.. from item in lstFiles.SelectedItems.OfType<KeyValuePair<string, string>>()
                           select item.Key];

@@ -366,9 +366,9 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        internal static RenderTargetBitmap? RenderPreview(List<IDrawObject> objects, int width, int height,
-            CancellationToken cancellationToken = default, bool screen = false, bool operationColors = false,
-            bool fillCamParts = true, int padding = 0)
+        internal static RenderTargetBitmap? RenderPreview(IReadOnlyList<IDrawObject> objects, int width, int height,
+            bool screen = false, bool operationColors = false, bool fillCamParts = true, int padding = 0,
+            CancellationToken cancellationToken = default)
         {
             if (width <= 2 * padding || height <= 2 * padding || cancellationToken.IsCancellationRequested)
             {

@@ -8,13 +8,13 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.Localization;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
@@ -159,7 +159,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         [field: CompilerGenerated]
-        private List<CommonEnums.PipeOptionDialogTabs> OptionDialogTabs
+        private List<CommonEnums.PipeOptionDialogTabs>? OptionDialogTabs
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -247,7 +247,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 Resources[key] = LocalizedText.Get("Wpf.ucpipemargininputdialog." + key);
             }
 
-            tabControl.SelectionChanged += tabControl_SelectionChanged;
+            tabControl.SelectionChanged += OnTabSelectionChanged;
             txtPipeSheetWidth.TextChanged += Sheet_TextChanged;
             txtPipeSheetWidth.Text = double_0.ToString(System.Globalization.CultureInfo.CurrentCulture);
             PipeLength = double_0;
@@ -348,7 +348,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             tabCuttingDirection.IsVisible = visible;
         }
 
-        private void tabControl_SelectionChanged(object? sender, SelectionChangedEventArgs e)
+        private void OnTabSelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
             if (e.Source == tabControl)
             {
@@ -372,15 +372,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void OnNextClick(object sender, RoutedEventArgs e)
         {
-            method_6(tabControl.SelectedIndex, bool_3: true);
+            Method_6(tabControl.SelectedIndex, bool_3: true);
         }
 
         private void OnBackClick(object sender, RoutedEventArgs e)
         {
-            method_6(tabControl.SelectedIndex, bool_3: false);
+            Method_6(tabControl.SelectedIndex, bool_3: false);
         }
 
-        public void btnUpdate_Click(object sender, RoutedEventArgs e)
+        public void OnUpdateClick(object sender, RoutedEventArgs e)
         {
             if (!Method8())
             {
@@ -468,7 +468,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             _ = cmbThickness.SelectedValue;
         }
 
-        private void method_6(int int_0, bool bool_3)
+        private void Method_6(int int_0, bool bool_3)
         {
             if (OptionDialogTabs == null)
             {

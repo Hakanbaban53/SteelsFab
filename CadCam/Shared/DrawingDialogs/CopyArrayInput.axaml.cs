@@ -7,7 +7,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Threading;
 using SteelsCAM.Localization;
-using SteelsCAM.CadCam.Command;
+using SteelsCAM.CadCam.CAD.Commands;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
@@ -16,7 +16,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private readonly CopyAsArrayByOptionCadInputParam inputParameters;
 
         internal bool Accepted { get; private set; }
-        internal string Title => (string?)Resources["Title"];
+        internal string? Title => (string?)Resources["Title"];
         internal event Action? Finished;
 
         public CopyArrayInput() : this(new CopyAsArrayByOptionCadInputParam())

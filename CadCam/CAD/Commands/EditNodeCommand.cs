@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using SteelsCAM.CadCam.UndoRedo;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class EditNodeCommand : BaseCommand
     {
@@ -17,7 +18,7 @@ namespace SteelsCAM.CadCam.Command
             if (CanExecute())
             {
                 MousePoint = mousePoint;
-                method_1();
+                Method_1();
             }
         }
 
@@ -45,7 +46,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_1()
+        private void Method_1()
         {
             int pointToEdit = CurrentCanvas.NewDrawingObject.PointToEdit;
             if (unitPoint_1.IsEmpty)

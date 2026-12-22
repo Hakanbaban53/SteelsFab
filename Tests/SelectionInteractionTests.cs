@@ -7,10 +7,10 @@ using Avalonia.Styling;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAD.Commands;
 using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls;
 using SteelsCAM.CadCam.Rendering;
 using Xunit;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.Tests
 {

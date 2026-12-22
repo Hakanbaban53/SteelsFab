@@ -18,7 +18,7 @@ namespace SteelsCAM.Desktop
         private Mode mode_0;
         internal UcOptionDialog ucOptionDialog { get; }
 
-        public CamCanvas CamCanvas
+        public CamCanvas? CamCanvas
         {
             get => ucOptionDialog.CamCanvas;
             set => ucOptionDialog.CamCanvas = value;

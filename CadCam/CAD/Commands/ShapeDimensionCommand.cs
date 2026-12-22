@@ -2,8 +2,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class ShapeDimensionCommand : BaseCommand
     {
@@ -14,19 +15,19 @@ namespace SteelsCAM.CadCam.Command
 
         public static class ShapeDimensionAdapter
         {
-            public static IDrawObjDimension GetDrawObjDimension(IShapeParameter shapeParameter)
+            public static IDrawObjDimension? GetDrawObjDimension(IShapeParameter shapeParameter)
             {
-                return shapeParameter is LineParameter
-                    ? new LineToolDimension(shapeParameter as LineParameter)
-                    : shapeParameter is RectangleParameter
-                    ? new RectangleToolDimension(shapeParameter as RectangleParameter)
-                    : shapeParameter is CircleParameter
-                    ? new CircleToolDimension(shapeParameter as CircleParameter)
-                    : shapeParameter is PolygonParameter
-                    ? new PolygonToolDimension(shapeParameter as PolygonParameter)
-                    : shapeParameter is ArcParameter
-                    ? new ArcToolDimension(shapeParameter as ArcParameter)
-                    : shapeParameter is EllipseParameter ? new EllipseToolDimension(shapeParameter as EllipseParameter) : (IDrawObjDimension?)null;
+                return shapeParameter is LineParameter lineParameter
+                    ? new LineToolDimension(lineParameter)
+                    : shapeParameter is RectangleParameter rectangleParameter
+                    ? new RectangleToolDimension(rectangleParameter)
+                    : shapeParameter is CircleParameter circleParameter
+                    ? new CircleToolDimension(circleParameter)
+                    : shapeParameter is PolygonParameter polygonParameter
+                    ? new PolygonToolDimension(polygonParameter)
+                    : shapeParameter is ArcParameter arcParameter
+                    ? new ArcToolDimension(arcParameter)
+                    : shapeParameter is EllipseParameter ellipseParameter ? new EllipseToolDimension(ellipseParameter) : (IDrawObjDimension?)null;
             }
         }
 
@@ -310,7 +311,7 @@ namespace SteelsCAM.CadCam.Command
         private static void Smethod0(IDrawObject idrawObject_0)
         {
             IShapeParameter shapeParameter = idrawObject_0.ShapeParam;
-            IDrawObjDimension drawObjDimension = ShapeDimensionAdapter.GetDrawObjDimension(shapeParameter);
+            IDrawObjDimension? drawObjDimension = ShapeDimensionAdapter.GetDrawObjDimension(shapeParameter);
             if (drawObjDimension != null)
             {
                 DialogHelper.GetDialogInput(drawObjDimension)?.GetValues(ref shapeParameter);

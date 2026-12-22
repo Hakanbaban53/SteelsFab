@@ -5,7 +5,7 @@ using SteelsCAM.CadCam.DrawingDialogs;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public class MarkingOptionCommand(CommonEnums.eApplicationMode eApplicationMode1) : BaseCommand
     {
@@ -71,7 +71,7 @@ namespace SteelsCAM.CadCam.Command
                 ShapesToPerformMarking = list_0
             };
             MarkingCommandArgs markingCommandArgs_ = markingCommandArgs;
-            MarkingCommand markingCommand = MarkingCommand.CreateInstance(dialog.SelectedMarkingOption, markingCommandArgs_);
+            MarkingCommand? markingCommand = MarkingCommand.CreateInstance(dialog.SelectedMarkingOption, markingCommandArgs_);
             if (markingCommand == null)
             {
                 CurrentCanvas.SetCommand(new NoneCommand());

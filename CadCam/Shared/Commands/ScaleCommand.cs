@@ -8,7 +8,7 @@ using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.Shared.Commands
 {
     public class ScaleCommand : BaseCommand
     {
@@ -146,7 +146,7 @@ namespace SteelsCAM.CadCam.Command
 
             if (!accepted)
             {
-                method_1();
+                Method_1();
                 return;
             }
 
@@ -173,10 +173,10 @@ namespace SteelsCAM.CadCam.Command
             }
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             CurrentCanvas.DoInvalidate();
-            method_1();
+            Method_1();
         }
 
-        private void method_1()
+        private void Method_1()
         {
             CurrentCanvas.SetCommand(new NoneCommand());
             ShowCommandStatus(CommandEnums.CommandStatusExtended.None);

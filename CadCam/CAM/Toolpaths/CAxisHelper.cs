@@ -103,6 +103,30 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                     eArc3PDirection = arcTool.ArcParam.Direction;
                                     break;
                                 }
+                            case CommonEnums.eShape.Rectangle or CommonEnums.eShape.Ellipse or
+                                CommonEnums.eShape.PolyLine or CommonEnums.eShape.Polygon or
+                                CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or
+                                CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CAMShape or
+                                CommonEnums.eShape.CuttingTool or CommonEnums.eShape.Arc2 or
+                                CommonEnums.eShape.Arc3 or CommonEnums.eShape.BezierCurve or
+                                CommonEnums.eShape.PolyBezierCurve or CommonEnums.eShape.Remnant or
+                                CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or
+                                CommonEnums.eShape.Spline or CommonEnums.eShape.MText or
+                                CommonEnums.eShape.RectangleUsingHeightWidth or
+                                CommonEnums.eShape.RectangleUsingStartPointEndPoint or
+                                CommonEnums.eShape.LineUsingInputDialog or
+                                CommonEnums.eShape.CircleUsingInputDialog or
+                                CommonEnums.eShape.PolygonUsingInputDialog or
+                                CommonEnums.eShape.EllipseUsingInputDialog or CommonEnums.eShape.ErrorTool or
+                                CommonEnums.eShape.Point or CommonEnums.eShape.Oval or
+                                CommonEnums.eShape.RadiusSlot or CommonEnums.eShape.CommonCutGuide or
+                                CommonEnums.eShape.CommonCutLeadGuide or
+                                CommonEnums.eShape.CommonCutLeadDirectionGuide or CommonEnums.eShape.JoinTool or
+                                CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
+                                CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or
+                                CommonEnums.eShape.Image or CommonEnums.eShape.TextMark:
+                            default:
+                                break;
                         }
                         if (!flag4)
                         {
@@ -217,7 +241,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 case CommonEnums.eShape.Curve:
                                     {
                                         CurveTool? curveTool2 = edge as CurveTool;
-                                        List<CurveTool> list4 = ArcHelper.BreakCurveAtBisectionalAngle(curveTool2);
+                                        List<CurveTool>? list4 = ArcHelper.BreakCurveAtBisectionalAngle(curveTool2);
                                         if (list4 != null)
                                         {
                                             list0.InsertRange(num8, list4);
@@ -252,6 +276,31 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                         }
                                         break;
                                     }
+                                case CommonEnums.eShape.Line or CommonEnums.eShape.Circle or
+                                    CommonEnums.eShape.Rectangle or CommonEnums.eShape.Ellipse or
+                                    CommonEnums.eShape.PolyLine or CommonEnums.eShape.Polygon or
+                                    CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or
+                                    CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CAMShape or
+                                    CommonEnums.eShape.CuttingTool or CommonEnums.eShape.Arc2 or
+                                    CommonEnums.eShape.Arc3 or CommonEnums.eShape.BezierCurve or
+                                    CommonEnums.eShape.PolyBezierCurve or CommonEnums.eShape.Remnant or
+                                    CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or
+                                    CommonEnums.eShape.Spline or CommonEnums.eShape.MText or
+                                    CommonEnums.eShape.RectangleUsingHeightWidth or
+                                    CommonEnums.eShape.RectangleUsingStartPointEndPoint or
+                                    CommonEnums.eShape.LineUsingInputDialog or
+                                    CommonEnums.eShape.CircleUsingInputDialog or
+                                    CommonEnums.eShape.PolygonUsingInputDialog or
+                                    CommonEnums.eShape.EllipseUsingInputDialog or CommonEnums.eShape.ErrorTool or
+                                    CommonEnums.eShape.Point or CommonEnums.eShape.Oval or
+                                    CommonEnums.eShape.RadiusSlot or CommonEnums.eShape.CommonCutGuide or
+                                    CommonEnums.eShape.CommonCutLeadGuide or
+                                    CommonEnums.eShape.CommonCutLeadDirectionGuide or CommonEnums.eShape.JoinTool or
+                                    CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
+                                    CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or
+                                    CommonEnums.eShape.Image or CommonEnums.eShape.TextMark:
+                                default:
+                                    break;
                             }
                         }
                         if (!bool5 && flag6)
@@ -333,6 +382,30 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             case CommonEnums.eShape.Arc:
                                 eArc3PDirection_2 = (edge as ArcTool).ArcParam.Direction;
                                 break;
+                            case CommonEnums.eShape.Circle or CommonEnums.eShape.Rectangle or
+                                CommonEnums.eShape.Ellipse or CommonEnums.eShape.PolyLine or
+                                CommonEnums.eShape.Polygon or CommonEnums.eShape.Text or
+                                CommonEnums.eShape.ClosedShape or CommonEnums.eShape.LeadInLeadOut or
+                                CommonEnums.eShape.CAMShape or CommonEnums.eShape.CuttingTool or
+                                CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or
+                                CommonEnums.eShape.BezierCurve or CommonEnums.eShape.PolyBezierCurve or
+                                CommonEnums.eShape.Remnant or CommonEnums.eShape.Dimension or
+                                CommonEnums.eShape.Insert or CommonEnums.eShape.Spline or CommonEnums.eShape.MText or
+                                CommonEnums.eShape.RectangleUsingHeightWidth or
+                                CommonEnums.eShape.RectangleUsingStartPointEndPoint or
+                                CommonEnums.eShape.LineUsingInputDialog or
+                                CommonEnums.eShape.CircleUsingInputDialog or
+                                CommonEnums.eShape.PolygonUsingInputDialog or
+                                CommonEnums.eShape.EllipseUsingInputDialog or CommonEnums.eShape.ErrorTool or
+                                CommonEnums.eShape.Point or CommonEnums.eShape.Oval or
+                                CommonEnums.eShape.RadiusSlot or CommonEnums.eShape.CommonCutGuide or
+                                CommonEnums.eShape.CommonCutLeadGuide or
+                                CommonEnums.eShape.CommonCutLeadDirectionGuide or CommonEnums.eShape.JoinTool or
+                                CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
+                                CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or
+                                CommonEnums.eShape.Image or CommonEnums.eShape.TextMark:
+                            default:
+                                break;
                         }
                         if (!Smethod0(edge, bevelCuttingType0, eArc3PDirection_, eArc3PDirection_2, bool4, list2, ref double_1, ref bool_5, ref bool_6, double0))
                         {
@@ -343,7 +416,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                     case CommonEnums.eShape.Curve:
                                         {
                                             CurveTool? curveTool = edge as CurveTool;
-                                            List<CurveTool> list4 = ArcHelper.BreakCurveAtBisectionalAngle(curveTool);
+                                            List<CurveTool>? list4 = ArcHelper.BreakCurveAtBisectionalAngle(curveTool);
                                             if (list4 != null)
                                             {
                                                 list0.InsertRange(num, list4);
@@ -364,6 +437,32 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                             }
                                             break;
                                         }
+                                    case CommonEnums.eShape.Line or CommonEnums.eShape.Circle or
+                                        CommonEnums.eShape.Rectangle or CommonEnums.eShape.Ellipse or
+                                        CommonEnums.eShape.PolyLine or CommonEnums.eShape.Polygon or
+                                        CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or
+                                        CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CAMShape or
+                                        CommonEnums.eShape.CuttingTool or CommonEnums.eShape.Arc2 or
+                                        CommonEnums.eShape.Arc3 or CommonEnums.eShape.BezierCurve or
+                                        CommonEnums.eShape.PolyBezierCurve or CommonEnums.eShape.Remnant or
+                                        CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or
+                                        CommonEnums.eShape.Spline or CommonEnums.eShape.MText or
+                                        CommonEnums.eShape.RectangleUsingHeightWidth or
+                                        CommonEnums.eShape.RectangleUsingStartPointEndPoint or
+                                        CommonEnums.eShape.LineUsingInputDialog or
+                                        CommonEnums.eShape.CircleUsingInputDialog or
+                                        CommonEnums.eShape.PolygonUsingInputDialog or
+                                        CommonEnums.eShape.EllipseUsingInputDialog or CommonEnums.eShape.ErrorTool or
+                                        CommonEnums.eShape.Point or CommonEnums.eShape.Oval or
+                                        CommonEnums.eShape.RadiusSlot or CommonEnums.eShape.CommonCutGuide or
+                                        CommonEnums.eShape.CommonCutLeadGuide or
+                                        CommonEnums.eShape.CommonCutLeadDirectionGuide or
+                                        CommonEnums.eShape.JoinTool or CommonEnums.eShape.Square or
+                                        CommonEnums.eShape.EquilateralTriangle or CommonEnums.eShape.Triangle or
+                                        CommonEnums.eShape.IrregularShape or CommonEnums.eShape.Image or
+                                        CommonEnums.eShape.TextMark:
+                                    default:
+                                        break;
                                 }
                                 if (!bool_5)
                                 {
@@ -465,6 +564,25 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         eArc3PDirection_1 = arcTool.ArcParam.Direction;
                         break;
                     }
+                case CommonEnums.eShape.Circle or CommonEnums.eShape.Rectangle or CommonEnums.eShape.Ellipse or
+                    CommonEnums.eShape.PolyLine or CommonEnums.eShape.Polygon or CommonEnums.eShape.Text or
+                    CommonEnums.eShape.ClosedShape or CommonEnums.eShape.LeadInLeadOut or
+                    CommonEnums.eShape.CAMShape or CommonEnums.eShape.CuttingTool or CommonEnums.eShape.Arc2 or
+                    CommonEnums.eShape.Arc3 or CommonEnums.eShape.BezierCurve or CommonEnums.eShape.PolyBezierCurve or
+                    CommonEnums.eShape.Remnant or CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or
+                    CommonEnums.eShape.Spline or CommonEnums.eShape.MText or
+                    CommonEnums.eShape.RectangleUsingHeightWidth or
+                    CommonEnums.eShape.RectangleUsingStartPointEndPoint or CommonEnums.eShape.LineUsingInputDialog or
+                    CommonEnums.eShape.CircleUsingInputDialog or CommonEnums.eShape.PolygonUsingInputDialog or
+                    CommonEnums.eShape.EllipseUsingInputDialog or CommonEnums.eShape.ErrorTool or
+                    CommonEnums.eShape.Point or CommonEnums.eShape.Oval or CommonEnums.eShape.RadiusSlot or
+                    CommonEnums.eShape.CommonCutGuide or CommonEnums.eShape.CommonCutLeadGuide or
+                    CommonEnums.eShape.CommonCutLeadDirectionGuide or CommonEnums.eShape.JoinTool or
+                    CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
+                    CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or CommonEnums.eShape.Image or
+                    CommonEnums.eShape.TextMark:
+                default:
+                    break;
             }
             if (!flag)
             {
@@ -577,7 +695,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return true;
         }
 
-        public static void SetCAxisForIngoredObjects(List<IDrawObject> list0, IReadOnlyList<IDrawObject> list1)
+        public static void SetCAxisForIngoredObjects(IList<IDrawObject> list0, IReadOnlyList<IDrawObject> list1)
         {
             if (list1.IsNullOrEmpty())
             {
@@ -619,14 +737,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 return false;
             }
             bool result;
-            if (!(result = smethod_3(double_0, int_0)))
+            if (!(result = Smethod_3(double_0, int_0)))
             {
-                result = smethod_3(double_1, int_0);
+                result = Smethod_3(double_1, int_0);
             }
             return result;
         }
 
-        internal static bool smethod_3(double double_0, int int_0 = 1)
+        internal static bool Smethod_3(double double_0, int int_0 = 1)
         {
             return double_0.GreaterThanInPrecision(450.0, int_0) || double_0.LessThanInPrecision(-90.0, int_0);
         }
@@ -731,7 +849,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             if (list2 != null)
             {
                 leadPoint_0.DrawObjects = list2;
-                leadPoint_0.method_1();
+                leadPoint_0.Method_1();
             }
         }
 
@@ -819,7 +937,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return result;
         }
 
-        public static List<IDrawObject> CalculateCAxisForTranistLeadPointObjects(List<IDrawObject>? list0, CommonEnums.eRotationDirection eRotationDirection0, bool bool2)
+        public static List<IDrawObject>? CalculateCAxisForTranistLeadPointObjects(IReadOnlyList<IDrawObject>? list0, CommonEnums.eRotationDirection eRotationDirection0, bool bool2)
         {
             if (list0 == null)
             {
@@ -835,7 +953,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return Smethod7(list0, eRotationDirection0, bool2, flag, flag2, bool_3);
         }
 
-        public static List<IDrawObject> CalculateCAxisForTranistLeadPointObjects(List<IDrawObject>? list0, CommonEnums.eRotationDirection eRotationDirection0, bool bool2, bool bool3)
+        public static List<IDrawObject> CalculateCAxisForTranistLeadPointObjects(IReadOnlyList<IDrawObject>? list0, CommonEnums.eRotationDirection eRotationDirection0, bool bool2, bool bool3)
         {
             if (list0 == null)
             {
@@ -846,7 +964,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return !flag && !flag2 ? null : Smethod7(list0, eRotationDirection0, bool2, flag, flag2, bool3);
         }
 
-        public static List<IDrawObject> CalculateCAxisForTranistLeadPointObjectsV2(List<IDrawObject>? list0, CommonEnums.eRotationDirection eRotationDirection0, bool bool2, bool bool3)
+        public static List<IDrawObject>? CalculateCAxisForTranistLeadPointObjectsV2(IReadOnlyList<IDrawObject>? list0, CommonEnums.eRotationDirection eRotationDirection0, bool bool2, bool bool3)
         {
             if (list0 == null)
             {
@@ -857,7 +975,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return !flag && !flag2 ? null : Smethod8(list0, eRotationDirection0, bool2, flag, flag2, bool3);
         }
 
-        private static List<IDrawObject>? Smethod7(List<IDrawObject> list_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2, bool bool_3, bool bool_4, bool bool_5)
+        private static List<IDrawObject>? Smethod7(IReadOnlyList<IDrawObject> list_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2, bool bool_3, bool bool_4, bool bool_5)
         {
             bool flag = bool_3 && bool_4;
             List<IDrawObject>? list = null;
@@ -889,7 +1007,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list != null && list2 != null ? Smethod12(list_0, list, list2) : null;
         }
 
-        private static List<IDrawObject>? Smethod8(List<IDrawObject> list_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2, bool bool_3, bool bool_4, bool bool_5)
+        private static List<IDrawObject>? Smethod8(IReadOnlyList<IDrawObject> list_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2, bool bool_3, bool bool_4, bool bool_5)
         {
             bool flag = bool_3 && bool_4;
             List<IDrawObject>? list = null;
@@ -921,7 +1039,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list != null && list2 != null ? Smethod13(list_0, list, list2) : null;
         }
 
-        private static List<IDrawObject>? Smethod9(BevelCuttingType bevelCuttingType_0, List<IDrawObject> list_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2, bool bool_3)
+        private static List<IDrawObject>? Smethod9(BevelCuttingType bevelCuttingType_0, IReadOnlyList<IDrawObject> list_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2, bool bool_3)
         {
             List<IDrawObject> list = list_0.CloneWithSameId();
             BevelVGroove bevelVGroove = new()
@@ -969,7 +1087,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return result;
         }
 
-        private static List<IDrawObject>? Smethod10(BevelCuttingType bevelCuttingType_0, List<IDrawObject> list_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2, bool bool_3)
+        private static List<IDrawObject>? Smethod10(BevelCuttingType bevelCuttingType_0, IReadOnlyList<IDrawObject> list_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2, bool bool_3)
         {
             List<IDrawObject> list_1 = list_0.CloneWithSameId();
             ShapeHelper.ReverseShapes(ref list_1);
@@ -1018,7 +1136,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return result;
         }
 
-        private static List<IDrawObject>? Smethod12(List<IDrawObject> list_0, List<IDrawObject> list_1, List<IDrawObject> list_2)
+        private static List<IDrawObject>? Smethod12(IReadOnlyList<IDrawObject> list_0, List<IDrawObject> list_1, List<IDrawObject> list_2)
         {
             List<List<IDrawObject>>? list = Smethod14(list_1, Smethod15);
             List<List<IDrawObject>>? list2 = Smethod14(list_2, Smethod15);
@@ -1066,18 +1184,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     if (list4 != null)
                     {
                         List<IDrawObject> list6 = [];
-                        if (list4 != null)
+                        for (int num3 = 0; num3 < list4.Count; num3++)
                         {
-                            for (int num3 = 0; num3 < list4.Count; num3++)
+                            IDrawObject idrawObject_1 = list4[num3];
+                            if (idrawObject_1 != null)
                             {
-                                IDrawObject idrawObject_1 = list4[num3];
-                                if (idrawObject_1 != null)
+                                IDrawObject? drawObject2 = list_3.FirstOrDefault(drawObject6 => drawObject6.FamilyId == idrawObject_1.FamilyId);
+                                if (drawObject2 != null)
                                 {
-                                    IDrawObject? drawObject2 = list_3.FirstOrDefault(drawObject6 => drawObject6.FamilyId == idrawObject_1.FamilyId);
-                                    if (drawObject2 != null)
-                                    {
-                                        list6.Add(drawObject2);
-                                    }
+                                    list6.Add(drawObject2);
                                 }
                             }
                         }
@@ -1121,18 +1236,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         if (list8 != null)
                         {
                             List<IDrawObject> list10 = [];
-                            if (list8 != null)
+                            for (int num7 = 0; num7 < list8.Count; num7++)
                             {
-                                for (int num7 = 0; num7 < list8.Count; num7++)
+                                IDrawObject idrawObject_3 = list8[num7];
+                                if (idrawObject_3 != null)
                                 {
-                                    IDrawObject idrawObject_3 = list8[num7];
-                                    if (idrawObject_3 != null)
+                                    IDrawObject? drawObject3 = list_3.FirstOrDefault(drawObject6 => drawObject6.FamilyId == idrawObject_3.FamilyId);
+                                    if (drawObject3 != null)
                                     {
-                                        IDrawObject? drawObject3 = list_3.FirstOrDefault(drawObject6 => drawObject6.FamilyId == idrawObject_3.FamilyId);
-                                        if (drawObject3 != null)
-                                        {
-                                            list10.Add(drawObject3);
-                                        }
+                                        list10.Add(drawObject3);
                                     }
                                 }
                             }
@@ -1181,7 +1293,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return null;
         }
 
-        private static List<IDrawObject>? Smethod13(List<IDrawObject> list_0, List<IDrawObject> list_1, List<IDrawObject> list_2)
+        private static List<IDrawObject>? Smethod13(IReadOnlyList<IDrawObject> list_0, List<IDrawObject> list_1, List<IDrawObject> list_2)
         {
             List<IDrawObject> list_3 = list_1.CloneWithSameId();
             ShapeHelper.ReverseShapes(ref list_3);
@@ -1234,18 +1346,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     if (list4 != null)
                     {
                         List<IDrawObject> list6 = [];
-                        if (list4 != null)
+                        for (int num3 = 0; num3 < list4.Count; num3++)
                         {
-                            for (int num3 = 0; num3 < list4.Count; num3++)
+                            IDrawObject idrawObject_1 = list4[num3];
+                            if (idrawObject_1 != null)
                             {
-                                IDrawObject idrawObject_1 = list4[num3];
-                                if (idrawObject_1 != null)
+                                IDrawObject? drawObject2 = list_5.FirstOrDefault(drawObject6 => drawObject6.FamilyId == idrawObject_1.FamilyId);
+                                if (drawObject2 != null)
                                 {
-                                    IDrawObject? drawObject2 = list_5.FirstOrDefault(drawObject6 => drawObject6.FamilyId == idrawObject_1.FamilyId);
-                                    if (drawObject2 != null)
-                                    {
-                                        list6.Add(drawObject2);
-                                    }
+                                    list6.Add(drawObject2);
                                 }
                             }
                         }
@@ -1289,18 +1398,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         if (list8 != null)
                         {
                             List<IDrawObject> list10 = [];
-                            if (list8 != null)
+                            for (int num7 = 0; num7 < list8.Count; num7++)
                             {
-                                for (int num7 = 0; num7 < list8.Count; num7++)
+                                IDrawObject idrawObject_3 = list8[num7];
+                                if (idrawObject_3 != null)
                                 {
-                                    IDrawObject idrawObject_3 = list8[num7];
-                                    if (idrawObject_3 != null)
+                                    IDrawObject? drawObject3 = list_5.FirstOrDefault(drawObject6 => drawObject6.FamilyId == idrawObject_3.FamilyId);
+                                    if (drawObject3 != null)
                                     {
-                                        IDrawObject? drawObject3 = list_5.FirstOrDefault(drawObject6 => drawObject6.FamilyId == idrawObject_3.FamilyId);
-                                        if (drawObject3 != null)
-                                        {
-                                            list10.Add(drawObject3);
-                                        }
+                                        list10.Add(drawObject3);
                                     }
                                 }
                             }
@@ -1432,7 +1538,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list2;
         }
 
-        public static List<CloseShapeTool> GetSplittedTransitCloseShapesAccordingToCAxis(List<IDrawObject>? list0, CloseShapeTool closeShapeTool0, CommonEnums.eRotationDirection eRotationDirection0, bool bool2, bool bool3)
+        public static List<CloseShapeTool>? GetSplittedTransitCloseShapesAccordingToCAxis(List<IDrawObject>? list0, CloseShapeTool closeShapeTool0, CommonEnums.eRotationDirection eRotationDirection0, bool bool2, bool bool3)
         {
             if (list0 == null)
             {
@@ -1519,7 +1625,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return null;
         }
 
-        private static List<IDrawObject> Smethod18(BevelCuttingType bevelCuttingType_0, List<IDrawObject> list_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2, bool bool_3)
+        private static List<IDrawObject>? Smethod18(BevelCuttingType bevelCuttingType_0, List<IDrawObject> list_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2, bool bool_3)
         {
             return Smethod9(bevelCuttingType_0, list_0, eRotationDirection_0, !bool_2, bool_3);
         }
@@ -2003,7 +2109,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         list.Add(drawObject);
                         continue;
                     }
-                    IReadOnlyList<IDrawObject> list2 = CircleHelper.ConvertCircleToArcs(drawObject as CircleTool, bool_2, 2);
+                    IReadOnlyList<IDrawObject>? list2 = CircleHelper.ConvertCircleToArcs(drawObject as CircleTool, bool_2, 2);
                     if (list2 != null && list2.Count == 2)
                     {
                         list.AddRange(list2);
@@ -2020,7 +2126,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         list.Add(drawObject2);
                         continue;
                     }
-                    List<IDrawObject> list3 = CircleHelper.ConvertCircleToCurves(drawObject2 as CircleTool, bool_2, 2);
+                    List<IDrawObject>? list3 = CircleHelper.ConvertCircleToCurves(drawObject2 as CircleTool, bool_2, 2);
                     if (list3 != null && list3.Count == 2)
                     {
                         list.AddRange(list3);

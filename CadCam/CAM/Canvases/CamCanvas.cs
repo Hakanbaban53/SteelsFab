@@ -16,7 +16,6 @@ using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
@@ -28,6 +27,8 @@ using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 using SteelsCAM.Data;
 using SkiaSharp;
 using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.CAD.Commands;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.Canvases
 {
@@ -265,11 +266,7 @@ namespace SteelsCAM.CadCam.Canvases
 
         public int CurrentSheetReplicateCount
         {
-            get => int_0;
-            set
-            {
-                int_0 = value;
-            }
+            get => int_0; set => int_0 = value;
         }
 
         public ToolPath ToolPath
@@ -454,12 +451,12 @@ namespace SteelsCAM.CadCam.Canvases
             }
             else
             {
-                method_46();
+                Method_46();
             }
             return true;
         }
 
-        private void method_46()
+        private void Method_46()
         {
             if (CurrentCommand is MoveCommand)
             {
@@ -904,21 +901,20 @@ namespace SteelsCAM.CadCam.Canvases
                 ManualNesting.ShapeLastPosition = shapeLastPosition;
                 eventHandler_3?.Invoke(null, null);
             }
-            else if (CurrentCommand is MoveCommand)
+            else if (CurrentCommand is MoveCommand moveCommand)
             {
-                switch ((CurrentCommand as MoveCommand).ParentCommandType)
+                CommonEnums.eCommandType command = moveCommand.ParentCommandType;
+                if (command == CommonEnums.eCommandType.Copy)
                 {
-                    case CommonEnums.eCommandType.Copy:
-                        Method57(double_7);
-                        break;
-                    default:
-                        Method59(double_7);
-                        break;
-                    case CommonEnums.eCommandType.Move:
-                    case CommonEnums.eCommandType.GroupObjects:
-                    case CommonEnums.eCommandType.ConnectObjects:
-                        Method58(double_7);
-                        break;
+                    Method57(double_7);
+                }
+                else if (command is CommonEnums.eCommandType.Move or CommonEnums.eCommandType.GroupObjects or CommonEnums.eCommandType.ConnectObjects)
+                {
+                    Method58(double_7);
+                }
+                else
+                {
+                    Method59(double_7);
                 }
             }
             else if (DataModel.SelectedObjects.Any())
@@ -1054,39 +1050,33 @@ namespace SteelsCAM.CadCam.Canvases
                 ManualNesting.ShapeLastPosition = shapeLastPosition;
                 eventHandler_3?.Invoke(null, null);
             }
-            else if (CurrentCommand is MoveCommand)
+            else if (CurrentCommand is MoveCommand moveCommand)
             {
-                MoveCommand? moveCommand = CurrentCommand as MoveCommand;
                 moveCommand.RotationAngle += num;
-                switch (moveCommand.ParentCommandType)
+                CommonEnums.eCommandType command = moveCommand.ParentCommandType;
+                if (command is CommonEnums.eCommandType.Copy or CommonEnums.eCommandType.Move or
+                    CommonEnums.eCommandType.GroupObjects or CommonEnums.eCommandType.ConnectObjects)
                 {
-                    case CommonEnums.eCommandType.Copy:
-                        MCommandHelper.CopyOfCAMShapes.ForEach(camshapeTool_0 =>
-                        {
-                            CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, unitPoint_0);
-                        });
-                        MCommandHelper.ShadowCopyOfCAMShapes.ForEach(camshapeTool_0 =>
-                        {
-                            CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, unitPoint_1);
-                        });
+                    MCommandHelper.CopyOfCAMShapes.ForEach(camshapeTool_0 =>
+                    {
+                        CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, unitPoint_0);
+                    });
+                    MCommandHelper.ShadowCopyOfCAMShapes.ForEach(camshapeTool_0 =>
+                    {
+                        CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, unitPoint_1);
+                    });
+                    if (command == CommonEnums.eCommandType.Copy)
+                    {
                         Method62(num);
-                        break;
-                    default:
-                        Method61(num);
-                        break;
-                    case CommonEnums.eCommandType.Move:
-                    case CommonEnums.eCommandType.GroupObjects:
-                    case CommonEnums.eCommandType.ConnectObjects:
-                        MCommandHelper.CopyOfCAMShapes.ForEach(camshapeTool_0 =>
-                        {
-                            CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, unitPoint_0);
-                        });
-                        MCommandHelper.ShadowCopyOfCAMShapes.ForEach(camshapeTool_0 =>
-                        {
-                            CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, unitPoint_1);
-                        });
+                    }
+                    else
+                    {
                         Method63(num);
-                        break;
+                    }
+                }
+                else
+                {
+                    Method61(num);
                 }
             }
             else if (DataModel.SelectedObjects.Any())
@@ -1095,7 +1085,7 @@ namespace SteelsCAM.CadCam.Canvases
             }
             CAxisHelper.ShowInvalidCAxisWarningMessage(this);
             DataModel.TemporaryLayer.LayerGeometry.ForceUpdateGeometry();
-            MCommandHelper.ManualNestingMovingCamShapeData.method_1();
+            MCommandHelper.ManualNestingMovingCamShapeData.Method_1();
             MCommandHelper.ResetMoveOffsetData();
             DoInvalidate();
         }
@@ -1374,7 +1364,7 @@ namespace SteelsCAM.CadCam.Canvases
         public override SnapPointData? FindSnapCandidate(UnitPoint mousePoint)
         {
             bool flag = false;
-            List<IDrawObject> list = Method66(mousePoint);
+            List<IDrawObject>? list = Method66(mousePoint);
             if (list.IsNullOrEmpty())
             {
                 if (CurrentCommand is not MoveOriginCommand)
@@ -1385,7 +1375,7 @@ namespace SteelsCAM.CadCam.Canvases
                 {
                     return null;
                 }
-                List<CloseShapeTool> sheetCloseShapes = moveOriginCommand.GetSheetCloseShapes();
+                List<CloseShapeTool>? sheetCloseShapes = moveOriginCommand.GetSheetCloseShapes();
                 if (sheetCloseShapes.IsNullOrEmpty())
                 {
                     return null;
@@ -1465,7 +1455,7 @@ namespace SteelsCAM.CadCam.Canvases
             return SnapPointHelper.FindNearestSnapCandidate(list2, mousePoint);
         }
 
-        private List<IDrawObject> Method66(UnitPoint unitPoint_1)
+        private List<IDrawObject>? Method66(UnitPoint unitPoint_1)
         {
             List<CAMShapeTool>? list = ShapeFinder.Smethod12(this, unitPoint_1);
             List<CloseShapeTool>? list2 = ShapeFinder.Smethod14(list, unitPoint_1);

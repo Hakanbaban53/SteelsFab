@@ -92,6 +92,7 @@ namespace SteelsCAM.CadCam
                         calculatedOffset = result;
                         result += cuttingOffset;
                         result /= 2.0;
+                        ArgumentNullException.ThrowIfNull(config);
                         num5 = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(this, bevelCuttingType, config.BevelSetting);
                         cuttingSpeed = BevelOffset.GetBevelCuttingSpeed(TopAngle, num5, config);
                         break;

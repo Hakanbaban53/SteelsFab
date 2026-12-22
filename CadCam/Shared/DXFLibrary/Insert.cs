@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
-    public class Insert : Entity
+    internal class Insert : Entity
     {
         private static readonly int[] SupportedGroupCodes =
         [
@@ -96,13 +96,13 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         public Insert(string string4, double double9, double double10, string string5, double double11, double double12, double double13, double double14, double double15, double double16, double double17)
             : this(string4, double9, double10, string5)
         {
-            _ = AddGroup(new Data(210, double11));
-            _ = AddGroup(new Data(220, double12));
-            _ = AddGroup(new Data(230, double13));
-            _ = AddGroup(new Data(41, double14));
-            _ = AddGroup(new Data(42, double15));
-            _ = AddGroup(new Data(43, double16));
-            _ = AddGroup(new Data(50, double17));
+            _ = AddGroup(new DxfGroup(210, double11));
+            _ = AddGroup(new DxfGroup(220, double12));
+            _ = AddGroup(new DxfGroup(230, double13));
+            _ = AddGroup(new DxfGroup(41, double14));
+            _ = AddGroup(new DxfGroup(42, double15));
+            _ = AddGroup(new DxfGroup(43, double16));
+            _ = AddGroup(new DxfGroup(50, double17));
         }
 
         public Insert(string string4, double double9, double double10, string string5)
@@ -110,9 +110,9 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         {
             Block = string4;
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
-            _ = AddGroup(new Data(2, string4));
-            _ = AddGroup(new Data(10, double9));
-            _ = AddGroup(new Data(20, double10));
+            _ = AddGroup(new DxfGroup(2, string4));
+            _ = AddGroup(new DxfGroup(10, double9));
+            _ = AddGroup(new DxfGroup(20, double10));
         }
 
         public Insert(string string4, double double9, double double10, double double11, double double12, double double13, double double14, double double15, double double16, double double17)

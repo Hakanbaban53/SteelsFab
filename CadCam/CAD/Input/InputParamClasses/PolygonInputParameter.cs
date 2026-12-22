@@ -59,6 +59,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
 
         public override void UpdateOriginalObjects(List<IDrawObject> shapesToUpdate)
         {
+            ArgumentNullException.ThrowIfNull(shapesToUpdate);
             foreach (IDrawObject item in shapesToUpdate)
             {
                 if (item.ObjectType == CommonEnums.eShape.Polygon)

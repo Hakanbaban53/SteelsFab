@@ -9,7 +9,6 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.VisualTree;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
@@ -17,6 +16,8 @@ using SteelsCAM.CadCam.DrawingDialogs.Base;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property;
+using SteelsCAM.CadCam.CAD.Commands;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
@@ -193,7 +194,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void OnSelectedObjectsSelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void OnSelectedObjectsSelectionChanged(object sender, SelectionChangedEventArgs? e)
         {
             if (!populating && sender is ComboBox { SelectedItem: not null } comboBox)
             {
@@ -201,18 +202,18 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 if (keyValuePair_.Key.Equals("All", StringComparison.Ordinal))
                 {
                     gridContainer.Children.Clear();
-                    method_1(bool_2: false);
+                    Method_1(bool_2: false);
                 }
                 else
                 {
-                    method_1(bool_2: true);
+                    Method_1(bool_2: true);
                     Method14();
                     Method7(keyValuePair_);
                 }
             }
         }
 
-        private void method_1(bool bool_2)
+        private void Method_1(bool bool_2)
         {
             BtnReset.IsEnabled = bool_2;
         }
@@ -359,6 +360,22 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         return $"{CommonEnums.eShape.Dimension}-{dimensionType}";
                     }
                     return idrawObject_0.ObjectType.ToString();
+                case CommonEnums.eShape.Line or CommonEnums.eShape.Circle or CommonEnums.eShape.Rectangle or
+                    CommonEnums.eShape.Ellipse or CommonEnums.eShape.PolyLine or CommonEnums.eShape.Polygon or
+                    CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or CommonEnums.eShape.LeadInLeadOut or
+                    CommonEnums.eShape.CAMShape or CommonEnums.eShape.CuttingTool or CommonEnums.eShape.BezierCurve or
+                    CommonEnums.eShape.PolyBezierCurve or CommonEnums.eShape.Remnant or CommonEnums.eShape.Curve or
+                    CommonEnums.eShape.Insert or CommonEnums.eShape.Spline or CommonEnums.eShape.MText or
+                    CommonEnums.eShape.RectangleUsingHeightWidth or
+                    CommonEnums.eShape.RectangleUsingStartPointEndPoint or CommonEnums.eShape.LineUsingInputDialog or
+                    CommonEnums.eShape.CircleUsingInputDialog or CommonEnums.eShape.PolygonUsingInputDialog or
+                    CommonEnums.eShape.EllipseUsingInputDialog or CommonEnums.eShape.ErrorTool or
+                    CommonEnums.eShape.Point or CommonEnums.eShape.Oval or CommonEnums.eShape.RadiusSlot or
+                    CommonEnums.eShape.CommonCutGuide or CommonEnums.eShape.CommonCutLeadGuide or
+                    CommonEnums.eShape.CommonCutLeadDirectionGuide or CommonEnums.eShape.JoinTool or
+                    CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
+                    CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or CommonEnums.eShape.Image or
+                    CommonEnums.eShape.TextMark:
                 default:
                     return idrawObject_0.ObjectType.ToString();
                 case CommonEnums.eShape.Arc:
@@ -406,7 +423,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
                 if (Method13(value))
                 {
-                    method_1(bool_2: false);
+                    Method_1(bool_2: false);
                     TextBlock textBlock = new()
                     {
                         Text = CommonFunction.GetUIMessage("PROPERTY_NOT_SUPPORTED")

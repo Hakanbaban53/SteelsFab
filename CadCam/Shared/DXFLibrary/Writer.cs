@@ -5,7 +5,7 @@ using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
-    public static class Writer
+    internal static class Writer
     {
         internal static Document CreateR12Document()
         {
@@ -38,13 +38,13 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         public static void Write(Document document0, Stream stream0)
         {
             using StreamWriter streamWriter = new(stream0);
-            Smethod5(new Data(999, $"Created By {ProductIdentity.Name} Version {ProductIdentity.Version}"), streamWriter);
+            Smethod5(new DxfGroup(999, $"Created By {ProductIdentity.Name} Version {ProductIdentity.Version}"), streamWriter);
             ArgumentNullException.ThrowIfNull(document0);
             Smethod0(document0.header_0, streamWriter);
             Smethod3(document0.Tables, streamWriter);
             Smethod2(document0.Blocks, streamWriter);
             Smethod1(document0.Entities, streamWriter);
-            Smethod5(new Data(0, "EOF"), streamWriter);
+            Smethod5(new DxfGroup(0, "EOF"), streamWriter);
             streamWriter.Close();
         }
 
@@ -103,19 +103,19 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             Smethod5(element_0.data_1, streamWriter_0);
         }
 
-        private static void Smethod5(Data data_0, StreamWriter streamWriter_0)
+        private static void Smethod5(DxfGroup data_0, StreamWriter streamWriter_0)
         {
-            if (data_0.code != -10)
+            if (data_0.Code != -10)
             {
-                streamWriter_0.Write(data_0.code);
+                streamWriter_0.Write(data_0.Code);
                 streamWriter_0.Write("\n");
-                if (data_0.data.GetType().ToString() is not "System.Single" and not "System.Double")
+                if (data_0.Value.GetType().ToString() is not "System.Single" and not "System.Double")
                 {
-                    streamWriter_0.Write(data_0.data);
+                    streamWriter_0.Write(data_0.Value);
                 }
                 else
                 {
-                    streamWriter_0.Write(Convert.ToDouble(data_0.data, CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture));
+                    streamWriter_0.Write(Convert.ToDouble(data_0.Value, CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture));
                 }
                 streamWriter_0.Write("\n");
             }

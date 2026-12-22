@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using SteelsCAM.CadCam.CAM.Reports;
-using SteelsCAM.CadCam;
 
 internal class Class2230(int int_2, int int_3)
 {
@@ -10,12 +9,12 @@ internal class Class2230(int int_2, int int_3)
 
     public List<int> List_0 { get; set; } = [];
 
-    public string method_0()
+    public string Method_0()
     {
         return ExcelReportHelper.GetColumnName(Int32_1) + Int32_0;
     }
 
-    public string method_1(bool bool_0 = false)
+    public string Method_1(bool bool_0 = false)
     {
         Int32_0++;
         if (bool_0)
@@ -25,13 +24,13 @@ internal class Class2230(int int_2, int int_3)
         return ExcelReportHelper.GetColumnName(Int32_1) + Int32_0;
     }
 
-    public string method_3()
+    public string Method_3()
     {
         Int32_1++;
         return ExcelReportHelper.GetColumnName(Int32_1) + Int32_0;
     }
 
-    public string method_4()
+    public string Method_4()
     {
         List_0.Add(Int32_0);
         Int32_0++;

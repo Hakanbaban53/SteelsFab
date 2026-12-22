@@ -5,8 +5,8 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Threading;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.DrawingDialogs.Base;
+using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private readonly RadiusSlotParameter parameter;
 
         internal bool Accepted { get; private set; }
-        internal string Title => (string?)Resources["Title"];
+        internal string? Title => (string?)Resources["Title"];
         internal event Action? Finished;
         internal Func<string, string, Task>? PresentWarning { get; set; }
 

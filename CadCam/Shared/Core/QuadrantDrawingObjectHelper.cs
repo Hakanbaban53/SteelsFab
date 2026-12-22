@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam
 {
     public static class QuadrantDrawingObjectHelper
     {
-        public static List<QuadrantDrawingObject>? ConvertDrawingObjectsToQuadrantDrawingObjects(CommonEnums.QuadrantWiseOperationType quadrantWiseOperationType0, List<IDrawObject>? list0)
+        public static List<QuadrantDrawingObject>? ConvertDrawingObjectsToQuadrantDrawingObjects(CommonEnums.QuadrantWiseOperationType quadrantWiseOperationType0, IReadOnlyList<IDrawObject>? list0)
         {
             return list0.IsNullOrEmpty()
                 ? null
@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam
                 };
         }
 
-        private static List<QuadrantDrawingObject> Smethod0(List<IDrawObject> list_0)
+        private static List<QuadrantDrawingObject> Smethod0(IReadOnlyList<IDrawObject> list_0)
         {
             QuadrantDrawingObject?[] quadrantDrawingObject_0 = new QuadrantDrawingObject?[list_0.Count];
             _ = Parallel.For(0, list_0.Count, int_0 =>
@@ -62,7 +62,7 @@ namespace SteelsCAM.CadCam
             return quadrantDrawingObject;
         }
 
-        private static List<QuadrantDrawingObject> Smethod2(List<IDrawObject> list_0)
+        private static List<QuadrantDrawingObject> Smethod2(IReadOnlyList<IDrawObject> list_0)
         {
             QuadrantDrawingObject?[] quadrantDrawingObject_0 = new QuadrantDrawingObject?[list_0.Count];
             _ = Parallel.For(0, list_0.Count, int_0 =>
@@ -104,7 +104,7 @@ namespace SteelsCAM.CadCam
             return quadrantDrawingObject;
         }
 
-        private static List<QuadrantDrawingObject> Smethod4(List<IDrawObject> list_0)
+        private static List<QuadrantDrawingObject> Smethod4(IReadOnlyList<IDrawObject> list_0)
         {
             QuadrantDrawingObject?[] quadrantDrawingObject_0 = new QuadrantDrawingObject?[list_0.Count];
             _ = Parallel.For(0, list_0.Count, int_0 =>
@@ -132,7 +132,7 @@ namespace SteelsCAM.CadCam
             return quadrantDrawingObject;
         }
 
-        private static List<QuadrantDrawingObject> Smethod8(List<IDrawObject> list_0)
+        private static List<QuadrantDrawingObject> Smethod8(IReadOnlyList<IDrawObject> list_0)
         {
             QuadrantDrawingObject?[] quadrantDrawingObject_0 = new QuadrantDrawingObject?[list_0.Count];
             _ = Parallel.For(0, list_0.Count, int_0 =>

@@ -4,11 +4,11 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
-    public abstract class Element
+    internal abstract class Element
     {
-        internal Data data_0 = new(-10, 0);
+        internal DxfGroup data_0 = new(-10, 0);
 
-        internal Data data_1 = new(-10, 0);
+        internal DxfGroup data_1 = new(-10, 0);
 
         protected ArrayList GroupValues { get; } = [];
 
@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             set;
         }
 
-        public string Name => FindGroup(2).data.ToString() ?? string.Empty;
+        public string Name => FindGroup(2).Value.ToString() ?? string.Empty;
 
         protected Element()
         {
@@ -59,12 +59,12 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             return ChildElements.Count;
         }
 
-        internal int AddGroup(Data data_2)
+        internal int AddGroup(DxfGroup data_2)
         {
             return !IsAccepted(data_2) ? throw new Exception0() : GroupValues.Add(data_2);
         }
 
-        internal void InsertGroup(int int_0, Data data_2)
+        internal void InsertGroup(int int_0, DxfGroup data_2)
         {
             if (!IsAccepted(data_2))
             {
@@ -73,16 +73,16 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             GroupValues.Insert(int_0, data_2);
         }
 
-        internal Data GetGroupAt(int int_0)
+        internal DxfGroup GetGroupAt(int int_0)
         {
-            return GroupValues[int_0] is Data value ? value : throw new Exception0();
+            return GroupValues[int_0] is DxfGroup value ? value : throw new Exception0();
         }
 
         internal int IndexOfGroup(int int_0)
         {
-            foreach (Data datum in GroupValues)
+            foreach (DxfGroup datum in GroupValues)
             {
-                if (datum.code == int_0)
+                if (datum.Code == int_0)
                 {
                     return GroupValues.IndexOf(datum);
                 }
@@ -90,16 +90,16 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             return -1;
         }
 
-        internal Data FindGroup(int int_0)
+        internal DxfGroup FindGroup(int int_0)
         {
-            foreach (Data datum in GroupValues)
+            foreach (DxfGroup datum in GroupValues)
             {
-                if (datum.code == int_0)
+                if (datum.Code == int_0)
                 {
                     return datum;
                 }
             }
-            return new Data(-10, 0);
+            return new DxfGroup(-10, 0);
         }
 
         internal int GetGroupCount()
@@ -107,26 +107,23 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             return GroupValues.Count;
         }
 
-        protected bool IsAccepted(Data data2)
+        protected bool IsAccepted(DxfGroup data2)
         {
-            return AcceptedGroupCodes.Contains(data2.code) && IsValidGroupValue(data2);
+            return AcceptedGroupCodes.Contains(data2.Code) && IsValidGroupValue(data2);
         }
 
-        protected static bool IsValidGroupValue(Data data2)
+        protected static bool IsValidGroupValue(DxfGroup group)
         {
-            if (data2.code is >= 290 and <= 299)
+            return group.Code switch
             {
-                return data2.data.GetType().ToString() == "System.Boolean";
-            }
-            return data2.code is (>= 60 and <= 79) or (>= 270 and <= 289) or (>= 370 and <= 389) or (>= 170 and <= 179)
-                ? data2.data.GetType().ToString() == "System.Int16"
-                : data2.code is (>= 90 and <= 99) or 1071
-                ? data2.data.GetType().ToString() == "System.Int32"
-                : data2.code is (>= 10 and <= 59) or (>= 110 and <= 149) or (>= 210 and <= 239) or (>= 1010 and <= 1059)
-                ? data2.data.GetType().ToString() is "System.Double" or "System.Single"
-                : data2.code is not 100 and not 102 and not 105 and not 999 and (< 300 or > 369) and (< 390 or > 399) and (< 410 or > 419)
-                ? data2.code is (>= 0 and <= 9) or (>= 1000 and <= 1009) && data2.data.GetType().ToString() == "System.String"
-                : data2.data.GetType().ToString() == "System.String" && ((string)data2.data).Length <= 255;
+                >= 290 and <= 299 => group.Value is bool,
+                (>= 60 and <= 79) or (>= 170 and <= 179) or (>= 270 and <= 289) or (>= 370 and <= 389) => group.Value is short,
+                (>= 90 and <= 99) or 1071 => group.Value is int,
+                (>= 10 and <= 59) or (>= 110 and <= 149) or (>= 210 and <= 239) or (>= 1010 and <= 1059) => group.Value is double or float,
+                100 or 102 or 105 or 999 or (>= 300 and <= 369) or (>= 390 and <= 399) or (>= 410 and <= 419) => group.Value is string { Length: <= 255 },
+                (>= 0 and <= 9) or (>= 1000 and <= 1009) => group.Value is string,
+                _ => false
+            };
         }
 
         public void AddReplace(int int0, object object0)
@@ -134,16 +131,16 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             int num = IndexOfGroup(int0);
             if (num == -1)
             {
-                _ = AddGroup(new Data(int0, object0));
+                _ = AddGroup(new DxfGroup(int0, object0));
                 return;
             }
             GroupValues.RemoveAt(num);
-            InsertGroup(num, new Data(int0, object0));
+            InsertGroup(num, new DxfGroup(int0, object0));
         }
 
         public void AddData(int int0, object object0)
         {
-            _ = AddGroup(new Data(int0, object0));
+            _ = AddGroup(new DxfGroup(int0, object0));
         }
 
         internal ArrayList GetChildren()

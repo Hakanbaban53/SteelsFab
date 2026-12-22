@@ -112,7 +112,7 @@ namespace SteelsCAM.CadCam
             return PointParam.Point;
         }
 
-        public override Entity GetDXFEntity()
+        internal override Entity GetDXFEntity()
         {
             return new DXFLibrary.Point("0", PointParam.X, PointParam.Y, PointParam.Thickness, OperationMode.ToColorCode());
         }

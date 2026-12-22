@@ -8,8 +8,9 @@ using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
+using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class ModifyLeadOnCanvasCommand : BaseCommand
     {
@@ -609,7 +610,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         continue;
                     }
-                    LeadPoint leadPoint = toolPath_0.FindLeadPointByCloseShapeID(closeShapeTool.Id, selectedLeadPoint_1.Type);
+                    LeadPoint? leadPoint = toolPath_0.FindLeadPointByCloseShapeID(closeShapeTool.Id, selectedLeadPoint_1.Type);
                     if (leadPoint != null && LeadHelper.Smethod89(selectedLeadPoint_1.OriginalLeadPoint) == LeadHelper.Smethod89(leadPoint))
                     {
                         int int_ = toolPath_0.IndexOf(leadPoint);
@@ -738,7 +739,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 if (leadPoint_7 != null)
                 {
-                    CloseShapeTool? closeShapeTool = LastCutEdgeHelper.smethod_0(lastCutCloseShapeLeadPoint, leadPoint_7.Type);
+                    CloseShapeTool? closeShapeTool = LastCutEdgeHelper.Smethod_0(lastCutCloseShapeLeadPoint, leadPoint_7.Type);
                     if (lastCutCloseShapeLeadPoint.OriginalDrawObject is not CloseShapeTool contour || closeShapeTool == null)
                     {
                         return false;
@@ -885,7 +886,7 @@ namespace SteelsCAM.CadCam.Command
                     bool flag9;
                     if (!(flag9 = ValidateModifiedLead(leadPoint_9, flag8, bool_4)))
                     {
-                        LeadHelper.smethod_4(bool_2: true);
+                        LeadHelper.Smethod_4(bool_2: true);
                     }
                     flag9 = true;
                     if (flag9 = LeadHelper.Smethod1(leadPoint_9, checkLeadPointValidation_))
@@ -1126,7 +1127,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 LeadPoint leadPoint_2 = selectedLeadPoint_1.ChildLeadPoint;
                 if (selectedLeadPoint_1.LeadPoint is not LastCutCloseShapeLeadPoint { OriginalDrawObject: CloseShapeTool contour } edited
-                    || LastCutEdgeHelper.smethod_0(edited, leadPoint_2.Type) is not { } closeShapeTool)
+                    || LastCutEdgeHelper.Smethod_0(edited, leadPoint_2.Type) is not { } closeShapeTool)
                 {
                     RestorePreview(wpfcamCanvas_0, selectedLeadPoint_1);
                     return false;
@@ -1250,7 +1251,7 @@ namespace SteelsCAM.CadCam.Command
                 bool flag11;
                 if (!(flag11 = ValidateModifiedLead(leadPoint_4, flag10, selectedLeadPoint_1.IsLeadOutSelected)))
                 {
-                    LeadHelper.smethod_4(bool_2: true);
+                    LeadHelper.Smethod_4(bool_2: true);
                 }
                 flag11 = true;
                 if (flag11 = LeadHelper.Smethod1(leadPoint_4, checkLeadPointValidation_))
@@ -1842,7 +1843,7 @@ namespace SteelsCAM.CadCam.Command
             }
             foreach (CloseShapeTool item in list_0)
             {
-                LeadPoint leadPoint = toolPath_0.FindLeadPointByCloseShapeID(item.Id, selectedLeadPoint_1.Type);
+                LeadPoint? leadPoint = toolPath_0.FindLeadPointByCloseShapeID(item.Id, selectedLeadPoint_1.Type);
                 if (leadPoint != null)
                 {
                     SelectedLeadPoint? selectedLeadPoint = LeadSelectionHelper.ConvertLeadPointToSelectedLeadPoint(selectedLeadPoint_1, leadPoint, toolPath_0, wpfcamCanvas_0);

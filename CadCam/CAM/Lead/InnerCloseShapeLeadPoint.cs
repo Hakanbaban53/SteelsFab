@@ -29,7 +29,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             bool isAllowedToValidate = newLeadPointInput0.IsAllowedToValidate;
             OriginalDrawObject = closeShapeTool;
             DrawObjects = MergeBevelToSideWhileSideIsZero(closeShapeTool);
-            bool bool_ = smethod_3(closeShapeTool);
+            bool bool_ = Smethod_3(closeShapeTool);
             CamShape = targetCamShape;
             IsOuterLead = false;
             bool useManualLeadInLeadOutSettings = newLeadPointInput0.Configuration.UseManualLeadInLeadOutSettings;
