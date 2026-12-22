@@ -7,7 +7,7 @@ using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 
 namespace SteelsCAM.Simulator
 {
-    public partial class SimulationController
+    internal sealed partial class SimulationController
     {
         private readonly List<TimelineStep> timeline = [];
         private TimeSpan[] contourEntryTimes;

@@ -8,6 +8,8 @@ using System.Resources;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
+using SteelsCAM.CadCam.CAM.Reports;
+using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.CAM.Sheets;
@@ -1354,9 +1356,9 @@ namespace SteelsCAM.CadCam
                 double sheetThicknessBasedOnCurrentCuttingSequence2 = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(leadPoint_0.DrawObjects.First().ShapeParam.Bevel, leadPoint_0.Type, leadPoint_0.GetCuttingSequence());
                 if (generateEssiCommandV.MaterialThicknessDetails == null)
                 {
-                    generateEssiCommandV.GetMaterialThicknessDetails();
+                    generateEssiCommandV.LoadMaterialThicknessDetails();
                 }
-                double bevelCuttingSpeedForSide = generateEssiCommandV.GetBevelCuttingSpeedForSide(sheetThicknessBasedOnCurrentCuttingSequence2, configuration);
+                double bevelCuttingSpeedForSide = generateEssiCommandV.GetBevelCuttingSpeedForSide(sheetThicknessBasedOnCurrentCuttingSequence2);
                 double_2 = bevelCuttingSpeedForSide;
             }
             return Smethod27(eOperationMode_0, double_2, closeShapeTool_);
@@ -1755,9 +1757,9 @@ namespace SteelsCAM.CadCam
                     double sheetThicknessBasedOnCurrentCuttingSequence2 = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(item.DrawObjects.First().ShapeParam.Bevel, item.Type, item.GetCuttingSequence());
                     if (generateEssiCommandV.MaterialThicknessDetails == null)
                     {
-                        generateEssiCommandV.GetMaterialThicknessDetails();
+                        generateEssiCommandV.LoadMaterialThicknessDetails();
                     }
-                    double bevelCuttingSpeedForSide = generateEssiCommandV.GetBevelCuttingSpeedForSide(sheetThicknessBasedOnCurrentCuttingSequence2, Configuration.GetConfiguration());
+                    double bevelCuttingSpeedForSide = generateEssiCommandV.GetBevelCuttingSpeedForSide(sheetThicknessBasedOnCurrentCuttingSequence2);
                     double value5 = num3 / bevelCuttingSpeedForSide * 60.0;
                     TimeSpan ts5 = TimeSpan.FromSeconds(value5);
                     result = result.Add(ts5);

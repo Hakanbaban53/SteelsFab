@@ -1,16 +1,17 @@
 using System.IO;
 using System.Threading;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.CAM.ImportExport;
 
 internal class Class2453
 {
     public static Interface0 smethod_0(string string_0)
     {
-        return Path.GetExtension(string_0).ToLowerInvariant() switch
+        return Path.GetExtension(string_0).ToUpperInvariant() switch
         {
-            ".dxf" => new DXFImportExportExtended(),
-            ".mpg" => new ESSIImportExport(),
-            ".nc" or ".cam" or ".gcode" => new GCodeImport(),
+            ".DXF" => new DXFImportExportExtended(),
+            ".MPG" => new ESSIImportExport(),
+            ".NC" or ".CAM" or ".GCODE" => new GCodeImport(),
             _ => new CCAImportExport()
         };
     }

@@ -7,7 +7,7 @@ using Vector3 = System.Numerics.Vector3;
 
 namespace SteelsCAM.Simulator
 {
-    public partial class SimulationController
+    internal sealed partial class SimulationController
     {
         private readonly LinesVisual3DEx processSparks = new() { Color = SceneColor.FromRgb(255, 153, 45), Thickness = 1, IsDynamic = true };
         private readonly LinesVisual3DEx processCore = new() { Color = SceneColor.FromRgb(255, 243, 221), Thickness = 1.6 };

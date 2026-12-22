@@ -3,6 +3,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.CAM.ImportExport;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Command;
@@ -53,7 +54,7 @@ namespace SteelsCAM.Tests
         {
             const string generic = "G90\nG17 G21\nG00 X0 Y0\nM07\nG01 X5 F100\nM08\nM30";
             InvalidDataException error = Assert.Throws<InvalidDataException>(() => GCodeProgram.ReadFile("generic.nc", generic));
-            Assert.Contains("[M07]", error.Message);
+            Assert.Contains("[M07]", error.Message, StringComparison.Ordinal);
         }
 
         [Fact]
@@ -113,7 +114,7 @@ namespace SteelsCAM.Tests
         {
             InvalidDataException error = Assert.Throws<InvalidDataException>(() =>
                 GCodeProgram.ReadFile("job.gcode", $"G90\n{command}\nG1X4\nM30"));
-            Assert.Contains("2", error.Message);
+            Assert.Contains("2", error.Message, StringComparison.Ordinal);
             Assert.Contains($"[{word}]", error.Message, StringComparison.OrdinalIgnoreCase);
         }
 
@@ -155,7 +156,7 @@ namespace SteelsCAM.Tests
             {
                 CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("tr-TR");
                 string program = ExportGCodeCommand.BuildProgram(path, preview: true, inches: false);
-                Assert.Contains($"{code} X0 Y10.25 I-10.25 J0", program);
+                Assert.Contains($"{code} X0 Y10.25 I-10.25 J0", program, StringComparison.Ordinal);
                 EssiSimulationMove move = Assert.Single(GCodeProgram.Read(program, ajan: false).Contours.SelectMany(contour => contour.Moves),
                     move => move.Center.HasValue);
                 Assert.Equal(degrees * Math.PI / 180, move.Sweep, 8);

@@ -6,6 +6,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Threading;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.CAM.ImportExport;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Data;
@@ -16,7 +17,7 @@ using Vector3 = System.Numerics.Vector3;
 
 namespace SteelsCAM.Simulator
 {
-    public partial class SimulationController : IDisposable
+    internal sealed partial class SimulationController : IDisposable
     {
         internal enum NavigationMode
         {
@@ -57,7 +58,7 @@ namespace SteelsCAM.Simulator
         private double double_20;
 
         private readonly SimulationDocument document;
-        private ESSIImportExport.EssiHeaderDetail essiHeaderDetail_0;
+        private EssiHeaderDetail? essiHeaderDetail_0;
 
         private RectangleF rectangleF_0;
 
@@ -109,7 +110,7 @@ namespace SteelsCAM.Simulator
             }
         }
 
-        private void viewPort_CameraChanged(object sender, EventArgs e)
+        private void ViewportCameraChanged(object? sender, EventArgs e)
         {
             class59_0?.method_9(viewPort.Pose);
             RequestSceneFrame();
@@ -223,7 +224,7 @@ namespace SteelsCAM.Simulator
         private bool IsSceneVisible => !sceneClosed && workspace.IsEffectivelyVisible
             && TopLevel.GetTopLevel(workspace) is { } topLevel && topLevel is not Window { WindowState: WindowState.Minimized };
 
-        private void method_6(double double_31, double double_32, ESSIImportExport.EssiHeaderDetail essiHeaderDetail_1)
+        private void method_6(double double_31, double double_32, EssiHeaderDetail? essiHeaderDetail_1)
         {
             double_12 = essiHeaderDetail_1?.MaterialThickness ?? (10.0 * UnitScale);
             class59_0 = new Class59(viewPort, double_31, double_32, double_12, unitPoint_0, configuration_0);
@@ -242,7 +243,7 @@ namespace SteelsCAM.Simulator
             InitializeInspector();
             InitializeSimulationViewport();
             sceneTimer.Tick += (_, _) => AdvancePlayback();
-            viewPort.CameraChanged += viewPort_CameraChanged;
+            viewPort.CameraChanged += ViewportCameraChanged;
             InitializeDocument();
         }
 
@@ -265,7 +266,7 @@ namespace SteelsCAM.Simulator
             RequestSceneFrame();
         }
 
-        private void RefreshScenePalette(object sender, EventArgs args)
+        private void RefreshScenePalette(object? sender, EventArgs args)
         {
             bool dark = workspace.ActualThemeVariant == Avalonia.Styling.ThemeVariant.Dark;
             UpdateWorkspacePalette(dark);
@@ -366,18 +367,6 @@ namespace SteelsCAM.Simulator
             workspaceCompleted = false;
             ResetRenderedFrame(complete: false);
             UpdatePlaybackPosition();
-        }
-
-        internal void Stop()
-        {
-            sceneClosed = true;
-            sceneTimer.Stop();
-            workspaceTimer.Stop();
-            workspace.ActualThemeVariantChanged -= RefreshScenePalette;
-            SetPlaybackState(PlaybackState.Ready);
-            RemovePlaybackClock();
-            audioMixer.Dispose();
-            viewPort.Dispose();
         }
 
         private void btnFitToScreen_Click()
@@ -500,7 +489,7 @@ namespace SteelsCAM.Simulator
             }
         }
 
-        internal void HandleKeyDown(object sender, Avalonia.Input.KeyEventArgs e)
+        internal void HandleKeyDown(object? sender, Avalonia.Input.KeyEventArgs e)
         {
             if (!e.Handled && e.Key == Avalonia.Input.Key.Space && e.Source is not (
                 Button or Avalonia.Controls.Primitives.SelectingItemsControl or ListBoxItem or
@@ -680,7 +669,20 @@ namespace SteelsCAM.Simulator
 
         public void Dispose()
         {
-            throw new NotImplementedException();
+            if (sceneClosed)
+            {
+                return;
+            }
+
+            sceneClosed = true;
+            sceneTimer.Stop();
+            workspaceTimer.Stop();
+            workspace.ActualThemeVariantChanged -= RefreshScenePalette;
+            SetPlaybackState(PlaybackState.Ready);
+            RemovePlaybackClock();
+            audioMixer.Dispose();
+            viewPort.CameraChanged -= ViewportCameraChanged;
+            viewPort.Dispose();
         }
     }
 
@@ -705,11 +707,8 @@ namespace SteelsCAM.Simulator
                 null => piercing,
                 CommonEnums.eOperationMode.Marking => marking,
                 CommonEnums.eOperationMode.OpenShape => openShape,
-                CommonEnums.eOperationMode.Cutting => throw new NotImplementedException(),
-                CommonEnums.eOperationMode.Loop => throw new NotImplementedException(),
-                CommonEnums.eOperationMode.MicroJoint => throw new NotImplementedException(),
-                CommonEnums.eOperationMode.CommonCutConsider => throw new NotImplementedException(),
-                CommonEnums.eOperationMode.CommoncutIgnore => throw new NotImplementedException(),
+                CommonEnums.eOperationMode.Cutting or CommonEnums.eOperationMode.Loop or CommonEnums.eOperationMode.MicroJoint
+                    or CommonEnums.eOperationMode.CommonCutConsider or CommonEnums.eOperationMode.CommoncutIgnore => cut,
                 _ => cut
             };
         }

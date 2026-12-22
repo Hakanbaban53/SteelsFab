@@ -5,7 +5,7 @@ using System.Threading;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.ImportExport
 {
     internal sealed class GCodeImport : Interface0
     {

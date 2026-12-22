@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using Avalonia;
@@ -9,6 +10,7 @@ using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using SteelsCAM.Simulator.Visuals;
+using SteelsCAM.Localization;
 using AvaloniaThumb = Avalonia.Controls.Primitives.Thumb;
 using SceneBrush = Avalonia.Media.SolidColorBrush;
 using SceneColor = Avalonia.Media.Color;
@@ -16,7 +18,7 @@ using Vector3 = System.Numerics.Vector3;
 
 namespace SteelsCAM.Simulator
 {
-    public partial class SimulationController
+    internal sealed partial class SimulationController
     {
         private SimulationContour[] contoursByIndex;
         private readonly DispatcherTimer workspaceTimer = new(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(100) };
@@ -241,21 +243,15 @@ namespace SteelsCAM.Simulator
 
                 int first = lines.Min();
                 int last = lines.Max();
+                CommonEnums.eOperationMode operation = document.Operations[index];
+                string titleKey = operation == CommonEnums.eOperationMode.Marking ? "Wpf.standalonesimulation.SimMarking"
+                    : operation == CommonEnums.eOperationMode.OpenShape ? "Wpf.standalonesimulation.SimOpenCut"
+                    : "Wpf.standalonesimulation.SimCut";
                 SimulationContour contour = new()
                 {
-                    Number = (index + 1).ToString("00"),
-                    Title = document.ProgramContourTitle(index) ?? (string)workspace.Resources[document.Operations[index] switch
-                    {
-                        CommonEnums.eOperationMode.Marking => "SimMarking",
-                        CommonEnums.eOperationMode.OpenShape => "SimOpenCut",
-                        CommonEnums.eOperationMode.Cutting => throw new NotImplementedException(),
-                        CommonEnums.eOperationMode.Loop => throw new NotImplementedException(),
-                        CommonEnums.eOperationMode.MicroJoint => throw new NotImplementedException(),
-                        CommonEnums.eOperationMode.CommonCutConsider => throw new NotImplementedException(),
-                        CommonEnums.eOperationMode.CommoncutIgnore => throw new NotImplementedException(),
-                        _ => "SimCut"
-                    }],
-                    Lines = first == last ? first.ToString() : $"{first}–{last}",
+                    Number = (index + 1).ToString("00", CultureInfo.CurrentCulture),
+                    Title = document.ProgramContourTitle(index) ?? LocalizedText.GetRequired(titleKey),
+                    Lines = first == last ? first.ToString(CultureInfo.CurrentCulture) : $"{first}–{last}",
                     Index = index
                 };
                 contours.Add(contour);
@@ -266,7 +262,8 @@ namespace SteelsCAM.Simulator
             seekableLines.AddRange(movementByLine.Keys.OrderBy(line => line));
             playbackControls.PlaybackProgress.Maximum = Math.Max(1, jobDuration.TotalSeconds);
             playbackControls.PlaybackProgress.IsEnabled = jobDuration > TimeSpan.Zero;
-            inspector.CommandCount.Text = string.Format((string)workspace.Resources["SimLineCount"], workspaceCommands.Count);
+            inspector.CommandCount.Text = string.Format(CultureInfo.CurrentCulture,
+                LocalizedText.GetRequired("Wpf.standalonesimulation.SimLineCount"), workspaceCommands.Count);
         }
 
         private void UpdateWorkspacePalette(bool dark)
@@ -352,13 +349,13 @@ namespace SteelsCAM.Simulator
             {
                 PlaybackState.Playing => "SimPlaying",
                 PlaybackState.Paused => "SimPaused",
-                PlaybackState.Ready => throw new NotImplementedException(),
+                PlaybackState.Ready => "SimReady",
                 _ => "SimReady"
             };
             if (playbackStatusKey != status)
             {
                 playbackStatusKey = status;
-                playbackControls.PlaybackStatus.Text = (string)playbackControls.Resources[status];
+                playbackControls.PlaybackStatus.Text = LocalizedText.GetRequired("Wpf.standalonesimulation." + status);
             }
             bool showPlan = current == 0 && !changingProgressWithPointer && playbackState == PlaybackState.Ready
                 && PlannedTrace.Points.Count > 0;

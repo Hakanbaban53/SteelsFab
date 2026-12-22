@@ -1,102 +1,26 @@
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.ImportExport
 {
-    public class EssiCloseShape
+    internal sealed class EssiCloseShape
     {
-        [field: CompilerGenerated]
-        public List<IDrawObject> DrawingShapes
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        internal List<IDrawObject> DrawingShapes { get; } = [];
+        internal List<IDrawObject> LeadDrawingShapes { get; } = [];
+        internal required LeadPoint LeadInOutPoint { get; set; }
+        internal CommonEnums.eOperationMode OperationMode { get; set; } = CommonEnums.eOperationMode.Cutting;
+        internal bool IsLeadInPresent { get; set; }
+        internal bool IsLeadOutPresent { get; set; }
+        internal required string CamShapeId { get; init; }
 
-        [field: CompilerGenerated]
-        public List<IDrawObject> LeadDrawingShapes
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
-        [field: CompilerGenerated]
-        public LeadPoint LeadInOutPoint
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
-        [field: CompilerGenerated]
-        public CommonEnums.eOperationMode OperationMode
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
-        [field: CompilerGenerated]
-        public List<int> EssiCommandLineNos
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
-        [field: CompilerGenerated]
-        public bool IsLeadInPresent
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
-        [field: CompilerGenerated]
-        public bool IsLeadOutPresent
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
-        [field: CompilerGenerated]
-        public string CamShapeId
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
-        [field: CompilerGenerated]
-        public double FeedRate
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
-        public EssiCloseShape()
-        {
-            DrawingShapes = [];
-            LeadDrawingShapes = [];
-            LeadInOutPoint = null;
-            OperationMode = CommonEnums.eOperationMode.Cutting;
-            EssiCommandLineNos = [];
-            IsLeadInPresent = false;
-            IsLeadOutPresent = false;
-        }
-
-        public List<IDrawObject> GetAllDrawingObjects()
+        internal List<IDrawObject> GetAllDrawingObjects()
         {
             return [.. DrawingShapes.Union(LeadDrawingShapes)];
         }
 
-        public List<CloseShapeTool> GetMarkingShapes()
+        internal List<CloseShapeTool> GetMarkingShapes()
         {
             if (OperationMode == CommonEnums.eOperationMode.Marking)
             {
@@ -107,10 +31,10 @@ namespace SteelsCAM.CadCam
                 LeadInOutPoint.OriginalDrawObject = originalDrawObject;
                 return markingShapes;
             }
-            return null;
+            return [];
         }
 
-        public List<CloseShapeTool> GetOpenShapes()
+        internal List<CloseShapeTool> GetOpenShapes()
         {
             if (OperationMode == CommonEnums.eOperationMode.OpenShape)
             {
@@ -121,10 +45,10 @@ namespace SteelsCAM.CadCam
                 LeadInOutPoint.OriginalDrawObject = originalDrawObject;
                 return openShapes;
             }
-            return null;
+            return [];
         }
 
-        public CloseShapeTool GetCloseShape()
+        internal CloseShapeTool GetCloseShape()
         {
             if (OperationMode == CommonEnums.eOperationMode.Marking)
             {
@@ -138,7 +62,7 @@ namespace SteelsCAM.CadCam
             return closeShapeTool;
         }
 
-        public void CheckForCloseShape()
+        internal void CheckForCloseShape()
         {
             if (OperationMode == CommonEnums.eOperationMode.Marking)
             {
@@ -177,7 +101,7 @@ namespace SteelsCAM.CadCam
             LeadDrawingShapes.Clear();
         }
 
-        public bool IsInnerShape()
+        internal bool IsInnerShape()
         {
             return LeadInOutPoint is InnerCloseShapeLeadPoint || LeadInOutPoint.CuttingDirection == CommonEnums.eRotationDirection.CCW;
         }

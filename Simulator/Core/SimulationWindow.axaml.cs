@@ -16,7 +16,7 @@ namespace SteelsCAM.Simulator
         {
             SimulationController simulation = new(Workspace, document);
             Opened += StartSimulation;
-            Closed += (_, _) => simulation.Stop();
+            Closed += (_, _) => simulation.Dispose();
             KeyDown += simulation.HandleKeyDown;
             PropertyChanged += (_, args) =>
             {
@@ -26,7 +26,7 @@ namespace SteelsCAM.Simulator
                 }
             };
 
-            void StartSimulation(object sender, EventArgs e)
+            void StartSimulation(object? sender, EventArgs e)
             {
                 Opened -= StartSimulation;
                 simulation.Start();

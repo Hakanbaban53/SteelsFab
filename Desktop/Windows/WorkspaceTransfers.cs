@@ -9,6 +9,7 @@ using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
 using Avalonia.Threading;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.CAM.ImportExport;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Command;

@@ -2,155 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text.RegularExpressions;
+using SteelsCAM.CadCam.CAM.ImportExport;
 using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam
 {
     public partial class ESSIImportExport
     {
-        [GeneratedRegex(@"\{[0-9]+\}")]
-        private static partial Regex LineNumberPlaceholder();
-
-        public class EssiHeaderDetail
-        {
-            [CompilerGenerated]
-            private UnitPoint unitPoint_0;
-
-            [field: CompilerGenerated]
-            public double? SheetWidth
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            [field: CompilerGenerated]
-            public double? SheetHeight
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            [field: CompilerGenerated]
-            public string MaterialName
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            [field: CompilerGenerated]
-            public string MaterialType
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            [field: CompilerGenerated]
-            public double? MaterialThickness
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            [field: CompilerGenerated]
-            public double? CuttingOffset
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            public UnitPoint OriginPoint
-            {
-                [CompilerGenerated]
-                get => unitPoint_0; [CompilerGenerated]
-                set => unitPoint_0 = value;
-            }
-
-            public static bool TryParse(IReadOnlyList<string> list0, out EssiHeaderDetail essiHeaderDetail0)
-            {
-                try
-                {
-                    essiHeaderDetail0 = new EssiHeaderDetail();
-                    ArgumentNullException.ThrowIfNull(list0);
-                    if (list0.Count > 1)
-                    {
-                        string string_ = list0[1];
-                        List<string> source = Smethod2("Sheet {0}X{1}", string_);
-                        essiHeaderDetail0.SheetWidth = Smethod0(source.First());
-                        essiHeaderDetail0.SheetHeight = Smethod0(source.Last());
-                    }
-                    if (list0.Count > 2)
-                    {
-                        essiHeaderDetail0.MaterialName = list0[2];
-                    }
-                    if (list0.Count > 3)
-                    {
-                        essiHeaderDetail0.MaterialType = list0[3];
-                    }
-                    if (list0.Count > 4)
-                    {
-                        essiHeaderDetail0.MaterialThickness = Smethod0(list0[4]);
-                    }
-                    if (list0.Count > 5)
-                    {
-                        essiHeaderDetail0.CuttingOffset = Smethod0(list0[5]);
-                    }
-                    string? string_2 = list0.FirstOrDefault(text => text.Contains("Origin", StringComparison.Ordinal));
-                    essiHeaderDetail0.OriginPoint = Smethod1(string_2);
-                    return true;
-                }
-                catch
-                {
-                    essiHeaderDetail0 = null;
-                }
-                return false;
-            }
-
-            private static double? Smethod0(string string_2)
-            {
-                return !TryReadNumber(string_2, out double result) ? null : result;
-            }
-
-            private static UnitPoint Smethod1(string string_2)
-            {
-                if (string_2 != null && !string.IsNullOrEmpty(string_2))
-                {
-                    string_2 = string_2.Replace("Origin", "", StringComparison.Ordinal).Trim();
-                    string[] coordinates = string_2.Split('|');
-                    if (coordinates.Length == 2)
-                    {
-                        _ = TryReadNumber(coordinates[0], out double x);
-                        _ = TryReadNumber(coordinates[1], out double y);
-                        return new UnitPoint(x, y);
-                    }
-                }
-                return new UnitPoint(0.0, 0.0);
-            }
-
-            private static List<string> Smethod2(string string_2, string string_3)
-            {
-                string pattern = "^" + LineNumberPlaceholder().Replace(string_2, "(.*?)") + "$";
-                Regex regex = new(pattern);
-                Match match = regex.Match(string_3);
-                List<string> list = [];
-                for (int i = 1; i < match.Groups.Count; i++)
-                {
-                    list.Add(match.Groups[i].Value);
-                }
-                return list;
-            }
-
-        }
-
-        internal static EssiHeaderDetail? ReadEssiComment(TextReader reader, ref string line, ref int lineNumber, ref string shapeId)
+        internal static EssiHeaderDetail? ReadEssiComment(TextReader reader, ref string? line, ref int lineNumber, ref string shapeId)
         {
             List<string> lines = [];
             while ((line = reader.ReadLine()) != null)
@@ -163,7 +22,7 @@ namespace SteelsCAM.CadCam
                 lines.Add(line);
             }
 
-            if (lines.Count == 0)
+            if (line == null || lines.Count == 0)
             {
                 return null;
             }
@@ -173,15 +32,14 @@ namespace SteelsCAM.CadCam
                 || (lines.Count > 1 && lines[1].StartsWith("Sheet ", StringComparison.Ordinal));
             if (isJobHeader)
             {
-                _ = EssiHeaderDetail.TryParse(lines, out EssiHeaderDetail header);
-                return header;
+                return EssiHeaderDetail.Parse(lines);
             }
 
             shapeId = lines[^1];
             return null;
         }
 
-        internal static bool TryReadNumber(string text, out double value)
+        internal static bool TryReadNumber(string? text, out double value)
         {
             // ESSI files can use a dot or comma for decimals, independent of the machine's locale.
             if (text != null && text.Contains(',', StringComparison.Ordinal) && text.IndexOf('.', StringComparison.Ordinal) < 0)
@@ -199,7 +57,7 @@ namespace SteelsCAM.CadCam
             return false;
         }
 
-        public static List<string> ReadLine(string string3)
+        internal static List<string> ReadLine(string string3)
         {
             List<string> list = [];
             ArgumentNullException.ThrowIfNull(string3);

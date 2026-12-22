@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using SteelsCAM.CadCam.CAM.Reports;
 using SteelsCAM.CadCam;
 
 internal class Class2230(int int_2, int int_3)

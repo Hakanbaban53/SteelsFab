@@ -1,50 +1,51 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
+using WorkbookSheets = DocumentFormat.OpenXml.Spreadsheet.Sheets;
+using SteelsCAM.Data.Storage;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Reports
 {
-    public class ExcelStockSheetReportHelper
+    internal sealed class ExcelStockSheetReportHelper
     {
-        private Class2230 class2230_0;
+        private Class2230 class2230_0 = new(0, 0);
 
         private readonly DoubleValue doubleValue_0 = 24.0;
 
         private readonly DoubleValue doubleValue_1 = 21.0;
 
-        public bool CreateSheetPlan(string string0, List<StockSheetInfo> list0, Dictionary<string, string> dictionary0)
+        internal bool CreateSheetPlan(string path, IReadOnlyList<StockSheetInfo> entries,
+            IReadOnlyDictionary<string, string> headers)
         {
-            SpreadsheetDocument? spreadsheetDocument = null;
             class2230_0 = new Class2230(0, 0);
             try
             {
-                spreadsheetDocument = SpreadsheetDocument.Create(string0, SpreadsheetDocumentType.Workbook);
-                WorkbookPart workbookPart = spreadsheetDocument.AddWorkbookPart();
-                Method0(workbookPart);
-                method_1(workbookPart);
-                WorksheetPart worksheetPart = workbookPart.AddNewPart<WorksheetPart>("rId1");
-                Worksheet worksheet = Method2();
-                SheetData sheetData = new();
-                worksheetPart.Worksheet = worksheet;
-                Method3(list0, sheetData, dictionary0);
-                worksheetPart.Worksheet.Append(sheetData);
+                AtomicUserFile.Replace(path, output =>
+                {
+                    using SpreadsheetDocument document = SpreadsheetDocument.Create(output, SpreadsheetDocumentType.Workbook);
+                    WorkbookPart workbookPart = document.AddWorkbookPart();
+                    Method0(workbookPart);
+                    AddStyles(workbookPart);
+                    WorksheetPart worksheetPart = workbookPart.AddNewPart<WorksheetPart>("rId1");
+                    Worksheet worksheet = Method2();
+                    SheetData sheetData = new();
+                    worksheetPart.Worksheet = worksheet;
+                    Method3(entries, sheetData, headers);
+                    worksheet.Append(sheetData);
+                    workbookPart.Workbook.Save();
+                });
+                return true;
             }
-            catch (Exception exception_)
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException
+                or InvalidOperationException or KeyNotFoundException or OpenXmlPackageException or NotSupportedException)
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(error);
                 return false;
             }
-            finally
-            {
-                if (spreadsheetDocument != null)
-                {
-                    spreadsheetDocument.WorkbookPart.Workbook.Save();
-                    spreadsheetDocument.Dispose();
-                }
-            }
-            return true;
         }
 
         private static void Method0(WorkbookPart workbookPart_0)
@@ -61,7 +62,7 @@ namespace SteelsCAM.CadCam
             };
             WorkbookView workbookView2 = workbookView;
             bookViews.Append(workbookView2);
-            Sheets sheets = new();
+            WorkbookSheets sheets = new();
             Sheet sheet = new()
             {
                 Name = "Sheet Stock",
@@ -75,7 +76,7 @@ namespace SteelsCAM.CadCam
             workbookPart_0.Workbook = workbook;
         }
 
-        private static void method_1(WorkbookPart workbookPart_0)
+        private static void AddStyles(WorkbookPart workbookPart_0)
         {
             WorkbookStylesPart workbookStylesPart = workbookPart_0.AddNewPart<WorkbookStylesPart>("rId3");
             Stylesheet stylesheet = new()
@@ -591,7 +592,7 @@ namespace SteelsCAM.CadCam
             return worksheet2;
         }
 
-        private void Method3(List<StockSheetInfo> list_0, SheetData sheetData_0, Dictionary<string, string> dictionary_0)
+        private void Method3(IReadOnlyList<StockSheetInfo> list_0, SheetData sheetData_0, IReadOnlyDictionary<string, string> dictionary_0)
         {
             _ = class2230_0.method_1(bool_0: true);
             _ = class2230_0.method_1(bool_0: true);
@@ -637,18 +638,18 @@ namespace SteelsCAM.CadCam
                     DyDescent = 0.25
                 };
                 Row row4 = row3;
-                row4.Append(Method6(class2230_0.method_0(), 2, CellValues.Number, (i + 1).ToString(System.Globalization.CultureInfo.CurrentCulture)));
+                row4.Append(Method6(class2230_0.method_0(), 2, CellValues.Number, (i + 1).ToString(CultureInfo.InvariantCulture)));
                 row4.Append(Method5(class2230_0.method_3(), 2, list_0[i].Code));
                 row4.Append(Method5(class2230_0.method_3(), 2, list_0[i].MachineName));
                 row4.Append(Method5(class2230_0.method_3(), 2, list_0[i].MaterialName));
-                row4.Append(Method6(class2230_0.method_3(), 2, CellValues.Number, list_0[i].MaterialThickness.ToString(System.Globalization.CultureInfo.CurrentCulture)));
-                row4.Append(Method6(class2230_0.method_3(), 2, CellValues.Number, Math.Round(list_0[i].Width, 4).ToString()));
-                row4.Append(Method6(class2230_0.method_3(), 2, CellValues.Number, Math.Round(list_0[i].Height, 4).ToString()));
-                row4.Append(Method6(class2230_0.method_3(), 2, CellValues.Number, list_0[i].Quantity.ToString(System.Globalization.CultureInfo.CurrentCulture)));
-                row4.Append(Method6(class2230_0.method_3(), 2, CellValues.Number, Math.Round(list_0[i].Weight, 4).ToString()));
-                row4.Append(Method6(class2230_0.method_3(), 2, CellValues.Number, Math.Round(list_0[i].Cost, 4).ToString()));
-                row4.Append(Method6(class2230_0.method_3(), 2, CellValues.Number, Math.Round(list_0[i].TotalCost, 4).ToString()));
-                row4.Append(Method5(class2230_0.method_3(), 2, list_0[i].Date.ToString(System.Globalization.CultureInfo.CurrentCulture)));
+                row4.Append(Method6(class2230_0.method_3(), 2, CellValues.Number, list_0[i].MaterialThickness.ToString(CultureInfo.InvariantCulture)));
+                row4.Append(Method6(class2230_0.method_3(), 2, CellValues.Number, Math.Round(list_0[i].Width, 4).ToString(CultureInfo.InvariantCulture)));
+                row4.Append(Method6(class2230_0.method_3(), 2, CellValues.Number, Math.Round(list_0[i].Height, 4).ToString(CultureInfo.InvariantCulture)));
+                row4.Append(Method6(class2230_0.method_3(), 2, CellValues.Number, list_0[i].Quantity.ToString(CultureInfo.InvariantCulture)));
+                row4.Append(Method6(class2230_0.method_3(), 2, CellValues.Number, Math.Round(list_0[i].Weight, 4).ToString(CultureInfo.InvariantCulture)));
+                row4.Append(Method6(class2230_0.method_3(), 2, CellValues.Number, Math.Round(list_0[i].Cost, 4).ToString(CultureInfo.InvariantCulture)));
+                row4.Append(Method6(class2230_0.method_3(), 2, CellValues.Number, Math.Round(list_0[i].TotalCost, 4).ToString(CultureInfo.InvariantCulture)));
+                row4.Append(Method5(class2230_0.method_3(), 2, list_0[i].Date.ToString(CultureInfo.CurrentCulture)));
                 row4.Append(Method5(class2230_0.method_3(), 2, string.IsNullOrEmpty(list_0[i].UserData) ? string.Empty : list_0[i].UserData.ToString()));
                 row4.Append(Method5(class2230_0.method_3(), 2, list_0[i].IsBlocked ? "Yes" : "No"));
                 sheetData_0.Append(row4);

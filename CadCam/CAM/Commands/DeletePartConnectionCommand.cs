@@ -37,7 +37,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             CurrentCanvas.SetStatusBarMessage(empty, string_);
         }
 
-        private void DeleteConnectionAt(CamCanvas canvas, UnitPoint position)
+        private static void DeleteConnectionAt(CamCanvas canvas, UnitPoint position)
         {
             if (FindConnectionAt(canvas, position) is not { } hit)
             {
@@ -90,7 +90,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 for (int index = 0; index < connections.Count; index++)
                 {
                     ConnectionData connection = connections[index];
-                    if (connection.ConnectionLine1.PointInObject(canvas, position) || connection.ConnectionLine2.PointInObject(canvas, position))
+                    if (connection.ConnectionLine1 is { } first && connection.ConnectionLine2 is { } second &&
+                        (first.PointInObject(canvas, position) || second.PointInObject(canvas, position)))
                     {
                         return (part, index);
                     }

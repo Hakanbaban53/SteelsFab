@@ -25,6 +25,7 @@ using netDxf.Tables;
 using netDxf.Units;
 using SkiaSharp;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.CAM.ImportExport;
 using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Commands;
@@ -35,6 +36,7 @@ using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.Rendering;
+using SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData;
 using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
@@ -2022,10 +2024,45 @@ namespace SteelsCAM.Tests
                 }
                 finally
                 {
-                    workspace.Controller.Stop();
+                    workspace.Controller.Dispose();
+                    workspace.Controller.Dispose();
                 }
                 return true;
             }, CancellationToken.None);
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public async Task StandaloneSimulatorOpensAndListsEssiCutContours(bool dark)
+        {
+            CancellationToken token = TestContext.Current.CancellationToken;
+            string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Simulation", "standard-reference.mpg");
+            string commands = await File.ReadAllTextAsync(path, token);
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                SimulationDocument document = new(Path.GetFileName(path), commands);
+                SimulationWindow window = new(document)
+                {
+                    RequestedThemeVariant = dark ? ThemeVariant.Dark : ThemeVariant.Light
+                };
+                try
+                {
+                    window.Show();
+                    ListBox contours = window.Workspace.Inspector.ContourList;
+                    Assert.Contains(contours.Items.OfType<SimulationContour>(),
+                        contour => contour.Title == LocalizedText.GetRequired("Wpf.standalonesimulation.SimCut"));
+                    Assert.Equal(LocalizedText.GetRequired("Wpf.standalonesimulation.SimReady"),
+                        window.Workspace.PlaybackControls.PlaybackStatus.Text);
+                }
+                finally
+                {
+                    window.Close();
+                }
+
+                return true;
+            }, token);
         }
 
         [Fact]
@@ -2493,6 +2530,56 @@ namespace SteelsCAM.Tests
             ]);
         }
 
+        [Fact]
+        public async Task EssiExportRoundTripsAnArcLeadInWithItsOriginalDirection()
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                CommonEnums.eApplicationMode originalMode = ApplicationInfo.ApplicationMode;
+                DirectoryInfo output = Directory.CreateTempSubdirectory("steelscam-essi-");
+                try
+                {
+                    ApplicationInfo.ApplicationMode = CommonEnums.eApplicationMode.CAM;
+                    CamCanvas canvas = new();
+                    canvas.Initialize();
+                    canvas.CurrentSheetReplicateCount = 1;
+                    CloseShapeTool contour = MakeLeadSelectionContour();
+                    UnitPoint start = new(-1, 5);
+                    UnitPoint end = new(4, 10);
+                    UnitPoint center = new(4, 5);
+                    ArcTool leadIn = ArcTool.GetArc(new ArcParameter(center, 5, start, end, CommonEnums.eArc3PDirection.kCW));
+                    OuterCloseShapeLeadPoint lead = new()
+                    {
+                        OriginalDrawObject = contour,
+                        DrawObjects = contour.CloseShapeParam.DrawingObjects,
+                        LeadInObject = leadIn,
+                        IsLeadInAsArcSelected = true,
+                        CuttingDirection = CommonEnums.eRotationDirection.CCW
+                    };
+                    canvas.ToolPath.Add(lead);
+
+                    string path = Path.Combine(output.FullName, "arc-lead.mpg");
+                    ExportEssiCommand exporter = new() { CurrentCanvas = canvas };
+                    exporter.GenerateEssiCodeAsPerV6OrV7(path);
+
+                    using StreamReader reader = File.OpenText(path);
+                    EssiSimulationJob job = EssiSimulationJob.Read(reader);
+                    EssiSimulationMove arc = Assert.Single(job.Contours.SelectMany(item => item.Moves), move => move.Center.HasValue);
+                    Assert.Equal(start, arc.Start);
+                    Assert.Equal(end, arc.End);
+                    Assert.Equal(center, arc.Center);
+                    Assert.False(arc.CounterClockwise);
+                    return true;
+                }
+                finally
+                {
+                    ApplicationInfo.ApplicationMode = originalMode;
+                    output.Delete(recursive: true);
+                }
+            }, TestContext.Current.CancellationToken);
+        }
+
         /// <summary>Checks that an accepted lead draft cannot open a scope chooser for a replaced command.</summary>
         [Theory]
         [InlineData(false)]
@@ -2856,6 +2943,62 @@ namespace SteelsCAM.Tests
         }
 
         [Fact]
+        public async Task DeletingTwoConnectionsRemovesTheLeadForEachJoinedPart()
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                CamCanvas canvas = new();
+                canvas.Initialize();
+                canvas.DirectXCanvas = new CamCanvasControl { CurrentCanvas = canvas };
+                CAMShapeTool first = AddConnectedPart(50, "first-group.CCA");
+                CAMShapeTool second = AddConnectedPart(150, "second-group.CCA");
+                Assert.Equal(3, canvas.ToolPath.Count);
+
+                DeletePartConnectionAllCommand command = new();
+                canvas.SetCommand(command);
+                command.Execute();
+
+                _ = Assert.IsType<OriginLeadPoint>(Assert.Single(canvas.ToolPath));
+                Assert.DoesNotContain(first, canvas.DataModel.ActiveLayer.Objects);
+                Assert.DoesNotContain(second, canvas.DataModel.ActiveLayer.Objects);
+                Assert.Equal(4, canvas.DataModel.ActiveLayer.Objects.Count());
+                return true;
+
+                CAMShapeTool AddConnectedPart(double x, string data)
+                {
+                    CAMShapeTool part = MakeCircle(x, 20);
+                    part.Data = data;
+                    ConnectionData connection = new()
+                    {
+                        ConnectionLine1 = LineTool.GetLine(new LineParameter(new UnitPoint(x, 40), new UnitPoint(x + 1, 40))),
+                        ConnectionLine2 = LineTool.GetLine(new LineParameter(new UnitPoint(x, 42), new UnitPoint(x + 1, 42))),
+                        ParticipantCamShapes = [MakeCircle(x - 7, 5), MakeCircle(x + 7, 5)]
+                    };
+                    part.CAMShapeParam.ConnectionDataContainer = new ConnectionDataContainer([connection]);
+                    canvas.PartsCollection.Add(new ConnectedPartInfo(part, [], connection.ParticipantCamShapes,
+                        [connection.ConnectionLine1, connection.ConnectionLine2]));
+                    canvas.DataModel.AddObject(part);
+                    canvas.DataModel.AddObjectToSelectedList(part);
+                    canvas.ToolPath.Add(new OuterCloseShapeLeadPoint
+                    {
+                        CamShape = part,
+                        OriginalDrawObject = part.CAMShapeParam.ClosedShapeOuterLayer
+                    });
+                    return part;
+                }
+
+                static CAMShapeTool MakeCircle(double x, double radius)
+                {
+                    CircleTool circle = CircleTool.GetCircle(new CircleParameter(new UnitPoint(x, 50), radius));
+                    CAMShapeTool part = CAMShapeTool.CreateDirectCAMShape(CloseShapeTool.CreateCloseShapeFromShapes([circle]));
+                    part.UniqueID = IDrawObject.GenerateNewID("UID");
+                    return part;
+                }
+            }, TestContext.Current.CancellationToken);
+        }
+
+        [Fact]
         public async Task FullBevelPreviewTriangulatesThePlacedPlateAndItsHole()
         {
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
@@ -2908,11 +3051,23 @@ namespace SteelsCAM.Tests
                 {
                     PresentPartScope = async form =>
                     {
-                        await Task.Yield();
-                        form.Selection = CommonEnums.ApplyOperationMode.SamePositionParts;
-                        Button? apply = form.FindControl<Button>("btnApply");
-                        Assert.NotNull(apply);
-                        apply.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                        FrmPartsSelectionDialog dialog = new(form);
+                        dialog.Show();
+                        try
+                        {
+                            await Task.Yield();
+                            form.Selection = CommonEnums.ApplyOperationMode.SamePositionParts;
+                            Button? apply = form.FindControl<Button>("btnApply");
+                            Assert.NotNull(apply);
+                            apply.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                        }
+                        finally
+                        {
+                            if (dialog.IsVisible)
+                            {
+                                dialog.Close();
+                            }
+                        }
                     }
                 };
 
@@ -3864,18 +4019,26 @@ namespace SteelsCAM.Tests
                 Button accept = form.FindControl<Button>("btnOk");
                 int finishes = 0;
                 form.Finished += () => finishes++;
+                Window host = new() { Content = form };
+                host.Show();
+                try
+                {
+                    quantity.Text = "1";
+                    accept.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    Assert.True(form.FindControl<TextBlock>("QuantityError").IsVisible);
+                    Assert.Equal(4, part.TotalParts);
+                    Assert.Equal(0, finishes);
 
-                quantity.Text = "1";
-                accept.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                Assert.True(form.FindControl<TextBlock>("QuantityError").IsVisible);
-                Assert.Equal(4, part.TotalParts);
-                Assert.Equal(0, finishes);
-
-                quantity.Text = "5";
-                accept.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                Assert.False(form.IsCancel);
-                Assert.Equal(5, part.TotalParts);
-                Assert.Equal(1, finishes);
+                    quantity.Text = "5";
+                    accept.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    Assert.False(form.IsCancel);
+                    Assert.Equal(5, part.TotalParts);
+                    Assert.Equal(1, finishes);
+                }
+                finally
+                {
+                    host.Close();
+                }
                 return true;
             }, CancellationToken.None);
         }

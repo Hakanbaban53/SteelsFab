@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using System.IO;
 using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.ImportExport
 {
     public sealed class EssiSimulationJob
     {
         private readonly List<EssiSimulationContour> contours = [];
 
-        public ESSIImportExport.EssiHeaderDetail Header { get; private set; }
+        public EssiHeaderDetail? Header { get; private set; }
         public IReadOnlyList<EssiSimulationContour> Contours => contours;
         public bool IsIncomplete { get; private set; }
         internal bool IsGCode { get; init; }
@@ -21,6 +21,7 @@ namespace SteelsCAM.CadCam
 
         public static EssiSimulationJob Read(TextReader input)
         {
+            ArgumentNullException.ThrowIfNull(input);
             EssiSimulationJob job = new();
             UnitPoint position = new(0, 0);
             UnitPoint current = position;
@@ -29,13 +30,13 @@ namespace SteelsCAM.CadCam
             int travelLine = 0;
             double feed = -1;
             string shapeId = string.Empty;
-            string command;
+            string? command;
             while ((command = ReadLine()) != null)
             {
                 switch (command.Trim())
                 {
                     case "3":
-                        ESSIImportExport.EssiHeaderDetail? header = ESSIImportExport.ReadEssiComment(input, ref command, ref lineNumber, ref shapeId);
+                        EssiHeaderDetail? header = ESSIImportExport.ReadEssiComment(input, ref command, ref lineNumber, ref shapeId);
                         if (header != null)
                         {
                             job.Header = header;
@@ -84,7 +85,7 @@ namespace SteelsCAM.CadCam
                         travelLine = 0;
                         break;
                     case "39":
-                        string programmedFeed = ReadLine();
+                        string? programmedFeed = ReadLine();
                         if (programmedFeed == null)
                         {
                             return Incomplete();
@@ -98,7 +99,7 @@ namespace SteelsCAM.CadCam
             }
             return job;
 
-            string ReadLine()
+            string? ReadLine()
             {
                 string? line = input.ReadLine();
                 if (line != null)
@@ -112,7 +113,7 @@ namespace SteelsCAM.CadCam
             bool ReadContour(EssiSimulationContour contour, string endCommand)
             {
                 int entryAttempts = 0;
-                string line;
+                string? line;
                 while ((line = ReadLine()) != null && line.Trim() != endCommand)
                 {
                     // The existing simulator treats up to two leading rows as the lead-in.
@@ -122,7 +123,7 @@ namespace SteelsCAM.CadCam
                     {
                         if (!entry && !contour.IsMarking && line.Trim().ConvertToInt32Safe() == 39)
                         {
-                            string programmedFeed = ReadLine();
+                            string? programmedFeed = ReadLine();
                             if (programmedFeed == null)
                             {
                                 return false;
@@ -137,7 +138,7 @@ namespace SteelsCAM.CadCam
 
                     UnitPoint end = points[0];
                     UnitPoint? center = (entry ? points.Count > 1 : points.Count == 2) ? points[1] : null;
-                    bool counterClockwise = center.HasValue && line.Split('#')[0].TrimEnd().EndsWith('+');
+                    bool counterClockwise = center.HasValue && line.Split('#')[0].TrimEnd() is [.., '+'];
                     if (entry)
                     {
                         contour.Contact = end;
@@ -294,16 +295,20 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private double StartAngle(UnitPoint center) => Math.Atan2(Start.YWhole - center.YWhole, Start.XWhole - center.XWhole);
+        private double StartAngle(UnitPoint center)
+        {
+            return Math.Atan2(Start.YWhole - center.YWhole, Start.XWhole - center.XWhole);
+        }
 
         public override bool Equals(object? obj)
         {
-            return obj is null ? false : throw new NotImplementedException();
+            return obj is EssiSimulationMove move && Equals(move);
         }
 
         public override int GetHashCode()
         {
-            throw new NotImplementedException();
+            return HashCode.Combine(Coordinates(Start), Coordinates(End), CenterCoordinates, CounterClockwise,
+                Coordinates(Bevel), Line, FeedOverride);
         }
 
         public static bool operator ==(EssiSimulationMove left, EssiSimulationMove right)
@@ -318,7 +323,20 @@ namespace SteelsCAM.CadCam
 
         public bool Equals(EssiSimulationMove other)
         {
-            throw new NotImplementedException();
+            return Coordinates(Start).Equals(Coordinates(other.Start))
+                && Coordinates(End).Equals(Coordinates(other.End))
+                && Nullable.Equals(CenterCoordinates, other.CenterCoordinates)
+                && CounterClockwise == other.CounterClockwise
+                && Coordinates(Bevel).Equals(Coordinates(other.Bevel))
+                && Line == other.Line
+                && FeedOverride == other.FeedOverride;
+        }
+
+        private (double X, double Y)? CenterCoordinates => Center.HasValue ? Coordinates(Center.Value) : null;
+
+        private static (double X, double Y) Coordinates(UnitPoint point)
+        {
+            return (point.XWhole, point.YWhole);
         }
     }
 }

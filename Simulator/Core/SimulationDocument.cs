@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.CAM.ImportExport;
 using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Localization;
 
@@ -21,14 +22,14 @@ namespace SteelsCAM.Simulator
             Job = GCodeProgram.ReadFile(name, codes);
             using StringReader commands = new(codes);
             List<string> lines = [];
-            for (string line = commands.ReadLine(); line != null; line = commands.ReadLine())
+            while (commands.ReadLine() is { } line)
             {
                 lines.Add(line);
             }
 
             Lines = [.. lines];
 
-            ESSIImportExport.EssiHeaderDetail header = Job.Header;
+            EssiHeaderDetail? header = Job.Header;
             UnitPoint origin = header?.OriginPoint ?? default;
             if (header != null)
             {
@@ -67,6 +68,7 @@ namespace SteelsCAM.Simulator
                     ProgramMotionKind.Rapid => CommonEnums.eOperationMode.CommoncutIgnore,
                     ProgramMotionKind.Feed => CommonEnums.eOperationMode.Loop,
                     ProgramMotionKind.Cut => CommonEnums.eOperationMode.Cutting,
+                    ProgramMotionKind.Mark or null => operation,
                     _ => operation
                 };
                 Operations[i] = operation;
@@ -96,12 +98,13 @@ namespace SteelsCAM.Simulator
         internal CommonEnums.eOperationMode[] Operations { get; }
         internal UnitPoint Home { get; }
 
-        internal string ProgramContourTitle(int contour)
+        internal string? ProgramContourTitle(int contour)
         {
             return Job.Contours[contour].ProgramMotion switch
             {
                 ProgramMotionKind.Rapid => LocalizedText.Get("Program.Rapid"),
                 ProgramMotionKind.Feed => LocalizedText.Get("Program.Feed"),
+                ProgramMotionKind.Cut or ProgramMotionKind.Mark or null => null,
                 _ => null
             };
         }
@@ -147,7 +150,7 @@ namespace SteelsCAM.Simulator
         private UnitPoint? ReadBevel(int line)
         {
             string command = Lines[line - 1];
-            int delimiter = command.LastIndexOf('#');
+            int delimiter = command.LastIndexOf('#', StringComparison.Ordinal);
             if (delimiter < 0)
             {
                 return null;
@@ -204,7 +207,7 @@ namespace SteelsCAM.Simulator
 
                 if (!last.HasValue || !last.Value.IsConnected(move.Start, .1))
                 {
-                    if (first.HasValue && !last.Value.IsConnected(first.Value, .1))
+                    if (first is { } initial && last is { } previous && !previous.IsConnected(initial, .1))
                     {
                         return false;
                     }
@@ -212,7 +215,7 @@ namespace SteelsCAM.Simulator
                     first = move.Start;
                 }
                 last = move.End;
-                if (last.Value.IsConnected(first.Value, .1))
+                if (first is { } start && move.End.IsConnected(start, .1))
                 {
                     closed = true;
                     first = last = null;

@@ -1,12 +1,14 @@
 using Avalonia.Threading;
 using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.DrawingDialogs;
+using SteelsCAM.CadCam.Shared.Core;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class SimulationCommand : BaseCommand
     {
-        public string simulationFileName;
+        public string SimulationFileName { get; private set; } = string.Empty;
 
         public override void Execute()
         {
@@ -24,12 +26,12 @@ namespace SteelsCAM.CadCam.Command
                     CommonFunction.GetUIMessage("ERROR"), CommonEnums.MessageBoxButtons.Ok, CommonEnums.MessageBoxIcon.Error);
                 return;
             }
-            simulationFileName = ApplicationExtensions.GetSimulationFileName();
+            SimulationFileName = ApplicationExtensions.GetSimulationFileName();
             if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam))
             {
                 Configuration.GetConfiguration().SelectedEssiFileMethodType = EssiGenerationType.GetEssiGenerationType();
             }
-            global::SteelsCAM.CadCam.Shared.Core.PleaseWaitDialog waitDialog = new();
+            PleaseWaitDialog waitDialog = new();
             if (GetParentWindow() is { IsVisible: true } owner)
             {
                 waitDialog.Show(owner);
@@ -42,22 +44,13 @@ namespace SteelsCAM.CadCam.Command
             try
             {
                 Dispatcher.UIThread.RunJobs(DispatcherPriority.Render);
-                method_1(simulationFileName);
+                ExportEssiCommand exporter = new() { CurrentCanvas = CurrentCanvas };
+                exporter.GenerateEssiCodeAsPerV6OrV7(SimulationFileName);
             }
             finally
             {
                 waitDialog.Close();
             }
-        }
-
-        private void method_1(string string_0)
-        {
-            ExportEssiCommand generateEssiCommandV = new()
-            {
-                CurrentCanvas = CurrentCanvas
-            };
-            ExportEssiCommand generateEssiCommandV2 = generateEssiCommandV;
-            generateEssiCommandV2.GenerateEssiCodeAsPerV6OrV7(string_0);
         }
     }
 }

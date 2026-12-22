@@ -48,10 +48,10 @@ namespace SteelsCAM.Simulator
             SimulationController simulation = new(this, document);
             Controller = simulation;
             Loaded += StartSimulation;
-            Unloaded += (_, _) => simulation.Stop();
+            Unloaded += (_, _) => simulation.Dispose();
             KeyDown += simulation.HandleKeyDown;
 
-            void StartSimulation(object sender, Avalonia.Interactivity.RoutedEventArgs e)
+            void StartSimulation(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
             {
                 Loaded -= StartSimulation;
                 simulation.Start();

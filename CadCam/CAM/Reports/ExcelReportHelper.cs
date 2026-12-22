@@ -5,7 +5,6 @@ using System.IO;
 using System.Linq;
 using System.Resources;
 using System.Text;
-using System.Threading;
 using System.Xml;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CommonResources;
@@ -14,19 +13,21 @@ using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Drawing.Spreadsheet;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
+using WorkbookSheets = DocumentFormat.OpenXml.Spreadsheet.Sheets;
 using SteelsCAM.Data;
+using SteelsCAM.Data.Storage;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Reports
 {
-    public class ExcelReportHelper
+    internal sealed class ExcelReportHelper
     {
-        public ResourceManager mResourceManager { get; set; } = CustomResourceManager.PDFResourceManager();
+        private static readonly ResourceManager Resources = CustomResourceManager.PDFResourceManager();
 
-        private List<Class2229> list_0;
+        private readonly List<Class2229> list_0 = [];
 
-        private Class2230 class2230_0;
+        private Class2230 class2230_0 = new(0, 0);
 
-        private List<string> list_1;
+        private readonly List<string> list_1 = [];
 
         private readonly DoubleValue doubleValue_0 = 22.5;
 
@@ -38,241 +39,175 @@ namespace SteelsCAM.CadCam
 
         private bool bool_0 = true;
 
-        public bool CreateSheetPlan(string string4, NestingReport nestingReport0, PdfExportSettings pdfExportSettings0)
+        internal bool CreateSheetPlan(string path, NestingReport report, PdfExportSettings settings)
         {
-            SpreadsheetDocument? spreadsheetDocument = null;
-            list_0 = [];
-            class2230_0 = new Class2230(0, 0);
-            list_1 = [];
-            try
+            if (report.Content.Count > report.Headers.Count)
             {
-                spreadsheetDocument = SpreadsheetDocument.Create(string4, SpreadsheetDocumentType.Workbook);
-                WorkbookPart workbookPart = spreadsheetDocument.AddWorkbookPart();
-                Method0(workbookPart);
-                method_1(workbookPart);
-                WorksheetPart worksheetPart = workbookPart.AddNewPart<WorksheetPart>("rId1");
-                Worksheet worksheet = Method2();
-                SheetData sheetData = new();
-                ArgumentNullException.ThrowIfNull(nestingReport0);
-                Method3(worksheetPart, nestingReport0.Headers.IsNullOrEmpty() ? string.Empty : nestingReport0.Headers.First().LogoPath);
-                worksheetPart.Worksheet = worksheet;
-                ArgumentNullException.ThrowIfNull(pdfExportSettings0);
-                if (pdfExportSettings0.ShowTotalCutList || pdfExportSettings0.ShowTotalJobList)
-                {
-                    _ = class2230_0.method_1(bool_0: true);
-                    method_12(nestingReport0, sheetData, pdfExportSettings0);
-                }
-                bool_0 = Smethod0(pdfExportSettings0);
-                for (int i = 0; i < nestingReport0.Content.Count; i++)
-                {
-                    _ = !pdfExportSettings0.ShowTotalCutList && !pdfExportSettings0.ShowTotalJobList
-                        ? i == 0 ? class2230_0.method_1(bool_0: true) : class2230_0.method_4()
-                        : class2230_0.method_4();
-                    nestingReport0.Headers[i].FileName = nestingReport0.Content[i].EssiFileName;
-                    Method4(nestingReport0.Headers[i], nestingReport0.Content[i], sheetData);
-                    Method6(nestingReport0.Content[i], sheetData, pdfExportSettings0);
-                }
-                Method11(nestingReport0, sheetData, bool_1: false);
-                worksheetPart.Worksheet.Append(sheetData);
-                worksheetPart.Worksheet.Append(Method16());
-                worksheetPart.Worksheet.Append(Method17());
-                worksheetPart.Worksheet.Append(Method18());
-                worksheetPart.Worksheet.Append(Method19());
-                worksheetPart.Worksheet.Append(Method20(class2230_0.List_0));
-                Method21(worksheetPart);
-                worksheetPart.Worksheet.Append(Method22());
-                nestingReport0.DeletePreviewFiles(includeSheetImage: false);
-            }
-            catch (IOException)
-            {
-                throw;
-            }
-            catch (Exception exception_)
-            {
-                ExceptionHelper.LogError(exception_);
                 return false;
             }
-            finally
+
+            if (!WriteWorkbook(path, GetLogo(report), sheetData =>
             {
-                if (spreadsheetDocument != null)
+                if (settings.ShowTotalCutList || settings.ShowTotalJobList)
                 {
-                    spreadsheetDocument.WorkbookPart.Workbook.Save();
-                    spreadsheetDocument.Dispose();
+                    _ = class2230_0.method_1(bool_0: true);
+                    AppendJobSummary(report, sheetData, settings);
                 }
+
+                bool_0 = Smethod0(settings);
+                for (int i = 0; i < report.Content.Count; i++)
+                {
+                    _ = i == 0 && !settings.ShowTotalCutList && !settings.ShowTotalJobList
+                        ? class2230_0.method_1(bool_0: true) : class2230_0.method_4();
+                    AppendSheet(report, settings, sheetData, i);
+                }
+
+                Method11(report, sheetData, bool_1: false);
+            }))
+            {
+                return false;
             }
+
+            report.DeletePreviewFiles(includeSheetImage: false);
             return true;
         }
 
-        public bool CreateSheetPlanSheetBySheet(string string4, NestingReport nestingReport0, PdfExportSettings pdfExportSettings0, bool bool1, PdfExportSettings pdfExportSettings1)
+        internal bool CreateSheetPlanSheetBySheet(string path, NestingReport report, PdfExportSettings settings,
+            bool multipleSheets, PdfExportSettings nameSettings)
         {
-            SpreadsheetDocument? spreadsheetDocument = null;
+            if (report.Content.Count > report.Headers.Count)
+            {
+                return false;
+            }
+
+            string directory = System.IO.Path.GetDirectoryName(path) ?? string.Empty;
             try
             {
-                ArgumentNullException.ThrowIfNull(nestingReport0);
-                for (int i = 0; i < nestingReport0.Content.Count; i++)
+                for (int i = 0; i < report.Content.Count; i++)
                 {
-                    list_0 = [];
-                    class2230_0 = new Class2230(0, 0);
-                    list_1 = [];
-                    NestingReportHeader nestingReportHeader = nestingReport0.Headers[i];
-                    string? directoryName = System.IO.Path.GetDirectoryName(string4);
-                    _ = System.IO.Path.GetFileNameWithoutExtension(string4);
-                    _ = nestingReport0.Content.Select(nestingReportSheet_0 => nestingReportSheet_0.EssiFileName).Distinct().Count();
-                    string fileNameWithoutExtension = System.IO.Path.GetFileNameWithoutExtension(nestingReportHeader.FileName);
-                    string empty = string.Empty;
-                    string text = $"{PdfHelper.GenerateFileNameOnly(pdfExportSettings1, fileNameWithoutExtension, i, bool1)}.xlsx";
-                    empty = System.IO.Path.Combine(directoryName, text);
-                    nestingReportHeader.FileName = text;
-                    spreadsheetDocument = SpreadsheetDocument.Create(empty, SpreadsheetDocumentType.Workbook);
-                    WorkbookPart workbookPart = spreadsheetDocument.AddWorkbookPart();
+                    int sheetIndex = i;
+                    string stem = System.IO.Path.GetFileNameWithoutExtension(report.Headers[i].FileName);
+                    string fileName = PdfHelper.GenerateFileNameOnly(nameSettings, stem, i, multipleSheets) + ".xlsx";
+                    if (!WriteWorkbook(System.IO.Path.Combine(directory, fileName), GetLogo(report), sheetData =>
+                    {
+                        _ = class2230_0.method_1(bool_0: true);
+                        AppendSheet(report, settings, sheetData, sheetIndex);
+                    }))
+                    {
+                        return false;
+                    }
+                }
+
+                if (PdfHelper.HasAnyBevelPartInformation(report) && !CreateSheetForBevelPartSummaryOnly(path, report, nameSettings))
+                {
+                    return false;
+                }
+
+                if ((settings.ShowTotalCutList || settings.ShowTotalJobList)
+                    && !CreateSheetForPartSummaryOnly(path, report, settings, nameSettings))
+                {
+                    return false;
+                }
+
+                report.DeletePreviewFiles(includeSheetImage: true);
+                return true;
+            }
+            finally
+            {
+                report.DeletePreviewFiles(includeSheetImage: false);
+            }
+        }
+
+        internal bool CreateSheetForPartSummaryOnly(string path, NestingReport report, PdfExportSettings settings,
+            PdfExportSettings nameSettings)
+        {
+            return WriteWorkbook(GetSummaryPath(path, nameSettings, "JobSummary"), GetLogo(report), sheetData =>
+            {
+                _ = class2230_0.method_1(bool_0: true);
+                if (settings.ShowTotalCutList || settings.ShowTotalJobList)
+                {
+                    AppendJobSummary(report, sheetData, settings);
+                }
+            });
+        }
+
+        internal bool CreateSheetForBevelPartSummaryOnly(string path, NestingReport report, PdfExportSettings nameSettings)
+        {
+            return WriteWorkbook(GetSummaryPath(path, nameSettings, "BevelSummary"), GetLogo(report), sheetData =>
+            {
+                _ = class2230_0.method_1(bool_0: true);
+                Method11(report, sheetData, bool_1: true);
+            });
+        }
+
+        private static string GetSummaryPath(string path, PdfExportSettings settings, string suffix)
+        {
+            string directory = System.IO.Path.GetDirectoryName(path) ?? string.Empty;
+            string fileName = System.IO.Path.GetFileNameWithoutExtension(path);
+            return System.IO.Path.Combine(directory, $"{fileName}{settings.SymbolBetweenFileNameAndNumber}{suffix}.xlsx");
+        }
+
+        private static string GetLogo(NestingReport report)
+        {
+            return report.Headers.Count == 0 ? string.Empty : report.Headers[0].LogoPath;
+        }
+
+        private void AppendSheet(NestingReport report, PdfExportSettings settings, SheetData sheetData, int index)
+        {
+            NestingReportHeader header = report.Headers[index];
+            NestingReportSheet sheet = report.Content[index];
+            header.FileName = sheet.EssiFileName;
+            Method4(header, sheet, sheetData);
+            Method6(sheet, sheetData, settings);
+        }
+
+        private bool WriteWorkbook(string path, string logoPath, Action<SheetData> appendRows)
+        {
+            list_0.Clear();
+            class2230_0 = new Class2230(0, 0);
+            list_1.Clear();
+            bool_0 = true;
+
+            try
+            {
+                AtomicUserFile.Replace(path, output =>
+                {
+                    using SpreadsheetDocument document = SpreadsheetDocument.Create(output, SpreadsheetDocumentType.Workbook);
+                    WorkbookPart workbookPart = document.AddWorkbookPart();
                     Method0(workbookPart);
-                    method_1(workbookPart);
+                    AddStyles(workbookPart);
                     WorksheetPart worksheetPart = workbookPart.AddNewPart<WorksheetPart>("rId1");
                     Worksheet worksheet = Method2();
-                    SheetData sheetData = new();
-                    bool_0 = true;
-                    Method3(worksheetPart, nestingReport0.Headers.First().LogoPath);
                     worksheetPart.Worksheet = worksheet;
-                    _ = class2230_0.method_1(bool_0: true);
-                    nestingReport0.Headers[i].FileName = nestingReport0.Content[i].EssiFileName;
-                    Method4(nestingReport0.Headers[i], nestingReport0.Content[i], sheetData);
-                    Method6(nestingReport0.Content[i], sheetData, pdfExportSettings0);
-                    worksheetPart.Worksheet.Append(sheetData);
-                    worksheetPart.Worksheet.Append(Method16());
-                    worksheetPart.Worksheet.Append(Method17());
-                    worksheetPart.Worksheet.Append(Method18());
-                    worksheetPart.Worksheet.Append(Method19());
-                    worksheetPart.Worksheet.Append(Method20(class2230_0.List_0));
+                    bool hasLogo = !string.IsNullOrEmpty(logoPath);
+                    if (hasLogo)
+                    {
+                        Method3(worksheetPart, logoPath);
+                    }
+
+                    SheetData sheetData = new();
+                    appendRows(sheetData);
+                    worksheet.Append(sheetData, Method16(), Method17(), Method18(), Method19(hasLogo),
+                        Method20(class2230_0.List_0));
                     Method21(worksheetPart);
-                    worksheetPart.Worksheet.Append(Method22());
-                    spreadsheetDocument.WorkbookPart.Workbook.Save();
-                    spreadsheetDocument.Dispose();
-                }
-                if (PdfHelper.HasAnyBevelPartInformation(nestingReport0))
-                {
-                    _ = CreateSheetForBevelPartSummaryOnly(string4, nestingReport0, pdfExportSettings1);
-                }
-                if (pdfExportSettings0.ShowTotalCutList || pdfExportSettings0.ShowTotalJobList)
-                {
-                    _ = CreateSheetForPartSummaryOnly(string4, nestingReport0, pdfExportSettings0, pdfExportSettings1);
-                }
-                nestingReport0.DeletePreviewFiles(includeSheetImage: true);
+                    if (hasLogo)
+                    {
+                        worksheet.Append(Method22());
+                    }
+
+                    workbookPart.Workbook.Save();
+                });
+                return true;
             }
-            catch (IOException)
+            catch (Exception error) when (error is ArgumentException or InvalidOperationException or
+                OpenXmlPackageException or InvalidDataException or NotSupportedException or FormatException or UnauthorizedAccessException)
             {
-                throw;
-            }
-            catch (Exception exception_2)
-            {
-                ExceptionHelper.LogError(exception_2);
+                ExceptionHelper.LogError(error);
                 return false;
             }
-            finally
-            {
-                nestingReport0.DeletePreviewFiles(includeSheetImage: false);
-            }
-            return true;
         }
 
-        public bool CreateSheetForPartSummaryOnly(string string4, NestingReport nestingReport0, PdfExportSettings pdfExportSettings0, PdfExportSettings pdfExportSettings1)
-        {
-            try
-            {
-                list_0 = [];
-                class2230_0 = new Class2230(0, 0);
-                list_1 = [];
-                string? directoryName = System.IO.Path.GetDirectoryName(string4);
-                string fileNameWithoutExtension = System.IO.Path.GetFileNameWithoutExtension(string4);
-                ArgumentNullException.ThrowIfNull(nestingReport0);
-                _ = nestingReport0.Content.Select(nestingReportSheet_0 => nestingReportSheet_0.EssiFileName).Distinct().Count();
-                ArgumentNullException.ThrowIfNull(pdfExportSettings1);
-                string summaryPath = System.IO.Path.Combine(directoryName ?? string.Empty,
-                    $"{fileNameWithoutExtension}{pdfExportSettings1.SymbolBetweenFileNameAndNumber}JobSummary.xlsx");
-                using SpreadsheetDocument spreadsheetDocument = SpreadsheetDocument.Create(summaryPath, SpreadsheetDocumentType.Workbook);
-                WorkbookPart workbookPart = spreadsheetDocument.AddWorkbookPart();
-                Method0(workbookPart);
-                method_1(workbookPart);
-                WorksheetPart worksheetPart = workbookPart.AddNewPart<WorksheetPart>("rId1");
-                Worksheet worksheet = Method2();
-                SheetData sheetData = new();
-                Method3(worksheetPart, nestingReport0.Headers.First().LogoPath);
-                worksheetPart.Worksheet = worksheet;
-                _ = class2230_0.method_1(bool_0: true);
-                ArgumentNullException.ThrowIfNull(pdfExportSettings0);
-                if (pdfExportSettings0.ShowTotalCutList || pdfExportSettings0.ShowTotalJobList)
-                {
-                    method_12(nestingReport0, sheetData, pdfExportSettings0);
-                }
-                worksheetPart.Worksheet.Append(sheetData);
-                worksheetPart.Worksheet.Append(Method16());
-                worksheetPart.Worksheet.Append(Method17());
-                worksheetPart.Worksheet.Append(Method18());
-                worksheetPart.Worksheet.Append(Method19());
-                worksheetPart.Worksheet.Append(Method20(class2230_0.List_0));
-                Method21(worksheetPart);
-                worksheetPart.Worksheet.Append(Method22());
-                spreadsheetDocument.WorkbookPart.Workbook.Save();
-            }
-            catch (IOException)
-            {
-                throw;
-            }
-            catch (Exception exception_)
-            {
-                ExceptionHelper.LogError(exception_);
-                return false;
-            }
-            return true;
-        }
-
-        public bool CreateSheetForBevelPartSummaryOnly(string string4, NestingReport nestingReport0, PdfExportSettings pdfExportSettings1)
-        {
-            try
-            {
-                list_0 = [];
-                class2230_0 = new Class2230(0, 0);
-                list_1 = [];
-                string? directoryName = System.IO.Path.GetDirectoryName(string4);
-                string fileNameWithoutExtension = System.IO.Path.GetFileNameWithoutExtension(string4);
-                ArgumentNullException.ThrowIfNull(nestingReport0);
-                _ = nestingReport0.Content.Select(nestingReportSheet_0 => nestingReportSheet_0.EssiFileName).Distinct().Count();
-                ArgumentNullException.ThrowIfNull(pdfExportSettings1);
-                string summaryPath = System.IO.Path.Combine(directoryName ?? string.Empty,
-                    $"{fileNameWithoutExtension}{pdfExportSettings1.SymbolBetweenFileNameAndNumber}BevelSummary.xlsx");
-                using SpreadsheetDocument spreadsheetDocument = SpreadsheetDocument.Create(summaryPath, SpreadsheetDocumentType.Workbook);
-                WorkbookPart workbookPart = spreadsheetDocument.AddWorkbookPart();
-                Method0(workbookPart);
-                method_1(workbookPart);
-                WorksheetPart worksheetPart = workbookPart.AddNewPart<WorksheetPart>("rId1");
-                Worksheet worksheet = Method2();
-                SheetData sheetData = new();
-                Method3(worksheetPart, nestingReport0.Headers.First().LogoPath);
-                worksheetPart.Worksheet = worksheet;
-                _ = class2230_0.method_1(bool_0: true);
-                Method11(nestingReport0, sheetData, bool_1: true);
-                worksheetPart.Worksheet.Append(sheetData);
-                worksheetPart.Worksheet.Append(Method16());
-                worksheetPart.Worksheet.Append(Method17());
-                worksheetPart.Worksheet.Append(Method18());
-                worksheetPart.Worksheet.Append(Method19());
-                worksheetPart.Worksheet.Append(Method20(class2230_0.List_0));
-                Method21(worksheetPart);
-                worksheetPart.Worksheet.Append(Method22());
-                spreadsheetDocument.WorkbookPart.Workbook.Save();
-            }
-            catch (IOException)
-            {
-                throw;
-            }
-            catch (Exception exception_)
-            {
-                ExceptionHelper.LogError(exception_);
-                return false;
-            }
-            return true;
-        }
-
-        public static string GetColumnName(int int2)
+        internal static string GetColumnName(int int2)
         {
             string text = "";
             uint num = Convert.ToUInt32(int2);
@@ -299,7 +234,7 @@ namespace SteelsCAM.CadCam
             };
             WorkbookView workbookView2 = workbookView;
             bookViews.Append(workbookView2);
-            Sheets sheets = new();
+            WorkbookSheets sheets = new();
             Sheet sheet = new()
             {
                 Name = "Report",
@@ -313,7 +248,7 @@ namespace SteelsCAM.CadCam
             workbookPart_0.Workbook = workbook;
         }
 
-        private static void method_1(WorkbookPart workbookPart_0)
+        private static void AddStyles(WorkbookPart workbookPart_0)
         {
             WorkbookStylesPart workbookStylesPart = workbookPart_0.AddNewPart<WorkbookStylesPart>("rId3");
             Stylesheet stylesheet = new()
@@ -559,22 +494,22 @@ namespace SteelsCAM.CadCam
             border3.Append(bottomBorder4);
             border3.Append(new DiagonalBorder());
             Border border4 = new();
-            border4.Append(leftBorder2.Clone() as DocumentFormat.OpenXml.Spreadsheet.LeftBorder);
-            border4.Append(rightBorder2.Clone() as DocumentFormat.OpenXml.Spreadsheet.RightBorder);
-            border4.Append(topBorder4.Clone() as DocumentFormat.OpenXml.Spreadsheet.TopBorder);
+            border4.Append(leftBorder2.CloneNode(deep: true));
+            border4.Append(rightBorder2.CloneNode(deep: true));
+            border4.Append(topBorder4.CloneNode(deep: true));
             border4.Append(new DocumentFormat.OpenXml.Spreadsheet.BottomBorder());
             border4.Append(new DiagonalBorder());
             Border border5 = new();
-            border5.Append(leftBorder2.Clone() as DocumentFormat.OpenXml.Spreadsheet.LeftBorder);
-            border5.Append(rightBorder2.Clone() as DocumentFormat.OpenXml.Spreadsheet.RightBorder);
+            border5.Append(leftBorder2.CloneNode(deep: true));
+            border5.Append(rightBorder2.CloneNode(deep: true));
             border5.Append(new DocumentFormat.OpenXml.Spreadsheet.TopBorder());
             border5.Append(new DocumentFormat.OpenXml.Spreadsheet.BottomBorder());
             border5.Append(new DiagonalBorder());
             Border border6 = new();
             border6.Append(new DocumentFormat.OpenXml.Spreadsheet.LeftBorder());
-            border6.Append(rightBorder2.Clone() as DocumentFormat.OpenXml.Spreadsheet.RightBorder);
-            border6.Append(topBorder2.Clone() as DocumentFormat.OpenXml.Spreadsheet.TopBorder);
-            border6.Append(bottomBorder2.Clone() as DocumentFormat.OpenXml.Spreadsheet.BottomBorder);
+            border6.Append(rightBorder2.CloneNode(deep: true));
+            border6.Append(topBorder2.CloneNode(deep: true));
+            border6.Append(bottomBorder2.CloneNode(deep: true));
             border6.Append(new DiagonalBorder());
             borders2.Append(border);
             borders2.Append(border2);
@@ -1145,10 +1080,9 @@ namespace SteelsCAM.CadCam
         private static void Method3(WorksheetPart worksheetPart_0, string string_4)
         {
             VmlDrawingPart vmlDrawingPart = worksheetPart_0.AddNewPart<VmlDrawingPart>("rId3");
-            XmlTextWriter xmlTextWriter = new(vmlDrawingPart.GetStream(FileMode.Create), Encoding.UTF8);
+            using XmlTextWriter xmlTextWriter = new(vmlDrawingPart.GetStream(FileMode.Create), Encoding.UTF8);
             xmlTextWriter.WriteRaw("<xml xmlns:v=\"urn:schemas-microsoft-com:vml\"\r\n xmlns:o=\"urn:schemas-microsoft-com:office:office\"\r\n xmlns:x=\"urn:schemas-microsoft-com:office:excel\">\r\n <o:shapelayout v:ext=\"edit\">\r\n  <o:idmap v:ext=\"edit\" data=\"1\"/>\r\n </o:shapelayout><v:shapetype id=\"_x0000_t75\" coordsize=\"21600,21600\" o:spt=\"75\"\r\n  o:preferrelative=\"t\" path=\"m@4@5l@4@11@9@11@9@5xe\" filled=\"f\" stroked=\"f\">\r\n  <v:stroke joinstyle=\"miter\"/>\r\n  <v:formulas>\r\n   <v:f eqn=\"if lineDrawn pixelLineWidth 0\"/>\r\n   <v:f eqn=\"sum @0 1 0\"/>\r\n   <v:f eqn=\"sum 0 0 @1\"/>\r\n   <v:f eqn=\"prod @2 1 2\"/>\r\n   <v:f eqn=\"prod @3 21600 pixelWidth\"/>\r\n   <v:f eqn=\"prod @3 21600 pixelHeight\"/>\r\n   <v:f eqn=\"sum @0 0 1\"/>\r\n   <v:f eqn=\"prod @6 1 2\"/>\r\n   <v:f eqn=\"prod @7 21600 pixelWidth\"/>\r\n   <v:f eqn=\"sum @8 21600 0\"/>\r\n   <v:f eqn=\"prod @7 21600 pixelHeight\"/>\r\n   <v:f eqn=\"sum @10 21600 0\"/>\r\n  </v:formulas>\r\n  <v:path o:extrusionok=\"f\" gradientshapeok=\"t\" o:connecttype=\"rect\"/>\r\n  <o:lock v:ext=\"edit\" aspectratio=\"t\"/>\r\n </v:shapetype><v:shape id=\"LH\" o:spid=\"_x0000_s1025\" type=\"#_x0000_t75\"\r\n  style='position:absolute;margin-left:0;margin-top:0;width:93.2pt;height:40pt;\r\n  z-index:1'>\r\n  <v:imagedata o:relid=\"rId1\" o:title=\"reportlogo\"/>\r\n  <o:lock v:ext=\"edit\" rotation=\"t\"/>\r\n </v:shape></xml>");
             xmlTextWriter.Flush();
-            xmlTextWriter.Close();
             ImagePart imagePart = vmlDrawingPart.AddImagePart(ImagePartType.Png, "rId1");
             using FileStream sourceStream = new(string_4, FileMode.Open, FileAccess.Read, FileShare.Read);
             imagePart.FeedData(sourceStream);
@@ -1194,7 +1128,7 @@ namespace SteelsCAM.CadCam
             };
             Row row4 = row3;
             row4.Append(Method27(class2230_0.method_0(), 1, Method33("SHEET_SIZE")));
-            row4.Append(Method27(class2230_0.method_3(), 2, ReportHelper.AppendUnit((nestingReportHeader_0.SheetWidth.ToString("#.##", CultureInfo.CurrentCulture).Replace(" ", "") + "X" + nestingReportHeader_0.SheetHeight.ToString("#.##", CultureInfo.CurrentCulture)).Replace(" ", "", StringComparison.Ordinal))));
+            row4.Append(Method27(class2230_0.method_3(), 2, ReportHelper.AppendUnit((nestingReportHeader_0.SheetWidth.ToString("#.##", CultureInfo.CurrentCulture).Replace(" ", "", StringComparison.Ordinal) + "X" + nestingReportHeader_0.SheetHeight.ToString("#.##", CultureInfo.CurrentCulture)).Replace(" ", "", StringComparison.Ordinal))));
             row4.Append(Method27(class2230_0.method_3(), 1, Method33("REPEAT_SHEET_NO")));
             row4.Append(Method28(class2230_0.method_3(), 2, CellValues.Number, nestingReportHeader_0.Repeats.ToString(CultureInfo.CurrentCulture)));
             row4.Append(Method27(class2230_0.method_3(), 1, ReportHelper.AppendUnitV2(Method33("THICKNESS"))));
@@ -1317,16 +1251,17 @@ namespace SteelsCAM.CadCam
             double num7 = num3 / num6;
             double num8 = num5 / num6;
             double num9 = num4 / num6;
-            Thread.CurrentThread.CurrentUICulture.NumberFormat.PercentDecimalSeparator = ".";
+            NumberFormatInfo percentageFormat = (NumberFormatInfo)CultureInfo.CurrentCulture.NumberFormat.Clone();
+            percentageFormat.PercentDecimalSeparator = ".";
             _ = class2230_0.method_1(bool_0: true);
-            Row row4 = Method5(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("TOTAL_PIERCING_TIME"), "="), ReportHelper.AppendTime(displayTimeDetails.TotalPiercingTime, bool0: false), string.Format(CultureInfo.CurrentCulture, "{0} {1} ", ReportHelper.AppendWeightV2(Method33("TOTAL_PARTS_WEIGHT"), nestingReportSheet_0.MeasurementUnit), "="), string.Format(CultureInfo.CurrentCulture, "{0}", num3.ToString("0.00", CultureInfo.CurrentCulture)), string.Format(CultureInfo.CurrentCulture, "% {0}", num7.ToString("P", CultureInfo.CurrentCulture).Trim('%')));
+            Row row4 = Method5(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("TOTAL_PIERCING_TIME"), "="), ReportHelper.AppendTime(displayTimeDetails.TotalPiercingTime, bool0: false), string.Format(CultureInfo.CurrentCulture, "{0} {1} ", ReportHelper.AppendWeightV2(Method33("TOTAL_PARTS_WEIGHT"), nestingReportSheet_0.MeasurementUnit), "="), string.Format(CultureInfo.CurrentCulture, "{0}", num3.ToString("0.00", CultureInfo.CurrentCulture)), string.Format(CultureInfo.CurrentCulture, "% {0}", num7.ToString("P", percentageFormat).Trim('%')));
             list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
             list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
             sheetData_0.Append(row4);
             _ = class2230_0.method_1(bool_0: true);
             if (pdfExportSettings_0.ShowLeadInOutCuttingTime ?? true)
             {
-                Row row5 = Method5(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("LEAD_IN_OUT_TIME"), "="), ReportHelper.AppendTime(displayTimeDetails.TotalLeadInOutTime, bool0: false), string.Format(CultureInfo.CurrentCulture, "{0} {1} ", ReportHelper.AppendWeightV2(Method33("REUSABLE"), nestingReportSheet_0.MeasurementUnit), "="), string.Format(CultureInfo.CurrentCulture, "{0}", num5.ToString("0.00", CultureInfo.CurrentCulture)), string.Format(CultureInfo.CurrentCulture, "% {0}", num8.ToString("P", CultureInfo.CurrentCulture).Trim('%')));
+                Row row5 = Method5(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("LEAD_IN_OUT_TIME"), "="), ReportHelper.AppendTime(displayTimeDetails.TotalLeadInOutTime, bool0: false), string.Format(CultureInfo.CurrentCulture, "{0} {1} ", ReportHelper.AppendWeightV2(Method33("REUSABLE"), nestingReportSheet_0.MeasurementUnit), "="), string.Format(CultureInfo.CurrentCulture, "{0}", num5.ToString("0.00", CultureInfo.CurrentCulture)), string.Format(CultureInfo.CurrentCulture, "% {0}", num8.ToString("P", percentageFormat).Trim('%')));
                 list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
                 list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                 sheetData_0.Append(row5);
@@ -1334,7 +1269,7 @@ namespace SteelsCAM.CadCam
             _ = class2230_0.method_1(bool_0: true);
             if (pdfExportSettings_0.ShowRapidTraverseTime ?? true)
             {
-                Row row6 = Method5(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("RAPID_TRAVERSE_TIME"), "="), ReportHelper.AppendTime(displayTimeDetails.TotalRapidTraverseTime, bool0: false), string.Format(CultureInfo.CurrentCulture, "{0} {1} ", ReportHelper.AppendWeightV2(Method33("SCRAP"), nestingReportSheet_0.MeasurementUnit), "="), string.Format(CultureInfo.CurrentCulture, "{0}", num4.ToString("0.00", CultureInfo.CurrentCulture)), string.Format(CultureInfo.CurrentCulture, "% {0}", num9.ToString("P", CultureInfo.CurrentCulture).Trim('%')));
+                Row row6 = Method5(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("RAPID_TRAVERSE_TIME"), "="), ReportHelper.AppendTime(displayTimeDetails.TotalRapidTraverseTime, bool0: false), string.Format(CultureInfo.CurrentCulture, "{0} {1} ", ReportHelper.AppendWeightV2(Method33("SCRAP"), nestingReportSheet_0.MeasurementUnit), "="), string.Format(CultureInfo.CurrentCulture, "{0}", num4.ToString("0.00", CultureInfo.CurrentCulture)), string.Format(CultureInfo.CurrentCulture, "% {0}", num9.ToString("P", percentageFormat).Trim('%')));
                 list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
                 list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                 sheetData_0.Append(row6);
@@ -1610,7 +1545,7 @@ namespace SteelsCAM.CadCam
                     row25.Append(Method26(class2230_0.method_3(), 2));
                     row25.Append(Method26(class2230_0.method_3(), 2));
                     list_1.Add("E" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
-                    string item = System.IO.Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, Guid.NewGuid() + ".bmp");
+                    string item = System.IO.Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, Guid.NewGuid() + ".BMP");
                     BarcodeHelper.GenerateBarcode((partInfo.Name.Length > 15) ? partInfo.Name[..15] : partInfo.Name, item);
                     list_1.Add("A" + (class2230_0.Int32_0 - 1) + ":A" + class2230_0.Int32_0);
                     list_1.Add("B" + (class2230_0.Int32_0 - 1) + ":B" + class2230_0.Int32_0);
@@ -1648,7 +1583,7 @@ namespace SteelsCAM.CadCam
                     Method13(sheetData_0);
                     bool_0 = false;
                 }
-                else if (nestingReportSheet_0.Parts.Count == 2 && pdfExportSettings_0.ShowPartBarcodeCode && i == 0 && pdfExportSettings_0.ShowPartBarcodeCode && i == 0)
+                else if (nestingReportSheet_0.Parts.Count == 2 && pdfExportSettings_0.ShowPartBarcodeCode && i == 0)
                 {
                     Method13(sheetData_0);
                     bool_0 = false;
@@ -1888,432 +1823,26 @@ namespace SteelsCAM.CadCam
             list_1.Add("D" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
             sheetData_0.Append(row4);
             int num = 0;
-            try
+            for (int i = 0; i < nestingReport_0.Content.Count; i++)
             {
-                for (int i = 0; i < nestingReport_0.Content.Count; i++)
+                NestingReportSheet nestingReportSheet = nestingReport_0.Content[i];
+                if (nestingReportSheet.BevelSummary.IsNullOrEmpty())
                 {
-                    NestingReportSheet nestingReportSheet = nestingReport_0.Content[i];
-                    if (nestingReportSheet.BevelSummary.IsNullOrEmpty())
+                    continue;
+                }
+                IReadOnlyList<PartInfo> bevelSummary = nestingReportSheet.BevelSummary;
+                for (int j = 0; j < nestingReportSheet.BevelSummary.Count; j++)
+                {
+                    if (bevelSummary[j].BevelParts.IsNullOrEmpty())
                     {
                         continue;
                     }
-                    IReadOnlyList<PartInfo> bevelSummary = nestingReportSheet.BevelSummary;
-                    for (int j = 0; j < nestingReportSheet.BevelSummary.Count; j++)
+                    for (int k = 0; k < bevelSummary[j].BevelParts.Count; k++)
                     {
-                        if (bevelSummary[j].BevelParts.IsNullOrEmpty())
-                        {
-                            continue;
-                        }
-                        for (int k = 0; k < bevelSummary[j].BevelParts.Count; k++)
-                        {
-                            _ = class2230_0.method_1(bool_0: true);
-                            PartInfo partInfo = bevelSummary[j].BevelParts[k];
-                            num++;
-                            Row row5 = new()
-                            {
-                                RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
-                                Spans = new ListValue<StringValue>
-                                {
-                                    InnerText = "1:10"
-                                },
-                                Height = doubleValue_2,
-                                CustomHeight = true,
-                                DyDescent = 0.25
-                            };
-                            Row row6 = row5;
-                            row6.Append(Method28(class2230_0.method_0(), 2, CellValues.Number, num.ToString(CultureInfo.CurrentCulture)));
-                            row6.Append(Method26(class2230_0.method_3(), 8));
-                            row6.Append(Method27(class2230_0.method_3(), 8, partInfo.Name));
-                            string string_ = $"{partInfo.Note}";
-                            if (!string.IsNullOrEmpty(partInfo.StrCirlceDiameters))
-                            {
-                                string_ = $"{partInfo.StrCirlceDiameters}{Environment.NewLine}{partInfo.Note}";
-                            }
-                            row6.Append(Method27(class2230_0.method_3(), 15, string_));
-                            row6.Append(Method26(class2230_0.method_3(), 2));
-                            row6.Append(Method26(class2230_0.method_3(), 2));
-                            row6.Append(Method26(class2230_0.method_3(), 2));
-                            row6.Append(Method26(class2230_0.method_3(), 2));
-                            row6.Append(Method26(class2230_0.method_3(), 2));
-                            row6.Append(Method26(class2230_0.method_3(), 2));
-                            string shapesImgFilePath = partInfo.ShapesImgFilePath;
-                            list_0.Add(new Class2229
-                            {
-                                String_0 = shapesImgFilePath,
-                                Int32_1 = class2230_0.Int32_0,
-                                Int32_0 = 2,
-                                Int32_2 = 25,
-                                Int32_3 = 25,
-                                Int32_4 = 1,
-                                Int32_5 = 15
-                            });
-                            list_1.Add("D" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
-                            sheetData_0.Append(row6);
-                            _ = class2230_0.method_1(bool_0: true);
-                        }
-                    }
-                }
-            }
-            catch (Exception exception_)
-            {
-                ExceptionHelper.LogError(exception_);
-            }
-        }
-
-        private void method_12(NestingReport nestingReport_0, SheetData sheetData_0, PdfExportSettings pdfExportSettings_0)
-        {
-            Configuration configuration = Configuration.GetConfiguration();
-            try
-            {
-                int int32_ = 80;
-                int num = 68;
-                if (pdfExportSettings_0.ShowPartBarcodeCode)
-                {
-                    nestingReport_0.Content[0].BarcodeImgFilePaths.Clear();
-                }
-                if (pdfExportSettings_0.ShowTotalJobList)
-                {
-                    PdfHelper.NestedSheetSummary jobSummary = ReportHelper.GetJobSummary(nestingReport_0);
-                    if (jobSummary != null)
-                    {
-                        Row row = new()
-                        {
-                            RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
-                            Spans = new ListValue<StringValue>
-                            {
-                                InnerText = "1:10"
-                            },
-                            Height = doubleValue_0,
-                            CustomHeight = true,
-                            DyDescent = 0.25
-                        };
-                        Row row2 = row;
-                        row2.Append(Method27(class2230_0.method_0(), 18, Method33("TOTAL_JOB_LIST")));
-                        row2.Append(Method26(class2230_0.method_3(), 3));
-                        row2.Append(Method26(class2230_0.method_3(), 3));
-                        row2.Append(Method26(class2230_0.method_3(), 3));
-                        row2.Append(Method26(class2230_0.method_3(), 3));
-                        row2.Append(Method26(class2230_0.method_3(), 3));
-                        row2.Append(Method26(class2230_0.method_3(), 3));
-                        row2.Append(Method26(class2230_0.method_3(), 3));
-                        row2.Append(Method26(class2230_0.method_3(), 3));
-                        row2.Append(Method26(class2230_0.method_3(), 3));
-                        sheetData_0.Append(row2);
-                        list_1.Add("A" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
                         _ = class2230_0.method_1(bool_0: true);
-                        _ = class2230_0.method_1(bool_0: true);
-                        Row row3 = new()
-                        {
-                            RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
-                            Spans = new ListValue<StringValue>
-                            {
-                                InnerText = "1:10"
-                            },
-                            Height = doubleValue_0,
-                            CustomHeight = true,
-                            DyDescent = 0.25
-                        };
-                        Row row4 = row3;
-                        row4.Append(Method27(class2230_0.method_0(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("TOTAL_USED_SHEET"), "=")));
-                        row4.Append(Method26(class2230_0.method_3(), 14));
-                        row4.Append(Method27(class2230_0.method_3(), 15, jobSummary.TotalUsedSheets.ToString(CultureInfo.CurrentCulture)));
-                        row4.Append(Method26(class2230_0.method_3(), 16));
-                        row4.Append(Method26(class2230_0.method_3(), 16));
-                        row4.Append(Method26(class2230_0.method_3(), 16));
-                        row4.Append(Method26(class2230_0.method_3(), 16));
-                        row4.Append(Method26(class2230_0.method_3(), 16));
-                        row4.Append(Method26(class2230_0.method_3(), 16));
-                        row4.Append(Method26(class2230_0.method_3(), 16));
-                        list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
-                        sheetData_0.Append(row4);
-                        _ = class2230_0.method_1(bool_0: true);
-                        if (pdfExportSettings_0.ShowPartCuttingTime ?? true)
-                        {
-                            Row row5 = Method5(string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", Method33("TOTAL"), Method33("PART_CUTTING_TIME"), "="), ReportHelper.AppendTime(jobSummary.TotalPartCuttingTime, bool0: false), string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("TOTAL_PIERCING_QTY"), "="), jobSummary.TotalSheetsPiericing.ToString(CultureInfo.CurrentCulture), string.Empty);
-                            list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
-                            list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
-                            sheetData_0.Append(row5);
-                        }
-                        _ = class2230_0.method_1(bool_0: true);
-                        double num2 = jobSummary.TotalPartsWeight / jobSummary.TotalSheetsWeight;
-                        Row row6 = Method5(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("TOTAL_PIERCING_TIME"), "="), ReportHelper.AppendTime(jobSummary.TotalPiercingTime, bool0: false), string.Format(CultureInfo.CurrentCulture, "{0} {1} ", ReportHelper.AppendWeightV2(Method33("TOTAL_PARTS_WEIGHT"), configuration.MeasurementUnit), "="), string.Format(CultureInfo.CurrentCulture, "{0}", jobSummary.TotalPartsWeight.ToString("0.00", CultureInfo.CurrentCulture)), string.Format(CultureInfo.CurrentCulture, "% {0}", num2.ToString("P", CultureInfo.CurrentCulture).Trim('%')));
-                        list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
-                        list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
-                        sheetData_0.Append(row6);
-                        _ = class2230_0.method_1(bool_0: true);
-                        if (pdfExportSettings_0.ShowLeadInOutCuttingTime ?? true)
-                        {
-                            double num3 = jobSummary.TotalReusableSheetsWeight / jobSummary.TotalSheetsWeight;
-                            Row row7 = Method5(string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", Method33("TOTAL"), Method33("LEAD_IN_OUT_TIME"), "="), ReportHelper.AppendTime(jobSummary.TotalLeadInOutTime, bool0: false), string.Format(CultureInfo.CurrentCulture, "{0} {1} {2} ", Method33("TOTAL"), ReportHelper.AppendWeightV2(Method33("REUSABLE"), configuration.MeasurementUnit), "="), string.Format(CultureInfo.CurrentCulture, "{0}", jobSummary.TotalReusableSheetsWeight.ToString("0.00", CultureInfo.CurrentCulture)), string.Format(CultureInfo.CurrentCulture, "% {0}", num3.ToString("P", CultureInfo.CurrentCulture).Trim('%')));
-                            list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
-                            list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
-                            sheetData_0.Append(row7);
-                        }
-                        _ = class2230_0.method_1(bool_0: true);
-                        if (pdfExportSettings_0.ShowRapidTraverseTime ?? true)
-                        {
-                            double num4 = jobSummary.TotalWasteSheetsWeight / jobSummary.TotalSheetsWeight;
-                            Row row8 = Method5(string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", Method33("TOTAL"), Method33("RAPID_TRAVERSE_TIME"), "="), ReportHelper.AppendTime(jobSummary.TotalRapidTraverseTime, bool0: false), string.Format(CultureInfo.CurrentCulture, "{0} {1} {2} ", Method33("TOTAL"), ReportHelper.AppendWeightV2(Method33("SCRAP"), configuration.MeasurementUnit), "="), string.Format(CultureInfo.CurrentCulture, "{0}", jobSummary.TotalWasteSheetsWeight.ToString("0.00", CultureInfo.CurrentCulture)), string.Format(CultureInfo.CurrentCulture, "% {0}", num4.ToString("P", CultureInfo.CurrentCulture).Trim('%')));
-                            list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
-                            list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
-                            sheetData_0.Append(row8);
-                        }
-                        if (pdfExportSettings_0.ShowExtraCutting)
-                        {
-                            _ = class2230_0.method_1(bool_0: true);
-                            Row row9 = new()
-                            {
-                                RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
-                                Spans = new ListValue<StringValue>
-                                {
-                                    InnerText = "1:10"
-                                },
-                                Height = doubleValue_0,
-                                CustomHeight = true,
-                                DyDescent = 0.25
-                            };
-                            Row row10 = row9;
-                            string text = class2230_0.method_0();
-                            row10.Append(Method27(class2230_0.method_0(), 17, string.Format(CultureInfo.CurrentCulture, "{0} {1} = ", Method33("TOTAL"), Method33("EXTRA_CUTTING_TIME"))));
-                            row10.Append(Method27(class2230_0.method_3(), 14, Method33("LOOPS")));
-                            row10.Append(Method27(class2230_0.method_3(), 15, ReportHelper.AppendTime(jobSummary.TotalExraCuttingLoopTime, bool0: false)));
-                            row10.Append(Method26(class2230_0.method_3(), 16));
-                            row10.Append(Method26(class2230_0.method_3(), 16));
-                            row10.Append(Method26(class2230_0.method_3(), 16));
-                            row10.Append(Method27(class2230_0.method_3(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1} ", ReportHelper.AppendWeightV2(Method33("TOTAL_SHEET_WEIGHT"), configuration.MeasurementUnit), "=")));
-                            row10.Append(Method26(class2230_0.method_3(), 14));
-                            row10.Append(Method27(class2230_0.method_3(), 15, jobSummary.TotalSheetsWeight.ToString("0.00", CultureInfo.CurrentCulture)));
-                            row10.Append(Method26(class2230_0.method_3(), 15));
-                            list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
-                            list_1.Add("I" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
-                            sheetData_0.Append(row10);
-                            _ = class2230_0.method_1(bool_0: true);
-                            Row row11 = new()
-                            {
-                                RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
-                                Spans = new ListValue<StringValue>
-                                {
-                                    InnerText = "1:10"
-                                },
-                                Height = doubleValue_0,
-                                CustomHeight = true,
-                                DyDescent = 0.25
-                            };
-                            Row row12 = row11;
-                            row12.Append(Method26(class2230_0.method_0(), 14));
-                            row12.Append(Method27(class2230_0.method_3(), 14, Method33("MICROJOINT")));
-                            row12.Append(Method27(class2230_0.method_3(), 15, ReportHelper.AppendTime(jobSummary.TotalExraCuttingMicroJointTime, bool0: false)));
-                            row12.Append(Method26(class2230_0.method_3(), 16));
-                            row12.Append(Method26(class2230_0.method_3(), 16));
-                            row12.Append(Method26(class2230_0.method_3(), 16));
-                            row12.Append(Method27(class2230_0.method_3(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1} ", Method33("TOTAL"), ReportHelper.AppendUnitV2(Method33("CUTTING_PATH_LENGTH")))));
-                            row12.Append(Method26(class2230_0.method_3(), 14));
-                            row12.Append(Method27(class2230_0.method_3(), 15, jobSummary.TotalCuttingPathLength.ToString("0.00", CultureInfo.CurrentCulture)));
-                            row12.Append(Method26(class2230_0.method_3(), 15));
-                            list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
-                            list_1.Add("I" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
-                            sheetData_0.Append(row12);
-                            _ = class2230_0.method_1(bool_0: true);
-                            Row row13 = new()
-                            {
-                                RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
-                                Spans = new ListValue<StringValue>
-                                {
-                                    InnerText = "1:10"
-                                },
-                                Height = doubleValue_0,
-                                CustomHeight = true,
-                                DyDescent = 0.25
-                            };
-                            Row row14 = row13;
-                            row14.Append(Method26(class2230_0.method_0(), 14));
-                            row14.Append(Method27(class2230_0.method_3(), 14, Method33("COMMON_LINES")));
-                            row14.Append(Method27(class2230_0.method_3(), 15, ReportHelper.AppendTime(jobSummary.TotalExraCuttingCommonLinesTime, bool0: false)));
-                            row14.Append(Method26(class2230_0.method_3(), 16));
-                            row14.Append(Method26(class2230_0.method_3(), 16));
-                            row14.Append(Method26(class2230_0.method_3(), 16));
-                            row14.Append(Method27(class2230_0.method_3(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1} ", Method33("TOTAL"), ReportHelper.AppendUnitV2(Method33("MARKING_PATH_LENGTH")))));
-                            row14.Append(Method26(class2230_0.method_3(), 14));
-                            row14.Append(Method27(class2230_0.method_3(), 15, jobSummary.TotalMarkingCuttingLength.ToString("0.00", CultureInfo.CurrentCulture)));
-                            row14.Append(Method26(class2230_0.method_3(), 15));
-                            list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
-                            list_1.Add("I" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
-                            sheetData_0.Append(row14);
-                            _ = class2230_0.method_1(bool_0: true);
-                            Row row15 = new()
-                            {
-                                RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
-                                Spans = new ListValue<StringValue>
-                                {
-                                    InnerText = "1:10"
-                                },
-                                Height = doubleValue_0,
-                                CustomHeight = true,
-                                DyDescent = 0.25
-                            };
-                            Row row16 = row15;
-                            string text2 = class2230_0.method_0();
-                            row16.Append(Method26(class2230_0.method_0(), 14));
-                            row16.Append(Method27(class2230_0.method_3(), 14, Method33("MARKING")));
-                            row16.Append(Method27(class2230_0.method_3(), 15, ReportHelper.AppendTime(jobSummary.TotalExraCuttingMarkingTime, bool0: false)));
-                            row16.Append(Method26(class2230_0.method_3(), 16));
-                            row16.Append(Method26(class2230_0.method_3(), 16));
-                            row16.Append(Method26(class2230_0.method_3(), 16));
-                            row16.Append(Method26(class2230_0.method_3(), 16));
-                            row16.Append(Method26(class2230_0.method_3(), 16));
-                            row16.Append(Method26(class2230_0.method_3(), 16));
-                            row16.Append(Method26(class2230_0.method_3(), 16));
-                            list_1.Add(text + ":" + text2);
-                            sheetData_0.Append(row16);
-                            _ = class2230_0.method_1(bool_0: true);
-                            Row row17 = new()
-                            {
-                                RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
-                                Spans = new ListValue<StringValue>
-                                {
-                                    InnerText = "1:10"
-                                },
-                                Height = doubleValue_0,
-                                CustomHeight = true,
-                                DyDescent = 0.25
-                            };
-                            Row row18 = row17;
-                            row18.Append(Method27(class2230_0.method_0(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("TOTAL_CUTTING_TIME"), "=")));
-                            row18.Append(Method26(class2230_0.method_3(), 14));
-                            row18.Append(Method27(class2230_0.method_3(), 15, ReportHelper.AppendTime(jobSummary.TotalCuttingTime, bool0: false)));
-                            row18.Append(Method26(class2230_0.method_3(), 16));
-                            row18.Append(Method26(class2230_0.method_3(), 16));
-                            row18.Append(Method26(class2230_0.method_3(), 16));
-                            row18.Append(Method26(class2230_0.method_3(), 16));
-                            row18.Append(Method26(class2230_0.method_3(), 16));
-                            row18.Append(Method26(class2230_0.method_3(), 16));
-                            row18.Append(Method26(class2230_0.method_3(), 16));
-                            list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
-                            sheetData_0.Append(row18);
-                            _ = class2230_0.method_1(bool_0: true);
-                        }
-                    }
-                }
-                _ = class2230_0.method_1(bool_0: true);
-                if (pdfExportSettings_0.ShowTotalCutList)
-                {
-                    Row row19 = new()
-                    {
-                        RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
-                        Spans = new ListValue<StringValue>
-                        {
-                            InnerText = "1:10"
-                        },
-                        Height = doubleValue_0,
-                        CustomHeight = true,
-                        DyDescent = 0.25
-                    };
-                    Row row20 = row19;
-                    row20.Append(Method27(class2230_0.method_0(), 18, Method33("Total_Cut_List")));
-                    row20.Append(Method26(class2230_0.method_3(), 3));
-                    row20.Append(Method26(class2230_0.method_3(), 3));
-                    row20.Append(Method26(class2230_0.method_3(), 3));
-                    row20.Append(Method26(class2230_0.method_3(), 3));
-                    row20.Append(Method26(class2230_0.method_3(), 3));
-                    row20.Append(Method26(class2230_0.method_3(), 3));
-                    row20.Append(Method26(class2230_0.method_3(), 3));
-                    row20.Append(Method26(class2230_0.method_3(), 3));
-                    row20.Append(Method26(class2230_0.method_3(), 3));
-                    sheetData_0.Append(row20);
-                    list_1.Add("A" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
-                    _ = class2230_0.method_1(bool_0: true);
-                    Row row21 = new()
-                    {
-                        RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
-                        Spans = new ListValue<StringValue>
-                        {
-                            InnerText = "1:10"
-                        },
-                        Height = doubleValue_3,
-                        CustomHeight = true,
-                        DyDescent = 0.25
-                    };
-                    Row row22 = row21;
-                    row22.Append(Method27(class2230_0.method_0(), 6, Method33("PAGE")));
-                    row22.Append(Method27(class2230_0.method_3(), 6, Method33("PART_NAME")));
-                    row22.Append(Method26(class2230_0.method_3(), 6));
-                    row22.Append(Method27(class2230_0.method_3(), 6, Method33("PART_SIZE")));
-                    row22.Append(Method27(class2230_0.method_3(), 6, ReportHelper.AppendWeightV2(Method33("PART_WEIGHT"), Configuration.GetConfiguration().MeasurementUnit)));
-                    row22.Append(Method27(class2230_0.method_3(), 6, Method33("PART_CUTTING_TIME")));
-                    row22.Append(Method27(class2230_0.method_3(), 6, Method33("QNTY")));
-                    row22.Append(Method27(class2230_0.method_3(), 6, ReportHelper.AppendUnitV2(Method33("PART_PERIMETER"))));
-                    row22.Append(Method27(class2230_0.method_3(), 6, Method33("PART_NOTE")));
-                    row22.Append(Method27(class2230_0.method_3(), 6, Method33("PART_NOTE_1")));
-                    list_1.Add("B" + class2230_0.Int32_0 + ":C" + class2230_0.Int32_0);
-                    sheetData_0.Append(row22);
-                    List<PdfHelper.PartSummary> list = [];
-                    PdfHelper.NestedSheetSummary nestedSheetSummary = new();
-                    double num5 = 0.0;
-                    TimeSpan timeSpan = default;
-                    double num6 = 0.0;
-                    for (int i = 0; i < nestingReport_0.Content.Count; i++)
-                    {
-                        NestingReportSheet content = nestingReport_0.Content[i];
-                        double num7 = content.TotalPartsWeight.Round(2);
-                        double num8 = content.TotalWasteWeight.Round(2);
-                        double num9 = num7;
-                        double num10 = num8;
-                        double num11 = content.SheetWeight.Round(2) - num9 - num10;
-                        double num12 = num9 + num11 + num10;
-                        nestedSheetSummary.TotalSheetsPiericing += content.PiercingNo * content.SheetRepeatCount;
-                        nestedSheetSummary.TotalWasteSheetsWeight += num8 * content.SheetRepeatCount;
-                        nestedSheetSummary.TotalSheetsWeight += num12 * content.SheetRepeatCount;
-                        nestedSheetSummary.TotalReusableSheetsWeight += num11 * content.SheetRepeatCount;
-                        num5 += content.TotalPartsWeight.Round(2) * content.SheetRepeatCount;
-                        num6 += content.CuttingLength * content.SheetRepeatCount;
-                        double value = content.TotalCuttingTime.TotalSeconds - content.ExtraTime.CommonIgnoreLinesCuttingTime.TotalSeconds - content.ExtraTime.CommonConsiderLinesCuttingTime.TotalSeconds - content.ExtraTime.MicroJointCuttingTime.TotalSeconds - content.ExtraTime.NotCutEdgesCuttingTime.TotalSeconds;
-                        TimeSpan timeSpan_ = TimeSpan.FromSeconds(value);
-                        DisplayTimeDetails displayTimeDetails = new(content.PiercingTime, content.LeadInLeadOutTime, timeSpan_, content.RapidTraversingTime, content.ExtraTime.LoopsCuttingTime, content.ExtraTime.MicroJointCuttingTime, content.ExtraTime.CommonConsiderLinesCuttingTime, content.MarkingTime);
-                        TimeSpan timeSpan2 = TimeSpan.FromSeconds(displayTimeDetails.TotalCuttingTime.TotalSeconds * content.SheetRepeatCount);
-                        timeSpan = timeSpan += timeSpan2;
-                        int int_0;
-                        for (int_0 = 0; int_0 < content.Parts.Count; int_0++)
-                        {
-                            PartInfo partInfo = content.Parts[int_0];
-                            PdfHelper.PartSummary? partSummary = list.FirstOrDefault(partSummary_0 => System.IO.Path.GetFileNameWithoutExtension(partSummary_0.Picture).Equals(System.IO.Path.GetFileNameWithoutExtension(content.ShapesImgFilePaths[int_0]), StringComparison.Ordinal));
-                            bool flag = false;
-                            if (partSummary == null)
-                            {
-                                flag = true;
-                                partSummary = new PdfHelper.PartSummary();
-                            }
-                            partSummary.Page += flag ? (i + 1).ToString(CultureInfo.CurrentCulture) : (", " + (i + 1));
-                            partSummary.Picture = content.ShapesImgFilePaths[int_0];
-                            partSummary.PartName = partInfo.Name;
-                            string text3 = partInfo.Width.ToString(".###", CultureInfo.CurrentCulture) + "X" + partInfo.Height.ToString(".###", CultureInfo.CurrentCulture);
-                            if (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM)
-                            {
-                                text3 = partInfo.Width.Round() + "X" + partInfo.Height.Round();
-                            }
-                            text3 = text3 + Environment.NewLine + partInfo.StrCirlceDiameters;
-                            partSummary.Rectangle = text3;
-                            partSummary.Quantity += partInfo.Quantity * content.SheetRepeatCount;
-                            double value2 = partInfo.CuttingTime.TotalSeconds * partInfo.Quantity * content.SheetRepeatCount;
-                            TimeSpan timeSpan3 = TimeSpan.FromSeconds(value2);
-                            partSummary.CuttingTime += timeSpan3;
-                            partSummary.NetWeight += Math.Round(partInfo.NetWeight, 3) * partInfo.Quantity * content.SheetRepeatCount;
-                            partSummary.UserData = partInfo.Note;
-                            partSummary.UserData2 = partInfo.Note1;
-                            partSummary.Perimeter += Math.Round(partInfo.Perimeter, 2) * partInfo.Quantity * content.SheetRepeatCount;
-                            partSummary.MeasurementUnit = content.MeasurementUnit;
-                            if (flag)
-                            {
-                                list.Add(partSummary);
-                            }
-                        }
-                    }
-                    int num13 = pdfExportSettings_0.ShowPartBarcodeCode ? 37 : pdfExportSettings_0.ShowTotalJobList ? 37 : 45;
-                    int num14 = pdfExportSettings_0.ShowTotalJobList ? 7 : 11;
-                    for (int num15 = 0; num15 < list.Count; num15++)
-                    {
-                        PdfHelper.PartSummary partSummary2 = list[num15];
-                        _ = class2230_0.method_1(bool_0: true);
-                        Row row23 = new()
+                        PartInfo partInfo = bevelSummary[j].BevelParts[k];
+                        num++;
+                        Row row5 = new()
                         {
                             RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
                             Spans = new ListValue<StringValue>
@@ -2324,20 +1853,26 @@ namespace SteelsCAM.CadCam
                             CustomHeight = true,
                             DyDescent = 0.25
                         };
-                        Row row24 = row23;
-                        row24.Append(Method27(class2230_0.method_0(), 2, partSummary2.Page));
-                        row24.Append(Method26(class2230_0.method_3(), 8));
-                        row24.Append(Method27(class2230_0.method_3(), 8, partSummary2.PartName));
-                        row24.Append(Method27(class2230_0.method_3(), 2, partSummary2.Rectangle));
-                        row24.Append(Method27(class2230_0.method_3(), 2, partSummary2.NetWeight.ToString("N3", CultureInfo.CurrentCulture)));
-                        row24.Append(Method27(class2230_0.method_3(), 2, ReportHelper.AppendTime(partSummary2.CuttingTime)));
-                        row24.Append(Method28(class2230_0.method_3(), 2, CellValues.Number, partSummary2.Quantity.ToString(CultureInfo.CurrentCulture)));
-                        row24.Append(Method27(class2230_0.method_3(), 2, partSummary2.Perimeter.ToString("0.00", CultureInfo.CurrentCulture)));
-                        row24.Append(Method27(class2230_0.method_3(), 2, partSummary2.UserData));
-                        row24.Append(Method27(class2230_0.method_3(), 2, partSummary2.UserData2));
+                        Row row6 = row5;
+                        row6.Append(Method28(class2230_0.method_0(), 2, CellValues.Number, num.ToString(CultureInfo.CurrentCulture)));
+                        row6.Append(Method26(class2230_0.method_3(), 8));
+                        row6.Append(Method27(class2230_0.method_3(), 8, partInfo.Name));
+                        string string_ = $"{partInfo.Note}";
+                        if (!string.IsNullOrEmpty(partInfo.StrCirlceDiameters))
+                        {
+                            string_ = $"{partInfo.StrCirlceDiameters}{Environment.NewLine}{partInfo.Note}";
+                        }
+                        row6.Append(Method27(class2230_0.method_3(), 15, string_));
+                        row6.Append(Method26(class2230_0.method_3(), 2));
+                        row6.Append(Method26(class2230_0.method_3(), 2));
+                        row6.Append(Method26(class2230_0.method_3(), 2));
+                        row6.Append(Method26(class2230_0.method_3(), 2));
+                        row6.Append(Method26(class2230_0.method_3(), 2));
+                        row6.Append(Method26(class2230_0.method_3(), 2));
+                        string shapesImgFilePath = partInfo.ShapesImgFilePath;
                         list_0.Add(new Class2229
                         {
-                            String_0 = partSummary2.Picture,
+                            String_0 = shapesImgFilePath,
                             Int32_1 = class2230_0.Int32_0,
                             Int32_0 = 2,
                             Int32_2 = 25,
@@ -2345,117 +1880,508 @@ namespace SteelsCAM.CadCam
                             Int32_4 = 1,
                             Int32_5 = 15
                         });
-                        sheetData_0.Append(row24);
+                        list_1.Add("D" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
+                        sheetData_0.Append(row6);
                         _ = class2230_0.method_1(bool_0: true);
-                        if (pdfExportSettings_0.ShowPartBarcodeCode && Utils.IsStringASCII(partSummary2.PartName))
+                    }
+                }
+            }
+        }
+
+        private void AppendJobSummary(NestingReport nestingReport_0, SheetData sheetData_0, PdfExportSettings pdfExportSettings_0)
+        {
+            if (nestingReport_0.Content.Count == 0)
+            {
+                return;
+            }
+
+            Configuration configuration = Configuration.GetConfiguration();
+            int int32_ = 80;
+            int num = 68;
+            if (pdfExportSettings_0.ShowPartBarcodeCode)
+            {
+                nestingReport_0.Content[0].BarcodeImgFilePaths.Clear();
+            }
+            if (pdfExportSettings_0.ShowTotalJobList)
+            {
+                PdfHelper.NestedSheetSummary jobSummary = ReportHelper.GetJobSummary(nestingReport_0);
+                if (jobSummary != null)
+                {
+                    Row row = new()
+                    {
+                        RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                        Spans = new ListValue<StringValue>
                         {
-                            Row row25 = new()
-                            {
-                                RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
-                                Spans = new ListValue<StringValue>
-                                {
-                                    InnerText = "1:10"
-                                },
-                                Height = num,
-                                CustomHeight = true,
-                                DyDescent = 0.25
-                            };
-                            Row row26 = row25;
-                            row26.Append(Method26(class2230_0.method_0(), 2));
-                            row26.Append(Method26(class2230_0.method_3(), 8));
-                            row26.Append(Method26(class2230_0.method_3(), 8));
-                            row26.Append(Method26(class2230_0.method_3(), 2));
-                            row26.Append(Method26(class2230_0.method_3(), 2));
-                            row26.Append(Method26(class2230_0.method_3(), 2));
-                            row26.Append(Method26(class2230_0.method_3(), 2));
-                            row26.Append(Method26(class2230_0.method_3(), 2));
-                            row26.Append(Method26(class2230_0.method_3(), 2));
-                            row26.Append(Method26(class2230_0.method_3(), 2));
-                            list_1.Add("E" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
-                            string item = System.IO.Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, Guid.NewGuid() + ".bmp");
-                            BarcodeHelper.GenerateBarcode((partSummary2.PartName.Length > 15) ? partSummary2.PartName[..15] : partSummary2.PartName, item);
-                            list_1.Add("A" + (class2230_0.Int32_0 - 1) + ":A" + class2230_0.Int32_0);
-                            list_1.Add("B" + (class2230_0.Int32_0 - 1) + ":B" + class2230_0.Int32_0);
-                            list_1.Add("C" + (class2230_0.Int32_0 - 1) + ":C" + class2230_0.Int32_0);
-                            list_1.Add("D" + (class2230_0.Int32_0 - 1) + ":D" + class2230_0.Int32_0);
-                            list_1.Add("I" + (class2230_0.Int32_0 - 1) + ":I" + class2230_0.Int32_0);
-                            list_1.Add("J" + (class2230_0.Int32_0 - 1) + ":J" + class2230_0.Int32_0);
-                            list_0.Add(new Class2229
-                            {
-                                String_0 = item,
-                                Int32_1 = class2230_0.Int32_0,
-                                Int32_0 = 6,
-                                Int32_2 = int32_,
-                                Int32_3 = 500,
-                                Int32_4 = 5,
-                                Int32_5 = 5
-                            });
-                            nestingReport_0.Content[0].BarcodeImgFilePaths.Add(item);
-                            sheetData_0.Append(row26);
-                        }
-                        num13 = pdfExportSettings_0.ShowPartBarcodeCode ? (num13 - 4) : (num13 - 1);
-                        bool flag2 = (!pdfExportSettings_0.ShowPartBarcodeCode || pdfExportSettings_0.ShowTotalJobList) ? (num15 == 2) : (num15 == 4);
-                        if (list.Count >= num14 && (pdfExportSettings_0.ShowPartBarcodeCode ? flag2 : (num15 == num14 - 1)))
+                            InnerText = "1:10"
+                        },
+                        Height = doubleValue_0,
+                        CustomHeight = true,
+                        DyDescent = 0.25
+                    };
+                    Row row2 = row;
+                    row2.Append(Method27(class2230_0.method_0(), 18, Method33("TOTAL_JOB_LIST")));
+                    row2.Append(Method26(class2230_0.method_3(), 3));
+                    row2.Append(Method26(class2230_0.method_3(), 3));
+                    row2.Append(Method26(class2230_0.method_3(), 3));
+                    row2.Append(Method26(class2230_0.method_3(), 3));
+                    row2.Append(Method26(class2230_0.method_3(), 3));
+                    row2.Append(Method26(class2230_0.method_3(), 3));
+                    row2.Append(Method26(class2230_0.method_3(), 3));
+                    row2.Append(Method26(class2230_0.method_3(), 3));
+                    row2.Append(Method26(class2230_0.method_3(), 3));
+                    sheetData_0.Append(row2);
+                    list_1.Add("A" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
+                    _ = class2230_0.method_1(bool_0: true);
+                    _ = class2230_0.method_1(bool_0: true);
+                    Row row3 = new()
+                    {
+                        RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                        Spans = new ListValue<StringValue>
                         {
-                            if (pdfExportSettings_0.ShowPartBarcodeCode)
-                            {
-                                Method8(2);
-                            }
-                            if (pdfExportSettings_0.ShowPartBarcodeCode && !pdfExportSettings_0.ShowTotalJobList)
-                            {
-                                Method8(4);
-                            }
-                            Method13(sheetData_0);
-                        }
-                        else
-                        {
-                            if (list.Count >= num14 || num15 != list.Count - 1)
-                            {
-                                continue;
-                            }
-                            num13--;
-                            if (class2230_0.Int32_0 >= num13)
-                            {
-                                continue;
-                            }
-                            for (int num16 = class2230_0.Int32_0; num16 <= num13; num16++)
-                            {
-                                _ = class2230_0.method_1(bool_0: true);
-                                if (class2230_0.Int32_0 == num13 - 1)
-                                {
-                                    Method13(sheetData_0);
-                                    break;
-                                }
-                            }
-                        }
+                            InnerText = "1:10"
+                        },
+                        Height = doubleValue_0,
+                        CustomHeight = true,
+                        DyDescent = 0.25
+                    };
+                    Row row4 = row3;
+                    row4.Append(Method27(class2230_0.method_0(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("TOTAL_USED_SHEET"), "=")));
+                    row4.Append(Method26(class2230_0.method_3(), 14));
+                    row4.Append(Method27(class2230_0.method_3(), 15, jobSummary.TotalUsedSheets.ToString(CultureInfo.CurrentCulture)));
+                    row4.Append(Method26(class2230_0.method_3(), 16));
+                    row4.Append(Method26(class2230_0.method_3(), 16));
+                    row4.Append(Method26(class2230_0.method_3(), 16));
+                    row4.Append(Method26(class2230_0.method_3(), 16));
+                    row4.Append(Method26(class2230_0.method_3(), 16));
+                    row4.Append(Method26(class2230_0.method_3(), 16));
+                    row4.Append(Method26(class2230_0.method_3(), 16));
+                    list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
+                    sheetData_0.Append(row4);
+                    _ = class2230_0.method_1(bool_0: true);
+                    if (pdfExportSettings_0.ShowPartCuttingTime ?? true)
+                    {
+                        Row row5 = Method5(string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", Method33("TOTAL"), Method33("PART_CUTTING_TIME"), "="), ReportHelper.AppendTime(jobSummary.TotalPartCuttingTime, bool0: false), string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("TOTAL_PIERCING_QTY"), "="), jobSummary.TotalSheetsPiericing.ToString(CultureInfo.CurrentCulture), string.Empty);
+                        list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
+                        list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
+                        sheetData_0.Append(row5);
                     }
                     _ = class2230_0.method_1(bool_0: true);
-                }
-                if (!pdfExportSettings_0.ShowTotalJobList || pdfExportSettings_0.ShowTotalCutList)
-                {
-                    return;
-                }
-                int num17 = class2230_0.Int32_0;
-                while (true)
-                {
-                    if (num17 < 44)
+                    double num2 = jobSummary.TotalPartsWeight / jobSummary.TotalSheetsWeight;
+                    Row row6 = Method5(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("TOTAL_PIERCING_TIME"), "="), ReportHelper.AppendTime(jobSummary.TotalPiercingTime, bool0: false), string.Format(CultureInfo.CurrentCulture, "{0} {1} ", ReportHelper.AppendWeightV2(Method33("TOTAL_PARTS_WEIGHT"), configuration.MeasurementUnit), "="), string.Format(CultureInfo.CurrentCulture, "{0}", jobSummary.TotalPartsWeight.ToString("0.00", CultureInfo.CurrentCulture)), string.Format(CultureInfo.CurrentCulture, "% {0}", num2.ToString("P", CultureInfo.CurrentCulture).Trim('%')));
+                    list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
+                    list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
+                    sheetData_0.Append(row6);
+                    _ = class2230_0.method_1(bool_0: true);
+                    if (pdfExportSettings_0.ShowLeadInOutCuttingTime ?? true)
+                    {
+                        double num3 = jobSummary.TotalReusableSheetsWeight / jobSummary.TotalSheetsWeight;
+                        Row row7 = Method5(string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", Method33("TOTAL"), Method33("LEAD_IN_OUT_TIME"), "="), ReportHelper.AppendTime(jobSummary.TotalLeadInOutTime, bool0: false), string.Format(CultureInfo.CurrentCulture, "{0} {1} {2} ", Method33("TOTAL"), ReportHelper.AppendWeightV2(Method33("REUSABLE"), configuration.MeasurementUnit), "="), string.Format(CultureInfo.CurrentCulture, "{0}", jobSummary.TotalReusableSheetsWeight.ToString("0.00", CultureInfo.CurrentCulture)), string.Format(CultureInfo.CurrentCulture, "% {0}", num3.ToString("P", CultureInfo.CurrentCulture).Trim('%')));
+                        list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
+                        list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
+                        sheetData_0.Append(row7);
+                    }
+                    _ = class2230_0.method_1(bool_0: true);
+                    if (pdfExportSettings_0.ShowRapidTraverseTime ?? true)
+                    {
+                        double num4 = jobSummary.TotalWasteSheetsWeight / jobSummary.TotalSheetsWeight;
+                        Row row8 = Method5(string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", Method33("TOTAL"), Method33("RAPID_TRAVERSE_TIME"), "="), ReportHelper.AppendTime(jobSummary.TotalRapidTraverseTime, bool0: false), string.Format(CultureInfo.CurrentCulture, "{0} {1} {2} ", Method33("TOTAL"), ReportHelper.AppendWeightV2(Method33("SCRAP"), configuration.MeasurementUnit), "="), string.Format(CultureInfo.CurrentCulture, "{0}", jobSummary.TotalWasteSheetsWeight.ToString("0.00", CultureInfo.CurrentCulture)), string.Format(CultureInfo.CurrentCulture, "% {0}", num4.ToString("P", CultureInfo.CurrentCulture).Trim('%')));
+                        list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
+                        list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
+                        sheetData_0.Append(row8);
+                    }
+                    if (pdfExportSettings_0.ShowExtraCutting)
                     {
                         _ = class2230_0.method_1(bool_0: true);
-                        if (num17 == 41)
+                        Row row9 = new()
                         {
-                            break;
-                        }
-                        num17++;
-                        continue;
+                            RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                            Spans = new ListValue<StringValue>
+                            {
+                                InnerText = "1:10"
+                            },
+                            Height = doubleValue_0,
+                            CustomHeight = true,
+                            DyDescent = 0.25
+                        };
+                        Row row10 = row9;
+                        string text = class2230_0.method_0();
+                        row10.Append(Method27(class2230_0.method_0(), 17, string.Format(CultureInfo.CurrentCulture, "{0} {1} = ", Method33("TOTAL"), Method33("EXTRA_CUTTING_TIME"))));
+                        row10.Append(Method27(class2230_0.method_3(), 14, Method33("LOOPS")));
+                        row10.Append(Method27(class2230_0.method_3(), 15, ReportHelper.AppendTime(jobSummary.TotalExraCuttingLoopTime, bool0: false)));
+                        row10.Append(Method26(class2230_0.method_3(), 16));
+                        row10.Append(Method26(class2230_0.method_3(), 16));
+                        row10.Append(Method26(class2230_0.method_3(), 16));
+                        row10.Append(Method27(class2230_0.method_3(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1} ", ReportHelper.AppendWeightV2(Method33("TOTAL_SHEET_WEIGHT"), configuration.MeasurementUnit), "=")));
+                        row10.Append(Method26(class2230_0.method_3(), 14));
+                        row10.Append(Method27(class2230_0.method_3(), 15, jobSummary.TotalSheetsWeight.ToString("0.00", CultureInfo.CurrentCulture)));
+                        row10.Append(Method26(class2230_0.method_3(), 15));
+                        list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
+                        list_1.Add("I" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
+                        sheetData_0.Append(row10);
+                        _ = class2230_0.method_1(bool_0: true);
+                        Row row11 = new()
+                        {
+                            RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                            Spans = new ListValue<StringValue>
+                            {
+                                InnerText = "1:10"
+                            },
+                            Height = doubleValue_0,
+                            CustomHeight = true,
+                            DyDescent = 0.25
+                        };
+                        Row row12 = row11;
+                        row12.Append(Method26(class2230_0.method_0(), 14));
+                        row12.Append(Method27(class2230_0.method_3(), 14, Method33("MICROJOINT")));
+                        row12.Append(Method27(class2230_0.method_3(), 15, ReportHelper.AppendTime(jobSummary.TotalExraCuttingMicroJointTime, bool0: false)));
+                        row12.Append(Method26(class2230_0.method_3(), 16));
+                        row12.Append(Method26(class2230_0.method_3(), 16));
+                        row12.Append(Method26(class2230_0.method_3(), 16));
+                        row12.Append(Method27(class2230_0.method_3(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1} ", Method33("TOTAL"), ReportHelper.AppendUnitV2(Method33("CUTTING_PATH_LENGTH")))));
+                        row12.Append(Method26(class2230_0.method_3(), 14));
+                        row12.Append(Method27(class2230_0.method_3(), 15, jobSummary.TotalCuttingPathLength.ToString("0.00", CultureInfo.CurrentCulture)));
+                        row12.Append(Method26(class2230_0.method_3(), 15));
+                        list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
+                        list_1.Add("I" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
+                        sheetData_0.Append(row12);
+                        _ = class2230_0.method_1(bool_0: true);
+                        Row row13 = new()
+                        {
+                            RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                            Spans = new ListValue<StringValue>
+                            {
+                                InnerText = "1:10"
+                            },
+                            Height = doubleValue_0,
+                            CustomHeight = true,
+                            DyDescent = 0.25
+                        };
+                        Row row14 = row13;
+                        row14.Append(Method26(class2230_0.method_0(), 14));
+                        row14.Append(Method27(class2230_0.method_3(), 14, Method33("COMMON_LINES")));
+                        row14.Append(Method27(class2230_0.method_3(), 15, ReportHelper.AppendTime(jobSummary.TotalExraCuttingCommonLinesTime, bool0: false)));
+                        row14.Append(Method26(class2230_0.method_3(), 16));
+                        row14.Append(Method26(class2230_0.method_3(), 16));
+                        row14.Append(Method26(class2230_0.method_3(), 16));
+                        row14.Append(Method27(class2230_0.method_3(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1} ", Method33("TOTAL"), ReportHelper.AppendUnitV2(Method33("MARKING_PATH_LENGTH")))));
+                        row14.Append(Method26(class2230_0.method_3(), 14));
+                        row14.Append(Method27(class2230_0.method_3(), 15, jobSummary.TotalMarkingCuttingLength.ToString("0.00", CultureInfo.CurrentCulture)));
+                        row14.Append(Method26(class2230_0.method_3(), 15));
+                        list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
+                        list_1.Add("I" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
+                        sheetData_0.Append(row14);
+                        _ = class2230_0.method_1(bool_0: true);
+                        Row row15 = new()
+                        {
+                            RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                            Spans = new ListValue<StringValue>
+                            {
+                                InnerText = "1:10"
+                            },
+                            Height = doubleValue_0,
+                            CustomHeight = true,
+                            DyDescent = 0.25
+                        };
+                        Row row16 = row15;
+                        string text2 = class2230_0.method_0();
+                        row16.Append(Method26(class2230_0.method_0(), 14));
+                        row16.Append(Method27(class2230_0.method_3(), 14, Method33("MARKING")));
+                        row16.Append(Method27(class2230_0.method_3(), 15, ReportHelper.AppendTime(jobSummary.TotalExraCuttingMarkingTime, bool0: false)));
+                        row16.Append(Method26(class2230_0.method_3(), 16));
+                        row16.Append(Method26(class2230_0.method_3(), 16));
+                        row16.Append(Method26(class2230_0.method_3(), 16));
+                        row16.Append(Method26(class2230_0.method_3(), 16));
+                        row16.Append(Method26(class2230_0.method_3(), 16));
+                        row16.Append(Method26(class2230_0.method_3(), 16));
+                        row16.Append(Method26(class2230_0.method_3(), 16));
+                        list_1.Add(text + ":" + text2);
+                        sheetData_0.Append(row16);
+                        _ = class2230_0.method_1(bool_0: true);
+                        Row row17 = new()
+                        {
+                            RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                            Spans = new ListValue<StringValue>
+                            {
+                                InnerText = "1:10"
+                            },
+                            Height = doubleValue_0,
+                            CustomHeight = true,
+                            DyDescent = 0.25
+                        };
+                        Row row18 = row17;
+                        row18.Append(Method27(class2230_0.method_0(), 14, string.Format(CultureInfo.CurrentCulture, "{0} {1}", Method33("TOTAL_CUTTING_TIME"), "=")));
+                        row18.Append(Method26(class2230_0.method_3(), 14));
+                        row18.Append(Method27(class2230_0.method_3(), 15, ReportHelper.AppendTime(jobSummary.TotalCuttingTime, bool0: false)));
+                        row18.Append(Method26(class2230_0.method_3(), 16));
+                        row18.Append(Method26(class2230_0.method_3(), 16));
+                        row18.Append(Method26(class2230_0.method_3(), 16));
+                        row18.Append(Method26(class2230_0.method_3(), 16));
+                        row18.Append(Method26(class2230_0.method_3(), 16));
+                        row18.Append(Method26(class2230_0.method_3(), 16));
+                        row18.Append(Method26(class2230_0.method_3(), 16));
+                        list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
+                        sheetData_0.Append(row18);
+                        _ = class2230_0.method_1(bool_0: true);
                     }
-                    return;
                 }
-                Method13(sheetData_0);
             }
-            catch (Exception exception_)
+            _ = class2230_0.method_1(bool_0: true);
+            if (pdfExportSettings_0.ShowTotalCutList)
             {
-                ExceptionHelper.LogError(exception_);
+                Row row19 = new()
+                {
+                    RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                    Spans = new ListValue<StringValue>
+                    {
+                        InnerText = "1:10"
+                    },
+                    Height = doubleValue_0,
+                    CustomHeight = true,
+                    DyDescent = 0.25
+                };
+                Row row20 = row19;
+                row20.Append(Method27(class2230_0.method_0(), 18, Method33("Total_Cut_List")));
+                row20.Append(Method26(class2230_0.method_3(), 3));
+                row20.Append(Method26(class2230_0.method_3(), 3));
+                row20.Append(Method26(class2230_0.method_3(), 3));
+                row20.Append(Method26(class2230_0.method_3(), 3));
+                row20.Append(Method26(class2230_0.method_3(), 3));
+                row20.Append(Method26(class2230_0.method_3(), 3));
+                row20.Append(Method26(class2230_0.method_3(), 3));
+                row20.Append(Method26(class2230_0.method_3(), 3));
+                row20.Append(Method26(class2230_0.method_3(), 3));
+                sheetData_0.Append(row20);
+                list_1.Add("A" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
+                _ = class2230_0.method_1(bool_0: true);
+                Row row21 = new()
+                {
+                    RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                    Spans = new ListValue<StringValue>
+                    {
+                        InnerText = "1:10"
+                    },
+                    Height = doubleValue_3,
+                    CustomHeight = true,
+                    DyDescent = 0.25
+                };
+                Row row22 = row21;
+                row22.Append(Method27(class2230_0.method_0(), 6, Method33("PAGE")));
+                row22.Append(Method27(class2230_0.method_3(), 6, Method33("PART_NAME")));
+                row22.Append(Method26(class2230_0.method_3(), 6));
+                row22.Append(Method27(class2230_0.method_3(), 6, Method33("PART_SIZE")));
+                row22.Append(Method27(class2230_0.method_3(), 6, ReportHelper.AppendWeightV2(Method33("PART_WEIGHT"), Configuration.GetConfiguration().MeasurementUnit)));
+                row22.Append(Method27(class2230_0.method_3(), 6, Method33("PART_CUTTING_TIME")));
+                row22.Append(Method27(class2230_0.method_3(), 6, Method33("QNTY")));
+                row22.Append(Method27(class2230_0.method_3(), 6, ReportHelper.AppendUnitV2(Method33("PART_PERIMETER"))));
+                row22.Append(Method27(class2230_0.method_3(), 6, Method33("PART_NOTE")));
+                row22.Append(Method27(class2230_0.method_3(), 6, Method33("PART_NOTE_1")));
+                list_1.Add("B" + class2230_0.Int32_0 + ":C" + class2230_0.Int32_0);
+                sheetData_0.Append(row22);
+                List<PdfHelper.PartSummary> list = [];
+                PdfHelper.NestedSheetSummary nestedSheetSummary = new();
+                double num5 = 0.0;
+                TimeSpan timeSpan = default;
+                double num6 = 0.0;
+                for (int i = 0; i < nestingReport_0.Content.Count; i++)
+                {
+                    NestingReportSheet content = nestingReport_0.Content[i];
+                    double num7 = content.TotalPartsWeight.Round(2);
+                    double num8 = content.TotalWasteWeight.Round(2);
+                    double num9 = num7;
+                    double num10 = num8;
+                    double num11 = content.SheetWeight.Round(2) - num9 - num10;
+                    double num12 = num9 + num11 + num10;
+                    nestedSheetSummary.TotalSheetsPiericing += content.PiercingNo * content.SheetRepeatCount;
+                    nestedSheetSummary.TotalWasteSheetsWeight += num8 * content.SheetRepeatCount;
+                    nestedSheetSummary.TotalSheetsWeight += num12 * content.SheetRepeatCount;
+                    nestedSheetSummary.TotalReusableSheetsWeight += num11 * content.SheetRepeatCount;
+                    num5 += content.TotalPartsWeight.Round(2) * content.SheetRepeatCount;
+                    num6 += content.CuttingLength * content.SheetRepeatCount;
+                    double value = content.TotalCuttingTime.TotalSeconds - content.ExtraTime.CommonIgnoreLinesCuttingTime.TotalSeconds - content.ExtraTime.CommonConsiderLinesCuttingTime.TotalSeconds - content.ExtraTime.MicroJointCuttingTime.TotalSeconds - content.ExtraTime.NotCutEdgesCuttingTime.TotalSeconds;
+                    TimeSpan timeSpan_ = TimeSpan.FromSeconds(value);
+                    DisplayTimeDetails displayTimeDetails = new(content.PiercingTime, content.LeadInLeadOutTime, timeSpan_, content.RapidTraversingTime, content.ExtraTime.LoopsCuttingTime, content.ExtraTime.MicroJointCuttingTime, content.ExtraTime.CommonConsiderLinesCuttingTime, content.MarkingTime);
+                    TimeSpan timeSpan2 = TimeSpan.FromSeconds(displayTimeDetails.TotalCuttingTime.TotalSeconds * content.SheetRepeatCount);
+                    timeSpan = timeSpan += timeSpan2;
+                    int int_0;
+                    for (int_0 = 0; int_0 < content.Parts.Count; int_0++)
+                    {
+                        PartInfo partInfo = content.Parts[int_0];
+                        PdfHelper.PartSummary? partSummary = list.FirstOrDefault(partSummary_0 => System.IO.Path.GetFileNameWithoutExtension(partSummary_0.Picture).Equals(System.IO.Path.GetFileNameWithoutExtension(content.ShapesImgFilePaths[int_0]), StringComparison.Ordinal));
+                        bool flag = false;
+                        if (partSummary == null)
+                        {
+                            flag = true;
+                            partSummary = new PdfHelper.PartSummary();
+                        }
+                        partSummary.Page += flag ? (i + 1).ToString(CultureInfo.CurrentCulture) : (", " + (i + 1));
+                        partSummary.Picture = content.ShapesImgFilePaths[int_0];
+                        partSummary.PartName = partInfo.Name;
+                        string text3 = partInfo.Width.ToString(".###", CultureInfo.CurrentCulture) + "X" + partInfo.Height.ToString(".###", CultureInfo.CurrentCulture);
+                        if (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM)
+                        {
+                            text3 = partInfo.Width.Round() + "X" + partInfo.Height.Round();
+                        }
+                        text3 = text3 + Environment.NewLine + partInfo.StrCirlceDiameters;
+                        partSummary.Rectangle = text3;
+                        partSummary.Quantity += partInfo.Quantity * content.SheetRepeatCount;
+                        double value2 = partInfo.CuttingTime.TotalSeconds * partInfo.Quantity * content.SheetRepeatCount;
+                        TimeSpan timeSpan3 = TimeSpan.FromSeconds(value2);
+                        partSummary.CuttingTime += timeSpan3;
+                        partSummary.NetWeight += Math.Round(partInfo.NetWeight, 3) * partInfo.Quantity * content.SheetRepeatCount;
+                        partSummary.UserData = partInfo.Note;
+                        partSummary.UserData2 = partInfo.Note1;
+                        partSummary.Perimeter += Math.Round(partInfo.Perimeter, 2) * partInfo.Quantity * content.SheetRepeatCount;
+                        partSummary.MeasurementUnit = content.MeasurementUnit;
+                        if (flag)
+                        {
+                            list.Add(partSummary);
+                        }
+                    }
+                }
+                int num13 = pdfExportSettings_0.ShowPartBarcodeCode ? 37 : pdfExportSettings_0.ShowTotalJobList ? 37 : 45;
+                int num14 = pdfExportSettings_0.ShowTotalJobList ? 7 : 11;
+                for (int num15 = 0; num15 < list.Count; num15++)
+                {
+                    PdfHelper.PartSummary partSummary2 = list[num15];
+                    _ = class2230_0.method_1(bool_0: true);
+                    Row row23 = new()
+                    {
+                        RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                        Spans = new ListValue<StringValue>
+                        {
+                            InnerText = "1:10"
+                        },
+                        Height = doubleValue_2,
+                        CustomHeight = true,
+                        DyDescent = 0.25
+                    };
+                    Row row24 = row23;
+                    row24.Append(Method27(class2230_0.method_0(), 2, partSummary2.Page));
+                    row24.Append(Method26(class2230_0.method_3(), 8));
+                    row24.Append(Method27(class2230_0.method_3(), 8, partSummary2.PartName));
+                    row24.Append(Method27(class2230_0.method_3(), 2, partSummary2.Rectangle));
+                    row24.Append(Method27(class2230_0.method_3(), 2, partSummary2.NetWeight.ToString("N3", CultureInfo.CurrentCulture)));
+                    row24.Append(Method27(class2230_0.method_3(), 2, ReportHelper.AppendTime(partSummary2.CuttingTime)));
+                    row24.Append(Method28(class2230_0.method_3(), 2, CellValues.Number, partSummary2.Quantity.ToString(CultureInfo.CurrentCulture)));
+                    row24.Append(Method27(class2230_0.method_3(), 2, partSummary2.Perimeter.ToString("0.00", CultureInfo.CurrentCulture)));
+                    row24.Append(Method27(class2230_0.method_3(), 2, partSummary2.UserData));
+                    row24.Append(Method27(class2230_0.method_3(), 2, partSummary2.UserData2));
+                    list_0.Add(new Class2229
+                    {
+                        String_0 = partSummary2.Picture,
+                        Int32_1 = class2230_0.Int32_0,
+                        Int32_0 = 2,
+                        Int32_2 = 25,
+                        Int32_3 = 25,
+                        Int32_4 = 1,
+                        Int32_5 = 15
+                    });
+                    sheetData_0.Append(row24);
+                    _ = class2230_0.method_1(bool_0: true);
+                    if (pdfExportSettings_0.ShowPartBarcodeCode && Utils.IsStringASCII(partSummary2.PartName))
+                    {
+                        Row row25 = new()
+                        {
+                            RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                            Spans = new ListValue<StringValue>
+                            {
+                                InnerText = "1:10"
+                            },
+                            Height = num,
+                            CustomHeight = true,
+                            DyDescent = 0.25
+                        };
+                        Row row26 = row25;
+                        row26.Append(Method26(class2230_0.method_0(), 2));
+                        row26.Append(Method26(class2230_0.method_3(), 8));
+                        row26.Append(Method26(class2230_0.method_3(), 8));
+                        row26.Append(Method26(class2230_0.method_3(), 2));
+                        row26.Append(Method26(class2230_0.method_3(), 2));
+                        row26.Append(Method26(class2230_0.method_3(), 2));
+                        row26.Append(Method26(class2230_0.method_3(), 2));
+                        row26.Append(Method26(class2230_0.method_3(), 2));
+                        row26.Append(Method26(class2230_0.method_3(), 2));
+                        row26.Append(Method26(class2230_0.method_3(), 2));
+                        list_1.Add("E" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
+                        string item = System.IO.Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, Guid.NewGuid() + ".BMP");
+                        BarcodeHelper.GenerateBarcode((partSummary2.PartName.Length > 15) ? partSummary2.PartName[..15] : partSummary2.PartName, item);
+                        list_1.Add("A" + (class2230_0.Int32_0 - 1) + ":A" + class2230_0.Int32_0);
+                        list_1.Add("B" + (class2230_0.Int32_0 - 1) + ":B" + class2230_0.Int32_0);
+                        list_1.Add("C" + (class2230_0.Int32_0 - 1) + ":C" + class2230_0.Int32_0);
+                        list_1.Add("D" + (class2230_0.Int32_0 - 1) + ":D" + class2230_0.Int32_0);
+                        list_1.Add("I" + (class2230_0.Int32_0 - 1) + ":I" + class2230_0.Int32_0);
+                        list_1.Add("J" + (class2230_0.Int32_0 - 1) + ":J" + class2230_0.Int32_0);
+                        list_0.Add(new Class2229
+                        {
+                            String_0 = item,
+                            Int32_1 = class2230_0.Int32_0,
+                            Int32_0 = 6,
+                            Int32_2 = int32_,
+                            Int32_3 = 500,
+                            Int32_4 = 5,
+                            Int32_5 = 5
+                        });
+                        nestingReport_0.Content[0].BarcodeImgFilePaths.Add(item);
+                        sheetData_0.Append(row26);
+                    }
+                    num13 = pdfExportSettings_0.ShowPartBarcodeCode ? (num13 - 4) : (num13 - 1);
+                    bool flag2 = (!pdfExportSettings_0.ShowPartBarcodeCode || pdfExportSettings_0.ShowTotalJobList) ? (num15 == 2) : (num15 == 4);
+                    if (list.Count >= num14 && (pdfExportSettings_0.ShowPartBarcodeCode ? flag2 : (num15 == num14 - 1)))
+                    {
+                        if (pdfExportSettings_0.ShowPartBarcodeCode)
+                        {
+                            Method8(2);
+                        }
+                        if (pdfExportSettings_0.ShowPartBarcodeCode && !pdfExportSettings_0.ShowTotalJobList)
+                        {
+                            Method8(4);
+                        }
+                        Method13(sheetData_0);
+                    }
+                    else
+                    {
+                        if (list.Count >= num14 || num15 != list.Count - 1)
+                        {
+                            continue;
+                        }
+                        num13--;
+                        if (class2230_0.Int32_0 >= num13)
+                        {
+                            continue;
+                        }
+                        for (int num16 = class2230_0.Int32_0; num16 <= num13; num16++)
+                        {
+                            _ = class2230_0.method_1(bool_0: true);
+                            if (class2230_0.Int32_0 == num13 - 1)
+                            {
+                                Method13(sheetData_0);
+                                break;
+                            }
+                        }
+                    }
+                }
+                _ = class2230_0.method_1(bool_0: true);
             }
+            if (!pdfExportSettings_0.ShowTotalJobList || pdfExportSettings_0.ShowTotalCutList)
+            {
+                return;
+            }
+            int num17 = class2230_0.Int32_0;
+            while (true)
+            {
+                if (num17 < 44)
+                {
+                    _ = class2230_0.method_1(bool_0: true);
+                    if (num17 == 41)
+                    {
+                        break;
+                    }
+                    num17++;
+                    continue;
+                }
+                return;
+            }
+            Method13(sheetData_0);
         }
 
         private void Method13(SheetData sheetData_0)
@@ -2531,12 +2457,12 @@ namespace SteelsCAM.CadCam
             return pageSetup;
         }
 
-        private HeaderFooter Method19()
+        private HeaderFooter Method19(bool hasLogo)
         {
             HeaderFooter headerFooter = new();
             OddHeader oddHeader = new()
             {
-                Text = "&L&G&R\n&\"Arial,Regular\"&8 " + DateTime.Now.ToString("dd MMMM yyyy '/' HH:mm", CultureInfo.CurrentUICulture.DateTimeFormat)
+                Text = (hasLogo ? "&L&G" : string.Empty) + "&R\n&\"Arial,Regular\"&8 " + DateTime.Now.ToString("dd MMMM yyyy '/' HH:mm", CultureInfo.CurrentUICulture.DateTimeFormat)
             };
             OddFooter oddFooter = new()
             {
@@ -2547,12 +2473,8 @@ namespace SteelsCAM.CadCam
             return headerFooter;
         }
 
-        private static RowBreaks? Method20(List<int>? list_2)
+        private static RowBreaks Method20(IReadOnlyList<int> list_2)
         {
-            if (list_2 == null)
-            {
-                return null;
-            }
             UInt32Value max = 16383u;
             uint num = Convert.ToUInt32(list_2.Count);
             RowBreaks rowBreaks = new()
@@ -2621,9 +2543,10 @@ namespace SteelsCAM.CadCam
         private static void Method29(WorksheetPart worksheetPart_0, string string_4, int int_2, int int_3, int int_4, int int_5, int int_6, int int_7)
         {
             DrawingsPart drawingsPart = worksheetPart_0.DrawingsPart ?? worksheetPart_0.AddNewPart<DrawingsPart>();
-            if (!worksheetPart_0.Worksheet.ChildElements.OfType<Drawing>().Any())
+            Worksheet worksheet = worksheetPart_0.Worksheet ?? throw new InvalidDataException("Missing report worksheet.");
+            if (!worksheet.ChildElements.OfType<Drawing>().Any())
             {
-                worksheetPart_0.Worksheet.Append(new Drawing
+                worksheet.Append(new Drawing
                 {
                     Id = worksheetPart_0.GetIdOfPart(drawingsPart)
                 });
@@ -2649,7 +2572,7 @@ namespace SteelsCAM.CadCam
             int int32_ = @class.Int32_2;
             int int32_2 = @class.Int32_3;
             IEnumerable<DocumentFormat.OpenXml.Drawing.Spreadsheet.NonVisualDrawingProperties> source = worksheetDrawing.Descendants<DocumentFormat.OpenXml.Drawing.Spreadsheet.NonVisualDrawingProperties>();
-            uint num4 = (!source.Any()) ? 1u : ((uint)(UInt32Value)worksheetDrawing.Descendants<DocumentFormat.OpenXml.Drawing.Spreadsheet.NonVisualDrawingProperties>().Max(nonVisualDrawingProperties_0 => nonVisualDrawingProperties_0.Id.Value) + 1);
+            uint num4 = source.Select(properties => properties.Id?.Value ?? 0).DefaultIfEmpty().Max() + 1;
             OneCellAnchor oneCellAnchor = new(new DocumentFormat.OpenXml.Drawing.Spreadsheet.FromMarker
             {
                 ColumnId = new ColumnId((int_2 - 1).ToString(CultureInfo.CurrentCulture)),
@@ -2689,19 +2612,19 @@ namespace SteelsCAM.CadCam
 
         private static PartTypeInfo Method31(string string_4)
         {
-            return System.IO.Path.GetExtension(string_4).ToLower(CultureInfo.CurrentCulture) switch
+            return System.IO.Path.GetExtension(string_4).ToUpperInvariant() switch
             {
-                ".bmp" => ImagePartType.Bmp,
-                ".gif" => ImagePartType.Gif,
-                ".jpg" or ".jpeg" => ImagePartType.Jpeg,
-                ".png" => ImagePartType.Png,
-                _ => throw new Exception("Unhandled Image Format"),
+                ".BMP" => ImagePartType.Bmp,
+                ".GIF" => ImagePartType.Gif,
+                ".JPG" or ".JPEG" => ImagePartType.Jpeg,
+                ".PNG" => ImagePartType.Png,
+                _ => throw new InvalidDataException("Unsupported report image format."),
             };
         }
 
         private string Method33(string string_4)
         {
-            return mResourceManager.GetString(string_4, Thread.CurrentThread.CurrentUICulture);
+            return Resources.GetString(string_4, CultureInfo.CurrentUICulture) ?? string.Empty;
         }
 
     }

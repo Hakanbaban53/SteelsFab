@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using SteelsCAM.CadCam.ShapeHelpers;
+using SteelsCAM.CadCam.CAM.ImportExport;
 using SteelsCAM.Localization;
 
 namespace SteelsCAM.CadCam
@@ -24,18 +25,18 @@ namespace SteelsCAM.CadCam
 
         internal static bool IsProgramExtension(string path)
         {
-            return Path.GetExtension(path).ToLowerInvariant() is ".mpg" or ".nc" or ".cam" or ".gcode";
+            return Path.GetExtension(path).ToUpperInvariant() is ".MPG" or ".NC" or ".CAM" or ".GCODE";
         }
 
         internal static EssiSimulationJob ReadFile(string name, string contents)
         {
-            string extension = Path.GetExtension(name).ToLowerInvariant();
-            if (extension is ".cam" or ".gcode")
+            string extension = Path.GetExtension(name).ToUpperInvariant();
+            if (extension is ".CAM" or ".GCODE")
             {
-                return Read(contents, ajan: extension == ".cam");
+                return Read(contents, ajan: extension == ".CAM");
             }
 
-            if (extension == ".nc")
+            if (extension == ".NC")
             {
                 using StringReader lines = new(contents);
                 bool movement = false;
@@ -95,7 +96,7 @@ namespace SteelsCAM.CadCam
                     throw new InvalidDataException(LocalizedText.Get("Program.UnknownFormat"));
                 }
             }
-            else if (extension is not (".mpg" or ".cca"))
+            else if (extension is not (".MPG" or ".CCA"))
             {
                 throw new InvalidDataException(LocalizedText.Get("Program.UnknownFormat"));
             }

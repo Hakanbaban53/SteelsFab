@@ -5,6 +5,7 @@ using System.Linq;
 using System.Numerics;
 using ProtoBuf;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.CAM.ImportExport;
 using SteelsCAM.Simulator;
 using SteelsCAM.Simulator.Visuals;
 using Xunit;
@@ -71,9 +72,9 @@ namespace SteelsCAM.Tests
             [ProtoMember(28)] public double Width { get; set; }
             [ProtoMember(43)] public int MaterialId { get; set; }
             [ProtoMember(58)] public CommonEnums.eMeasurementUnit Units { get; set; }
-            [ProtoMember(74, AsReference = true)] public BevelSetting Bevel { get; set; }
+            [ProtoMember(74, AsReference = true)] public BevelSetting? Bevel { get; set; }
             [ProtoMember(104)] public bool IsMute { get; set; }
-            [ProtoMember(101)] public string UnrelatedSetting { get; set; }
+            [ProtoMember(101)] public string? UnrelatedSetting { get; set; }
         }
 
         [Theory]
@@ -283,7 +284,7 @@ namespace SteelsCAM.Tests
             string code = File.ReadAllText(Fixture(file));
             if (useDecimalComma)
             {
-                code = code.Replace("100.25X70.5", "100,25X70,5").Replace("1.5|2.5", "1,5|2,5");
+                code = code.Replace("100.25X70.5", "100,25X70,5", StringComparison.Ordinal).Replace("1.5|2.5", "1,5|2,5", StringComparison.Ordinal);
             }
 
             CultureInfo originalCulture = CultureInfo.CurrentCulture;
@@ -299,9 +300,11 @@ namespace SteelsCAM.Tests
             }
             Assert.Equal(3, document.Job.Contours.Count);
             Assert.True(document.Job.Contours[0].IsMarking);
-            Assert.Equal(new[] { false, true, false }, document.OpenContours);
-            Assert.Equal(1.5, document.Job.Header.OriginPoint.XWhole);
-            Assert.Equal(2.5, document.Job.Header.OriginPoint.YWhole);
+            Assert.Equal([false, true, false], document.OpenContours);
+            EssiHeaderDetail? header = document.Job.Header;
+            Assert.NotNull(header);
+            Assert.Equal(1.5, header.OriginPoint.XWhole);
+            Assert.Equal(2.5, header.OriginPoint.YWhole);
             Assert.Equal(100.25, document.Sheet.Width);
             Assert.Equal(70.5, document.Sheet.Height);
             SimulationTimeline schedule = document.BuildTimeline(3000);

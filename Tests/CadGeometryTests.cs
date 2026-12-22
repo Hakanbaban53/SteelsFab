@@ -18,6 +18,7 @@ using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.RotatingCalipers;
 using SteelsCAM.CadCam.ShapeHelpers;
+using SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData;
 using SteelsCAM.DrawingGeometry;
 using ConnectPartsAutomaticallyCommand = SteelsCAM.CadCam.Command.ConnectPartsAutomaticallyCommand;
 using ConnectPartsManuallyCommand = SteelsCAM.CadCam.Command.ConnectPartsManuallyCommand;
@@ -91,6 +92,26 @@ namespace SteelsCAM.Tests
             Assert.Equal(boundary.ArcParam.EndPoint, oppositeEnd);
             Assert.Empty(ConnectPartCommandHelper.SplitBoundaryAtConnection(boundary, separate, separate, 0.01, out UnitPoint noMeetingPoint));
             Assert.True(noMeetingPoint.IsNull);
+        }
+
+        [Fact]
+        public void ConnectionWithoutRevertGeometryLeavesTheJoinedPartIntact()
+        {
+            CircleTool outline = CircleTool.GetCircle(new CircleParameter(new UnitPoint(8, 8), 5));
+            CloseShapeTool boundary = CloseShapeTool.CreateCloseShapeFromShapes([outline]);
+            CAMShapeTool part = CAMShapeTool.CreateDirectCAMShape(boundary);
+            IDrawObject originalEdge = Assert.Single(part.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects);
+            ConnectionData connection = new()
+            {
+                ConnectionLine1 = LineTool.GetLine(new LineParameter(new UnitPoint(1, 0), new UnitPoint(1, 4))),
+                ConnectionLine2 = LineTool.GetLine(new LineParameter(new UnitPoint(2, 0), new UnitPoint(2, 4)))
+            };
+            part.CAMShapeParam.ConnectionDataContainer = new ConnectionDataContainer([connection]);
+
+            Assert.Null(ConnectPartCommandHelper.DeletePartConnectionV2(part, connection));
+
+            Assert.Same(connection, Assert.Single(part.CAMShapeParam.ConnectionDataContainer.ConnectionsList));
+            Assert.Same(originalEdge, Assert.Single(part.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects));
         }
 
         /// <summary>Verifies that missing parts sort before defined parts.</summary>

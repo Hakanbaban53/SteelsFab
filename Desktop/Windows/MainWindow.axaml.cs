@@ -4535,7 +4535,7 @@ namespace SteelsCAM.Desktop
             SimulationCommand simulationCommand = (SimulationCommand)CurrentCommand;
             using (new OverrideCursor(camCanvas))
             {
-                LaunchSimulator(simulationCommand.simulationFileName, temporaryJob: true);
+                LaunchSimulator(simulationCommand.SimulationFileName, temporaryJob: true);
                 method_161();
             }
         }

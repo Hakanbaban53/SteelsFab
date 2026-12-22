@@ -1,7 +1,12 @@
 using System;
 using System.IO;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Spreadsheet;
 using ProtoBuf;
+using SteelsCAM.CadCam.CAM.Reports;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.Data;
@@ -107,6 +112,74 @@ namespace SteelsCAM.Tests
             finally
             {
                 directory.Delete(recursive: true);
+            }
+        }
+
+        [Fact]
+        public void ExcelExportKeepsTheExistingWorkbookWhenAnImageCannotBeOpened()
+        {
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-excel-image-");
+            try
+            {
+                string path = Path.Combine(directory.FullName, "nesting.xlsx");
+                PdfExportSettings settings = PdfExportSettings.GetDefaultPdfExportSettings();
+                ExcelReportHelper exporter = new();
+                Assert.True(exporter.CreateSheetPlan(path, new NestingReport(), settings));
+                byte[] original = File.ReadAllBytes(path);
+
+                NestingReport report = new()
+                {
+                    Headers = [new NestingReportHeader { LogoPath = Path.Combine(directory.FullName, "missing.png") }]
+                };
+                Assert.Throws<FileNotFoundException>(() => exporter.CreateSheetPlan(path, report, settings));
+
+                Assert.Equal(original, File.ReadAllBytes(path));
+                Assert.Single(directory.EnumerateFiles());
+            }
+            finally
+            {
+                directory.Delete(recursive: true);
+            }
+        }
+
+        [Fact]
+        public void ExcelStockReportStoresNumbersUsingTheWorkbookFormat()
+        {
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-excel-stock-");
+            CultureInfo originalCulture = CultureInfo.CurrentCulture;
+            try
+            {
+                CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("fr-FR");
+                string path = Path.Combine(directory.FullName, "stock.xlsx");
+                ReportStockSheet entry = new()
+                {
+                    Code = "M1", MachineName = "Table", MaterialName = "Steel", MaterialThickness = 2.5,
+                    Width = 4.25, Height = 3.75, Quantity = 2, Cost = 1.2
+                };
+                string[] columns = ["Code", "Machine", "Material", "Thickness", "Length", "Width", "Quantity",
+                    "TotalWeight", "UnitPrice", "TotalPrice", "Date", "UserNote", "Block"];
+                Dictionary<string, string> headers = columns.ToDictionary(key => key, StringComparer.Ordinal);
+                Assert.True(new ExcelStockSheetReportHelper().CreateSheetPlan(path, [entry], headers));
+
+                using SpreadsheetDocument report = SpreadsheetDocument.Open(path, isEditable: false);
+                WorkbookPart workbook = Assert.IsType<WorkbookPart>(report.WorkbookPart);
+                WorksheetPart worksheet = Assert.Single(workbook.WorksheetParts);
+                Cell[] values = [.. worksheet.Worksheet.Descendants<Cell>().Where(cell => cell.DataType?.Value == CellValues.Number)];
+                Assert.Equal(["1", "2.5", "4.25", "3.75", "2", "5", "1.2", "6"],
+                    values.Select(cell => cell.CellValue?.InnerText));
+            }
+            finally
+            {
+                CultureInfo.CurrentCulture = originalCulture;
+                directory.Delete(recursive: true);
+            }
+        }
+
+        private sealed class ReportStockSheet : StockSheetInfo
+        {
+            protected override double GetWeight()
+            {
+                return 2.5;
             }
         }
 
