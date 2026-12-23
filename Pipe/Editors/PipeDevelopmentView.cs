@@ -26,7 +26,7 @@ namespace SteelsCAM.Pipe
         private double strokeScale;
         private bool strokeDark;
         private Size gridSize;
-        private StreamGeometry verticalGrid;
+        private StreamGeometry? verticalGrid;
         private StreamGeometry? horizontalGrid;
 
         public PipeDevelopmentView()

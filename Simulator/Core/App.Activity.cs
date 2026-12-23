@@ -74,7 +74,7 @@ namespace SteelsCAM.Simulator
 
             void ShowWorkspace(SimulationDocument document = null)
             {
-                SimulationWorkspace workspace = new();
+                SimulationWorkspace? workspace = new();
                 workspace.SetShareHandler(ActivityShareHandler);
                 SimulationHeader header = workspace.Header;
                 header.OpenJob.Content = openLabel;

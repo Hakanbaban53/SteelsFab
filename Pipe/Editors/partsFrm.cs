@@ -154,7 +154,7 @@ namespace SteelsCAM.Pipe
     internal sealed class PipeCatalogCard : Button
     {
         private PipePreviewPart[] model;
-        private WriteableBitmap light;
+        private WriteableBitmap? light;
         private WriteableBitmap? dark;
 
         internal PipeCatalogTemplate CatalogTemplate { get; }
