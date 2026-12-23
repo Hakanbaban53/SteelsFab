@@ -67,7 +67,7 @@ namespace SteelsCAM.Pipe
 
         internal static PipeDrawingResult Calculate(Template template, double[] values)
         {
-            PipeDrawingResult failure = null;
+            PipeDrawingResult? failure = null;
             int[] diameters = [1, 10, 15, 20];
             int[] walls = [2, 9, 14, 19];
             int[] lengths = [3, 8, 13, 18];
@@ -195,8 +195,8 @@ namespace SteelsCAM.Pipe
             AddBranch(12, 13, 15, 14, 2);
             AddBranch(17, 18, 20, 19, 3);
 
-            PipePreviewPart secondary = null;
-            Func<PipePreviewBranch, Vector3, float> branchEnd = null;
+            PipePreviewPart? secondary = null;
+            Func<PipePreviewBranch, Vector3, float>? branchEnd = null;
             if (HasSecondary(template))
             {
                 Vector3 axis = PipeTemplateModel.Direction(values[21]);

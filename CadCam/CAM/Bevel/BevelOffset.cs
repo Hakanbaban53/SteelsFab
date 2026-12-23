@@ -819,7 +819,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 List<IDrawObject> list2 = [];
                 foreach (IDrawObject item in list)
                 {
-                    IDrawObject drawObject = item.Offset(double_0, bool_3, closeShapeTool_0);
+                    IDrawObject? drawObject = item.Offset(double_0, bool_3, closeShapeTool_0);
                     if (drawObject == null)
                     {
                         if (item.ObjectType == CommonEnums.eShape.Curve)

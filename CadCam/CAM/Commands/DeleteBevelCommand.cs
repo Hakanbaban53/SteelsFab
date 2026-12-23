@@ -591,7 +591,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             if (Method9(closeShapeTool_0))
             {
-                LeadPoint leadPoint = wpfcamCanvas_0.ToolPath.FindLeadPoint(closeShapeTool_0);
+                LeadPoint? leadPoint = wpfcamCanvas_0.ToolPath.FindLeadPoint(closeShapeTool_0);
                 if (leadPoint != null)
                 {
                     _ = wpfcamCanvas_0.ToolPath.Remove(leadPoint);

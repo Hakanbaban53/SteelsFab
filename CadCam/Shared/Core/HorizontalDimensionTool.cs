@@ -146,8 +146,8 @@ namespace SteelsCAM.CadCam
         {
             try
             {
-                IDrawObject drawingObjectToMeasure = ShapeHelper.GetDrawingObjectToMeasure(HorizontalDimensionParameter.Step1point, objectList);
-                IDrawObject drawingObjectToMeasure2 = ShapeHelper.GetDrawingObjectToMeasure(HorizontalDimensionParameter.Step2point, objectList);
+                IDrawObject? drawingObjectToMeasure = ShapeHelper.GetDrawingObjectToMeasure(HorizontalDimensionParameter.Step1point, objectList);
+                IDrawObject? drawingObjectToMeasure2 = ShapeHelper.GetDrawingObjectToMeasure(HorizontalDimensionParameter.Step2point, objectList);
                 HorizontalDimensionParameter.UpdatedParameterForImportedDimension(drawingObjectToMeasure, drawingObjectToMeasure2);
             }
             catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))

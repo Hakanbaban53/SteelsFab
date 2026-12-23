@@ -177,7 +177,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         private static bool Method3(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, CloseShapeTool closeShapeTool_0, LoopSetting loopSetting_0)
         {
             ToolPath toolPath = wpfcamCanvas_0.ToolPath;
-            LeadPoint leadPoint = toolPath.FindLeadPoint(closeShapeTool_0);
+            LeadPoint? leadPoint = toolPath.FindLeadPoint(closeShapeTool_0);
             LeadPoint? leadPoint2 = toolPath.FindLeadPointByCloseShapeID(closeShapeTool_0.TopBevelCloseShape, BevelCuttingType.Top);
             LeadPoint? leadPoint3 = toolPath.FindLeadPointByCloseShapeID(closeShapeTool_0.BottomBevelCloseShape, BevelCuttingType.Bottom);
             if (leadPoint == null && leadPoint2 == null && leadPoint3 == null)

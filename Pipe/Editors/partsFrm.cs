@@ -155,7 +155,7 @@ namespace SteelsCAM.Pipe
     {
         private PipePreviewPart[] model;
         private WriteableBitmap light;
-        private WriteableBitmap dark;
+        private WriteableBitmap? dark;
 
         internal PipeCatalogTemplate CatalogTemplate { get; }
         protected override Type StyleKeyOverride => typeof(PipeCatalogCard);

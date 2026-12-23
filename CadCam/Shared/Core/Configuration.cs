@@ -32,10 +32,10 @@ namespace SteelsCAM.CadCam
 
         public const int MaxSelectedCountToShowSnapPoint = 100;
 
-        private static Configuration objConfiguration;
-        private static Configuration objPipeConfiguration;
+        private static Configuration? objConfiguration;
+        private static Configuration? objPipeConfiguration;
 
-        private static Configuration objCAMConfiguration;
+        private static Configuration? objCAMConfiguration;
 
         private static string strConfigurationFileName = string.Empty;
 
@@ -908,7 +908,7 @@ namespace SteelsCAM.CadCam
             List<string> list = [.. Directory.GetFiles(text, string.Format(System.Globalization.CultureInfo.CurrentCulture, "*{0}", ".SSH".ToLower(System.Globalization.CultureInfo.CurrentCulture)))];
             foreach (string item in list)
             {
-                SheetStockDetails sheetStockDetails = SerializationHelper.ProtoDeserialize<SheetStockDetails>(item);
+                SheetStockDetails? sheetStockDetails = SerializationHelper.ProtoDeserialize<SheetStockDetails>(item);
                 if (sheetStockDetails == null)
                 {
                     continue;

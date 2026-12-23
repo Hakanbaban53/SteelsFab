@@ -2098,7 +2098,7 @@ namespace SteelsCAM.CadCam
             {
                 leadPoint = closeShapeTool_0.BottomBevelCloseShape.LeadPoint;
             }
-            LeadPoint leadPoint2 = closeShapeTool_0.LeadPoint;
+            LeadPoint? leadPoint2 = closeShapeTool_0.LeadPoint;
             if (leadPoint2 == null && leadPoint == null)
             {
                 return null;

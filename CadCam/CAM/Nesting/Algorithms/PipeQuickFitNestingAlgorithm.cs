@@ -1419,7 +1419,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
             ArgumentNullException.ThrowIfNull(lstCloseShapes);
             ArgumentNullException.ThrowIfNull(canvas);
             ArgumentNullException.ThrowIfNull(nestingTaskContext);
-            CamCanvas wPFCamCanvas = wpfcamCanvas_0 = canvas as CamCanvas;
+            CamCanvas? wPFCamCanvas = wpfcamCanvas_0 = canvas as CamCanvas;
             bool isAddPart = wPFCamCanvas.IsAddPart;
             nestingTaskContext_0 = nestingTaskContext;
             int_0 = lstCloseShapes.Count;

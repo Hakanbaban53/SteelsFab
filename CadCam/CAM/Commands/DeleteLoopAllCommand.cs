@@ -184,7 +184,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         {
             ToolPath toolPath = wpfcamCanvas_0.ToolPath;
             CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer();
-            LeadPoint leadPoint = toolPath.FindLeadPoint(closedShapeOuterLayer);
+            LeadPoint? leadPoint = toolPath.FindLeadPoint(closedShapeOuterLayer);
             LeadPoint? leadPoint2 = toolPath.FindLeadPointByCloseShapeID(closedShapeOuterLayer.TopBevelCloseShape, BevelCuttingType.Top);
             LeadPoint? leadPoint3 = toolPath.FindLeadPointByCloseShapeID(closedShapeOuterLayer.BottomBevelCloseShape, BevelCuttingType.Bottom);
             if (leadPoint == null && leadPoint2 == null && leadPoint3 == null)

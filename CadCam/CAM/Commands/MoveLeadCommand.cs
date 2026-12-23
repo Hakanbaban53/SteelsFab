@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             IDrawObject idrawObject_ = @class.IDrawObject_0;
             CAMShapeTool cAMShapeTool_ = @class.CAMShapeTool_0;
             bool boolean_ = @class.Boolean_0;
-            LeadPoint leadPoint = wPFCamCanvas.ToolPath.FindLeadPoint(idrawObject_);
+            LeadPoint? leadPoint = wPFCamCanvas.ToolPath.FindLeadPoint(idrawObject_);
             leadPoint ??= wPFCamCanvas.ToolPath.FindSlicingLeadPoint(cAMShapeTool_);
             if (leadPoint == null && @class.BevelCuttingType_0 != BevelCuttingType.Side && @class.IDrawObject_1 != null)
             {
@@ -349,7 +349,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         {
                             continue;
                         }
-                        CloseShapeTool closeShapeTool2 = autoOrderedCommonCutLeadPoint2.OriginalSideCloseShape;
+                        CloseShapeTool? closeShapeTool2 = autoOrderedCommonCutLeadPoint2.OriginalSideCloseShape;
                         closeShapeTool2 ??= autoOrderedCommonCutLeadPoint2.OriginalDrawObject as CloseShapeTool;
                         if (closeShapeTool2 == null || !closeShapeTool2.PointInObject(wpfcamCanvas_0, unitPoint_1) || MicroJointHelper.HasMicroJoint(closeShapeTool2))
                         {
@@ -391,7 +391,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             {
                                 continue;
                             }
-                            CloseShapeTool closeShapeTool3 = autoOrderedCommonCutLeadPoint3.OriginalSideCloseShape;
+                            CloseShapeTool? closeShapeTool3 = autoOrderedCommonCutLeadPoint3.OriginalSideCloseShape;
                             closeShapeTool3 ??= autoOrderedCommonCutLeadPoint3.OriginalDrawObject as CloseShapeTool;
                             if (closeShapeTool3 == null || !ShapeHelper.Smethod95(autoOrderedCommonCutLeadPoint.OriginalDrawObject as CloseShapeTool, autoOrderedCommonCutLeadPoint3.OriginalDrawObject as CloseShapeTool) || MicroJointHelper.HasMicroJoint(closeShapeTool3))
                             {
@@ -449,7 +449,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     {
                         continue;
                     }
-                    CloseShapeTool closeShapeTool4 = autoOrderedCommonCutLeadPoint4.OriginalSideCloseShape;
+                    CloseShapeTool? closeShapeTool4 = autoOrderedCommonCutLeadPoint4.OriginalSideCloseShape;
                     closeShapeTool4 ??= autoOrderedCommonCutLeadPoint4.OriginalDrawObject as CloseShapeTool;
                     if (closeShapeTool4 == null || !ShapeHelper.Smethod95(autoOrderedCommonCutLeadPoint.OriginalDrawObject as CloseShapeTool, autoOrderedCommonCutLeadPoint4.OriginalDrawObject as CloseShapeTool) || MicroJointHelper.HasMicroJoint(closeShapeTool4))
                     {

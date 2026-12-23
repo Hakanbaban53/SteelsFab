@@ -277,7 +277,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                     if (!list_.IsNullOrEmpty())
                     {
-                        CAMShapeTool camShape = leadPointBasedOnLeadDrawingObjects.LeadPoint.CamShape;
+                        CAMShapeTool? camShape = leadPointBasedOnLeadDrawingObjects.LeadPoint.CamShape;
                         CloseShapeTool closedShapeOuterLayer = camShape.CAMShapeParam.RequireClosedShapeOuterLayer();
                         CloseShapeTool closeShapeTool3 = ShapeHelper.CloneCloseShapeWithSameId(closedShapeOuterLayer, bool0: true);
                         List<IDrawObject> drawingObjects2 = closeShapeTool3.CloseShapeParam.DrawingObjects;

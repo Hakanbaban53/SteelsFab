@@ -958,7 +958,7 @@ namespace SteelsCAM.CadCam.CAM.Bevel
                                 list2.Add(drawObject);
                                 continue;
                             }
-                            IDrawObject drawObject2 = drawObject.Offset(offsetBy, flag, closeShapeTool_0);
+                            IDrawObject? drawObject2 = drawObject.Offset(offsetBy, flag, closeShapeTool_0);
                             if (drawObject2 == null && drawObject.ObjectType == CommonEnums.eShape.Curve)
                             {
                                 drawObject2 = LineTool.GetLine(new LineParameter(((CurveTool)drawObject).CurveParam.StartPoint, ((CurveTool)drawObject).CurveParam.EndPoint));

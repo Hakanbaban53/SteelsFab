@@ -509,7 +509,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 double leadInRadius = 3.0 * num2;
                 leadInLength = (leadInRadius * 2.0 * 3.14 / 5.0) + MExtraOffsetDistance;
-                CloseShapeTool originalSideCloseShape = OriginalSideCloseShape;
+                CloseShapeTool? originalSideCloseShape = OriginalSideCloseShape;
                 IDrawObject originalSideObject = GetOriginalSideObject(curveTool_0);
                 double double_ = -1.0;
                 if (originalSideObject == curveTool_0)
@@ -540,7 +540,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 return;
             }
             leadInLength = (2.0 * num2) + MExtraOffsetDistance;
-            CloseShapeTool originalSideCloseShape2 = OriginalSideCloseShape;
+            CloseShapeTool? originalSideCloseShape2 = OriginalSideCloseShape;
             if (leadInLength == 0.0)
             {
                 leadPoint_0.LeadInPoint = leadPoint_0.LiPointOnShape;
@@ -589,7 +589,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     double leadInRadius = 3.0 * num3;
                     num = (leadInRadius * 2.0 * 3.14 / 5.0) + MExtraOffsetDistance;
                 }
-                CloseShapeTool originalSideCloseShape = OriginalSideCloseShape;
+                CloseShapeTool? originalSideCloseShape = OriginalSideCloseShape;
                 IDrawObject originalSideObject = GetOriginalSideObject(curveTool_0);
                 double double_ = -1.0;
                 if (originalSideObject == curveTool_0)
@@ -627,7 +627,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 num = (2.0 * num3) + MExtraOffsetDistance;
             }
-            CloseShapeTool originalSideCloseShape2 = OriginalSideCloseShape;
+            CloseShapeTool? originalSideCloseShape2 = OriginalSideCloseShape;
             if (num == 0.0)
             {
                 leadPoint_0.LeadInPoint = leadPoint_0.LiPointOnShape;
@@ -783,7 +783,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     leadPoint_0.LeadOutArcCenterPoint = leadPoint_0.LoPointOnShape;
                     return;
                 }
-                CloseShapeTool originalSideCloseShape = OriginalSideCloseShape;
+                CloseShapeTool? originalSideCloseShape = OriginalSideCloseShape;
                 num = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LoPointOnShape);
                 IDrawObject originalSideObject = GetOriginalSideObject(curveTool_0);
                 double double_ = -1.0;
@@ -820,7 +820,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 leadPoint_0.LeadOutArcCenterPoint = leadPoint_0.LoPointOnShape;
                 return;
             }
-            CloseShapeTool originalSideCloseShape2 = OriginalSideCloseShape;
+            CloseShapeTool? originalSideCloseShape2 = OriginalSideCloseShape;
             num = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LoPointOnShape);
             IDrawObject originalSideObject2 = GetOriginalSideObject(curveTool_0);
             double double_3 = -1.0;
@@ -874,7 +874,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     leadPoint_0.LeadOutArcCenterPoint = leadPoint_0.LoPointOnShape;
                     return;
                 }
-                CloseShapeTool originalSideCloseShape = OriginalSideCloseShape;
+                CloseShapeTool? originalSideCloseShape = OriginalSideCloseShape;
                 num = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LoPointOnShape);
                 IDrawObject originalSideObject = GetOriginalSideObject(curveTool_0);
                 double double_2 = -1.0;
@@ -918,7 +918,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 leadPoint_0.LeadOutArcCenterPoint = leadPoint_0.LoPointOnShape;
                 return;
             }
-            CloseShapeTool originalSideCloseShape2 = OriginalSideCloseShape;
+            CloseShapeTool? originalSideCloseShape2 = OriginalSideCloseShape;
             num = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LoPointOnShape);
             IDrawObject originalSideObject2 = GetOriginalSideObject(curveTool_0);
             double double_4 = -1.0;

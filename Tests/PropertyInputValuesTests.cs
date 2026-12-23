@@ -16,7 +16,7 @@ namespace SteelsCAM.Tests
         public void InvalidEditLeavesTheLastAcceptedValue(string name, string validInput, string invalidInput, string message)
         {
             ShapeInput input = new();
-            PropertyDescriptor property = TypeDescriptor.GetProperties(input)[name];
+            PropertyDescriptor? property = TypeDescriptor.GetProperties(input)[name];
 
             Assert.Null(PropertyInputValues.SetFromText(input, property, validInput));
             object acceptedValue = property.GetValue(input);

@@ -178,7 +178,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     return;
                 }
-                CAMShapeTool camshapeTool_0 = leadPointBasedOnLeadDrawingObjects.LeadPoint.CamShape;
+                CAMShapeTool? camshapeTool_0 = leadPointBasedOnLeadDrawingObjects.LeadPoint.CamShape;
                 ShapeFinder.Class2133? @class = LeadSelectionHelper.GetSelectedContour(leadPointBasedOnLeadDrawingObjects, MousePoint);
                 if (@class == null || @class.Boolean_0)
                 {

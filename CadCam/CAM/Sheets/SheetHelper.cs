@@ -213,7 +213,7 @@ namespace SteelsCAM.CadCam
                     return false;
                 }
             }
-            SheetInfo sheetInfo = SerializationHelper.ProtoDeserialize<SheetInfo>(string0);
+            SheetInfo? sheetInfo = SerializationHelper.ProtoDeserialize<SheetInfo>(string0);
             if (sheetInfo != null)
             {
                 sheetInfo0 = sheetInfo;

@@ -54,7 +54,7 @@ namespace SteelsCAM.Tests
             using ZipArchive archive = new(xps);
             ZipArchiveEntry pageEntry = Assert.Single(archive.Entries, entry => entry.Name.EndsWith(".fpage", StringComparison.Ordinal));
             using Stream pageStream = pageEntry.Open();
-            XElement page = XDocument.Load(pageStream).Root;
+            XElement? page = XDocument.Load(pageStream).Root;
             XNamespace ns = page.Name.Namespace;
             Assert.Equal("400", (string)page.Attribute("Width"));
             Assert.Equal("600", (string)page.Attribute("Height"));

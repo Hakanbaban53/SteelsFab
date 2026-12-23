@@ -1174,7 +1174,7 @@ internal class Class1542
             num = 3.0;
         }
         int num2 = -1;
-        LeadPoint leadPoint = toolPath_0.FindLeadPoint(idrawObject_0);
+        LeadPoint? leadPoint = toolPath_0.FindLeadPoint(idrawObject_0);
         if (leadPoint == null && idrawObject_0 is CloseShapeTool closeShapeTool2)
         {
             CloseShapeTool? closeShapeTool = closeShapeTool2;

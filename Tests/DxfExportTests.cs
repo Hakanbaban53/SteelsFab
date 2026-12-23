@@ -200,7 +200,7 @@ namespace SteelsCAM.Tests
                 Assert.Equal(ProductionRole.Marking, reopened.EffectiveProductionRole);
                 IDrawObject outer = ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(new UnitPoint(-12, 37), 20));
                 List<IDrawObject> segments = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly([outer, reopened]);
-                PartTransferGeometry validation = PartTransferGeometry.Check(segments);
+                PartTransferGeometry? validation = PartTransferGeometry.Check(segments);
                 Assert.NotNull(validation);
                 CAMShapeTool part = new(segments.CloneWithSameId());
                 Assert.True(validation.Matches([part], 0.1));
@@ -276,7 +276,7 @@ namespace SteelsCAM.Tests
             {
                 List<IDrawObject> segments = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawing);
                 Assert.Equal(4, segments.Count);
-                PartTransferGeometry validation = PartTransferGeometry.Check(segments);
+                PartTransferGeometry? validation = PartTransferGeometry.Check(segments);
                 Assert.NotNull(validation);
                 CAMShapeTool part = new(segments.CloneWithSameId());
                 Assert.True(validation.Matches([part], 0.1));
@@ -454,7 +454,7 @@ namespace SteelsCAM.Tests
                 Assert.Equal(-10 * bulge, arc.GetPolylinePoints(isAllPoints: true)[90].YWhole, 8);
                 List<IDrawObject> segments = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawing);
                 Assert.Equal(4, segments.Count);
-                PartTransferGeometry validation = PartTransferGeometry.Check(segments);
+                PartTransferGeometry? validation = PartTransferGeometry.Check(segments);
                 Assert.NotNull(validation);
                 CAMShapeTool part = new(segments.CloneWithSameId());
                 Assert.NotNull(part.CAMShapeParam.RequireClosedShapeOuterLayer());

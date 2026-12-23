@@ -47,7 +47,7 @@ namespace SteelsCAM.Simulator
             string openLabel = LocalizedText.Get("Wpf.openfiledialogwithpreview.Open");
             ContentControl host = new();
             ActivityInsets.ApplyTo(host);
-            TopLevel topLevel = null;
+            TopLevel? topLevel = null;
             host.Loaded += (_, _) =>
             {
                 topLevel = TopLevel.GetTopLevel(host);
@@ -116,7 +116,7 @@ namespace SteelsCAM.Simulator
 
             async void SelectJob(object sender, RoutedEventArgs e)
             {
-                SimulationWorkspace workspace = (SimulationWorkspace)host.Content;
+                SimulationWorkspace? workspace = (SimulationWorkspace)host.Content;
                 SimulationHeader header = workspace.Header;
                 header.OpenJob.IsEnabled = false;
                 header.JobError.IsVisible = false;

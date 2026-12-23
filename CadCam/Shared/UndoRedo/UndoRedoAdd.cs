@@ -16,7 +16,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         private readonly List<IDrawObject> _drawObjects;
 
         [ProtoMember(2, AsReference = true)]
-        private List<UndoRedoLeadPoint> _leadObjs;
+        private List<UndoRedoLeadPoint>? _leadObjs;
 
         [ProtoMember(3)]
         private readonly CommonEnums.CanvasLayers _CanvasLayerType;

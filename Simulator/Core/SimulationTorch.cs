@@ -33,11 +33,11 @@ namespace SteelsCAM.Simulator
         {
             using Stream resource = typeof(SimulationTorch).Assembly.GetManifestResourceStream("SteelsCAM.Simulator.SimulationTorch.xml")
                 ?? throw new InvalidOperationException("SimulationTorch.xml");
-            XElement model = XDocument.Load(resource).Root;
-            XElement world = model.Element("World");
-            XElement body = model.Element("Body");
-            XElement headElement = model.Element("Head");
-            XElement mountElement = body.Element("Mount");
+            XElement? model = XDocument.Load(resource).Root;
+            XElement? world = model.Element("World");
+            XElement? body = model.Element("Body");
+            XElement? headElement = model.Element("Head");
+            XElement? mountElement = body.Element("Mount");
             float[] matrix = [.. Values(mountElement.Attribute("transform").Value).Select(Number)];
             Matrix4x4 mountTransform = new(matrix[0], matrix[1], matrix[2], matrix[3],
                 matrix[4], matrix[5], matrix[6], matrix[7], matrix[8], matrix[9], matrix[10], matrix[11],

@@ -551,11 +551,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     if (num < drawingObjects.Count)
                     {
-                        IBevel bevel = drawingObjects[num].ShapeParam.Bevel;
+                        IBevel? bevel = drawingObjects[num].ShapeParam.Bevel;
                         if (bevel != null)
                         {
                             int index = (num + 1) % drawingObjects.Count;
-                            IBevel bevel2 = drawingObjects[index].ShapeParam.Bevel;
+                            IBevel? bevel2 = drawingObjects[index].ShapeParam.Bevel;
                             if (bevel2 != null)
                             {
                                 if (bevel.AppliedOn == bevel2.AppliedOn)

@@ -1590,8 +1590,8 @@ namespace SteelsCAM.Pipe
             double num20;
             for (int i = 0; i <= 0; i++)
             {
-                ExpertPipes expertPipes = (ExpertPipes)PipesArray[i];
-                ExpertPipes expertPipes2 = (ExpertPipes)PipesArray[i + 1];
+                ExpertPipes? expertPipes = (ExpertPipes)PipesArray[i];
+                ExpertPipes? expertPipes2 = (ExpertPipes)PipesArray[i + 1];
                 if (i == 0)
                 {
                     drwList[0] = [];

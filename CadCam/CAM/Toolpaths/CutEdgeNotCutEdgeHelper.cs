@@ -215,7 +215,7 @@ namespace SteelsCAM.CadCam
                     list2 = [.. list_0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint)];
                     if (list2 != null && list2.Count > 0)
                     {
-                        List<List<IDrawObject>> list_2 = [];
+                        List<List<IDrawObject>>? list_2 = [];
                         list2.ForEach(idrawObject_0 =>
                         {
                             list_2.Add([idrawObject_0]);
@@ -260,7 +260,7 @@ namespace SteelsCAM.CadCam
                     {
                         continue;
                     }
-                    List<List<IDrawObject>> list6 = ShapeHelper.MergeShapesAccordingToConnection(tuple.Item2, bool0: false, bool1: true, CommonConstants.MeetTolerance);
+                    List<List<IDrawObject>>? list6 = ShapeHelper.MergeShapesAccordingToConnection(tuple.Item2, bool0: false, bool1: true, CommonConstants.MeetTolerance);
                     if (list6 != null && list6.Count > 0)
                     {
                         list6.ForEach(list_1.Add);
@@ -603,7 +603,7 @@ namespace SteelsCAM.CadCam
                 }
                 if (list != null && list.Count != 0)
                 {
-                    List<List<IDrawObject>> list8 = ShapeHelper.MergeShapesAccordingToConnection(list, bool0: false, bool1: true, CommonConstants.MeetTolerance);
+                    List<List<IDrawObject>>? list8 = ShapeHelper.MergeShapesAccordingToConnection(list, bool0: false, bool1: true, CommonConstants.MeetTolerance);
                     if (list8 != null && list8.Count != 0)
                     {
                         List<List<IDrawObject>> list9 = list3;

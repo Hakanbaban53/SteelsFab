@@ -205,7 +205,7 @@ namespace SteelsCAM.Tests
         public void ConnectionWithoutRevertGeometryLeavesTheJoinedPartIntact()
         {
             CircleTool outline = CircleTool.GetCircle(new CircleParameter(new UnitPoint(8, 8), 5));
-            CloseShapeTool boundary = CloseShapeTool.CreateCloseShapeFromShapes([outline]);
+            CloseShapeTool? boundary = CloseShapeTool.CreateCloseShapeFromShapes([outline]);
             CAMShapeTool part = CAMShapeTool.CreateDirectCAMShape(boundary);
             IDrawObject originalEdge = Assert.Single(part.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
             ConnectionData connection = new()
@@ -487,7 +487,7 @@ namespace SteelsCAM.Tests
             UnitPoint upperLeft = new(0, 25);
             UnitPoint upperRight = new(50, 25);
             UnitPoint lowerRight = new(50, 0);
-            CloseShapeTool outline = CloseShapeTool.CreateCloseShapeFromShapes([
+            CloseShapeTool? outline = CloseShapeTool.CreateCloseShapeFromShapes([
                 LineTool.GetLine(new LineParameter(lowerLeft, upperLeft)),
                 LineTool.GetLine(new LineParameter(upperLeft, upperRight)),
                 LineTool.GetLine(new LineParameter(upperRight, lowerRight)),
@@ -2150,8 +2150,8 @@ namespace SteelsCAM.Tests
             LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(7, height), new UnitPoint(11, height)));
             ArcTool arc = ArcTool.GetArc(new ArcParameter(new UnitPoint(5, 5), 4, 0, 90));
             CurveTool curve = ArcHelper.ConvertArcToCurve(arc);
-            CloseShapeTool straight = CloseShapeTool.CreateCloseShapeFromShapes([line]);
-            CloseShapeTool curved = CloseShapeTool.CreateCloseShapeFromShapes([curve]);
+            CloseShapeTool? straight = CloseShapeTool.CreateCloseShapeFromShapes([line]);
+            CloseShapeTool? curved = CloseShapeTool.CreateCloseShapeFromShapes([curve]);
 
             Assert.Equal(intersects, LoopHelper.Smethod22([straight], curved));
             Assert.Equal(intersects, LoopHelper.Smethod22([curved], straight));

@@ -14994,12 +14994,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return false;
             }
-            IDrawObject drawObject3 = LeadHelper.Smethod97(leadPoint_1, bool_2: true);
+            IDrawObject? drawObject3 = LeadHelper.Smethod97(leadPoint_1, bool_2: true);
             if (drawObject3 == null)
             {
                 return false;
             }
-            IDrawObject drawObject4 = LeadHelper.Smethod97(leadPoint_1, bool_2: false);
+            IDrawObject? drawObject4 = LeadHelper.Smethod97(leadPoint_1, bool_2: false);
             if (drawObject4 == null)
             {
                 return false;

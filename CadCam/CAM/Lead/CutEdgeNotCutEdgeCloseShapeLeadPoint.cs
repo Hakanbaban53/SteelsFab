@@ -490,7 +490,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 List<List<IDrawObject>> item2 = tuple.Item2;
                 List<CutEdgeNotCutEdgeLeadPoint> list_ = [.. CutEdgeNotCutEdgeLeadPoints];
                 List<LeadPoint> list2 = [];
-                List<List<IDrawObject>> list3 = [];
+                List<List<IDrawObject>>? list3 = [];
                 if (item != null && item.Count > 0)
                 {
                     for (int i = 0; i < item.Count; i++)

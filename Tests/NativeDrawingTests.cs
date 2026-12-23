@@ -224,7 +224,7 @@ namespace SteelsCAM.Tests
             Assert.Equal((80.0, 52.5, 4.0), (hole.Center.X, hole.Center.Y, hole.Radius));
             IPartInfo part = Assert.Single(sheet.Parts);
             Assert.Equal(("Plate", 6, 2, 4), (part.Title, part.TotalParts, part.NestedParts, part.RemainingParts));
-            SheetInfo workspaceSheet = SheetHelper.LoadSheet(fixture);
+            SheetInfo? workspaceSheet = SheetHelper.LoadSheet(fixture);
             Assert.NotNull(workspaceSheet);
             Assert.Same(Assert.Single(workspaceSheet.ActiveLayer.Objects), Assert.Single(workspaceSheet.PartsColletion).Part);
 

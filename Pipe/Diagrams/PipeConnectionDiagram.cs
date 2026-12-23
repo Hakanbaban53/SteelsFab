@@ -29,7 +29,7 @@ namespace SteelsCAM.Pipe
             Stretch = Stretch.Fill,
             IsHitTestVisible = false
         };
-        private WriteableBitmap artwork;
+        private WriteableBitmap? artwork;
 
         public PipeConnectionDiagram()
         {

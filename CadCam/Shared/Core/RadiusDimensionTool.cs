@@ -108,10 +108,10 @@ namespace SteelsCAM.CadCam
         {
             try
             {
-                IDrawObject drawingObjectToMeasure = ShapeHelper.GetDrawingObjectToMeasure(RadiusDimensionParameter.Step1point, objectList);
+                IDrawObject? drawingObjectToMeasure = ShapeHelper.GetDrawingObjectToMeasure(RadiusDimensionParameter.Step1point, objectList);
                 if (drawingObjectToMeasure != null)
                 {
-                    IDrawObject childDrawingObject = ShapeHelper.GetChildDrawingObject(RadiusDimensionParameter.Step1point, drawingObjectToMeasure);
+                    IDrawObject? childDrawingObject = ShapeHelper.GetChildDrawingObject(RadiusDimensionParameter.Step1point, drawingObjectToMeasure);
                     RadiusDimensionParameter.UpdatedParameterForImportedDimension(drawingObjectToMeasure, childDrawingObject);
                 }
             }

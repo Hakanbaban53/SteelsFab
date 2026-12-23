@@ -1441,7 +1441,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
             ArgumentNullException.ThrowIfNull(lstCloseShapes);
             ArgumentNullException.ThrowIfNull(canvas);
             ArgumentNullException.ThrowIfNull(nestingTaskContext);
-            CamCanvas wPFCamCanvas = wpfcamCanvas_0 = canvas as CamCanvas;
+            CamCanvas? wPFCamCanvas = wpfcamCanvas_0 = canvas as CamCanvas;
             bool isAddPart = wPFCamCanvas.IsAddPart;
             List<string> multiSheetFileNames = wPFCamCanvas.MultiSheetFileNames;
             int num = 0;
@@ -1876,7 +1876,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                     {
                         if (item.OriginalDrawObject is CloseShapeTool)
                         {
-                            LeadPoint leadPoint = (item.OriginalDrawObject as CloseShapeTool).LeadPoint;
+                            LeadPoint? leadPoint = (item.OriginalDrawObject as CloseShapeTool).LeadPoint;
                             FlyCutCommand.CleaupAndReset(leadPoint);
                             (item.OriginalDrawObject as CloseShapeTool).LeadPoint = null;
                         }

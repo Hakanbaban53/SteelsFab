@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam
 {
     public partial class FrmQuadrantObjectsViewer : Window
     {
-        private readonly List<IDrawObject> drawingObjects;
+        private readonly List<IDrawObject>? drawingObjects;
 
         public FrmQuadrantObjectsViewer()
         {

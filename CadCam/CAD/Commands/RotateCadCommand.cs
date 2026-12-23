@@ -172,7 +172,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             {
                 return;
             }
-            List<CompositeDimensionTool> allDimensionShapes = CurrentCanvas.GetAllDimensionShapes();
+            List<CompositeDimensionTool>? allDimensionShapes = CurrentCanvas.GetAllDimensionShapes();
             HashSet<CompositeDimensionTool> dictionary = [];
             for (int i = 0; i < list.Count; i++)
             {

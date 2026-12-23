@@ -19,10 +19,10 @@ namespace SteelsCAM.CadCam.UndoRedo
         private List<CommonEnums.eOperationMode> _NewOperationModes;
 
         [ProtoMember(4)]
-        private readonly List<ProductionRole> oldProductionRoles;
+        private readonly List<ProductionRole>? oldProductionRoles;
 
         [ProtoMember(5)]
-        private List<ProductionRole> newProductionRoles;
+        private List<ProductionRole>? newProductionRoles;
 
         internal UndoRedoOperationMode(List<IDrawObject> shapes)
             : this(shapes, [.. shapes.Select(shape => shape.OperationMode.Mode)])

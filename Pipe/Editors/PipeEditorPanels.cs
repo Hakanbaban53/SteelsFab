@@ -26,7 +26,7 @@ namespace SteelsCAM.Pipe
         private readonly ToggleButton dimensionsButton;
         private readonly ToggleButton modelButton;
         private readonly ToggleButton developmentButton;
-        private DockPanel diagramPage;
+        private DockPanel? diagramPage;
         private bool showDimensions = true;
         private bool showModel = true;
 
@@ -100,7 +100,7 @@ namespace SteelsCAM.Pipe
                 return;
             }
 
-            IInputElement previousFocus = topLevel.FocusManager?.GetFocusedElement();
+            IInputElement? previousFocus = topLevel.FocusManager?.GetFocusedElement();
             Button close = PipeEditorLayout.Button(PipeText("CloseDiagram"), (_, _) => CloseDiagram(restoreFocus: true));
             close.MinHeight = 44;
             AutomationProperties.SetAutomationId(close, "ClosePipeDiagram");

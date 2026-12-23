@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam
         public static List<CompositeDimensionTool> FindAssociatedDimensions(CommonCanvas wpfcommonCanvas0, IDrawObject idrawObject0)
         {
             System.ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
-            List<CompositeDimensionTool> allDimensionShapes = wpfcommonCanvas0.GetAllDimensionShapes();
+            List<CompositeDimensionTool>? allDimensionShapes = wpfcommonCanvas0.GetAllDimensionShapes();
             if (allDimensionShapes.IsNullOrEmpty())
             {
                 return [];

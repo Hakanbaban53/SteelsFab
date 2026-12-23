@@ -506,7 +506,7 @@ namespace SteelsCAM.Tests
                 Assert.Equal(10, Assert.IsType<CircleTool>(Assert.Single(model.SelectedObjects)).CircleParam.Radius);
                 List<IDrawObject> productionGeometry = shapes.ExpandInsertsForTransfer();
                 Assert.Equal(4, productionGeometry.Count);
-                PartTransferGeometry validation = PartTransferGeometry.Check(productionGeometry);
+                PartTransferGeometry? validation = PartTransferGeometry.Check(productionGeometry);
                 Assert.NotNull(validation);
                 CAMShapeTool part = new(productionGeometry.CloneWithSameId());
                 Assert.True(validation.Matches([part], 0.1));
@@ -565,7 +565,7 @@ namespace SteelsCAM.Tests
                 }
 
                 List<IDrawObject> edges = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawing);
-                PartTransferGeometry validation = PartTransferGeometry.Check(edges);
+                PartTransferGeometry? validation = PartTransferGeometry.Check(edges);
                 if (openCut)
                 {
                     Assert.False(validation?.Matches([new CAMShapeTool(edges.CloneWithSameId())], 0.1) ?? false);
@@ -689,7 +689,7 @@ namespace SteelsCAM.Tests
                 Assert.Equal(2, annotations);
                 Assert.Equal(textPoints, label.TextParam.lstShapePolyLines.SelectMany(outline => outline.ShapeParam.Points));
                 List<IDrawObject> vectorGeometry = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(geometry, bool0: false);
-                PartTransferGeometry validation = PartTransferGeometry.Check(vectorGeometry);
+                PartTransferGeometry? validation = PartTransferGeometry.Check(vectorGeometry);
                 CAMShapeTool part = new(vectorGeometry);
                 Assert.NotNull(validation);
                 Assert.True(validation.Matches([part], 0.1));
@@ -871,7 +871,7 @@ namespace SteelsCAM.Tests
                     {
                         string template = File.ReadAllText(source);
                         Assert.Contains("ANSI_1252", template);
-                        Encoding encoding = codePage == 65001 ? new UTF8Encoding(false) : CodePagesEncodingProvider.Instance.GetEncoding(codePage);
+                        Encoding? encoding = codePage == 65001 ? new UTF8Encoding(false) : CodePagesEncodingProvider.Instance.GetEncoding(codePage);
                         File.WriteAllText(source, template.Replace("annotation", annotation, StringComparison.Ordinal)
                             .Replace("ANSI_1252", "ANSI_1254", StringComparison.Ordinal), encoding);
                     }
@@ -1269,7 +1269,7 @@ namespace SteelsCAM.Tests
             List<IDrawObject> drawing = new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM)
             { CancellationToken_0 = token }.Open(file, reportInvalidFormat: false);
             List<IDrawObject> contours = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawing.ExpandInsertsForTransfer());
-            PartTransferGeometry validation = PartTransferGeometry.Check(contours);
+            PartTransferGeometry? validation = PartTransferGeometry.Check(contours);
             Assert.NotNull(validation);
             CAMShapeTool nominal = new(contours.CloneWithSameId());
             Assert.True(validation.Matches([nominal], 0.1));
@@ -1467,7 +1467,7 @@ namespace SteelsCAM.Tests
                     SplineTool nativeSpline = Assert.Single(reopenedCca.ExpandInsertsForTransfer().OfType<SplineTool>());
                     Assert.Equal(Math.Sqrt(0.5), nativeSpline.SplineParam.NurbsWeights[1], precision: 14);
                     List<IDrawObject> segments = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(reopened.ExpandInsertsForTransfer());
-                    PartTransferGeometry validation = PartTransferGeometry.Check(segments);
+                    PartTransferGeometry? validation = PartTransferGeometry.Check(segments);
                     Assert.NotNull(validation);
                     CAMShapeTool part = new(segments.CloneWithSameId());
                     Assert.True(validation.Matches([part], 0.1));
@@ -1599,7 +1599,7 @@ namespace SteelsCAM.Tests
                         model.Save(output);
                         List<IDrawObject> reopened = StaticCanvas.OpenFile(output, token);
                         List<IDrawObject> geometry = reopened.ExpandInsertsForTransfer();
-                        PartTransferGeometry validation = PartTransferGeometry.Check(geometry);
+                        PartTransferGeometry? validation = PartTransferGeometry.Check(geometry);
                         CAMShapeTool part = new(geometry);
                         Assert.NotNull(validation);
                         Assert.True(validation.Matches([part], 0.1));
@@ -1858,8 +1858,8 @@ namespace SteelsCAM.Tests
                 try
                 {
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
-                    ComboBox views = pane.FindControl<ComboBox>("views");
-                    ToggleButton guides = pane.FindControl<ToggleButton>("reference");
+                    ComboBox? views = pane.FindControl<ComboBox>("views");
+                    ToggleButton? guides = pane.FindControl<ToggleButton>("reference");
                     views.SelectedIndex = 3;
                     guides.IsChecked = false;
 
@@ -1956,7 +1956,7 @@ namespace SteelsCAM.Tests
                 try
                 {
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
-                    Button button = development.FindControl<Button>(toCam ? "sendToCam" : "copyToCad");
+                    Button? button = development.FindControl<Button>(toCam ? "sendToCam" : "copyToCad");
                     Assert.True(button.IsVisible);
                     button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
@@ -2136,9 +2136,9 @@ namespace SteelsCAM.Tests
                 try
                 {
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
-                    Border settings = view.FindControl<Border>("PrintSettingsPanel");
-                    TextBox scale = view.FindControl<TextBox>("txtScaleRatio");
-                    Button actual = view.FindControl<Button>("ActualPreviewButton");
+                    Border? settings = view.FindControl<Border>("PrintSettingsPanel");
+                    TextBox? scale = view.FindControl<TextBox>("txtScaleRatio");
+                    Button? actual = view.FindControl<Button>("ActualPreviewButton");
                     Assert.Equal(1, Grid.GetColumn(settings));
                     scale.Text = "1:2";
                     actual.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -2176,8 +2176,8 @@ namespace SteelsCAM.Tests
                 PrintControlView preview = PrintControlFactory.CreatePreview(drawing, new Size(120, 80));
                 Grid workspace = new() { Children = { preview } };
                 Window window = new() { Width = 360, Height = 640, Content = workspace };
-                StackPanel pages = preview.FindControl<StackPanel>("PagePreviewContainer");
-                WrapPanel actions = preview.FindControl<WrapPanel>("PrintActions");
+                StackPanel? pages = preview.FindControl<StackPanel>("PagePreviewContainer");
+                WrapPanel? actions = preview.FindControl<WrapPanel>("PrintActions");
                 TaskCompletionSource ready = new(TaskCreationOptions.RunContinuationsAsynchronously);
                 actions.PropertyChanged += (_, args) =>
                 {
@@ -2193,7 +2193,7 @@ namespace SteelsCAM.Tests
                     await ready.Task.WaitAsync(TimeSpan.FromSeconds(10)).ConfigureAwait(true);
                     Assert.NotEmpty(pages.Children);
 
-                    Button close = preview.FindControl<Button>("ClosePreviewButton");
+                    Button? close = preview.FindControl<Button>("ClosePreviewButton");
                     Assert.True(close.IsEnabled);
                     close.Command.Execute(close.CommandParameter);
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
@@ -2225,7 +2225,7 @@ namespace SteelsCAM.Tests
                 {
                     Task completion = dialog.ShowDialog(owner);
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
-                    DataGrid grid = content.FindControl<DataGrid>("BranchDimensions");
+                    DataGrid? grid = content.FindControl<DataGrid>("BranchDimensions");
                     Assert.NotNull(grid);
                     Assert.True(grid.BeginEdit());
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
@@ -2271,7 +2271,7 @@ namespace SteelsCAM.Tests
                 {
                     Task completion = dialog.ShowDialog(owner);
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
-                    DataGrid grid = content.FindControl<DataGrid>("BranchDimensions");
+                    DataGrid? grid = content.FindControl<DataGrid>("BranchDimensions");
                     Assert.NotNull(grid);
                     Assert.True(grid.BeginEdit());
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
@@ -2983,7 +2983,7 @@ namespace SteelsCAM.Tests
                     Task original = dialog.ShowDialog(owner);
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
                     Assert.True(dialog.IsActive);
-                    Button pickLocation = dialog.CurrentControl.FindControl<Button>("BtnThirdPoint");
+                    Button? pickLocation = dialog.CurrentControl.FindControl<Button>("BtnThirdPoint");
                     Assert.NotNull(pickLocation);
                     pickLocation.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Assert.True(dialog.IsHidden);
@@ -3602,8 +3602,8 @@ namespace SteelsCAM.Tests
                     Task completion = dialog.ShowDialog(owner);
                     await loaded.Task.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                     RemnantSavePreview preview = Assert.IsType<RemnantSavePreview>(dialog.Content);
-                    Grid viewport = preview.FindControl<Grid>("previewViewport");
-                    Grid editorPanel = preview.FindControl<Grid>("pnlSaveDialog");
+                    Grid? viewport = preview.FindControl<Grid>("previewViewport");
+                    Grid? editorPanel = preview.FindControl<Grid>("pnlSaveDialog");
                     Assert.NotNull(preview.FindControl<Image>("previewCamCanvas").Source);
                     ClickPreview(new Point(5, 5));
                     Assert.False(editorPanel.IsVisible);
@@ -3621,7 +3621,7 @@ namespace SteelsCAM.Tests
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
                     ClickPreview(new Rect(viewport.Bounds.Size).Center);
                     editor = Assert.IsType<UcStockSheetSaveDialog>(Assert.Single(editorPanel.Children));
-                    TextBox code = editor.FindControl<TextBox>("txtSheetCode");
+                    TextBox? code = editor.FindControl<TextBox>("txtSheetCode");
                     Assert.True(string.IsNullOrEmpty(code.Text));
                     code.Text = "saved";
                     editor.FindControl<Button>("btnOK").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -3667,7 +3667,7 @@ namespace SteelsCAM.Tests
                 {
                     Task completion = dialog.ShowDialog(owner);
                     TextBox length = dialog.GetVisualDescendants().OfType<TextBox>().First();
-                    Button ok = ((DrawingInputForm)dialog.Content).FindControl<Button>("btnOk");
+                    Button? ok = ((DrawingInputForm)dialog.Content).FindControl<Button>("btnOk");
                     length.Text = "0";
                     ok.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Assert.True(dialog.IsVisible);
@@ -3722,7 +3722,7 @@ namespace SteelsCAM.Tests
                         window.Content = form;
                         form.Init();
                         window.UpdateLayout();
-                        TextBox length = form.CurrentControl.FindControl<TextBox>("txtWidth");
+                        TextBox? length = form.CurrentControl.FindControl<TextBox>("txtWidth");
                         Assert.True(length.Focus());
                         length.SetCurrentValue(TextBox.TextProperty, "160");
 
@@ -3730,8 +3730,8 @@ namespace SteelsCAM.Tests
                         window.Height = 360;
                         window.UpdateLayout();
                         Assert.Equal("160", length.Text);
-                        Control buttons = form.FindControl<Control>("ucButtonsControl");
-                        Button action = buttons.FindControl<Button>(accept ? "btnOk" : "btnCancel");
+                        Control? buttons = form.FindControl<Control>("ucButtonsControl");
+                        Button? action = buttons.FindControl<Button>(accept ? "btnOk" : "btnCancel");
                         action.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                         return Task.CompletedTask;
                     };
@@ -3768,7 +3768,7 @@ namespace SteelsCAM.Tests
 
                 try
                 {
-                    RadioButton firstChoice = scope.FindControl<RadioButton>("rbtnApplyForThisSheetOnly");
+                    RadioButton? firstChoice = scope.FindControl<RadioButton>("rbtnApplyForThisSheetOnly");
                     if (selectFirst)
                     {
                         firstChoice.IsChecked = true;
@@ -3780,7 +3780,7 @@ namespace SteelsCAM.Tests
                     Assert.Equal(marking || selectFirst, firstChoice.IsChecked);
                     Assert.Equal(CommonEnums.SheetOperationMode.Cancel, scope.Selection);
 
-                    Button action = scope.FindControl<Button>(apply ? "btnApply" : "btnCancel");
+                    Button? action = scope.FindControl<Button>(apply ? "btnApply" : "btnCancel");
                     action.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Assert.Equal(expected, scope.Selection);
                     Assert.Equal(1, completions);
@@ -3821,7 +3821,7 @@ namespace SteelsCAM.Tests
                     Assert.Equal(choice, scope.Selection);
                     Assert.Equal(CommonEnums.ApplyOperationMode.Cancel, scope.Result);
 
-                    Button action = scope.FindControl<Button>(apply ? "btnApply" : "btnCancel");
+                    Button? action = scope.FindControl<Button>(apply ? "btnApply" : "btnCancel");
                     action.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     scope.FindControl<Button>("btnApply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Assert.Equal(expected, scope.Result);
@@ -3893,7 +3893,7 @@ namespace SteelsCAM.Tests
                     host.Height = 360;
                     host.UpdateLayout();
                     Assert.False(warning.EditInCad);
-                    Button action = warning.FindControl<Button>(edit ? "btnYes" : "btnNo");
+                    Button? action = warning.FindControl<Button>(edit ? "btnYes" : "btnNo");
                     action.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Assert.Equal(edit, warning.EditInCad);
                     Assert.Equal(1, completions);
@@ -3976,8 +3976,8 @@ namespace SteelsCAM.Tests
                 {
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
                     UcSheetSizeInputDialog sheet = form.GetVisualDescendants().OfType<UcSheetSizeInputDialog>().Single();
-                    TextBox length = sheet.FindControl<TextBox>("txtActualHeight");
-                    Button ok = form.FindControl<Button>("btnOk");
+                    TextBox? length = sheet.FindControl<TextBox>("txtActualHeight");
+                    Button? ok = form.FindControl<Button>("btnOk");
                     length.Text = "0";
                     host.Width = 640;
                     host.Height = 360;
@@ -4028,7 +4028,7 @@ namespace SteelsCAM.Tests
                 UcOptionDialog options = new() { IsJobPreparation = true, IsContinuous = false };
                 options.LoadTabs([CommonEnums.OptionDialogTabs.SheetSize, CommonEnums.OptionDialogTabs.SheetMargins]);
                 options.UseTouchLayout();
-                SheetSizeSettings sheet = options.FindControl<SheetSizeSettings>("sheetSizeSettings");
+                SheetSizeSettings? sheet = options.FindControl<SheetSizeSettings>("sheetSizeSettings");
                 sheet.FindControl<Control>("uc3DPartPreview").IsVisible = false;
                 Window host = new() { Width = 360, Height = 640, Content = options };
                 host.Show();
@@ -4084,8 +4084,8 @@ namespace SteelsCAM.Tests
                 host.Show();
                 try
                 {
-                    TextBox tolerance = input.FindControl<TextBox>("txtTolerance");
-                    Button fix = input.FindControl<Button>("btnFixError");
+                    TextBox? tolerance = input.FindControl<TextBox>("txtTolerance");
+                    Button? fix = input.FindControl<Button>("btnFixError");
                     tolerance.Text = "0";
                     fix.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Assert.True(input.FindControl<TextBlock>("validationMessage").IsVisible);
@@ -4273,8 +4273,8 @@ namespace SteelsCAM.Tests
             {
                 SinglePartInfo part = new() { TotalParts = 4, NestedParts = 2 };
                 EditPartQuantityForm form = new(part);
-                TextBox quantity = form.FindControl<TextBox>("txtQuantity");
-                Button accept = form.FindControl<Button>("btnOk");
+                TextBox? quantity = form.FindControl<TextBox>("txtQuantity");
+                Button? accept = form.FindControl<Button>("btnOk");
                 int finishes = 0;
                 form.Finished += () => finishes++;
                 Window host = new() { Content = form };
@@ -4315,9 +4315,9 @@ namespace SteelsCAM.Tests
                 try
                 {
                     host.UpdateLayout();
-                    ScrollViewer body = form.FindControl<ScrollViewer>("QuantityBody");
-                    TextBox quantity = form.FindControl<TextBox>("txtQuantity");
-                    Border actions = form.FindControl<Border>("QuantityActions");
+                    ScrollViewer? body = form.FindControl<ScrollViewer>("QuantityBody");
+                    TextBox? quantity = form.FindControl<TextBox>("txtQuantity");
+                    Border? actions = form.FindControl<Border>("QuantityActions");
                     Assert.True(body.Viewport.Height >= quantity.Bounds.Height);
                     Assert.True(quantity.Bounds.Height >= 44);
                     Assert.Equal(1, Grid.GetColumn(actions));
@@ -4487,8 +4487,8 @@ namespace SteelsCAM.Tests
                 {
                     Task completion = dialog.ShowDialog(owner);
                     await loaded.Task.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
-                    ComboBox currency = form.FindControl<ComboBox>("cbCurrency");
-                    TextBox price = form.FindControl<TextBox>("txtTorchPrice");
+                    ComboBox? currency = form.FindControl<ComboBox>("cbCurrency");
+                    TextBox? price = form.FindControl<TextBox>("txtTorchPrice");
                     object previousCurrency = currency.SelectedItem;
                     string previousPrice = price.Text;
                     Assert.NotNull(previousCurrency);
@@ -4499,7 +4499,7 @@ namespace SteelsCAM.Tests
                     dialog.KeyTextInput("19");
                     Assert.NotSame(previousCurrency, currency.SelectedItem);
                     Assert.Equal("19", price.Text);
-                    Button restore = form.FindControl<Button>("btnReset");
+                    Button? restore = form.FindControl<Button>("btnReset");
                     _ = restore.Focus();
                     restore.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
@@ -4536,10 +4536,10 @@ namespace SteelsCAM.Tests
                 {
                     Task completion = dialog.ShowDialog(owner);
                     CopyArrayInput form = Assert.IsType<CopyArrayInput>(dialog.Content);
-                    RadioButton rectangular = form.FindControl<RadioButton>("radioAsRectangularArray");
-                    RadioButton polar = form.FindControl<RadioButton>("radioAsPolarArray");
-                    TextBox rows = form.FindControl<TextBox>("txtRowQuantity");
-                    TextBox parts = form.FindControl<TextBox>("txtPartQuantity");
+                    RadioButton? rectangular = form.FindControl<RadioButton>("radioAsRectangularArray");
+                    RadioButton? polar = form.FindControl<RadioButton>("radioAsPolarArray");
+                    TextBox? rows = form.FindControl<TextBox>("txtRowQuantity");
+                    TextBox? parts = form.FindControl<TextBox>("txtPartQuantity");
                     rows.Text = "2";
                     polar.IsChecked = true;
                     polar.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -4793,8 +4793,8 @@ namespace SteelsCAM.Tests
                 host.Show();
                 try
                 {
-                    ScrollViewer fields = form.FindControl<ScrollViewer>("inputFields");
-                    WrapPanel actions = form.FindControl<WrapPanel>("inputActions");
+                    ScrollViewer? fields = form.FindControl<ScrollViewer>("inputFields");
+                    WrapPanel? actions = form.FindControl<WrapPanel>("inputActions");
                     Assert.Equal(1, Grid.GetColumnSpan(fields));
                     Assert.Equal(0, Grid.GetRow(actions));
                     Assert.Equal(1, Grid.GetColumn(actions));
@@ -4826,7 +4826,7 @@ namespace SteelsCAM.Tests
             {
                 string path = Path.Combine(directory.FullName, "sheet" + extension);
                 File.Copy(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "contours.NEST"), path);
-                SheetInfo sheet = SheetHelper.LoadSheet(path);
+                SheetInfo? sheet = SheetHelper.LoadSheet(path);
                 Assert.NotNull(sheet);
                 Assert.NotEmpty(sheet.ActiveLayer.Objects);
                 await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
@@ -4839,7 +4839,7 @@ namespace SteelsCAM.Tests
                     try
                     {
                         selection.PreviewDocument(path);
-                        UcDesktopFolderBrowser browser = (UcDesktopFolderBrowser)selection.FindControl<Border>("fileExplorerHost").Child;
+                        UcDesktopFolderBrowser? browser = (UcDesktopFolderBrowser)selection.FindControl<Border>("fileExplorerHost").Child;
                         await browser.PreviewCompletion.ConfigureAwait(true);
                         host.UpdateLayout();
                         Assert.True(browser.IsEffectivelyVisible);
@@ -4872,7 +4872,7 @@ namespace SteelsCAM.Tests
                 ProtoBufInitializer.Init();
                 string path = Path.Combine(directory.FullName, "sheet.NEST");
                 CamSheetDocument.Create("Sheet", 500, 300).Save(path);
-                SheetInfo sheet = SheetHelper.LoadSheet(path);
+                SheetInfo? sheet = SheetHelper.LoadSheet(path);
                 sheet.FileName = Path.Combine(directory.FullName, "history.CCM");
                 sheet.UndoRedoBuffer = new UndoRedoBuffer();
                 sheet.UndoRedoBuffer.AddCommand(new UndoRedoAddParts([]));
@@ -4939,8 +4939,8 @@ namespace SteelsCAM.Tests
                 {
                     Task completion = dialog.ShowDialog(owner);
                     LoopSettingForm form = Assert.IsType<LoopSettingForm>(dialog.Content);
-                    TextBox length = form.FindControl<TextBox>("txtRadius");
-                    Button ok = form.FindControl<Button>("btnOk");
+                    TextBox? length = form.FindControl<TextBox>("txtRadius");
+                    Button? ok = form.FindControl<Button>("btnOk");
                     form.FindControl<RadioButton>("rbtnStrategy2").IsChecked = true;
                     length.Text = "-1";
                     ok.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -4981,7 +4981,7 @@ namespace SteelsCAM.Tests
                     PresentLoopSettings = form =>
                     {
                         form.FindControl<RadioButton>("rbtnStrategy2").IsChecked = true;
-                        TextBox length = form.FindControl<TextBox>("txtRadius");
+                        TextBox? length = form.FindControl<TextBox>("txtRadius");
                         length.Text = "8";
                         form.SetShortLayout(true);
                         Assert.Equal("8", length.Text);
@@ -5009,8 +5009,8 @@ namespace SteelsCAM.Tests
                 {
                     CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("tr-TR");
                     DisplaySettings display = new() { RenderingMode = SceneRenderingMode.Automatic };
-                    ComboBox ruler = display.FindControl<ComboBox>("cmbRulerStyle");
-                    ComboBox rendering = display.FindControl<ComboBox>("cmbRendering3d");
+                    ComboBox? ruler = display.FindControl<ComboBox>("cmbRulerStyle");
+                    ComboBox? rendering = display.FindControl<ComboBox>("cmbRendering3d");
                     ruler.SelectedIndex = 1;
 
                     CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("ar-AE");

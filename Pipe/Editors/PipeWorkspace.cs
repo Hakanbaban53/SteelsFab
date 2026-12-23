@@ -88,7 +88,7 @@ namespace SteelsCAM.Pipe
                 return false;
             }
 
-            PipeDraft draft = editor switch
+            PipeDraft? draft = editor switch
             {
                 cizimFrm drawing => drawing.CreateDraft(),
                 PipeConnectionEditor connection => connection.CreateDraft(),

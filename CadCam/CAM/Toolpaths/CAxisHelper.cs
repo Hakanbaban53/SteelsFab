@@ -1278,7 +1278,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             }
                             drawObject4 = drawObject5;
                         }
-                        IBevel bevel = BevelShapeHelper.CloneBevelParameters(drawObject4.ShapeParam.Bevel);
+                        IBevel? bevel = BevelShapeHelper.CloneBevelParameters(drawObject4.ShapeParam.Bevel);
                         if (bevel != null)
                         {
                             bevel.IsTemp = true;
@@ -1440,7 +1440,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             }
                             drawObject4 = drawObject5;
                         }
-                        IBevel bevel = BevelShapeHelper.CloneBevelParameters(drawObject4.ShapeParam.Bevel);
+                        IBevel? bevel = BevelShapeHelper.CloneBevelParameters(drawObject4.ShapeParam.Bevel);
                         if (bevel != null)
                         {
                             bevel.IsTemp = true;

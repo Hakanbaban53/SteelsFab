@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam
         private bool? _TrackOrthogonallyOnly = null;
 
         [ProtoMember(15, AsReference = true)]
-        private List<double> _IncrementAngles;
+        private List<double>? _IncrementAngles;
 
         [ProtoMember(17)]
         private bool? _SnapPointEnable = true;

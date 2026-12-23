@@ -50,7 +50,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             int num = wPFCamCanvas.ToolPath.FindLeadPointIndex(iDrawObject_, unitPoint1);
             if (num < 0 && @class.CAMShapeTool_0.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
             {
-                LeadPoint leadPoint = wPFCamCanvas.ToolPath.FindSlicingLeadPoint(@class.CAMShapeTool_0);
+                LeadPoint? leadPoint = wPFCamCanvas.ToolPath.FindSlicingLeadPoint(@class.CAMShapeTool_0);
                 if (leadPoint != null)
                 {
                     num = wPFCamCanvas.ToolPath.IndexOf(leadPoint);

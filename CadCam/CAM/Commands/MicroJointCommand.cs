@@ -101,7 +101,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 return;
             }
-            LeadPoint leadPoint = wPFCamCanvas.ToolPath.FindLeadPoint(closeShapeTool);
+            LeadPoint? leadPoint = wPFCamCanvas.ToolPath.FindLeadPoint(closeShapeTool);
             if (leadPoint == null && closeShapeTool.IsOuterShape)
             {
                 leadPoint = wPFCamCanvas.ToolPath.FindSlicingLeadPoint(@class.CAMShapeTool_0);

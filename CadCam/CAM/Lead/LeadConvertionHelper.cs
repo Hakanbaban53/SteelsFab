@@ -1519,7 +1519,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     double num2 = MeasureLeadChord(idrawObject_0);
                     double num3 = num2 * 5.0 / 6.28;
                     double num4 = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, cutEdgeNotCutEdgeLeadPoint_0.LiPointOnShape);
-                    CloseShapeTool originalSideCloseShape = cutEdgeNotCutEdgeLeadPoint_0.OriginalSideCloseShape;
+                    CloseShapeTool? originalSideCloseShape = cutEdgeNotCutEdgeLeadPoint_0.OriginalSideCloseShape;
                     IDrawObject originalSideObject = cutEdgeNotCutEdgeLeadPoint_0.GetOriginalSideObject(curveTool_0);
                     if (originalSideObject.ObjectType == CommonEnums.eShape.Curve)
                     {
@@ -1553,7 +1553,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     num7 = (1.5 * num) + extraOffsetDistance;
                 }
                 double num10 = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, cutEdgeNotCutEdgeLeadPoint_0.LoPointOnShape);
-                CloseShapeTool originalSideCloseShape2 = cutEdgeNotCutEdgeLeadPoint_0.OriginalSideCloseShape;
+                CloseShapeTool? originalSideCloseShape2 = cutEdgeNotCutEdgeLeadPoint_0.OriginalSideCloseShape;
                 IDrawObject originalSideObject2 = cutEdgeNotCutEdgeLeadPoint_0.GetOriginalSideObject(curveTool_0);
                 if (originalSideObject2.ObjectType == CommonEnums.eShape.Curve)
                 {
@@ -1684,7 +1684,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     double num3 = (num2 * 2.0 * 3.14 / 5.0) + extraOffsetDistance;
                     double num4 = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, cutEdgeNotCutEdgeLeadPoint_0.LiPointOnShape);
                     num4 += 180.0;
-                    CloseShapeTool originalSideCloseShape = cutEdgeNotCutEdgeLeadPoint_0.OriginalSideCloseShape;
+                    CloseShapeTool? originalSideCloseShape = cutEdgeNotCutEdgeLeadPoint_0.OriginalSideCloseShape;
                     IDrawObject originalSideObject = cutEdgeNotCutEdgeLeadPoint_0.GetOriginalSideObject(curveTool_0);
                     if (originalSideObject.ObjectType == CommonEnums.eShape.Curve)
                     {

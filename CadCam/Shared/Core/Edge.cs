@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam
         private RectangleF mBoundingBox = RectangleF.Null;
 
         [ProtoMember(2, AsReference = true)]
-        private LWBoundingBox mlwBoundingBox;
+        private LWBoundingBox? mlwBoundingBox;
 
         [ProtoMember(3)]
         public UnitPoint StartPoint { get; set; }

@@ -154,7 +154,7 @@ namespace SteelsCAM.Pipe
             foreach (PipePreviewBranch branch in branches)
             {
                 PipePreviewBranch[] neighbours = [.. branches.Where(other => other.Key != branch.Key && MayIntersect(branch, other))];
-                Func<Vector3, float> branchEnd = endStation == null ? null : point => endStation(branch, point);
+                Func<Vector3, float>? branchEnd = endStation == null ? null : point => endStation(branch, point);
                 model.Add(Saddle(start, axis, radius, branch.Origin, branch.Axis, branch.Length,
                     branch.Radius, branch.Material, branch.Wall, branch.Key, neighbours, branchEnd));
             }
@@ -191,12 +191,12 @@ namespace SteelsCAM.Pipe
             }
 
             bool sharedJoint = neighbours?.Count > 0;
-            PipeCylinderShell shell = sharedJoint
+            PipeCylinderShell? shell = sharedJoint
                 ? new PipeCylinderShell(branchOrigin, end, branchRadius, wall, neighbours, crossing: true,
                     firstStation: point => Math.Max(0, Contact(point)), lastStation: endStation)
                 : null;
             Vector3 branchOffset = branchAxis * length;
-            Func<Vector3, Vector3> adjustEnd = endStation == null ? null : point =>
+            Func<Vector3, Vector3>? adjustEnd = endStation == null ? null : point =>
             {
                 global::System.Numerics.Vector3 radialPoint = point - branchOffset;
                 return radialPoint + (branchAxis * endStation(radialPoint));

@@ -443,7 +443,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 RemnantMarkTextInfos = stockUsedSheetInfo_0.RemnantMarkingTexts
             };
             SaveRemnantInput saveRemnantInput_ = saveRemnantInput;
-            StockSheetInfo stockSheetInfo = StockHelper.FindStockSheetInfo(sheetInfo_.StockSheetId);
+            StockSheetInfo? stockSheetInfo = StockHelper.FindStockSheetInfo(sheetInfo_.StockSheetId);
             return stockSheetInfo == null
                 ? StockHelper.SaveStockUsedSheet(camCanvas, saveRemnantInput_)
                 : StockHelper.SaveStockUsedSheet(camCanvas, saveRemnantInput_, stockSheetInfo);

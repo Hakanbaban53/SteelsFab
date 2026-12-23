@@ -275,7 +275,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         internal static void Smethod_3(CloseShapeTool closeShapeTool_0, ToolPath toolPath_0)
         {
-            LeadPoint leadPoint = toolPath_0.FindLeadPoint(closeShapeTool_0);
+            LeadPoint? leadPoint = toolPath_0.FindLeadPoint(closeShapeTool_0);
             if (leadPoint != null)
             {
                 _ = toolPath_0.Remove(leadPoint);

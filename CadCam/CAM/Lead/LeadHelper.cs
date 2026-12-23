@@ -2285,7 +2285,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         return false;
                     }
-                    CloseShapeTool originalSideCloseShape = autoOrderedCommonCutLeadPoint.OriginalSideCloseShape;
+                    CloseShapeTool? originalSideCloseShape = autoOrderedCommonCutLeadPoint.OriginalSideCloseShape;
                     NewLeadPointInput newLeadPointInput = new(originalSideCloseShape, autoOrderedCommonCutCloseShapeLeadPoint2.CamShape, [], leadPointValidityInput_0, WarnLeadIntersectsWithNestedShapes, configuration)
                     {
                         OriginalSideCloseShape = autoOrderedCommonCutLeadPoint.OriginalSideCloseShape
@@ -2429,7 +2429,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (tuple != null)
                     {
                         AutoOrderedCommonCutLeadPoint item = tuple.Item1;
-                        CloseShapeTool originalSideCloseShape = item.OriginalSideCloseShape;
+                        CloseShapeTool? originalSideCloseShape = item.OriginalSideCloseShape;
                         NewLeadPointInput newLeadPointInput = new(originalSideCloseShape, autoOrderedCommonCutCloseShapeLeadPoint.CamShape, [], leadPointValidityInput_0, WarnLeadIntersectsWithNestedShapes, configurationSettings)
                         {
                             OriginalSideCloseShape = item.OriginalSideCloseShape
@@ -5147,7 +5147,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         }
                         return Tuple.Create(item1: true, item2: true);
                     }
-                    CloseShapeTool originalSideCloseShape2 = autoOrderedCommonCutLeadPoint_0.OriginalSideCloseShape;
+                    CloseShapeTool? originalSideCloseShape2 = autoOrderedCommonCutLeadPoint_0.OriginalSideCloseShape;
                     if (originalSideCloseShape2 == null)
                     {
                         return result;
@@ -5218,7 +5218,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         }
                         return Tuple.Create(item1: true, item2: true);
                     }
-                    CloseShapeTool originalSideCloseShape2 = autoOrderedCommonCutLeadPoint_0.OriginalSideCloseShape;
+                    CloseShapeTool? originalSideCloseShape2 = autoOrderedCommonCutLeadPoint_0.OriginalSideCloseShape;
                     if (originalSideCloseShape2 == null)
                     {
                         return result;

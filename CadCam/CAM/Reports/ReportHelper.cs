@@ -561,7 +561,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             timeSpan = timeSpan.Add(Smethod32(cuttingSpeed, wpfcamCanvas_0));
             bool flag = false;
             double num9 = num3;
-            List<RemnantTool> originalRemnants = wpfcamCanvas_0.RemnantShapes;
+            List<RemnantTool>? originalRemnants = wpfcamCanvas_0.RemnantShapes;
             if (originalRemnants.IsNullOrEmpty())
             {
                 List<CAMShapeTool> list_3 = [.. sheetInfo_0.ActiveLayer.Objects.OfType<CAMShapeTool>()];
@@ -1443,7 +1443,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 }
                 double num = Utils.CalculatePerimeter(remnantTool);
                 result = result.Add(TimeSpan.FromSeconds(num / double_2));
-                LeadPoint leadPoint = wpfcamCanvas_0.ToolPath.FindLeadPoint(remnantTool);
+                LeadPoint? leadPoint = wpfcamCanvas_0.ToolPath.FindLeadPoint(remnantTool);
                 if (leadPoint != null)
                 {
                     int num2 = wpfcamCanvas_0.ToolPath.IndexOf(leadPoint);

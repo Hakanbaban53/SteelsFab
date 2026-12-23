@@ -548,7 +548,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
                 else if (isNesting)
                 {
-                    SheetInfo sheet = await Task.Run(() => SheetHelper.LoadSheet(filePath), token).ConfigureAwait(true);
+                    SheetInfo? sheet = await Task.Run(() => SheetHelper.LoadSheet(filePath), token).ConfigureAwait(true);
                     if (token.IsCancellationRequested)
                     {
                         return;

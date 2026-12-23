@@ -478,7 +478,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             List<string> list2 = [];
             foreach (IDrawObject item in list_0)
             {
-                IDrawObject topBevelObject = item.BevelObjects.TopBevelObject;
+                IDrawObject? topBevelObject = item.BevelObjects.TopBevelObject;
                 List<IDrawObject> topBevelAttachedObjects = item.BevelObjects.TopBevelAttachedObjects;
                 if (topBevelObject != null && !list2.Contains(topBevelObject.Id))
                 {
@@ -507,7 +507,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             List<string> list2 = [];
             foreach (IDrawObject item in list_0)
             {
-                IDrawObject bottomBevelObject = item.BevelObjects.BottomBevelObject;
+                IDrawObject? bottomBevelObject = item.BevelObjects.BottomBevelObject;
                 List<IDrawObject> bottomBevelAttachedObjects = item.BevelObjects.BottomBevelAttachedObjects;
                 if (bottomBevelObject != null && !list2.Contains(bottomBevelObject.Id))
                 {
@@ -554,7 +554,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return;
             }
-            IBevel bevel = drawObject.ShapeParam.Bevel;
+            IBevel? bevel = drawObject.ShapeParam.Bevel;
             List<IDrawObject> drawingObjects = closeShapeTool_0.CloseShapeParam.DrawingObjects;
             foreach (IDrawObject item in drawingObjects)
             {

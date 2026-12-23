@@ -156,7 +156,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         private bool Method2(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0)
         {
             MSelectedLeadPoints = [selectedLeadPoint_0];
-            CAMShapeTool camShape = selectedLeadPoint_0.OriginalLeadPoint.CamShape;
+            CAMShapeTool? camShape = selectedLeadPoint_0.OriginalLeadPoint.CamShape;
             if (camShape == null || selectedLeadPoint_0.OriginalLeadPoint.OriginalDrawObject is not { } originalContour)
             {
                 return false;
@@ -199,7 +199,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 return;
             }
-            CAMShapeTool camshapeTool_0 = MSelectedLeadPoints.First().OriginalLeadPoint.CamShape;
+            CAMShapeTool? camshapeTool_0 = MSelectedLeadPoints.First().OriginalLeadPoint.CamShape;
             if (camshapeTool_0 == null)
             {
                 return;
@@ -265,7 +265,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     SelectedLeadPoint selectedLeadPoint = MSelectedLeadPoints[i];
                     if (i > 0)
                     {
-                        CAMShapeTool camShape = selectedLeadPoint.OriginalLeadPoint.CamShape;
+                        CAMShapeTool? camShape = selectedLeadPoint.OriginalLeadPoint.CamShape;
                         camShape.UpdateMeasurementsAndLocation();
                         UnitPoint centerOfGravityPoint = camShape.CenterOfGravityPoint;
                         UnitPoint unitPoint = UnitPoint.Empty;

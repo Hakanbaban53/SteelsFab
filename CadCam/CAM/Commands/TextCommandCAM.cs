@@ -786,7 +786,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             wPFCamCanvas.DeleteTextMarkShape(textMarkTool, bool12: true);
             foreach (CloseShapeTool textMarkCloseShape in textMarkTool.TextMarkToolParam.TextMarkCloseShapes)
             {
-                LeadPoint leadPoint = wPFCamCanvas.ToolPath.FindLeadPoint(textMarkCloseShape);
+                LeadPoint? leadPoint = wPFCamCanvas.ToolPath.FindLeadPoint(textMarkCloseShape);
                 if (leadPoint != null)
                 {
                     _ = wPFCamCanvas.ToolPath.Remove(leadPoint);

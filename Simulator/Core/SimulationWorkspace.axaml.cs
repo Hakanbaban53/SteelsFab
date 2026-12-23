@@ -27,7 +27,7 @@ namespace SteelsCAM.Simulator
         internal SimulationController Controller { get; private set; }
         internal SimulationDocument Document { get; private set; }
         internal event Action<bool> LayoutModeChanged;
-        private Func<string, string, Task> shareDocument;
+        private Func<string, string, Task>? shareDocument;
 
         internal void SetShareHandler(Func<string, string, Task> handler)
         {

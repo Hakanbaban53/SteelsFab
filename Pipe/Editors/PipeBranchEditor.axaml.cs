@@ -255,7 +255,7 @@ namespace SteelsCAM.Pipe
 
         private async Task CopyCells(bool cut)
         {
-            IClipboard clipboard = TopLevel.GetTopLevel(this)?.Clipboard;
+            IClipboard? clipboard = TopLevel.GetTopLevel(this)?.Clipboard;
             if (clipboard == null || !BranchDimensions.CommitEdit() || BranchDimensions.SelectedItem is not ObservableCollection<string> active)
             {
                 return;
@@ -290,7 +290,7 @@ namespace SteelsCAM.Pipe
 
         private async Task PasteCells()
         {
-            IClipboard clipboard = TopLevel.GetTopLevel(this)?.Clipboard;
+            IClipboard? clipboard = TopLevel.GetTopLevel(this)?.Clipboard;
             if (clipboard == null || BranchDimensions.SelectedItem is not ObservableCollection<string> origin ||
                 !BranchDimensions.CommitEdit())
             {

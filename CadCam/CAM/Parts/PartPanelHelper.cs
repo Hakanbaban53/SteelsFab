@@ -581,7 +581,7 @@ namespace SteelsCAM.CadCam
                     }
                     else if (partInfo.ParentParts == null)
                     {
-                        IDrawObject drawObject = cAMShapeTool.Offset(double0 / 2.0, isInsideOffset: true, (CloseShapeTool)cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().Clone());
+                        IDrawObject? drawObject = cAMShapeTool.Offset(double0 / 2.0, isInsideOffset: true, (CloseShapeTool)cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().Clone());
                         if (drawObject != null)
                         {
                             list3.AddRange((drawObject as CAMShapeTool).GetDrawingObjects());

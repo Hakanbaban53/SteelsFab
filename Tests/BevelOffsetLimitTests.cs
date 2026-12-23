@@ -71,7 +71,7 @@ namespace SteelsCAM.Tests
                 LineTool.GetLine(new LineParameter(upperRight, upperLeft)),
                 LineTool.GetLine(new LineParameter(upperLeft, start))
             ]);
-            CloseShapeTool hole = CloseShapeTool.CreateCloseShapeFromShapes([
+            CloseShapeTool? hole = CloseShapeTool.CreateCloseShapeFromShapes([
                 CircleTool.GetCircle(new CircleParameter(new UnitPoint(8, 6), 2))
             ]);
             CAMShapeTool part = new([outer, hole], null, null);

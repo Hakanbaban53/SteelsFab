@@ -555,7 +555,7 @@ namespace SteelsCAM.CadCam
             }
             LstOriginals = list;
             LstCopy = [.. list];
-            List<CompositeDimensionTool> allDimensionShapes = Canvas.GetAllDimensionShapes();
+            List<CompositeDimensionTool>? allDimensionShapes = Canvas.GetAllDimensionShapes();
             if (!allDimensionShapes.IsNullOrEmpty())
             {
                 HashSet<CompositeDimensionTool> dictionary = [];
@@ -624,7 +624,7 @@ namespace SteelsCAM.CadCam
                 return;
             }
             LstCopy = list;
-            List<CompositeDimensionTool> allDimensionShapes = Canvas.GetAllDimensionShapes();
+            List<CompositeDimensionTool>? allDimensionShapes = Canvas.GetAllDimensionShapes();
             if (!allDimensionShapes.IsNullOrEmpty())
             {
                 HashSet<CompositeDimensionTool> dictionary = [];
@@ -1641,7 +1641,7 @@ namespace SteelsCAM.CadCam
             UnitPoint unitPoint = unitPoint_3;
             UnitPoint unitPoint2 = new(0.0, 0.0);
             CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer();
-            CloseShapeTool offsettedPart = camshapeTool_0.OffsettedPart;
+            CloseShapeTool? offsettedPart = camshapeTool_0.OffsettedPart;
             while (!flag)
             {
                 flag = true;

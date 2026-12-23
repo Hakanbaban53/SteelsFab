@@ -5,11 +5,11 @@ namespace SteelsCAM.CadCam.RotatingCalipers
 {
     public class CCOMBB
     {
-        private List<UnitPoint> list_0;
+        private List<UnitPoint>? list_0;
 
         private double double_0;
 
-        private List<UnitPoint> list_1;
+        private List<UnitPoint>? list_1;
 
         private readonly int int_0 = 15;
 
