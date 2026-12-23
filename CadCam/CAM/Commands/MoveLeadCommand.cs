@@ -233,7 +233,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         UnitPoint unitPoint_2 = LeadHelper.Smethod124(camshapeTool_0, leadPoint.RequireCamShape(), centerOfGravityPoint, unitPoint_1, unitPoint, unitPoint2, unitPoint3, unitPoint4, num);
                         if (idrawObject_0 is CloseShapeTool)
                         {
-                            _ = Method2(wpfcamCanvas_0, leadPoint.RequireCamShape(), leadPoint.RequireOriginalDrawObject(), unitPoint_2, bool_3, ref leadPointValidityInput.IsCheckIntersectionWithOtherShapes);
+                            _ = Method2(wpfcamCanvas_0, leadPoint.RequireCamShape(), leadPoint.OriginalDrawObject, unitPoint_2, bool_3, ref leadPointValidityInput.IsCheckIntersectionWithOtherShapes);
                         }
                         if (list != null)
                         {

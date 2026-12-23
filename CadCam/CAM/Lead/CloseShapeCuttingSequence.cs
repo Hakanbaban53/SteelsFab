@@ -86,7 +86,7 @@ namespace SteelsCAM.CadCam
         {
             if (camshapeTool0 != null)
             {
-                SetCloseShapeCuttingSequence(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), ienumerable0);
+                SetCloseShapeCuttingSequence(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer, ienumerable0);
                 camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects.ForEach(closeShapeTool_0 =>
                 {
                     SetCloseShapeCuttingSequence(closeShapeTool_0, ienumerable0);

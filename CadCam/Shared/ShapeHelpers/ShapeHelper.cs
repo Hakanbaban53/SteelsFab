@@ -9900,7 +9900,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 case CAMShapeTool camShape when camShape.ObjectType == CommonEnums.eShape.CAMShape:
                     {
                         CAMShapeTool cAMShapeTool = camShape;
-                        IDrawObject? drawObject = Smethod108(unitPoint0, cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer());
+                        IDrawObject? drawObject = Smethod108(unitPoint0, cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer);
                         if (drawObject != null)
                         {
                             return drawObject;

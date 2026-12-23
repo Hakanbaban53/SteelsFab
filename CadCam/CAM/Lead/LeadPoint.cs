@@ -241,7 +241,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             get => m_LeadObjectFlyCut; set => m_LeadObjectFlyCut = value;
         }
 
-        public static void UpdateLeadObjectLength(LeadPoint leadPoint0, IDrawObject idrawObject0, bool bool0)
+        public static void UpdateLeadObjectLength(LeadPoint leadPoint0, IDrawObject? idrawObject0, bool bool0)
         {
             ArgumentNullException.ThrowIfNull(leadPoint0);
             double? length = GetLeadObjectLength(idrawObject0);

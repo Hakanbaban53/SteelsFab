@@ -765,7 +765,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                         Y = originPoint.YWhole
                                     };
                                     empty2 = FormatEdgeBevel(leadInObject, double_6, bevelCuttingType_);
-                                    _ = stringBuilder_2.AppendLine(Smethod6(unitPoint_2, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint2.LeadInArcCenterPoint, ref unitPoint_3) + ((EssiHelper.GetLeadArcDirection(leadPoint2.RequireLeadInObject()) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
+                                    _ = stringBuilder_2.AppendLine(Smethod6(unitPoint_2, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint2.LeadInArcCenterPoint, ref unitPoint_3) + ((EssiHelper.GetLeadArcDirection(leadPoint2.LeadInObject) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
                                 }
                             }
                             else if (!leadPoint2.LeadInPoint.EqualsInPrecision4(originPoint))
@@ -784,7 +784,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                     Y = originPoint.YWhole
                                 };
                                 empty2 = FormatEdgeBevel(leadInObject, double_6, bevelCuttingType_);
-                                _ = stringBuilder_2.AppendLine(Smethod6(unitPoint_2, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint2.LeadInArcCenterPoint, ref unitPoint_4) + ((EssiHelper.GetLeadArcDirection(leadPoint2.RequireLeadInObject()) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
+                                _ = stringBuilder_2.AppendLine(Smethod6(unitPoint_2, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint2.LeadInArcCenterPoint, ref unitPoint_4) + ((EssiHelper.GetLeadArcDirection(leadPoint2.LeadInObject) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
                             }
                         }
                         else if (!leadPoint2.LeadInPoint.EqualsInPrecision4(originPoint))
@@ -1105,7 +1105,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                                 Y = originPoint.YWhole
                                             };
                                             empty2 = FormatEdgeBevel(leadPoint2.LeadOutObject, double_5, bevelCuttingType);
-                                            _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint2.LeadOutArcCenterPoint, ref unitPoint_9) + ((EssiHelper.GetLeadArcDirection(leadPoint2.RequireLeadOutObject()) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
+                                            _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint2.LeadOutArcCenterPoint, ref unitPoint_9) + ((EssiHelper.GetLeadArcDirection(leadPoint2.LeadOutObject) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
                                         }
                                     }
                                     else if (leadPoint2.LeadOutLength > 0.0)
@@ -1129,7 +1129,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                             Y = originPoint.YWhole
                                         };
                                         empty2 = FormatEdgeBevel(leadPoint2.LeadOutObject, double_5, bevelCuttingType);
-                                        _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint2.LeadOutArcCenterPoint, ref unitPoint_10) + ((EssiHelper.GetLeadArcDirection(leadPoint2.RequireLeadOutObject()) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
+                                        _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint2.LeadOutArcCenterPoint, ref unitPoint_10) + ((EssiHelper.GetLeadArcDirection(leadPoint2.LeadOutObject) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
                                     }
                                 }
                                 else if (leadPoint2.LeadOutLength > 0.0)
@@ -2888,7 +2888,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                 X = originPoint.XWhole,
                                 Y = originPoint.YWhole
                             };
-                            _ = stringBuilder3.AppendLine(Smethod6(unitPoint_2, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadInArcCenterPoint, ref unitPoint_3) + ((EssiHelper.GetLeadArcDirection(leadPoint.RequireLeadInObject()) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
+                            _ = stringBuilder3.AppendLine(Smethod6(unitPoint_2, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadInArcCenterPoint, ref unitPoint_3) + ((EssiHelper.GetLeadArcDirection(leadPoint.LeadInObject) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
                         }
                     }
                     else if (!leadPoint.LeadInPoint.EqualsInPrecision4(originPoint))
@@ -2905,7 +2905,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             X = originPoint.XWhole,
                             Y = originPoint.YWhole
                         };
-                        _ = stringBuilder3.AppendLine(Smethod6(unitPoint_2, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadInArcCenterPoint, ref unitPoint_4) + ((EssiHelper.GetLeadArcDirection(leadPoint.RequireLeadInObject()) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
+                        _ = stringBuilder3.AppendLine(Smethod6(unitPoint_2, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadInArcCenterPoint, ref unitPoint_4) + ((EssiHelper.GetLeadArcDirection(leadPoint.LeadInObject) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
                     }
                 }
                 else if (!leadPoint.LeadInPoint.EqualsInPrecision4(originPoint))
@@ -3011,7 +3011,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                         X = originPoint.XWhole,
                                         Y = originPoint.YWhole
                                     };
-                                    _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadOutArcCenterPoint, ref unitPoint_9) + ((EssiHelper.GetLeadArcDirection(leadPoint.RequireLeadOutObject()) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
+                                    _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadOutArcCenterPoint, ref unitPoint_9) + ((EssiHelper.GetLeadArcDirection(leadPoint.LeadOutObject) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
                                 }
                             }
                             else if (leadPoint.LeadOutLength > 0.0)
@@ -3032,7 +3032,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                     X = originPoint.XWhole,
                                     Y = originPoint.YWhole
                                 };
-                                _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadOutArcCenterPoint, ref unitPoint_10) + ((EssiHelper.GetLeadArcDirection(leadPoint.RequireLeadOutObject()) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
+                                _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadOutArcCenterPoint, ref unitPoint_10) + ((EssiHelper.GetLeadArcDirection(leadPoint.LeadOutObject) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
                             }
                         }
                         else if (leadPoint.LeadOutLength > 0.0)
@@ -3146,7 +3146,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                 X = originPoint.XWhole,
                                 Y = originPoint.YWhole
                             };
-                            _ = stringBuilder3.AppendLine(Smethod6(unitPoint_2, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadInArcCenterPoint, ref unitPoint_3) + ((EssiHelper.GetLeadArcDirection(leadPoint.RequireLeadInObject()) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + text);
+                            _ = stringBuilder3.AppendLine(Smethod6(unitPoint_2, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadInArcCenterPoint, ref unitPoint_3) + ((EssiHelper.GetLeadArcDirection(leadPoint.LeadInObject) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + text);
                         }
                     }
                     else if (!leadPoint.LeadInPoint.EqualsInPrecision4(originPoint))
@@ -3163,7 +3163,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             X = originPoint.XWhole,
                             Y = originPoint.YWhole
                         };
-                        _ = stringBuilder3.AppendLine(Smethod6(unitPoint_2, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadInArcCenterPoint, ref unitPoint_4) + ((EssiHelper.GetLeadArcDirection(leadPoint.RequireLeadInObject()) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + text);
+                        _ = stringBuilder3.AppendLine(Smethod6(unitPoint_2, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadInArcCenterPoint, ref unitPoint_4) + ((EssiHelper.GetLeadArcDirection(leadPoint.LeadInObject) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + text);
                     }
                 }
                 else if (!leadPoint.LeadInPoint.EqualsInPrecision4(originPoint))
@@ -3276,7 +3276,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                         X = originPoint.XWhole,
                                         Y = originPoint.YWhole
                                     };
-                                    _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadOutArcCenterPoint, ref unitPoint_9) + ((EssiHelper.GetLeadArcDirection(leadPoint.RequireLeadOutObject()) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + text);
+                                    _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadOutArcCenterPoint, ref unitPoint_9) + ((EssiHelper.GetLeadArcDirection(leadPoint.LeadOutObject) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + text);
                                 }
                             }
                             else if (leadPoint.LeadOutLength > 0.0)
@@ -3297,7 +3297,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                     X = originPoint.XWhole,
                                     Y = originPoint.YWhole
                                 };
-                                _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadOutArcCenterPoint, ref unitPoint_10) + ((EssiHelper.GetLeadArcDirection(leadPoint.RequireLeadOutObject()) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + text);
+                                _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadOutArcCenterPoint, ref unitPoint_10) + ((EssiHelper.GetLeadArcDirection(leadPoint.LeadOutObject) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + text);
                             }
                         }
                         else if (leadPoint.LeadOutLength > 0.0)

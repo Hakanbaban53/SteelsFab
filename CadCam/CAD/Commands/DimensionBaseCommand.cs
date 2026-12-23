@@ -151,7 +151,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                     case CAMShapeTool camShape when camShape.ObjectType == CommonEnums.eShape.CAMShape:
                         {
                             CAMShapeTool cAMShapeTool = camShape;
-                            IDrawObject? drawObject = Method_1(unitPoint1, cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer(), wpfcommonCanvas1);
+                            IDrawObject? drawObject = Method_1(unitPoint1, cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, wpfcommonCanvas1);
                             if (drawObject != null)
                             {
                                 return drawObject;

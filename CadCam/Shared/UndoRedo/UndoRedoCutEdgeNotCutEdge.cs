@@ -78,7 +78,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 CloseShapeTool? result = null;
                 if (cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().Id == string_1)
                 {
-                    result = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer();
+                    result = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
                 }
                 else if (cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Any(closeShapeTool_0 => closeShapeTool_0.Id == string_1))
                 {

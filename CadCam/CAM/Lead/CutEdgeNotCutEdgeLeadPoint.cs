@@ -104,7 +104,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 ShapeHelper.ReverseShapes(ref list_);
             }
-            NewLeadPointInput newLeadPointInput_1 = new(targetCloseShape, newLeadPointInput0.RequireTargetCamShape(), newLeadPointInput0.NestedShapesOrEmpty, newLeadPointInput0.Validity, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.Configuration)
+            NewLeadPointInput newLeadPointInput_1 = new(targetCloseShape, newLeadPointInput0.TargetCamShape, newLeadPointInput0.NestedShapesOrEmpty, newLeadPointInput0.Validity, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.Configuration)
             {
                 OriginalSideCloseShape = newLeadPointInput0.OriginalSideCloseShape,
                 BevelType = Type

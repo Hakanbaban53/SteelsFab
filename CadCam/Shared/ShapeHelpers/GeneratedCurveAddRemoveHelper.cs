@@ -252,7 +252,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         public static void RemoveGeneratedCurves(CAMShapeTool camshapeTool0)
         {
             ArgumentNullException.ThrowIfNull(camshapeTool0);
-            RemoveGeneratedCurves(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer());
+            RemoveGeneratedCurves(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
             camshapeTool0.InvalidateOverlayGeometry();
         }
 

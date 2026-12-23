@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             foreach (CAMShapeTool item in selectedCAMShapes)
             {
                 Method_1(wPFCamCanvas, item);
-                if (item.CommoncutGroupId == CommonConstants.DefaultCommonCutGroupId && !BevelShapeHelper.HasBevelParameters(item.CAMShapeParam.RequireClosedShapeOuterLayer()))
+                if (item.CommoncutGroupId == CommonConstants.DefaultCommonCutGroupId && !BevelShapeHelper.HasBevelParameters(item.CAMShapeParam.ClosedShapeOuterLayer))
                 {
                     List<IDrawObject> list_ = item.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.CloneWithSameId();
                     _ = new CommonCutBySelectionCommand()
@@ -165,7 +165,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             foreach (CAMShapeTool item in selectedCAMShapes)
             {
                 Method5(wPFCamCanvas, item);
-                if (item.CommoncutGroupId == CommonConstants.DefaultCommonCutGroupId && !BevelShapeHelper.HasBevelParameters(item.CAMShapeParam.RequireClosedShapeOuterLayer()))
+                if (item.CommoncutGroupId == CommonConstants.DefaultCommonCutGroupId && !BevelShapeHelper.HasBevelParameters(item.CAMShapeParam.ClosedShapeOuterLayer))
                 {
                     List<IDrawObject> list_ = item.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.CloneWithSameId();
                     _ = new CommonCutBySelectionCommand()

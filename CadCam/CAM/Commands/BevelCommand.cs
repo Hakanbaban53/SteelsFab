@@ -162,7 +162,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 int_1 = 0;
                 IDrawObject idrawObject_0 = camCanvas.DataModel.SelectedObjects.Last();
                 CloseShapeTool? closeShapeTool = null;
-                closeShapeTool = (!cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Contains(idrawObject_0)) ? cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault(closeShapeTool2 => closeShapeTool2.CloseShapeParam.DrawingObjects.Contains(idrawObject_0)) : cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer();
+                closeShapeTool = (!cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Contains(idrawObject_0)) ? cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault(closeShapeTool2 => closeShapeTool2.CloseShapeParam.DrawingObjects.Contains(idrawObject_0)) : cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
                 if (closeShapeTool != null)
                 {
                     closeShapeCuttingSequence = closeShapeTool.CloseShapeCuttingSequence;
@@ -515,7 +515,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
             CloseShapeTool? topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
             CloseShapeTool? bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
-            if (BevelShapeHelper.HasAnyBevelCloseShape(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer()))
+            if (BevelShapeHelper.HasAnyBevelCloseShape(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer))
             {
                 bool_3 = true;
             }

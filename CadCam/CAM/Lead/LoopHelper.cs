@@ -1933,7 +1933,7 @@ namespace SteelsCAM.CadCam
                 {
                     continue;
                 }
-                List<LeadPoint>? list2 = Smethod51(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer());
+                List<LeadPoint>? list2 = Smethod51(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer);
                 if (list2 == null)
                 {
                     continue;
@@ -1944,7 +1944,7 @@ namespace SteelsCAM.CadCam
                     {
                         continue;
                     }
-                    List<LeadPoint>? list3 = Smethod51(item.CAMShapeParam.RequireClosedShapeOuterLayer());
+                    List<LeadPoint>? list3 = Smethod51(item.CAMShapeParam.ClosedShapeOuterLayer);
                     if (list3 == null)
                     {
                         List<CAMShapeTool> list4 = [item];
@@ -2376,7 +2376,7 @@ namespace SteelsCAM.CadCam
                 {
                     foreach (CAMShapeTool item4 in list4)
                     {
-                        List<LeadPoint>? list5 = Smethod51(item4.CAMShapeParam.RequireClosedShapeOuterLayer());
+                        List<LeadPoint>? list5 = Smethod51(item4.CAMShapeParam.ClosedShapeOuterLayer);
                         if (list5 == null)
                         {
                             List<CAMShapeTool> list6 = [item4];

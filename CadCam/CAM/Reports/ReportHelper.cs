@@ -1185,7 +1185,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
         private static TimeSpan Smethod20(double double_2, SinglePartInfo singlePartInfo_0)
         {
             return singlePartInfo_0.RealPart is CAMShapeTool camShape
-                ? Smethod27(CommonEnums.eOperationMode.Cutting, double_2, camShape.CAMShapeParam.RequireClosedShapeOuterLayer())
+                ? Smethod27(CommonEnums.eOperationMode.Cutting, double_2, camShape.CAMShapeParam.ClosedShapeOuterLayer)
                 : TimeSpan.Zero;
         }
 
@@ -1881,7 +1881,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             string text = string.Empty;
             if (camshapeTool_0 != null && camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer != null)
             {
-                CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer();
+                CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
                 UnitPoint unitPoint_0 = closedShapeOuterLayer.CenterOfGravityPoint;
                 if (closedShapeOuterLayer.CloseShapeParam.DrawingObjects.Count == 1 && closedShapeOuterLayer.CloseShapeParam.DrawingObjects[0] is CircleTool circleTool)
                 {

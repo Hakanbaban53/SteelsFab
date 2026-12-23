@@ -174,10 +174,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         LeadPoint leadPoint = _originalDrawingObjects[item.RequireOriginalDrawObject().Id];
                         if (leadPoint is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint)
                         {
-                            CloseShapeTool closeShapeTool = item.RequireOriginalDrawObject() as CloseShapeTool ?? throw new LeadPointFailedException();
+                            CloseShapeTool closeShapeTool = item.OriginalDrawObject as CloseShapeTool ?? throw new LeadPointFailedException();
                             foreach (LastCutEdgeLeadPoint lastCutEdgeLeadPoint in lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints)
                             {
-                                CloseShapeTool closeShapeTool2 = lastCutEdgeLeadPoint.RequireOriginalDrawObject() as CloseShapeTool ?? throw new LeadPointFailedException();
+                                CloseShapeTool closeShapeTool2 = lastCutEdgeLeadPoint.OriginalDrawObject as CloseShapeTool ?? throw new LeadPointFailedException();
                                 switch (item.Type)
                                 {
                                     case BevelCuttingType.Side:
@@ -221,7 +221,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 LeadPoint? leadPoint2 = FindLeadPointByCloseShapeID(bevelCloseShapeLeadPoint.RequireOriginalSideCloseShape().Id, BevelCuttingType.Side);
                 if (leadPoint2 is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint2)
                 {
-                    CloseShapeTool closeShapeTool3 = item.RequireOriginalDrawObject() as CloseShapeTool ?? throw new LeadPointFailedException();
+                    CloseShapeTool closeShapeTool3 = item.OriginalDrawObject as CloseShapeTool ?? throw new LeadPointFailedException();
                     bool flag2 = LeadPoint.Smethod_3(lastCutCloseShapeLeadPoint2.OriginalSideCloseShape);
                     switch (item.Type)
                     {
@@ -316,7 +316,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             Smethod0(item);
             if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam) && (item is BevelCloseShapeLeadPoint || item is CutEdgeNotCutEdgeCloseShapeLeadPoint))
             {
-                CloseShapeTool originalCloseShape = item.RequireOriginalDrawObject() as CloseShapeTool ?? throw new LeadPointFailedException();
+                CloseShapeTool originalCloseShape = item.OriginalDrawObject as CloseShapeTool ?? throw new LeadPointFailedException();
                 originalCloseShape.LeadPoint = GetleadPointFromDictionary(item);
             }
             if (ParentCamCanvas != null && UndoRedoBuffer.CanCapture)
@@ -853,7 +853,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 return null;
             }
             List<LeadPoint> list = [];
-            list.AddRange(GetLeadPoints(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer()) ?? []);
+            list.AddRange(GetLeadPoints(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer) ?? []);
             List<CloseShapeTool> closedShapeInnerObjects = camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects;
             foreach (CloseShapeTool item in closedShapeInnerObjects)
             {
@@ -912,7 +912,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             if (leadPoint_0 is (CloseShapeLeadPoint or MarkingShapeLeadPoint) and not GroupedCommonCutLeadPoint)
             {
-                CloseShapeTool closeShape = leadPoint_0.RequireOriginalDrawObject() as CloseShapeTool
+                CloseShapeTool closeShape = leadPoint_0.OriginalDrawObject as CloseShapeTool
                     ?? throw new LeadPointFailedException();
                 closeShape.LeadPoint = leadPoint_0;
                 if (leadPoint_0 is OuterCloseShapeLeadPoint && leadPoint_0.CamShape != null)
@@ -922,14 +922,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             if (leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint)
             {
-                CloseShapeTool closeShape = leadPoint_0.RequireOriginalDrawObject() as CloseShapeTool
+                CloseShapeTool closeShape = leadPoint_0.OriginalDrawObject as CloseShapeTool
                     ?? throw new LeadPointFailedException();
                 closeShape.LeadPoint = leadPoint_0;
                 leadPoint_0.RequireCamShape().InvalidateOverlayGeometry();
             }
             if (leadPoint_0 is BevelCloseShapeLeadPoint or LastCutCloseShapeLeadPoint or MicroJointCloseShapeLeadPoint or CutEdgeNotCutEdgeCloseShapeLeadPoint or OuterCloseShapeLeadPoint)
             {
-                CloseShapeTool originalCloseShape = leadPoint_0.RequireOriginalDrawObject() as CloseShapeTool
+                CloseShapeTool originalCloseShape = leadPoint_0.OriginalDrawObject as CloseShapeTool
                     ?? throw new InvalidOperationException("A close-shape lead point must reference a closed shape.");
                 if (leadPoint_0 is BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint)
                 {
@@ -959,7 +959,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             if (leadPoint_0 is (CloseShapeLeadPoint or MarkingShapeLeadPoint) and not GroupedCommonCutLeadPoint)
             {
-                CloseShapeTool closeShape = leadPoint_0.RequireOriginalDrawObject() as CloseShapeTool
+                CloseShapeTool closeShape = leadPoint_0.OriginalDrawObject as CloseShapeTool
                     ?? throw new LeadPointFailedException();
                 closeShape.LeadPoint = null;
                 if (leadPoint_0 is OuterCloseShapeLeadPoint && leadPoint_0.CamShape != null)
@@ -969,14 +969,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             if (leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint)
             {
-                CloseShapeTool closeShape = leadPoint_0.RequireOriginalDrawObject() as CloseShapeTool
+                CloseShapeTool closeShape = leadPoint_0.OriginalDrawObject as CloseShapeTool
                     ?? throw new LeadPointFailedException();
                 closeShape.LeadPoint = null;
                 leadPoint_0.RequireCamShape().InvalidateOverlayGeometry();
             }
             if (leadPoint_0 is BevelCloseShapeLeadPoint or LastCutCloseShapeLeadPoint or MicroJointCloseShapeLeadPoint or CutEdgeNotCutEdgeCloseShapeLeadPoint or OuterCloseShapeLeadPoint)
             {
-                CloseShapeTool originalCloseShape = leadPoint_0.RequireOriginalDrawObject() as CloseShapeTool
+                CloseShapeTool originalCloseShape = leadPoint_0.OriginalDrawObject as CloseShapeTool
                     ?? throw new InvalidOperationException("A close-shape lead point must reference a closed shape.");
                 if (leadPoint_0 is BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint)
                 {

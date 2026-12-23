@@ -166,7 +166,7 @@ namespace SteelsCAM.CadCam.CAM.Rendering
             }
             if (list.Count != 0)
             {
-                List<IDrawObject>? list5 = Method24(camShape.CAMShapeParam.RequireClosedShapeOuterLayer());
+                List<IDrawObject>? list5 = Method24(camShape.CAMShapeParam.ClosedShapeOuterLayer);
                 if (list5 != null && list5.Count != 0)
                 {
                     list4.AddRange(list5);

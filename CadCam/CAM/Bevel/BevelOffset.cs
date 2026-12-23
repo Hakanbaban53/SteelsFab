@@ -48,9 +48,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             IsBottomBevelProper = false;
             ArgumentNullException.ThrowIfNull(camshapeTool0);
             camshapeTool0.NeedToPreviewBevel = false;
-            GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer());
-            BevelShapeHelper.Smethod20(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer());
-            if (!Smethod_0(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), bool3, camshapeTool0.UniqueID, bool4))
+            GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
+            BevelShapeHelper.Smethod20(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
+            if (!Smethod_0(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer, bool3, camshapeTool0.UniqueID, bool4))
             {
                 return false;
             }

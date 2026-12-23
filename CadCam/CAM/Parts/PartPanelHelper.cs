@@ -26,7 +26,7 @@ namespace SteelsCAM.CadCam
                 CAMShapeTool? cAMShapeTool = camshapeTool0;
                 if (bool0)
                 {
-                    cAMShapeTool = (camshapeTool1 != null) ? ((CAMShapeTool)camshapeTool1.Clone()) : (camshapeTool0.Offset(configuration.CuttingOffset / 2.0, isInsideOffset: false, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer()) as CAMShapeTool);
+                    cAMShapeTool = (camshapeTool1 != null) ? ((CAMShapeTool)camshapeTool1.Clone()) : (camshapeTool0.Offset(configuration.CuttingOffset / 2.0, isInsideOffset: false, camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer) as CAMShapeTool);
                 }
                 if (cAMShapeTool == null)
                 {
@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam
                 CAMShapeTool cAMShapeTool = camshapeTool0;
                 if (bool0)
                 {
-                    cAMShapeTool = (CAMShapeTool)camshapeTool0.Offset(configuration.CuttingOffset / 2.0, isInsideOffset: false, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer());
+                    cAMShapeTool = (CAMShapeTool)camshapeTool0.Offset(configuration.CuttingOffset / 2.0, isInsideOffset: false, camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
                 }
                 if (cAMShapeTool == null)
                 {

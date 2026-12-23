@@ -301,10 +301,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 return default;
             }
             RectangleF rectangleF = camshapeTool0.BoundingBox;
-            if (BevelShapeHelper.HasBevelCloseShape(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), BevelCuttingType.Bottom))
+            if (BevelShapeHelper.HasBevelCloseShape(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer, BevelCuttingType.Bottom))
             {
                 rectangleF = camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape.BoundingBox;
-                if (BevelShapeHelper.IsBevelAppliedOnEdges(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer()))
+                if (BevelShapeHelper.IsBevelAppliedOnEdges(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer))
                 {
                     rectangleF = RectangleF.Union(rectangleF, camshapeTool0.BoundingBox);
                 }
@@ -315,10 +315,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         public static RectangleLight GetBoundingRectangleLightIncludingBevel(CAMShapeTool camshapeTool0)
         {
             ArgumentNullException.ThrowIfNull(camshapeTool0);
-            if (BevelShapeHelper.HasBevelCloseShape(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), BevelCuttingType.Bottom))
+            if (BevelShapeHelper.HasBevelCloseShape(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer, BevelCuttingType.Bottom))
             {
                 RectangleLight rectangleLight = GetBoundingRectangleLight(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape.CloseShapeParam.DrawingObjects);
-                if (BevelShapeHelper.IsBevelAppliedOnEdges(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer()))
+                if (BevelShapeHelper.IsBevelAppliedOnEdges(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer))
                 {
                     RectangleLight boundingRectangleLight = GetBoundingRectangleLight(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
                     rectangleLight = RectangleLight.Union(rectangleLight, boundingRectangleLight);
@@ -335,10 +335,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             foreach (CAMShapeTool item in list0)
             {
                 RectangleLight rectangleLight = RectangleLight.New(item.CurrentLocation);
-                if (BevelShapeHelper.HasBevelCloseShape(item.CAMShapeParam.RequireClosedShapeOuterLayer(), BevelCuttingType.Bottom))
+                if (BevelShapeHelper.HasBevelCloseShape(item.CAMShapeParam.ClosedShapeOuterLayer, BevelCuttingType.Bottom))
                 {
                     rectangleLight = RectangleLight.New(item.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape.CurrentLocation);
-                    if (BevelShapeHelper.IsBevelAppliedOnEdges(item.CAMShapeParam.RequireClosedShapeOuterLayer()))
+                    if (BevelShapeHelper.IsBevelAppliedOnEdges(item.CAMShapeParam.ClosedShapeOuterLayer))
                     {
                         rectangleLight = RectangleLight.Union(rectangleLight, RectangleLight.New(item.CurrentLocation));
                     }
@@ -375,10 +375,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             foreach (CAMShapeTool item in list0)
             {
                 RectangleLight rectangleLight = GetBoundingRectangleLight(item.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
-                if (BevelShapeHelper.HasBevelCloseShape(item.CAMShapeParam.RequireClosedShapeOuterLayer(), BevelCuttingType.Bottom))
+                if (BevelShapeHelper.HasBevelCloseShape(item.CAMShapeParam.ClosedShapeOuterLayer, BevelCuttingType.Bottom))
                 {
                     rectangleLight = GetBoundingRectangleLight(item.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape.CloseShapeParam.DrawingObjects);
-                    if (BevelShapeHelper.IsBevelAppliedOnEdges(item.CAMShapeParam.RequireClosedShapeOuterLayer()))
+                    if (BevelShapeHelper.IsBevelAppliedOnEdges(item.CAMShapeParam.ClosedShapeOuterLayer))
                     {
                         rectangleLight = RectangleLight.Union(rectangleLight, GetBoundingRectangleLight(item.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects));
                     }

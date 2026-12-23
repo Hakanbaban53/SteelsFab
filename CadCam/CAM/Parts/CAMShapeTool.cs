@@ -649,7 +649,7 @@ namespace SteelsCAM.CadCam
 
                 Pen gapPen = new(colors.GetBrush(colors.BackgroundColor), strokeWidth);
                 Pen arrowPen = new(colors.GetBrush(colors.SelectedObjectColor), strokeWidth);
-                DrawMicroJoints(context, CAMShapeParam.RequireClosedShapeOuterLayer(), gapPen, arrowPen);
+                DrawMicroJoints(context, CAMShapeParam.ClosedShapeOuterLayer, gapPen, arrowPen);
                 foreach (CloseShapeTool inner in CAMShapeParam.ClosedShapeInnerObjects)
                 {
                     DrawMicroJoints(context, inner, gapPen, arrowPen);
@@ -1404,7 +1404,7 @@ namespace SteelsCAM.CadCam
         {
             if (CAMShapeParam?.ClosedShapeOuterLayer != null)
             {
-                yield return CAMShapeParam.RequireClosedShapeOuterLayer();
+                yield return CAMShapeParam.ClosedShapeOuterLayer;
             }
 
             if (CAMShapeParam?.ClosedShapeInnerObjects.IsNullOrEmpty() == false)
@@ -1539,7 +1539,7 @@ namespace SteelsCAM.CadCam
         public CloseShapeTool? OffsetPart(double double0)
         {
             CAMShapeTool cAMShapeTool = (CAMShapeTool)Clone();
-            CloseShapeTool? outerLayer = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer();
+            CloseShapeTool? outerLayer = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
             if (outerLayer is null)
             {
                 return null;
@@ -1562,7 +1562,7 @@ namespace SteelsCAM.CadCam
                 return OffsetPart(double0);
             }
             CAMShapeTool cAMShapeTool = (CAMShapeTool)Clone();
-            CloseShapeTool? outerLayer = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer();
+            CloseShapeTool? outerLayer = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
             if (outerLayer is null)
             {
                 return null;

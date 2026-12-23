@@ -193,11 +193,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 return;
             }
-            if (BevelShapeHelper.HasBevelCloseShape(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), BevelCuttingType.Top))
+            if (BevelShapeHelper.HasBevelCloseShape(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, BevelCuttingType.Top))
             {
                 Method3(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), int_1, camshapeTool_0.UniqueID, bool_3);
                 BevelOffset.CurrentCanvas = CurrentCanvas;
-                _ = BevelOffset.Smethod_0(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), bool_3: false, camshapeTool_0.UniqueID, bool_4: true);
+                _ = BevelOffset.Smethod_0(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, bool_3: false, camshapeTool_0.UniqueID, bool_4: true);
                 camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().SetTopBevelCloseShape();
             }
             foreach (CloseShapeTool closedShapeInnerObject in camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects)
@@ -218,11 +218,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 return;
             }
-            if (BevelShapeHelper.HasBevelCloseShape(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), BevelCuttingType.Bottom))
+            if (BevelShapeHelper.HasBevelCloseShape(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, BevelCuttingType.Bottom))
             {
                 Method3(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), int_1, camshapeTool_0.UniqueID);
                 BevelOffset.CurrentCanvas = CurrentCanvas;
-                _ = BevelOffset.Smethod_0(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), bool_3: false, camshapeTool_0.UniqueID, bool_4: true);
+                _ = BevelOffset.Smethod_0(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, bool_3: false, camshapeTool_0.UniqueID, bool_4: true);
                 camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().SetBottomBevelCloseShape();
             }
             foreach (CloseShapeTool closedShapeInnerObject in camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects)
@@ -751,7 +751,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         private void Method13(CAMShapeTool camshapeTool_0)
         {
             BevelShapeHelper.EnableSideCutting(camshapeTool_0);
-            if (BevelShapeHelper.HasBevelParameters(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer()))
+            if (BevelShapeHelper.HasBevelParameters(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer))
             {
                 if (LoopHelper.HasLoops(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer()))
                 {
@@ -764,10 +764,10 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 if (flag = LoopHelper.HasLoops(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer()))
                 {
                     ShapeHelper.ConvertArcToCurve(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects, bool0: true);
-                    _ = LoopHelper.DeleteLoopsAutomatic(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer());
+                    _ = LoopHelper.DeleteLoopsAutomatic(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer);
                 }
                 GeneratedCurveAddRemoveHelper.AddGeneratedCurvesExtended(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), CurrentCanvas.ConfigurationSettings.CuttingOffset);
-                BevelShapeHelper.Smethod21(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer());
+                BevelShapeHelper.Smethod21(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer);
                 if (flag)
                 {
                     LoopSetting loopSetting = Configuration.GetConfiguration().LoopSetting;

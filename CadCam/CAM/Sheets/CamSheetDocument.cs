@@ -63,8 +63,8 @@ namespace SteelsCAM.CadCam
         public UnitPoint GetUsedSize()
         {
             CloseShapeTool[] outlines = [.. PlacedParts
-                .Select(part => part.CAMShapeParam.RequireClosedShapeOuterLayer())
-                .Where(contour => contour != null)];
+                .Select(part => part.CAMShapeParam.ClosedShapeOuterLayer)
+                .OfType<CloseShapeTool>()];
             if (outlines.Length == 0)
             {
                 return new UnitPoint(0, 0);

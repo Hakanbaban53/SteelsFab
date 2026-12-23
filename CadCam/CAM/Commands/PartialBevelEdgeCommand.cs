@@ -165,7 +165,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         int_1 = 0;
                         IDrawObject idrawObject_0 = SelectedEdges.Last();
                         CloseShapeTool? closeShapeTool = null;
-                        closeShapeTool = (!cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Any(drawObject2 => drawObject2.Id == idrawObject_0.Id)) ? cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault(closeShapeTool2 => closeShapeTool2.CloseShapeParam.DrawingObjects.Any(drawObject2 => drawObject2.Id == idrawObject_0.Id)) : cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer();
+                        closeShapeTool = (!cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Any(drawObject2 => drawObject2.Id == idrawObject_0.Id)) ? cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault(closeShapeTool2 => closeShapeTool2.CloseShapeParam.DrawingObjects.Any(drawObject2 => drawObject2.Id == idrawObject_0.Id)) : cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
                         if (closeShapeTool != null)
                         {
                             closeShapeCuttingSequence = closeShapeTool.CloseShapeCuttingSequence;

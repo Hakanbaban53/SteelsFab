@@ -157,7 +157,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             List<CutEdgeNotCutEdgeLeadPoint> list3 = [];
             foreach (CloseShapeTool item2 in list)
             {
-                NewLeadPointInput newLeadPointInput = new(item2, newLeadPointInput_0.RequireTargetCamShape(), newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
+                NewLeadPointInput newLeadPointInput = new(item2, newLeadPointInput_0.TargetCamShape, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
                 {
                     OriginalSideCloseShape = newLeadPointInput_0.OriginalSideCloseShape,
                     BevelType = bevelCuttingType_0

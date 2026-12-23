@@ -50,7 +50,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return false;
             }
-            if (HasBevelCloseShape(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), bevelCuttingType0))
+            if (HasBevelCloseShape(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer, bevelCuttingType0))
             {
                 return true;
             }
@@ -75,7 +75,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static bool HasBevelCloseShapeForCommonCut(CAMShapeTool camshapeTool0, BevelCuttingType bevelCuttingType0)
         {
-            return camshapeTool0 != null && HasBevelCloseShape(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), bevelCuttingType0);
+            return camshapeTool0 != null && HasBevelCloseShape(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer, bevelCuttingType0);
         }
 
         public static bool HasBevelCloseShape(CloseShapeTool? closeShapeTool0, BevelCuttingType bevelCuttingType0)
@@ -536,7 +536,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return;
             }
-            Smethod5(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer());
+            Smethod5(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
             foreach (CloseShapeTool closedShapeInnerObject in camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects)
             {
                 Smethod5(closedShapeInnerObject);
@@ -848,7 +848,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             if (camshapeTool0 != null)
             {
-                DisableSideCutting(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer());
+                DisableSideCutting(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
                 camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects.ForEach(DisableSideCutting);
             }
         }
@@ -901,7 +901,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             if (camshapeTool0 != null)
             {
-                EnableSideCutting(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer());
+                EnableSideCutting(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
                 camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects.ForEach(EnableSideCutting);
             }
         }

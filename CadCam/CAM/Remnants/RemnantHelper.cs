@@ -1198,7 +1198,7 @@ namespace SteelsCAM.CadCam
                     List<IDrawObject> list = ShapeHelper.ConvertShapesToLinesAndCurves(usedPortionTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.CloneWithSameId());
                     if (list != null && list.Count != 0)
                     {
-                        dictionary.Add(usedPortionTool.CAMShapeParam.RequireClosedShapeOuterLayer(), list);
+                        dictionary.Add(usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer, list);
                     }
                 }
             }

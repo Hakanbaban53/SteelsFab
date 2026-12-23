@@ -116,7 +116,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 closeShapeTool_1.CloseShapeParam.DrawingObjects.AddRange(collection);
             }
             Method31(bevelCuttingType_0, closeShapeTool_1);
-            NewLeadPointInput newLeadPointInput = new(closeShapeTool_1, newLeadPointInput_0.RequireTargetCamShape(), newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
+            NewLeadPointInput newLeadPointInput = new(closeShapeTool_1, newLeadPointInput_0.TargetCamShape, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
             {
                 OriginalSideCloseShape = newLeadPointInput_0.OriginalSideCloseShape,
                 BevelType = bevelCuttingType_0
@@ -161,7 +161,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             foreach (CloseShapeTool item3 in list2)
             {
                 Method31(bevelCuttingType_0, item3);
-                NewLeadPointInput newLeadPointInput = new(item3, newLeadPointInput_0.RequireTargetCamShape(), newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
+                NewLeadPointInput newLeadPointInput = new(item3, newLeadPointInput_0.TargetCamShape, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
                 {
                     OriginalSideCloseShape = newLeadPointInput_0.OriginalSideCloseShape,
                     BevelType = bevelCuttingType_0
@@ -191,7 +191,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             foreach (CloseShapeTool item2 in splittedCloseShapesAccordingToCAxis)
             {
                 Method31(bevelCuttingType_0, item2);
-                NewLeadPointInput newLeadPointInput = new(item2, newLeadPointInput_0.RequireTargetCamShape(), newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
+                NewLeadPointInput newLeadPointInput = new(item2, newLeadPointInput_0.TargetCamShape, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
                 {
                     OriginalSideCloseShape = newLeadPointInput_0.OriginalSideCloseShape,
                     BevelType = bevelCuttingType_0
@@ -225,7 +225,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 closeShapeTool_1.CloseShapeParam.DrawingObjects.AddRange(collection);
             }
             Method31(bevelCuttingType_0, closeShapeTool_1);
-            NewLeadPointInput newLeadPointInput = new(closeShapeTool_1, newLeadPointInput_0.RequireTargetCamShape(), newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
+            NewLeadPointInput newLeadPointInput = new(closeShapeTool_1, newLeadPointInput_0.TargetCamShape, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
             {
                 OriginalSideCloseShape = newLeadPointInput_0.OriginalSideCloseShape,
                 BevelType = bevelCuttingType_0
@@ -290,7 +290,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 Method31(bevelCuttingType_0, item3);
                 if (item3.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint)
                 {
-                    NewLeadPointInput newLeadPointInput = new(item3, newLeadPointInput_0.RequireTargetCamShape(), newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
+                    NewLeadPointInput newLeadPointInput = new(item3, newLeadPointInput_0.TargetCamShape, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
                     {
                         OriginalSideCloseShape = newLeadPointInput_0.OriginalSideCloseShape,
                         BevelType = bevelCuttingType_0
@@ -320,7 +320,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 Method31(bevelCuttingType_0, item2);
                 if (item2.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint)
                 {
-                    NewLeadPointInput newLeadPointInput = new(item2, newLeadPointInput_0.RequireTargetCamShape(), newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
+                    NewLeadPointInput newLeadPointInput = new(item2, newLeadPointInput_0.TargetCamShape, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
                     {
                         OriginalSideCloseShape = newLeadPointInput_0.OriginalSideCloseShape,
                         BevelType = bevelCuttingType_0
@@ -1044,7 +1044,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             foreach (CloseShapeTool item2 in list)
             {
                 Method31(bevelCuttingType_0, item2);
-                NewLeadPointInput newLeadPointInput = new(item2, newLeadPointInput_0.RequireTargetCamShape(), newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
+                NewLeadPointInput newLeadPointInput = new(item2, newLeadPointInput_0.TargetCamShape, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
                 {
                     OriginalSideCloseShape = newLeadPointInput_0.OriginalSideCloseShape,
                     BevelType = bevelCuttingType_0
@@ -1087,7 +1087,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             foreach (CloseShapeTool item2 in list)
             {
                 Method31(bevelCuttingType_0, item2);
-                NewLeadPointInput newLeadPointInput = new(item2, newLeadPointInput_0.RequireTargetCamShape(), newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
+                NewLeadPointInput newLeadPointInput = new(item2, newLeadPointInput_0.TargetCamShape, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
                 {
                     OriginalSideCloseShape = newLeadPointInput_0.OriginalSideCloseShape,
                     BevelType = bevelCuttingType_0
@@ -1118,7 +1118,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 Method31(bevelCuttingType_0, item2);
                 if (item2.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint)
                 {
-                    NewLeadPointInput newLeadPointInput = new(item2, newLeadPointInput_0.RequireTargetCamShape(), newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
+                    NewLeadPointInput newLeadPointInput = new(item2, newLeadPointInput_0.TargetCamShape, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
                     {
                         OriginalSideCloseShape = newLeadPointInput_0.OriginalSideCloseShape,
                         BevelType = bevelCuttingType_0

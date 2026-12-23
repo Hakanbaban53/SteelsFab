@@ -858,7 +858,7 @@ namespace SteelsCAM.CadCam
                             CuttingDirection = CommonEnums.eRotationDirection.CW,
                             CamShape = cAMShapeTool,
                             DrawObjects = closeShapeTool4.CloseShapeParam.DrawingObjects,
-                            OriginalDrawObject = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer(),
+                            OriginalDrawObject = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer,
                             OperationMode = CommonEnums.eOperationMode.Cutting
                         };
                         OuterCloseShapeLeadPoint outerCloseShapeLeadPoint2 = outerCloseShapeLeadPoint;

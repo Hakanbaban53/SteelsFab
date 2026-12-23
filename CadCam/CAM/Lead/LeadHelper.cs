@@ -509,7 +509,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             Configuration configuration = Configuration.GetConfiguration();
             if (leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint)
             {
-                List<CAMShapeTool> ienumerable_ = [.. list_0.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == camshapeTool_0.CommoncutGroupId && !CutEdgeNotCutEdgeHelper.Smethod2(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer()))];
+                List<CAMShapeTool> ienumerable_ = [.. list_0.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == camshapeTool_0.CommoncutGroupId && !CutEdgeNotCutEdgeHelper.Smethod2(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer))];
                 List<CAMShapeTool> shapesInCuttingOrder = CuttingOrderHelper.GetShapesInCuttingOrder(ienumerable_);
                 CommonCutBySelectionCommand commonCutBySelectionCommand = new();
                 shapesInCuttingOrder.Insert(0, camshapeTool_0);
@@ -637,7 +637,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             Configuration configuration = Configuration.GetConfiguration();
             if (leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint)
             {
-                List<CAMShapeTool> ienumerable_ = [.. list_0.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == camshapeTool_0.CommoncutGroupId && !CutEdgeNotCutEdgeHelper.Smethod2(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer()))];
+                List<CAMShapeTool> ienumerable_ = [.. list_0.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == camshapeTool_0.CommoncutGroupId && !CutEdgeNotCutEdgeHelper.Smethod2(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer))];
                 List<CAMShapeTool> shapesInCuttingOrder = CuttingOrderHelper.GetShapesInCuttingOrder(ienumerable_);
                 CommonCutBySelectionCommand commonCutBySelectionCommand = new();
                 shapesInCuttingOrder.Insert(0, camshapeTool_0);
@@ -1089,7 +1089,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 leadPoint2.RequireCamShape().UpdateMeasurementsAndLocation();
                 UnitPoint centerOfGravityPoint2 = leadPoint2.RequireCamShape().CenterOfGravityPoint;
                 UnitPoint unitPoint_1 = UnitPoint.Empty;
-                if (camshapeTool0 == leadPoint2.RequireCamShape())
+                if (camshapeTool0 == leadPoint2.CamShape)
                 {
                     unitPoint_1 = unitPoint0;
                 }
@@ -1435,7 +1435,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 }
                                 break;
                             case BevelCuttingType.Top:
-                                if (leadPoint.RequireOriginalDrawObject() is not CloseShapeTool topCloseShape)
+                                if (leadPoint.OriginalDrawObject is not CloseShapeTool topCloseShape)
                                 {
                                     break;
                                 }
@@ -1450,7 +1450,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 }
                                 break;
                             case BevelCuttingType.Bottom:
-                                if (leadPoint.RequireOriginalDrawObject() is not CloseShapeTool bottomCloseShape)
+                                if (leadPoint.OriginalDrawObject is not CloseShapeTool bottomCloseShape)
                                 {
                                     break;
                                 }
@@ -2286,7 +2286,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         return false;
                     }
                     CloseShapeTool originalSideCloseShape = autoOrderedCommonCutLeadPoint.OriginalSideCloseShape;
-                    NewLeadPointInput newLeadPointInput = new(originalSideCloseShape, autoOrderedCommonCutCloseShapeLeadPoint2.RequireCamShape(), [], leadPointValidityInput_0, WarnLeadIntersectsWithNestedShapes, configuration)
+                    NewLeadPointInput newLeadPointInput = new(originalSideCloseShape, autoOrderedCommonCutCloseShapeLeadPoint2.CamShape, [], leadPointValidityInput_0, WarnLeadIntersectsWithNestedShapes, configuration)
                     {
                         OriginalSideCloseShape = autoOrderedCommonCutLeadPoint.OriginalSideCloseShape
                     };
@@ -2320,7 +2320,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             Configuration configuration = Configuration.GetConfiguration();
             if (leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint)
             {
-                List<CAMShapeTool> ienumerable_ = [.. list_0.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == camshapeTool_0.CommoncutGroupId && !CutEdgeNotCutEdgeHelper.Smethod2(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer()))];
+                List<CAMShapeTool> ienumerable_ = [.. list_0.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == camshapeTool_0.CommoncutGroupId && !CutEdgeNotCutEdgeHelper.Smethod2(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer))];
                 List<CAMShapeTool> shapesInCuttingOrder = CuttingOrderHelper.GetShapesInCuttingOrder(ienumerable_);
                 CommonCutBySelectionCommand commonCutBySelectionCommand = new();
                 shapesInCuttingOrder.Insert(0, camshapeTool_0);
@@ -2430,7 +2430,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         AutoOrderedCommonCutLeadPoint item = tuple.Item1;
                         CloseShapeTool originalSideCloseShape = item.OriginalSideCloseShape;
-                        NewLeadPointInput newLeadPointInput = new(originalSideCloseShape, autoOrderedCommonCutCloseShapeLeadPoint.RequireCamShape(), [], leadPointValidityInput_0, WarnLeadIntersectsWithNestedShapes, configurationSettings)
+                        NewLeadPointInput newLeadPointInput = new(originalSideCloseShape, autoOrderedCommonCutCloseShapeLeadPoint.CamShape, [], leadPointValidityInput_0, WarnLeadIntersectsWithNestedShapes, configurationSettings)
                         {
                             OriginalSideCloseShape = item.OriginalSideCloseShape
                         };
@@ -3476,7 +3476,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             cAMShapeTool.CAMShapeParam.MarkingShapes.Clear();
             cAMShapeTool.CAMShapeParam.MarkingShapes.AddRange(markingShapes);
-            Smethod62(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer());
+            Smethod62(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer);
             List<CloseShapeTool> closedShapeInnerObjects = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects;
             foreach (CloseShapeTool item in closedShapeInnerObjects.ToList())
             {
@@ -4576,7 +4576,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 }
                                 break;
                             case BevelCuttingType.Top:
-                                if (leadPoint.RequireOriginalDrawObject() is not CloseShapeTool topCloseShape)
+                                if (leadPoint.OriginalDrawObject is not CloseShapeTool topCloseShape)
                                 {
                                     break;
                                 }
@@ -4591,7 +4591,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 }
                                 break;
                             case BevelCuttingType.Bottom:
-                                if (leadPoint.RequireOriginalDrawObject() is not CloseShapeTool bottomCloseShape)
+                                if (leadPoint.OriginalDrawObject is not CloseShapeTool bottomCloseShape)
                                 {
                                     break;
                                 }

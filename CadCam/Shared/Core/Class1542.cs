@@ -529,7 +529,7 @@ internal class Class1542
                 {
                     foreach (CloseShapeTool item2 in item.List_1)
                     {
-                        NewLeadPointInput newLeadPointInput_1 = new(item2, newLeadPointInput_0.RequireTargetCamShape(), newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration);
+                        NewLeadPointInput newLeadPointInput_1 = new(item2, newLeadPointInput_0.TargetCamShape, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration);
                         LeadPoint? leadPoint2 = LeadPointFactory.Smethod_0(newLeadPointInput_1);
                         if (leadPoint2 != null)
                         {
@@ -556,7 +556,7 @@ internal class Class1542
                 {
                     foreach (CloseShapeTool item3 in item.List_2)
                     {
-                        NewLeadPointInput newLeadPointInput_2 = new(item3, newLeadPointInput_0.RequireTargetCamShape(), newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration);
+                        NewLeadPointInput newLeadPointInput_2 = new(item3, newLeadPointInput_0.TargetCamShape, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration);
                         LeadPoint? leadPoint4 = LeadPointFactory.Smethod_3(newLeadPointInput_2);
                         if (leadPoint4 != null)
                         {

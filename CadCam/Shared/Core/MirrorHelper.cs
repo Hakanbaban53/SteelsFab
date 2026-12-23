@@ -738,7 +738,7 @@ namespace SteelsCAM.CadCam
                     continue;
                 }
                 if (leadPoint is not CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeLeadPoint
-                    || leadPoint.RequireOriginalDrawObject() is not CloseShapeTool closeShapeTool)
+                    || leadPoint.OriginalDrawObject is not CloseShapeTool closeShapeTool)
                 {
                     continue;
                 }

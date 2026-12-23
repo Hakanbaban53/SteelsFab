@@ -623,7 +623,7 @@ namespace SteelsCAM.CadCam
             {
                 return;
             }
-            RemoveCutEdgeNotCutEdge(removeCutEdgeNotCutEdgeMode_0, camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer());
+            RemoveCutEdgeNotCutEdge(removeCutEdgeNotCutEdgeMode_0, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer);
             List<CloseShapeTool> closedShapeInnerObjects = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects;
             if (closedShapeInnerObjects != null && closedShapeInnerObjects.Count != 0)
             {

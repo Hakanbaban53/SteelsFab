@@ -140,7 +140,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             else if (selectedLeadPoint_0.OriginalLeadPoint is LastCutCloseShapeLeadPoint)
             {
                 bool useManualLeadInLeadOutSettings = wpfcamCanvas_0.ConfigurationSettings.UseManualLeadInLeadOutSettings;
-                if (selectedLeadPoint_0.OriginalLeadPoint.RequireOriginalDrawObject() is not CloseShapeTool closeShapeTool
+                if (selectedLeadPoint_0.OriginalLeadPoint.OriginalDrawObject is not CloseShapeTool closeShapeTool
                     || selectedLeadPoint_0.ChildLeadPoint is not LastCutEdgeLeadPoint lastCutEdgeLeadPoint)
                 {
                     return;
@@ -176,7 +176,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             else if (selectedLeadPoint_0.OriginalLeadPoint is MicroJointCloseShapeLeadPoint)
             {
                 bool useManualLeadInLeadOutSettings2 = wpfcamCanvas_0.ConfigurationSettings.UseManualLeadInLeadOutSettings;
-                if (selectedLeadPoint_0.OriginalLeadPoint.RequireOriginalDrawObject() is not CloseShapeTool closeShapeTool2
+                if (selectedLeadPoint_0.OriginalLeadPoint.OriginalDrawObject is not CloseShapeTool closeShapeTool2
                     || selectedLeadPoint_0.ChildLeadPoint is not MicroJointLeadPoint microJointLeadPoint)
                 {
                     return;
@@ -231,7 +231,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             else
             {
                 bool useManualLeadInLeadOutSettings4 = wpfcamCanvas_0.ConfigurationSettings.UseManualLeadInLeadOutSettings;
-                CloseShapeTool closeShapeTool_ = selectedLeadPoint_0.OriginalLeadPoint.RequireOriginalDrawObject() as CloseShapeTool ?? throw new LeadPointFailedException();
+                CloseShapeTool closeShapeTool_ = selectedLeadPoint_0.OriginalLeadPoint.OriginalDrawObject as CloseShapeTool ?? throw new LeadPointFailedException();
                 bool flag4 = false;
                 if (selectedLeadPoint_0.OriginalLeadPoint is OuterCloseShapeLeadPoint)
                 {
@@ -286,7 +286,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
 
             _ = wpfcamCanvas_0.ConfigurationSettings.DefaultLeadSettings;
-            CloseShapeTool closeShapeTool = selectedLeadPoint_0.OriginalLeadPoint.RequireOriginalDrawObject() as CloseShapeTool ?? throw new LeadPointFailedException();
+            CloseShapeTool closeShapeTool = selectedLeadPoint_0.OriginalLeadPoint.OriginalDrawObject as CloseShapeTool ?? throw new LeadPointFailedException();
             LeadPoint leadPoint = selectedLeadPoint_0.LeadPoint;
             if (leadPoint is MicroJointCloseShapeLeadPoint or LastCutCloseShapeLeadPoint or CutEdgeNotCutEdgeCloseShapeLeadPoint)
             {
@@ -383,7 +383,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             Method5(wpfcamCanvas_0, toolPath, list_, selectedLeadPoint_0);
             foreach (LeadPoint item in toolPath.ToList())
             {
-                if (item is OriginLeadPoint || item is RemnantLeadPoint || selectedLeadPoint_0.Type != item.Type || LeadHelper.Smethod89(selectedLeadPoint_0.OriginalLeadPoint) != LeadHelper.Smethod89(item) || (item.RequireCamShape().UniqueID != camShape.UniqueID && item.RequireCamShape().Id != camShape.Id && Convert.ToString(item.RequireCamShape().Data, CultureInfo.CurrentCulture) != Convert.ToString(camShape.Data, CultureInfo.CurrentCulture)) || camShape == item.RequireCamShape())
+                if (item is OriginLeadPoint || item is RemnantLeadPoint || selectedLeadPoint_0.Type != item.Type || LeadHelper.Smethod89(selectedLeadPoint_0.OriginalLeadPoint) != LeadHelper.Smethod89(item) || (item.RequireCamShape().UniqueID != camShape.UniqueID && item.RequireCamShape().Id != camShape.Id && Convert.ToString(item.RequireCamShape().Data, CultureInfo.CurrentCulture) != Convert.ToString(camShape.Data, CultureInfo.CurrentCulture)) || camShape == item.CamShape)
                 {
                     continue;
                 }

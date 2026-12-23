@@ -114,11 +114,11 @@ namespace SteelsCAM.CadCam
             CloseShapeTool outerLayer = RequireClosedShapeOuterLayer();
             if (outerLayer.TopBevelCloseShape is { } topBevel)
             {
-                Method0(BevelCuttingType.Top, cloneParameter.RequireClosedShapeOuterLayer(), topBevel);
+                Method0(BevelCuttingType.Top, cloneParameter.ClosedShapeOuterLayer, topBevel);
             }
             if (outerLayer.BottomBevelCloseShape is { } bottomBevel)
             {
-                Method0(BevelCuttingType.Bottom, cloneParameter.RequireClosedShapeOuterLayer(), bottomBevel);
+                Method0(BevelCuttingType.Bottom, cloneParameter.ClosedShapeOuterLayer, bottomBevel);
             }
             for (int num3 = 0; num3 < ClosedShapeInnerObjects.Count; num3++)
             {

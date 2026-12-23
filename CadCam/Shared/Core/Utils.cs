@@ -434,7 +434,7 @@ namespace SteelsCAM.CadCam
                         if (keyValuePair.Key != null)
                         {
                             int value = keyValuePair.Value;
-                            num += CalculatePerimeter(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer()) * value;
+                            num += CalculatePerimeter(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer) * value;
                             IEnumerable<IDrawObject> ienumerable_ = list2.Where(cAMShapeTool2 => cAMShapeTool2.Id == camshapeTool_4.Id).SelectMany(cAMShapeTool2 => cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
                             num2 += CalculateExtraPerimeter(ienumerable_);
                             perimeterDetail_0.CuttingPerimeter += num;

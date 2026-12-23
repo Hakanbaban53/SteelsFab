@@ -244,7 +244,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     CloseShapeTool closeShapeTool = newLeadPointInput_0.RequireTargetCloseShape();
                     CloseShapeTool closeShapeTool2 = Method9(item, closeShapeTool.CloseShapeCuttingSequence, bool_0: true);
                     closeShapeTool2.IsOuterShape = closeShapeTool.IsOuterShape;
-                    NewLeadPointInput newLeadPointInput_1 = new(closeShapeTool2, newLeadPointInput_0.RequireTargetCamShape(), newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration);
+                    NewLeadPointInput newLeadPointInput_1 = new(closeShapeTool2, newLeadPointInput_0.TargetCamShape, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration);
                     if (LeadPointFactory.Smethod45(newLeadPointInput_1, closeShapeTool_0, bool_1) is not MicroJointLeadPoint microJointLeadPoint)
                     {
                         return false;
@@ -391,7 +391,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private CloseShapeTool Method7(List<List<IDrawObject>> list_0, bool bool_0)
         {
-            CloseShapeTool closeShapeTool = RequireOriginalDrawObject() as CloseShapeTool ?? throw new LeadPointFailedException();
+            CloseShapeTool closeShapeTool = OriginalDrawObject as CloseShapeTool ?? throw new LeadPointFailedException();
             if (bool_0)
             {
                 return closeShapeTool;
