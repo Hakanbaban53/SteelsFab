@@ -1,12 +1,14 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Threading.Tasks;
 using Avalonia.Headless;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.CAM.Commands;
+using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.Data;
 using Xunit;
@@ -18,24 +20,72 @@ namespace SteelsCAM.Tests
     public sealed class ExportBehaviourTests
     {
         [Fact]
-        public async Task EssiAndGCodeOutputMatchesTheRecordedPrograms()
+        public Task EssiAndGCodeOutputMatchesTheRecordedPrograms()
+        {
+            return AssertProgramsMatch("program", canvas =>
+            {
+                AddPart(canvas, [.. Rectangle(20, 20, 100, 70), CircleTool.GetCircle(new CircleParameter(new UnitPoint(70, 55), 15))]);
+                AddPart(canvas, [CircleTool.GetCircle(new CircleParameter(new UnitPoint(220, 90), 40))]);
+                return Task.CompletedTask;
+            });
+        }
+
+        [Fact]
+        public Task MarkedPartOutputMatchesTheRecordedPrograms()
+        {
+            return AssertProgramsMatch("marking", canvas =>
+            {
+                LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(40, 40), new UnitPoint(90, 40)));
+                line.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+                CircleTool circle = CircleTool.GetCircle(new CircleParameter(new UnitPoint(95, 70), 8));
+                circle.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+                CAMShapeTool part = AddPart(canvas, [.. Rectangle(20, 20, 100, 70), line, circle]);
+                Assert.NotEmpty(part.CAMShapeParam.MarkingShapes);
+                return Task.CompletedTask;
+            });
+        }
+
+        [Fact]
+        public Task BevelledPartOutputMatchesTheRecordedPrograms()
+        {
+            return AssertProgramsMatch("bevel", async canvas =>
+            {
+                CAMShapeTool part = AddPart(canvas, Rectangle(20, 20, 200, 150));
+                canvas.DataModel.AddObjectToSelectedList(part);
+                canvas.PresentBevelInput = form =>
+                {
+                    form.BevelOffsetInput.TopAngle = 45;
+                    form.BevelOffsetInput.TopHeight = 5;
+                    form.BevelOffsetInput.SideHeight = 5;
+                    form.BevelOffsetInput.BottomAngle = 0;
+                    form.BevelOffsetInput.BottomHeight = 0;
+                    form.BevelOffsetInput.Mode = 2;
+                    // Stands in for the dialog's Apply button.
+                    typeof(BevelInputWithPreview).GetProperty("ApplyOperationMode", BindingFlags.Instance | BindingFlags.NonPublic)!
+                        .SetValue(form, CommonEnums.ApplyOperationMode.OnlyCurrentPart);
+                    return Task.CompletedTask;
+                };
+                await new BevelCommand { CurrentCanvas = canvas }.ApplyBevel();
+                Assert.Contains(part.CAMShapeParam.ClosedShapeOuterLayer?.CloseShapeParam.DrawingObjects ?? [],
+                    edge => edge.ShapeParam.Bevel != null);
+            });
+        }
+
+        private static async Task AssertProgramsMatch(string name, Func<CamCanvas, Task> addParts)
         {
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
-            _ = await session.Dispatch(() =>
+            _ = await session.Dispatch(async () =>
             {
                 CamCanvas canvas = new();
                 canvas.Initialize();
                 canvas.DirectXCanvas = new CamCanvasControl { CurrentCanvas = canvas };
-                canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, new CAMShapeTool(
-                    [.. Rectangle(20, 20, 100, 70), CircleTool.GetCircle(new CircleParameter(new UnitPoint(70, 55), 15))]));
-                canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, new CAMShapeTool(
-                    [CircleTool.GetCircle(new CircleParameter(new UnitPoint(220, 90), 40))]));
+                await addParts(canvas);
                 LeadHelper.InitializeLeadValidationParameters(canvas);
                 LeadHelper.SetLeadValidationParameters();
                 canvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                 canvas.ToolPath.GenerateToolPathAsPerSequence();
                 canvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-                Assert.True(canvas.ToolPath.Count > 1);
+                Assert.True(canvas.ToolPath.Count > 0);
 
                 DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-export-behaviour-");
                 try
@@ -43,8 +93,8 @@ namespace SteelsCAM.Tests
                     string essi = Path.Combine(directory.FullName, "program.mpg");
                     ExportEssiCommand command = new() { CurrentCanvas = canvas };
                     command.GenerateEssiCodeWithLeadInLeadOutWithOriginalShapesExtended(essi);
-                    AssertMatches("program.mpg.txt", File.ReadAllText(essi));
-                    AssertMatches("program.nc.txt", ExportGCodeCommand.BuildProgram(canvas.ToolPath, preview: false, inches: false));
+                    AssertMatches(name + ".mpg.txt", File.ReadAllText(essi));
+                    AssertMatches(name + ".nc.txt", ExportGCodeCommand.BuildProgram(canvas.ToolPath, preview: false, inches: false));
                 }
                 finally
                 {
@@ -64,6 +114,13 @@ namespace SteelsCAM.Tests
             LeadPoint.UpdateLeadObjectLength(lead, null, leadOut);
 
             Assert.Equal((4, 6), (lead.LeadInLength, lead.LeadOutLength));
+        }
+
+        private static CAMShapeTool AddPart(CamCanvas canvas, IDrawObject[] shapes)
+        {
+            CAMShapeTool part = new([.. shapes]);
+            canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, part);
+            return part;
         }
 
         private static IDrawObject[] Rectangle(double x, double y, double width, double height)
