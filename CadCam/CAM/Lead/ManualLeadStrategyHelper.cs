@@ -123,6 +123,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public static bool GetOuterCloseShapeLeadPoint(IList<IDrawObject> list0, int int0, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, IReadOnlyList<CAMShapeTool> list1, ref LeadPoint leadPoint1, ref bool bool0, ref bool bool1, CommonEnums.LeadLocationStrategy leadLocationStrategy0, CommonEnums.TryLeadAt tryLeadAt0)
         {
             ArgumentNullException.ThrowIfNull(list0);
+            ArgumentNullException.ThrowIfNull(closeShapeTool1);
             IDrawObject idrawObject_ = list0[int0];
             UnitPoint unitPoint_ = CuttingOrderHelper.Smethod37(leadLocationStrategy0, idrawObject_, tryLeadAt0);
             return Smethod0(list0, int0, unitPoint_, closeShapeTool0, closeShapeTool1, list1, ref leadPoint1, ref bool0, ref bool1, leadLocationStrategy0, tryLeadAt0);
@@ -186,6 +187,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 if (bool_4 && bool1)
                 {
+                    ArgumentNullException.ThrowIfNull(func4);
                     if (!func4())
                     {
                         throw new LeadPointFailedException();
@@ -199,6 +201,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static bool UpdateOuterCloseShapeLeadInOrLeadOut(LeadPoint leadPoint1, IDrawObject idrawObject0, CloseShapeTool closeShapeTool0, Configuration configuration0, IReadOnlyList<CAMShapeTool> list0, bool bool0, bool bool1, ref bool bool2, bool bool3, CommonEnums.LeadLocationStrategy leadLocationStrategy0, CommonEnums.TryLeadAt tryLeadAt0)
         {
+            ArgumentNullException.ThrowIfNull(leadPoint1);
+            ArgumentNullException.ThrowIfNull(configuration0);
             bool bool_4 = false;
             LeadSettings leadSettings_ = bool3 ? configuration0.AlternativeLeadSettings : configuration0.DefaultLeadSettings;
             Smethod13(leadPoint1, leadSettings_, bool0);
@@ -1426,6 +1430,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static bool UpdateMicroJointCloseShapeLeadInOrLeadOut(LeadPoint leadPoint1, IDrawObject idrawObject0, CloseShapeTool closeShapeTool0, Configuration configuration0, IReadOnlyList<CAMShapeTool> list0, bool bool0, bool bool1, ref bool bool2, bool bool3)
         {
+            ArgumentNullException.ThrowIfNull(leadPoint1);
+            ArgumentNullException.ThrowIfNull(configuration0);
             LeadSettings leadSettings_ = bool3 ? configuration0.AlternativeLeadSettings : configuration0.DefaultLeadSettings;
             Smethod13(leadPoint1, leadSettings_, bool0);
             bool flag;

@@ -27,6 +27,7 @@ namespace SteelsCAM.CadCam
 
         public static EllipseTool GetEllipse(EllipseParameter ellipseParameter0)
         {
+            ArgumentNullException.ThrowIfNull(ellipseParameter0);
             return new EllipseTool(ellipseParameter0);
         }
 
@@ -84,11 +85,13 @@ namespace SteelsCAM.CadCam
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             return GetBoundingRect().Contains(new PointF(point.XWhole, point.YWhole)) && (CircleHelper.PointInPoint(EllipseParam.CenterPoint, point, canvas.CoOrdinateSys.GetHitWidth()) || EllipseHelper.IsPointOnEllipse(EllipseParam, point, canvas.CoOrdinateSys.GetHitWidth()));
         }
 
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             PointToEdit = -1;
             int num = 1;
             while (true)
@@ -97,7 +100,6 @@ namespace SteelsCAM.CadCam
                 {
                     if (num is not 1 and not 3)
                     {
-                        ArgumentNullException.ThrowIfNull(canvas);
                         if (CircleHelper.CircleHitPoint(ShapeParam.Points[num], canvas.CoOrdinateSys.GetHitWidth(), pointToCheck))
                         {
                             PointToEdit = 4;

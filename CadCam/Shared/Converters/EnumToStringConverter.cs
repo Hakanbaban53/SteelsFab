@@ -8,9 +8,13 @@ namespace SteelsCAM.CadCam.Converters
     {
         public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
-            return value == null
-                ? null
-                : targetType.IsEnum
+            if (value == null)
+            {
+                return null;
+            }
+
+            ArgumentNullException.ThrowIfNull(targetType);
+            return targetType.IsEnum
                 ? Enum.Parse(targetType, value.ToString(), ignoreCase: true)
                 : value.GetType().IsEnum ? value.ToString() : (object?)null;
         }

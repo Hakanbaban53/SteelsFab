@@ -1324,9 +1324,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         public static CloseShapeTool OffsetCloseShapeQuick(CloseShapeTool closeShapeTool0, OffsetShape offsetShape0)
         {
             ArgumentNullException.ThrowIfNull(closeShapeTool0);
+            ArgumentNullException.ThrowIfNull(offsetShape0);
             if (closeShapeTool0.CloseShapeParam.DrawingObjects.Count == 1 && closeShapeTool0.CloseShapeParam.DrawingObjects[0].IsCloseShape && closeShapeTool0.CloseShapeParam.DrawingObjects[0].ObjectType != CommonEnums.eShape.Rectangle)
             {
-                ArgumentNullException.ThrowIfNull(offsetShape0);
                 IDrawObject drawObject = closeShapeTool0.CloseShapeParam.DrawingObjects[0].Offset(offsetShape0.OffsetBy, offsetShape0.OffsetInside, closeShapeTool0);
                 if (drawObject == null)
                 {
@@ -1346,6 +1346,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static void OffsetCloseShape(ref CloseShapeTool closeShapeTool0, OffsetShape offsetShape0)
         {
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
             ArgumentNullException.ThrowIfNull(offsetShape0);
             double offsetBy = offsetShape0.OffsetBy;
             bool offsetInside = offsetShape0.OffsetInside;
@@ -3994,6 +3995,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static void GetLeadInOutPointPair(LeadPoint leadPoint0, out UnitPoint unitPoint0, out UnitPoint unitPoint1)
         {
+            ArgumentNullException.ThrowIfNull(leadPoint0);
             UnitPoint empty = leadPoint0 is LastCutCloseShapeLeadPoint
                 ? Smethod32(leadPoint0 as LastCutCloseShapeLeadPoint, bool_0: true, bool_1: true, bool_2: true)
                 : leadPoint0 is CutEdgeNotCutEdgeCloseShapeLeadPoint
@@ -4052,6 +4054,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static UnitPoint GetLeadOutPoint(LeadPoint leadPoint0)
         {
+            ArgumentNullException.ThrowIfNull(leadPoint0);
             UnitPoint empty = UnitPoint.Empty;
             return leadPoint0 is BevelCloseShapeLeadPoint
                 ? leadPoint0 is not BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint
@@ -5785,6 +5788,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static void ReverseOffsetCloseShape(ref CloseShapeTool closeShapeTool0, OffsetShape offsetShape0, bool bool0 = false)
         {
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
             ArgumentNullException.ThrowIfNull(offsetShape0);
             double offsetBy = offsetShape0.OffsetBy;
             bool offsetInside = offsetShape0.OffsetInside;
@@ -7225,6 +7229,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static void ArrangeShapesInStartEndFormat(ref List<IDrawObject> list0)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             Smethod42(ref list0);
         }
 
@@ -8617,7 +8622,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         public static UnitPoint GetConnectionPoint(IDrawObject idrawObject0, IDrawObject idrawObject1, double double1 = 0.01)
         {
             ArgumentNullException.ThrowIfNull(idrawObject0);
-            if (idrawObject0.ObjectType != CommonEnums.eShape.Circle && idrawObject1.ObjectType != CommonEnums.eShape.Circle)
+            if (idrawObject0.ObjectType == CommonEnums.eShape.Circle)
+            {
+                return UnitPoint.Empty;
+            }
+
+            ArgumentNullException.ThrowIfNull(idrawObject1);
+            if (idrawObject1.ObjectType != CommonEnums.eShape.Circle)
             {
                 UnitPoint startPoint = GetStartPoint(idrawObject0);
                 UnitPoint endPoint = GetEndPoint(idrawObject0);

@@ -85,6 +85,7 @@ namespace SteelsCAM.DrawingGeometry
 
         public bool Contains(ref RectangleLight rectangleLight0)
         {
+            ArgumentNullException.ThrowIfNull(rectangleLight0);
             return Contains(ref rectangleLight0.Left, ref rectangleLight0.Top) && Contains(ref rectangleLight0.Right, ref rectangleLight0.Bottom);
         }
 
@@ -101,6 +102,7 @@ namespace SteelsCAM.DrawingGeometry
 
         public bool ContainsIn4Precision(ref RectangleLight rectangleLight0)
         {
+            ArgumentNullException.ThrowIfNull(rectangleLight0);
             return ContainsIn4Precision(ref rectangleLight0.Left, ref rectangleLight0.Top) && ContainsIn4Precision(ref rectangleLight0.Right, ref rectangleLight0.Bottom);
         }
 

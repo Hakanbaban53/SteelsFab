@@ -41,6 +41,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             List<IDrawObject> result = [];
             if (Object1 != null && Object2 != null)
             {
+                ArgumentNullException.ThrowIfNull(dimensionParameter);
                 result = Smethod0(Object1 as LineTool, Object2 as LineTool, MousePoint, dimensionParameter);
             }
             return result;

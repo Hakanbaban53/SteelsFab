@@ -6,6 +6,7 @@ using Avalonia.Headless;
 using Avalonia.Styling;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAD.Commands;
+using SteelsCAM.CadCam.CAD.Input.InputParamClasses;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls;
 using SteelsCAM.CadCam.Rendering;
@@ -17,6 +18,32 @@ namespace SteelsCAM.Tests
     [Collection(nameof(DialogInteractionTests))]
     public sealed class SelectionInteractionTests
     {
+        /// <summary>Rejects a shape parameter that does not match the requested input control.</summary>
+        [Fact]
+        public void PropertyInputControlRejectsMismatchedParameterType()
+        {
+            System.ArgumentException exception = Assert.Throws<System.ArgumentException>(() =>
+                DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Point, new CircleInputParameter()));
+
+            Assert.Equal("drawingObjectParameter", exception.ParamName);
+        }
+
+        /// <summary>Rejects a missing shape parameter before selecting an input control.</summary>
+        [Fact]
+        public void PropertyInputControlRejectsNullParameter()
+        {
+            _ = Assert.Throws<System.ArgumentNullException>(() =>
+                DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Point, null!));
+        }
+
+        /// <summary>Rejects shape enum values without a property input control.</summary>
+        [Fact]
+        public void PropertyInputControlRejectsUnknownShape()
+        {
+            _ = Assert.Throws<System.ArgumentOutOfRangeException>(() =>
+                DrawingInputControlHelper.GetPropertyInputControlV2((CommonEnums.eShape)(-1), new CircleInputParameter()));
+        }
+
         [Fact]
         public async Task ClickingTheOnlySelectedShapeAgainClearsSelection()
         {

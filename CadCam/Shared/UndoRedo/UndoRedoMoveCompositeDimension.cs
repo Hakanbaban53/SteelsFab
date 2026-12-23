@@ -23,6 +23,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         public UndoRedoMoveCompositeDimension(UnitPoint unitPoint0, CompositeDimensionTool dimensionToolV70)
             : this(unitPoint0)
         {
+            ArgumentNullException.ThrowIfNull(dimensionToolV70);
             _Dimensions.Add(dimensionToolV70, Method2(dimensionToolV70));
         }
 
@@ -38,11 +39,13 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             return Method0(new UnitPoint(0.0 - _Offset.X, 0.0 - _Offset.Y), canvas);
         }
 
         public bool DoRedo(ICanvas canvas)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             return Method0(_Offset, canvas);
         }
 

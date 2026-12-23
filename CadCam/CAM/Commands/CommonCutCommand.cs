@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
@@ -398,7 +399,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             _ = Method_1(this.camshapeTool_0, wPFCamCanvas);
             this.camshapeTool_0 = Smethod39((CAMShapeTool)this.camshapeTool_0.Clone(), 3);
             CAMShapeTool? camshapeTool_0 = list.First() as CAMShapeTool;
-            string? string_ = Convert.ToString(camshapeTool_0.Data);
+            string? string_ = Convert.ToString(camshapeTool_0.Data, CultureInfo.CurrentCulture);
             IPartInfo? partInfoFromData = PartPanelHelper.GetPartInfoFromData(string_, wPFCamCanvas);
             if (partInfoFromData != null)
             {
@@ -1897,6 +1898,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 else if (lightLineParameter0.Points.Any(unitPoint_1 => Smethod23(unitPoint_1, unitPoint_0, 0.001)))
                 {
                     UnitPoint unitPoint2 = LineHelper.LineMidpoint(lightLineParameter1.Points.First(), lightLineParameter1.Points.Last());
+                    ArgumentNullException.ThrowIfNull(closeShapeTool0);
                     result = (closeShapeTool0.IsPointInside(unitPoint2) && !closeShapeTool0.IsPointOn(unitPoint2, bool0: true)) ? IntersectionDetectionHelper.IntersectionResult.Intersection : ((IntersectionDetectionHelper.IntersectionResult)10);
                 }
                 else
@@ -1950,6 +1952,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     if (lightCurveParameter0.Points.Any(unitPoint_1 => Smethod23(unitPoint_1, unitPoint_0, CommonConstants.IntersectionTestTolerance)))
                     {
                         UnitPoint unitPoint2 = LineHelper.LineMidpoint(lightLineParameter0.Points.First(), lightLineParameter0.Points.Last());
+                        ArgumentNullException.ThrowIfNull(closeShapeTool0);
                         if (!closeShapeTool0.IsPointInside(unitPoint2) || closeShapeTool0.IsPointOn(unitPoint2, bool0: true))
                         {
                             collisionStatus.Intersection = CollisionStatus.IntersectionStatus.NoIntersection;

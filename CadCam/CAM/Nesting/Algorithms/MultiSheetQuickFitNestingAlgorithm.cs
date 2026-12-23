@@ -1436,12 +1436,15 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
 
         public List<CAMShapeTool> StartNestingMain(List<NestingShapeGroup> lstNestingShapeGroup, List<CAMShapeTool> lstCloseShapes, ICanvas canvas, NestingTaskContext nestingTaskContext)
         {
+            ArgumentNullException.ThrowIfNull(lstNestingShapeGroup);
+            ArgumentNullException.ThrowIfNull(lstCloseShapes);
+            ArgumentNullException.ThrowIfNull(canvas);
+            ArgumentNullException.ThrowIfNull(nestingTaskContext);
             CamCanvas wPFCamCanvas = wpfcamCanvas_0 = canvas as CamCanvas;
             bool isAddPart = wPFCamCanvas.IsAddPart;
             List<string> multiSheetFileNames = wPFCamCanvas.MultiSheetFileNames;
             int num = 0;
             nestingTaskContext_0 = nestingTaskContext;
-            ArgumentNullException.ThrowIfNull(lstCloseShapes);
             int_0 = lstCloseShapes.Count;
             Method38(canvas);
             if (!isAddPart)
@@ -1450,7 +1453,6 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
             }
             if (!Method27(wPFCamCanvas, lstCloseShapes))
             {
-                ArgumentNullException.ThrowIfNull(nestingTaskContext);
                 if (nestingTaskContext.NestingCompletedEventArg is { } completed)
                 {
                     completed.IsOutOfSheet = true;

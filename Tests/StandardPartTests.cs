@@ -16,6 +16,15 @@ namespace SteelsCAM.Tests
             return Path.Combine(AppContext.BaseDirectory, "StandardParts", folder, file);
         }
 
+        /// <summary>Rejects missing standard-part templates before conversion.</summary>
+        [Fact]
+        public void StandardPartConversionsRejectNullTemplate()
+        {
+            _ = Assert.Throws<ArgumentNullException>(() => StandardPartLibHelper.GetCamShapeOfPartLibShape(null!));
+            _ = Assert.Throws<ArgumentNullException>(() =>
+                CadDrawing.CreateStandardPart(null!, CommonEnums.eMeasurementUnit.MM));
+        }
+
         [Fact]
         public void ExistingCcaTemplatesProduceTheSameGeometryInBothUnits()
         {

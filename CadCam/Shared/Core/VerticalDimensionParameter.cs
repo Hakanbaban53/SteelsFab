@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
@@ -170,7 +171,7 @@ namespace SteelsCAM.CadCam
 
         protected override string GetDimensionText(params UnitPoint[] targetPoints)
         {
-            return Math.Round(Math.Abs(targetPoints.First().YWhole - targetPoints.Last().YWhole), 4).ToString();
+            return Math.Round(Math.Abs(targetPoints.First().YWhole - targetPoints.Last().YWhole), 4).ToString(CultureInfo.CurrentCulture);
         }
 
         public override IShapeParameter CloneParameter()

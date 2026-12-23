@@ -49,6 +49,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         public static List<IDrawObject> DeleteMicroJoints(List<IDrawObject> list0, bool bool0, int int0 = -1)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             int int_1 = (int0 != -1) ? int0 : list0.IndexOf(list0.FirstOrDefault(LeadHelper.HasMicroJoint));
             int0 = int_1;
             int int_2 = -1;

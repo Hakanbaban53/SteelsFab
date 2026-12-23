@@ -945,6 +945,7 @@ namespace SteelsCAM.CadCam
 
         public bool IsIntersectWithAndSetParent(CloseShapeTool closeShapeTool0, CAMShapeToolOptions? camshapeToolOptions0 = null)
         {
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
             switch (CompareContour(closeShapeTool0))
             {
                 case ContourRelation.Overlaps:
@@ -2086,6 +2087,7 @@ namespace SteelsCAM.CadCam
 
         public override IDrawObject Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
         {
+            ArgumentNullException.ThrowIfNull(closeShape);
             if (!Offset(offsetBy, isInsideOffset, closeShape, closeShape.IsOuterShape, canResolveLoops))
             {
                 CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShape);
@@ -2931,6 +2933,7 @@ namespace SteelsCAM.CadCam
 
         public override IDrawObject ReverseOffset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape)
         {
+            ArgumentNullException.ThrowIfNull(closeShape);
             if (!Method13(offsetBy, isInsideOffset, bool_1: false, closeShape, bool_2: true))
             {
                 CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShape);
@@ -2944,6 +2947,7 @@ namespace SteelsCAM.CadCam
 
         public override IDrawObject ReverseOffset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool handleLoops)
         {
+            ArgumentNullException.ThrowIfNull(closeShape);
             if (!Method13(offsetBy, isInsideOffset, handleLoops, closeShape, bool_2: false))
             {
                 CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShape);

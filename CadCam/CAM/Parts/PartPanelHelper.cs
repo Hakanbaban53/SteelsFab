@@ -173,11 +173,12 @@ namespace SteelsCAM.CadCam
             IEnumerable<CAMShapeTool> enumerable = ienumerable0.Distinct(new CAMShapeToolDataComparer());
             foreach (CAMShapeTool item in enumerable)
             {
-                string? string_0 = Convert.ToString(item.Data);
+                string? string_0 = Convert.ToString(item.Data, System.Globalization.CultureInfo.CurrentCulture);
                 IPartInfo? partInfoFromData = GetPartInfoFromData(string_0, wpfcamCanvas0);
                 if (partInfoFromData != null)
                 {
-                    if (partInfoFromData.RemainingParts < ienumerable0.Count(camshapeTool_0 => Convert.ToString(camshapeTool_0.Data) == string_0))
+                    if (partInfoFromData.RemainingParts < ienumerable0.Count(camshapeTool_0 =>
+                        Convert.ToString(camshapeTool_0.Data, System.Globalization.CultureInfo.CurrentCulture) == string_0))
                     {
                         return false;
                     }
@@ -529,6 +530,7 @@ namespace SteelsCAM.CadCam
         public static void MergePartsCollection(IReadOnlyList<IPartInfo> list0, CamCanvas wpfcamCanvas0, double double0)
         {
             ArgumentNullException.ThrowIfNull(list0);
+            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             for (int i = 0; i < list0.Count; i++)
             {
                 IPartInfo partInfo = list0[i];

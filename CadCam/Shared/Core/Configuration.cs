@@ -1209,6 +1209,8 @@ namespace SteelsCAM.CadCam
 
         public static void CopyPipeConfig(Configuration sourcePipeConfig, Configuration destinationConfig)
         {
+            ArgumentNullException.ThrowIfNull(sourcePipeConfig);
+            ArgumentNullException.ThrowIfNull(destinationConfig);
             CopyCommonJobConfigs(sourcePipeConfig, destinationConfig);
             destinationConfig.DistanceBetweenShapes = sourcePipeConfig.DistanceBetweenShapes;
             destinationConfig.SheetRightMargin = sourcePipeConfig.SheetRightMargin;
@@ -1237,6 +1239,8 @@ namespace SteelsCAM.CadCam
 
         public static void CopyCAMConfig(Configuration sourceCAMConfig, Configuration destinationConfig)
         {
+            ArgumentNullException.ThrowIfNull(sourceCAMConfig);
+            ArgumentNullException.ThrowIfNull(destinationConfig);
             CopyCommonJobConfigs(sourceCAMConfig, destinationConfig);
             destinationConfig.DistanceBetweenShapes = sourceCAMConfig.DistanceBetweenShapes;
             destinationConfig.SheetRightMargin = sourceCAMConfig.SheetRightMargin;

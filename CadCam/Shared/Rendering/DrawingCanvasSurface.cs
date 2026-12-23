@@ -442,6 +442,7 @@ namespace SteelsCAM.CadCam.Rendering
 
         protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
         {
+            ArgumentNullException.ThrowIfNull(e);
             base.OnPointerWheelChanged(e);
             if (ScrollPointer(GetPointer(e), e.Delta.Y))
             {

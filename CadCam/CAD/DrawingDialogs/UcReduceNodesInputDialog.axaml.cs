@@ -34,9 +34,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 nameof(tbContoursNumber) => "ContoursNymberDesc",
                 _ => "ToleranceDesc"
             };
-            string? hint = (string?)Resources[resource];
+            string hint = DialogHelper.FindLocalizedResource(this, resource)
+                ?? throw new System.InvalidOperationException($"Localized resource '{resource}' was not found.");
             txtFieldHint.Text = usesInches
-                ? hint.Replace("0.1mm", "0.004 in", System.StringComparison.Ordinal).Replace("0.1MM", "0.004 in").Replace("0.1 mm", "0.004 in").Replace("0,1 mm", "0,004 in")
+                ? hint.Replace("0.1mm", "0.004 in", System.StringComparison.Ordinal)
+                    .Replace("0.1MM", "0.004 in", System.StringComparison.Ordinal)
+                    .Replace("0.1 mm", "0.004 in", System.StringComparison.Ordinal)
+                    .Replace("0,1 mm", "0,004 in", System.StringComparison.Ordinal)
                 : hint;
         }
     }

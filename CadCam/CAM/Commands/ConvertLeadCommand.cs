@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
@@ -356,7 +357,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             Method5(wpfcamCanvas_0, toolPath, list_, selectedLeadPoint_0);
             foreach (LeadPoint item in toolPath.ToList())
             {
-                if (item is OriginLeadPoint || item is RemnantLeadPoint || selectedLeadPoint_0.Type != item.Type || LeadHelper.Smethod89(selectedLeadPoint_0.OriginalLeadPoint) != LeadHelper.Smethod89(item) || (item.CamShape.UniqueID != camShape.UniqueID && item.CamShape.Id != camShape.Id && Convert.ToString(item.CamShape.Data) != Convert.ToString(camShape.Data)) || camShape == item.CamShape)
+                if (item is OriginLeadPoint || item is RemnantLeadPoint || selectedLeadPoint_0.Type != item.Type || LeadHelper.Smethod89(selectedLeadPoint_0.OriginalLeadPoint) != LeadHelper.Smethod89(item) || (item.CamShape.UniqueID != camShape.UniqueID && item.CamShape.Id != camShape.Id && Convert.ToString(item.CamShape.Data, CultureInfo.CurrentCulture) != Convert.ToString(camShape.Data, CultureInfo.CurrentCulture)) || camShape == item.CamShape)
                 {
                     continue;
                 }

@@ -1,3 +1,4 @@
+using System;
 using Avalonia.Controls;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
@@ -12,7 +13,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
         }
 
-        public FrmLoopSettingDialog(LoopSetting loopSetting) : this(new LoopSettingForm(loopSetting))
+        public FrmLoopSettingDialog(LoopSetting loopSetting)
+            : this(new LoopSettingForm(loopSetting ?? throw new ArgumentNullException(nameof(loopSetting))))
         {
         }
 

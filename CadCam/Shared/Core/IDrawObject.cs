@@ -261,6 +261,9 @@ namespace SteelsCAM.CadCam
 
         public virtual void DrawDx(CanvasRenderTarget target, ICanvas canvas)
         {
+            ArgumentNullException.ThrowIfNull(target);
+            ArgumentNullException.ThrowIfNull(canvas);
+
             if (ShapeParam.HasEmptyPoint || (IsDxfHidden && canvas is CadCanvas))
             {
                 return;
@@ -456,6 +459,7 @@ namespace SteelsCAM.CadCam
 
         public virtual void OnMouseMove(ICanvas canvas, UnitPoint point)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             CommonCanvas wPFCommonCanvas = (CommonCanvas)canvas;
             if (wPFCommonCanvas.CurrentCommand is not DrawCommand and not TextCommand)
             {
@@ -469,6 +473,7 @@ namespace SteelsCAM.CadCam
 
         public virtual CommonEnums.eDrawObjectMouseDown OnMouseDown(ICanvas canvas, UnitPoint point)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             CommonCanvas wPFCommonCanvas = (CommonCanvas)canvas;
             if (wPFCommonCanvas.CurrentCommand is not DrawCommand and not TextCommand)
             {

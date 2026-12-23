@@ -35,6 +35,7 @@ namespace SteelsCAM.CadCam
             {
                 return [];
             }
+            ArgumentNullException.ThrowIfNull(dictionary0);
             Dictionary<string, QuadrantDrawingObject> dictionary = [];
             foreach (Quadrant quadrant in quadrantDrawingObject0.Quadrants)
             {

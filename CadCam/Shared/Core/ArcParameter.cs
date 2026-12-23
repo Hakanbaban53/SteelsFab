@@ -84,6 +84,7 @@ namespace SteelsCAM.CadCam
             get => !ClockWise ? [StartPoint, CenterPoint, EndPoint] : [EndPoint, CenterPoint, StartPoint];
             set
             {
+                ArgumentNullException.ThrowIfNull(value);
                 mStartPoint = value[0];
                 mCenterPoint = value[1];
                 mEndPoint = value[2];

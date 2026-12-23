@@ -44,7 +44,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public void BindFiles(string directoryPath, string searchPattern)
         {
-            string[] files = Directory.Exists(directoryPath) ? GetFiles(directoryPath, searchPattern) : [];
+            string[] files = [];
+            if (Directory.Exists(directoryPath))
+            {
+                ArgumentNullException.ThrowIfNull(searchPattern);
+                files = GetFiles(directoryPath, searchPattern);
+            }
             StringComparer comparer = OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
             lstFiles.ItemsSource = files.Distinct(comparer)
                 .Select(file => new KeyValuePair<string, string>(file, Path.GetFileName(file))).ToList();

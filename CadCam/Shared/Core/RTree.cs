@@ -59,6 +59,7 @@ namespace SteelsCAM.CadCam
 
         public void Insert(RTreeNode rtreeNode1, bool bool1 = true)
         {
+            ArgumentNullException.ThrowIfNull(rtreeNode1);
             Method_1(rtreeNode1, rtreeNode_0.Height - 1);
             if (bool1)
             {

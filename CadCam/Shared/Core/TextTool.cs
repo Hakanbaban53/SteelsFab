@@ -150,7 +150,7 @@ namespace SteelsCAM.CadCam
 
         internal override Entity GetDXFEntity()
         {
-            return new DXFLibrary.Text(TextParam.Text.Replace('°'.ToString(), "%%d", StringComparison.Ordinal).Replace('Ø'.ToString(), "%%c"), TextParam.FourthPoint.XWhole, TextParam.FourthPoint.YWhole, TextParam.FontSize, TextParam.XScaleFactor, TextParam.Angle, TextParam.ObliqueAngle, "0", OperationMode.ToColorCode());
+            return new DXFLibrary.Text(TextParam.Text.Replace('°'.ToString(), "%%d", StringComparison.Ordinal).Replace('Ø'.ToString(), "%%c", StringComparison.Ordinal), TextParam.FourthPoint.XWhole, TextParam.FourthPoint.YWhole, TextParam.FontSize, TextParam.XScaleFactor, TextParam.Angle, TextParam.ObliqueAngle, "0", OperationMode.ToColorCode());
         }
 
         public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
@@ -213,7 +213,7 @@ namespace SteelsCAM.CadCam
 
         internal Entity GetDimensionDXFEntity()
         {
-            return new DXFLibrary.Text(TextParam.Text.Replace('°'.ToString(), "%%d", StringComparison.Ordinal).Replace('Ø'.ToString(), "%%c"), TextParam.FourthPoint.XWhole, TextParam.FourthPoint.YWhole, Math.Abs(TextParam.FourthPoint.YWhole - TextParam.FirstPoint.YWhole), TextParam.XScaleFactor, TextParam.Angle, TextParam.ObliqueAngle, "0", OperationMode.ToColorCode(), "SerifStyle");
+            return new DXFLibrary.Text(TextParam.Text.Replace('°'.ToString(), "%%d", StringComparison.Ordinal).Replace('Ø'.ToString(), "%%c", StringComparison.Ordinal), TextParam.FourthPoint.XWhole, TextParam.FourthPoint.YWhole, Math.Abs(TextParam.FourthPoint.YWhole - TextParam.FirstPoint.YWhole), TextParam.XScaleFactor, TextParam.Angle, TextParam.ObliqueAngle, "0", OperationMode.ToColorCode(), "SerifStyle");
         }
 
         public EntityObject GetNetDimensionDXFEntity()

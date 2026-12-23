@@ -274,6 +274,8 @@ namespace SteelsCAM.CadCam
         public static void ExecuteOnSheets(CamCanvas wpfcamCanvas0, Action<CamCanvas, SheetInfo, int, bool> action1, Action<CamCanvas, SheetInfo, int> action2, bool bool0 = false)
         {
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
+            ArgumentNullException.ThrowIfNull(action1);
+            ArgumentNullException.ThrowIfNull(action2);
             List<string> multiSheetFileNames = wpfcamCanvas0.MultiSheetFileNames;
             if (multiSheetFileNames.Count > 1)
             {
@@ -335,6 +337,8 @@ namespace SteelsCAM.CadCam
         public static void ExecuteOnSheetsInSquence(CamCanvas wpfcamCanvas0, Action<CamCanvas, SheetInfo, int, bool> action1, Action<CamCanvas, SheetInfo, int> action2, bool bool0 = false)
         {
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
+            ArgumentNullException.ThrowIfNull(action1);
+            ArgumentNullException.ThrowIfNull(action2);
             List<string> multiSheetFileNames = wpfcamCanvas0.MultiSheetFileNames;
             if (multiSheetFileNames.Count > 1)
             {

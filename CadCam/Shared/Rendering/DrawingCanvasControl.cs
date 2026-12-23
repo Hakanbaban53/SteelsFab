@@ -557,6 +557,7 @@ namespace SteelsCAM.CadCam.Rendering
         {
             if (CanvasD2D != null)
             {
+                ArgumentNullException.ThrowIfNull(configuration0);
                 UpdateSurfaceSettings(configuration0);
                 if (CanvasD2D.CanvasRenderTarget.IsReady)
                 {

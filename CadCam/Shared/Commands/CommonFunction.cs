@@ -80,6 +80,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             if (flag && num > 0)
             {
                 flag3 = true;
+                ArgumentNullException.ThrowIfNull(icollection0);
                 foreach (IDrawObject item2 in icollection0)
                 {
                     wpfcommonCanvas0.DataModel.AddObjectToSelectedList(item2);
@@ -88,6 +89,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             if (!flag && !flag2 && num > 0)
             {
                 flag3 = true;
+                ArgumentNullException.ThrowIfNull(icollection0);
                 wpfcommonCanvas0.DataModel.RemoveSelectedObjects();
                 foreach (IDrawObject item3 in icollection0)
                 {

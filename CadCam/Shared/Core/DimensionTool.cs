@@ -77,6 +77,7 @@ namespace SteelsCAM.CadCam
 
         public static DimensionTool GetDimesion(DimensionParameter dimensionParameter0)
         {
+            ArgumentNullException.ThrowIfNull(dimensionParameter0);
             return new DimensionTool(dimensionParameter0);
         }
 

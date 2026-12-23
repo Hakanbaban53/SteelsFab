@@ -59,6 +59,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return camshapeTool0;
             }
+            ArgumentNullException.ThrowIfNull(camshapeTool0);
             CAMShapeTool? cAMShapeTool = bool0 ? ((CAMShapeTool)camshapeTool0.Clone()) : camshapeTool0;
             CAMShapeTool? cAMShapeTool2 = cAMShapeTool.Offset(double0, bool0: false);
             if (cAMShapeTool2 != null && (bool1 || camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects.Count == cAMShapeTool2.CAMShapeParam.ClosedShapeInnerObjects.Count))
@@ -190,6 +191,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static IDrawObject CloseShapeOffsetTestAlgo(double double0, bool bool0, CloseShapeTool closeShapeTool0, bool bool1)
         {
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
             if (!Smethod1(double0, bool0, closeShapeTool0, bool1))
             {
                 CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapeTool0);
@@ -237,6 +239,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static void ArrangeShapesInStartEndFormat(ref List<IDrawObject> list0)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             for (int i = 0; i < list0.Count - 1; i++)
             {
                 IDrawObject drawObject = list0[i];

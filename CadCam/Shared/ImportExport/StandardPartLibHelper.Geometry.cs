@@ -34,15 +34,15 @@ namespace SteelsCAM.CadCam
                     return new(Value(x), Value(y));
                 }
 
-                switch (item.Type.ToLowerInvariant())
+                switch (item.Type.ToUpperInvariant())
                 {
-                    case "line":
+                    case "LINE":
                         contours.Add(Line(Point("x1", "y1"), Point("x2", "y2")));
                         break;
-                    case "circle":
+                    case "CIRCLE":
                         AddCircle(contours, Point("xcenter", "ycenter"), Value("diameter") / 2);
                         break;
-                    case "arc":
+                    case "ARC":
                         double radius = Value("radius");
                         if (!radius.EqualsInPrecision4(0))
                         {
@@ -50,41 +50,41 @@ namespace SteelsCAM.CadCam
                         }
 
                         break;
-                    case "rectangle":
+                    case "RECTANGLE":
                         UnitPoint corner = Point("x", "y");
                         double width = Value("width");
                         double height = Value("height");
                         contours.Add(new PartContour(CommonEnums.eShape.Rectangle, [corner, corner + new UnitPoint(width, 0),
                             corner + new UnitPoint(width, height), corner + new UnitPoint(0, height)]));
                         break;
-                    case "polyline":
+                    case "POLYLINE":
                         contours.Add(Polyline(template, item));
                         break;
-                    case "circleonorbit":
+                    case "CIRCLEONORBIT":
                         AddOrbit(contours, Point("xcenter", "ycenter"), Value("orbitdiameter") / 2,
                             Value("diameter") / 2, Convert.ToInt32(Value("circles repeat")));
                         break;
-                    case "circleatrectanglecorner":
+                    case "CIRCLEATRECTANGLECORNER":
                         AddCornerCircles(contours, Point("xcenter", "ycenter"), Value("width"), Value("height"), Value("diameter") / 2);
                         break;
-                    case "rectwithconcavecorners":
-                    case "rectwithroundcorners":
+                    case "RECTWITHCONCAVECORNERS":
+                    case "RECTWITHROUNDCORNERS":
                         AddCornerArcs(contours, Value("width"), Value("height"), Value("radius"),
                             Convert.ToInt32(Value("count") % 4), item.Type.Equals("rectwithconcavecorners", StringComparison.OrdinalIgnoreCase));
                         break;
-                    case "plussymbol":
+                    case "PLUSSYMBOL":
                         AddCross(contours, Value("W1"), Value("W2"), Value("L1"), Value("L2"));
                         break;
-                    case "shape22":
+                    case "SHAPE22":
                         AddHexagon(contours, Value("length"));
                         break;
-                    case "shape23":
+                    case "SHAPE23":
                         AddAlternatingArcs(contours, Value("diameter") / 2, Value("W1"), Value("W2"), Value("L1"), Value("L2"));
                         break;
-                    case "shape24":
+                    case "SHAPE24":
                         AddNotchedRectangle(contours, Value("W1"), Value("W2"), Value("L1"), Value("L2"));
                         break;
-                    case "shape25":
+                    case "SHAPE25":
                         AddRoundedSlot(contours, Value("length"), Value("width"), Value("radius"));
                         break;
                     default:
@@ -292,21 +292,21 @@ namespace SteelsCAM.CadCam
                 return new(At(0), At(1));
             }
 
-            return block.BlockFunction.ToLowerInvariant() switch
+            return block.BlockFunction.ToUpperInvariant() switch
             {
                 "" => ReadNumber(parameters[0]),
-                "input" => ReadNumber(template.Inputs.First(input => string.Equals(input.InputName, parameters[0], StringComparison.OrdinalIgnoreCase)).InputValue),
-                "add" => parameters.Sum(parameter => Resolve(template, parameter, depth + 1)),
-                "subtract" => At(0) - parameters.Skip(1).Sum(parameter => Resolve(template, parameter, depth + 1)),
-                "getlinemidpoint" => At(0) / 2,
-                "getremaningangle" => 360 - At(0),
-                "getxoncircle" => CircleHelper.PointOnCircle(Center(), At(2), At(3), true).XWhole,
-                "getyoncircle" => CircleHelper.PointOnCircle(Center(), At(2), At(3), true).YWhole,
-                "getxtangentpointoncircle" => Tangent(Center(), At(2), new UnitPoint(At(3), At(4))).XWhole,
-                "getytangentpointoncircle" => Tangent(Center(), At(2), new UnitPoint(At(3), At(4))).YWhole,
-                "gettangentangleoncircle" => TangentAngle(Center(), At(2), new UnitPoint(At(3), At(4))),
-                "getxintersectionoflines" => Intersection(Center(), At(2), new UnitPoint(At(3), At(4)), At(5)).XWhole,
-                "getyintersectionoflines" => Intersection(Center(), At(2), new UnitPoint(At(3), At(4)), At(5)).YWhole,
+                "INPUT" => ReadNumber(template.Inputs.First(input => string.Equals(input.InputName, parameters[0], StringComparison.OrdinalIgnoreCase)).InputValue),
+                "ADD" => parameters.Sum(parameter => Resolve(template, parameter, depth + 1)),
+                "SUBTRACT" => At(0) - parameters.Skip(1).Sum(parameter => Resolve(template, parameter, depth + 1)),
+                "GETLINEMIDPOINT" => At(0) / 2,
+                "GETREMANINGANGLE" => 360 - At(0),
+                "GETXONCIRCLE" => CircleHelper.PointOnCircle(Center(), At(2), At(3), true).XWhole,
+                "GETYONCIRCLE" => CircleHelper.PointOnCircle(Center(), At(2), At(3), true).YWhole,
+                "GETXTANGENTPOINTONCIRCLE" => Tangent(Center(), At(2), new UnitPoint(At(3), At(4))).XWhole,
+                "GETYTANGENTPOINTONCIRCLE" => Tangent(Center(), At(2), new UnitPoint(At(3), At(4))).YWhole,
+                "GETTANGENTANGLEONCIRCLE" => TangentAngle(Center(), At(2), new UnitPoint(At(3), At(4))),
+                "GETXINTERSECTIONOFLINES" => Intersection(Center(), At(2), new UnitPoint(At(3), At(4)), At(5)).XWhole,
+                "GETYINTERSECTIONOFLINES" => Intersection(Center(), At(2), new UnitPoint(At(3), At(4)), At(5)).YWhole,
                 _ => throw new InvalidDataException($"Unknown standard part formula: {block.BlockFunction}.")
             };
         }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.Canvases;
@@ -18,6 +19,8 @@ namespace SteelsCAM.CadCam
 
         protected void CacheGeometry(CAMShapeTool shape)
         {
+            ArgumentNullException.ThrowIfNull(shape);
+
             lock (insertRemoveLock)
             {
                 if (!geometries.ContainsKey(shape) || shape.ShapeParam.IsDirty)

@@ -47,10 +47,10 @@ namespace SteelsCAM.CadCam
                     }
                     char[] value = binaryReader.ReadChars((int)num5);
                     string text = new(value);
-                    int num6 = text.IndexOf("\0\0");
+                    int num6 = text.IndexOf("\0\0", StringComparison.Ordinal);
                     if (num6 > -1)
                     {
-                        int startIndex = text.IndexOf("\\\\", num6 + 2) + 2;
+                        int startIndex = text.IndexOf("\\\\", num6 + 2, StringComparison.Ordinal) + 2;
                         startIndex = text.IndexOf('\0', startIndex, StringComparison.Ordinal) + 1;
                         string text2 = text[..num6];
                         string text3 = text[startIndex..];

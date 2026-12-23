@@ -74,6 +74,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static bool GetMicroJointLeadForCutEdgeNotCutEdge(LeadPoint leadPoint0, List<CAMShapeTool> list0, ref bool bool0, bool bool1, CloseShapeTool closeShapeTool0, Configuration configuration0, bool bool2, Func<bool> func0)
         {
+            ArgumentNullException.ThrowIfNull(leadPoint0);
+            ArgumentNullException.ThrowIfNull(configuration0);
             return Smethod27(leadPoint0, list0, ref bool0, bool1, closeShapeTool0, configuration0, bool2, func0);
         }
 

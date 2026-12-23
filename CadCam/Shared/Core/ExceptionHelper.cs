@@ -30,6 +30,7 @@ namespace SteelsCAM.CadCam
 
         public static void LogError(Exception exception0)
         {
+            ArgumentNullException.ThrowIfNull(exception0);
             try
             {
                 string text = ApplicationPaths.CreateLogsDirectory();

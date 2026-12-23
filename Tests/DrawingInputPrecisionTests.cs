@@ -32,6 +32,16 @@ namespace SteelsCAM.Tests
             _ = Assert.Throws<FormatException>(() => converter.ConvertFrom(null, culture, "36000,5"));
         }
 
+        /// <summary>Uses the requested culture when formatting values as text.</summary>
+        [Fact]
+        public void TextStringConverterUsesTheRequestedCulture()
+        {
+            CultureInfo culture = CultureInfo.GetCultureInfo("de-DE");
+            TextStringConvertor converter = new();
+
+            Assert.Equal("1,5", converter.ConvertTo(null, culture, 1.5, typeof(string)));
+        }
+
         [Fact]
         public void DoublePropertyKeepsModelPrecisionInsteadOfDisplayPrecision()
         {

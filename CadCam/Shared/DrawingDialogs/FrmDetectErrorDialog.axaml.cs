@@ -13,7 +13,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
         }
 
-        public FrmDetectErrorDialog(DetectErrorInputParam input) : this(new DetectErrorInput(input))
+        public FrmDetectErrorDialog(DetectErrorInputParam input)
+            : this(new DetectErrorInput(input ?? throw new ArgumentNullException(nameof(input))))
         {
         }
 

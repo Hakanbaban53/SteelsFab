@@ -293,6 +293,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public void ExecuteUnnotifiable(Action action0)
         {
+            ArgumentNullException.ThrowIfNull(action0);
             lock (syncObj)
             {
                 CanCapture = false;

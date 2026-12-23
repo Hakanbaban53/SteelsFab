@@ -28,13 +28,13 @@ namespace SteelsCAM.CadCam.UndoRedo
         }
 
         public UndoRedoAdd(ICanvasLayer icanvasLayer0, IDrawObject idrawObject0)
-            : this(icanvasLayer0)
+            : this(icanvasLayer0 ?? throw new ArgumentNullException(nameof(icanvasLayer0)))
         {
             _drawObjects.Add(idrawObject0);
         }
 
         public UndoRedoAdd(ICanvasLayer icanvasLayer0, IReadOnlyList<IDrawObject> list0)
-            : this(icanvasLayer0)
+            : this(icanvasLayer0 ?? throw new ArgumentNullException(nameof(icanvasLayer0)))
         {
             _drawObjects.AddRange(list0);
         }

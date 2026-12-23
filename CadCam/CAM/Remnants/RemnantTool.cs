@@ -157,6 +157,7 @@ namespace SteelsCAM.CadCam
 
         public override CommonEnums.eDrawObjectMouseDown OnMouseDown(ICanvas canvas, UnitPoint point)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             CamCanvas? wPFCamCanvas = canvas as CamCanvas;
             if (wPFCamCanvas.CurrentCommand is RemnantCommand)
             {
@@ -171,6 +172,7 @@ namespace SteelsCAM.CadCam
 
         public override void OnMouseMove(ICanvas canvas, UnitPoint point)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             CamCanvas? wPFCamCanvas = canvas as CamCanvas;
             if (wPFCamCanvas.CurrentCommand is RemnantCommand)
             {

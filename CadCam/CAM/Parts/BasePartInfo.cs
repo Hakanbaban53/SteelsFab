@@ -184,7 +184,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
             ArgumentNullException.ThrowIfNull(x);
             ArgumentNullException.ThrowIfNull(y);
-            return x.Data.CompareTo(y.Data);
+            return string.Compare(x.Data, y.Data, StringComparison.CurrentCulture);
         }
 
         public virtual object Clone()

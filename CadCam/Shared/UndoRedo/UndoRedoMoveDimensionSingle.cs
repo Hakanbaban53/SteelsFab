@@ -16,6 +16,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             CompositeDimensionTool? dimensionToolV = Method0(canvas);
             if (dimensionToolV == null)
             {
@@ -28,6 +29,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoRedo(ICanvas canvas)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             CompositeDimensionTool? dimensionToolV = Method0(canvas);
             if (dimensionToolV == null)
             {

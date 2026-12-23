@@ -176,6 +176,7 @@ namespace SteelsCAM.CadCam
 
         public static CadDrawing CreateStandardPart(StandardPartLibHelper.PartLibShape template, CommonEnums.eMeasurementUnit unit)
         {
+            ArgumentNullException.ThrowIfNull(template);
             CadDrawing drawing = new();
             foreach (StandardPartLibHelper.PartContour contour in StandardPartLibHelper.Evaluate(template))
             {

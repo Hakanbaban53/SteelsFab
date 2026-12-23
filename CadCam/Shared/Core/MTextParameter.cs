@@ -247,6 +247,7 @@ namespace SteelsCAM.CadCam
             get => [FirstPoint, SecondPoint, ThirdPoint, FourthPoint];
             set
             {
+                ArgumentNullException.ThrowIfNull(value);
                 FirstPoint = value[0];
                 SecondPoint = value[1];
                 ThirdPoint = value[2];

@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public UcSheetInfo()
         {
             InitializeComponent();
-            lastRepeatCount = Convert.ToInt32(txtRepeatCount.Text);
+            lastRepeatCount = Convert.ToInt32(txtRepeatCount.Text, System.Globalization.CultureInfo.CurrentCulture);
             txtRepeatCount.TextChanging += OnRepeatCountTextChanging;
             txtSheetWidth.AddHandler(TextInputEvent, SheetDimension_TextInput, RoutingStrategies.Tunnel);
             txtSheetHeight.AddHandler(TextInputEvent, SheetDimension_TextInput, RoutingStrategies.Tunnel);

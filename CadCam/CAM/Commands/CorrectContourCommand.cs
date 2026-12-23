@@ -156,6 +156,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         public static List<IDrawObject> CorrectShapesForCam(IReadOnlyList<IDrawObject> list1)
         {
+            ArgumentNullException.ThrowIfNull(list1);
             return Smethod0(list1);
         }
 

@@ -12,7 +12,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         public UcEllipsePropertyInputControl(IShapeParameter drawingObjectParameter)
-            : base(new EllipseInputParam((drawingObjectParameter ?? throw new System.ArgumentNullException(nameof(drawingObjectParameter))).CloneParameter() as EllipseParameter))
+            : base(new EllipseInputParam(
+                (drawingObjectParameter ?? throw new System.ArgumentNullException(nameof(drawingObjectParameter))).CloneParameter() as EllipseParameter
+                    ?? throw new System.ArgumentException("Expected an EllipseParameter.", nameof(drawingObjectParameter))))
         {
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "ucellipseinputcontrol");

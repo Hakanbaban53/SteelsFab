@@ -14,6 +14,7 @@ namespace SteelsCAM.CadCam.Rendering
     {
         public static void DrawLine(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, UnitPoint start, UnitPoint end)
         {
+            ArgumentNullException.ThrowIfNull(target);
             DrawStroke(target, brush, style, width, new LineGeometry(ToContourPoint(start), ToContourPoint(end)));
         }
 
@@ -26,6 +27,7 @@ namespace SteelsCAM.CadCam.Rendering
         public static void DrawArcByDirection(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, UnitPoint start,
             UnitPoint end, float radius, float sweep, CommonEnums.eArc3PDirection direction)
         {
+            ArgumentNullException.ThrowIfNull(target);
             CanvasContour contour = new(ToContourPoint(end),
                 [new Segment(ToContourPoint(start), radius, Math.Abs(sweep) > 180, direction == CommonEnums.eArc3PDirection.kCCW)]);
             DrawStroke(target, brush, style, width, contour.CreateGeometry());
@@ -39,6 +41,7 @@ namespace SteelsCAM.CadCam.Rendering
         public static void DrawEllipse(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width,
             UnitPoint center, float radiusX, float radiusY, float angle)
         {
+            ArgumentNullException.ThrowIfNull(target);
             Point origin = ToContourPoint(center);
             Matrix? rotation = angle == 0 ? null : EllipseRotation(origin, angle);
             CanvasContour contour = new(origin, [], new Size(radiusX, radiusY), transform: rotation);
@@ -48,6 +51,7 @@ namespace SteelsCAM.CadCam.Rendering
         public static void DrawEllipticalArc(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, UnitPoint center,
             UnitPoint start, UnitPoint end, float radiusX, float radiusY, float angle, float sweepRadians, CommonEnums.eArc3PDirection direction)
         {
+            ArgumentNullException.ThrowIfNull(target);
             CanvasContour contour = new(ToContourPoint(end),
                 [new Segment(ToContourPoint(start), radiusX, Math.Abs(sweepRadians * (180 / Math.PI)) > 180,
                     direction == CommonEnums.eArc3PDirection.kCCW, radiusY)],

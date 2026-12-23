@@ -2216,6 +2216,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     GetShapes(item.CAMShapeParam.ClosedShapeInnerObjects[i].Children, ref list0);
                 }
+                ArgumentNullException.ThrowIfNull(list0);
                 list0.Add(item);
             }
         }

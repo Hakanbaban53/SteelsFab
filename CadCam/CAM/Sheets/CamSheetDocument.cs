@@ -132,7 +132,7 @@ namespace SteelsCAM.CadCam
 
         public bool FitsWithMargins(SheetMargins margins)
         {
-            if (!AreValidMargins(margins))
+            if (margins is null || !AreValidMargins(margins))
             {
                 return false;
             }

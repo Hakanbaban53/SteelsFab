@@ -725,6 +725,7 @@ namespace SteelsCAM.CadCam
 
         public bool HandleMouseDownForMoveCAMShapesExtended(IReadOnlyList<IDrawObject> list9, ref UnitPoint unitPoint3, CommonEnums.eCommandType eCommandType0, IPartInfo? ipartInfo1 = null)
         {
+            ArgumentNullException.ThrowIfNull(list9);
             bool result = false;
             if (ipartInfo1 != null)
             {

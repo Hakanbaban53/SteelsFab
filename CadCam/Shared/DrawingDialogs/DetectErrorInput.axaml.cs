@@ -35,8 +35,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             tbMeasurementUnit.Text = usesInches ? "in" : "mm";
             txtTolerance.Text = input.Tolerance.ToString(CultureInfo.CurrentCulture);
             txtTolerance.AddHandler(TextInputEvent, Tolerance_TextInput, RoutingStrategies.Tunnel);
-            string? hint = (string?)Resources["ToleranceDesc"];
-            txtToleranceHint.Text = usesInches ? hint.Replace("0.1 mm", "0.004 in", StringComparison.Ordinal).Replace("0,1 mm", "0,004 in") : hint;
+            string hint = DialogHelper.FindLocalizedResource(this, "ToleranceDesc")
+                ?? throw new System.InvalidOperationException("Localized resource 'ToleranceDesc' was not found.");
+            txtToleranceHint.Text = usesInches
+                ? hint.Replace("0.1 mm", "0.004 in", StringComparison.Ordinal).Replace("0,1 mm", "0,004 in", StringComparison.Ordinal)
+                : hint;
         }
 
         internal void UseTouchLayout()

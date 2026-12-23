@@ -76,6 +76,7 @@ namespace SteelsCAM.CadCam
 
         public static List<IDrawObject> FilterCloseShapeIDrawObjects(this List<IDrawObject> list0)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             return Smethod1(list0);
         }
 

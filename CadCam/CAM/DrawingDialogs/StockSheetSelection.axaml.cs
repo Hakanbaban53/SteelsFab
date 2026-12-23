@@ -12,7 +12,6 @@ using Avalonia.Media;
 using Avalonia.VisualTree;
 using SteelsCAM.CadCam.CAM.Reports;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CommonResources;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
@@ -31,7 +30,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private readonly global::SteelsCAM.CadCam.CAM.DrawingDialogs.StockSheetPreview preview = new();
 
-        public StockSheetInfo SelectedStockSheetInfo { get; private set; }
+        public StockSheetInfo? SelectedStockSheetInfo { get; private set; }
         public bool Accepted { get; private set; }
 
         internal string Title => TextFor("SelectStockSheet");
@@ -42,6 +41,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public StockSheetSelection()
         {
+            StockManager.ReInit();
+            stockManager_0 = StockManager.Current;
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "frmstocksheetselection");
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
@@ -50,8 +51,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 column.Header = TextFor((string)column.Header);
             }
 
-            Method_12();
-
+            grdSheets.ItemsSource = stockManager_0.StockSheetInfos;
+            UpdateActions();
         }
 
         private void StockWindowSizeChanged(object sender, SizeChangedEventArgs e)
@@ -135,7 +136,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private async void OnExportExcelClick(object sender, RoutedEventArgs e)
         {
-            if (isExporting)
+            if (isExporting || ExportStock is not { } export)
             {
                 return;
             }
@@ -150,8 +151,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 busyIndicator.IsVisible = true;
                 StockWorkspace.IsEnabled = false;
                 List<StockSheetInfo> entries = stockManager_0.StockSheetInfos;
-                bool? saved = await ExportStock(Method_1(configuration),
-                    path => Task.Run(() => new ExcelStockSheetReportHelper().CreateSheetPlan(path, entries, headers))).ConfigureAwait(false);
+                bool? saved = await export(Method_1(configuration),
+                    path => Task.Run(() => new ExcelStockSheetReportHelper().CreateSheetPlan(path, entries, headers))).ConfigureAwait(true);
                 if (saved == null)
                 {
                     return;
@@ -159,8 +160,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
                 if (this.IsAttachedToVisualTree())
                 {
-                    _ = await ShowMessage(CommonFunction.GetUIMessage(saved.Value ? "FILES_SAVED" : "OPERATION_FAILED"),
-                        TextFor("ExportExcel"), MessageBoxButtons.Ok, MessageBoxIcon.Information).ConfigureAwait(false);
+                    _ = await PresentMessage(CommonFunction.GetUIMessage(saved.Value ? "FILES_SAVED" : "OPERATION_FAILED"),
+                        TextFor("ExportExcel"), MessageBoxButtons.Ok, MessageBoxIcon.Information).ConfigureAwait(true);
                 }
             }
             catch (Exception error)
@@ -168,8 +169,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 ExceptionHelper.LogError(error);
                 if (this.IsAttachedToVisualTree())
                 {
-                    _ = await ShowMessage(CommonFunction.GetUIMessage("OPERATION_FAILED"), TextFor("ExportExcel"),
-                        MessageBoxButtons.Ok, MessageBoxIcon.Information).ConfigureAwait(false);
+                    _ = await PresentMessage(CommonFunction.GetUIMessage("OPERATION_FAILED"), TextFor("ExportExcel"),
+                        MessageBoxButtons.Ok, MessageBoxIcon.Information).ConfigureAwait(true);
                 }
             }
             finally
@@ -183,7 +184,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private async void OnCreateClick(object sender, RoutedEventArgs e)
         {
             StockSheetInfo sheet = new() { MeasurementUnit = Configuration.GetConfiguration().MeasurementUnit };
-            if (await EditStockSheet(sheet, creating: true).ConfigureAwait(false))
+            if (await EditStockSheet(sheet, creating: true).ConfigureAwait(true))
             {
                 stockManager_0.AddStockSheet(sheet);
                 stockManager_0.Save();
@@ -197,12 +198,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (SelectedStockSheetInfo is { } selected)
             {
                 StockSheetInfo sheet = (StockSheetInfo)selected.Clone();
-                if (await EditStockSheet(sheet, creating: false).ConfigureAwait(false))
+                if (await EditStockSheet(sheet, creating: false).ConfigureAwait(true))
                 {
                     int index = stockManager_0.StockSheetInfos.IndexOf(selected);
-                    stockManager_0.StockSheetInfos[index] = sheet;
-                    stockManager_0.Save();
-                    Method_12();
+                    if (index >= 0)
+                    {
+                        stockManager_0.StockSheetInfos[index] = sheet;
+                        stockManager_0.Save();
+                        Method_12();
+                    }
                 }
                 _ = grdSheets.Focus();
             }
@@ -210,7 +214,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private async Task<bool> EditStockSheet(StockSheetInfo sheet, bool creating)
         {
-            if (!StockWorkspace.IsEnabled)
+            if (!StockWorkspace.IsEnabled || EditSheet is not { } edit)
             {
                 return false;
             }
@@ -218,7 +222,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             StockWorkspace.IsEnabled = false;
             try
             {
-                return await EditSheet(sheet, creating).ConfigureAwait(false);
+                return await edit(sheet, creating).ConfigureAwait(true);
             }
             finally
             {
@@ -228,9 +232,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void OnRemoveClick(object sender, RoutedEventArgs e)
         {
-            if (grdSheets.SelectedItem != null)
+            if (grdSheets.SelectedItem is StockSheetInfo stockSheetInfo)
             {
-                StockSheetInfo? stockSheetInfo = grdSheets.SelectedItem as StockSheetInfo;
                 _ = stockSheetInfo.Delete();
                 _ = stockManager_0.StockSheetInfos.Remove(stockSheetInfo);
                 stockManager_0.Save();
@@ -243,149 +246,119 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private async Task<bool> ValidateStockSelection()
+        private Task<MessageBoxResult> PresentMessage(string message, string title, MessageBoxButtons buttons, MessageBoxIcon icon)
         {
-            Dictionary<int, string> machineMastersMachineNames = MachineMasterDataProvider.GetMachineMastersMachineNames();
-            if (!Method3(machineMastersMachineNames, out bool bool_, out string string_))
+            if (ShowMessage is { } show)
             {
-                string? uIMessage = CustomResourceManager.GetUIMessage("VALUE_NOT_FOUND_DATABASE");
-                _ = await ShowMessage(string.Format(CultureInfo.CurrentCulture, uIMessage, SelectedStockSheetInfo.MachineName, SelectedStockSheetInfo.MachineId), CustomResourceManager.GetUIMessage("NOT_FOUND"), MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(false);
+                return show(message, title, buttons, icon);
+            }
+            return TopLevel.GetTopLevel(this) is Window owner
+                ? DialogHelper.ShowOwnedMessageAsync(owner, message, title, buttons, icon)
+                : Task.FromResult(MessageBoxResult.Cancel);
+        }
+
+        private async Task<bool> ValidateStockSelection(StockSheetInfo sheet)
+        {
+            string warningTitle = CommonFunction.GetUIMessage("NOT_FOUND");
+            Dictionary<int, string> machines = MachineMasterDataProvider.GetMachineMastersMachineNames();
+            if (!machines.TryGetValue(sheet.MachineId, out string? machineName))
+            {
+                string message = string.Format(CultureInfo.CurrentCulture,
+                    CommonFunction.GetUIMessage("VALUE_NOT_FOUND_DATABASE"), sheet.MachineName, sheet.MachineId);
+                _ = await PresentMessage(message, warningTitle, MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(true);
                 return false;
             }
 
-            Dictionary<int, string> materialMasterByMachineId = MaterialMasterDataProvider.Instance.GetMaterialMasterByMachineId(SelectedStockSheetInfo.MachineId);
-            if (!Method4(materialMasterByMachineId, SelectedStockSheetInfo, out bool bool_2, out string string_2))
+            Dictionary<int, string> materials = MaterialMasterDataProvider.Instance.GetMaterialMasterByMachineId(sheet.MachineId);
+            if (!materials.TryGetValue(sheet.MaterialId, out string? materialName))
             {
-                string? uIMessage2 = CustomResourceManager.GetUIMessage("VALUE_NOT_FOUND_DATABASE4");
-                _ = await ShowMessage(string.Format(CultureInfo.CurrentCulture, uIMessage2, SelectedStockSheetInfo.MaterialName, SelectedStockSheetInfo.MachineName, SelectedStockSheetInfo.MachineId, SelectedStockSheetInfo.MaterialId), CustomResourceManager.GetUIMessage("NOT_FOUND"), MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(false);
+                string message = string.Format(CultureInfo.CurrentCulture, CommonFunction.GetUIMessage("VALUE_NOT_FOUND_DATABASE4"),
+                    sheet.MaterialName, sheet.MachineName, sheet.MachineId, sheet.MaterialId);
+                _ = await PresentMessage(message, warningTitle, MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(true);
                 return false;
             }
-            SelectedStockSheetInfo.Method_0(materialMasterByMachineId);
-            if (!bool_ || !bool_2)
+
+            bool machineMatches = string.Equals(machineName, sheet.MachineName, StringComparison.Ordinal);
+            bool materialMatches = string.Equals(materialName, sheet.MaterialName, StringComparison.Ordinal);
+            if (!machineMatches || !materialMatches)
             {
-                string? uIMessage3 = CustomResourceManager.GetUIMessage("VALUE_NOT_FOUND_DATABASE1");
-                string? uIMessage4 = CustomResourceManager.GetUIMessage("VALUE_NOT_FOUND_DATABASE2");
-                string? uIMessage5 = CustomResourceManager.GetUIMessage("VALUE_NOT_FOUND_DATABASE3");
-                string? uIMessage6 = CustomResourceManager.GetUIMessage("DATABASE");
-                string? uIMessage7 = CustomResourceManager.GetUIMessage("SAVED_PLATE");
-                object obj = TextFor("Machine");
-                object obj2 = TextFor("Material");
-                try
+                string description = CommonFunction.GetUIMessage("VALUE_NOT_FOUND_DATABASE3");
+                string database = CommonFunction.GetUIMessage("DATABASE");
+                string saved = CommonFunction.GetUIMessage("SAVED_PLATE");
+                string machine = TextFor("Machine");
+                string material = TextFor("Material");
+                string question = !machineMatches && !materialMatches
+                    ? $"{description}\n{database} : {machine} : {machineName}, {material} : {materialName}\n\n{saved} : {machine} : {sheet.MachineName}, {material} : {sheet.MaterialName}\n\n"
+                    : !machineMatches
+                        ? $"{description}\n{database} : {machine} : {machineName} \n\n{saved} : {machine} : {sheet.MachineName} \n\n"
+                        : $"{description}\n{database} : {material} : {materialName} \n\n{saved} : {material} : {sheet.MaterialName} \n\n";
+                question += CommonFunction.GetUIMessage("VALUE_NOT_FOUND_DATABASE1") + "\n" + CommonFunction.GetUIMessage("VALUE_NOT_FOUND_DATABASE2");
+                if (await PresentMessage(question, warningTitle, MessageBoxButtons.YesNo, MessageBoxIcon.Warning).ConfigureAwait(true) != MessageBoxResult.Yes)
                 {
-                    string string_3 = string.Empty;
-                    if (!bool_ && !bool_2)
-                    {
-                        string_3 = string.Format(CultureInfo.CurrentCulture, string.Concat(uIMessage3, "\n", uIMessage6, " : ", obj, " : {0}, ", obj2, " : {1}\n\n", uIMessage7, " : ", obj, " : {2}, ", obj2, " : {3}\n\n", uIMessage4, "\n", uIMessage5), string_, string_2, SelectedStockSheetInfo.MachineName, SelectedStockSheetInfo.MaterialName);
-                    }
-                    else if (!bool_)
-                    {
-                        string_3 = string.Format(CultureInfo.CurrentCulture, string.Concat(uIMessage3, "\n", uIMessage6, " : ", obj, " : {0} \n\n", uIMessage7, " : ", obj, " : {1} \n\n", uIMessage4, "\n", uIMessage5), string_, SelectedStockSheetInfo.MachineName);
-                    }
-                    else if (!bool_2)
-                    {
-                        string_3 = string.Format(CultureInfo.CurrentCulture, string.Concat(uIMessage3, "\n", uIMessage6, " : ", obj2, " : {0} \n\n", uIMessage7, " : ", obj2, " : {1} \n\n", uIMessage4, "\n", uIMessage5), string_2, SelectedStockSheetInfo.MaterialName);
-                    }
-                    MessageBoxResult dialogResult = await ShowMessage(string_3, CustomResourceManager.GetUIMessage("NOT_FOUND"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning).ConfigureAwait(false);
-                    if (dialogResult is MessageBoxResult.No or MessageBoxResult.Cancel)
-                    {
-                        return false;
-                    }
-                }
-                catch (Exception exception_)
-                {
-                    ExceptionHelper.LogError(exception_);
+                    return false;
                 }
             }
-            Dictionary<int, string> materialTypeNames = MaterialTypeDataProvider.Instance.GetMaterialTypeNames(SelectedStockSheetInfo.MaterialId, SelectedStockSheetInfo.MaterialThicknessId);
-            if (!Method5(materialTypeNames))
+
+            Dictionary<int, string> materialTypes = MaterialTypeDataProvider.Instance.GetMaterialTypeNames(sheet.MaterialId, sheet.MaterialThicknessId);
+            if (materialTypes.Count == 0)
             {
-                string? uIMessage8 = CustomResourceManager.GetUIMessage("VALUE_NOT_FOUND_DATABASE5");
-                _ = await ShowMessage(string.Format(CultureInfo.CurrentCulture, uIMessage8, SelectedStockSheetInfo.MaterialName, SelectedStockSheetInfo.MaterialThickness), CustomResourceManager.GetUIMessage("NOT_FOUND"), MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(false);
+                string message = string.Format(CultureInfo.CurrentCulture, CommonFunction.GetUIMessage("VALUE_NOT_FOUND_DATABASE5"),
+                    sheet.MaterialName, sheet.MaterialThickness);
+                _ = await PresentMessage(message, warningTitle, MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(true);
             }
-            SelectedStockSheetInfo.Method_2(materialTypeNames);
+            sheet.Method_0(materials);
+            sheet.Method_2(materialTypes);
             return true;
-        }
-
-        private bool Method3(Dictionary<int, string> dictionary_0, out bool bool_2, out string string_0)
-        {
-            bool_2 = true;
-            string_0 = string.Empty;
-            if (dictionary_0.Count == 0)
-            {
-                return false;
-            }
-            if (dictionary_0.TryGetValue(SelectedStockSheetInfo.MachineId, out string_0))
-            {
-                if (!string.Equals(string_0, SelectedStockSheetInfo.MachineName, StringComparison.Ordinal))
-                {
-                    bool_2 = false;
-                }
-                return true;
-            }
-            return false;
-        }
-
-        private static bool Method4(Dictionary<int, string> dictionary_0, StockSheetInfo stockSheetInfo_0, out bool bool_2, out string string_0)
-        {
-            bool_2 = true;
-            string_0 = string.Empty;
-            if (dictionary_0.Count == 0)
-            {
-                return false;
-            }
-            if (dictionary_0.TryGetValue(stockSheetInfo_0.MaterialId, out string_0))
-            {
-                if (!string.Equals(string_0, stockSheetInfo_0.MaterialName, StringComparison.Ordinal))
-                {
-                    bool_2 = false;
-                }
-                return true;
-            }
-            return false;
-        }
-
-        private static bool Method5(Dictionary<int, string> dictionary_0)
-        {
-            return dictionary_0.Count != 0;
         }
 
         private async void OnOKClick(object sender, RoutedEventArgs e)
         {
-            if (SelectedStockSheetInfo == null)
+            if (!StockWorkspace.IsEnabled || SelectedStockSheetInfo is not { IsBlocked: false, Quantity: > 0 } sheet)
             {
                 return;
             }
-            if (SelectedStockSheetInfo.MeasurementUnit != Configuration.GetConfiguration().MeasurementUnit)
+
+            StockWorkspace.IsEnabled = false;
+            try
             {
-                _ = await ShowMessage(CommonFunction.GetUIMessage("STOCK_SHEET_DOES_NOT_MATCH_MEASUREMENT_UNIT"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(false);
-            }
-            else if (!await ValidateStockSelection().ConfigureAwait(false))
-            {
-                _ = grdSheets.Focus();
-            }
-            else if (bool_0)
-            {
-                switch (await ShowMessage(CommonFunction.GetUIMessage("DO_YOU_WANT_TO_SAVE_SHEET_CHANGES"), Title, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning).ConfigureAwait(false))
+                if (sheet.MeasurementUnit != Configuration.GetConfiguration().MeasurementUnit)
                 {
-                    case MessageBoxResult.Yes:
-                        if (await SaveSheetChanges().ConfigureAwait(false))
+                    _ = await PresentMessage(CommonFunction.GetUIMessage("STOCK_SHEET_DOES_NOT_MATCH_MEASUREMENT_UNIT"),
+                        CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(true);
+                    return;
+                }
+                if (!await ValidateStockSelection(sheet).ConfigureAwait(true) || !ReferenceEquals(SelectedStockSheetInfo, sheet))
+                {
+                    return;
+                }
+                if (bool_0)
+                {
+                    MessageBoxResult response = await PresentMessage(CommonFunction.GetUIMessage("DO_YOU_WANT_TO_SAVE_SHEET_CHANGES"),
+                        Title, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning).ConfigureAwait(true);
+                    if (response == MessageBoxResult.Yes)
+                    {
+                        if (!await SaveSheetChanges(sheet).ConfigureAwait(true))
                         {
-                            Accept();
+                            return;
                         }
-                        break;
-                    case MessageBoxResult.No:
-                        Accept();
-                        break;
-                    case MessageBoxResult.None:
-                    case MessageBoxResult.Ok:
-                    case MessageBoxResult.Cancel:
-                    default:
-                        break;
+                    }
+                    else if (response != MessageBoxResult.No)
+                    {
+                        return;
+                    }
+                }
+                if (ReferenceEquals(SelectedStockSheetInfo, sheet))
+                {
+                    Accept();
                 }
             }
-            else
+            finally
             {
-                Accept();
+                StockWorkspace.IsEnabled = true;
+                if (!Accepted)
+                {
+                    _ = grdSheets.Focus();
+                }
             }
         }
 
@@ -445,112 +418,99 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private async void OnSaveClick(object sender, RoutedEventArgs e)
         {
-            btnSave.IsEnabled = false;
-            if (bool_0)
+            if (!bool_0 || SelectedStockSheetInfo is not StockSheetInfo sheet)
             {
-                _ = await SaveSheetChanges().ConfigureAwait(false);
-                bool_0 = false;
+                return;
+            }
+
+            btnSave.IsEnabled = false;
+            try
+            {
+                if (await SaveSheetChanges(sheet).ConfigureAwait(true) && ReferenceEquals(SelectedStockSheetInfo, sheet))
+                {
+                    bool_0 = false;
+                }
+            }
+            finally
+            {
+                UpdateActions();
             }
         }
 
-        private async Task<bool> SaveSheetChanges()
+        private async Task<bool> SaveSheetChanges(StockSheetInfo sheet)
         {
-            if (SelectedStockSheetInfo == null)
+            if (!stockManager_0.StockSheetInfos.Contains(sheet))
             {
                 return false;
             }
-            int index = stockManager_0.StockSheetInfos.IndexOf(SelectedStockSheetInfo);
-            stockManager_0.StockSheetInfos[index] = SelectedStockSheetInfo;
             stockManager_0.Save();
-            _ = await ShowMessage(CommonFunction.GetUIMessage("SHEET_INFO_SAVED"), Title, MessageBoxButtons.Ok, MessageBoxIcon.Information).ConfigureAwait(false);
+            _ = await PresentMessage(CommonFunction.GetUIMessage("SHEET_INFO_SAVED"), Title, MessageBoxButtons.Ok, MessageBoxIcon.Information).ConfigureAwait(true);
             return true;
         }
 
         private void OnMirrorHClick(object sender, RoutedEventArgs e)
         {
-            if (Method11())
-            {
-                RectangleF rectangleF_ = new(0.0, 0.0, SelectedStockSheetInfo.Width, SelectedStockSheetInfo.Height);
-                if (SelectedStockSheetInfo is StockUsedSheetInfo)
-                {
-                    StockUsedSheetInfo? stockUsedSheetInfo = SelectedStockSheetInfo as StockUsedSheetInfo;
-                    StockUsedPortionInfo usedPortionInfo = stockUsedSheetInfo.UsedPortionInfo;
-                    Method8(stockUsedSheetInfo.RemnantMarkingTexts, CommonEnums.eFlipType.YFlip, rectangleF_);
-                    Method9(usedPortionInfo, CommonEnums.eFlipType.YFlip, rectangleF_);
-                }
-                RefreshPreview();
-                bool_0 = true;
-                btnSave.IsEnabled = true;
-            }
+            MirrorSelectedSheet(CommonEnums.eFlipType.YFlip);
         }
 
         private void OnMirrorVClick(object sender, RoutedEventArgs e)
         {
-            if (Method11())
+            MirrorSelectedSheet(CommonEnums.eFlipType.XFlip);
+        }
+
+        private void MirrorSelectedSheet(CommonEnums.eFlipType axis)
+        {
+            if (SelectedStockSheetInfo is not StockUsedSheetInfo sheet)
             {
-                RectangleF rectangleF_ = new(0.0, 0.0, SelectedStockSheetInfo.Width, SelectedStockSheetInfo.Height);
-                if (SelectedStockSheetInfo is StockUsedSheetInfo)
-                {
-                    StockUsedSheetInfo? stockUsedSheetInfo = SelectedStockSheetInfo as StockUsedSheetInfo;
-                    StockUsedPortionInfo usedPortionInfo = stockUsedSheetInfo.UsedPortionInfo;
-                    Method9(usedPortionInfo, CommonEnums.eFlipType.XFlip, rectangleF_);
-                    Method8(stockUsedSheetInfo.RemnantMarkingTexts, CommonEnums.eFlipType.XFlip, rectangleF_);
-                }
-                RefreshPreview();
-                bool_0 = true;
-                btnSave.IsEnabled = true;
+                return;
             }
+            RectangleF bounds = new(0.0, 0.0, sheet.Width, sheet.Height);
+            if (sheet.UsedPortionInfo is { } used)
+            {
+                Method9(used, axis, bounds);
+            }
+            Method8(sheet.RemnantMarkingTexts, axis, bounds);
+            SheetTransformed();
         }
 
         private void OnRotateCWClick(object sender, RoutedEventArgs e)
         {
-            if (!Method11())
-            {
-                return;
-            }
-            int num = -90;
-            UnitPoint unitPoint_ = new(0.0, SelectedStockSheetInfo.Width);
-            (SelectedStockSheetInfo.Height, SelectedStockSheetInfo.Width) = (SelectedStockSheetInfo.Width, SelectedStockSheetInfo.Height);
-            if (SelectedStockSheetInfo is StockUsedSheetInfo)
-            {
-                StockUsedSheetInfo? stockUsedSheetInfo = SelectedStockSheetInfo as StockUsedSheetInfo;
-                StockUsedPortionInfo usedPortionInfo = stockUsedSheetInfo.UsedPortionInfo;
-                Method10(usedPortionInfo, num, unitPoint_);
-                if (!stockUsedSheetInfo.RemnantMarkingTexts.IsNullOrEmpty())
-                {
-                    Method7(stockUsedSheetInfo.RemnantMarkingTexts, num, unitPoint_);
-                }
-            }
-            RefreshPreview();
-            bool_0 = true;
-            btnSave.IsEnabled = true;
+            RotateSelectedSheet(clockwise: true);
         }
 
         private void OnRotateCCWClick(object sender, RoutedEventArgs e)
         {
-            if (!Method11())
+            RotateSelectedSheet(clockwise: false);
+        }
+
+        private void RotateSelectedSheet(bool clockwise)
+        {
+            if (SelectedStockSheetInfo is not StockSheetInfo sheet)
             {
                 return;
             }
-            int num = 90;
-            UnitPoint unitPoint_ = new(SelectedStockSheetInfo.Height, 0.0);
-            (SelectedStockSheetInfo.Height, SelectedStockSheetInfo.Width) = (SelectedStockSheetInfo.Width, SelectedStockSheetInfo.Height);
-            if (SelectedStockSheetInfo is StockUsedSheetInfo)
+            int angle = clockwise ? -90 : 90;
+            UnitPoint offset = clockwise ? new UnitPoint(0, sheet.Width) : new UnitPoint(sheet.Height, 0);
+            (sheet.Height, sheet.Width) = (sheet.Width, sheet.Height);
+            if (sheet is StockUsedSheetInfo stockRemnant)
             {
-                StockUsedSheetInfo? stockUsedSheetInfo = SelectedStockSheetInfo as StockUsedSheetInfo;
-                StockUsedPortionInfo usedPortionInfo = stockUsedSheetInfo.UsedPortionInfo;
-                Method10(usedPortionInfo, num, unitPoint_);
-                if (!stockUsedSheetInfo.RemnantMarkingTexts.IsNullOrEmpty())
+                if (stockRemnant.UsedPortionInfo is { } used)
                 {
-                    Method7(stockUsedSheetInfo.RemnantMarkingTexts, num, unitPoint_);
+                    Method10(used, angle, offset);
                 }
+                Method7(stockRemnant.RemnantMarkingTexts, angle, offset);
             }
+            SheetTransformed();
+        }
+
+        private void SheetTransformed()
+        {
             RefreshPreview();
             bool_0 = true;
             btnSave.IsEnabled = true;
         }
 
-        private void Method7(List<RemnantTextMarkInfo> list_0, double double_0, UnitPoint unitPoint_0)
+        private void Method7(List<RemnantTextMarkInfo>? list_0, double double_0, UnitPoint unitPoint_0)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -572,7 +532,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             preview.RemnantTextTools = list;
         }
 
-        private void Method8(List<RemnantTextMarkInfo> list_0, CommonEnums.eFlipType eFlipType_0, RectangleF rectangleF_0)
+        private void Method8(List<RemnantTextMarkInfo>? list_0, CommonEnums.eFlipType eFlipType_0, RectangleF rectangleF_0)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -613,8 +573,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         textMarkCloseShape2.Move(offSet);
                         textMarkCloseShape2.UpdateMeasurementsAndLocation();
                     }
-                    RectangleF boundingRectangle3 = RectangleHelper.GetBoundingRectangle(item.TextMarkToolParam.TextMarkCloseShapes.Cast<IDrawObject>().ToList());
-                    _ = RectangleHelper.RectangleCenterPoint(boundingRectangle3);
                     continue;
                 }
                 foreach (CloseShapeTool textMarkCloseShape3 in item.TextMarkToolParam.TextMarkCloseShapes)
@@ -646,11 +604,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 idrawObject_0.RotateShape(double_0, new UnitPoint(0.0, 0.0));
                 idrawObject_0.Move(unitPoint_0);
             });
-        }
-
-        private bool Method11()
-        {
-            return SelectedStockSheetInfo != null;
         }
 
         private void Method_12()

@@ -12,7 +12,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         public UcPointPropertyInputControl(IShapeParameter drawingObjectParameter)
-            : base(new PointInputParam((drawingObjectParameter ?? throw new System.ArgumentNullException(nameof(drawingObjectParameter))).CloneParameter() as PointParameter))
+            : base(new PointInputParam(
+                (drawingObjectParameter ?? throw new System.ArgumentNullException(nameof(drawingObjectParameter))).CloneParameter() as PointParameter
+                    ?? throw new System.ArgumentException("Expected a PointParameter.", nameof(drawingObjectParameter))))
         {
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "ucpointinputcontrol");

@@ -40,6 +40,7 @@ namespace SteelsCAM.CadCam
 
         public override double GetKerf(BevelCuttingType bevelCuttingType, double cuttingOffset, double cuttingAmperage, double workDistance, Configuration config, out double cuttingSpeed, out double calculatedOffset)
         {
+            ArgumentNullException.ThrowIfNull(config);
             double result = 0.0;
             calculatedOffset = 0.0;
             double double_ = 0.0;

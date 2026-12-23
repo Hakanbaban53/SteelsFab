@@ -70,6 +70,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public CutEdgeNotCutEdgeLeadPoint(NewLeadPointInput newLeadPointInput0, LeadPoint leadPoint0, bool bool0, bool bool1)
             : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).Configuration.DefaultLeadSettings, !(newLeadPointInput0.TargetShape as CloseShapeTool).IsOuterShape)
         {
+            ArgumentNullException.ThrowIfNull(leadPoint0);
             IsLiloPointOnShapeDifferent = true;
             CAMShapeTool targetCamShape = newLeadPointInput0.TargetCamShape;
             CamShape = targetCamShape;

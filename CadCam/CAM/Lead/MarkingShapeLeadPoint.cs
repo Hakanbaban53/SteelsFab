@@ -33,6 +33,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public MarkingShapeLeadPoint(LeadPointInput leadPointInput0)
         {
+            ArgumentNullException.ThrowIfNull(leadPointInput0);
             Method5(leadPointInput0);
         }
 

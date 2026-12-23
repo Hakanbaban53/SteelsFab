@@ -120,6 +120,7 @@ namespace SteelsCAM.CadCam
             get => [mP1, mP2, mP3];
             set
             {
+                ArgumentNullException.ThrowIfNull(value);
                 mP1 = value[0];
                 mP2 = value[1];
                 mP3 = value[2];

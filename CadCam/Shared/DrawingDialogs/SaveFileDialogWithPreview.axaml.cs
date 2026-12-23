@@ -454,7 +454,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public void SetInitialFilePostFix()
         {
             Configuration configuration = Configuration.GetConfiguration();
-            if ((ApplicationMode == CommonEnums.eApplicationMode.CAM || ApplicationMode == CommonEnums.eApplicationMode.PipeCam) && configuration != null && configuration.PdfExportSettings.IsAddNumberCounterForFileName && !configuration.PdfExportSettings.IsExcludeFirstFileFromCounting && !FileName.EndsWith(configuration.PdfExportSettings.FileCounterV7.ToString(CultureInfo.CurrentCulture)))
+            if ((ApplicationMode == CommonEnums.eApplicationMode.CAM || ApplicationMode == CommonEnums.eApplicationMode.PipeCam) && configuration != null && configuration.PdfExportSettings.IsAddNumberCounterForFileName && !configuration.PdfExportSettings.IsExcludeFirstFileFromCounting && !FileName.EndsWith(configuration.PdfExportSettings.FileCounterV7.ToString(CultureInfo.CurrentCulture), StringComparison.Ordinal))
             {
                 FileName = $"{txtFileName.Text}{configuration.PdfExportSettings.FileCounterV7}";
             }

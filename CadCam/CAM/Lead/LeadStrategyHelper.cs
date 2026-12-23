@@ -3255,6 +3255,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             bool flag = closeShapeTool0.CloseShapeParam.DrawingObjects[0].ObjectType == CommonEnums.eShape.Ellipse;
             bool flag2 = true;
             Func<bool>? func = null;
+            LeadPointInput? leadPointInput = (LeadPointInput?)updateLeadPointInput0 ?? newLeadPointManuallyInput0;
             if (newLeadPointManuallyInput0 != null)
             {
                 flag2 = newLeadPointManuallyInput0.IsAllowedToValidate;
@@ -3266,7 +3267,16 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 func = updateLeadPointInput0.WarnIntersectionAction;
             }
             ArgumentNullException.ThrowIfNull(leadPoint1);
-            List<IDrawObject> list = (leadPoint1.LeadCuttingDirection.ManualCuttingDirection != leadPoint1.CuttingDirection) ? closeShapeTool1.CloseShapeParam.DrawingObjects.CloneWithSameId() : leadPoint1.DrawObjects;
+            List<IDrawObject> list;
+            if (leadPoint1.LeadCuttingDirection.ManualCuttingDirection != leadPoint1.CuttingDirection)
+            {
+                ArgumentNullException.ThrowIfNull(closeShapeTool1);
+                list = closeShapeTool1.CloseShapeParam.DrawingObjects.CloneWithSameId();
+            }
+            else
+            {
+                list = leadPoint1.DrawObjects;
+            }
             bool flag3 = leadPoint1.DrawObjects.Any(drawObject4 => drawObject4.OperationMode.Mode == CommonEnums.eOperationMode.Loop);
             double num = 0.0;
             double double_3 = 0.01;
@@ -3393,7 +3403,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         return false;
                     }
-                    if ((!leadPoint1.IsModified || updateLeadPointInput0.OldLeadPoint.IsGeneratedBasedOnNewStrategy) && !configuration.UseManualLeadInLeadOutSettings)
+                    if ((!leadPoint1.IsModified || updateLeadPointInput0?.OldLeadPoint.IsGeneratedBasedOnNewStrategy == true) && !configuration.UseManualLeadInLeadOutSettings)
                     {
                         flag9 = true;
                         flag10 = true;
@@ -3694,9 +3704,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                         }
                                         else
                                         {
-                                            leadPoint1.LeadCuttingDirection.ManualCuttingDirection = updateLeadPointInput0.ManualCuttingDirection;
-                                            updateLeadPointInput0.Validity.IsAllowedToContinue = false;
-                                            updateLeadPointInput0.IsAllowedToValidate = false;
+                                            ArgumentNullException.ThrowIfNull(leadPointInput);
+                                            leadPoint1.LeadCuttingDirection.ManualCuttingDirection = leadPointInput.ManualCuttingDirection;
+                                            leadPointInput.Validity.IsAllowedToContinue = false;
+                                            leadPointInput.IsAllowedToValidate = false;
                                         }
                                     }
                                 }
@@ -4488,6 +4499,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         IL_293e:
                             if (flag4)
                             {
+                                ArgumentNullException.ThrowIfNull(closeShapeTool1);
                                 closeShapeTool1.CloseShapeParam.DrawingObjects.Clear();
                                 switch (drawObject.ObjectType)
                                 {
@@ -4650,6 +4662,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static bool GetBevelOuterCloseShapeLeadPoint(BevelCuttingType bevelCuttingType0, List<IDrawObject> list0, int int0, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, IReadOnlyList<CAMShapeTool> list1, ref LeadPoint leadPoint1, ref bool bool0, ref bool bool1, bool bool2, bool bool3)
         {
+            ArgumentNullException.ThrowIfNull(list0);
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
+            ArgumentNullException.ThrowIfNull(closeShapeTool1);
             ArgumentNullException.ThrowIfNull(leadPoint1);
             bool flag = leadPoint1.DrawObjects.Any(drawObject3 => drawObject3.OperationMode.Mode == CommonEnums.eOperationMode.Loop);
             if (bool3)
@@ -4737,8 +4752,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public static bool GetBevelOuterCloseShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, List<IDrawObject> list0, int int0, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, ref LeadPoint leadPoint1, ref bool bool0, ref bool bool1, bool bool2, bool bool3)
         {
             ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
+            ArgumentNullException.ThrowIfNull(list0);
             List<IDrawObject> list_2 = updateLeadPointInput0.OldLeadPoint.DrawObjects.CloneWithSameId();
             ArgumentNullException.ThrowIfNull(closeShapeTool0);
+            ArgumentNullException.ThrowIfNull(closeShapeTool1);
             bool flag = closeShapeTool0.CloseShapeParam.DrawingObjects[0].ObjectType == CommonEnums.eShape.Ellipse;
             bool flag2 = closeShapeTool0.CloseShapeParam.DrawingObjects[0].ObjectType == CommonEnums.eShape.Circle;
             List<IDrawObject> list_3 = list0;
@@ -4938,6 +4955,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static bool GetBevelOuterCloseShapeLeadPointOnMove(BevelCuttingType bevelCuttingType0, List<IDrawObject> list0, int int0, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, IReadOnlyList<CAMShapeTool> list1, ref LeadPoint leadPoint1, ref bool bool0, ref bool bool1, bool bool2, bool bool3)
         {
+            ArgumentNullException.ThrowIfNull(list0);
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
+            ArgumentNullException.ThrowIfNull(closeShapeTool1);
             ArgumentNullException.ThrowIfNull(leadPoint1);
             bool flag = leadPoint1.DrawObjects.Any(drawObject3 => drawObject3.OperationMode.Mode == CommonEnums.eOperationMode.Loop);
             if (bool3)
@@ -5586,6 +5606,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public static bool GetLeadOnLineBisect(LineTool lineTool0, UnitPoint unitPoint0, CloseShapeTool closeShapeTool0, ref LeadPoint leadPoint1, Configuration configuration0)
         {
             ArgumentNullException.ThrowIfNull(closeShapeTool0);
+            ArgumentNullException.ThrowIfNull(configuration0);
             _ = closeShapeTool0.CloseShapeParam.DrawingObjects[0].ObjectType;
             bool flag = true;
             bool flag2 = false;
@@ -7490,6 +7511,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             bool bool_3 = false;
             ArgumentNullException.ThrowIfNull(leadPoint1);
+            ArgumentNullException.ThrowIfNull(configuration0);
             CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint1.DrawObjects);
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
             string id = closeShapeTool.Id;
@@ -7597,6 +7619,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             bool bool_2 = false;
             ArgumentNullException.ThrowIfNull(leadPoint1);
+            ArgumentNullException.ThrowIfNull(configuration0);
             CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint1.DrawObjects);
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
             string id = closeShapeTool.Id;
@@ -12851,6 +12874,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static bool GetBevelInnerCloseShapeLeadPoint(BevelCuttingType bevelCuttingType0, IReadOnlyList<IDrawObject> list0, int int0, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, IReadOnlyList<CAMShapeTool> list1, Configuration configuration0, ref LeadPoint leadPoint1, ref bool bool0, ref bool bool1, bool bool2, UnitPoint unitPoint0)
         {
+            ArgumentNullException.ThrowIfNull(configuration0);
             ArgumentNullException.ThrowIfNull(list0);
             IDrawObject drawObject = list0[int0];
             ArgumentNullException.ThrowIfNull(leadPoint1);
@@ -15285,6 +15309,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter? lineParameter2 = leadPoint1.LeadOutObject.ShapeParam as LineParameter;
                         double8 = lineParameter2.Length;
+                        ArgumentNullException.ThrowIfNull(list0);
                         IDrawObject? drawObject3 = null;
                         for (int k = 0; k < list0.Count; k++)
                         {

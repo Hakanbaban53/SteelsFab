@@ -101,6 +101,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
 
         public static void MoveShapesBySheetLeftBottomMargins(ICanvas icanvas0, UnitPoint unitPoint0, bool bool0)
         {
+            ArgumentNullException.ThrowIfNull(icanvas0);
             CamCanvas wPFCamCanvas = (CamCanvas)icanvas0;
             List<CAMShapeTool> list = [.. wPFCamCanvas.DataModel.ActiveDrawingObjects.ToList().Cast<CAMShapeTool>()];
             UnitPoint offSet = new(0.0, 0.0);
@@ -613,6 +614,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
 
         public static CAMShapeTool GetBestRotation(CAMShapeTool camshapeTool0)
         {
+            ArgumentNullException.ThrowIfNull(camshapeTool0);
             return Smethod6(camshapeTool0);
         }
 

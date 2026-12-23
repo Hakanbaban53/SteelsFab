@@ -74,6 +74,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             }
             else
             {
+                ArgumentNullException.ThrowIfNull(string4);
                 empty = func_0(wpfcamCanvas0, Method_1(string4), sheetInfo0);
                 if (string.IsNullOrEmpty(empty))
                 {
@@ -136,15 +137,15 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
         private static CommonEnums.FileExtension Method_1(string string_3)
         {
-            return string_3.ToLowerInvariant() switch
+            return string_3.ToUpperInvariant() switch
             {
-                "dxf" => CommonEnums.FileExtension.DXF,
-                "gcode" => CommonEnums.FileExtension.XyGCode,
-                "cam" => CommonEnums.FileExtension.GCODE,
-                "essi" => CommonEnums.FileExtension.ESSI,
-                "pdf" => CommonEnums.FileExtension.PDF,
-                ".nc" or "nc" => CommonEnums.FileExtension.NC,
-                "lxd" or ".lxd" => CommonEnums.FileExtension.LXD,
+                "DXF" => CommonEnums.FileExtension.DXF,
+                "GCODE" => CommonEnums.FileExtension.XyGCode,
+                "CAM" => CommonEnums.FileExtension.GCODE,
+                "ESSI" => CommonEnums.FileExtension.ESSI,
+                "PDF" => CommonEnums.FileExtension.PDF,
+                ".NC" or "NC" => CommonEnums.FileExtension.NC,
+                "LXD" or ".LXD" => CommonEnums.FileExtension.LXD,
                 _ => CommonEnums.FileExtension.ESSIPDF,
             };
         }

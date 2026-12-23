@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using SteelsCAM.CadCam.CAM.Lead;
@@ -304,7 +305,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     break;
                 }
-                if ((!(autoOrderedCommonCutCloseShapeLeadPoint2.CamShape.UniqueID != camshapeTool_0.UniqueID) || !(autoOrderedCommonCutCloseShapeLeadPoint2.CamShape.Id != camshapeTool_0.Id) || !(Convert.ToString(autoOrderedCommonCutCloseShapeLeadPoint2.CamShape.Data) != Convert.ToString(camshapeTool_0.Data))) && (!bool_4 || ShapeHelper.Smethod93(camshapeTool_0, autoOrderedCommonCutCloseShapeLeadPoint2.CamShape)) && !(autoOrderedCommonCutCloseShapeLeadPoint2.OriginalDrawObject.FamilyId != idrawObject_0.FamilyId))
+                if ((!(autoOrderedCommonCutCloseShapeLeadPoint2.CamShape.UniqueID != camshapeTool_0.UniqueID) || !(autoOrderedCommonCutCloseShapeLeadPoint2.CamShape.Id != camshapeTool_0.Id) || !(Convert.ToString(autoOrderedCommonCutCloseShapeLeadPoint2.CamShape.Data, CultureInfo.CurrentCulture) != Convert.ToString(camshapeTool_0.Data, CultureInfo.CurrentCulture))) && (!bool_4 || ShapeHelper.Smethod93(camshapeTool_0, autoOrderedCommonCutCloseShapeLeadPoint2.CamShape)) && !(autoOrderedCommonCutCloseShapeLeadPoint2.OriginalDrawObject.FamilyId != idrawObject_0.FamilyId))
                 {
                     int num5 = toolPath.FindLeadPointIndex(autoOrderedCommonCutCloseShapeLeadPoint2.OriginalDrawObject);
                     if (num5 != -1)
@@ -435,7 +436,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     break;
                 }
-                if ((autoOrderedCommonCutCloseShapeLeadPoint3.CamShape.UniqueID != camshapeTool_0.UniqueID && autoOrderedCommonCutCloseShapeLeadPoint3.CamShape.Id != camshapeTool_0.Id && Convert.ToString(autoOrderedCommonCutCloseShapeLeadPoint3.CamShape.Data) != Convert.ToString(camshapeTool_0.Data)) || (bool_3 && !ShapeHelper.Smethod93(camshapeTool_0, autoOrderedCommonCutCloseShapeLeadPoint3.CamShape)) || autoOrderedCommonCutCloseShapeLeadPoint3.OriginalDrawObject.FamilyId != idrawObject_0.FamilyId)
+                if ((autoOrderedCommonCutCloseShapeLeadPoint3.CamShape.UniqueID != camshapeTool_0.UniqueID && autoOrderedCommonCutCloseShapeLeadPoint3.CamShape.Id != camshapeTool_0.Id && Convert.ToString(autoOrderedCommonCutCloseShapeLeadPoint3.CamShape.Data, CultureInfo.CurrentCulture) != Convert.ToString(camshapeTool_0.Data, CultureInfo.CurrentCulture)) || (bool_3 && !ShapeHelper.Smethod93(camshapeTool_0, autoOrderedCommonCutCloseShapeLeadPoint3.CamShape)) || autoOrderedCommonCutCloseShapeLeadPoint3.OriginalDrawObject.FamilyId != idrawObject_0.FamilyId)
                 {
                     continue;
                 }
@@ -499,7 +500,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     break;
                 }
                 LeadPoint leadPoint = list2[num];
-                if (Method8(leadPoint) && (!(leadPoint.CamShape.UniqueID != camshapeTool_0.UniqueID) || !(leadPoint.CamShape.Id != camshapeTool_0.Id) || !(Convert.ToString(leadPoint.CamShape.Data) != Convert.ToString(camshapeTool_0.Data))) && (!bool_3 || ShapeHelper.Smethod93(camshapeTool_0, leadPoint.CamShape)) && !(leadPoint.OriginalDrawObject.FamilyId != idrawObject_0.FamilyId))
+                if (Method8(leadPoint) && (!(leadPoint.CamShape.UniqueID != camshapeTool_0.UniqueID) || !(leadPoint.CamShape.Id != camshapeTool_0.Id) || !(Convert.ToString(leadPoint.CamShape.Data, CultureInfo.CurrentCulture) != Convert.ToString(camshapeTool_0.Data, CultureInfo.CurrentCulture))) && (!bool_3 || ShapeHelper.Smethod93(camshapeTool_0, leadPoint.CamShape)) && !(leadPoint.OriginalDrawObject.FamilyId != idrawObject_0.FamilyId))
                 {
                     leadPoint.CamShape.UpdateMeasurementsAndLocation();
                     UnitPoint unitPoint_7 = LeadHelper.Smethod124(camshapeTool_0, leadPoint.CamShape, unitPoint_1, unitPoint_2, unitPoint_3, unitPoint_4, unitPoint_5, unitPoint_6, double_0);

@@ -25,6 +25,7 @@ namespace SteelsCAM.CadCam
 
         public static List<IDrawObject> GetCamShapeOfPartLibShape(PartLibShape partLibShape)
         {
+            ArgumentNullException.ThrowIfNull(partLibShape);
             try
             {
                 return [.. Evaluate(partLibShape).Select(segment =>

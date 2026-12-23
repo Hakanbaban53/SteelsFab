@@ -197,7 +197,7 @@ namespace SteelsCAM.CadCam
             }
             IReadOnlyList<string> allExtensions = CommonConstants.FileExtension.GetAllExtensions();
             return allExtensions != null && allExtensions.Count != 0
-                ? allExtensions.Any(text => text.ToLowerInvariant().Trim() == string_1.ToLowerInvariant().Trim())
+                ? allExtensions.Any(text => string.Equals(text.Trim(), string_1.Trim(), StringComparison.OrdinalIgnoreCase))
                     ? Path.GetFileNameWithoutExtension(string_0)
                     : string_0
                 : string_0;
@@ -259,9 +259,13 @@ namespace SteelsCAM.CadCam
 
         public static string GetFileNameSuggestion(Configuration configuration0, CommonEnums.FileExtension fileExtension0)
         {
-            return fileExtension0 is not CommonEnums.FileExtension.ESSIPDF and not CommonEnums.FileExtension.ESSI and not CommonEnums.FileExtension.PDF and not CommonEnums.FileExtension.NC
-                ? string.Empty
-                : Smethod1(configuration0.PdfExportSettings.FileNamePrefix, configuration0.PdfExportSettings.FileCounter);
+            if (fileExtension0 is not CommonEnums.FileExtension.ESSIPDF and not CommonEnums.FileExtension.ESSI and not CommonEnums.FileExtension.PDF and not CommonEnums.FileExtension.NC)
+            {
+                return string.Empty;
+            }
+
+            ArgumentNullException.ThrowIfNull(configuration0);
+            return Smethod1(configuration0.PdfExportSettings.FileNamePrefix, configuration0.PdfExportSettings.FileCounter);
         }
 
         private static string Smethod1(string string_0, int int_0)

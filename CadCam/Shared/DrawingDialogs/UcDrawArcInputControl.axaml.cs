@@ -1,3 +1,4 @@
+using System;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -167,12 +168,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             switch (commandStatus)
             {
                 case CommandEnums.CommandStatusExtended.Step2:
+                    ArgumentNullException.ThrowIfNull(drawingObject);
                     (drawingObject.ShapeParam as ArcParameter).Radius = Radius.Value;
                     break;
                 case CommandEnums.CommandStatusExtended.Step3:
+                    ArgumentNullException.ThrowIfNull(drawingObject);
                     (drawingObject.ShapeParam as ArcParameter).StartPoint = GetStartPoint();
                     break;
                 case CommandEnums.CommandStatusExtended.Step4:
+                    ArgumentNullException.ThrowIfNull(drawingObject);
                     (drawingObject.ShapeParam as ArcParameter).EndPoint = GetEndPoint();
                     break;
                 case CommandEnums.CommandStatusExtended.None:

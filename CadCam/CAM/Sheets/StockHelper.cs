@@ -229,6 +229,8 @@ namespace SteelsCAM.CadCam
 
         public static bool SaveStockUsedSheet(CamCanvas wpfcamCanvas0, SaveRemnantInput saveRemnantInput0)
         {
+            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
+            ArgumentNullException.ThrowIfNull(saveRemnantInput0);
             if (!Smethod3(wpfcamCanvas0, saveRemnantInput0))
             {
                 return false;
@@ -239,6 +241,9 @@ namespace SteelsCAM.CadCam
 
         public static bool SaveStockUsedSheet(CamCanvas wpfcamCanvas0, SaveRemnantInput saveRemnantInput0, StockSheetInfo stockSheetInfo0)
         {
+            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
+            ArgumentNullException.ThrowIfNull(saveRemnantInput0);
+            ArgumentNullException.ThrowIfNull(stockSheetInfo0);
             if (!Smethod4(wpfcamCanvas0, saveRemnantInput0, stockSheetInfo0))
             {
                 return false;
@@ -271,6 +276,7 @@ namespace SteelsCAM.CadCam
 
         public static void UpdateSheetStock(CamCanvas wpfcamCanvas0, bool bool0)
         {
+            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             List<SheetInfo> sheets = GetSheetsPendingStockUpdate(wpfcamCanvas0, bool0);
             if (sheets.Count == 0)
             {

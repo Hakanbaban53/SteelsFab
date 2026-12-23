@@ -658,6 +658,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 return true;
             }
+            if (list0.Count == 0)
+            {
+                return result;
+            }
+            ArgumentNullException.ThrowIfNull(selectedLeadPoint0);
             foreach (CloseShapeTool item in list0)
             {
                 LeadPoint leadPoint_0 = item.LeadPoint;

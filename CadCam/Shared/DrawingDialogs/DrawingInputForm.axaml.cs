@@ -185,7 +185,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 {
                     return false;
                 }
-                double numericValue = Convert.ToDouble(value);
+                double numericValue = Convert.ToDouble(value, CultureInfo.CurrentCulture);
                 if (!double.IsFinite(numericValue) || (number.IsInputPositiveOnly && numericValue < 0)
                     || (number.IsInputNonZeroPositiveOnly && numericValue <= 0))
                 {

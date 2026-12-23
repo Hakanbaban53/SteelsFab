@@ -1137,7 +1137,9 @@ namespace SteelsCAM.CadCam
                 }
                 _ = stringBuilder.Append(c);
             }
-            value = stringBuilder.ToString().Replace("%%d", '°'.ToString()).Replace("%%c", 'Ø'.ToString());
+            value = stringBuilder.ToString()
+                .Replace("%%d", '°'.ToString(), StringComparison.Ordinal)
+                .Replace("%%c", 'Ø'.ToString(), StringComparison.Ordinal);
             dictionary_0.Add(string1, value);
             return value;
         }

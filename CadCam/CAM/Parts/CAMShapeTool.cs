@@ -814,6 +814,7 @@ namespace SteelsCAM.CadCam
 
         public UnitPoint GetPointOnShapeBorder(ICanvas icanvas0, UnitPoint unitPoint0, ref IDrawObject idrawObject0, ref double double0, bool bool0 = true)
         {
+            ArgumentNullException.ThrowIfNull(icanvas0);
             UnitPoint result = Smethod1(CAMShapeParam.ClosedShapeOuterLayer.GetPolylinePoints(isAllPoints: true), unitPoint0, icanvas0, ref double0);
             if (!result.IsEmpty)
             {
@@ -909,6 +910,7 @@ namespace SteelsCAM.CadCam
 
         public UnitPoint GetPointOnShapeBorder(ICanvas icanvas0, UnitPoint unitPoint0, ref IDrawObject idrawObject0, ref double double0, ref int int0, bool bool0 = true)
         {
+            ArgumentNullException.ThrowIfNull(icanvas0);
             UnitPoint result = Smethod1(CAMShapeParam.ClosedShapeOuterLayer.GetPolylinePoints(isAllPoints: true), unitPoint0, icanvas0, ref double0);
             if (!result.IsEmpty)
             {
@@ -1010,6 +1012,7 @@ namespace SteelsCAM.CadCam
 
         public UnitPoint GetPointOnShapeBorder(ICanvas icanvas0, UnitPoint unitPoint0, ref IDrawObject idrawObject0, ref IDrawObject idrawObject1, ref double double0, ref int int0, ref BevelCuttingType bevelCuttingType0, bool bool0 = true, bool bool1 = false)
         {
+            ArgumentNullException.ThrowIfNull(icanvas0);
             UnitPoint result = Smethod2(CAMShapeParam.ClosedShapeOuterLayer, unitPoint0, icanvas0, ref double0, bool1);
             if (!result.IsEmpty)
             {

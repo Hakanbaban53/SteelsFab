@@ -9,19 +9,19 @@ internal class Class1276
 {
     public static bool Smethod_0(string string_0)
     {
-        string_0 = string_0.ToLowerInvariant();
+        string_0 = string_0.ToUpperInvariant();
         return string_0 switch
         {
-            ".jpg" or ".png" or ".bmp" => true,
-            _ => string_0 == ".gif",
+            ".JPG" or ".PNG" or ".BMP" => true,
+            _ => string_0 == ".GIF",
         };
     }
 
     public static bool Smethod1(string string_0)
     {
-        return !string.IsNullOrEmpty(string_0.Trim()) && Path.GetExtension(string_0).ToLowerInvariant() switch
+        return !string.IsNullOrEmpty(string_0.Trim()) && Path.GetExtension(string_0).ToUpperInvariant() switch
         {
-            ".jpg" or ".gif" or ".png" or ".bmp" => true,
+            ".JPG" or ".GIF" or ".PNG" or ".BMP" => true,
             _ => false,
         };
     }

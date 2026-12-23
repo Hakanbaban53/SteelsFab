@@ -965,7 +965,7 @@ namespace SteelsCAM.CadCam.Canvases
                 }
                 foreach (CAMShapeTool participantCamShape in item.CAMShapeParam.ConnectionDataContainer.ParticipantCamShapes)
                 {
-                    string? text = Convert.ToString(participantCamShape.Data);
+                    string? text = Convert.ToString(participantCamShape.Data, System.Globalization.CultureInfo.CurrentCulture);
                     PartPanelHelper.GetPartInfoFromData(text, this)?.UpdateNestedPartQuantity(bool12 ? 1 : (-1), CurrentSheetReplicateCount);
                 }
             }

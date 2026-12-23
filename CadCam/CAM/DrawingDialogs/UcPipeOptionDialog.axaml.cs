@@ -268,7 +268,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void Method0()
         {
             Configuration configuration_0 = Configuration.Clone();
-            txtPipeSheetWidth.Text = configuration_0.SheetWidth.RoundToThreePrecision().ToString();
+            txtPipeSheetWidth.Text = configuration_0.SheetWidth.RoundToThreePrecision().ToString(System.Globalization.CultureInfo.CurrentCulture);
             Diameter = configuration_0.PipeDiameter.RoundToThreePrecision();
             PipeLength = configuration_0.SheetWidth.RoundToThreePrecision();
             PartSpacing = configuration_0.DistanceBetweenShapes.RoundToThreePrecision();

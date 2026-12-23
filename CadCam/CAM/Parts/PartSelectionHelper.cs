@@ -43,9 +43,9 @@ namespace SteelsCAM.CadCam
                 Envelope envelope2 = idrawObject_0.GetEnvelope();
                 if (RTreeExternalSearchMethods.IsDrawObjectIntersectsWithEnvelope(idrawObject_0, envelope) || envelope.Method_1(envelope2))
                 {
+                    System.ArgumentNullException.ThrowIfNull(list1);
                     if (!list1.Any(drawObject => drawObject.Id == idrawObject_0.Id))
                     {
-                        System.ArgumentNullException.ThrowIfNull(list1);
                         list1.Add(idrawObject_0);
                     }
                     else

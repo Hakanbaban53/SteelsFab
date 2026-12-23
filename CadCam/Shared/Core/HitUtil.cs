@@ -140,6 +140,7 @@ namespace SteelsCAM.CadCam
         public static bool IsShapeSelfIntersectsForAll(IReadOnlyList<IDrawObject> list0, double double0, ref List<IDrawObject> list1)
         {
             ArgumentNullException.ThrowIfNull(list0);
+            ArgumentNullException.ThrowIfNull(list1);
             for (int i = 1; i < list0.Count; i++)
             {
                 IDrawObject drawObject = list0[i - 1];
@@ -152,7 +153,6 @@ namespace SteelsCAM.CadCam
                         {
                             if (!ShapeIntersectionHelperExtended.IsValidLineCurveIntersetion((LineParameter)drawObject.ShapeParam, ((ArcParameter)drawObject2.ShapeParam).GetCurveParameter(), double0))
                             {
-                                ArgumentNullException.ThrowIfNull(list1);
                                 if (!list1.Contains(drawObject2))
                                 {
                                     list1.Add(drawObject2);
@@ -215,6 +215,7 @@ namespace SteelsCAM.CadCam
         public static bool IsShapeSelfIntersectsForAllExtended(IReadOnlyList<IShapeParameter> list0, ref List<IShapeParameter> list1, double double0)
         {
             ArgumentNullException.ThrowIfNull(list0);
+            ArgumentNullException.ThrowIfNull(list1);
             for (int i = 1; i < list0.Count; i++)
             {
                 IShapeParameter shapeParameter = list0[i - 1];
@@ -227,7 +228,6 @@ namespace SteelsCAM.CadCam
                         {
                             if (!ShapeIntersectionHelperExtended.IsValidLineCurveIntersetionExtended((LightLineParameter)shapeParameter, (LightCurveParameter)shapeParameter2, double0))
                             {
-                                ArgumentNullException.ThrowIfNull(list1);
                                 if (!list1.Contains(shapeParameter2))
                                 {
                                     list1.Add(shapeParameter2);

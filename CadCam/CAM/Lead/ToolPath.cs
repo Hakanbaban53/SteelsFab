@@ -372,6 +372,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public void RemoveAll(Predicate<LeadPoint> predicate0)
         {
+            ArgumentNullException.ThrowIfNull(predicate0);
             for (int i = 0; i < Count; i++)
             {
                 LeadPoint leadPoint = base[i];
@@ -574,6 +575,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return true;
             }
+            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             _ = Configuration.GetConfiguration();
             Dictionary<int, LeadPoint> dictionary = [];
             int num = -1;
@@ -714,6 +716,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public bool MirrorLeadPoints(CAMShapeTool camshapeTool0, CommonEnums.eFlipType eFlipType0, CamCanvas? wpfcamCanvas0 = null, double double0 = -1.0, bool bool0 = true)
         {
             _ = new Dictionary<int, LeadPoint>();
+            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             ArgumentNullException.ThrowIfNull(camshapeTool0);
             RectangleF boundingRectWOThreshold = camshapeTool0.GetBoundingRectWOThreshold();
             PointF location = boundingRectWOThreshold.Location;
@@ -940,6 +943,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public LeadPoint GetleadPointFromDictionary(LeadPoint leadPoint0)
         {
+            ArgumentNullException.ThrowIfNull(leadPoint0);
             return !ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam)
                 ? leadPoint0
                 : !_originalDrawingObjects.TryGetValue(leadPoint0.OriginalDrawObject.Id, out LeadPoint? value)

@@ -12,7 +12,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         public UcArc3PropertyInputControl(IShapeParameter drawingObjectParameter)
-            : base(new Arc3InputParam((drawingObjectParameter ?? throw new System.ArgumentNullException(nameof(drawingObjectParameter))).CloneParameter() as Arc3Parameter))
+            : base(new Arc3InputParam(
+                (drawingObjectParameter ?? throw new System.ArgumentNullException(nameof(drawingObjectParameter))).CloneParameter() as Arc3Parameter
+                    ?? throw new System.ArgumentException("Expected an Arc3Parameter.", nameof(drawingObjectParameter))))
         {
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "ucarcinputcontrol");

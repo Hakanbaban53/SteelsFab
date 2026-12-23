@@ -59,7 +59,12 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint[] Points
         {
-            get => [Point]; set => Point = value[0];
+            get => [Point];
+            set
+            {
+                ArgumentNullException.ThrowIfNull(value);
+                Point = value[0];
+            }
         }
 
         public PointParameter()

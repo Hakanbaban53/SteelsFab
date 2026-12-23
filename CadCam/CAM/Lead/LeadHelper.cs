@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Parts;
@@ -206,6 +207,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static bool SetLeadPointManuallyAsPerSequence(IDrawObject idrawObject0, CAMShapeTool camshapeTool0, UnitPoint unitPoint0, CamCanvas wpfcamCanvas1, bool bool2, bool bool3 = true)
         {
+            ArgumentNullException.ThrowIfNull(idrawObject0);
+            ArgumentNullException.ThrowIfNull(camshapeTool0);
             ArgumentNullException.ThrowIfNull(wpfcamCanvas1);
             double num = wpfcamCanvas1.CoOrdinateSys.GetHitWidth();
             if (num > 3.0)
@@ -1036,7 +1039,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             for (int i = 1; i < toolPath.Count && leadPointValidityInput.IsAllowedToContinue; i++)
             {
                 LeadPoint leadPoint = toolPath[i];
-                if (leadPoint is RemnantLeadPoint || leadPoint is BevelCloseShapeLeadPoint || leadPoint is BevelLeadPoint || leadPoint is LastCutCloseShapeLeadPoint || leadPoint is LastCutEdgeLeadPoint || (leadPoint.CamShape.UniqueID != camshapeTool0.UniqueID && leadPoint.CamShape.Id != camshapeTool0.Id && Convert.ToString(leadPoint.CamShape.Data) != Convert.ToString(camshapeTool0.Data)))
+                if (leadPoint is RemnantLeadPoint || leadPoint is BevelCloseShapeLeadPoint || leadPoint is BevelLeadPoint || leadPoint is LastCutCloseShapeLeadPoint || leadPoint is LastCutEdgeLeadPoint || (leadPoint.CamShape.UniqueID != camshapeTool0.UniqueID && leadPoint.CamShape.Id != camshapeTool0.Id && Convert.ToString(leadPoint.CamShape.Data, CultureInfo.CurrentCulture) != Convert.ToString(camshapeTool0.Data, CultureInfo.CurrentCulture)))
                 {
                     continue;
                 }
@@ -1300,6 +1303,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static bool MoveLeadPointManually(IDrawObject idrawObject0, CAMShapeTool camshapeTool0, UnitPoint unitPoint0, CamCanvas wpfcamCanvas1, bool bool2, ref bool bool3, ToolPath? toolPath0 = null)
         {
+            ArgumentNullException.ThrowIfNull(idrawObject0);
+            ArgumentNullException.ThrowIfNull(camshapeTool0);
+            ArgumentNullException.ThrowIfNull(wpfcamCanvas1);
             LeadPointValidityInput leadPointValidityInput = new(bool3);
             bool result = Smethod13(idrawObject0, camshapeTool0, unitPoint0, wpfcamCanvas1, bool2, leadPointValidityInput, toolPath0);
             bool3 = leadPointValidityInput.IsCheckIntersectionWithOtherShapes;
@@ -4403,6 +4409,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static bool MirrorLeadPoint(IDrawObject idrawObject0, CAMShapeTool camshapeTool0, UnitPoint unitPoint0, CamCanvas wpfcamCanvas1, bool bool2, ref bool bool3, ToolPath? toolPath0 = null)
         {
+            ArgumentNullException.ThrowIfNull(idrawObject0);
+            ArgumentNullException.ThrowIfNull(camshapeTool0);
+            ArgumentNullException.ThrowIfNull(wpfcamCanvas1);
             LeadPointValidityInput leadPointValidityInput = new(bool3);
             bool result = Smethod95(idrawObject0, camshapeTool0, unitPoint0, wpfcamCanvas1, bool2, leadPointValidityInput, toolPath0);
             bool3 = leadPointValidityInput.IsCheckIntersectionWithOtherShapes;
@@ -4682,11 +4691,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static bool HasMicroJoint(CloseShapeTool closeShapeTool0)
         {
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
             return Smethod101(closeShapeTool0);
         }
 
         public static bool HasMicroJoint(IDrawObject idrawObject0)
         {
+            ArgumentNullException.ThrowIfNull(idrawObject0);
             return Smethod100(idrawObject0);
         }
 

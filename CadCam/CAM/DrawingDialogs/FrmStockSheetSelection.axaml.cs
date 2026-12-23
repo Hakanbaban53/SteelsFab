@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     {
         private readonly StockSheetSelection selection;
 
-        public StockSheetInfo SelectedStockSheetInfo => selection.SelectedStockSheetInfo;
+        public StockSheetInfo? SelectedStockSheetInfo => selection.SelectedStockSheetInfo;
         public bool Accepted => selection.Accepted;
 
         public FrmStockSheetSelection()

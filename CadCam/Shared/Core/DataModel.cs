@@ -617,6 +617,7 @@ namespace SteelsCAM.CadCam
 
         public override void AddObjectToSelectedList(IDrawObject drawobject)
         {
+            ArgumentNullException.ThrowIfNull(drawobject);
             lock (drawingLock)
             {
                 if (drawobject is not (IStaticObject or ContourErrorTool or ErrorTool) &&
@@ -750,6 +751,7 @@ namespace SteelsCAM.CadCam
 
         public override void DeleteSelectedObject(ICanvasLayer canvasLayer)
         {
+            ArgumentNullException.ThrowIfNull(canvasLayer);
             Method_1(canvasLayer);
         }
 
@@ -880,6 +882,7 @@ namespace SteelsCAM.CadCam
 
         public override List<IDrawObject> GetHitObjects(ICanvas canvas, UnitPoint point)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             return Method2(canvas, point);
         }
 
@@ -926,6 +929,7 @@ namespace SteelsCAM.CadCam
         public override List<IDrawObject> GetHitObjectsQuick(ICanvas canvas, ICanvasLayer layer, UnitPoint point)
         {
             List<IDrawObject> list = [];
+            ArgumentNullException.ThrowIfNull(canvas);
             ArgumentNullException.ThrowIfNull(layer);
             if (layer.Visible && !layer.Objects.IsNullOrEmpty())
             {
@@ -984,6 +988,7 @@ namespace SteelsCAM.CadCam
 
         public override IDrawObject GetHitObject(ICanvas canvas, IDrawObject currentObject, UnitPoint mousePoint)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             if (canvas is not CamCanvas)
             {
                 return currentObject;
@@ -994,6 +999,7 @@ namespace SteelsCAM.CadCam
                 return currentObject;
             }
             CAMShapeTool? cAMShapeTool = currentObject as CAMShapeTool;
+            ArgumentNullException.ThrowIfNull(cAMShapeTool);
             if (!string.IsNullOrEmpty(wPFCamCanvas.CurrentBevelCamShapeId) && cAMShapeTool.UniqueID != wPFCamCanvas.CurrentBevelCamShapeId)
             {
                 return null;

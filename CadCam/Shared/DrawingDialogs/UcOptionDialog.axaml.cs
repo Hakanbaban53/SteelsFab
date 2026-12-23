@@ -222,7 +222,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public double DistanceBwShapes => ReadNumber(TxtDistanceBetweenShapes.Text).Value;
 
-        public double CuttingOffset => double.Parse(TxtCuttingOffset.Text, CultureInfo.CurrentCulture);
+        public double CuttingOffset => ReadNumber(TxtCuttingOffset.Text).Value;
 
         public double SheetWidth
         {
@@ -254,13 +254,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        public double SheetLeftMargin => double.Parse(TxtSheetLeftMargin.Text, CultureInfo.CurrentCulture);
+        public double SheetLeftMargin => ReadNumber(TxtSheetLeftMargin.Text).Value;
 
-        public double SheetRightMargin => double.Parse(TxtSheetRightMargin.Text, CultureInfo.CurrentCulture);
+        public double SheetRightMargin => ReadNumber(TxtSheetRightMargin.Text).Value;
 
-        public double SheetTopMargin => double.Parse(TxtSheetTopMargin.Text, CultureInfo.CurrentCulture);
+        public double SheetTopMargin => ReadNumber(TxtSheetTopMargin.Text).Value;
 
-        public double SheetBottomMargin => double.Parse(TxtSheetBottomMargin.Text, CultureInfo.CurrentCulture);
+        public double SheetBottomMargin => ReadNumber(TxtSheetBottomMargin.Text).Value;
 
         [field: CompilerGenerated]
         private string CurrentLanguage
@@ -799,7 +799,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 ComboBoxItem comboBoxItem2 = new()
                 {
-                    Content = ShapeHelper.GetConvertedSimulationKerf(i, eMeasurementUnit_).ToString()
+                    Content = ShapeHelper.GetConvertedSimulationKerf(i, eMeasurementUnit_).ToString(CultureInfo.CurrentCulture)
                 };
                 _ = CmbSimulationKurf.Items.Add(comboBoxItem2);
             }
@@ -1376,11 +1376,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 ChkNewTorchType.IsChecked = false;
             }
             SetSimulationKerfValueInDropDown(configuration_0);
-            TxtEssiTolerance.Text = configuration_0.EssiCodeXYTolerance.RoundToSmallPrecision().ToString();
-            TxtCAxis.Text = configuration_0.PipeCAxis.RoundToThreePrecision().ToString();
-            TxtDAxisMinvalue.Text = configuration_0.PipeMinDAxis.RoundToThreePrecision().ToString();
-            TxtDAxisMaxvalue.Text = configuration_0.PipeMaxDAxis.RoundToThreePrecision().ToString();
-            TxtSegmentLength.Text = configuration_0.PipeSegmentLength.RoundToThreePrecision().ToString();
+            TxtEssiTolerance.Text = configuration_0.EssiCodeXYTolerance.RoundToSmallPrecision().ToString(CultureInfo.CurrentCulture);
+            TxtCAxis.Text = configuration_0.PipeCAxis.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture);
+            TxtDAxisMinvalue.Text = configuration_0.PipeMinDAxis.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture);
+            TxtDAxisMaxvalue.Text = configuration_0.PipeMaxDAxis.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture);
+            TxtSegmentLength.Text = configuration_0.PipeSegmentLength.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture);
             ChkZeroLeadInOut.IsChecked = configuration_0.PipeZeroLeadInOut;
             if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam))
             {
@@ -1689,7 +1689,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
                 else
                 {
-                    TxtCuttingOffset.Text = MaterialThickness.GetOffSetValueforSelectedThicknessId(Convert.ToInt32(CmbThickness.SelectedValue)).ToString();
+                    TxtCuttingOffset.Text = MaterialThickness.GetOffSetValueforSelectedThicknessId(
+                        Convert.ToInt32(CmbThickness.SelectedValue, CultureInfo.CurrentCulture)).ToString(CultureInfo.CurrentCulture);
                     TxtCuttingOffset.IsEnabled = false;
                 }
                 Method21();

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Globalization;
 using System.Linq;
 using System.Threading;
 using Avalonia;
@@ -302,7 +303,7 @@ namespace SteelsCAM.CadCam.Canvases
             double height, double scale, bool vertical, out Point origin)
         {
             int digits = Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM ? 1 : 2;
-            string measurement = ReportHelper.AppendUnit(Math.Round(extent - margin, digits).ToString());
+            string measurement = ReportHelper.AppendUnit(Math.Round(extent - margin, digits).ToString(CultureInfo.CurrentCulture));
             string text = $" {CommonFunction.GetUIMessage(vertical ? "WIDTH" : "LENGTH")} : {measurement}";
             double fontSize = margin / 2 * scale;
             FormattedText label = FormatReportText(text, fontSize, Brushes.Black);

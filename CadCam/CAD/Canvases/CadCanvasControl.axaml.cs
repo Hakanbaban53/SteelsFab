@@ -100,12 +100,12 @@ namespace SteelsCAM.CadCam.Rendering
         {
             if (!Design.IsDesignMode && CreateResourcesIfNeeded(renderTarget))
             {
+                ArgumentNullException.ThrowIfNull(bitmaps);
                 IModel? model = CurrentCanvas?.DataModel;
                 if (!ReferenceEquals(renderedModel, model))
                 {
                     renderedModel = model;
                     dictionary_0.Clear();
-                    ArgumentNullException.ThrowIfNull(bitmaps);
                     bitmaps.Method_0();
                     CanvasD2D.PanImage?.Dispose();
                     CanvasD2D.PanImage = null;

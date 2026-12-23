@@ -25,8 +25,9 @@ namespace SteelsCAM.CadCam
 
         public override void DrawDx(CanvasRenderTarget target, ICanvas canvas)
         {
-            DrawTracking(canvas as CadCanvas, () => Display.DrawTrackingPath(target,
-                CanvasContour.DescribeArc(ArcParam).CreateGeometry(), CommonEnums.eDrawingColorType.TrackLineColor));
+            Action draw = () => Display.DrawTrackingPath(target,
+                CanvasContour.DescribeArc(ArcParam).CreateGeometry(), CommonEnums.eDrawingColorType.TrackLineColor);
+            DrawTracking(canvas is CadCanvas cadCanvas ? cadCanvas : null, draw);
         }
 
         protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)

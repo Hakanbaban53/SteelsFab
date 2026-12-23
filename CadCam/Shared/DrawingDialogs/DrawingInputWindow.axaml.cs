@@ -31,9 +31,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     FrmStockSheetSelection dialog = new();
                     DialogHelper.FitToWorkingArea(this, dialog);
                     await dialog.ShowDialog(this).ConfigureAwait(false);
-                    if (dialog.Accepted)
+                    if (dialog is { Accepted: true, SelectedStockSheetInfo: StockSheetInfo selected })
                     {
-                        sheet.SelectStock(dialog.SelectedStockSheetInfo);
+                        sheet.SelectStock(selected);
                         form.Accept();
                     }
                 };

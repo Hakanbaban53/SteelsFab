@@ -238,6 +238,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         public void DeleteBothBevelForBevelCommand(CAMShapeTool camshapeTool0)
         {
+            ArgumentNullException.ThrowIfNull(camshapeTool0);
             int_1 = 3;
             int_0 = 2;
             Method0(camshapeTool0, bool_3: false);

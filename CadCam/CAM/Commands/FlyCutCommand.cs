@@ -347,6 +347,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 return;
             }
+            ArgumentNullException.ThrowIfNull(dictionary0);
             try
             {
                 CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;

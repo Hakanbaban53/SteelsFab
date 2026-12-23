@@ -142,6 +142,7 @@ namespace SteelsCAM.CadCam
             }
             set
             {
+                ArgumentNullException.ThrowIfNull(value);
                 CenterPoint = value[0];
                 Angle = LineHelper.LineAngle(CenterPoint, value[1]);
             }

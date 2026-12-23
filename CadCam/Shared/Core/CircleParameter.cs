@@ -47,7 +47,12 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public override UnitPoint[] Points
         {
-            get => [CenterPoint]; set => CenterPoint = value[0];
+            get => [CenterPoint];
+            set
+            {
+                ArgumentNullException.ThrowIfNull(value);
+                CenterPoint = value[0];
+            }
         }
 
         [LocalizedDisplayName("FitInside")]

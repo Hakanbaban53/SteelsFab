@@ -221,6 +221,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 using List<CutEdgeNotCutEdgeLeadPoint>.Enumerator enumerator = cutEdgeNotCutEdgeCloseShapeLeadPoint0.CutEdgeNotCutEdgeLeadPoints.GetEnumerator();
                 if (enumerator.MoveNext())
                 {
+                    ArgumentNullException.ThrowIfNull(newLeadPointInput0);
                     CutEdgeNotCutEdgeLeadPoint current = enumerator.Current;
                     bool flag = !cutEdgeNotCutEdgeCloseShapeLeadPoint0.OriginalSideCloseShape.IsOuterShape;
                     CloseShapeTool? closeShapeTool = CutEdgeNotCutEdgeHelper.Smethod20(cutEdgeNotCutEdgeCloseShapeLeadPoint0);
@@ -236,6 +237,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public static bool IsValidLeadPoints(CloseShapeTool closeShapeTool0, ref LeadPoint leadPoint0, bool bool0)
         {
             _ = Configuration.GetConfiguration().DefaultLeadSettings;
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
             ArgumentNullException.ThrowIfNull(leadPoint0);
             bool flag = leadPoint0.LeadOutLength > 0.0;
             bool flag2 = leadPoint0.LeadInLength > 0.0;

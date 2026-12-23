@@ -16,6 +16,7 @@ namespace SteelsCAM.CadCam
     {
         public static void ApplyDialogResources(Window window, string? section = null)
         {
+            ArgumentNullException.ThrowIfNull(window);
             if (section != null)
             {
                 ApplyLocalizedResources(window, section);
@@ -69,6 +70,7 @@ namespace SteelsCAM.CadCam
 
         public static void ShowAvaloniaDialog(Window? owner, Window dialog)
         {
+            ArgumentNullException.ThrowIfNull(dialog);
             if (owner is not { IsVisible: true }
                 && Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
             {

@@ -160,6 +160,8 @@ namespace SteelsCAM.CadCam
 
         public static PerimeterDetail CalculatePerimeterRealParts(CamCanvas wpfcamCanvas0, CAMShapeTool camshapeTool0, IReadOnlyList<CAMShapeTool>? list0 = null)
         {
+            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
+            ArgumentNullException.ThrowIfNull(camshapeTool0);
             PerimeterDetail perimeterDetail_ = new();
             Smethod2(wpfcamCanvas0, camshapeTool0, ref perimeterDetail_);
             if (list0 != null && list0.Count > 0)
@@ -574,6 +576,8 @@ namespace SteelsCAM.CadCam
 
         public static int CalculateQuantity(CamCanvas wpfcamCanvas0, CAMShapeTool camshapeTool0, List<CAMShapeTool>? list0 = null)
         {
+            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
+            ArgumentNullException.ThrowIfNull(camshapeTool0);
             int int_ = 0;
             Smethod6(wpfcamCanvas0, camshapeTool0, ref int_);
             Smethod7(wpfcamCanvas0, list0, ref int_);
@@ -806,7 +810,7 @@ namespace SteelsCAM.CadCam
             int i = 0;
             while (i < string0.Length)
             {
-                int num = string0.IndexOf(Environment.NewLine, i);
+                int num = string0.IndexOf(Environment.NewLine, i, StringComparison.Ordinal);
                 int num2 = (num != -1) ? (num + Environment.NewLine.Length) : (num = string0.Length);
                 if (num > i)
                 {

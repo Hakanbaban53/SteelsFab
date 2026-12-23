@@ -2,9 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.UndoRedo;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.UndoRedo
+namespace SteelsCAM.CadCam.CAM.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]

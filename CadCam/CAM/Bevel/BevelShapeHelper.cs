@@ -462,6 +462,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static List<IDrawObject> GetDistinctBevelDrawingObjects(IReadOnlyList<IDrawObject> list0, BevelCuttingType bevelCuttingType0)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             return bevelCuttingType0 switch
             {
                 BevelCuttingType.Top => Smethod3(list0),
@@ -1261,6 +1262,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             if (ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.PipeCam)
             {
                 ArgumentNullException.ThrowIfNull(camshapeTool0);
+                ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
                 camshapeTool0.NeedToPreviewBevel = true;
                 Smethod27(camshapeTool0, wpfcamCanvas0);
                 CloseShapeCuttingSequence.SetCloseShapeCuttingSequence(camshapeTool0, wpfcamCanvas0.ConfigurationSettings.BevelSetting.BevelCuttingSequence);

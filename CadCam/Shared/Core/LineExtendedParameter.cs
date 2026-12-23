@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel;
 
 namespace SteelsCAM.CadCam
@@ -30,6 +31,7 @@ namespace SteelsCAM.CadCam
             get => [StartPoint, EndPoint];
             set
             {
+                ArgumentNullException.ThrowIfNull(value);
                 StartPoint = value[0];
                 EndPoint = value[1];
             }

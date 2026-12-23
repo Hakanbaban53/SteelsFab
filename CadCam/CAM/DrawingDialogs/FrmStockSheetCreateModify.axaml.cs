@@ -1,3 +1,4 @@
+using System;
 using Avalonia.Controls;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
@@ -16,6 +17,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public FrmStockSheetCreateModify(StockSheetInfo sheet, bool creating)
         {
+            ArgumentNullException.ThrowIfNull(sheet);
             InitializeComponent();
             DialogHelper.ApplyDialogResources(this);
             editor = new StockSheetEditor(sheet, creating);

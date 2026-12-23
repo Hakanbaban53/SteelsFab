@@ -109,6 +109,7 @@ namespace SteelsCAM.CadCam
                     : [EndPoint, CenterPoint, StartPoint];
             set
             {
+                ArgumentNullException.ThrowIfNull(value);
                 StartPoint = value[0];
                 CenterPoint = value[1];
                 EndPoint = value[2];

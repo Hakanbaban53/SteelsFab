@@ -12,11 +12,10 @@ namespace SteelsCAM.CadCam.CAM.Commands
     {
         public override void Execute()
         {
-            if (!CanExecute())
+            if (!CanExecute() || CurrentCanvas is not CamCanvas wPFCamCanvas)
             {
                 return;
             }
-            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             if (wPFCamCanvas.DataModel.SelectedCount == 0)
             {
                 _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
@@ -31,10 +30,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 return;
             }
             GroupedPartInfo groupedPartInfo = PartPanelHelper.CreateGroupPart(list, wPFCamCanvas);
-            if (groupedPartInfo != null)
-            {
-                wPFCamCanvas.PartsCollection.Add(groupedPartInfo);
-            }
+            wPFCamCanvas.PartsCollection.Add(groupedPartInfo);
         }
 
         public override bool CanExecute()

@@ -1077,6 +1077,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         public static void ProcessCommoncutLinesByLengthForMoveLead(List<CAMShapeTool> list2)
         {
+            ArgumentNullException.ThrowIfNull(list2);
             Method19(list2);
         }
 

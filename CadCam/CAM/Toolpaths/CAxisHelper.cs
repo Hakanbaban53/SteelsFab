@@ -17,6 +17,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static List<IDrawObject> CalculateCAxis(List<IDrawObject> list0, BevelCuttingType bevelCuttingType0, bool bool2, CommonEnums.eRotationDirection eRotationDirection0, ref bool bool3, bool bool4 = false, bool bool5 = true)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             bool flag = false;
             if (bool2 && eRotationDirection0 == CommonEnums.eRotationDirection.CCW)
             {
@@ -349,6 +350,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static List<IDrawObject> CalculateCAxisForEdges(List<IDrawObject> list0, BevelCuttingType bevelCuttingType0, bool bool2, ref bool bool3, bool bool4 = true, double double0 = -1.0)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             list0 = Smethod25(bool2, list0);
             list0 = Smethod26(list0);
             bool flag = true;
@@ -701,6 +703,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return;
             }
+            ArgumentNullException.ThrowIfNull(list0);
             foreach (IDrawObject item in list1)
             {
                 if (item.ShapeParam.Bevel == null)
@@ -1506,6 +1509,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static List<CloseShapeTool> GetSplittedCloseShapesAccordingToCAxis(List<IDrawObject> list0, CloseShapeTool closeShapeTool0, BevelCuttingType bevelCuttingType0, bool bool2, CommonEnums.eRotationDirection eRotationDirection0, bool bool3 = false)
         {
+            if (list0.IsNullOrEmpty())
+            {
+                return null;
+            }
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
             List<IDrawObject>? list = Smethod19(list0, closeShapeTool0, bevelCuttingType0, bool3);
             if (list == null)
             {
@@ -1566,6 +1574,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             List<IDrawObject>? list4 = null;
             if (flag)
             {
+                ArgumentNullException.ThrowIfNull(closeShapeTool0);
                 list = Smethod22(list0, closeShapeTool0, BevelCuttingType.Top, bool_2: true);
                 if (list == null)
                 {
@@ -1588,6 +1597,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             if (flag2)
             {
+                ArgumentNullException.ThrowIfNull(closeShapeTool0);
                 list2 = Smethod22(list0, closeShapeTool0, BevelCuttingType.Bottom, bool_2: true);
                 if (list2 == null)
                 {

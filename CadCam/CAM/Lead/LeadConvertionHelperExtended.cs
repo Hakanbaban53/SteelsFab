@@ -19,9 +19,15 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 return false;
             }
             CloseShapeTool originalSideCloseShape = bevelCloseShapeLeadPoint0.OriginalSideCloseShape;
-            return originalSideCloseShape != null && (originalSideCloseShape.IsOuterShape
+            if (originalSideCloseShape == null)
+            {
+                return false;
+            }
+            ArgumentNullException.ThrowIfNull(bevelLeadPoint0);
+            ArgumentNullException.ThrowIfNull(idrawObject0);
+            return originalSideCloseShape.IsOuterShape
                 ? Smethod0(originalSideCloseShape, bevelLeadPoint0, idrawObject0, bool0, bevelCloseShapeLeadPoint0.Type)
-                : Smethod6(originalSideCloseShape, bevelLeadPoint0, idrawObject0, bool0, bevelCloseShapeLeadPoint0.Type));
+                : Smethod6(originalSideCloseShape, bevelLeadPoint0, idrawObject0, bool0, bevelCloseShapeLeadPoint0.Type);
         }
 
         public static bool ConvertLastCutLead(LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint0, LastCutEdgeLeadPoint lastCutEdgeLeadPoint0, IDrawObject idrawObject0, bool bool0)

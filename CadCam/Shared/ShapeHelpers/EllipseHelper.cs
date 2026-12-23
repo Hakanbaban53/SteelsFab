@@ -156,6 +156,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static List<UnitPoint> GetIntersectionPoint(EllipseTool ellipseTool0, IDrawObject idrawObject0, bool bool0, bool bool1)
         {
+            ArgumentNullException.ThrowIfNull(ellipseTool0);
+            ArgumentNullException.ThrowIfNull(idrawObject0);
             IDrawObject drawObject = Smethod1(idrawObject0);
             List<LineTool> list = [.. PolyLineTool.GetLines(drawObject.GetPolylinePoints(isAllPoints: false)).Cast<LineTool>()];
             List<UnitPoint> list2 = [];

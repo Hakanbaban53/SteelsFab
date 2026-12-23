@@ -41,12 +41,14 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             double double_ = (360.0 - _Degree) % 360.0;
             return Method0(double_, _ReferencePoint, canvas);
         }
 
         public bool DoRedo(ICanvas canvas)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             return Method0(_Degree, _ReferencePoint, canvas);
         }
 

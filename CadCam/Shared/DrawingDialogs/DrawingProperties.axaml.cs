@@ -178,7 +178,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     UcDimensionInputControl? ucDimensionInputControl = CurrentControl as UcDimensionInputControl;
                     CommonEnums.DimensionType dimensionType = ucDimensionInputControl.DimensionType;
                     string string_0 = $"{CommonEnums.eShape.Dimension}-{dimensionType}";
-                    UpdateDrawingItems.First(keyValuePair => keyValuePair.Key.StartsWith(CurrentControl.ShapeType.ToString()) && keyValuePair.Value.ShapeType == string_0).Value.MatchedObjectParameter = null;
+                    UpdateDrawingItems.First(keyValuePair => keyValuePair.Key.StartsWith(CurrentControl.ShapeType.ToString(), StringComparison.Ordinal) && keyValuePair.Value.ShapeType == string_0).Value.MatchedObjectParameter = null;
                     Method7(keyValuePair_);
                 }
                 else
@@ -1077,7 +1077,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 return;
             }
-            List<KeyValuePair<string, DrawingItem>> list = [.. UpdateDrawingItems.Where(keyValuePair_0 => keyValuePair_0.Key.StartsWith("Dimension") && keyValuePair_0.Value.Count > 1)];
+            List<KeyValuePair<string, DrawingItem>> list = [.. UpdateDrawingItems.Where(keyValuePair_0 => keyValuePair_0.Key.StartsWith("Dimension", StringComparison.Ordinal) && keyValuePair_0.Value.Count > 1)];
             foreach (KeyValuePair<string, DrawingItem> item in list)
             {
                 _ = UpdateDrawingItems.Remove(item);

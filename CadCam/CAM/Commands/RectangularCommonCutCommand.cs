@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
@@ -389,7 +390,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     camshapeTool_0 = Smethod43((CAMShapeTool)camshapeTool_0.Clone(), 3);
                     CAMShapeTool? cAMShapeTool2 = list_0.First() as CAMShapeTool;
                     GeneratedCurveAddRemoveHelper.RemoveGeneratedCurves(cAMShapeTool);
-                    string? string_ = Convert.ToString(cAMShapeTool2.Data);
+                    string? string_ = Convert.ToString(cAMShapeTool2.Data, CultureInfo.CurrentCulture);
                     IPartInfo? partInfoFromData = PartPanelHelper.GetPartInfoFromData(string_, wPFCamCanvas);
                     if (partInfoFromData == null)
                     {
@@ -456,7 +457,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 wPFCamCanvas.ToolPath.RemoveAll(leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == (list_0.First() as CAMShapeTool).UniqueID);
                 camshapeTool_0 = Smethod43((CAMShapeTool)camshapeTool_0.Clone(), 3);
                 CAMShapeTool? cAMShapeTool5 = list_0.First() as CAMShapeTool;
-                string? string_2 = Convert.ToString(cAMShapeTool5.Data);
+                string? string_2 = Convert.ToString(cAMShapeTool5.Data, CultureInfo.CurrentCulture);
                 IPartInfo? partInfoFromData2 = PartPanelHelper.GetPartInfoFromData(string_2, wPFCamCanvas);
                 if (partInfoFromData2 != null)
                 {
@@ -1944,6 +1945,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 else if (lightLineParameter0.Points.Any(unitPoint_1 => Smethod27(unitPoint_1, unitPoint_0, 0.001)))
                 {
                     UnitPoint unitPoint2 = LineHelper.LineMidpoint(lightLineParameter1.Points.First(), lightLineParameter1.Points.Last());
+                    ArgumentNullException.ThrowIfNull(closeShapeTool0);
                     result = (closeShapeTool0.IsPointInside(unitPoint2) && !closeShapeTool0.IsPointOn(unitPoint2, bool0: true)) ? IntersectionDetectionHelper.IntersectionResult.Intersection : ((IntersectionDetectionHelper.IntersectionResult)10);
                 }
                 else
@@ -1997,6 +1999,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     if (lightCurveParameter0.Points.Any(unitPoint_1 => Smethod27(unitPoint_1, unitPoint_0, CommonConstants.IntersectionTestTolerance)))
                     {
                         UnitPoint unitPoint2 = LineHelper.LineMidpoint(lightLineParameter0.Points.First(), lightLineParameter0.Points.Last());
+                        ArgumentNullException.ThrowIfNull(closeShapeTool0);
                         if (!closeShapeTool0.IsPointInside(unitPoint2) || closeShapeTool0.IsPointOn(unitPoint2, bool0: true))
                         {
                             collisionStatus.Intersection = CollisionStatus.IntersectionStatus.NoIntersection;

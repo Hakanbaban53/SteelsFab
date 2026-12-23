@@ -205,6 +205,7 @@ namespace SteelsCAM.CadCam
             get => [StartPoint, FirstPoint, EndPoint, SecondPoint];
             set
             {
+                ArgumentNullException.ThrowIfNull(value);
                 StartPoint = value[0];
                 EndPoint = value[2];
                 FirstPoint = value[1];

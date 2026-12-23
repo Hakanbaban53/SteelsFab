@@ -20,6 +20,8 @@ namespace SteelsCAM.CadCam.Shared.Commands
             {
                 return;
             }
+            ArgumentNullException.ThrowIfNull(icanvas0);
+            ArgumentNullException.ThrowIfNull(dictionary0);
             Dictionary<string, List<MappedData>> dictionary = [];
             try
             {
@@ -28,7 +30,6 @@ namespace SteelsCAM.CadCam.Shared.Commands
                     case MarkingOptions.MarkDrillingPoint:
                         {
                             CamCanvas? wPFCamCanvas3 = icanvas0 as CamCanvas;
-                            ArgumentNullException.ThrowIfNull(dictionary0);
                             foreach (KeyValuePair<string, List<MappedData>> item in dictionary0)
                             {
                                 string string_2 = item.Key;
@@ -212,16 +213,17 @@ namespace SteelsCAM.CadCam.Shared.Commands
             {
                 return;
             }
+            ArgumentNullException.ThrowIfNull(icanvas0);
+            ArgumentNullException.ThrowIfNull(undoRedoAddMarkingOption0);
+            ArgumentNullException.ThrowIfNull(list0);
             try
             {
                 Dictionary<string, List<IDrawObject>> dictionary = [];
-                ArgumentNullException.ThrowIfNull(undoRedoAddMarkingOption0);
                 switch (undoRedoAddMarkingOption0.MarkingOptionType)
                 {
                     case MarkingOptions.MarkDrillingPoint:
                     case MarkingOptions.PierceDrillingPoint:
                         {
-                            ArgumentNullException.ThrowIfNull(list0);
                             foreach (IDrawObject item in list0)
                             {
                                 dictionary = [];
@@ -237,7 +239,6 @@ namespace SteelsCAM.CadCam.Shared.Commands
                                     {
                                         Predicate<IDrawObject>? predicate2 = null;
                                         IDrawObject idrawObject_1 = enumerator6.Current;
-                                        ArgumentNullException.ThrowIfNull(icanvas0);
                                         List<IDrawObject> activeDrawingObjects2 = icanvas0.DataModel.ActiveDrawingObjects;
                                         predicate2 = drawObject => drawObject.Id.Equals(idrawObject_1.Id, StringComparison.Ordinal);
                                         int index2 = activeDrawingObjects2.FindIndex(predicate2);
@@ -250,7 +251,6 @@ namespace SteelsCAM.CadCam.Shared.Commands
                                 dictionary.Add(keyValuePair3.Key, keyValuePair3.Value);
                                 if (dictionary.Count != 0)
                                 {
-                                    ArgumentNullException.ThrowIfNull(icanvas0);
                                     icanvas0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRemoveMarkingOption(undoRedoAddMarkingOption0.MarkingOptionType, dictionary));
                                 }
                             }
@@ -274,7 +274,6 @@ namespace SteelsCAM.CadCam.Shared.Commands
                                 dictionary.Add(keyValuePair2.Key, keyValuePair2.Value);
                                 if (dictionary.Count != 0)
                                 {
-                                    ArgumentNullException.ThrowIfNull(icanvas0);
                                     icanvas0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRemoveMarkingOption(MarkingOptions.MarkCirclePoint, dictionary));
                                 }
                             }
@@ -297,7 +296,6 @@ namespace SteelsCAM.CadCam.Shared.Commands
                                     {
                                         Predicate<IDrawObject>? predicate = null;
                                         IDrawObject idrawObject_0 = enumerator2.Current;
-                                        ArgumentNullException.ThrowIfNull(icanvas0);
                                         List<IDrawObject> activeDrawingObjects = icanvas0.DataModel.ActiveDrawingObjects;
                                         predicate = drawObject => drawObject.Id.Equals(idrawObject_0.Id, StringComparison.Ordinal);
                                         int index = activeDrawingObjects.FindIndex(predicate);
@@ -545,6 +543,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             }
             if (bool0)
             {
+                ArgumentNullException.ThrowIfNull(list1);
                 using Dictionary<UndoRedoAddMarkingOption, List<string>>.Enumerator enumerator3 = dictionary.GetEnumerator();
                 while (enumerator3.MoveNext())
                 {
@@ -579,6 +578,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             {
                 return;
             }
+            ArgumentNullException.ThrowIfNull(icanvas0);
             try
             {
                 ArgumentNullException.ThrowIfNull(list0);
@@ -718,6 +718,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         public static bool PerformRevertOperation(ICanvas icanvas0, MarkingOptions markingOptions0, IReadOnlyList<IDrawObject> list0, double double0, bool bool0, bool bool1, out bool bool2)
         {
             bool2 = false;
+            ArgumentNullException.ThrowIfNull(icanvas0);
             try
             {
                 if (!bool0)
@@ -917,6 +918,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         public static bool FilterLeadGeneratedShapes(ICanvas icanvas0, IReadOnlyList<Tuple<string, List<IDrawObject>>> list0, out bool bool0)
         {
             bool0 = false;
+            ArgumentNullException.ThrowIfNull(icanvas0);
             bool flag = false;
             bool flag2 = false;
             CamCanvas? wPFCamCanvas = icanvas0 as CamCanvas;
@@ -982,6 +984,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         public static bool FilterLeadGeneratedShapesForRevert(ICanvas icanvas0, IReadOnlyList<Tuple<string, List<IDrawObject>>> list0, out bool bool0)
         {
             bool0 = false;
+            ArgumentNullException.ThrowIfNull(icanvas0);
             bool flag = false;
             bool flag2 = false;
             CamCanvas? wPFCamCanvas = icanvas0 as CamCanvas;

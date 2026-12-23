@@ -19,6 +19,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs.Base
 
         public void FrameworkElement_MouseDown(object sender, PointerPressedEventArgs e)
         {
+            ArgumentNullException.ThrowIfNull(e);
+
             if (sender is Control { Tag: string fieldName } && e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
             {
                 _ = (this.FindControl<Control>(fieldName)?.Focus());

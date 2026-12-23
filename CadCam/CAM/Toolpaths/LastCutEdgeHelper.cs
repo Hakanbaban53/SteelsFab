@@ -139,6 +139,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 if (bool1)
                 {
+                    System.ArgumentNullException.ThrowIfNull(multipleLastCutEdgeClickOrder0);
                     bool flag6 = false;
                     List<LastCutEdgeLeadPoint> list2 = [.. lastCutCloseShapeLeadPoint0.LastCutEdgeLeadPoints.Where(lastCutEdgeLeadPoint_0 => lastCutEdgeLeadPoint_0.Type == BevelCuttingType.Top && lastCutEdgeLeadPoint_0.HasLastCut)];
                     SetExistingMultipleLastCutParameter(multipleLastCutEdgeClickOrder0.TopLastCutEdges, closeShapeTool0.TopBevelCloseShape.CloseShapeParam.DrawingObjects);
@@ -151,6 +152,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 if (bool2)
                 {
+                    System.ArgumentNullException.ThrowIfNull(multipleLastCutEdgeClickOrder0);
                     bool flag7 = false;
                     List<LastCutEdgeLeadPoint> list3 = [.. lastCutCloseShapeLeadPoint0.LastCutEdgeLeadPoints.Where(lastCutEdgeLeadPoint_0 => lastCutEdgeLeadPoint_0.Type == BevelCuttingType.Bottom && lastCutEdgeLeadPoint_0.HasLastCut)];
                     SetExistingMultipleLastCutParameter(multipleLastCutEdgeClickOrder0.BottomLastCutEdges, closeShapeTool0.BottomBevelCloseShape.CloseShapeParam.DrawingObjects);
@@ -544,6 +546,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return multipleLastCutEdgeClickOrder0;
             }
+            System.ArgumentNullException.ThrowIfNull(idrawObject0);
             switch (bevelCuttingType0)
             {
                 case BevelCuttingType.Side:

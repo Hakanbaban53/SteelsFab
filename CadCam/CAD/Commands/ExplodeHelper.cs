@@ -92,6 +92,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         public static List<IDrawObject> ExplodeComplexToSimple(CommonCanvas wpfcommonCanvas0, IReadOnlyList<IDrawObject> list0)
         {
+            System.ArgumentNullException.ThrowIfNull(list0);
             List<IDrawObject> list = Smethod1(list0);
             if (list.Count > 0)
             {

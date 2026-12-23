@@ -65,6 +65,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
 
         public static UcDrawingPropertyInputControlBase GetPropertyInputControlV2(CommonEnums.eShape drawingObjectType, ShapeEditInputParameters drawingObjectParameter)
         {
+            System.ArgumentNullException.ThrowIfNull(drawingObjectParameter);
             return GetPropertyCommandInputControlV2(drawingObjectType, drawingObjectParameter);
         }
 
@@ -265,19 +266,28 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
             };
         }
 
-        private static UcDrawingPropertyInputControlBase? GetPropertyCommandInputControlV2(CommonEnums.eShape drawingObjectType, ShapeEditInputParameters drawingObjectParameter)
+        private static UcDrawingPropertyInputControlBase GetPropertyCommandInputControlV2(CommonEnums.eShape drawingObjectType, ShapeEditInputParameters drawingObjectParameter)
         {
             return drawingObjectType switch
             {
-                CommonEnums.eShape.Point => new UcPointInputControl(drawingObjectParameter as PointInputParameter),
-                CommonEnums.eShape.Dimension => new UcDimensionInputControl(drawingObjectParameter as DimensionInputParameter),
-                CommonEnums.eShape.Spline => new UcSplineInputControl(drawingObjectParameter as SplineInputParameter),
-                CommonEnums.eShape.Line => new UcLineInputControl(drawingObjectParameter as LineInputParameter),
-                CommonEnums.eShape.Circle => new UcCircleInputControl(drawingObjectParameter as CircleInputParameter),
-                CommonEnums.eShape.Rectangle => new UcRectangleInputControl(drawingObjectParameter as RectangleInputParameter),
-                CommonEnums.eShape.Ellipse => new UcEllipseInputControl(drawingObjectParameter as EllipseInputParameter),
-                CommonEnums.eShape.Polygon => new UcPolygonInputControl(drawingObjectParameter as PolygonInputParameter),
-                CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 => new UcArcInputControl(drawingObjectParameter as ArcInputParameter, drawingObjectType),
+                CommonEnums.eShape.Point => new UcPointInputControl(drawingObjectParameter as PointInputParameter
+                    ?? throw new System.ArgumentException("Expected a PointInputParameter.", nameof(drawingObjectParameter))),
+                CommonEnums.eShape.Dimension => new UcDimensionInputControl(drawingObjectParameter as DimensionInputParameter
+                    ?? throw new System.ArgumentException("Expected a DimensionInputParameter.", nameof(drawingObjectParameter))),
+                CommonEnums.eShape.Spline => new UcSplineInputControl(drawingObjectParameter as SplineInputParameter
+                    ?? throw new System.ArgumentException("Expected a SplineInputParameter.", nameof(drawingObjectParameter))),
+                CommonEnums.eShape.Line => new UcLineInputControl(drawingObjectParameter as LineInputParameter
+                    ?? throw new System.ArgumentException("Expected a LineInputParameter.", nameof(drawingObjectParameter))),
+                CommonEnums.eShape.Circle => new UcCircleInputControl(drawingObjectParameter as CircleInputParameter
+                    ?? throw new System.ArgumentException("Expected a CircleInputParameter.", nameof(drawingObjectParameter))),
+                CommonEnums.eShape.Rectangle => new UcRectangleInputControl(drawingObjectParameter as RectangleInputParameter
+                    ?? throw new System.ArgumentException("Expected a RectangleInputParameter.", nameof(drawingObjectParameter))),
+                CommonEnums.eShape.Ellipse => new UcEllipseInputControl(drawingObjectParameter as EllipseInputParameter
+                    ?? throw new System.ArgumentException("Expected an EllipseInputParameter.", nameof(drawingObjectParameter))),
+                CommonEnums.eShape.Polygon => new UcPolygonInputControl(drawingObjectParameter as PolygonInputParameter
+                    ?? throw new System.ArgumentException("Expected a PolygonInputParameter.", nameof(drawingObjectParameter))),
+                CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 => new UcArcInputControl(drawingObjectParameter as ArcInputParameter
+                    ?? throw new System.ArgumentException("Expected an ArcInputParameter.", nameof(drawingObjectParameter)), drawingObjectType),
                 CommonEnums.eShape.PolyLine => throw new System.NotImplementedException(),
                 CommonEnums.eShape.Text => throw new System.NotImplementedException(),
                 CommonEnums.eShape.ClosedShape => throw new System.NotImplementedException(),
@@ -309,7 +319,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
                 CommonEnums.eShape.IrregularShape => throw new System.NotImplementedException(),
                 CommonEnums.eShape.Image => throw new System.NotImplementedException(),
                 CommonEnums.eShape.TextMark => throw new System.NotImplementedException(),
-                _ => null,
+                _ => throw new System.ArgumentOutOfRangeException(nameof(drawingObjectType), drawingObjectType, "Unsupported drawing shape."),
             };
         }
     }

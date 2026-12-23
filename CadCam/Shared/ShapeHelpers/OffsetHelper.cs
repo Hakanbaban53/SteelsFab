@@ -71,6 +71,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         public static ArcParameter OffsetArc(ArcParameter arcParameter0, double double0, bool bool0, CloseShapeTool closeShapeTool0)
         {
             ArgumentNullException.ThrowIfNull(arcParameter0);
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
             ArcParameter arcParameter = new(arcParameter0.CenterPoint, arcParameter0.Radius, arcParameter0.StartAngle, arcParameter0.EndAngle);
             ArcParameter arcParameter2 = new(arcParameter0.CenterPoint, arcParameter0.Radius, arcParameter0.StartAngle, arcParameter0.EndAngle);
             arcParameter.Radius += double0;
@@ -104,6 +105,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         public static CurveParameter OffsetCurve(CurveParameter curveParameter0, double double0, bool bool0, CloseShapeTool closeShapeTool0)
         {
             ArgumentNullException.ThrowIfNull(curveParameter0);
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
             CurveParameter curveParameter = new(curveParameter0.CenterPoint, curveParameter0.Radius, curveParameter0.StartAngle, curveParameter0.EndAngle)
             {
                 Direction = curveParameter0.Direction
