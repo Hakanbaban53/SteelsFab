@@ -1158,7 +1158,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         {
                             if (leadIn.ShapeParam.HasBevel())
                             {
-                                double sheetThicknessBasedOnCurrentCuttingSequence8 = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(leadIn.ShapeParam.Bevel ?? throw new LeadPointFailedException(), bevelCuttingType, list_);
+                                double sheetThicknessBasedOnCurrentCuttingSequence8 = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(leadIn.ShapeParam.Bevel, bevelCuttingType, list_);
                                 double_4 = GetBevelCuttingSpeedForSide(sheetThicknessBasedOnCurrentCuttingSequence8);
                             }
                             else

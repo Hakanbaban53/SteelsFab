@@ -3407,7 +3407,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                     oldLeadPoint = updateLeadPointInput0 is null
                         ? null
-                        : updateLeadPointInput0.OldLeadPoint ?? throw new InvalidOperationException();
+                        : updateLeadPointInput0.OldLeadPoint;
                     if (oldLeadPoint?.IsGeneratedBasedOnNewStrategy == true)
                     {
                         if (!leadPoint1.IsModified || oldLeadPoint.IsGeneratedBasedOnNewStrategy)
@@ -9398,7 +9398,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 LineTool lineTool1 = drawObject6 as LineTool ?? throw new InvalidOperationException();
                 CurveTool? curveTool = drawObject7 is null
                     ? null
-                    : drawObject7 as CurveTool ?? throw new InvalidOperationException();
+                    : drawObject7 as CurveTool;
                 bool flag3 = false;
                 if (eShape_0 == CommonEnums.eShape.IrregularShape)
                 {
@@ -9487,7 +9487,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 LineTool lineTool1 = drawObject4 as LineTool ?? throw new InvalidOperationException();
                 CurveTool? curveTool = drawObject5 is null
                     ? null
-                    : drawObject5 as CurveTool ?? throw new InvalidOperationException();
+                    : drawObject5 as CurveTool;
                 bool flag2 = false;
                 if (eShape_0 == CommonEnums.eShape.IrregularShape)
                 {
