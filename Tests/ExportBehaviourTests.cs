@@ -1,7 +1,6 @@
 using System;
 using System.IO;
 using System.Linq;
-using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Headless;
 using SteelsCAM.CadCam;
@@ -9,7 +8,6 @@ using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.Data;
 using Xunit;
 
