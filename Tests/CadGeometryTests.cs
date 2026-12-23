@@ -40,6 +40,7 @@ using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
 
 namespace SteelsCAM.Tests
 {
+    [Collection(nameof(DialogInteractionTests))]
     public sealed class CadGeometryTests
     {
         /// <summary>Verifies free-standing dimension points survive cloning and protobuf serialization.</summary>
