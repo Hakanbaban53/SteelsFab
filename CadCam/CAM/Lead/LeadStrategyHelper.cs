@@ -3405,9 +3405,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             OuterCloseShapeLeadPoint.IsClickedOnLoop = true;
                         }
                     }
-                    oldLeadPoint = updateLeadPointInput0 is null
-                        ? null
-                        : updateLeadPointInput0.OldLeadPoint;
+                    oldLeadPoint = updateLeadPointInput0?.OldLeadPoint;
                     if (oldLeadPoint?.IsGeneratedBasedOnNewStrategy == true)
                     {
                         if (!leadPoint1.IsModified || oldLeadPoint.IsGeneratedBasedOnNewStrategy)
