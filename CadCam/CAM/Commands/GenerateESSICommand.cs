@@ -170,8 +170,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }, (wpfcamCanvas_0, sheetInfo_0, num) =>
             {
                 wpfcamCanvas_0.ClearAll();
-                wpfcamCanvas_0.DataModel.ActiveLayer.AddObject([.. sheetInfo_0.ActiveLayer.Objects]);
-                wpfcamCanvas_0.DataModel.InformerLayer.AddObject([.. sheetInfo_0.InformerLayer.Objects]);
+                wpfcamCanvas_0.DataModel.ActiveLayer.AddObject([.. sheetInfo_0.ActiveLayer?.Objects ?? throw new InvalidOperationException("The sheet has no ActiveLayer.")]);
+                wpfcamCanvas_0.DataModel.InformerLayer.AddObject([.. sheetInfo_0.InformerLayer?.Objects ?? throw new InvalidOperationException("The sheet has no InformerLayer.")]);
                 wpfcamCanvas_0.CurrentSheetReplicateCount = sheetInfo_0.ReplicationCount;
                 wpfcamCanvas_0.ToolPath = sheetInfo_0.ToolPath;
                 wpfcamCanvas_0.LoadRemnantFromSheetInfo(sheetInfo_0);
@@ -735,11 +735,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             {
                                 string text = "+0+0#+0+0";
                                 string text2 = text;
-                                if (leadPoint2.LeadInObject != null && leadPoint2.RequireLeadInObject().ShapeParam.Bevel != null)
+                                if (leadPoint2.LeadInObject is { } stationaryLeadIn && stationaryLeadIn.ShapeParam.Bevel is { } stationaryBevel)
                                 {
-                                    double cAxisStartAngle = leadPoint2.RequireLeadInObject().ShapeParam.Bevel.CAxisStartAngle;
-                                    _ = leadPoint2.RequireLeadInObject().ShapeParam.Bevel.CAxisEndAngle;
-                                    text2 = FormatStationaryBevel(leadPoint2.RequireLeadInObject(), cAxisStartAngle, bevelCuttingType);
+                                    double cAxisStartAngle = stationaryBevel.CAxisStartAngle;
+                                    _ = stationaryBevel.CAxisEndAngle;
+                                    text2 = FormatStationaryBevel(stationaryLeadIn, cAxisStartAngle, bevelCuttingType);
                                     if (string.IsNullOrEmpty(text2))
                                     {
                                         text2 = text;
@@ -1097,9 +1097,10 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                     else
                     {
-                        if (leadPoint2.RequireLeadInObject().ShapeParam.Bevel != null && !leadPoint2.RequireLeadInObject().ShapeParam.Bevel.IsTemp)
+                        IDrawObject leadIn = leadPoint2.RequireLeadInObject();
+                        if (leadIn.ShapeParam.Bevel is { IsTemp: false } fixedBevel)
                         {
-                            double_4 = leadPoint2.RequireLeadInObject().ShapeParam.Bevel.FeedRate;
+                            double_4 = fixedBevel.FeedRate;
                             Smethod9(double_3, double_4, ref stringBuilder_);
                             if (double_4 > 0.0)
                             {

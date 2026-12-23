@@ -109,7 +109,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     MostRecentlyUsedList.AddToRecentCategory(path);
                 }
 
-                settings.ExportDirectoryPath = Path.GetDirectoryName(written[^1]);
+                settings.ExportDirectoryPath = Path.GetDirectoryName(written[^1]) ?? string.Empty;
                 UpdateFileCounterV7(targets[0].Path, written.Count, settings, bool4: false);
                 Configuration.Save(settings);
                 Configuration.ReadAndUpdateLastJobConfig();
@@ -133,7 +133,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
                     try
                     {
-                        if (ExportHelper.HasMissingToolPaths(sheet.ToolPath, sheet.ActiveLayer.Objects))
+                        if (ExportHelper.HasMissingToolPaths(sheet.ToolPath,
+                                sheet.ActiveLayer?.Objects ?? throw new InvalidDataException(CommonFunction.GetUIMessage("SOME_CONTOURS_HAVE_NOT_BEEN_CUT"))))
                         {
                             throw new InvalidDataException(CommonFunction.GetUIMessage("SOME_CONTOURS_HAVE_NOT_BEEN_CUT"));
                         }
@@ -160,7 +161,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private static void WriteAtomically(string path, string program)
         {
-            string staging = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(path)), Path.GetRandomFileName());
+            string directory = Path.GetDirectoryName(Path.GetFullPath(path))
+                ?? throw new IOException($"The export path has no directory: {path}");
+            string staging = Path.Combine(directory, Path.GetRandomFileName());
             FileStream file = new(staging, FileMode.CreateNew, FileAccess.Write);
             try
             {

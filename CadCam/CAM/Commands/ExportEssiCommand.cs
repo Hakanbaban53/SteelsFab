@@ -792,7 +792,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             empty2 = FormatEdgeBevel(leadInObject, double_6, bevelCuttingType_);
                             _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadInPoint, ref originPoint, ref double_, ref double_2) + empty2);
                         }
-                        List<IDrawObject> list_2 = leadPoint2.GetLeadPointDrawingBasedOnCuttingDirection(leadPoint2);
+                        List<IDrawObject> list_2 = leadPoint2.GetLeadPointDrawingBasedOnCuttingDirection(leadPoint2)
+                            ?? throw new LeadPointFailedException();
                         ShapeHelper.ArrangeShapesInStartEndFormat(ref list_2);
                         double double_8 = 0.0;
                         if (leadPoint2.LeadInObject?.ShapeParam.Bevel is { } leadInBevel)
@@ -1143,9 +1144,10 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                     else
                     {
-                        if (leadPoint2.RequireLeadInObject().ShapeParam.Bevel != null && !leadPoint2.RequireLeadInObject().ShapeParam.Bevel.IsTemp)
+                        IDrawObject leadIn = leadPoint2.RequireLeadInObject();
+                        if (leadIn.ShapeParam.Bevel is { IsTemp: false } fixedBevel)
                         {
-                            double_4 = leadPoint2.RequireLeadInObject().ShapeParam.Bevel.FeedRate;
+                            double_4 = fixedBevel.FeedRate;
                             Smethod12(double_3, double_4, ref stringBuilder_);
                             if (double_4 > 0.0)
                             {
@@ -1154,9 +1156,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         }
                         else
                         {
-                            if (leadPoint2.RequireLeadInObject().ShapeParam.HasBevel())
+                            if (leadIn.ShapeParam.HasBevel())
                             {
-                                double sheetThicknessBasedOnCurrentCuttingSequence8 = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(leadPoint2.RequireLeadInObject().ShapeParam.Bevel, bevelCuttingType, list_);
+                                double sheetThicknessBasedOnCurrentCuttingSequence8 = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(leadIn.ShapeParam.Bevel ?? throw new LeadPointFailedException(), bevelCuttingType, list_);
                                 double_4 = GetBevelCuttingSpeedForSide(sheetThicknessBasedOnCurrentCuttingSequence8);
                             }
                             else
@@ -1261,7 +1263,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             }
                             _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadInPoint, ref originPoint, ref double_, ref double_2) + empty2);
                         }
-                        List<IDrawObject> leadPointDrawingBasedOnCuttingDirection = leadPoint2.GetLeadPointDrawingBasedOnCuttingDirection(leadPoint2);
+                        List<IDrawObject> leadPointDrawingBasedOnCuttingDirection = leadPoint2.GetLeadPointDrawingBasedOnCuttingDirection(leadPoint2)
+                            ?? throw new LeadPointFailedException();
                         bool flag4 = false;
                         bool bool_ = true;
                         List<IDrawObject>? middleLoopObjects = LoopHelper.GetMiddleLoopObjects(leadPointDrawingBasedOnCuttingDirection);
@@ -1958,7 +1961,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         }
                         _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadInPoint, ref originPoint, ref double_, ref double_2) + empty2);
                     }
-                    List<IDrawObject> leadPointDrawingBasedOnCuttingDirection2 = leadPoint2.GetLeadPointDrawingBasedOnCuttingDirection(leadPoint2);
+                    List<IDrawObject> leadPointDrawingBasedOnCuttingDirection2 = leadPoint2.GetLeadPointDrawingBasedOnCuttingDirection(leadPoint2)
+                            ?? throw new LeadPointFailedException();
                     bool flag7;
                     bool bool_2 = true;
                     List<IDrawObject>? middleLoopObjects2 = LoopHelper.GetMiddleLoopObjects(leadPointDrawingBasedOnCuttingDirection2);
@@ -2908,7 +2912,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadInPoint, ref originPoint, ref double_, ref double_2) + empty2);
                 }
-                List<IDrawObject> list_ = leadPoint.GetLeadPointDrawingBasedOnCuttingDirection(leadPoint);
+                List<IDrawObject> list_ = leadPoint.GetLeadPointDrawingBasedOnCuttingDirection(leadPoint)
+                            ?? throw new LeadPointFailedException();
                 ShapeHelper.ArrangeShapesInStartEndFormat(ref list_);
                 for (int k = 0; k < list_.Count; k++)
                 {
@@ -3165,7 +3170,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadInPoint, ref originPoint, ref double_, ref double_2) + text);
                 }
-                List<IDrawObject> list_ = leadPoint.GetLeadPointDrawingBasedOnCuttingDirection(leadPoint);
+                List<IDrawObject> list_ = leadPoint.GetLeadPointDrawingBasedOnCuttingDirection(leadPoint)
+                            ?? throw new LeadPointFailedException();
                 ShapeHelper.ArrangeShapesInStartEndFormat(ref list_);
                 for (int k = 0; k < list_.Count; k++)
                 {

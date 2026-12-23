@@ -38,7 +38,7 @@ namespace SteelsCAM.CadCam
                 [CompilerGenerated]
                 get; [CompilerGenerated]
                 set;
-            }
+            } = [];
 
             [field: CompilerGenerated]
             public List<StockUsedSheetInfo> LatestStockUsedSheetInfos
@@ -46,10 +46,10 @@ namespace SteelsCAM.CadCam
                 [CompilerGenerated]
                 get; [CompilerGenerated]
                 set;
-            }
+            } = [];
 
             [field: CompilerGenerated]
-            public StockUsedSheetInfo OldStockUsedSheetInfo
+            public StockUsedSheetInfo? OldStockUsedSheetInfo
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -80,7 +80,7 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            StockManager stockManager = SerializationHelper.XmlDeserialize<StockManager>(UserSettingsPaths.LegacySheetStock);
+            StockManager? stockManager = SerializationHelper.XmlDeserialize<StockManager>(UserSettingsPaths.LegacySheetStock);
             if (stockManager == null)
             {
                 return null;
@@ -267,7 +267,7 @@ namespace SteelsCAM.CadCam
                 : current.StockSheetInfos.Max(stockSheetInfo_0 => stockSheetInfo_0.StockSheetInfoId) + 1;
         }
 
-        public static StockSheetInfo FindStockSheetInfo(int int0)
+        public static StockSheetInfo? FindStockSheetInfo(int int0)
         {
             return int0 <= 0 ? null : StockManager.Current.FindStockSheetInfo(int0);
         }
@@ -302,7 +302,7 @@ namespace SteelsCAM.CadCam
             List<SheetInfo> sheets = [];
             if (currentSheetOnly)
             {
-                if (SheetHelper.LoadSheet(canvas.CurrentSheetName, out SheetInfo sheet) && sheet.StockSheetId > -1 && !sheet.IsStockSheetQtyUpdated)
+                if (SheetHelper.LoadSheet(canvas.CurrentSheetName, out SheetInfo? sheet) && sheet.StockSheetId > -1 && !sheet.IsStockSheetQtyUpdated)
                 {
                     sheets.Add(sheet);
                 }
@@ -312,7 +312,7 @@ namespace SteelsCAM.CadCam
 
             foreach (string fileName in canvas.MultiSheetFileNames)
             {
-                if (!SheetHelper.LoadSheet(fileName, out SheetInfo sheet))
+                if (!SheetHelper.LoadSheet(fileName, out SheetInfo? sheet))
                 {
                     return [];
                 }

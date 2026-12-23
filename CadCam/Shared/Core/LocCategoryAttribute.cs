@@ -10,9 +10,7 @@ namespace SteelsCAM.CadCam
         protected override string GetLocalizedString(string value)
         {
             ResourceManager resourceManager = DrawingPropertyText.ResourceManager;
-            return resourceManager.GetString(value, Thread.CurrentThread.CurrentUICulture);
+            return resourceManager.GetString(value, Thread.CurrentThread.CurrentUICulture) ?? value;
         }
-
-        public string String0 { get; }
     }
 }

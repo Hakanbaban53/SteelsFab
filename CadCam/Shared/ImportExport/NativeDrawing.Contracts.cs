@@ -191,7 +191,7 @@ namespace SteelsCAM.CadCam
         public bool IsLastCut { get; set; }
 
         [ProtoMember(9, AsReference = true)]
-        private CutEdgeNotCutEdgeInfo mCutEdgeNotCutEdgeInfo { get; set; }
+        private CutEdgeNotCutEdgeInfo? mCutEdgeNotCutEdgeInfo { get; set; }
 
         [ProtoMember(12)]
         [Browsable(false)]

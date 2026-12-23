@@ -30,9 +30,9 @@ namespace SteelsCAM.CadCam
             return true;
         }
 
-        public static T ProtoDeserialize<T>(string string0, FileMode fileMode0 = FileMode.Open, FileAccess fileAccess0 = FileAccess.Read, FileShare fileShare0 = FileShare.Read)
+        public static T? ProtoDeserialize<T>(string string0, FileMode fileMode0 = FileMode.Open, FileAccess fileAccess0 = FileAccess.Read, FileShare fileShare0 = FileShare.Read)
         {
-            T result = default;
+            T? result = default;
             try
             {
                 using FileStream fileStream = File.Open(string0, fileMode0, fileAccess0, fileShare0);
@@ -84,7 +84,7 @@ namespace SteelsCAM.CadCam
             return true;
         }
 
-        public static T XmlDeserialize<T>(string string0) where T : class
+        public static T? XmlDeserialize<T>(string string0) where T : class
         {
             try
             {

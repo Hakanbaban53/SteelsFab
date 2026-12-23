@@ -13,10 +13,10 @@ namespace SteelsCAM.CadCam
         public class PartLibParameter
         {
             [ProtoMember(1)]
-            public string Name { get; set; }
+            public string Name { get; set; } = string.Empty;
 
             [ProtoMember(2)]
-            public string Value { get; set; }
+            public string Value { get; set; } = string.Empty;
         }
 
         [Serializable]
@@ -27,7 +27,7 @@ namespace SteelsCAM.CadCam
             private List<PartLibParameter> _parameters = [];
 
             [ProtoMember(2)]
-            public string Type { get; set; }
+            public string Type { get; set; } = string.Empty;
 
             public List<PartLibParameter> Parameters
             {
@@ -53,13 +53,13 @@ namespace SteelsCAM.CadCam
         public class PartLibShapeInput
         {
             [ProtoMember(1)]
-            public string InputName { get; set; }
+            public string InputName { get; set; } = string.Empty;
 
             [ProtoMember(2)]
-            public string InputDataType { get; set; }
+            public string InputDataType { get; set; } = string.Empty;
 
             [ProtoMember(3)]
-            public string InputValue { get; set; }
+            public string InputValue { get; set; } = string.Empty;
         }
 
         [Serializable]
@@ -67,13 +67,13 @@ namespace SteelsCAM.CadCam
         public class PartLibShapeBlock
         {
             [ProtoMember(1)]
-            public string BlockName { get; set; }
+            public string BlockName { get; set; } = string.Empty;
 
             [ProtoMember(2)]
-            public string BlockFunction { get; set; }
+            public string BlockFunction { get; set; } = string.Empty;
 
             [ProtoMember(3, AsReference = true)]
-            public List<string> BlockParameters { get; set; }
+            public List<string> BlockParameters { get; set; } = [];
         }
 
         [Serializable]
@@ -81,16 +81,16 @@ namespace SteelsCAM.CadCam
         public class PartLibShape
         {
             [ProtoMember(1)]
-            public string Name { get; set; }
+            public string Name { get; set; } = string.Empty;
 
             [ProtoMember(2, AsReference = true)]
-            public List<PartLibObject> LibObjects { get; set; }
+            public List<PartLibObject> LibObjects { get; set; } = [];
 
             [ProtoMember(3, AsReference = true)]
-            public List<PartLibShapeInput> Inputs { get; set; }
+            public List<PartLibShapeInput> Inputs { get; set; } = [];
 
             [ProtoMember(4, AsReference = true)]
-            public List<PartLibShapeBlock> Blocks { get; set; }
+            public List<PartLibShapeBlock> Blocks { get; set; } = [];
         }
 
         public const string dtDouble = "double";
@@ -100,7 +100,7 @@ namespace SteelsCAM.CadCam
         public static PartLibShape ReadPart(Stream input)
         {
             PartLibShape template = ProtobufDrawingFile.Read<PartLibShape>(input);
-            return template?.LibObjects is not { Count: > 0 } || template.Inputs == null || template.Blocks == null
+            return template?.LibObjects is not { Count: > 0 } || template.Inputs.Count == 0 || template.Blocks.Count == 0
                 ? throw new InvalidDataException("The standard part template is incomplete.")
                 : template;
         }

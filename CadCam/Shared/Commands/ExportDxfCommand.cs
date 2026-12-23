@@ -12,21 +12,19 @@ namespace SteelsCAM.CadCam.Shared.Commands
     {
         private readonly object saveLock = new();
 
-        private CamCanvas camCanvas;
-
         public override void Execute()
         {
             if (CanExecute())
             {
                 CurrentCanvas.SetCommand(new NoneCommand());
-                camCanvas = CurrentCanvas as CamCanvas;
+                CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
                 camCanvas.DisableMouseMove();
-                Method2(IsQuickExport);
+                Method2(camCanvas, IsQuickExport);
                 camCanvas.EnableMouseMove();
             }
         }
 
-        private void Method2(bool bool_4 = false)
+        private void Method2(CamCanvas camCanvas, bool bool_4 = false)
         {
             camCanvas.NewDrawingObject = null;
             camCanvas.MCommandHelper.HandleCancelMove();
@@ -80,7 +78,11 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 List<IDrawObject> list_0 = [.. wpfcamCanvas_0.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>().SelectMany(shape =>
                 {
                     List<IDrawObject> drawingObjects = shape.GetDrawingObjects();
-                    drawingObjects.AddRange(BevelShapeHelper.Smethod15(shape));
+                    if (BevelShapeHelper.Smethod15(shape) is { } bevelObjects)
+                    {
+                        drawingObjects.AddRange(bevelObjects);
+                    }
+
                     return drawingObjects;
                 })];
                 if (!wpfcamCanvas_0.DataModel.DimensionLayer.Objects.IsNullOrEmpty())

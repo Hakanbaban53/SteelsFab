@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam.Command
     {
         private const string DefaultNumbersFillColor = "#FF000000";
         [NonSerialized]
-        private Dictionary<IPartInfo, string> _partNotes;
+        private Dictionary<IPartInfo, string> _partNotes = [];
 
         [ProtoMember(1)]
         private string mCustomerLogo = string.Empty;
@@ -81,7 +81,7 @@ namespace SteelsCAM.CadCam.Command
         public bool IsExcludeFirstFileFromCounting { get; set; }
 
         [ProtoMember(20)]
-        public string SymbolBetweenFileNameAndNumber { get; set; }
+        public string SymbolBetweenFileNameAndNumber { get; set; } = string.Empty;
 
         public Dictionary<IPartInfo, string> PartNotes
         {
@@ -174,7 +174,6 @@ namespace SteelsCAM.CadCam.Command
 
         private PdfExportSettings()
         {
-            PartNotes = [];
         }
 
         [OnDeserializing]

@@ -31,7 +31,9 @@ namespace SteelsCAM.CadCam
                     "System.Drawing.Font" => typeof(LegacyDrawingFont),
                     "System.Drawing.FontStyle" => typeof(CadFontStyle),
                     "System.Drawing.GraphicsUnit" => typeof(LegacyDrawingFont.Unit),
-                    _ => null
+                    // Null asks the formatter to use its default binding. The base
+                    // signature is annotated as non-null, so it has to be forced.
+                    _ => null!
                 };
             }
             if (RenamedTypes.TryGetValue(typeName, out Type? replacement))
@@ -45,7 +47,7 @@ namespace SteelsCAM.CadCam
                 updated = updated.Replace(previous, current.FullName, StringComparison.Ordinal);
             }
 
-            return updated == typeName ? null : Type.GetType($"{updated}, {assemblyName}", throwOnError: false);
+            return updated == typeName ? null! : Type.GetType($"{updated}, {assemblyName}", throwOnError: false)!;
         }
     }
 

@@ -44,9 +44,9 @@ namespace SteelsCAM.CadCam.Canvases
             {
                 list_ = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(list_);
             }
-            if (list_.Count == 1 && list_[0] is CAMShapeTool)
+            if (list_.Count == 1 && list_[0] is CAMShapeTool single)
             {
-                return list_[0] as CAMShapeTool;
+                return single;
             }
             list_ = CorrectContourCommand.CorrectShapesForCam(list_);
             return new CAMShapeTool(list_);

@@ -34,13 +34,13 @@ namespace SteelsCAM.CadCam
 
         public List<IDrawObject> Open(string FileName)
         {
-            List<IDrawObject>? result = null;
+            List<IDrawObject> result = [];
             if (!File.Exists(FileName))
             {
                 return result;
             }
-            result = SerializationHelper.ProtoDeserialize<List<IDrawObject>>(FileName);
-            result?.ForEach(idrawObject_0 =>
+            result = SerializationHelper.ProtoDeserialize<List<IDrawObject>>(FileName) ?? [];
+            result.ForEach(idrawObject_0 =>
             {
                 idrawObject_0.IsSelected = false;
             });
@@ -78,7 +78,7 @@ namespace SteelsCAM.CadCam
 
         public static List<CAMShapeTool>? OpenCamShapes(string string0)
         {
-            List<CAMShapeTool> list = SerializationHelper.ProtoDeserialize<List<CAMShapeTool>>(string0);
+            List<CAMShapeTool>? list = SerializationHelper.ProtoDeserialize<List<CAMShapeTool>>(string0);
             list?.ForEach(camshapeTool_0 =>
             {
                 camshapeTool_0.IsSelected = false;

@@ -168,7 +168,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return;
             }
             regions = [];
-            StockUsedSheetInfo oldStockUsedSheetInfo = dummyUsedSheetInfo_1.OldStockUsedSheetInfo;
+            StockUsedSheetInfo? oldStockUsedSheetInfo = dummyUsedSheetInfo_1.OldStockUsedSheetInfo;
             List<StockUsedSheetInfo> latestStockUsedSheetInfos = dummyUsedSheetInfo_1.LatestStockUsedSheetInfos;
             List<CloseShapeTool> reusableCloseShapes = dummyUsedSheetInfo_1.ReusableCloseShapes;
             List<UsedPortionTool>? list_ = null;

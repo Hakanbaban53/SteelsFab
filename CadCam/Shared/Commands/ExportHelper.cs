@@ -211,11 +211,11 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 }
                 if (!flag)
                 {
-                    List<LeadPoint> list4 = [.. toolPath.Where(leadPoint_0 => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint)];
-                    if (list4 != null && list4.Count > 0)
+                    List<AutoOrderedCommonCutCloseShapeLeadPoint> list4 = [.. toolPath.OfType<AutoOrderedCommonCutCloseShapeLeadPoint>()];
+                    if (list4.Count > 0)
                     {
-                        List<LeadPoint> list5 = [.. list4.Where(leadPoint_0 => (leadPoint_0 as AutoOrderedCommonCutCloseShapeLeadPoint).IsSliceCut)];
-                        List<LeadPoint> list6 = [.. list4.Where(leadPoint_0 => !(leadPoint_0 as AutoOrderedCommonCutCloseShapeLeadPoint).IsSliceCut)];
+                        List<LeadPoint> list5 = [.. list4.Where(leadPoint_0 => leadPoint_0.IsSliceCut)];
+                        List<LeadPoint> list6 = [.. list4.Where(leadPoint_0 => !leadPoint_0.IsSliceCut)];
                         if (list6 != null && list6.Count > 0)
                         {
                             using List<CAMShapeTool>.Enumerator enumerator7 = list3.ToList().GetEnumerator();
@@ -241,7 +241,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                         {
                             foreach (LeadPoint item3 in list5)
                             {
-                                CAMShapeTool camshapeTool_3 = item3.CamShape;
+                                CAMShapeTool? camshapeTool_3 = item3.CamShape;
                                 if (camshapeTool_3 != null)
                                 {
                                     _ = list3.RemoveAll(cAMShapeTool => cAMShapeTool.CommoncutGroupId == camshapeTool_3.CommoncutGroupId);

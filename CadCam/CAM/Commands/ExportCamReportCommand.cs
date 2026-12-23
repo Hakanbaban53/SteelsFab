@@ -15,7 +15,10 @@ namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class ExportCamReportCommand : BaseCommand
     {
-        private CamCanvas camCanvas;
+        private CamCanvas? executingCanvas;
+
+        private CamCanvas ExecutingCanvas => executingCanvas
+            ?? throw new InvalidOperationException("The report export has not been started.");
 
         [field: CompilerGenerated]
         public string ExportDirectory
@@ -23,7 +26,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = string.Empty;
 
         [field: CompilerGenerated]
         public string ExportFileNameOnly
@@ -31,7 +34,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = string.Empty;
 
         [field: CompilerGenerated]
         public bool IsQuickExport
@@ -63,13 +66,13 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 CurrentCanvas.SetCommand(new NoneCommand());
                 CurrentCanvas.DisableMouseMove();
-                camCanvas = (CamCanvas)CurrentCanvas;
-                if (camCanvas.ToolPath.Count < 2)
+                executingCanvas = (CamCanvas)CurrentCanvas;
+                if (ExecutingCanvas.ToolPath.Count < 2)
                 {
                     Avalonia.Controls.Window? parentWindow = CurrentCanvas.GetOwnerWindow();
                     _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE"), CommonFunction.GetUIMessage("EXPORT_ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 }
-                else if (ExportHelper.IsValidToExport(camCanvas))
+                else if (ExportHelper.IsValidToExport(ExecutingCanvas))
                 {
                     Method0();
                     CurrentCanvas.EnableMouseMove();
@@ -95,8 +98,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
             _ = pdfExportSettings.FileNamePrefix;
             string fileNameSuggestion = FileManager.GetFileNameSuggestion(configuration, CommonEnums.FileExtension.PDF);
             _ = fileNameSuggestion.ToUpper(System.Globalization.CultureInfo.CurrentCulture).Equals(ExportFileNameOnly.Trim().ToUpper(System.Globalization.CultureInfo.CurrentCulture), StringComparison.Ordinal);
-            camCanvas.NewDrawingObject = null;
-            camCanvas.MCommandHelper.HandleCancelMove();
+            ExecutingCanvas.NewDrawingObject = null;
+            ExecutingCanvas.MCommandHelper.HandleCancelMove();
             string text = string.Empty;
             if (ExportToExcel)
             {
@@ -116,14 +119,14 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             _ = Path.GetDirectoryName(text);
             List<string> list = [];
-            for (int i = 0; i < camCanvas.MultiSheetFileNames.Count; i++)
+            for (int i = 0; i < ExecutingCanvas.MultiSheetFileNames.Count; i++)
             {
                 list.Add(text);
             }
             List<string> list_ = list;
-            camCanvas.DataModel.RemoveSelectedObjects();
+            ExecutingCanvas.DataModel.RemoveSelectedObjects();
             CamCanvas.SetFitToScreen();
-            if (camCanvas.SelectedPanel is not { } selectedPanel)
+            if (ExecutingCanvas.SelectedPanel is not { } selectedPanel)
             {
                 return;
             }
@@ -135,9 +138,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 func_ = Method_1;
             }
             bool flag;
-            using (new OverrideCursor(camCanvas))
+            using (new OverrideCursor(ExecutingCanvas))
             {
-                flag = ReportHelper.CreateSheetReport(name, text, camCanvas, list_, pdfExportSettings, configuration.ExcelExportSettings, ExportToExcel, func_);
+                flag = ReportHelper.CreateSheetReport(name, text, ExecutingCanvas, list_, pdfExportSettings, configuration.ExcelExportSettings, ExportToExcel, func_);
             }
             Avalonia.Controls.Window? parentWindow = CurrentCanvas.GetOwnerWindow();
             if (flag)
@@ -161,7 +164,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             string exportDirectory = ExportDirectory;
             CommonEnums.FileExtension fileExtension = (!ExportToExcel) ? CommonEnums.FileExtension.PDF : CommonEnums.FileExtension.EXCEL;
             string text = string.Empty;
-            using OverrideCursor cursor = new(camCanvas, Avalonia.Input.StandardCursorType.Arrow);
+            using OverrideCursor cursor = new(ExecutingCanvas, Avalonia.Input.StandardCursorType.Arrow);
             SaveFileDialogWithPreview saveFileDialogWithPreview = new(ApplicationMode, fileExtension)
             {
                 FileName = "",
@@ -169,7 +172,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
             };
             using (SaveFileDialogWithPreview saveFileDialogWithPreview2 = saveFileDialogWithPreview)
             {
-                SheetInfo sheet = SerializationHelper.ProtoDeserialize<SheetInfo>(camCanvas.MultiSheetFileNames[int_0]);
+                SheetInfo sheet = SerializationHelper.ProtoDeserialize<SheetInfo>(ExecutingCanvas.MultiSheetFileNames[int_0])
+                    ?? throw new InvalidDataException("The sheet to export could not be read.");
                 saveFileDialogWithPreview2.SetOutputPreview(sheet);
                 saveFileDialogWithPreview2.cmbFileTypes.IsEnabled = false;
                 if (saveFileDialogWithPreview2.ShowForSave())
