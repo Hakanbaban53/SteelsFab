@@ -40,6 +40,7 @@ using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
 
 namespace SteelsCAM.Tests
 {
+    [Collection(nameof(DialogInteractionTests))]
     public sealed class CadGeometryTests
     {
         /// <summary>Verifies free-standing dimension points survive cloning and protobuf serialization.</summary>
@@ -460,8 +461,8 @@ namespace SteelsCAM.Tests
                 Assert.Equal(1234.5, "1,234.5".ConvertToDoubleSafe());
                 Assert.Equal(1234.5, "1\u202f234,5".ConvertToDoubleSafe());
                 Assert.Equal(0, "unavailable".ConvertToInt32Safe());
-                Assert.Equal(0, ((object)100_000).ConvertToInt16Safe());
-                Assert.Equal(0f, ((object)DateTime.UnixEpoch).ConvertToSingleSafe());
+                Assert.Equal(0, 100_000.ConvertToInt16Safe());
+                Assert.Equal(0f, DateTime.UnixEpoch.ConvertToSingleSafe());
             }
             finally
             {

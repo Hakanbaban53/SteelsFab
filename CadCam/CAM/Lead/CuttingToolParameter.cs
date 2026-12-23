@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint[] Points
         {
-            get => CAMShape.CAMShapeParam.Points; set => throw new Exception("The method or operation is not implemented.");
+            get => CAMShape.CAMShapeParam.Points; set => throw new NotSupportedException("The method or operation is not supported.");
         }
 
         public override void ChangeParameterOrder()

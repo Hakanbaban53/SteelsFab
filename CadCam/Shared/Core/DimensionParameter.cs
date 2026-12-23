@@ -14,17 +14,17 @@ namespace SteelsCAM.CadCam
         private readonly double ArrowLength;
 
         [ProtoMember(2)]
-        private readonly double HalfArrowLength;
+        internal readonly double HalfArrowLength;
 
         [ProtoMember(3)]
-        private readonly double TextFontSize;
+        internal readonly double TextFontSize;
 
 #pragma warning disable CS0414 // Written to and read back by protobuf-net only.
         [ProtoMember(4)]
-        private readonly double ArrowAngle;
+        internal readonly double ArrowAngle;
 
         [ProtoMember(5)]
-        private readonly double ConnectingLineMinLength;
+        internal readonly double ConnectingLineMinLength;
 #pragma warning restore CS0414
 
         [ProtoMember(17, AsReference = true)]

@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Sheets;
@@ -117,7 +118,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 UnitPoint rightBottomPartFindVectorPoint = LeadHelper.GetRightBottomPartFindVectorPoint(wpfcamCanvas_0.GetCurrentCamShapes(), wpfcamCanvas_0.OriginPoint);
                 sheetInfo_0.OriginPoint = rightBottomPartFindVectorPoint;
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }

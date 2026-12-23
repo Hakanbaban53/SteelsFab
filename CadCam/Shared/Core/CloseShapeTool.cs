@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -881,14 +882,12 @@ namespace SteelsCAM.CadCam
             {
                 UnitPoint ciP = default;
                 UnitPoint ciP2 = default;
-                return CloseShapeParam.DrawingObjects[0].ShapeParam is not CircleParameter circle
-                    ? false
-                    : ShapeIntersectionHelperExtended.CircleLineIntersectionExtended(circle, lightLineParameter, tolerance, ref iP, ref iP2, ref ciP, ref ciP2) switch
-                    {
-                        0 => false,
-                        1 => true,
-                        _ => false,
-                    };
+                return CloseShapeParam.DrawingObjects[0].ShapeParam is CircleParameter circle && ShapeIntersectionHelperExtended.CircleLineIntersectionExtended(circle, lightLineParameter, tolerance, ref iP, ref iP2, ref ciP, ref ciP2) switch
+                {
+                    0 => false,
+                    1 => true,
+                    _ => false,
+                };
             }
             List<IShapeParameter> lineCurvesLight = LineCurvesLight;
             foreach (IShapeParameter item in lineCurvesLight)
@@ -2909,7 +2908,7 @@ namespace SteelsCAM.CadCam
                     _ = closeShapeTool_0.CloseShapeParam.DrawingObjects.RemoveAll(drawObject2 => list_0.Contains(drawObject2.Id));
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }
@@ -3022,7 +3021,7 @@ namespace SteelsCAM.CadCam
                     return true;
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }

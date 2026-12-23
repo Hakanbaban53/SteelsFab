@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -562,7 +563,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                     ResetCommandAndData();
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
                 ResetCommandAndData();

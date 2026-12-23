@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -114,7 +115,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 }
                 wpfcadCanvas_0.FileName = string_0;
             }
-            catch (Exception ex)
+            catch (Exception ex) when (ErrorPolicy.IsRecoverable(ex))
             {
                 ExceptionHelper.LogError(ex);
                 _ = Common.ShowMessage(ex.Message, "DXF_FILE_EXPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);

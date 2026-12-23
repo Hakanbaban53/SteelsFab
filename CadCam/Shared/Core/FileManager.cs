@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -33,7 +34,7 @@ namespace SteelsCAM.CadCam
                     File.Delete(string0);
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }
@@ -55,12 +56,12 @@ namespace SteelsCAM.CadCam
                     {
                         fileInfo.Delete();
                     }
-                    catch
+                    catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
                     {
                     }
                 }
             }
-            catch (Exception)
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
             }
         }

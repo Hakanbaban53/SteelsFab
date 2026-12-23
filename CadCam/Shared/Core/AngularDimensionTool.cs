@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -158,7 +159,7 @@ namespace SteelsCAM.CadCam
                     AngularDimensionParameter.UpdateParametersForImportedDimension(drawingObjectToMeasure, targetChildObject, drawingObjectToMeasure2, targetChildObject2);
                 }
             }
-            catch (Exception)
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
             }
         }

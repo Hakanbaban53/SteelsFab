@@ -25,7 +25,7 @@ namespace SteelsCAM.CadCam.CAM.Sheets
         private Collection<LeadPoint>? SerializedToolPath { get; set; }
 
         [ProtoBeforeSerialization]
-        private void CaptureToolPath()
+        internal void CaptureToolPath()
         {
             SerializedToolPath = ToolPath is { Count: > 0 }
                 ? new Collection<LeadPoint>([.. ToolPath])
@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam.CAM.Sheets
         }
 
         [ProtoAfterDeserialization]
-        private void RestoreToolPath()
+        internal void RestoreToolPath()
         {
             PartsColletion ??= [];
             if (SerializedToolPath is { Count: > 0 } leadPoints)

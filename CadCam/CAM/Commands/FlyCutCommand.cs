@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -250,7 +251,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }
@@ -330,7 +331,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
                 cAMShapeTool_.InvalidateOverlayGeometry();
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }
@@ -399,7 +400,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 configuration.PipeZeroLeadInOut = pipeZeroLeadInOut;
                 LeadHelper.Smethod5();
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }

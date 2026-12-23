@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -95,7 +96,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 InitializeCuttingSequence(cuttingSequence);
                 Preview3DBevelHelper.Initialize3DPreview(canvas, part, input.Mode, thickness, edgeIds, configuration_0.CuttingOffset);
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }
@@ -178,7 +179,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 Method11(bool_7: true);
                 timer_0.Start();
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }
@@ -527,7 +528,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 viewPort.UpdateFrame();
                 Method5(bool_7: true);
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }

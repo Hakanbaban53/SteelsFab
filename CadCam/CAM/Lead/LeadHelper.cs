@@ -81,7 +81,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     result = stockSheetInfo.MaterialThickness;
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError("Error in Fatching Material Thickness", exception_);
             }
@@ -988,7 +988,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 toolPath.AddRange(list4);
                 return true;
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 _ = Common.ShowMessage(Localization.LocalizedText.GetRequired("Cam.ToolpathGenerationFailed"));
                 ExceptionHelper.LogError(exception_);
@@ -1306,7 +1306,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         {
                             if (iDrawObject_ is not LineTool lineTool_0)
                             {
-                                throw new ApplicationException("Error in Lead");
+                                throw new InvalidOperationException("Error in Lead");
                             }
                             if (list.FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject == lineTool_0) > -1)
                             {
@@ -2948,7 +2948,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 return null;
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
                 ArgumentNullException.ThrowIfNull(wpfcamCanvas1);
@@ -3034,7 +3034,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 return null;
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
                 ArgumentNullException.ThrowIfNull(wpfcamCanvas1);
@@ -3274,7 +3274,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 return null;
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 _ = Common.ShowMessage(Localization.LocalizedText.GetRequired("Cam.ToolpathGenerationFailed"));
                 ExceptionHelper.LogError(exception_);
@@ -3360,7 +3360,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }
@@ -3688,7 +3688,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }
@@ -3958,7 +3958,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 return null;
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 _ = Common.ShowMessage(Localization.LocalizedText.GetRequired("Cam.ToolpathGenerationFailed"));
                 ExceptionHelper.LogError(exception_);
@@ -4386,11 +4386,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return CommonEnums.LeadPointType.AutoOrderedCommonCutCloseShapeLeadPoint;
             }
-            if (leadPoint_0 is AutoOrderedCommonCutLeadPoint)
-            {
-                return CommonEnums.LeadPointType.AutoOrderedCommonCutLeadPoint;
-            }
-            return leadPoint_0 is CommonCutLeadPoint
+            return leadPoint_0 is AutoOrderedCommonCutLeadPoint
+                ? CommonEnums.LeadPointType.AutoOrderedCommonCutLeadPoint
+                : leadPoint_0 is CommonCutLeadPoint
                 ? CommonEnums.LeadPointType.CommonCutLeadPoint
                 : leadPoint_0 is GroupedCommonCutLeadPoint
                 ? CommonEnums.LeadPointType.GroupedCommonCutLeadPoint
@@ -4458,14 +4456,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return null;
             }
-            List<IDrawObject>? list;
-            if (leadPoint_0 is BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_)
-            {
-                list = BevelShapeHelper.Smethod7(bevelCloseShapeLeadPoint_);
-            }
-            else
-            {
-                list = leadPoint_0 is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint_
+            List<IDrawObject>? list = leadPoint_0 is BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_
+                ? BevelShapeHelper.Smethod7(bevelCloseShapeLeadPoint_)
+                : leadPoint_0 is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint_
                     ? LastCutEdgeHelper.Smethod1(lastCutCloseShapeLeadPoint_, bevelCuttingType_0)
                     : leadPoint_0 is MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_
                     ? MicroJointHelper.Smethod_6(microJointCloseShapeLeadPoint_)
@@ -4474,7 +4467,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     : leadPoint_0 is CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint
                     ? cutEdgeNotCutEdgeCloseShapeLeadPoint.GetLeadPointDrawingObjectsToDraw(BevelCuttingType.Side)
                     : leadPoint_0.DrawObjects;
-            }
             if (list != null && list.Count != 0)
             {
                 CloseShapeTool? closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(leadPoint_0.OriginalDrawObject as CloseShapeTool);
@@ -5602,7 +5594,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
                 return list_0;

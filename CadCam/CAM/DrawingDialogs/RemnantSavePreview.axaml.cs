@@ -235,63 +235,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             foreach (RemnantRegion detail in regions)
             {
-                List<CloseShapeTool> contours = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(detail.Outline));
-                if (contours.Count == 0)
-                {
-                    continue;
-                }
-                StockUsedSheetInfo stockUsedSheetInfo = detail.Stock;
-                CloseShapeTool? closeShapeTool = RemnantHelper.Smethod61(stockUsedSheetInfo.RemainingSheetBoundingBox, contours);
-                if (closeShapeTool == null)
-                {
-                    continue;
-                }
-                CAMShapeTool? cAMShapeTool2 = RemnantHelper.Smethod36(stockUsedSheetInfo.RemainingSheetBoundingBox, configuration.BackgroundColor);
-                if (cAMShapeTool2 == null)
-                {
-                    continue;
-                }
-                using SKPath pathGeometry = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool2));
-                using SKPath outer = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(closeShapeTool));
-                ShapeClippingHelper.Exclude(pathGeometry, outer);
-                if (pathGeometry.IsEmpty)
-                {
-                    continue;
-                }
-                List<CloseShapeTool> list5 = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(pathGeometry));
-                if (list5 == null || list5.Count == 0)
-                {
-                    continue;
-                }
-                List<UsedPortionTool> list6 = StockHelper.CreateUsedPortionTools(stockUsedSheetInfo);
-                if (list6 == null)
-                {
-                    continue;
-                }
-                using SKPath geometry2 = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool2));
-                foreach (CloseShapeTool item5 in list5)
-                {
-                    UsedPortionTool usedPortionTool = new();
-                    usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer = item5;
-                    usedPortionTool.UpdateShapeLocation();
-                    list6.Add(usedPortionTool);
-                    using SKPath cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(item5));
-                    ShapeClippingHelper.Exclude(geometry2, cut);
-                }
-                foreach (UsedPortionTool item6 in list6)
-                {
-                    using SKPath cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(item6));
-                    if (ShapeClippingHelper.IsInside(cut, geometry2))
-                    {
-                        ShapeClippingHelper.Exclude(geometry2, cut);
-                    }
-                }
-                if (!geometry2.IsEmpty)
-                {
-                    detail.Outline.Dispose();
-                    detail.Outline = new SKPath(geometry2);
-                }
-                stockUsedSheetInfo.UsedPortionInfo = StockHelper.CreateUsedPortionInfo(list6);
+                UpdateRemainingOutline(detail);
             }
             foreach (RemnantRegion stockSheetDetail in regions)
             {
@@ -301,6 +245,67 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         stockSheetDetail.Stock.RemainingSheetBoundingBox);
                 }
             }
+        }
+
+        private void UpdateRemainingOutline(RemnantRegion detail)
+        {
+            List<CloseShapeTool> contours = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(detail.Outline));
+            if (contours.Count == 0)
+            {
+                return;
+            }
+            StockUsedSheetInfo stockUsedSheetInfo = detail.Stock;
+            CloseShapeTool? closeShapeTool = RemnantHelper.Smethod61(stockUsedSheetInfo.RemainingSheetBoundingBox, contours);
+            if (closeShapeTool == null)
+            {
+                return;
+            }
+            CAMShapeTool? cAMShapeTool2 = RemnantHelper.Smethod36(stockUsedSheetInfo.RemainingSheetBoundingBox, configuration.BackgroundColor);
+            if (cAMShapeTool2 == null)
+            {
+                return;
+            }
+            using SKPath pathGeometry = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool2));
+            using SKPath outer = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(closeShapeTool));
+            ShapeClippingHelper.Exclude(pathGeometry, outer);
+            if (pathGeometry.IsEmpty)
+            {
+                return;
+            }
+            List<CloseShapeTool> list5 = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(pathGeometry));
+            if (list5 == null || list5.Count == 0)
+            {
+                return;
+            }
+            List<UsedPortionTool> list6 = StockHelper.CreateUsedPortionTools(stockUsedSheetInfo);
+            if (list6 == null)
+            {
+                return;
+            }
+            using SKPath geometry2 = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool2));
+            foreach (CloseShapeTool item5 in list5)
+            {
+                UsedPortionTool usedPortionTool = new();
+                usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer = item5;
+                usedPortionTool.UpdateShapeLocation();
+                list6.Add(usedPortionTool);
+                using SKPath cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(item5));
+                ShapeClippingHelper.Exclude(geometry2, cut);
+            }
+            foreach (UsedPortionTool item6 in list6)
+            {
+                using SKPath cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(item6));
+                if (ShapeClippingHelper.IsInside(cut, geometry2))
+                {
+                    ShapeClippingHelper.Exclude(geometry2, cut);
+                }
+            }
+            if (!geometry2.IsEmpty)
+            {
+                detail.Outline.Dispose();
+                detail.Outline = new SKPath(geometry2);
+            }
+            stockUsedSheetInfo.UsedPortionInfo = StockHelper.CreateUsedPortionInfo(list6);
         }
 
         private void RefreshPreview()

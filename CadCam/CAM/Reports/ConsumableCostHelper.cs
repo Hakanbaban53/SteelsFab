@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -29,7 +30,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 SavePrices(UserSettingsPaths.LegacyConsumableCosts, prices);
                 return true;
             }
-            catch (Exception error)
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
                 ExceptionHelper.LogError(error);
                 return false;

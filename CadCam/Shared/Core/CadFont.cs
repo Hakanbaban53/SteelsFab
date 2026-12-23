@@ -26,7 +26,7 @@ namespace SteelsCAM.CadCam
 
         // Preserve the payload written by the former System.Drawing.Font surrogate.
         [ProtoMember(1)]
-        private string? FontString
+        internal string? FontString
         {
             get => string.Create(CultureInfo.InvariantCulture, $"{FamilyName}:{Size}:{Style}");
             set

@@ -3,6 +3,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam
 {
+    [AttributeUsage(AttributeTargets.All)]
     public sealed class MaxDoubleValueLengthAttribute(int int1) : Attribute
     {
         [field: CompilerGenerated]

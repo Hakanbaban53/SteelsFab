@@ -130,7 +130,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void HasMicroJointRejectsNullInputs()
         {
-            _ = Assert.Throws<ArgumentNullException>(() => LeadHelper.HasMicroJoint((CloseShapeTool)null!));
+            _ = Assert.Throws<ArgumentNullException>(() => LeadHelper.HasMicroJoint(null!));
             _ = Assert.Throws<ArgumentNullException>(() => LeadHelper.HasMicroJoint((IDrawObject)null!));
         }
 

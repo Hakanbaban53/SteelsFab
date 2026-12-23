@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -1504,7 +1505,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 return ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.eArc3PDirection.kCW, bool0: true);
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError("MergeBevelToSideWhileSideIsZero_New", exception_);
                 return list0;
@@ -1718,7 +1719,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 return true;
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError("Create Transition Close Shape Exception", exception_);
             }
@@ -1870,7 +1871,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError("Update Points To Traversion Objects", exception_);
             }
@@ -1957,7 +1958,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 return lineTool;
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError("Create Transition Close Shape Exception", exception_);
                 return lineTool;
@@ -2044,7 +2045,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 UnitPoint endPoint2 = ShapeHelper.GetEndPoint(idrawObject1);
                 result = DecideMeetingPoints(startPoint, endPoint, startPoint2, endPoint2);
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError("Update Points To Traversion Objects", exception_);
             }
@@ -2077,7 +2078,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     result = MeetingPoint.EndEnd;
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError("Update Points To Traversion Objects", exception_);
             }

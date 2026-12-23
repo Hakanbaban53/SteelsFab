@@ -1,3 +1,5 @@
+using System.Xml;
+using SteelsCAM.Data;
 using System;
 using System.IO;
 using System.Runtime.Serialization.Formatters.Binary;
@@ -20,7 +22,7 @@ namespace SteelsCAM.CadCam
                 ProtobufDrawingFile.Write(fileStream, gparam0);
                 fileStream.Close();
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
                 return false;
@@ -45,7 +47,7 @@ namespace SteelsCAM.CadCam
                     {
                         result = Serializer.Deserialize<T>(fileStream);
                     }
-                    catch (Exception)
+                    catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
                     {
                         _ = fileStream.Seek(0L, SeekOrigin.Begin);
                         result = (T)new BinaryFormatter { Binder = LegacyDrawingBinder.Instance }.Deserialize(fileStream);
@@ -59,7 +61,7 @@ namespace SteelsCAM.CadCam
                 fileStream.Close();
                 return result;
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
                 return result;
@@ -74,7 +76,7 @@ namespace SteelsCAM.CadCam
                 using FileStream stream = File.Create(string0);
                 xmlSerializer.Serialize(stream, gparam0);
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
                 return false;
@@ -88,9 +90,10 @@ namespace SteelsCAM.CadCam
             {
                 XmlSerializer xmlSerializer = new(typeof(T));
                 using FileStream stream = File.OpenRead(string0);
-                return (T?)xmlSerializer.Deserialize(stream);
+                using XmlReader reader = XmlReader.Create(stream, new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null });
+                return (T?)xmlSerializer.Deserialize(reader);
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
                 return null;

@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -671,7 +672,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         }
                     }
                 }
-                catch (Exception exception_)
+                catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
                 {
                     ExceptionHelper.LogError(exception_);
                 }

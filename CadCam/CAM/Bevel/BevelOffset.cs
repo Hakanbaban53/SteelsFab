@@ -207,7 +207,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 Smethod12(closeShapeTool_0, bevelCuttingType_0, flag);
                 return Smethod9(bevelCuttingType_0, closeShapeTool_0, bool_4, flag, bool_3);
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
                 return null;
@@ -357,7 +357,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     MaterialThicknessDetails = MaterialThicknessDetails.DefaultView.ToTable();
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }
@@ -737,7 +737,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 return true;
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
                 return false;

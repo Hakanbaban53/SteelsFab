@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.IO;
 using System.Numerics;
@@ -169,7 +170,7 @@ namespace SteelsCAM.CadCam.Rendering
             {
                 CanvasRenderTarget.RenderFrame(context, DrawScene);
             }
-            catch (Exception error)
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
                 DateTime now = DateTime.UtcNow;
                 if (now - lastRenderErrorUtc >= TimeSpan.FromSeconds(1))

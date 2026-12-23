@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam
     {
         public static void LogError(string string0, Exception exception0, bool bool0 = false)
         {
-            Exception exception_1 = new(string0, exception0);
+            InvalidOperationException exception_1 = new(string0, exception0);
             LogError(exception_1, bool0);
         }
 
@@ -47,7 +47,7 @@ namespace SteelsCAM.CadCam
                 streamWriter.Flush();
                 streamWriter.Close();
             }
-            catch
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
             }
         }
@@ -100,7 +100,7 @@ namespace SteelsCAM.CadCam
                 streamWriter.Flush();
                 streamWriter.Close();
             }
-            catch
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
                 if (Debugger.IsAttached)
                 {

@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
@@ -15,7 +16,7 @@ using SteelsCAM.CadCam.CAM.Sheets;
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public class MoveCommand : BaseCommand, IDisposable
+    public class MoveCommand : BaseCommand
     {
         private class Class2078
         {
@@ -654,11 +655,13 @@ namespace SteelsCAM.CadCam.Shared.Commands
             if (wPFCamCanvas.AllowDrop && wPFCamCanvas.DirectXCanvas?.CanvasD2D.CurrentPointerPress is { } press)
             {
                 wPFCamCanvas.CrossSheetDragInProgress = true;
+                Avalonia.Input.DataTransfer? pending = new();
                 try
                 {
-                    Avalonia.Input.DataTransfer data = new();
-                    data.Add(Avalonia.Input.DataTransferItem.Create(CrossSheetCommands.DragFormat, [1]));
-                    Task<Avalonia.Input.DragDropEffects> drag = Avalonia.Input.DragDrop.DoDragDropAsync(press, data, Avalonia.Input.DragDropEffects.Link);
+                    pending.Add(Avalonia.Input.DataTransferItem.Create(CrossSheetCommands.DragFormat, [1]));
+                    Task<Avalonia.Input.DragDropEffects> drag = Avalonia.Input.DragDrop.DoDragDropAsync(press, pending, Avalonia.Input.DragDropEffects.Link);
+                    // The drag operation owns the data from here on.
+                    pending = null;
                     if (!drag.IsCompleted)
                     {
                         DispatcherFrame frame = new();
@@ -669,6 +672,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 }
                 finally
                 {
+                    ((IDisposable?)pending)?.Dispose();
                     wPFCamCanvas.CrossSheetDragInProgress = false;
                 }
             }
@@ -756,7 +760,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                                     wPFCamCanvas.ToolPath.RemoveAll(leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer().IsSelected && leadPoint_0.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer().Id == camshapeTool_1.CAMShapeParam.RequireClosedShapeOuterLayer().Id);
                                 }
                             }
-                            catch (Exception exception_)
+                            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
                             {
                                 ExceptionHelper.LogError(exception_);
                             }
@@ -812,11 +816,6 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 CommandParam.MousePoint = unitPoint_8;
             }
             return unitPoint_8;
-        }
-
-        public void Dispose()
-        {
-            throw new NotImplementedException();
         }
     }
 }

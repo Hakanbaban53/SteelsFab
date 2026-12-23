@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Data.HashFunction.xxHash;
 using System.Runtime.CompilerServices;
@@ -38,7 +39,7 @@ namespace SteelsCAM.CadCam
                 string text = Convert.ToBase64String(inArray);
                 return text.Length > 2 ? text[..^2] : text;
             }
-            catch
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
             }
             return string.Empty;

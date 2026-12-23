@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -1420,11 +1421,9 @@ namespace SteelsCAM.CadCam.Canvases
 
         private static bool Method13(ObjectForCorrectContour objectForCorrectContour_0, ObjectForCorrectContour objectForCorrectContour_1)
         {
-            if (objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.Line && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.Line)
-            {
-                return Smethod7(objectForCorrectContour_0, objectForCorrectContour_1);
-            }
-            return objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.PolyLine && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.PolyLine
+            return objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.Line && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.Line
+                ? Smethod7(objectForCorrectContour_0, objectForCorrectContour_1)
+                : objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.PolyLine && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.PolyLine
                 ? Smethod8(objectForCorrectContour_0, objectForCorrectContour_1)
                 : objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.Line && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.PolyLine
                 ? Smethod9(objectForCorrectContour_0, objectForCorrectContour_1)
@@ -1998,7 +1997,7 @@ namespace SteelsCAM.CadCam.Canvases
                 _ = ex.Shapes;
                 _ = Common.ShowMessage(ex.Message, GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
             }
-            catch (Exception)
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
                 _ = Common.ShowMessage(GetUIMessage("CAM_SHAPE_CHECK_EEROR"), GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
             }
@@ -2036,7 +2035,7 @@ namespace SteelsCAM.CadCam.Canvases
                 CAMShapeTool cAMShapeTool2 = new(closedShapes, MarkingHelper.GetMarkingShapes(list0), OpenShapeHelper.GetOpenShapes(list0));
                 return (cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer != null) ? cAMShapeTool2 : cAMShapeTool;
             }
-            catch (Exception)
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
                 return cAMShapeTool;
             }
@@ -2076,7 +2075,7 @@ namespace SteelsCAM.CadCam.Canvases
                 splineNotice = DXFImportExportExtended.GetSplineSaveNotice(FileName, list_0 ?? DataModel.DrawingObjects);
                 return true;
             }
-            catch (Exception ex)
+            catch (Exception ex) when (ErrorPolicy.IsRecoverable(ex))
             {
                 ExceptionHelper.LogError(ex);
                 _ = Common.ShowMessage(ex.Message, "CCA_FILE_EXPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
@@ -2097,7 +2096,7 @@ namespace SteelsCAM.CadCam.Canvases
                 SaveFileDialogWithPreview saveFileDialogWithPreview = new(CurrentApplicationMode, CommonEnums.FileExtension.CCA)
                 {
                     FileName = FileName,
-                InitialDirectory = Path.GetDirectoryName(FileName) ?? string.Empty
+                    InitialDirectory = Path.GetDirectoryName(FileName) ?? string.Empty
                 };
                 using SaveFileDialogWithPreview saveFileDialogWithPreview2 = saveFileDialogWithPreview;
                 if (!saveFileDialogWithPreview2.ShowForSave())
@@ -2111,7 +2110,7 @@ namespace SteelsCAM.CadCam.Canvases
                 DataModel.Save(FileName);
                 return true;
             }
-            catch (Exception ex)
+            catch (Exception ex) when (ErrorPolicy.IsRecoverable(ex))
             {
                 ExceptionHelper.LogError(ex);
                 _ = Common.ShowMessage(ex.Message, "CCA_FILE_EXPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
@@ -2136,7 +2135,7 @@ namespace SteelsCAM.CadCam.Canvases
                     DataModel.UndoRedoBuffer.Dirty = false;
                     IsDirty = false;
                 }
-                catch (Exception ex)
+                catch (Exception ex) when (ErrorPolicy.IsRecoverable(ex))
                 {
                     _ = Common.ShowMessage(ex.Message, "CCA_FILE_IMPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 }
@@ -2159,7 +2158,7 @@ namespace SteelsCAM.CadCam.Canvases
                 SetCommand(new SelectCommand());
                 return true;
             }
-            catch (Exception ex)
+            catch (Exception ex) when (ErrorPolicy.IsRecoverable(ex))
             {
                 ExceptionHelper.LogError(ex);
                 _ = Common.ShowMessage(ex.Message, "DXF_FILE_EXPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
@@ -2493,7 +2492,7 @@ namespace SteelsCAM.CadCam.Canvases
                     Method40();
                 }
             }
-            catch (Exception error)
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
                 DateTime now = DateTime.UtcNow;
                 if (now - lastMouseMoveErrorUtc >= TimeSpan.FromSeconds(1))

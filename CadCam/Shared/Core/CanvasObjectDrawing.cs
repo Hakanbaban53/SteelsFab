@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -298,7 +299,7 @@ namespace SteelsCAM.CadCam
 
             transform *= Matrix.CreateTranslation(viewport.Width / 2, viewport.Height / 2);
 
-            RenderTargetBitmap bitmap = new(pixels, dpi);
+            RenderTargetBitmap? bitmap = new(pixels, dpi);
             try
             {
                 using DrawingContext context = bitmap.CreateDrawingContext();
@@ -357,12 +358,13 @@ namespace SteelsCAM.CadCam
                     IBrush brush = colors.GetBrush(colors.OriginPointColor);
                     context.DrawGeometry(brush, new Pen(brush), CanvasMarkerGeometry.GetSnapPoint(CommonEnums.SnapPointType.OriginSnapPoint));
                 }
-                return bitmap;
+                RenderTargetBitmap completed = bitmap;
+                bitmap = null;
+                return completed;
             }
-            catch
+            finally
             {
-                bitmap.Dispose();
-                throw;
+                bitmap?.Dispose();
             }
         }
 
@@ -424,7 +426,7 @@ namespace SteelsCAM.CadCam
                     return bitmap;
                 }
             }
-            catch (Exception exception)
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
                 ExceptionHelper.LogError(exception);
             }

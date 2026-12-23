@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using Avalonia;
 using Avalonia.Controls;
@@ -91,7 +92,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     ShowSheetPreview(sheet, Configuration.GetConfiguration());
                 }
             }
-            catch (Exception exception)
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
                 ExceptionHelper.LogError(exception);
                 SetPreviewBitmap(null);

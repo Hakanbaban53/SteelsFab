@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -1196,7 +1197,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         return cAMShapeTool;
                     }
                 }
-                catch
+                catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
                 {
                 }
                 return result;

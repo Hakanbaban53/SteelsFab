@@ -1,3 +1,5 @@
+using SteelsCAM.Data;
+using System;
 using System.Collections.Generic;
 using SteelsCAM.CadCam.ShapeHelpers;
 
@@ -58,7 +60,7 @@ namespace SteelsCAM.CadCam
                 }
                 return false;
             }
-            catch
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
                 return false;
             }
@@ -108,7 +110,7 @@ namespace SteelsCAM.CadCam
                 }
                 return false;
             }
-            catch
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
                 return false;
             }

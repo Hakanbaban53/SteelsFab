@@ -94,18 +94,19 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 * Matrix.CreateTranslation((preview.Width / 2) - (center.X * scale), (preview.Height / 2) + (center.Y * scale));
             PixelSize pixels = PixelSize.FromSize(new Size(preview.Width, preview.Height), renderScaling);
             double dpi = 96 * renderScaling;
-            RenderTargetBitmap bitmap = new(pixels, new Vector(dpi, dpi));
+            RenderTargetBitmap? bitmap = new(pixels, new Vector(dpi, dpi));
             try
             {
                 using DrawingContext context = bitmap.CreateDrawingContext();
                 using DrawingContext.PushedState transform = context.PushTransform(view);
                 geometry.DrawPreview(context, colors, (float)(1 / scale), fillShape);
-                return bitmap;
+                RenderTargetBitmap completed = bitmap;
+                bitmap = null;
+                return completed;
             }
-            catch
+            finally
             {
-                bitmap.Dispose();
-                throw;
+                bitmap?.Dispose();
             }
         }
     }

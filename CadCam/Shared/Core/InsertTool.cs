@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -198,7 +199,7 @@ namespace SteelsCAM.CadCam
                 double double_2 = InsertParam.InsertObjects.Min(idrawObject_0 => idrawObject_0.Minimum().YWhole);
                 return new UnitPoint(double_, double_2);
             }
-            catch
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
                 return UnitPoint.Empty;
             }
@@ -212,7 +213,7 @@ namespace SteelsCAM.CadCam
                 double double_2 = InsertParam.InsertObjects.Max(idrawObject_0 => idrawObject_0.Maximum().YWhole);
                 return new UnitPoint(double_, double_2);
             }
-            catch
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
                 return UnitPoint.Empty;
             }

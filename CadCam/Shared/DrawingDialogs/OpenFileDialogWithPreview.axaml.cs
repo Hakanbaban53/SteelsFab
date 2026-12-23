@@ -5,7 +5,7 @@ using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
-    public partial class OpenFileDialogWithPreview : Window, IDisposable
+    public sealed partial class OpenFileDialogWithPreview : Window, IDisposable
     {
         private readonly OpenFileSelection selection;
         private readonly string? initialDirectory;

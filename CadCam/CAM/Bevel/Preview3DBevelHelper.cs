@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -475,7 +476,7 @@ namespace SteelsCAM.CadCam.CAM.Bevel
                 CAMShapeTool camshapeTool_ = ShapeHelper.CloneCamShapeWithSameId(shape);
                 Smethod4(camshapeTool_, null, int_0);
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }
@@ -497,7 +498,7 @@ namespace SteelsCAM.CadCam.CAM.Bevel
                     Smethod4(camshapeTool_, ibevel_0, int_);
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }
@@ -2902,7 +2903,7 @@ namespace SteelsCAM.CadCam.CAM.Bevel
                 }
                 return true;
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
                 IsTopBevelProper = false;

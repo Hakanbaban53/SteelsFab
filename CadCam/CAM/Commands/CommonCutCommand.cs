@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -268,7 +269,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         }
                     }
                 }
-                catch (Exception exception_)
+                catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
                 {
                     ExceptionHelper.LogError(exception_);
                 }
@@ -440,7 +441,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     });
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
                 CurrentCanvas.DataModel.BackgroundLayer.DeleteAll();
@@ -2117,7 +2118,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 CollisionStatus.IntersectionStatus.NoIntersection => new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.NoIntersection),
                 CollisionStatus.IntersectionStatus.Intersection => new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection),
                 CollisionStatus.IntersectionStatus.IsInside => new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside),
-                _ => throw new ArgumentOutOfRangeException(),
+                _ => throw new InvalidOperationException("Unsupported common-cut option."),
             };
         }
 

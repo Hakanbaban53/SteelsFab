@@ -17,6 +17,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
+        [System.Runtime.InteropServices.DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
         [LibraryImport("shell32.dll", StringMarshalling = StringMarshalling.Utf16)]
         private static partial void SHAddToRecentDocs(uint flags, string path);
     }

@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -325,7 +326,7 @@ namespace SteelsCAM.CadCam
                     item.CloseShapeParam.DrawingObjects.AddRange(list4);
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }
@@ -396,7 +397,7 @@ namespace SteelsCAM.CadCam
                 ShowNodePoint = false;
                 UniqueID = GenerateNewID("CAM");
             }
-            catch
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
                 CAMShapeParam.ClosedShapeOuterLayer = null;
             }
@@ -462,7 +463,7 @@ namespace SteelsCAM.CadCam
                 CAMShapeTool part = new([.. list0], ienumerable0, ienumerable1, ienumerable2);
                 return part.CAMShapeParam.ClosedShapeOuterLayer != null ? part : null;
             }
-            catch
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
             }
             return null;
@@ -484,7 +485,7 @@ namespace SteelsCAM.CadCam
                 CAMShapeTool part = new([.. list0]);
                 return part.CAMShapeParam.ClosedShapeOuterLayer != null ? part : null;
             }
-            catch
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
             }
             return null;

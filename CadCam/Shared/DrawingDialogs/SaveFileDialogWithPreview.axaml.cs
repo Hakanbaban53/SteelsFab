@@ -19,7 +19,7 @@ using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
-    public partial class SaveFileDialogWithPreview : Window, IDisposable
+    public sealed partial class SaveFileDialogWithPreview : Window, IDisposable
     {
         private readonly Dictionary<CommonEnums.FileExtension, string> fileNames = [];
         private UcDesktopFolderBrowser? fileBrowser;
@@ -238,7 +238,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 Vector dpi = new(96 * RenderScaling, 96 * RenderScaling);
                 SetPreviewBitmap(CanvasObjectDrawing.RenderSheetPreview(previewSheet, size, dpi, previewConfiguration, previewRotated));
             }
-            catch (Exception error)
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
                 ExceptionHelper.LogError(error);
                 SetPreviewBitmap(null);
@@ -431,7 +431,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 _ = DialogHelper.ShowMessage(this, string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", string_6, Environment.NewLine, ResourceText("UnauthorizedAccessException")), ResourceText("ConfirmSave"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
             }
-            catch (Exception)
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
             }
             return false;

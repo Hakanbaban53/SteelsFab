@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -111,7 +112,7 @@ namespace SteelsCAM.CadCam
                 IDrawObject childDrawingObject = ShapeHelper.GetChildDrawingObject(DiameterDimensionParameter.PointOnTargetObject, drawingObjectToMeasure);
                 DiameterDimensionParameter.UpdatedParameterForImportedDimension(drawingObjectToMeasure, childDrawingObject);
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }

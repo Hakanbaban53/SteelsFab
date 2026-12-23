@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Numerics;
@@ -13,7 +14,7 @@ using SteelsCAM.CadCam.CAM.Commands;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
-    public partial class Uc3DPartPreview : UserControl, IDisposable
+    public sealed partial class Uc3DPartPreview : UserControl, IDisposable
     {
         private IReadOnlyList<SceneMesh> previewMeshes = [];
         private RectangleF previewBounds;
@@ -82,7 +83,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
                 viewPort.UpdateFrame();
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }

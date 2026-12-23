@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -685,7 +686,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 num6 = (((unitPoint0.X - unitPoint2.X) * num4) + ((unitPoint2.Y - unitPoint0.Y) * num3)) / num5;
             }
-            catch
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
                 return false;
             }

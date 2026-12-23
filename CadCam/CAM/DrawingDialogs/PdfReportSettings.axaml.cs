@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using Avalonia;
@@ -71,7 +72,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     : null;
                 ReplacePreview(bitmap);
             }
-            catch (Exception error)
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
                 ReplacePreview(null);
                 ExceptionHelper.LogError(error);

@@ -80,7 +80,7 @@ namespace SteelsCAM.CadCam
                 EnsureOutputDirectory(path);
                 DxfExportCompatibility.SaveR12(document, path);
             }
-            catch (Exception)
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
                 return false;
             }
@@ -187,7 +187,7 @@ namespace SteelsCAM.CadCam
                 EnsureOutputDirectory(string0);
                 DxfExportCompatibility.SaveR12(document, string0);
             }
-            catch (Exception exception_2)
+            catch (Exception exception_2) when (ErrorPolicy.IsRecoverable(exception_2))
             {
                 ExceptionHelper.LogError(exception_2);
                 return false;
@@ -244,7 +244,7 @@ namespace SteelsCAM.CadCam
                 EnsureOutputDirectory(string_0);
                 return DxfExportCompatibility.Save(dxfDocument, string_0);
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
                 return false;

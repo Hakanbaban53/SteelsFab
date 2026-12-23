@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -300,7 +301,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
                 CurrentCanvas.SetCommand(new SelectCommand());
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }
@@ -350,14 +351,14 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             wpfcamCanvas0.AddTextMark(textmarkShape, bool12: true);
                         }
                     }
-                    catch (Exception exception_)
+                    catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
                     {
                         ExceptionHelper.LogError(exception_);
                     }
                 }
                 wpfcamCanvas0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             }
-            catch (Exception exception_2)
+            catch (Exception exception_2) when (ErrorPolicy.IsRecoverable(exception_2))
             {
                 ExceptionHelper.LogError(exception_2);
             }
@@ -488,7 +489,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoTextMark(dictionary));
                 CurrentCanvas.DoInvalidate();
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.OperationFailed);
                 ExceptionHelper.LogError(exception_);
@@ -521,7 +522,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
                 CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoTextMark(dictionary));
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.OperationFailed);
                 ExceptionHelper.LogError(exception_);
@@ -557,7 +558,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 camshapeTool_1.RotateShape(num2, camshapeTool_1.CenterOfGravityPoint);
                 camshapeTool_1.SetDirtyFlagOn();
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }

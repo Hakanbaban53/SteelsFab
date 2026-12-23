@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -24,7 +25,7 @@ namespace SteelsCAM.CadCam
                 AtomicUserFile.Replace(FileName, output => ProtobufDrawingFile.Write(output, lstObjects));
                 return true;
             }
-            catch (Exception error)
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
                 ExceptionHelper.LogError(error);
                 return false;
@@ -67,7 +68,7 @@ namespace SteelsCAM.CadCam
 
         public List<IDrawObject> Open(string[] FileName)
         {
-            throw new Exception("The method or operation is not implemented.");
+            throw new NotSupportedException("The method or operation is not supported.");
         }
 
         public static bool SaveCamShapes(List<CAMShapeTool> list0, string string0)

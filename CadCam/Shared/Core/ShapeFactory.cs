@@ -96,7 +96,7 @@ namespace SteelsCAM.CadCam
             }
             if (drawObject == null)
             {
-                throw new Exception("ShapeFactory: Invalid Shape Request. Please add Shape in Factory.");
+                throw new NotSupportedException("ShapeFactory: Invalid Shape Request. Please add Shape in Factory.");
             }
             ArgumentNullException.ThrowIfNull(shapeParam);
             shapeParam.CloneExtraPropertiesTo(drawObject.ShapeParam);
@@ -156,7 +156,7 @@ namespace SteelsCAM.CadCam
                 CommonEnums.eShape.IrregularShape => throw new NotImplementedException(),
                 CommonEnums.eShape.Image => throw new NotImplementedException(),
                 CommonEnums.eShape.TextMark => throw new NotImplementedException(),
-                _ => throw new Exception("ShapeFactory: Invalid Shape Request.  Please add Shape in Factory."),
+                _ => throw new NotSupportedException("ShapeFactory: Invalid Shape Request.  Please add Shape in Factory."),
             };
         }
     }

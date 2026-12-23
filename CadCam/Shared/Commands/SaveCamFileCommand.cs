@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -239,7 +240,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 _ = Common.ShowMessage(ex.Message, "EXPORT_ERROR", MessageBoxButtons.Ok, MessageBoxIcon.Error);
             }
-            catch (Exception ex2)
+            catch (Exception ex2) when (ErrorPolicy.IsRecoverable(ex2))
             {
                 ExceptionHelper.LogError(ex2);
                 _ = Common.ShowMessage(ex2.Message, "EXPORT_ERROR", MessageBoxButtons.Ok, MessageBoxIcon.Error);

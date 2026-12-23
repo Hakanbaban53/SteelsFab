@@ -9,7 +9,7 @@ using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Nesting
 {
-    public class NestingTaskContext : IDisposable
+    public sealed class NestingTaskContext : IDisposable
     {
         public class NestingCompletedEventArgument(object? object1, Stopwatch stopwatch1) : EventArgs
         {
@@ -312,18 +312,18 @@ namespace SteelsCAM.CadCam.CAM.Nesting
 
         public void StartNestingTask(Action action5)
         {
-            Start(Task.Factory.StartNew(action5, CancellationToken));
+            Start(Task.Factory.StartNew(action5, CancellationToken, TaskCreationOptions.None, TaskScheduler.Default));
         }
 
         internal void StartNestingTaskAsync(Func<Task> action)
         {
-            Start(Task.Factory.StartNew(action, CancellationToken).Unwrap());
+            Start(Task.Factory.StartNew(action, CancellationToken, TaskCreationOptions.None, TaskScheduler.Default).Unwrap());
         }
 
         private void Start(Task task)
         {
             NestingTask = task;
-            _ = task.ContinueWith(Method11, TaskContinuationOptions.ExecuteSynchronously);
+            _ = task.ContinueWith(Method11, CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
             ReportProgress(0.0, "", CommonFunction.GetUIMessageByCurrentSettingLanguage("NESTING_PROGRESS_PLEASE_WAIT"));
         }
 
@@ -448,7 +448,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
                 nestingCancellationHandler_0?.Invoke();
                 nestingCompletionHandler_0?.Invoke(NestingCompletedEventArg);
                 Dispose();
-            }, TaskContinuationOptions.OnlyOnCanceled);
+            }, CancellationToken.None, TaskContinuationOptions.OnlyOnCanceled, TaskScheduler.Default);
             _ = task.ContinueWith(task_1 =>
             {
                 if (task_1.Exception is { } error)
@@ -456,12 +456,12 @@ namespace SteelsCAM.CadCam.CAM.Nesting
                     nestingExceptionHandler_0?.Invoke(error);
                 }
                 Dispose();
-            }, TaskContinuationOptions.OnlyOnFaulted);
+            }, CancellationToken.None, TaskContinuationOptions.OnlyOnFaulted, TaskScheduler.Default);
             _ = task.ContinueWith(task_1 =>
             {
                 nestingCompletionHandler_0?.Invoke(NestingCompletedEventArg);
                 Dispose();
-            }, TaskContinuationOptions.OnlyOnRanToCompletion);
+            }, CancellationToken.None, TaskContinuationOptions.OnlyOnRanToCompletion, TaskScheduler.Default);
         }
     }
 }

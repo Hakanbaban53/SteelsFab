@@ -37,12 +37,15 @@ namespace SteelsCAM.CadCam
             }
         }
 
+        [System.Runtime.InteropServices.DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
         [DllImport("user32.dll", ExactSpelling = true)]
         private static extern int GetKeyboardLayoutList(int count, [Out] nint[]? layouts);
 
+        [System.Runtime.InteropServices.DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
         [DllImport("user32.dll", ExactSpelling = true)]
         private static extern nint ActivateKeyboardLayout(nint layout, uint flags);
 
+        [System.Runtime.InteropServices.DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
         [DllImport("user32.dll", ExactSpelling = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
         private static extern bool SystemParametersInfoW(uint action, uint parameter, out nint value, uint flags);

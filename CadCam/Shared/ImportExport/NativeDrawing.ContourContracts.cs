@@ -58,7 +58,7 @@ namespace SteelsCAM.CadCam
         private CloseShapeTool? mBottomBevelCloseShape;
 
         [ProtoMember(6)]
-        private RectangleF StoredLocation { get; set; } = RectangleF.Null;
+        internal RectangleF StoredLocation { get; set; } = RectangleF.Null;
 
         [ProtoMember(9)]
         private bool mIsCogAreaPositive = true;
@@ -131,7 +131,7 @@ namespace SteelsCAM.CadCam
 
 #pragma warning disable CS0414 // Written to and read back by protobuf-net only.
         [ProtoMember(4)]
-        private bool isDirty = true;
+        internal bool isDirty = true;
 #pragma warning restore CS0414
 
         [ProtoMember(5)]

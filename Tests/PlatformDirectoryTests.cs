@@ -19,6 +19,7 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
+    [Collection(nameof(DialogInteractionTests))]
     public sealed class PlatformDirectoryTests
     {
         /// <summary>Verifies lookup in both empty and populated material catalog results.</summary>

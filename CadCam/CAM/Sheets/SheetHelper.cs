@@ -181,7 +181,7 @@ namespace SteelsCAM.CadCam
                 AtomicUserFile.Replace(fileName, output => ProtobufDrawingFile.Write(output, sheetInfo0));
                 return true;
             }
-            catch (Exception error)
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
                 ExceptionHelper.LogError(error);
                 return false;

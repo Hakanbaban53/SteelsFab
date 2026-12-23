@@ -771,7 +771,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         }
                     }
                 }
-                catch (Exception exception_)
+                catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
                 {
                     ExceptionHelper.LogError(exception_);
                 }
@@ -1083,7 +1083,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         list.Add(cAMShapeTool.UniqueID);
                     }
                 }
-                catch (Exception exception_)
+                catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
                 {
                     ExceptionHelper.LogError(exception_);
                 }
@@ -1238,7 +1238,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 _ = CurrentCanvas.ShowCommandMessage(message, CommonFunction.GetUIMessage("BEVEL"), MessageBoxIcon.Warning);
                 return false;
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }

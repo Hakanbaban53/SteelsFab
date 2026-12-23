@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using RectangleF = System.Drawing.RectangleF;
 using System;
 using System.Collections.Generic;
@@ -159,7 +160,7 @@ namespace SteelsCAM.CadCam.Rendering
                     }
                     _ = remaining.Bounds;
                 }
-                catch (Exception exception)
+                catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
                 {
                     ExceptionHelper.LogError(exception);
                     remaining = sheetGeometry;

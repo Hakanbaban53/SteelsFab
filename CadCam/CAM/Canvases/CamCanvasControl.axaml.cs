@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using RectangleF = System.Drawing.RectangleF;
 using Vector2 = System.Numerics.Vector2;
 using Matrix3x2 = System.Numerics.Matrix3x2;
@@ -407,7 +408,7 @@ namespace SteelsCAM.CadCam.Rendering
                 Display.DrawSnapPoint(CanvasD2D.CanvasRenderTarget, new OriginSnapPoint(SheetOriginPointOffset));
                 DrawRulers(renderTargetD2D_0, float_, wPFCamCanvas);
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 DrawFallbackFrame(renderTargetD2D_0, exception_);
             }
@@ -516,7 +517,7 @@ namespace SteelsCAM.CadCam.Rendering
                 return CanvasImageEncoder.CreateCamPanBitmap(CanvasD2D.CanvasRenderTarget, CamSheetRectangle(canvas),
                     GetUsedPortions(canvas), dictionary_0, newObjects, canvas.DataModel.ImageLayer, viewport);
             }
-            catch
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
                 return null;
             }

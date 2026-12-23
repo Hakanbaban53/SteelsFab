@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         private readonly string _camShapeUniqeId = string0;
 
         [ProtoMember(2)]
-        private readonly string _closeShapeId = string1;
+        internal readonly string _closeShapeId = string1;
 
         [ProtoMember(3, AsReference = true)]
         private readonly List<IDrawObject> mWorking = list0;

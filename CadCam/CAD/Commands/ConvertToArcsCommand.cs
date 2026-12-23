@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +14,7 @@ using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAD.Commands
 {
-    public class ConvertToArcsCommand : BaseCommand, IDisposable
+    public sealed class ConvertToArcsCommand : BaseCommand, IDisposable
     {
         private double double_0;
 
@@ -351,7 +352,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                     }
                     Thread.Sleep(100);
                 }
-            });
+            }, CancellationToken.None, TaskCreationOptions.None, TaskScheduler.Default);
             _ = Parallel.ForEach(dictionary_0, keyValuePair_0 =>
             {
                 ConvertToArcs(keyValuePair_0.Key, keyValuePair_0.Value);
@@ -807,7 +808,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                     value++;
                     dictionary_1[key] = value;
                 }
-                catch (Exception exception_)
+                catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
                 {
                     ExceptionHelper.LogError(exception_);
                 }
@@ -825,7 +826,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         public void Dispose()
         {
-            throw new NotImplementedException();
+            NestingTaskContext.Dispose(nestingTaskContext_0);
         }
     }
 }

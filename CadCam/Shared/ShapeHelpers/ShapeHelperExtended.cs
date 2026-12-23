@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -148,7 +149,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     CAMShapeTool cAMShapeTool = new(drawObject.CloseShapeParam.DrawingObjects);
                     if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
                     {
-                        list.Add((CloseShapeTool)drawObject);
+                        list.Add(drawObject);
                     }
                 }
             }
@@ -176,7 +177,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         return cAMShapeTool;
                     }
                 }
-                catch
+                catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
                 {
                 }
                 return result;

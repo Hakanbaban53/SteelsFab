@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using RectangleF = System.Drawing.RectangleF;
 using Vector2 = System.Numerics.Vector2;
 using Matrix3x2 = System.Numerics.Matrix3x2;
@@ -143,7 +144,7 @@ namespace SteelsCAM.CadCam.Rendering
                 }
                 return CanvasImageEncoder.CreatePanBitmap(CanvasD2D.CanvasRenderTarget, dictionary1, list0, CurrentCanvas.DataModel.ImageLayer, rectangleF);
             }
-            catch
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
                 return null;
             }
@@ -265,7 +266,7 @@ namespace SteelsCAM.CadCam.Rendering
                     }
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 if (Debugger.IsAttached)
                 {

@@ -2093,7 +2093,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     image = null;
                 }
             }
-            catch (Exception error)
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
                 ExceptionHelper.LogError(error);
             }

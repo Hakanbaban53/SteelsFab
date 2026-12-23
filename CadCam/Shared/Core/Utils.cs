@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -75,7 +76,7 @@ namespace SteelsCAM.CadCam
                             parallelLoopState_0.Stop();
                         }
                     }
-                    catch
+                    catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
                     {
                         parallelLoopState_0.Stop();
                     }

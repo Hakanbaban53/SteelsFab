@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -180,7 +181,7 @@ namespace SteelsCAM.CadCam
                     ? new Envelope()
                     : new Envelope(bounds.Left, bounds.Top, bounds.Right, bounds.Bottom);
             }
-            catch
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
                 return new Envelope();
             }

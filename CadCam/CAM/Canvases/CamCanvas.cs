@@ -159,9 +159,6 @@ namespace SteelsCAM.CadCam.Canvases
         public List<string> MultiSheetFileNames = [];
 
         public int CurrentSheetIndex;
-
-        private int int_0 = 1;
-
         private ToolPath toolPath_0;
         [NonSerialized]
         private long toolPathGeometryRevision;
@@ -264,10 +261,7 @@ namespace SteelsCAM.CadCam.Canvases
             }
         }
 
-        public int CurrentSheetReplicateCount
-        {
-            get => int_0; set => int_0 = value;
-        }
+        public int CurrentSheetReplicateCount { get; set; } = 1;
 
         public ToolPath ToolPath
         {
@@ -508,7 +502,7 @@ namespace SteelsCAM.CadCam.Canvases
                 sheet.FileName = FileName;
                 _ = SheetHelper.SaveSheet(sheet);
             }
-            catch (Exception ex)
+            catch (Exception ex) when (ErrorPolicy.IsRecoverable(ex))
             {
                 _ = Common.ShowMessage(ex.Message, "CCM_FILE_EXPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
             }
@@ -544,7 +538,7 @@ namespace SteelsCAM.CadCam.Canvases
                     generateESSICommand2.GenerateEssiCodeAsPerV6OrV7(FileName);
                 }
             }
-            catch (Exception ex)
+            catch (Exception ex) when (ErrorPolicy.IsRecoverable(ex))
             {
                 _ = Common.ShowMessage(ex.Message, GetUIMessage("ESSI_FILE_EXT"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
             }

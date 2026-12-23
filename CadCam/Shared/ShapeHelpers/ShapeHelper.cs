@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -151,7 +152,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     _ = Common.ShowMessage(ex.Message, CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                     return false;
                 }
-                catch (Exception)
+                catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
                 {
                     _ = Common.ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                     return false;
@@ -4023,7 +4024,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 toolPathGeometryDrawingObjects.BevelPiercingHoleDrawObjects = list5;
                 toolPathGeometryDrawingObjects.ZeroLeadInPiercingHoleDrawObjects = list6;
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }

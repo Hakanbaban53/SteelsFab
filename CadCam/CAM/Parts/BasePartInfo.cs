@@ -1,3 +1,4 @@
+using System.Globalization;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -184,7 +185,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
             ArgumentNullException.ThrowIfNull(x);
             ArgumentNullException.ThrowIfNull(y);
-            return string.Compare(x.Data, y.Data, StringComparison.CurrentCulture);
+            return CultureInfo.CurrentCulture.CompareInfo.Compare(x.Data, y.Data);
         }
 
         public virtual object Clone()

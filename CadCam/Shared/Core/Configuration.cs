@@ -896,7 +896,7 @@ namespace SteelsCAM.CadCam
                     SetAllSheetStockDetails();
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError("Error occured while validating configuration", exception_);
             }
@@ -1521,7 +1521,7 @@ namespace SteelsCAM.CadCam
                 ConfigurationOverrides.Save(ConfigurationFileName, conf, CreateApplicationDefaults());
                 objConfiguration = conf;
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }
@@ -1534,7 +1534,7 @@ namespace SteelsCAM.CadCam
                 ConfigurationOverrides.Save(PipeConfigurationFileName, conf, CreatePipeDefaults());
                 objPipeConfiguration = conf;
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }
@@ -1547,7 +1547,7 @@ namespace SteelsCAM.CadCam
                 ConfigurationOverrides.Save(CAMConfigurationFileName, conf, CreateCamDefaults());
                 objCAMConfiguration = conf;
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }

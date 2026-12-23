@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Threading.Tasks;
 using System.Collections.Generic;
@@ -22,11 +23,19 @@ namespace SteelsCAM.CadCam.Canvases
 
         public void AddCadImage(string string4, RectangleF rectangleF2)
         {
-            ImageTool imageTool = ImageTool.GetImageTool(new ImageParameter(string4, rectangleF2));
-            if (imageTool != null)
+            ImageTool? pending = ImageTool.GetImageTool(new ImageParameter(string4, rectangleF2));
+            try
             {
-                imageTool.IsSelected = false;
-                DataModel.AddObject(DataModel.ImageLayer, imageTool);
+                if (pending != null)
+                {
+                    pending.IsSelected = false;
+                    DataModel.AddObject(DataModel.ImageLayer, pending);
+                    pending = null;
+                }
+            }
+            finally
+            {
+                pending?.Dispose();
             }
         }
 
@@ -284,7 +293,7 @@ namespace SteelsCAM.CadCam.Canvases
                 string details = NewDrawingObject.GetInfoAsString();
                 return string.IsNullOrWhiteSpace(details) ? GetCursorCoordinateDetails() : details;
             }
-            catch
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
                 // A shape can be incomplete during the first pointer move. The preview
                 // must remain interactive even when its informational text is not ready.

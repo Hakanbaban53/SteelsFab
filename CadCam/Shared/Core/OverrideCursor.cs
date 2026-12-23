@@ -11,7 +11,7 @@ using Avalonia.Controls;
 
 namespace SteelsCAM.CadCam
 {
-    public class OverrideCursor : IDisposable
+    public sealed class OverrideCursor : IDisposable
     {
         private readonly List<IDisposable> cursorValues = [];
         private Cursor? cursor;

@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
@@ -422,7 +423,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                     }
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
                 ResetCommandAndData();
@@ -458,7 +459,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                     }
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
                 ResetCommandAndData();
@@ -488,7 +489,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                     }
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
                 ResetCommandAndData();

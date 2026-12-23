@@ -158,7 +158,7 @@ namespace SteelsCAM.CadCam
 
         public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
-            throw new Exception("The method or operation is not implemented.");
+            throw new NotSupportedException("The method or operation is not supported.");
         }
 
         public override UnitPoint[] GetPolylinePoints(bool isAllPoints)

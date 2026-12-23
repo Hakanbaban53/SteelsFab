@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Globalization;
 using Avalonia.Controls;
@@ -74,7 +75,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     MarkingOptions.PierceDrillingPoint => settings.PierceDrillingPoint,
                     MarkingOptions.MarkCirclePoint => settings.MarkCirclePoint,
                     MarkingOptions.MarkCenterCross => settings.MarkCenterCross,
-                    _ => throw new ArgumentOutOfRangeException(nameof(SelectedMarkingOption))
+                    _ => throw new InvalidOperationException($"Unsupported marking option: {SelectedMarkingOption}.")
                 };
                 Configuration configuration = Configuration.GetConfiguration();
                 configuration.MarkigOptionValueSetting = settings;
@@ -83,7 +84,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 CurrentOperationType = operation;
                 Accepted = true;
             }
-            catch (Exception exception)
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
                 ExceptionHelper.LogError(exception);
             }

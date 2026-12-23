@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using Avalonia;
@@ -105,7 +106,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 bool rotated = SetSheetPosition && Configuration.GetConfiguration().SheetPosition == CommonEnums.SheetPosition.Type2;
                 img.Source = preview.Render(usedPortions, sheet.Width, sheet.Height, size, rotated, ShowSheetSize);
             }
-            catch (Exception exception)
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
                 ExceptionHelper.LogError(exception);
                 img.Source = null;

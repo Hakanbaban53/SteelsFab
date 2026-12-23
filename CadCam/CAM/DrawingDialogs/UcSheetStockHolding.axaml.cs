@@ -25,7 +25,7 @@ using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
-    public partial class UcSheetStockHolding : UserControl, IDisposable
+    public sealed partial class UcSheetStockHolding : UserControl, IDisposable
     {
         private readonly CamCanvas? wpfcamCanvas_0;
         private ObservableCollection<SheetStockDetails> observableCollection_0 = [];
@@ -95,7 +95,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 dgSheetStock.ItemsSource = observableCollection_0;
                 dgSheetStock.SelectedIndex = list.Count == 0 ? -1 : 0;
             }
-            catch (Exception error)
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
                 ExceptionHelper.LogError(error);
             }
@@ -196,7 +196,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 double dpi = 96 * (TopLevel.GetTopLevel(this)?.RenderScaling ?? 1);
                 SetPreviewBitmap(CanvasObjectDrawing.RenderSheetPreview(previewSheet, size, new Vector(dpi, dpi), Configuration.GetConfiguration()));
             }
-            catch (Exception error)
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
                 ExceptionHelper.LogError(error);
                 SetPreviewBitmap(null);
@@ -440,7 +440,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
             {
             }
-            catch (Exception error)
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
                 ExceptionHelper.LogError(error);
                 if (!disposed)
@@ -502,6 +502,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
             disposed = true;
             archiveCancellation?.Cancel();
+            archiveCancellation?.Dispose();
+            archiveCancellation = null;
             dgSheetStock.SelectionChanged -= OnSheetStockSelectionChanged;
             SetPreviewBitmap(null);
         }

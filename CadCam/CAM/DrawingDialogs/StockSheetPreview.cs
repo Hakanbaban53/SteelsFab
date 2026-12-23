@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using Avalonia;
@@ -44,7 +45,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
                     RemnantTextTools = GetRemnantTextTools(CloneRemnantMarkingInfo ?? []);
                 }
             }
-            catch (Exception error)
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
                 ExceptionHelper.LogError(error);
             }
@@ -164,7 +165,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
                         }
                     }
                 }
-                catch (Exception exception_)
+                catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
                 {
                     ExceptionHelper.LogError(exception_);
                 }

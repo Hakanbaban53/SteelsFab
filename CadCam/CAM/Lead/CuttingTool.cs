@@ -146,7 +146,7 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint GetCenterPoint()
         {
-            throw new Exception("The method or operation is not implemented.");
+            throw new NotSupportedException("The method or operation is not supported.");
         }
 
         internal override Entity? GetDXFEntity()
@@ -171,7 +171,7 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
         {
-            throw new Exception("The method or operation is not implemented.");
+            throw new NotSupportedException("The method or operation is not supported.");
         }
 
         public override DrawingGeometry.RectangleF GetBoundingRectWOThreshold()

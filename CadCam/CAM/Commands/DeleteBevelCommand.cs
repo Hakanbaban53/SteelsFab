@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -714,7 +715,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         break;
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
                 return false;
@@ -739,7 +740,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         }
                     }
                 }
-                catch (Exception exception_)
+                catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
                 {
                     ExceptionHelper.LogError(exception_);
                 }
@@ -908,7 +909,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
                 return false;
@@ -966,7 +967,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     return Method19(camshapeTool_0.UniqueID, dictionary, int_2, wpfcamCanvas_0);
                 }
             }
-            catch (Exception)
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
                 return false;
             }
@@ -1052,7 +1053,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         list.Add(cAMShapeTool.UniqueID);
                     }
                 }
-                catch (Exception exception_)
+                catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
                 {
                     ExceptionHelper.LogError(exception_);
                 }
@@ -1138,7 +1139,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
                 return false;

@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -251,7 +252,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         catch (LeadPointFailedException)
                         {
                         }
-                        catch (Exception)
+                        catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
                         {
                         }
                     }
@@ -468,7 +469,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return Smethod47(newLeadPointInput_1 => new AutoOrderedCommonCutLeadPoint(bool_0, newLeadPointInput_1, autoOrderedCommonCutCloseShapeLeadPoint_0, idrawObject_0, list_0), newLeadPointInput_0);
             }
-            catch (Exception)
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
                 try
                 {
@@ -501,7 +502,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return Smethod47(newLeadPointInput_1 => new AutoOrderedCommonCutLeadPoint(bool_0, newLeadPointInput_1, autoOrderedCommonCutCloseShapeLeadPoint_0, idrawObject_0), newLeadPointInput_0);
             }
-            catch (Exception)
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
                 try
                 {
@@ -534,7 +535,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return Smethod47(newLeadPointInput_1 => new AutoOrderedCommonCutLeadPoint(newLeadPointInput_1, leadPoint_0, bool_0, autoOrderedCommonCutCloseShapeLeadPoint_0, idrawObject_0, list_0), newLeadPointInput_0);
             }
-            catch (Exception)
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
                 try
                 {
@@ -567,7 +568,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return Smethod47(newLeadPointInput_1 => new AutoOrderedCommonCutLeadPoint(wpfcamCanvas_0, newLeadPointInput_1, autoOrderedCommonCutCloseShapeLeadPoint_0, idrawObject_0, unitPoint_0, list_0), newLeadPointInput_0);
             }
-            catch (Exception)
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
                 try
                 {
@@ -606,7 +607,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     return autoOrderedCommonCutCloseShapeLeadPoint;
                 }, newLeadPointInput_0);
             }
-            catch (Exception)
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
                 try
                 {
@@ -648,7 +649,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     return autoOrderedCommonCutCloseShapeLeadPoint;
                 }, newLeadPointInput_0);
             }
-            catch (Exception)
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
                 try
                 {

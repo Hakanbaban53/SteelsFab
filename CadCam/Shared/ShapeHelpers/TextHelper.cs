@@ -108,7 +108,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             void AddGlyphs(GlyphRun run, Matrix transform)
             {
                 GlyphTypeface face = run.GlyphTypeface;
-                SKFontStyle fontStyle = new((int)face.Weight, (int)face.Stretch, face.Style.ToSkia());
+                using SKFontStyle fontStyle = new((int)face.Weight, (int)face.Stretch, face.Style.ToSkia());
                 using SKTypeface typeface = SKFontManager.Default.MatchFamily(face.FamilyName, fontStyle);
                 using SKFont font = new(typeface ?? SKTypeface.Default, (float)run.FontRenderingEmSize)
                 {

@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -98,7 +99,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     }
                     image = preview.Render(usedPortions, sheet.Width, sheet.Height, viewport, rotated: false);
                 }
-                catch (Exception error)
+                catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
                 {
                     ExceptionHelper.LogError(error);
                 }
@@ -164,7 +165,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         TextFor("ExportExcel"), MessageBoxButtons.Ok, MessageBoxIcon.Information).ConfigureAwait(true);
                 }
             }
-            catch (Exception error)
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
                 ExceptionHelper.LogError(error);
                 if (this.IsAttachedToVisualTree())

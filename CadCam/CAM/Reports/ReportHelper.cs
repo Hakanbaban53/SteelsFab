@@ -364,7 +364,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             {
                 throw;
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError("Pdf report generation fail", exception_);
                 _ = SheetHelper.LoadSheetToCanvas(string2, wpfcamCanvas0);
@@ -452,7 +452,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 }
                 return list;
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }
@@ -571,7 +571,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     wpfcamCanvas_0.RemnantShapes = RemnantHelper.CreateAutoRemnantOptimized(list_3, list_4, new RectangleF(0.0, 0.0, sheetInfo_0.SheetSize.Width, sheetInfo_0.SheetSize.Height));
                     flag = true;
                 }
-                catch
+                catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
                 {
                     wpfcamCanvas_0.RemnantShapes = originalRemnants;
                 }
@@ -689,7 +689,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     }
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }
@@ -728,7 +728,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     list_1.AddRange(collection);
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }
@@ -747,7 +747,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 List<CloseShapeTool> closedShapeInnerObjects2 = camshapeTool1.CAMShapeParam.ClosedShapeInnerObjects;
                 return (closedShapeInnerObjects.IsNullOrEmpty() || closedShapeInnerObjects2.IsNullOrEmpty() || Smethod8(closedShapeInnerObjects, closedShapeInnerObjects2)) && result;
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }
@@ -770,7 +770,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                         }
                     }
                 }
-                catch (Exception exception_)
+                catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
                 {
                     ExceptionHelper.LogError(exception_);
                 }
@@ -806,7 +806,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     }
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }
@@ -863,7 +863,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 }
                 dictionary_0 = dictionary_1;
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }

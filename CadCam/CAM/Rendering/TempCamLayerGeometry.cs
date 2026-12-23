@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using RectangleF = System.Drawing.RectangleF;
 using Matrix3x2 = System.Numerics.Matrix3x2;
 using System;
@@ -222,13 +223,19 @@ namespace SteelsCAM.CadCam
                     layerToDraw.IsSelectionDirty = false;
                     DrawGuideObjects();
                 }
-                return bitmap;
+                RenderTargetBitmap completed = bitmap;
+                bitmap = null;
+                return completed;
             }
-            catch (Exception exception)
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
                 ExceptionHelper.LogError($"CAM preview bounds: {drawingBounds}", exception);
                 previewBounds = RectangleF.Empty;
                 return null;
+            }
+            finally
+            {
+                bitmap?.Dispose();
             }
         }
     }

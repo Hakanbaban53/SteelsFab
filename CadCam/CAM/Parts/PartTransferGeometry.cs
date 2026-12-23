@@ -230,12 +230,10 @@ namespace SteelsCAM.CadCam.CAM.Parts
                     (start.IsConnected(outputEnd, connectionTolerance) && end.IsConnected(outputStart, connectionTolerance))) &&
                 SamePoint(ShapeHelper.GetMidPoint(sourceEdge), ShapeHelper.GetMidPoint(outputEdge)) &&
                 Math.Abs(Utils.CalculatePerimeter(sourceEdge) - Utils.CalculatePerimeter(outputEdge)) <= connectionTolerance;
-            return !matchesPath
-                ? false
-                : sourceArc is { } originalArc && outputArc is { } transferredArc
+            return matchesPath && (sourceArc is { } originalArc && outputArc is { } transferredArc
                 ? SamePoint(originalArc.Center, transferredArc.Center) &&
                     Math.Abs(originalArc.Radius - transferredArc.Radius) <= connectionTolerance
-                : SamePoint(sourceEdge.Minimum(), outputEdge.Minimum()) && SamePoint(sourceEdge.Maximum(), outputEdge.Maximum());
+                : SamePoint(sourceEdge.Minimum(), outputEdge.Minimum()) && SamePoint(sourceEdge.Maximum(), outputEdge.Maximum()));
         }
 
         private static (UnitPoint Center, double Radius)? CircularArc(IDrawObject shape)

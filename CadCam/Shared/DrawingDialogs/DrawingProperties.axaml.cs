@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -311,7 +312,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                             {
                                 drawingItem3.ShapeTypeAsPerCulture = $"{Method5(CommonEnums.eShape.Dimension.ToString())}-{Method5(dimensionType.ToString())}";
                             }
-                            catch (Exception)
+                            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
                             {
                                 drawingItem3.ShapeTypeAsPerCulture = $"{Method5(CommonEnums.eShape.Dimension.ToString())}-{dimensionType}";
                             }
@@ -343,7 +344,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     item.Value.ShapeTypeAsPerCulture = FormatTextAsPerCulture(item.Value.ShapeTypeAsPerCulture, item.Value.Count);
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }
@@ -452,7 +453,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     }
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }

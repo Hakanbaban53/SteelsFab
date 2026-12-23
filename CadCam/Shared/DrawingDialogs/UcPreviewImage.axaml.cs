@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using Avalonia.Controls;
@@ -26,7 +27,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 SetPreview(Class2453.Smethod_0(filePath).Open(filePath));
             }
-            catch (Exception exception)
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
                 ExceptionHelper.LogError(exception);
                 SetPreview((IReadOnlyList<IDrawObject>?)null);

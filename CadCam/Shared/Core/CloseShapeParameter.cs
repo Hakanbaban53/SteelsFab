@@ -24,7 +24,7 @@ namespace SteelsCAM.CadCam
                 return [.. list];
             }
 
-            set => throw new Exception("CloseShapeParameter: Set of Points method or operation is not implemented.");
+            set => throw new NotSupportedException("CloseShapeParameter does not support setting Points.");
         }
 
         public CloseShapeParameter()

@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using RectangleF = System.Drawing.RectangleF;
 using System;
 using System.Collections.Generic;
@@ -88,7 +89,7 @@ namespace SteelsCAM.CadCam.Rendering
 
                 return bitmap;
             }
-            catch (Exception exception)
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
                 bitmap?.Dispose();
                 ExceptionHelper.LogError($"Canvas preview viewport: {viewport}", exception);

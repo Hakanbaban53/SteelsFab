@@ -12,6 +12,7 @@ using SteelsCAM.CadCam.CAM.Commands;
 
 namespace SteelsCAM.Tests
 {
+    [Collection(nameof(DialogInteractionTests))]
     public sealed class GCodeProgramTests
     {
         private const string LegacyTriangle = """

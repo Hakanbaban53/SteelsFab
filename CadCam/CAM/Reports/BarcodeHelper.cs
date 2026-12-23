@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using Avalonia;
 using Avalonia.Media.Imaging;
@@ -25,7 +26,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     bitmap.Save(string1, PngBitmapEncoderOptions.Default);
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }

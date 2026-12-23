@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.IO;
 using System.Runtime.InteropServices;
@@ -60,7 +61,7 @@ namespace SteelsCAM.CadCam
                 }
                 return string.Empty;
             }
-            catch
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
                 return "";
             }
@@ -78,7 +79,7 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            catch (Exception)
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
                 return null;
             }

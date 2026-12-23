@@ -80,7 +80,7 @@ namespace SteelsCAM.CadCam
                     return ShapeFactory.CreateShape(segment.Kind, parameters);
                 }).Where(shape => shape != null)];
             }
-            catch (Exception exception)
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
                 ExceptionHelper.LogError(exception);
                 _ = Common.ShowMessage(CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS_SAVING_FAILED"),

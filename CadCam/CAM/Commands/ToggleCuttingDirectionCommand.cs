@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -115,7 +116,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     Method2(leadPointBasedOnLeadDrawingObjects, remnantTool, wPFCamCanvas, unitPoint_1);
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.OperationFailed;
                 ExceptionHelper.LogError(exception_);
@@ -302,7 +303,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
                 wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 await CurrentCanvas.ShowCommandMessage(Localization.LocalizedText.GetRequired("Cam.CuttingDirectionChangeFailed"), Localization.LocalizedText.GetRequired("Common.OperationFailed"), MessageBoxIcon.Error).ConfigureAwait(false);
                 ExceptionHelper.LogError(exception_);
@@ -759,7 +760,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     flag = true;
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError("Error occured while modifying leadpoint index-> " + num, exception_);
             }

@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -168,7 +169,9 @@ namespace SteelsCAM.CadCam.Canvases
                     DrawReportDimensions(context, canvas, width, height, margin, scale, bottom);
                 }
 
-                return bitmap;
+                RenderTargetBitmap completed = bitmap;
+                bitmap = null;
+                return completed;
 
                 void DrawPart(CAMShapeTool part, bool hasLead)
                 {
@@ -221,11 +224,14 @@ namespace SteelsCAM.CadCam.Canvases
                     }
                 }
             }
-            catch (Exception error)
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
-                bitmap?.Dispose();
                 ExceptionHelper.LogError(error);
                 return CreateEmptyReportImage();
+            }
+            finally
+            {
+                bitmap?.Dispose();
             }
         }
 
@@ -367,7 +373,7 @@ namespace SteelsCAM.CadCam.Canvases
                     new Pen(colors.GetBrush(colors.DrawingColor), 1 / scale), fill, colors);
                 return bitmap;
             }
-            catch (Exception error)
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
                 bitmap?.Dispose();
                 ExceptionHelper.LogError(error);

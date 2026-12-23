@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         private readonly IEnumerable<string> _lstshapeIds;
 
         [ProtoMember(4)]
-        private readonly UnitPoint _offsetPoint;
+        internal readonly UnitPoint _offsetPoint;
 
         public UndoRedoRotate(IEnumerable<string> ienumerable0, double double0, UnitPoint unitPoint0)
         {
