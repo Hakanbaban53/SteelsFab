@@ -932,8 +932,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
         {
             CloseShapeTool closedShapeOuterLayer = camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer;
             LineTool? lineTool = (from lineTool3 in closedShapeOuterLayer.CloseShapeParam.DrawingObjects.OfType<LineTool>()
-                                 where lineTool3.LineParam.StartPoint.IsConnected(lineTool_1.LineParam.StartPoint) && lineTool3.LineParam.EndPoint.IsConnected(lineTool_1.LineParam.EndPoint)
-                                 select lineTool3).FirstOrDefault();
+                                  where lineTool3.LineParam.StartPoint.IsConnected(lineTool_1.LineParam.StartPoint) && lineTool3.LineParam.EndPoint.IsConnected(lineTool_1.LineParam.EndPoint)
+                                  select lineTool3).FirstOrDefault();
             if (lineTool == null)
             {
                 return null;
@@ -978,8 +978,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
             CloseShapeTool closedShapeOuterLayer = camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer;
             List<IDrawObject> list = [.. closedShapeOuterLayer.CloseShapeParam.DrawingObjects];
             LineTool? lineTool = (from lineTool2 in closedShapeOuterLayer.CloseShapeParam.DrawingObjects.OfType<LineTool>()
-                                 where lineTool2.LineParam.StartPoint.IsConnected(lineTool_1.LineParam.StartPoint) && lineTool2.LineParam.EndPoint.IsConnected(lineTool_1.LineParam.EndPoint)
-                                 select lineTool2).FirstOrDefault();
+                                  where lineTool2.LineParam.StartPoint.IsConnected(lineTool_1.LineParam.StartPoint) && lineTool2.LineParam.EndPoint.IsConnected(lineTool_1.LineParam.EndPoint)
+                                  select lineTool2).FirstOrDefault();
             if (lineTool == null)
             {
                 return null;
@@ -1143,9 +1143,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
                 List<Edge> list2 = [];
                 Edge? edge_0 = (from edge in list
-                               where boundaries.Any(shape => shape.IsPointOn(edge.StartPoint, bool0: true) || shape.IsPointOn(edge.EndPoint, bool0: true))
-                               orderby edge.BoundingRectangle.Location.X, edge.BoundingRectangle.Location.Y
-                               select edge).FirstOrDefault();
+                                where boundaries.Any(shape => shape.IsPointOn(edge.StartPoint, bool0: true) || shape.IsPointOn(edge.EndPoint, bool0: true))
+                                orderby edge.BoundingRectangle.Location.X, edge.BoundingRectangle.Location.Y
+                                select edge).FirstOrDefault();
                 if (edge_0 == null)
                 {
                     break;

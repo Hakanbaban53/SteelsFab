@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using AvaloniaBitmap = Avalonia.Media.Imaging.Bitmap;
 using Avalonia;
 using Avalonia.Media;
+using Avalonia.Media.Imaging;
 
 namespace SteelsCAM.CadCam.Rendering
 {
@@ -62,7 +63,7 @@ namespace SteelsCAM.CadCam.Rendering
             }
         }
 
-        private static AvaloniaBitmap? RenderViewport(CanvasRenderTarget target, RectangleF viewport,
+        private static RenderTargetBitmap? RenderViewport(CanvasRenderTarget target, RectangleF viewport,
             Action<DrawingContext, DisplayColors, float> draw)
         {
             float scale = target.Transform.M11;
@@ -72,11 +73,11 @@ namespace SteelsCAM.CadCam.Rendering
                 return null;
             }
 
-            Avalonia.Media.Imaging.RenderTargetBitmap? bitmap = null;
+            RenderTargetBitmap? bitmap = null;
             try
             {
                 PixelSize size = new(checked((int)viewport.Width), checked((int)viewport.Height));
-                bitmap = new Avalonia.Media.Imaging.RenderTargetBitmap(size, new Vector(96, 96));
+                bitmap = new RenderTargetBitmap(size, new Vector(96, 96));
                 Matrix view = target.ViewTransform * Matrix.CreateTranslation(-viewport.Left, -viewport.Top);
                 using (DrawingContext context = bitmap.CreateDrawingContext())
                 using (context.PushRenderOptions(new RenderOptions { EdgeMode = EdgeMode.Aliased }))

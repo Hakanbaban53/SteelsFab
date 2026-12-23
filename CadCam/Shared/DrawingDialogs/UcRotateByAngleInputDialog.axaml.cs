@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class UcRotateByAngleInputDialog : PropertyDialogPanel
     {
         [field: CompilerGenerated]
-        private Rotation Rotation
+        private Rotation? Rotation
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -38,7 +38,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (tbAngle.Name == controlName)
             {
                 propertyName = tbAngle.Text;
-                propertyDescription = Resources["DegreeDesc"].ToString();
+                propertyDescription = DialogHelper.FindLocalizedResource(this, "DegreeDesc");
             }
             SetDescription(propertyName, propertyDescription);
         }

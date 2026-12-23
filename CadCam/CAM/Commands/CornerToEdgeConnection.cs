@@ -395,7 +395,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     IDrawObject idrawObject_0 = enumerator.Current;
                     List<UnitPoint> intersectingPoint = [.. GetIntersectingPoint(idrawObject_0, lineParam)
-                        .Where(point => ShapeHelper.Smethod105(idrawObject_0, point, GetHitWidth()))];
+                        .Where(point => ShapeHelper.IsPointOnGeometry(idrawObject_0, point, GetHitWidth()))];
                     if (intersectingPoint.Count > 0)
                     {
                         UnitPoint unitPoint = intersectingPoint.OrderBy(unitPoint2 => PointHelper.Distance(unitPoint_1.XWhole, unitPoint_1.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, bool0: false)).ToList().First();

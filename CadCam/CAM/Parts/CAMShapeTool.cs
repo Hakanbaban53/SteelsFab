@@ -1117,13 +1117,13 @@ namespace SteelsCAM.CadCam
             return result;
         }
 
-        private static UnitPoint Smethod1(IList<UnitPoint>? ilist_0, UnitPoint unitPoint_0, ICanvas icanvas_0, ref double double_0)
+        private static UnitPoint Smethod1(UnitPoint[]? ilist_0, UnitPoint unitPoint_0, ICanvas icanvas_0, ref double double_0)
         {
             if (ilist_0 == null)
             {
                 return UnitPoint.Empty;
             }
-            int num = ilist_0.Count - 1;
+            int num = ilist_0.Length - 1;
             double num2 = icanvas_0.CoOrdinateSys.GetHitWidth();
             if (num2 > 3.0)
             {

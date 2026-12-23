@@ -1189,7 +1189,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public override bool IsPointOnLeadPointDrawingObjects(UnitPoint point, double halfLineWidth = 0.1)
         {
-            return DrawObjects.Any(idrawObject_0 => ShapeHelper.Smethod105(idrawObject_0, point, halfLineWidth));
+            return DrawObjects.Any(idrawObject_0 => ShapeHelper.IsPointOnGeometry(idrawObject_0, point, halfLineWidth));
         }
 
         public bool IsLeadOnSameObject(CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint0)

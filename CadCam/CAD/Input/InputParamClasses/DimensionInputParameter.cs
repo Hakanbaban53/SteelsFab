@@ -1,8 +1,9 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.Canvases;
 
-namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
+namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
 {
     public class DimensionInputParameter : ShapeEditInputParameters
     {
@@ -100,86 +101,44 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
 
         public DimensionInputParameter(HorizontalDimensionParameter horizontalParam)
         {
+            ArgumentNullException.ThrowIfNull(horizontalParam);
             DimensionType = CommonEnums.DimensionType.Horizontal;
-            FillPropertyPointsDetails(horizontalParam);
+            SetMembers(horizontalParam.Step1point, horizontalParam.Step2point, horizontalParam.Step3point);
         }
 
         public DimensionInputParameter(VerticalDimensionParameter verticalParam)
         {
+            ArgumentNullException.ThrowIfNull(verticalParam);
             DimensionType = CommonEnums.DimensionType.Vertical;
-            FillPropertyPointsDetails(verticalParam);
+            SetMembers(verticalParam.Step1point, verticalParam.Step2point, verticalParam.Step3point);
         }
 
         public DimensionInputParameter(AngularDimensionParameter angularParam)
         {
+            ArgumentNullException.ThrowIfNull(angularParam);
             DimensionType = CommonEnums.DimensionType.Angular;
-            FillPropertyPointsDetails(angularParam);
+            SetMembers(angularParam.Step1point, angularParam.Step2point, angularParam.Step3point);
         }
 
         public DimensionInputParameter(AlignDimensionParameter alignParam)
         {
+            ArgumentNullException.ThrowIfNull(alignParam);
             DimensionType = CommonEnums.DimensionType.Align;
-            FillPropertyPointsDetails(alignParam);
+            SetMembers(alignParam.Step1point, alignParam.Step2point, alignParam.Step3point);
         }
 
         public DimensionInputParameter(RadiusDimensionParameter radiusParam)
         {
+            ArgumentNullException.ThrowIfNull(radiusParam);
             DimensionType = CommonEnums.DimensionType.Radius;
-            FillPropertyPointsDetails(radiusParam);
+            SetMembers(radiusParam.PointOnTargetObject, UnitPoint.Empty, radiusParam.Step3point);
         }
 
         public DimensionInputParameter(DiameterDimensionParameter diameterParam)
         {
+            ArgumentNullException.ThrowIfNull(diameterParam);
             DimensionType = CommonEnums.DimensionType.Diameter;
-            FillPropertyPointsDetails(diameterParam);
-        }
-
-        private void FillPropertyPointsDetails(CompositeDimensionParameter dimenstionParameter)
-        {
-            switch (DimensionType)
-            {
-                case CommonEnums.DimensionType.Horizontal:
-                    {
-                        HorizontalDimensionParameter? horizontalDimensionParameter = dimenstionParameter as HorizontalDimensionParameter;
-                        SetMembers(horizontalDimensionParameter.Step1point, horizontalDimensionParameter.Step2point, horizontalDimensionParameter.Step3point);
-                        break;
-                    }
-                case CommonEnums.DimensionType.Vertical:
-                    {
-                        VerticalDimensionParameter? verticalDimensionParameter = dimenstionParameter as VerticalDimensionParameter;
-                        SetMembers(verticalDimensionParameter.Step1point, verticalDimensionParameter.Step2point, verticalDimensionParameter.Step3point);
-                        break;
-                    }
-                case CommonEnums.DimensionType.Align:
-                    {
-                        AlignDimensionParameter? alignDimensionParameter = dimenstionParameter as AlignDimensionParameter;
-                        SetMembers(alignDimensionParameter.Step1point, alignDimensionParameter.Step2point, alignDimensionParameter.Step3point);
-                        break;
-                    }
-                case CommonEnums.DimensionType.Angular:
-                    {
-                        AngularDimensionParameter? angularDimensionParameter = dimenstionParameter as AngularDimensionParameter;
-                        _ = angularDimensionParameter.Points;
-                        SetMembers(angularDimensionParameter.Step1point, angularDimensionParameter.Step2point, angularDimensionParameter.Step3point);
-                        break;
-                    }
-                case CommonEnums.DimensionType.Diameter:
-                    {
-                        DiameterDimensionParameter? diameterDimensionParameter = dimenstionParameter as DiameterDimensionParameter;
-                        SetMembers(diameterDimensionParameter.PointOnTargetObject, UnitPoint.Empty, diameterDimensionParameter.Step3point);
-                        break;
-                    }
-                case CommonEnums.DimensionType.Radius:
-                    {
-                        RadiusDimensionParameter? radiusDimensionParameter = dimenstionParameter as RadiusDimensionParameter;
-                        SetMembers(radiusDimensionParameter.PointOnTargetObject, UnitPoint.Empty, radiusDimensionParameter.Step3point);
-                        break;
-                    }
-                case CommonEnums.DimensionType.Diagonal:
-                    break;
-                default:
-                    break;
-            }
+            SetMembers(diameterParam.PointOnTargetObject, UnitPoint.Empty, diameterParam.Step3point);
         }
 
         private void SetMembers(UnitPoint step1Point, UnitPoint step2Point, UnitPoint step3Point)
@@ -201,77 +160,56 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             }
         }
 
-        public override void UpdateOriginalObjects(List<IDrawObject> shapesToUpdate)
+        public override void UpdateOriginalObjects(IReadOnlyList<IDrawObject> shapesToUpdate)
         {
         }
 
-        public override void UpdateOriginalObjects(List<IDrawObject> shapesToUpdate, ICanvas iCurrentCanvas)
+        public override void UpdateOriginalObjects(IReadOnlyList<IDrawObject> shapesToUpdate, ICanvas iCurrentCanvas)
         {
-            System.ArgumentNullException.ThrowIfNull(shapesToUpdate);
-            foreach (IDrawObject idrawObject in shapesToUpdate)
+            ArgumentNullException.ThrowIfNull(shapesToUpdate);
+            foreach (IDrawObject target in shapesToUpdate)
             {
-                if (idrawObject.ObjectType != CommonEnums.eShape.Dimension)
+                if (target is not CompositeDimensionTool dimension)
                 {
                     continue;
                 }
-                _ = (CompositeDimensionParameter)idrawObject.ShapeParam;
-                if (UpdatedDimensionParameter == null)
+                if (UpdatedDimensionParameter is not { } parameter)
                 {
                     break;
                 }
                 switch (DimensionType)
                 {
+                    case CommonEnums.DimensionType.Horizontal or CommonEnums.DimensionType.Vertical when DimensionType != dimension.DimensionType:
+                        {
+                            if (iCurrentCanvas is CadCanvas { NewDrawingObject: CompositeDimensionTool replacement } canvas)
+                            {
+                                ICanvasLayer dimensionLayer = canvas.DataModel.DimensionLayer;
+                                IDrawObject? previous = dimensionLayer.Objects.FirstOrDefault(item => item.Id == dimension.Id);
+                                if (previous != null)
+                                {
+                                    canvas.DataModel.DeleteObject(dimensionLayer, previous);
+                                }
+                                canvas.DataModel.AddObject(dimensionLayer, replacement);
+                            }
+                            break;
+                        }
                     case CommonEnums.DimensionType.Horizontal:
                     case CommonEnums.DimensionType.Vertical:
-                        {
-                            if (DimensionType == (idrawObject as CompositeDimensionTool).DimensionType)
-                            {
-                                ICanvasLayer layer4 = idrawObject.ShapeParam.Layer;
-                                idrawObject.ShapeParam = UpdatedDimensionParameter;
-                                idrawObject.ShapeParam.Layer = layer4;
-                                break;
-                            }
-                            _ = idrawObject.Id;
-                            _ = idrawObject.ShapeParam.Layer;
-                            CadCanvas? wPFCadCanvas = iCurrentCanvas as CadCanvas;
-                            if (wPFCadCanvas.NewDrawingObject is CompositeDimensionTool drawobject)
-                            {
-                                IDrawObject? drawObject = wPFCadCanvas.DataModel.DimensionLayer.Objects.FirstOrDefault(d => d.Id == idrawObject.Id);
-                                if (drawObject != null)
-                                {
-                                    wPFCadCanvas.DataModel.DeleteObject(wPFCadCanvas.DataModel.DimensionLayer, drawObject);
-                                }
-                                wPFCadCanvas.DataModel.AddObject(wPFCadCanvas.DataModel.DimensionLayer, drawobject);
-                            }
-                            break;
-                        }
                     case CommonEnums.DimensionType.Align:
                     case CommonEnums.DimensionType.Angular:
-                        {
-                            ICanvasLayer layer3 = idrawObject.ShapeParam.Layer;
-                            idrawObject.ShapeParam = UpdatedDimensionParameter;
-                            idrawObject.ShapeParam.Layer = layer3;
-                            break;
-                        }
                     case CommonEnums.DimensionType.Diameter:
-                        {
-                            ICanvasLayer layer2 = idrawObject.ShapeParam.Layer;
-                            idrawObject.ShapeParam = UpdatedDimensionParameter;
-                            idrawObject.ShapeParam.Layer = layer2;
-                            break;
-                        }
                     case CommonEnums.DimensionType.Radius:
                         {
-                            ICanvasLayer layer = idrawObject.ShapeParam.Layer;
-                            idrawObject.ShapeParam = UpdatedDimensionParameter;
-                            idrawObject.ShapeParam.Layer = layer;
+                            ICanvasLayer layer = dimension.ShapeParam.Layer;
+                            dimension.ShapeParam = parameter;
+                            dimension.ShapeParam.Layer = layer;
                             break;
                         }
                     case CommonEnums.DimensionType.Diagonal:
                     default:
                         break;
                 }
-                idrawObject.UpdateInRTree();
+                dimension.UpdateInRTree();
             }
         }
     }

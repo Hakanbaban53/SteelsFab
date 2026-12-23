@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     {
         private bool bool_0;
 
-        private readonly OriginDetails originDetails_0;
+        private readonly OriginDetails? originDetails_0;
 
         public UcMoveOriginInputDialog()
         {
@@ -47,6 +47,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void OnPickOiriginPointClick(object sender, RoutedEventArgs e)
         {
+            if (originDetails_0 == null)
+            {
+                return;
+            }
             originDetails_0.PickOriginPoint = true;
             if (!AcceptDialog())
             {
@@ -61,12 +65,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (tbXShift.Name == controlName)
             {
                 propertyName = tbXShift.Text;
-                propertyDescription = Resources["XShiftDescription"].ToString();
+                propertyDescription = DialogHelper.FindLocalizedResource(this, "XShiftDescription");
             }
             else if (tbYShift.Name == controlName)
             {
                 propertyName = tbYShift.Text;
-                propertyDescription = Resources["YShiftDescription"].ToString();
+                propertyDescription = DialogHelper.FindLocalizedResource(this, "YShiftDescription");
             }
             SetDescription(propertyName, propertyDescription);
         }
@@ -82,10 +86,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void Method_1()
         {
-            if (txtXShift != null && txtYShift != null)
+            if (originDetails_0 != null && txtXShift?.Text is { } xShift && txtYShift?.Text is { } yShift)
             {
-                double num = txtXShift.Text.Trim().ConvertToDoubleSafe();
-                double num2 = txtYShift.Text.Trim().ConvertToDoubleSafe();
+                double num = xShift.Trim().ConvertToDoubleSafe();
+                double num2 = yShift.Trim().ConvertToDoubleSafe();
                 originDetails_0.NewOriginPoint = new UnitPoint(originDetails_0.CurrentOriginPoint.X + num, originDetails_0.CurrentOriginPoint.Y + num2);
             }
         }

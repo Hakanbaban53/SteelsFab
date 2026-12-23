@@ -38,7 +38,7 @@ namespace SteelsCAM.CadCam
         [ProtoMember(6)]
         public UnitPoint Step3point { get; set; }
 
-        public AngularDimensionParameter(UnitPoint mousePoint, IDrawObject targetParentObject1, IDrawObject targetChildObject1, IDrawObject targetParentObject2, IDrawObject targetChildObject2)
+        public AngularDimensionParameter(UnitPoint mousePoint, IDrawObject targetParentObject1, IDrawObject? targetChildObject1, IDrawObject targetParentObject2, IDrawObject? targetChildObject2)
         {
             DimensionOwnerDetails =
             [
@@ -846,7 +846,7 @@ namespace SteelsCAM.CadCam
                 : !LineHelper.IsPointInLine(startPoint2, endPoint2, targetPoint, 0.0);
         }
 
-        private static IDrawObject GetDimensionLine(bool isOppositeLine, int lineNumber, double dimensionCurveRadius, UnitPoint targetPoint, UnitPoint intersectionPoint, UnitPoint startPoint1, UnitPoint endPoint1, UnitPoint startPoint2, UnitPoint endPoint2)
+        private static LineTool GetDimensionLine(bool isOppositeLine, int lineNumber, double dimensionCurveRadius, UnitPoint targetPoint, UnitPoint intersectionPoint, UnitPoint startPoint1, UnitPoint endPoint1, UnitPoint startPoint2, UnitPoint endPoint2)
         {
             return isOppositeLine
                 ? lineNumber == 1
@@ -909,7 +909,7 @@ namespace SteelsCAM.CadCam
             Step3point += offset;
         }
 
-        public void UpdateParametersForImportedDimension(IDrawObject targetParentObject1, IDrawObject targetChildObject1, IDrawObject targetParentObject2, IDrawObject targetChildObject2)
+        public void UpdateParametersForImportedDimension(IDrawObject targetParentObject1, IDrawObject? targetChildObject1, IDrawObject targetParentObject2, IDrawObject? targetChildObject2)
         {
             DimensionOwnerDetails =
             [

@@ -7,6 +7,7 @@ using System.ComponentModel;
 using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Media.Imaging;
 using SteelsCAM.Appearance;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
@@ -521,7 +522,7 @@ namespace SteelsCAM.CadCam.Rendering
             }
         }
 
-        private Bitmap? Method13()
+        private RenderTargetBitmap? Method13()
         {
             DrawingGeometry.RectangleF boundingRectangleIncludingBevel = RectangleHelper.GetBoundingRectangleIncludingBevel([.. GetTemporaryShapes(shadow: false)]);
             _ = new RectangleF((float)boundingRectangleIncludingBevel.Left, (float)boundingRectangleIncludingBevel.Top, (float)boundingRectangleIncludingBevel.Width, (float)boundingRectangleIncludingBevel.Height);
@@ -543,7 +544,7 @@ namespace SteelsCAM.CadCam.Rendering
             return CanvasImageEncoder.CreatePanBitmap(CanvasD2D.CanvasRenderTarget, dictionary, null, null, rectangleF);
         }
 
-        private Bitmap? Method15(TempCamLayerGeometry geometry)
+        private RenderTargetBitmap? Method15(TempCamLayerGeometry geometry)
         {
             DrawingGeometry.RectangleF boundingRectangleIncludingBevel = RectangleHelper.GetBoundingRectangleIncludingBevel([.. GetTemporaryShapes(shadow: true)]);
             _ = new RectangleF((float)boundingRectangleIncludingBevel.Left, (float)boundingRectangleIncludingBevel.Top, (float)boundingRectangleIncludingBevel.Width, (float)boundingRectangleIncludingBevel.Height);

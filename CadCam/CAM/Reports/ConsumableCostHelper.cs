@@ -7,7 +7,7 @@ using SteelsCAM.Data.Providers;
 using SteelsCAM.Data.Model;
 using SteelsCAM.Data.Storage;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Reports
 {
     public static class ConsumableCostHelper
     {
@@ -59,7 +59,7 @@ namespace SteelsCAM.CadCam
             TimeSpan timeSpan2 = timeSpan.Add(nestingReportSheet0.RapidTraversingTime);
             double totalHours = timeSpan.TotalHours;
             double totalHours2 = timeSpan2.TotalHours;
-            if (materialTypeRow.CuttingType.ToLowerInvariant().Equals(MaterialTypeDataProvider.MaterialTypeCuttingType.Oxy.ToString().ToLowerInvariant(), StringComparison.Ordinal))
+            if (string.Equals(materialTypeRow.CuttingType, nameof(MaterialTypeDataProvider.MaterialTypeCuttingType.Oxy), StringComparison.OrdinalIgnoreCase))
             {
                 double oxygen = MaterialThicknessDataProvider.GetOxygen(configuration.MaterialThicknessId);
                 double propane = MaterialThicknessDataProvider.GetPropane(configuration.MaterialThicknessId);
@@ -123,24 +123,24 @@ namespace SteelsCAM.CadCam
 
         public static string GetCurrencyCulture()
         {
-            string result = "en-US";
-            ConsumableCostInfo consumableCostInfo = GetConsumableCostInfo();
-            if (consumableCostInfo == null)
+            return ResolveCurrencyCulture(GetConsumableCostInfo().Currency);
+        }
+
+        internal static string ResolveCurrencyCulture(string? currency)
+        {
+            const string DefaultCulture = "en-US";
+            if (string.IsNullOrEmpty(currency))
             {
-                return result;
-            }
-            if (string.IsNullOrEmpty(consumableCostInfo.Currency))
-            {
-                return result;
+                return DefaultCulture;
             }
             try
             {
-                RegionInfo regionInfo = new(consumableCostInfo.Currency);
-                return regionInfo == null ? result : consumableCostInfo.Currency;
+                _ = new RegionInfo(currency);
+                return currency;
             }
-            catch (Exception)
+            catch (ArgumentException)
             {
-                return result;
+                return DefaultCulture;
             }
         }
 

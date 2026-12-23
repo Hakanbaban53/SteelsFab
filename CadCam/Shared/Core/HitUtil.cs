@@ -287,6 +287,20 @@ namespace SteelsCAM.CadCam
             return list1.Count > 0;
         }
 
+        internal static ResolveIntersectionStatus GetContourIntersection(IDrawObject first, IDrawObject second,
+            ref UnitPoint intersection, ref UnitPoint otherIntersection)
+        {
+            return first switch
+            {
+                LineTool { ObjectType: CommonEnums.eShape.Line } line =>
+                    IsIntersectsWithLine(line, second, ref intersection, ref otherIntersection, CommonConstants.ResolveTolerance),
+                CurveTool { ObjectType: CommonEnums.eShape.Curve } curve when
+                    second.ObjectType is CommonEnums.eShape.Line or CommonEnums.eShape.Curve =>
+                    IsIntersectsWithCurve(curve, second, ref intersection, ref otherIntersection, CommonConstants.ResolveTolerance),
+                _ => ResolveIntersectionStatus.NonIntersecting
+            };
+        }
+
         public static ResolveIntersectionStatus IsIntersectsWithLine(LineTool lineTool0, IDrawObject idrawObject0, ref UnitPoint unitPoint0, ref UnitPoint unitPoint1, double double0)
         {
             ArgumentNullException.ThrowIfNull(idrawObject0);

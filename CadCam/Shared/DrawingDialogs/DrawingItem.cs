@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
+using SteelsCAM.CadCam.CAD.Input.InputParamClasses;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {

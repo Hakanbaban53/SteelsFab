@@ -2,15 +2,15 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 
-namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
+namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
 {
     public abstract class ShapeEditInputParameters : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        public abstract void UpdateOriginalObjects(List<IDrawObject> shapesToUpdate);
+        public abstract void UpdateOriginalObjects(IReadOnlyList<IDrawObject> shapesToUpdate);
 
-        public virtual void UpdateOriginalObjects(List<IDrawObject> shapesToUpdate, ICanvas iCurrentCanvas)
+        public virtual void UpdateOriginalObjects(IReadOnlyList<IDrawObject> shapesToUpdate, ICanvas iCurrentCanvas)
         {
         }
 

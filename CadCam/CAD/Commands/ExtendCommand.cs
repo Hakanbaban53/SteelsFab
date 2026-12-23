@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Shared.Commands;
@@ -14,21 +13,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private IDrawObject? idrawObject_1;
 
-        [field: CompilerGenerated]
-        public IDrawObject SelectedObjectToTrim
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
-        [field: CompilerGenerated]
-        public List<IDrawObject> CuttingObjects
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private List<IDrawObject> CuttingObjects { get; set; }
 
         public override void Execute()
         {
@@ -48,6 +33,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
         {
+            ArgumentNullException.ThrowIfNull(hitList);
             if (CanExecute())
             {
                 Method0(hitList, mousePoint);
@@ -103,76 +89,46 @@ namespace SteelsCAM.CadCam.CAD.Commands
                     CurrentCanvas.DoInvalidate();
                 }
             }
-            if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2 && hits.Count > 0)
+            if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
             {
                 MousePoint = unitPoint_1;
-                SelectedObjectToTrim = hits[0];
-                if (!CuttingObjects.Contains(SelectedObjectToTrim))
+                IDrawObject target = hits[0];
+                if (!CuttingObjects.Contains(target))
                 {
-                    Method_1();
+                    ExtendTarget(target);
                 }
             }
         }
 
-        private void Method_1()
+        private void ExtendTarget(IDrawObject target)
         {
-            if (SelectedObjectToTrim.IsCloseShape)
+            if (target.IsCloseShape)
             {
                 return;
             }
             List<IDrawObject> list = [];
-            IDrawObject drawObject = SelectedObjectToTrim.Clone();
-            drawObject.Id = SelectedObjectToTrim.Id;
+            IDrawObject drawObject = target.Clone();
+            drawObject.Id = target.Id;
             list.Add(drawObject);
             idrawObject_0 = null;
             idrawObject_1 = null;
             CuttingObjects = Method2(CuttingObjects);
-            bool flag = false;
-            switch (SelectedObjectToTrim.ObjectType)
+            bool extended = target switch
             {
-                case CommonEnums.eShape.Curve:
-                    flag = Method7(SelectedObjectToTrim as CurveTool);
-                    break;
-                case CommonEnums.eShape.Arc2:
-                case CommonEnums.eShape.Arc3:
-                    flag = Method5(SelectedObjectToTrim as Arc3Tool);
-                    break;
-                case CommonEnums.eShape.Line:
-                    flag = Method4(SelectedObjectToTrim as LineTool);
-                    break;
-                case CommonEnums.eShape.Arc:
-                    flag = Method6(SelectedObjectToTrim as ArcTool);
-                    break;
-                case CommonEnums.eShape.Ellipse:
-                    flag = Method9(SelectedObjectToTrim as EllipseTool);
-                    break;
-                case CommonEnums.eShape.PolyLine:
-                    flag = Method8(SelectedObjectToTrim as PolyLineTool);
-                    break;
-                case CommonEnums.eShape.Circle or CommonEnums.eShape.Rectangle or CommonEnums.eShape.Polygon or
-                    CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or CommonEnums.eShape.LeadInLeadOut or
-                    CommonEnums.eShape.CAMShape or CommonEnums.eShape.CuttingTool or CommonEnums.eShape.BezierCurve or
-                    CommonEnums.eShape.PolyBezierCurve or CommonEnums.eShape.Remnant or
-                    CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or CommonEnums.eShape.Spline or
-                    CommonEnums.eShape.MText or CommonEnums.eShape.RectangleUsingHeightWidth or
-                    CommonEnums.eShape.RectangleUsingStartPointEndPoint or CommonEnums.eShape.LineUsingInputDialog or
-                    CommonEnums.eShape.CircleUsingInputDialog or CommonEnums.eShape.PolygonUsingInputDialog or
-                    CommonEnums.eShape.EllipseUsingInputDialog or CommonEnums.eShape.ErrorTool or
-                    CommonEnums.eShape.Point or CommonEnums.eShape.Oval or CommonEnums.eShape.RadiusSlot or
-                    CommonEnums.eShape.CommonCutGuide or CommonEnums.eShape.CommonCutLeadGuide or
-                    CommonEnums.eShape.CommonCutLeadDirectionGuide or CommonEnums.eShape.JoinTool or
-                    CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
-                    CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or CommonEnums.eShape.Image or
-                    CommonEnums.eShape.TextMark:
-                default:
-                    break;
-            }
-            if (flag)
+                CurveTool { ObjectType: CommonEnums.eShape.Curve } curve => Method7(curve),
+                Arc3Tool { ObjectType: CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 } threePointArc => Method5(threePointArc),
+                LineTool { ObjectType: CommonEnums.eShape.Line } line => Method4(line),
+                ArcTool { ObjectType: CommonEnums.eShape.Arc } arc => Method6(arc),
+                EllipseTool { ObjectType: CommonEnums.eShape.Ellipse } ellipse => Method9(ellipse),
+                PolyLineTool { ObjectType: CommonEnums.eShape.PolyLine } polyline => Method8(polyline),
+                _ => false
+            };
+            if (extended)
             {
-                SelectedObjectToTrim.UpdateInRTreeDirect();
+                target.UpdateInRTreeDirect();
                 List<IDrawObject> list2 = [];
-                IDrawObject drawObject2 = SelectedObjectToTrim.Clone();
-                drawObject2.Id = SelectedObjectToTrim.Id;
+                IDrawObject drawObject2 = target.Clone();
+                drawObject2.Id = target.Id;
                 list2.Add(drawObject2);
                 UndoRedoAdd item = new(CurrentCanvas.DataModel.ActiveLayer, list2);
                 UndoRedoRemove item2 = new(CurrentCanvas.DataModel.ActiveLayer, list);
@@ -288,27 +244,26 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 UnitPoint iP2 = UnitPoint.Null;
                 switch (cuttingObject)
                 {
-                    case { ObjectType: CommonEnums.eShape.Line }:
+                    case LineTool { ObjectType: CommonEnums.eShape.Line } line:
                         {
-                            LineParameter? line = cuttingObject.ShapeParam as LineParameter;
-                            num = WillLineLineIntersect(line, lineParam, ref iP, ref iP2);
+                            num = WillLineLineIntersect(line.LineParam, lineParam, ref iP, ref iP2);
                             if (num > 0)
                             {
-                                LineTool? key = cuttingObject as LineTool;
-                                _ = dictionary.TryAdd(key, iP);
+                                _ = dictionary.TryAdd(line, iP);
                             }
                             break;
                         }
-                    case { ObjectType: CommonEnums.eShape.Circle }:
+                    case { ObjectType: CommonEnums.eShape.Circle, ShapeParam: CircleParameter circle }:
                         {
-                            CircleParameter? circle = cuttingObject.ShapeParam as CircleParameter;
                             num = WillCircleLineIntersect(circle, lineParam, ref iP, ref iP2);
                             break;
                         }
-                    case { ObjectType: CommonEnums.eShape.Arc }:
-                    case { ObjectType: CommonEnums.eShape.Curve }:
+                    case { ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter }:
+                    case { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter }:
                         {
-                            CurveParameter? arc = (cuttingObject.ObjectType != CommonEnums.eShape.Arc) ? (cuttingObject.ShapeParam as CurveParameter) : (cuttingObject.ShapeParam as ArcParameter).GetCurveParameter();
+                            CurveParameter arc = cuttingObject.ShapeParam is ArcParameter arcParameter
+                                ? arcParameter.GetCurveParameter()
+                                : (CurveParameter)cuttingObject.ShapeParam;
                             num = WillCurveLineIntersect(arc, lineParam, double_0, ref iP, ref iP2, isLineToExtend: true);
                             break;
                         }
@@ -425,22 +380,22 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 UnitPoint iP2 = UnitPoint.Null;
                 switch (cuttingObject)
                 {
-                    case { ObjectType: CommonEnums.eShape.Line }:
+                    case { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line }:
                         {
-                            LineParameter? line = cuttingObject.ShapeParam as LineParameter;
                             num = WillCurveLineIntersect(curveTool_0.CurveParam, line, double_0, ref iP, ref iP2, isLineToExtend: false);
                             break;
                         }
-                    case { ObjectType: CommonEnums.eShape.Circle }:
+                    case { ObjectType: CommonEnums.eShape.Circle, ShapeParam: CircleParameter circle }:
                         {
-                            CircleParameter? circle = cuttingObject.ShapeParam as CircleParameter;
                             num = WillCircleCurveIntersect(circle, curveTool_0.CurveParam, ref iP, ref iP2);
                             break;
                         }
-                    case { ObjectType: CommonEnums.eShape.Arc }:
-                    case { ObjectType: CommonEnums.eShape.Curve }:
+                    case { ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter }:
+                    case { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter }:
                         {
-                            CurveParameter? curve = (cuttingObject.ObjectType != CommonEnums.eShape.Arc) ? (cuttingObject.ShapeParam as CurveParameter) : (cuttingObject.ShapeParam as ArcParameter).GetCurveParameter();
+                            CurveParameter curve = cuttingObject.ShapeParam is ArcParameter arcParameter
+                                ? arcParameter.GetCurveParameter()
+                                : (CurveParameter)cuttingObject.ShapeParam;
                             num = WillCurveCurveIntersect(curve, curveTool_0.CurveParam, ref iP, ref iP2);
                             break;
                         }
@@ -555,12 +510,11 @@ namespace SteelsCAM.CadCam.CAD.Commands
         {
             List<IDrawObject> list = [polyLineTool_0];
             List<IDrawObject> objectInLineCurveForm = TrimCommand.GetObjectInLineCurveForm(list);
-            LineTool? lineTool = objectInLineCurveForm[0] as LineTool;
-            if (Method4(lineTool))
+            if (objectInLineCurveForm.FirstOrDefault() is LineTool firstLine && Method4(firstLine))
             {
                 UnitPoint unitPoint = polyLineTool_0.PolyLineParam.Points[0];
-                UnitPoint unitPoint2 = lineTool.LineParam.StartPoint;
-                UnitPoint endPoint = lineTool.LineParam.EndPoint;
+                UnitPoint unitPoint2 = firstLine.LineParam.StartPoint;
+                UnitPoint endPoint = firstLine.LineParam.EndPoint;
                 if (PointHelper.Distance(unitPoint, unitPoint2) < PointHelper.Distance(unitPoint, endPoint))
                 {
                     unitPoint2 = endPoint;
@@ -569,12 +523,11 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 polyLineTool_0.PolyLineParam.SetPoint(0, unitPoint2);
                 return true;
             }
-            lineTool = objectInLineCurveForm.Last() as LineTool;
-            if (Method4(lineTool))
+            if (objectInLineCurveForm.LastOrDefault() is LineTool lastLine && Method4(lastLine))
             {
                 UnitPoint unitPoint3 = polyLineTool_0.PolyLineParam.Points.Last();
-                UnitPoint startPoint = lineTool.LineParam.StartPoint;
-                UnitPoint unitPoint4 = lineTool.LineParam.EndPoint;
+                UnitPoint startPoint = lastLine.LineParam.StartPoint;
+                UnitPoint unitPoint4 = lastLine.LineParam.EndPoint;
                 if (PointHelper.Distance(unitPoint3, startPoint) > PointHelper.Distance(unitPoint3, unitPoint4))
                 {
                     unitPoint4 = startPoint;

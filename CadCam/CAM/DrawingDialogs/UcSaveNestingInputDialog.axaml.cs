@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class UcSaveNestingInputDialog : PropertyDialogPanel
     {
         [field: CompilerGenerated]
-        private SheetFileName SheetFileName
+        private SheetFileName? SheetFileName
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -38,7 +38,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (tbSheetName.Name == controlName)
             {
                 propertyName = tbSheetName.Text;
-                propertyDescription = Resources["SheetNameDesc"].ToString();
+                propertyDescription = DialogHelper.FindLocalizedResource(this, "SheetNameDesc");
             }
             SetDescription(propertyName, propertyDescription);
         }

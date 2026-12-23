@@ -240,60 +240,39 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static bool IsObjectsIntersecting(IDrawObject idrawObject0, IDrawObject idrawObject1, ref UnitPoint unitPoint0)
         {
-            UnitPoint iP = UnitPoint.Empty;
-            UnitPoint iP2 = UnitPoint.Empty;
             ArgumentNullException.ThrowIfNull(idrawObject0);
-            if (idrawObject0.ObjectType == CommonEnums.eShape.Line && idrawObject1.ObjectType == CommonEnums.eShape.Line)
+            ArgumentNullException.ThrowIfNull(idrawObject1);
+            UnitPoint intersection = UnitPoint.Empty;
+            UnitPoint otherIntersection = UnitPoint.Empty;
+            UnitPoint circleIntersection = UnitPoint.Empty;
+            UnitPoint otherCircleIntersection = UnitPoint.Empty;
+            double tolerance = CommonConstants.IntersectionTestTolerance;
+
+            int count = (idrawObject0, idrawObject1) switch
             {
-                int num = IntersectionHelper.LineLineIntersection((idrawObject0 as LineTool).LineParam, (idrawObject1 as LineTool).LineParam, CommonConstants.IntersectionTestTolerance, ref iP);
-                if (num > 0)
-                {
-                    unitPoint0 = iP;
-                    return true;
-                }
-            }
-            else if (idrawObject0.ObjectType == CommonEnums.eShape.Line && idrawObject1.ObjectType == CommonEnums.eShape.Curve)
+                (LineTool { ObjectType: CommonEnums.eShape.Line } first, LineTool { ObjectType: CommonEnums.eShape.Line } second) =>
+                    IntersectionHelper.LineLineIntersection(first.LineParam, second.LineParam, tolerance, ref intersection),
+                (LineTool { ObjectType: CommonEnums.eShape.Line } line, CurveTool { ObjectType: CommonEnums.eShape.Curve } curve) =>
+                    IntersectionHelper.CurveLineIntersection(curve.CurveParam, line.LineParam, tolerance, ref intersection, ref otherIntersection),
+                (CurveTool { ObjectType: CommonEnums.eShape.Curve } curve, LineTool { ObjectType: CommonEnums.eShape.Line } line) =>
+                    IntersectionHelper.CurveLineIntersection(curve.CurveParam, line.LineParam, tolerance, ref intersection, ref otherIntersection),
+                (CurveTool { ObjectType: CommonEnums.eShape.Curve } first, CurveTool { ObjectType: CommonEnums.eShape.Curve } second) =>
+                    IntersectionHelper.CurveCurveIntersection(first.CurveParam, second.CurveParam, tolerance, ref intersection, ref otherIntersection),
+                (CircleTool { ObjectType: CommonEnums.eShape.Circle } circle, LineTool { ObjectType: CommonEnums.eShape.Line } line) =>
+                    IntersectionHelper.CircleLineIntersection(circle.CircleParam, line.LineParam,
+                        ref intersection, ref otherIntersection, ref circleIntersection, ref otherCircleIntersection),
+                _ => 0
+            };
+            if (count <= 0)
             {
-                int num2 = IntersectionHelper.CurveLineIntersection(((CurveTool)idrawObject1).CurveParam, (idrawObject0 as LineTool).LineParam, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
-                if (num2 > 0)
-                {
-                    unitPoint0 = iP;
-                    return true;
-                }
+                return false;
             }
-            else if (idrawObject0.ObjectType == CommonEnums.eShape.Curve && idrawObject1.ObjectType == CommonEnums.eShape.Line)
-            {
-                int num3 = IntersectionHelper.CurveLineIntersection(((CurveTool)idrawObject0).CurveParam, (idrawObject1 as LineTool).LineParam, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
-                if (num3 > 0)
-                {
-                    unitPoint0 = iP;
-                    return true;
-                }
-            }
-            else if (idrawObject0.ObjectType == CommonEnums.eShape.Curve && idrawObject1.ObjectType == CommonEnums.eShape.Curve)
-            {
-                int num4 = IntersectionHelper.CurveCurveIntersection(((CurveTool)idrawObject0).CurveParam, ((CurveTool)idrawObject1).CurveParam, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
-                if (num4 > 0)
-                {
-                    unitPoint0 = iP;
-                    return true;
-                }
-            }
-            else if (idrawObject0.ObjectType == CommonEnums.eShape.Circle && idrawObject1.ObjectType == CommonEnums.eShape.Line)
-            {
-                UnitPoint ciP = UnitPoint.Empty;
-                UnitPoint ciP2 = UnitPoint.Empty;
-                int num5 = IntersectionHelper.CircleLineIntersection(((CircleTool)idrawObject0).CircleParam, (idrawObject1 as LineTool).LineParam, ref iP, ref iP2, ref ciP, ref ciP2);
-                if (num5 > 0)
-                {
-                    unitPoint0 = iP;
-                    return true;
-                }
-            }
-            return false;
+
+            unitPoint0 = intersection;
+            return true;
         }
 
-        public static void RemoveIntersection(ref List<IDrawObject> list0, ref List<IDrawObject> list1)
+        private static void RemoveIntersection(ref List<IDrawObject> list0, ref List<IDrawObject> list1)
         {
             UnitPoint empty = UnitPoint.Empty;
             bool flag = false;
@@ -303,9 +282,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 foreach (IDrawObject item2 in list0)
                 {
                     empty = UnitPoint.Empty;
-                    if (item.ObjectType == CommonEnums.eShape.Line && item2.ObjectType == CommonEnums.eShape.Line)
+                    if (item is LineTool { ObjectType: CommonEnums.eShape.Line } first && item2 is LineTool { ObjectType: CommonEnums.eShape.Line } second)
                     {
-                        CommonEnums.LineOverLapType lineOverLapType = LineHelper.IsLinesOverlapping((item as LineTool).LineParam, (item2 as LineTool).LineParam);
+                        CommonEnums.LineOverLapType lineOverLapType = LineHelper.IsLinesOverlapping(first.LineParam, second.LineParam);
                         if (lineOverLapType != CommonEnums.LineOverLapType.NoOverlap)
                         {
                             continue;
@@ -352,29 +331,27 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        public static void SplitOverlappingObjects(ref List<IDrawObject> list0, ref List<IDrawObject> list1)
+        private static void SplitOverlappingObjects(ref List<IDrawObject> list0, ref List<IDrawObject> list1)
         {
             bool flag = false;
             double double_ = 0.01;
             ArgumentNullException.ThrowIfNull(list1);
             foreach (IDrawObject item4 in list1)
             {
-                if (item4.ObjectType != CommonEnums.eShape.Line)
+                if (item4 is not LineTool { ObjectType: CommonEnums.eShape.Line } lineTool)
                 {
                     continue;
                 }
                 foreach (IDrawObject item5 in list0)
                 {
-                    if (item5.ObjectType != CommonEnums.eShape.Line)
+                    if (item5 is not LineTool { ObjectType: CommonEnums.eShape.Line } lineTool2)
                     {
                         continue;
                     }
-                    CommonEnums.LineOverLapType lineOverLapType = LineHelper.IsLinesOverlapping((item4 as LineTool).LineParam, (item5 as LineTool).LineParam);
+                    CommonEnums.LineOverLapType lineOverLapType = LineHelper.IsLinesOverlapping(lineTool.LineParam, lineTool2.LineParam);
                     if (lineOverLapType == CommonEnums.LineOverLapType.Line1FullyInsideLine2)
                     {
                         List<IDrawObject> list = [];
-                        LineTool? lineTool = item4 as LineTool;
-                        LineTool? lineTool2 = item5 as LineTool;
                         if (lineTool.LineParam.StartPoint.EqualsInPrecision(lineTool2.LineParam.StartPoint, double_))
                         {
                             IDrawObject item = lineTool.Clone();
@@ -421,7 +398,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        public static void GetMissingSheetObjects(ref PossibleCloseShape possibleCloseShape0, ref List<IDrawObject> list0, bool bool0)
+        private static void GetMissingSheetObjects(ref PossibleCloseShape possibleCloseShape0, ref List<IDrawObject> list0, bool bool0)
         {
             for (int i = 0; i < possibleCloseShape0.SheetObjects.ToList().Count && i != possibleCloseShape0.SheetObjects.ToList().Count - 1; i++)
             {
@@ -455,7 +432,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        public static PossibleCloseShape InitializePossibleCloseShape()
+        private static PossibleCloseShape InitializePossibleCloseShape()
         {
             PossibleCloseShape possibleCloseShape = new()
             {
@@ -494,15 +471,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             ArrangeShapesInContinuousOrder(ref list_, ref list_2, CommonEnums.eArc3PDirection.kCW);
             foreach (IDrawObject item3 in list_2.ToList())
             {
-                if (item3.ObjectType != CommonEnums.eShape.Line)
+                if (item3 is not LineTool { ObjectType: CommonEnums.eShape.Line } first)
                 {
                     continue;
                 }
                 foreach (IDrawObject item4 in list_.ToList())
                 {
-                    if (item4.ObjectType == CommonEnums.eShape.Line)
+                    if (item4 is LineTool { ObjectType: CommonEnums.eShape.Line } second)
                     {
-                        CommonEnums.LineOverLapType lineOverLapType = LineHelper.IsLinesOverlapping((item3 as LineTool).LineParam, (item4 as LineTool).LineParam);
+                        CommonEnums.LineOverLapType lineOverLapType = LineHelper.IsLinesOverlapping(first.LineParam, second.LineParam);
                         if (lineOverLapType == CommonEnums.LineOverLapType.FullOverlap)
                         {
                             _ = list_2.Remove(item3);

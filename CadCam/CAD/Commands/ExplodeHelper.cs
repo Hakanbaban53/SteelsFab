@@ -61,7 +61,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             return list;
         }
 
-        private static IEnumerable<LineTool> Smethod0(IEnumerable<UnitPoint> ienumerable_0, bool bool_0)
+        private static List<LineTool> Smethod0(IEnumerable<UnitPoint> ienumerable_0, bool bool_0)
         {
             List<LineTool> list = [];
             using IEnumerator<UnitPoint> points = ienumerable_0.GetEnumerator();

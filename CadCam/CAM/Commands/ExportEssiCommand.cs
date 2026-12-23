@@ -7,6 +7,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
+using SteelsCAM.CadCam.CAM.Reports;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Toolpaths;
 using SteelsCAM.CadCam.ImportExport;

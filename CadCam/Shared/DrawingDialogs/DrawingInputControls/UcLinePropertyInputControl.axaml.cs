@@ -1,6 +1,6 @@
 using Avalonia.Interactivity;
 using Avalonia.Threading;
-using SteelsCAM.CadCam.DrawingHelperForms;
+using SteelsCAM.CadCam.CAD.Input;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 
 namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls

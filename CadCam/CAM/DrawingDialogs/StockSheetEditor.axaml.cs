@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "frmstocksheetcreatemodify");
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
-            Title = (string?)Resources[creating ? "CreateStockSheet" : "EditStockSheet"];
+            Title = DialogHelper.FindLocalizedResource(this, creating ? "CreateStockSheet" : "EditStockSheet") ?? string.Empty;
             Method_1();
             if (stockSheetInfo_1.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH)
             {

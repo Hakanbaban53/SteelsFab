@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
+using SteelsCAM.CadCam.CAD.Input.InputParamClasses;
 using SteelsCAM.CadCam.DrawingDialogs;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
@@ -62,20 +62,20 @@ namespace SteelsCAM.CadCam.CAD.Commands
             CaptureSnapPoint = true;
         }
 
-        internal AngularDimensionCommand(bool bool_4, CompositeDimensionTool dimensionToolV7_1, DrawingProperties form)
+        internal AngularDimensionCommand(bool bool_4, CompositeDimensionTool? dimensionToolV7_1, DrawingProperties form)
         {
             IsEditMode = bool_4;
             ExistingObject = dimensionToolV7_1;
-            propertyDialog = form;
+            PropertyDialog = form;
             CaptureSnapPoint = true;
         }
 
         public override void Execute()
         {
-            if (IsEditMode)
+            if (IsEditMode && ExistingObject is { ShapeParam: AngularDimensionParameter } existing)
             {
-                CurrentCanvas.NewDrawingObject = ExistingObject.Clone();
-                Method5();
+                CurrentCanvas.NewDrawingObject = existing.Clone();
+                Method5(existing.ShapeParam);
             }
         }
 
@@ -214,16 +214,13 @@ namespace SteelsCAM.CadCam.CAD.Commands
             }
         }
 
-        private void Method5()
+        private void Method5(IShapeParameter parameter)
         {
-            try
+            if (parameter is AngularDimensionParameter dimension)
             {
-                LocalDimensionInputParameter = new DimensionInputParameter(ExistingObject.ShapeParam as AngularDimensionParameter);
-                SetLocalMembers(LocalDimensionInputParameter);
-            }
-            catch (Exception exception_)
-            {
-                ExceptionHelper.LogError(exception_);
+                DimensionInputParameter input = new(dimension);
+                LocalDimensionInputParameter = input;
+                SetLocalMembers(input);
             }
         }
 
@@ -251,14 +248,18 @@ namespace SteelsCAM.CadCam.CAD.Commands
         {
             try
             {
-                LocalDimensionInputParameter = GetDataFromPropertyDialog();
+                if (!TryReadDimensionInput())
+                {
+                    return;
+                }
+
                 IDrawObject? idrawObject_ = null;
-                IDrawObject drawingObjectToMeasure = GetDrawingObjectToMeasure(unitPoint_4, CurrentCanvas);
+                IDrawObject? drawingObjectToMeasure = GetDrawingObjectToMeasure(unitPoint_4, CurrentCanvas);
                 if (drawingObjectToMeasure != null && drawingObjectToMeasure.ObjectType != CommonEnums.eShape.Line)
                 {
                     idrawObject_ = GetChildDrawingObject(unitPoint_4, drawingObjectToMeasure, CurrentCanvas);
                 }
-                if (drawingObjectToMeasure != null && Method11(drawingObjectToMeasure, idrawObject_, idrawObject_1, idrawObject_3) && propertyDialog != null)
+                if (drawingObjectToMeasure != null && Method11(drawingObjectToMeasure, idrawObject_, idrawObject_1, idrawObject_3) && PropertyDialog != null)
                 {
                     Step1Point = unitPoint_4;
                     Step2Point = new UnitPoint(LocalDimensionInputParameter.Xe, LocalDimensionInputParameter.Ye);
@@ -267,10 +268,13 @@ namespace SteelsCAM.CadCam.CAD.Commands
                     idrawObject_2 = idrawObject_;
                     LocalDimensionInputParameter.Xs = unitPoint_4.XWhole;
                     LocalDimensionInputParameter.Ys = unitPoint_4.YWhole;
-                    CurrentCanvas.NewDrawingObject = Method13(Step3Point);
+                    if (Method13(Step3Point) is CompositeDimensionTool dimension)
+                    {
+                        CurrentCanvas.NewDrawingObject = dimension;
+                    }
                     if (ShowPropertyDialog())
                     {
-                        propertyDialog.UpdateAllSelectedItems();
+                        PropertyDialog?.UpdateAllSelectedItems();
                         ResetCommandAndData();
                     }
                 }
@@ -286,14 +290,18 @@ namespace SteelsCAM.CadCam.CAD.Commands
         {
             try
             {
-                LocalDimensionInputParameter = GetDataFromPropertyDialog();
+                if (!TryReadDimensionInput())
+                {
+                    return;
+                }
+
                 IDrawObject? idrawObject_ = null;
-                IDrawObject drawingObjectToMeasure = GetDrawingObjectToMeasure(unitPoint_4, CurrentCanvas);
+                IDrawObject? drawingObjectToMeasure = GetDrawingObjectToMeasure(unitPoint_4, CurrentCanvas);
                 if (drawingObjectToMeasure != null && drawingObjectToMeasure.ObjectType != CommonEnums.eShape.Line)
                 {
                     idrawObject_ = GetChildDrawingObject(unitPoint_4, drawingObjectToMeasure, CurrentCanvas);
                 }
-                if (drawingObjectToMeasure != null && Method11(drawingObjectToMeasure, idrawObject_, idrawObject_0, idrawObject_2) && propertyDialog != null)
+                if (drawingObjectToMeasure != null && Method11(drawingObjectToMeasure, idrawObject_, idrawObject_0, idrawObject_2) && PropertyDialog != null)
                 {
                     Step1Point = new UnitPoint(LocalDimensionInputParameter.Xs, LocalDimensionInputParameter.Ys);
                     Step2Point = unitPoint_4;
@@ -302,10 +310,13 @@ namespace SteelsCAM.CadCam.CAD.Commands
                     idrawObject_3 = idrawObject_;
                     LocalDimensionInputParameter.Xe = unitPoint_4.XWhole;
                     LocalDimensionInputParameter.Ye = unitPoint_4.YWhole;
-                    CurrentCanvas.NewDrawingObject = Method13(Step3Point);
+                    if (Method13(Step3Point) is CompositeDimensionTool dimension)
+                    {
+                        CurrentCanvas.NewDrawingObject = dimension;
+                    }
                     if (ShowPropertyDialog())
                     {
-                        propertyDialog.UpdateAllSelectedItems();
+                        PropertyDialog?.UpdateAllSelectedItems();
                         ResetCommandAndData();
                     }
                 }
@@ -321,9 +332,13 @@ namespace SteelsCAM.CadCam.CAD.Commands
         {
             try
             {
-                if (propertyDialog != null)
+                if (PropertyDialog != null)
                 {
-                    LocalDimensionInputParameter = GetDataFromPropertyDialog();
+                    if (!TryReadDimensionInput())
+                    {
+                        return;
+                    }
+
                     LocalDimensionInputParameter.XLocationPoint = unitPoint_4.XWhole;
                     LocalDimensionInputParameter.YLocationPoint = unitPoint_4.YWhole;
                     Step3Point = unitPoint_4;
@@ -331,7 +346,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                     Step2Point = new UnitPoint(LocalDimensionInputParameter.Xe, LocalDimensionInputParameter.Ye);
                     if (ShowPropertyDialog())
                     {
-                        propertyDialog.UpdateAllSelectedItems();
+                        PropertyDialog?.UpdateAllSelectedItems();
                         ResetCommandAndData();
                     }
                 }
@@ -361,58 +376,25 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private bool Method10()
         {
-            if (idrawObject_0 != null && idrawObject_1 != null)
-            {
-                IDrawObject drawObject = idrawObject_2 ?? idrawObject_0;
-                IDrawObject drawObject2 = idrawObject_3 ?? idrawObject_1;
-                if (drawObject.ObjectType != CommonEnums.eShape.Line)
-                {
-                    return false;
-                }
-                if (drawObject2.ObjectType != CommonEnums.eShape.Line)
-                {
-                    return false;
-                }
-                if (drawObject == drawObject2)
-                {
-                    return false;
-                }
-                if (AreLinesParallel(drawObject.ShapeParam as LineParameter, drawObject2.ShapeParam as LineParameter))
-                {
-                    _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("LINES_ARE_PARALLEL"), CommonFunction.GetUIMessage("ANGULAR_DIMENSION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
-                    return false;
-                }
-                return true;
-            }
-            return false;
+            return Method11(idrawObject_0, idrawObject_2, idrawObject_1, idrawObject_3);
         }
 
-        private bool Method11(IDrawObject? idrawObject_4, IDrawObject? idrawObject_5, IDrawObject? idrawObject_6, IDrawObject? idrawObject_7)
+        private bool Method11(IDrawObject? firstOwner, IDrawObject? firstChild, IDrawObject? secondOwner, IDrawObject? secondChild)
         {
-            if (idrawObject_4 != null && idrawObject_6 != null)
+            IDrawObject? firstEdge = firstChild ?? firstOwner;
+            IDrawObject? secondEdge = secondChild ?? secondOwner;
+            if (firstOwner is null || secondOwner is null || firstEdge == secondEdge ||
+                firstEdge is not { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter firstLine } ||
+                secondEdge is not { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter secondLine })
             {
-                IDrawObject drawObject = idrawObject_5 ?? idrawObject_4;
-                IDrawObject drawObject2 = idrawObject_7 ?? idrawObject_6;
-                if (drawObject.ObjectType != CommonEnums.eShape.Line)
-                {
-                    return false;
-                }
-                if (drawObject2.ObjectType != CommonEnums.eShape.Line)
-                {
-                    return false;
-                }
-                if (drawObject == drawObject2)
-                {
-                    return false;
-                }
-                if (AreLinesParallel(drawObject.ShapeParam as LineParameter, drawObject2.ShapeParam as LineParameter))
-                {
-                    _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("LINES_ARE_PARALLEL"), CommonFunction.GetUIMessage("ANGULAR_DIMENSION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
-                    return false;
-                }
-                return true;
+                return false;
             }
-            return false;
+            if (AreLinesParallel(firstLine, secondLine))
+            {
+                _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("LINES_ARE_PARALLEL"), CommonFunction.GetUIMessage("ANGULAR_DIMENSION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+                return false;
+            }
+            return true;
         }
 
         private static bool AreLinesParallel(LineParameter targetLineParameter1, LineParameter targetLineParameter2)
@@ -422,13 +404,13 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private void Method_12(UnitPoint unitPoint_4)
         {
-            if (!Method10())
+            if (idrawObject_0 is not IDrawObject firstOwner || idrawObject_1 is not IDrawObject secondOwner || !Method10())
             {
                 Method17();
                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                 return;
             }
-            AngularDimensionParameter angularDimensionParameter = new(unitPoint_4, idrawObject_0, idrawObject_2, idrawObject_1, idrawObject_3);
+            AngularDimensionParameter angularDimensionParameter = new(unitPoint_4, firstOwner, idrawObject_2, secondOwner, idrawObject_3);
             CompositeDimensionTool dimesion = AngularDimensionTool.GetDimesion(angularDimensionParameter);
             if (dimesion != null)
             {
@@ -443,8 +425,9 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private CompositeDimensionTool? Method13(UnitPoint unitPoint_4)
         {
-            CompositeDimensionTool dimesion = AngularDimensionTool.GetDimesion(new AngularDimensionParameter(unitPoint_4, idrawObject_0, idrawObject_2, idrawObject_1, idrawObject_3));
-            return dimesion ?? null;
+            return idrawObject_0 is IDrawObject firstOwner && idrawObject_1 is IDrawObject secondOwner
+                ? AngularDimensionTool.GetDimesion(new AngularDimensionParameter(unitPoint_4, firstOwner, idrawObject_2, secondOwner, idrawObject_3))
+                : null;
         }
 
         private bool Method14()
@@ -488,7 +471,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             if (IsPointChanged(step1, step1Point))
             {
                 IDrawObject? drawObject = null;
-                IDrawObject drawingObjectToMeasure = GetDrawingObjectToMeasure(step1Point, CurrentCanvas);
+                IDrawObject? drawingObjectToMeasure = GetDrawingObjectToMeasure(step1Point, CurrentCanvas);
                 if (drawingObjectToMeasure != null && drawingObjectToMeasure.ObjectType != CommonEnums.eShape.Line)
                 {
                     drawObject = GetChildDrawingObject(step1Point, drawingObjectToMeasure, CurrentCanvas);
@@ -501,7 +484,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             if (IsPointChanged(step2, step2Point))
             {
                 IDrawObject? drawObject2 = null;
-                IDrawObject drawingObjectToMeasure2 = GetDrawingObjectToMeasure(step2Point, CurrentCanvas);
+                IDrawObject? drawingObjectToMeasure2 = GetDrawingObjectToMeasure(step2Point, CurrentCanvas);
                 if (drawingObjectToMeasure2 != null && drawingObjectToMeasure2.ObjectType != CommonEnums.eShape.Line)
                 {
                     drawObject2 = GetChildDrawingObject(step2Point, drawingObjectToMeasure2, CurrentCanvas);
@@ -527,14 +510,14 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         public override bool ShowPropertyDialog()
         {
-            if (propertyDialog == null)
+            if (PropertyDialog == null)
             {
                 return false;
             }
             bool value;
-            if (!(value = propertyDialog.ShowModal()))
+            if (!(value = PropertyDialog.ShowModal()))
             {
-                if (!propertyDialog.IsHidden && propertyDialog.ResumeEmbedded == null)
+                if (!PropertyDialog.IsHidden && PropertyDialog.ResumeEmbedded == null)
                 {
                     ResetCommandAndData();
                 }
@@ -554,28 +537,36 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         public void UpdateDimensionToolAndParameter()
         {
-            LocalDimensionInputParameter = GetDataFromPropertyDialog();
+            if (!TryReadDimensionInput())
+            {
+                return;
+            }
+
             _ = UpdateLocalMemberIfParameterChanged(Step1Point, Step2Point, Step3Point, LocalDimensionInputParameter);
             if (Method14())
             {
-                newDimensionTool = Method13(Step3Point);
-                if (newDimensionTool != null)
+                NewDimensionTool = Method13(Step3Point);
+                if (NewDimensionTool != null)
                 {
-                    UpdateDimensionPointsOnly(newDimensionTool, Step1Point, Step2Point, Step3Point);
-                    SetUpdatedParameter(newDimensionTool);
+                    UpdateDimensionPointsOnly(NewDimensionTool, Step1Point, Step2Point, Step3Point);
+                    SetUpdatedParameter(NewDimensionTool);
                 }
             }
         }
 
         public override void UpdateRuntimeDimensionTool()
         {
-            LocalDimensionInputParameter = GetDataFromPropertyDialog();
+            if (!TryReadDimensionInput())
+            {
+                return;
+            }
+
             if (UpdateLocalMemberIfParameterChanged(Step1Point, Step2Point, Step3Point, LocalDimensionInputParameter) && Method14())
             {
-                newDimensionTool = Method13(Step3Point);
-                if (newDimensionTool != null)
+                NewDimensionTool = Method13(Step3Point);
+                if (NewDimensionTool != null)
                 {
-                    CurrentCanvas.NewDrawingObject = newDimensionTool;
+                    CurrentCanvas.NewDrawingObject = NewDimensionTool;
                 }
             }
         }

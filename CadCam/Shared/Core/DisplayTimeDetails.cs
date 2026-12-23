@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.CAM.Reports;
 using System;
 using System.Runtime.CompilerServices;
 

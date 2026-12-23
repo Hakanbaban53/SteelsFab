@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Reports
 {
     public class NestingReport
     {

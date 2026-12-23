@@ -1,5 +1,5 @@
 using SteelsCAM.CadCam.CAD.Commands;
-using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
+using SteelsCAM.CadCam.CAD.Input.InputParamClasses;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property;
 using SteelsCAM.CadCam.Shared.Commands;

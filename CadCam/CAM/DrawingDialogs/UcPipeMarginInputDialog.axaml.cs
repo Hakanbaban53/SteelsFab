@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class UcPipeMarginInputDialog : PropertyDialogPanel
     {
         [field: CompilerGenerated]
-        private SheetMargins SheetMargins
+        private SheetMargins? SheetMargins
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -38,12 +38,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (tbLeft.Name == controlName)
             {
                 propertyName = tbLeft.Text;
-                propertyDescription = Resources["EnterChunkMargin"].ToString();
+                propertyDescription = DialogHelper.FindLocalizedResource(this, "EnterChunkMargin");
             }
             else if (tbRight.Name == controlName)
             {
                 propertyName = tbRight.Text;
-                propertyDescription = Resources["EnterEdgeMargin"].ToString();
+                propertyDescription = DialogHelper.FindLocalizedResource(this, "EnterEdgeMargin");
             }
             SetDescription(propertyName, propertyDescription);
         }

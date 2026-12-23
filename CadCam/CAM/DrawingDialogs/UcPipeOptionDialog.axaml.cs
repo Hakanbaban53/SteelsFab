@@ -366,7 +366,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             else
             {
-                DataValidationErrors.SetErrors(txtPipeSheetWidth, [LocalizedText.Get("Common.InvalidText")]);
+                DataValidationErrors.SetErrors(txtPipeSheetWidth, [LocalizedText.GetRequired("Common.InvalidText")]);
             }
         }
 

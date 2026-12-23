@@ -1,15 +1,15 @@
 using System.Collections.Generic;
 using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
+namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
 {
     public class ArcInputParameter : ShapeEditInputParameters
     {
-        protected UnitPoint mCenterPoint;
+        private UnitPoint mCenterPoint;
 
-        protected UnitPoint mStartPoint = new(0.0, 0.0);
+        private UnitPoint mStartPoint = new(0.0, 0.0);
 
-        protected UnitPoint mEndPoint = new(0.0, 0.0);
+        private UnitPoint mEndPoint = new(0.0, 0.0);
         private double mStartAngle;
 
         private double mEndAngle;
@@ -122,7 +122,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             set
             {
                 mStartPoint = new UnitPoint(value, mStartPoint.YWhole);
-                mStartAngle = GetStartAngle();
+                mStartAngle = CalculateStartAngle();
             }
         }
 
@@ -134,7 +134,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             set
             {
                 mStartPoint = new UnitPoint(mStartPoint.XWhole, value);
-                mStartAngle = GetStartAngle();
+                mStartAngle = CalculateStartAngle();
             }
         }
 
@@ -146,7 +146,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             set
             {
                 mEndPoint = new UnitPoint(value, mEndPoint.YWhole);
-                mEndAngle = GetEndAngle();
+                mEndAngle = CalculateEndAngle();
             }
         }
 
@@ -158,7 +158,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             set
             {
                 mEndPoint = new UnitPoint(mEndPoint.XWhole, value);
-                mEndAngle = GetEndAngle();
+                mEndAngle = CalculateEndAngle();
             }
         }
 
@@ -239,7 +239,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             }
         }
 
-        public double GetStartAngle()
+        private double CalculateStartAngle()
         {
             UnitPoint unitPoint = new(Xc, Yc);
             UnitPoint unitPoint2 = new(Xs, Ys);
@@ -253,7 +253,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             return mStartAngle;
         }
 
-        public double GetEndAngle()
+        private double CalculateEndAngle()
         {
             UnitPoint unitPoint = new(Xc, Yc);
             UnitPoint unitPoint2 = new(Xs, Ys);
@@ -317,7 +317,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             Direction = mStartAngle > mEndAngle ? CommonEnums.eArc3PDirection.kCW : CommonEnums.eArc3PDirection.kCCW;
         }
 
-        public override void UpdateOriginalObjects(List<IDrawObject> shapesToUpdate)
+        public override void UpdateOriginalObjects(IReadOnlyList<IDrawObject> shapesToUpdate)
         {
             System.ArgumentNullException.ThrowIfNull(shapesToUpdate);
             foreach (IDrawObject item in shapesToUpdate)

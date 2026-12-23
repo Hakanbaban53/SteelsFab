@@ -153,7 +153,10 @@ namespace SteelsCAM.CadCam
                 {
                     targetChildObject2 = ShapeHelper.GetChildDrawingObject(AngularDimensionParameter.Step2point, drawingObjectToMeasure2);
                 }
-                AngularDimensionParameter.UpdateParametersForImportedDimension(drawingObjectToMeasure, targetChildObject, drawingObjectToMeasure2, targetChildObject2);
+                if (drawingObjectToMeasure != null && drawingObjectToMeasure2 != null)
+                {
+                    AngularDimensionParameter.UpdateParametersForImportedDimension(drawingObjectToMeasure, targetChildObject, drawingObjectToMeasure2, targetChildObject2);
+                }
             }
             catch (Exception)
             {

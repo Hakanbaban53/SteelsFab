@@ -3,7 +3,7 @@ using System.Linq;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Reports
 {
     public static class PdfImageHelper
     {

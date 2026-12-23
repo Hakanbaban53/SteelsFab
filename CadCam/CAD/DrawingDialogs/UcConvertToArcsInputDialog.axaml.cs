@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class UcConvertToArcsInputDialog : PropertyDialogPanel
     {
         [field: CompilerGenerated]
-        private ConvertToArcsInputParam ConvertToArcsInputParam
+        private ConvertToArcsInputParam? ConvertToArcsInputParam
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -35,46 +35,46 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (tbNodesNumber.Name == controlName)
             {
                 propertyName = tbNodesNumber.Text;
-                text = Resources["NodesNumberDesc"].ToString();
+                text = DialogHelper.FindLocalizedResource(this, "NodesNumberDesc");
             }
             else if (tbContoursNumber.Name == controlName)
             {
                 propertyName = tbContoursNumber.Text;
-                text = Resources["ContoursNymberDesc"].ToString();
+                text = DialogHelper.FindLocalizedResource(this, "ContoursNymberDesc");
             }
             else if (tbTolerance.Name == controlName)
             {
                 propertyName = tbTolerance.Text;
-                text = Resources["ToleranceDesc"].ToString();
+                text = DialogHelper.FindLocalizedResource(this, "ToleranceDesc");
             }
             else if (tbLines.Name == controlName)
             {
                 propertyName = tbLines.Text;
-                text = Resources["LinesDesc"].ToString();
+                text = DialogHelper.FindLocalizedResource(this, "LinesDesc");
             }
             else if (tbArcs.Name == controlName)
             {
                 propertyName = tbArcs.Text;
-                text = Resources["ArcsDesc"].ToString();
+                text = DialogHelper.FindLocalizedResource(this, "ArcsDesc");
             }
             else if (tbPolylines.Name == controlName)
             {
                 propertyName = tbPolylines.Text;
-                text = Resources["PolylinesDesc"].ToString();
+                text = DialogHelper.FindLocalizedResource(this, "PolylinesDesc");
             }
             else if (tbSplines.Name == controlName)
             {
                 propertyName = tbSplines.Text;
-                text = Resources["SplinesDesc"].ToString();
+                text = DialogHelper.FindLocalizedResource(this, "SplinesDesc");
             }
             else if (tbTotalVector.Name == controlName)
             {
                 propertyName = tbTotalVector.Text;
-                text = Resources["TotalVectorDesc"].ToString();
+                text = DialogHelper.FindLocalizedResource(this, "TotalVectorDesc");
             }
             if (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.INCH)
             {
-                text = text.Replace("0.5mm", "0.02 INCH", System.StringComparison.Ordinal);
+                text = text?.Replace("0.5mm", "0.02 INCH", System.StringComparison.Ordinal);
             }
             SetDescription(propertyName, text);
         }

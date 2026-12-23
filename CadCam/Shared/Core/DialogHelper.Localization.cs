@@ -16,6 +16,11 @@ namespace SteelsCAM.CadCam
             }
         }
 
+        internal static string? FindLocalizedResource(Control control, string key)
+        {
+            return control.Resources.TryGetResource(key, control.ActualThemeVariant, out object? value) ? value as string : null;
+        }
+
         internal static void ReportInvalidNumber(TextBox input)
         {
             input.Classes.Set("invalid", true);

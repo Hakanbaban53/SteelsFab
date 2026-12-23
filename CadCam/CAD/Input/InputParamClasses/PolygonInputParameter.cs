@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
+namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
 {
     public class PolygonInputParameter : ShapeEditInputParameters
     {
@@ -57,7 +57,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             Sides = polyParam.Sides;
         }
 
-        public override void UpdateOriginalObjects(List<IDrawObject> shapesToUpdate)
+        public override void UpdateOriginalObjects(IReadOnlyList<IDrawObject> shapesToUpdate)
         {
             ArgumentNullException.ThrowIfNull(shapesToUpdate);
             foreach (IDrawObject item in shapesToUpdate)

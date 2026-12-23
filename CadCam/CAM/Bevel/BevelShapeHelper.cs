@@ -1319,12 +1319,26 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        public static bool IsSameBevelData(IBevel ibevel0, IBevel ibevel1)
+        public static bool IsSameBevelData(IBevel? ibevel0, IBevel? ibevel1)
         {
-            return (!Smethod28(ibevel0) && !Smethod28(ibevel1)) || ((!Smethod28(ibevel0) || Smethod28(ibevel1)) && (Smethod28(ibevel0) || !Smethod28(ibevel1)) && ((ibevel0.TopAngle == ibevel1.TopAngle && ibevel0.BottomAngle == ibevel1.BottomAngle && ibevel0.BottomHeight == ibevel1.BottomHeight && ibevel0.TopHeight == ibevel1.TopHeight && ibevel0.SideHeight == ibevel1.SideHeight) || (ibevel0.BottomAngle != 0.0 && ibevel1.BottomAngle != 0.0 && ibevel0.BottomAngle == ibevel1.BottomAngle && ibevel0.BottomHeight != 0.0 && ibevel1.BottomHeight != 0.0 && ibevel0.BottomHeight == ibevel1.BottomHeight && ibevel0.SideHeight == ibevel1.SideHeight) || (ibevel0.TopAngle != 0.0 && ibevel1.TopAngle != 0.0 && ibevel0.TopAngle == ibevel1.TopAngle && ibevel0.TopHeight != 0.0 && ibevel1.TopHeight != 0.0 && ibevel0.TopHeight == ibevel1.TopHeight && ibevel0.SideHeight == ibevel1.SideHeight)));
+            if (ibevel0 is null || ibevel1 is null)
+            {
+                return !Smethod28(ibevel0) && !Smethod28(ibevel1);
+            }
+
+            bool firstHasBevel = Smethod28(ibevel0);
+            bool secondHasBevel = Smethod28(ibevel1);
+            return firstHasBevel == secondHasBevel && (!firstHasBevel ||
+                (ibevel0.SideHeight == ibevel1.SideHeight &&
+                 ((ibevel0.TopAngle == ibevel1.TopAngle && ibevel0.BottomAngle == ibevel1.BottomAngle &&
+                    ibevel0.BottomHeight == ibevel1.BottomHeight && ibevel0.TopHeight == ibevel1.TopHeight) ||
+                  (ibevel0.BottomAngle != 0.0 && ibevel0.BottomAngle == ibevel1.BottomAngle &&
+                    ibevel0.BottomHeight != 0.0 && ibevel0.BottomHeight == ibevel1.BottomHeight) ||
+                  (ibevel0.TopAngle != 0.0 && ibevel0.TopAngle == ibevel1.TopAngle &&
+                    ibevel0.TopHeight != 0.0 && ibevel0.TopHeight == ibevel1.TopHeight))));
         }
 
-        private static bool Smethod28(IBevel ibevel_0)
+        private static bool Smethod28(IBevel? ibevel_0)
         {
             return ibevel_0 != null && (ibevel_0.TopHeight > 0.0 || ibevel_0.BottomHeight > 0.0);
         }

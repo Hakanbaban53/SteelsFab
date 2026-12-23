@@ -109,7 +109,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             });
         }
 
-        private void Method_1(ICanvas icanvas_0)
+        private void Method_1(CommonCanvas icanvas_0)
         {
             List<ErrorTool> list = [.. icanvas_0.DataModel.BackgroundLayer.Objects.OfType<ErrorTool>()];
             List<IDrawObject> list2 = [.. icanvas_0.DataModel.ActiveDrawingObjects.Where(idrawObject_0 => !idrawObject_0.IsSelected)];
@@ -608,7 +608,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 for (int num2 = 0; num2 < list2.Count; num2++)
                 {
                     IDrawObject idrawObject_1 = list2[num2];
-                    if (num == 0 && idrawObject_0.ObjectType == idrawObject_1.ObjectType && list3.All(unitPoint_0 => Smethod9(idrawObject_1, unitPoint_0, double_5)))
+                    if (num == 0 && idrawObject_0.ObjectType == idrawObject_1.ObjectType && list3.All(unitPoint_0 => ShapeHelper.IsPointOnGeometry(idrawObject_1, unitPoint_0, double_5)))
                     {
                         UnitPoint unitPoint2 = idrawObject_1.ShapeParam.Points.First();
                         UnitPoint unitPoint3 = idrawObject_1.ShapeParam.Points.Last();
@@ -619,7 +619,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                             continue;
                         }
                         UnitPoint unitPoint6 = LineHelper.LineMidpointWhole(list3[0], list3[1]);
-                        if (Smethod9(idrawObject_1, unitPoint6, double_5))
+                        if (ShapeHelper.IsPointOnGeometry(idrawObject_1, unitPoint6, double_5))
                         {
                             flag = false;
                             IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.PolygonUsingInputDialog, new PolygonParameter(unitPoint6, ErrorToolDimension.GetToolLength(), 3));
@@ -635,10 +635,10 @@ namespace SteelsCAM.CadCam.Shared.Commands
                             break;
                         }
                     }
-                    if (Smethod9(idrawObject_1, unitPoint, double_5))
+                    if (ShapeHelper.IsPointOnGeometry(idrawObject_1, unitPoint, double_5))
                     {
                         UnitPoint[] polylinePoints = idrawObject_1.GetPolylinePoints(isAllPoints: false);
-                        if (!polylinePoints.First().EqualsInPrecision(unitPoint, 1.0) && !polylinePoints.Last().EqualsInPrecision(unitPoint, 1.0) && polylinePoints.Any(unitPoint_0 => Smethod9(idrawObject_0, unitPoint_0, double_5)))
+                        if (!polylinePoints.First().EqualsInPrecision(unitPoint, 1.0) && !polylinePoints.Last().EqualsInPrecision(unitPoint, 1.0) && polylinePoints.Any(unitPoint_0 => ShapeHelper.IsPointOnGeometry(idrawObject_0, unitPoint_0, double_5)))
                         {
                             flag = false;
                             IDrawObject drawObject2 = ShapeFactory.CreateShape(CommonEnums.eShape.PolygonUsingInputDialog, new PolygonParameter(unitPoint, ErrorToolDimension.GetToolLength(), 3));
@@ -663,7 +663,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             return list;
         }
 
-        private static IEnumerable<IDrawObject> Smethod8(UnitPoint unitPoint_1)
+        private static List<IDrawObject> Smethod8(UnitPoint unitPoint_1)
         {
             double toolLength = ErrorToolDimension.GetToolLength();
             UnitPoint p = unitPoint_1 - new UnitPoint(toolLength, toolLength);
@@ -676,60 +676,6 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p3, p4)),
             ];
             return list;
-        }
-
-        private static bool Smethod9(IDrawObject idrawObject_0, UnitPoint unitPoint_1, double double_4)
-        {
-            bool result = false;
-            switch (idrawObject_0)
-            {
-                case { ObjectType: CommonEnums.eShape.Curve }:
-                    result = ArcHelper.IsPointOnCurve(idrawObject_0.ShapeParam as CurveParameter, unitPoint_1, double_4);
-                    break;
-                case { ObjectType: CommonEnums.eShape.Line }:
-                    result = LineHelper.IsPointInLine(idrawObject_0.ShapeParam as LineParameter, unitPoint_1, double_4);
-                    break;
-                case { ObjectType: CommonEnums.eShape.Circle }:
-                    {
-                        CircleParameter? circleParameter = idrawObject_0.ShapeParam as CircleParameter;
-                        result = CircleHelper.IsPointInCircle(circleParameter.CenterPoint, circleParameter.Radius, unitPoint_1, double_4);
-                        break;
-                    }
-                case { ObjectType: CommonEnums.eShape.Arc }:
-                    result = ArcHelper.IsPointOnArc(idrawObject_0.ShapeParam as ArcParameter, unitPoint_1, double_4);
-                    break;
-                case { ObjectType: CommonEnums.eShape.Ellipse }:
-                    result = EllipseHelper.IsPointOnEllipse(idrawObject_0.ShapeParam as EllipseParameter, unitPoint_1, double_4);
-                    break;
-                case PolyLineTool polyLine when polyLine.ObjectType == CommonEnums.eShape.PolyLine:
-                    {
-                        List<UnitPoint> polylinePoints = polyLine.PolyLineParam.PolylinePoints;
-                        for (int j = 0; j < polylinePoints.Count - 1; j++)
-                        {
-                            if (result = LineHelper.IsPointInLine(polylinePoints[j], polylinePoints[j + 1], unitPoint_1, double_4))
-                            {
-                                break;
-                            }
-                        }
-                        break;
-                    }
-                case PolygonTool polygon when polygon.ObjectType == CommonEnums.eShape.Polygon:
-                    {
-                        List<UnitPoint> polygonPoints = polygon.PolygonParam.PolygonPoints;
-                        int num = polygonPoints.Count - 1;
-                        for (int i = 0; i < num; i++)
-                        {
-                            if (result = LineHelper.IsPointInLine(polygonPoints[i], (i == num) ? polygonPoints[0] : polygonPoints[i + 1], unitPoint_1, double_4))
-                            {
-                                break;
-                            }
-                        }
-                        break;
-                    }
-                default:
-                    break;
-            }
-            return result;
         }
 
         private static List<IDrawObject> Smethod10(IEnumerable<IDrawObject> ienumerable_0)
@@ -1098,11 +1044,11 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 }
                 list.Add(list2);
             }
-            _ = list.RemoveAll(list3 => list3.Count == 1 && list3[0].ObjectType == CommonEnums.eShape.Line && (list3[0].ShapeParam as LineParameter).Length - double_4 <= 0.0);
+            _ = list.RemoveAll(list3 => list3.Count == 1 && list3[0] is { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line } && line.Length - double_4 <= 0.0);
             return list;
         }
 
-        private bool Method8(ICanvas icanvas_0, double double_4)
+        private bool Method8(CommonCanvas icanvas_0, double double_4)
         {
             try
             {

@@ -55,7 +55,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 option.Key == CommonEnums.FileExtension.IMAGE))];
             if (fileSystemOnly && filters.Count > 1)
             {
-                filters.Insert(0, new FileTypeOption(LocalizedText.Get("FileDialog.SupportedFiles"),
+                filters.Insert(0, new FileTypeOption(LocalizedText.GetRequired("FileDialog.SupportedFiles"),
                     string.Join("|", filters.Select(option => option.Pattern))));
             }
 

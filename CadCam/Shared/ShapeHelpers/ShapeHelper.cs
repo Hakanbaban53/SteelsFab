@@ -1012,15 +1012,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return result3;
         }
 
-        public static void ResolveLoops(ref List<IDrawObject> list0)
+        private static void ResolveLoops(ref List<IDrawObject> list0)
         {
             List<IDrawObject> list = [];
             ArgumentNullException.ThrowIfNull(list0);
             foreach (IDrawObject item in list0)
             {
-                if (item.ObjectType == CommonEnums.eShape.Curve)
+                if (item is { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter curveParameter })
                 {
-                    CurveParameter? curveParameter = item.ShapeParam as CurveParameter;
                     double num = Math.Abs(curveParameter.SweepAngle % 360.0);
                     if (num is 0.0 or > 359.5)
                     {
@@ -1030,78 +1029,21 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 list.Add(item);
             }
             list0 = list;
-            LineTool? lineTool = null;
-            CurveTool? curveTool = null;
-            LineTool? lineTool2 = null;
-            CurveTool? curveTool2 = null;
             bool flag = false;
-            CommonEnums.eShape eShape = CommonEnums.eShape.Line;
-            HitUtil.ResolveIntersectionStatus resolveIntersectionStatus = HitUtil.ResolveIntersectionStatus.NonIntersecting;
             UnitPoint unitPoint_ = UnitPoint.Empty;
             UnitPoint unitPoint_2 = UnitPoint.Empty;
-            List<UnitPoint> list2 = [];
             for (int i = 0; i < list0.Count - 1; i++)
             {
-                int num2 = (i + 1) % list0.Count;
-                IDrawObject drawObject = list0[i];
-                switch (drawObject)
-                {
-                    case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
-                        curveTool = curve;
-                        eShape = CommonEnums.eShape.Curve;
-                        break;
-                    case { ObjectType: CommonEnums.eShape.Line }:
-                        lineTool = drawObject as LineTool;
-                        eShape = CommonEnums.eShape.Line;
-                        break;
-                    default:
-                        break;
-                }
-                for (int j = num2; j < list0.Count; j++)
+                IDrawObject first = list0[i];
+                for (int j = i + 1; j < list0.Count; j++)
                 {
                     flag = false;
-                    IDrawObject drawObject2 = list0[j];
-                    switch (eShape)
-                    {
-                        case CommonEnums.eShape.Line:
-                            resolveIntersectionStatus = HitUtil.IsIntersectsWithLine(lineTool, drawObject2, ref unitPoint_, ref unitPoint_2, CommonConstants.ResolveTolerance);
-                            break;
-                        case CommonEnums.eShape.Curve:
-                            resolveIntersectionStatus = HitUtil.IsIntersectsWithCurve(curveTool, drawObject2, ref unitPoint_, ref unitPoint_2, CommonConstants.ResolveTolerance);
-                            break;
-                        case CommonEnums.eShape.Circle or CommonEnums.eShape.Arc or CommonEnums.eShape.Rectangle or
-                            CommonEnums.eShape.Ellipse or CommonEnums.eShape.PolyLine or CommonEnums.eShape.Polygon or
-                            CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or
-                            CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CAMShape or
-                            CommonEnums.eShape.CuttingTool or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or
-                            CommonEnums.eShape.BezierCurve or CommonEnums.eShape.PolyBezierCurve or
-                            CommonEnums.eShape.Remnant or CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or
-                            CommonEnums.eShape.Spline or CommonEnums.eShape.MText or
-                            CommonEnums.eShape.RectangleUsingHeightWidth or
-                            CommonEnums.eShape.RectangleUsingStartPointEndPoint or
-                            CommonEnums.eShape.LineUsingInputDialog or CommonEnums.eShape.CircleUsingInputDialog or
-                            CommonEnums.eShape.PolygonUsingInputDialog or
-                            CommonEnums.eShape.EllipseUsingInputDialog or CommonEnums.eShape.ErrorTool or
-                            CommonEnums.eShape.Point or CommonEnums.eShape.Oval or CommonEnums.eShape.RadiusSlot or
-                            CommonEnums.eShape.CommonCutGuide or CommonEnums.eShape.CommonCutLeadGuide or
-                            CommonEnums.eShape.CommonCutLeadDirectionGuide or CommonEnums.eShape.JoinTool or
-                            CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
-                            CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or
-                            CommonEnums.eShape.Image or CommonEnums.eShape.TextMark:
-                        default:
-                            break;
-                    }
+                    IDrawObject second = list0[j];
+                    HitUtil.ResolveIntersectionStatus resolveIntersectionStatus =
+                        HitUtil.GetContourIntersection(first, second, ref unitPoint_, ref unitPoint_2);
                     if (resolveIntersectionStatus != HitUtil.ResolveIntersectionStatus.NonIntersecting && Smethod5(list0, unitPoint_, unitPoint_2))
                     {
                         return;
-                    }
-                    if (drawObject2.ObjectType == CommonEnums.eShape.Line)
-                    {
-                        lineTool2 = (LineTool)drawObject2;
-                    }
-                    else if (drawObject2.ObjectType == CommonEnums.eShape.Curve)
-                    {
-                        curveTool2 = (CurveTool)drawObject2;
                     }
                     switch (resolveIntersectionStatus)
                     {
@@ -1123,22 +1065,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         case HitUtil.ResolveIntersectionStatus.Overlaps:
                             if (Smethod7(list0, i, j))
                             {
-                                if (drawObject.ObjectType == CommonEnums.eShape.Line)
-                                {
-                                    lineTool.LineParam.EndPoint = unitPoint_;
-                                }
-                                else if (drawObject.ObjectType == CommonEnums.eShape.Curve)
-                                {
-                                    curveTool.CurveParam.EndPoint = unitPoint_;
-                                }
-                                if (drawObject2.ObjectType == CommonEnums.eShape.Line)
-                                {
-                                    lineTool2.LineParam.StartPoint = unitPoint_;
-                                }
-                                else if (drawObject2.ObjectType == CommonEnums.eShape.Curve)
-                                {
-                                    curveTool2.CurveParam.StartPoint = unitPoint_;
-                                }
+                                SetContourEndpoint(first, unitPoint_, atStart: false);
+                                SetContourEndpoint(second, unitPoint_, atStart: true);
                                 for (int k = i + 1; k < j; k++)
                                 {
                                     list0.RemoveAt(i + 1);
@@ -1146,29 +1074,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             }
                             else
                             {
-                                if (drawObject.ObjectType == CommonEnums.eShape.Line)
-                                {
-                                    lineTool.LineParam.StartPoint = unitPoint_;
-                                }
-                                else if (drawObject.ObjectType == CommonEnums.eShape.Curve)
-                                {
-                                    curveTool.CurveParam.StartPoint = unitPoint_;
-                                }
-                                if (drawObject2.ObjectType == CommonEnums.eShape.Line)
-                                {
-                                    lineTool2.LineParam.EndPoint = unitPoint_;
-                                }
-                                else if (drawObject2.ObjectType == CommonEnums.eShape.Curve)
-                                {
-                                    curveTool2.CurveParam.EndPoint = unitPoint_;
-                                }
+                                SetContourEndpoint(first, unitPoint_, atStart: true);
+                                SetContourEndpoint(second, unitPoint_, atStart: false);
                                 if (i == 0 && j == list0.Count - 1)
                                 {
                                     break;
                                 }
                                 Smethod_6(list0, i, j);
                             }
-                            list2.Add(unitPoint_);
                             flag = true;
                             break;
                     }
@@ -1178,6 +1091,75 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     i = -1;
                 }
+            }
+        }
+
+        private static IDrawObject OrientExistingBevelSegment(IDrawObject bevelSegment, IDrawObject sideSegment,
+            List<IDrawObject> referenceSegments, int index)
+        {
+            if (bevelSegment is ArcTool { ObjectType: CommonEnums.eShape.Arc } arc)
+            {
+                CurveTool bevelCurve = ArcHelper.ConvertArcToCurve(arc);
+                if (sideSegment is CurveTool { ObjectType: CommonEnums.eShape.Curve } sideCurve &&
+                    bevelCurve.CurveParam.Direction != sideCurve.CurveParam.Direction)
+                {
+                    bevelCurve.CurveParam.ChangeParameterOrder();
+                }
+                return bevelCurve;
+            }
+
+            if (bevelSegment is LineTool { ObjectType: CommonEnums.eShape.Line } bevelLine)
+            {
+                LineParameter? sideLine = null;
+                if (sideSegment is LineTool { ObjectType: CommonEnums.eShape.Line } line)
+                {
+                    sideLine = line.LineParam;
+                }
+                else if (sideSegment is CurveTool { ObjectType: CommonEnums.eShape.Curve } sideCurve)
+                {
+                    sideLine = new LineParameter(sideCurve.CurveParam.StartPoint, sideCurve.CurveParam.EndPoint);
+                    if (referenceSegments[index] is CurveTool reference)
+                    {
+                        LineTool replacement = LineTool.GetLine(new LineParameter(reference.CurveParam.StartPoint, reference.CurveParam.EndPoint));
+                        AssignExistingObjectId(reference, replacement);
+                        referenceSegments[index] = replacement;
+                    }
+                }
+                if (sideLine != null && !bevelLine.LineParam.Angle.Round().Equals(sideLine.Angle.Round()))
+                {
+                    bevelLine.LineParam.ChangeParameterOrder();
+                }
+            }
+
+            return bevelSegment;
+        }
+
+        internal static void SetContourEndpoint(IDrawObject shape, UnitPoint point, bool atStart)
+        {
+            switch (shape)
+            {
+                case LineTool { ObjectType: CommonEnums.eShape.Line } line:
+                    if (atStart)
+                    {
+                        line.LineParam.StartPoint = point;
+                    }
+                    else
+                    {
+                        line.LineParam.EndPoint = point;
+                    }
+                    break;
+                case CurveTool { ObjectType: CommonEnums.eShape.Curve } curve:
+                    if (atStart)
+                    {
+                        curve.CurveParam.StartPoint = point;
+                    }
+                    else
+                    {
+                        curve.CurveParam.EndPoint = point;
+                    }
+                    break;
+                default:
+                    break;
             }
         }
 
@@ -1547,7 +1529,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 list_[num].ShapeParam = curveParameter_;
                                 break;
                             }
-                            LineTool lineTool = (LineTool)(list_[num] = ArcHelper.GetTangentLineAtBisectorAngle(list[num] as CurveTool));
+                            LineTool lineTool = (LineTool)(list_[num] = ArcHelper.GetTangentLineAtBisectorAngle((CurveTool)list[num]));
                             list[num] = lineTool.Clone();
                             num--;
                             break;
@@ -1752,7 +1734,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         CurveTool curveTool_2 = (CurveTool)ShapeFactory.CreateShape(CommonEnums.eShape.Curve, drawObject2.ShapeParam);
                         LineTool lineTool_4 = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, drawObject3.ShapeParam);
                         CurveParameter curveParameter = (CurveParameter)list_1[num].ShapeParam;
-                        list2 = (drawObject == null) ? MeetCurveLine(curveTool_2, lineTool_4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, curveParameter.EndPoint, eArc3PDirection_0) : MeetCurveLine(drawObject as CurveTool, lineTool_4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, curveParameter.EndPoint, eArc3PDirection_0);
+                        list2 = MeetCurveLine(drawObject as CurveTool ?? curveTool_2, lineTool_4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, curveParameter.EndPoint, eArc3PDirection_0);
                     }
                     else if (drawObject2.ObjectType == CommonEnums.eShape.Curve && drawObject3.ObjectType == CommonEnums.eShape.Curve)
                     {
@@ -2057,7 +2039,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 list2[num9].ShapeParam = curveParameter_2;
                                 break;
                             }
-                            LineTool lineTool = (LineTool)(list2[num9] = ArcHelper.GetTangentLineAtBisectorAngle(list7[num9] as CurveTool));
+                            LineTool lineTool = (LineTool)(list2[num9] = ArcHelper.GetTangentLineAtBisectorAngle((CurveTool)list7[num9]));
                             list7[num9] = lineTool.Clone();
                             num9--;
                             break;
@@ -2131,7 +2113,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         CurveTool curveTool_2 = (CurveTool)ShapeFactory.CreateShape(CommonEnums.eShape.Curve, drawObject6.ShapeParam);
                         LineTool lineTool_4 = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, drawObject7.ShapeParam);
                         CurveParameter curveParameter2 = (CurveParameter)list7[num10].ShapeParam;
-                        list8 = (drawObject5 == null) ? MeetCurveLine(curveTool_2, lineTool_4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, curveParameter2.EndPoint, eArc3PDirection) : MeetCurveLine(drawObject5 as CurveTool, lineTool_4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, curveParameter2.EndPoint, eArc3PDirection);
+                        list8 = MeetCurveLine(drawObject5 as CurveTool ?? curveTool_2, lineTool_4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, curveParameter2.EndPoint, eArc3PDirection);
                     }
                     else if (drawObject6.ObjectType == CommonEnums.eShape.Curve && drawObject7.ObjectType == CommonEnums.eShape.Curve)
                     {
@@ -2599,7 +2581,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         CurveTool curveTool_2 = (CurveTool)ShapeFactory.CreateShape(CommonEnums.eShape.Curve, drawObject7.ShapeParam);
                         LineTool lineTool_4 = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, drawObject8.ShapeParam);
                         CurveParameter curveParameter2 = (CurveParameter)list14[num14].ShapeParam;
-                        list15 = (drawObject6 == null) ? MeetCurveLine(curveTool_2, lineTool_4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, curveParameter2.EndPoint, eArc3PDirection) : MeetCurveLine(drawObject6 as CurveTool, lineTool_4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, curveParameter2.EndPoint, eArc3PDirection);
+                        list15 = MeetCurveLine(drawObject6 as CurveTool ?? curveTool_2, lineTool_4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, curveParameter2.EndPoint, eArc3PDirection);
                     }
                     else if (drawObject7.ObjectType == CommonEnums.eShape.Curve && drawObject8.ObjectType == CommonEnums.eShape.Curve)
                     {
@@ -3059,7 +3041,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         CurveTool curveTool_2 = (CurveTool)ShapeFactory.CreateShape(CommonEnums.eShape.Curve, drawObject7.ShapeParam);
                         LineTool lineTool_4 = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, drawObject8.ShapeParam);
                         CurveParameter curveParameter2 = (CurveParameter)list13[num14].ShapeParam;
-                        list14 = (drawObject6 == null) ? MeetCurveLine(curveTool_2, lineTool_4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, curveParameter2.EndPoint, eArc3PDirection) : MeetCurveLine(drawObject6 as CurveTool, lineTool_4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, curveParameter2.EndPoint, eArc3PDirection);
+                        list14 = MeetCurveLine(drawObject6 as CurveTool ?? curveTool_2, lineTool_4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, curveParameter2.EndPoint, eArc3PDirection);
                     }
                     else if (drawObject7.ObjectType == CommonEnums.eShape.Curve && drawObject8.ObjectType == CommonEnums.eShape.Curve)
                     {
@@ -4560,44 +4542,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             case BevelCuttingType.Top:
                                 if (!bevel.OffsetTopBevel)
                                 {
-                                    if (list_2[num2].BevelObjects.TopBevelObject != null)
+                                    if (list_2[num2].BevelObjects.TopBevelObject is { } bevelSegment)
                                     {
-                                        IDrawObject drawObject6 = list_2[num2].BevelObjects.TopBevelObject;
-                                        if (drawObject6.ObjectType == CommonEnums.eShape.Arc)
-                                        {
-                                            CurveTool curveTool6 = ArcHelper.ConvertArcToCurve(drawObject6 as ArcTool);
-                                            drawObject6 = curveTool6;
-                                            if (list_2[num2].ObjectType == CommonEnums.eShape.Curve)
-                                            {
-                                                CurveTool? curveTool7 = list_2[num2] as CurveTool;
-                                                if (curveTool7.CurveParam.Direction != (drawObject6 as CurveTool).CurveParam.Direction)
-                                                {
-                                                    (drawObject6 as CurveTool).CurveParam.ChangeParameterOrder();
-                                                }
-                                            }
-                                        }
-                                        else if (drawObject6.ObjectType == CommonEnums.eShape.Line)
-                                        {
-                                            LineTool? lineTool3 = drawObject6 as LineTool;
-                                            LineTool? lineTool4 = null;
-                                            if (list_2[num2].ObjectType == CommonEnums.eShape.Line)
-                                            {
-                                                lineTool4 = list_2[num2] as LineTool;
-                                            }
-                                            else if (list_2[num2].ObjectType == CommonEnums.eShape.Curve)
-                                            {
-                                                CurveTool? curveTool8 = list_2[num2] as CurveTool;
-                                                lineTool4 = LineTool.GetLine(new LineParameter(curveTool8.CurveParam.StartPoint, curveTool8.CurveParam.EndPoint));
-                                                CurveTool? curveTool9 = list6[num2] as CurveTool;
-                                                LineTool line2 = LineTool.GetLine(new LineParameter(curveTool9.CurveParam.StartPoint, curveTool9.CurveParam.EndPoint));
-                                                AssignExistingObjectId(list6[num2], line2);
-                                                list6[num2] = line2;
-                                            }
-                                            if (lineTool4 != null && !lineTool3.LineParam.Angle.Round().Equals(lineTool4.LineParam.Angle.Round()))
-                                            {
-                                                (drawObject6 as LineTool).LineParam.ChangeParameterOrder();
-                                            }
-                                        }
+                                        IDrawObject drawObject6 = OrientExistingBevelSegment(bevelSegment, list_2[num2], list6, num2);
                                         drawObject6.ShapeParam.IsConvertedToNormal = list_2[num2].ShapeParam.IsConvertedToNormal;
                                         drawObject6.ShapeParam.IsGenerated = list_2[num2].ShapeParam.IsGenerated;
                                         drawObject6.ShapeParam.IsLastCut = list_2[num2].ShapeParam.IsLastCut;
@@ -4622,44 +4569,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             case BevelCuttingType.Bottom:
                                 if (!bevel.OffsetBottomBevel)
                                 {
-                                    if (list_2[num2].BevelObjects.BottomBevelObject != null)
+                                    if (list_2[num2].BevelObjects.BottomBevelObject is { } bevelSegment)
                                     {
-                                        IDrawObject drawObject5 = list_2[num2].BevelObjects.BottomBevelObject;
-                                        if (drawObject5.ObjectType == CommonEnums.eShape.Arc)
-                                        {
-                                            CurveTool curveTool2 = ArcHelper.ConvertArcToCurve(drawObject5 as ArcTool);
-                                            drawObject5 = curveTool2;
-                                            if (list_2[num2].ObjectType == CommonEnums.eShape.Curve)
-                                            {
-                                                CurveTool? curveTool3 = list_2[num2] as CurveTool;
-                                                if (curveTool3.CurveParam.Direction != (drawObject5 as CurveTool).CurveParam.Direction)
-                                                {
-                                                    (drawObject5 as CurveTool).CurveParam.ChangeParameterOrder();
-                                                }
-                                            }
-                                        }
-                                        else if (drawObject5.ObjectType == CommonEnums.eShape.Line)
-                                        {
-                                            LineTool? lineTool = drawObject5 as LineTool;
-                                            LineTool? lineTool2 = null;
-                                            if (list_2[num2].ObjectType == CommonEnums.eShape.Line)
-                                            {
-                                                lineTool2 = list_2[num2] as LineTool;
-                                            }
-                                            else if (list_2[num2].ObjectType == CommonEnums.eShape.Curve)
-                                            {
-                                                CurveTool? curveTool4 = list_2[num2] as CurveTool;
-                                                lineTool2 = LineTool.GetLine(new LineParameter(curveTool4.CurveParam.StartPoint, curveTool4.CurveParam.EndPoint));
-                                                CurveTool? curveTool5 = list6[num2] as CurveTool;
-                                                LineTool line = LineTool.GetLine(new LineParameter(curveTool5.CurveParam.StartPoint, curveTool5.CurveParam.EndPoint));
-                                                AssignExistingObjectId(list6[num2], line);
-                                                list6[num2] = line;
-                                            }
-                                            if (lineTool2 != null && !lineTool.LineParam.Angle.Round().Equals(lineTool2.LineParam.Angle.Round()))
-                                            {
-                                                (drawObject5 as LineTool).LineParam.ChangeParameterOrder();
-                                            }
-                                        }
+                                        IDrawObject drawObject5 = OrientExistingBevelSegment(bevelSegment, list_2[num2], list6, num2);
                                         drawObject5.ShapeParam.IsConvertedToNormal = list_2[num2].ShapeParam.IsConvertedToNormal;
                                         drawObject5.ShapeParam.IsGenerated = list_2[num2].ShapeParam.IsGenerated;
                                         drawObject5.ShapeParam.IsLastCut = list_2[num2].ShapeParam.IsLastCut;
@@ -4736,7 +4648,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                         break;
                                     }
                                     _ = list6[num2].ShapeParam;
-                                    LineTool tangentLineAtBisectorAngle = ArcHelper.GetTangentLineAtBisectorAngle(list6[num2] as CurveTool);
+                                    LineTool tangentLineAtBisectorAngle = ArcHelper.GetTangentLineAtBisectorAngle((CurveTool)list6[num2]);
                                     tangentLineAtBisectorAngle.FamilyId = list6[num2].FamilyId;
                                     AssignExistingObjectId(list6[num2], tangentLineAtBisectorAngle);
                                     list_2[num2] = tangentLineAtBisectorAngle;
@@ -4948,7 +4860,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             LineTool? lineTool8 = drawObject16.Clone() as LineTool;
                             AssignExistingObjectId(drawObject16, lineTool8);
                             CurveParameter curveParameter2 = (CurveParameter)list6[num5].ShapeParam;
-                            list8 = (drawObject13 == null) ? MeetBevelCurveLine(curveTool11, lineTool8, kerf, bool_4, curveParameter2.EndPoint, direction) : MeetBevelCurveLine(drawObject13 as CurveTool, lineTool8, kerf, bool_4, curveParameter2.EndPoint, direction);
+                            list8 = MeetBevelCurveLine(drawObject13 as CurveTool ?? curveTool11, lineTool8, kerf, bool_4, curveParameter2.EndPoint, direction);
                         }
                         else if (drawObject15.ObjectType == CommonEnums.eShape.Curve && drawObject16.ObjectType == CommonEnums.eShape.Curve)
                         {
@@ -5102,7 +5014,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                     LineTool? lineTool12 = drawObject21.Clone() as LineTool;
                                     AssignExistingObjectId(drawObject21, lineTool12);
                                     CurveParameter curveParameter4 = (CurveParameter)list6[num9].ShapeParam;
-                                    list9 = (drawObject19 == null) ? MeetBevelCurveLine(curveTool15, lineTool12, kerf2, bool_5, curveParameter4.EndPoint, direction) : MeetBevelCurveLine(drawObject19 as CurveTool, lineTool12, kerf2, bool_5, curveParameter4.EndPoint, direction);
+                                    list9 = MeetBevelCurveLine(drawObject19 as CurveTool ?? curveTool15, lineTool12, kerf2, bool_5, curveParameter4.EndPoint, direction);
                                 }
                                 else if (drawObject20.ObjectType == CommonEnums.eShape.Curve && drawObject21.ObjectType == CommonEnums.eShape.Curve)
                                 {
@@ -6058,7 +5970,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 break;
                             }
                             _ = list5[k].ShapeParam;
-                            LineTool tangentLineAtBisectorAngle = ArcHelper.GetTangentLineAtBisectorAngle(list5[k] as CurveTool);
+                            LineTool tangentLineAtBisectorAngle = ArcHelper.GetTangentLineAtBisectorAngle((CurveTool)list5[k]);
                             AssignExistingObjectId(list_2[k], tangentLineAtBisectorAngle);
                             list_2[k] = tangentLineAtBisectorAngle;
                             IDrawObject drawObject3 = tangentLineAtBisectorAngle.Clone();
@@ -6151,7 +6063,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         AssignExistingObjectId(drawObject8, lineTool4);
                         AssignExistingBevelObjects(drawObject8, lineTool4);
                         CurveParameter curveParameter = (CurveParameter)list5[num2].ShapeParam;
-                        list6 = (drawObject6 == null) ? MeetCurveLine(curveTool3, lineTool4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, curveParameter.EndPoint, eArc3PDirection) : MeetCurveLine(drawObject6 as CurveTool, lineTool4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, curveParameter.EndPoint, eArc3PDirection);
+                        list6 = MeetCurveLine(drawObject6 as CurveTool ?? curveTool3, lineTool4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, curveParameter.EndPoint, eArc3PDirection);
                     }
                     else if (drawObject7.ObjectType == CommonEnums.eShape.Curve && drawObject8.ObjectType == CommonEnums.eShape.Curve)
                     {
@@ -6274,7 +6186,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 drawObject.ShapeParam.ChangeParameterOrder();
                                 break;
                             case CommonEnums.eShape.Arc:
-                                drawObject = ArcHelper.ConvertArcToCurve(drawObject as ArcTool, bool0: true);
+                                drawObject = ArcHelper.ConvertArcToCurve((ArcTool)drawObject, bool0: true);
                                 break;
                             case CommonEnums.eShape.Circle or CommonEnums.eShape.Rectangle or
                                 CommonEnums.eShape.Ellipse or CommonEnums.eShape.PolyLine or
@@ -6446,7 +6358,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 break;
                             }
                             _ = list7[l].ShapeParam;
-                            LineTool tangentLineAtBisectorAngle = ArcHelper.GetTangentLineAtBisectorAngle(list7[l] as CurveTool);
+                            LineTool tangentLineAtBisectorAngle = ArcHelper.GetTangentLineAtBisectorAngle((CurveTool)list7[l]);
                             AssignExistingObjectId(list_[l], tangentLineAtBisectorAngle);
                             list_[l] = tangentLineAtBisectorAngle;
                             IDrawObject drawObject4 = tangentLineAtBisectorAngle.Clone();
@@ -6539,7 +6451,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         AssignExistingObjectId(drawObject9, lineTool4);
                         AssignExistingBevelObjects(drawObject9, lineTool4);
                         CurveParameter curveParameter = (CurveParameter)list7[num4].ShapeParam;
-                        list8 = (drawObject7 == null) ? MeetCurveLine(curveTool3, lineTool4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, curveParameter.EndPoint, eArc3PDirection) : MeetCurveLine(drawObject7 as CurveTool, lineTool4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, curveParameter.EndPoint, eArc3PDirection);
+                        list8 = MeetCurveLine(drawObject7 as CurveTool ?? curveTool3, lineTool4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, curveParameter.EndPoint, eArc3PDirection);
                     }
                     else if (drawObject8.ObjectType == CommonEnums.eShape.Curve && drawObject9.ObjectType == CommonEnums.eShape.Curve)
                     {
@@ -6656,7 +6568,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 drawObject.ShapeParam.ChangeParameterOrder();
                                 break;
                             case CommonEnums.eShape.Arc:
-                                drawObject = ArcHelper.ConvertArcToCurve(drawObject as ArcTool, bool0: true);
+                                drawObject = ArcHelper.ConvertArcToCurve((ArcTool)drawObject, bool0: true);
                                 break;
                             case CommonEnums.eShape.Circle or CommonEnums.eShape.Rectangle or
                                 CommonEnums.eShape.Ellipse or CommonEnums.eShape.PolyLine or
@@ -7000,7 +6912,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         AssignExistingObjectId(drawObject10, lineTool4);
                         AssignExistingBevelObjects(drawObject10, lineTool4);
                         CurveParameter curveParameter2 = (CurveParameter)list13[num11].ShapeParam;
-                        list14 = (drawObject8 == null) ? MeetCurveLine(curveTool3, lineTool4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, curveParameter2.EndPoint, eArc3PDirection) : MeetCurveLine(drawObject8 as CurveTool, lineTool4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, curveParameter2.EndPoint, eArc3PDirection);
+                        list14 = MeetCurveLine(drawObject8 as CurveTool ?? curveTool3, lineTool4, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, curveParameter2.EndPoint, eArc3PDirection);
                     }
                     else if (drawObject9.ObjectType == CommonEnums.eShape.Curve && drawObject10.ObjectType == CommonEnums.eShape.Curve)
                     {
@@ -7189,10 +7101,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     case CommonEnums.eShape.Arc2:
                     case CommonEnums.eShape.Arc3:
-                        drawObject2 = ArcHelper.ConvertArc3ToCurve(drawObject2 as Arc3Tool, bool0);
+                        drawObject2 = ArcHelper.ConvertArc3ToCurve((Arc3Tool)drawObject2, bool0);
                         goto default;
                     case CommonEnums.eShape.Arc:
-                        drawObject2 = ArcHelper.ConvertArcToCurve(drawObject2 as ArcTool, bool0);
+                        drawObject2 = ArcHelper.ConvertArcToCurve((ArcTool)drawObject2, bool0);
                         goto default;
                     case CommonEnums.eShape.Line or CommonEnums.eShape.Circle or CommonEnums.eShape.Ellipse or
                         CommonEnums.eShape.Polygon or CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or
@@ -7296,9 +7208,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 for (int num4 = 0; num4 < list7.Count; num4++)
                 {
-                    if (list7[num4].ObjectType == CommonEnums.eShape.Curve)
+                    if (list7[num4] is CurveTool { ObjectType: CommonEnums.eShape.Curve } curve)
                     {
-                        list7[num4] = ArcHelper.ConvertCurveToArc(list7[num4] as CurveTool, bool0);
+                        list7[num4] = ArcHelper.ConvertCurveToArc(curve, bool0);
                     }
                 }
                 CloseShapeTool closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromShapes(list7);
@@ -9666,7 +9578,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return false;
         }
 
-        internal static bool Smethod105(IDrawObject? shape, UnitPoint point, double tolerance)
+        internal static bool IsPointOnGeometry(IDrawObject? shape, UnitPoint point, double tolerance)
         {
             return shape switch
             {
@@ -9834,7 +9746,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             ArgumentNullException.ThrowIfNull(list0);
             foreach (IDrawObject item in list0)
             {
-                if (Smethod105(item, unitPoint0, 4.0))
+                if (IsPointOnGeometry(item, unitPoint0, 4.0))
                 {
                     return item;
                 }
@@ -9930,7 +9842,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         }
                         foreach (IDrawObject item in lines)
                         {
-                            if (Smethod105(item, unitPoint0, 4.0))
+                            if (IsPointOnGeometry(item, unitPoint0, 4.0))
                             {
                                 return item;
                             }
@@ -9953,7 +9865,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 if (num < list_0.Count)
                 {
                     drawObject = list_0[num];
-                    if (Smethod105(drawObject, unitPoint_0, 4.0))
+                    if (IsPointOnGeometry(drawObject, unitPoint_0, 4.0))
                     {
                         break;
                     }

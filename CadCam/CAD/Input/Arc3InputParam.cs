@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam.DrawingHelperForms
+namespace SteelsCAM.CadCam.CAD.Input
 {
     public class Arc3InputParam(Arc3Parameter arcParam) : BaseInputParam<Arc3Parameter>(arcParam), INotifyPropertyChanged
     {
@@ -9,11 +9,11 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocalizedDisplayName("StartAngle")]
         public double StartAngle
         {
-            get => shapeParam.StartAngle;
+            get => ShapeParameter.StartAngle;
             set
             {
-                shapeParam.StartAngle = value;
-                shapeParam.P2 = shapeParam.ArcCenter;
+                ShapeParameter.StartAngle = value;
+                ShapeParameter.P2 = ShapeParameter.ArcCenter;
                 NotifyAll();
             }
         }
@@ -22,11 +22,11 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocCategory("")]
         public double EndAngle
         {
-            get => shapeParam.EndAngle;
+            get => ShapeParameter.EndAngle;
             set
             {
-                shapeParam.EndAngle = value;
-                shapeParam.P2 = shapeParam.ArcCenter;
+                ShapeParameter.EndAngle = value;
+                ShapeParameter.P2 = ShapeParameter.ArcCenter;
                 NotifyAll();
             }
         }
@@ -35,14 +35,14 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocalizedDisplayName("CenterPoint", "-X")]
         public double Xc
         {
-            get => shapeParam.CenterPoint.X;
+            get => ShapeParameter.CenterPoint.X;
             set
             {
-                UnitPoint centerPoint = shapeParam.CenterPoint;
-                shapeParam.CenterPoint = new UnitPoint(value, shapeParam.CenterPoint.YWhole);
+                UnitPoint centerPoint = ShapeParameter.CenterPoint;
+                ShapeParameter.CenterPoint = new UnitPoint(value, ShapeParameter.CenterPoint.YWhole);
                 NotifyAll();
-                UnitPoint offset = shapeParam.CenterPoint - centerPoint;
-                shapeParam.AddOffset(offset);
+                UnitPoint offset = ShapeParameter.CenterPoint - centerPoint;
+                ShapeParameter.AddOffset(offset);
             }
         }
 
@@ -50,14 +50,14 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocCategory("")]
         public double Yc
         {
-            get => shapeParam.CenterPoint.Y;
+            get => ShapeParameter.CenterPoint.Y;
             set
             {
-                UnitPoint centerPoint = shapeParam.CenterPoint;
-                shapeParam.CenterPoint = new UnitPoint(shapeParam.CenterPoint.XWhole, value);
+                UnitPoint centerPoint = ShapeParameter.CenterPoint;
+                ShapeParameter.CenterPoint = new UnitPoint(ShapeParameter.CenterPoint.XWhole, value);
                 NotifyAll();
-                UnitPoint offset = shapeParam.CenterPoint - centerPoint;
-                shapeParam.AddOffset(offset);
+                UnitPoint offset = ShapeParameter.CenterPoint - centerPoint;
+                ShapeParameter.AddOffset(offset);
             }
         }
 
@@ -66,35 +66,35 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocalizedDisplayName("Radius")]
         public double Radius
         {
-            get => shapeParam.Radius;
+            get => ShapeParameter.Radius;
             set
             {
-                shapeParam.Radius = value;
-                double double_ = LineHelper.LineAngleR(shapeParam.CenterPoint, shapeParam.P1, 0.0);
-                UnitPoint unitPoint = HitUtil.LineEndpointFloating(shapeParam.CenterPoint, double_, value, bool0: false);
-                double double_2 = LineHelper.LineAngleR(shapeParam.CenterPoint, shapeParam.P2, 0.0);
-                UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(shapeParam.CenterPoint, double_2, value, bool0: false);
-                double double_3 = LineHelper.LineAngleR(shapeParam.CenterPoint, shapeParam.P3, 0.0);
-                UnitPoint unitPoint3 = HitUtil.LineEndpointFloating(shapeParam.CenterPoint, double_3, value, bool0: false);
-                shapeParam.Points = [unitPoint, unitPoint2, unitPoint3];
+                ShapeParameter.Radius = value;
+                double double_ = LineHelper.LineAngleR(ShapeParameter.CenterPoint, ShapeParameter.P1, 0.0);
+                UnitPoint unitPoint = HitUtil.LineEndpointFloating(ShapeParameter.CenterPoint, double_, value, bool0: false);
+                double double_2 = LineHelper.LineAngleR(ShapeParameter.CenterPoint, ShapeParameter.P2, 0.0);
+                UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(ShapeParameter.CenterPoint, double_2, value, bool0: false);
+                double double_3 = LineHelper.LineAngleR(ShapeParameter.CenterPoint, ShapeParameter.P3, 0.0);
+                UnitPoint unitPoint3 = HitUtil.LineEndpointFloating(ShapeParameter.CenterPoint, double_3, value, bool0: false);
+                ShapeParameter.Points = [unitPoint, unitPoint2, unitPoint3];
                 NotifyAll();
             }
         }
 
         [LocCategory("COORDINATES")]
         [LocalizedDisplayName("StartPoint", "-X")]
-        public double Xs => shapeParam.P1.X;
+        public double Xs => ShapeParameter.P1.X;
 
         [LocalizedDisplayName("StartPoint", "-Y")]
         [LocCategory("COORDINATES")]
-        public double Ys => shapeParam.P1.Y;
+        public double Ys => ShapeParameter.P1.Y;
 
         [LocalizedDisplayName("EndPoint", "-X")]
         [LocCategory("COORDINATES")]
-        public double Xe => shapeParam.P3.X;
+        public double Xe => ShapeParameter.P3.X;
 
         [LocCategory("COORDINATES")]
         [LocalizedDisplayName("EndPoint", "-Y")]
-        public double Ye => shapeParam.P3.Y;
+        public double Ye => ShapeParameter.P3.Y;
     }
 }

@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam
         [ProtoMember(3)]
         public UnitPoint Step3point { get; set; }
 
-        public HorizontalDimensionParameter(UnitPoint mousePoint, IDrawObject targetParentObject, IDrawObject targetChildObject)
+        public HorizontalDimensionParameter(UnitPoint mousePoint, IDrawObject targetParentObject, IDrawObject? targetChildObject)
         {
             DimensionOwnerDetails =
             [
@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam
             DimensionObjects = GetDimensionObjects();
         }
 
-        public HorizontalDimensionParameter(UnitPoint mousePoint, UnitPoint targetPoint1, UnitPoint targetPoint2, IDrawObject targetObject1, IDrawObject targetObject2)
+        public HorizontalDimensionParameter(UnitPoint mousePoint, UnitPoint targetPoint1, UnitPoint targetPoint2, IDrawObject? targetObject1, IDrawObject? targetObject2)
         {
             if (targetObject1 != null && targetObject1 == targetObject2)
             {

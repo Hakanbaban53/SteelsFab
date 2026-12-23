@@ -26,10 +26,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             InitializeComponent();
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             DialogHelper.ApplyLocalizedResources(this, "frmpropertygriddialog");
-            if (Resources.TryGetResource(type.ToString(), ActualThemeVariant, out object? title))
-            {
-                Title = title as string;
-            }
+            Title = DialogHelper.FindLocalizedResource(this, type.ToString()) ?? string.Empty;
 
             PropertyDialogPanel? panel = type switch
             {

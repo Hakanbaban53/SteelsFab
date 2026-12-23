@@ -6,13 +6,13 @@ namespace SteelsCAM.CadCam
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class DimensionOwnerDetail(IDrawObject idrawObject0, List<UnitPoint> list0)
+    public class DimensionOwnerDetail(IDrawObject? idrawObject0, List<UnitPoint> list0)
     {
         [ProtoMember(1)]
         public List<UnitPoint> Points = list0;
 
         [ProtoMember(2, AsReference = true)]
-        public IDrawObject OwnerObject = idrawObject0;
+        public IDrawObject? OwnerObject = idrawObject0;
 
         public DimensionOwnerDetail Clone()
         {
@@ -27,7 +27,7 @@ namespace SteelsCAM.CadCam
                 return Clone();
             }
             List<UnitPoint> list = [.. Points];
-            return new DimensionOwnerDetail(OwnerObject.Clone(), list);
+            return new DimensionOwnerDetail(OwnerObject?.Clone(), list);
         }
     }
 }

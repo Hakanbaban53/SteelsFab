@@ -96,10 +96,10 @@ namespace SteelsCAM.CadCam
                         dictionary.Add(item, "PRN (*.prn)");
                         break;
                     case CommonEnums.FileExtension.XyGCode:
-                        dictionary.Add(item, Localization.LocalizedText.Get("Program.XyPreview"));
+                        dictionary.Add(item, Localization.LocalizedText.GetRequired("Program.XyPreview"));
                         break;
                     case CommonEnums.FileExtension.GCODE:
-                        dictionary.Add(item, Localization.LocalizedText.Get("Program.AjanCam"));
+                        dictionary.Add(item, Localization.LocalizedText.GetRequired("Program.AjanCam"));
                         break;
                     case CommonEnums.FileExtension.EXCEL:
                         dictionary.Add(item, string.Format(System.Globalization.CultureInfo.CurrentCulture, "Excel Files {0} (*{0})", ".XLSX"));
@@ -117,16 +117,16 @@ namespace SteelsCAM.CadCam
                         dictionary.Add(item, string.Format(System.Globalization.CultureInfo.CurrentCulture, "Pipe Files {0} (*{0})", ".PIPE"));
                         break;
                     case CommonEnums.FileExtension.NC:
-                        dictionary.Add(item, Localization.LocalizedText.Get("Program.AjanNc"));
+                        dictionary.Add(item, Localization.LocalizedText.GetRequired("Program.AjanNc"));
                         break;
                     case CommonEnums.FileExtension.LXD:
                         dictionary.Add(item, string.Format(System.Globalization.CultureInfo.CurrentCulture, "LXD Files {0} (*{0})", ".LXD"));
                         break;
                     case CommonEnums.FileExtension.LegacyCca:
-                        dictionary.Add(item, Localization.LocalizedText.Get("Messages.CAD_CAM_FILE_FILTER").Split('|', 2)[0].Trim());
+                        dictionary.Add(item, Localization.LocalizedText.GetRequired("Messages.CAD_CAM_FILE_FILTER").Split('|', 2)[0].Trim());
                         break;
                     case CommonEnums.FileExtension.Zip:
-                        dictionary.Add(item, Localization.LocalizedText.Get("FileDialog.ZipArchive"));
+                        dictionary.Add(item, Localization.LocalizedText.GetRequired("FileDialog.ZipArchive"));
                         break;
                     case CommonEnums.FileExtension.LogoImage:
                         dictionary.Add(item, "*.jpeg, *.png, *.jpg, *.gif");

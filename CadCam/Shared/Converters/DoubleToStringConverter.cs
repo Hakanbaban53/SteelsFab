@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam.Converters
             return Method0(value);
         }
 
-        private static object Method0(object? object_0)
+        private static double Method0(object? object_0)
         {
             if (object_0 is string text)
             {

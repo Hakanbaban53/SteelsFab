@@ -130,109 +130,16 @@ namespace SteelsCAM.CadCam
         protected static List<UnitPoint> GetTargetPoints(IDrawObject targetParentObject, IDrawObject? targetChildObject = null)
         {
             ArgumentNullException.ThrowIfNull(targetParentObject);
-            if (targetParentObject.ObjectType == CommonEnums.eShape.CAMShape)
+            IDrawObject edge = targetChildObject ?? targetParentObject;
+            return edge switch
             {
-                switch (targetChildObject.ObjectType)
-                {
-                    case CommonEnums.eShape.Line:
-                        {
-                            LineParameter? lineParameter = targetChildObject.ShapeParam as LineParameter;
-                            List<UnitPoint> list3 = [lineParameter.StartPoint, lineParameter.EndPoint];
-                            return list3;
-                        }
-                    case CommonEnums.eShape.Rectangle:
-                    case CommonEnums.eShape.PolyLine:
-                    case CommonEnums.eShape.Polygon:
-                        if (targetChildObject != null && targetChildObject.ObjectType == CommonEnums.eShape.Line)
-                        {
-                            LineParameter? lineParameter = targetChildObject.ShapeParam as LineParameter;
-                            List<UnitPoint> list2 = [lineParameter.StartPoint, lineParameter.EndPoint];
-                            return list2;
-                        }
-                        return null;
-                    case CommonEnums.eShape.Circle:
-                    case CommonEnums.eShape.Arc:
-                    case CommonEnums.eShape.Arc2:
-                    case CommonEnums.eShape.Arc3:
-                    case CommonEnums.eShape.Curve:
-                        {
-                            List<UnitPoint> list = [ShapeHelper.Smethod88(targetChildObject)];
-                            return list;
-                        }
-                    case CommonEnums.eShape.Ellipse or CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or
-                        CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CAMShape or
-                        CommonEnums.eShape.CuttingTool or CommonEnums.eShape.BezierCurve or
-                        CommonEnums.eShape.PolyBezierCurve or CommonEnums.eShape.Remnant or
-                        CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or CommonEnums.eShape.Spline or
-                        CommonEnums.eShape.MText or CommonEnums.eShape.RectangleUsingHeightWidth or
-                        CommonEnums.eShape.RectangleUsingStartPointEndPoint or
-                        CommonEnums.eShape.LineUsingInputDialog or CommonEnums.eShape.CircleUsingInputDialog or
-                        CommonEnums.eShape.PolygonUsingInputDialog or CommonEnums.eShape.EllipseUsingInputDialog or
-                        CommonEnums.eShape.ErrorTool or CommonEnums.eShape.Point or CommonEnums.eShape.Oval or
-                        CommonEnums.eShape.RadiusSlot or CommonEnums.eShape.CommonCutGuide or
-                        CommonEnums.eShape.CommonCutLeadGuide or CommonEnums.eShape.CommonCutLeadDirectionGuide or
-                        CommonEnums.eShape.JoinTool or CommonEnums.eShape.Square or
-                        CommonEnums.eShape.EquilateralTriangle or CommonEnums.eShape.Triangle or
-                        CommonEnums.eShape.IrregularShape or CommonEnums.eShape.Image or
-                        CommonEnums.eShape.TextMark:
-                    default:
-                        break;
-                }
-            }
-            else
-            {
-                IDrawObject drawObject = targetChildObject ?? targetParentObject;
-                switch (drawObject.ObjectType)
-                {
-                    case CommonEnums.eShape.Line:
-                        {
-                            LineParameter? lineParameter2 = drawObject.ShapeParam as LineParameter;
-                            List<UnitPoint> list6 = [lineParameter2.StartPoint, lineParameter2.EndPoint];
-                            return list6;
-                        }
-                    case CommonEnums.eShape.Rectangle:
-                    case CommonEnums.eShape.PolyLine:
-                    case CommonEnums.eShape.Polygon:
-                        if (drawObject != null && drawObject.ObjectType == CommonEnums.eShape.Line)
-                        {
-                            LineParameter? lineParameter2 = drawObject.ShapeParam as LineParameter;
-                            List<UnitPoint> list5 = [lineParameter2.StartPoint, lineParameter2.EndPoint];
-                            return list5;
-                        }
-                        return null;
-                    case CommonEnums.eShape.Circle:
-                    case CommonEnums.eShape.Arc:
-                    case CommonEnums.eShape.Arc2:
-                    case CommonEnums.eShape.Arc3:
-                    case CommonEnums.eShape.Curve:
-                        {
-                            List<UnitPoint> list4 = [ShapeHelper.Smethod88(drawObject)];
-                            return list4;
-                        }
-                    case CommonEnums.eShape.Ellipse or CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or
-                        CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CAMShape or
-                        CommonEnums.eShape.CuttingTool or CommonEnums.eShape.BezierCurve or
-                        CommonEnums.eShape.PolyBezierCurve or CommonEnums.eShape.Remnant or
-                        CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or CommonEnums.eShape.Spline or
-                        CommonEnums.eShape.MText or CommonEnums.eShape.RectangleUsingHeightWidth or
-                        CommonEnums.eShape.RectangleUsingStartPointEndPoint or
-                        CommonEnums.eShape.LineUsingInputDialog or CommonEnums.eShape.CircleUsingInputDialog or
-                        CommonEnums.eShape.PolygonUsingInputDialog or CommonEnums.eShape.EllipseUsingInputDialog or
-                        CommonEnums.eShape.ErrorTool or CommonEnums.eShape.Point or CommonEnums.eShape.Oval or
-                        CommonEnums.eShape.RadiusSlot or CommonEnums.eShape.CommonCutGuide or
-                        CommonEnums.eShape.CommonCutLeadGuide or CommonEnums.eShape.CommonCutLeadDirectionGuide or
-                        CommonEnums.eShape.JoinTool or CommonEnums.eShape.Square or
-                        CommonEnums.eShape.EquilateralTriangle or CommonEnums.eShape.Triangle or
-                        CommonEnums.eShape.IrregularShape or CommonEnums.eShape.Image or
-                        CommonEnums.eShape.TextMark:
-                    default:
-                        break;
-                }
-            }
-            return null;
+                { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line } => [line.StartPoint, line.EndPoint],
+                { ObjectType: CommonEnums.eShape.Circle or CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or CommonEnums.eShape.Curve } => [ShapeHelper.Smethod88(edge)],
+                _ => []
+            };
         }
 
-        protected void SetDimensionOwnerType(IDrawObject ownerObject)
+        protected void SetDimensionOwnerType(IDrawObject? ownerObject)
         {
             if (ownerObject != null && !DimensionOwnerDetails.IsNullOrEmpty())
             {

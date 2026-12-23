@@ -68,7 +68,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private string TextFor(string key)
         {
-            return (string?)Resources[key];
+            return DialogHelper.FindLocalizedResource(this, key) ?? string.Empty;
         }
 
         private void ThemeChanged(object? sender, EventArgs args)

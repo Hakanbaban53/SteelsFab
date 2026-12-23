@@ -1,16 +1,16 @@
 using System.ComponentModel;
 
-namespace SteelsCAM.CadCam.DrawingHelperForms
+namespace SteelsCAM.CadCam.CAD.Input
 {
     public class PointInputParam(PointParameter pointParam) : BaseInputParam<PointParameter>(pointParam), INotifyPropertyChanged
     {
         [LocCategory("")]
         public double X
         {
-            get => shapeParam.X;
+            get => ShapeParameter.X;
             set
             {
-                shapeParam.X = value;
+                ShapeParameter.X = value;
                 NotifyAll();
             }
         }
@@ -18,10 +18,10 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocCategory("")]
         public double Y
         {
-            get => shapeParam.Y;
+            get => ShapeParameter.Y;
             set
             {
-                shapeParam.Y = value;
+                ShapeParameter.Y = value;
                 NotifyAll();
             }
         }

@@ -208,7 +208,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             string title = CommonFunction.GetUIMessage("FIX_ERROR");
             if (plan == null)
             {
-                ShowResult(LocalizedText.Get("ContourRepair.NoProposal"), title, MessageBoxIcon.Information);
+                ShowResult(LocalizedText.GetRequired("ContourRepair.NoProposal"), title, MessageBoxIcon.Information);
                 return;
             }
 

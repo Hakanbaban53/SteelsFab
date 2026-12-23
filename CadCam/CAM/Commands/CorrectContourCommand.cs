@@ -337,7 +337,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 if (list2.Count == 1)
                 {
                     IDrawObject drawObject3 = list2[0];
-                    if (drawObject3.ObjectType == CommonEnums.eShape.Line && (drawObject3.ShapeParam as LineParameter).Length - double_1 <= 0.0)
+                    if (drawObject3 is { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line } && line.Length - double_1 <= 0.0)
                     {
                         continue;
                     }
@@ -380,10 +380,10 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             continue;
                         }
                         IDrawObject idrawObject_0 = list_1[k];
-                        if (j == 0 && drawObject.ObjectType == idrawObject_0.ObjectType && list2.All(unitPoint_3 => Smethod8(idrawObject_0, unitPoint_3, double_0)))
+                        if (j == 0 && drawObject.ObjectType == idrawObject_0.ObjectType && list2.All(unitPoint_3 => IsPointOnContourSegment(idrawObject_0, unitPoint_3, double_0)))
                         {
                             UnitPoint unitPoint_2 = LineHelper.LineMidpointWhole(list2[0], list2[1]);
-                            if (Smethod8(idrawObject_0, unitPoint_2, double_0))
+                            if (IsPointOnContourSegment(idrawObject_0, unitPoint_2, double_0))
                             {
                                 list_1.RemoveAt(i);
                                 list.RemoveAt(i);
@@ -392,7 +392,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                 break;
                             }
                         }
-                        if (Smethod8(idrawObject_0, unitPoint_, double_0))
+                        if (IsPointOnContourSegment(idrawObject_0, unitPoint_, double_0))
                         {
                             UnitPoint[] polylinePoints = idrawObject_0.GetPolylinePoints(isAllPoints: false);
                             if (!polylinePoints.First().EqualsInPrecision(unitPoint_, 1.0) && !polylinePoints.Last().EqualsInPrecision(unitPoint_, 1.0))
@@ -414,36 +414,10 @@ namespace SteelsCAM.CadCam.CAM.Commands
             return list_1;
         }
 
-        private static bool Smethod8(IDrawObject idrawObject_0, UnitPoint unitPoint_1, double double_1)
+        private static bool IsPointOnContourSegment(IDrawObject shape, UnitPoint point, double tolerance)
         {
-            bool result = false;
-            switch (idrawObject_0)
-            {
-                case { ObjectType: CommonEnums.eShape.Curve }:
-                    result = ArcHelper.IsPointOnCurve(idrawObject_0.ShapeParam as CurveParameter, unitPoint_1, double_1);
-                    break;
-                case PolyLineTool polyLine when polyLine.ObjectType == CommonEnums.eShape.PolyLine:
-                    {
-                        List<UnitPoint> polylinePoints = polyLine.PolyLineParam.PolylinePoints;
-                        for (int i = 0; i < polylinePoints.Count - 1; i++)
-                        {
-                            if (result = LineHelper.IsPointInLine(polylinePoints[i], polylinePoints[i + 1], unitPoint_1, double_1))
-                            {
-                                break;
-                            }
-                        }
-                        break;
-                    }
-                case { ObjectType: CommonEnums.eShape.Line }:
-                    result = LineHelper.IsPointInLine(idrawObject_0.ShapeParam as LineParameter, unitPoint_1, double_1);
-                    break;
-                case { ObjectType: CommonEnums.eShape.Arc }:
-                    result = ArcHelper.IsPointOnArc(idrawObject_0.ShapeParam as ArcParameter, unitPoint_1, double_1);
-                    break;
-                default:
-                    break;
-            }
-            return result;
+            return (shape.ObjectType is CommonEnums.eShape.Line or CommonEnums.eShape.Curve or CommonEnums.eShape.Arc or CommonEnums.eShape.PolyLine) &&
+                ShapeHelper.IsPointOnGeometry(shape, point, tolerance);
         }
 
         private static List<IDrawObject> Smethod9(IEnumerable<IDrawObject> ienumerable_0)

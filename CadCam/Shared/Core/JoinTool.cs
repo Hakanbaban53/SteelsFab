@@ -615,7 +615,7 @@ namespace SteelsCAM.CadCam
             return paths.Count == 0 ? null : new Hatch(HatchPattern.Solid, paths, associative: false);
         }
 
-        private EntityObject? Method6(List<IDrawObject> list_0)
+        private Polyline2D? Method6(List<IDrawObject> list_0)
         {
             string markgroupIdInCommentFormat = GetMarkgroupIdInCommentFormat(MarkingGroupId);
             List<IDrawObject> list_1 = Method7(list_0).CloneWithSameId();

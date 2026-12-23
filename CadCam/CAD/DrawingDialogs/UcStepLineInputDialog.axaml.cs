@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class UcStepLineInputDialog : PropertyDialogPanel
     {
         [field: CompilerGenerated]
-        private DistanceInputParam DistanceInputParam
+        private DistanceInputParam? DistanceInputParam
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public override void SetPropertyNameAndDescription(string controlName)
         {
             string? propertyName = string.Empty;
-            string? propertyDescription = Resources["SteplLineDistanceDesc"].ToString();
+            string? propertyDescription = DialogHelper.FindLocalizedResource(this, "SteplLineDistanceDesc");
             if (tbFirstDistance.Name == controlName)
             {
                 propertyName = tbFirstDistance.Text;

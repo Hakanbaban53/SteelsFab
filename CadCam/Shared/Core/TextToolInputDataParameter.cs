@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
+using SteelsCAM.CadCam.CAD.Input.InputParamClasses;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.CAD.Commands;
@@ -153,7 +153,7 @@ namespace SteelsCAM.CadCam
             FontFamily = Font.FamilyName;
         }
 
-        public override void UpdateOriginalObjects(List<IDrawObject> shapesToUpdate, ICanvas iCurrentCanvas)
+        public override void UpdateOriginalObjects(IReadOnlyList<IDrawObject> shapesToUpdate, ICanvas iCurrentCanvas)
         {
             ArgumentNullException.ThrowIfNull(shapesToUpdate);
             foreach (IDrawObject item in shapesToUpdate)
@@ -247,7 +247,7 @@ namespace SteelsCAM.CadCam
             return vectorTextParam;
         }
 
-        public override void UpdateOriginalObjects(List<IDrawObject> shapesToUpdate)
+        public override void UpdateOriginalObjects(IReadOnlyList<IDrawObject> shapesToUpdate)
         {
         }
     }

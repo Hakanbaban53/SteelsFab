@@ -1100,7 +1100,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
             return true;
         }
 
-        private bool Method18(IList<CAMShapeTool> ilist_0, CAMShapeTool camshapeTool_0, int int_4)
+        private bool Method18(List<CAMShapeTool> ilist_0, CAMShapeTool camshapeTool_0, int int_4)
         {
             RectangleF boundingRectangleCached = RectangleHelper.GetBoundingRectangleCached(ilist_0.ToList());
             double num = double_6 * 2.0;
@@ -2131,9 +2131,8 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                 {
                     continue;
                 }
-                CAMShapeTool cAMShapeTool3 = (CAMShapeTool)(from cAMShapeTool12 in list5
-                                              orderby cAMShapeTool12.CenterOfGravityPoint.XWhole, cAMShapeTool12.CenterOfGravityPoint.YWhole
-                                              select cAMShapeTool12).First().Clone();
+                CAMShapeTool cAMShapeTool3 = (CAMShapeTool)list5.OrderBy(part => part.CenterOfGravityPoint.XWhole)
+                    .ThenBy(part => part.CenterOfGravityPoint.YWhole).First().Clone();
                 List<CAMShapeTool> list_0 = [];
                 list2.ForEach(cAMShapeTool12 =>
                 {
@@ -2735,7 +2734,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
             return [.. list_14.Skip(count)];
         }
 
-        private bool Method54(IList<CAMShapeTool> ilist_0, CAMShapeTool camshapeTool_0, int int_4, RectangleF rectangleF_2, RectangleF rectangleF_3)
+        private bool Method54(List<CAMShapeTool> ilist_0, CAMShapeTool camshapeTool_0, int int_4, RectangleF rectangleF_2, RectangleF rectangleF_3)
         {
             double num = Method37(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer);
             double num2 = 1.0 * CommonConstants.MMScan;
@@ -2783,7 +2782,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
             return camshapeTool_0.CurrentLocation.Top < num3 && NestingHelper.IsShapeInsideSheet(ref rectangleF_3, camshapeTool_0) && Method55(ilist_0, camshapeTool_0, int_4, rectangleF_2, rectangleF_3);
         }
 
-        private bool Method55(IList<CAMShapeTool> ilist_0, CAMShapeTool camshapeTool_0, int int_4, RectangleF rectangleF_2, RectangleF rectangleF_3)
+        private bool Method55(List<CAMShapeTool> ilist_0, CAMShapeTool camshapeTool_0, int int_4, RectangleF rectangleF_2, RectangleF rectangleF_3)
         {
             double mMScan = CommonConstants.MMScan;
             double mMScan2 = CommonConstants.MMScan;

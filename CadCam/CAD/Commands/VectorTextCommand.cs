@@ -1,9 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.DrawingGeometry;
 using SteelsCAM.CadCam.Shared.Commands;
 
@@ -11,8 +10,6 @@ namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class VectorTextCommand : BaseCommand
     {
-        private readonly bool bool_3 = true;
-
         private UnitPoint unitPoint_1 = UnitPoint.Empty;
 
         [field: CompilerGenerated]
@@ -23,16 +20,9 @@ namespace SteelsCAM.CadCam.CAD.Commands
             set;
         }
 
-        public VectorTextCommand()
-        {
-            CommandParam = new VectorTextParam();
-            CurrentOperationStatus = CommandEnums.CommandStatus.SLTextDrawingStarted;
-        }
-
         public VectorTextCommand(VectorTextParam vectorTextParam1)
         {
             CommandParam = vectorTextParam1;
-            bool_3 = true;
             CurrentOperationStatus = CommandEnums.CommandStatus.SLTextDrawingStarted;
         }
 
@@ -44,7 +34,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         public override void Execute()
         {
-            if (CanExecute() && bool_3 && !unitPoint_1.IsEmpty)
+            if (CanExecute() && !unitPoint_1.IsEmpty)
             {
                 Method0(unitPoint_1);
                 CurrentCanvas.SetCommand(new NoneCommand());
@@ -62,23 +52,16 @@ namespace SteelsCAM.CadCam.CAD.Commands
             if (CanExecute())
             {
                 MousePoint = mousePoint;
-                if (!bool_3)
-                {
-                    Method_1(mousePoint);
-                }
-                else
-                {
-                    Method0(mousePoint);
-                }
+                Method0(mousePoint);
                 CurrentCanvas.SetCommand(new NoneCommand());
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
             }
         }
 
-        public static List<IDrawObject> GetVectorTextDrawObjs(UnitPoint unitPoint2, VectorTextParam vectorTextParam1)
+        internal static List<IDrawObject> GetVectorTextDrawObjs(UnitPoint unitPoint2, VectorTextParam vectorTextParam1)
         {
             List<IDrawObject> list = [];
-            System.ArgumentNullException.ThrowIfNull(vectorTextParam1);
+            ArgumentNullException.ThrowIfNull(vectorTextParam1);
             double num = vectorTextParam1.FontHeight / 5.0;
             double num2 = 0.0;
             int num3 = 0;
@@ -162,8 +145,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
         private static List<IDrawObject> Smethod0(char char_0, double double_0)
         {
             List<IDrawObject> list = [];
-            IEnumerable<IDrawObject> enumerable = Smethod3(char_0);
-            foreach (IDrawObject item3 in enumerable)
+            foreach (IDrawObject item3 in Smethod3(char_0))
             {
                 if (item3 is LineTool lineTool)
                 {
@@ -189,8 +171,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
         private static List<IDrawObject> Smethod1(char char_0, double double_0)
         {
             List<IDrawObject> list = [];
-            IEnumerable<IDrawObject> enumerable = Smethod2(char_0);
-            foreach (IDrawObject item4 in enumerable)
+            foreach (IDrawObject item4 in Smethod2(char_0))
             {
                 if (item4 is LineTool lineTool)
                 {
@@ -223,7 +204,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             return list;
         }
 
-        private static IEnumerable<IDrawObject> Smethod2(char char_0)
+        private static List<IDrawObject> Smethod2(char char_0)
         {
             List<IDrawObject> list = [];
             switch (char_0)
@@ -832,7 +813,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             return list;
         }
 
-        private static IEnumerable<IDrawObject> Smethod3(char char_0)
+        private static List<IDrawObject> Smethod3(char char_0)
         {
             List<IDrawObject> list = [];
             switch (char_0)
@@ -1814,36 +1795,6 @@ namespace SteelsCAM.CadCam.CAD.Commands
             {
                 CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, GetVectorTextDrawObjs(unitPoint_2, CommandParam));
                 CurrentCanvas.DoInvalidate();
-            }
-        }
-
-        private void Method_1(UnitPoint unitPoint_2)
-        {
-            VectorTextParam selectedObject = new();
-            FrmInputDialog frmInputDialog = new()
-            {
-                SelectedObject = selectedObject
-            };
-            FrmInputDialog frmInputDialog2 = frmInputDialog;
-            _ = frmInputDialog2.ShowModal();
-            if (frmInputDialog2.IsOkClicked)
-            {
-                CommandParam = frmInputDialog2.SelectedObject as VectorTextParam;
-                if (CommandParam != null && !string.IsNullOrEmpty(CommandParam.Text))
-                {
-                    CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, GetVectorTextDrawObjs(unitPoint_2, CommandParam));
-                    CurrentCanvas.DoInvalidate();
-                }
-                else
-                {
-                    CurrentCanvas.SetCommand(new NoneCommand());
-                    ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
-                }
-            }
-            else
-            {
-                CurrentCanvas.SetCommand(new NoneCommand());
-                ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
             }
         }
 

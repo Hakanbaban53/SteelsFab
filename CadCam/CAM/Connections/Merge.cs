@@ -41,12 +41,12 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             for (int i = 0; i < list_.Count; i++)
             {
                 IDrawObject drawObject = list_[i];
-                if (num.Equals(-1) && ShapeHelper.Smethod105(drawObject, unitPoint_, CommonConstants.MeetTolerance))
+                if (num.Equals(-1) && ShapeHelper.IsPointOnGeometry(drawObject, unitPoint_, CommonConstants.MeetTolerance))
                 {
                     num = i;
                     list.Add(drawObject);
                 }
-                else if (num2.Equals(-1) && ShapeHelper.Smethod105(drawObject, unitPoint_2, CommonConstants.MeetTolerance))
+                else if (num2.Equals(-1) && ShapeHelper.IsPointOnGeometry(drawObject, unitPoint_2, CommonConstants.MeetTolerance))
                 {
                     num2 = i;
                     list.Add(drawObject);
@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                             bool flag = false;
                             foreach (IDrawObject item in objectsBetweenIndexes)
                             {
-                                if (ShapeHelper.Smethod105(item, unitPoint_3, CommonConstants.MeetTolerance) || ShapeHelper.Smethod105(item, unitPoint_4, CommonConstants.MeetTolerance))
+                                if (ShapeHelper.IsPointOnGeometry(item, unitPoint_3, CommonConstants.MeetTolerance) || ShapeHelper.IsPointOnGeometry(item, unitPoint_4, CommonConstants.MeetTolerance))
                                 {
                                     flag = true;
                                     break;
@@ -82,7 +82,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                             {
                                 foreach (IDrawObject item2 in objectsBetweenIndexes2)
                                 {
-                                    if (ShapeHelper.Smethod105(item2, unitPoint_3, CommonConstants.MeetTolerance) || ShapeHelper.Smethod105(item2, unitPoint_4, CommonConstants.MeetTolerance))
+                                    if (ShapeHelper.IsPointOnGeometry(item2, unitPoint_3, CommonConstants.MeetTolerance) || ShapeHelper.IsPointOnGeometry(item2, unitPoint_4, CommonConstants.MeetTolerance))
                                     {
                                         flag = false;
                                         break;

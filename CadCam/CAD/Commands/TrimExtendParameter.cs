@@ -4,21 +4,19 @@ using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAD.Commands
 {
-    public class TrimExtendParameter : ICommandParameter
+    internal class TrimExtendParameter : ICommandParameter
     {
-        public class TrimOperationData
+        internal class TrimOperationData
         {
             [field: CompilerGenerated]
-            public LineTool ReferenceShape
+            public LineTool? ReferenceShape
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
                 set;
             }
 
-            public UnitPoint ReferencePoint { get; set; }
-
-            public Dictionary<LineTool, UnitPoint> OriginalLines { get; set; }
+            public Dictionary<LineTool, UnitPoint> OriginalLines { get; }
 
             public TrimOperationData()
             {

@@ -1,6 +1,6 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
@@ -17,21 +17,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private List<IDrawObject> list_1 = [];
 
-        [field: CompilerGenerated]
-        public List<IDrawObject> HitList
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
-        [field: CompilerGenerated]
-        public StepLinesParam CommandParam
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private StepLinesParam CommandParam { get; set; }
 
         public StepLinesCommand()
         {
@@ -50,11 +36,11 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         public override async void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
         {
+            ArgumentNullException.ThrowIfNull(hitList);
             if (CanExecute())
             {
                 MousePoint = mousePoint;
-                HitList = hitList;
-                await Method0(HitList, MousePoint).ConfigureAwait(false);
+                await Method0(hitList, mousePoint).ConfigureAwait(true);
                 CurrentCanvas.DoInvalidate();
                 ShowCommandStatus(CurrentCommandStatusExtended);
             }
@@ -90,68 +76,58 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private async Task Method0(List<IDrawObject> list_3, UnitPoint unitPoint_1)
         {
-            if (list_3 != null && list_3.Count != 0)
+            if (list_3.Count == 0 || CurrentCommandStatusExtended is not (CommandEnums.CommandStatusExtended.Step1 or CommandEnums.CommandStatusExtended.Step2))
             {
-                List<IDrawObject> list = ExplodeHelper.ExplodeComplexToSimple(CurrentCanvas, list_3);
-                if (list.Count > list_3.Count)
-                {
-                    list_0.AddRange([.. list_3]);
-                    list_1.AddRange([.. list]);
-                }
-                List<LineTool> list2 = [.. from lineTool_0 in LineHelper.GetLines(list)
-                                        where LineHelper.IsPointInLine(lineTool_0.LineParam, unitPoint_1, CurrentCanvas.MCoOrdinateSystem.CurrentHitWidth)
-                                        select lineTool_0];
-                if (list2.Count == 0)
-                {
-                    list_3 = null;
-                }
-                else if (list2.Count > 1)
-                {
-                    await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("MULTIPLE_LINES_SELECTED"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error).ConfigureAwait(false);
-                }
-                else
-                {
-                    await Method_1(list2[0], unitPoint_1).ConfigureAwait(false);
-                }
+                return;
+            }
+
+            List<IDrawObject> edges = ExplodeHelper.ExplodeComplexToSimple(CurrentCanvas, list_3);
+            if (edges.Count > list_3.Count)
+            {
+                list_0.AddRange(list_3);
+                list_1.AddRange(edges);
+            }
+            List<LineTool> hits = [.. LineHelper.GetLines(edges).Where(line => LineHelper.IsPointInLine(
+                line.LineParam, unitPoint_1, CurrentCanvas.MCoOrdinateSystem.CurrentHitWidth))];
+            if (hits.Count > 1)
+            {
+                await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("MULTIPLE_LINES_SELECTED"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error).ConfigureAwait(true);
+            }
+            else if (hits.Count == 1)
+            {
+                await Method_1(hits[0]).ConfigureAwait(true);
             }
         }
 
-        private async Task Method_1(LineTool lineTool_1, UnitPoint unitPoint_1)
+        private async Task Method_1(LineTool pickedLine)
         {
             if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
             {
                 Method2();
-                CommandParam.FirstLine = lineTool_1;
-                CommandParam.FirstLinePoint = unitPoint_1;
-                CurrentCanvas.DataModel.AddObjectToSelectedList(lineTool_1);
+                CommandParam.FirstLine = pickedLine;
+                CurrentCanvas.DataModel.AddObjectToSelectedList(pickedLine);
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
                 return;
             }
-            if (CommandParam.FirstLine == lineTool_1)
+            if (CommandParam.FirstLine is not LineTool firstLine)
             {
-                CurrentCanvas.DataModel.RemoveFromSelectedObjectList(lineTool_1);
+                ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
+                return;
+            }
+            if (firstLine == pickedLine)
+            {
+                CurrentCanvas.DataModel.RemoveFromSelectedObjectList(pickedLine);
                 CommandParam.FirstLine = null;
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                 return;
             }
-            CommandParam.SecondLine = lineTool_1;
-            CommandParam.SecondLinePoint = unitPoint_1;
-            List<IDrawObject> list = [];
-            IDrawObject drawObject = CommandParam.FirstLine.Clone();
-            drawObject.Id = CommandParam.FirstLine.Id;
-            list.Add(drawObject);
-            IDrawObject drawObject2 = CommandParam.SecondLine.Clone();
-            drawObject2.Id = CommandParam.SecondLine.Id;
-            list.Add(drawObject2);
+            List<IDrawObject> originals = [firstLine.CloneDrawingObjectWithSameId(), pickedLine.CloneDrawingObjectWithSameId()];
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
-            _ = await Method3().ConfigureAwait(false);
-            if (CommandParam.NewLines != null && CommandParam.NewLines.Count > 0)
+            if (await Method3(firstLine.LineParam, pickedLine.LineParam).ConfigureAwait(true) && CommandParam.NewLines is { Count: > 0 } newLines)
             {
-                CommandParam.NewLines.ForEach(CurrentCanvas.DataModel.AddObject);
-                List<IDrawObject> list2 = [CommandParam.FirstLine, CommandParam.SecondLine];
-                List<IDrawObject> list3 = list2;
-                UndoRedoBunch shapeChangesInUndoRedoBunch = UndoRedoHelper.GetShapeChangesInUndoRedoBunch(list, list3);
-                shapeChangesInUndoRedoBunch.AddUndoRedoCommand(new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, [.. CommandParam.NewLines.OfType<IDrawObject>()]));
+                newLines.ForEach(CurrentCanvas.DataModel.AddObject);
+                UndoRedoBunch shapeChangesInUndoRedoBunch = UndoRedoHelper.GetShapeChangesInUndoRedoBunch(originals, [firstLine, pickedLine]);
+                shapeChangesInUndoRedoBunch.AddUndoRedoCommand(new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, [.. newLines]));
                 if (list_0.Count != 0)
                 {
                     shapeChangesInUndoRedoBunch.InsertUndoRedoCommand(0, new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, list_1));
@@ -171,10 +147,10 @@ namespace SteelsCAM.CadCam.CAD.Commands
             CurrentCanvas.DataModel.RemoveSelectedObjects();
         }
 
-        private async Task<bool> Method3()
+        private async Task<bool> Method3(LineParameter firstLine, LineParameter secondLine)
         {
-            LineParameter? lineParameter = CommandParam.FirstLine.LineParam;
-            LineParameter? lineParameter2 = CommandParam.SecondLine.LineParam;
+            LineParameter lineParameter = (LineParameter)firstLine.CloneParameter();
+            LineParameter lineParameter2 = (LineParameter)secondLine.CloneParameter();
             LineTool line = LineTool.GetLine((LineParameter)lineParameter.CloneParameter());
             LineTool line2 = LineTool.GetLine((LineParameter)lineParameter2.CloneParameter());
             double num = PointHelper.Distance(lineParameter.StartPoint, lineParameter.EndPoint).RoundToThreePrecision();
@@ -221,7 +197,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                     Distance1 = stepLine.XDim,
                     Distance2 = stepLine.YDim
                 };
-                if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.StepLine, distanceInputParam).ConfigureAwait(false))
+                if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.StepLine, distanceInputParam).ConfigureAwait(true))
                 {
                     return false;
                 }
@@ -269,9 +245,13 @@ namespace SteelsCAM.CadCam.CAD.Commands
                     (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter((!flag) ? lineParameter.EndPoint : lineParameter.StartPoint, unitPoint5)),
                     (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter((!flag2) ? lineParameter2.StartPoint : lineParameter2.EndPoint, unitPoint5)),
                 ];
+                firstLine.StartPoint = lineParameter.StartPoint;
+                firstLine.EndPoint = lineParameter.EndPoint;
+                secondLine.StartPoint = lineParameter2.StartPoint;
+                secondLine.EndPoint = lineParameter2.EndPoint;
                 return true;
             }
-            await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("DISTANCE_IS_TOO_LARGE_FOR_SELECTED_SHAPES"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Error).ConfigureAwait(false);
+            await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("DISTANCE_IS_TOO_LARGE_FOR_SELECTED_SHAPES"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Error).ConfigureAwait(true);
             return false;
         }
     }

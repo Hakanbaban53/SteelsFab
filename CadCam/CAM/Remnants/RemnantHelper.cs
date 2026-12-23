@@ -882,13 +882,13 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        private static bool Smethod35(IList<UnitPoint>? ilist_0, UnitPoint unitPoint_0, ICanvas icanvas_0)
+        private static bool Smethod35(UnitPoint[]? ilist_0, UnitPoint unitPoint_0, CamCanvas icanvas_0)
         {
             if (ilist_0 == null)
             {
                 return false;
             }
-            int num = ilist_0.Count - 1;
+            int num = ilist_0.Length - 1;
             double num2 = icanvas_0.CoOrdinateSys.GetHitWidth();
             if (num2 > 3.0)
             {

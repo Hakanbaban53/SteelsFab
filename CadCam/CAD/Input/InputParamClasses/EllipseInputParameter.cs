@@ -1,38 +1,25 @@
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
+namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
 {
     public class EllipseInputParameter : ShapeEditInputParameters
     {
-        protected double mXRadius;
-
-        protected double mYRadius;
-
-        protected double mAngle;
-        protected UnitPoint mCenterPoint;
-
         [LocalizedDisplayName("XRadius")]
         [LocalizedDescription("X_Radius_of_Ellipse")]
         [LocCategory("Radius")]
-        public double XRadius
-        {
-            get => mXRadius; set => mXRadius = value;
-        }
+        public double XRadius { get; set; }
 
         [LocCategory("Radius")]
         [LocalizedDescription("Y_Radius_of_Ellipse")]
         [LocalizedDisplayName("YRadius")]
-        public double YRadius
-        {
-            get => mYRadius; set => mYRadius = value;
-        }
+        public double YRadius { get; set; }
 
         [LocalizedDisplayName("Length")]
         [LocCategory("")]
         [IsUnsignedDouble(true)]
         public double MajorDiameter
         {
-            get => (mXRadius * 2.0).RoundToSmallPrecision(); set => XRadius = (value / 2.0).RoundToSmallPrecision();
+            get => (XRadius * 2.0).RoundToSmallPrecision(); set => XRadius = (value / 2.0).RoundToSmallPrecision();
         }
 
         [NonZeroPositiveDoubleIndicator]
@@ -40,16 +27,13 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocCategory("")]
         public double MinorDiameter
         {
-            get => (mYRadius * 2.0).RoundToSmallPrecision(); set => YRadius = (value / 2.0).RoundToSmallPrecision();
+            get => (YRadius * 2.0).RoundToSmallPrecision(); set => YRadius = (value / 2.0).RoundToSmallPrecision();
         }
 
         [LocalizedDescription("Angle_of_Ellipse")]
         [LocalizedDisplayName("Angle")]
         [LocCategory("Angle")]
-        public double Angle
-        {
-            get => mAngle; set => mAngle = value;
-        }
+        public double Angle { get; set; }
 
         [LocCategory("")]
         [LocalizedDisplayName("CenterPoint", "-X")]
@@ -68,7 +52,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             YRadius = ellipseParam.YRadius;
         }
 
-        public override void UpdateOriginalObjects(List<IDrawObject> shapesToUpdate)
+        public override void UpdateOriginalObjects(IReadOnlyList<IDrawObject> shapesToUpdate)
         {
             System.ArgumentNullException.ThrowIfNull(shapesToUpdate);
             foreach (IDrawObject item in shapesToUpdate)

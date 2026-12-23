@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
+namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
 {
     public class SplineInputParameter(SplineParameter splineParam) : ShapeEditInputParameters
     {
@@ -54,7 +54,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             }
         }
 
-        public override void UpdateOriginalObjects(List<IDrawObject> shapesToUpdate)
+        public override void UpdateOriginalObjects(IReadOnlyList<IDrawObject> shapesToUpdate)
         {
             System.ArgumentNullException.ThrowIfNull(shapesToUpdate);
             if (shapesToUpdate.Count > 1)
@@ -63,9 +63,8 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             }
             foreach (IDrawObject item in shapesToUpdate)
             {
-                if (item.ObjectType == CommonEnums.eShape.Spline)
+                if (item.ObjectType == CommonEnums.eShape.Spline && item.ShapeParam is SplineParameter splineParameter)
                 {
-                    SplineParameter? splineParameter = item.ShapeParam as SplineParameter;
                     splineParameter.Points = SplineInputParamActual.Points;
                     item.ShapeParam = splineParameter;
                     item.UpdateInRTree();

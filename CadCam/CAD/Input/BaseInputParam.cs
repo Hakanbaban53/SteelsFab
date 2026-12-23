@@ -3,11 +3,11 @@ using System.ComponentModel;
 using System.Linq;
 using System.Threading;
 
-namespace SteelsCAM.CadCam.DrawingHelperForms
+namespace SteelsCAM.CadCam.CAD.Input
 {
     public abstract class BaseInputParam<T>(T gparam0) : INotifyPropertyChanged
     {
-        protected T shapeParam = gparam0;
+        protected T ShapeParameter { get; } = gparam0;
 
         private PropertyChangedEventHandler? propertyChangedEventHandler_0;
 
@@ -46,11 +46,6 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
             {
                 Notify(item);
             }
-        }
-
-        public IShapeParameter? GetUpdatedParameter()
-        {
-            return (IShapeParameter?)(object?)shapeParam;
         }
 
         protected void Notify(string string0)

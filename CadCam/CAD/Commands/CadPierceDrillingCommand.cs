@@ -171,7 +171,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 : [.. list_0.Select((CircleTool circleTool_0) => Method_1(circleTool_0.CircleParam.CenterPoint))];
         }
 
-        private static IDrawObject Method_1(UnitPoint unitPoint_1)
+        private static PointTool Method_1(UnitPoint unitPoint_1)
         {
             PointTool pointTool = (PointTool)ShapeFactory.CreateShape(CommonEnums.eShape.Point, new PointParameter(unitPoint_1));
             pointTool.OperationMode.Mode = CommonEnums.eOperationMode.OpenShape;

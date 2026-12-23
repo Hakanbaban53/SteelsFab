@@ -941,7 +941,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             {
                 if (num < list_0.Count)
                 {
-                    if (!ShapeHelper.Smethod105(quadrantDrawingObject_1.DrawingObject, list_0[num], double_3))
+                    if (!ShapeHelper.IsPointOnGeometry(quadrantDrawingObject_1.DrawingObject, list_0[num], double_3))
                     {
                         break;
                     }
@@ -953,7 +953,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                     return true;
                 }
                 UnitPoint empty = (quadrantDrawingObject_0.ObjectType != CommonEnums.eShape.Curve) ? LineHelper.LineMidpointWhole(list_0.First(), list_0.Last()) : (quadrantDrawingObject_0.DrawingObject.ShapeParam as CurveParameter).ArcCenter;
-                if (!ShapeHelper.Smethod105(quadrantDrawingObject_1.DrawingObject, empty, double_3))
+                if (!ShapeHelper.IsPointOnGeometry(quadrantDrawingObject_1.DrawingObject, empty, double_3))
                 {
                     return false;
                 }
@@ -976,11 +976,11 @@ namespace SteelsCAM.CadCam.Shared.Commands
         {
             if (!quadrantDrawingObject_1.DetectErrorData.Points.First().EqualsInPrecision(unitPoint_1, 1.0) && !quadrantDrawingObject_1.DetectErrorData.Points.Last().EqualsInPrecision(unitPoint_1, 1.0))
             {
-                if (!ShapeHelper.Smethod105(quadrantDrawingObject_1.DrawingObject, unitPoint_1, double_2))
+                if (!ShapeHelper.IsPointOnGeometry(quadrantDrawingObject_1.DrawingObject, unitPoint_1, double_2))
                 {
                     return false;
                 }
-                if (!quadrantDrawingObject_1.PolyPoints.Any(unitPoint => ShapeHelper.Smethod105(quadrantDrawingObject_0.DrawingObject, unitPoint, double_2)))
+                if (!quadrantDrawingObject_1.PolyPoints.Any(unitPoint => ShapeHelper.IsPointOnGeometry(quadrantDrawingObject_0.DrawingObject, unitPoint, double_2)))
                 {
                     return false;
                 }
@@ -1233,11 +1233,11 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 if (num.EqualsInPrecision(double_4, 0.1))
                 {
                     List<UnitPoint> list = [];
-                    if (ShapeHelper.Smethod105(lineTool_2, lineParam.StartPoint, double_2))
+                    if (ShapeHelper.IsPointOnGeometry(lineTool_2, lineParam.StartPoint, double_2))
                     {
                         list.Add(lineParam.StartPoint);
                     }
-                    if (ShapeHelper.Smethod105(lineTool_2, lineParam.EndPoint, double_2))
+                    if (ShapeHelper.IsPointOnGeometry(lineTool_2, lineParam.EndPoint, double_2))
                     {
                         list.Add(lineParam.EndPoint);
                     }

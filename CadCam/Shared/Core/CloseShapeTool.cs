@@ -2142,7 +2142,7 @@ namespace SteelsCAM.CadCam
             return false;
         }
 
-        private static IEnumerable<IShapeParameter> Smethod9(IEnumerable<IDrawObject> ienumerable_0)
+        private static List<IShapeParameter> Smethod9(IEnumerable<IDrawObject> ienumerable_0)
         {
             List<IShapeParameter> list = [];
             List<IDrawObject> list2 = [.. ienumerable_0.OrderByDescending(idrawObject_0 => idrawObject_0.Maximum().YWhole - idrawObject_0.Minimum().YWhole)];
@@ -2530,10 +2530,10 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        private static IEnumerable<Edge> Smethod11(IList<UnitPoint> ilist_0)
+        private static IEnumerable<Edge> Smethod11(UnitPoint[] ilist_0)
         {
             List<Edge> list = [];
-            int num = ilist_0.Count - 1;
+            int num = ilist_0.Length - 1;
             for (int i = 1; i <= num; i++)
             {
                 list.Add(new Edge
@@ -3118,7 +3118,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        private static IEnumerable<IShapeParameter> Smethod13(IEnumerable<IDrawObject> ienumerable_0)
+        private static List<IShapeParameter> Smethod13(IEnumerable<IDrawObject> ienumerable_0)
         {
             List<IShapeParameter> list = [];
             List<IDrawObject> list2 = [.. ienumerable_0.OrderByDescending(idrawObject_0 => idrawObject_0.Maximum().YWhole - idrawObject_0.Minimum().YWhole)];

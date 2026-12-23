@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             CurrentCanvas.SetCommand(new NoneCommand());
         }
 
-        private IEnumerable<List<PointF>> Method_1(List<IDrawObject> list_0)
+        private List<List<PointF>> Method_1(List<IDrawObject> list_0)
         {
             List<List<PointF>> list = [];
             List<PointF> list2 = [];

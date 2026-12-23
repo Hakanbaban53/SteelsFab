@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -20,6 +21,60 @@ namespace SteelsCAM.Tests
 {
     public sealed class PlatformDirectoryTests
     {
+        /// <summary>Verifies lookup in both empty and populated material catalog results.</summary>
+        [Fact]
+        public void ReportCatalogLookupHandlesMissingTablesAndRows()
+        {
+            using DataSet catalog = new();
+            Assert.Null(ReportHelper.GetFirstCatalogRow(catalog));
+
+            DataTable table = catalog.Tables.Add("MachineMaster");
+            _ = table.Columns.Add("MachineType", typeof(string));
+            Assert.Null(ReportHelper.GetFirstCatalogRow(catalog));
+
+            DataRow firstRow = table.Rows.Add("PLASMA");
+            _ = table.Rows.Add("OXYGEN");
+            Assert.Same(firstRow, ReportHelper.GetFirstCatalogRow(catalog));
+        }
+
+        /// <summary>Verifies selection of the saved region and the fallback for invalid settings.</summary>
+        [Theory]
+        [InlineData(null, "en-US")]
+        [InlineData("", "en-US")]
+        [InlineData("not@a@culture", "en-US")]
+        [InlineData("tr-TR", "tr-TR")]
+        public void ReportCurrencyUsesTheSavedRegionOrTheDefault(string? savedCurrency, string expected)
+        {
+            Assert.Equal(expected, ConsumableCostHelper.ResolveCurrencyCulture(savedCurrency));
+        }
+
+        /// <summary>Verifies that a legacy cost file can be loaded, edited, and reopened.</summary>
+        [Fact]
+        public void ConsumableCostsReadLegacyXmlAndRoundTripOverrides()
+        {
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-consumable-costs-");
+            try
+            {
+                string path = Path.Combine(directory.FullName, "ConsumableCost.xml");
+                File.WriteAllText(path, "<ConsumableCostInfo><Currency>tr-TR</Currency><TorchPrice>12.5</TorchPrice></ConsumableCostInfo>");
+
+                ConsumableCostInfo prices = ConsumableCostHelper.LoadPrices(path);
+                Assert.Equal("tr-TR", prices.Currency);
+                Assert.Equal(12.5, prices.TorchPrice);
+
+                prices.TorchPrice = 20.5;
+                ConsumableCostHelper.SavePrices(path, prices);
+
+                ConsumableCostInfo reloaded = ConsumableCostHelper.LoadPrices(path);
+                Assert.Equal("tr-TR", reloaded.Currency);
+                Assert.Equal(20.5, reloaded.TorchPrice);
+            }
+            finally
+            {
+                directory.Delete(recursive: true);
+            }
+        }
+
         [Theory]
         [InlineData(@"C:\jobs\plate.v2.DXF", "plate.v2")]
         [InlineData("/tmp/nesting jobs/plate.v2.DXF", "plate.v2")]

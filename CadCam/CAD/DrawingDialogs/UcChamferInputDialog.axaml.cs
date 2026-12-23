@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class UcChamferInputDialog : PropertyDialogPanel
     {
         [field: CompilerGenerated]
-        private DistanceInputParam DistanceInputParam
+        private DistanceInputParam? DistanceInputParam
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public override void SetPropertyNameAndDescription(string controlName)
         {
             string? propertyName = string.Empty;
-            string? propertyDescription = Resources["ChamferDistanceDesc"].ToString();
+            string? propertyDescription = DialogHelper.FindLocalizedResource(this, "ChamferDistanceDesc");
             if (tbFirstDistance.Name == controlName)
             {
                 propertyName = tbFirstDistance.Text;

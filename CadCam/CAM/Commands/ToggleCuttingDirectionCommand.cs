@@ -304,7 +304,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             catch (Exception exception_)
             {
-                await CurrentCanvas.ShowCommandMessage(Localization.LocalizedText.Get("Cam.CuttingDirectionChangeFailed"), Localization.LocalizedText.Get("Common.OperationFailed"), MessageBoxIcon.Error).ConfigureAwait(false);
+                await CurrentCanvas.ShowCommandMessage(Localization.LocalizedText.GetRequired("Cam.CuttingDirectionChangeFailed"), Localization.LocalizedText.GetRequired("Common.OperationFailed"), MessageBoxIcon.Error).ConfigureAwait(false);
                 ExceptionHelper.LogError(exception_);
             }
         }
@@ -407,7 +407,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 : LeadPointFactory.Smethod15(updateLeadPointInput_0, double_0, bool_3);
         }
 
-        private static LeadPoint? Method5(SelectedLeadPoint? selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0)
+        private static MicroJointCloseShapeLeadPoint? Method5(SelectedLeadPoint? selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0)
         {
             if (selectedLeadPoint_0 == null)
             {
@@ -440,7 +440,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             return null;
         }
 
-        private static LeadPoint? Method6(SelectedLeadPoint? selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0)
+        private static CutEdgeNotCutEdgeCloseShapeLeadPoint? Method6(SelectedLeadPoint? selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0)
         {
             if (selectedLeadPoint_0 == null)
             {
@@ -494,7 +494,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             return null;
         }
 
-        private static LeadPoint? Method7(SelectedLeadPoint? selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0, CamCanvas wpfcamCanvas_0)
+        private static AutoOrderedCommonCutCloseShapeLeadPoint? Method7(SelectedLeadPoint? selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0, CamCanvas wpfcamCanvas_0)
         {
             if (selectedLeadPoint_0 == null)
             {
@@ -531,7 +531,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             return null;
         }
 
-        private static LeadPoint? Method8(SelectedLeadPoint? selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0, bool bool_3)
+        private static BevelCloseShapeLeadPoint? Method8(SelectedLeadPoint? selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0, bool bool_3)
         {
             if (selectedLeadPoint_0 == null)
             {
@@ -588,7 +588,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             return null;
         }
 
-        private static LeadPoint? Method9(SelectedLeadPoint? selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0)
+        private static LastCutCloseShapeLeadPoint? Method9(SelectedLeadPoint? selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0)
         {
             if (selectedLeadPoint_0 == null)
             {

@@ -966,7 +966,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             catch (Exception exception_)
             {
-                _ = Common.ShowMessage(Localization.LocalizedText.Get("Cam.ToolpathGenerationFailed"));
+                _ = Common.ShowMessage(Localization.LocalizedText.GetRequired("Cam.ToolpathGenerationFailed"));
                 ExceptionHelper.LogError(exception_);
                 return false;
             }
@@ -2149,7 +2149,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private static LeadPoint? Smethod30(NewLeadPointInput newLeadPointInput_0, CloseShapeTool closeShapeTool_0)
+        private static MicroJointCloseShapeLeadPoint? Smethod30(NewLeadPointInput newLeadPointInput_0, CloseShapeTool closeShapeTool_0)
         {
             newLeadPointInput_0.BevelType = BevelCuttingType.Side;
             newLeadPointInput_0.TargetShape = closeShapeTool_0;
@@ -2165,7 +2165,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private static LeadPoint? Smethod31(NewLeadPointInput newLeadPointInput_0, CloseShapeTool closeShapeTool_0)
+        private static AutoOrderedCommonCutCloseShapeLeadPoint? Smethod31(NewLeadPointInput newLeadPointInput_0, CloseShapeTool closeShapeTool_0)
         {
             newLeadPointInput_0.BevelType = BevelCuttingType.Side;
             newLeadPointInput_0.TargetShape = closeShapeTool_0;
@@ -2420,7 +2420,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return autoOrderedCommonCutCloseShapeLeadPoint;
         }
 
-        private static LeadPoint? Smethod36(NewLeadPointInput newLeadPointInput_0, CloseShapeTool closeShapeTool_0)
+        private static OuterCloseShapeLeadPoint? Smethod36(NewLeadPointInput newLeadPointInput_0, CloseShapeTool closeShapeTool_0)
         {
             newLeadPointInput_0.TargetShape = closeShapeTool_0;
             try
@@ -2874,7 +2874,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 ExceptionHelper.LogError(exception_);
                 ArgumentNullException.ThrowIfNull(wpfcamCanvas1);
-                _ = wpfcamCanvas1.ShowCommandMessage(Localization.LocalizedText.Get("Cam.ToolpathGenerationFailed"),
+                _ = wpfcamCanvas1.ShowCommandMessage(Localization.LocalizedText.GetRequired("Cam.ToolpathGenerationFailed"),
                     ProductIdentity.Name, MessageBoxIcon.None);
                 return null;
             }
@@ -2960,7 +2960,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 ExceptionHelper.LogError(exception_);
                 ArgumentNullException.ThrowIfNull(wpfcamCanvas1);
-                _ = wpfcamCanvas1.ShowCommandMessage(Localization.LocalizedText.Get("Cam.ToolpathGenerationFailed"),
+                _ = wpfcamCanvas1.ShowCommandMessage(Localization.LocalizedText.GetRequired("Cam.ToolpathGenerationFailed"),
                     ProductIdentity.Name, MessageBoxIcon.None);
                 return null;
             }
@@ -3197,7 +3197,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             catch (Exception exception_)
             {
-                _ = Common.ShowMessage(Localization.LocalizedText.Get("Cam.ToolpathGenerationFailed"));
+                _ = Common.ShowMessage(Localization.LocalizedText.GetRequired("Cam.ToolpathGenerationFailed"));
                 ExceptionHelper.LogError(exception_);
                 return null;
             }
@@ -3857,7 +3857,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             catch (Exception exception_)
             {
-                _ = Common.ShowMessage(Localization.LocalizedText.Get("Cam.ToolpathGenerationFailed"));
+                _ = Common.ShowMessage(Localization.LocalizedText.GetRequired("Cam.ToolpathGenerationFailed"));
                 ExceptionHelper.LogError(exception_);
                 return null;
             }

@@ -10,10 +10,10 @@ namespace SteelsCAM.CadCam.CAD.Commands
 {
     public class TrimExtendCommand : BaseCommand
     {
-        public TrimExtendParameter CommandParam { get; set; }
+        private TrimExtendParameter? CommandParam { get; set; }
 
         [field: CompilerGenerated]
-        public List<IDrawObject>? HitList
+        private List<IDrawObject>? HitList
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -61,14 +61,11 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 return;
             }
             List<LineTool> lines = LineHelper.GetLines(HitList);
-            if (HitList.Count != 0)
+            if (lines.Count != 0 && Method_1(lines, MousePoint))
             {
-                if (Method_1(lines, MousePoint))
-                {
-                    CommonFunction.HandleSelection(HitList, CurrentCanvas);
-                }
-                HitList = null;
+                CommonFunction.HandleSelection(HitList, CurrentCanvas);
             }
+            HitList = null;
         }
 
         private bool Method_1(List<LineTool> ilist_0, UnitPoint unitPoint_1)
@@ -78,7 +75,10 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 CommandParam = new TrimExtendParameter();
                 CurrentOperationStatus = CommandEnums.CommandStatus.TrimExtendSelectObjects;
             }
-            TrimExtendParameter trimOperationArgs = CommandParam;
+            if (CommandParam is not TrimExtendParameter trimOperationArgs)
+            {
+                return false;
+            }
             if (trimOperationArgs.Data.OriginalLines.Count == 0)
             {
                 foreach (LineTool item in ilist_0)
@@ -112,7 +112,6 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 return false;
             }
             trimOperationArgs.Data.ReferenceShape = ilist_0[0];
-            trimOperationArgs.Data.ReferencePoint = unitPoint_1;
             List<IDrawObject> list = [];
             foreach (LineTool key in trimOperationArgs.Data.OriginalLines.Keys)
             {
@@ -133,12 +132,16 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private static void RunTrim(TrimExtendParameter trimOperationArgs)
         {
-            LineParameter? lineParameter = trimOperationArgs.Data.ReferenceShape.LineParam;
+            if (trimOperationArgs.Data.ReferenceShape is not LineTool referenceShape)
+            {
+                return;
+            }
+            LineParameter lineParameter = referenceShape.LineParam;
             foreach (KeyValuePair<LineTool, UnitPoint> originalLine in trimOperationArgs.Data.OriginalLines)
             {
                 LineTool key = originalLine.Key;
                 UnitPoint value = originalLine.Value;
-                LineParameter? lineParameter2 = key.LineParam;
+                LineParameter lineParameter2 = key.LineParam;
                 UnitPoint unitPoint = new(lineParameter2.StartPoint);
                 UnitPoint unitPoint_ = new(lineParameter2.EndPoint);
                 UnitPoint unitPoint_2 = new(lineParameter.StartPoint);

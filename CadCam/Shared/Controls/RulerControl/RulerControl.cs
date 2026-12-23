@@ -76,7 +76,7 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
             context.DrawRectangle(new SolidColorBrush(ink, .1), new Pen(new SolidColorBrush(ink)), band);
         }
 
-        private static Geometry CreateOutline(Size size, bool horizontal)
+        private static StreamGeometry CreateOutline(Size size, bool horizontal)
         {
             StreamGeometry geometry = new();
             using StreamGeometryContext path = geometry.Open();

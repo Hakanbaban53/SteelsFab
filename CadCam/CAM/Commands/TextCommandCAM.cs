@@ -810,7 +810,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 _ = RectangleHelper.GetBoundingRectangleLightCached(remanantMarkingText.TextMarkToolParam.TextMarkCloseShapes.ToList());
                 foreach (CloseShapeTool textMarkCloseShape in remanantMarkingText.TextMarkToolParam.TextMarkCloseShapes)
                 {
-                    if (textMarkCloseShape.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => ShapeHelper.Smethod105(idrawObject_0, unitPoint_1, 0.5)))
+                    if (textMarkCloseShape.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => ShapeHelper.IsPointOnGeometry(idrawObject_0, unitPoint_1, 0.5)))
                     {
                         return remanantMarkingText;
                     }

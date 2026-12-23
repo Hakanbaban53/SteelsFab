@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace SteelsCAM.CadCam.DrawingHelperForms
+namespace SteelsCAM.CadCam.CAD.Input
 {
     public class EllipseInputParam(EllipseParameter ellipseParam) : BaseInputParam<EllipseParameter>(ellipseParam), INotifyPropertyChanged
     {
@@ -9,10 +9,10 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [IsUnsignedDouble(true)]
         public double MajorDiameter
         {
-            get => shapeParam.Width;
+            get => ShapeParameter.Width;
             set
             {
-                shapeParam.Width = value;
+                ShapeParameter.Width = value;
                 NotifyAll();
             }
         }
@@ -22,10 +22,10 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [NonZeroPositiveDoubleIndicator]
         public double MinorDiameter
         {
-            get => shapeParam.Height;
+            get => ShapeParameter.Height;
             set
             {
-                shapeParam.Height = value;
+                ShapeParameter.Height = value;
                 NotifyAll();
             }
         }
@@ -34,10 +34,10 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocCategory("")]
         public double Xs
         {
-            get => shapeParam.CenterPoint.X;
+            get => ShapeParameter.CenterPoint.X;
             set
             {
-                shapeParam.CenterPoint = new UnitPoint(value, shapeParam.CenterPoint.YWhole);
+                ShapeParameter.CenterPoint = new UnitPoint(value, ShapeParameter.CenterPoint.YWhole);
                 NotifyAll();
             }
         }
@@ -46,10 +46,10 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocalizedDisplayName("CenterPoint", "-Y")]
         public double Ys
         {
-            get => shapeParam.CenterPoint.Y;
+            get => ShapeParameter.CenterPoint.Y;
             set
             {
-                shapeParam.CenterPoint = new UnitPoint(shapeParam.CenterPoint.XWhole, value);
+                ShapeParameter.CenterPoint = new UnitPoint(ShapeParameter.CenterPoint.XWhole, value);
                 NotifyAll();
             }
         }

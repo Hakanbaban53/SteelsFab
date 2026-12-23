@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class UcOffsetInputDialog : PropertyDialogPanel
     {
         [field: CompilerGenerated]
-        private OffsetShapeCadParam OffsetShapeCadParam
+        private OffsetShapeCadParam? OffsetShapeCadParam
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -32,12 +32,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (tbKeepOriginalShape.Name == controlName)
             {
                 propertyName = tbKeepOriginalShape.Text;
-                propertyDescription = Resources["KeepOriginalShapeDesc"].ToString();
+                propertyDescription = DialogHelper.FindLocalizedResource(this, "KeepOriginalShapeDesc");
             }
             else if (tbOffsetBy.Name == controlName)
             {
                 propertyName = tbOffsetBy.Text;
-                propertyDescription = Resources["OffsetByDesc"].ToString();
+                propertyDescription = DialogHelper.FindLocalizedResource(this, "OffsetByDesc");
             }
             SetDescription(propertyName, propertyDescription);
         }

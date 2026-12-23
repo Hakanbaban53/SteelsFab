@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class UcSheetSizeInputDialog : PropertyDialogPanel
     {
         [field: CompilerGenerated]
-        private NewSheetSize NewSheetSize
+        private NewSheetSize? NewSheetSize
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public override void SetPropertyNameAndDescription(string controlName)
         {
             string? propertyName = string.Empty;
-            string? propertyDescription = Resources["EnterNewSheetSize"].ToString();
+            string? propertyDescription = DialogHelper.FindLocalizedResource(this, "EnterNewSheetSize");
             if (tbWidth.Name == controlName)
             {
                 propertyName = tbWidth.Text;

@@ -362,7 +362,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 if (!cursor.IsConnected(start, 0.0001))
                 {
-                    throw Unsupported(LocalizedText.Get("Program.Disconnected"));
+                    throw Unsupported(LocalizedText.GetRequired("Program.Disconnected"));
                 }
             }
             string Coordinate(double value)

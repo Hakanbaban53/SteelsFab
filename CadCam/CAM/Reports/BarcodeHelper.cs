@@ -5,7 +5,7 @@ using Avalonia.Platform;
 using ZXing;
 using ZXing.Rendering;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Reports
 {
     public static class BarcodeHelper
     {

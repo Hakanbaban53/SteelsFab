@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using SteelsCAM.CadCam.CAM.Reports;
 
 namespace SteelsCAM.CadCam
 {

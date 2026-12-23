@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Reports
 {
     public class NestingReportHeader
     {
@@ -37,8 +37,6 @@ namespace SteelsCAM.CadCam
             get; [CompilerGenerated]
             set;
         }
-
-        public int[] ArrRepeats { get; init; } = [];
 
         public string SheetAmperage { get; set; } = string.Empty;
 

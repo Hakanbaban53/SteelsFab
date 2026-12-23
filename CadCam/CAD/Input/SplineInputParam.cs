@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace SteelsCAM.CadCam.DrawingHelperForms
+namespace SteelsCAM.CadCam.CAD.Input
 {
     public class SplineInputParam(SplineParameter splineParam) : BaseInputParam<SplineParameter>(splineParam), INotifyPropertyChanged
     {
@@ -19,8 +19,8 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
             {
                 int_0 = value;
                 NotifyAll();
-                double x = shapeParam.ControlPoints[int_0].X;
-                double y = shapeParam.ControlPoints[int_0].Y;
+                double x = ShapeParameter.ControlPoints[int_0].X;
+                double y = ShapeParameter.ControlPoints[int_0].Y;
                 X = x;
                 Y = y;
             }
@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
             set
             {
                 double_0 = value;
-                shapeParam.ControlPoints[int_0] = new UnitPoint(double_0, double_1);
+                ShapeParameter.ControlPoints[int_0] = new UnitPoint(double_0, double_1);
                 NotifyAll();
             }
         }
@@ -45,7 +45,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
             set
             {
                 double_1 = value;
-                shapeParam.ControlPoints[int_0] = new UnitPoint(double_0, double_1);
+                ShapeParameter.ControlPoints[int_0] = new UnitPoint(double_0, double_1);
                 NotifyAll();
             }
         }

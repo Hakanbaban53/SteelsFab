@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam
     public sealed class DiameterDimensionParameter : CompositeDimensionParameter
     {
         [ProtoMember(1, AsReference = true)]
-        private IDrawObject _TargetChildObject;
+        private IDrawObject? _TargetChildObject;
 
         [ProtoMember(2)]
         private UnitPoint _CenterPoint;
@@ -38,7 +38,7 @@ namespace SteelsCAM.CadCam
             DimensionObjects = GetDimensionObjects();
         }
 
-        public DiameterDimensionParameter(UnitPoint mousePoint, IDrawObject targetParentObject, IDrawObject targetChildObject)
+        public DiameterDimensionParameter(UnitPoint mousePoint, IDrawObject targetParentObject, IDrawObject? targetChildObject)
         {
             DimensionOwnerDetails =
             [
@@ -62,7 +62,7 @@ namespace SteelsCAM.CadCam
             SetDimensionTextAndFillMode();
         }
 
-        private DiameterDimensionParameter(CommonEnums.DimensionOwnerType dimensionOwnerType, UnitPoint mousePoint, IDrawObject targetChildObject, List<DimensionOwnerDetail> dimensionData)
+        private DiameterDimensionParameter(CommonEnums.DimensionOwnerType dimensionOwnerType, UnitPoint mousePoint, IDrawObject? targetChildObject, List<DimensionOwnerDetail> dimensionData)
         {
             _TargetChildObject = targetChildObject?.Clone();
             MousePoint = mousePoint;
@@ -79,7 +79,7 @@ namespace SteelsCAM.CadCam
             }
             DimensionOwnerDetail? dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
             return dimensionOwnerDetail != null && !dimensionOwnerDetail.Points.IsNullOrEmpty()
-                ? dimensionOwnerDetail.OwnerObject.ObjectType is not CommonEnums.eShape.CAMShape and not CommonEnums.eShape.JoinTool
+                ? dimensionOwnerDetail.OwnerObject?.ObjectType is not (CommonEnums.eShape.CAMShape or CommonEnums.eShape.JoinTool)
                     ? GetDiameterDimensionObjects(dimensionOwnerDetail.Points.First(), dimensionOwnerDetail.OwnerObject)
                     : GetDiameterDimensionObjects(dimensionOwnerDetail.Points.First(), _TargetChildObject)
                 : null;
@@ -119,12 +119,12 @@ namespace SteelsCAM.CadCam
                 dimensionOwnerDetail.Points[0] = unitPoint;
                 MousePoint += offset;
                 Step3point += offset;
-                if (dimensionOwnerDetail.OwnerObject.ObjectType is not CommonEnums.eShape.CAMShape and not CommonEnums.eShape.JoinTool)
+                if (dimensionOwnerDetail.OwnerObject?.ObjectType is not (CommonEnums.eShape.CAMShape or CommonEnums.eShape.JoinTool))
                 {
                     DimensionObjects = GetDiameterDimensionObjects(unitPoint, dimensionOwnerDetail.OwnerObject);
                     return;
                 }
-                _TargetChildObject.Move(offset);
+                _TargetChildObject?.Move(offset);
                 DimensionObjects = GetDiameterDimensionObjects(unitPoint, _TargetChildObject);
             }
         }
@@ -152,12 +152,12 @@ namespace SteelsCAM.CadCam
                 }
                 MousePoint += offset;
                 Step3point += offset;
-                if (dimensionOwnerDetail2.OwnerObject.ObjectType is not CommonEnums.eShape.CAMShape and not CommonEnums.eShape.JoinTool)
+                if (dimensionOwnerDetail2.OwnerObject?.ObjectType is not (CommonEnums.eShape.CAMShape or CommonEnums.eShape.JoinTool))
                 {
                     DimensionObjects = GetDiameterDimensionObjects(unitPoint, dimensionOwnerDetail2.OwnerObject);
                     return;
                 }
-                _TargetChildObject.Move(offset);
+                _TargetChildObject?.Move(offset);
                 DimensionObjects = GetDiameterDimensionObjects(unitPoint, _TargetChildObject);
             }
         }
@@ -180,12 +180,12 @@ namespace SteelsCAM.CadCam
                 dimensionOwnerDetail.Points[0] = unitPoint_;
                 MousePoint = PointHelper.GetRotatedPoint(MousePoint, referencePoint, degree);
                 Step3point = PointHelper.GetRotatedPoint(Step3point, referencePoint, degree);
-                if (dimensionOwnerDetail.OwnerObject.ObjectType is not CommonEnums.eShape.CAMShape and not CommonEnums.eShape.JoinTool)
+                if (dimensionOwnerDetail.OwnerObject?.ObjectType is not (CommonEnums.eShape.CAMShape or CommonEnums.eShape.JoinTool))
                 {
                     DimensionObjects = GetDiameterDimensionObjects(unitPoint_, dimensionOwnerDetail.OwnerObject);
                     return;
                 }
-                _TargetChildObject.RotateShape(degree, referencePoint);
+                _TargetChildObject?.RotateShape(degree, referencePoint);
                 DimensionObjects = GetDiameterDimensionObjects(unitPoint_, _TargetChildObject);
             }
         }
@@ -213,12 +213,12 @@ namespace SteelsCAM.CadCam
                 }
                 MousePoint = PointHelper.GetRotatedPoint(MousePoint, referencePoint, degree);
                 Step3point = PointHelper.GetRotatedPoint(Step3point, referencePoint, degree);
-                if (dimensionOwnerDetail2.OwnerObject.ObjectType is not CommonEnums.eShape.CAMShape and not CommonEnums.eShape.JoinTool)
+                if (dimensionOwnerDetail2.OwnerObject?.ObjectType is not (CommonEnums.eShape.CAMShape or CommonEnums.eShape.JoinTool))
                 {
                     DimensionObjects = GetDiameterDimensionObjects(unitPoint_, dimensionOwnerDetail2.OwnerObject);
                     return;
                 }
-                _TargetChildObject.RotateShape(degree, referencePoint);
+                _TargetChildObject?.RotateShape(degree, referencePoint);
                 DimensionObjects = GetDiameterDimensionObjects(unitPoint_, _TargetChildObject);
             }
         }
@@ -360,7 +360,7 @@ namespace SteelsCAM.CadCam
             Step3point += offset;
         }
 
-        public void UpdatedParameterForImportedDimension(IDrawObject targetParentObject, IDrawObject targetChildObject)
+        public void UpdatedParameterForImportedDimension(IDrawObject targetParentObject, IDrawObject? targetChildObject)
         {
             DimensionOwnerDetails =
             [

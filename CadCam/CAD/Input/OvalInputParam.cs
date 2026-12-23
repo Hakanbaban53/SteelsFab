@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace SteelsCAM.CadCam.DrawingHelperForms
+namespace SteelsCAM.CadCam.CAD.Input
 {
     public class OvalInputParam(OvalParameter ovalParam) : BaseInputParam<OvalParameter>(ovalParam), INotifyPropertyChanged
     {
@@ -8,10 +8,10 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocCategory("COORDINATES")]
         public double X
         {
-            get => shapeParam.StartPoint.X;
+            get => ShapeParameter.StartPoint.X;
             set
             {
-                shapeParam.StartPoint = new UnitPoint(value, shapeParam.StartPoint.Y);
+                ShapeParameter.StartPoint = new UnitPoint(value, ShapeParameter.StartPoint.Y);
                 NotifyAll();
             }
         }
@@ -20,10 +20,10 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocCategory("COORDINATES")]
         public double Y
         {
-            get => shapeParam.StartPoint.Y;
+            get => ShapeParameter.StartPoint.Y;
             set
             {
-                shapeParam.StartPoint = new UnitPoint(shapeParam.StartPoint.X, value);
+                ShapeParameter.StartPoint = new UnitPoint(ShapeParameter.StartPoint.X, value);
                 NotifyAll();
             }
         }
@@ -33,10 +33,10 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocalizedDisplayName("Length")]
         public double Sides
         {
-            get => shapeParam.Width;
+            get => ShapeParameter.Width;
             set
             {
-                shapeParam.Width = value;
+                ShapeParameter.Width = value;
                 NotifyAll();
             }
         }
@@ -46,10 +46,10 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocalizedDisplayName("Width")]
         public double Radius
         {
-            get => shapeParam.Height;
+            get => ShapeParameter.Height;
             set
             {
-                shapeParam.Height = value;
+                ShapeParameter.Height = value;
                 NotifyAll();
             }
         }

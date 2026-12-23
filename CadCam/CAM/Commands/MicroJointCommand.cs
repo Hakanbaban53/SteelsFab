@@ -75,9 +75,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
         {
-            if (CanExecute() && commandSenderType == CommandEnums.CommandSenderType.MouseUp)
+            if (CurrentCanvas is CamCanvas canvas && CanExecute() && commandSenderType == CommandEnums.CommandSenderType.MouseUp)
             {
-                Method0(CurrentCanvas, mousePoint);
+                Method0(canvas, mousePoint);
             }
         }
 
@@ -93,16 +93,14 @@ namespace SteelsCAM.CadCam.CAM.Commands
             CurrentCanvas.SetStatusBarMessage(empty, string_);
         }
 
-        private void Method0(ICanvas icanvas_0, UnitPoint unitPoint_1)
+        private void Method0(CamCanvas wPFCamCanvas, UnitPoint unitPoint_1)
         {
-            CamCanvas? wPFCamCanvas = icanvas_0 as CamCanvas;
             double hitWidth = wPFCamCanvas.CoOrdinateSys.GetHitWidth();
             ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(wPFCamCanvas, unitPoint_1, bool_0: false);
-            if (@class == null)
+            if (@class?.IDrawObject_0 is not CloseShapeTool closeShapeTool)
             {
                 return;
             }
-            CloseShapeTool? closeShapeTool = @class.IDrawObject_0 as CloseShapeTool;
             LeadPoint leadPoint = wPFCamCanvas.ToolPath.FindLeadPoint(closeShapeTool);
             if (leadPoint == null && closeShapeTool.IsOuterShape)
             {
@@ -132,7 +130,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             List<CAMShapeTool> list_ = [];
             if (closeShapeTool.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => idrawObject_0.OperationMode.Mode is CommonEnums.eOperationMode.CommonCutConsider or CommonEnums.eOperationMode.CommoncutIgnore))
             {
-                if (!Method3(icanvas_0, @class.CAMShapeTool_0, unitPoint_1, icanvas_0.ConfigurationSettings.MicroJointLength, out list_))
+                if (!Method3(wPFCamCanvas, @class.CAMShapeTool_0, unitPoint_1, wPFCamCanvas.ConfigurationSettings.MicroJointLength, out list_))
                 {
                     return;
                 }
@@ -148,8 +146,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             else
             {
-                double microJointLength = icanvas_0.ConfigurationSettings.MicroJointLength;
-                if (Method2(icanvas_0, @class.CAMShapeTool_0, closeShapeTool, unitPoint_1, microJointLength))
+                double microJointLength = wPFCamCanvas.ConfigurationSettings.MicroJointLength;
+                if (Method2(wPFCamCanvas, @class.CAMShapeTool_0, closeShapeTool, unitPoint_1, microJointLength))
                 {
                     closeShapeTool.InvalidateContourRegion();
                     @class.CAMShapeTool_0.ShapeParam.SetDirty(isDirty: true);
@@ -174,7 +172,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             return false;
         }
 
-        private bool Method3(ICanvas icanvas_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_1, double double_1, out List<CAMShapeTool> list_0)
+        private bool Method3(CamCanvas icanvas_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_1, double double_1, out List<CAMShapeTool> list_0)
         {
             List<CAMShapeTool> source = [.. from CAMShapeTool cAMShapeTool in icanvas_0.DataModel.DrawingObjects.Where(idrawObject_0 => idrawObject_0 is CAMShapeTool)
                                          where cAMShapeTool.CommoncutGroupId == camshapeTool_0.CommoncutGroupId

@@ -2,14 +2,14 @@ using System;
 using System.Runtime.CompilerServices;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Reports
 {
     [ProtoContract]
     public class ConsumableCostInfo : ICloneable
     {
         [field: CompilerGenerated]
         [ProtoMember(1)]
-        public string Currency
+        public string? Currency
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

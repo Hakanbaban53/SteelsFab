@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
         [Attribute0(0)]
         [LocalizedDisplayName("EnterText")]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
-        public string Text { get; set; }
+        public string Text { get; set; } = string.Empty;
 
         [Attribute0(1)]
         [LocalizedDisplayName("TEXT_HEIGHT")]

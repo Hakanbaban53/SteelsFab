@@ -272,7 +272,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     bool flag2 = false;
                     foreach (IDrawObject item in list2)
                     {
-                        if (ShapeHelper.Smethod105(item, unitPoint0, CommonConstants.MeetTolerance))
+                        if (ShapeHelper.IsPointOnGeometry(item, unitPoint0, CommonConstants.MeetTolerance))
                         {
                             flag = true;
                             break;
@@ -280,7 +280,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                     foreach (IDrawObject item2 in list3)
                     {
-                        if (ShapeHelper.Smethod105(item2, unitPoint0, CommonConstants.MeetTolerance))
+                        if (ShapeHelper.IsPointOnGeometry(item2, unitPoint0, CommonConstants.MeetTolerance))
                         {
                             flag2 = true;
                             break;
@@ -351,7 +351,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             bool flag2 = false;
             foreach (IDrawObject item in list0)
             {
-                if (!flag && ShapeHelper.Smethod105(item, unitPoint0, CommonConstants.MeetTolerance))
+                if (!flag && ShapeHelper.IsPointOnGeometry(item, unitPoint0, CommonConstants.MeetTolerance))
                 {
                     UnitPoint endPoint = ShapeHelper.GetEndPoint(idrawObject0);
                     UnitPoint startPoint = ShapeHelper.GetStartPoint(idrawObject0);
@@ -366,7 +366,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         flag = true;
                     }
                 }
-                if (!flag2 && ShapeHelper.Smethod105(item, unitPoint1, CommonConstants.MeetTolerance))
+                if (!flag2 && ShapeHelper.IsPointOnGeometry(item, unitPoint1, CommonConstants.MeetTolerance))
                 {
                     UnitPoint endPoint2 = ShapeHelper.GetEndPoint(idrawObject1);
                     UnitPoint startPoint2 = ShapeHelper.GetStartPoint(idrawObject1);
@@ -535,8 +535,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
         {
             if (!list_0.IsNullOrEmpty() && !list_1.IsNullOrEmpty())
             {
-                bool flag = list_0.Any(idrawObject_0 => ShapeHelper.Smethod105(idrawObject_0, unitPoint_0, CommonConstants.MeetTolerance));
-                bool flag2 = list_1.Any(idrawObject_0 => ShapeHelper.Smethod105(idrawObject_0, unitPoint_0, CommonConstants.MeetTolerance));
+                bool flag = list_0.Any(idrawObject_0 => ShapeHelper.IsPointOnGeometry(idrawObject_0, unitPoint_0, CommonConstants.MeetTolerance));
+                bool flag2 = list_1.Any(idrawObject_0 => ShapeHelper.IsPointOnGeometry(idrawObject_0, unitPoint_0, CommonConstants.MeetTolerance));
                 if (flag)
                 {
                     return list_0;

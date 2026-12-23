@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace SteelsCAM.CadCam.DrawingHelperForms
+namespace SteelsCAM.CadCam.CAD.Input
 {
     public class RectangleInputParam(RectangleParameter rectParam) : BaseInputParam<RectangleParameter>(rectParam), INotifyPropertyChanged
     {
@@ -9,10 +9,10 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocalizedDisplayName("Length")]
         public double Width
         {
-            get => shapeParam.BrowsableWidth;
+            get => ShapeParameter.BrowsableWidth;
             set
             {
-                shapeParam.BrowsableWidth = value;
+                ShapeParameter.BrowsableWidth = value;
                 NotifyAll();
             }
         }
@@ -22,10 +22,10 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [IsUnsignedDouble(true)]
         public double Height
         {
-            get => shapeParam.BrowsableHeight;
+            get => ShapeParameter.BrowsableHeight;
             set
             {
-                shapeParam.BrowsableHeight = value;
+                ShapeParameter.BrowsableHeight = value;
                 NotifyAll();
             }
         }
@@ -34,10 +34,10 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocCategory("")]
         public double Angle
         {
-            get => shapeParam.Angle;
+            get => ShapeParameter.Angle;
             set
             {
-                shapeParam.Angle = value;
+                ShapeParameter.Angle = value;
                 NotifyAll();
             }
         }
@@ -46,10 +46,10 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocCategory("COORDINATES")]
         public double Xs
         {
-            get => shapeParam.StartPoint.X;
+            get => ShapeParameter.StartPoint.X;
             set
             {
-                shapeParam.StartPoint = new UnitPoint(value, shapeParam.StartPoint.YWhole);
+                ShapeParameter.StartPoint = new UnitPoint(value, ShapeParameter.StartPoint.YWhole);
                 NotifyAll();
             }
         }
@@ -58,10 +58,10 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocalizedDisplayName("StartPoint", "-Y")]
         public double Ys
         {
-            get => shapeParam.StartPoint.Y;
+            get => ShapeParameter.StartPoint.Y;
             set
             {
-                shapeParam.StartPoint = new UnitPoint(shapeParam.StartPoint.XWhole, value);
+                ShapeParameter.StartPoint = new UnitPoint(ShapeParameter.StartPoint.XWhole, value);
                 NotifyAll();
             }
         }
@@ -70,10 +70,10 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocalizedDisplayName("EndPoint", "-X")]
         public double Xe
         {
-            get => shapeParam.EndPoint.X;
+            get => ShapeParameter.EndPoint.X;
             set
             {
-                shapeParam.EndPoint = new UnitPoint(value, shapeParam.EndPoint.YWhole);
+                ShapeParameter.EndPoint = new UnitPoint(value, ShapeParameter.EndPoint.YWhole);
                 NotifyAll();
             }
         }
@@ -82,10 +82,10 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocCategory("COORDINATES")]
         public double Ye
         {
-            get => shapeParam.EndPoint.Y;
+            get => ShapeParameter.EndPoint.Y;
             set
             {
-                shapeParam.EndPoint = new UnitPoint(shapeParam.EndPoint.XWhole, value);
+                ShapeParameter.EndPoint = new UnitPoint(ShapeParameter.EndPoint.XWhole, value);
                 NotifyAll();
             }
         }

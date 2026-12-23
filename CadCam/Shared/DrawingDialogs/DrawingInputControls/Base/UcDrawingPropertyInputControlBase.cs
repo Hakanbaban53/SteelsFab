@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
     public class UcDrawingPropertyInputControlBase : UserControl, INotifyPropertyChanged
     {
         public CommonEnums.eShape ShapeType { get; set; }
-        public dynamic InputParameter { get; }
+        public object? InputParameter { get; }
 
         public UcDrawingPropertyInputControlBase()
         {
@@ -29,16 +29,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             buttons.OnCancelButtonClcik -= Cancel;
             buttons.OnOkButtonClcik += Accept;
             buttons.OnCancelButtonClcik += Cancel;
-        }
-
-        public IShapeParameter? GetUpdatedShapeParameter()
-        {
-            return InputParameter?.GetUpdatedParameter();
-        }
-
-        public dynamic GetUpdatedParameters()
-        {
-            return InputParameter;
         }
 
         protected void OnPropertyChanged(string propertyName)

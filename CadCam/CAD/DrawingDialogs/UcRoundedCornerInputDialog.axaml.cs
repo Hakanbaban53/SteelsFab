@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class UcRoundedCornerInputDialog : PropertyDialogPanel
     {
         [field: CompilerGenerated]
-        private DistanceInputParam DistanceInputParam
+        private DistanceInputParam? DistanceInputParam
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public override void SetPropertyNameAndDescription(string controlName)
         {
             string? text = tbRadius.Text;
-            string? propertyDescription = Resources["RadiusDesc"].ToString();
+            string? propertyDescription = DialogHelper.FindLocalizedResource(this, "RadiusDesc");
             SetDescription(text, propertyDescription);
         }
     }

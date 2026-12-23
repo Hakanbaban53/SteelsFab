@@ -10,6 +10,7 @@ using Avalonia.Headless;
 using ProtoBuf;
 using SkiaSharp;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.CAD.Input.InputParamClasses;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Commands;
@@ -26,8 +27,10 @@ using ConnectingResult = SteelsCAM.CadCam.CAM.Commands.ConnectingResult;
 using ConnectionStrategyInput = SteelsCAM.CadCam.CAM.Commands.ConnectionStrategyInput;
 using CornerToCornerConnectionStrategyInput = SteelsCAM.CadCam.CAM.Commands.CornerToCornerConnectionStrategyInput;
 using IConnectionStrategy = SteelsCAM.CadCam.CAM.Commands.IConnectionStrategy;
+using LinearDimensionCommand = SteelsCAM.CadCam.CAD.Commands.LinearDimensionCommand;
 using ModifyLeadOnCanvasCommand = SteelsCAM.CadCam.CAM.Commands.ModifyLeadOnCanvasCommand;
 using VectorTextCommand = SteelsCAM.CadCam.CAD.Commands.VectorTextCommand;
+using VectorTextParam = SteelsCAM.CadCam.CAD.Commands.VectorTextParam;
 using SplineEntity = netDxf.Entities.Spline;
 using Xunit;
 using System.Runtime.Serialization.Formatters.Binary;
@@ -39,6 +42,108 @@ namespace SteelsCAM.Tests
 {
     public sealed class CadGeometryTests
     {
+        /// <summary>Verifies free-standing dimension points survive cloning and protobuf serialization.</summary>
+        [Fact]
+        public void OwnerlessDimensionDetailsKeepTheirPoints()
+        {
+            UnitPoint first = new(10, 20);
+            UnitPoint second = new(40, 20);
+            DimensionOwnerDetail detail = new(null, [first, second]);
+
+            DimensionOwnerDetail cloned = detail.Clone(bool0: true);
+            Assert.Null(cloned.OwnerObject);
+            Assert.NotSame(detail.Points, cloned.Points);
+            Assert.Equal(new[] { first, second }, cloned.Points);
+
+            using MemoryStream stream = new();
+            Serializer.Serialize(stream, cloned);
+            stream.Position = 0;
+            DimensionOwnerDetail reopened = Serializer.Deserialize<DimensionOwnerDetail>(stream);
+            Assert.Null(reopened.OwnerObject);
+            Assert.Equal(new[] { first, second }, reopened.Points);
+        }
+
+        /// <summary>Checks that DXF intersection dispatch preserves the caller's point on a miss.</summary>
+        [Fact]
+        public void DxfIntersectionsReturnTheCrossingAndPreserveThePointOnAMiss()
+        {
+            LineTool first = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(10, 0)));
+            LineTool second = LineTool.GetLine(new LineParameter(new UnitPoint(5, -5), new UnitPoint(5, 5)));
+            UnitPoint intersection = UnitPoint.Empty;
+
+            Assert.True(ImportDxfHelper.IsObjectsIntersecting(first, second, ref intersection));
+            Assert.Equal(new UnitPoint(5, 0), intersection);
+
+            LineTool disjoint = LineTool.GetLine(new LineParameter(new UnitPoint(20, -5), new UnitPoint(20, 5)));
+            Assert.False(ImportDxfHelper.IsObjectsIntersecting(first, disjoint, ref intersection));
+            PointTool point = PointTool.GetPoint(new PointParameter(intersection));
+            Assert.False(ImportDxfHelper.IsObjectsIntersecting(first, point, ref intersection));
+            Assert.Equal(new UnitPoint(5, 0), intersection);
+        }
+
+        /// <summary>Checks that unsupported shapes do not affect intersection resolution between contour segments.</summary>
+        [Fact]
+        public void OffsetLoopResolutionSkipsUnsupportedShapesAndTrimsCrossingLines()
+        {
+            PointTool point = PointTool.GetPoint(new PointParameter(1, 2));
+            LineTool first = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(10, 0)));
+            LineTool second = LineTool.GetLine(new LineParameter(new UnitPoint(5, -5), new UnitPoint(5, 5)));
+            List<IDrawObject> contour = [point, first, second];
+
+            ShapeHelperExtended.ResolveLoops(contour);
+
+            Assert.Same(point, contour[0]);
+            Assert.Equal(new UnitPoint(5, 0), first.LineParam.EndPoint);
+            Assert.Equal(first.LineParam.EndPoint, second.LineParam.StartPoint);
+        }
+
+        /// <summary>Checks that dimension input copies geometry and rejects a missing parameter.</summary>
+        [Fact]
+        public void DimensionInputReadsTypedPointsAndRejectsMissingParameters()
+        {
+            UnitPoint start = new(2, 3);
+            UnitPoint end = new(12, 3);
+            UnitPoint location = new(10, 15);
+            HorizontalDimensionParameter geometry = new(location, start, end, [])
+            {
+                Step1point = start,
+                Step2point = end,
+                Step3point = location
+            };
+
+            DimensionInputParameter input = new(geometry);
+
+            Assert.Equal(CommonEnums.DimensionType.Horizontal, input.DimensionType);
+            Assert.Equal((2.0, 3.0), (input.Xs, input.Ys));
+            Assert.Equal((12.0, 3.0), (input.Xe, input.Ye));
+            Assert.Equal((10.0, 15.0), (input.XLocationPoint, input.YLocationPoint));
+            _ = Assert.Throws<ArgumentNullException>(() => new DimensionInputParameter((HorizontalDimensionParameter)null!));
+        }
+
+        /// <summary>Checks that a dimension command can be refreshed before a property editor is available.</summary>
+        [Fact]
+        public void RefreshingADimensionWithoutAPropertyEditorDoesNothing()
+        {
+            LinearDimensionCommand command = new();
+
+            Assert.Null(Record.Exception(command.UpdateRuntimeDimensionTool));
+        }
+
+        /// <summary>Checks that point editing accepts read-only selections and ignores other shapes.</summary>
+        [Fact]
+        public void PointInputUpdatesOnlyPointsInAReadOnlySelection()
+        {
+            PointTool point = PointTool.GetPoint(new PointParameter(1, 2));
+            UnitPoint lineStart = new(0, 0);
+            LineTool line = LineTool.GetLine(new LineParameter(lineStart, new UnitPoint(3, 4)));
+            PointInputParameter input = new(new PointParameter(5, 6));
+
+            input.UpdateOriginalObjects(Array.AsReadOnly<IDrawObject>([line, point]));
+
+            Assert.Equal(new UnitPoint(5, 6), point.PointParam.Point);
+            Assert.Equal(lineStart, line.LineParam.StartPoint);
+        }
+
         [Fact]
         public void ConnectionBoundarySplitsAtTheGuideEndpointWithoutChangingTheSourceLine()
         {
@@ -258,10 +363,10 @@ namespace SteelsCAM.Tests
             UnitPoint nearby = new(5, 0.04);
 
             Assert.Equal(new UnitPoint(5, 0), ShapeHelper.ProjectPointOntoShape(line, nearby));
-            Assert.True(ShapeHelper.Smethod105(line, nearby, 0.05));
-            Assert.False(ShapeHelper.Smethod105(line, nearby, 0.02));
+            Assert.True(ShapeHelper.IsPointOnGeometry(line, nearby, 0.05));
+            Assert.False(ShapeHelper.IsPointOnGeometry(line, nearby, 0.02));
             Assert.True(ShapeHelper.ProjectPointOntoShape(null, nearby).IsEmpty);
-            Assert.False(ShapeHelper.Smethod105(null, nearby, 0.05));
+            Assert.False(ShapeHelper.IsPointOnGeometry(null, nearby, 0.05));
         }
 
         [Fact]
@@ -1327,6 +1432,19 @@ namespace SteelsCAM.Tests
                 Assert.Equal(count, path.Count);
                 return true;
             }, CancellationToken.None).ConfigureAwait(true);
+        }
+
+        /// <summary>Checks that default text produces no geometry and a glyph produces drawing objects.</summary>
+        [Fact]
+        public void VectorTextCreatesGeometryOnlyForEnteredText()
+        {
+            VectorTextParam input = new();
+            UnitPoint location = new(0, 0);
+
+            Assert.Empty(VectorTextCommand.GetVectorTextDrawObjs(location, input));
+
+            input.Text = "A";
+            Assert.NotEmpty(VectorTextCommand.GetVectorTextDrawObjs(location, input));
         }
 
         /// <summary>Checks that vector markings share a group and empty inputs are accepted.</summary>

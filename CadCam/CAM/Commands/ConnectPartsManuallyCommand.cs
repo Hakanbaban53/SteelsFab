@@ -1700,7 +1700,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             foreach (IDrawObject edge in contour)
             {
                 List<UnitPoint> points = GetIntersectingPoint(edge, line);
-                _ = points.RemoveAll(point => !ShapeHelper.Smethod105(edge, point, tolerance));
+                _ = points.RemoveAll(point => !ShapeHelper.IsPointOnGeometry(edge, point, tolerance));
                 if (points.Count > 0)
                 {
                     UnitPoint nearest = points.MinBy(point => PointHelper.Distance(target.XWhole, target.YWhole, point.XWhole, point.YWhole, bool0: true));

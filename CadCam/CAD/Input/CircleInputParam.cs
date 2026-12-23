@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace SteelsCAM.CadCam.DrawingHelperForms
+namespace SteelsCAM.CadCam.CAD.Input
 {
     public class CircleInputParam(CircleParameter circleParam) : BaseInputParam<CircleParameter>(circleParam), INotifyPropertyChanged
     {
@@ -8,10 +8,10 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocalizedDisplayName("CenterPoint", "-X")]
         public double Xs
         {
-            get => shapeParam.CenterPoint.X;
+            get => ShapeParameter.CenterPoint.X;
             set
             {
-                shapeParam.CenterPoint = new UnitPoint(value, shapeParam.CenterPoint.YWhole);
+                ShapeParameter.CenterPoint = new UnitPoint(value, ShapeParameter.CenterPoint.YWhole);
                 NotifyAll();
             }
         }
@@ -20,10 +20,10 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocalizedDisplayName("CenterPoint", "-Y")]
         public double Ys
         {
-            get => shapeParam.CenterPoint.Y;
+            get => ShapeParameter.CenterPoint.Y;
             set
             {
-                shapeParam.CenterPoint = new UnitPoint(shapeParam.CenterPoint.XWhole, value);
+                ShapeParameter.CenterPoint = new UnitPoint(ShapeParameter.CenterPoint.XWhole, value);
                 NotifyAll();
             }
         }
@@ -33,10 +33,10 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocCategory("")]
         public double Radius
         {
-            get => shapeParam.Radius;
+            get => ShapeParameter.Radius;
             set
             {
-                shapeParam.Radius = value;
+                ShapeParameter.Radius = value;
                 NotifyAll();
             }
         }
@@ -45,10 +45,10 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocCategory("")]
         public double Diameter
         {
-            get => (shapeParam.Radius * 2.0).RoundToThreePrecision();
+            get => (ShapeParameter.Radius * 2.0).RoundToThreePrecision();
             set
             {
-                shapeParam.Radius = (value / 2.0).RoundToThreePrecision();
+                ShapeParameter.Radius = (value / 2.0).RoundToThreePrecision();
                 NotifyAll();
             }
         }

@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.VisualTree;
+using SteelsCAM.CadCam.CAM.Reports;
 using SteelsCAM.CadCam.DrawingDialogs.Base;
 using SteelsCAM.Localization;
 
@@ -99,7 +100,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private CurrencyOption CreateCurrency(string code, string culture)
         {
-            return new(code, culture, (string?)Resources[code]);
+            return new(code, culture, DialogHelper.FindLocalizedResource(this, code) ?? code);
         }
     }
 }

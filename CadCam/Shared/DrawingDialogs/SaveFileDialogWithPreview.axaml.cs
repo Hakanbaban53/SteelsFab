@@ -255,7 +255,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         internal string ResourceText(string key)
         {
-            return (string?)Resources[key];
+            return DialogHelper.FindLocalizedResource(this, key) ?? string.Empty;
         }
 
         private void UpdateSaveAvailability()

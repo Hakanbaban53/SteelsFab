@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
+namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
 {
     public class PointInputParameter : ShapeEditInputParameters
     {
@@ -37,14 +37,13 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             Y = pointParam.Y;
         }
 
-        public override void UpdateOriginalObjects(List<IDrawObject> shapesToUpdate)
+        public override void UpdateOriginalObjects(IReadOnlyList<IDrawObject> shapesToUpdate)
         {
             System.ArgumentNullException.ThrowIfNull(shapesToUpdate);
             foreach (IDrawObject item in shapesToUpdate)
             {
-                if (item.ObjectType == CommonEnums.eShape.Point)
+                if (item.ObjectType == CommonEnums.eShape.Point && item.ShapeParam is PointParameter pointParameter)
                 {
-                    PointParameter? pointParameter = item.ShapeParam as PointParameter;
                     if (ParameterHelper.IsValidValue(X))
                     {
                         pointParameter.X = X;

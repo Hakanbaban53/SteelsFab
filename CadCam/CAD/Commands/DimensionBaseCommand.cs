@@ -1,7 +1,9 @@
+using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
+using SteelsCAM.CadCam.CAD.Input.InputParamClasses;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
@@ -11,19 +13,19 @@ namespace SteelsCAM.CadCam.CAD.Commands
 {
     public abstract class DimensionBaseCommand : BaseCommand
     {
-        protected DrawingProperties propertyDialog;
+        protected DrawingProperties? PropertyDialog { get; set; }
 
-        protected CompositeDimensionTool? newDimensionTool;
+        protected CompositeDimensionTool? NewDimensionTool { get; set; }
 
         [field: CompilerGenerated]
-        public CompositeDimensionTool ExistingObject
+        public CompositeDimensionTool? ExistingObject
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
         }
 
-        protected DimensionInputParameter LocalDimensionInputParameter { get; set; }
+        protected DimensionInputParameter? LocalDimensionInputParameter { get; set; }
 
         [field: CompilerGenerated]
         protected bool IsEditMode
@@ -68,16 +70,16 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         internal void CloseHiddenPropertyDialog()
         {
-            if (propertyDialog is not { IsHidden: true } dialog)
+            if (PropertyDialog is not { IsHidden: true } dialog)
             {
                 return;
             }
 
-            propertyDialog = null;
+            PropertyDialog = null;
             dialog.Close();
         }
 
-        protected virtual IDrawObject GetDrawingObjectToMeasure(UnitPoint unitPoint1, CommonCanvas wpfcommonCanvas1)
+        protected virtual IDrawObject? GetDrawingObjectToMeasure(UnitPoint unitPoint1, CommonCanvas wpfcommonCanvas1)
         {
             if (!unitPoint1.IsEmpty && wpfcommonCanvas1 != null)
             {
@@ -95,12 +97,11 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 {
                     return ShapeFinder.Smethod_9(camCanvas, unitPoint1)?.CAMShapeTool_0;
                 }
-                return null;
             }
             return null;
         }
 
-        protected static IDrawObject GetChildDrawingObject(UnitPoint unitPoint1, IDrawObject idrawObject0, CommonCanvas wpfcommonCanvas1)
+        protected static IDrawObject? GetChildDrawingObject(UnitPoint unitPoint1, IDrawObject? idrawObject0, CommonCanvas wpfcommonCanvas1)
         {
             if (idrawObject0 != null && wpfcommonCanvas1 != null)
             {
@@ -235,12 +236,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 return drawObject;
             }
             drawObject = Method2(unitPoint_1, closeShapeTool_0.TopBevelCloseShape, wpfcommonCanvas_1);
-            if (drawObject != null)
-            {
-                return drawObject;
-            }
-            drawObject = Method2(unitPoint_1, closeShapeTool_0.BottomBevelCloseShape, wpfcommonCanvas_1);
-            return drawObject ?? null;
+            return drawObject ?? Method2(unitPoint_1, closeShapeTool_0.BottomBevelCloseShape, wpfcommonCanvas_1);
         }
 
         private static IDrawObject? Method2(UnitPoint unitPoint_1, CloseShapeTool? closeShapeTool_0, CommonCanvas wpfcommonCanvas_1)
@@ -259,13 +255,22 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         protected void SetUpdatedParameter(CompositeDimensionTool dimensionToolV71)
         {
-            System.ArgumentNullException.ThrowIfNull(dimensionToolV71);
-            LocalDimensionInputParameter.UpdatedDimensionParameter = dimensionToolV71.ShapeParam;
+            ArgumentNullException.ThrowIfNull(dimensionToolV71);
+            if (LocalDimensionInputParameter is { } input)
+            {
+                input.UpdatedDimensionParameter = dimensionToolV71.ShapeParam;
+            }
         }
 
-        protected DimensionInputParameter GetDataFromPropertyDialog()
+        [MemberNotNullWhen(true, nameof(LocalDimensionInputParameter))]
+        protected bool TryReadDimensionInput()
         {
-            return propertyDialog.CurrentControl == null ? null : propertyDialog.CurrentControl.GetUpdatedParameters() as DimensionInputParameter;
+            if (PropertyDialog?.CurrentControl?.InputParameter is not DimensionInputParameter input)
+            {
+                return false;
+            }
+            LocalDimensionInputParameter = input;
+            return true;
         }
 
         protected static bool IsPointChanged(UnitPoint unitPoint1, UnitPoint unitPoint2)
@@ -277,9 +282,10 @@ namespace SteelsCAM.CadCam.CAD.Commands
         {
             CloseHiddenPropertyDialog();
             ExistingObject = null;
-            propertyDialog = null;
+            PropertyDialog = null;
+            LocalDimensionInputParameter = null;
+            NewDimensionTool = null;
             CurrentCanvas.SetCommand(new SelectCommand());
-            CurrentCanvas.NewDrawingObject = null;
         }
     }
 }

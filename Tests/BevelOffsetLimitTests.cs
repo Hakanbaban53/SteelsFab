@@ -13,6 +13,22 @@ namespace SteelsCAM.Tests
     [Collection(nameof(DialogInteractionTests))]
     public sealed class BevelOffsetLimitTests
     {
+        /// <summary>Verifies comparison of absent faces and corresponding faces on different bevels.</summary>
+        [Fact]
+        public void BevelComparisonHandlesMissingAndMatchingFaces()
+        {
+            BevelVGroove inactive = new();
+            BevelVGroove top = new() { TopAngle = 35, TopHeight = 4, SideHeight = 2 };
+            BevelVGroove topAndBottom = new() { TopAngle = 35, TopHeight = 4, BottomAngle = 45, BottomHeight = 3, SideHeight = 2 };
+
+            Assert.True(BevelShapeHelper.IsSameBevelData(null, inactive));
+            Assert.False(BevelShapeHelper.IsSameBevelData(top, null));
+            Assert.True(BevelShapeHelper.IsSameBevelData(top, topAndBottom));
+
+            topAndBottom.SideHeight = 3;
+            Assert.False(BevelShapeHelper.IsSameBevelData(top, topAndBottom));
+        }
+
         [Fact]
         public void BevelFacesSampleACircularContourAndRejectGeneratedOnlyContours()
         {

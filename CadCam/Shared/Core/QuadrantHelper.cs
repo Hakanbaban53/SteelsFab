@@ -298,7 +298,7 @@ namespace SteelsCAM.CadCam
 
         private static bool Smethod8(IDrawObject idrawObject_0, IDrawObject idrawObject_1, List<UnitPoint> list_0)
         {
-            return list_0.Any(unitPoint_0 => ShapeHelper.Smethod105(idrawObject_1, unitPoint_0, double_2)) || idrawObject_1.ShapeParam.Points.Any(unitPoint_0 => ShapeHelper.Smethod105(idrawObject_0, unitPoint_0, double_2));
+            return list_0.Any(unitPoint_0 => ShapeHelper.IsPointOnGeometry(idrawObject_1, unitPoint_0, double_2)) || idrawObject_1.ShapeParam.Points.Any(unitPoint_0 => ShapeHelper.IsPointOnGeometry(idrawObject_0, unitPoint_0, double_2));
         }
 
         private static void Smethod9(Quadrant quadrant_0, List<QuadrantDrawingObject> list_0)

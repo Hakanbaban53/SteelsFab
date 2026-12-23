@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
@@ -19,21 +18,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private List<IDrawObject> list_1 = [];
 
-        [field: CompilerGenerated]
-        public List<IDrawObject> HitList
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
-        [field: CompilerGenerated]
-        public RoundCornerParam CommandParam
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private RoundCornerParam CommandParam { get; set; }
 
         public RoundCornerCommand()
         {
@@ -52,11 +37,11 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         public override async void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
         {
+            ArgumentNullException.ThrowIfNull(hitList);
             if (CanExecute())
             {
                 MousePoint = mousePoint;
-                HitList = hitList;
-                await Method0(HitList, MousePoint).ConfigureAwait(false);
+                await Method0(hitList, mousePoint).ConfigureAwait(true);
                 CurrentCanvas.DoInvalidate();
                 ShowCommandStatus(CurrentCommandStatusExtended);
             }
@@ -92,30 +77,25 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private async Task Method0(List<IDrawObject> list_3, UnitPoint unitPoint_1)
         {
-            if (list_3 != null && list_3.Count != 0)
+            if (list_3.Count == 0 || CurrentCommandStatusExtended is not (CommandEnums.CommandStatusExtended.Step1 or CommandEnums.CommandStatusExtended.Step2))
             {
-                List<IDrawObject> list = ExplodeHelper.ExplodeComplexToSimple(CurrentCanvas, list_3);
-                if (list.Count > list_3.Count)
-                {
-                    list_0.AddRange([.. list_3]);
-                    list_1.AddRange([.. list]);
-                }
-                List<IDrawObject> list2 = [.. from idrawObject_0 in list
-                                           where Method_1(idrawObject_0)
-                                           where idrawObject_0.PointInObject(CurrentCanvas, unitPoint_1)
-                                           select idrawObject_0];
-                if (list2.Count == 0)
-                {
-                    list_3 = null;
-                }
-                else if (list2.Count > 1)
-                {
-                    _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("MULTIPLE_LINES_SELECTED"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-                }
-                else
-                {
-                    await Method2(list2[0], unitPoint_1).ConfigureAwait(false);
-                }
+                return;
+            }
+
+            List<IDrawObject> edges = ExplodeHelper.ExplodeComplexToSimple(CurrentCanvas, list_3);
+            if (edges.Count > list_3.Count)
+            {
+                list_0.AddRange(list_3);
+                list_1.AddRange(edges);
+            }
+            List<IDrawObject> hits = [.. edges.Where(edge => Method_1(edge) && edge.PointInObject(CurrentCanvas, unitPoint_1))];
+            if (hits.Count > 1)
+            {
+                _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("MULTIPLE_LINES_SELECTED"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+            }
+            else if (hits.Count == 1)
+            {
+                await Method2(hits[0], unitPoint_1).ConfigureAwait(true);
             }
         }
 
@@ -124,81 +104,59 @@ namespace SteelsCAM.CadCam.CAD.Commands
             return idrawObject_0.ObjectType is CommonEnums.eShape.Line or CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3;
         }
 
-        private async Task Method2(IDrawObject idrawObject_0, UnitPoint unitPoint_1)
+        private async Task Method2(IDrawObject pickedEdge, UnitPoint hitPoint)
         {
-            Method4(idrawObject_0, unitPoint_1);
-            if (CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step3)
+            if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
             {
+                CurrentCanvas.DataModel.RemoveSelectedObjects();
+                CommandParam.FirstObject = pickedEdge;
+                CommandParam.FirstLinePoint = hitPoint;
+                CurrentCanvas.DataModel.AddObjectToSelectedList(pickedEdge);
+                ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
                 return;
             }
-            List<IDrawObject> list = [];
-            IDrawObject item = CommandParam.FirstObject.CloneDrawingObjectWithSameId();
-            list.Add(item);
-            IDrawObject item2 = CommandParam.SecondObject.CloneDrawingObjectWithSameId();
-            list.Add(item2);
-            if (((CommandParam.FirstObject.ObjectType != CommonEnums.eShape.Line || CommandParam.SecondObject.ObjectType != CommonEnums.eShape.Line) ? await Method8().ConfigureAwait(false) : await Method7().ConfigureAwait(false)) && CommandParam.RoundCornerArc != null)
+
+            if (CommandParam.FirstObject is not IDrawObject firstEdge || firstEdge == pickedEdge)
             {
-                CurrentCanvas.DataModel.AddObject(CommandParam.RoundCornerArc);
-                List<IDrawObject> list2 = [CommandParam.FirstObject, CommandParam.SecondObject];
-                List<IDrawObject> list3 = list2;
-                UndoRedoBunch shapeChangesInUndoRedoBunch = UndoRedoHelper.GetShapeChangesInUndoRedoBunch(list, list3);
-                shapeChangesInUndoRedoBunch.AddUndoRedoCommand(new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, [CommandParam.RoundCornerArc]));
+                CurrentCanvas.DataModel.RemoveFromSelectedObjectList(pickedEdge);
+                CommandParam.FirstObject = null;
+                ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
+                return;
+            }
+
+            List<IDrawObject> originals = [firstEdge.CloneDrawingObjectWithSameId(), pickedEdge.CloneDrawingObjectWithSameId()];
+            ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
+            bool rounded = firstEdge is LineTool { ObjectType: CommonEnums.eShape.Line } firstLine &&
+                pickedEdge is LineTool { ObjectType: CommonEnums.eShape.Line } secondLine
+                ? await Method7(firstLine.LineParam, secondLine.LineParam).ConfigureAwait(true)
+                : await Method8(firstEdge, pickedEdge).ConfigureAwait(true);
+            if (rounded && CommandParam.RoundCornerArc is ArcTool roundedArc)
+            {
+                CurrentCanvas.DataModel.AddObject(roundedArc);
+                UndoRedoBunch shapeChanges = UndoRedoHelper.GetShapeChangesInUndoRedoBunch(originals, [firstEdge, pickedEdge]);
+                shapeChanges.AddUndoRedoCommand(new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, [roundedArc]));
                 if (list_0.Count != 0)
                 {
-                    shapeChangesInUndoRedoBunch.InsertUndoRedoCommand(0, new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, list_1));
-                    shapeChangesInUndoRedoBunch.InsertUndoRedoCommand(0, new UndoRedoRemove(CurrentCanvas.DataModel.ActiveLayer, list_0));
+                    shapeChanges.InsertUndoRedoCommand(0, new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, list_1));
+                    shapeChanges.InsertUndoRedoCommand(0, new UndoRedoRemove(CurrentCanvas.DataModel.ActiveLayer, list_0));
                     list_0 = [];
                     list_1 = [];
                 }
-                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(shapeChangesInUndoRedoBunch);
+                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(shapeChanges);
             }
-            Method3();
-        }
-
-        private void Method3()
-        {
-            Method5();
+            CurrentCanvas.DataModel.RemoveSelectedObjects();
             CommandParam = new RoundCornerParam();
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
         }
 
-        private void Method4(IDrawObject idrawObject_0, UnitPoint unitPoint_1)
-        {
-            if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
-            {
-                Method5();
-                CommandParam.FirstObject = idrawObject_0;
-                CommandParam.FirstLinePoint = unitPoint_1;
-                CurrentCanvas.DataModel.AddObjectToSelectedList(idrawObject_0);
-                ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-            }
-            else if (CommandParam.FirstObject == idrawObject_0)
-            {
-                CurrentCanvas.DataModel.RemoveFromSelectedObjectList(idrawObject_0);
-                CommandParam.FirstObject = null;
-                ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-            }
-            else
-            {
-                CommandParam.SecondObject = idrawObject_0;
-                CommandParam.SecondLinePoint = unitPoint_1;
-                ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
-            }
-        }
-
-        private void Method5()
-        {
-            CurrentCanvas.DataModel.RemoveSelectedObjects();
-        }
-
-        private async Task<RoundCornerLinesInputValues>? ReadRadius()
+        private async Task<RoundCornerLinesInputValues?> ReadRadius()
         {
             RoundCornerLinesInputValues roundCorner = CurrentCanvas.ConfigurationSettings.RoundCorner;
             DistanceInputParam distanceInputParam = new()
             {
                 Distance1 = roundCorner.Radius
             };
-            if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.RoundCorner, distanceInputParam).ConfigureAwait(false))
+            if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.RoundCorner, distanceInputParam).ConfigureAwait(true))
             {
                 return null;
             }
@@ -211,10 +169,10 @@ namespace SteelsCAM.CadCam.CAD.Commands
             return roundCornerLinesInputValues;
         }
 
-        private async Task<bool> Method7()
+        private async Task<bool> Method7(LineParameter firstLine, LineParameter secondLine)
         {
-            LineParameter? lineParameter = CommandParam.FirstObject.ShapeParam as LineParameter;
-            LineParameter? lineParameter2 = CommandParam.SecondObject.ShapeParam as LineParameter;
+            LineParameter lineParameter = (LineParameter)firstLine.CloneParameter();
+            LineParameter lineParameter2 = (LineParameter)secondLine.CloneParameter();
             LineTool line = LineTool.GetLine((LineParameter)lineParameter.CloneParameter());
             LineTool line2 = LineTool.GetLine((LineParameter)lineParameter2.CloneParameter());
             double num = PointHelper.Distance(lineParameter.StartPoint, lineParameter.EndPoint).RoundToThreePrecision();
@@ -253,7 +211,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             }
             bool flag = PointHelper.Distance(unitPoint2, unitPoint4) > PointHelper.Distance(unitPoint, unitPoint4);
             bool flag2 = PointHelper.Distance(unitPoint3, unitPoint4) > PointHelper.Distance(unitPoint_, unitPoint4);
-            roundCornerLinesInputValues_0 ??= await ReadRadius().ConfigureAwait(false);
+            roundCornerLinesInputValues_0 ??= await ReadRadius().ConfigureAwait(true);
             if (roundCornerLinesInputValues_0 == null)
             {
                 return false;
@@ -323,66 +281,35 @@ namespace SteelsCAM.CadCam.CAD.Commands
                     {
                         lineParameter2.EndPoint = HitUtil.LineEndpointFloating(lineParameter2.StartPoint, ConversionHelper.DegressToRadians(double_4), num6, bool0: false);
                     }
+                    firstLine.StartPoint = lineParameter.StartPoint;
+                    firstLine.EndPoint = lineParameter.EndPoint;
+                    secondLine.StartPoint = lineParameter2.StartPoint;
+                    secondLine.EndPoint = lineParameter2.EndPoint;
                     CommandParam.RoundCornerArc = roundCornerArc;
                     return true;
                 }
-                if (!flag)
-                {
-                    lineParameter.EndPoint = HitUtil.LineEndpointFloating(lineParameter.StartPoint, ConversionHelper.DegressToRadians(double_), num, bool0: false);
-                }
-                else
-                {
-                    lineParameter.StartPoint = HitUtil.LineEndpointFloating(lineParameter.EndPoint, ConversionHelper.DegressToRadians(double_3), num, bool0: false);
-                }
-                if (!flag2)
-                {
-                    lineParameter2.StartPoint = HitUtil.LineEndpointFloating(lineParameter2.EndPoint, ConversionHelper.DegressToRadians(double_2), num2, bool0: false);
-                }
-                else
-                {
-                    lineParameter2.EndPoint = HitUtil.LineEndpointFloating(lineParameter2.StartPoint, ConversionHelper.DegressToRadians(double_4), num2, bool0: false);
-                }
-                await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("RADIUS_IS_TOO_LARGE_FOR_SELECTED_SHAPES"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Error).ConfigureAwait(false);
+                await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("RADIUS_IS_TOO_LARGE_FOR_SELECTED_SHAPES"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Error).ConfigureAwait(true);
                 return false;
             }
-            await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("RADIUS_IS_TOO_LARGE_FOR_SELECTED_SHAPES"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Error).ConfigureAwait(false);
+            await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("RADIUS_IS_TOO_LARGE_FOR_SELECTED_SHAPES"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Error).ConfigureAwait(true);
             return false;
         }
 
-        private async Task<bool> Method8()
+        private async Task<bool> Method8(IDrawObject firstEdge, IDrawObject secondEdge)
         {
-            roundCornerLinesInputValues_0 ??= await ReadRadius().ConfigureAwait(false);
-            if (roundCornerLinesInputValues_0 == null)
+            roundCornerLinesInputValues_0 ??= await ReadRadius().ConfigureAwait(true);
+            return roundCornerLinesInputValues_0 is RoundCornerLinesInputValues settings && (firstEdge, secondEdge) switch
             {
-                return false;
-            }
-            CommonEnums.eShape objectType = CommandParam.FirstObject.ObjectType;
-            CommonEnums.eShape objectType2 = CommandParam.SecondObject.ObjectType;
-            if (objectType == CommonEnums.eShape.Line && objectType2 == CommonEnums.eShape.Arc)
-            {
-                LineTool? lineTool_ = CommandParam.FirstObject as LineTool;
-                ArcTool? arcTool_ = CommandParam.SecondObject as ArcTool;
-                return Method10(lineTool_, arcTool_, roundCornerLinesInputValues_0.Radius);
-            }
-            if (objectType == CommonEnums.eShape.Line && objectType2 == CommonEnums.eShape.Arc3)
-            {
-                LineTool? lineTool_2 = CommandParam.FirstObject as LineTool;
-                Arc3Tool? arc3Tool_ = CommandParam.SecondObject as Arc3Tool;
-                return Method9(lineTool_2, arc3Tool_, roundCornerLinesInputValues_0.Radius);
-            }
-            if (objectType == CommonEnums.eShape.Arc3 && objectType2 == CommonEnums.eShape.Line)
-            {
-                LineTool? lineTool_3 = CommandParam.SecondObject as LineTool;
-                Arc3Tool? arc3Tool_2 = CommandParam.FirstObject as Arc3Tool;
-                return Method9(lineTool_3, arc3Tool_2, roundCornerLinesInputValues_0.Radius);
-            }
-            if (objectType == CommonEnums.eShape.Arc && objectType2 == CommonEnums.eShape.Line)
-            {
-                LineTool? lineTool_4 = CommandParam.SecondObject as LineTool;
-                ArcTool? arcTool_2 = CommandParam.FirstObject as ArcTool;
-                return Method10(lineTool_4, arcTool_2, roundCornerLinesInputValues_0.Radius);
-            }
-            return false;
+                (LineTool { ObjectType: CommonEnums.eShape.Line } line, ArcTool { ObjectType: CommonEnums.eShape.Arc } arc) =>
+                    Method10(line, arc, settings.Radius),
+                (ArcTool { ObjectType: CommonEnums.eShape.Arc } arc, LineTool { ObjectType: CommonEnums.eShape.Line } line) =>
+                    Method10(line, arc, settings.Radius),
+                (LineTool { ObjectType: CommonEnums.eShape.Line } line, Arc3Tool { ObjectType: CommonEnums.eShape.Arc3 } arc) =>
+                    Method9(line, arc, settings.Radius),
+                (Arc3Tool { ObjectType: CommonEnums.eShape.Arc3 } arc, LineTool { ObjectType: CommonEnums.eShape.Line } line) =>
+                    Method9(line, arc, settings.Radius),
+                _ => false
+            };
         }
 
         private bool Method9(LineTool lineTool_1, Arc3Tool arc3Tool_0, double double_0)

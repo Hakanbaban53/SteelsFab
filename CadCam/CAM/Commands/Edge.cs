@@ -22,18 +22,21 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         public UnitPoint StartPoint
         {
-            get => DrawObjParam is LineParameter
-                    ? (DrawObjParam as LineParameter).StartPoint
-                    : DrawObjParam is CurveParameter ? (DrawObjParam as CurveParameter).StartPoint : DrawObjParam.Points.First();
+            get => DrawObjParam switch
+            {
+                LineParameter line => line.StartPoint,
+                CurveParameter curve => curve.StartPoint,
+                var parameter => parameter.Points.First()
+            };
             set
             {
-                if (DrawObjParam is LineParameter)
+                if (DrawObjParam is LineParameter line)
                 {
-                    (DrawObjParam as LineParameter).StartPoint = value;
+                    line.StartPoint = value;
                 }
-                else if (DrawObjParam is CurveParameter)
+                else if (DrawObjParam is CurveParameter curve)
                 {
-                    (DrawObjParam as CurveParameter).StartPoint = value;
+                    curve.StartPoint = value;
                 }
                 else
                 {
@@ -44,18 +47,21 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         public UnitPoint EndPoint
         {
-            get => DrawObjParam is LineParameter
-                    ? (DrawObjParam as LineParameter).EndPoint
-                    : DrawObjParam is CurveParameter ? (DrawObjParam as CurveParameter).EndPoint : DrawObjParam.Points.Last();
+            get => DrawObjParam switch
+            {
+                LineParameter line => line.EndPoint,
+                CurveParameter curve => curve.EndPoint,
+                var parameter => parameter.Points.Last()
+            };
             set
             {
-                if (DrawObjParam is LineParameter)
+                if (DrawObjParam is LineParameter line)
                 {
-                    (DrawObjParam as LineParameter).EndPoint = value;
+                    line.EndPoint = value;
                 }
-                else if (DrawObjParam is CurveParameter)
+                else if (DrawObjParam is CurveParameter curve)
                 {
-                    (DrawObjParam as CurveParameter).EndPoint = value;
+                    curve.EndPoint = value;
                 }
                 else
                 {
@@ -98,24 +104,22 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         public void SwapDirection()
         {
-            if (DrawObject is LineTool)
+            if (DrawObject is LineTool line)
             {
-                LineParameter lineParam = (DrawObject as LineTool).LineParam;
+                LineParameter lineParam = line.LineParam;
                 (lineParam.EndPoint, lineParam.StartPoint) = (lineParam.StartPoint, lineParam.EndPoint);
                 return;
             }
-            if (DrawObject is CurveTool)
+            if (DrawObject is CurveTool curve)
             {
-                CurveParameter curveParam = (DrawObject as CurveTool).CurveParam;
-                curveParam.ChangeParameterOrder();
+                curve.CurveParam.ChangeParameterOrder();
                 return;
             }
-            if (DrawObject is not PolyLineTool)
+            if (DrawObject is not PolyLineTool polyline)
             {
                 throw new NotImplementedException();
             }
-            PolyLineParameter polyLineParam = (DrawObject as PolyLineTool).PolyLineParam;
-            polyLineParam.ChangeParameterOrder();
+            polyline.PolyLineParam.ChangeParameterOrder();
         }
 
         public object Clone()

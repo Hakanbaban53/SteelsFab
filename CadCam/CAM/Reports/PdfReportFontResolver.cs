@@ -10,7 +10,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
     {
         private readonly ConcurrentDictionary<string, byte[]> fontFiles = new();
 
-        public FontResolverInfo ResolveTypeface(string familyName, bool isBold, bool isItalic)
+        public FontResolverInfo? ResolveTypeface(string familyName, bool isBold, bool isItalic)
         {
             if (string.Equals(familyName, "Arial MT", StringComparison.OrdinalIgnoreCase))
             {

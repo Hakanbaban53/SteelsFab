@@ -595,7 +595,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 foreach (UnitPoint hit in GetIntersectingPoint(edge, line))
                 {
-                    if (!ShapeHelper.Smethod105(edge, hit, hitWidth))
+                    if (!ShapeHelper.IsPointOnGeometry(edge, hit, hitWidth))
                     {
                         continue;
                     }

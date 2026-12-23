@@ -10,7 +10,7 @@ namespace SteelsCAM.CadCam
     public class TemporaryLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer) : LayerGeometryBase(target, canvas, layer)
     {
         private readonly CanvasOperationPaths paths = new();
-        private IReadOnlyList<IDrawObject> importedObjects = [];
+        private List<IDrawObject> importedObjects = [];
 
         public override void Draw()
         {

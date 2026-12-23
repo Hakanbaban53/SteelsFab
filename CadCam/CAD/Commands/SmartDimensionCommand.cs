@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
-using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
+using System.Diagnostics.CodeAnalysis;
+using SteelsCAM.CadCam.CAD.Input.InputParamClasses;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.Shared.Commands;
@@ -28,11 +29,11 @@ namespace SteelsCAM.CadCam.CAD.Commands
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
 
-        internal SmartDimensionCommand(bool bool_5, CompositeDimensionTool dimensionToolV7_1, DrawingProperties form)
+        internal SmartDimensionCommand(bool bool_5, CompositeDimensionTool? dimensionToolV7_1, DrawingProperties form)
         {
             IsEditMode = bool_5;
             ExistingObject = dimensionToolV7_1;
-            propertyDialog = form;
+            PropertyDialog = form;
             CaptureSnapPoint = true;
             bool_4 = false;
         }
@@ -49,10 +50,10 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         public override void Execute()
         {
-            if (IsEditMode)
+            if (IsEditMode && ExistingObject is { ShapeParam: DiameterDimensionParameter or RadiusDimensionParameter } existing)
             {
-                CurrentCanvas.NewDrawingObject = ExistingObject.Clone();
-                Method18();
+                CurrentCanvas.NewDrawingObject = existing.Clone();
+                Method18(existing.ShapeParam);
             }
         }
 
@@ -163,10 +164,10 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private void Method6(UnitPoint unitPoint_4)
         {
-            IDrawObject drawingObjectToMeasure = GetDrawingObjectToMeasure(unitPoint_4, CurrentCanvas);
+            IDrawObject? drawingObjectToMeasure = GetDrawingObjectToMeasure(unitPoint_4, CurrentCanvas);
             if (Method15(drawingObjectToMeasure))
             {
-                IDrawObject childDrawingObject = GetChildDrawingObject(unitPoint_4, drawingObjectToMeasure, CurrentCanvas);
+                IDrawObject? childDrawingObject = GetChildDrawingObject(unitPoint_4, drawingObjectToMeasure, CurrentCanvas);
                 if (drawingObjectToMeasure.ObjectType == CommonEnums.eShape.CAMShape)
                 {
                     Method7(unitPoint_4, drawingObjectToMeasure, childDrawingObject);
@@ -239,7 +240,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             }
         }
 
-        private void Method8(UnitPoint unitPoint_4, IDrawObject idrawObject_2, IDrawObject idrawObject_3)
+        private void Method8(UnitPoint unitPoint_4, IDrawObject idrawObject_2, IDrawObject? idrawObject_3)
         {
             IDrawObject drawObject = idrawObject_3 ?? idrawObject_2;
             idrawObject_0 = idrawObject_2;
@@ -297,8 +298,12 @@ namespace SteelsCAM.CadCam.CAD.Commands
             }
         }
 
-        private void Method9(CommonEnums.DimensionType dimensionType_0, UnitPoint unitPoint_4, IDrawObject idrawObject_2, IDrawObject idrawObject_3)
+        private void Method9(CommonEnums.DimensionType dimensionType_0, UnitPoint unitPoint_4, IDrawObject? idrawObject_2, IDrawObject? idrawObject_3)
         {
+            if (idrawObject_2 is null)
+            {
+                return;
+            }
             CompositeDimensionTool? dimensionToolV = null;
             switch (dimensionType_0)
             {
@@ -452,7 +457,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             return flag && flag2;
         }
 
-        private static bool Method15(IDrawObject idrawObject_2)
+        private static bool Method15([NotNullWhen(true)] IDrawObject? idrawObject_2)
         {
             return idrawObject_2 != null && idrawObject_2.ObjectType switch
             {
@@ -510,18 +515,18 @@ namespace SteelsCAM.CadCam.CAD.Commands
             unitPoint_3 = UnitPoint.Empty;
         }
 
-        private void Method18()
+        private void Method18(IShapeParameter parameter)
         {
-            try
+            DimensionInputParameter? input = parameter switch
             {
-                LocalDimensionInputParameter = ExistingObject.ShapeParam is DiameterDimensionParameter
-                    ? new DimensionInputParameter(ExistingObject.ShapeParam as DiameterDimensionParameter)
-                    : new DimensionInputParameter(ExistingObject.ShapeParam as RadiusDimensionParameter);
-                SetLocalMembers(LocalDimensionInputParameter);
-            }
-            catch (Exception exception_)
+                DiameterDimensionParameter first => new DimensionInputParameter(first),
+                RadiusDimensionParameter second => new DimensionInputParameter(second),
+                _ => null
+            };
+            if (input != null)
             {
-                ExceptionHelper.LogError(exception_);
+                LocalDimensionInputParameter = input;
+                SetLocalMembers(input);
             }
         }
 
@@ -533,7 +538,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             unitPoint_1 = unitPoint;
             unitPoint_2 = unitPoint2;
             unitPoint_3 = unitPoint3;
-            IDrawObject drawingObjectToMeasure = GetDrawingObjectToMeasure(unitPoint_1, CurrentCanvas);
+            IDrawObject? drawingObjectToMeasure = GetDrawingObjectToMeasure(unitPoint_1, CurrentCanvas);
             _ = Method15(drawingObjectToMeasure);
         }
 
@@ -541,7 +546,11 @@ namespace SteelsCAM.CadCam.CAD.Commands
         {
             try
             {
-                LocalDimensionInputParameter = GetDataFromPropertyDialog();
+                if (!TryReadDimensionInput())
+                {
+                    return;
+                }
+
                 LocalDimensionInputParameter.XLocationPoint = unitPoint_4.XWhole;
                 LocalDimensionInputParameter.YLocationPoint = unitPoint_4.YWhole;
                 unitPoint_3 = unitPoint_4;
@@ -549,7 +558,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 unitPoint_2 = new UnitPoint(LocalDimensionInputParameter.Xe, LocalDimensionInputParameter.Ye);
                 if (ShowPropertyDialog())
                 {
-                    propertyDialog.UpdateAllSelectedItems();
+                    PropertyDialog?.UpdateAllSelectedItems();
                     ResetCommandAndData();
                 }
             }
@@ -562,14 +571,14 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         public override bool ShowPropertyDialog()
         {
-            if (propertyDialog == null)
+            if (PropertyDialog == null)
             {
                 return false;
             }
             bool value;
-            if (!(value = propertyDialog.ShowModal()))
+            if (!(value = PropertyDialog.ShowModal()))
             {
-                if (!propertyDialog.IsHidden && propertyDialog.ResumeEmbedded == null)
+                if (!PropertyDialog.IsHidden && PropertyDialog.ResumeEmbedded == null)
                 {
                     ResetCommandAndData();
                 }
@@ -586,7 +595,11 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         public void UpdateDimensionToolAndParameter()
         {
-            LocalDimensionInputParameter = GetDataFromPropertyDialog();
+            if (!TryReadDimensionInput())
+            {
+                return;
+            }
+
             bool flag = UpdateLocalMemberIfParameterChanged(unitPoint_3, LocalDimensionInputParameter);
             if (CurrentCanvas.NewDrawingObject is not CompositeDimensionTool dimension)
             {
@@ -595,7 +608,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
             if (flag)
             {
-                newDimensionTool = dimension;
+                NewDimensionTool = dimension;
                 dimension.UpdateDimensionTool(unitPoint_3);
                 Method20(dimension, unitPoint_3);
             }
@@ -604,11 +617,15 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         public override void UpdateRuntimeDimensionTool()
         {
-            LocalDimensionInputParameter = GetDataFromPropertyDialog();
-            if (UpdateLocalMemberIfParameterChanged(unitPoint_3, LocalDimensionInputParameter) && newDimensionTool != null)
+            if (!TryReadDimensionInput())
             {
-                newDimensionTool.UpdateDimensionTool(unitPoint_3);
-                CurrentCanvas.NewDrawingObject = newDimensionTool;
+                return;
+            }
+
+            if (UpdateLocalMemberIfParameterChanged(unitPoint_3, LocalDimensionInputParameter) && NewDimensionTool != null)
+            {
+                NewDimensionTool.UpdateDimensionTool(unitPoint_3);
+                CurrentCanvas.NewDrawingObject = NewDimensionTool;
             }
         }
 

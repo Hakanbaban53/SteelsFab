@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class UcLeadLengthInputDialog : PropertyDialogPanel
     {
         [field: CompilerGenerated]
-        private LeadLengthInputParam LeadLengthInputParam
+        private LeadLengthInputParam? LeadLengthInputParam
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -32,7 +32,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (tbLeadLength.Name == controlName)
             {
                 propertyName = tbLeadLength.Text;
-                propertyDescription = Resources["LeadInLengthDesc"].ToString();
+                propertyDescription = DialogHelper.FindLocalizedResource(this, "LeadInLengthDesc");
             }
             SetDescription(propertyName, propertyDescription);
         }

@@ -2377,6 +2377,158 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None);
         }
 
+        /// <summary>Verifies that a cancelled corner-edit draft leaves both selected edges intact.</summary>
+        [Theory]
+        [InlineData(CommonEnums.PropertyGridUserControlType.Chamfer)]
+        [InlineData(CommonEnums.PropertyGridUserControlType.StepLine)]
+        [InlineData(CommonEnums.PropertyGridUserControlType.RoundCorner)]
+        public async Task CancellingACadCornerEditPreservesTheSelectedEdges(CommonEnums.PropertyGridUserControlType editType)
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                CadCanvas canvas = new();
+                canvas.Initialize();
+                canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+                UnitPoint corner = new(30, 10);
+                LineTool first = LineTool.GetLine(new LineParameter(new UnitPoint(10, 10), corner));
+                LineTool second = LineTool.GetLine(new LineParameter(corner, new UnitPoint(30, 30)));
+                canvas.DataModel.AddObject(first);
+                canvas.DataModel.AddObject(second);
+                BaseCommand command = editType switch
+                {
+                    CommonEnums.PropertyGridUserControlType.Chamfer => new ChamferLinesCommand(),
+                    CommonEnums.PropertyGridUserControlType.StepLine => new StepLinesCommand(),
+                    CommonEnums.PropertyGridUserControlType.RoundCorner => new RoundCornerCommand(),
+                    _ => throw new ArgumentOutOfRangeException(nameof(editType))
+                };
+                canvas.SetCommand(command);
+                int requests = 0;
+                canvas.PresentPropertyGrid = _ =>
+                {
+                    requests++;
+                    return Task.CompletedTask;
+                };
+
+                command.Execute(new UnitPoint(20, 10), [first], CommandEnums.CommandSenderType.MouseDown);
+                Assert.Equal(CommandEnums.CommandStatusExtended.Step2, command.CurrentCommandStatusExtended);
+                command.Execute(new UnitPoint(30, 20), [second], CommandEnums.CommandSenderType.MouseDown);
+
+                Assert.Equal(1, requests);
+                Assert.Equal(CommandEnums.CommandStatusExtended.Step1, command.CurrentCommandStatusExtended);
+                Assert.Equal(2, canvas.DataModel.DrawingObjects.Count);
+                Assert.Equal(corner, first.LineParam.EndPoint);
+                Assert.Equal(corner, second.LineParam.StartPoint);
+                return true;
+            }, CancellationToken.None);
+        }
+
+        /// <summary>Verifies line trimming uses the picked segment and ignores a click away from it.</summary>
+        [Fact]
+        public async Task CadTrimUsesThePickedSegment()
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                CadCanvas canvas = new();
+                canvas.Initialize();
+                canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+                LineTool target = LineTool.GetLine(new LineParameter(new UnitPoint(10, 10), new UnitPoint(30, 10)));
+                LineTool cutter = LineTool.GetLine(new LineParameter(new UnitPoint(20, 2), new UnitPoint(20, 18)));
+                canvas.DataModel.AddObject(target);
+                canvas.DataModel.AddObject(cutter);
+                TrimCommand trim = new();
+                canvas.SetCommand(trim);
+
+                trim.Execute(new UnitPoint(25, 100), [target], CommandEnums.CommandSenderType.MouseDown);
+                Assert.Contains(target, canvas.DataModel.DrawingObjects);
+
+                trim.Execute(new UnitPoint(27, 10), [target], CommandEnums.CommandSenderType.MouseDown);
+                Assert.DoesNotContain(target, canvas.DataModel.DrawingObjects);
+                LineTool remaining = Assert.Single(canvas.DataModel.DrawingObjects.OfType<LineTool>(), line => line != cutter);
+                Assert.True(remaining.LineParam.StartPoint.IsEqual(new UnitPoint(10, 10)));
+                Assert.True(remaining.LineParam.EndPoint.IsEqual(new UnitPoint(20, 10)));
+                return true;
+            }, CancellationToken.None);
+        }
+
+        /// <summary>Verifies line references in both extension commands and ignores a circle in trim and extend.</summary>
+        [Fact]
+        public async Task CadTrimExtendIgnoresNonLineReferences()
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                CadCanvas canvas = new();
+                canvas.Initialize();
+                canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+                LineTool target = LineTool.GetLine(new LineParameter(new UnitPoint(10, 10), new UnitPoint(20, 10)));
+                LineTool reference = LineTool.GetLine(new LineParameter(new UnitPoint(30, 5), new UnitPoint(30, 15)));
+                CircleTool circle = CircleTool.GetCircle(new(new UnitPoint(25, 10), 3));
+                canvas.DataModel.AddObject(target);
+                canvas.DataModel.AddObject(reference);
+                canvas.DataModel.AddObject(circle);
+                TrimExtendCommand trimExtend = new();
+                canvas.SetCommand(trimExtend);
+
+                trimExtend.Execute(new UnitPoint(19, 10), [target], CommandEnums.CommandSenderType.MouseDown);
+                trimExtend.Execute(new UnitPoint(28, 10), [circle], CommandEnums.CommandSenderType.MouseDown);
+                Assert.Equal(CommandEnums.CommandStatus.TrimExtendSelectTrimToLine, trimExtend.CurrentOperationStatus);
+                Assert.True(target.LineParam.EndPoint.IsEqual(new UnitPoint(20, 10)));
+
+                trimExtend.Execute(new UnitPoint(30, 10), [reference], CommandEnums.CommandSenderType.MouseDown);
+                Assert.Equal(CommandEnums.CommandStatus.TrimExtendStarted, trimExtend.CurrentOperationStatus);
+                Assert.True(target.LineParam.EndPoint.IsEqual(new UnitPoint(30, 10)));
+
+                LineTool secondTarget = LineTool.GetLine(new LineParameter(new UnitPoint(10, 12), new UnitPoint(20, 12)));
+                canvas.DataModel.AddObject(secondTarget);
+                ExtendCommand extend = new();
+                canvas.SetCommand(extend);
+                extend.Execute(new UnitPoint(30, 12), [reference], CommandEnums.CommandSenderType.MouseDown);
+                extend.Execute();
+                extend.Execute(new UnitPoint(19, 12), [secondTarget], CommandEnums.CommandSenderType.MouseDown);
+                Assert.True(secondTarget.LineParam.EndPoint.IsEqual(new UnitPoint(30, 12)));
+                return true;
+            }, CancellationToken.None);
+        }
+
+        /// <summary>Verifies that replacing a line requires a successfully created offset.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public async Task CadOffsetKeepsTheOriginalWhenNoOffsetIsCreated(bool validSide)
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                CadCanvas canvas = new();
+                canvas.Initialize();
+                canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+                LineTool target = LineTool.GetLine(new LineParameter(new UnitPoint(10, 10), new UnitPoint(30, 10)));
+                canvas.DataModel.AddObject(target);
+                canvas.DataModel.AddObjectToSelectedList(target);
+                OffsetCadCommand offset = new();
+                canvas.SetCommand(offset);
+                offset.CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
+                offset.CommandParam.Data.OffsetDrawObjs.Add(new OffsetCadParameter.OffsetData { DrawingObject = target, OffsetBy = 2 });
+
+                UnitPoint side = validSide ? new UnitPoint(10, 15) : UnitPoint.Empty;
+                offset.Execute(side, [target], CommandEnums.CommandSenderType.MouseDown);
+
+                LineTool result = Assert.IsType<LineTool>(Assert.Single(canvas.DataModel.DrawingObjects));
+                if (validSide)
+                {
+                    Assert.NotSame(target, result);
+                    Assert.Equal(12, result.LineParam.StartPoint.YWhole, 6);
+                }
+                else
+                {
+                    Assert.Same(target, result);
+                }
+                return true;
+            }, CancellationToken.None);
+        }
+
         [Fact]
         public async Task CadTextIsPlacedOnlyAfterConfirmationAndEditingCanBeCancelled()
         {
@@ -3182,6 +3334,25 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None);
         }
 
+        /// <summary>Checks that the micro-joint command ignores pointer input outside CAM.</summary>
+        [Fact]
+        public async Task MicroJointIgnoresClicksOnCadCanvas()
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                CadCanvas canvas = new();
+                canvas.Initialize();
+                MicroJointCommand command = new() { CurrentCanvas = canvas };
+
+                command.Execute(new UnitPoint(10, 10), [], CommandEnums.CommandSenderType.MouseUp);
+
+                Assert.Empty(canvas.DataModel.ActiveDrawingObjects);
+                Assert.False(canvas.DataModel.UndoRedoBuffer.CanUndo);
+                return true;
+            }, CancellationToken.None);
+        }
+
         [Fact]
         public async Task MicroJointWithAnExistingLeadWarnsAndKeepsTheToolPath()
         {
@@ -3731,6 +3902,58 @@ namespace SteelsCAM.Tests
                 finally
                 {
                     host.Close();
+                }
+                return true;
+            }, CancellationToken.None);
+        }
+
+        /// <summary>Checks that localized input help follows focus and can be absent from the dialog resources.</summary>
+        [Theory]
+        [InlineData("en-US", false)]
+        [InlineData("ar-AE", true)]
+        public async Task SheetSizeHelpUsesLocalizedResources(string cultureName, bool dark)
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                CultureInfo previous = CultureInfo.CurrentUICulture;
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(cultureName);
+                try
+                {
+                    PropertyGridForm form = new(CommonEnums.PropertyGridUserControlType.SheetSize,
+                        new NewSheetSize { Width = 500, Height = 300 }, useApplyButton: false);
+                    Window host = new()
+                    {
+                        Content = form,
+                        Width = 360,
+                        Height = 640,
+                        RequestedThemeVariant = dark ? ThemeVariant.Dark : ThemeVariant.Light
+                    };
+                    host.Show();
+                    try
+                    {
+                        UcSheetSizeInputDialog sheet = form.GetVisualDescendants().OfType<UcSheetSizeInputDialog>().Single();
+                        sheet.SetPropertyNameAndDescription("tbHeight");
+                        TextBlock description = Assert.IsType<TextBlock>(form.FindControl<TextBlock>("helpDescription"));
+                        Border help = Assert.IsType<Border>(form.FindControl<Border>("propertyHelp"));
+                        Assert.Equal(LocalizedText.GetRequired("Wpf.ucsheetsizeinputdialog.EnterNewSheetSize"), description.Text);
+                        Assert.True(help.IsVisible);
+
+                        host.Width = 640;
+                        host.Height = 360;
+                        host.UpdateLayout();
+                        Assert.True(sheet.Resources.Remove("EnterNewSheetSize"));
+                        sheet.SetPropertyNameAndDescription("tbWidth");
+                        Assert.False(help.IsVisible);
+                    }
+                    finally
+                    {
+                        host.Close();
+                    }
+                }
+                finally
+                {
+                    CultureInfo.CurrentUICulture = previous;
                 }
                 return true;
             }, CancellationToken.None);

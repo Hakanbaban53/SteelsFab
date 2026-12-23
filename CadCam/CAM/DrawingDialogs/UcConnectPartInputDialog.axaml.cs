@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class UcConnectPartInputDialog : PropertyDialogPanel
     {
         [field: CompilerGenerated]
-        private ConnectPartCommandHelper ConnectPartCommandHelper
+        private ConnectPartCommandHelper? ConnectPartCommandHelper
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (tbConnectionWidth.Name == controlName)
             {
                 propertyName = tbConnectionWidth.Text;
-                propertyDescription = Resources["ConnectWidthDesc"].ToString();
+                propertyDescription = DialogHelper.FindLocalizedResource(this, "ConnectWidthDesc");
             }
             SetDescription(propertyName, propertyDescription);
         }

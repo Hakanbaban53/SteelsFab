@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
+namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
 {
     public class LineInputParameter : ShapeEditInputParameters
     {
@@ -130,7 +130,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             Xe = lineParam.EndPoint.XWhole;
         }
 
-        public override void UpdateOriginalObjects(List<IDrawObject> shapesToUpdate)
+        public override void UpdateOriginalObjects(IReadOnlyList<IDrawObject> shapesToUpdate)
         {
             System.ArgumentNullException.ThrowIfNull(shapesToUpdate);
             foreach (IDrawObject item in shapesToUpdate)

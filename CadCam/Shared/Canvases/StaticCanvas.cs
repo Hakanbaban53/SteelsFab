@@ -7,6 +7,7 @@ using Avalonia;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using SkiaSharp;
+using SteelsCAM.CadCam.CAM.Reports;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.CAMHelper;
@@ -373,7 +374,7 @@ namespace SteelsCAM.CadCam.Canvases
             }
         }
 
-        private static Bitmap CreateEmptyReportImage()
+        private static RenderTargetBitmap CreateEmptyReportImage()
         {
             RenderTargetBitmap bitmap = new(new PixelSize(1, 1), new Vector(96, 96));
             using DrawingContext context = bitmap.CreateDrawingContext();

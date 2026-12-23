@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam
         [ProtoMember(3)]
         public UnitPoint Step3point { get; set; }
 
-        public AlignDimensionParameter(UnitPoint mousePoint, IDrawObject targetParentObject, IDrawObject targetChildObject)
+        public AlignDimensionParameter(UnitPoint mousePoint, IDrawObject targetParentObject, IDrawObject? targetChildObject)
         {
             DimensionOwnerDetails =
             [
@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam
             DimensionObjects = GetDimensionObjects();
         }
 
-        public AlignDimensionParameter(UnitPoint mousePoint, UnitPoint targetPoint1, UnitPoint targetPoint2, IDrawObject targetObject1, IDrawObject targetObject2)
+        public AlignDimensionParameter(UnitPoint mousePoint, UnitPoint targetPoint1, UnitPoint targetPoint2, IDrawObject? targetObject1, IDrawObject? targetObject2)
         {
             DimensionOwnerDetails =
             [

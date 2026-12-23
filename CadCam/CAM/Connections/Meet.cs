@@ -41,12 +41,12 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             for (int i = 0; i < list_.Count; i++)
             {
                 IDrawObject drawObject = list_[i];
-                if (num.Equals(-1) && ShapeHelper.Smethod105(drawObject, unitPoint_, CommonConstants.MeetTolerance))
+                if (num.Equals(-1) && ShapeHelper.IsPointOnGeometry(drawObject, unitPoint_, CommonConstants.MeetTolerance))
                 {
                     num = i;
                     list.Add(drawObject);
                 }
-                else if (num2.Equals(-1) && ShapeHelper.Smethod105(drawObject, unitPoint_2, CommonConstants.MeetTolerance))
+                else if (num2.Equals(-1) && ShapeHelper.IsPointOnGeometry(drawObject, unitPoint_2, CommonConstants.MeetTolerance))
                 {
                     num2 = i;
                     list.Add(drawObject);
@@ -76,7 +76,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                         UnitPoint unitPoint_6 = shapeData.EffectiveObject2.GetPolylinePoints(isAllPoints: true).First();
                         foreach (IDrawObject item in list2)
                         {
-                            if (ShapeHelper.Smethod105(item, unitPoint_4, CommonConstants.MeetTolerance) || ShapeHelper.Smethod105(item, unitPoint_3, CommonConstants.MeetTolerance))
+                            if (ShapeHelper.IsPointOnGeometry(item, unitPoint_4, CommonConstants.MeetTolerance) || ShapeHelper.IsPointOnGeometry(item, unitPoint_3, CommonConstants.MeetTolerance))
                             {
                                 flag = true;
                                 break;
@@ -86,7 +86,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                         {
                             foreach (IDrawObject item2 in list2)
                             {
-                                if (ShapeHelper.Smethod105(item2, unitPoint_6, CommonConstants.MeetTolerance) || ShapeHelper.Smethod105(item2, unitPoint_5, CommonConstants.MeetTolerance))
+                                if (ShapeHelper.IsPointOnGeometry(item2, unitPoint_6, CommonConstants.MeetTolerance) || ShapeHelper.IsPointOnGeometry(item2, unitPoint_5, CommonConstants.MeetTolerance))
                                 {
                                     flag = true;
                                     break;
@@ -97,7 +97,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                         {
                             foreach (IDrawObject item3 in list3)
                             {
-                                if (ShapeHelper.Smethod105(item3, unitPoint_4, CommonConstants.MeetTolerance) || ShapeHelper.Smethod105(item3, unitPoint_3, CommonConstants.MeetTolerance))
+                                if (ShapeHelper.IsPointOnGeometry(item3, unitPoint_4, CommonConstants.MeetTolerance) || ShapeHelper.IsPointOnGeometry(item3, unitPoint_3, CommonConstants.MeetTolerance))
                                 {
                                     flag = false;
                                     break;
@@ -106,7 +106,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                         }
                         foreach (IDrawObject item4 in list3)
                         {
-                            if (ShapeHelper.Smethod105(item4, unitPoint_6, CommonConstants.MeetTolerance) || ShapeHelper.Smethod105(item4, unitPoint_5, CommonConstants.MeetTolerance))
+                            if (ShapeHelper.IsPointOnGeometry(item4, unitPoint_6, CommonConstants.MeetTolerance) || ShapeHelper.IsPointOnGeometry(item4, unitPoint_5, CommonConstants.MeetTolerance))
                             {
                                 flag = false;
                                 break;
@@ -173,9 +173,9 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                 {
                     list_0.AddRange(shapeData_0.ListOfRemovedObjects);
                 }
-                if (!ShapeHelper.Smethod105(shapeData_0.EffectiveObject1, drawObject.ShapeParam.Points.First(), CommonConstants.MeetTolerance) && !ShapeHelper.Smethod105(shapeData_0.EffectiveObject1, drawObject.ShapeParam.Points.Last(), CommonConstants.MeetTolerance))
+                if (!ShapeHelper.IsPointOnGeometry(shapeData_0.EffectiveObject1, drawObject.ShapeParam.Points.First(), CommonConstants.MeetTolerance) && !ShapeHelper.IsPointOnGeometry(shapeData_0.EffectiveObject1, drawObject.ShapeParam.Points.Last(), CommonConstants.MeetTolerance))
                 {
-                    if (ShapeHelper.Smethod105(shapeData_0.EffectiveObject1, drawObject2.ShapeParam.Points.First(), CommonConstants.MeetTolerance) || ShapeHelper.Smethod105(shapeData_0.EffectiveObject1, drawObject2.ShapeParam.Points.Last(), CommonConstants.MeetTolerance))
+                    if (ShapeHelper.IsPointOnGeometry(shapeData_0.EffectiveObject1, drawObject2.ShapeParam.Points.First(), CommonConstants.MeetTolerance) || ShapeHelper.IsPointOnGeometry(shapeData_0.EffectiveObject1, drawObject2.ShapeParam.Points.Last(), CommonConstants.MeetTolerance))
                     {
                         Method4(drawObject3, idrawObject_, MeetingPoint2, MeetingPoint1, unitPoint_, unitPoint_2);
                     }
@@ -184,9 +184,9 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                 {
                     Method4(drawObject3, idrawObject_, MeetingPoint1, MeetingPoint2, unitPoint_, unitPoint_2);
                 }
-                if (!ShapeHelper.Smethod105(shapeData_0.EffectiveObject2, drawObject.ShapeParam.Points.First(), CommonConstants.CheckCloseShapeTolerance) && !ShapeHelper.Smethod105(shapeData_0.EffectiveObject2, drawObject.ShapeParam.Points.Last(), CommonConstants.CheckCloseShapeTolerance))
+                if (!ShapeHelper.IsPointOnGeometry(shapeData_0.EffectiveObject2, drawObject.ShapeParam.Points.First(), CommonConstants.CheckCloseShapeTolerance) && !ShapeHelper.IsPointOnGeometry(shapeData_0.EffectiveObject2, drawObject.ShapeParam.Points.Last(), CommonConstants.CheckCloseShapeTolerance))
                 {
-                    if (ShapeHelper.Smethod105(shapeData_0.EffectiveObject2, drawObject2.ShapeParam.Points.First(), CommonConstants.MeetTolerance) || ShapeHelper.Smethod105(shapeData_0.EffectiveObject2, drawObject2.ShapeParam.Points.Last(), CommonConstants.MeetTolerance))
+                    if (ShapeHelper.IsPointOnGeometry(shapeData_0.EffectiveObject2, drawObject2.ShapeParam.Points.First(), CommonConstants.MeetTolerance) || ShapeHelper.IsPointOnGeometry(shapeData_0.EffectiveObject2, drawObject2.ShapeParam.Points.Last(), CommonConstants.MeetTolerance))
                     {
                         Method4(drawObject3, idrawObject_, MeetingPoint2, MeetingPoint1, unitPoint_, unitPoint_2);
                     }

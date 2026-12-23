@@ -9,7 +9,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.VisualTree;
-using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
+using SteelsCAM.CadCam.CAD.Input.InputParamClasses;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs.Base;
@@ -171,9 +171,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 if (CurrentControl is UcDimensionInputControl)
                 {
-                    if (CurrentCanvas != null)
+                    if (CurrentCanvas is { CurrentCommand: DimensionBaseCommand { ExistingObject: CompositeDimensionTool existing } } canvas)
                     {
-                        CurrentCanvas.NewDrawingObject = (CurrentCanvas.CurrentCommand as DimensionBaseCommand).ExistingObject;
+                        canvas.NewDrawingObject = existing;
                     }
                     UcDimensionInputControl? ucDimensionInputControl = CurrentControl as UcDimensionInputControl;
                     CommonEnums.DimensionType dimensionType = ucDimensionInputControl.DimensionType;
@@ -556,22 +556,21 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             else
             {
-                if (CurrentControl == null)
+                if (CurrentControl is not { InputParameter: ShapeEditInputParameters matchedObjectParameter } control)
                 {
                     return;
                 }
-                ShapeEditInputParameters matchedObjectParameter = CurrentControl.InputParameter;
-                if (CurrentControl is UcDimensionInputControl)
+                if (control is UcDimensionInputControl dimensionControl)
                 {
-                    CommonEnums.DimensionType dimensionType = (CurrentControl as UcDimensionInputControl).DimensionType;
+                    CommonEnums.DimensionType dimensionType = dimensionControl.DimensionType;
                     string string_0 = $"{CommonEnums.eShape.Dimension}-{dimensionType}";
-                    KeyValuePair<string, DrawingItem> keyValuePair = UpdateDrawingItems.First(keyValuePair_0 => keyValuePair_0.Key.StartsWith(CurrentControl.ShapeType.ToString()) && keyValuePair_0.Value.ShapeType == string_0);
+                    KeyValuePair<string, DrawingItem> keyValuePair = UpdateDrawingItems.First(keyValuePair_0 => keyValuePair_0.Key.StartsWith(control.ShapeType.ToString(), StringComparison.Ordinal) && keyValuePair_0.Value.ShapeType == string_0);
                     Method16(dimensionType);
                     keyValuePair.Value.MatchedObjectParameter = matchedObjectParameter;
                 }
                 else
                 {
-                    UpdateDrawingItems.First(keyValuePair_0 => keyValuePair_0.Key.Equals(CurrentControl.ShapeType.ToString(), StringComparison.Ordinal)).Value.MatchedObjectParameter = matchedObjectParameter;
+                    UpdateDrawingItems.First(keyValuePair_0 => keyValuePair_0.Key.Equals(control.ShapeType.ToString(), StringComparison.Ordinal)).Value.MatchedObjectParameter = matchedObjectParameter;
                 }
             }
         }
@@ -620,7 +619,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     List<PointParameter> selectedObjectShapeParamList8 = [.. selectedObjectShapeParamList.Cast<PointParameter>()];
                     return GetPointPropertyInputControlWithMatchedValue(selectedObjectShapeParamList8, existingParam);
                 }
-                if (selectedObject.ShapeType.StartsWith(CommonEnums.eShape.Dimension.ToString()))
+                if (selectedObject.ShapeType.StartsWith(CommonEnums.eShape.Dimension.ToString(), StringComparison.Ordinal))
                 {
                     List<CompositeDimensionParameter> dimensionParameterlist = [.. selectedObjectShapeParamList.Cast<CompositeDimensionParameter>()];
                     return selectedObject.ShapeType.Contains('-', StringComparison.Ordinal)
@@ -680,7 +679,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Dimension, existingParam);
         }
 
-        private static UcPropertyGridControlBase? GetTextPropertyControlWithMatchedValues(List<TextParameter> selectedObjectShapeParamList, ShapeEditInputParameters existinglineInputParam)
+        private static UcTextToolsInputShapeDialog? GetTextPropertyControlWithMatchedValues(List<TextParameter> selectedObjectShapeParamList, ShapeEditInputParameters existinglineInputParam)
         {
             TextParameter? firstObjectfromList = selectedObjectShapeParamList.FirstOrDefault();
             if (firstObjectfromList == null)
