@@ -203,7 +203,6 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 }
             });
             DimensionUpdateHelper.FlipType = eFlipType_1;
-            DimensionUpdateHelper.UpdateDimensions(CurrentCanvas, [.. CurrentCanvas.DataModel.SelectedObjects], CommonEnums.eCommandType.Mirror);
             LoopHelper.RemoveIntersectingLoops(camCanvas, list);
             CurrentCanvas.DataModel.SetUndoRedoMirrorShapes(from camshapeTool_0 in CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()
                                                             select camshapeTool_0.UniqueID, eFlipType_1);

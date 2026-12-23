@@ -249,7 +249,7 @@ namespace SteelsCAM.CadCam
             return float1 - float0 > ((num < float1) ? float1 : num) * float2;
         }
 
-        public static string DecimalPlaceNoRounding(this double double1, int int0)
+        public static string DecimalPlaceNoRounding(this double double1)
         {
             return $"{double1:0.#####}";
         }

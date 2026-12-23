@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 }
                 if (_rotateDimension)
                 {
-                    Method0(wPFCamCanvas, drawObject, double_);
+                    Method0(double_);
                 }
             }
             drawObject.UpdateInRTreeDirect();
@@ -90,18 +90,17 @@ namespace SteelsCAM.CadCam.UndoRedo
                 }
                 if (_rotateDimension)
                 {
-                    Method0(wPFCamCanvas, drawObject, _degree);
+                    Method0(_degree);
                 }
             }
             drawObject.UpdateInRTreeDirect();
             return true;
         }
 
-        private void Method0(CamCanvas wpfcamCanvas_0, IDrawObject idrawObject_0, double double_0)
+        private void Method0(double double_0)
         {
             DimensionUpdateHelper.RotationAngle = double_0;
             DimensionUpdateHelper.ReferencePoint = _referencePoint;
-            DimensionUpdateHelper.UpdateDimensions(wpfcamCanvas_0, [idrawObject_0], CommonEnums.eCommandType.Rotate, bool3: false);
         }
 
     }

@@ -1832,7 +1832,6 @@ namespace SteelsCAM.CadCam.Canvases
                 MCommandHelper.Canvas.DataModel.SetUndoRedoRotatedShapes([.. MCommandHelper.Canvas.DataModel.SelectedObjects.Select(idrawObject_0 => (idrawObject_0 is not CAMShapeTool camShape) ? idrawObject_0.Id : camShape.UniqueID)], isReverseRotate ? (0.0 - Common.RotationAngle) : Common.RotationAngle, empty);
                 DimensionUpdateHelper.ReferencePoint = empty;
                 DimensionUpdateHelper.RotationAngle = isReverseRotate ? (0.0 - Common.RotationAngle) : Common.RotationAngle;
-                DimensionUpdateHelper.UpdateDimensions(MCommandHelper.Canvas, [.. MCommandHelper.Canvas.DataModel.SelectedObjects], CommonEnums.eCommandType.Rotate);
                 MCommandHelper.Canvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             }
             list = [.. MCommandHelper.Canvas.DataModel.BackgroundLayer.Objects.Where(idrawObject_0 => idrawObject_0.IsSelected)];

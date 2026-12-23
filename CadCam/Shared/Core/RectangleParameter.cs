@@ -213,12 +213,12 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public RectangleParameter(UnitPoint BrowsableStartPoint, double _Width, double _Height)
+        public RectangleParameter(UnitPoint BrowsableStartPoint, double width, double height)
         {
-            mHeight = _Height;
-            mWidth = _Width;
+            mHeight = height;
+            mWidth = width;
             mStartPoint = BrowsableStartPoint;
-            mEndPoint = new UnitPoint(StartPoint.XWhole + _Width, StartPoint.YWhole + _Height);
+            mEndPoint = new UnitPoint(StartPoint.XWhole + width, StartPoint.YWhole + height);
             FirstPoint = new UnitPoint(EndPoint.X, StartPoint.Y);
             SecondPoint = new UnitPoint(StartPoint.X, EndPoint.Y);
         }

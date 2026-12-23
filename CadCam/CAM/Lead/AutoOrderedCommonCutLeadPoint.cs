@@ -319,7 +319,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             throw new LeadPointFailedException();
         }
 
-        internal AutoOrderedCommonCutLeadPoint(NewLeadPointInput newLeadPointInput_0, IDrawObject idrawObject_0, bool bool_0 = true)
+        internal AutoOrderedCommonCutLeadPoint(NewLeadPointInput newLeadPointInput_0, IDrawObject idrawObject_0)
         {
             CloseShapeTool closeShapeTool = newLeadPointInput_0.RequireTargetCloseShape();
             CAMShapeTool targetCamShape = newLeadPointInput_0.RequireTargetCamShape();

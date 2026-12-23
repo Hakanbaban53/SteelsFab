@@ -295,18 +295,8 @@ namespace SteelsCAM.CadCam.CAD.Commands
             DimensionUpdateHelper.ReferencePoint = axisStart;
             DimensionUpdateHelper.RotationAngle = rotation;
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            if (bool_4)
-            {
-                DimensionUpdateHelper.UpdateDimensions(CurrentCanvas, list_0, CommonEnums.eCommandType.Mirror);
-            }
-
             if (!keepOriginal)
             {
-                if (bool_4)
-                {
-                    DimensionUpdateHelper.UpdateDimensions(CurrentCanvas, list_0, CommonEnums.eCommandType.Delete);
-                }
-
                 CurrentCanvas.DataModel.DeleteSelectedObjects();
             }
             foreach (IDrawObject item in list_1)

@@ -82,10 +82,6 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             set;
         }
 
-        public static void UpdateDimensions(CommonCanvas wpfcommonCanvas0, IReadOnlyList<IDrawObject> list1, CommonEnums.eCommandType eCommandType0, bool bool3 = true)
-        {
-        }
-
         [Obsolete("Not in use now", true)]
         public static void MapOriginalCloneObject(CommonCanvas wpfcommonCanvas0, List<IDrawObject> list1, IDrawObject idrawObject0, IDrawObject idrawObject1)
         {

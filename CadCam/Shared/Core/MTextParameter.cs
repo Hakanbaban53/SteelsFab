@@ -266,7 +266,7 @@ namespace SteelsCAM.CadCam
             Text = T1;
         }
 
-        public MTextParameter(UnitPoint P1, UnitPoint P2, UnitPoint P3, UnitPoint P4, string T1, double F1, double A1, DrawingGeometry.PointF S1)
+        public MTextParameter(UnitPoint P1, string T1, double F1, double A1, DrawingGeometry.PointF S1)
         {
             FourthPoint = P1;
             Text = T1;

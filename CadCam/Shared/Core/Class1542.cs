@@ -134,7 +134,7 @@ internal class Class1542
             {
                 int_0 = toolPath_0.Count;
             }
-            IEnumerable<Class1544> enumerable = sortedDictionary_0.SelectMany(keyValuePair_0 => keyValuePair_0.Value);
+            IEnumerable<Class1544> enumerable = sortedDictionary_0.SelectMany(keyValuePair_0 => keyValuePair_0.Value).ToList();
             foreach (Class1544 item in enumerable)
             {
                 if (item.Boolean_0 || item.Boolean_1)

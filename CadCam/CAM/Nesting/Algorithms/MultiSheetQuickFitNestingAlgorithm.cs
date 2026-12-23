@@ -570,7 +570,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
         private SizeF Method10(IEnumerable<CAMShapeTool> ienumerable_0, SizeF sizeF_0)
         {
             Method3();
-            return CopyAsArrayHelper.GetSizeForCopyAsArray(ienumerable_0, new RectangleF(0.0, 0.0, sizeF_0.Width, sizeF_0.Height), Method3);
+            return CopyAsArrayHelper.GetSizeForCopyAsArray(ienumerable_0, Method3);
         }
 
         private void Method11(double double_10, double double_11, IEnumerable<CAMShapeTool> ienumerable_0, CamCanvas wpfcamCanvas_1, ref int int_4)

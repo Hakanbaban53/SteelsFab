@@ -22,7 +22,6 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                                                  select camshapeTool_0.UniqueID], double0, referencePoint);
             DimensionUpdateHelper.RotationAngle = double0;
             DimensionUpdateHelper.ReferencePoint = referencePoint;
-            DimensionUpdateHelper.UpdateDimensions(wpfcommonCanvas0, [.. wpfcommonCanvas0.DataModel.SelectedObjects], CommonEnums.eCommandType.Rotate);
             wpfcommonCanvas0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 

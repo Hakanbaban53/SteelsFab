@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam
             return ShapeIntersectionRemovalHelper.IsShapeIntersectionForCopyAsArray(list_0, list_1);
         }
 
-        public static SizeF GetSizeForCopyAsArray(IEnumerable<CAMShapeTool> ienumerable0, RectangleF rectangleF0, Action? action0 = null)
+        public static SizeF GetSizeForCopyAsArray(IEnumerable<CAMShapeTool> ienumerable0, Action? action0 = null)
         {
             Configuration configuration = Configuration.GetConfiguration();
             double verticalScanDistance = configuration.VerticalScanDistance;
@@ -194,7 +194,7 @@ namespace SteelsCAM.CadCam
             return new SizeF(num8, num3);
         }
 
-        public static SizeF GetSizeForCopyAsArrayCommand(IEnumerable<CAMShapeTool> ienumerable0, RectangleF rectangleF0, Action? action0 = null)
+        public static SizeF GetSizeForCopyAsArrayCommand(IEnumerable<CAMShapeTool> ienumerable0, Action? action0 = null)
         {
             Configuration configuration = Configuration.GetConfiguration();
             double verticalScanDistance = configuration.VerticalScanDistance;
@@ -368,7 +368,7 @@ namespace SteelsCAM.CadCam
             return new SizeF(num8, num3);
         }
 
-        public static SizeF GetSizeForCopyAsArraySingleRow(IEnumerable<CAMShapeTool> ienumerable0, RectangleF rectangleF0, Action? action0 = null)
+        public static SizeF GetSizeForCopyAsArraySingleRow(IEnumerable<CAMShapeTool> ienumerable0, Action? action0 = null)
         {
             Configuration configuration = Configuration.GetConfiguration();
             double verticalScanDistance = configuration.VerticalScanDistance;

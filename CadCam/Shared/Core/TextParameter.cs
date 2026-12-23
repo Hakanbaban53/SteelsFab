@@ -337,7 +337,7 @@ namespace SteelsCAM.CadCam
             Text = T1;
         }
 
-        public TextParameter(UnitPoint P1, UnitPoint P2, UnitPoint P3, UnitPoint P4, string textToDraw, double textHeight, double textWidth, double xScaleFactor, double rotationAngle, double obliqueAngle, DrawingGeometry.PointF S1, CadFont font, CadFontStyle fontStyle)
+        public TextParameter(UnitPoint P1, string textToDraw, double textHeight, double textWidth, double xScaleFactor, double rotationAngle, double obliqueAngle, DrawingGeometry.PointF S1, CadFont font, CadFontStyle fontStyle)
         {
             mFirstPoint = P1;
             mText = textToDraw;

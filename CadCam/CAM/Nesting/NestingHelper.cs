@@ -395,7 +395,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
                             double double_2 = boundingRectangleLight.Width * boundingRectangleLight.Height;
                             double num7 = currentLocation.Width * 2.0 * currentLocation.Height;
                             List<CAMShapeTool> list3 = [source[0]];
-                            SizeF sizeForCopyAsArray = CopyAsArrayHelper.GetSizeForCopyAsArray(list3, SheetRectangle);
+                            SizeF sizeForCopyAsArray = CopyAsArrayHelper.GetSizeForCopyAsArray(list3);
                             RectangleF boundingBox = source[0].BoundingBox;
                             if (sizeForCopyAsArray.Width + boundingBox.Width > SheetRectangle.Width)
                             {

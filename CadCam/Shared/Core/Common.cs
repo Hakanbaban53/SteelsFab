@@ -141,7 +141,7 @@ namespace SteelsCAM.CadCam
 
             public const string SHAPELIBRARY = "SHAPELIBRARY";
 
-            public const string SELECT_SHAPE = "SELECT_SHAPE";
+            public const string SelectShape = "SELECT_SHAPE";
 
             public const string TEXTTOOLS = "TEXTTOOLS";
 

@@ -237,7 +237,6 @@ namespace SteelsCAM.CadCam.Shared.Commands
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             DimensionUpdateHelper.RotationAngle = 0.0;
             DimensionUpdateHelper.ReferencePoint = unitPoint_2;
-            DimensionUpdateHelper.UpdateDimensions(CurrentCanvas, [.. CurrentCanvas.DataModel.SelectedObjects], CommonEnums.eCommandType.Rotate, bool3: false);
             List<CompositeDimensionTool> list2 = [];
             for (int i = 0; i < list.Count; i++)
             {

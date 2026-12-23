@@ -247,8 +247,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
             list_0 = [];
             Stopwatch stopwatch = new();
             stopwatch.Start();
-            SizeF sizeForCopyAsArrayCommand = CopyAsArrayHelper.GetSizeForCopyAsArrayCommand(ienumerable_0, new RectangleF(0.0, 0.0, CurrentCanvas.Width, CurrentCanvas.Height));
-            SizeF sizeForCopyAsArraySingleRow = CopyAsArrayHelper.GetSizeForCopyAsArraySingleRow(ienumerable_0, new RectangleF(0.0, 0.0, CurrentCanvas.Width, CurrentCanvas.Height));
+            SizeF sizeForCopyAsArrayCommand = CopyAsArrayHelper.GetSizeForCopyAsArrayCommand(ienumerable_0);
+            SizeF sizeForCopyAsArraySingleRow = CopyAsArrayHelper.GetSizeForCopyAsArraySingleRow(ienumerable_0);
             stopwatch.Stop();
             string value = $"Time elapsed: {stopwatch.Elapsed:hh\\:mm\\:ss\\:fffff}";
             Console.WriteLine(value);

@@ -529,8 +529,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
             double y = unitPoint.Y;
             double num = x * 10.0;
             double num2 = y * 10.0;
-            string text = num.DecimalPlaceNoRounding(5);
-            string text2 = num2.DecimalPlaceNoRounding(5);
+            string text = num.DecimalPlaceNoRounding();
+            string text2 = num2.DecimalPlaceNoRounding();
             return ((num >= 0.0) ? ("+" + text) : text) + ((num2 >= 0.0) ? ("+" + text2) : text2);
         }
 
@@ -544,8 +544,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
             double num2 = y * 10.0;
             double_0 += x;
             double_1 += y;
-            string text = num.DecimalPlaceNoRounding(5);
-            string text2 = num2.DecimalPlaceNoRounding(5);
+            string text = num.DecimalPlaceNoRounding();
+            string text2 = num2.DecimalPlaceNoRounding();
             return ((num >= 0.0) ? ("+" + text) : text) + ((num2 >= 0.0) ? ("+" + text2) : text2);
         }
 
