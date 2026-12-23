@@ -446,7 +446,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             List<LastCutEdgeLeadPoint> list = [.. lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints.Where(lastCutEdgeLeadPoint_0 => lastCutEdgeLeadPoint_0.Type == bevelCuttingType_0)];
             if (list != null && list.Count != 0)
             {
-                bool isOuterShape = list.First().OriginalSideCloseShape.IsOuterShape;
+                bool isOuterShape = list.First().RequireOriginalSideCloseShape().IsOuterShape;
                 List<IDrawObject> list_0 = [];
                 switch (bevelCuttingType_0)
                 {

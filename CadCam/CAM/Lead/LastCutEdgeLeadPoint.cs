@@ -25,7 +25,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public CloseShapeTool OriginalTargetCloseShape => targetCloseShape;
 
         [ProtoMember(3, AsReference = true)]
-        public CloseShapeTool OriginalSideCloseShape { get; set; }
+        public CloseShapeTool? OriginalSideCloseShape { get; set; }
+
+        internal CloseShapeTool RequireOriginalSideCloseShape()
+        {
+            return OriginalSideCloseShape
+                ?? throw new InvalidOperationException("The lead point has no original side shape.");
+        }
 
         [ProtoMember(4)]
         public bool HasLastCut { get; set; }

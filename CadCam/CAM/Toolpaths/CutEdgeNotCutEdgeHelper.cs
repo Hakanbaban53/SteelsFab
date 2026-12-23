@@ -283,7 +283,7 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            closeShapeTool.IsOuterShape = cutEdgeNotCutEdgeCloseShapeLeadPoint_0.OriginalSideCloseShape.IsOuterShape;
+            closeShapeTool.IsOuterShape = cutEdgeNotCutEdgeCloseShapeLeadPoint_0.RequireOriginalSideCloseShape().IsOuterShape;
             return closeShapeTool;
         }
 

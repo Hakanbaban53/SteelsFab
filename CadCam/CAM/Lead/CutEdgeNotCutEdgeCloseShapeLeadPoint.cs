@@ -14,7 +14,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
     {
 
         [ProtoMember(1, AsReference = true)]
-        public CloseShapeTool OriginalSideCloseShape { get; set; }
+        public CloseShapeTool? OriginalSideCloseShape { get; set; }
+
+        internal CloseShapeTool RequireOriginalSideCloseShape()
+        {
+            return OriginalSideCloseShape
+                ?? throw new InvalidOperationException("The lead point has no original side shape.");
+        }
 
         [ProtoMember(2, AsReference = true)]
         public List<CutEdgeNotCutEdgeLeadPoint> CutEdgeNotCutEdgeLeadPoints { get; private set; }
@@ -223,7 +229,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     ArgumentNullException.ThrowIfNull(newLeadPointInput0);
                     CutEdgeNotCutEdgeLeadPoint current = enumerator.Current;
-                    bool flag = !cutEdgeNotCutEdgeCloseShapeLeadPoint0.OriginalSideCloseShape.IsOuterShape;
+                    bool flag = !cutEdgeNotCutEdgeCloseShapeLeadPoint0.RequireOriginalSideCloseShape().IsOuterShape;
                     CloseShapeTool? closeShapeTool = CutEdgeNotCutEdgeHelper.Smethod20(cutEdgeNotCutEdgeCloseShapeLeadPoint0);
                     closeShapeTool.IsOuterShape = !flag;
                     LeadPoint leadPoint_ = current;

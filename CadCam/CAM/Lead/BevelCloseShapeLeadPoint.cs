@@ -12,7 +12,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
     public class BevelCloseShapeLeadPoint : LeadPoint
     {
         [ProtoMember(1, AsReference = true)]
-        public CloseShapeTool OriginalSideCloseShape { get; set; }
+        public CloseShapeTool? OriginalSideCloseShape { get; set; }
+
+        internal CloseShapeTool RequireOriginalSideCloseShape()
+        {
+            return OriginalSideCloseShape
+                ?? throw new InvalidOperationException("The lead point has no original side shape.");
+        }
 
         [ProtoMember(2, AsReference = true)]
         public List<BevelLeadPoint> BevelLeadPoints { get; private set; }
@@ -71,7 +77,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    List<IDrawObject>? sideEdges = bool1 && newLeadPointInput0.OriginalSideCloseShape.IsOuterShape && LeadHelper.Smethod43(newLeadPointInput0.OriginalSideCloseShape)
+                    List<IDrawObject>? sideEdges = bool1 && newLeadPointInput0.RequireOriginalSideCloseShape().IsOuterShape && LeadHelper.Smethod43(newLeadPointInput0.OriginalSideCloseShape)
                         ? newLeadPointInput0.OriginalSideCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId()
                         : null;
                     List<IDrawObject> bevelEdges = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();

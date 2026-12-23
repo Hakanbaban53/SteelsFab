@@ -218,7 +218,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             else
             {
                 BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = item as BevelCloseShapeLeadPoint ?? throw new LeadPointFailedException();
-                LeadPoint? leadPoint2 = FindLeadPointByCloseShapeID(bevelCloseShapeLeadPoint.OriginalSideCloseShape.Id, BevelCuttingType.Side);
+                LeadPoint? leadPoint2 = FindLeadPointByCloseShapeID(bevelCloseShapeLeadPoint.RequireOriginalSideCloseShape().Id, BevelCuttingType.Side);
                 if (leadPoint2 is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint2)
                 {
                     CloseShapeTool closeShapeTool3 = item.RequireOriginalDrawObject() as CloseShapeTool ?? throw new LeadPointFailedException();

@@ -22,17 +22,16 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static MultipleLastCutEdgeClickOrder MMultipleLastCutEdgeClickOrder { get; set; } = new();
 
-        private CloseShapeTool? _originalSideCloseShape;
-
         [ProtoMember(1, AsReference = true)]
         public CloseShapeTool? OriginalTopCloseShape { get; set; }
 
         [ProtoMember(2, AsReference = true)]
-        public CloseShapeTool OriginalSideCloseShape
+        public CloseShapeTool? OriginalSideCloseShape { get; set; }
+
+        internal CloseShapeTool RequireOriginalSideCloseShape()
         {
-            get => _originalSideCloseShape
-                ?? throw new InvalidOperationException("The last-cut lead point has no original side shape.");
-            set => _originalSideCloseShape = value;
+            return OriginalSideCloseShape
+                ?? throw new InvalidOperationException("The lead point has no original side shape.");
         }
 
         [ProtoMember(3, AsReference = true)]
@@ -1896,7 +1895,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 foreach (LastCutEdgeLeadPoint lastCutEdgeLeadPoint in lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints)
                 {
-                    bool flag = !lastCutCloseShapeLeadPoint_0.OriginalSideCloseShape.IsOuterShape;
+                    bool flag = !lastCutCloseShapeLeadPoint_0.RequireOriginalSideCloseShape().IsOuterShape;
                     if (lastCutEdgeLeadPoint.Type == BevelCuttingType.Side || !bool_0)
                     {
                         CloseShapeTool? closeShapeTool = LastCutEdgeHelper.Smethod_0(lastCutCloseShapeLeadPoint_0, lastCutEdgeLeadPoint.Type);
@@ -2026,11 +2025,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             };
             if (OriginalTopCloseShape != null)
             {
-                lastCutCloseShapeLeadPoint_0.OriginalTopCloseShape = lastCutCloseShapeLeadPoint_0.OriginalSideCloseShape.TopBevelCloseShape;
+                lastCutCloseShapeLeadPoint_0.OriginalTopCloseShape = lastCutCloseShapeLeadPoint_0.RequireOriginalSideCloseShape().TopBevelCloseShape;
             }
             if (OriginalBottomCloseShape != null)
             {
-                lastCutCloseShapeLeadPoint_0.OriginalBottomCloseShape = lastCutCloseShapeLeadPoint_0.OriginalSideCloseShape.BottomBevelCloseShape;
+                lastCutCloseShapeLeadPoint_0.OriginalBottomCloseShape = lastCutCloseShapeLeadPoint_0.RequireOriginalSideCloseShape().BottomBevelCloseShape;
             }
             LastCutEdgeLeadPoints.ForEach(lastCutEdgeLeadPoint_0 =>
             {

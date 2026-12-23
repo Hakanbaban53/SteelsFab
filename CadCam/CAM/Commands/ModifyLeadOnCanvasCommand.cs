@@ -671,7 +671,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
                 if (!flag)
                 {
-                    bool flag2 = !bevelCloseShapeLeadPoint.OriginalSideCloseShape.IsOuterShape;
+                    bool flag2 = !bevelCloseShapeLeadPoint.RequireOriginalSideCloseShape().IsOuterShape;
                     if (leadPoint_5 is not BevelCloseShapeLeadPoint { BevelLeadPoints.Count: > 0 } bevelCloseShapeLeadPoint2)
                     {
                         return false;
@@ -1051,7 +1051,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
                 if (!flag)
                 {
-                    bool flag2 = !bevelCloseShapeLeadPoint.OriginalSideCloseShape.IsOuterShape;
+                    bool flag2 = !bevelCloseShapeLeadPoint.RequireOriginalSideCloseShape().IsOuterShape;
                     LeadPoint leadPoint_ = selectedLeadPoint_1.RequireChildLeadPoint();
                     bool flag3;
                     if (flag3 = ValidateModifiedLead(leadPoint_, flag2, selectedLeadPoint_1.IsLeadOutSelected))

@@ -621,7 +621,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 closeShapeTool.FamilyId = originalTargetCloseShape.FamilyId;
             }
-            CloseShapeTool originalSideCloseShape = lastCutEdgeLeadPoint.OriginalSideCloseShape;
+            CloseShapeTool originalSideCloseShape = lastCutEdgeLeadPoint.RequireOriginalSideCloseShape();
             closeShapeTool.IsOuterShape = originalSideCloseShape.IsOuterShape;
             NewLeadPointInput newLeadPointInput = new(closeShapeTool, updateLeadPointInput_0.RequireTargetCamShape(), updateLeadPointInput_0.NestedShapesOrEmpty, updateLeadPointInput_0.Validity, updateLeadPointInput_0.WarnIntersectionAction, updateLeadPointInput_0.Configuration)
             {

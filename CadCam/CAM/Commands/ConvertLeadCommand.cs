@@ -443,7 +443,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
                 if (!flag)
                 {
-                    bool bool_ = !bevelCloseShapeLeadPoint.OriginalSideCloseShape.IsOuterShape;
+                    bool bool_ = !bevelCloseShapeLeadPoint.RequireOriginalSideCloseShape().IsOuterShape;
                     LeadPoint childLeadPoint = selectedLeadPoint_0.RequireChildLeadPoint();
                     CloseShapeTool? closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromShapes(childLeadPoint.DrawObjects);
                     if (closeShapeTool_ is null)
