@@ -112,7 +112,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         public bool IsIntersectWithEntries(IEnumerable<UnitPoint> ienumerable0)
         {
-            return ShapesMatrixEntries.Select(shapesMatrixEntry_0 => shapesMatrixEntry_0.AssociatedCamShape.CAMShapeParam.ClosedShapeOuterLayer).Any(closeShapeTool_0 => ienumerable0.Any(unitPoint_0 => !closeShapeTool_0.IsPointOn(unitPoint_0, bool0: false, 0.1) && closeShapeTool_0.IsPointInside(unitPoint_0)));
+            return ShapesMatrixEntries.Select(shapesMatrixEntry_0 => shapesMatrixEntry_0.AssociatedCamShape.CAMShapeParam.RequireClosedShapeOuterLayer()).Any(closeShapeTool_0 => ienumerable0.Any(unitPoint_0 => !closeShapeTool_0.IsPointOn(unitPoint_0, bool0: false, 0.1) && closeShapeTool_0.IsPointInside(unitPoint_0)));
         }
 
     }

@@ -77,32 +77,40 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             if (CurrentCanvas.MCommandHelper.HandleMouseUpForManualNestingExtended() && OnManualNestingPartAdded != null)
             {
-                OnManualNestingPartAdded(null, null);
+                OnManualNestingPartAdded(null, EventArgs.Empty);
             }
         }
 
         public void ToggleRotation(UnitPoint unitPoint4)
         {
+            CAMShapeTool? currentShape = ManualNesting.CurrentShape;
+            CAMShapeTool? currentShapeShadow = ManualNesting.CurrentShapeShadow;
+            CloseShapeTool? currentShapeOffsetted = ManualNesting.CurrentShapeOffsetted;
+            if (currentShape == null || currentShapeShadow == null || currentShapeOffsetted == null)
+            {
+                return;
+            }
+
             bool_3 = !bool_3;
             if (bool_3)
             {
-                ManualNesting.CurrentShapeShadow.UpdateMeasurementsAndLocation();
-                ManualNesting.CurrentShape.UpdateMeasurementsAndLocation();
-                ManualNesting.CurrentShapeOffsetted.UpdateMeasurementsAndLocation();
-                unitPoint_1 = RectangleHelper.RectangleCenterPoint(ManualNesting.CurrentShapeShadow.CurrentLocation);
-                unitPoint_2 = RectangleHelper.RectangleCenterPoint(ManualNesting.CurrentShape.CurrentLocation);
-                unitPoint_3 = RectangleHelper.RectangleCenterPoint(ManualNesting.CurrentShapeOffsetted.CurrentLocation);
+                currentShapeShadow.UpdateMeasurementsAndLocation();
+                currentShape.UpdateMeasurementsAndLocation();
+                currentShapeOffsetted.UpdateMeasurementsAndLocation();
+                unitPoint_1 = RectangleHelper.RectangleCenterPoint(currentShapeShadow.CurrentLocation);
+                unitPoint_2 = RectangleHelper.RectangleCenterPoint(currentShape.CurrentLocation);
+                unitPoint_3 = RectangleHelper.RectangleCenterPoint(currentShapeOffsetted.CurrentLocation);
                 return;
             }
             UnitPoint offset = CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Offset;
-            CanvasCommandHelper.MoveExceptOuter(ManualNesting.CurrentShape, offset);
-            CanvasCommandHelper.MoveExceptOuter(ManualNesting.CurrentShapeShadow, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
-            ManualNesting.CurrentShapeShadow.UpdateMeasurementsAndLocation();
-            ManualNesting.CurrentShape.UpdateMeasurementsAndLocation();
+            CanvasCommandHelper.MoveExceptOuter(currentShape, offset);
+            CanvasCommandHelper.MoveExceptOuter(currentShapeShadow, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
+            currentShapeShadow.UpdateMeasurementsAndLocation();
+            currentShape.UpdateMeasurementsAndLocation();
             Method_1();
-            ManualNesting.CurrentShapeShadow.UpdateMeasurementsAndLocation();
-            ManualNesting.CurrentShape.UpdateMeasurementsAndLocation();
-            ManualNesting.CurrentShapeOffsetted.UpdateMeasurementsAndLocation();
+            currentShapeShadow.UpdateMeasurementsAndLocation();
+            currentShape.UpdateMeasurementsAndLocation();
+            currentShapeOffsetted.UpdateMeasurementsAndLocation();
             unitPoint_1 = UnitPoint.Empty;
             unitPoint_2 = UnitPoint.Empty;
             unitPoint_3 = UnitPoint.Empty;
@@ -116,9 +124,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
         private void Method_1()
         {
             double rotationAngle = CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle;
-            ManualNesting.CurrentShapeShadow.RotateShape(rotationAngle, unitPoint_1);
-            ManualNesting.CurrentShape.RotateShape(rotationAngle, unitPoint_2);
-            ManualNesting.CurrentShapeOffsetted.RotateShape(rotationAngle, unitPoint_3);
+            ManualNesting.RequireCurrentShapeShadow().RotateShape(rotationAngle, unitPoint_1);
+            ManualNesting.RequireCurrentShape().RotateShape(rotationAngle, unitPoint_2);
+            ManualNesting.RequireCurrentShapeOffsetted().RotateShape(rotationAngle, unitPoint_3);
         }
 
         private void Method2(UnitPoint unitPoint_4)

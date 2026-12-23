@@ -1787,7 +1787,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 }
                 return null;
             }
-            CloseShapeTool closeShapeTool4 = CloseShapeTool.CreateCloseShapeFromShapes(list_0);
+            CloseShapeTool? closeShapeTool4 = CloseShapeTool.CreateCloseShapeFromShapes(list_0);
             return closeShapeTool4 == null ? null : CAMShapeTool.CreateCAMShape(closeShapeTool4);
         }
     }

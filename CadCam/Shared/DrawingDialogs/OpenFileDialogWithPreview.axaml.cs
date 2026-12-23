@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class OpenFileDialogWithPreview : Window, IDisposable
     {
         private readonly OpenFileSelection selection;
-        private readonly string initialDirectory;
+        private readonly string? initialDirectory;
         private readonly bool allowMultiple;
 
         public List<string> SelectedFiles => selection.SelectedFiles;
@@ -23,17 +23,17 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
         }
 
-        public OpenFileDialogWithPreview(CamCanvas canvas, params CommonEnums.FileExtension[] extensions)
+        public OpenFileDialogWithPreview(CamCanvas? canvas, params CommonEnums.FileExtension[] extensions)
             : this(canvas, false, null, false, extensions)
         {
         }
 
-        internal OpenFileDialogWithPreview(string directory, bool allowMultiple, params CommonEnums.FileExtension[] extensions)
+        internal OpenFileDialogWithPreview(string? directory, bool allowMultiple, params CommonEnums.FileExtension[] extensions)
             : this(null, true, directory, allowMultiple, extensions)
         {
         }
 
-        private OpenFileDialogWithPreview(CamCanvas canvas, bool fileSystemOnly, string directory, bool allowMultiple,
+        private OpenFileDialogWithPreview(CamCanvas? canvas, bool fileSystemOnly, string? directory, bool allowMultiple,
             CommonEnums.FileExtension[] extensions)
         {
             InitializeComponent();

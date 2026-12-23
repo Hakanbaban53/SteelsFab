@@ -53,7 +53,7 @@ namespace SteelsCAM.CadCam
             return PointToDraw >= 4 ? CommonEnums.eDrawObjectMouseDown.Done : CommonEnums.eDrawObjectMouseDown.Continue;
         }
 
-        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle? strokeStyle, float strokeWidth)
         {
             if (CurveParam.Direction == CommonEnums.eArc3PDirection.kCW)
             {
@@ -417,7 +417,7 @@ namespace SteelsCAM.CadCam
             return [.. list2];
         }
 
-        public override IDrawObject Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
+        public override IDrawObject? Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
         {
             CurveParameter curveParameter = OffsetHelper.OffsetCurve(CurveParam, offsetBy, isInsideOffset, closeShape);
             return !(curveParameter.Radius < CommonConstants.MMScan) ? ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter) : null;

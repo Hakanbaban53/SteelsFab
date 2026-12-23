@@ -946,7 +946,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 {
                     continue;
                 }
-                LeadPoint? leadPoint = wPFCamCanvas.ToolPath.FindLeadPointByCloseShapeID(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.Id);
+                LeadPoint? leadPoint = wPFCamCanvas.ToolPath.FindLeadPointByCloseShapeID(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().Id);
                 if (leadPoint != null)
                 {
                     bool0 = true;
@@ -1004,7 +1004,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 {
                     continue;
                 }
-                LeadPoint? leadPoint = wPFCamCanvas.ToolPath.FindLeadPointByCloseShapeID(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.Id);
+                LeadPoint? leadPoint = wPFCamCanvas.ToolPath.FindLeadPointByCloseShapeID(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().Id);
                 if (leadPoint != null)
                 {
                     bool0 = true;

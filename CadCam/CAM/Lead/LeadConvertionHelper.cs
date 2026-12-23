@@ -16,7 +16,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 return false;
             }
             bool isOuterShape = contour.IsOuterShape;
-            CloseShapeTool closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint0.DrawObjects);
+            CloseShapeTool? closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromShapes(drawObjects);
+            if (closeShapeTool_ is null)
+            {
+                return false;
+            }
             if (isOuterShape)
             {
                 if (leadPoint0.IsGeneratedBasedOnNewStrategy)
@@ -100,7 +104,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return false;
             }
-            CloseShapeTool closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint0.DrawObjects);
+            CloseShapeTool? closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromShapes(drawObjects);
+            if (closeShapeTool_ is null)
+            {
+                return false;
+            }
             IDrawObject idrawObject_1 = bool0 ? drawObjects.First() : drawObjects.Last();
             return Smethod30(closeShapeTool_, leadPoint0, idrawObject0, idrawObject_1, leadSettings0, bool0, bool1, bool2);
         }

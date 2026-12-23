@@ -124,7 +124,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
             }
             ToolPath toolPath = canvas.ToolPath;
-            int num3 = toolPath.FindLeadPointIndex(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer);
+            int num3 = toolPath.FindLeadPointIndex(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer());
             canvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             if (num3 != -1)
             {
@@ -149,7 +149,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     continue;
                 }
-                CloseShapeTool closedShapeOuterLayer = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
+                CloseShapeTool closedShapeOuterLayer = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer();
                 for (int j = 0; j < closedShapeOuterLayer.CloseShapeParam.DrawingObjects.Count; j++)
                 {
                     IDrawObject drawObject = closedShapeOuterLayer.CloseShapeParam.DrawingObjects[j];
@@ -164,7 +164,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private static IDrawObject? FindBoundaryAt(CamCanvas canvas, CAMShapeTool part, UnitPoint position)
         {
-            return part.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects
+            return part.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects
                 .FirstOrDefault(edge => edge.PointInObject(canvas, position));
         }
 
@@ -185,11 +185,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     {
                         break;
                     }
-                    bool flag = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointOnOrInside(lineTool.LineParam.StartPoint);
+                    bool flag = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointOnOrInside(lineTool.LineParam.StartPoint);
                     UnitPoint unitPoint_ = lineTool.LineParam.StartPoint;
                     if (!flag)
                     {
-                        flag = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointOnOrInside(lineTool.LineParam.EndPoint);
+                        flag = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointOnOrInside(lineTool.LineParam.EndPoint);
                         unitPoint_ = lineTool.LineParam.EndPoint;
                     }
                     if (!flag)
@@ -200,11 +200,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     for (num = 0; num < list_0.Count; num++)
                     {
                         CAMShapeTool cAMShapeTool = list_0[num];
-                        bool flag2 = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.IsPointOnOrInside(lineTool2.LineParam.StartPoint);
+                        bool flag2 = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointOnOrInside(lineTool2.LineParam.StartPoint);
                         UnitPoint unitPoint_2 = lineTool2.LineParam.StartPoint;
                         if (!flag2)
                         {
-                            flag2 = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.IsPointOnOrInside(lineTool2.LineParam.EndPoint);
+                            flag2 = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointOnOrInside(lineTool2.LineParam.EndPoint);
                             unitPoint_2 = lineTool2.LineParam.EndPoint;
                         }
                         if (flag2)
@@ -250,12 +250,12 @@ namespace SteelsCAM.CadCam.CAM.Commands
             IDrawObject? drawObject2 = FindBoundaryAt(canvas, camshapeTool_1, unitPoint_2);
             if (drawObject != null && drawObject2 != null)
             {
-                List<IDrawObject> list_0 = ConnectPartCommandHelper.UpdateShape(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, drawObject, lineTool_1, lineTool_2);
+                List<IDrawObject> list_0 = ConnectPartCommandHelper.UpdateShape(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), drawObject, lineTool_1, lineTool_2);
                 camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.ForEach(closeShapeTool_0 =>
                 {
                     list_0.AddRange(closeShapeTool_0.CloseShapeParam.DrawingObjects);
                 });
-                List<IDrawObject> list_1 = ConnectPartCommandHelper.UpdateShape(camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer, drawObject2, lineTool_2, lineTool_1);
+                List<IDrawObject> list_1 = ConnectPartCommandHelper.UpdateShape(camshapeTool_1.CAMShapeParam.RequireClosedShapeOuterLayer(), drawObject2, lineTool_2, lineTool_1);
                 camshapeTool_1.CAMShapeParam.ClosedShapeInnerObjects.ForEach(closeShapeTool_0 =>
                 {
                     list_1.AddRange(closeShapeTool_0.CloseShapeParam.DrawingObjects);

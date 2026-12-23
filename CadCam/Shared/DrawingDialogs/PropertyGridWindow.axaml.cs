@@ -18,18 +18,18 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public Dictionary<string, DrawingItem> SelectedDrawingItem { get => Form.SelectedDrawingItem; set => Form.SelectedDrawingItem = value; }
         public ObservableCollection<KeyValuePair<string, DrawingItem>> UpdateDrawingItems => Form.UpdateDrawingItems;
         public CommonCanvas CurrentCanvas { get => Form.CurrentCanvas; set => Form.CurrentCanvas = value; }
-        public UcDrawingPropertyInputControlBase CurrentControl => Form.CurrentControl;
+        public UcDrawingPropertyInputControlBase? CurrentControl => Form.CurrentControl;
         public bool IsHidden { get => Form.IsHidden; set => Form.IsHidden = value; }
 
         public PropertyGridWindow() : this(null, null)
         {
         }
 
-        public PropertyGridWindow(CadCanvas canvas, IEnumerable<IDrawObject> selection)
+        public PropertyGridWindow(CadCanvas? canvas, IEnumerable<IDrawObject>? selection)
         {
             InitializeComponent();
             DialogHelper.ApplyDialogResources(this, "frmpropertydialogv2");
-            Form = new DrawingProperties(canvas, selection);
+            Form = canvas is null ? new DrawingProperties() : new DrawingProperties(canvas, selection ?? []);
             FlowDirection = Form.FlowDirection;
             Content = Form;
             KeyboardNavigation.SetTabNavigation(this, KeyboardNavigationMode.Cycle);

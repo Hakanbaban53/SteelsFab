@@ -40,8 +40,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    bool hitLeadIn = HitsPiercingHole(lead, unitPoint0) || lead.LeadInObject.PointInObject(wpfcamCanvas0, unitPoint0);
-                    selection = hitLeadIn || lead.LeadOutObject.PointInObject(wpfcamCanvas0, unitPoint0)
+                    bool hitLeadIn = HitsPiercingHole(lead, unitPoint0) || lead.RequireLeadInObject().PointInObject(wpfcamCanvas0, unitPoint0);
+                    selection = hitLeadIn || lead.RequireLeadOutObject().PointInObject(wpfcamCanvas0, unitPoint0)
                         ? CreateSelection(toolPath0, lead, leadOut: !hitLeadIn) : null;
                 }
 

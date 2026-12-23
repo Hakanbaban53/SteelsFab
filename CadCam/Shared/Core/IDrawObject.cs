@@ -215,7 +215,7 @@ namespace SteelsCAM.CadCam
 
         public abstract UnitPoint[] GetPolylinePoints(bool isAllPoints);
 
-        public virtual UnitPoint[] GetPolyLinePointsForDirection()
+        public virtual UnitPoint[]? GetPolyLinePointsForDirection()
         {
             return null;
         }
@@ -320,8 +320,7 @@ namespace SteelsCAM.CadCam
                 {
                     return;
                 }
-                CamCanvas? wPFCamCanvas = canvas as CamCanvas;
-                if (!CanDrawCAMSnapPointsForCurrentObject(wPFCamCanvas))
+                if (canvas is not CamCanvas wPFCamCanvas || !CanDrawCAMSnapPointsForCurrentObject(wPFCamCanvas))
                 {
                     return;
                 }
@@ -344,7 +343,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public virtual void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+        public virtual void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle? strokeStyle, float strokeWidth)
         {
             Display.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, [.. ShapeParam.Points], IsCloseShape);
         }
@@ -360,9 +359,9 @@ namespace SteelsCAM.CadCam
             return this is not ErrorTool and not ContourErrorTool;
         }
 
-        private bool CanDrawCAMSnapPointsForCurrentObject(CamCanvas camCanvas)
+        private bool CanDrawCAMSnapPointsForCurrentObject(CamCanvas? camCanvas)
         {
-            return this is CompositeDimensionTool && this != camCanvas.NewDrawingObject;
+            return camCanvas != null && this is CompositeDimensionTool && this != camCanvas.NewDrawingObject;
         }
 
         public List<ISnapPoint> GetSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
@@ -541,27 +540,27 @@ namespace SteelsCAM.CadCam
             ShapeParam.Points = array;
         }
 
-        public virtual IDrawObject Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
+        public virtual IDrawObject? Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
         {
             return null;
         }
 
-        public virtual IDrawObject ReverseOffset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape)
+        public virtual IDrawObject? ReverseOffset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape)
         {
             return null;
         }
 
-        public virtual IDrawObject ReverseOffset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool handleLoops)
+        public virtual IDrawObject? ReverseOffset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool handleLoops)
         {
             return null;
         }
 
-        public virtual IDrawObject Create(double offsetBy, bool isInsideOffset)
+        public virtual IDrawObject? Create(double offsetBy, bool isInsideOffset)
         {
             return null;
         }
 
-        public virtual UnitPoint[] OffsetEndPoints(double offsetBy)
+        public virtual UnitPoint[]? OffsetEndPoints(double offsetBy)
         {
             return null;
         }
@@ -688,7 +687,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        protected IEnumerable<IDrawObject> GetNeighbourDrawingObjects(bool excludeTargetDrawingObject)
+        protected IEnumerable<IDrawObject>? GetNeighbourDrawingObjects(bool excludeTargetDrawingObject)
         {
             if (ShapeParam.Layer == null)
             {

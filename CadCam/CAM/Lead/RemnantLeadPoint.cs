@@ -42,8 +42,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CuttingDirection = CommonEnums.eRotationDirection.CCW;
             SetManualCuttingDirectionSettings(updateLeadPointInput0);
             LeadCuttingDirection.SetDirection((LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CW) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW);
-            List<IDrawObject> source = updateLeadPointInput0.OldLeadPoint.DrawObjects.CloneWithSameId();
-            RemnantTool? remnantTool = source.FirstOrDefault() as RemnantTool;
+            List<IDrawObject> source = updateLeadPointInput0.RequireOldLeadPoint().DrawObjects.CloneWithSameId();
+            RemnantTool remnantTool = source.FirstOrDefault() as RemnantTool ?? throw new LeadPointFailedException();
             if (ShapeHelper.GetDirection(remnantTool.RemnantParam.Points) != CommonEnums.eArc3PDirection.kCW || LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CW)
             {
                 remnantTool.RemnantParam.Points = [.. remnantTool.RemnantParam.Points.Reverse()];

@@ -37,7 +37,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public void DisposeResources()
         {
-            imgPart.DrawingShapes = null;
+            imgPart.DrawingShapes = [];
         }
     }
 }

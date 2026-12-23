@@ -265,7 +265,7 @@ namespace SteelsCAM.CadCam
         private CommonEnums.FileExtension defaultSaveFileTypeExtension = CommonEnums.FileExtension.ESSIPDF;
 
         [ProtoMember(100, AsReference = true)]
-        public List<NestingShape> LastNestingShapes { get; set; }
+        public List<NestingShape>? LastNestingShapes { get; set; }
 
         [ProtoMember(101)]
         public string OutputFilePrefix { get; set; }

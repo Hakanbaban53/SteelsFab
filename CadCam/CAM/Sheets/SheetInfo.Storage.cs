@@ -27,34 +27,34 @@ namespace SteelsCAM.CadCam.CAM.Sheets
         public bool IsStockSheetQtyUpdated { get; set; }
 
         [ProtoMember(5)]
-        public string NestingGroupId { get; set; }
+        public string? NestingGroupId { get; set; }
 
         [ProtoMember(6)]
-        public string FileName { get; set; }
+        public string? FileName { get; set; }
 
         [ProtoMember(7, AsReference = true)]
-        public ICanvasLayer ActiveLayer { get; set; }
+        public ICanvasLayer? ActiveLayer { get; set; }
 
         [ProtoMember(8, AsReference = true)]
-        public ICanvasLayer InformerLayer { get; set; }
+        public ICanvasLayer? InformerLayer { get; set; }
 
         [ProtoMember(9, AsReference = true)]
-        public ICanvasLayer InactiveLayer { get; set; }
+        public ICanvasLayer? InactiveLayer { get; set; }
 
         [ProtoMember(10, AsReference = true)]
-        public ICanvasLayer DimensionLayer { get; set; }
+        public ICanvasLayer? DimensionLayer { get; set; }
 
         [ProtoMember(11, AsReference = true)]
-        public SheetMargins SheetMargins { get; set; }
+        public SheetMargins? SheetMargins { get; set; }
 
         [ProtoMember(14)]
         public SizeF SheetSize { get; set; }
 
         [ProtoMember(15, AsReference = true)]
-        public List<IPartInfo> PartsColletion { get; set; }
+        public List<IPartInfo>? PartsColletion { get; set; }
 
         [ProtoMember(16, AsReference = true)]
-        public UndoRedoBuffer UndoRedoBuffer { get; set; }
+        public UndoRedoBuffer? UndoRedoBuffer { get; set; }
 
         [ProtoMember(17)]
         public UnitPoint OriginPoint { get; set; }

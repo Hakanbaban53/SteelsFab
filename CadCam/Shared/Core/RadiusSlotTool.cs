@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam
             return PointToDraw == 0 ? CommonEnums.eDrawObjectMouseDown.Continue : CommonEnums.eDrawObjectMouseDown.DoneRepeatNew;
         }
 
-        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle? strokeStyle, float strokeWidth)
         {
             RadiusSlotParameter.DrawingObjects.ForEach(idrawObject_0 =>
             {
@@ -193,7 +193,7 @@ namespace SteelsCAM.CadCam
             return new UnitPoint(xWhole, yWhole);
         }
 
-        public override IDrawObject Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
+        public override IDrawObject? Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
         {
             return null;
         }

@@ -412,7 +412,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private void Method0(IDrawObject idrawObject_0)
         {
-            if (idrawObject_0 == null || idrawObject_0.ShapeParam.Layer == null)
+            if (idrawObject_0?.ShapeParam.Layer is not { } layer)
             {
                 return;
             }
@@ -420,12 +420,15 @@ namespace SteelsCAM.CadCam.CAD.Commands
             {
                 if (idrawObject_0 is OvalTool ovalTool)
                 {
-                    ovalTool.OvalParam.DrawingObjects[0].ShapeParam.Layer.IsDirty = false;
+                    if (ovalTool.OvalParam.DrawingObjects[0].ShapeParam.Layer is { } ovalLayer)
+                    {
+                        ovalLayer.IsDirty = false;
+                    }
                     NewAddedObjects.AddRange(ovalTool.OvalParam.DrawingObjects);
                 }
                 else
                 {
-                    idrawObject_0.ShapeParam.Layer.IsDirty = false;
+                    layer.IsDirty = false;
                     NewAddedObjects.Add(idrawObject_0);
                 }
             }
@@ -443,7 +446,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private void Method_1()
         {
-            if (CurrentCanvas.NewDrawingObject != null)
+            if (CurrentCanvas.NewDrawingObject is { } drawingObject)
             {
                 UnitPoint unitPoint_ = UnitPoint.Empty;
                 UnitPoint mousePoint = MousePoint;
@@ -451,16 +454,32 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 {
                     case CommonEnums.eShape.Arc2:
                     case CommonEnums.eShape.Arc3:
-                        unitPoint_ = (CurrentCanvas.NewDrawingObject.ShapeParam as Arc3Parameter).P1;
+                        if (drawingObject.ShapeParam is not Arc3Parameter arc3Parameter)
+                        {
+                            return;
+                        }
+                        unitPoint_ = arc3Parameter.P1;
                         break;
                     case CommonEnums.eShape.Polygon:
-                        unitPoint_ = (CurrentCanvas.NewDrawingObject.ShapeParam as PolygonParameter).CenterPoint;
+                        if (drawingObject.ShapeParam is not PolygonParameter polygonParameter)
+                        {
+                            return;
+                        }
+                        unitPoint_ = polygonParameter.CenterPoint;
                         break;
                     case CommonEnums.eShape.Circle:
-                        unitPoint_ = (CurrentCanvas.NewDrawingObject.ShapeParam as CircleParameter).CenterPoint;
+                        if (drawingObject.ShapeParam is not CircleParameter circleParameter)
+                        {
+                            return;
+                        }
+                        unitPoint_ = circleParameter.CenterPoint;
                         break;
                     case CommonEnums.eShape.Arc:
-                        unitPoint_ = (CurrentCanvas.NewDrawingObject.ShapeParam as ArcParameter).CenterPoint;
+                        if (drawingObject.ShapeParam is not ArcParameter arcParameter)
+                        {
+                            return;
+                        }
+                        unitPoint_ = arcParameter.CenterPoint;
                         break;
                     case CommonEnums.eShape.Line or CommonEnums.eShape.Rectangle or CommonEnums.eShape.Ellipse or
                         CommonEnums.eShape.PolyLine or CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or
@@ -489,7 +508,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private void Method2()
         {
-            if (CurrentCanvas.NewDrawingObject == null)
+            if (CurrentCanvas.NewDrawingObject is not { } drawingObject)
             {
                 return;
             }
@@ -499,7 +518,10 @@ namespace SteelsCAM.CadCam.CAD.Commands
             {
                 case CommonEnums.eShape.Arc2:
                     {
-                        Arc3Parameter? arc3Parameter2 = CurrentCanvas.NewDrawingObject.ShapeParam as Arc3Parameter;
+                        if (drawingObject.ShapeParam is not Arc3Parameter arc3Parameter2)
+                        {
+                            break;
+                        }
                         if (!arc3Parameter2.CenterPoint.IsNaN && !arc3Parameter2.P2.IsNaN)
                         {
                             unitPoint_ = arc3Parameter2.CenterPoint;
@@ -513,7 +535,10 @@ namespace SteelsCAM.CadCam.CAD.Commands
                     }
                 case CommonEnums.eShape.Arc3:
                     {
-                        Arc3Parameter? arc3Parameter = CurrentCanvas.NewDrawingObject.ShapeParam as Arc3Parameter;
+                        if (drawingObject.ShapeParam is not Arc3Parameter arc3Parameter)
+                        {
+                            break;
+                        }
                         if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
                         {
                             unitPoint_2 = MousePoint;
@@ -530,7 +555,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                     unitPoint_2 = MousePoint;
                     break;
                 case CommonEnums.eShape.Arc:
-                    if (CurrentCanvas.NewDrawingObject is ArcTool { ArcParam: var arcParam } arcTool && !arcParam.CenterPoint.IsNaN)
+                    if (drawingObject is ArcTool { ArcParam: var arcParam } arcTool && !arcParam.CenterPoint.IsNaN)
                     {
                         switch (arcTool.PointToDraw)
                         {
@@ -784,17 +809,21 @@ namespace SteelsCAM.CadCam.CAD.Commands
                             break;
                         }
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
-                        CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CurrentCanvas.CurrentShape, new PolygonParameter(mousePoint3, 0.0, (int)CurrentCanvas.Other1));
+                        int polygonSides = CurrentCanvas.Other1 is int sideCount
+                            ? sideCount : throw new InvalidOperationException("Polygon side count is not available.");
+                        CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CurrentCanvas.CurrentShape, new PolygonParameter(mousePoint3, 0.0, polygonSides));
                         ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, mousePoint3, CurrentCanvas.NewDrawingObject);
                     }
                     else
                     {
-                        CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CurrentCanvas.CurrentShape, new PolygonParameter(MousePoint, 0.0, (int)CurrentCanvas.Other1));
+                        int polygonSides = CurrentCanvas.Other1 is int sideCount
+                            ? sideCount : throw new InvalidOperationException("Polygon side count is not available.");
+                        CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CurrentCanvas.CurrentShape, new PolygonParameter(MousePoint, 0.0, polygonSides));
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
                     }
                     goto IL_04e6;
                 case CommonEnums.eShape.Text:
-                    CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CurrentCanvas.CurrentShape, new TextParameter(MousePoint, CurrentCanvas.Other1.ToString().Trim()));
+                    CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CurrentCanvas.CurrentShape, new TextParameter(MousePoint, CurrentCanvas.Other1?.ToString()?.Trim() ?? string.Empty));
                     goto IL_04e6;
                 case CommonEnums.eShape.Arc2:
                     if (ucDrawingInputControlBase_0 != null)
@@ -1221,7 +1250,10 @@ namespace SteelsCAM.CadCam.CAD.Commands
                         case CommonEnums.eShape.Arc:
                             {
                                 ucDrawingInputControlBase_0?.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
-                                ArcTool? arcTool = CurrentCanvas.NewDrawingObject as ArcTool;
+                                if (CurrentCanvas.NewDrawingObject is not ArcTool arcTool)
+                                {
+                                    break;
+                                }
                                 switch (arcTool.PointToDraw)
                                 {
                                     case 2:
@@ -1264,9 +1296,8 @@ namespace SteelsCAM.CadCam.CAD.Commands
                     CurrentCanvas.DoInvalidate();
                     break;
                 case CommonEnums.eDrawObjectMouseDown.DoneRepeatNew:
-                    if (CurrentCanvas.NewDrawingObject is OvalTool)
+                    if (CurrentCanvas.NewDrawingObject is OvalTool ovalTool)
                     {
-                        OvalTool? ovalTool = CurrentCanvas.NewDrawingObject as OvalTool;
                         ovalTool.OvalParam.DrawingObjects.ForEach(idrawObject_0 =>
                         {
                             idrawObject_0.IsSelected = false;
@@ -1447,9 +1478,13 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 }
                 dialogInput.PolygonPoints = [.. array];
                 dialogInput.PolygonPoints.Add(dialogInput.CenterPoint);
-                CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CurrentCanvas.CurrentShape, dialogInput);
-                (CurrentCanvas.NewDrawingObject as PolygonTool).PolygonParam.InclinedAngle = dialogInput.InclinedAngle;
-                CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, CurrentCanvas.NewDrawingObject);
+                if (ShapeFactory.CreateShape(CurrentCanvas.CurrentShape, dialogInput) is not PolygonTool polygonTool)
+                {
+                    return;
+                }
+                CurrentCanvas.NewDrawingObject = polygonTool;
+                polygonTool.PolygonParam.InclinedAngle = dialogInput.InclinedAngle;
+                CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, polygonTool);
                 Method21();
             }
         }
@@ -1537,8 +1572,12 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private void Method21()
         {
-            CurrentCanvas.NewDrawingObject.CompleteDrawingOperation();
-            Method0(CurrentCanvas.NewDrawingObject);
+            if (CurrentCanvas.NewDrawingObject is not { } drawingObject)
+            {
+                return;
+            }
+            drawingObject.CompleteDrawingOperation();
+            Method0(drawingObject);
             CurrentCanvas.NewDrawingObject = null;
             CurrentCanvas.ClearSnapPoint();
             CurrentCanvas.DoInvalidate();

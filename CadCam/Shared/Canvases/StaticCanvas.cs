@@ -255,12 +255,12 @@ namespace SteelsCAM.CadCam.Canvases
             double width = bounds.Width * scale;
             double height = bounds.Height * scale;
             SolidColorBrush ink = new(settings.NumbersFillColor);
-            FormattedText label = FormatReportText(partNumber.ToString(System.Globalization.CultureInfo.CurrentCulture), 22, ink);
+            FormattedText label = FormatReportText(partNumber.ToString(CultureInfo.CurrentCulture), 22, ink);
             bool tooLarge = centerFits ? width * height < label.Width * label.Height
                 : height < width ? height < label.Height : width < label.Width;
             if (tooLarge)
             {
-                label = FormatReportText(partNumber.ToString(System.Globalization.CultureInfo.CurrentCulture), Math.Min(width, height) * 0.8, ink);
+                label = FormatReportText(partNumber.ToString(CultureInfo.CurrentCulture), Math.Min(width, height) * 0.8, ink);
             }
 
             Point anchor = CanvasContour.ToContourPoint(point).Transform(transform);

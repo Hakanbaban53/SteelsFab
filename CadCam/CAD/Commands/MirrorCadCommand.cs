@@ -203,7 +203,12 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private bool UpdateMirrorAxis()
         {
-            UnitPoint origin = GuideLine.LineParam.StartPoint;
+            if (GuideLine is not { } guideLine)
+            {
+                return false;
+            }
+
+            UnitPoint origin = guideLine.LineParam.StartPoint;
             UnitPoint end = CurrentCanvas.CanDrawStraight
                 ? CanvasCommandHelper.GetAngleSnapPoints(origin, MousePoint)
                 : MousePoint;
@@ -213,13 +218,13 @@ namespace SteelsCAM.CadCam.CAD.Commands
             }
 
             UpdateGuideLine(bool3: false, end);
-            if (GuideLine.LineParam.Length == 0.0)
+            if (guideLine.LineParam.Length == 0.0)
             {
                 return false;
             }
 
             DimensionUpdateHelper.ReferencePoint = origin;
-            DimensionUpdateHelper.RotationAngle = 2.0 * GuideLine.LineParam.Angle;
+            DimensionUpdateHelper.RotationAngle = 2.0 * guideLine.LineParam.Angle;
             return true;
         }
 

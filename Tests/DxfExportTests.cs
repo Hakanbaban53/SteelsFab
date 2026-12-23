@@ -149,7 +149,7 @@ namespace SteelsCAM.Tests
 
                 CAMShapeTool part = Assert.Single(importer.OpenCamShapes(path));
 
-                Assert.Equal(4, part.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Count);
+                Assert.Equal(4, part.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Count);
                 LineTool marking = Assert.IsType<LineTool>(Assert.Single(
                     Assert.Single(part.CAMShapeParam.MarkingShapes).CloseShapeParam.DrawingObjects));
                 Assert.Equal(mark.LineParam.StartPoint, marking.LineParam.StartPoint);
@@ -457,7 +457,7 @@ namespace SteelsCAM.Tests
                 PartTransferGeometry validation = PartTransferGeometry.Check(segments);
                 Assert.NotNull(validation);
                 CAMShapeTool part = new(segments.CloneWithSameId());
-                Assert.NotNull(part.CAMShapeParam.ClosedShapeOuterLayer);
+                Assert.NotNull(part.CAMShapeParam.RequireClosedShapeOuterLayer());
                 Assert.True(validation.Matches([part], 0.1));
             }
         }

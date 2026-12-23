@@ -1643,11 +1643,9 @@ namespace SteelsCAM.Desktop
 
         private bool method_42(CAMShapeTool camshapeTool_0)
         {
-            if (!method_44(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer))
-            {
-                return false;
-            }
-            return method_43(camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects) && method_43(camshapeTool_0.CAMShapeParam.OpenShapes) && method_43(camshapeTool_0.CAMShapeParam.MarkingShapes) && method_45(camshapeTool_0.CAMShapeParam.CommonCutObjects);
+            return !method_44(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer)
+                ? false
+                : method_43(camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects) && method_43(camshapeTool_0.CAMShapeParam.OpenShapes) && method_43(camshapeTool_0.CAMShapeParam.MarkingShapes) && method_45(camshapeTool_0.CAMShapeParam.CommonCutObjects);
         }
 
         private bool method_43(List<CloseShapeTool> list_2)

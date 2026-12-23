@@ -80,7 +80,7 @@ namespace SteelsCAM.CadCam
                     return [];
                 }
                 List<IDrawObject> list = [];
-                IEnumerable<IDrawObject> neighbourDrawingObjects = GetNeighbourDrawingObjects(excludeTargetDrawingObject: true);
+                IEnumerable<IDrawObject> neighbourDrawingObjects = GetNeighbourDrawingObjects(excludeTargetDrawingObject: true) ?? [];
                 neighbourDrawingObjects = ShapeFinder.Smethod20(wPFCadCanvas, neighbourDrawingObjects, mousePoint);
                 if (!neighbourDrawingObjects.IsNullOrEmpty())
                 {

@@ -95,7 +95,7 @@ namespace SteelsCAM.CadCam
             PolygonParam.PolygonPoints.Add(PolygonParam.CenterPoint);
         }
 
-        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle? strokeStyle, float strokeWidth)
         {
             PolygonParam.InclinedAngle = LineHelper.LineAngle(PolygonParam.CenterPoint, PolygonParam.PolygonPoints[0]);
             Method0(PolygonParam.PolygonPoints[0]);
@@ -243,7 +243,7 @@ namespace SteelsCAM.CadCam
             PolygonParam.Radius = PointHelper.Distance(array[^1], array[0]);
         }
 
-        public override IDrawObject Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
+        public override IDrawObject? Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
         {
             PolygonParameter polygonParameter = OffsetHelper.OffsetPolygon(PolygonParam, offsetBy, isInsideOffset);
             return !(polygonParameter.Radius <= 0.0) ? ShapeFactory.CreateShape(CommonEnums.eShape.Polygon, polygonParameter) : null;

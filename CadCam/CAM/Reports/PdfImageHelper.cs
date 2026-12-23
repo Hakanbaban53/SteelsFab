@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             List<UnitPoint> list = [];
             UnitPoint iP = default;
             UnitPoint iP2 = default;
-            List<CloseShapeTool> list2 = [.. camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Union([camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer])];
+            List<CloseShapeTool> list2 = [.. camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Union([camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer()])];
             for (int i = 0; i < list2.Count; i++)
             {
                 CloseShapeTool closeShapeTool = list2[i];

@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             List<IDrawObject> list = [.. wPFCamCanvas.DataModel.SelectedObjects.Where(idrawObject_0 => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension)];
             foreach (CAMShapeTool item in list.Cast<CAMShapeTool>())
             {
-                bool flag = Method_1(wPFCamCanvas, item, item.CAMShapeParam.ClosedShapeOuterLayer);
+                bool flag = Method_1(wPFCamCanvas, item, item.CAMShapeParam.RequireClosedShapeOuterLayer());
                 List<CloseShapeTool> closedShapeInnerObjects = item.CAMShapeParam.ClosedShapeInnerObjects;
                 foreach (CloseShapeTool item2 in closedShapeInnerObjects)
                 {

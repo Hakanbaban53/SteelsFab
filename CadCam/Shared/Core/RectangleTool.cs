@@ -46,7 +46,7 @@ namespace SteelsCAM.CadCam
             return PointToDraw == 0 ? CommonEnums.eDrawObjectMouseDown.Continue : CommonEnums.eDrawObjectMouseDown.DoneRepeatNew;
         }
 
-        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle? strokeStyle, float strokeWidth)
         {
             Display.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, [.. ShapeParam.Points], closed: true);
         }
@@ -186,7 +186,7 @@ namespace SteelsCAM.CadCam
             return GetPolylinePoints(isAllPoints: false);
         }
 
-        public override IDrawObject Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
+        public override IDrawObject? Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
         {
             RectangleParameter? rectangleParameter = OffsetHelper.OffsetRectangle(RectangleParam, offsetBy, isInsideOffset);
             return rectangleParameter == null ? null : ShapeFactory.CreateShape(CommonEnums.eShape.Rectangle, rectangleParameter);

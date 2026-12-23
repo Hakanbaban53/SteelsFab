@@ -882,15 +882,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             if (leadPoint0 != null)
             {
-                if (leadPoint0.LeadInObject != null && leadPoint0.LeadInObject.ShapeParam.Bevel != null)
+                if (leadPoint0.LeadInObject != null && leadPoint0.RequireLeadInObject().ShapeParam.Bevel != null)
                 {
-                    leadPoint0.LeadInObject.ShapeParam.Bevel.CAxisStartAngle = leadPoint0.LeadInCAxisStartAngle;
-                    leadPoint0.LeadInObject.ShapeParam.Bevel.CAxisEndAngle = leadPoint0.LeadInCAxisEndAngle;
+                    leadPoint0.RequireLeadInObject().ShapeParam.Bevel.CAxisStartAngle = leadPoint0.LeadInCAxisStartAngle;
+                    leadPoint0.RequireLeadInObject().ShapeParam.Bevel.CAxisEndAngle = leadPoint0.LeadInCAxisEndAngle;
                 }
-                if (leadPoint0.LeadOutObject != null && leadPoint0.LeadOutObject.ShapeParam.Bevel != null)
+                if (leadPoint0.LeadOutObject != null && leadPoint0.RequireLeadOutObject().ShapeParam.Bevel != null)
                 {
-                    leadPoint0.LeadOutObject.ShapeParam.Bevel.CAxisStartAngle = leadPoint0.LeadOutCAxisStartAngle;
-                    leadPoint0.LeadOutObject.ShapeParam.Bevel.CAxisEndAngle = leadPoint0.LeadOutCAxisEndAngle;
+                    leadPoint0.RequireLeadOutObject().ShapeParam.Bevel.CAxisStartAngle = leadPoint0.LeadOutCAxisStartAngle;
+                    leadPoint0.RequireLeadOutObject().ShapeParam.Bevel.CAxisEndAngle = leadPoint0.LeadOutCAxisEndAngle;
                 }
             }
         }
@@ -1934,7 +1934,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             if (list_0.Count == 1)
             {
-                CloseShapeTool item = CloseShapeTool.CreateCloseShapeFromShapes([.. list_0]);
+                CloseShapeTool item = CloseShapeTool.CreateCloseShapeFromShapes([.. list_0])
+                    ?? throw new InvalidOperationException("A non-empty cutting shape list must produce a close shape.");
                 List<CloseShapeTool> list = [item];
                 return list;
             }
@@ -2022,7 +2023,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             foreach (List<IDrawObject> item4 in list3)
             {
-                CloseShapeTool item2 = CloseShapeTool.CreateCloseShapeFromShapes([.. item4]);
+                CloseShapeTool item2 = CloseShapeTool.CreateCloseShapeFromShapes([.. item4])
+                    ?? throw new InvalidOperationException("A connected cutting shape group must not be empty.");
                 list2.Add(item2);
             }
             return list2;
@@ -2036,7 +2038,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             if (list_0.Count == 1)
             {
-                CloseShapeTool item = CloseShapeTool.CreateCloseShapeFromShapes([.. list_0]);
+                CloseShapeTool item = CloseShapeTool.CreateCloseShapeFromShapes([.. list_0])
+                    ?? throw new InvalidOperationException("A non-empty cutting shape list must produce a close shape.");
                 List<CloseShapeTool> list = [item];
                 return list;
             }
@@ -2100,7 +2103,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             foreach (List<IDrawObject> item3 in list3)
             {
-                CloseShapeTool item2 = CloseShapeTool.CreateCloseShapeFromShapes([.. item3]);
+                CloseShapeTool item2 = CloseShapeTool.CreateCloseShapeFromShapes([.. item3])
+                    ?? throw new InvalidOperationException("A connected cutting shape group must not be empty.");
                 list2.Add(item2);
             }
             return list2;

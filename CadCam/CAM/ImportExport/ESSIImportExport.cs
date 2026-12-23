@@ -200,12 +200,20 @@ namespace SteelsCAM.CadCam
                 }
                 if (item.IsInnerShape())
                 {
-                    CloseShapeTool closeShape = item.GetCloseShape();
+                    CloseShapeTool? closeShape = item.GetCloseShape();
+                    if (closeShape is null)
+                    {
+                        continue;
+                    }
                     list2.Add(closeShape);
                     list5.Add(item);
                     continue;
                 }
-                CloseShapeTool closeShape2 = item.GetCloseShape();
+                CloseShapeTool? closeShape2 = item.GetCloseShape();
+                if (closeShape2 is null)
+                {
+                    continue;
+                }
                 list2.Add(closeShape2);
                 list5.Add(item);
                 CAMShapeTool? camshapeTool_0 = CAMShapeTool.CreateCAMShape(list2, list3, list4);
@@ -837,8 +845,8 @@ namespace SteelsCAM.CadCam
                 {
                     break;
                 }
-                CloseShapeTool closeShapeTool4 = (CloseShapeTool)cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.Clone();
-                closeShapeTool4.Id = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.Id;
+                CloseShapeTool closeShapeTool4 = (CloseShapeTool)cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().Clone();
+                closeShapeTool4.Id = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().Id;
                 closeShapeTool4.CloseShapeParam.DrawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool4.CloseShapeParam.DrawingObjects);
                 if (list_4.FirstOrDefault() is { } firstOuterLead)
                 {
@@ -850,7 +858,7 @@ namespace SteelsCAM.CadCam
                             CuttingDirection = CommonEnums.eRotationDirection.CW,
                             CamShape = cAMShapeTool,
                             DrawObjects = closeShapeTool4.CloseShapeParam.DrawingObjects,
-                            OriginalDrawObject = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer,
+                            OriginalDrawObject = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer(),
                             OperationMode = CommonEnums.eOperationMode.Cutting
                         };
                         OuterCloseShapeLeadPoint outerCloseShapeLeadPoint2 = outerCloseShapeLeadPoint;

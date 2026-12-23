@@ -352,13 +352,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     RectangleF rectangleF_2 = RectangleF.Empty;
                     if (bool_0)
                     {
-                        if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape != null)
+                        if (cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape != null)
                         {
-                            rectangleF_2 = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape.BoundingBox;
+                            rectangleF_2 = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape.BoundingBox;
                         }
-                        if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape != null)
+                        if (cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().TopBevelCloseShape != null)
                         {
-                            rectangleF_ = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape.BoundingBox;
+                            rectangleF_ = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().TopBevelCloseShape.BoundingBox;
                         }
                     }
                     RectangleF rectangleF_3 = RectangleF.Union(rectangleF_2, boundingBox);
@@ -403,7 +403,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 return null;
             }
             List<CloseShapeTool> list = [];
-            List<CloseShapeTool>? list2 = Smethod16(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, unitPoint_0, bool_0);
+            List<CloseShapeTool>? list2 = Smethod16(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), unitPoint_0, bool_0);
             if (list2 != null)
             {
                 list.AddRange(list2);

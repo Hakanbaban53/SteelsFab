@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         private int int_1 = 1000;
 
         [field: CompilerGenerated]
-        private CamCanvas CamCanvas
+        private CamCanvas? CamCanvas
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -39,34 +39,39 @@ namespace SteelsCAM.CadCam.CAM.Commands
             if (CanExecute())
             {
                 CurrentCanvas.SetCommand(new NoneCommand());
-                CamCanvas = (CamCanvas)CurrentCanvas;
-                if (CamCanvas.ToolPath.Count < 2)
+                if (CurrentCanvas is not CamCanvas camCanvas)
+                {
+                    return;
+                }
+                CamCanvas = camCanvas;
+                if (camCanvas.ToolPath.Count < 2)
                 {
                     Avalonia.Controls.Window? parentWindow = CurrentCanvas.GetOwnerWindow();
                     _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE"), CommonFunction.GetUIMessage("EXPORT_ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 }
-                else if (ExportHelper.IsValidToExport(CamCanvas))
+                else if (ExportHelper.IsValidToExport(camCanvas))
                 {
-                    CamCanvas.DisableMouseMove();
+                    camCanvas.DisableMouseMove();
                     Method2();
-                    CamCanvas.EnableMouseMove();
+                    camCanvas.EnableMouseMove();
                 }
             }
         }
 
         public override bool CanExecute()
         {
-            return CurrentCanvas != null && CurrentCanvas is CamCanvas && (CurrentCanvas as CamCanvas).ToolPath.Count > 1;
+            return CurrentCanvas is CamCanvas camCanvas && camCanvas.ToolPath.Count > 1;
         }
 
         private void Method2()
         {
-            CamCanvas.NewDrawingObject = null;
-            CamCanvas.MCommandHelper.HandleCancelMove();
+            CamCanvas camCanvas = this.CamCanvas ?? throw new InvalidOperationException("An LXD export requires an active CAM canvas.");
+            camCanvas.NewDrawingObject = null;
+            camCanvas.MCommandHelper.HandleCancelMove();
             _ = Configuration.GetConfiguration();
             _ = ExportDirectory;
             string string_0 = ExportFileNameOnly;
-            SheetHelper.ExecuteOnSheets(CamCanvas, (wpfcamCanvas_0, sheetInfo_0, int_0, bool_0) =>
+            SheetHelper.ExecuteOnSheets(camCanvas, (wpfcamCanvas_0, sheetInfo_0, int_0, bool_0) =>
             {
                 if (sheetInfo_0.ReplicationCount != 0 && !sheetInfo_0.ToolPath.IsNullOrEmpty())
                 {
@@ -116,7 +121,10 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     UnitPoint unitPoint = item.IsLiloPointOnShapeDifferent ? item.LiPointOnShape : item.LiloPointOnShape;
                     if (item is RemnantLeadPoint)
                     {
-                        RemnantTool? remnantTool = item.DrawObjects.First() as RemnantTool;
+                        if (item.DrawObjects.FirstOrDefault() is not RemnantTool remnantTool)
+                        {
+                            throw new InvalidOperationException("A remnant lead point must contain its remnant drawing object.");
+                        }
                         List<LXDEntity> list = [];
                         Method5(list, item.LeadInPoint);
                         remnantTool.GetLXDEntity(list, unitPoint);
@@ -130,16 +138,21 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     {
                         List<LXDEntity> list2 = [];
                         Method5(list2, item.LeadInPoint);
-                        CloseShapeTool.CreateCloseShapeFromShapes(item.DrawObjects).GetLXDEntity(list2, unitPoint);
+                        CloseShapeTool? markingCloseShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(item.DrawObjects);
+                        if (markingCloseShapeTool is null)
+                        {
+                            continue;
+                        }
+                        markingCloseShapeTool.GetLXDEntity(list2, unitPoint);
                         Method4(list2, streamWriter, bool_4: true);
                         continue;
                     }
                     List<LXDEntity> list3 = [];
-                    if (item.LeadInObject != null && item.LeadInObject.ShapeParam.HasBevel())
+                    if (item.LeadInObject is { } leadInObject && leadInObject.ShapeParam.Bevel is { } leadInBevel)
                     {
-                        double cAxisStartAngle = item.LeadInObject.ShapeParam.Bevel.CAxisStartAngle;
+                        double cAxisStartAngle = leadInBevel.CAxisStartAngle;
                         num = cAxisStartAngle;
-                        text = GetBevelString(item.LeadInObject.ShapeParam.Bevel, cAxisStartAngle, type);
+                        text = GetBevelString(leadInBevel, cAxisStartAngle, type);
                     }
                     else
                     {
@@ -153,9 +166,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     Method5(list3, item.LeadInPoint);
                     if (item.IsLeadInAsArcSelected)
                     {
-                        if (item.LeadInObject is ArcTool)
+                        if (item.LeadInObject is ArcTool arcTool)
                         {
-                            ArcTool? arcTool = item.LeadInObject as ArcTool;
                             AddArc(list3, arcTool.ArcParam);
                         }
                     }
@@ -163,22 +175,26 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     {
                         Method5(list3, unitPoint);
                     }
-                    CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(item.DrawObjects);
+                    CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(item.DrawObjects);
+                    if (closeShapeTool is null)
+                    {
+                        continue;
+                    }
                     List<IDrawObject> drawingObjects = ((CloseShapeParameter)closeShapeTool.ShapeParam).DrawingObjects;
                     for (int num2 = 0; num2 < drawingObjects.Count; num2++)
                     {
-                        if (drawingObjects[num2].ShapeParam.HasBevel())
+                        if (drawingObjects[num2].ShapeParam.Bevel is { } bevel)
                         {
-                            num = drawingObjects[num2].ShapeParam.Bevel.CAxisEndAngle;
+                            num = bevel.CAxisEndAngle;
                         }
                         drawingObjects[num2].GetLXDEntity(list3, unitPoint);
                     }
                     text = string.Empty;
-                    if (item.LeadOutObject != null && item.LeadInObject.ShapeParam.HasBevel())
+                    if (item.LeadOutObject is { } leadOutObject && leadOutObject.ShapeParam.Bevel is { } leadOutBevel)
                     {
-                        double cAxisStartAngle2 = item.LeadOutObject.ShapeParam.Bevel.CAxisStartAngle;
+                        double cAxisStartAngle2 = leadOutBevel.CAxisStartAngle;
                         num = cAxisStartAngle2;
-                        text = GetBevelString(item.LeadOutObject.ShapeParam.Bevel, cAxisStartAngle2, type);
+                        text = GetBevelString(leadOutBevel, cAxisStartAngle2, type);
                     }
                     else
                     {
@@ -191,9 +207,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                     if (item.IsLeadOutAsArcSelected)
                     {
-                        if (item.LeadInObject is ArcTool && item.LeadOutObject is ArcTool)
+                        if (item.LeadOutObject is ArcTool arcTool2)
                         {
-                            ArcTool? arcTool2 = item.LeadOutObject as ArcTool;
                             AddArc(list3, arcTool2.ArcParam);
                         }
                     }
@@ -217,9 +232,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 if (item.ShapeType == CommonEnums.eShape.Curve)
                 {
-                    LXDCordinates? lXDCordinates = list.LastOrDefault();
-                    LXDCordinates? lXDCordinates2 = item.CordinateList.FirstOrDefault();
-                    if (lXDCordinates.X == lXDCordinates2.X && lXDCordinates.Y == lXDCordinates2.Y && double.IsNaN(lXDCordinates.Bulge))
+                    if (list.LastOrDefault() is { } lXDCordinates && item.CordinateList.FirstOrDefault() is { } lXDCordinates2
+                        && lXDCordinates.X == lXDCordinates2.X && lXDCordinates.Y == lXDCordinates2.Y && double.IsNaN(lXDCordinates.Bulge))
                     {
                         list.RemoveAt(list.Count - 1);
                     }

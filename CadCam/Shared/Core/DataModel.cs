@@ -315,7 +315,7 @@ namespace SteelsCAM.CadCam
                 {
                     return;
                 }
-                ICanvasLayer layer = objShape.ShapeParam.Layer;
+                ICanvasLayer? layer = objShape.ShapeParam.Layer;
                 if (layer == null)
                 {
                     return;
@@ -449,7 +449,7 @@ namespace SteelsCAM.CadCam
                 List<IDrawObject> list9 = [];
                 foreach (IDrawObject lstObjShape in lstObjShapes)
                 {
-                    ICanvasLayer layer = lstObjShape.ShapeParam.Layer;
+                    ICanvasLayer? layer = lstObjShape.ShapeParam.Layer;
                     if (layer != null)
                     {
                         switch (layer.Type)
@@ -526,9 +526,11 @@ namespace SteelsCAM.CadCam
             IDrawObject? drawObject = list_3.FirstOrDefault();
             if (drawObject != null)
             {
-                ICanvasLayer layer = drawObject.ShapeParam.Layer;
-                layer.DeleteObjects(list_3);
-                return layer;
+                if (drawObject.ShapeParam.Layer is { } layer)
+                {
+                    layer.DeleteObjects(list_3);
+                    return layer;
+                }
             }
             return null;
         }
@@ -1005,7 +1007,7 @@ namespace SteelsCAM.CadCam
                 return null;
             }
             wPFCamCanvas.CurrentBevelCamShapeId = cAMShapeTool.UniqueID;
-            foreach (IDrawObject drawingObject in cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects)
+            foreach (IDrawObject drawingObject in cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects)
             {
                 if (Method4(drawingObject) && drawingObject.PointInObject(wPFCamCanvas, mousePoint))
                 {
@@ -1063,7 +1065,10 @@ namespace SteelsCAM.CadCam
             {
                 foreach (RTreeNode item in enumerable)
                 {
-                    list.Add(item.Data);
+                    if (item.Data is { } data)
+                    {
+                        list.Add(data);
+                    }
                 }
             }
             return list;
@@ -1095,18 +1100,17 @@ namespace SteelsCAM.CadCam
                     }
                     else
                     {
-                        if (@object is not CAMShapeTool)
+                        if (@object is not CAMShapeTool cAMShapeTool)
                         {
                             continue;
                         }
-                        CAMShapeTool? cAMShapeTool = @object as CAMShapeTool;
-                        if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape.PointInObject(canvas, point))
+                        if (cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().TopBevelCloseShape is { } topBevelCloseShape && topBevelCloseShape.PointInObject(canvas, point))
                         {
-                            list.Add(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape);
+                            list.Add(topBevelCloseShape);
                         }
-                        if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape.PointInObject(canvas, point))
+                        if (cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape is { } bottomBevelCloseShape && bottomBevelCloseShape.PointInObject(canvas, point))
                         {
-                            list.Add(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape);
+                            list.Add(bottomBevelCloseShape);
                         }
                         foreach (CloseShapeTool closedShapeInnerObject in cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects)
                         {

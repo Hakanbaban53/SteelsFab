@@ -420,7 +420,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 {
                     return null;
                 }
-                foreach (IDrawObject drawingObject in cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects)
+                foreach (IDrawObject drawingObject in cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects)
                 {
                     if (drawingObject.PointInObject(CurrentCanvas, unitPoint_1))
                     {

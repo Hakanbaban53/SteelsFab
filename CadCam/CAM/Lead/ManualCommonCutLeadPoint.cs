@@ -21,23 +21,24 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         public ManualCommonCutLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool bool0)
-            : base((updateLeadPointInput0 ?? throw new ArgumentNullException(nameof(updateLeadPointInput0))).OldLeadPoint)
+            : base((updateLeadPointInput0 ?? throw new ArgumentNullException(nameof(updateLeadPointInput0))).RequireOldLeadPoint())
         {
             Method5(updateLeadPointInput0, bool0);
         }
 
         private void Method5(LeadPointInput leadPointInput_0, bool bool_0)
         {
-            IDrawObject targetShape = leadPointInput_0.TargetShape;
-            CAMShapeTool targetCamShape = leadPointInput_0.TargetCamShape;
-            _ = leadPointInput_0.NestedShapes;
+            IDrawObject targetShape = leadPointInput_0.RequireTargetShape();
+            CAMShapeTool targetCamShape = leadPointInput_0.RequireTargetCamShape();
+            _ = leadPointInput_0.NestedShapesOrEmpty;
             bool isAllowedToValidate = leadPointInput_0.IsAllowedToValidate;
             CamShape = targetCamShape;
-            CloseShapeTool closedShapeOuterLayer = targetCamShape.CAMShapeParam.ClosedShapeOuterLayer;
+            CloseShapeTool closedShapeOuterLayer = targetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer();
             IDrawObject drawObject = targetShape.Clone();
             drawObject.Id = targetShape.Id;
             List<IDrawObject> list = [drawObject];
-            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list);
+            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list)
+                ?? throw new LeadPointFailedException();
             UnitPoint[] polylinePoints = targetShape.GetPolylinePoints(isAllPoints: true);
             if (bool_0)
             {

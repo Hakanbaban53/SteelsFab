@@ -167,7 +167,7 @@ namespace SteelsCAM.CadCam
         private bool _IsDirty = true;
 
         [ProtoMember(11, AsReference = true)]
-        private ICanvasLayer _ICanvasLayer;
+        private ICanvasLayer? _ICanvasLayer;
 
         [ProtoMember(13, AsReference = true)]
         private IBevel? _Bevel;

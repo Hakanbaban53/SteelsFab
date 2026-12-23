@@ -25,7 +25,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 UnitPoint unitPoint2 = ShapeHelper.GetEndPoint(idrawObject_0);
                 if (icanvas_0 is CommonCanvas wPFCommonCanvas)
                 {
-                    ICommand currentCommand = wPFCommonCanvas.GetCurrentCommand();
+                    ICommand? currentCommand = wPFCommonCanvas.GetCurrentCommand();
                     if (currentCommand is not null and (EditNodeCommand or EditDrawingNodesCommand))
                     {
                         UnitPoint pointToEdit = UndoRedoHelper.GetPointToEdit(idrawObject_0.ShapeParam, idrawObject_0.PointToEdit);
@@ -95,7 +95,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 UnitPoint unitPoint = ShapeHelper.GetStartPoint(idrawObject_0);
                 if (icanvas_0 is CommonCanvas wPFCommonCanvas)
                 {
-                    ICommand currentCommand = wPFCommonCanvas.GetCurrentCommand();
+                    ICommand? currentCommand = wPFCommonCanvas.GetCurrentCommand();
                     if (currentCommand is not null and (EditNodeCommand or EditDrawingNodesCommand))
                     {
                         UnitPoint pointToEdit = UndoRedoHelper.GetPointToEdit(idrawObject_0.ShapeParam, idrawObject_0.PointToEdit);

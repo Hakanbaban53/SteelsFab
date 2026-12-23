@@ -34,29 +34,40 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         public override void Cancel()
         {
-            CurrentCanvas.NewDrawingObject.OnMouseMove(CurrentCanvas, unitPoint_1);
+            if (CurrentCanvas.NewDrawingObject is { } drawingObject)
+            {
+                drawingObject.OnMouseMove(CurrentCanvas, unitPoint_1);
+            }
         }
 
         private void Method0()
         {
             if (!unitPoint_1.IsNaN)
             {
-                UnitPoint pointToEdit = UndoRedoHelper.GetPointToEdit(CurrentCanvas.NewDrawingObject.ShapeParam, CurrentCanvas.NewDrawingObject.PointToEdit);
-                CurrentCanvas.DataModel.SetUndoRedoEditedNode(CurrentCanvas.NewDrawingObject.Id, CurrentCanvas.NewDrawingObject.PointToEdit, unitPoint_1, pointToEdit);
+                if (CurrentCanvas.NewDrawingObject is not { } drawingObject)
+                {
+                    return;
+                }
+                UnitPoint pointToEdit = UndoRedoHelper.GetPointToEdit(drawingObject.ShapeParam, drawingObject.PointToEdit);
+                CurrentCanvas.DataModel.SetUndoRedoEditedNode(drawingObject.Id, drawingObject.PointToEdit, unitPoint_1, pointToEdit);
             }
         }
 
         private void Method_1()
         {
-            int pointToEdit = CurrentCanvas.NewDrawingObject.PointToEdit;
+            if (CurrentCanvas.NewDrawingObject is not { } drawingObject)
+            {
+                return;
+            }
+            int pointToEdit = drawingObject.PointToEdit;
             if (unitPoint_1.IsEmpty)
             {
-                unitPoint_1 = UndoRedoHelper.GetPointToEdit(CurrentCanvas.NewDrawingObject.ShapeParam, pointToEdit);
+                unitPoint_1 = UndoRedoHelper.GetPointToEdit(drawingObject.ShapeParam, pointToEdit);
             }
-            CurrentCanvas.NewDrawingObject.OnMouseMove(CurrentCanvas, MousePoint);
-            if (CurrentCanvas.DataModel.ObjectToEdit is { } drawingObject)
+            drawingObject.OnMouseMove(CurrentCanvas, MousePoint);
+            if (CurrentCanvas.DataModel.ObjectToEdit is { } editedObject)
             {
-                CurrentCanvas.SetStatusBarMessage(drawingObject.GetInfoAsString());
+                CurrentCanvas.SetStatusBarMessage(editedObject.GetInfoAsString());
             }
             CurrentCanvas.DoInvalidate();
         }

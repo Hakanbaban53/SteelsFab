@@ -98,7 +98,7 @@ namespace SteelsCAM.CadCam
             return PointToEdit;
         }
 
-        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, IBrush lineBrush, IDashStyle strokeStyle, float strokeWidth)
+        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, IBrush lineBrush, IDashStyle? strokeStyle, float strokeWidth)
         {
             DrawingGroup drawing = CanvasObjectDrawing.Record([this], lineBrush, strokeWidth);
             ArgumentNullException.ThrowIfNull(target);

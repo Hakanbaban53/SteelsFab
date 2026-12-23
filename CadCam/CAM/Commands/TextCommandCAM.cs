@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.UndoRedo;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
@@ -113,7 +112,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     return;
                 }
-                if (!(cAMShapeTool.ShapeParam as CAMShapeParameter).ClosedShapeOuterLayer.IsPointInsideContour(unitPoint))
+                if (!(cAMShapeTool.ShapeParam as CAMShapeParameter).RequireClosedShapeOuterLayer().IsPointInsideContour(unitPoint))
                 {
                     _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("MARKING_OUT_OF_SHAPE"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                     return;
@@ -687,7 +686,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 LineTool.GetLine(new LineParameter(new UnitPoint(rectangleLight_0.Right, rectangleLight_0.Bottom), new UnitPoint(rectangleLight_0.Left, rectangleLight_0.Bottom))),
                 LineTool.GetLine(new LineParameter(new UnitPoint(rectangleLight_0.Left, rectangleLight_0.Bottom), new UnitPoint(rectangleLight_0.Left, rectangleLight_0.Top))),
             ];
-            CloseShapeTool closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromShapes(list);
+            CloseShapeTool closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromShapes(list)
+                ?? throw new InvalidOperationException("The text outline must contain drawing objects.");
             CloseShapeTool closeShapeTool = closeShapeTool_.CloneWithSameId();
             double degree = camshapeTool_0.RotationAngle + camshapeTool_0.RotationAngleAdjusted;
             UnitPoint referencePoint = new(rectangleLight_0.Left, rectangleLight_0.Top);

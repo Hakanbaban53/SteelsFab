@@ -40,14 +40,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public MarkingShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool bool0)
         {
             SetManualCuttingDirectionSettings(updateLeadPointInput0);
-            updateLeadPointInput0.MousePoint = updateLeadPointInput0.OldLeadPoint.LiloPointOnShape;
+            updateLeadPointInput0.MousePoint = updateLeadPointInput0.RequireOldLeadPoint().LiloPointOnShape;
             Method6(updateLeadPointInput0);
         }
 
         private void Method5(LeadPointInput leadPointInput_0)
         {
-            CloseShapeTool? closeShapeTool = leadPointInput_0.TargetShape as CloseShapeTool;
-            CAMShapeTool targetCamShape = leadPointInput_0.TargetCamShape;
+            CloseShapeTool closeShapeTool = leadPointInput_0.RequireTargetCloseShape();
+            CAMShapeTool targetCamShape = leadPointInput_0.RequireTargetCamShape();
             CuttingDirection = CommonEnums.eRotationDirection.CW;
             LeadCuttingDirection.SetDirection(CuttingDirection);
             OperationMode = CommonEnums.eOperationMode.Marking;
@@ -79,12 +79,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private void Method6(UpdateLeadPointInput updateLeadPointInput_0)
         {
-            CloseShapeTool? originalDrawObject = updateLeadPointInput_0.TargetShape as CloseShapeTool;
-            CAMShapeTool targetCamShape = updateLeadPointInput_0.TargetCamShape;
+            CloseShapeTool originalDrawObject = updateLeadPointInput_0.RequireTargetCloseShape();
+            CAMShapeTool targetCamShape = updateLeadPointInput_0.RequireTargetCamShape();
             CuttingDirection = CommonEnums.eRotationDirection.CW;
             OperationMode = CommonEnums.eOperationMode.Marking;
             IsOuterLead = true;
-            DrawObjects = updateLeadPointInput_0.OldLeadPoint.DrawObjects;
+            DrawObjects = updateLeadPointInput_0.RequireOldLeadPoint().DrawObjects;
             CamShape = targetCamShape;
             OriginalDrawObject = originalDrawObject;
             UnitPoint unitPoint_ = UnitPoint.Empty;

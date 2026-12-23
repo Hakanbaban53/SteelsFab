@@ -363,7 +363,7 @@ namespace SteelsCAM.CadCam
 
         public static bool IsShapeIntersection(IReadOnlyList<CAMShapeTool> list0, IReadOnlyList<CAMShapeTool> list1)
         {
-            return list1.Any(camshapeTool_0 => list0.Any(cAMShapeTool => ManualNestingCloseShapeIntersectsForCopyAsArray(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer).IntersectionResult != IntersectionDetectionHelper.IntersectionResult.NoIntersection));
+            return list1.Any(camshapeTool_0 => list0.Any(cAMShapeTool => ManualNestingCloseShapeIntersectsForCopyAsArray(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer(), camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer()).IntersectionResult != IntersectionDetectionHelper.IntersectionResult.NoIntersection));
         }
 
         public static bool IsShapeIntersection(IReadOnlyList<CloseShapeTool> list0, IReadOnlyList<CloseShapeTool> list1)
@@ -440,7 +440,8 @@ namespace SteelsCAM.CadCam
                 _ = list.RemoveAll(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Loop);
                 if (list != null && list.Count > 0)
                 {
-                    CloseShapeTool closeShapeTool3 = CloseShapeTool.CreateCloseShapeFromShapes(list);
+                    CloseShapeTool closeShapeTool3 = CloseShapeTool.CreateCloseShapeFromShapes(list)
+                        ?? throw new InvalidOperationException("The intersected shape list must not be empty.");
                     closeShapeTool3.IsOuterShape = closeShapeTool0.IsOuterShape;
                     closeShapeTool = closeShapeTool3;
                     closeShapeTool.InvalidateContourRegion();
@@ -452,7 +453,8 @@ namespace SteelsCAM.CadCam
                 _ = list2.RemoveAll(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Loop);
                 if (list2 != null && list2.Count > 0)
                 {
-                    CloseShapeTool closeShapeTool4 = CloseShapeTool.CreateCloseShapeFromShapes(list2);
+                    CloseShapeTool closeShapeTool4 = CloseShapeTool.CreateCloseShapeFromShapes(list2)
+                        ?? throw new InvalidOperationException("The intersected shape list must not be empty.");
                     closeShapeTool4.IsOuterShape = closeShapeTool0.IsOuterShape;
                     closeShapeTool2 = closeShapeTool4;
                     closeShapeTool2.InvalidateContourRegion();

@@ -18,13 +18,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public AutoCommonCutLeadPoint(NewLeadPointInput newLeadPointInput0)
             : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings())
         {
-            CAMShapeTool targetCamShape = newLeadPointInput0.TargetCamShape;
-            IDrawObject targetShape = newLeadPointInput0.TargetShape;
+            CAMShapeTool targetCamShape = newLeadPointInput0.RequireTargetCamShape();
+            IDrawObject targetShape = newLeadPointInput0.RequireTargetShape();
             Configuration configuration = newLeadPointInput0.Configuration;
             CamShape = targetCamShape;
-            CloseShapeTool closeShapeTool = (CloseShapeTool)targetCamShape.CAMShapeParam.ClosedShapeOuterLayer.Clone();
-            closeShapeTool.Id = targetCamShape.CAMShapeParam.ClosedShapeOuterLayer.Id;
-            CloseShapeTool closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromShapes(targetCamShape.CAMShapeParam.CommonCutObjects);
+            CloseShapeTool closeShapeTool = (CloseShapeTool)targetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().Clone();
+            closeShapeTool.Id = targetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().Id;
+            CloseShapeTool closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromShapes(targetCamShape.CAMShapeParam.CommonCutObjects)
+                ?? throw new LeadPointFailedException();
             closeShapeTool2.Id = targetShape.Id;
             DrawObjects = [targetShape.Clone()];
             OriginalDrawObject = targetShape;

@@ -46,7 +46,7 @@ namespace SteelsCAM.CadCam
             return PointToDraw < 3 ? CommonEnums.eDrawObjectMouseDown.Continue : CommonEnums.eDrawObjectMouseDown.DoneRepeatNew;
         }
 
-        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle? strokeStyle, float strokeWidth)
         {
             Arc3Parameter arc3Param = Arc3Param;
             if (!arc3Param.IsPointsInLine() && arc3Param.Radius > 0.0 && arc3Param.Radius < 100000000.0)
@@ -311,7 +311,7 @@ namespace SteelsCAM.CadCam
             return [.. list2];
         }
 
-        public override IDrawObject Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
+        public override IDrawObject? Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
         {
             ArcParameter arcParameter = OffsetHelper.OffsetArc(Arc3Param.GetArcParameter(), offsetBy, isInsideOffset, closeShape);
             if (arcParameter.Radius < 1.0)

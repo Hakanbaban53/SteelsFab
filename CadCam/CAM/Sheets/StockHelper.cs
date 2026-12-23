@@ -92,15 +92,14 @@ namespace SteelsCAM.CadCam
         public static List<UsedPortionTool> CreateUsedPortionTools(StockUsedSheetInfo stockUsedSheetInfo0)
         {
             ArgumentNullException.ThrowIfNull(stockUsedSheetInfo0);
-            List<UsedPortionTool> usedPortionTools = stockUsedSheetInfo0.UsedPortionInfo.GetUsedPortionTools();
-            return usedPortionTools != null && usedPortionTools.Count != 0 ? usedPortionTools : usedPortionTools;
+            return stockUsedSheetInfo0.UsedPortionInfo?.GetUsedPortionTools() ?? [];
         }
 
         public static StockUsedPortionInfo CreateUsedPortionInfo(IReadOnlyList<UsedPortionTool> list0)
         {
             return StockUsedPortionInfo.CreateNew([.. list0.SelectMany(usedPortionTool_0 => usedPortionTool_0.UsedIDrawObjs.Select(idrawObject_0 => idrawObject_0.Clone()))], [.. list0.Select(usedPortionTool_0 =>
             {
-                List<UnitPoint> list = [.. usedPortionTool_0.CAMShapeParam.ClosedShapeOuterLayer.GetPolylinePoints(isAllPoints: true)];
+                List<UnitPoint> list = [.. usedPortionTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().GetPolylinePoints(isAllPoints: true)];
                 list.Reverse();
                 return list;
             })]);
@@ -111,7 +110,7 @@ namespace SteelsCAM.CadCam
             return StockUsedPortionInfo.CreateNew(list1, list0);
         }
 
-        private static List<IDrawObject>? Smethod2(List<IDrawObject> list_0, CloseShapeTool closeShapeTool_0)
+        private static List<IDrawObject>? Smethod2(List<IDrawObject>? list_0, CloseShapeTool closeShapeTool_0)
         {
             if (list_0 != null && closeShapeTool_0 != null)
             {
@@ -134,7 +133,8 @@ namespace SteelsCAM.CadCam
 
         private static bool Smethod3(CamCanvas wpfcamCanvas_0, SaveRemnantInput saveRemnantInput_0)
         {
-            StockUsedPortionInfo usedPortionInfo = saveRemnantInput_0.UsedPortionInfo;
+            StockUsedPortionInfo usedPortionInfo = saveRemnantInput_0.UsedPortionInfo
+                ?? throw new ArgumentException("Used portion information is required.", nameof(saveRemnantInput_0));
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(usedPortionInfo.UsedSheetDrawObjs.ToList());
             StockUsedSheetInfo stockUsedSheetInfo = new()
             {
@@ -185,7 +185,8 @@ namespace SteelsCAM.CadCam
 
         private static bool Smethod4(CamCanvas wpfcamCanvas_0, SaveRemnantInput saveRemnantInput_0, StockSheetInfo stockSheetInfo_0)
         {
-            StockUsedPortionInfo usedPortionInfo = saveRemnantInput_0.UsedPortionInfo;
+            StockUsedPortionInfo usedPortionInfo = saveRemnantInput_0.UsedPortionInfo
+                ?? throw new ArgumentException("Used portion information is required.", nameof(saveRemnantInput_0));
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(usedPortionInfo.UsedSheetDrawObjs.ToList());
             StockUsedSheetInfo stockUsedSheetInfo = new()
             {
@@ -231,6 +232,7 @@ namespace SteelsCAM.CadCam
         {
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             ArgumentNullException.ThrowIfNull(saveRemnantInput0);
+            ArgumentNullException.ThrowIfNull(saveRemnantInput0.UsedPortionInfo);
             if (!Smethod3(wpfcamCanvas0, saveRemnantInput0))
             {
                 return false;
@@ -244,6 +246,7 @@ namespace SteelsCAM.CadCam
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             ArgumentNullException.ThrowIfNull(saveRemnantInput0);
             ArgumentNullException.ThrowIfNull(stockSheetInfo0);
+            ArgumentNullException.ThrowIfNull(saveRemnantInput0.UsedPortionInfo);
             if (!Smethod4(wpfcamCanvas0, saveRemnantInput0, stockSheetInfo0))
             {
                 return false;
@@ -416,7 +419,7 @@ namespace SteelsCAM.CadCam
                         wpfcamCanvas_0.Width, wpfcamCanvas_0.Height));
                     foreach (UsedPortionTool item2 in list)
                     {
-                        using SKPath cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(item2.CAMShapeParam.ClosedShapeOuterLayer));
+                        using SKPath cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(item2.CAMShapeParam.RequireClosedShapeOuterLayer()));
                         ShapeClippingHelper.Exclude(remaining, cut);
                     }
                     SKRect bounds = remaining.TightBounds;
@@ -426,7 +429,7 @@ namespace SteelsCAM.CadCam
                     for (int num2 = 0; num2 < list7.Count; num2++)
                     {
                         UsedPortionTool usedPortionTool = list7[num2];
-                        if (usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.FirstOrDefault() is not PolyLineTool polyLineTool)
+                        if (usedPortionTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.FirstOrDefault() is not PolyLineTool polyLineTool)
                         {
                             continue;
                         }
@@ -473,7 +476,7 @@ namespace SteelsCAM.CadCam
                         }
                         usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer = CloseShapeTool.CreateCloseShapeFromDrawObject(polyLineTool);
                         double num4 = 1.0 * CommonConstants.MMScan;
-                        if (usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer.BoundingBox.Area() < num4)
+                        if (usedPortionTool.CAMShapeParam.RequireClosedShapeOuterLayer().BoundingBox.Area() < num4)
                         {
                             list7.RemoveAt(num2);
                             num2--;
@@ -528,7 +531,7 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        internal static List<UsedPortionTool>? Smethod10(List<CloseShapeTool> list_0, List<IDrawObject> list_1)
+        internal static List<UsedPortionTool>? Smethod10(List<CloseShapeTool> list_0, List<IDrawObject>? list_1)
         {
             List<UsedPortionTool> list = [];
             double num = 1.0 * CommonConstants.MMScan;

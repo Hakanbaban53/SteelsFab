@@ -60,7 +60,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 RegisterSplitPart(canvas, piece);
             }
             ToolPath toolPath = canvas.ToolPath;
-            int leadIndex = toolPath.FindLeadPointIndex(part.CAMShapeParam.ClosedShapeOuterLayer);
+            int leadIndex = toolPath.FindLeadPointIndex(part.CAMShapeParam.RequireClosedShapeOuterLayer());
             canvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             if (leadIndex != -1)
             {

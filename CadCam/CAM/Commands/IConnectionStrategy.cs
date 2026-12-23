@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             List<IDrawObject> list4 = [.. camshapeTool0.CAMShapeParam.CommonCutObjects];
             list4.AddRange([.. camshapeTool1.CAMShapeParam.CommonCutObjects]);
             ArgumentNullException.ThrowIfNull(camshapeTool2);
-            List<IDrawObject> drawingObjects = camshapeTool2.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
+            List<IDrawObject> drawingObjects = camshapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
             List<CloseShapeTool> closeShapes = ConnectPartCommandHelper.GetCloseShapes(drawingObjects);
             if (closeShapes.IsNullOrEmpty())
             {
@@ -184,10 +184,10 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 IsClickedOnSPorEP = false,
                 ObjectIndex = -1,
-                OuterCloseShapeDrawObjects = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects
+                OuterCloseShapeDrawObjects = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects
             };
             ConnectingResult connectingResult2 = connectingResult;
-            List<IDrawObject> list = [.. camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects];
+            List<IDrawObject> list = [.. camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects];
             if (list.Count == 1 && list[0] is EllipseTool ellipse)
             {
                 list = [.. EllipseHelper.ConvertEllipseToLines(ellipse).Cast<IDrawObject>()];
@@ -199,7 +199,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             try
             {
-                CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
+                CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer();
                 if (!closedShapeOuterLayer.IsPointOnOrInside(unitPoint_0))
                 {
                     return connectingResult2;
@@ -209,7 +209,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     num = 3.0;
                 }
-                CloseShapeTool closeShapeTool = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloneWithSameId();
+                CloseShapeTool closeShapeTool = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloneWithSameId();
                 List<IDrawObject> list2 = closeShapeTool.CloseShapeParam.DrawingObjects;
                 int num2 = ShapeFinder.Smethod8(closeShapeTool, unitPoint_0, num);
                 if (num2 == -1)
@@ -437,7 +437,10 @@ namespace SteelsCAM.CadCam.CAM.Commands
             ArgumentNullException.ThrowIfNull(list0);
             return list0.Count == 0
                 ? null
-                : CAMShapeTool.CreateCAMShape([CloseShapeTool.CreateCloseShapeFromShapes([.. list0])], null, null);
+                : CAMShapeTool.CreateCAMShape([
+                    CloseShapeTool.CreateCloseShapeFromShapes([.. list0])
+                        ?? throw new InvalidOperationException("A connection must contain drawing objects.")
+                ], null, null);
         }
 
         protected bool IsValidConnectionData(ConnectionData connectionData0, CAMShapeTool camshapeTool0, CAMShapeTool camshapeTool1)
@@ -448,9 +451,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
             if (connectionLine != null && connectionLine2 != null)
             {
                 ArgumentNullException.ThrowIfNull(camshapeTool0);
-                if (camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Count > 1)
+                if (camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Count > 1)
                 {
-                    List<IDrawObject> list = [.. camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects];
+                    List<IDrawObject> list = [.. camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects];
                     if (connectionData0.ShapeData1.EffectiveObject1 != null)
                     {
                         _ = list.RemoveAll(idrawObject_0 => idrawObject_0.Id == connectionData0.ShapeData1.EffectiveObject1.Id);
@@ -465,9 +468,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                 }
                 ArgumentNullException.ThrowIfNull(camshapeTool1);
-                if (camshapeTool1.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Count > 1)
+                if (camshapeTool1.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Count > 1)
                 {
-                    List<IDrawObject> list2 = [.. camshapeTool1.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects];
+                    List<IDrawObject> list2 = [.. camshapeTool1.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects];
                     if (connectionData0.ShapeData2.EffectiveObject1 != null)
                     {
                         _ = list2.RemoveAll(idrawObject_0 => idrawObject_0.Id == connectionData0.ShapeData2.EffectiveObject1.Id);
@@ -497,7 +500,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     {
                         if (num < list_0.Count)
                         {
-                            List<IDrawObject> drawingObjects = list_0[num].CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
+                            List<IDrawObject> drawingObjects = list_0[num].CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
                             if (IsLineIntersecting(drawingObjects, connectionLine.LineParam) || IsLineIntersecting(drawingObjects, connectionLine2.LineParam))
                             {
                                 break;

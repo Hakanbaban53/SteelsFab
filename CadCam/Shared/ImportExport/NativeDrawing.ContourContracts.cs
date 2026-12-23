@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System;
 using System.IO;
 using ProtoBuf;
 using SteelsCAM.DrawingGeometry;
@@ -81,15 +82,15 @@ namespace SteelsCAM.CadCam
         private readonly List<CAMShapeTool> mChildren = [];
 
         [ProtoMember(18)]
-        private CloseShapeCuttingSequence mCloseShapeCuttingSequence;
+        private CloseShapeCuttingSequence? mCloseShapeCuttingSequence;
 
         [ProtoMember(7, AsReference = true)]
-        public CloseShapeTool OffsettedInner { get; set; }
+        public CloseShapeTool? OffsettedInner { get; set; }
 
         [ProtoMember(17)]
         public double RotationAngle { get; set; }
 
-        public CloseShapeCuttingSequence CloseShapeCuttingSequence
+        public CloseShapeCuttingSequence? CloseShapeCuttingSequence
         {
             get => mCloseShapeCuttingSequence;
             set => mCloseShapeCuttingSequence = value;
@@ -126,7 +127,7 @@ namespace SteelsCAM.CadCam
         internal const string TransparentFill = "#00FFFFFF";
 
         [ProtoMember(3)]
-        private string _shapeName;
+        private string _shapeName = string.Empty;
 
 #pragma warning disable CS0414 // Written to and read back by protobuf-net only.
         [ProtoMember(4)]
@@ -167,7 +168,7 @@ namespace SteelsCAM.CadCam
         private string mUniqueID = string.Empty;
 
         [ProtoMember(16, AsReference = true)]
-        public CloseShapeTool OffsettedPart;
+        public CloseShapeTool? OffsettedPart;
 
         [ProtoMember(17)]
         private int mGroupId = -1;
@@ -176,7 +177,7 @@ namespace SteelsCAM.CadCam
         private int mCommoncutGroupId = DefaultCommonCutGroupId;
 
         [ProtoMember(1, AsReference = true, DynamicType = true)]
-        public object Data { get; set; }
+        public object? Data { get; set; }
 
         [ProtoMember(2)]
         public bool NeedToPreviewBevel { get; set; }
@@ -197,9 +198,9 @@ namespace SteelsCAM.CadCam
             {
                 if (string.IsNullOrEmpty(_shapeName) && !string.IsNullOrEmpty(Data as string))
                 {
-                    _shapeName = Path.GetFileNameWithoutExtension(Data as string);
+                    _shapeName = Path.GetFileNameWithoutExtension(Data as string) ?? string.Empty;
                 }
-                return _shapeName;
+                return _shapeName ?? string.Empty;
             }
 
             set => _shapeName = value;
@@ -210,7 +211,7 @@ namespace SteelsCAM.CadCam
     public partial class CAMShapeParameter : IShapeParameter
     {
         [ProtoMember(1, AsReference = true)]
-        private CloseShapeTool mClosedShapeOuterLayer;
+        private CloseShapeTool? mClosedShapeOuterLayer;
 
         [ProtoMember(2, AsReference = true)]
         private List<CloseShapeTool> mClosedShapeInnerObjects = [];
@@ -224,9 +225,14 @@ namespace SteelsCAM.CadCam
         [ProtoMember(5, AsReference = true)]
         private List<IDrawObject> mCommonCutObjects = [];
 
-        public CloseShapeTool ClosedShapeOuterLayer
+        public CloseShapeTool? ClosedShapeOuterLayer
         {
             get => mClosedShapeOuterLayer; set => mClosedShapeOuterLayer = value;
+        }
+
+        public CloseShapeTool RequireClosedShapeOuterLayer()
+        {
+            return ClosedShapeOuterLayer ?? throw new InvalidOperationException("The CAM shape does not have an outer closed shape.");
         }
 
         public List<CloseShapeTool> ClosedShapeInnerObjects

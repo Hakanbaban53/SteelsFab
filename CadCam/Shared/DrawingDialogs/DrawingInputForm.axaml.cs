@@ -24,7 +24,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private readonly List<Expander> groups = [];
         private TextBox? lastEditor;
 
-        public object SelectedObject { get; }
+        public object? SelectedObject { get; }
         internal bool Accepted { get; private set; }
         internal event Action? Finished;
 
@@ -50,7 +50,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         }
 
-        internal DrawingInputForm(object inputParameter, bool showMouseInput, bool inlineActions) : this()
+        internal DrawingInputForm(object? inputParameter, bool showMouseInput, bool inlineActions) : this()
         {
             SelectedObject = inputParameter;
             DataContext = inputParameter;
@@ -167,6 +167,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private bool Commit(Field field)
         {
+            if (SelectedObject is not { } selectedObject)
+            {
+                return false;
+            }
+
             string text = field.Editor.Text ?? string.Empty;
             if (text == field.DisplayedValue)
             {
@@ -192,13 +197,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     return false;
                 }
             }
-            ValidationContext context = new(SelectedObject) { MemberName = field.Property.Name };
+            ValidationContext context = new(selectedObject) { MemberName = field.Property.Name };
             if (!Validator.TryValidateProperty(value, context, null))
             {
                 return false;
             }
 
-            field.Property.SetValue(SelectedObject, value);
+            field.Property.SetValue(selectedObject, value);
             field.DisplayedValue = text;
             foreach (Field entry in fields)
             {
@@ -229,6 +234,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void OnOkClick(object sender, RoutedEventArgs e)
         {
+            if (SelectedObject is not { } selectedObject)
+            {
+                return;
+            }
+
             _ = btnOk.Focus();
             foreach (Field field in fields)
             {
@@ -239,7 +249,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
             }
             List<ValidationResult> results = [];
-            if (!Validator.TryValidateObject(SelectedObject, new ValidationContext(SelectedObject), results, validateAllProperties: true))
+            if (!Validator.TryValidateObject(selectedObject, new ValidationContext(selectedObject), results, validateAllProperties: true))
             {
                 Field? field = fields.Find(candidate => results.Any(result => result.MemberNames.Contains(candidate.Property.Name)));
                 if (field != null)

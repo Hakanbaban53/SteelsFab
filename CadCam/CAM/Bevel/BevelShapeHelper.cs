@@ -50,7 +50,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return false;
             }
-            if (HasBevelCloseShape(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer, bevelCuttingType0))
+            if (HasBevelCloseShape(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), bevelCuttingType0))
             {
                 return true;
             }
@@ -75,7 +75,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static bool HasBevelCloseShapeForCommonCut(CAMShapeTool camshapeTool0, BevelCuttingType bevelCuttingType0)
         {
-            return camshapeTool0 != null && HasBevelCloseShape(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer, bevelCuttingType0);
+            return camshapeTool0 != null && HasBevelCloseShape(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), bevelCuttingType0);
         }
 
         public static bool HasBevelCloseShape(CloseShapeTool? closeShapeTool0, BevelCuttingType bevelCuttingType0)
@@ -536,7 +536,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return;
             }
-            Smethod5(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
+            Smethod5(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer());
             foreach (CloseShapeTool closedShapeInnerObject in camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects)
             {
                 Smethod5(closedShapeInnerObject);
@@ -584,7 +584,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     list_0.AddRange(bevelLeadPoint_0.DrawObjects.CloneWithSameId());
                 });
-                CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list_0);
+                CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list_0);
+                if (closeShapeTool is null)
+                {
+                    return null;
+                }
                 closeShapeTool.IsOuterShape = (bevelCloseShapeLeadPoint_0.OriginalDrawObject as CloseShapeTool).IsOuterShape;
                 return closeShapeTool;
             }
@@ -754,7 +758,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return;
             }
-            CloseShapeTool closedShapeOuterLayer = camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer;
+            CloseShapeTool closedShapeOuterLayer = camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer();
             if (closedShapeOuterLayer.BottomBevelCloseShape == null)
             {
                 return;
@@ -829,13 +833,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return;
             }
-            List<LeadPoint> leadPoints = toolPath.GetLeadPoints(camshapeTool0);
+            IReadOnlyList<LeadPoint>? leadPoints = toolPath.GetLeadPoints(camshapeTool0);
             if (leadPoints != null)
             {
-                leadPoints.ForEach(leadPoint_0 =>
+                foreach (LeadPoint leadPoint in leadPoints)
                 {
-                    _ = leadPoint_0.Move(move);
-                });
+                    _ = leadPoint.Move(move);
+                }
                 toolPath.UpdateToolPathDrawing();
             }
         }
@@ -844,7 +848,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             if (camshapeTool0 != null)
             {
-                DisableSideCutting(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
+                DisableSideCutting(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer());
                 camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects.ForEach(DisableSideCutting);
             }
         }
@@ -897,7 +901,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             if (camshapeTool0 != null)
             {
-                EnableSideCutting(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
+                EnableSideCutting(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer());
                 camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects.ForEach(EnableSideCutting);
             }
         }
@@ -945,7 +949,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 if (list_0.Count == 1)
                 {
-                    CloseShapeTool item = CloseShapeTool.CreateCloseShapeFromShapes([.. list_0]);
+                    CloseShapeTool item = CloseShapeTool.CreateCloseShapeFromShapes([.. list_0])
+                        ?? throw new InvalidOperationException("A non-empty shape list must produce a close shape.");
                     List<CloseShapeTool> list = [item];
                     return list;
                 }
@@ -1005,7 +1010,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     foreach (List<IDrawObject> item3 in list3)
                     {
-                        CloseShapeTool item2 = CloseShapeTool.CreateCloseShapeFromShapes([.. item3]);
+                        CloseShapeTool item2 = CloseShapeTool.CreateCloseShapeFromShapes([.. item3])
+                            ?? throw new InvalidOperationException("A connected shape group must not be empty.");
                         list2.Add(item2);
                     }
                     return list2;
@@ -1274,10 +1280,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static void Smethod27(CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0)
         {
-            _ = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Count;
+            _ = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Count;
             string string_ = MaterialThickness.FetchThicknessByMaterialThicknessID(wpfcamCanvas_0.ConfigurationSettings.MaterialThicknessId);
             double sheetThickness = string_.ConvertToDoubleSafe();
-            foreach (IDrawObject drawingObject in camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects)
+            foreach (IDrawObject drawingObject in camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects)
             {
                 SetBevelParameter(drawingObject, sheetThickness);
             }

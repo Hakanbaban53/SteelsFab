@@ -56,8 +56,10 @@ namespace SteelsCAM.CadCam.UndoRedo
             {
                 if (_rotateLeadPoint)
                 {
-                    CAMShapeTool? camshapeTool_ = drawObject as CAMShapeTool;
-                    _ = wPFCamCanvas.ToolPath.RotateLeadPoint(camshapeTool_, double_, _referencePoint);
+                    if (drawObject is CAMShapeTool camshapeTool)
+                    {
+                        _ = wPFCamCanvas.ToolPath.RotateLeadPoint(camshapeTool, double_, _referencePoint);
+                    }
                 }
                 if (_rotateDimension)
                 {
@@ -81,8 +83,10 @@ namespace SteelsCAM.CadCam.UndoRedo
             {
                 if (_rotateLeadPoint)
                 {
-                    CAMShapeTool? camshapeTool_ = drawObject as CAMShapeTool;
-                    _ = wPFCamCanvas.ToolPath.RotateLeadPoint(camshapeTool_, _degree, _referencePoint);
+                    if (drawObject is CAMShapeTool camshapeTool)
+                    {
+                        _ = wPFCamCanvas.ToolPath.RotateLeadPoint(camshapeTool, _degree, _referencePoint);
+                    }
                 }
                 if (_rotateDimension)
                 {

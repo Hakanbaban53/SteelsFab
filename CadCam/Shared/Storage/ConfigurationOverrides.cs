@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -71,34 +72,34 @@ namespace SteelsCAM.CadCam
 
             AtomicUserFile.Update(path, () =>
             {
-                bool hasSnapshot = TryGetSnapshot(value, path, out Snapshot snapshot);
+                _ = TryGetSnapshot(value, path, out Snapshot? snapshot);
                 OverrideDocument existing = new();
                 if (File.Exists(path))
                 {
                     using FileStream input = AtomicUserFile.OpenRead(path);
                     existing = Read(input);
                 }
-                else if (hasSnapshot && File.Exists(legacyPath))
+                else if (snapshot is { } durableSnapshot && File.Exists(legacyPath))
                 {
-                    existing.Values = new Dictionary<string, byte[]>(snapshot.Durable);
+                    existing.Values = new Dictionary<string, byte[]>(durableSnapshot.Durable);
                 }
 
                 Dictionary<string, byte[]> merged = differences;
                 Dictionary<string, byte[]> saved = differences;
-                if (hasSnapshot)
+                if (snapshot is { } currentSnapshot)
                 {
                     merged = new Dictionary<string, byte[]>(existing.Values);
-                    saved = new Dictionary<string, byte[]>(snapshot.Durable);
-                    string[] edits = [.. snapshot.View.Keys.Union(differences.Keys).Where(key => !SameValue(snapshot.View, differences, key))];
+                    saved = new Dictionary<string, byte[]>(currentSnapshot.Durable);
+                    string[] edits = [.. currentSnapshot.View.Keys.Union(differences.Keys).Where(key => !SameValue(currentSnapshot.View, differences, key))];
                     foreach (string key in edits)
                     {
-                        if (!SameValue(snapshot.Durable, existing.Values, key) && !SameValue(differences, existing.Values, key))
+                        if (!SameValue(currentSnapshot.Durable, existing.Values, key) && !SameValue(differences, existing.Values, key))
                         {
                             throw Conflict(key);
                         }
 
-                        bool relatedValueChanged = snapshot.Durable.Keys.Union(existing.Values.Keys)
-                            .Any(other => IsRelated(key, other) && !SameValue(snapshot.Durable, existing.Values, other));
+                        bool relatedValueChanged = currentSnapshot.Durable.Keys.Union(existing.Values.Keys)
+                            .Any(other => IsRelated(key, other) && !SameValue(currentSnapshot.Durable, existing.Values, other));
                         if (relatedValueChanged)
                         {
                             throw Conflict(key);
@@ -130,10 +131,8 @@ namespace SteelsCAM.CadCam
             apply();
             Dictionary<string, byte[]> after = [];
             Collect(value, defaults, "", after);
-            if (!TryGetSnapshot(value, path, out Snapshot snapshot))
-            {
-                snapshot = new Snapshot(before);
-            }
+            _ = TryGetSnapshot(value, path, out Snapshot? snapshot);
+            snapshot ??= new Snapshot(before);
 
             Dictionary<string, byte[]> view = new(snapshot.View);
             Dictionary<string, byte[]> durable = new(snapshot.Durable);
@@ -156,7 +155,7 @@ namespace SteelsCAM.CadCam
         public static void TrackDraft(string legacyPath, Configuration source, Configuration draft)
         {
             string path = OverridePath(legacyPath);
-            if (TryGetSnapshot(source, path, out Snapshot snapshot))
+            if (TryGetSnapshot(source, path, out Snapshot? snapshot) && snapshot is not null)
             {
                 Remember(draft, path, snapshot);
             }
@@ -193,10 +192,17 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static bool TryGetSnapshot(object value, string path, out Snapshot snapshot)
+        private static bool TryGetSnapshot(object value, string path, [NotNullWhen(true)] out Snapshot? snapshot)
         {
             snapshot = null;
-            return snapshots.TryGetValue(value, out ConcurrentDictionary<string, Snapshot>? profiles) && profiles.TryGetValue(path, out snapshot);
+            if (!snapshots.TryGetValue(value, out ConcurrentDictionary<string, Snapshot>? profiles) ||
+                !profiles.TryGetValue(path, out Snapshot? stored) || stored is null)
+            {
+                return false;
+            }
+
+            snapshot = stored;
+            return true;
         }
 
         private static void Remember(object value, string path, Snapshot snapshot)

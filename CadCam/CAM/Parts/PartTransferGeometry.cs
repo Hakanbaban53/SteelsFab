@@ -140,7 +140,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
             foreach (CAMShapeTool part in parts)
             {
                 int outerIndex = contours.Count;
-                if (!AddContour(part.CAMShapeParam.ClosedShapeOuterLayer, -1))
+                if (!AddContour(part.CAMShapeParam.RequireClosedShapeOuterLayer(), -1))
                 {
                     return false;
                 }
@@ -230,12 +230,9 @@ namespace SteelsCAM.CadCam.CAM.Parts
                     (start.IsConnected(outputEnd, connectionTolerance) && end.IsConnected(outputStart, connectionTolerance))) &&
                 SamePoint(ShapeHelper.GetMidPoint(sourceEdge), ShapeHelper.GetMidPoint(outputEdge)) &&
                 Math.Abs(Utils.CalculatePerimeter(sourceEdge) - Utils.CalculatePerimeter(outputEdge)) <= connectionTolerance;
-            if (!matchesPath)
-            {
-                return false;
-            }
-
-            return sourceArc is { } originalArc && outputArc is { } transferredArc
+            return !matchesPath
+                ? false
+                : sourceArc is { } originalArc && outputArc is { } transferredArc
                 ? SamePoint(originalArc.Center, transferredArc.Center) &&
                     Math.Abs(originalArc.Radius - transferredArc.Radius) <= connectionTolerance
                 : SamePoint(sourceEdge.Minimum(), outputEdge.Minimum()) && SamePoint(sourceEdge.Maximum(), outputEdge.Maximum());

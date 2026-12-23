@@ -239,7 +239,7 @@ namespace SteelsCAM.CadCam
             {
                 return;
             }
-            CloseShapeTool outer = camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer;
+            CloseShapeTool outer = camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer();
             if (!HasLoops(outer))
             {
                 return;
@@ -368,7 +368,7 @@ namespace SteelsCAM.CadCam
             {
                 int int_1 = drawingObjects.IndexOf(idrawObject_0);
                 int int_2 = drawingObjects.IndexOf(idrawObject_1);
-                List<IDrawObject> objectsBetweenIndexes = ShapeHelper.GetObjectsBetweenIndexes(drawingObjects, int_1, int_2);
+                List<IDrawObject>? objectsBetweenIndexes = ShapeHelper.GetObjectsBetweenIndexes(drawingObjects, int_1, int_2);
                 if (objectsBetweenIndexes == null || objectsBetweenIndexes.Count == 0)
                 {
                     return false;
@@ -422,9 +422,17 @@ namespace SteelsCAM.CadCam
             }
             ShapeHelper.ConvertCurveToArc(list, bool0: true);
             List<IDrawObject> drawingObjects = closeShapeTool_0.CloseShapeParam.DrawingObjects;
-            CloseShapeTool item = CloseShapeTool.CreateCloseShapeFromShapes(drawingObjects.CloneWithSameId());
+            CloseShapeTool? item = CloseShapeTool.CreateCloseShapeFromShapes(drawingObjects.CloneWithSameId());
+            if (item is null)
+            {
+                return false;
+            }
             List<IDrawObject> list_1 = list.CloneWithSameId();
-            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list_1);
+            CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list_1);
+            if (closeShapeTool is null)
+            {
+                return false;
+            }
             if (list.Count > 3)
             {
                 IDrawObject item2 = closeShapeTool.CloseShapeParam.DrawingObjects.First();
@@ -932,7 +940,7 @@ namespace SteelsCAM.CadCam
             {
                 int int_1 = drawingObjects.IndexOf(idrawObject_0);
                 int int_2 = drawingObjects.IndexOf(idrawObject_1);
-                List<IDrawObject> objectsBetweenIndexes = ShapeHelper.GetObjectsBetweenIndexes(drawingObjects, int_1, int_2);
+                List<IDrawObject>? objectsBetweenIndexes = ShapeHelper.GetObjectsBetweenIndexes(drawingObjects, int_1, int_2);
                 if (objectsBetweenIndexes == null || objectsBetweenIndexes.Count == 0 || objectsBetweenIndexes.Count < 2)
                 {
                     return false;
@@ -1506,7 +1514,7 @@ namespace SteelsCAM.CadCam
                         _ = list.Remove(list.First());
                         _ = list.Remove(list.Last());
                     }
-                    CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list);
+                    CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list);
                     if (closeShapeTool != null && closeShapeTool.IsPointOnOrInside(unitPoint0, bool0: false, num))
                     {
                         return item;
@@ -1538,7 +1546,7 @@ namespace SteelsCAM.CadCam
         private static Class1527 Smethod35(CAMShapeTool camshapeTool_0)
         {
             Class1527 @class = new();
-            List<Class1526> list = Smethod36(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer);
+            List<Class1526> list = Smethod36(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer());
             if (list != null && list.Count > 0)
             {
                 @class.List_0.AddRange(list);
@@ -1611,7 +1619,7 @@ namespace SteelsCAM.CadCam
             }
             foreach (CAMShapeTool item in list0)
             {
-                CloseShapeTool closedShapeOuterLayer = item.CAMShapeParam.ClosedShapeOuterLayer;
+                CloseShapeTool closedShapeOuterLayer = item.CAMShapeParam.RequireClosedShapeOuterLayer();
                 if (LeadHelper.Smethod43(closedShapeOuterLayer))
                 {
                     ArgumentNullException.ThrowIfNull(toolPath0);
@@ -1864,7 +1872,11 @@ namespace SteelsCAM.CadCam
                 foreach (List<IDrawObject> item4 in loops)
                 {
                     List<IDrawObject> list_1 = item4.CloneWithSameId();
-                    CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list_1);
+                    CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list_1);
+                    if (closeShapeTool is null)
+                    {
+                        continue;
+                    }
                     if (item4.Count > 3)
                     {
                         IDrawObject item = closeShapeTool.CloseShapeParam.DrawingObjects.First();
@@ -1921,7 +1933,7 @@ namespace SteelsCAM.CadCam
                 {
                     continue;
                 }
-                List<LeadPoint>? list2 = Smethod51(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer);
+                List<LeadPoint>? list2 = Smethod51(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer());
                 if (list2 == null)
                 {
                     continue;
@@ -1932,7 +1944,7 @@ namespace SteelsCAM.CadCam
                     {
                         continue;
                     }
-                    List<LeadPoint>? list3 = Smethod51(item.CAMShapeParam.ClosedShapeOuterLayer);
+                    List<LeadPoint>? list3 = Smethod51(item.CAMShapeParam.RequireClosedShapeOuterLayer());
                     if (list3 == null)
                     {
                         List<CAMShapeTool> list4 = [item];
@@ -1983,12 +1995,12 @@ namespace SteelsCAM.CadCam
             {
                 return;
             }
-            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint_0.DrawObjects.CloneWithSameId());
+            CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint_0.DrawObjects.CloneWithSameId());
             if (closeShapeTool == null)
             {
                 return;
             }
-            CloseShapeTool closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint_1.DrawObjects.CloneWithSameId());
+            CloseShapeTool? closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint_1.DrawObjects.CloneWithSameId());
             if (closeShapeTool2 == null || !HasLoops(closeShapeTool))
             {
                 return;
@@ -2000,7 +2012,8 @@ namespace SteelsCAM.CadCam
                 {
                     continue;
                 }
-                CloseShapeTool closeShapeTool3 = CloseShapeTool.CreateCloseShapeFromShapes(item3.CloneWithSameId());
+                CloseShapeTool closeShapeTool3 = CloseShapeTool.CreateCloseShapeFromShapes(item3.CloneWithSameId())
+                    ?? throw new InvalidOperationException("A non-empty loop must produce a close shape.");
                 if (item3.Count > 3)
                 {
                     IDrawObject item = closeShapeTool3.CloseShapeParam.DrawingObjects.First();
@@ -2042,7 +2055,7 @@ namespace SteelsCAM.CadCam
             {
                 return;
             }
-            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint_0.DrawObjects.CloneWithSameId());
+            CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint_0.DrawObjects.CloneWithSameId());
             if (closeShapeTool == null || !HasLoops(closeShapeTool))
             {
                 return;
@@ -2054,7 +2067,8 @@ namespace SteelsCAM.CadCam
                 {
                     continue;
                 }
-                CloseShapeTool closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromShapes(item3.CloneWithSameId());
+                CloseShapeTool closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromShapes(item3.CloneWithSameId())
+                    ?? throw new InvalidOperationException("A non-empty loop must produce a close shape.");
                 if (item3.Count > 3)
                 {
                     IDrawObject item = closeShapeTool2.CloseShapeParam.DrawingObjects.First();
@@ -2322,7 +2336,11 @@ namespace SteelsCAM.CadCam
         {
             if (list0 != null && camshapeTool0 != null)
             {
-                CloseShapeTool closeShapeTool_1 = CloseShapeTool.CreateCloseShapeFromShapes(list0.CloneWithSameId());
+                CloseShapeTool? closeShapeTool_1 = CloseShapeTool.CreateCloseShapeFromShapes(list0.CloneWithSameId());
+                if (closeShapeTool_1 is null)
+                {
+                    return false;
+                }
                 if (list0.Count > 3)
                 {
                     IDrawObject item = closeShapeTool_1.CloseShapeParam.DrawingObjects.First();
@@ -2340,7 +2358,11 @@ namespace SteelsCAM.CadCam
                 ArgumentNullException.ThrowIfNull(closeShapeTool0);
                 List<IDrawObject> list2 = closeShapeTool0.CloseShapeParam.DrawingObjects.CloneWithSameId();
                 _ = list2.RemoveAll(idrawObject_0 => closeShapeTool_1.CloseShapeParam.DrawingObjects.Any(drawObject => drawObject.FamilyId == idrawObject_0.FamilyId));
-                CloseShapeTool item3 = CloseShapeTool.CreateCloseShapeFromShapes(list2);
+                CloseShapeTool? item3 = CloseShapeTool.CreateCloseShapeFromShapes(list2);
+                if (item3 is null)
+                {
+                    return false;
+                }
                 List<CloseShapeTool> list3 = [item3];
                 if (Smethod22(list3, closeShapeTool_1))
                 {
@@ -2354,7 +2376,7 @@ namespace SteelsCAM.CadCam
                 {
                     foreach (CAMShapeTool item4 in list4)
                     {
-                        List<LeadPoint>? list5 = Smethod51(item4.CAMShapeParam.ClosedShapeOuterLayer);
+                        List<LeadPoint>? list5 = Smethod51(item4.CAMShapeParam.RequireClosedShapeOuterLayer());
                         if (list5 == null)
                         {
                             List<CAMShapeTool> list6 = [item4];
@@ -2375,7 +2397,7 @@ namespace SteelsCAM.CadCam
                             foreach (LeadPoint item6 in list8)
                             {
                                 _ = item6;
-                                CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(item5.DrawObjects.CloneWithSameId());
+                                CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(item5.DrawObjects.CloneWithSameId());
                                 if (closeShapeTool != null)
                                 {
                                     List<CloseShapeTool> list9 = [closeShapeTool];

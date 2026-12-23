@@ -100,13 +100,13 @@ namespace SteelsCAM.CadCam.CAM.Commands
         {
             List<CAMShapeTool> list =
             [
-                .. list_2.Where(shape => shape.CAMShapeParam.ClosedShapeOuterLayer.PolylinePoints is [var point, ..] &&
+                .. list_2.Where(shape => shape.CAMShapeParam.RequireClosedShapeOuterLayer().PolylinePoints is [var point, ..] &&
                     closeShapeTool_0.IsPointInside(point)),
             ];
             for (int num = 0; num < list.Count; num++)
             {
-                UnitPoint unitPoint_0 = list[num].CAMShapeParam.ClosedShapeOuterLayer.PolylinePoints.First();
-                if (list.Skip(num + 1).Any(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint_0)))
+                UnitPoint unitPoint_0 = list[num].CAMShapeParam.RequireClosedShapeOuterLayer().PolylinePoints.First();
+                if (list.Skip(num + 1).Any(camshapeTool_0 => camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint_0)))
                 {
                     list.RemoveAt(num);
                     num--;
@@ -180,7 +180,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         {
                             continue;
                         }
-                        List<IDrawObject> drawingObjects = cAMShapeTool4.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
+                        List<IDrawObject> drawingObjects = cAMShapeTool4.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
                         for (int k = 0; k < drawingObjects.Count; k++)
                         {
                             IDrawObject drawObject2 = drawingObjects[k];
@@ -229,7 +229,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private static bool Method7(CAMShapeTool camshapeTool_0, List<CloseShapeTool> list_2, List<CloseShapeTool> list_3, List<CloseShapeTool> list_4, List<IDrawObject> list_5, bool bool_3)
         {
-            List<CloseShapeTool> closeShapes = ConnectPartCommandHelper.GetCloseShapes(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects);
+            List<CloseShapeTool> closeShapes = ConnectPartCommandHelper.GetCloseShapes(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
             if (closeShapes != null && closeShapes.Count != 0)
             {
                 camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Clear();
@@ -256,7 +256,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private static List<IDrawObject> Method8(CAMShapeTool camshapeTool_0, List<LineTool> list_2, UnitPoint unitPoint_1)
         {
-            List<IDrawObject> list_3 = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
+            List<IDrawObject> list_3 = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
             List<IDrawObject> list = [.. list_3.Where(idrawObject_0 => list_2.Any(lineTool_0 => lineTool_0.FamilyId == idrawObject_0.FamilyId))];
             List<int> source = [.. from idrawObject_0 in list
                                 select list_3.IndexOf(idrawObject_0) into int_0
@@ -323,8 +323,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         list7.AddRange(cAMShapeTool2.CAMShapeParam.MarkingShapes.Select(closeShapeTool_0 => (CloseShapeTool)closeShapeTool_0.Clone()));
                         list8.AddRange(cAMShapeTool2.CAMShapeParam.CommonCutObjects.Select(shape => shape.Clone()));
                     }
-                    CloseShapeTool closedShapeOuterLayer = cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer;
-                    CloseShapeTool closedShapeOuterLayer2 = cAMShapeTool3.CAMShapeParam.ClosedShapeOuterLayer;
+                    CloseShapeTool closedShapeOuterLayer = cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer();
+                    CloseShapeTool closedShapeOuterLayer2 = cAMShapeTool3.CAMShapeParam.RequireClosedShapeOuterLayer();
                     Method4(closedShapeOuterLayer, closedShapeOuterLayer2, list_4, out List<IDrawObject> firstEdges, out List<IDrawObject> secondEdges);
                     (CAMShapeTool Shape, LineTool First, LineTool Second)? candidate =
                         FindConnectionCandidate(wPFCamCanvas, cAMShapeTool2, cAMShapeTool3, firstEdges, secondEdges, list3, projectionLength);
@@ -534,7 +534,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             IReadOnlyList<LineTool> guideLines = ConnectPartsManuallyCommand.GetConnectingLinesFromPoints(from, to, LineOffset);
             foreach (CAMShapeTool obstacle in obstacles)
             {
-                List<IDrawObject> edges = obstacle.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
+                List<IDrawObject> edges = obstacle.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
                 if (IsLineSelfIntersecting(edges, guideLines[0].LineParam) || IsLineSelfIntersecting(edges, guideLines[1].LineParam))
                 {
                     return null;
@@ -550,7 +550,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private static bool IntersectsOtherEdges(CAMShapeTool shape, IDrawObject contact, LineParameter line, bool skipNeighbors)
         {
-            List<IDrawObject> edges = [.. shape.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects];
+            List<IDrawObject> edges = [.. shape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects];
             if (skipNeighbors)
             {
                 IDrawObject? previous = ShapeHelper.Smethod64(contact, edges);

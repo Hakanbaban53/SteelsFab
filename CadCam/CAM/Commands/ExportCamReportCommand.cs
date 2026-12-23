@@ -123,7 +123,12 @@ namespace SteelsCAM.CadCam.CAM.Commands
             List<string> list_ = list;
             camCanvas.DataModel.RemoveSelectedObjects();
             CamCanvas.SetFitToScreen();
-            string name = camCanvas.SelectedPanel.Name;
+            if (camCanvas.SelectedPanel is not { } selectedPanel)
+            {
+                return;
+            }
+
+            string name = selectedPanel.Name;
             Func<int, string>? func_ = null;
             if (!pdfExportSettings.IsAddNumberCounterForFileName)
             {

@@ -200,7 +200,7 @@ namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
                     case CommonEnums.DimensionType.Diameter:
                     case CommonEnums.DimensionType.Radius:
                         {
-                            ICanvasLayer layer = dimension.ShapeParam.Layer;
+                            ICanvasLayer? layer = dimension.ShapeParam.Layer;
                             dimension.ShapeParam = parameter;
                             dimension.ShapeParam.Layer = layer;
                             break;

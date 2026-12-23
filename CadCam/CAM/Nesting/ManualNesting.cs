@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Canvases;
@@ -7,14 +8,14 @@ namespace SteelsCAM.CadCam
 {
     public static class ManualNesting
     {
-        private static UnitPoint unitPoint_0;
+        private static UnitPoint unitPoint_0 = UnitPoint.Empty;
 
-        private static CommonCanvas wpfcommonCanvas_0;
+        private static CommonCanvas? wpfcommonCanvas_0;
 
         private static RectangleLight? rectangleLight_0;
 
         [field: CompilerGenerated]
-        public static CAMShapeTool CurrentShape
+        public static CAMShapeTool? CurrentShape
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -22,7 +23,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public static CAMShapeTool CurrentShapeShadow
+        public static CAMShapeTool? CurrentShapeShadow
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -30,7 +31,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public static CloseShapeTool CurrentShapeOffsetted
+        public static CloseShapeTool? CurrentShapeOffsetted
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -38,7 +39,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public static List<CAMShapeTool> SheetShapes
+        public static List<CAMShapeTool>? SheetShapes
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -51,6 +52,21 @@ namespace SteelsCAM.CadCam
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
+        } = string.Empty;
+
+        internal static CAMShapeTool RequireCurrentShape()
+        {
+            return CurrentShape ?? throw new InvalidOperationException("Manual nesting has no current shape.");
+        }
+
+        internal static CAMShapeTool RequireCurrentShapeShadow()
+        {
+            return CurrentShapeShadow ?? throw new InvalidOperationException("Manual nesting has no shadow shape.");
+        }
+
+        internal static CloseShapeTool RequireCurrentShapeOffsetted()
+        {
+            return CurrentShapeOffsetted ?? throw new InvalidOperationException("Manual nesting has no offset shape.");
         }
 
         public static UnitPoint ShapeLastPosition
@@ -64,9 +80,9 @@ namespace SteelsCAM.CadCam
             {
                 if (rectangleLight_0 == null)
                 {
-                    SetSheetRectange(wpfcommonCanvas_0);
+                    SetSheetRectange(wpfcommonCanvas_0 ?? throw new InvalidOperationException("Manual nesting has no canvas."));
                 }
-                return rectangleLight_0;
+                return rectangleLight_0 ?? throw new InvalidOperationException("Manual nesting could not create a sheet rectangle.");
             }
         }
 
@@ -80,7 +96,7 @@ namespace SteelsCAM.CadCam
 
         public static void SetCommand(CommonCanvas wpfcommonCanvas1)
         {
-            System.ArgumentNullException.ThrowIfNull(wpfcommonCanvas1);
+            ArgumentNullException.ThrowIfNull(wpfcommonCanvas1);
             if (wpfcommonCanvas1.CommandType != CommonEnums.eCommandType.ManualNesting)
             {
                 wpfcommonCanvas1.SetCommand(CommonEnums.eCommandType.ManualNesting);
@@ -90,18 +106,12 @@ namespace SteelsCAM.CadCam
 
         public static void SetSheetRectange(CommonCanvas wpfcommonCanvas1)
         {
-            System.ArgumentNullException.ThrowIfNull(wpfcommonCanvas1);
+            ArgumentNullException.ThrowIfNull(wpfcommonCanvas1);
             double num = wpfcommonCanvas1.CanvasRect.X + wpfcommonCanvas1.ConfigurationSettings.SheetLeftMargin;
             double double_ = wpfcommonCanvas1.CanvasRect.Y + wpfcommonCanvas1.ConfigurationSettings.SheetTopMargin;
             double double_2 = wpfcommonCanvas1.CanvasRect.Width - wpfcommonCanvas1.ConfigurationSettings.SheetLeftMargin - wpfcommonCanvas1.ConfigurationSettings.SheetRightMargin;
             double double_3 = wpfcommonCanvas1.CanvasRect.Height - wpfcommonCanvas1.ConfigurationSettings.SheetBottomMargin - wpfcommonCanvas1.ConfigurationSettings.SheetTopMargin;
             rectangleLight_0 = RectangleLight.New(num, double_, double_2, double_3);
-        }
-
-        static ManualNesting()
-        {
-            unitPoint_0 = UnitPoint.Empty;
-            rectangleLight_0 = null;
         }
 
         public static void ClearAll()

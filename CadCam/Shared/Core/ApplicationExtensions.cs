@@ -107,7 +107,7 @@ namespace SteelsCAM.CadCam
         public static void DeleteInstanceBaseDirectory()
         {
             HashSet<string> retained = new(OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
-            List<NestingShape> shapes = Configuration.GetConfiguration().LastNestingShapes;
+            List<NestingShape>? shapes = Configuration.GetConfiguration().LastNestingShapes;
             if (shapes != null)
             {
                 try

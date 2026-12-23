@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using Avalonia.Controls;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.DrawingDialogs.Base;

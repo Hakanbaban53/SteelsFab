@@ -12,8 +12,8 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
     internal sealed class StockSheetPreview
     {
-        internal List<RemnantTextMarkInfo> CloneRemnantMarkingInfo { get; set; }
-        internal List<TextMarkTool> RemnantTextTools { get; set; }
+        internal List<RemnantTextMarkInfo>? CloneRemnantMarkingInfo { get; set; }
+        internal List<TextMarkTool>? RemnantTextTools { get; set; }
 
         internal void Reset()
         {
@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
                 }
                 if (RemnantTextTools.IsNullOrEmpty())
                 {
-                    RemnantTextTools = GetRemnantTextTools(CloneRemnantMarkingInfo);
+                    RemnantTextTools = GetRemnantTextTools(CloneRemnantMarkingInfo ?? []);
                 }
             }
             catch (Exception error)
@@ -120,7 +120,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
             context.DrawGeometry(brush, null, geometry);
         }
 
-        internal static List<TextMarkTool>? GetRemnantTextTools(IReadOnlyList<RemnantTextMarkInfo> list_2)
+        internal static List<TextMarkTool>? GetRemnantTextTools(IReadOnlyList<RemnantTextMarkInfo>? list_2)
         {
             if (list_2.IsNullOrEmpty())
             {

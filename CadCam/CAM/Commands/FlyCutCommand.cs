@@ -235,7 +235,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                     if (!list2.IsNullOrEmpty())
                     {
-                        CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(bool0: false, list2);
+                        CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(bool0: false, list2)
+                            ?? throw new InvalidOperationException("A fly-cut contour must contain drawing objects.");
                         closeShapeTool.UpdateLocation();
                         closeShapeTool.UpdateMeasurementsAndLocation();
                         list.Add(closeShapeTool);
@@ -426,7 +427,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: true, CommonEnums.CutEdgeNotCutEdgeMode.None);
                 }
             });
-            leadPoint0.CamShape.ShapeParam.SetDirty(isDirty: true);
+            leadPoint0.RequireCamShape().ShapeParam.SetDirty(isDirty: true);
         }
 
     }

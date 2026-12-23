@@ -26,7 +26,7 @@ namespace SteelsCAM.CadCam
                 CAMShapeTool? cAMShapeTool = camshapeTool0;
                 if (bool0)
                 {
-                    cAMShapeTool = (camshapeTool1 != null) ? ((CAMShapeTool)camshapeTool1.Clone()) : (camshapeTool0.Offset(configuration.CuttingOffset / 2.0, isInsideOffset: false, camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer) as CAMShapeTool);
+                    cAMShapeTool = (camshapeTool1 != null) ? ((CAMShapeTool)camshapeTool1.Clone()) : (camshapeTool0.Offset(configuration.CuttingOffset / 2.0, isInsideOffset: false, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer()) as CAMShapeTool);
                 }
                 if (cAMShapeTool == null)
                 {
@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam
                 CAMShapeTool cAMShapeTool = camshapeTool0;
                 if (bool0)
                 {
-                    cAMShapeTool = (CAMShapeTool)camshapeTool0.Offset(configuration.CuttingOffset / 2.0, isInsideOffset: false, camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
+                    cAMShapeTool = (CAMShapeTool)camshapeTool0.Offset(configuration.CuttingOffset / 2.0, isInsideOffset: false, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer());
                 }
                 if (cAMShapeTool == null)
                 {
@@ -323,33 +323,38 @@ namespace SteelsCAM.CadCam
         public static bool LoadPartObjectsToCanvasForManualNesting(IPartInfo ipartInfo0, CamCanvas wpfcamCanvas0)
         {
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
-            wpfcamCanvas0.DataModel.DeleteObject(ManualNesting.CurrentShape);
-            wpfcamCanvas0.DataModel.DeleteObject(ManualNesting.CurrentShapeShadow);
+            if (ManualNesting.CurrentShape is { } previousShape)
+            {
+                wpfcamCanvas0.DataModel.DeleteObject(previousShape);
+            }
+            if (ManualNesting.CurrentShapeShadow is { } previousShadow)
+            {
+                wpfcamCanvas0.DataModel.DeleteObject(previousShadow);
+            }
             wpfcamCanvas0.DataModel.ClearTemporaryLayer();
             ArgumentNullException.ThrowIfNull(ipartInfo0);
             IDrawObject part = ipartInfo0.Part;
-            CAMShapeTool currentShape = ManualNesting.CurrentShape;
-            if (currentShape != null && currentShape.Id == ipartInfo0.Part.Id)
+            CAMShapeTool? currentShape = ManualNesting.CurrentShape;
+            if (currentShape is not null && currentShape.Id == ipartInfo0.Part.Id
+                && ManualNesting.CurrentShapeShadow is { } currentShapeShadow
+                && ManualNesting.CurrentShapeOffsetted is { } currentShapeOffsetted)
             {
-                if (ManualNesting.CurrentShape != null)
-                {
-                    CanvasCommandHelper.MoveExceptOuter(ManualNesting.CurrentShape, wpfcamCanvas0.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
-                    ManualNesting.CurrentShape.UpdateMeasurementsAndLocation();
-                }
+                CanvasCommandHelper.MoveExceptOuter(currentShape, wpfcamCanvas0.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
+                currentShape.UpdateMeasurementsAndLocation();
                 Configuration configuration = Configuration.GetConfiguration();
-                ManualNesting.CurrentShape.MoveShape(new PointF(configuration.SheetLeftMargin, configuration.SheetBottomMargin), ManualNesting.CurrentShape.BoundingBox);
-                ManualNesting.CurrentShape.DistanceOffset = new UnitPoint(0.0, 0.0);
-                ManualNesting.CurrentShape.UpdateMeasurementsAndLocation();
-                ManualNesting.CurrentShapeShadow.MoveShape(new PointF(configuration.SheetLeftMargin, configuration.SheetBottomMargin), ManualNesting.CurrentShapeShadow.BoundingBox);
-                ManualNesting.CurrentShapeShadow.DistanceOffset = new UnitPoint(0.0, 0.0);
-                ManualNesting.CurrentShapeShadow.UpdateMeasurementsAndLocation();
-                UnitPoint offSet = ManualNesting.CurrentShape.BoundingBoxCenter - RectangleHelper.RectangleCenterPoint(ManualNesting.CurrentShapeOffsetted.CurrentLocation);
-                ManualNesting.CurrentShapeOffsetted.Move(offSet);
-                ManualNesting.CurrentShapeOffsetted.DistanceOffset = new UnitPoint(0.0, 0.0);
-                ManualNesting.CurrentShapeOffsetted.UpdateMeasurementsAndLocation();
-                wpfcamCanvas0.DataModel.AddObject(wpfcamCanvas0.DataModel.TemporaryLayer, ManualNesting.CurrentShape);
-                wpfcamCanvas0.DataModel.AddObject(wpfcamCanvas0.DataModel.TemporaryLayer, ManualNesting.CurrentShapeShadow);
-                ManualNesting.ShapeLastPosition = new UnitPoint(ManualNesting.CurrentShape.CurrentLocation.Left, ManualNesting.CurrentShape.CurrentLocation.Top);
+                currentShape.MoveShape(new PointF(configuration.SheetLeftMargin, configuration.SheetBottomMargin), currentShape.BoundingBox);
+                currentShape.DistanceOffset = new UnitPoint(0.0, 0.0);
+                currentShape.UpdateMeasurementsAndLocation();
+                currentShapeShadow.MoveShape(new PointF(configuration.SheetLeftMargin, configuration.SheetBottomMargin), currentShapeShadow.BoundingBox);
+                currentShapeShadow.DistanceOffset = new UnitPoint(0.0, 0.0);
+                currentShapeShadow.UpdateMeasurementsAndLocation();
+                UnitPoint offSet = currentShape.BoundingBoxCenter - RectangleHelper.RectangleCenterPoint(currentShapeOffsetted.CurrentLocation);
+                currentShapeOffsetted.Move(offSet);
+                currentShapeOffsetted.DistanceOffset = new UnitPoint(0.0, 0.0);
+                currentShapeOffsetted.UpdateMeasurementsAndLocation();
+                wpfcamCanvas0.DataModel.AddObject(wpfcamCanvas0.DataModel.TemporaryLayer, currentShape);
+                wpfcamCanvas0.DataModel.AddObject(wpfcamCanvas0.DataModel.TemporaryLayer, currentShapeShadow);
+                ManualNesting.ShapeLastPosition = new UnitPoint(currentShape.CurrentLocation.Left, currentShape.CurrentLocation.Top);
                 ManualNesting.SheetShapes = [.. wpfcamCanvas0.DataModel.DrawingObjects.OfType<CAMShapeTool>()];
                 return true;
             }
@@ -370,18 +375,19 @@ namespace SteelsCAM.CadCam
             cAMShapeTool.DrawingFillColor = ipartInfo0.DrawingFillColor;
             wpfcamCanvas0.DataModel.AddObject(wpfcamCanvas0.DataModel.TemporaryLayer, cAMShapeTool);
             ManualNesting.CurrentShape = cAMShapeTool;
-            CAMShapeTool cAMShapeTool2 = (CAMShapeTool)ManualNesting.CurrentShape.Clone();
+            CAMShapeTool cAMShapeTool2 = (CAMShapeTool)cAMShapeTool.Clone();
             double distanceBetweenShapes = configuration2.DistanceBetweenShapes;
-            CloseShapeTool closeShapeTool = (CloseShapeTool)cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer.Offset(distanceBetweenShapes, isInsideOffset: false, cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer, canResolveLoops: false);
-            closeShapeTool ??= cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer;
+            CloseShapeTool? closeShapeTool = cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer().Offset(distanceBetweenShapes, isInsideOffset: false, cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer(), canResolveLoops: false) as CloseShapeTool;
+            closeShapeTool ??= cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer();
             closeShapeTool.UpdateMeasurementsAndLocation();
             ManualNesting.CurrentShapeOffsetted = closeShapeTool;
             ManualNesting.DistanceBetweenShapes = configuration2.DistanceBetweenShapes;
-            ManualNesting.CurrentShape.OffsettedPart = closeShapeTool;
-            ManualNesting.CurrentShapeShadow = (CAMShapeTool)ManualNesting.CurrentShape.Clone();
-            ManualNesting.CurrentShapeShadow.IsShadowShape = true;
-            wpfcamCanvas0.DataModel.AddObject(wpfcamCanvas0.DataModel.TemporaryLayer, ManualNesting.CurrentShapeShadow);
-            RectangleF currentLocation = ManualNesting.CurrentShape.CurrentLocation;
+            cAMShapeTool.OffsettedPart = closeShapeTool;
+            CAMShapeTool newShapeShadow = (CAMShapeTool)cAMShapeTool.Clone();
+            ManualNesting.CurrentShapeShadow = newShapeShadow;
+            newShapeShadow.IsShadowShape = true;
+            wpfcamCanvas0.DataModel.AddObject(wpfcamCanvas0.DataModel.TemporaryLayer, newShapeShadow);
+            RectangleF currentLocation = cAMShapeTool.CurrentLocation;
             ManualNesting.ShapeLastPosition = new UnitPoint(currentLocation.Left, currentLocation.Top);
             return true;
         }
@@ -575,7 +581,7 @@ namespace SteelsCAM.CadCam
                     }
                     else if (partInfo.ParentParts == null)
                     {
-                        IDrawObject drawObject = cAMShapeTool.Offset(double0 / 2.0, isInsideOffset: true, (CloseShapeTool)cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.Clone());
+                        IDrawObject drawObject = cAMShapeTool.Offset(double0 / 2.0, isInsideOffset: true, (CloseShapeTool)cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().Clone());
                         if (drawObject != null)
                         {
                             list3.AddRange((drawObject as CAMShapeTool).GetDrawingObjects());

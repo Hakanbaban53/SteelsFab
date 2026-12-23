@@ -226,7 +226,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             return true;
         }
 
-        private static void Smethod1(NestingTaskContext nestingTaskContext_1, Class2047? class2047_0)
+        private static void Smethod1(NestingTaskContext? nestingTaskContext_1, Class2047? class2047_0)
         {
             if (nestingTaskContext_1 != null && nestingTaskContext_1.CancellationToken.IsCancellationRequested)
             {
@@ -238,12 +238,12 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
         }
 
-        private static List<IDrawObject> Smethod2(List<IDrawObject> list_1, double double_1, List<List<IDrawObject>> list_2, NestingTaskContext nestingTaskContext_1)
+        private static List<IDrawObject> Smethod2(List<IDrawObject> list_1, double double_1, List<List<IDrawObject>>? list_2, NestingTaskContext? nestingTaskContext_1)
         {
             return Smethod3(list_1, double_1, list_2, nestingTaskContext_1);
         }
 
-        private static List<IDrawObject> Smethod3(List<IDrawObject> list_1, double double_1, List<List<IDrawObject>> list_2, NestingTaskContext nestingTaskContext_1)
+        private static List<IDrawObject> Smethod3(List<IDrawObject> list_1, double double_1, List<List<IDrawObject>>? list_2, NestingTaskContext? nestingTaskContext_1)
         {
             list_1 = list_1.ExcludeDrawingObjects(CommonEnums.eShape.Text, CommonEnums.eShape.Insert, CommonEnums.eShape.Dimension, CommonEnums.eShape.MText, CommonEnums.eShape.ErrorTool);
             List<IDrawObject> list_3 = [];
@@ -273,12 +273,12 @@ namespace SteelsCAM.CadCam.CAM.Commands
             return list_3;
         }
 
-        private static List<List<IDrawObject>> Smethod4(List<IDrawObject> list_1, double double_1, NestingTaskContext nestingTaskContext_1)
+        private static List<List<IDrawObject>> Smethod4(List<IDrawObject> list_1, double double_1, NestingTaskContext? nestingTaskContext_1)
         {
             return Smethod5(list_1, double_1, nestingTaskContext_1);
         }
 
-        private static List<List<IDrawObject>> Smethod5(List<IDrawObject> list_1, double double_1, NestingTaskContext nestingTaskContext_1)
+        private static List<List<IDrawObject>> Smethod5(List<IDrawObject> list_1, double double_1, NestingTaskContext? nestingTaskContext_1)
         {
             string uIMessage = CommonFunction.GetUIMessage("ContourAndNodeCount");
             string uIMessage2 = CommonFunction.GetUIMessage("PLEASE_WAIT");
@@ -348,12 +348,12 @@ namespace SteelsCAM.CadCam.CAM.Commands
             return list;
         }
 
-        private static List<IDrawObject> Smethod6(List<IDrawObject> list_1, NestingTaskContext nestingTaskContext_1)
+        private static List<IDrawObject> Smethod6(List<IDrawObject> list_1, NestingTaskContext? nestingTaskContext_1)
         {
             return Smethod7(list_1, nestingTaskContext_1);
         }
 
-        private static List<IDrawObject> Smethod7(List<IDrawObject> list_1, NestingTaskContext nestingTaskContext_1)
+        private static List<IDrawObject> Smethod7(List<IDrawObject> list_1, NestingTaskContext? nestingTaskContext_1)
         {
             list_1 = Smethod9(list_1);
             double double_0 = 0.1 * CommonConstants.MMScan;
@@ -457,7 +457,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
         }
 
-        private static List<List<IDrawObject>> Smethod11(List<IDrawObject> list_1, NestingTaskContext nestingTaskContext_1)
+        private static List<List<IDrawObject>> Smethod11(List<IDrawObject> list_1, NestingTaskContext? nestingTaskContext_1)
         {
             double double_ = 0.1 * CommonConstants.MMScan;
             return Smethod4(list_1, double_, nestingTaskContext_1);

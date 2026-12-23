@@ -169,9 +169,9 @@ namespace SteelsCAM.CadCam.Rendering
                 {
                     DrawViewportBackground(renderTargetD2D_0);
                     Display.DrawImage(renderTargetD2D_0, CanvasD2D.PanImage, CanvasD2D.PanRect, 1f);
-                    if (CurrentCanvas.CanDrawNewDrawingObject())
+                    if (CurrentCanvas.NewDrawingObject is { } newDrawingObject)
                     {
-                        CurrentCanvas.NewDrawingObject.DrawDx(CanvasD2D.CanvasRenderTarget, CurrentCanvas);
+                        newDrawingObject.DrawDx(CanvasD2D.CanvasRenderTarget, CurrentCanvas);
                     }
                     DrawOrientationIndicator(renderTargetD2D_0);
                     return;
@@ -228,9 +228,9 @@ namespace SteelsCAM.CadCam.Rendering
                 }
                 DrawOrientationIndicator(renderTargetD2D_0);
                 DrawSelectionRectangle(renderTargetD2D_0, float_);
-                if (CurrentCanvas.CanDrawNewDrawingObject())
+                if (CurrentCanvas.NewDrawingObject is { } drawingObjectToDraw)
                 {
-                    CurrentCanvas.NewDrawingObject.DrawDx(CanvasD2D.CanvasRenderTarget, CurrentCanvas);
+                    drawingObjectToDraw.DrawDx(CanvasD2D.CanvasRenderTarget, CurrentCanvas);
                 }
                 if (CurrentCanvas is CadCanvas cadCanvas)
                 {

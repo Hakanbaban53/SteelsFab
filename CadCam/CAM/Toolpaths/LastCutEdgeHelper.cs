@@ -471,7 +471,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     default:
                         break;
                 }
-                CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list_0);
+                CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list_0);
+                if (closeShapeTool is null)
+                {
+                    return null;
+                }
                 closeShapeTool.IsOuterShape = isOuterShape;
                 return closeShapeTool;
             }

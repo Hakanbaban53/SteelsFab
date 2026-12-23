@@ -48,9 +48,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             IsBottomBevelProper = false;
             ArgumentNullException.ThrowIfNull(camshapeTool0);
             camshapeTool0.NeedToPreviewBevel = false;
-            GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
-            BevelShapeHelper.Smethod20(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
-            if (!Smethod_0(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer, bool3, camshapeTool0.UniqueID, bool4))
+            GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer());
+            BevelShapeHelper.Smethod20(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer());
+            if (!Smethod_0(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), bool3, camshapeTool0.UniqueID, bool4))
             {
                 return false;
             }
@@ -494,7 +494,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             {
                                 drawObject.ShapeParam.Bevel.OffsetTopBevel = false;
                             }
-                            drawObject.BevelObjects.TopBevelAttachedObjects = null;
+                            drawObject.BevelObjects.TopBevelAttachedObjects = [];
                             if (drawObject.BevelObjects.TopBevelAttachedObjects == null)
                             {
                                 drawObject.BevelObjects.TopBevelAttachedObjects = [];
@@ -511,7 +511,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             {
                                 drawObject.ShapeParam.Bevel.OffsetBottomBevel = false;
                             }
-                            drawObject.BevelObjects.BottomBevelAttachedObjects = null;
+                            drawObject.BevelObjects.BottomBevelAttachedObjects = [];
                             if (drawObject.BevelObjects.BottomBevelAttachedObjects == null)
                             {
                                 drawObject.BevelObjects.BottomBevelAttachedObjects = [];
@@ -560,7 +560,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 OffsetInside = bool_3
             };
             OffsetShape offsetShape_ = offsetShape;
-            CloseShapeTool closeShapeTool_1 = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0);
+            CloseShapeTool? closeShapeTool_1 = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0);
             ShapeHelper.BevelOffsetCloseShape(bevelCuttingType_0, ref closeShapeTool_1, offsetShape_, bool_5, bool_6);
             if (closeShapeTool_1 == null)
             {
@@ -589,14 +589,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         closeShapeTool_0.IsTopBevelDirty = true;
                         bevel.OffsetTopBevel = false;
                         drawingObject.BevelObjects.TopBevelObject = null;
-                        drawingObject.BevelObjects.TopBevelAttachedObjects = null;
+                        drawingObject.BevelObjects.TopBevelAttachedObjects = [];
                     }
                     if ((bevel.BottomAngle == 0.0 || bevel.BottomHeight == 0.0) && drawingObject.BevelObjects.BottomBevelObject != null)
                     {
                         closeShapeTool_0.IsBottomBevelDirty = true;
                         bevel.OffsetBottomBevel = false;
                         drawingObject.BevelObjects.BottomBevelObject = null;
-                        drawingObject.BevelObjects.BottomBevelAttachedObjects = null;
+                        drawingObject.BevelObjects.BottomBevelAttachedObjects = [];
                     }
                 }
             }
@@ -656,7 +656,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             CurrentCanvas = wpfcommonCanvas0;
             ArgumentNullException.ThrowIfNull(camshapeTool0);
-            if (!(result = Smethod14(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer, bevelCuttingType0, bool3)))
+            if (!(result = Smethod14(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), bevelCuttingType0, bool3)))
             {
                 return result;
             }
@@ -683,7 +683,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             if (bevelCuttingType_0 == BevelCuttingType.Top)
                             {
                                 idrawObject_0.BevelObjects.TopBevelObject = null;
-                                idrawObject_0.BevelObjects.TopBevelAttachedObjects = null;
+                                idrawObject_0.BevelObjects.TopBevelAttachedObjects = [];
                                 if (idrawObject_0.ShapeParam.Bevel != null)
                                 {
                                     idrawObject_0.ShapeParam.Bevel.OffsetTopBevel = true;
@@ -692,7 +692,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             else if (bevelCuttingType_0 == BevelCuttingType.Bottom)
                             {
                                 idrawObject_0.BevelObjects.BottomBevelObject = null;
-                                idrawObject_0.BevelObjects.BottomBevelAttachedObjects = null;
+                                idrawObject_0.BevelObjects.BottomBevelAttachedObjects = [];
                                 if (idrawObject_0.ShapeParam.Bevel != null)
                                 {
                                     idrawObject_0.ShapeParam.Bevel.OffsetBottomBevel = true;
@@ -752,7 +752,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 Func<IDrawObject, bool>? func = null;
                 string string_0 = enumerator.Current;
-                CloseShapeTool? closeShapeTool = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
+                CloseShapeTool? closeShapeTool = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer();
                 List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
                 func = idrawObject_0 => idrawObject_0.Id == string_0;
                 IDrawObject? drawObject = drawingObjects.FirstOrDefault(func);

@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             {
                 ParticipantCamShapes.ForEach(camshapeTool_0 =>
                 {
-                    camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.RotateShape(degree, referencePoint);
+                    camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().RotateShape(degree, referencePoint);
                 });
                 ParticipantCamShapes.ForEach(camshapeTool_0 =>
                 {
@@ -50,8 +50,8 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             {
                 ParticipantCamShapes.ForEach(camshapeTool_0 =>
                 {
-                    camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.AddOffset(referencePoint);
-                    camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.ForceUpdate();
+                    camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.AddOffset(referencePoint);
+                    camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().ForceUpdate();
                 });
                 ConnectionsList.ForEach(connectionData_0 =>
                 {
@@ -66,7 +66,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             {
                 ParticipantCamShapes.ForEach(camshapeTool_0 =>
                 {
-                    MirrorHelper.MirrorCloseShape(axisForFlip, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, flipType);
+                    MirrorHelper.MirrorCloseShape(axisForFlip, camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), flipType);
                 });
                 ConnectionsList.ForEach(connectionData_0 =>
                 {

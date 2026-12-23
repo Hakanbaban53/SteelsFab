@@ -172,7 +172,7 @@ namespace SteelsCAM.CadCam
             return CommonEnums.eDrawObjectMouseDown.Done;
         }
 
-        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle? strokeStyle, float strokeWidth)
         {
             JointToolParameter.DrawingObjects.ForEach(idrawObject_0 =>
             {

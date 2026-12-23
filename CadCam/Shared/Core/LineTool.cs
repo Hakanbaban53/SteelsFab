@@ -99,7 +99,7 @@ namespace SteelsCAM.CadCam
             return PointToEdit;
         }
 
-        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle? strokeStyle, float strokeWidth)
         {
             Display.DrawLine(target, lineBrush, strokeStyle, strokeWidth, LineParam.StartPoint, LineParam.EndPoint);
         }
@@ -136,7 +136,7 @@ namespace SteelsCAM.CadCam
             return GetPolylinePoints(isAllPoints: false);
         }
 
-        public override IDrawObject Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
+        public override IDrawObject? Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
         {
             LineParameter shapeParam = OffsetHelper.OffsetLine(LineParam, offsetBy, isInsideOffset, closeShape);
             return ShapeFactory.CreateShape(CommonEnums.eShape.Line, shapeParam);

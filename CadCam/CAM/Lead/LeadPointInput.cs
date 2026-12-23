@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public abstract class LeadPointInput(IDrawObject idrawObject1, CAMShapeTool camshapeTool1, List<CAMShapeTool> list1, LeadPointValidityInput leadPointValidityInput1, Func<bool> func1)
+    public abstract class LeadPointInput(IDrawObject? idrawObject1, CAMShapeTool? camshapeTool1, List<CAMShapeTool>? list1, LeadPointValidityInput leadPointValidityInput1, Func<bool>? func1)
     {
         public BevelCutProcessType BevelCutProcess;
 
@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         [field: CompilerGenerated]
-        public CloseShapeTool OriginalSideCloseShape
+        public CloseShapeTool? OriginalSideCloseShape
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         } = leadPointValidityInput1;
 
         [field: CompilerGenerated]
-        public Func<bool> WarnIntersectionAction
+        public Func<bool>? WarnIntersectionAction
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -59,7 +59,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         } = func1;
 
         [field: CompilerGenerated]
-        public List<CAMShapeTool> NestedShapes
+        public List<CAMShapeTool>? NestedShapes
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -67,7 +67,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         } = list1;
 
         [field: CompilerGenerated]
-        public CAMShapeTool TargetCamShape
+        public CAMShapeTool? TargetCamShape
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -75,12 +75,36 @@ namespace SteelsCAM.CadCam.CAM.Lead
         } = camshapeTool1;
 
         [field: CompilerGenerated]
-        public IDrawObject TargetShape
+        public IDrawObject? TargetShape
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
         } = idrawObject1;
+
+        public List<CAMShapeTool> NestedShapesOrEmpty => NestedShapes ?? [];
+
+        internal CAMShapeTool RequireTargetCamShape()
+        {
+            return TargetCamShape ?? throw new InvalidOperationException("The lead input has no target CAM shape.");
+        }
+
+        internal IDrawObject RequireTargetShape()
+        {
+            return TargetShape ?? throw new InvalidOperationException("The lead input has no target drawing object.");
+        }
+
+        internal CloseShapeTool RequireTargetCloseShape()
+        {
+            return TargetShape as CloseShapeTool
+                ?? throw new InvalidOperationException("The lead input target is not a closed shape.");
+        }
+
+        internal CloseShapeTool RequireOriginalSideCloseShape()
+        {
+            return OriginalSideCloseShape
+                ?? throw new InvalidOperationException("The lead input has no original side shape.");
+        }
 
         [field: CompilerGenerated]
         public CommonEnums.TryLeadAt TryLeadAt
@@ -107,7 +131,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         [field: CompilerGenerated]
-        public LeadObjectCuttingDirection LeadObjectCuttingDirection
+        public LeadObjectCuttingDirection? LeadObjectCuttingDirection
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

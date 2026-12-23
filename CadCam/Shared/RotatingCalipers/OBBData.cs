@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam.RotatingCalipers
         }
 
         [field: CompilerGenerated]
-        public List<UnitPoint> ConvexHULL
+        public List<UnitPoint>? ConvexHULL
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

@@ -81,7 +81,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, IBrush lineBrush, IDashStyle strokeStyle, float strokeWidth)
+        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, IBrush lineBrush, IDashStyle? strokeStyle, float strokeWidth)
         {
             RemnantParam.Remnant.DrawShapeDx(target, canvas, lineBrush, strokeStyle, strokeWidth);
         }

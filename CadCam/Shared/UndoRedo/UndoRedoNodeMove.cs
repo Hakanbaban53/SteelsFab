@@ -22,16 +22,16 @@ namespace SteelsCAM.CadCam.UndoRedo
         public bool DoUndo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            return Method0(canvas.DataModel);
+            return Method0(canvas.DataModel, canvas);
         }
 
         public bool DoRedo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            return Method_1(canvas.DataModel);
+            return Method_1(canvas.DataModel, canvas);
         }
 
-        private bool Method0(IModel imodel_0)
+        private bool Method0(IModel imodel_0, ICanvas canvas)
         {
             if (_pointToEdit >= 0)
             {
@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 {
                     if (drawObject is PolygonTool polygonTool)
                     {
-                        polygonTool.OnMouseMove(null, _originalPoint);
+                        polygonTool.OnMouseMove(canvas, _originalPoint);
                     }
                     drawObject.ShapeParam.SetPoint(_pointToEdit, _originalPoint);
                     drawObject.UpdateInRTreeDirect();
@@ -50,7 +50,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             return false;
         }
 
-        private bool Method_1(IModel imodel_0)
+        private bool Method_1(IModel imodel_0, ICanvas canvas)
         {
             if (_pointToEdit >= 0)
             {
@@ -59,7 +59,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 {
                     if (drawObject is PolygonTool polygonTool)
                     {
-                        polygonTool.OnMouseMove(null, _movedPoint);
+                        polygonTool.OnMouseMove(canvas, _movedPoint);
                     }
                     drawObject.ShapeParam.SetPoint(_pointToEdit, _movedPoint);
                     drawObject.UpdateInRTreeDirect();

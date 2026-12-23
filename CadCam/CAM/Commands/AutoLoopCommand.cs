@@ -81,7 +81,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     CAMShapeTool camshapeTool_0 = enumerator.Current;
                     func = cAMShapeTool => cAMShapeTool.UniqueID != camshapeTool_0.UniqueID;
                     List<CAMShapeTool> list_ = [.. camShapes.Where(func)];
-                    CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
+                    CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer();
                     _ = Method_1(wPFCamCanvas, camshapeTool_0, list_, closedShapeOuterLayer, loopSetting);
                 }
             }
@@ -140,12 +140,12 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 if (flag && (topContour != null || bottomContour != null))
                 {
-                    wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(camshapeTool_0.UniqueID, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
+                    wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(camshapeTool_0.UniqueID, camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
                 }
             }
             else
             {
-                wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(camshapeTool_0.UniqueID, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
+                wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(camshapeTool_0.UniqueID, camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
             }
             camshapeTool_0.UpdateMeasurementsAndLocation();
             camshapeTool_0.InvalidateOverlayGeometry();
@@ -166,7 +166,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     CAMShapeTool camshapeTool_0 = enumerator.Current;
                     func = cAMShapeTool => cAMShapeTool.UniqueID != camshapeTool_0.UniqueID;
                     List<CAMShapeTool> list_ = [.. camShapes.Where(func)];
-                    CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
+                    CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer();
                     _ = Method3(wPFCamCanvas, camshapeTool_0, list_, closedShapeOuterLayer, loopSetting);
                 }
             }
@@ -351,7 +351,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             else if (flag6 || flag7)
             {
-                wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(camshapeTool_0.UniqueID, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
+                wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(camshapeTool_0.UniqueID, camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
             }
             camshapeTool_0.UpdateMeasurementsAndLocation();
             camshapeTool_0.InvalidateOverlayGeometry();

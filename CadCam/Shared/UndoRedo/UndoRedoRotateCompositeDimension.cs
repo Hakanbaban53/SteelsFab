@@ -98,7 +98,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 }
                 else
                 {
-                    list.Add(null);
+                    list.Add(new DimensionOwnerDetail(null, []));
                 }
             }
             return list;

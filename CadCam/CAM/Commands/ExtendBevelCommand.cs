@@ -132,7 +132,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private void Method3(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_1, UnitPoint unitPoint_1)
         {
-            if ((camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape != null && Method4(wpfcamCanvas_0, camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape, unitPoint_1, BevelCuttingType.Top)) || (camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape != null && Method4(wpfcamCanvas_0, camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape, unitPoint_1, BevelCuttingType.Bottom)))
+            if ((camshapeTool_1.CAMShapeParam.RequireClosedShapeOuterLayer().TopBevelCloseShape != null && Method4(wpfcamCanvas_0, camshapeTool_1.CAMShapeParam.RequireClosedShapeOuterLayer().TopBevelCloseShape, unitPoint_1, BevelCuttingType.Top)) || (camshapeTool_1.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape != null && Method4(wpfcamCanvas_0, camshapeTool_1.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape, unitPoint_1, BevelCuttingType.Bottom)))
             {
                 return;
             }

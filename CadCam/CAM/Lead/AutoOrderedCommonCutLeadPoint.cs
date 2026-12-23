@@ -39,13 +39,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CuttingDirection = CommonEnums.eRotationDirection.CW;
         }
 
-        internal AutoOrderedCommonCutLeadPoint(bool bool_0, NewLeadPointInput newLeadPointInput_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, List<IDrawObject>? list_0 = null)
+        internal AutoOrderedCommonCutLeadPoint(bool bool_0, NewLeadPointInput newLeadPointInput_0, AutoOrderedCommonCutCloseShapeLeadPoint? autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, List<IDrawObject>? list_0 = null)
             : base(newLeadPointInput_0.GetLeadSettings(), idrawObject_0 is CloseShapeTool closeShapeTool2 && !closeShapeTool2.IsOuterShape)
         {
             mIsSliceCut = bool_0;
             IsLiloPointOnShapeDifferent = true;
-            CloseShapeTool? closeShapeTool = newLeadPointInput_0.TargetShape as CloseShapeTool;
-            CAMShapeTool targetCamShape = newLeadPointInput_0.TargetCamShape;
+            CloseShapeTool closeShapeTool = newLeadPointInput_0.RequireTargetShape() as CloseShapeTool ?? throw new InvalidOperationException("An ordered common-cut lead requires a closed target shape.");
+            CAMShapeTool targetCamShape = newLeadPointInput_0.RequireTargetCamShape();
             bool bool_1 = false;
             IsOuterLead = true;
             CuttingDirection = closeShapeTool.IsOuterShape ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
@@ -68,7 +68,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 throw new LeadPointFailedException();
             }
             SetLeadObject();
-            Tuple<bool, bool> tuple = LeadHelper.Smethod118(autoOrderedCommonCutCloseShapeLeadPoint_0, this, newLeadPointInput_0.NestedShapes, ref bool_1);
+            Tuple<bool, bool> tuple = LeadHelper.Smethod118(autoOrderedCommonCutCloseShapeLeadPoint_0, this, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_1);
             if (!tuple.Item1 || !tuple.Item2)
             {
                 if (!bool_1 || newLeadPointInput_0.WarnIntersectionAction == null)
@@ -87,8 +87,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
         internal AutoOrderedCommonCutLeadPoint(bool bool_0, NewLeadPointInput newLeadPointInput_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0)
         {
             IsLiloPointOnShapeDifferent = true;
-            CloseShapeTool? closeShapeTool = newLeadPointInput_0.TargetShape as CloseShapeTool;
-            CAMShapeTool targetCamShape = newLeadPointInput_0.TargetCamShape;
+            CloseShapeTool closeShapeTool = newLeadPointInput_0.RequireTargetShape() as CloseShapeTool ?? throw new InvalidOperationException("An ordered common-cut lead requires a closed target shape.");
+            CAMShapeTool targetCamShape = newLeadPointInput_0.RequireTargetCamShape();
             bool bool_1 = false;
             IsOuterLead = true;
             CuttingDirection = closeShapeTool.IsOuterShape ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
@@ -110,7 +110,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 throw new LeadPointFailedException();
             }
             SetLeadObject();
-            Tuple<bool, bool> tuple = LeadHelper.Smethod118(autoOrderedCommonCutCloseShapeLeadPoint_0, this, newLeadPointInput_0.NestedShapes, ref bool_1);
+            Tuple<bool, bool> tuple = LeadHelper.Smethod118(autoOrderedCommonCutCloseShapeLeadPoint_0, this, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_1);
             if (!tuple.Item1 || !tuple.Item2)
             {
                 if (!bool_1 || newLeadPointInput_0.WarnIntersectionAction == null)
@@ -131,8 +131,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             mIsSliceCut = true;
             IsLiloPointOnShapeDifferent = true;
-            CloseShapeTool? closeShapeTool = newLeadPointInput_0.TargetShape as CloseShapeTool;
-            CAMShapeTool targetCamShape = newLeadPointInput_0.TargetCamShape;
+            CloseShapeTool closeShapeTool = newLeadPointInput_0.RequireTargetCloseShape();
+            CAMShapeTool targetCamShape = newLeadPointInput_0.RequireTargetCamShape();
             bool bool_ = false;
             CuttingDirection = closeShapeTool.IsOuterShape ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
             OperationMode = CommonEnums.eOperationMode.OpenShape;
@@ -293,7 +293,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                 }
                 SetLeadObject();
-                Tuple<bool, bool> tuple = LeadHelper.Smethod118(autoOrderedCommonCutCloseShapeLeadPoint_0, this, newLeadPointInput_0.NestedShapes, ref bool_);
+                Tuple<bool, bool> tuple = LeadHelper.Smethod118(autoOrderedCommonCutCloseShapeLeadPoint_0, this, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_);
                 if (!tuple.Item1 || !tuple.Item2)
                 {
                     if (!bool_ || newLeadPointInput_0.WarnIntersectionAction == null)
@@ -315,8 +315,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         internal AutoOrderedCommonCutLeadPoint(NewLeadPointInput newLeadPointInput_0, IDrawObject idrawObject_0, bool bool_0 = true)
         {
-            CloseShapeTool? closeShapeTool = newLeadPointInput_0.TargetShape as CloseShapeTool;
-            CAMShapeTool targetCamShape = newLeadPointInput_0.TargetCamShape;
+            CloseShapeTool closeShapeTool = newLeadPointInput_0.RequireTargetCloseShape();
+            CAMShapeTool targetCamShape = newLeadPointInput_0.RequireTargetCamShape();
             CuttingDirection = CommonEnums.eRotationDirection.CW;
             OperationMode = CommonEnums.eOperationMode.OpenShape;
             DrawObjects = [.. closeShapeTool.CloseShapeParam.DrawingObjects.Select(drawObject => drawObject.Clone())];
@@ -335,8 +335,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             mIsSliceCut = bool_0;
             IsLiloPointOnShapeDifferent = true;
-            CloseShapeTool? closeShapeTool = newLeadPointInput_0.TargetShape as CloseShapeTool;
-            CAMShapeTool targetCamShape = newLeadPointInput_0.TargetCamShape;
+            CloseShapeTool closeShapeTool = newLeadPointInput_0.RequireTargetCloseShape();
+            CAMShapeTool targetCamShape = newLeadPointInput_0.RequireTargetCamShape();
             bool bool_1 = false;
             IsOuterLead = true;
             CuttingDirection = closeShapeTool.IsOuterShape ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
@@ -364,17 +364,17 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 if (!Method10(bool_0, this, double_, list_0))
                 {
-                    LeadCuttingDirection = newLeadPointInput_0.LeadObjectCuttingDirection;
+                    SetLeadCuttingDirection(newLeadPointInput_0.LeadObjectCuttingDirection);
                     throw new LeadPointFailedException();
                 }
             }
             else if (!Method27(bool_0, newLeadPointInput_0, this, list_0))
             {
-                LeadCuttingDirection = newLeadPointInput_0.LeadObjectCuttingDirection;
+                SetLeadCuttingDirection(newLeadPointInput_0.LeadObjectCuttingDirection);
                 throw new LeadPointFailedException();
             }
             SetLeadObject();
-            Tuple<bool, bool> tuple = LeadHelper.Smethod118(autoOrderedCommonCutCloseShapeLeadPoint_0, this, newLeadPointInput_0.NestedShapes, ref bool_1);
+            Tuple<bool, bool> tuple = LeadHelper.Smethod118(autoOrderedCommonCutCloseShapeLeadPoint_0, this, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_1);
             if (!tuple.Item1 || !tuple.Item2)
             {
                 if (!bool_1 || newLeadPointInput_0.WarnIntersectionAction == null)
@@ -423,7 +423,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public void GetMovedSlicedCommonCutLeadPoint(NewLeadPointInput newLeadPointInput0, LeadPoint leadPoint0, List<IDrawObject>? list0 = null)
         {
             ArgumentNullException.ThrowIfNull(newLeadPointInput0);
-            CloseShapeTool? closeShapeTool = newLeadPointInput0.TargetShape as CloseShapeTool;
+            CloseShapeTool closeShapeTool = newLeadPointInput0.RequireTargetCloseShape();
             _ = Class208.Smethod_6(newLeadPointInput0.Configuration, bool_0: true);
             ArgumentNullException.ThrowIfNull(leadPoint0);
             DrawObjects = leadPoint0.DrawObjects.CloneWithSameId();
@@ -1605,7 +1605,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         private bool Method27(bool bool_0, NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0, List<IDrawObject>? list_0 = null)
         {
             bool flag = false;
-            List<CAMShapeTool> nestedShapes = newLeadPointInput_0.NestedShapes;
+            List<CAMShapeTool> nestedShapes = newLeadPointInput_0.NestedShapesOrEmpty;
             bool flag2 = list_0 != null && list_0.Count > 0;
             leadPoint_0.IsOuterLead = false;
             leadPoint_0.IsLiloPointOnShapeDifferent = flag2;
@@ -1633,7 +1633,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private bool Method28(NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0)
         {
-            List<CAMShapeTool> nestedShapes = newLeadPointInput_0.NestedShapes;
+            List<CAMShapeTool> nestedShapes = newLeadPointInput_0.NestedShapesOrEmpty;
             leadPoint_0.IsOuterLead = false;
             leadPoint_0.IsLiloPointOnShapeDifferent = false;
             newLeadPointInput_0.CanUseAlternativeLeadSettings = false;
@@ -1657,7 +1657,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private bool Method29(NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0)
         {
-            List<CAMShapeTool> nestedShapes = newLeadPointInput_0.NestedShapes;
+            List<CAMShapeTool> nestedShapes = newLeadPointInput_0.NestedShapesOrEmpty;
             leadPoint_0.IsOuterLead = false;
             leadPoint_0.IsLiloPointOnShapeDifferent = false;
             List<IDrawObject> list = [.. leadPoint_0.DrawObjects];

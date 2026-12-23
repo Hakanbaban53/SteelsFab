@@ -44,10 +44,7 @@ namespace SteelsCAM.CadCam
         {
             IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.PolygonUsingInputDialog, new PolygonParameter(OverlappingPoint, GetToolLength(), 3));
             CalculatePolygonPoints(drawObject.ShapeParam as PolygonParameter);
-            if (drawObject != null)
-            {
-                OuterDrawingObject = drawObject;
-            }
+            OuterDrawingObject = drawObject;
         }
 
         private static void CalculatePolygonPoints(PolygonParameter polygonParameter)

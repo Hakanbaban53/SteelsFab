@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
         public IDrawObject PerformRevert(CAMShapeTool selectedCamshapeToDisconnect, ShapeData shapeData, List<CAMShapeTool> participantCamShapes, LineTool connectionLine1, LineTool connectionLine2)
         {
             ArgumentNullException.ThrowIfNull(selectedCamshapeToDisconnect);
-            List<IDrawObject> list_ = [.. selectedCamshapeToDisconnect.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects];
+            List<IDrawObject> list_ = [.. selectedCamshapeToDisconnect.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects];
             ShapeHelper.ConvertArcToCurve(list_, bool0: true);
             list_ = ShapeHelper.ArrangeShapesInContinuousOrder(list_, CommonEnums.eArc3PDirection.kCW);
             ArgumentNullException.ThrowIfNull(connectionLine1);
@@ -60,8 +60,8 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             {
                 if (!num.Equals(-1) && !num2.Equals(-1))
                 {
-                    List<IDrawObject> objectsBetweenIndexes = ShapeHelper.GetObjectsBetweenIndexes(list_, num, num2);
-                    List<IDrawObject> objectsBetweenIndexes2 = ShapeHelper.GetObjectsBetweenIndexes(list_, num2, num);
+                    List<IDrawObject> objectsBetweenIndexes = ShapeHelper.GetObjectsBetweenIndexes(list_, num, num2) ?? [];
+                    List<IDrawObject> objectsBetweenIndexes2 = ShapeHelper.GetObjectsBetweenIndexes(list_, num2, num) ?? [];
                     if (!objectsBetweenIndexes.IsNullOrEmpty() && !objectsBetweenIndexes2.IsNullOrEmpty())
                     {
                         ArgumentNullException.ThrowIfNull(shapeData);
@@ -94,7 +94,8 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                                 List<IDrawObject>? list2 = Method0(objectsBetweenIndexes, connectionLine1, connectionLine2);
                                 if (list2 != null)
                                 {
-                                    return CloseShapeTool.CreateCloseShapeFromShapes(list2, bool0: false);
+                                    return CloseShapeTool.CreateCloseShapeFromShapes(list2, bool0: false)
+                                        ?? throw new InvalidOperationException("A merged contour must contain drawing objects.");
                                 }
                             }
                             else
@@ -102,7 +103,8 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                                 List<IDrawObject>? list3 = Method0(objectsBetweenIndexes2, connectionLine1, connectionLine2);
                                 if (list3 != null)
                                 {
-                                    return CloseShapeTool.CreateCloseShapeFromShapes(list3, bool0: false);
+                                    return CloseShapeTool.CreateCloseShapeFromShapes(list3, bool0: false)
+                                        ?? throw new InvalidOperationException("A merged contour must contain drawing objects.");
                                 }
                             }
                         }

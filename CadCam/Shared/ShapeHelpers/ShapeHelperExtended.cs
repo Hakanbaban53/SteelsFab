@@ -79,9 +79,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 return camshapeTool0;
             }
             ArgumentNullException.ThrowIfNull(camshapeTool0);
-            CloseShapeTool closeShape = (CloseShapeTool)camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.Clone();
-            CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool0.Offset(double0, isInsideOffset: false, closeShape, canResolveLoops: false);
-            if (cAMShapeTool != null && (bool1 || camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects.Count == cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Count))
+            CloseShapeTool closeShape = (CloseShapeTool)camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer().Clone();
+            if (camshapeTool0.Offset(double0, isInsideOffset: false, closeShape, canResolveLoops: false) is CAMShapeTool cAMShapeTool && (bool1 || camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects.Count == cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Count))
             {
                 cAMShapeTool.Data = camshapeTool0.Data;
                 cAMShapeTool.DrawingFillColor = camshapeTool0.DrawingFillColor;
@@ -100,9 +99,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 return camshapeTool0;
             }
             ArgumentNullException.ThrowIfNull(camshapeTool0);
-            CloseShapeTool closeShapeTool_ = (CloseShapeTool)camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.Clone();
-            CAMShapeTool cAMShapeTool = (CAMShapeTool)CAMShapeToolOffsetTestAlgo(camshapeTool0, double0, bool0, closeShapeTool_, bool1: true);
-            if (cAMShapeTool == null)
+            CloseShapeTool closeShapeTool_ = (CloseShapeTool)camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer().Clone();
+            if (CAMShapeToolOffsetTestAlgo(camshapeTool0, double0, bool0, closeShapeTool_, bool1: true) is not CAMShapeTool cAMShapeTool)
             {
                 bool1 = false;
                 return camshapeTool0;
@@ -120,9 +118,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 return camshapeTool0;
             }
             ArgumentNullException.ThrowIfNull(camshapeTool0);
-            CloseShapeTool closeShapeTool_ = (CloseShapeTool)camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.Clone();
-            CAMShapeTool cAMShapeTool = (CAMShapeTool)CAMShapeToolOffsetTestAlgo(camshapeTool0, double0, bool0: false, closeShapeTool_, bool1: false);
-            if (cAMShapeTool == null)
+            CloseShapeTool closeShapeTool_ = (CloseShapeTool)camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer().Clone();
+            if (CAMShapeToolOffsetTestAlgo(camshapeTool0, double0, bool0: false, closeShapeTool_, bool1: false) is not CAMShapeTool cAMShapeTool)
             {
                 bool0 = false;
                 return camshapeTool0;
@@ -132,10 +129,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return cAMShapeTool;
         }
 
-        public static IDrawObject CAMShapeToolOffsetTestAlgo(CAMShapeTool camshapeTool0, double double0, bool bool0, CloseShapeTool closeShapeTool0, bool bool1)
+        public static IDrawObject? CAMShapeToolOffsetTestAlgo(CAMShapeTool camshapeTool0, double double0, bool bool0, CloseShapeTool closeShapeTool0, bool bool1)
         {
-            CloseShapeTool closeShapeTool = (CloseShapeTool)CloseShapeOffsetTestAlgo(double0, bool0, closeShapeTool0, bool1);
-            if (closeShapeTool == null)
+            if (CloseShapeOffsetTestAlgo(double0, bool0, closeShapeTool0, bool1) is not CloseShapeTool closeShapeTool)
             {
                 return null;
             }
@@ -147,10 +143,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 CloseShapeTool closeShapeTool2 = camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects[i];
                 closeShapeTool2.IsOuterShape = camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects.Count > 1 && camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects[i].IsOuterShape;
                 CloseShapeTool closeShapeTool_1 = (CloseShapeTool)closeShapeTool2.Clone();
-                IDrawObject drawObject = CloseShapeOffsetTestAlgo(double0, bool_2, closeShapeTool_1, bool1);
-                if (drawObject != null)
+                if (CloseShapeOffsetTestAlgo(double0, bool_2, closeShapeTool_1, bool1) is CloseShapeTool drawObject)
                 {
-                    CAMShapeTool cAMShapeTool = new((drawObject as CloseShapeTool).CloseShapeParam.DrawingObjects);
+                    CAMShapeTool cAMShapeTool = new(drawObject.CloseShapeParam.DrawingObjects);
                     if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
                     {
                         list.Add((CloseShapeTool)drawObject);
@@ -161,7 +156,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             cAMShapeTool2.Id = camshapeTool0.Id;
             cAMShapeTool2.UniqueID = camshapeTool0.UniqueID;
             CAMShapeTool cAMShapeTool3 = (CAMShapeTool)cAMShapeTool2.Clone();
-            List<CloseShapeTool> list2 = [cAMShapeTool3.CAMShapeParam.ClosedShapeOuterLayer];
+            List<CloseShapeTool> list2 = [cAMShapeTool3.CAMShapeParam.RequireClosedShapeOuterLayer()];
             List<CloseShapeTool> list3 = list2;
             list3.AddRange([.. cAMShapeTool3.CAMShapeParam.ClosedShapeInnerObjects]);
             CAMShapeTool? cAMShapeTool4 = Smethod0(list3, cAMShapeTool3.CAMShapeParam.MarkingShapes, cAMShapeTool3.CAMShapeParam.OpenShapes);
@@ -189,7 +184,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return result;
         }
 
-        public static IDrawObject CloseShapeOffsetTestAlgo(double double0, bool bool0, CloseShapeTool closeShapeTool0, bool bool1)
+        public static IDrawObject? CloseShapeOffsetTestAlgo(double double0, bool bool0, CloseShapeTool closeShapeTool0, bool bool1)
         {
             ArgumentNullException.ThrowIfNull(closeShapeTool0);
             if (!Smethod1(double0, bool0, closeShapeTool0, bool1))
@@ -212,7 +207,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 CanResolveLoop = bool_2
             };
             OffsetShape offsetShape_ = offsetShape;
-            CloseShapeTool closeShapeTool_1 = (CloseShapeTool)closeShapeTool_0.Clone();
+            CloseShapeTool? closeShapeTool_1 = (CloseShapeTool)closeShapeTool_0.Clone();
             OffsetCloseShape(ref closeShapeTool_1, offsetShape_);
             if (closeShapeTool_1 != null)
             {
@@ -1187,7 +1182,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return num < num2;
         }
 
-        public static void OffsetCloseShape(ref CloseShapeTool closeShapeTool0, OffsetShape offsetShape0)
+        public static void OffsetCloseShape(ref CloseShapeTool? closeShapeTool0, OffsetShape offsetShape0)
         {
             ArgumentNullException.ThrowIfNull(offsetShape0);
             double offsetBy = offsetShape0.OffsetBy;
@@ -1196,7 +1191,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             _ = closeShapeTool0.BoundingBox;
             if (closeShapeTool0.CloseShapeParam.DrawingObjects.Count == 1 && closeShapeTool0.CloseShapeParam.DrawingObjects[0].IsCloseShape && closeShapeTool0.CloseShapeParam.DrawingObjects[0].ObjectType != CommonEnums.eShape.Rectangle)
             {
-                IDrawObject drawObject = closeShapeTool0.CloseShapeParam.DrawingObjects[0].Offset(offsetBy, offsetInside, closeShapeTool0);
+                IDrawObject? drawObject = closeShapeTool0.CloseShapeParam.DrawingObjects[0].Offset(offsetBy, offsetInside, closeShapeTool0);
                 if (drawObject == null)
                 {
                     closeShapeTool0 = null;
@@ -1320,7 +1315,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 list3.Add(list_[j].Clone());
             }
-            closeShapeTool0 = CloseShapeTool.CreateCloseShapeFromShapes([.. list_]);
+            closeShapeTool0 = CloseShapeTool.CreateCloseShapeFromShapes([.. list_])
+                ?? throw new InvalidOperationException("The offset contour must contain drawing objects.");
             for (int k = 0; k < list_.Count; k++)
             {
                 switch (list_[k].ObjectType)

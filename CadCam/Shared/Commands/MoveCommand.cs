@@ -74,7 +74,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             }
         }
 
-        private CommonCanvas wpfcommonCanvas_1;
+        private CommonCanvas? wpfcommonCanvas_1;
 
         private UcDrawingInputControlBase? ucDrawingInputControlBase_0;
 
@@ -121,7 +121,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
         public override CommonCanvas CurrentCanvas
         {
-            get => wpfcommonCanvas_1;
+            get => wpfcommonCanvas_1 ?? throw new InvalidOperationException("The move command is not attached to a canvas.");
             set
             {
                 wpfcommonCanvas_1 = value;
@@ -621,8 +621,11 @@ namespace SteelsCAM.CadCam.Shared.Commands
             List<CAMShapeTool> copyOfCAMShapes = CurrentCanvas.MCommandHelper.CopyOfCAMShapes;
             _ = CommandParam.MousePoint;
             double rotationAngle = CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle;
-            RotationHelper.RotateParts(CurrentCanvas as CamCanvas, shadowCopyOfCAMShapes, rotationAngle, unitPoint_1, bool0: false);
-            RotationHelper.RotateParts(CurrentCanvas as CamCanvas, copyOfCAMShapes, rotationAngle, unitPoint_2, bool0: false);
+            if (CurrentCanvas is CamCanvas camCanvas)
+            {
+                RotationHelper.RotateParts(camCanvas, shadowCopyOfCAMShapes, rotationAngle, unitPoint_1, bool0: false);
+                RotationHelper.RotateParts(camCanvas, copyOfCAMShapes, rotationAngle, unitPoint_2, bool0: false);
+            }
         }
 
         private void Method5()
@@ -675,17 +678,22 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 bool flag = CurrentCanvas.MCommandHelper.HandleMouseDownForMoveCAMShapesAcrossSheetsExtended(ref unitPoint_8, ParentCommandType, CrossSheetCommandHelper, wPFCamCanvas);
                 if (CrossSheetCommandHelper.OperationStatus == CrossSheetCommands.Status.Completed)
                 {
-                    if (!SheetHelper.LoadSheet(CrossSheetCommandHelper.OriginSheetName, out SheetInfo sheetInfo_0))
+                    if (!SheetHelper.LoadSheet(CrossSheetCommandHelper.OriginSheetName, out SheetInfo? sheetInfo_0))
                     {
                         return;
                     }
-                    List<CAMShapeTool> allCamShapes = sheetInfo_0.GetAllCamShapes();
+                    List<CAMShapeTool> allCamShapes = sheetInfo_0.GetAllCamShapes() ?? [];
                     foreach (CAMShapeTool camshapeTool_0 in CrossSheetCommandHelper.Shapes)
                     {
                         _ = allCamShapes.RemoveAll(cAMShapeTool => cAMShapeTool.UniqueID == camshapeTool_0.UniqueID);
                     }
-                    sheetInfo_0.ActiveLayer.DeleteAll();
-                    allCamShapes.ForEach(sheetInfo_0.ActiveLayer.AddObject);
+                    if (sheetInfo_0.ActiveLayer is not { } activeLayer)
+                    {
+                        return;
+                    }
+
+                    activeLayer.DeleteAll();
+                    allCamShapes.ForEach(activeLayer.AddObject);
                     _ = SheetHelper.SaveSheet(sheetInfo_0);
                     CrossSheetCommandHelper = null;
                 }
@@ -717,18 +725,18 @@ namespace SteelsCAM.CadCam.Shared.Commands
                             CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Method_1();
                             tempCamLayerGeometry.UpdateGeometry();
                         }
-                        eventHandler_0?.Invoke(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, null);
+                        eventHandler_0?.Invoke(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, EventArgs.Empty);
                     }
                     else
                     {
                         if (ParentCommandType == CommonEnums.eCommandType.GroupObjects)
                         {
-                            eventHandler_1?.Invoke(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, null);
+                            eventHandler_1?.Invoke(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, EventArgs.Empty);
                             return;
                         }
                         if (ParentCommandType == CommonEnums.eCommandType.ConnectObjects)
                         {
-                            eventHandler_3?.Invoke(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, null);
+                            eventHandler_3?.Invoke(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, EventArgs.Empty);
                             return;
                         }
                         if (ParentCommandType == CommonEnums.eCommandType.Move)
@@ -743,9 +751,9 @@ namespace SteelsCAM.CadCam.Shared.Commands
                             try
                             {
                                 CAMShapeTool camshapeTool_1 = (CAMShapeTool)selectedObject;
-                                if (camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer.IsSelected)
+                                if (camshapeTool_1.CAMShapeParam.RequireClosedShapeOuterLayer().IsSelected)
                                 {
-                                    wPFCamCanvas.ToolPath.RemoveAll(leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.CamShape.CAMShapeParam.ClosedShapeOuterLayer.IsSelected && leadPoint_0.CamShape.CAMShapeParam.ClosedShapeOuterLayer.Id == camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer.Id);
+                                    wPFCamCanvas.ToolPath.RemoveAll(leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer().IsSelected && leadPoint_0.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer().Id == camshapeTool_1.CAMShapeParam.RequireClosedShapeOuterLayer().Id);
                                 }
                             }
                             catch (Exception exception_)

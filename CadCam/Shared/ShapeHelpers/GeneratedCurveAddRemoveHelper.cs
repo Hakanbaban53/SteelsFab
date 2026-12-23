@@ -10,7 +10,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         public static void AddGeneratedCurves(CAMShapeTool camshapeTool0, double double1)
         {
             ArgumentNullException.ThrowIfNull(camshapeTool0);
-            AddGeneratedCurves(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer, double1);
+            AddGeneratedCurves(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), double1);
             camshapeTool0.InvalidateOverlayGeometry();
         }
 
@@ -37,7 +37,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 ShapeHelper.ReverseShapes(ref list_);
             }
             List<IDrawObject> list_2 = list_.CloneWithSameId();
-            CloseShapeTool closeShapeTool_1 = CloseShapeTool.CreateCloseShapeFromShapes(list_2);
+            CloseShapeTool closeShapeTool_1 = CloseShapeTool.CreateCloseShapeFromShapes(list_2)
+                ?? throw new InvalidOperationException("Generated curve source must not be empty.");
             List<IDrawObject> list = list_.CloneWithSameId();
             InsertGeneratedCurves(list_, list, closeShapeTool_1, eArc3PDirection, double1);
             if (list == null || list.Count <= 0)
@@ -85,7 +86,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 ShapeHelper.ReverseShapes(ref list_);
             }
             List<IDrawObject> list_2 = list_.CloneWithSameId();
-            CloseShapeTool closeShapeTool_1 = CloseShapeTool.CreateCloseShapeFromShapes(list_2);
+            CloseShapeTool closeShapeTool_1 = CloseShapeTool.CreateCloseShapeFromShapes(list_2)
+                ?? throw new InvalidOperationException("Generated curve source must not be empty.");
             List<IDrawObject> list = list_.CloneWithSameId();
             List<IDrawObject> collection = list_.CloneWithSameId();
             _ = list_.RemoveAll(drawObject9 => drawObject9.ShapeParam.IsReplacementObject);
@@ -250,7 +252,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         public static void RemoveGeneratedCurves(CAMShapeTool camshapeTool0)
         {
             ArgumentNullException.ThrowIfNull(camshapeTool0);
-            RemoveGeneratedCurves(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
+            RemoveGeneratedCurves(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer());
             camshapeTool0.InvalidateOverlayGeometry();
         }
 

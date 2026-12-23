@@ -192,12 +192,12 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 return;
             }
-            if (BevelShapeHelper.HasBevelCloseShape(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, BevelCuttingType.Top))
+            if (BevelShapeHelper.HasBevelCloseShape(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), BevelCuttingType.Top))
             {
-                Method3(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, int_1, camshapeTool_0.UniqueID, bool_3);
+                Method3(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), int_1, camshapeTool_0.UniqueID, bool_3);
                 BevelOffset.CurrentCanvas = CurrentCanvas;
-                _ = BevelOffset.Smethod_0(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, bool_3: false, camshapeTool_0.UniqueID, bool_4: true);
-                camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.SetTopBevelCloseShape();
+                _ = BevelOffset.Smethod_0(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), bool_3: false, camshapeTool_0.UniqueID, bool_4: true);
+                camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().SetTopBevelCloseShape();
             }
             foreach (CloseShapeTool closedShapeInnerObject in camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects)
             {
@@ -217,12 +217,12 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 return;
             }
-            if (BevelShapeHelper.HasBevelCloseShape(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, BevelCuttingType.Bottom))
+            if (BevelShapeHelper.HasBevelCloseShape(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), BevelCuttingType.Bottom))
             {
-                Method3(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, int_1, camshapeTool_0.UniqueID);
+                Method3(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), int_1, camshapeTool_0.UniqueID);
                 BevelOffset.CurrentCanvas = CurrentCanvas;
-                _ = BevelOffset.Smethod_0(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, bool_3: false, camshapeTool_0.UniqueID, bool_4: true);
-                camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.SetBottomBevelCloseShape();
+                _ = BevelOffset.Smethod_0(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), bool_3: false, camshapeTool_0.UniqueID, bool_4: true);
+                camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().SetBottomBevelCloseShape();
             }
             foreach (CloseShapeTool closedShapeInnerObject in camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects)
             {
@@ -305,7 +305,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         idrawObject_0.ShapeParam.Bevel.TopAngle = 0.0;
                         idrawObject_0.ShapeParam.Bevel.TopHeight = 0.0;
                         idrawObject_0.BevelObjects.TopBevelObject = null;
-                        idrawObject_0.BevelObjects.TopBevelAttachedObjects = null;
+                        idrawObject_0.BevelObjects.TopBevelAttachedObjects = [];
                         if (idrawObject_0.ShapeParam.Bevel.BottomAngle != 0.0 && idrawObject_0.ShapeParam.Bevel.BottomHeight != 0.0)
                         {
                             if (flag2)
@@ -316,7 +316,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         else
                         {
                             idrawObject_0.BevelObjects.BottomBevelObject = null;
-                            idrawObject_0.BevelObjects.BottomBevelAttachedObjects = null;
+                            idrawObject_0.BevelObjects.BottomBevelAttachedObjects = [];
                             idrawObject_0.BevelOperationMode = CommonEnums.BevelOperationMode.Normal;
                         }
                         break;
@@ -332,7 +332,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         idrawObject_0.ShapeParam.Bevel.BottomAngle = 0.0;
                         idrawObject_0.ShapeParam.Bevel.BottomHeight = 0.0;
                         idrawObject_0.BevelObjects.BottomBevelObject = null;
-                        idrawObject_0.BevelObjects.BottomBevelAttachedObjects = null;
+                        idrawObject_0.BevelObjects.BottomBevelAttachedObjects = [];
                         if (idrawObject_0.ShapeParam.Bevel.TopAngle != 0.0 && idrawObject_0.ShapeParam.Bevel.TopHeight != 0.0)
                         {
                             if (flag)
@@ -343,7 +343,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         else
                         {
                             idrawObject_0.BevelObjects.TopBevelObject = null;
-                            idrawObject_0.BevelObjects.TopBevelAttachedObjects = null;
+                            idrawObject_0.BevelObjects.TopBevelAttachedObjects = [];
                             idrawObject_0.BevelOperationMode = CommonEnums.BevelOperationMode.Normal;
                         }
                         break;
@@ -356,9 +356,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     idrawObject_0.ShapeParam.Bevel.BottomAngle = 0.0;
                     idrawObject_0.ShapeParam.Bevel.BottomHeight = 0.0;
                     idrawObject_0.BevelObjects.TopBevelObject = null;
-                    idrawObject_0.BevelObjects.TopBevelAttachedObjects = null;
+                    idrawObject_0.BevelObjects.TopBevelAttachedObjects = [];
                     idrawObject_0.BevelObjects.BottomBevelObject = null;
-                    idrawObject_0.BevelObjects.BottomBevelAttachedObjects = null;
+                    idrawObject_0.BevelObjects.BottomBevelAttachedObjects = [];
                     idrawObject_0.BevelOperationMode = CommonEnums.BevelOperationMode.Normal;
                     break;
                 default:
@@ -424,7 +424,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         }
                         if (idrawObject_0.BevelObjects.TopBevelAttachedObjects == null)
                         {
-                            item.BevelObjects.TopBevelAttachedObjects = null;
+                            item.BevelObjects.TopBevelAttachedObjects = [];
                         }
                         break;
                     case 2:
@@ -442,7 +442,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         }
                         if (idrawObject_0.BevelObjects.BottomBevelAttachedObjects == null)
                         {
-                            item.BevelObjects.BottomBevelAttachedObjects = null;
+                            item.BevelObjects.BottomBevelAttachedObjects = [];
                         }
                         break;
                     case 3:
@@ -460,7 +460,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         }
                         if (idrawObject_0.BevelObjects.TopBevelAttachedObjects == null)
                         {
-                            item.BevelObjects.TopBevelAttachedObjects = null;
+                            item.BevelObjects.TopBevelAttachedObjects = [];
                         }
                         if (idrawObject_0.BevelObjects.BottomBevelObject == null && item.BevelObjects.BottomBevelObject != null)
                         {
@@ -476,7 +476,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         }
                         if (idrawObject_0.BevelObjects.BottomBevelAttachedObjects == null)
                         {
-                            item.BevelObjects.BottomBevelAttachedObjects = null;
+                            item.BevelObjects.BottomBevelAttachedObjects = [];
                         }
                         break;
                     default:
@@ -691,7 +691,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         {
             try
             {
-                Method7(wpfcamCanvas_0, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, int_1);
+                Method7(wpfcamCanvas_0, camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), int_1);
                 foreach (CloseShapeTool closedShapeInnerObject in camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects)
                 {
                     Method7(wpfcamCanvas_0, closedShapeInnerObject, int_1);
@@ -750,9 +750,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
         private void Method13(CAMShapeTool camshapeTool_0)
         {
             BevelShapeHelper.EnableSideCutting(camshapeTool_0);
-            if (BevelShapeHelper.HasBevelParameters(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer))
+            if (BevelShapeHelper.HasBevelParameters(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer()))
             {
-                if (LoopHelper.HasLoops(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer))
+                if (LoopHelper.HasLoops(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer()))
                 {
                     LoopHelper.CreateLoopsAutomaticOnBevelOperation(CurrentCanvas, camshapeTool_0);
                 }
@@ -760,20 +760,20 @@ namespace SteelsCAM.CadCam.CAM.Commands
             else
             {
                 bool flag;
-                if (flag = LoopHelper.HasLoops(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer))
+                if (flag = LoopHelper.HasLoops(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer()))
                 {
-                    ShapeHelper.ConvertArcToCurve(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects, bool0: true);
-                    _ = LoopHelper.DeleteLoopsAutomatic(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer);
+                    ShapeHelper.ConvertArcToCurve(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects, bool0: true);
+                    _ = LoopHelper.DeleteLoopsAutomatic(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer());
                 }
-                GeneratedCurveAddRemoveHelper.AddGeneratedCurvesExtended(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, CurrentCanvas.ConfigurationSettings.CuttingOffset);
-                BevelShapeHelper.Smethod21(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer);
+                GeneratedCurveAddRemoveHelper.AddGeneratedCurvesExtended(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), CurrentCanvas.ConfigurationSettings.CuttingOffset);
+                BevelShapeHelper.Smethod21(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer());
                 if (flag)
                 {
                     LoopSetting loopSetting = Configuration.GetConfiguration().LoopSetting;
                     List<CAMShapeTool> list_ = [.. from cAMShapeTool in (CurrentCanvas as CamCanvas).GetCamShapes()
                                                 where cAMShapeTool.UniqueID != camshapeTool_0.UniqueID
                                                 select cAMShapeTool];
-                    CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
+                    CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer();
                     List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closedShapeOuterLayer.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool0: true);
                     closedShapeOuterLayer.CloseShapeParam.DrawingObjects.Clear();
                     closedShapeOuterLayer.CloseShapeParam.DrawingObjects.AddRange(collection);
@@ -993,7 +993,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         _ = new List<IDrawObject>();
                         Dictionary<CloseShapeTool, List<string>>? dictionary = [];
                         _ = value.Select(keyValuePair_0 => keyValuePair_0.Value).ToList();
-                        List<CloseShapeTool> list2 = [cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer];
+                        List<CloseShapeTool> list2 = [cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer()];
                         List<CloseShapeTool> list_1 = list2;
                         dictionary = Method23(list_1, value);
                         if (dictionary.Count > 0 && Method19(cAMShapeTool.UniqueID, dictionary, int_2, wpfcamCanvas_0))

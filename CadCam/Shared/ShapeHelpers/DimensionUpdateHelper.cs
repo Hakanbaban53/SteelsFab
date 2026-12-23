@@ -228,7 +228,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     continue;
                 }
                 CAMShapeTool? cAMShapeTool = item as CAMShapeTool;
-                foreach (IDrawObject drawingObject in cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects)
+                foreach (IDrawObject drawingObject in cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects)
                 {
                     list.Add(drawingObject);
                 }

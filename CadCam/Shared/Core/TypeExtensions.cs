@@ -300,7 +300,7 @@ namespace SteelsCAM.CadCam
             CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool0.Clone();
             cAMShapeTool.Id = camshapeTool0.Id;
             cAMShapeTool.UniqueID = camshapeTool0.UniqueID;
-            CloseShapeTool closedShapeOuterLayer = camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.CloneWithSameId(bool0: true);
+            CloseShapeTool closedShapeOuterLayer = camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer().CloneWithSameId(bool0: true);
             cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer = closedShapeOuterLayer;
             for (int i = 0; i < camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects.Count; i++)
             {

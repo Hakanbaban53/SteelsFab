@@ -25,9 +25,13 @@ namespace SteelsCAM.CadCam.CAM.ImportExport
             if (OperationMode == CommonEnums.eOperationMode.Marking)
             {
                 List<CloseShapeTool> markingShapes = MarkingHelper.GetMarkingShapes(DrawingShapes);
+                if (markingShapes.Count == 0)
+                {
+                    return markingShapes;
+                }
                 CloseShapeTool originalDrawObject = markingShapes.Count > 1
                     ? markingShapes.OrderByDescending(closeShapeTool_0 => closeShapeTool_0.GetNetArea()).First()
-                    : (markingShapes.Count != 1) ? CloseShapeTool.CreateCloseShapeFromShapes(DrawingShapes) : markingShapes.First();
+                    : markingShapes[0];
                 LeadInOutPoint.OriginalDrawObject = originalDrawObject;
                 return markingShapes;
             }
@@ -39,26 +43,33 @@ namespace SteelsCAM.CadCam.CAM.ImportExport
             if (OperationMode == CommonEnums.eOperationMode.OpenShape)
             {
                 List<CloseShapeTool> openShapes = OpenShapeHelper.GetOpenShapes(DrawingShapes);
+                if (openShapes.Count == 0)
+                {
+                    return openShapes;
+                }
                 CloseShapeTool originalDrawObject = openShapes.Count > 1
                     ? openShapes.OrderByDescending(closeShapeTool_0 => closeShapeTool_0.GetNetArea()).First()
-                    : (openShapes.Count != 1) ? CloseShapeTool.CreateCloseShapeFromShapes(DrawingShapes) : openShapes.First();
+                    : openShapes[0];
                 LeadInOutPoint.OriginalDrawObject = originalDrawObject;
                 return openShapes;
             }
             return [];
         }
 
-        internal CloseShapeTool GetCloseShape()
+        internal CloseShapeTool? GetCloseShape()
         {
             if (OperationMode == CommonEnums.eOperationMode.Marking)
             {
                 return MarkingHelper.GetConnectedShapes(DrawingShapes, CommonConstants.CheckCloseShapeTolerance).Last();
             }
             List<CloseShapeTool> closedShape = CloseShapeTool.GetClosedShape(DrawingShapes, CommonConstants.CheckCloseShapeTolerance, bool0: false, bool1: false);
-            CloseShapeTool closeShapeTool = closedShape.Count > 1
+            CloseShapeTool? closeShapeTool = closedShape.Count > 1
                 ? closedShape.OrderByDescending(closeShapeTool_0 => closeShapeTool_0.GetNetArea()).First()
                 : (closedShape.Count != 1) ? CloseShapeTool.CreateCloseShapeFromShapes(DrawingShapes) : closedShape.First();
-            LeadInOutPoint.OriginalDrawObject = closeShapeTool;
+            if (closeShapeTool is not null)
+            {
+                LeadInOutPoint.OriginalDrawObject = closeShapeTool;
+            }
             return closeShapeTool;
         }
 

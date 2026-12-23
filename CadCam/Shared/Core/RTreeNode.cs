@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public IDrawObject Data
+        public IDrawObject? Data
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -52,7 +52,7 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        public RTreeNode(IDrawObject idrawObject1, Envelope envelope1)
+        public RTreeNode(IDrawObject? idrawObject1, Envelope envelope1)
         {
             Data = idrawObject1;
             if (Data != null)

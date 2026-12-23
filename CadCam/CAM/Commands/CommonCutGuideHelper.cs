@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
 
             Reset();
-            CAMShapeTool? part = list0.FirstOrDefault(candidate => candidate.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint0));
+            CAMShapeTool? part = list0.FirstOrDefault(candidate => candidate.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint0));
             if (part != null)
             {
                 CommonCutCombination = new CommonCutCombination { SelectedCamShape = part };
@@ -55,7 +55,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 SetHandCursor(wpfcommonCanvas0);
             }
-            else if (!part.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint0))
+            else if (!part.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint0))
             {
                 ClearPreview(wpfcommonCanvas0, selection);
                 return selection;
@@ -130,7 +130,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private static void UpdatePreview(CommonCanvas canvas, CommonCutCombination selection, CAMShapeTool part, UnitPoint point, bool onArrow)
         {
-            CloseShapeTool contour = part.CAMShapeParam.ClosedShapeOuterLayer;
+            CloseShapeTool contour = part.CAMShapeParam.RequireClosedShapeOuterLayer();
             int index = ShapeFinder.Smethod8(contour, point, canvas.MCoOrdinateSystem.GetHitWidth());
             if (index < 0)
             {
@@ -207,7 +207,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
 
                 ManualNestingCollisionResult collision = ShapeIntersectionRemovalHelper.ManualNestingInsideCloseShapeIntersects(
-                    searchArea, candidate.CAMShapeParam.ClosedShapeOuterLayer);
+                    searchArea, candidate.CAMShapeParam.RequireClosedShapeOuterLayer());
                 if (collision.IntersectionResult is IntersectionDetectionHelper.IntersectionResult.Intersection
                     or IntersectionDetectionHelper.IntersectionResult.IsInside)
                 {
@@ -271,12 +271,12 @@ namespace SteelsCAM.CadCam.CAM.Commands
             double double_ = 1.0 * CommonConstants.MMScan;
             UnitPoint unitPoint = LineHelper.LineMidpoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint);
             UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(lineTool_0.LineParam.Angle + 90.0), double_, bool0: false);
-            if (camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint_))
+            if (camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint_))
             {
                 return LineHelper.LineAngle(unitPoint_, unitPoint);
             }
             unitPoint_ = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(lineTool_0.LineParam.Angle - 90.0), double_, bool0: false);
-            return camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint_)
+            return camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint_)
                 ? LineHelper.LineAngle(unitPoint_, unitPoint)
                 : result;
         }
@@ -294,7 +294,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             List<GuideIntersection> intersections = [];
             foreach (CAMShapeTool part in candidates)
             {
-                foreach (IDrawObject edge in part.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects)
+                foreach (IDrawObject edge in part.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects)
                 {
                     UnitPoint first = UnitPoint.Empty;
                     UnitPoint second = UnitPoint.Empty;

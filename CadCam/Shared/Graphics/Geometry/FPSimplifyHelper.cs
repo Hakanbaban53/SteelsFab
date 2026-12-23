@@ -46,7 +46,7 @@ namespace SteelsCAM.CadCam.CAMHelper
             return PolyLineTool.GetPolyLine([.. vertices.ConvertAll(vector2_0 => new UnitPoint(vector2_0.X, vector2_0.Y))]);
         }
 
-        public static CloseShapeTool Simplify(CloseShapeTool closeShapeTool0, float float0)
+        public static CloseShapeTool? Simplify(CloseShapeTool closeShapeTool0, float float0)
         {
             List<IDrawObject> list = [];
             List<IDrawObject> list2 = [];

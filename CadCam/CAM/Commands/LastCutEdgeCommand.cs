@@ -282,7 +282,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             return true;
         }
 
-        private bool Method8(CamCanvas wpfcamCanvas_0, bool bool_3, UnitPoint unitPoint_1, out Class1029 class1029_0)
+        private bool Method8(CamCanvas wpfcamCanvas_0, bool bool_3, UnitPoint unitPoint_1, out Class1029? class1029_0)
         {
             class1029_0 = null;
             bool flag = false;
@@ -661,7 +661,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         int int32_ = class1029_0.Int32_0;
                         if (closeShapeTool_.IsOuterShape)
                         {
-                            List<CloseShapeTool> list = [cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer];
+                            List<CloseShapeTool> list = [cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer()];
                             List<CloseShapeTool> list_4 = list;
                             Method11(wpfcamCanvas_, list_4, int32_);
                         }

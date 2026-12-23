@@ -135,18 +135,20 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
         private void Method3(CommonEnums.eFlipType eFlipType_1)
         {
-            if (ManualNesting.CurrentShape == null)
+            if (ManualNesting.CurrentShape is not { } currentShape)
             {
                 Method6(eFlipType_1);
                 return;
             }
-            CanvasCommandHelper.MoveExceptOuter(ManualNesting.CurrentShapeShadow, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
-            CanvasCommandHelper.MoveExceptOuter(ManualNesting.CurrentShape, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
-            Method7([ManualNesting.CurrentShape], eFlipType_1);
-            Method7([ManualNesting.CurrentShapeShadow], eFlipType_1);
-            UnitPoint offSet = ManualNesting.CurrentShapeShadow.BoundingBoxCenter - RectangleHelper.RectangleCenterPoint(ManualNesting.CurrentShapeOffsetted.BoundingBox);
-            ManualNesting.CurrentShapeOffsetted.Move(offSet);
-            ManualNesting.CurrentShapeOffsetted.UpdateMeasurementsAndLocation();
+            CAMShapeTool currentShapeShadow = ManualNesting.RequireCurrentShapeShadow();
+            CloseShapeTool currentShapeOffsetted = ManualNesting.RequireCurrentShapeOffsetted();
+            CanvasCommandHelper.MoveExceptOuter(currentShapeShadow, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
+            CanvasCommandHelper.MoveExceptOuter(currentShape, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
+            Method7([currentShape], eFlipType_1);
+            Method7([currentShapeShadow], eFlipType_1);
+            UnitPoint offSet = currentShapeShadow.BoundingBoxCenter - RectangleHelper.RectangleCenterPoint(currentShapeOffsetted.BoundingBox);
+            currentShapeOffsetted.Move(offSet);
+            currentShapeOffsetted.UpdateMeasurementsAndLocation();
         }
 
         private void Method4(CommonEnums.eFlipType eFlipType_1)
@@ -191,7 +193,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             list.ForEach(camshapeTool_0 =>
             {
                 bool flag;
-                if ((flag = !list_0.Contains(camshapeTool_0.CommoncutGroupId)) && camshapeTool_0.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && !CutEdgeNotCutEdgeHelper.Smethod_3(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer))
+                if ((flag = !list_0.Contains(camshapeTool_0.CommoncutGroupId)) && camshapeTool_0.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && !CutEdgeNotCutEdgeHelper.Smethod_3(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer()))
                 {
                     list_0.Add(camshapeTool_0.CommoncutGroupId);
                 }

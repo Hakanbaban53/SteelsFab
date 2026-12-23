@@ -104,7 +104,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         private static CloseShapeTool? FindContour(CAMShapeTool part, string contourId)
         {
             CAMShapeParameter shape = part.CAMShapeParam;
-            return shape.ClosedShapeOuterLayer.Id == contourId
+            return shape.RequireClosedShapeOuterLayer().Id == contourId
                 ? shape.ClosedShapeOuterLayer
                 : shape.ClosedShapeInnerObjects.Find(contour => contour.Id == contourId)
                     ?? shape.MarkingShapes.Find(contour => contour.Id == contourId)

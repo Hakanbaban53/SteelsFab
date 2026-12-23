@@ -261,8 +261,12 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 ArgumentNullException.ThrowIfNull(list0);
                 int num = list0.FindIndex(drawObject => drawObject.Id.Equals(idrawObject0.Id, StringComparison.Ordinal));
                 int num2 = list0.FindIndex(drawObject => drawObject.Id.Equals(idrawObject1.Id, StringComparison.Ordinal));
-                List<IDrawObject> objectsBetweenIndexes = ShapeHelper.GetObjectsBetweenIndexes(list0, num, num2);
-                List<IDrawObject> objectsBetweenIndexes2 = ShapeHelper.GetObjectsBetweenIndexes(list0, num2, num);
+                List<IDrawObject>? objectsBetweenIndexes = ShapeHelper.GetObjectsBetweenIndexes(list0, num, num2);
+                List<IDrawObject>? objectsBetweenIndexes2 = ShapeHelper.GetObjectsBetweenIndexes(list0, num2, num);
+                if (objectsBetweenIndexes is null || objectsBetweenIndexes2 is null)
+                {
+                    return list;
+                }
                 Tuple<List<IDrawObject>, List<IDrawObject>> tuple = UpdateEffectiveObjects(idrawObject0, idrawObject1, lineTool0, lineTool1, double1, objectsBetweenIndexes, objectsBetweenIndexes2, out UnitPoint unitPoint_1, out UnitPoint unitPoint_2);
                 List<IDrawObject> list2 = [.. tuple.Item1];
                 List<IDrawObject> list3 = [.. tuple.Item2];
@@ -1182,7 +1186,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             CollisionStatus collisionStatus = new();
             List<IShapeParameter> shapeParameters = [];
             ArgumentNullException.ThrowIfNull(camshapeTool0);
-            camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.ForEach(idrawObject_0 =>
+            camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.ForEach(idrawObject_0 =>
             {
                 shapeParameters.Add(idrawObject_0.ShapeParam);
             });
@@ -1310,7 +1314,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         public static void SetOuterCloseShapeDirection(ref CAMShapeTool camshapeTool0)
         {
             ArgumentNullException.ThrowIfNull(camshapeTool0);
-            List<IDrawObject> list_ = [.. camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects];
+            List<IDrawObject> list_ = [.. camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects];
             CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(list_);
             if (direction != CommonEnums.eArc3PDirection.kCCW)
             {
@@ -1327,8 +1331,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
                 list_[i] = drawObject;
             }
-            camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Clear();
-            camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.AddRange(list_);
+            camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Clear();
+            camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.AddRange(list_);
             camshapeTool0.InvalidateOverlayGeometry();
         }
 
@@ -1349,7 +1353,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             List<IDrawObject> list_3 = [];
             list_2.ForEach(cAMShapeTool3 =>
             {
-                list_3.AddRange(cAMShapeTool3.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Loop));
+                list_3.AddRange(cAMShapeTool3.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Loop));
             });
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_3);
             UnitPoint unitPoint_0 = default;
@@ -1364,7 +1368,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 cAMShapeTool3.UpdateMeasurementsAndLocation();
             });
             boundingRectangle = RectangleHelper.GetBoundingRectangle(list_3);
-            RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Loop).ToList());
+            RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Loop).ToList());
             UnitPoint unitPoint_1 = default;
             ref UnitPoint reference2 = ref unitPoint_1;
             reference2 = new UnitPoint(boundingRectangle2.Left - boundingRectangle.Left, boundingRectangle2.Top - boundingRectangle.Top);
@@ -1384,7 +1388,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     CloseShapeTool closeShapeTool = list2[num2];
                     UnitPoint unitPoint_2 = closeShapeTool.PolylinePoints.First();
-                    if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideExtended(unitPoint_2))
+                    if (cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInsideExtended(unitPoint_2))
                     {
                         cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Add(closeShapeTool);
                         list2.RemoveAt(num2);
@@ -1396,7 +1400,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     CAMShapeTool cAMShapeTool2 = list_2[num3];
                     bool flag = false;
                     UnitPoint unitPoint_3 = cAMShapeTool2.GetPolylinePoints(isAllPoints: false).First();
-                    if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.IsPointOnOrInside(unitPoint_3))
+                    if (cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointOnOrInside(unitPoint_3))
                     {
                         flag = true;
                     }
@@ -1424,10 +1428,10 @@ namespace SteelsCAM.CadCam.CAM.Commands
         {
             List<LineTool> list = [.. connectedPartInfo_0.Lines.Select(line => (LineTool)line.Clone())];
             CAMShapeTool cAMShapeTool = (CAMShapeTool)connectedPartInfo_0.Part.Clone();
-            List<IDrawObject> list_ = [.. camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Loop)];
+            List<IDrawObject> list_ = [.. camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Loop)];
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_);
             UnitPoint unitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle);
-            List<IDrawObject> list_2 = [.. cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Loop)];
+            List<IDrawObject> list_2 = [.. cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Loop)];
             RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(list_2);
             UnitPoint unitPoint_0 = RectangleHelper.RectangleCenterPoint(boundingRectangle2);
             cAMShapeTool.RotateShape(camshapeTool_0.RotationAngle, unitPoint_0);
@@ -1442,7 +1446,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             });
             cAMShapeTool.Move(unitPoint_1);
             cAMShapeTool.UpdateMeasurementsAndLocation();
-            List<IDrawObject> list_3 = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.CloneWithSameId();
+            List<IDrawObject> list_3 = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.CloneWithSameId();
             list_3 = ShapeHelper.ConvertShapesToLinesAndCurves(list_3);
             list_3 = ShapeHelper.ArrangeShapesInContinuousOrder(list_3, CommonEnums.eArc3PDirection.kCW);
             double halfLineWidth = 0.001;
@@ -1855,16 +1859,16 @@ namespace SteelsCAM.CadCam.CAM.Commands
             List<CAMShapeTool> list2 = [];
             foreach (CAMShapeTool item in list_0)
             {
-                UnitPoint unitPoint_ = item.CAMShapeParam.ClosedShapeOuterLayer.PolylinePoints.First();
+                UnitPoint unitPoint_ = item.CAMShapeParam.RequireClosedShapeOuterLayer().PolylinePoints.First();
                 UnitPoint unitPoint_2 = RectangleHelper.RectangleCenterPoint(item.CurrentLocation);
                 double num = LineHelper.LineAngleR(unitPoint_, unitPoint_2, 0.0);
                 double mMScan = CommonConstants.MMScan;
                 UnitPoint unitPoint_3 = HitUtil.LineEndpointFloating(unitPoint_, num, mMScan, bool0: false);
-                if (!item.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint_3))
+                if (!item.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint_3))
                 {
                     unitPoint_3 = HitUtil.LineEndpointFloating(unitPoint_, num + Math.PI, mMScan, bool0: false);
                 }
-                if (camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint_3))
+                if (camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint_3))
                 {
                     Smethod28(camshapeTool_0, item);
                     list.Add(item);
@@ -1879,8 +1883,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 if (camshapeTool_0.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
                 {
-                    CloseShapeTool closedShapeOuterLayer = list[0].CAMShapeParam.ClosedShapeOuterLayer;
-                    CloseShapeTool closedShapeOuterLayer2 = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
+                    CloseShapeTool closedShapeOuterLayer = list[0].CAMShapeParam.RequireClosedShapeOuterLayer();
+                    CloseShapeTool closedShapeOuterLayer2 = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer();
                     closedShapeOuterLayer.CloseShapeParam.DrawingObjects.Clear();
                     closedShapeOuterLayer.CloseShapeParam.DrawingObjects.AddRange([.. closedShapeOuterLayer2.CloseShapeParam.DrawingObjects]);
                     camshapeTool_0 = list[0];
@@ -1891,8 +1895,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
                 if (camshapeTool_1.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
                 {
-                    CloseShapeTool closedShapeOuterLayer3 = list2[0].CAMShapeParam.ClosedShapeOuterLayer;
-                    CloseShapeTool closedShapeOuterLayer4 = camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer;
+                    CloseShapeTool closedShapeOuterLayer3 = list2[0].CAMShapeParam.RequireClosedShapeOuterLayer();
+                    CloseShapeTool closedShapeOuterLayer4 = camshapeTool_1.CAMShapeParam.RequireClosedShapeOuterLayer();
                     closedShapeOuterLayer3.CloseShapeParam.DrawingObjects.Clear();
                     closedShapeOuterLayer3.CloseShapeParam.DrawingObjects.AddRange([.. closedShapeOuterLayer4.CloseShapeParam.DrawingObjects]);
                     camshapeTool_1 = list2[0];
@@ -1921,7 +1925,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             foreach (ConnectionData item in list_0)
             {
                 UnitPoint unitPoint_ = LineHelper.LineMidpointWhole(item.ConnectionLine1.LineParam.StartPoint, item.ConnectionLine1.LineParam.EndPoint);
-                if (camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointOn(unitPoint_, bool0: true))
+                if (camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointOn(unitPoint_, bool0: true))
                 {
                     if (camshapeTool_0.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
                     {

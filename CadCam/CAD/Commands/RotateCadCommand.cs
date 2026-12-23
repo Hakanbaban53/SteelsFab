@@ -173,7 +173,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 return;
             }
             List<CompositeDimensionTool> allDimensionShapes = CurrentCanvas.GetAllDimensionShapes();
-            Dictionary<CompositeDimensionTool, object> dictionary = [];
+            HashSet<CompositeDimensionTool> dictionary = [];
             for (int i = 0; i < list.Count; i++)
             {
                 IDrawObject drawObject = list[i];
@@ -183,10 +183,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 {
                     foreach (CompositeDimensionTool item2 in list2)
                     {
-                        if (!dictionary.ContainsKey(item2))
-                        {
-                            dictionary.Add(item2, null);
-                        }
+                        _ = dictionary.Add(item2);
                     }
                 }
                 list_0.Add(drawObject);
@@ -194,7 +191,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             }
             if (!dictionary.IsNullOrEmpty())
             {
-                list_1.AddRange(dictionary.Keys);
+                list_1.AddRange(dictionary);
             }
             CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.TemporaryLayer, list_2);
         }
@@ -208,10 +205,10 @@ namespace SteelsCAM.CadCam.CAD.Commands
                     MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, null);
                 }
                 CreateGuideLine(MousePoint, MousePoint);
-                if (GuideLine != null)
+                if (GuideLine is { } guideLine)
                 {
-                    ReferencePoint = GuideLine.LineParam.StartPoint;
-                    double_0 = LineHelper.LineAngle(GuideLine.LineParam.StartPoint, GuideLine.LineParam.EndPoint);
+                    ReferencePoint = guideLine.LineParam.StartPoint;
+                    double_0 = LineHelper.LineAngle(guideLine.LineParam.StartPoint, guideLine.LineParam.EndPoint);
                 }
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
                 ucDrawingInputControlBase_0?.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, null);
@@ -273,26 +270,31 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 CurrentCanvas.DoInvalidate();
                 return;
             }
+            if (GuideLine is not { } guideLine)
+            {
+                return;
+            }
+
             if (CurrentCanvas.CanDrawStraight)
             {
-                MousePoint = CanvasCommandHelper.GetAngleSnapPoints(GuideLine.LineParam.StartPoint, MousePoint);
+                MousePoint = CanvasCommandHelper.GetAngleSnapPoints(guideLine.LineParam.StartPoint, MousePoint);
             }
             if (CurrentCanvas.CanRotateWithInterval)
             {
-                MousePoint = CanvasCommandHelper.GetAngleSnapPointsAtInterval(GuideLine.LineParam.StartPoint, MousePoint, 5.0);
+                MousePoint = CanvasCommandHelper.GetAngleSnapPointsAtInterval(guideLine.LineParam.StartPoint, MousePoint, 5.0);
             }
             if (ucDrawingInputControlBase_0 != null)
             {
                 MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, null);
             }
             UpdateGuideLine(bool3: false, MousePoint);
-            if (GuideLine.LineParam.Length <= 0.0)
+            if (guideLine.LineParam.Length <= 0.0)
             {
                 ShowCommandStatus(CurrentCommandStatusExtended);
                 CurrentCanvas.DoInvalidate();
                 return;
             }
-            double angle = GuideLine.LineParam.Angle;
+            double angle = guideLine.LineParam.Angle;
             double num = angle - double_0;
             double_0 = angle;
             ReferenceLineAngle = Math.Round(angle, 0);

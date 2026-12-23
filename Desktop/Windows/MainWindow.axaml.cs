@@ -6372,7 +6372,7 @@ namespace SteelsCAM.Desktop
                     for (int num = 0; num < camCanvas.MultiSheetFileNames.Count; num++)
                     {
                         string value = camCanvas.MultiSheetFileNames[num];
-                        if (!camCanvas.SelectedPanel.Name.Equals(value, StringComparison.OrdinalIgnoreCase) && SheetHelper.LoadSheet(value, out SheetInfo sheetInfo_) && method_222([.. sheetInfo_.ActiveLayer.Objects.OfType<CAMShapeTool>()], updatedPartsColorCollection))
+                        if (!string.Equals(camCanvas.SelectedPanel?.Name, value, StringComparison.OrdinalIgnoreCase) && SheetHelper.LoadSheet(value, out SheetInfo sheetInfo_) && method_222([.. sheetInfo_.ActiveLayer.Objects.OfType<CAMShapeTool>()], updatedPartsColorCollection))
                         {
                             _ = SheetHelper.SaveSheet(sheetInfo_);
                         }

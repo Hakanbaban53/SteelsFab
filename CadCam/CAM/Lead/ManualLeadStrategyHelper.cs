@@ -7,10 +7,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
 {
     public static class ManualLeadStrategyHelper
     {
-        public static bool GetOuterCloseShapeLeadPoint(LeadPoint leadPoint1, IReadOnlyList<CAMShapeTool> list0, ref bool bool0, Func<bool> func4, bool bool1, CommonEnums.LeadLocationStrategy leadLocationStrategy0, CommonEnums.TryLeadAt tryLeadAt0)
+        public static bool GetOuterCloseShapeLeadPoint(LeadPoint leadPoint1, IReadOnlyList<CAMShapeTool> list0, ref bool bool0, Func<bool>? func4, bool bool1, CommonEnums.LeadLocationStrategy leadLocationStrategy0, CommonEnums.TryLeadAt tryLeadAt0)
         {
             ArgumentNullException.ThrowIfNull(leadPoint1);
-            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint1.DrawObjects);
+            CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint1.DrawObjects);
+            if (closeShapeTool is null)
+            {
+                return false;
+            }
             bool flag = LoopHelper.HasLoops(leadPoint1.DrawObjects);
             string id = closeShapeTool.Id;
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
@@ -122,6 +126,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static bool GetOuterCloseShapeLeadPoint(IList<IDrawObject> list0, int int0, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, IReadOnlyList<CAMShapeTool> list1, ref LeadPoint leadPoint1, ref bool bool0, ref bool bool1, CommonEnums.LeadLocationStrategy leadLocationStrategy0, CommonEnums.TryLeadAt tryLeadAt0)
         {
+            ArgumentNullException.ThrowIfNull(leadPoint1);
             ArgumentNullException.ThrowIfNull(list0);
             ArgumentNullException.ThrowIfNull(closeShapeTool1);
             IDrawObject idrawObject_ = list0[int0];
@@ -129,10 +134,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return Smethod0(list0, int0, unitPoint_, closeShapeTool0, closeShapeTool1, list1, ref leadPoint1, ref bool0, ref bool1, leadLocationStrategy0, tryLeadAt0);
         }
 
-        public static bool GetOuterCloseShapeLeadPoint(LeadPoint leadPoint1, IReadOnlyList<CAMShapeTool> list0, double double0, int int0, UnitPoint unitPoint0, ref bool bool0, Func<bool> func4, bool bool1, bool bool2, CommonEnums.TryLeadAt tryLeadAt0)
+        public static bool GetOuterCloseShapeLeadPoint(LeadPoint leadPoint1, IReadOnlyList<CAMShapeTool> list0, double double0, int int0, UnitPoint unitPoint0, ref bool bool0, Func<bool>? func4, bool bool1, bool bool2, CommonEnums.TryLeadAt tryLeadAt0)
         {
             ArgumentNullException.ThrowIfNull(leadPoint1);
-            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint1.DrawObjects);
+            CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint1.DrawObjects);
+            if (closeShapeTool is null)
+            {
+                return false;
+            }
             bool flag = LoopHelper.HasLoops(leadPoint1.DrawObjects);
             string id = closeShapeTool.Id;
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
@@ -274,7 +283,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     case CommonEnums.eShape.Curve:
                         {
-                            CurveParameter? curveParameter = drawObject.ShapeParam as CurveParameter;
+                            CurveParameter curveParameter = drawObject.ShapeParam as CurveParameter
+                                ?? throw new InvalidOperationException();
                             if (unitPoint_0.IsConnected(curveParameter.EndPoint, connectionTolerance))
                             {
                                 flag = true;
@@ -283,7 +293,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         }
                     case CommonEnums.eShape.Line:
                         {
-                            LineParameter? lineParameter = drawObject.ShapeParam as LineParameter;
+                            LineParameter lineParameter = drawObject.ShapeParam as LineParameter
+                                ?? throw new InvalidOperationException();
                             if (unitPoint_0.IsConnected(lineParameter.EndPoint, connectionTolerance))
                             {
                                 flag = true;
@@ -432,7 +443,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 leadPoint_1.LiloPointOnShape = unitPoint_0;
                 if (idrawObject_0.ObjectType == CommonEnums.eShape.Line)
                 {
-                    LineTool? lineTool = idrawObject_0 as LineTool;
+                    LineTool lineTool = idrawObject_0 as LineTool ?? throw new InvalidOperationException();
                     UnitPoint unitPoint = LineHelper.LineMidpoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
                     if (!bool_0)
                     {
@@ -543,7 +554,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 leadPoint_1.LiloPointOnShape = unitPoint_0;
                 if (idrawObject_0.ObjectType == CommonEnums.eShape.Line)
                 {
-                    LineTool? lineTool = idrawObject_0 as LineTool;
+                    LineTool lineTool = idrawObject_0 as LineTool ?? throw new InvalidOperationException();
                     UnitPoint unitPoint = LineHelper.LineMidpoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
                     if (!bool_0)
                     {
@@ -653,7 +664,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 bool_0 = false;
                 leadPoint_1.LiloPointOnShape = unitPoint_0;
-                CircleTool? circleTool = idrawObject_0 as CircleTool;
+                CircleTool circleTool = idrawObject_0 as CircleTool ?? throw new InvalidOperationException();
                 int num = -45;
                 int num2 = 45;
                 int num3 = 8;
@@ -796,10 +807,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return false;
         }
 
-        public static bool GetInnerCloseShapeLeadPoint(LeadPoint leadPoint1, IReadOnlyList<CAMShapeTool> list0, bool bool0, bool bool1, Func<bool> func4, bool bool2 = false)
+        public static bool GetInnerCloseShapeLeadPoint(LeadPoint leadPoint1, IReadOnlyList<CAMShapeTool> list0, bool bool0, bool bool1, Func<bool>? func4, bool bool2 = false)
         {
             ArgumentNullException.ThrowIfNull(leadPoint1);
-            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint1.DrawObjects);
+            CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint1.DrawObjects);
+            if (closeShapeTool is null)
+            {
+                return false;
+            }
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
             string id = closeShapeTool.Id;
             List<IDrawObject> list_1 = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects);
@@ -839,7 +854,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         {
                             flag = false;
                         }
-                        if (flag)
+                        if (flag && list is not null)
                         {
                             leadPoint1.DrawObjects.Clear();
                             leadPoint1.DrawObjects.AddRange(list);
@@ -950,7 +965,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             if (drawObject.ObjectType == CommonEnums.eShape.Line)
             {
-                LineTool? lineTool = drawObject as LineTool;
+                LineTool lineTool = drawObject as LineTool ?? throw new InvalidOperationException();
                 leadPoint_1.LiloPointOnShape = lineTool.LineParam.StartPoint;
                 if (leadPoint_1.IsLeadInAsArcSelected)
                 {
@@ -1025,7 +1040,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             if (drawObject.ObjectType == CommonEnums.eShape.Line)
             {
-                LineTool? lineTool2 = drawObject as LineTool;
+                LineTool lineTool2 = drawObject as LineTool ?? throw new InvalidOperationException();
                 leadPoint_1.LiloPointOnShape = lineTool2.LineParam.StartPoint;
                 if (leadPoint_1.IsLeadOutAsArcSelected)
                 {
@@ -1110,7 +1125,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 if (idrawObject_0.ObjectType == CommonEnums.eShape.Line)
                 {
-                    LineTool? lineTool = idrawObject_0 as LineTool;
+                    LineTool lineTool = idrawObject_0 as LineTool ?? throw new InvalidOperationException();
                     leadPoint_1.LiloPointOnShape = LineHelper.LineMidpoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
                     if (leadPoint_1.IsLeadInAsArcSelected)
                     {
@@ -1194,7 +1209,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 if (idrawObject_0.ObjectType == CommonEnums.eShape.Line)
                 {
-                    LineTool? lineTool = idrawObject_0 as LineTool;
+                    LineTool lineTool = idrawObject_0 as LineTool ?? throw new InvalidOperationException();
                     leadPoint_1.LiloPointOnShape = LineHelper.LineMidpoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
                     if (leadPoint_1.IsLeadOutAsArcSelected)
                     {
@@ -1276,7 +1291,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             if (leadPoint_1 != null && idrawObject_0 != null)
             {
-                CircleTool? circleTool = idrawObject_0 as CircleTool;
+                CircleTool circleTool = idrawObject_0 as CircleTool ?? throw new InvalidOperationException();
                 int num = -45;
                 int num2 = 45;
                 int num3 = 8;
@@ -1401,7 +1416,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public static bool GetMicroJointCloseShapeLeadPoint(LeadPoint leadPoint1, CloseShapeTool closeShapeTool0, IReadOnlyList<CAMShapeTool> list0, ref bool bool0, bool bool2)
         {
             ArgumentNullException.ThrowIfNull(leadPoint1);
-            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint1.DrawObjects);
+            CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint1.DrawObjects);
+            if (closeShapeTool is null)
+            {
+                return false;
+            }
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
             List<IDrawObject> list = [.. drawingObjects];
             leadPoint1.DrawObjects.Clear();
@@ -1416,7 +1435,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public static bool GetMicroJointLeadForCutEdgeNotCutEdge(LeadPoint leadPoint1, CloseShapeTool closeShapeTool0, IReadOnlyList<CAMShapeTool> list0, ref bool bool0, bool bool2)
         {
             ArgumentNullException.ThrowIfNull(leadPoint1);
-            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint1.DrawObjects);
+            CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint1.DrawObjects);
+            if (closeShapeTool is null)
+            {
+                return false;
+            }
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
             List<IDrawObject> list = [.. drawingObjects];
             leadPoint1.DrawObjects.Clear();
@@ -1536,7 +1559,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 if (idrawObject_0.ObjectType == CommonEnums.eShape.Line)
                 {
-                    LineTool? idrawObject_1 = idrawObject_0 as LineTool;
+                    LineTool idrawObject_1 = idrawObject_0 as LineTool ?? throw new InvalidOperationException();
                     leadPoint_1.LiPointOnShape = ShapeHelper.GetStartPoint(idrawObject_1);
                     if (leadPoint_1.IsLeadInAsArcSelected)
                     {
@@ -1620,7 +1643,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 if (idrawObject_0.ObjectType == CommonEnums.eShape.Line)
                 {
-                    LineTool? idrawObject_1 = idrawObject_0 as LineTool;
+                    LineTool idrawObject_1 = idrawObject_0 as LineTool ?? throw new InvalidOperationException();
                     leadPoint_1.LoPointOnShape = ShapeHelper.GetEndPoint(idrawObject_1);
                     if (leadPoint_1.IsLeadOutAsArcSelected)
                     {
@@ -1704,8 +1727,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 if (idrawObject0.ObjectType == CommonEnums.eShape.Line && idrawObject1.ObjectType == CommonEnums.eShape.Line)
                 {
-                    LineTool? lineTool = idrawObject0 as LineTool;
-                    LineTool? lineTool2 = idrawObject1 as LineTool;
+                    LineTool lineTool = idrawObject0 as LineTool ?? throw new InvalidOperationException();
+                    LineTool lineTool2 = idrawObject1 as LineTool ?? throw new InvalidOperationException();
                     UnitPoint unitPoint = LineHelper.FindApparentIntersectPoint(lineTool2, lineTool, bool0: true, bool1: true);
                     if (unitPoint == UnitPoint.Empty)
                     {
@@ -1723,7 +1746,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else if (idrawObject0.ObjectType == CommonEnums.eShape.Line && idrawObject1.ObjectType == CommonEnums.eShape.Curve)
                 {
-                    LineTool? lineTool3 = idrawObject0 as LineTool;
+                    LineTool lineTool3 = idrawObject0 as LineTool ?? throw new InvalidOperationException();
                     CurveTool curveTool = (CurveTool)idrawObject1;
                     UnitPoint unitPoint_ = UnitPoint.Empty;
                     UnitPoint unitPoint_2 = UnitPoint.Empty;
@@ -1745,7 +1768,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (idrawObject0.ObjectType == CommonEnums.eShape.Curve && idrawObject1.ObjectType == CommonEnums.eShape.Line)
                 {
                     CurveTool curveTool2 = (CurveTool)idrawObject0;
-                    LineTool? lineTool4 = idrawObject1 as LineTool;
+                    LineTool lineTool4 = idrawObject1 as LineTool ?? throw new InvalidOperationException();
                     UnitPoint unitPoint_3 = UnitPoint.Empty;
                     UnitPoint unitPoint_4 = UnitPoint.Empty;
                     if (IntersectionHelper.CurveLineIntersection(curveTool2, lineTool4, ref unitPoint_3, ref unitPoint_4, bool0: true) == 0)
@@ -1816,7 +1839,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 if (idrawObject0.ObjectType == CommonEnums.eShape.Line)
                 {
-                    LineTool? lineTool = idrawObject0 as LineTool;
+                    LineTool lineTool = idrawObject0 as LineTool ?? throw new InvalidOperationException();
                     lineTool.LineParam.EndPoint = unitPoint1;
                     lineTool.LineParam.StartPoint = unitPoint0;
                 }

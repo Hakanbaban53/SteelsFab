@@ -13,7 +13,10 @@ namespace SteelsCAM.CadCam
             }
             foreach (RTreeNode item in ienumerable0)
             {
-                list.Add(item.Data);
+                if (item.Data is { } data)
+                {
+                    list.Add(data);
+                }
             }
             return list;
         }

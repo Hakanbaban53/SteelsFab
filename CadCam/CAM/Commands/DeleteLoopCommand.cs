@@ -141,7 +141,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                     else
                     {
-                        wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(cAMShapeTool_.UniqueID, cAMShapeTool_.CAMShapeParam.ClosedShapeOuterLayer.Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
+                        wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(cAMShapeTool_.UniqueID, cAMShapeTool_.CAMShapeParam.RequireClosedShapeOuterLayer().Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
                     }
                     cAMShapeTool_.InvalidateOverlayGeometry();
                 }
@@ -256,7 +256,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         }
                         else
                         {
-                            wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(cAMShapeTool_.UniqueID, cAMShapeTool_.CAMShapeParam.ClosedShapeOuterLayer.Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects, leadPointBasedOnLeadDrawingObjects.LeadPoint));
+                            wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(cAMShapeTool_.UniqueID, cAMShapeTool_.CAMShapeParam.RequireClosedShapeOuterLayer().Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects, leadPointBasedOnLeadDrawingObjects.LeadPoint));
                         }
                         cAMShapeTool_.InvalidateOverlayGeometry();
                     }
@@ -270,7 +270,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 else if (flag)
                 {
                     bool flag5;
-                    if (!(flag5 = Method3(wPFCamCanvas, leadPointBasedOnLeadDrawingObjects, MousePoint, out List<IDrawObject> list_)))
+                    if (!(flag5 = Method3(wPFCamCanvas, leadPointBasedOnLeadDrawingObjects, MousePoint, out List<IDrawObject>? list_)))
                     {
                         return;
                     }
@@ -278,7 +278,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     if (!list_.IsNullOrEmpty())
                     {
                         CAMShapeTool camShape = leadPointBasedOnLeadDrawingObjects.LeadPoint.CamShape;
-                        CloseShapeTool closedShapeOuterLayer = camShape.CAMShapeParam.ClosedShapeOuterLayer;
+                        CloseShapeTool closedShapeOuterLayer = camShape.CAMShapeParam.RequireClosedShapeOuterLayer();
                         CloseShapeTool closeShapeTool3 = ShapeHelper.CloneCloseShapeWithSameId(closedShapeOuterLayer, bool0: true);
                         List<IDrawObject> drawingObjects2 = closeShapeTool3.CloseShapeParam.DrawingObjects;
                         string uniqueID = camShape.UniqueID;
@@ -304,7 +304,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             return Method3(wpfcamCanvas_0, selectedLeadPoint_0, unitPoint_1, out _);
         }
 
-        private bool Method3(CamCanvas wpfcamCanvas_0, SelectedLeadPoint? selectedLeadPoint_0, UnitPoint unitPoint_1, out List<IDrawObject> list_1)
+        private bool Method3(CamCanvas wpfcamCanvas_0, SelectedLeadPoint? selectedLeadPoint_0, UnitPoint unitPoint_1, out List<IDrawObject>? list_1)
         {
             list_1 = null;
             if (selectedLeadPoint_0 == null)
@@ -344,8 +344,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         bool flag2 = idrawObject_1.ShapeParam.HasBevel() || idrawObject_1.ShapeParam.Bevel.SideHeight == 0.0;
                         if (flag || flag2)
                         {
-                            CloseShapeTool closedShapeOuterLayer = selectedLeadPoint_0.LeadPoint.CamShape.CAMShapeParam.ClosedShapeOuterLayer;
-                            _ = selectedLeadPoint_0.LeadPoint.CamShape.UniqueID;
+                            CloseShapeTool closedShapeOuterLayer = selectedLeadPoint_0.LeadPoint.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer();
+                            _ = selectedLeadPoint_0.LeadPoint.RequireCamShape().UniqueID;
                             _ = closedShapeOuterLayer.Id;
                             CloseShapeTool closeShapeTool2 = ShapeHelper.CloneCloseShapeWithSameId(closedShapeOuterLayer, bool0: true);
                             _ = closeShapeTool2.CloseShapeParam.DrawingObjects;

@@ -49,9 +49,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             : this((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), bool0)
         {
             OriginalSideCloseShape = newLeadPointInput0.OriginalSideCloseShape;
-            CloseShapeTool? closeShapeTool = newLeadPointInput0.TargetShape as CloseShapeTool;
-            CAMShapeTool targetCamShape = newLeadPointInput0.TargetCamShape;
-            List<CAMShapeTool> nestedShapes = newLeadPointInput0.NestedShapes;
+            CloseShapeTool closeShapeTool = newLeadPointInput0.RequireTargetCloseShape();
+            CAMShapeTool targetCamShape = newLeadPointInput0.RequireTargetCamShape();
+            List<CAMShapeTool> nestedShapes = newLeadPointInput0.NestedShapesOrEmpty;
             bool isAllowedToValidate = newLeadPointInput0.IsAllowedToValidate;
             IsOuterLead = !bool0;
             Type = newLeadPointInput0.BevelType;
@@ -120,9 +120,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
             BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint = updateLeadPointInput0.OldLeadPoint as BevelCloseShapeLeadPoint;
             OriginalSideCloseShape = bevelCloseShapeLeadPoint.OriginalSideCloseShape;
-            CloseShapeTool? closeShapeTool = updateLeadPointInput0.TargetShape as CloseShapeTool;
-            CAMShapeTool targetCamShape = updateLeadPointInput0.TargetCamShape;
-            List<CAMShapeTool> nestedShapes = updateLeadPointInput0.NestedShapes;
+            CloseShapeTool closeShapeTool = updateLeadPointInput0.RequireTargetCloseShape();
+            CAMShapeTool targetCamShape = updateLeadPointInput0.RequireTargetCamShape();
+            List<CAMShapeTool> nestedShapes = updateLeadPointInput0.NestedShapesOrEmpty;
             bool isAllowedToValidate = updateLeadPointInput0.IsAllowedToValidate;
             bool bool_ = false;
             UnitPoint unitPoint_ = updateLeadPointInput0.MousePoint;
@@ -159,9 +159,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
             BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint = updateLeadPointInput0.OldLeadPoint as BevelCloseShapeLeadPoint;
             OriginalSideCloseShape = bevelCloseShapeLeadPoint.OriginalSideCloseShape;
-            CloseShapeTool? closeShapeTool = updateLeadPointInput0.TargetShape as CloseShapeTool;
-            CAMShapeTool targetCamShape = updateLeadPointInput0.TargetCamShape;
-            List<CAMShapeTool> nestedShapes = updateLeadPointInput0.NestedShapes;
+            CloseShapeTool closeShapeTool = updateLeadPointInput0.RequireTargetCloseShape();
+            CAMShapeTool targetCamShape = updateLeadPointInput0.RequireTargetCamShape();
+            List<CAMShapeTool> nestedShapes = updateLeadPointInput0.NestedShapesOrEmpty;
             bool isAllowedToValidate = updateLeadPointInput0.IsAllowedToValidate;
             bool bool_ = false;
             UnitPoint unitPoint_ = updateLeadPointInput0.MousePoint;
@@ -213,7 +213,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     CloseShapeTool closeShapeTool = list[num];
                     LeadPointsObjectsCollection.Add([.. closeShapeTool.CloseShapeParam.DrawingObjects]);
                     closeShapeTool.IsOuterShape = !bool_0;
-                    NewLeadPointInput newLeadPointInput = new(closeShapeTool, newLeadPointInput_0.TargetCamShape, list_1, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
+                    NewLeadPointInput newLeadPointInput = new(closeShapeTool, newLeadPointInput_0.RequireTargetCamShape(), list_1, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
                     {
                         OriginalSideCloseShape = newLeadPointInput_0.OriginalSideCloseShape,
                         BevelType = newLeadPointInput_0.BevelType,
@@ -241,10 +241,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private bool Method8(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0, List<CAMShapeTool> list_1, bool bool_0)
         {
-            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes([.. DrawObjects]);
+            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes([.. DrawObjects])
+                ?? throw new LeadPointFailedException();
             LeadPointsObjectsCollection.Add([.. closeShapeTool.CloseShapeParam.DrawingObjects]);
             closeShapeTool.IsOuterShape = IsOuterLead;
-            UpdateLeadPointInput updateLeadPointInput = new(closeShapeTool, updateLeadPointInput_0.TargetCamShape, list_1, updateLeadPointInput_0.Validity, updateLeadPointInput_0.WarnIntersectionAction, null, updateLeadPointInput_0.MousePoint, updateLeadPointInput_0.Configuration)
+            UpdateLeadPointInput updateLeadPointInput = new(closeShapeTool, updateLeadPointInput_0.RequireTargetCamShape(), list_1, updateLeadPointInput_0.Validity, updateLeadPointInput_0.WarnIntersectionAction, null, updateLeadPointInput_0.MousePoint, updateLeadPointInput_0.Configuration)
             {
                 OriginalSideCloseShape = updateLeadPointInput_0.OriginalSideCloseShape,
                 BevelType = updateLeadPointInput_0.BevelType

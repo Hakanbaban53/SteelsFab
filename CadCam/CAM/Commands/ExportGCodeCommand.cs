@@ -224,7 +224,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 UnitPoint entry = lead.IsLiloPointOnShapeDifferent ? lead.LiPointOnShape : lead.LiloPointOnShape;
                 UnitPoint exit = lead.IsLiloPointOnShapeDifferent ? lead.LoPointOnShape : lead.LiloPointOnShape;
                 bool resetBevel = !preview && lead.Type == BevelCuttingType.Side && lead.DrawObjects.Any(o => o.ShapeParam.HasBevel());
-                Rapid(lead.LeadInPoint, Bevel(lead.LeadInObject, lead.Type, resetBevel));
+                Rapid(lead.LeadInPoint, Bevel(lead.RequireLeadInObject(), lead.Type, resetBevel));
                 if (!preview)
                 {
                     _ = code.AppendLine(marking ? "M09" : "M07");
@@ -232,7 +232,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
                 if (!marking && lead is not RemnantLeadPoint)
                 {
-                    LeadMove(entry, lead.LeadInObject, lead.IsLeadInAsArcSelected, lead.Type, resetBevel);
+                    LeadMove(entry, lead.RequireLeadInObject(), lead.IsLeadInAsArcSelected, lead.Type, resetBevel);
                 }
 
                 foreach (IDrawObject shape in lead.DrawObjects)
@@ -248,7 +248,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 if (!marking && lead is not RemnantLeadPoint)
                 {
                     RequireConnected(exit);
-                    LeadMove(lead.LeadOutPoint, lead.LeadOutObject, lead.IsLeadOutAsArcSelected, lead.Type, resetBevel);
+                    LeadMove(lead.LeadOutPoint, lead.RequireLeadOutObject(), lead.IsLeadOutAsArcSelected, lead.Type, resetBevel);
                 }
             }
             if (preview)

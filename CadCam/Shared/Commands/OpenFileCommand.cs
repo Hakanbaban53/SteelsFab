@@ -594,9 +594,13 @@ namespace SteelsCAM.CadCam.Shared.Commands
         private bool Method9()
         {
             string text = ImportFiles.First();
-            CamCanvas? wpfcamCanvas_ = CurrentCanvas as CamCanvas;
+            if (CurrentCanvas is not CamCanvas wpfcamCanvas_)
+            {
+                return false;
+            }
+
             bool isNewSheet = false;
-            if (CurrentCanvas.DataModel.DrawingObjects.Count > 0)
+            if (wpfcamCanvas_.DataModel.DrawingObjects.Count > 0)
             {
                 _ = SheetHelper.SaveSheet(wpfcamCanvas_);
                 isNewSheet = true;

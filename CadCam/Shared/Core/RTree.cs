@@ -124,7 +124,7 @@ namespace SteelsCAM.CadCam
 
         public void Remove(IReadOnlyList<IDrawObject> list1)
         {
-            Dictionary<RTreeNode, object> dictionary = [];
+            HashSet<RTreeNode> dictionary = [];
             ArgumentNullException.ThrowIfNull(list1);
             foreach (IDrawObject item in list1)
             {
@@ -139,12 +139,9 @@ namespace SteelsCAM.CadCam
                     continue;
                 }
                 _ = parent.Children.Remove(item.RTreeNode);
-                if (!dictionary.ContainsKey(parent))
-                {
-                    dictionary.Add(parent, null);
-                }
+                _ = dictionary.Add(parent);
             }
-            foreach (RTreeNode key in dictionary.Keys)
+            foreach (RTreeNode key in dictionary)
             {
                 Method6(key);
             }
@@ -209,7 +206,8 @@ namespace SteelsCAM.CadCam
                     Envelope envelope = rTreeNode2.Envelope;
                     if (envelope0.Method_0(envelope))
                     {
-                        if (rTreeNode.IsLeaf && (envelope0.Method_1(envelope) || (func0 != null && func0(rTreeNode2.Data, envelope0, bool1))))
+                        if (rTreeNode.IsLeaf && rTreeNode2.Data is { } data &&
+                            (envelope0.Method_1(envelope) || (func0 != null && func0(data, envelope0, bool1))))
                         {
                             list.Add(rTreeNode2);
                         }
@@ -423,7 +421,7 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            while (true)
+            while (rtreeNode_1 is not null)
             {
                 list_1.Add(rtreeNode_1);
                 if (rtreeNode_1.IsLeaf || list_1.Count - 1 == int_2)

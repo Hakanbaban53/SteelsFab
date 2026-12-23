@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace SteelsCAM.CadCam
@@ -6,12 +7,13 @@ namespace SteelsCAM.CadCam
     {
         public bool Equals(CAMShapeTool? x, CAMShapeTool? y)
         {
-            return ReferenceEquals(x, y) || (x is not null && y is not null && x.Data.ToString() == y.Data.ToString());
+            return ReferenceEquals(x, y) ||
+                   (x is not null && y is not null && string.Equals(x.Data?.ToString(), y.Data?.ToString(), StringComparison.Ordinal));
         }
 
         public int GetHashCode(CAMShapeTool obj)
         {
-            return obj is not null ? obj.Data.GetHashCode() : 0;
+            return obj?.Data?.GetHashCode() ?? 0;
         }
     }
 }

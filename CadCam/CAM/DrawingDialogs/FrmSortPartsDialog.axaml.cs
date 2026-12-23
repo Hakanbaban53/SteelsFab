@@ -1627,14 +1627,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 Tuple<Grid, Border, UcPartPreview>? tuple = Method63(grid);
                 if (tuple == null)
                 {
-                    if (flag)
-                    {
-                        list.Add(null);
-                    }
-                    else
-                    {
-                        list.Add(null);
-                    }
                     continue;
                 }
                 IPartInfo ipartInfo_0 = tuple.Item3.PartInfo;
@@ -1685,7 +1677,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             int count = gridPartsContainer.RowDefinitions.Count;
             List<Control> source = [.. gridPartsContainer.Children.OfType<Control>()];
             Grid grid = new();
-            grid?.ColumnDefinitions.Add(new ColumnDefinition
+            grid.ColumnDefinitions.Add(new ColumnDefinition
             {
                 Width = GridLength.Auto
             });
@@ -1835,7 +1827,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             int count = gridPartsContainer.ColumnDefinitions.Count;
             List<Control> source = [.. gridPartsContainer.Children.OfType<Control>()];
             Grid grid = new();
-            grid?.RowDefinitions.Add(new RowDefinition
+            grid.RowDefinitions.Add(new RowDefinition
             {
                 Height = GridLength.Auto
             });
@@ -1988,9 +1980,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 if (tuple != null)
                 {
                     tuple.Item3.PartInfo.DrawingFillColor = color_0.ToString();
-                    if (tuple.Item3.PartInfo.Part is CAMShapeTool)
+                    if (tuple.Item3.PartInfo.Part is CAMShapeTool camShapeTool)
                     {
-                        (tuple.Item3.PartInfo.Part as CAMShapeTool).DrawingFillColor = color_0.ToString();
+                        camShapeTool.DrawingFillColor = color_0.ToString();
                     }
                     tuple.Item3.UpdatePartPreview();
                     UpdatedPartsColorDetailsCollection.Add(Tuple.Create(tuple.Item3.PartInfo.Part.Id, color_0.ToString()));

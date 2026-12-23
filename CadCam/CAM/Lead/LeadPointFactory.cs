@@ -125,7 +125,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!CAxisHelper.GetCAxisStatus())
                 {
                     CAxisHelper.SetInvalidCAxisWarningMessageStatus();
-                    CAxisHelper.SetInvalidShape(newLeadPointInput_0.TargetCamShape);
+                    CAxisHelper.SetInvalidShape(newLeadPointInput_0.RequireTargetCamShape());
                 }
                 return null;
             }
@@ -147,7 +147,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!CAxisHelper.GetCAxisStatus())
                 {
                     CAxisHelper.SetInvalidCAxisWarningMessageStatus();
-                    CAxisHelper.SetInvalidShape(newLeadPointInput_0.TargetCamShape);
+                    CAxisHelper.SetInvalidShape(newLeadPointInput_0.RequireTargetCamShape());
                 }
                 return null;
             }
@@ -169,7 +169,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!CAxisHelper.GetCAxisStatus())
                 {
                     CAxisHelper.SetInvalidCAxisWarningMessageStatus();
-                    CAxisHelper.SetInvalidShape(updateLeadPointInput_0.TargetCamShape);
+                    CAxisHelper.SetInvalidShape(updateLeadPointInput_0.RequireTargetCamShape());
                 }
                 return null;
             }
@@ -191,7 +191,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!CAxisHelper.GetCAxisStatus())
                 {
                     CAxisHelper.SetInvalidCAxisWarningMessageStatus();
-                    CAxisHelper.SetInvalidShape(updateLeadPointInput_0.TargetCamShape);
+                    CAxisHelper.SetInvalidShape(updateLeadPointInput_0.RequireTargetCamShape());
                 }
                 return null;
             }
@@ -259,7 +259,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!CAxisHelper.GetCAxisStatus())
                 {
                     CAxisHelper.SetInvalidCAxisWarningMessageStatus();
-                    CAxisHelper.SetInvalidShape(newLeadPointInput_0.TargetCamShape);
+                    CAxisHelper.SetInvalidShape(newLeadPointInput_0.RequireTargetCamShape());
                 }
                 return null;
             }
@@ -301,7 +301,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!CAxisHelper.GetCAxisStatus())
                 {
                     CAxisHelper.SetInvalidCAxisWarningMessageStatus();
-                    CAxisHelper.SetInvalidShape(newLeadPointInput_0.TargetCamShape);
+                    CAxisHelper.SetInvalidShape(newLeadPointInput_0.RequireTargetCamShape());
                 }
                 return null;
             }
@@ -323,7 +323,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!CAxisHelper.GetCAxisStatus())
                 {
                     CAxisHelper.SetInvalidCAxisWarningMessageStatus();
-                    CAxisHelper.SetInvalidShape(updateLeadPointInput_0.TargetCamShape);
+                    CAxisHelper.SetInvalidShape(updateLeadPointInput_0.RequireTargetCamShape());
                 }
                 return null;
             }
@@ -345,7 +345,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!CAxisHelper.GetCAxisStatus())
                 {
                     CAxisHelper.SetInvalidCAxisWarningMessageStatus();
-                    CAxisHelper.SetInvalidShape(newLeadPointManuallyInput_0.TargetCamShape);
+                    CAxisHelper.SetInvalidShape(newLeadPointManuallyInput_0.RequireTargetCamShape());
                 }
                 return null;
             }
@@ -374,7 +374,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!CAxisHelper.GetCAxisStatus())
                 {
                     CAxisHelper.SetInvalidCAxisWarningMessageStatus();
-                    CAxisHelper.SetInvalidShape(updateLeadPointInput_0.TargetCamShape);
+                    CAxisHelper.SetInvalidShape(updateLeadPointInput_0.RequireTargetCamShape());
                 }
                 return null;
             }
@@ -403,7 +403,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!CAxisHelper.GetCAxisStatus())
                 {
                     CAxisHelper.SetInvalidCAxisWarningMessageStatus();
-                    CAxisHelper.SetInvalidShape(updateLeadPointInput_0.TargetCamShape);
+                    CAxisHelper.SetInvalidShape(updateLeadPointInput_0.RequireTargetCamShape());
                 }
                 return null;
             }
@@ -462,7 +462,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? Smethod20(bool bool_0, NewLeadPointInput newLeadPointInput_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, List<IDrawObject>? list_0 = null)
+        internal static LeadPoint? Smethod20(bool bool_0, NewLeadPointInput newLeadPointInput_0, AutoOrderedCommonCutCloseShapeLeadPoint? autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, List<IDrawObject>? list_0 = null)
         {
             try
             {
@@ -695,7 +695,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!CAxisHelper.GetCAxisStatus())
                 {
                     CAxisHelper.SetInvalidCAxisWarningMessageStatus();
-                    CAxisHelper.SetInvalidShape(newLeadPointInput_0.TargetCamShape);
+                    CAxisHelper.SetInvalidShape(newLeadPointInput_0.RequireTargetCamShape());
                 }
                 return null;
             }
@@ -717,7 +717,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!CAxisHelper.GetCAxisStatus())
                 {
                     CAxisHelper.SetInvalidCAxisWarningMessageStatus();
-                    CAxisHelper.SetInvalidShape(updateLeadPointInput_0.TargetCamShape);
+                    CAxisHelper.SetInvalidShape(updateLeadPointInput_0.RequireTargetCamShape());
                 }
                 return null;
             }
@@ -758,7 +758,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!CAxisHelper.GetCAxisStatus())
                 {
                     CAxisHelper.SetInvalidCAxisWarningMessageStatus();
-                    CAxisHelper.SetInvalidShape(updateLeadPointInput_0.TargetCamShape);
+                    CAxisHelper.SetInvalidShape(updateLeadPointInput_0.RequireTargetCamShape());
                 }
                 return null;
             }
@@ -781,7 +781,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!CAxisHelper.GetCAxisStatus())
                 {
                     CAxisHelper.SetInvalidCAxisWarningMessageStatus();
-                    CAxisHelper.SetInvalidShape(newLeadPointInput_0.TargetCamShape);
+                    CAxisHelper.SetInvalidShape(newLeadPointInput_0.RequireTargetCamShape());
                 }
                 return null;
             }
@@ -810,7 +810,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!CAxisHelper.GetCAxisStatus())
                 {
                     CAxisHelper.SetInvalidCAxisWarningMessageStatus();
-                    CAxisHelper.SetInvalidShape(newLeadPointInput_0.TargetCamShape);
+                    CAxisHelper.SetInvalidShape(newLeadPointInput_0.RequireTargetCamShape());
                 }
                 return null;
             }
@@ -833,7 +833,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!CAxisHelper.GetCAxisStatus())
                 {
                     CAxisHelper.SetInvalidCAxisWarningMessageStatus();
-                    CAxisHelper.SetInvalidShape(newLeadPointInput_0.TargetCamShape);
+                    CAxisHelper.SetInvalidShape(newLeadPointInput_0.RequireTargetCamShape());
                 }
                 return null;
             }
@@ -869,7 +869,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return Smethod47(newLeadPointInput =>
                 {
-                    RemnantTool? remnantTool_ = newLeadPointInput.TargetShape as RemnantTool;
+                    RemnantTool remnantTool_ = newLeadPointInput.TargetShape as RemnantTool ?? throw new LeadPointFailedException();
                     return new RemnantLeadPoint(remnantTool_);
                 }, newLeadPointInput_0);
             }
@@ -885,7 +885,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return Smethod47(updateLeadPointInput =>
                 {
-                    RemnantTool? remnantTool_ = updateLeadPointInput.TargetShape as RemnantTool;
+                    RemnantTool remnantTool_ = updateLeadPointInput.TargetShape as RemnantTool ?? throw new LeadPointFailedException();
                     return new RemnantLeadPoint(remnantTool_, updateLeadPointInput);
                 }, updateLeadPointInput_0);
             }
@@ -912,7 +912,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!CAxisHelper.GetCAxisStatus())
                 {
                     CAxisHelper.SetInvalidCAxisWarningMessageStatus();
-                    CAxisHelper.SetInvalidShape(newLeadPointInput_0.TargetCamShape);
+                    CAxisHelper.SetInvalidShape(newLeadPointInput_0.RequireTargetCamShape());
                 }
                 return null;
             }
@@ -934,7 +934,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!CAxisHelper.GetCAxisStatus())
                 {
                     CAxisHelper.SetInvalidCAxisWarningMessageStatus();
-                    CAxisHelper.SetInvalidShape(newLeadPointManuallyInput_0.TargetCamShape);
+                    CAxisHelper.SetInvalidShape(newLeadPointManuallyInput_0.RequireTargetCamShape());
                 }
                 return null;
             }

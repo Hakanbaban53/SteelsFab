@@ -477,9 +477,9 @@ namespace SteelsCAM.CadCam.Rendering
             {
                 return CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.MovingStartPoint;
             }
-            if (CurrentCanvas.CurrentCommand is ManualNestingCommand && ManualNesting.CurrentShape != null)
+            if (CurrentCanvas.CurrentCommand is ManualNestingCommand && ManualNesting.CurrentShape is { } currentShape)
             {
-                return new UnitPoint(ManualNesting.CurrentShape.CurrentLocation.Left - ManualNesting.CurrentShape.GeometryOffset.XWhole, ManualNesting.CurrentShape.CurrentLocation.Top - ManualNesting.CurrentShape.GeometryOffset.YWhole);
+                return new UnitPoint(currentShape.CurrentLocation.Left - currentShape.GeometryOffset.XWhole, currentShape.CurrentLocation.Top - currentShape.GeometryOffset.YWhole);
             }
             if (CurrentCanvas != null && CurrentCanvas.DataModel.SelectedCount > 0)
             {

@@ -340,11 +340,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
                 else
                 {
-                    wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(TargetCamShape.UniqueID, TargetCamShape.CAMShapeParam.ClosedShapeOuterLayer.Id, OldTopBevelCloseShape, OldBottomBevelCloseShape, OldSideDrawingObjects, FoundLeadPoint?.LeadPoint));
+                    wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(TargetCamShape.UniqueID, TargetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().Id, OldTopBevelCloseShape, OldBottomBevelCloseShape, OldSideDrawingObjects, FoundLeadPoint?.LeadPoint));
                 }
                 TargetCamShape.InvalidateOverlayGeometry();
-                TargetCamShape.CAMShapeParam.ClosedShapeOuterLayer.InvalidateContourRegion();
-                TargetCamShape.CAMShapeParam.ClosedShapeOuterLayer.ForceUpdate();
+                TargetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().InvalidateContourRegion();
+                TargetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().ForceUpdate();
                 TargetCamShape.UpdateMeasurementsAndLocation();
             }
             if (FoundLeadPoint != null)
@@ -366,15 +366,15 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             if (TargetCamShape != null)
             {
-                TargetCamShape.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Clear();
-                TargetCamShape.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.AddRange(OldSideDrawingObjects);
-                if (TargetCamShape.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape != null && OldTopBevelCloseShape != null)
+                TargetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Clear();
+                TargetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.AddRange(OldSideDrawingObjects);
+                if (TargetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().TopBevelCloseShape != null && OldTopBevelCloseShape != null)
                 {
-                    TargetCamShape.CAMShapeParam.ClosedShapeOuterLayer.SetTopBevelCloseShape(OldTopBevelCloseShape);
+                    TargetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().SetTopBevelCloseShape(OldTopBevelCloseShape);
                 }
-                if (TargetCamShape.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape != null && OldBottomBevelCloseShape != null)
+                if (TargetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape != null && OldBottomBevelCloseShape != null)
                 {
-                    TargetCamShape.CAMShapeParam.ClosedShapeOuterLayer.SetBottomBevelCloseShape(OldBottomBevelCloseShape);
+                    TargetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().SetBottomBevelCloseShape(OldBottomBevelCloseShape);
                 }
                 TargetCamShape.InvalidateOverlayGeometry();
             }

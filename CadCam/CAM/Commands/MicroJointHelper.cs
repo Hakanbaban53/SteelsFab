@@ -311,7 +311,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     list_0.AddRange(microJointLeadPoint_0.DrawObjects.CloneWithSameId());
                 });
-                CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list_0);
+                CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list_0);
+                if (closeShapeTool is null)
+                {
+                    return null;
+                }
                 closeShapeTool.IsOuterShape = (microJointCloseShapeLeadPoint_0.OriginalDrawObject as CloseShapeTool).IsOuterShape;
                 return closeShapeTool;
             }
@@ -337,7 +341,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     List<IDrawObject> list_0 = [];
                     list.ForEach(list_0.AddRange);
-                    CloseShapeTool closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromShapes(list_0);
+                    CloseShapeTool? closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromShapes(list_0);
+                    if (closeShapeTool2 is null || closeShapeTool is null)
+                    {
+                        return null;
+                    }
                     closeShapeTool2.IsOuterShape = closeShapeTool.IsOuterShape;
                     return closeShapeTool2;
                 }
@@ -380,7 +388,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     List<CloseShapeTool> list2 = [];
                     foreach (List<IDrawObject> item3 in list)
                     {
-                        CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(item3);
+                        CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(item3);
                         if (closeShapeTool != null)
                         {
                             closeShapeTool.OperationMode.Mode = item3.First().OperationMode.Mode;
@@ -553,7 +561,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     {
                         if (item != null && item.Count != 0)
                         {
-                            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(item, bool0: true);
+                            CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(item, bool0: true);
                             if (closeShapeTool != null)
                             {
                                 closeShapeTool.IsOuterShape = closeShapeTool_0.IsOuterShape;

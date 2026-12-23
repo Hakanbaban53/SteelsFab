@@ -355,7 +355,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                         {
                             continue;
                         }
-                        Method7([.. cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects], empty);
+                        Method7([.. cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects], empty);
                         foreach (CloseShapeTool closedShapeInnerObject in cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects)
                         {
                             List<IDrawObject> list_2 = [.. closedShapeInnerObject.CloseShapeParam.DrawingObjects];
@@ -470,7 +470,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                     foreach (IDrawObject item in list_)
                     {
                         CAMShapeTool? cAMShapeTool = item as CAMShapeTool;
-                        PartSelectionHelper.HandleRectangleSelectionWithEdges([.. cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects], rectangleF_, ref list_2);
+                        PartSelectionHelper.HandleRectangleSelectionWithEdges([.. cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects], rectangleF_, ref list_2);
                         foreach (CloseShapeTool closedShapeInnerObject in cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects)
                         {
                             List<IDrawObject> list = [.. closedShapeInnerObject.CloseShapeParam.DrawingObjects];
@@ -595,7 +595,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 return null;
             }
             wPFCamCanvas.CurrentBevelCamShapeId = camshapeTool_0.UniqueID;
-            foreach (IDrawObject drawingObject in camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects)
+            foreach (IDrawObject drawingObject in camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects)
             {
                 if (Method17(drawingObject) && drawingObject.PointInObject(wPFCamCanvas, unitPoint_1))
                 {
@@ -706,7 +706,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 for (int j = 0; j < list2.Count; j++)
                 {
                     CAMShapeTool cAMShapeTool = list2[j];
-                    if (cAMShapeTool != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideContour(MousePoint))
+                    if (cAMShapeTool != null && cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInsideContour(MousePoint))
                     {
                         return cAMShapeTool;
                     }

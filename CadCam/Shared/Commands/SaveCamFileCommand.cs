@@ -307,7 +307,7 @@ namespace SteelsCAM.CadCam.Command
             int count = 0;
             foreach (string file in canvas.MultiSheetFileNames)
             {
-                if (string.Equals(file, canvas.SelectedPanel.Name, StringComparison.OrdinalIgnoreCase))
+                if (string.Equals(file, canvas.SelectedPanel?.Name, StringComparison.OrdinalIgnoreCase))
                 {
                     if (activeSheetIsReportable)
                     {

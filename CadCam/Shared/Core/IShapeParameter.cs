@@ -13,7 +13,7 @@ namespace SteelsCAM.CadCam
         [NonSerialized]
         private Dictionary<CommonEnums.SnapPointType, List<ISnapPoint>> dicNonCalculativeSnapPoints = [];
 
-        public ICanvasLayer Layer
+        public ICanvasLayer? Layer
         {
             get => _ICanvasLayer;
             set

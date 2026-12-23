@@ -177,7 +177,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             bool flag = false;
             bool flag2 = false;
             bool flag3 = false;
-            CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
+            CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer();
             List<CloseShapeTool> closedShapeInnerObjects = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects;
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             if (!LeadPoint.Smethod_3(closedShapeOuterLayer))
@@ -222,7 +222,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         {
                             continue;
                         }
-                        CloseShapeTool closedShapeOuterLayer2 = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
+                        CloseShapeTool closedShapeOuterLayer2 = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer();
                         List<CloseShapeTool> closedShapeInnerObjects2 = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects;
                         _ = Method2(cAMShapeTool, closedShapeOuterLayer2);
                         if (closedShapeInnerObjects2 == null || closedShapeInnerObjects2.Count <= 0)
@@ -324,7 +324,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         CAMShapeTool cAMShapeTool = list[num2];
                         if (cAMShapeTool != null)
                         {
-                            CloseShapeTool closedShapeOuterLayer = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
+                            CloseShapeTool closedShapeOuterLayer = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer();
                             if (closedShapeOuterLayer != null && !Method2(cAMShapeTool, closedShapeOuterLayer))
                             {
                                 break;
@@ -448,7 +448,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         {
                             continue;
                         }
-                        CloseShapeTool closedShapeOuterLayer = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
+                        CloseShapeTool closedShapeOuterLayer = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer();
                         if (closedShapeOuterLayer == null)
                         {
                             continue;

@@ -159,7 +159,10 @@ namespace SteelsCAM.CadCam.Canvases
             SnapPointSettings snapPointSettings = ConfigurationSettings.SnapPointSettings;
             if (flag && !list.Exists(idrawObject_0 => idrawObject_0 == NewDrawingObject))
             {
-                list.Add(NewDrawingObject);
+                if (NewDrawingObject is { } newDrawingObject)
+                {
+                    list.Add(newDrawingObject);
+                }
             }
             if (CurrentCommand is DrawCommand && (snapPointSettings.TemporaryTrackSnapPointEnable || snapPointSettings.ExtensionSnapPointEnable))
             {
@@ -171,7 +174,10 @@ namespace SteelsCAM.CadCam.Canvases
             }
             if (!flag)
             {
-                _ = list.Remove(NewDrawingObject);
+                if (NewDrawingObject is { } newDrawingObject)
+                {
+                    _ = list.Remove(newDrawingObject);
+                }
             }
             if (list.IsNullOrEmpty())
             {
@@ -186,12 +192,13 @@ namespace SteelsCAM.CadCam.Canvases
                     continue;
                 }
                 CommonEnums.SnapPointMode snapPointMode = GetSnapPointMode(drawObject);
-                List<ISnapPoint> snapPoints = drawObject.GetSnapPoints(snapPointMode, this, snapPointSettings, mousePoint, NewDrawingObject);
+                IDrawObject? newDrawingObject = NewDrawingObject;
+                List<ISnapPoint> snapPoints = drawObject.GetSnapPoints(snapPointMode, this, snapPointSettings, mousePoint, newDrawingObject);
                 if (snapPoints.IsNullOrEmpty())
                 {
                     continue;
                 }
-                if (flag && NewDrawingObject.Id == drawObject.Id)
+                if (flag && newDrawingObject?.Id == drawObject.Id)
                 {
                     ISnapPoint? snapPoint = snapPoints.FirstOrDefault(isnapPoint_2 => isnapPoint_2.SnapPoint.EqualsInPrecision4(MousePoint));
                     if (snapPoint == null)

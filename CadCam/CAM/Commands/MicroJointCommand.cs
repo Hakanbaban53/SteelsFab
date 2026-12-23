@@ -177,12 +177,12 @@ namespace SteelsCAM.CadCam.CAM.Commands
             List<CAMShapeTool> source = [.. from CAMShapeTool cAMShapeTool in icanvas_0.DataModel.DrawingObjects.Where(idrawObject_0 => idrawObject_0 is CAMShapeTool)
                                          where cAMShapeTool.CommoncutGroupId == camshapeTool_0.CommoncutGroupId
                                          select cAMShapeTool];
-            list_0 = [.. source.Where(cAMShapeTool => cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => idrawObject_0.PointInObject(icanvas_0, unitPoint_1)))];
+            list_0 = [.. source.Where(cAMShapeTool => cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Any(idrawObject_0 => idrawObject_0.PointInObject(icanvas_0, unitPoint_1)))];
             bool flag = false;
             List<Class2005> list = [];
             foreach (CAMShapeTool item in list_0)
             {
-                CloseShapeTool closedShapeOuterLayer = item.CAMShapeParam.ClosedShapeOuterLayer;
+                CloseShapeTool closedShapeOuterLayer = item.CAMShapeParam.RequireClosedShapeOuterLayer();
                 List<IDrawObject> drawingObjects = closedShapeOuterLayer.CloseShapeParam.DrawingObjects;
                 List<IDrawObject> list_1 = drawingObjects.CloneWithSameId();
                 List<IDrawObject>? list2 = Method6(icanvas_0, drawingObjects, unitPoint_1, double_1);

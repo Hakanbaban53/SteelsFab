@@ -25,9 +25,18 @@ namespace SteelsCAM.CadCam
 
         public override void DrawDx(CanvasRenderTarget target, ICanvas canvas)
         {
-            Action draw = () => Display.DrawTrackingPath(target,
-                CanvasContour.DescribeArc(ArcParam).CreateGeometry(), CommonEnums.eDrawingColorType.TrackLineColor);
-            DrawTracking(canvas is CadCanvas cadCanvas ? cadCanvas : null, draw);
+            if (canvas is not CadCanvas cadCanvas)
+            {
+                return;
+            }
+
+            void Draw()
+            {
+                Display.DrawTrackingPath(target, CanvasContour.DescribeArc(ArcParam).CreateGeometry(),
+                    CommonEnums.eDrawingColorType.TrackLineColor);
+            }
+
+            DrawTracking(cadCanvas, Draw);
         }
 
         protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
@@ -48,7 +57,7 @@ namespace SteelsCAM.CadCam
                     return [];
                 }
                 List<IDrawObject> list = [];
-                IEnumerable<IDrawObject> neighbourDrawingObjects = GetNeighbourDrawingObjects(excludeTargetDrawingObject: true);
+                IEnumerable<IDrawObject> neighbourDrawingObjects = GetNeighbourDrawingObjects(excludeTargetDrawingObject: true) ?? [];
                 neighbourDrawingObjects = ShapeFinder.Smethod20(wPFCadCanvas, neighbourDrawingObjects, mousePoint);
                 if (!neighbourDrawingObjects.IsNullOrEmpty())
                 {

@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam
         {
             get
             {
-                List<UnitPoint> lstPoints = [.. ClosedShapeOuterLayer.ShapeParam.Points];
+                List<UnitPoint> lstPoints = [.. RequireClosedShapeOuterLayer().ShapeParam.Points];
                 ClosedShapeInnerObjects.ForEach(closeShapeTool_0 =>
                 {
                     lstPoints.AddRange(closeShapeTool_0.ShapeParam.Points);
@@ -27,11 +27,11 @@ namespace SteelsCAM.CadCam
         }
 
         [ProtoMember(6, AsReference = true)]
-        public ConnectionDataContainer ConnectionDataContainer { get; set; }
+        public ConnectionDataContainer? ConnectionDataContainer { get; set; }
 
         public override void ChangeParameterOrder()
         {
-            ClosedShapeOuterLayer.CloseShapeParam.ChangeParameterOrder();
+            RequireClosedShapeOuterLayer().CloseShapeParam.ChangeParameterOrder();
             for (int i = 0; i < ClosedShapeInnerObjects.Count; i++)
             {
                 ClosedShapeInnerObjects[i].CloseShapeParam.ChangeParameterOrder();
@@ -44,7 +44,7 @@ namespace SteelsCAM.CadCam
 
         public override void AddOffset(UnitPoint offset)
         {
-            ClosedShapeOuterLayer.CloseShapeParam.AddOffset(offset);
+            RequireClosedShapeOuterLayer().CloseShapeParam.AddOffset(offset);
             ClosedShapeInnerObjects.ForEach(closeShapeTool_0 =>
             {
                 closeShapeTool_0.CloseShapeParam.AddOffset(offset);
@@ -61,11 +61,12 @@ namespace SteelsCAM.CadCam
 
         public override IShapeParameter CloneParameter()
         {
+            ConnectionDataContainer? currentConnectionDataContainer = ConnectionDataContainer;
             CAMShapeParameter cloneParameter = new()
             {
-                ClosedShapeOuterLayer = (CloseShapeTool)ClosedShapeOuterLayer.Clone()
+                ClosedShapeOuterLayer = (CloseShapeTool)RequireClosedShapeOuterLayer().Clone()
             };
-            if (ConnectionDataContainer.IsNullOrEmpty())
+            if (currentConnectionDataContainer.IsNullOrEmpty())
             {
                 cloneParameter.ClosedShapeInnerObjects.AddRange(GetClonedCloseShapes(ClosedShapeInnerObjects));
                 cloneParameter.MarkingShapes.AddRange(GetClonedCloseShapes(MarkingShapes));
@@ -77,9 +78,9 @@ namespace SteelsCAM.CadCam
             }
             else
             {
-                ConnectionDataContainer connectionDataContainer = ConnectionDataContainer.Clone();
-                cloneParameter.ConnectionDataContainer = connectionDataContainer;
-                foreach (CAMShapeTool participantCamShape in connectionDataContainer.ParticipantCamShapes)
+                ConnectionDataContainer connectionDataContainerClone = currentConnectionDataContainer.Clone();
+                cloneParameter.ConnectionDataContainer = connectionDataContainerClone;
+                foreach (CAMShapeTool participantCamShape in connectionDataContainerClone.ParticipantCamShapes)
                 {
                     cloneParameter.ClosedShapeInnerObjects.AddRange(participantCamShape.CAMShapeParam.mClosedShapeInnerObjects);
                     cloneParameter.MarkingShapes.AddRange(participantCamShape.CAMShapeParam.MarkingShapes);
@@ -110,13 +111,14 @@ namespace SteelsCAM.CadCam
                 }
                 closeShapeTool2.CloseShapeParam.MarkingMappingShapes = list;
             }
-            if (ClosedShapeOuterLayer.TopBevelCloseShape != null)
+            CloseShapeTool outerLayer = RequireClosedShapeOuterLayer();
+            if (outerLayer.TopBevelCloseShape is { } topBevel)
             {
-                Method0(BevelCuttingType.Top, cloneParameter.ClosedShapeOuterLayer, ClosedShapeOuterLayer.TopBevelCloseShape);
+                Method0(BevelCuttingType.Top, cloneParameter.RequireClosedShapeOuterLayer(), topBevel);
             }
-            if (ClosedShapeOuterLayer.BottomBevelCloseShape != null)
+            if (outerLayer.BottomBevelCloseShape is { } bottomBevel)
             {
-                Method0(BevelCuttingType.Bottom, cloneParameter.ClosedShapeOuterLayer, ClosedShapeOuterLayer.BottomBevelCloseShape);
+                Method0(BevelCuttingType.Bottom, cloneParameter.RequireClosedShapeOuterLayer(), bottomBevel);
             }
             for (int num3 = 0; num3 < ClosedShapeInnerObjects.Count; num3++)
             {

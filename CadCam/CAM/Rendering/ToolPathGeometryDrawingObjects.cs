@@ -164,7 +164,7 @@ namespace SteelsCAM.CadCam
                 }
             }
 
-            void Draw(DrawingContext context, IEnumerable<Geometry> geometries, IBrush fill, IPen pen)
+            void Draw(DrawingContext context, IEnumerable<Geometry> geometries, IBrush? fill, IPen? pen)
             {
                 foreach (Geometry geometry in geometries)
                 {
@@ -281,7 +281,7 @@ namespace SteelsCAM.CadCam
                 }
             }
 
-            void AddGeometry(IBrush brush, IPen pen, Geometry geometry)
+            void AddGeometry(IBrush? brush, IPen? pen, Geometry geometry)
             {
                 drawing.Children.Add(new GeometryDrawing { Brush = brush, Pen = pen, Geometry = geometry });
             }

@@ -26,14 +26,15 @@ namespace SteelsCAM.CadCam
             Configuration configuration = Configuration.GetConfiguration();
             double verticalScanDistance = configuration.VerticalScanDistance;
             double double_0 = configuration.DistanceBetweenShapes;
-            List<CloseShapeTool> list = [.. ienumerable0.Select(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer)];
+            List<CloseShapeTool> list = [.. ienumerable0.Select(camshapeTool_0 => camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer())];
             bool bool_0 = list.Any(closeShapeTool_0 => BevelShapeHelper.HasBevelCloseShape(closeShapeTool_0, BevelCuttingType.Bottom));
             List<CloseShapeTool> list2 = [.. ienumerable0.Select(camshapeTool_0 =>
             {
                 action0?.Invoke();
                 CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool_0.Clone();
-                CloseShapeTool closeShapeTool = cAMShapeTool.OffsetPart(double_0, bool0: true);
-                if (bool_0 && camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape != null)
+                CloseShapeTool closeShapeTool = cAMShapeTool.OffsetPart(double_0, bool0: true)
+                    ?? throw new InvalidOperationException("The part offset could not be created.");
+                if (bool_0 && camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape != null)
                 {
                     BevelOffset.OffsetBevelCloseShape(closeShapeTool, BevelCuttingType.Bottom, double_0, bool3: false);
                 }
@@ -107,11 +108,11 @@ namespace SteelsCAM.CadCam
                 List<CAMShapeTool> list7 = [.. ienumerable0.Select(camshapeTool_0 => (CAMShapeTool)camshapeTool_0.Clone())];
                 list7.ForEach(camshapeTool_0 =>
                 {
-                    Smethod0(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, unitPoint_2);
+                    Smethod0(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), unitPoint_2);
                 });
                 list6.AddRange(list7);
             }
-            list5 = [.. list6.Select(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer)];
+            list5 = [.. list6.Select(camshapeTool_0 => camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer())];
             RectangleF rectangleF_2 = Smethod7(list5, bool_0);
             UnitPoint unitPoint_3 = RectangleHelper.RectangleCenterPoint(rectangleF_2);
             list5.ForEach(closeShapeTool_0 =>
@@ -128,8 +129,9 @@ namespace SteelsCAM.CadCam
             {
                 action0?.Invoke();
                 CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool_0.Clone();
-                CloseShapeTool closeShapeTool = cAMShapeTool.OffsetPart(double_0, bool0: true);
-                if (bool_0 && camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape != null)
+                CloseShapeTool closeShapeTool = cAMShapeTool.OffsetPart(double_0, bool0: true)
+                    ?? throw new InvalidOperationException("The part offset could not be created.");
+                if (bool_0 && camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape != null)
                 {
                     BevelOffset.OffsetBevelCloseShape(closeShapeTool, BevelCuttingType.Bottom, double_0, bool3: false);
                 }
@@ -197,7 +199,7 @@ namespace SteelsCAM.CadCam
             Configuration configuration = Configuration.GetConfiguration();
             double verticalScanDistance = configuration.VerticalScanDistance;
             double double_ = (configuration.DistanceBetweenShapes / 2.0) - (0.1 * CommonConstants.MMScan);
-            List<CloseShapeTool> source = [.. ienumerable0.Select(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer)];
+            List<CloseShapeTool> source = [.. ienumerable0.Select(camshapeTool_0 => camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer())];
             bool bool_0 = source.Any(closeShapeTool_0 => BevelShapeHelper.HasBevelCloseShape(closeShapeTool_0, BevelCuttingType.Bottom));
             List<CloseShapeTool> list = [];
             List<CloseShapeTool> list2 = [];
@@ -207,8 +209,9 @@ namespace SteelsCAM.CadCam
             {
                 action0?.Invoke();
                 CAMShapeTool cAMShapeTool = (CAMShapeTool)item2.Clone();
-                CloseShapeTool closeShapeTool = cAMShapeTool.OffsetPart(double_, bool0: true);
-                if (bool_0 && item2.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape != null)
+                CloseShapeTool closeShapeTool = cAMShapeTool.OffsetPart(double_, bool0: true)
+                    ?? throw new InvalidOperationException("The part offset could not be created.");
+                if (bool_0 && item2.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape != null)
                 {
                     BevelOffset.OffsetBevelCloseShape(closeShapeTool, BevelCuttingType.Bottom, double_, bool3: false);
                 }
@@ -370,14 +373,15 @@ namespace SteelsCAM.CadCam
             Configuration configuration = Configuration.GetConfiguration();
             double verticalScanDistance = configuration.VerticalScanDistance;
             double double_0 = configuration.DistanceBetweenShapes - (0.1 * CommonConstants.MMScan);
-            List<CloseShapeTool> list = [.. ienumerable0.Select(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer)];
+            List<CloseShapeTool> list = [.. ienumerable0.Select(camshapeTool_0 => camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer())];
             bool bool_0 = list.Any(closeShapeTool_0 => BevelShapeHelper.HasBevelCloseShape(closeShapeTool_0, BevelCuttingType.Bottom));
             List<CloseShapeTool> list2 = [.. ienumerable0.Select(camshapeTool_0 =>
             {
                 action0?.Invoke();
                 CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool_0.Clone();
-                CloseShapeTool closeShapeTool = cAMShapeTool.OffsetPart(double_0, bool0: true);
-                if (bool_0 && camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape != null)
+                CloseShapeTool closeShapeTool = cAMShapeTool.OffsetPart(double_0, bool0: true)
+                    ?? throw new InvalidOperationException("The part offset could not be created.");
+                if (bool_0 && camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape != null)
                 {
                     BevelOffset.OffsetBevelCloseShape(closeShapeTool, BevelCuttingType.Bottom, double_0, bool3: false);
                 }
@@ -451,11 +455,11 @@ namespace SteelsCAM.CadCam
                 List<CAMShapeTool> list7 = [.. ienumerable0.Select(camshapeTool_0 => (CAMShapeTool)camshapeTool_0.Clone())];
                 list7.ForEach(camshapeTool_0 =>
                 {
-                    Smethod0(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, unitPoint_2);
+                    Smethod0(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), unitPoint_2);
                 });
                 list6.AddRange(list7);
             }
-            list5 = [.. list6.Select(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer)];
+            list5 = [.. list6.Select(camshapeTool_0 => camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer())];
             RectangleF rectangleF_2 = Smethod7(list5, bool_0);
             UnitPoint unitPoint_3 = RectangleHelper.RectangleCenterPoint(rectangleF_2);
             list5.ForEach(closeShapeTool_0 =>
@@ -474,8 +478,9 @@ namespace SteelsCAM.CadCam
             {
                 action0?.Invoke();
                 CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool_0.Clone();
-                CloseShapeTool closeShapeTool = cAMShapeTool.OffsetPart(double_0, bool0: true);
-                if (bool_0 && camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape != null)
+                CloseShapeTool closeShapeTool = cAMShapeTool.OffsetPart(double_0, bool0: true)
+                    ?? throw new InvalidOperationException("The part offset could not be created.");
+                if (bool_0 && camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape != null)
                 {
                     BevelOffset.OffsetBevelCloseShape(closeShapeTool, BevelCuttingType.Bottom, double_0, bool3: false);
                 }
@@ -619,9 +624,9 @@ namespace SteelsCAM.CadCam
             {
                 for (int j = 0; j < list_0.Count; j++)
                 {
-                    if (list_0[j].BottomBevelCloseShape != null)
+                    if (list_0[j].BottomBevelCloseShape is { } bottomBevelCloseShape)
                     {
-                        rectangleF = RectangleF.Union(rectangleF, list_0[j].BottomBevelCloseShape.CurrentLocation);
+                        rectangleF = RectangleF.Union(rectangleF, bottomBevelCloseShape.CurrentLocation);
                     }
                 }
             }

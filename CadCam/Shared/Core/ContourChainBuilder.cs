@@ -223,7 +223,7 @@ namespace SteelsCAM.CadCam
             List<QuadrantDrawingObject> list = [.. quadrant_0.QuadrantDrawingObjects.Values];
             foreach (QuadrantDrawingObject item in list)
             {
-                dictionary.Add(item.Id, null);
+                dictionary.Add(item.Id, item);
             }
             List<QuadrantDrawingObject> list2 = [];
             QuadrantDrawingObject? quadrantDrawingObject = null;
@@ -888,7 +888,7 @@ namespace SteelsCAM.CadCam
 
         private static List<IShapeParameter> Method26(double double_1, List<QuadrantDrawingObject> list_1)
         {
-            Dictionary<IShapeParameter, object> dictionary = [];
+            HashSet<IShapeParameter> dictionary = [];
             List<IShapeParameter> lightWeightDrawingObjectParameters = [];
             list_1.ForEach(quadrantDrawingObject_0 =>
             {
@@ -902,21 +902,15 @@ namespace SteelsCAM.CadCam
                 List<IShapeParameter> list = CheckSelfIntersection(double_1, shapeParameter, lightWeightDrawingObjectParameters);
                 if (!list.IsNullOrEmpty())
                 {
-                    if (!dictionary.ContainsKey(shapeParameter))
-                    {
-                        dictionary.Add(shapeParameter, null);
-                    }
+                    _ = dictionary.Add(shapeParameter);
                     foreach (IShapeParameter item in list)
                     {
-                        if (!dictionary.ContainsKey(item))
-                        {
-                            dictionary.Add(item, null);
-                        }
+                        _ = dictionary.Add(item);
                     }
                 }
                 num--;
             }
-            return [.. dictionary.Keys];
+            return [.. dictionary];
         }
 
         private static List<IShapeParameter> CheckSelfIntersection(double tolerance, IShapeParameter targetLightWeightParameter, List<IShapeParameter> lightWeightDrawingObjectParameters)
@@ -974,7 +968,7 @@ namespace SteelsCAM.CadCam
             return [.. closeShapeTool_0.OfType<CloseShapeTool>()];
         }
 
-        private static CloseShapeTool Method30(List<QuadrantDrawingObject> list_1)
+        private static CloseShapeTool? Method30(List<QuadrantDrawingObject> list_1)
         {
             return CloseShapeTool.CreateCloseShapeFromShapes(bool0: false, [.. list_1.Select(quadrantDrawingObject_0 => quadrantDrawingObject_0.DrawingObject)]);
         }

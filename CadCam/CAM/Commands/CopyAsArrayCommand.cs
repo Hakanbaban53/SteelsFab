@@ -451,12 +451,12 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     cAMShapeTool4.OffsettedPart.UpdateMeasurementsAndLocation();
                     CAMShapeTool cAMShapeTool5 = cAMShapeTool3;
                     CAMShapeTool cAMShapeTool6 = cAMShapeTool4;
-                    if (cAMShapeTool4.CAMShapeParam.ClosedShapeOuterLayer.BoundingArea < cAMShapeTool3.CAMShapeParam.ClosedShapeOuterLayer.BoundingArea)
+                    if (cAMShapeTool4.CAMShapeParam.RequireClosedShapeOuterLayer().BoundingArea < cAMShapeTool3.CAMShapeParam.RequireClosedShapeOuterLayer().BoundingArea)
                     {
                         cAMShapeTool5 = cAMShapeTool4;
                         cAMShapeTool6 = cAMShapeTool3;
                     }
-                    ManualNestingCollisionResult manualNestingCollisionResult = Method6(cAMShapeTool5.CAMShapeParam.ClosedShapeOuterLayer, cAMShapeTool5.OffsettedPart, cAMShapeTool6.CAMShapeParam.ClosedShapeOuterLayer, cAMShapeTool6.OffsettedPart);
+                    ManualNestingCollisionResult manualNestingCollisionResult = Method6(cAMShapeTool5.CAMShapeParam.RequireClosedShapeOuterLayer(), cAMShapeTool5.OffsettedPart, cAMShapeTool6.CAMShapeParam.RequireClosedShapeOuterLayer(), cAMShapeTool6.OffsettedPart);
                     if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                     {
                         continue;
@@ -476,7 +476,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             closeShapeTool.OffsettedInner.UpdateMeasurementsAndLocation();
                             CloseShapeTool offsettedPart = cAMShapeTool5.OffsettedPart;
                             CloseShapeTool offsettedInner = closeShapeTool.OffsettedInner;
-                            ManualNestingCollisionResult manualNestingCollisionResult2 = Method6(cAMShapeTool5.CAMShapeParam.ClosedShapeOuterLayer, offsettedPart, closeShapeTool, offsettedInner);
+                            ManualNestingCollisionResult manualNestingCollisionResult2 = Method6(cAMShapeTool5.CAMShapeParam.RequireClosedShapeOuterLayer(), offsettedPart, closeShapeTool, offsettedInner);
                             if (manualNestingCollisionResult2.IntersectionResult != IntersectionDetectionHelper.IntersectionResult.Intersection)
                             {
                                 if (manualNestingCollisionResult2.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.IsInside)
@@ -516,8 +516,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     {
                         UsedPortionTool usedPortionTool = list5[num5];
                         cAMShapeTool3.UpdateMeasurementsAndLocation();
-                        ContourRelation intersectionDetail = cAMShapeTool3.CAMShapeParam.ClosedShapeOuterLayer
-                            .CompareContour(usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer);
+                        ContourRelation intersectionDetail = cAMShapeTool3.CAMShapeParam.RequireClosedShapeOuterLayer()
+                            .CompareContour(usedPortionTool.CAMShapeParam.RequireClosedShapeOuterLayer());
                         if (intersectionDetail is ContourRelation.Within or ContourRelation.Contains or ContourRelation.Overlaps)
                         {
                             flag = true;
@@ -554,7 +554,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 item4.UpdateInRTreeDirect();
             }
             camCanvas.SaveShapesToMultiSheetDirectory();
-            eventHandler_0(null, null);
+            eventHandler_0(null, EventArgs.Empty);
             camCanvas.DataModel.RemoveSelectedObjects();
             camCanvas.SetCommand(new NoneCommand());
             camCanvas.DataModel.UpdateRTree();

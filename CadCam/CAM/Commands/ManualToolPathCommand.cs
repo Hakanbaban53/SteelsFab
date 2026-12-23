@@ -66,7 +66,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             else
             {
                 LeadPoint leadPoint2 = wPFCamCanvas.ToolPath[num];
-                flag = (!Method0(@class)) ? LeadHelper.SetLeadPointManuallyAsPerSequence(leadPoint2.OriginalDrawObject, cAMShapeTool_, unitPoint1, wPFCamCanvas, boolean_) : Method_1(wPFCamCanvas, @class.CAMShapeTool_0, leadPoint2, unitPoint1);
+                flag = (!Method0(@class)) ? LeadHelper.SetLeadPointManuallyAsPerSequence(leadPoint2.RequireOriginalDrawObject(), cAMShapeTool_, unitPoint1, wPFCamCanvas, boolean_) : Method_1(wPFCamCanvas, @class.CAMShapeTool_0, leadPoint2, unitPoint1);
             }
             wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             wPFCamCanvas.DoInvalidate();
@@ -98,7 +98,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     NewLeadPointManuallyInput newLeadPointInput_ = new(null, camshapeTool_0, currentCamShapes, leadPointValidityInput, null, wpfcamCanvas_0.ConfigurationSettings, unitPoint_1);
                     List<CAMShapeTool> source = [.. currentCamShapes.Where(cAMShapeTool3 => cAMShapeTool3.CommoncutGroupId == camshapeTool_0.CommoncutGroupId)];
-                    List<CloseShapeTool> list_ = [.. source.Select(cAMShapeTool3 => cAMShapeTool3.CAMShapeParam.ClosedShapeOuterLayer)];
+                    List<CloseShapeTool> list_ = [.. source.Select(cAMShapeTool3 => cAMShapeTool3.CAMShapeParam.RequireClosedShapeOuterLayer())];
                     LeadPoint? leadPoint = LeadHelper.Smethod35(newLeadPointInput_, list_, UnitPoint.Empty, wpfcamCanvas_0);
                     if (leadPoint != null)
                     {
@@ -107,7 +107,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                     return false;
                 }
-                List<CAMShapeTool> ienumerable_ = [.. currentCamShapes.Where(cAMShapeTool3 => cAMShapeTool3.CommoncutGroupId == camshapeTool_0.CommoncutGroupId && cAMShapeTool3 != camshapeTool_0 && !CutEdgeNotCutEdgeHelper.Smethod2(cAMShapeTool3.CAMShapeParam.ClosedShapeOuterLayer))];
+                List<CAMShapeTool> ienumerable_ = [.. currentCamShapes.Where(cAMShapeTool3 => cAMShapeTool3.CommoncutGroupId == camshapeTool_0.CommoncutGroupId && cAMShapeTool3 != camshapeTool_0 && !CutEdgeNotCutEdgeHelper.Smethod2(cAMShapeTool3.CAMShapeParam.RequireClosedShapeOuterLayer()))];
                 List<CAMShapeTool> shapesInCuttingOrder = CuttingOrderHelper.GetShapesInCuttingOrder(ienumerable_);
                 CommonCutBySelectionCommand commonCutBySelectionCommand = new();
                 shapesInCuttingOrder.Insert(0, camshapeTool_0);
@@ -131,7 +131,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                     CAMShapeTool cAMShapeTool = newLeadPointInput.TargetCamShape = shapesInCuttingOrder[num2];
                     newLeadPointInput.NestedShapes = currentCamShapes;
-                    CloseShapeTool closedShapeOuterLayer = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
+                    CloseShapeTool closedShapeOuterLayer = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer();
                     newLeadPointInput.TargetShape = closedShapeOuterLayer;
                     LeadPoint? leadPoint2 = null;
                     if (num2 == 0)

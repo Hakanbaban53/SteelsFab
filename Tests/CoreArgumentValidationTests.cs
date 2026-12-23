@@ -9,7 +9,6 @@ using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.CAD.Commands;
 using SteelsCAM.CadCam.Converters;
 using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.DrawingGeometry;
 using Xunit;
 
 namespace SteelsCAM.Tests
@@ -49,6 +48,24 @@ namespace SteelsCAM.Tests
             _ = Assert.Throws<ArgumentNullException>(() => drawingObject.DrawDx(null!, null!));
             _ = Assert.Throws<ArgumentNullException>(() => drawingObject.OnMouseMove(null!, default));
             _ = Assert.Throws<ArgumentNullException>(() => drawingObject.OnMouseDown(null!, default));
+        }
+
+        /// <summary>Preserves the no-op behavior of tracking arcs without a CAD canvas.</summary>
+        [Fact]
+        public void TrackArcDrawDxIgnoresMissingCanvas()
+        {
+            TrackArcTool drawingObject = TrackArcTool.GetExtensionTrackArc(new ArcParameter(default, 1, 0, 90));
+
+            drawingObject.DrawDx(null!, null!);
+        }
+
+        /// <summary>Preserves the empty-input result when creating a close shape.</summary>
+        [Fact]
+        public void CreateCloseShapeFromEmptyShapesReturnsNull()
+        {
+            Assert.Null(CloseShapeTool.CreateCloseShapeFromShapes([]));
+            Assert.Null(CloseShapeTool.CreateCloseShapeFromShapes(false, []));
+            Assert.Null(CloseShapeTool.CreateCloseShapeFromShapes([], true));
         }
 
         /// <summary>Rejects a missing predicate before removing toolpath points.</summary>
@@ -96,6 +113,17 @@ namespace SteelsCAM.Tests
         public void MarkingShapeLeadPointRejectsNullLeadInput()
         {
             _ = Assert.Throws<ArgumentNullException>(() => new MarkingShapeLeadPoint((LeadPointInput)null!));
+        }
+
+        /// <summary>Copies the required original-side shape when duplicating a bevel lead point.</summary>
+        [Fact]
+        public void BevelLeadPointCopiesOriginalSideCloseShape()
+        {
+            CloseShapeTool originalSideShape = CloseShapeTool.GetClosedShape(new CloseShapeParameter());
+            BevelLeadPoint source = new() { OriginalSideCloseShape = originalSideShape };
+
+            Assert.Same(originalSideShape, new BevelLeadPoint(source).OriginalSideCloseShape);
+            Assert.Same(originalSideShape, new BevelLeadPoint(source, bool0: true).OriginalSideCloseShape);
         }
 
         /// <summary>Rejects missing drawing objects when checking for microjoints.</summary>
@@ -178,6 +206,22 @@ namespace SteelsCAM.Tests
                 LeadStrategyHelper.GetBevelOuterCloseShapeLeadPoint(
                     BevelCuttingType.Top, null!, 0, null!, null!, null!,
                     ref leadPoint, ref firstFlag, ref secondFlag, false, false));
+        }
+
+        /// <summary>Rejects missing lead state before accessing the selected geometry.</summary>
+        [Fact]
+        public void GetManualOuterCloseShapeLeadPointRejectsNullLeadPoint()
+        {
+            LeadPoint leadPoint = null!;
+            bool firstFlag = false;
+            bool secondFlag = false;
+
+            ArgumentNullException error = Assert.Throws<ArgumentNullException>(() =>
+                ManualLeadStrategyHelper.GetOuterCloseShapeLeadPoint(
+                    null!, 0, null!, null!, null!, ref leadPoint,
+                    ref firstFlag, ref secondFlag, default, default));
+
+            Assert.Equal("leadPoint1", error.ParamName);
         }
 
         /// <summary>Preserves the false result when validating a missing cut-edge lead shape.</summary>
@@ -345,10 +389,13 @@ namespace SteelsCAM.Tests
 
             _ = Assert.Throws<ArgumentNullException>(() => StockHelper.SaveStockUsedSheet(null!, saveInput));
             _ = Assert.Throws<ArgumentNullException>(() => StockHelper.SaveStockUsedSheet(canvas, null!));
+            _ = Assert.Throws<ArgumentNullException>(() => StockHelper.SaveStockUsedSheet(canvas, saveInput));
             _ = Assert.Throws<ArgumentNullException>(() =>
                 StockHelper.SaveStockUsedSheet(null!, saveInput, new StockSheetInfo()));
             _ = Assert.Throws<ArgumentNullException>(() =>
                 StockHelper.SaveStockUsedSheet(canvas, null!, new StockSheetInfo()));
+            _ = Assert.Throws<ArgumentNullException>(() =>
+                StockHelper.SaveStockUsedSheet(canvas, saveInput, new StockSheetInfo()));
             _ = Assert.Throws<ArgumentNullException>(() =>
                 StockHelper.SaveStockUsedSheet(canvas, saveInput, null!));
             _ = Assert.Throws<ArgumentNullException>(() => StockHelper.UpdateSheetStock(null!, false));
@@ -463,7 +510,7 @@ namespace SteelsCAM.Tests
             CAMShapeTool part = CAMShapeTool.CreateCAMShape([
                 CircleTool.GetCircle(new CircleParameter(new UnitPoint(80, 80), 30))
             ])!;
-            CloseShapeTool contour = part.CAMShapeParam.ClosedShapeOuterLayer;
+            CloseShapeTool contour = part.CAMShapeParam.RequireClosedShapeOuterLayer();
             toolPath.Add(new OuterCloseShapeLeadPoint { OriginalDrawObject = contour, CamShape = part });
             ArgumentNullException rotateError = Assert.Throws<ArgumentNullException>(() =>
                 toolPath.RotateLeadPoints(null!, null!, 0, default, false));

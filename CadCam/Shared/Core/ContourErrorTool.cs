@@ -58,7 +58,7 @@ namespace SteelsCAM.CadCam
             return CommonEnums.eDrawObjectMouseDown.Done;
         }
 
-        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, IBrush lineBrush, IDashStyle strokeStyle, float strokeWidth)
+        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, IBrush lineBrush, IDashStyle? strokeStyle, float strokeWidth)
         {
             if (ErrorParameter == null)
             {

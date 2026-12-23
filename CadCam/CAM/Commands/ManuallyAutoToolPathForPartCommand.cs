@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 foreach (CAMShapeTool item in parts)
                 {
-                    UnitPoint unitPoint = Smethod0(item.CAMShapeParam.ClosedShapeOuterLayer, unitPoint_1);
+                    UnitPoint unitPoint = Smethod0(item.CAMShapeParam.RequireClosedShapeOuterLayer(), unitPoint_1);
                     if (!(unitPoint == UnitPoint.Empty))
                     {
                         unitPoint_1 = unitPoint;
@@ -73,7 +73,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
             }
             LeadHelper.SetLeadValidationParameters();
-            UnitPoint unitPoint2 = Smethod0(part.CAMShapeParam.ClosedShapeOuterLayer, unitPoint_1);
+            UnitPoint unitPoint2 = Smethod0(part.CAMShapeParam.RequireClosedShapeOuterLayer(), unitPoint_1);
             if (!(unitPoint2 == UnitPoint.Empty))
             {
                 wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();

@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam.CAM.Rendering
 
         public void SetBevelGeometry(ToolPath? toolPath0)
         {
-            CloseShapeTool closedShapeOuterLayer = CamShape.CAMShapeParam.ClosedShapeOuterLayer;
+            CloseShapeTool closedShapeOuterLayer = CamShape.CAMShapeParam.RequireClosedShapeOuterLayer();
             List<IDrawObject> list = [];
             List<IDrawObject> list2 = [];
             List<IDrawObject>? list3 = GetBevelContourObjects(BevelCuttingType.Bottom, toolPath0, closedShapeOuterLayer, closedShapeOuterLayer.BottomBevelCloseShape);
@@ -123,7 +123,7 @@ namespace SteelsCAM.CadCam.CAM.Rendering
             {
                 return;
             }
-            foreach (IDrawObject drawingObject in camShape.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects)
+            foreach (IDrawObject drawingObject in camShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects)
             {
                 switch (drawingObject.ShapeParam.CutEdgeNotCutEdgeInfo.Mode)
                 {
@@ -166,7 +166,7 @@ namespace SteelsCAM.CadCam.CAM.Rendering
             }
             if (list.Count != 0)
             {
-                List<IDrawObject>? list5 = Method24(camShape.CAMShapeParam.ClosedShapeOuterLayer);
+                List<IDrawObject>? list5 = Method24(camShape.CAMShapeParam.RequireClosedShapeOuterLayer());
                 if (list5 != null && list5.Count != 0)
                 {
                     list4.AddRange(list5);
@@ -435,7 +435,7 @@ namespace SteelsCAM.CadCam.CAM.Rendering
             System.Drawing.Color lighter = DisplayColors.LightenPartFill(light);
             System.Drawing.Color paler = DisplayColors.LightenPartFill(lighter);
             System.Drawing.Color palest = DisplayColors.LightenPartFill(paler);
-            if (CamShape.CAMShapeParam.ClosedShapeOuterLayer.IsCircle)
+            if (CamShape.CAMShapeParam.RequireClosedShapeOuterLayer().IsCircle)
             {
                 Draw(drawGeometry, CloseShape, fill: Gradient(light, baseColor));
             }

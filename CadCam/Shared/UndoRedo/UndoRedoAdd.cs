@@ -115,7 +115,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         private void Method2(CamCanvas wpfcamCanvas_0, IEnumerable<CAMShapeTool> ienumerable_0)
         {
             _leadObjs = [.. from camshapeTool_0 in ienumerable_0
-                         select wpfcamCanvas_0.ToolPath.FindAll(leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID) into list_0
+                         select wpfcamCanvas_0.ToolPath.FindAll(leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().UniqueID == camshapeTool_0.UniqueID) into list_0
                          where list_0.Count > 0
                          from leadPoint_0 in list_0
                          select new UndoRedoLeadPoint

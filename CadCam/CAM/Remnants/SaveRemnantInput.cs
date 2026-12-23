@@ -38,7 +38,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public StockUsedPortionInfo UsedPortionInfo
+        public StockUsedPortionInfo? UsedPortionInfo
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

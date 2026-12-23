@@ -69,7 +69,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 bool_1 = true;
                 return camshapeTool_0;
             }
-            CloseShapeTool closeShapeTool_ = (CloseShapeTool)camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.Clone();
+            CloseShapeTool closeShapeTool_ = (CloseShapeTool)camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().Clone();
             CAMShapeTool? cAMShapeTool = Smethod2(camshapeTool_0, double_0, bool_0, closeShapeTool_);
             if (cAMShapeTool == null)
             {
@@ -109,7 +109,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             cAMShapeTool2.Id = camshapeTool_0.Id;
             cAMShapeTool2.UniqueID = camshapeTool_0.UniqueID;
             CAMShapeTool cAMShapeTool3 = (CAMShapeTool)cAMShapeTool2.Clone();
-            List<CloseShapeTool> list2 = [cAMShapeTool3.CAMShapeParam.ClosedShapeOuterLayer];
+            List<CloseShapeTool> list2 = [cAMShapeTool3.CAMShapeParam.RequireClosedShapeOuterLayer()];
             List<CloseShapeTool> list3 = list2;
             list3.AddRange([.. cAMShapeTool3.CAMShapeParam.ClosedShapeInnerObjects]);
             CAMShapeTool? cAMShapeTool4 = Smethod28(list3, cAMShapeTool3.CAMShapeParam.MarkingShapes, cAMShapeTool3.CAMShapeParam.OpenShapes);
@@ -137,7 +137,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 OffsetInside = bool_0
             };
             OffsetShape offsetShape_ = offsetShape;
-            CloseShapeTool closeShapeTool_1 = (CloseShapeTool)closeShapeTool_0.Clone();
+            CloseShapeTool? closeShapeTool_1 = (CloseShapeTool)closeShapeTool_0.Clone();
             Smethod5(ref closeShapeTool_1, offsetShape_);
             if (closeShapeTool_1 != null)
             {
@@ -162,14 +162,19 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return false;
         }
 
-        private static void Smethod5(ref CloseShapeTool closeShapeTool_0, OffsetShape offsetShape_0)
+        private static void Smethod5(ref CloseShapeTool? closeShapeTool_0, OffsetShape offsetShape_0)
         {
+            if (closeShapeTool_0 == null)
+            {
+                return;
+            }
+
             double offsetBy = offsetShape_0.OffsetBy;
             bool offsetInside = offsetShape_0.OffsetInside;
             _ = closeShapeTool_0.BoundingBox;
             if (closeShapeTool_0.CloseShapeParam.DrawingObjects.Count == 1 && closeShapeTool_0.CloseShapeParam.DrawingObjects[0].IsCloseShape && closeShapeTool_0.CloseShapeParam.DrawingObjects[0].ObjectType != CommonEnums.eShape.Rectangle && closeShapeTool_0.CloseShapeParam.DrawingObjects[0].ObjectType != CommonEnums.eShape.Polygon && closeShapeTool_0.CloseShapeParam.DrawingObjects[0].ObjectType != CommonEnums.eShape.PolyLine)
             {
-                IDrawObject drawObject = closeShapeTool_0.CloseShapeParam.DrawingObjects[0].Offset(offsetBy, offsetInside, closeShapeTool_0);
+                IDrawObject? drawObject = closeShapeTool_0.CloseShapeParam.DrawingObjects[0].Offset(offsetBy, offsetInside, closeShapeTool_0);
                 if (drawObject == null)
                 {
                     closeShapeTool_0 = null;
@@ -241,7 +246,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 list.Add(list_[j].Clone());
             }
-            closeShapeTool_0 = CloseShapeTool.CreateCloseShapeFromShapes([.. list_]);
+            closeShapeTool_0 = CloseShapeTool.CreateCloseShapeFromShapes([.. list_])
+                ?? throw new InvalidOperationException("The offset contour must contain drawing objects.");
             for (int k = 0; k < list_.Count; k++)
             {
                 switch (list_[k].ObjectType)
@@ -263,7 +269,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     case CommonEnums.eShape.Ellipse:
                         {
                             EllipseTool ellipseTool = (EllipseTool)list_[k];
-                            IDrawObject drawObject2 = ellipseTool.Offset(offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, null);
+                            IDrawObject? drawObject2 = ellipseTool.Offset(offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, closeShapeTool_0);
                             if (drawObject2 is EllipseTool ellipseTool2)
                             {
                                 ellipseTool.EllipseParam.XRadius = ellipseTool2.EllipseParam.XRadius;

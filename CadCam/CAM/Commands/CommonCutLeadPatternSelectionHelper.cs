@@ -75,7 +75,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     groupId = part.CommoncutGroupId;
                 }
-                contours.Add(part.CAMShapeParam.ClosedShapeOuterLayer);
+                contours.Add(part.CAMShapeParam.RequireClosedShapeOuterLayer());
             }
 
             SetNewLeadGroupId();

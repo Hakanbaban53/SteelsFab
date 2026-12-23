@@ -315,7 +315,11 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private static OvalTool? Smethod6(OvalTool ovalTool_0, double double_0, UnitPoint unitPoint_1)
         {
-            CloseShapeTool contour = CloseShapeTool.CreateCloseShapeFromShapes(ovalTool_0.OvalParam.DrawingObjects);
+            CloseShapeTool? contour = CloseShapeTool.CreateCloseShapeFromShapes(ovalTool_0.OvalParam.DrawingObjects);
+            if (contour is null)
+            {
+                return null;
+            }
             bool isInsideOffset = contour.IsPointInside(unitPoint_1);
             return OffsetHelper.OffsetOval(ovalTool_0.OvalParam, double_0, isInsideOffset) is OvalParameter offset
                 ? (OvalTool)ShapeFactory.CreateShape(CommonEnums.eShape.Oval, offset)
@@ -519,7 +523,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                             ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
                             break;
                         }
-                        bool offsetInside = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideContour(unitPoint_1);
+                        bool offsetInside = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInsideContour(unitPoint_1);
                         CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                         OffsetShape offsetShape = new()
                         {

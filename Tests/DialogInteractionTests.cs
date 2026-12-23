@@ -843,7 +843,7 @@ namespace SteelsCAM.Tests
             static void AssertPart(string path)
             {
                 CAMShapeTool part = StaticCanvas.GetCamShapeFromFile(path);
-                Assert.NotNull(part.CAMShapeParam.ClosedShapeOuterLayer);
+                Assert.NotNull(part.CAMShapeParam.RequireClosedShapeOuterLayer());
                 _ = Assert.Single(part.CAMShapeParam.ClosedShapeInnerObjects);
             }
         }
@@ -1317,7 +1317,7 @@ namespace SteelsCAM.Tests
 
             static void Place(CAMShapeTool shape, UnitPoint position)
             {
-                shape.CAMShapeParam.ClosedShapeOuterLayer.Move(position);
+                shape.CAMShapeParam.RequireClosedShapeOuterLayer().Move(position);
                 CanvasCommandHelper.MoveExceptOuter(shape, position);
                 shape.UpdateMeasurementsAndLocation();
             }
@@ -1755,8 +1755,8 @@ namespace SteelsCAM.Tests
                                 Assert.Equal(6, reopened.Count);
                                 _ = Assert.Single(reopened, shape => shape.OperationMode.Mode == CommonEnums.eOperationMode.Marking);
                                 CAMShapeTool part = StaticCanvas.GetCamShapeFromFile(path);
-                                Assert.NotNull(part.CAMShapeParam.ClosedShapeOuterLayer);
-                                Assert.Equal(600, part.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Sum(Utils.CalculatePerimeter), 8);
+                                Assert.NotNull(part.CAMShapeParam.RequireClosedShapeOuterLayer());
+                                Assert.Equal(600, part.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Sum(Utils.CalculatePerimeter), 8);
                             }
                         }
                         finally
@@ -2642,7 +2642,7 @@ namespace SteelsCAM.Tests
                 Assert.NotSame(original, selection.LeadPoint);
                 LeadPoint drafted = selection.ChildLeadPoint ?? selection.LeadPoint;
                 Assert.NotSame(hit, drafted);
-                Assert.Same(hitPiercing ? drafted.LeadInObject : drafted.LeadOutObject, selection.LeadObject);
+                Assert.Same(hitPiercing ? drafted.LeadInObject : drafted.RequireLeadOutObject(), selection.LeadObject);
                 return true;
             }, CancellationToken.None);
         }
@@ -3170,7 +3170,7 @@ namespace SteelsCAM.Tests
                     canvas.ToolPath.Add(new OuterCloseShapeLeadPoint
                     {
                         CamShape = part,
-                        OriginalDrawObject = part.CAMShapeParam.ClosedShapeOuterLayer
+                        OriginalDrawObject = part.CAMShapeParam.RequireClosedShapeOuterLayer()
                     });
                     return part;
                 }
@@ -3315,7 +3315,7 @@ namespace SteelsCAM.Tests
                 Assert.NotNull(part);
                 part.UniqueID = IDrawObject.GenerateNewID("UID");
                 canvas.DataModel.AddObject(part);
-                CloseShapeTool contour = part.CAMShapeParam.ClosedShapeOuterLayer;
+                CloseShapeTool contour = part.CAMShapeParam.RequireClosedShapeOuterLayer();
                 List<IDrawObject> sideBefore = contour.CloseShapeParam.DrawingObjects;
                 List<IDrawObject> sideAfter = [.. sideBefore];
                 contour.CloseShapeParam.DrawingObjects = sideAfter;
@@ -3365,7 +3365,7 @@ namespace SteelsCAM.Tests
                 CAMShapeTool? part = CAMShapeTool.CreateCAMShape([CircleTool.GetCircle(new CircleParameter(new UnitPoint(80, 80), 30))]);
                 Assert.NotNull(part);
                 canvas.DataModel.AddObject(part);
-                CloseShapeTool contour = part.CAMShapeParam.ClosedShapeOuterLayer;
+                CloseShapeTool contour = part.CAMShapeParam.RequireClosedShapeOuterLayer();
                 OuterCloseShapeLeadPoint lead = new() { OriginalDrawObject = contour, CamShape = part };
                 canvas.ToolPath.Add(lead);
                 canvas.DataModel.UndoRedoBuffer.Clear();
@@ -3406,7 +3406,7 @@ namespace SteelsCAM.Tests
                 canvas.DataModel.AddObject(part);
                 canvas.DataModel.AddObjectToSelectedList(part);
                 canvas.DataModel.UndoRedoBuffer.Clear();
-                IDrawObject edge = Assert.Single(part.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects);
+                IDrawObject edge = Assert.Single(part.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
                 edge.OperationMode.Mode = CommonEnums.eOperationMode.CommonCutConsider;
                 TaskCompletionSource<CommonEnums.MessageBoxResult> choice = new(TaskCreationOptions.RunContinuationsAsynchronously);
                 canvas.PresentCommandDialog = (_, _, buttons, _) =>
@@ -3509,7 +3509,7 @@ namespace SteelsCAM.Tests
                 part.CommoncutGroupId = 37;
                 part.UniqueID = IDrawObject.GenerateNewID("UID");
                 canvas.DataModel.AddObject(part);
-                List<IDrawObject> edges = part.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
+                List<IDrawObject> edges = part.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
                 LineTool leftEdge = Assert.Single(edges.OfType<LineTool>(), edge =>
                     edge.LineParam.StartPoint.X == bottomLeft.X && edge.LineParam.EndPoint.X == bottomLeft.X);
                 foreach (IDrawObject edge in edges.Where(edge => edge != leftEdge))

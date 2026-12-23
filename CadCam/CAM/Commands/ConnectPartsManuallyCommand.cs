@@ -284,8 +284,14 @@ namespace SteelsCAM.CadCam.CAM.Commands
             ConnectPartCommandHelper.AddToCanavs(CurrentCanvas, cAMShapeTool);
             wPFCamCanvas.DataModel.DeselectedAllShapes();
             partConnectionEventArgs_0.IsNewPart = partConnectionEventArgs_0.PartData.Count == 0;
-            partConnectionEventArgs_0.PartData.Add(camshapeTool_2.Data);
-            partConnectionEventArgs_0.PartData.Add(camshapeTool_3.Data);
+            if (camshapeTool_2.Data is { } firstPartData)
+            {
+                partConnectionEventArgs_0.PartData.Add(firstPartData);
+            }
+            if (camshapeTool_3.Data is { } secondPartData)
+            {
+                partConnectionEventArgs_0.PartData.Add(secondPartData);
+            }
             _ = partConnectionEventArgs_0.PartData.Remove(string_0);
             partConnectionEventArgs_0.ConnectedShape = cAMShapeTool;
             partConnectionEventArgs_0.ConnectingLines.Clear();
@@ -768,10 +774,10 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 IsClickedOnSPorEP = false,
                 ObjectIndex = -1,
-                OuterCloseShapeDrawObjects = camshapeTool_2.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects
+                OuterCloseShapeDrawObjects = camshapeTool_2.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects
             };
             ConnectingResult connectingResult2 = connectingResult;
-            List<IDrawObject> list = [.. camshapeTool_2.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects];
+            List<IDrawObject> list = [.. camshapeTool_2.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects];
             if (list is [EllipseTool ellipse])
             {
                 list = [.. EllipseHelper.ConvertEllipseToLines(ellipse)];
@@ -783,7 +789,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             try
             {
-                CloseShapeTool closedShapeOuterLayer = camshapeTool_2.CAMShapeParam.ClosedShapeOuterLayer;
+                CloseShapeTool closedShapeOuterLayer = camshapeTool_2.CAMShapeParam.RequireClosedShapeOuterLayer();
                 if (!closedShapeOuterLayer.IsPointOnOrInside(unitPoint_5))
                 {
                     return connectingResult2;
@@ -936,7 +942,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     continue;
                 }
-                CloseShapeTool closedShapeOuterLayer = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
+                CloseShapeTool closedShapeOuterLayer = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer();
                 if (!closedShapeOuterLayer.IsPointOnOrInside(unitPoint_5) || cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Any(closeShapeTool_0 => closeShapeTool_0.IsPointOnOrInside(unitPoint_5)))
                 {
                     continue;
@@ -959,7 +965,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                 break;
                             }
                             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
-                            if (ConnectPartCommandHelper.IsConnectionOnAnotherConnectionOnCorner(wPFCamCanvas, unitPoint_5, cAMShapeTool.CAMShapeParam.ConnectionDataContainer))
+                            if (cAMShapeTool.CAMShapeParam.ConnectionDataContainer is { } connectionDataContainer &&
+                                ConnectPartCommandHelper.IsConnectionOnAnotherConnectionOnCorner(wPFCamCanvas, unitPoint_5, connectionDataContainer))
                             {
                                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                                 return true;
@@ -992,7 +999,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             {
                                 break;
                             }
-                            if (ConnectPartCommandHelper.IsConnectionOnAnotherConnectionOnCorner(wPFCamCanvas, unitPoint_5, cAMShapeTool.CAMShapeParam.ConnectionDataContainer))
+                            if (cAMShapeTool.CAMShapeParam.ConnectionDataContainer is { } connectionDataContainer &&
+                                ConnectPartCommandHelper.IsConnectionOnAnotherConnectionOnCorner(wPFCamCanvas, unitPoint_5, connectionDataContainer))
                             {
                                 break;
                             }
@@ -1131,8 +1139,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 return;
             }
-            List<IDrawObject> objectsBetweenIndexes = ShapeHelper.GetObjectsBetweenIndexes(list_3, index2, index);
-            List<IDrawObject> objectsBetweenIndexes2 = ShapeHelper.GetObjectsBetweenIndexes(list_3, index, index2);
+            List<IDrawObject>? objectsBetweenIndexes = ShapeHelper.GetObjectsBetweenIndexes(list_3, index2, index);
+            List<IDrawObject>? objectsBetweenIndexes2 = ShapeHelper.GetObjectsBetweenIndexes(list_3, index, index2);
             if (connectingResult2.IsGeneratedObject)
             {
                 idrawObject_2 = list_3[connectingResult2.ObjectIndex];
@@ -1272,8 +1280,14 @@ namespace SteelsCAM.CadCam.CAM.Commands
             ConnectPartCommandHelper.AddToCanavs(CurrentCanvas, cAMShapeTool);
             wPFCamCanvas.DataModel.DeselectedAllShapes();
             partConnectionEventArgs_0.IsNewPart = partConnectionEventArgs_0.PartData.Count == 0;
-            partConnectionEventArgs_0.PartData.Add(camshapeTool2.Data);
-            partConnectionEventArgs_0.PartData.Add(camshapeTool3.Data);
+            if (camshapeTool2.Data is { } firstPartData)
+            {
+                partConnectionEventArgs_0.PartData.Add(firstPartData);
+            }
+            if (camshapeTool3.Data is { } secondPartData)
+            {
+                partConnectionEventArgs_0.PartData.Add(secondPartData);
+            }
             _ = partConnectionEventArgs_0.PartData.Remove(string_0);
             partConnectionEventArgs_0.ConnectedShape = cAMShapeTool;
             partConnectionEventArgs_0.ConnectingLines.Clear();
@@ -1398,8 +1412,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 return;
             }
-            List<IDrawObject> objectsBetweenIndexes = ShapeHelper.GetObjectsBetweenIndexes(list_3, index2, index);
-            List<IDrawObject> objectsBetweenIndexes2 = ShapeHelper.GetObjectsBetweenIndexes(list_3, index, index2);
+            List<IDrawObject>? objectsBetweenIndexes = ShapeHelper.GetObjectsBetweenIndexes(list_3, index2, index);
+            List<IDrawObject>? objectsBetweenIndexes2 = ShapeHelper.GetObjectsBetweenIndexes(list_3, index, index2);
             if (connectingResult_2.IsGeneratedObject)
             {
                 idrawObject_4 = list_3[connectingResult_2.ObjectIndex];
@@ -1569,8 +1583,14 @@ namespace SteelsCAM.CadCam.CAM.Commands
             ConnectPartCommandHelper.AddToCanavs(CurrentCanvas, cAMShapeTool);
             wPFCamCanvas.DataModel.DeselectedAllShapes();
             partConnectionEventArgs_0.IsNewPart = partConnectionEventArgs_0.PartData.Count == 0;
-            partConnectionEventArgs_0.PartData.Add(camshapeTool_2.Data);
-            partConnectionEventArgs_0.PartData.Add(camshapeTool_3.Data);
+            if (camshapeTool_2.Data is { } firstPartData)
+            {
+                partConnectionEventArgs_0.PartData.Add(firstPartData);
+            }
+            if (camshapeTool_3.Data is { } secondPartData)
+            {
+                partConnectionEventArgs_0.PartData.Add(secondPartData);
+            }
             _ = partConnectionEventArgs_0.PartData.Remove(string_0);
             partConnectionEventArgs_0.ConnectedShape = cAMShapeTool;
             partConnectionEventArgs_0.ConnectingLines.Clear();

@@ -13,7 +13,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         private LeadPoint _oldLeadPoint = leadPoint0;
 
         [ProtoMember(2, AsReference = true)]
-        private LeadPoint _newLeadPoint = null;
+        private LeadPoint? _newLeadPoint;
 
         [ProtoMember(3)]
         private readonly int _leadPointIndex = int0;
@@ -42,6 +42,11 @@ namespace SteelsCAM.CadCam.UndoRedo
         {
             if (canvas is CamCanvas wPFCamCanvas)
             {
+                if (_newLeadPoint is not { } newLeadPoint)
+                {
+                    return false;
+                }
+
                 if (wPFCamCanvas.ToolPath.Count == 0)
                 {
                     return false;
@@ -51,7 +56,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                     return false;
                 }
                 _oldLeadPoint = wPFCamCanvas.ToolPath[_leadPointIndex];
-                wPFCamCanvas.ToolPath[_leadPointIndex] = _newLeadPoint;
+                wPFCamCanvas.ToolPath[_leadPointIndex] = newLeadPoint;
                 return true;
             }
             return true;

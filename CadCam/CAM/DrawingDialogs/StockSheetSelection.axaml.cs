@@ -248,11 +248,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private Task<MessageBoxResult> PresentMessage(string message, string title, MessageBoxButtons buttons, MessageBoxIcon icon)
         {
-            if (ShowMessage is { } show)
-            {
-                return show(message, title, buttons, icon);
-            }
-            return TopLevel.GetTopLevel(this) is Window owner
+            return ShowMessage is { } show
+                ? show(message, title, buttons, icon)
+                : TopLevel.GetTopLevel(this) is Window owner
                 ? DialogHelper.ShowOwnedMessageAsync(owner, message, title, buttons, icon)
                 : Task.FromResult(MessageBoxResult.Cancel);
         }

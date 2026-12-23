@@ -49,7 +49,7 @@ namespace SteelsCAM.CadCam
                 : CommonEnums.eDrawObjectMouseDown.Continue;
         }
 
-        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle? strokeStyle, float strokeWidth)
         {
             UnitPoint centerPoint = EllipseParam.CenterPoint;
             if (!EllipseParam.IsFullEllipse)
@@ -208,7 +208,7 @@ namespace SteelsCAM.CadCam
             return [.. list];
         }
 
-        public override IDrawObject Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
+        public override IDrawObject? Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
         {
             EllipseParameter ellipseParameter = OffsetHelper.OffsetEllipse(EllipseParam, offsetBy, isInsideOffset);
             return !(ellipseParameter.XRadius <= 0.0) && ellipseParameter.YRadius > 0.0

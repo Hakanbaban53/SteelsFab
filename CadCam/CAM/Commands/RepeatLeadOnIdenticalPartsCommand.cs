@@ -172,7 +172,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
                 if (MApplyOnSamePositionParts)
                 {
-                    double double_ = item.CamShape.RotationAngle % 360.0;
+                    double double_ = item.RequireCamShape().RotationAngle % 360.0;
                     double double_2 = camShape.RotationAngle % 360.0;
                     if (!double_.EqualsInPrecision(double_2, 1.0))
                     {
@@ -383,14 +383,18 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 if (selectedLeadPoint_0.Type == BevelCuttingType.Side)
                 {
-                    CloseShapeTool closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromShapes(selectedLeadPoint_0.LeadPoint.DrawObjects);
+                    CloseShapeTool? closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromShapes(selectedLeadPoint_0.LeadPoint.DrawObjects);
+                    if (closeShapeTool_ is null)
+                    {
+                        continue;
+                    }
                     bool bool_ = selectedLeadPoint_0.LeadPoint is not OuterCloseShapeLeadPoint;
                     LeadPoint leadPoint_ = selectedLeadPoint_0.LeadPoint;
                     bool flag;
                     if (flag = Method7(closeShapeTool_, selectedLeadPoint_0.IsLeadOutSelected, ref leadPoint_, bool_))
                     {
                         List<CAMShapeTool> ienumerable_ = [.. from CAMShapeTool camshapeTool_0 in CurrentCanvas.DataModel.DrawingObjects
-                                                           where camshapeTool_0.UniqueID != selectedLeadPoint_0.LeadPoint.CamShape.UniqueID
+                                                           where camshapeTool_0.UniqueID != selectedLeadPoint_0.LeadPoint.RequireCamShape().UniqueID
                                                            select camshapeTool_0];
                         if (!LeadValidationHelper.CheckLeadPointCamShapeIntersection(selectedLeadPoint_0.LeadPoint, ienumerable_))
                         {

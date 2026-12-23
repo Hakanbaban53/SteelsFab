@@ -63,9 +63,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 wPFCamCanvas.UpdateConfiguration();
                 ManualNesting.SetSheetRectange(wPFCamCanvas);
                 wPFCamCanvas.RebuildCanvasGeometry();
-                if (wPFCamCanvas.SelectedPanel != null)
+                if (wPFCamCanvas.SelectedPanel is { } selectedPanel)
                 {
-                    wPFCamCanvas.SelectedPanel.SheetSize = new SizeF(wPFCamCanvas.MCanvasSize.Width, wPFCamCanvas.MCanvasSize.Height);
+                    selectedPanel.SheetSize = new SizeF(wPFCamCanvas.MCanvasSize.Width, wPFCamCanvas.MCanvasSize.Height);
                 }
             }
             CurrentCanvas.SetCommand(new NoneCommand());

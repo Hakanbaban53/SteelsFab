@@ -278,7 +278,11 @@ namespace SteelsCAM.CadCam
                 return null;
             }
             List<IDrawObject> leadPointDrawingObjectsToDraw = cutEdgeNotCutEdgeCloseShapeLeadPoint_0.GetLeadPointDrawingObjectsToDraw(BevelCuttingType.Side);
-            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPointDrawingObjectsToDraw);
+            CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPointDrawingObjectsToDraw);
+            if (closeShapeTool is null)
+            {
+                return null;
+            }
             closeShapeTool.IsOuterShape = cutEdgeNotCutEdgeCloseShapeLeadPoint_0.OriginalSideCloseShape.IsOuterShape;
             return closeShapeTool;
         }
@@ -619,7 +623,7 @@ namespace SteelsCAM.CadCam
             {
                 return;
             }
-            RemoveCutEdgeNotCutEdge(removeCutEdgeNotCutEdgeMode_0, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer);
+            RemoveCutEdgeNotCutEdge(removeCutEdgeNotCutEdgeMode_0, camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer());
             List<CloseShapeTool> closedShapeInnerObjects = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects;
             if (closedShapeInnerObjects != null && closedShapeInnerObjects.Count != 0)
             {

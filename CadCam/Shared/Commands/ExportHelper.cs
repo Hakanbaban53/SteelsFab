@@ -47,11 +47,11 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 {
                     Predicate<LeadPoint>? predicate = null;
                     CAMShapeTool camshapeTool_0 = enumerator.Current;
-                    predicate = leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID.Equals(camshapeTool_0.UniqueID, StringComparison.OrdinalIgnoreCase);
+                    predicate = leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().UniqueID.Equals(camshapeTool_0.UniqueID, StringComparison.OrdinalIgnoreCase);
                     List<LeadPoint> list_0 = list.FindAll(predicate);
                     int int_0 = 0;
                     List<string> list_1 = [];
-                    CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
+                    CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer();
                     bool flag2 = LeadHelper.Smethod43(closedShapeOuterLayer);
                     bool flag3 = LeadPoint.Smethod_3(closedShapeOuterLayer);
                     if (flag2)
@@ -146,8 +146,8 @@ namespace SteelsCAM.CadCam.Shared.Commands
                     if (list_1.Any(string_0 => !Enumerable.Any(list_0, leadPoint_0 =>
                     {
                         return leadPoint_0 is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint
-                            ? lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.Any(lastCutEdgeLeadPoint_0 => lastCutEdgeLeadPoint_0.OriginalDrawObject.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase))
-                            : leadPoint_0.OriginalDrawObject.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase);
+                            ? lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.Any(lastCutEdgeLeadPoint_0 => lastCutEdgeLeadPoint_0.RequireOriginalDrawObject().Id.Equals(string_0, StringComparison.OrdinalIgnoreCase))
+                            : leadPoint_0.RequireOriginalDrawObject().Id.Equals(string_0, StringComparison.OrdinalIgnoreCase);
                     })))
                     {
                         flag = true;
@@ -164,7 +164,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                     {
                         Predicate<LeadPoint>? predicate2 = null;
                         CAMShapeTool camshapeTool_1 = enumerator5.Current;
-                        predicate2 = leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID.Equals(camshapeTool_1.UniqueID, StringComparison.OrdinalIgnoreCase);
+                        predicate2 = leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().UniqueID.Equals(camshapeTool_1.UniqueID, StringComparison.OrdinalIgnoreCase);
                         List<LeadPoint> list_2 = list.FindAll(predicate2);
                         int int_1 = 0;
                         List<string> list_3 = [];
@@ -200,8 +200,8 @@ namespace SteelsCAM.CadCam.Shared.Commands
                         if (list_3.Any(string_0 => !Enumerable.Any(list_2, leadPoint_0 =>
                         {
                             return leadPoint_0 is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint
-                                ? lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.Any(lastCutEdgeLeadPoint_0 => lastCutEdgeLeadPoint_0.OriginalDrawObject.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase))
-                                : leadPoint_0.OriginalDrawObject.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase);
+                                ? lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.Any(lastCutEdgeLeadPoint_0 => lastCutEdgeLeadPoint_0.RequireOriginalDrawObject().Id.Equals(string_0, StringComparison.OrdinalIgnoreCase))
+                                : leadPoint_0.RequireOriginalDrawObject().Id.Equals(string_0, StringComparison.OrdinalIgnoreCase);
                         })))
                         {
                             flag = true;
@@ -223,12 +223,12 @@ namespace SteelsCAM.CadCam.Shared.Commands
                             {
                                 Func<LeadPoint, bool>? func = null;
                                 CAMShapeTool camshapeTool_2 = enumerator7.Current;
-                                func = leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID.Equals(camshapeTool_2.UniqueID, StringComparison.OrdinalIgnoreCase);
+                                func = leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().UniqueID.Equals(camshapeTool_2.UniqueID, StringComparison.OrdinalIgnoreCase);
                                 LeadPoint? leadPoint = list6.FirstOrDefault(func);
                                 if (leadPoint != null)
                                 {
-                                    CloseShapeTool closedShapeOuterLayer2 = camshapeTool_2.CAMShapeParam.ClosedShapeOuterLayer;
-                                    if (!leadPoint.OriginalDrawObject.Id.Equals(closedShapeOuterLayer2.Id, StringComparison.OrdinalIgnoreCase))
+                                    CloseShapeTool closedShapeOuterLayer2 = camshapeTool_2.CAMShapeParam.RequireClosedShapeOuterLayer();
+                                    if (!leadPoint.RequireOriginalDrawObject().Id.Equals(closedShapeOuterLayer2.Id, StringComparison.OrdinalIgnoreCase))
                                     {
                                         flag = true;
                                         break;

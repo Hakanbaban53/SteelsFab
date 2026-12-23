@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam
                 List<IDrawObject> list2;
                 if (idrawObject0 is CAMShapeTool cAMShape)
                 {
-                    List<IDrawObject> drawingObjects = cAMShape.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
+                    List<IDrawObject> drawingObjects = cAMShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
                     list2 = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects);
                     if (bool0)
                     {
@@ -79,7 +79,7 @@ namespace SteelsCAM.CadCam
                 List<IDrawObject> list2;
                 if (idrawObject0 is CAMShapeTool cAMShape2)
                 {
-                    List<IDrawObject> drawingObjects = cAMShape2.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
+                    List<IDrawObject> drawingObjects = cAMShape2.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
                     list2 = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects, bool0: true);
                     if (bool0)
                     {

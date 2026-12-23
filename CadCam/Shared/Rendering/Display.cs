@@ -137,7 +137,7 @@ namespace SteelsCAM.CadCam.Rendering
                     foreach (UsedPortionTool used in usedPortions)
                     {
                         GeometryGroup group = new() { FillRule = FillRule.EvenOdd };
-                        AddContour(used.CAMShapeParam.ClosedShapeOuterLayer);
+                        AddContour(used.CAMShapeParam.RequireClosedShapeOuterLayer());
                         foreach (CloseShapeTool inner in used.CAMShapeParam.ClosedShapeInnerObjects)
                         {
                             AddContour(inner);

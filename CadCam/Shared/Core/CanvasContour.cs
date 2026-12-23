@@ -266,7 +266,7 @@ namespace SteelsCAM.CadCam
 
         internal static IEnumerable<CanvasContour> DescribeCamContours(CAMShapeTool item)
         {
-            CanvasContour? outerContour = PrepareContour(item.CAMShapeParam.ClosedShapeOuterLayer.GetCloseShapeDrawingObjectsToRender());
+            CanvasContour? outerContour = PrepareContour(item.CAMShapeParam.RequireClosedShapeOuterLayer().GetCloseShapeDrawingObjectsToRender());
             if (outerContour != null)
             {
                 yield return outerContour;

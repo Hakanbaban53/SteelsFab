@@ -38,7 +38,7 @@ namespace SteelsCAM.CadCam
         }
 
         [DllImport("user32.dll", ExactSpelling = true)]
-        private static extern int GetKeyboardLayoutList(int count, [Out] nint[] layouts);
+        private static extern int GetKeyboardLayoutList(int count, [Out] nint[]? layouts);
 
         [DllImport("user32.dll", ExactSpelling = true)]
         private static extern nint ActivateKeyboardLayout(nint layout, uint flags);

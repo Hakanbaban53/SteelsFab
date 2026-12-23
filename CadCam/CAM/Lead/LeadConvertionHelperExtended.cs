@@ -65,8 +65,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 IDrawObject idrawObject_1 = bool_0 ? leadPoint_0.DrawObjects.First() : leadPoint_0.DrawObjects.Last();
                 return Smethod19(leadPoint_0 as BevelLeadPoint, idrawObject_0, idrawObject_1, bool_0);
             }
-            CloseShapeTool closeShapeTool_1 = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint_0.DrawObjects);
-            return Smethod1(closeShapeTool_1, leadPoint_0, idrawObject_0, leadPoint_0.DrawObjects.First(), leadPoint_0.DrawObjects.Last(), bool_0);
+            List<IDrawObject> drawObjects = leadPoint_0.DrawObjects;
+            if (drawObjects.Count == 0)
+            {
+                return false;
+            }
+            CloseShapeTool? closeShapeTool_1 = CloseShapeTool.CreateCloseShapeFromShapes(drawObjects);
+            return closeShapeTool_1 is not null
+                && Smethod1(closeShapeTool_1, leadPoint_0, idrawObject_0, drawObjects.First(), drawObjects.Last(), bool_0);
         }
 
         private static bool Smethod1(CloseShapeTool? closeShapeTool_0, LeadPoint? leadPoint_0, IDrawObject? idrawObject_0, IDrawObject idrawObject_1, IDrawObject idrawObject_2, bool bool_0)
@@ -473,8 +479,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 return Smethod22(bevelCuttingType_0, leadPoint_0 as BevelLeadPoint, idrawObject_0, idrawObject_1, bool_0);
             }
             List<IDrawObject> drawObjects = leadPoint_0.DrawObjects;
-            CloseShapeTool closeShapeTool_1 = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint_0.DrawObjects);
-            return Smethod7(closeShapeTool_1, leadPoint_0, idrawObject_0, drawObjects.First(), drawObjects.Last(), bool_0);
+            if (drawObjects.Count == 0)
+            {
+                return false;
+            }
+            CloseShapeTool? closeShapeTool_1 = CloseShapeTool.CreateCloseShapeFromShapes(drawObjects);
+            return closeShapeTool_1 is not null
+                && Smethod7(closeShapeTool_1, leadPoint_0, idrawObject_0, drawObjects.First(), drawObjects.Last(), bool_0);
         }
 
         private static bool Smethod7(CloseShapeTool? closeShapeTool_0, LeadPoint? leadPoint_0, IDrawObject? idrawObject_0, IDrawObject idrawObject_1, IDrawObject idrawObject_2, bool bool_0)

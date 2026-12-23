@@ -46,7 +46,7 @@ namespace SteelsCAM.Tests
                 Assert.Equal(CommonEnums.eShape.Circle, side.ObjectType);
                 Assert.Equal(side.Points, top.Points);
 
-                part.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects =
+                part.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects =
                 [
                     LineTool.GetLine(new LineParameter(new UnitPoint(2, 2), new UnitPoint(8, 2), isGenerated: true))
                 ];

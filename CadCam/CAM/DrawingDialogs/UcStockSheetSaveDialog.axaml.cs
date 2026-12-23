@@ -65,7 +65,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return;
             }
 
-            _SelectedStockSheetInfo.RemnantMarkingTexts = imgPrev.CloneRemnantMarkingInfo;
+            _SelectedStockSheetInfo.RemnantMarkingTexts = imgPrev.CloneRemnantMarkingInfo ?? [];
             ExecuteOkMethod?.Invoke(this, EventArgs.Empty);
         }
 
@@ -77,8 +77,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void OnMirrorHClick(object sender, RoutedEventArgs e)
         {
             RectangleF rectangleF_ = new(0.0, 0.0, _SelectedStockSheetInfo.Width, _SelectedStockSheetInfo.Height);
-            _ = _SelectedStockSheetInfo.UsedPortionInfo;
-            Method2(_SelectedStockSheetInfo.UsedPortionInfo, CommonEnums.eFlipType.YFlip, rectangleF_);
+            if (_SelectedStockSheetInfo.UsedPortionInfo is { } usedPortionInfo)
+            {
+                Method2(usedPortionInfo, CommonEnums.eFlipType.YFlip, rectangleF_);
+            }
             Method_1(_SelectedStockSheetInfo.RemnantMarkingTexts, CommonEnums.eFlipType.YFlip, rectangleF_);
             imgPrev.Invalidate();
         }
@@ -86,7 +88,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void OnMirrorVClick(object sender, RoutedEventArgs e)
         {
             RectangleF rectangleF_ = new(0.0, 0.0, _SelectedStockSheetInfo.Width, _SelectedStockSheetInfo.Height);
-            Method2(_SelectedStockSheetInfo.UsedPortionInfo, CommonEnums.eFlipType.XFlip, rectangleF_);
+            if (_SelectedStockSheetInfo.UsedPortionInfo is { } usedPortionInfo)
+            {
+                Method2(usedPortionInfo, CommonEnums.eFlipType.XFlip, rectangleF_);
+            }
             Method_1(_SelectedStockSheetInfo.RemnantMarkingTexts, CommonEnums.eFlipType.XFlip, rectangleF_);
             imgPrev.Invalidate();
         }
@@ -96,7 +101,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             int num = -90;
             UnitPoint unitPoint_ = new(0.0, _SelectedStockSheetInfo.Width);
             (_SelectedStockSheetInfo.Height, _SelectedStockSheetInfo.Width) = (_SelectedStockSheetInfo.Width, _SelectedStockSheetInfo.Height);
-            Method3(_SelectedStockSheetInfo.UsedPortionInfo, -90.0, unitPoint_);
+            if (_SelectedStockSheetInfo.UsedPortionInfo is { } usedPortionInfo)
+            {
+                Method3(usedPortionInfo, -90.0, unitPoint_);
+            }
             if (!_SelectedStockSheetInfo.RemnantMarkingTexts.IsNullOrEmpty())
             {
                 Method0(_SelectedStockSheetInfo.RemnantMarkingTexts, num, unitPoint_);
@@ -109,7 +117,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             int num = 90;
             UnitPoint unitPoint_ = new(_SelectedStockSheetInfo.Height, 0.0);
             (_SelectedStockSheetInfo.Height, _SelectedStockSheetInfo.Width) = (_SelectedStockSheetInfo.Width, _SelectedStockSheetInfo.Height);
-            Method3(_SelectedStockSheetInfo.UsedPortionInfo, 90.0, unitPoint_);
+            if (_SelectedStockSheetInfo.UsedPortionInfo is { } usedPortionInfo)
+            {
+                Method3(usedPortionInfo, 90.0, unitPoint_);
+            }
             if (!_SelectedStockSheetInfo.RemnantMarkingTexts.IsNullOrEmpty())
             {
                 Method0(_SelectedStockSheetInfo.RemnantMarkingTexts, num, unitPoint_);

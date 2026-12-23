@@ -52,7 +52,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private async void OnSaveRequested(object? sender, EventArgs e)
         {
-            if (saving || editor == null || SaveStock == null)
+            if (saving || editor == null || SaveStock == null || draft is not { } currentDraft || selectedRegion is not { } region)
             {
                 return;
             }
@@ -62,9 +62,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             activeEditor.IsEnabled = false;
             try
             {
-                if (await SaveStock(draft).ConfigureAwait(false) && editor == activeEditor)
+                if (await SaveStock(currentDraft).ConfigureAwait(false) && editor == activeEditor)
                 {
-                    selectedRegion.Shape.DrawingFillColor = Colors.LightYellow.ToString("X", null);
+                    region.Shape.DrawingFillColor = Colors.LightYellow.ToString("X", null);
                     CloseEditor();
                     RefreshPreview();
                 }
@@ -216,7 +216,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         }
                     }
                 }
-                List<UsedPortionTool>? list4 = FindOverlappingUsedPortions(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, list_);
+                List<UsedPortionTool>? list4 = FindOverlappingUsedPortions(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer(), list_);
                 if (!list4.IsNullOrEmpty())
                 {
                     region.UsedPortions.AddRange(list4);
@@ -368,11 +368,16 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private static StockUsedSheetInfo MoveUsedPortionsToLocalOrigin(StockUsedSheetInfo stockUsedSheetInfo_0)
         {
             UnitPoint unitPoint = new(0.0 - stockUsedSheetInfo_0.RemainingSheetBoundingBox.Left, 0.0 - stockUsedSheetInfo_0.RemainingSheetBoundingBox.Top);
-            for (int i = 0; i < stockUsedSheetInfo_0.UsedPortionInfo.UsedSheetPoints.Count; i++)
+            if (stockUsedSheetInfo_0.UsedPortionInfo is not { } usedPortionInfo)
             {
-                for (int j = 0; j < stockUsedSheetInfo_0.UsedPortionInfo.UsedSheetPoints[i].Count; j++)
+                return stockUsedSheetInfo_0;
+            }
+
+            for (int i = 0; i < usedPortionInfo.UsedSheetPoints.Count; i++)
+            {
+                for (int j = 0; j < usedPortionInfo.UsedSheetPoints[i].Count; j++)
                 {
-                    stockUsedSheetInfo_0.UsedPortionInfo.UsedSheetPoints[i][j] = stockUsedSheetInfo_0.UsedPortionInfo.UsedSheetPoints[i][j] + unitPoint;
+                    usedPortionInfo.UsedSheetPoints[i][j] = usedPortionInfo.UsedSheetPoints[i][j] + unitPoint;
                 }
             }
             return stockUsedSheetInfo_0;
@@ -399,7 +404,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private RemnantRegion? FindRegion(UnitPoint unitPoint_0)
         {
-            foreach (RemnantRegion stockSheetDetail in regions)
+            foreach (RemnantRegion stockSheetDetail in regions ?? [])
             {
                 SKPath geometry = stockSheetDetail.Outline;
                 if (geometry.Contains((float)unitPoint_0.XWhole, (float)-unitPoint_0.YWhole))
@@ -431,7 +436,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     }
                 }
             }
-            StockUsedSheetInfo? stockUsedSheetInfo = region.Stock.Clone() as StockUsedSheetInfo;
+            if (region.Stock.Clone() is not StockUsedSheetInfo stockUsedSheetInfo)
+            {
+                return;
+            }
             if (stockUsedPortionInfo != null)
             {
                 stockUsedSheetInfo.UsedPortionInfo = stockUsedPortionInfo;

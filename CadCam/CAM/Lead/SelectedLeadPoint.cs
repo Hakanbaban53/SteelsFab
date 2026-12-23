@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using System;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
@@ -13,7 +14,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         [field: CompilerGenerated]
-        public LeadPoint OriginalChildLeadPoint
+        public LeadPoint? OriginalChildLeadPoint
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -29,11 +30,21 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         [field: CompilerGenerated]
-        public LeadPoint ChildLeadPoint
+        public LeadPoint? ChildLeadPoint
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
+        }
+
+        internal LeadPoint RequireChildLeadPoint()
+        {
+            return ChildLeadPoint ?? throw new InvalidOperationException("The selection has no child lead point.");
+        }
+
+        internal LeadPoint RequireOriginalChildLeadPoint()
+        {
+            return OriginalChildLeadPoint ?? throw new InvalidOperationException("The selection has no original child lead point.");
         }
 
         [field: CompilerGenerated]

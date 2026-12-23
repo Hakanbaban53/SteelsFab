@@ -79,7 +79,7 @@ namespace SteelsCAM.CadCam
             Method0(target, canvas, target.StrokeWidth);
         }
 
-        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, IBrush lineBrush, IDashStyle strokeStyle, float strokeWidth)
+        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, IBrush lineBrush, IDashStyle? strokeStyle, float strokeWidth)
         {
             Method0(target, canvas, strokeWidth);
         }

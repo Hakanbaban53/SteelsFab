@@ -35,13 +35,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             set => SetValue(SetSheetPositionProperty, value);
         }
 
-        public List<TextMarkTool> RemnantTextTools
+        public List<TextMarkTool>? RemnantTextTools
         {
             get => preview.RemnantTextTools;
             set => preview.RemnantTextTools = value;
         }
 
-        public List<RemnantTextMarkInfo> CloneRemnantMarkingInfo => preview.CloneRemnantMarkingInfo;
+        public List<RemnantTextMarkInfo>? CloneRemnantMarkingInfo => preview.CloneRemnantMarkingInfo;
 
         public UcStockSheetImage()
         {
@@ -112,7 +112,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        public static List<TextMarkTool>? GetRemnantTextTools(IReadOnlyList<RemnantTextMarkInfo> markings)
+        public static List<TextMarkTool>? GetRemnantTextTools(IReadOnlyList<RemnantTextMarkInfo>? markings)
         {
             return StockSheetPreview.GetRemnantTextTools(markings);
         }

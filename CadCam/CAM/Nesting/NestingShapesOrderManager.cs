@@ -8,14 +8,14 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         public static List<NestingShapeGroup> GetOrderedShapesGroup(IReadOnlyList<NestingShapeGroup> list0)
         {
             return [.. from nestingShapeGroup_0 in list0
-                    orderby nestingShapeGroup_0.Shapes[0].BoundingBox.Width * nestingShapeGroup_0.Shapes[0].BoundingBox.Height descending, nestingShapeGroup_0.Shapes[0].CAMShapeParam.ClosedShapeOuterLayer.Area() descending
+                    orderby nestingShapeGroup_0.Shapes[0].BoundingBox.Width * nestingShapeGroup_0.Shapes[0].BoundingBox.Height descending, nestingShapeGroup_0.Shapes[0].CAMShapeParam.RequireClosedShapeOuterLayer().Area() descending
                     select nestingShapeGroup_0];
         }
 
         public static List<CAMShapeTool> GetUniqueOrderedParts(IEnumerable<CAMShapeTool> ienumerable0)
         {
             return [.. from camshapeTool_0 in ienumerable0.Distinct(new CAMShapeIDComparer())
-                    orderby camshapeTool_0.BoundingBox.Width * camshapeTool_0.BoundingBox.Height descending, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.Area() descending
+                    orderby camshapeTool_0.BoundingBox.Width * camshapeTool_0.BoundingBox.Height descending, camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().Area() descending
                     select camshapeTool_0];
         }
 

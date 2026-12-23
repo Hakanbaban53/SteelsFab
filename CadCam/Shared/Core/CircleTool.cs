@@ -46,7 +46,7 @@ namespace SteelsCAM.CadCam
             return PointToDraw != 0 ? CommonEnums.eDrawObjectMouseDown.DoneRepeatNew : CommonEnums.eDrawObjectMouseDown.Continue;
         }
 
-        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle? strokeStyle, float strokeWidth)
         {
             Display.DrawCircle(target, lineBrush, strokeStyle, strokeWidth, CircleParam.CenterPoint, (float)CircleParam.Radius);
         }
@@ -220,7 +220,7 @@ namespace SteelsCAM.CadCam
             return [.. list2];
         }
 
-        public override IDrawObject Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
+        public override IDrawObject? Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
         {
             CircleParameter circleParameter = OffsetHelper.OffsetCircle(CircleParam, offsetBy, isInsideOffset);
             return !(circleParameter.Radius > 0.0) ? null : ShapeFactory.CreateShape(CommonEnums.eShape.Circle, circleParameter);

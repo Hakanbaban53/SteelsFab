@@ -1545,7 +1545,8 @@ namespace SteelsCAM.CadCam
                 List<IDrawObject> contourEdges = [.. chain.Select(edge => edge is CurveTool curve
                     ? ArcHelper.ConvertCurveToArc(curve, bool0: true)
                     : edge)];
-                contours.Add(CloseShapeTool.CreateCloseShapeFromShapes(contourEdges));
+                contours.Add(CloseShapeTool.CreateCloseShapeFromShapes(contourEdges)
+                    ?? throw new InvalidOperationException("A contour chain must contain edges."));
             }
             return contours;
         }

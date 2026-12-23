@@ -176,7 +176,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
         private void Method2()
         {
-            CurrentCanvas.CurrentCommand = null;
+            CurrentCanvas.ClearCurrentCommand();
             CurrentCanvas.SetCommand(new SelectCommand());
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Select);
         }

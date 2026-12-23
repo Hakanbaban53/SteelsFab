@@ -16,7 +16,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public List<MicroJointLeadPoint> MicroJointLeadPoints { get; private set; }
 
         [ProtoMember(2, AsReference = true)]
-        public List<IDrawObject> ConnectingMicroJointObjects { get; set; }
+        public List<IDrawObject> ConnectingMicroJointObjects { get; set; } = [];
 
         public MicroJointCloseShapeLeadPoint()
         {
@@ -42,9 +42,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public MicroJointCloseShapeLeadPoint(NewLeadPointInput newLeadPointInput0, bool bool0)
             : this((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), bool0)
         {
-            CloseShapeTool? closeShapeTool = newLeadPointInput0.TargetShape as CloseShapeTool;
-            CAMShapeTool targetCamShape = newLeadPointInput0.TargetCamShape;
-            _ = newLeadPointInput0.NestedShapes;
+            CloseShapeTool closeShapeTool = newLeadPointInput0.RequireTargetCloseShape();
+            CAMShapeTool targetCamShape = newLeadPointInput0.RequireTargetCamShape();
+            _ = newLeadPointInput0.NestedShapesOrEmpty;
             bool isAllowedToValidate = newLeadPointInput0.IsAllowedToValidate;
             CamShape = targetCamShape;
             DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
@@ -86,10 +86,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public MicroJointCloseShapeLeadPoint(NewLeadPointManuallyInput newLeadPointManuallyInput0, bool bool0, double double0)
             : this((newLeadPointManuallyInput0 ?? throw new ArgumentNullException(nameof(newLeadPointManuallyInput0))).GetLeadSettings(), bool0)
         {
-            CAMShapeTool targetCamShape = newLeadPointManuallyInput0.TargetCamShape;
-            CloseShapeTool? closeShapeTool = newLeadPointManuallyInput0.TargetShape as CloseShapeTool;
+            CAMShapeTool targetCamShape = newLeadPointManuallyInput0.RequireTargetCamShape();
+            CloseShapeTool closeShapeTool = newLeadPointManuallyInput0.RequireTargetCloseShape();
             UnitPoint mousePoint = newLeadPointManuallyInput0.MousePoint;
-            _ = newLeadPointManuallyInput0.NestedShapes;
+            _ = newLeadPointManuallyInput0.NestedShapesOrEmpty;
             bool isAllowedToValidate = newLeadPointManuallyInput0.IsAllowedToValidate;
             CamShape = targetCamShape;
             DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
@@ -132,9 +132,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public MicroJointCloseShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool bool0)
             : this((updateLeadPointInput0 ?? throw new ArgumentNullException(nameof(updateLeadPointInput0))).Configuration.DefaultLeadSettings, bool0)
         {
-            CloseShapeTool? closeShapeTool = updateLeadPointInput0.TargetShape as CloseShapeTool;
-            CAMShapeTool targetCamShape = updateLeadPointInput0.TargetCamShape;
-            _ = updateLeadPointInput0.NestedShapes;
+            CloseShapeTool closeShapeTool = updateLeadPointInput0.RequireTargetCloseShape();
+            CAMShapeTool targetCamShape = updateLeadPointInput0.RequireTargetCamShape();
+            _ = updateLeadPointInput0.NestedShapesOrEmpty;
             bool isAllowedToValidate = updateLeadPointInput0.IsAllowedToValidate;
             CamShape = targetCamShape;
             DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
@@ -158,7 +158,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 if (microJointLeadPoint_0 != null)
                 {
-                    microJointCloseShapeLeadPoint_0.MicroJointLeadPoints.Add(microJointLeadPoint_0.Clone() as MicroJointLeadPoint);
+                    if (microJointLeadPoint_0.Clone() is MicroJointLeadPoint microJointLeadPoint)
+                    {
+                        microJointCloseShapeLeadPoint_0.MicroJointLeadPoints.Add(microJointLeadPoint);
+                    }
                 }
             });
             return microJointCloseShapeLeadPoint_0;
@@ -238,10 +241,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 if (!item.IsNullOrEmpty())
                 {
-                    CloseShapeTool? closeShapeTool = newLeadPointInput_0.TargetShape as CloseShapeTool;
+                    CloseShapeTool closeShapeTool = newLeadPointInput_0.RequireTargetCloseShape();
                     CloseShapeTool closeShapeTool2 = Method9(item, closeShapeTool.CloseShapeCuttingSequence, bool_0: true);
                     closeShapeTool2.IsOuterShape = closeShapeTool.IsOuterShape;
-                    NewLeadPointInput newLeadPointInput_1 = new(closeShapeTool2, newLeadPointInput_0.TargetCamShape, newLeadPointInput_0.NestedShapes, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration);
+                    NewLeadPointInput newLeadPointInput_1 = new(closeShapeTool2, newLeadPointInput_0.RequireTargetCamShape(), newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration);
                     if (LeadPointFactory.Smethod45(newLeadPointInput_1, closeShapeTool_0, bool_1) is not MicroJointLeadPoint microJointLeadPoint)
                     {
                         return false;
@@ -260,11 +263,15 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static bool Method6(MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0, CloseShapeTool closeShapeTool_0, bool bool_1)
         {
-            List<MicroJointLeadPoint> microJointLeadPoints = (updateLeadPointInput_0.OldLeadPoint as MicroJointCloseShapeLeadPoint).MicroJointLeadPoints;
+            if (updateLeadPointInput_0.OldLeadPoint is not MicroJointCloseShapeLeadPoint oldLeadPoint)
+            {
+                throw new LeadPointFailedException();
+            }
+            List<MicroJointLeadPoint> microJointLeadPoints = oldLeadPoint.MicroJointLeadPoints;
             foreach (MicroJointLeadPoint item in microJointLeadPoints)
             {
                 List<IDrawObject> drawObjects = item.DrawObjects;
-                CloseShapeTool? closeShapeTool = updateLeadPointInput_0.TargetShape as CloseShapeTool;
+                CloseShapeTool closeShapeTool = updateLeadPointInput_0.RequireTargetCloseShape();
                 CloseShapeTool closeShapeTool2 = Method9(drawObjects, closeShapeTool.CloseShapeCuttingSequence, bool_0: true);
                 closeShapeTool2.IsOuterShape = closeShapeTool.IsOuterShape;
                 updateLeadPointInput_0.TargetShape = closeShapeTool2;
@@ -336,7 +343,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        public static LeadPoint MirrorMicrojointLeadPoints(CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, Configuration configuration0, bool bool0, List<CAMShapeTool> list0)
+        public static LeadPoint? MirrorMicrojointLeadPoints(CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, Configuration configuration0, bool bool0, List<CAMShapeTool> list0)
         {
             LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
             NewLeadPointInput newLeadPointInput = new(closeShapeTool0, camshapeTool0, list0, leadPointValidityInput_, LeadHelper.WarnLeadIntersectsWithNestedShapes, configuration0)
@@ -359,7 +366,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        public static LeadPoint RotateMicrojointLeadPoints(CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, Configuration configuration0, bool bool0, List<CAMShapeTool> list0)
+        public static LeadPoint? RotateMicrojointLeadPoints(CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, Configuration configuration0, bool bool0, List<CAMShapeTool> list0)
         {
             LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
             NewLeadPointInput newLeadPointInput = new(closeShapeTool0, camshapeTool0, list0, leadPointValidityInput_, LeadHelper.WarnLeadIntersectsWithNestedShapes, configuration0)
@@ -384,7 +391,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private CloseShapeTool Method7(List<List<IDrawObject>> list_0, bool bool_0)
         {
-            CloseShapeTool? closeShapeTool = OriginalDrawObject as CloseShapeTool;
+            CloseShapeTool closeShapeTool = RequireOriginalDrawObject() as CloseShapeTool ?? throw new LeadPointFailedException();
             if (bool_0)
             {
                 return closeShapeTool;
@@ -397,9 +404,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return Method9(list_1, closeShapeTool.CloseShapeCuttingSequence, bool_0: true);
         }
 
-        private static CloseShapeTool Method9(List<IDrawObject> list_0, CloseShapeCuttingSequence closeShapeCuttingSequence_0, bool bool_0)
+        private static CloseShapeTool Method9(List<IDrawObject> list_0, CloseShapeCuttingSequence? closeShapeCuttingSequence_0, bool bool_0)
         {
-            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list_0);
+            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list_0)
+                ?? throw new InvalidOperationException("A lead-point shape list must not be empty.");
             closeShapeTool.CloseShapeCuttingSequence = bool_0 && closeShapeCuttingSequence_0 != null ? closeShapeCuttingSequence_0.Clone() : closeShapeCuttingSequence_0;
             return closeShapeTool;
         }
@@ -413,7 +421,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             ArgumentNullException.ThrowIfNull(camCanvas);
             ToolPath toolPath = camCanvas.ToolPath;
             int int_ = toolPath.IndexOf(this);
-            MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint = Clone() as LeadPoint as MicroJointCloseShapeLeadPoint;
+            if (Clone() is not MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint)
+            {
+                throw new LeadPointFailedException();
+            }
             MicroJointLeadPoint leadPoint_ = microJointCloseShapeLeadPoint.MicroJointLeadPoints[childLeadPointIndex];
             if (deleteLeadIn)
             {

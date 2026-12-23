@@ -153,7 +153,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     leadPoint = wPFCamCanvas.ToolPath[num];
                     if (leadPoint.LeadInObject != null && leadPoint.LeadOutObject != null)
                     {
-                        if (leadPoint.LeadInObject.PointInObject(wPFCamCanvas, MousePoint))
+                        if (leadPoint.RequireLeadInObject().PointInObject(wPFCamCanvas, MousePoint))
                         {
                             leadPoint_0 = leadPoint;
                             SelectedLead = leadPoint.LeadInObject;
@@ -162,7 +162,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             Method_1(leadPoint_0);
                             return true;
                         }
-                        if (leadPoint.LeadOutObject.PointInObject(wPFCamCanvas, MousePoint))
+                        if (leadPoint.RequireLeadOutObject().PointInObject(wPFCamCanvas, MousePoint))
                         {
                             break;
                         }
@@ -203,12 +203,16 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 leadPoint_0.LeadInObject = SelectedLead;
             }
-            CloseShapeTool closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint_0.DrawObjects);
+            CloseShapeTool? closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint_0.DrawObjects);
+            if (closeShapeTool_ is null)
+            {
+                return;
+            }
             bool bool_ = leadPoint_0 is not OuterCloseShapeLeadPoint;
             if (Smethod0(closeShapeTool_, ref leadPoint_0, bool_))
             {
                 List<CAMShapeTool> ienumerable_ = [.. from CAMShapeTool camshapeTool_0 in CurrentCanvas.DataModel.DrawingObjects
-                                                   where camshapeTool_0.UniqueID != leadPoint_0.CamShape.UniqueID
+                                                   where camshapeTool_0.UniqueID != leadPoint_0.RequireCamShape().UniqueID
                                                    select camshapeTool_0];
                 if (!LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint_0, ienumerable_))
                 {

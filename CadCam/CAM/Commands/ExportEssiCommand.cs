@@ -105,7 +105,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 Workspace.DataModel.RemoveSelectedObjects();
                 CamCanvas.SetFitToScreen();
-                string name = Workspace.SelectedPanel.Name;
+                string name = Workspace.SelectedPanel?.Name ?? Workspace.CurrentSheetName;
                 exportFileNameOnly = list.First(string_4 => !string.IsNullOrEmpty(string_4));
                 string text = Path.Combine(exportDirectory, FileManager.GetFileNameWithoutExtension(exportFileNameOnly) + ".pdf");
                 bool reportSaved = ReportHelper.CreateSheetReport(name, text, Workspace, list, configuration.PdfExportSettings, configuration.ExcelExportSettings);
@@ -281,7 +281,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     _ = stringBuilder.AppendLine("8");
                     continue;
                 }
-                CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint.DrawObjects);
+                CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint.DrawObjects);
+                if (closeShapeTool is null)
+                {
+                    continue;
+                }
                 _ = stringBuilder.AppendLine("5");
                 unitPoint = new UnitPoint(double_, double_2);
                 _ = stringBuilder.AppendLine(Smethod0(leadPoint.LeadInPoint, ref unitPoint, ref double_, ref double_2));
@@ -674,7 +678,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 if (leadPoint2.CamShape != null)
                 {
                     _ = stringBuilder_.AppendLine("3");
-                    _ = stringBuilder_.AppendLine(CultureInfo.CurrentCulture, $"{leadPoint2.CamShape.Id}|{leadPoint2.CamShape.UniqueID}");
+                    _ = stringBuilder_.AppendLine(CultureInfo.CurrentCulture, $"{leadPoint2.RequireCamShape().Id}|{leadPoint2.RequireCamShape().UniqueID}");
                     _ = stringBuilder_.AppendLine("4");
                 }
                 List<BevelCuttingType> list_ = Smethod28(leadPoint2);
@@ -733,7 +737,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             _ = stringBuilder.AppendLine("78");
                         }
                         string text = Smethod6(leadPoint2.LeadInPoint, ref originPoint, ref double_, ref double_2);
-                        string text2 = FormatLeadInAxes(leadPoint2.LeadInObject, bevelCuttingType);
+                        string text2 = FormatLeadInAxes(leadPoint2.RequireLeadInObject(), bevelCuttingType);
                         _ = stringBuilder_2.AppendLine(text + text2);
                         _ = stringBuilder2.AppendLine("6");
                         Method25(stringBuilder, stringBuilder_2, stringBuilder2, stringBuilder_);
@@ -761,7 +765,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                         Y = originPoint.YWhole
                                     };
                                     empty2 = FormatEdgeBevel(leadInObject, double_6, bevelCuttingType_);
-                                    _ = stringBuilder_2.AppendLine(Smethod6(unitPoint_2, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint2.LeadInArcCenterPoint, ref unitPoint_3) + ((EssiHelper.GetLeadArcDirection(leadPoint2.LeadInObject) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
+                                    _ = stringBuilder_2.AppendLine(Smethod6(unitPoint_2, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint2.LeadInArcCenterPoint, ref unitPoint_3) + ((EssiHelper.GetLeadArcDirection(leadPoint2.RequireLeadInObject()) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
                                 }
                             }
                             else if (!leadPoint2.LeadInPoint.EqualsInPrecision4(originPoint))
@@ -780,7 +784,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                     Y = originPoint.YWhole
                                 };
                                 empty2 = FormatEdgeBevel(leadInObject, double_6, bevelCuttingType_);
-                                _ = stringBuilder_2.AppendLine(Smethod6(unitPoint_2, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint2.LeadInArcCenterPoint, ref unitPoint_4) + ((EssiHelper.GetLeadArcDirection(leadPoint2.LeadInObject) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
+                                _ = stringBuilder_2.AppendLine(Smethod6(unitPoint_2, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint2.LeadInArcCenterPoint, ref unitPoint_4) + ((EssiHelper.GetLeadArcDirection(leadPoint2.RequireLeadInObject()) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
                             }
                         }
                         else if (!leadPoint2.LeadInPoint.EqualsInPrecision4(originPoint))
@@ -1091,7 +1095,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                         {
                                             if (!Smethod7(unitPoint_8, originPoint))
                                             {
-                                                empty2 = FormatBevelAxesAtMove(leadPoint2.LeadOutObject.ShapeParam.Bevel, ref double_5, bevelCuttingType);
+                                                empty2 = FormatBevelAxesAtMove(leadPoint2.RequireLeadOutObject().ShapeParam.Bevel, ref double_5, bevelCuttingType);
                                                 _ = stringBuilder_2.AppendLine(Smethod6(unitPoint_8, ref originPoint, ref double_, ref double_2) + empty2);
                                             }
                                             UnitPoint unitPoint_9 = new()
@@ -1099,13 +1103,13 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                                 X = originPoint.XWhole,
                                                 Y = originPoint.YWhole
                                             };
-                                            empty2 = FormatEdgeBevel(leadPoint2.LeadOutObject, double_5, bevelCuttingType);
-                                            _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint2.LeadOutArcCenterPoint, ref unitPoint_9) + ((EssiHelper.GetLeadArcDirection(leadPoint2.LeadOutObject) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
+                                            empty2 = FormatEdgeBevel(leadPoint2.RequireLeadOutObject(), double_5, bevelCuttingType);
+                                            _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint2.LeadOutArcCenterPoint, ref unitPoint_9) + ((EssiHelper.GetLeadArcDirection(leadPoint2.RequireLeadOutObject()) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
                                         }
                                     }
                                     else if (leadPoint2.LeadOutLength > 0.0)
                                     {
-                                        empty2 = FormatEdgeBevel(leadPoint2.LeadOutObject, double_5, bevelCuttingType);
+                                        empty2 = FormatEdgeBevel(leadPoint2.RequireLeadOutObject(), double_5, bevelCuttingType);
                                         _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref originPoint, ref double_, ref double_2) + empty2);
                                     }
                                 }
@@ -1115,7 +1119,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                     {
                                         if (!Smethod7(unitPoint_8, originPoint))
                                         {
-                                            empty2 = FormatBevelAxesAtMove(leadPoint2.LeadOutObject.ShapeParam.Bevel, ref double_5, bevelCuttingType);
+                                            empty2 = FormatBevelAxesAtMove(leadPoint2.RequireLeadOutObject().ShapeParam.Bevel, ref double_5, bevelCuttingType);
                                             _ = stringBuilder_2.AppendLine(Smethod6(unitPoint_8, ref originPoint, ref double_, ref double_2) + empty2);
                                         }
                                         UnitPoint unitPoint_10 = new()
@@ -1123,13 +1127,13 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                             X = originPoint.XWhole,
                                             Y = originPoint.YWhole
                                         };
-                                        empty2 = FormatEdgeBevel(leadPoint2.LeadOutObject, double_5, bevelCuttingType);
-                                        _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint2.LeadOutArcCenterPoint, ref unitPoint_10) + ((EssiHelper.GetLeadArcDirection(leadPoint2.LeadOutObject) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
+                                        empty2 = FormatEdgeBevel(leadPoint2.RequireLeadOutObject(), double_5, bevelCuttingType);
+                                        _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint2.LeadOutArcCenterPoint, ref unitPoint_10) + ((EssiHelper.GetLeadArcDirection(leadPoint2.RequireLeadOutObject()) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
                                     }
                                 }
                                 else if (leadPoint2.LeadOutLength > 0.0)
                                 {
-                                    empty2 = FormatEdgeBevel(leadPoint2.LeadOutObject, double_5, bevelCuttingType);
+                                    empty2 = FormatEdgeBevel(leadPoint2.RequireLeadOutObject(), double_5, bevelCuttingType);
                                     _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref originPoint, ref double_, ref double_2) + empty2);
                                 }
                             }
@@ -1139,9 +1143,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                     else
                     {
-                        if (leadPoint2.LeadInObject.ShapeParam.Bevel != null && !leadPoint2.LeadInObject.ShapeParam.Bevel.IsTemp)
+                        if (leadPoint2.RequireLeadInObject().ShapeParam.Bevel != null && !leadPoint2.RequireLeadInObject().ShapeParam.Bevel.IsTemp)
                         {
-                            double_4 = leadPoint2.LeadInObject.ShapeParam.Bevel.FeedRate;
+                            double_4 = leadPoint2.RequireLeadInObject().ShapeParam.Bevel.FeedRate;
                             Smethod12(double_3, double_4, ref stringBuilder_);
                             if (double_4 > 0.0)
                             {
@@ -1150,9 +1154,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         }
                         else
                         {
-                            if (leadPoint2.LeadInObject.ShapeParam.HasBevel())
+                            if (leadPoint2.RequireLeadInObject().ShapeParam.HasBevel())
                             {
-                                double sheetThicknessBasedOnCurrentCuttingSequence8 = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(leadPoint2.LeadInObject.ShapeParam.Bevel, bevelCuttingType, list_);
+                                double sheetThicknessBasedOnCurrentCuttingSequence8 = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(leadPoint2.RequireLeadInObject().ShapeParam.Bevel, bevelCuttingType, list_);
                                 double_4 = GetBevelCuttingSpeedForSide(sheetThicknessBasedOnCurrentCuttingSequence8);
                             }
                             else
@@ -1174,7 +1178,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
                         _ = leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LiPointOnShape : leadPoint2.LiloPointOnShape;
                         double double_9 = leadPoint2.LeadInObject?.ShapeParam.Bevel?.CAxisStartAngle ?? 0.0;
-                        string text5 = FormatEdgeTransition(leadPoint2.LeadInObject, double_9);
+                        string text5 = FormatEdgeTransition(leadPoint2.RequireLeadInObject(), double_9);
                         _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadInPoint, ref originPoint, ref double_, ref double_2) + text5);
                         IBevel? bevel = leadPoint2.LeadInLength == 0.0 ? leadPoint2.DrawObjects[0].ShapeParam.Bevel : leadPoint2.LeadInObject?.ShapeParam.Bevel;
                         if (bevel != null && leadPoint2.IsBevelPiercing)
@@ -1213,8 +1217,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                         X = originPoint.XWhole,
                                         Y = originPoint.YWhole
                                     };
-                                    empty3 = FormatStationaryTransitionChange(leadPoint2.LeadInObject, num5, double_5);
-                                    empty2 = FormatEdgeTransition(leadPoint2.LeadInObject, double_10);
+                                    empty3 = FormatStationaryTransitionChange(leadPoint2.RequireLeadInObject(), num5, double_5);
+                                    empty2 = FormatEdgeTransition(leadPoint2.RequireLeadInObject(), double_10);
                                     _ = Smethod9(ref stringBuilder_2, empty3);
                                     _ = stringBuilder_2.AppendLine(Smethod6(unitPoint_12, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint2.LeadInArcCenterPoint, ref unitPoint_13) + "+" + empty2);
                                     num5 = double_10;
@@ -1222,8 +1226,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             }
                             else if (!leadPoint2.LeadInPoint.EqualsInPrecision4(originPoint))
                             {
-                                empty3 = FormatStationaryTransitionChange(leadPoint2.LeadInObject, num5, double_5);
-                                empty2 = FormatEdgeTransition(leadPoint2.LeadInObject, double_10);
+                                empty3 = FormatStationaryTransitionChange(leadPoint2.RequireLeadInObject(), num5, double_5);
+                                empty2 = FormatEdgeTransition(leadPoint2.RequireLeadInObject(), double_10);
                                 if (Smethod9(ref stringBuilder_2, empty3))
                                 {
                                     num5 = double_10;
@@ -1240,8 +1244,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                     X = originPoint.XWhole,
                                     Y = originPoint.YWhole
                                 };
-                                empty3 = FormatStationaryTransitionChange(leadPoint2.LeadInObject, num5, double_5);
-                                empty2 = FormatEdgeTransition(leadPoint2.LeadInObject, double_10);
+                                empty3 = FormatStationaryTransitionChange(leadPoint2.RequireLeadInObject(), num5, double_5);
+                                empty2 = FormatEdgeTransition(leadPoint2.RequireLeadInObject(), double_10);
                                 _ = Smethod9(ref stringBuilder_2, empty3);
                                 _ = stringBuilder_2.AppendLine(Smethod6(unitPoint_12, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint2.LeadInArcCenterPoint, ref unitPoint_14) + "+" + empty2);
                                 num5 = double_10;
@@ -1249,8 +1253,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         }
                         else if (!leadPoint2.LeadInPoint.EqualsInPrecision4(originPoint))
                         {
-                            empty3 = FormatStationaryTransitionChange(leadPoint2.LeadInObject, num5, double_5);
-                            empty2 = FormatEdgeTransition(leadPoint2.LeadInObject, double_10);
+                            empty3 = FormatStationaryTransitionChange(leadPoint2.RequireLeadInObject(), num5, double_5);
+                            empty2 = FormatEdgeTransition(leadPoint2.RequireLeadInObject(), double_10);
                             if (Smethod9(ref stringBuilder_2, empty3))
                             {
                                 num5 = double_10;
@@ -1363,8 +1367,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                         {
                                             if (drawObject5 == null && m == 0)
                                             {
-                                                empty3 = FormatStationaryTransitionChange(leadPoint2.LeadInObject, num5, num3);
-                                                empty2 = FormatEdgeTransition(leadPoint2.LeadInObject, num4);
+                                                empty3 = FormatStationaryTransitionChange(leadPoint2.RequireLeadInObject(), num5, num3);
+                                                empty2 = FormatEdgeTransition(leadPoint2.RequireLeadInObject(), num4);
                                                 if (Smethod9(ref stringBuilder_2, empty3))
                                                 {
                                                     num5 = num4;
@@ -1506,8 +1510,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                         {
                                             if (drawObject5 == null && m == 0)
                                             {
-                                                empty3 = FormatStationaryTransitionChange(leadPoint2.LeadInObject, num5, num3);
-                                                empty2 = FormatEdgeTransition(leadPoint2.LeadInObject, num4);
+                                                empty3 = FormatStationaryTransitionChange(leadPoint2.RequireLeadInObject(), num5, num3);
+                                                empty2 = FormatEdgeTransition(leadPoint2.RequireLeadInObject(), num4);
                                                 if (Smethod9(ref stringBuilder_2, empty3))
                                                 {
                                                     num5 = num4;
@@ -1632,8 +1636,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                 {
                                     if (drawObject5 == null)
                                     {
-                                        empty3 = FormatStationaryTransitionChange(leadPoint2.LeadInObject, num5, num3);
-                                        empty2 = FormatEdgeTransition(leadPoint2.LeadInObject, num4);
+                                        empty3 = FormatStationaryTransitionChange(leadPoint2.RequireLeadInObject(), num5, num3);
+                                        empty2 = FormatEdgeTransition(leadPoint2.RequireLeadInObject(), num4);
                                         if (Smethod9(ref stringBuilder_2, empty3))
                                         {
                                             num5 = num4;
@@ -1783,7 +1787,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         else
                         {
                             UnitPoint unitPoint_17 = leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LoPointOnShape : leadPoint2.LiloPointOnShape;
-                            if (leadPoint2.LeadOutObject.ShapeParam.HasBevel())
+                            if (leadPoint2.RequireLeadOutObject().ShapeParam.HasBevel())
                             {
                                 IBevel leadOutAxes = EssiHelper.RequireBevel(leadPoint2.LeadOutObject);
                                 double_5 = leadOutAxes.CAxisStartAngle;
@@ -1797,7 +1801,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                     {
                                         if (!Smethod7(unitPoint_17, originPoint))
                                         {
-                                            empty2 = FormatTransition(leadPoint2.LeadOutObject.ShapeParam.Bevel, double_5);
+                                            empty2 = FormatTransition(leadPoint2.RequireLeadOutObject().ShapeParam.Bevel, double_5);
                                             _ = stringBuilder_2.AppendLine(Smethod6(unitPoint_17, ref originPoint, ref double_, ref double_2) + empty2);
                                         }
                                         UnitPoint unitPoint_18 = new()
@@ -1805,16 +1809,16 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                             X = originPoint.XWhole,
                                             Y = originPoint.YWhole
                                         };
-                                        empty3 = FormatStationaryTransitionChange(leadPoint2.LeadOutObject, num5, double_5);
-                                        empty2 = FormatEdgeTransition(leadPoint2.LeadOutObject, double_10);
+                                        empty3 = FormatStationaryTransitionChange(leadPoint2.RequireLeadOutObject(), num5, double_5);
+                                        empty2 = FormatEdgeTransition(leadPoint2.RequireLeadOutObject(), double_10);
                                         _ = Smethod9(ref stringBuilder_2, empty3);
                                         _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint2.LeadOutArcCenterPoint, ref unitPoint_18) + "+" + empty2);
                                     }
                                 }
                                 else if (leadPoint2.LeadOutLength > 0.0)
                                 {
-                                    empty3 = FormatStationaryTransitionChange(leadPoint2.LeadOutObject, num5, double_5);
-                                    empty2 = FormatEdgeTransition(leadPoint2.LeadOutObject, double_10);
+                                    empty3 = FormatStationaryTransitionChange(leadPoint2.RequireLeadOutObject(), num5, double_5);
+                                    empty2 = FormatEdgeTransition(leadPoint2.RequireLeadOutObject(), double_10);
                                     _ = Smethod9(ref stringBuilder_2, empty3);
                                     _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref originPoint, ref double_, ref double_2) + empty2);
                                 }
@@ -1825,7 +1829,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                 {
                                     if (!Smethod7(unitPoint_17, originPoint))
                                     {
-                                        empty2 = FormatTransition(leadPoint2.LeadOutObject.ShapeParam.Bevel, double_5);
+                                        empty2 = FormatTransition(leadPoint2.RequireLeadOutObject().ShapeParam.Bevel, double_5);
                                         _ = stringBuilder_2.AppendLine(Smethod6(unitPoint_17, ref originPoint, ref double_, ref double_2) + empty2);
                                     }
                                     UnitPoint unitPoint_19 = new()
@@ -1833,16 +1837,16 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                         X = originPoint.XWhole,
                                         Y = originPoint.YWhole
                                     };
-                                    empty3 = FormatStationaryTransitionChange(leadPoint2.LeadOutObject, num5, double_5);
-                                    empty2 = FormatEdgeTransition(leadPoint2.LeadOutObject, double_10);
+                                    empty3 = FormatStationaryTransitionChange(leadPoint2.RequireLeadOutObject(), num5, double_5);
+                                    empty2 = FormatEdgeTransition(leadPoint2.RequireLeadOutObject(), double_10);
                                     _ = Smethod9(ref stringBuilder_2, empty3);
                                     _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint2.LeadOutArcCenterPoint, ref unitPoint_19) + "+" + empty2);
                                 }
                             }
                             else if (leadPoint2.LeadOutLength > 0.0)
                             {
-                                empty3 = FormatStationaryTransitionChange(leadPoint2.LeadOutObject, num5, double_5);
-                                empty2 = FormatEdgeTransition(leadPoint2.LeadOutObject, double_10);
+                                empty3 = FormatStationaryTransitionChange(leadPoint2.RequireLeadOutObject(), num5, double_5);
+                                empty2 = FormatEdgeTransition(leadPoint2.RequireLeadOutObject(), double_10);
                                 _ = Smethod9(ref stringBuilder_2, empty3);
                                 _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref originPoint, ref double_, ref double_2) + empty2);
                             }
@@ -1870,7 +1874,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         _ = stringBuilder.AppendLine("78");
                     }
                     double double_12 = EssiHelper.RequireBevel(leadPoint2.LeadInObject).CAxisStartAngle;
-                    empty2 = FormatBevelAxesAtMove(leadPoint2.LeadInObject.ShapeParam.Bevel, ref double_12, bevelCuttingType);
+                    empty2 = FormatBevelAxesAtMove(leadPoint2.RequireLeadInObject().ShapeParam.Bevel, ref double_12, bevelCuttingType);
                     _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadInPoint, ref originPoint, ref double_, ref double_2) + empty2);
                     IBevel? bevel2 = leadPoint2.LeadInLength == 0.0 ? leadPoint2.DrawObjects[0].ShapeParam.Bevel : leadPoint2.LeadInObject?.ShapeParam.Bevel;
                     if (bevel2 != null && leadPoint2.IsBevelPiercing)
@@ -1910,8 +1914,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                     X = originPoint.XWhole,
                                     Y = originPoint.YWhole
                                 };
-                                empty4 = FormatStationaryBevelChange(leadPoint2.LeadInObject, num9, double_5, bevelCuttingType);
-                                empty2 = FormatEdgeBevel(leadPoint2.LeadInObject, double_13, bevelCuttingType);
+                                empty4 = FormatStationaryBevelChange(leadPoint2.RequireLeadInObject(), num9, double_5, bevelCuttingType);
+                                empty2 = FormatEdgeBevel(leadPoint2.RequireLeadInObject(), double_13, bevelCuttingType);
                                 _ = Smethod9(ref stringBuilder_2, empty4);
                                 _ = stringBuilder_2.AppendLine(Smethod6(unitPoint_20, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint2.LeadInArcCenterPoint, ref unitPoint_21) + "+" + empty2);
                                 num9 = double_13;
@@ -1919,8 +1923,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         }
                         else if (!leadPoint2.LeadInPoint.EqualsInPrecision4(originPoint))
                         {
-                            empty4 = FormatStationaryBevelChange(leadPoint2.LeadInObject, num9, double_5, bevelCuttingType);
-                            empty2 = FormatEdgeBevel(leadPoint2.LeadInObject, double_13, bevelCuttingType);
+                            empty4 = FormatStationaryBevelChange(leadPoint2.RequireLeadInObject(), num9, double_5, bevelCuttingType);
+                            empty2 = FormatEdgeBevel(leadPoint2.RequireLeadInObject(), double_13, bevelCuttingType);
                             if (Smethod9(ref stringBuilder_2, empty4))
                             {
                                 num9 = double_13;
@@ -1937,8 +1941,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                 X = originPoint.XWhole,
                                 Y = originPoint.YWhole
                             };
-                            empty4 = FormatStationaryBevelChange(leadPoint2.LeadInObject, num9, double_5, bevelCuttingType);
-                            empty2 = FormatEdgeBevel(leadPoint2.LeadInObject, double_13, bevelCuttingType);
+                            empty4 = FormatStationaryBevelChange(leadPoint2.RequireLeadInObject(), num9, double_5, bevelCuttingType);
+                            empty2 = FormatEdgeBevel(leadPoint2.RequireLeadInObject(), double_13, bevelCuttingType);
                             _ = Smethod9(ref stringBuilder_2, empty4);
                             _ = stringBuilder_2.AppendLine(Smethod6(unitPoint_20, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint2.LeadInArcCenterPoint, ref unitPoint_22) + "+" + empty2);
                             num9 = double_13;
@@ -1946,8 +1950,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                     else if (!leadPoint2.LeadInPoint.EqualsInPrecision4(originPoint))
                     {
-                        empty4 = FormatStationaryBevelChange(leadPoint2.LeadInObject, num9, double_5, bevelCuttingType);
-                        empty2 = FormatEdgeBevel(leadPoint2.LeadInObject, double_13, bevelCuttingType);
+                        empty4 = FormatStationaryBevelChange(leadPoint2.RequireLeadInObject(), num9, double_5, bevelCuttingType);
+                        empty2 = FormatEdgeBevel(leadPoint2.RequireLeadInObject(), double_13, bevelCuttingType);
                         if (Smethod9(ref stringBuilder_2, empty4))
                         {
                             num9 = double_13;
@@ -2035,8 +2039,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                     {
                                         if (drawObject8 == null && num10 == 0)
                                         {
-                                            empty4 = FormatStationaryBevelChange(leadPoint2.LeadInObject, num9, num7, bevelCuttingType);
-                                            empty2 = FormatEdgeBevel(leadPoint2.LeadInObject, num8, bevelCuttingType);
+                                            empty4 = FormatStationaryBevelChange(leadPoint2.RequireLeadInObject(), num9, num7, bevelCuttingType);
+                                            empty2 = FormatEdgeBevel(leadPoint2.RequireLeadInObject(), num8, bevelCuttingType);
                                             if (Smethod9(ref stringBuilder_2, empty4))
                                             {
                                                 num9 = num8;
@@ -2149,8 +2153,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                     {
                                         if (drawObject8 == null && num10 == 0)
                                         {
-                                            empty4 = FormatStationaryBevelChange(leadPoint2.LeadInObject, num9, num7, bevelCuttingType);
-                                            empty2 = FormatEdgeBevel(leadPoint2.LeadInObject, num8, bevelCuttingType);
+                                            empty4 = FormatStationaryBevelChange(leadPoint2.RequireLeadInObject(), num9, num7, bevelCuttingType);
+                                            empty2 = FormatEdgeBevel(leadPoint2.RequireLeadInObject(), num8, bevelCuttingType);
                                             if (Smethod9(ref stringBuilder_2, empty4))
                                             {
                                                 num9 = num8;
@@ -2350,7 +2354,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                 {
                                     if (!Smethod7(unitPoint_25, originPoint))
                                     {
-                                        empty2 = FormatBevelAxesAtMove(leadPoint2.LeadOutObject.ShapeParam.Bevel, ref double_5, bevelCuttingType);
+                                        empty2 = FormatBevelAxesAtMove(leadPoint2.RequireLeadOutObject().ShapeParam.Bevel, ref double_5, bevelCuttingType);
                                         _ = stringBuilder_2.AppendLine(Smethod6(unitPoint_25, ref originPoint, ref double_, ref double_2) + empty2);
                                     }
                                     UnitPoint unitPoint_26 = new()
@@ -2358,16 +2362,16 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                         X = originPoint.XWhole,
                                         Y = originPoint.YWhole
                                     };
-                                    empty4 = FormatStationaryBevelChange(leadPoint2.LeadOutObject, num9, double_5, bevelCuttingType);
-                                    empty2 = FormatEdgeBevel(leadPoint2.LeadOutObject, double_13, bevelCuttingType);
+                                    empty4 = FormatStationaryBevelChange(leadPoint2.RequireLeadOutObject(), num9, double_5, bevelCuttingType);
+                                    empty2 = FormatEdgeBevel(leadPoint2.RequireLeadOutObject(), double_13, bevelCuttingType);
                                     _ = Smethod9(ref stringBuilder_2, empty4);
                                     _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint2.LeadOutArcCenterPoint, ref unitPoint_26) + "+" + empty2);
                                 }
                             }
                             else if (leadPoint2.LeadOutLength > 0.0)
                             {
-                                empty4 = FormatStationaryBevelChange(leadPoint2.LeadOutObject, num9, double_5, bevelCuttingType);
-                                empty2 = FormatEdgeBevel(leadPoint2.LeadOutObject, double_13, bevelCuttingType);
+                                empty4 = FormatStationaryBevelChange(leadPoint2.RequireLeadOutObject(), num9, double_5, bevelCuttingType);
+                                empty2 = FormatEdgeBevel(leadPoint2.RequireLeadOutObject(), double_13, bevelCuttingType);
                                 _ = Smethod9(ref stringBuilder_2, empty4);
                                 _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref originPoint, ref double_, ref double_2) + empty2);
                             }
@@ -2378,7 +2382,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             {
                                 if (!Smethod7(unitPoint_25, originPoint))
                                 {
-                                    empty2 = FormatBevelAxesAtMove(leadPoint2.LeadOutObject.ShapeParam.Bevel, ref double_5, bevelCuttingType);
+                                    empty2 = FormatBevelAxesAtMove(leadPoint2.RequireLeadOutObject().ShapeParam.Bevel, ref double_5, bevelCuttingType);
                                     _ = stringBuilder_2.AppendLine(Smethod6(unitPoint_25, ref originPoint, ref double_, ref double_2) + empty2);
                                 }
                                 UnitPoint unitPoint_27 = new()
@@ -2386,16 +2390,16 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                     X = originPoint.XWhole,
                                     Y = originPoint.YWhole
                                 };
-                                empty4 = FormatStationaryBevelChange(leadPoint2.LeadOutObject, num9, double_5, bevelCuttingType);
-                                empty2 = FormatEdgeBevel(leadPoint2.LeadOutObject, double_13, bevelCuttingType);
+                                empty4 = FormatStationaryBevelChange(leadPoint2.RequireLeadOutObject(), num9, double_5, bevelCuttingType);
+                                empty2 = FormatEdgeBevel(leadPoint2.RequireLeadOutObject(), double_13, bevelCuttingType);
                                 _ = Smethod9(ref stringBuilder_2, empty4);
                                 _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint2.LeadOutArcCenterPoint, ref unitPoint_27) + "+" + empty2);
                             }
                         }
                         else if (leadPoint2.LeadOutLength > 0.0)
                         {
-                            empty4 = FormatStationaryBevelChange(leadPoint2.LeadOutObject, num9, double_5, bevelCuttingType);
-                            empty2 = FormatEdgeBevel(leadPoint2.LeadOutObject, double_13, bevelCuttingType);
+                            empty4 = FormatStationaryBevelChange(leadPoint2.RequireLeadOutObject(), num9, double_5, bevelCuttingType);
+                            empty2 = FormatEdgeBevel(leadPoint2.RequireLeadOutObject(), double_13, bevelCuttingType);
                             _ = Smethod9(ref stringBuilder_2, empty4);
                             _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref originPoint, ref double_, ref double_2) + empty2);
                         }
@@ -2830,7 +2834,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 if (leadPoint.CamShape != null)
                 {
                     _ = stringBuilder.AppendLine("3");
-                    _ = stringBuilder.AppendLine(CultureInfo.CurrentCulture, $"{leadPoint.CamShape.Id}|{leadPoint.CamShape.UniqueID}");
+                    _ = stringBuilder.AppendLine(CultureInfo.CurrentCulture, $"{leadPoint.RequireCamShape().Id}|{leadPoint.RequireCamShape().UniqueID}");
                     _ = stringBuilder.AppendLine("4");
                 }
                 if (leadPoint is RemnantLeadPoint)
@@ -2880,7 +2884,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                 X = originPoint.XWhole,
                                 Y = originPoint.YWhole
                             };
-                            _ = stringBuilder3.AppendLine(Smethod6(unitPoint_2, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadInArcCenterPoint, ref unitPoint_3) + ((EssiHelper.GetLeadArcDirection(leadPoint.LeadInObject) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
+                            _ = stringBuilder3.AppendLine(Smethod6(unitPoint_2, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadInArcCenterPoint, ref unitPoint_3) + ((EssiHelper.GetLeadArcDirection(leadPoint.RequireLeadInObject()) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
                         }
                     }
                     else if (!leadPoint.LeadInPoint.EqualsInPrecision4(originPoint))
@@ -2897,7 +2901,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             X = originPoint.XWhole,
                             Y = originPoint.YWhole
                         };
-                        _ = stringBuilder3.AppendLine(Smethod6(unitPoint_2, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadInArcCenterPoint, ref unitPoint_4) + ((EssiHelper.GetLeadArcDirection(leadPoint.LeadInObject) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
+                        _ = stringBuilder3.AppendLine(Smethod6(unitPoint_2, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadInArcCenterPoint, ref unitPoint_4) + ((EssiHelper.GetLeadArcDirection(leadPoint.RequireLeadInObject()) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
                     }
                 }
                 else if (!leadPoint.LeadInPoint.EqualsInPrecision4(originPoint))
@@ -3002,7 +3006,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                         X = originPoint.XWhole,
                                         Y = originPoint.YWhole
                                     };
-                                    _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadOutArcCenterPoint, ref unitPoint_9) + ((EssiHelper.GetLeadArcDirection(leadPoint.LeadOutObject) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
+                                    _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadOutArcCenterPoint, ref unitPoint_9) + ((EssiHelper.GetLeadArcDirection(leadPoint.RequireLeadOutObject()) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
                                 }
                             }
                             else if (leadPoint.LeadOutLength > 0.0)
@@ -3023,7 +3027,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                     X = originPoint.XWhole,
                                     Y = originPoint.YWhole
                                 };
-                                _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadOutArcCenterPoint, ref unitPoint_10) + ((EssiHelper.GetLeadArcDirection(leadPoint.LeadOutObject) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
+                                _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadOutArcCenterPoint, ref unitPoint_10) + ((EssiHelper.GetLeadArcDirection(leadPoint.RequireLeadOutObject()) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
                             }
                         }
                         else if (leadPoint.LeadOutLength > 0.0)
@@ -3086,7 +3090,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 if (leadPoint.CamShape != null)
                 {
                     _ = stringBuilder.AppendLine("3");
-                    _ = stringBuilder.AppendLine(leadPoint.CamShape.Id);
+                    _ = stringBuilder.AppendLine(leadPoint.RequireCamShape().Id);
                     _ = stringBuilder.AppendLine("4");
                 }
                 if (leadPoint is RemnantLeadPoint)
@@ -3137,7 +3141,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                 X = originPoint.XWhole,
                                 Y = originPoint.YWhole
                             };
-                            _ = stringBuilder3.AppendLine(Smethod6(unitPoint_2, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadInArcCenterPoint, ref unitPoint_3) + ((EssiHelper.GetLeadArcDirection(leadPoint.LeadInObject) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + text);
+                            _ = stringBuilder3.AppendLine(Smethod6(unitPoint_2, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadInArcCenterPoint, ref unitPoint_3) + ((EssiHelper.GetLeadArcDirection(leadPoint.RequireLeadInObject()) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + text);
                         }
                     }
                     else if (!leadPoint.LeadInPoint.EqualsInPrecision4(originPoint))
@@ -3154,7 +3158,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             X = originPoint.XWhole,
                             Y = originPoint.YWhole
                         };
-                        _ = stringBuilder3.AppendLine(Smethod6(unitPoint_2, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadInArcCenterPoint, ref unitPoint_4) + ((EssiHelper.GetLeadArcDirection(leadPoint.LeadInObject) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + text);
+                        _ = stringBuilder3.AppendLine(Smethod6(unitPoint_2, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadInArcCenterPoint, ref unitPoint_4) + ((EssiHelper.GetLeadArcDirection(leadPoint.RequireLeadInObject()) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + text);
                     }
                 }
                 else if (!leadPoint.LeadInPoint.EqualsInPrecision4(originPoint))
@@ -3266,7 +3270,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                         X = originPoint.XWhole,
                                         Y = originPoint.YWhole
                                     };
-                                    _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadOutArcCenterPoint, ref unitPoint_9) + ((EssiHelper.GetLeadArcDirection(leadPoint.LeadOutObject) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + text);
+                                    _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadOutArcCenterPoint, ref unitPoint_9) + ((EssiHelper.GetLeadArcDirection(leadPoint.RequireLeadOutObject()) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + text);
                                 }
                             }
                             else if (leadPoint.LeadOutLength > 0.0)
@@ -3287,7 +3291,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                     X = originPoint.XWhole,
                                     Y = originPoint.YWhole
                                 };
-                                _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadOutArcCenterPoint, ref unitPoint_10) + ((EssiHelper.GetLeadArcDirection(leadPoint.LeadOutObject) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + text);
+                                _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadOutPoint, ref originPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadOutArcCenterPoint, ref unitPoint_10) + ((EssiHelper.GetLeadArcDirection(leadPoint.RequireLeadOutObject()) == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + text);
                             }
                         }
                         else if (leadPoint.LeadOutLength > 0.0)

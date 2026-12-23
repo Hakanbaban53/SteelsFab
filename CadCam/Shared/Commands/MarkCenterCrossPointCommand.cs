@@ -83,10 +83,6 @@ namespace SteelsCAM.CadCam.Shared.Commands
                         UnitPoint centerPoint = circleParameter.CenterPoint;
                         double radius = circleParameter.Radius;
                         List<CloseShapeTool> list3 = MarkingCommandOptionHelper.CreateCrossLineCloseShape(centerPoint, radius);
-                        if (list3 == null)
-                        {
-                            continue;
-                        }
                         CAMShapeTool? cAMShapeTool = list.FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_0, StringComparison.Ordinal));
                         if (cAMShapeTool != null)
                         {
@@ -138,11 +134,8 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 Dictionary<string, List<IDrawObject>> dictionary2 = [];
                 foreach (IDrawObject item3 in list4)
                 {
-                    List<IDrawObject>? list5 = AddMark(item3);
-                    if (list5 != null)
-                    {
-                        dictionary2.Add(item3.Id, list5);
-                    }
+                    List<IDrawObject> list5 = AddMark(item3);
+                    dictionary2.Add(item3.Id, list5);
                 }
                 if (dictionary2.Count != 0)
                 {
@@ -152,17 +145,12 @@ namespace SteelsCAM.CadCam.Shared.Commands
             return true;
         }
 
-        private List<IDrawObject>? AddMark(IDrawObject drawObject)
+        private List<IDrawObject> AddMark(IDrawObject drawObject)
         {
             CircleParameter? circleParameter = drawObject.ShapeParam as CircleParameter;
             UnitPoint centerPoint = circleParameter.CenterPoint;
             double radius = circleParameter.Radius;
             List<IDrawObject> list = MarkingCommandOptionHelper.CreateCadCrossLineIDrawObjects(centerPoint, radius);
-            if (list == null)
-            {
-                return null;
-            }
-
             foreach (IDrawObject item in list)
             {
                 int num = CurrentCanvas.DataModel.ActiveDrawingObjects.Count;

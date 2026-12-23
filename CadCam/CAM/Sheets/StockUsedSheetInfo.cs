@@ -13,7 +13,7 @@ namespace SteelsCAM.CadCam
         private RectangleF rectangleF_0;
 
         [field: CompilerGenerated]
-        public StockUsedPortionInfo UsedPortionInfo
+        public StockUsedPortionInfo? UsedPortionInfo
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

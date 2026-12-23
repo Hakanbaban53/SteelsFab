@@ -79,7 +79,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
             }
         }
 
-        public override void OnKeyDown(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject, Avalonia.Input.Key key)
+        public override void OnKeyDown(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject? drawingObject, Avalonia.Input.Key key)
         {
             if (key != Avalonia.Input.Key.Enter)
             {
@@ -140,7 +140,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
             }
         }
 
-        public override void OnMouseLeftButtonDown(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject)
+        public override void OnMouseLeftButtonDown(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject? drawingObject)
         {
             StartPoint.SetPoint(mousePoint.XWhole, mousePoint.YWhole);
             UpdateControl(commandStatus);

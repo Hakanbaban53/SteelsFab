@@ -56,7 +56,7 @@ namespace SteelsCAM.CadCam
         private void Update()
         {
             base.UpdateMeasurementsAndLocation();
-            CAMShapeParam.ClosedShapeOuterLayer.InvalidateContourRegion();
+            CAMShapeParam.RequireClosedShapeOuterLayer().InvalidateContourRegion();
         }
 
         protected override IDrawObject CloneMembers()
@@ -65,7 +65,7 @@ namespace SteelsCAM.CadCam
             {
                 UsedIDrawObjs = [.. UsedIDrawObjs.Select(idrawObject_0 => idrawObject_0.Clone())]
             };
-            usedPortionTool_0.CAMShapeParam.ClosedShapeOuterLayer = (CloseShapeTool)CAMShapeParam.ClosedShapeOuterLayer.Clone();
+            usedPortionTool_0.CAMShapeParam.ClosedShapeOuterLayer = (CloseShapeTool)CAMShapeParam.RequireClosedShapeOuterLayer().Clone();
             usedPortionTool_0.ShowNodePoint = ShowNodePoint;
             usedPortionTool_0.Data = Data;
             usedPortionTool_0.ShapeName = ShapeName;

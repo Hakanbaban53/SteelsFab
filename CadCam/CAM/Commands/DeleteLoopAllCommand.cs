@@ -63,15 +63,15 @@ namespace SteelsCAM.CadCam.CAM.Commands
             foreach (CAMShapeTool item in selectedCAMShapes)
             {
                 Method_1(wPFCamCanvas, item);
-                if (item.CommoncutGroupId == CommonConstants.DefaultCommonCutGroupId && !BevelShapeHelper.HasBevelParameters(item.CAMShapeParam.ClosedShapeOuterLayer))
+                if (item.CommoncutGroupId == CommonConstants.DefaultCommonCutGroupId && !BevelShapeHelper.HasBevelParameters(item.CAMShapeParam.RequireClosedShapeOuterLayer()))
                 {
-                    List<IDrawObject> list_ = item.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.CloneWithSameId();
+                    List<IDrawObject> list_ = item.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.CloneWithSameId();
                     _ = new CommonCutBySelectionCommand()
                     {
                         CurrentCanvas = CurrentCanvas
                     };
                     GeneratedCurveAddRemoveHelper.AddGeneratedCurves(item, CurrentCanvas.ConfigurationSettings.CuttingOffset);
-                    CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify(item.UniqueID, item.CAMShapeParam.ClosedShapeOuterLayer.Id, list_));
+                    CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify(item.UniqueID, item.CAMShapeParam.RequireClosedShapeOuterLayer().Id, list_));
                 }
             }
             wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
@@ -80,7 +80,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private static void Method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
         {
-            CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
+            CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer();
             bool flag = LoopHelper.CanDeleteLoopsFromCloseShape(closedShapeOuterLayer);
             bool flag2 = LoopHelper.CanDeleteLoopsFromCloseShape(closedShapeOuterLayer.TopBevelCloseShape);
             bool flag3 = LoopHelper.CanDeleteLoopsFromCloseShape(closedShapeOuterLayer.BottomBevelCloseShape);
@@ -137,7 +137,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             else if (flag2 || flag3)
             {
-                wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(camshapeTool_0.UniqueID, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
+                wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(camshapeTool_0.UniqueID, camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
             }
         }
 
@@ -165,15 +165,15 @@ namespace SteelsCAM.CadCam.CAM.Commands
             foreach (CAMShapeTool item in selectedCAMShapes)
             {
                 Method5(wPFCamCanvas, item);
-                if (item.CommoncutGroupId == CommonConstants.DefaultCommonCutGroupId && !BevelShapeHelper.HasBevelParameters(item.CAMShapeParam.ClosedShapeOuterLayer))
+                if (item.CommoncutGroupId == CommonConstants.DefaultCommonCutGroupId && !BevelShapeHelper.HasBevelParameters(item.CAMShapeParam.RequireClosedShapeOuterLayer()))
                 {
-                    List<IDrawObject> list_ = item.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.CloneWithSameId();
+                    List<IDrawObject> list_ = item.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.CloneWithSameId();
                     _ = new CommonCutBySelectionCommand()
                     {
                         CurrentCanvas = CurrentCanvas
                     };
                     GeneratedCurveAddRemoveHelper.AddGeneratedCurves(item, CurrentCanvas.ConfigurationSettings.CuttingOffset);
-                    CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify(item.UniqueID, item.CAMShapeParam.ClosedShapeOuterLayer.Id, list_));
+                    CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify(item.UniqueID, item.CAMShapeParam.RequireClosedShapeOuterLayer().Id, list_));
                 }
             }
             wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
@@ -183,7 +183,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         private static void Method5(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
         {
             ToolPath toolPath = wpfcamCanvas_0.ToolPath;
-            CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
+            CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer();
             LeadPoint leadPoint = toolPath.FindLeadPoint(closedShapeOuterLayer);
             LeadPoint? leadPoint2 = toolPath.FindLeadPointByCloseShapeID(closedShapeOuterLayer.TopBevelCloseShape, BevelCuttingType.Top);
             LeadPoint? leadPoint3 = toolPath.FindLeadPointByCloseShapeID(closedShapeOuterLayer.BottomBevelCloseShape, BevelCuttingType.Bottom);

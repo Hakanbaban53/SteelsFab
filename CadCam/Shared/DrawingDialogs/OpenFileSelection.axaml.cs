@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     {
         private sealed record FileTypeOption(string Value, string Pattern, bool IsStock = false, bool IsImage = false);
 
-        private readonly CamCanvas wpfcamCanvas_0;
+        private readonly CamCanvas? wpfcamCanvas_0;
         private readonly UcDesktopFolderBrowser wPFExplorerTree1;
         private UcSheetStockHolding? ucSheetStockHolding_0;
         private bool closing;
@@ -36,7 +36,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
         }
 
-        internal OpenFileSelection(CamCanvas canvas, bool fileSystemOnly, params CommonEnums.FileExtension[] extensions)
+        internal OpenFileSelection(CamCanvas? canvas, bool fileSystemOnly, params CommonEnums.FileExtension[] extensions)
         {
             this.fileSystemOnly = fileSystemOnly;
             InitializeComponent();
@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             wPFExplorerTree1.CancelRequested += CancelSelection;
             wpfcamCanvas_0 = canvas;
             List<FileTypeOption> filters = [.. FileManager.GetFilters(extensions).Select(option => new FileTypeOption(option.Value,
-                FileManager.GetSearchPattern(option.Key), !fileSystemOnly && option.Key == CommonEnums.FileExtension.CCA,
+                FileManager.GetSearchPattern(option.Key), canvas != null && !fileSystemOnly && option.Key == CommonEnums.FileExtension.CCA,
                 option.Key == CommonEnums.FileExtension.IMAGE))];
             if (fileSystemOnly && filters.Count > 1)
             {
@@ -66,7 +66,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             wPFExplorerTree1.FileExplorer.OnMultipleFilesSelected += ActivateSelection;
         }
 
-        internal void OpenDirectory(string directory, bool allowMultiple)
+        internal void OpenDirectory(string? directory, bool allowMultiple)
         {
             if (fileSystemOnly)
             {
@@ -233,9 +233,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             spContainer.IsVisible = showStock;
             if (showStock)
             {
+                if (wpfcamCanvas_0 is not { } canvas)
+                {
+                    return;
+                }
+
                 if (ucSheetStockHolding_0 == null)
                 {
-                    ucSheetStockHolding_0 = new UcSheetStockHolding(wpfcamCanvas_0);
+                    ucSheetStockHolding_0 = new UcSheetStockHolding(canvas);
                     spContainer.Content = ucSheetStockHolding_0;
                 }
             }

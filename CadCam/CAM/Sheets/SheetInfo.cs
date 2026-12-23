@@ -11,13 +11,13 @@ namespace SteelsCAM.CadCam.CAM.Sheets
     public partial class SheetInfo
     {
         [ProtoMember(12, AsReference = true)]
-        public RemnantTool RemnantTool { get; set; }
+        public RemnantTool? RemnantTool { get; set; }
 
         [ProtoMember(13, AsReference = true)]
-        public List<RemnantTool> RemnantTools { get; set; }
+        public List<RemnantTool>? RemnantTools { get; set; }
 
         [ProtoMember(19, AsReference = true)]
-        public List<TextMarkTool> RemnantTextMarkTools { get; set; }
+        public List<TextMarkTool>? RemnantTextMarkTools { get; set; }
 
         public ToolPath ToolPath { get; set; } = [];
 
@@ -44,7 +44,7 @@ namespace SteelsCAM.CadCam.CAM.Sheets
             }
         }
 
-        public List<CAMShapeTool> GetAllCamShapes()
+        public List<CAMShapeTool>? GetAllCamShapes()
         {
             return ActiveLayer != null && InformerLayer != null
                 ? [.. ActiveLayer.Objects.Union(InformerLayer.Objects).OfType<CAMShapeTool>()]
@@ -56,7 +56,7 @@ namespace SteelsCAM.CadCam.CAM.Sheets
             foreach (CAMShapeTool part in GetAllCamShapes() ?? [])
             {
                 CAMShapeParameter contours = part.CAMShapeParam;
-                foreach (CloseShapeTool contour in contours.ClosedShapeInnerObjects.Concat(contours.MarkingShapes)
+                foreach (CloseShapeTool? contour in contours.ClosedShapeInnerObjects.Concat(contours.MarkingShapes)
                     .Concat(contours.OpenShapes).Prepend(contours.ClosedShapeOuterLayer))
                 {
                     contour?.ApplyStoredOffsets();
@@ -64,7 +64,7 @@ namespace SteelsCAM.CadCam.CAM.Sheets
             }
         }
 
-        public List<CompositeDimensionTool> GetAllDimensionShapes()
+        public List<CompositeDimensionTool>? GetAllDimensionShapes()
         {
             return DimensionLayer != null ? [.. DimensionLayer.Objects.OfType<CompositeDimensionTool>()] : null;
         }

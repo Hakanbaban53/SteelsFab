@@ -95,7 +95,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             CurrentCanvas.DataModel.DeleteAllObject();
             if (flag)
             {
-                eventHandler_0(list, null);
+                eventHandler_0(list, EventArgs.Empty);
             }
             CurrentOperationStatus = CommandEnums.CommandStatus.DeletedShape;
             CurrentCanvas.NewDrawingObject = null;
@@ -159,7 +159,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             list.ForEach(camshapeTool_0 =>
             {
-                camCanvas.ToolPath.RemoveAll(leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID);
+                camCanvas.ToolPath.RemoveAll(leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().UniqueID == camshapeTool_0.UniqueID);
             });
             if (camCanvas.ToolPath.Count == 1 && camCanvas.ToolPath[0] is OriginLeadPoint)
             {
@@ -178,7 +178,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             {
                 Method4(CurrentCanvas.GetAllDimensionShapes());
             }
-            eventHandler_0?.Invoke(list, null);
+            eventHandler_0?.Invoke(list, EventArgs.Empty);
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 

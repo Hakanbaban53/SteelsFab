@@ -40,11 +40,9 @@ namespace SteelsCAM.CadCam
                 if (item.IsCloseShape)
                 {
                     List<IDrawObject> list4 = [item];
-                    CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list4);
-                    if (closeShapeTool != null)
-                    {
-                        list.Add(closeShapeTool);
-                    }
+                    CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list4)
+                        ?? throw new InvalidOperationException("A single drawing object must produce a close shape.");
+                    list.Add(closeShapeTool);
                 }
                 else
                 {
@@ -134,7 +132,8 @@ namespace SteelsCAM.CadCam
                         item2[num2] = drawObject4;
                     }
                 }
-                CloseShapeTool closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromShapes(item2);
+                CloseShapeTool closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromShapes(item2)
+                    ?? throw new InvalidOperationException("A connected marking group must not be empty.");
                 closeShapeTool2.IsOuterShape = false;
                 closeShapeTool2.MarkingGroupId = closeShapeTool2.CloseShapeParam.DrawingObjects.FirstOrDefault().MarkingGroupId;
                 list.Add(closeShapeTool2);

@@ -38,7 +38,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             set;
         }
 
-        public ShapeEditInputParameters MatchedObjectParameter { get; set; }
+        public ShapeEditInputParameters? MatchedObjectParameter { get; set; }
 
         public int Count { get; set; }
     }

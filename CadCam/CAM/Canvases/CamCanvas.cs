@@ -144,13 +144,13 @@ namespace SteelsCAM.CadCam.Canvases
         private EventHandler? eventHandler_3;
 
         private EventHandler<UpdateSheetPreviewEventArgs>? eventHandler_4;
-        public RemnantTool RemnantShape;
+        public RemnantTool? RemnantShape;
 
         private readonly double double_1;
 
         private readonly double double_2;
 
-        public CrossSheetCommands CrossSheetCommandHelper;
+        public CrossSheetCommands? CrossSheetCommandHelper;
 
         private IPreparedGeometry? leadValidationRegion;
 
@@ -171,7 +171,7 @@ namespace SteelsCAM.CadCam.Canvases
         internal bool CrossSheetDragInProgress { get; set; }
 
         [field: CompilerGenerated]
-        public static CamCanvas CurrentInstance
+        public static CamCanvas? CurrentInstance
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -183,7 +183,7 @@ namespace SteelsCAM.CadCam.Canvases
         public double RemnantSheetArea { get; private set; } = -1.0;
 
         [field: CompilerGenerated]
-        public List<RemnantTool> RemnantShapes
+        public List<RemnantTool>? RemnantShapes
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -191,7 +191,7 @@ namespace SteelsCAM.CadCam.Canvases
         }
 
         [field: CompilerGenerated]
-        public List<TextMarkTool> RemanantMarkingTexts
+        public List<TextMarkTool>? RemanantMarkingTexts
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -217,7 +217,7 @@ namespace SteelsCAM.CadCam.Canvases
         }
 
         [field: CompilerGenerated]
-        public UcSheetInfo SelectedPanel
+        public UcSheetInfo? SelectedPanel
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -246,7 +246,7 @@ namespace SteelsCAM.CadCam.Canvases
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = [];
 
         public string CurrentSheetName
         {
@@ -319,7 +319,7 @@ namespace SteelsCAM.CadCam.Canvases
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = string.Empty;
 
         public bool IsBevelEdgeSelectionModeOn
         {
@@ -400,7 +400,8 @@ namespace SteelsCAM.CadCam.Canvases
             PartsCollection = [];
             PartsCollection.CollectionChanged += Method52;
             ActivePartsCollection = [];
-            ToolPath = new ToolPath(this);
+            toolPath_0 = new ToolPath(this);
+            ToolPath = toolPath_0;
             StockSheetId = -1;
             IsStockSheetQtyUpdated = false;
             CurrentInstance = this;
@@ -419,7 +420,8 @@ namespace SteelsCAM.CadCam.Canvases
             PartsCollection = [];
             PartsCollection.CollectionChanged += Method52;
             ActivePartsCollection = [];
-            ToolPath = new ToolPath(this);
+            toolPath_0 = new ToolPath(this);
+            ToolPath = toolPath_0;
             StockSheetId = -1;
             IsStockSheetQtyUpdated = false;
         }
@@ -458,13 +460,13 @@ namespace SteelsCAM.CadCam.Canvases
 
         private void Method_46()
         {
-            if (CurrentCommand is MoveCommand)
+            if (CurrentCommand is MoveCommand moveCommand)
             {
-                (CurrentCommand as MoveCommand).ToggleRotation();
+                moveCommand.ToggleRotation();
             }
-            else if (CurrentCommand is ManualNestingCommand)
+            else if (CurrentCommand is ManualNestingCommand manualNestingCommand)
             {
-                (CurrentCommand as ManualNestingCommand).ToggleRotation(new UnitPoint(MousePoint));
+                manualNestingCommand.ToggleRotation(new UnitPoint(MousePoint));
             }
         }
 
@@ -473,7 +475,7 @@ namespace SteelsCAM.CadCam.Canvases
             using SKPath sheet = ShapeClippingHelper.Rectangle(new Avalonia.Rect(0, -Height, Width, Height));
             foreach (UsedPortionTool portion in DataModel.InformerDrawingObjects.OfType<UsedPortionTool>())
             {
-                using SKPath used = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(portion.CAMShapeParam.ClosedShapeOuterLayer));
+                using SKPath used = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(portion.CAMShapeParam.RequireClosedShapeOuterLayer()));
                 ShapeClippingHelper.Exclude(sheet, used);
             }
             return ShapeClippingHelper.PrepareRegion(sheet);
@@ -760,7 +762,7 @@ namespace SteelsCAM.CadCam.Canvases
                     for (int num3 = 0; num3 < list2.Count; num3++)
                     {
                         IDrawObject drawObject2 = list2[num3];
-                        if (drawObject2.Id != drawObject.Id && closeShapeTool.BoundingArea > ((CAMShapeTool)drawObject2).CAMShapeParam.ClosedShapeOuterLayer.BoundingArea && closeShapeTool.IsPointInside(((CAMShapeTool)drawObject2).CenterOfGravityPoint))
+                        if (drawObject2.Id != drawObject.Id && closeShapeTool.BoundingArea > ((CAMShapeTool)drawObject2).CAMShapeParam.RequireClosedShapeOuterLayer().BoundingArea && closeShapeTool.IsPointInside(((CAMShapeTool)drawObject2).CenterOfGravityPoint))
                         {
                             ((CAMShapeTool)drawObject2).ShapeIndex = shapeIndex;
                             ((CAMShapeTool)drawObject2).HoleIndex = holeIndex;
@@ -772,7 +774,12 @@ namespace SteelsCAM.CadCam.Canvases
 
         public void SaveShapesToMultiSheetDirectory()
         {
-            string name = SelectedPanel.Name;
+            if (SelectedPanel is not { } selectedPanel)
+            {
+                return;
+            }
+
+            string name = selectedPanel.Name;
             string currentSheetName = Path.Combine(ApplicationPaths.MultiSheetDirectory, name);
             CurrentSheetName = currentSheetName;
             _ = SheetHelper.SaveSheet(this);
@@ -884,22 +891,24 @@ namespace SteelsCAM.CadCam.Canvases
         private void Method56(double double_7)
         {
             List<IDrawObject> list = [];
-            if (ManualNesting.CurrentShape != null)
+            if (ManualNesting.CurrentShape is { } currentShape
+                && ManualNesting.CurrentShapeOffsetted is { } currentShapeOffsetted
+                && ManualNesting.CurrentShapeShadow is { } currentShapeShadow)
             {
-                list.Add(ManualNesting.CurrentShapeOffsetted);
-                list.Add(ManualNesting.CurrentShapeShadow);
-                ManualNesting.CurrentShape.UpdateMeasurementsAndLocation();
-                ManualNesting.CurrentShapeOffsetted.UpdateMeasurementsAndLocation();
-                ManualNesting.CurrentShapeShadow.UpdateMeasurementsAndLocation();
-                UnitPoint boundingBoxCenter = ManualNesting.CurrentShapeShadow.BoundingBoxCenter;
+                list.Add(currentShapeOffsetted);
+                list.Add(currentShapeShadow);
+                currentShape.UpdateMeasurementsAndLocation();
+                currentShapeOffsetted.UpdateMeasurementsAndLocation();
+                currentShapeShadow.UpdateMeasurementsAndLocation();
+                UnitPoint boundingBoxCenter = currentShapeShadow.BoundingBoxCenter;
                 MCommandHelper.HandleRotate(double_7, boundingBoxCenter, list);
                 list.Clear();
-                list.Add(ManualNesting.CurrentShape);
-                boundingBoxCenter = ManualNesting.CurrentShape.BoundingBoxCenter;
+                list.Add(currentShape);
+                boundingBoxCenter = currentShape.BoundingBoxCenter;
                 MCommandHelper.HandleRotate(double_7, boundingBoxCenter, list);
-                UnitPoint shapeLastPosition = new(ManualNesting.CurrentShapeShadow.CurrentLocation.Location);
+                UnitPoint shapeLastPosition = new(currentShapeShadow.CurrentLocation.Location);
                 ManualNesting.ShapeLastPosition = shapeLastPosition;
-                eventHandler_3?.Invoke(null, null);
+                eventHandler_3?.Invoke(null, EventArgs.Empty);
             }
             else if (CurrentCommand is MoveCommand moveCommand)
             {
@@ -984,13 +993,12 @@ namespace SteelsCAM.CadCam.Canvases
                 {
                     Func<CAMShapeTool, bool>? func = null;
                     CAMShapeTool camshapeTool_0 = enumerator.Current;
-                    IPartInfo? partInfoFromData = PartPanelHelper.GetPartInfoFromData(camshapeTool_0.Data.ToString(), this);
+                    IPartInfo? partInfoFromData = PartPanelHelper.GetPartInfoFromData(camshapeTool_0.Data?.ToString() ?? string.Empty, this);
                     IEnumerable<CAMShapeTool> source = DataModel.DrawingObjects.OfType<CAMShapeTool>();
                     func = cAMShapeTool => Equals(cAMShapeTool.Data, camshapeTool_0.Data);
                     int num = source.Count(func);
-                    if (partInfoFromData is not null and ConnectedPartInfo)
+                    if (partInfoFromData is ConnectedPartInfo connectedPartInfo)
                     {
-                        ConnectedPartInfo? connectedPartInfo = partInfoFromData as ConnectedPartInfo;
                         connectedPartInfo.NestedParts = CurrentSheetReplicateCount * num;
                     }
                 }
@@ -1034,21 +1042,23 @@ namespace SteelsCAM.CadCam.Canvases
             double num = isReverseRotate ? (0.0 - Common.RotationAngle) : Common.RotationAngle;
             UnitPoint unitPoint_0 = MCommandHelper.ManualNestingMovingCamShapeData.Offset;
             UnitPoint unitPoint_1 = MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset;
-            if (ManualNesting.CurrentShape != null)
+            if (ManualNesting.CurrentShape is { } currentShape
+                && ManualNesting.CurrentShapeOffsetted is { } currentShapeOffsetted
+                && ManualNesting.CurrentShapeShadow is { } currentShapeShadow)
             {
-                CanvasCommandHelper.MoveExceptOuter(ManualNesting.CurrentShapeShadow, unitPoint_1);
-                CanvasCommandHelper.MoveExceptOuter(ManualNesting.CurrentShape, unitPoint_0);
-                List<CAMShapeTool> list = [ManualNesting.CurrentShapeShadow];
-                ManualNesting.CurrentShape.UpdateMeasurementsAndLocation();
-                ManualNesting.CurrentShapeOffsetted.UpdateMeasurementsAndLocation();
-                ManualNesting.CurrentShapeShadow.UpdateMeasurementsAndLocation();
+                CanvasCommandHelper.MoveExceptOuter(currentShapeShadow, unitPoint_1);
+                CanvasCommandHelper.MoveExceptOuter(currentShape, unitPoint_0);
+                List<CAMShapeTool> list = [currentShapeShadow];
+                currentShape.UpdateMeasurementsAndLocation();
+                currentShapeOffsetted.UpdateMeasurementsAndLocation();
+                currentShapeShadow.UpdateMeasurementsAndLocation();
                 Method64(list, num, bool_12: false);
                 list.Clear();
-                list.Add(ManualNesting.CurrentShape);
+                list.Add(currentShape);
                 Method64(list, num, bool_12: false);
-                UnitPoint shapeLastPosition = new(ManualNesting.CurrentShapeShadow.CurrentLocation.Location);
+                UnitPoint shapeLastPosition = new(currentShapeShadow.CurrentLocation.Location);
                 ManualNesting.ShapeLastPosition = shapeLastPosition;
-                eventHandler_3?.Invoke(null, null);
+                eventHandler_3?.Invoke(null, EventArgs.Empty);
             }
             else if (CurrentCommand is MoveCommand moveCommand)
             {
@@ -1129,14 +1139,14 @@ namespace SteelsCAM.CadCam.Canvases
             {
                 return;
             }
-            RemnantShapes ??= [];
-            if (!RemnantShapes.Contains(remnantTool0))
+            List<RemnantTool> remnantShapes = RemnantShapes ??= [];
+            if (!remnantShapes.Contains(remnantTool0))
             {
-                RemnantShapes.Add(remnantTool0);
+                remnantShapes.Add(remnantTool0);
                 DataModel.ActiveLayer.IsDirty = true;
                 if (bool12 && DataModel.UndoRedoBuffer.CanCapture)
                 {
-                    UndoRedoRemnantAdd iundoRedoBase_ = new(remnantTool0, RemnantShapes.IndexOf(remnantTool0));
+                    UndoRedoRemnantAdd iundoRedoBase_ = new(remnantTool0, remnantShapes.IndexOf(remnantTool0));
                     DataModel.UndoRedoBuffer.AddCommand(iundoRedoBase_);
                 }
             }
@@ -1148,30 +1158,30 @@ namespace SteelsCAM.CadCam.Canvases
             {
                 return;
             }
-            RemnantShapes ??= [];
-            RemnantShapes.AddRange(list3);
+            List<RemnantTool> remnantShapes = RemnantShapes ??= [];
+            remnantShapes.AddRange(list3);
             DataModel.ActiveLayer.IsDirty = true;
             if (bool12 && DataModel.UndoRedoBuffer.CanCapture)
             {
                 for (int i = 0; i < list3.Count; i++)
                 {
                     RemnantTool remnantTool = list3[i];
-                    DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRemnantAdd(remnantTool, RemnantShapes.IndexOf(remnantTool)));
+                    DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRemnantAdd(remnantTool, remnantShapes.IndexOf(remnantTool)));
                 }
             }
         }
 
         public void DeleteRemnant(RemnantTool remnantTool0, bool bool12 = false)
         {
-            if (remnantTool0 != null && !RemnantShapes.IsNullOrEmpty())
+            if (remnantTool0 != null && RemnantShapes is { Count: > 0 } remnantShapes)
             {
                 if (bool12 && DataModel.UndoRedoBuffer.CanCapture)
                 {
-                    UndoRedoRemnantRemove iundoRedoBase_ = new(remnantTool0, RemnantShapes.IndexOf(remnantTool0));
+                    UndoRedoRemnantRemove iundoRedoBase_ = new(remnantTool0, remnantShapes.IndexOf(remnantTool0));
                     DataModel.UndoRedoBuffer.AddCommand(iundoRedoBase_);
                 }
                 RemnantShape = null;
-                _ = RemnantShapes.Remove(remnantTool0);
+                _ = remnantShapes.Remove(remnantTool0);
                 DataModel.ActiveLayer.IsDirty = true;
             }
         }
@@ -1182,15 +1192,15 @@ namespace SteelsCAM.CadCam.Canvases
             {
                 RemnantShape = null;
             }
-            if (RemnantShapes.IsNullOrEmpty())
+            if (RemnantShapes is not { Count: > 0 } remnantShapes)
             {
                 return;
             }
             if (bool12 && DataModel.UndoRedoBuffer.CanCapture)
             {
-                for (int i = 0; i < RemnantShapes.Count; i++)
+                for (int i = 0; i < remnantShapes.Count; i++)
                 {
-                    RemnantTool remnantTool_ = RemnantShapes[i];
+                    RemnantTool remnantTool_ = remnantShapes[i];
                     UndoRedoRemnantRemove iundoRedoBase_ = new(remnantTool_, i);
                     DataModel.UndoRedoBuffer.AddCommand(iundoRedoBase_);
                 }
@@ -1204,10 +1214,10 @@ namespace SteelsCAM.CadCam.Canvases
             ArgumentNullException.ThrowIfNull(sheetInfo0);
             RemnantShape = sheetInfo0.RemnantTool;
             RemnantShapes = sheetInfo0.RemnantTools;
-            if (RemnantShape != null)
+            if (RemnantShape is { } remnantShape)
             {
-                RemnantShapes ??= [];
-                RemnantShapes.Add(RemnantShape);
+                List<RemnantTool> remnantShapes = RemnantShapes ??= [];
+                remnantShapes.Add(remnantShape);
                 RemnantShape = null;
             }
             RemanantMarkingTexts = sheetInfo0.RemnantTextMarkTools;
@@ -1216,7 +1226,7 @@ namespace SteelsCAM.CadCam.Canvases
         public void CalculateRemnantSheetArea()
         {
             RemnantSheetArea = -1.0;
-            if (RemnantShapes == null || RemnantShapes.Count == 0)
+            if (RemnantShapes is not { Count: > 0 } remnantShapes)
             {
                 return;
             }
@@ -1227,7 +1237,7 @@ namespace SteelsCAM.CadCam.Canvases
             {
                 return;
             }
-            List<RemnantHelper.Class2260>? list3 = RemnantHelper.Smethod19(CanvasRect, [.. GetCamShapes()], RemnantShapes, list);
+            List<RemnantHelper.Class2260>? list3 = RemnantHelper.Smethod19(CanvasRect, [.. GetCamShapes()], remnantShapes, list);
             if (list3 == null || list3.Count == 0)
             {
                 return;
@@ -1253,12 +1263,12 @@ namespace SteelsCAM.CadCam.Canvases
         {
             if (textMarkTool0 != null)
             {
-                RemanantMarkingTexts ??= [];
-                RemanantMarkingTexts.Add(textMarkTool0);
+                List<TextMarkTool> remanantMarkingTexts = RemanantMarkingTexts ??= [];
+                remanantMarkingTexts.Add(textMarkTool0);
                 DataModel.ActiveLayer.IsDirty = true;
                 if (bool12 && DataModel.UndoRedoBuffer.CanCapture)
                 {
-                    UnDoRedoTextMarkAdd iundoRedoBase_ = new(textMarkTool0, RemanantMarkingTexts.IndexOf(textMarkTool0));
+                    UnDoRedoTextMarkAdd iundoRedoBase_ = new(textMarkTool0, remanantMarkingTexts.IndexOf(textMarkTool0));
                     DataModel.UndoRedoBuffer.AddCommand(iundoRedoBase_);
                 }
             }
@@ -1287,14 +1297,14 @@ namespace SteelsCAM.CadCam.Canvases
 
         public void DeleteTextMarkShape(TextMarkTool textMarkTool0, bool bool12 = false)
         {
-            if (textMarkTool0 != null && !RemanantMarkingTexts.IsNullOrEmpty())
+            if (textMarkTool0 != null && RemanantMarkingTexts is { Count: > 0 } remanantMarkingTexts)
             {
                 if (bool12 && DataModel.UndoRedoBuffer.CanCapture)
                 {
-                    UnDoRedoTextMarkRemove iundoRedoBase_ = new(textMarkTool0, RemanantMarkingTexts.IndexOf(textMarkTool0));
+                    UnDoRedoTextMarkRemove iundoRedoBase_ = new(textMarkTool0, remanantMarkingTexts.IndexOf(textMarkTool0));
                     DataModel.UndoRedoBuffer.AddCommand(iundoRedoBase_);
                 }
-                _ = RemanantMarkingTexts.Remove(textMarkTool0);
+                _ = remanantMarkingTexts.Remove(textMarkTool0);
                 DataModel.ActiveLayer.IsDirty = true;
             }
         }

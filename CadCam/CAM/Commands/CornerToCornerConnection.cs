@@ -131,8 +131,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
             List<IDrawObject> list_4 = secondSelection.OuterCloseShapeDrawObjects;
             int int_ = list_3.FindIndex(drawObject5 => drawObject5.Id.Equals(connectionData_0.ShapeData1.EffectiveObject1.Id, StringComparison.Ordinal));
             int int_2 = list_3.FindIndex(drawObject5 => drawObject5.Id.Equals(connectionData_0.ShapeData1.EffectiveObject2.Id, StringComparison.Ordinal));
-            List<IDrawObject> objectsBetweenIndexes = ShapeHelper.GetObjectsBetweenIndexes(list_3, int_, int_2);
-            List<IDrawObject> objectsBetweenIndexes2 = ShapeHelper.GetObjectsBetweenIndexes(list_3, int_2, int_);
+            List<IDrawObject>? objectsBetweenIndexes = ShapeHelper.GetObjectsBetweenIndexes(list_3, int_, int_2);
+            List<IDrawObject>? objectsBetweenIndexes2 = ShapeHelper.GetObjectsBetweenIndexes(list_3, int_2, int_);
             if (cornerToCornerConnectionStrategyInput_1.ConnectingResult1.IsGeneratedObject)
             {
                 idrawObject_4 = list_3[cornerToCornerConnectionStrategyInput_1.ConnectingResult1.ObjectIndex];

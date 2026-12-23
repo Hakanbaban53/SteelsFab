@@ -44,7 +44,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), !(newLeadPointInput0.TargetShape as CloseShapeTool).IsOuterShape)
         {
             IsLiloPointOnShapeDifferent = true;
-            CAMShapeTool targetCamShape = newLeadPointInput0.TargetCamShape;
+            CAMShapeTool targetCamShape = newLeadPointInput0.RequireTargetCamShape();
             CamShape = targetCamShape;
             OriginalSideCloseShape = newLeadPointInput0.OriginalSideCloseShape;
             Type = newLeadPointInput0.BevelType;
@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             ArgumentNullException.ThrowIfNull(leadPoint0);
             IsLiloPointOnShapeDifferent = true;
-            CAMShapeTool targetCamShape = newLeadPointInput0.TargetCamShape;
+            CAMShapeTool targetCamShape = newLeadPointInput0.RequireTargetCamShape();
             CamShape = targetCamShape;
             OriginalSideCloseShape = newLeadPointInput0.OriginalSideCloseShape;
             Type = newLeadPointInput0.BevelType;
@@ -98,7 +98,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 ShapeHelper.ReverseShapes(ref list_);
             }
-            NewLeadPointInput newLeadPointInput_1 = new(targetCloseShape, newLeadPointInput0.TargetCamShape, newLeadPointInput0.NestedShapes, newLeadPointInput0.Validity, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.Configuration)
+            NewLeadPointInput newLeadPointInput_1 = new(targetCloseShape, newLeadPointInput0.RequireTargetCamShape(), newLeadPointInput0.NestedShapesOrEmpty, newLeadPointInput0.Validity, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.Configuration)
             {
                 OriginalSideCloseShape = newLeadPointInput0.OriginalSideCloseShape,
                 BevelType = Type
@@ -143,11 +143,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 bool bool_3 = newLeadPointInput_0.IsAllowedToValidate;
                 return bool_0
                     ? newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings
-                        ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapes, ref bool_3, bool2: false)
-                        : MicroJointLeadPoint.GetMicroJointLeadForCutEdgeNotCutEdge(this, newLeadPointInput_0.NestedShapes, ref bool_3, bool1: true, OriginalSideCloseShape, newLeadPointInput_0.Configuration, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction)
+                        ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_3, bool2: false)
+                        : MicroJointLeadPoint.GetMicroJointLeadForCutEdgeNotCutEdge(this, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_3, bool1: true, OriginalSideCloseShape, newLeadPointInput_0.Configuration, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction)
                     : newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings
-                    ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapes, ref bool_3, bool2: false)
-                    : Method_12(drawObject, drawObject2, leadPoint_0, startPoint, endPoint, configuration, newLeadPointInput_0.BevelType, ref bool_2, newLeadPointInput_0.NestedShapes, newLeadPointInput_0.WarnIntersectionAction);
+                    ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_3, bool2: false)
+                    : Method_12(drawObject, drawObject2, leadPoint_0, startPoint, endPoint, configuration, newLeadPointInput_0.BevelType, ref bool_2, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.WarnIntersectionAction);
             }
             if (bool_1)
             {
@@ -157,10 +157,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 bool bool_4 = newLeadPointInput_0.IsAllowedToValidate;
                 return newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings
-                    ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapes, ref bool_4, bool2: true)
-                    : MicroJointLeadPoint.GetMicroJointLeadForCutEdgeNotCutEdge(this, newLeadPointInput_0.NestedShapes, ref bool_4, bool1: false, OriginalSideCloseShape, newLeadPointInput_0.Configuration, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction);
+                    ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_4, bool2: true)
+                    : MicroJointLeadPoint.GetMicroJointLeadForCutEdgeNotCutEdge(this, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_4, bool1: false, OriginalSideCloseShape, newLeadPointInput_0.Configuration, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction);
             }
-            return Method7(drawObject, drawObject2, leadPoint_0, startPoint, endPoint, isInnerCloseShape, configuration, newLeadPointInput_0.BevelType, ref bool_2, newLeadPointInput_0.NestedShapes, newLeadPointInput_0.WarnIntersectionAction);
+            return Method7(drawObject, drawObject2, leadPoint_0, startPoint, endPoint, isInnerCloseShape, configuration, newLeadPointInput_0.BevelType, ref bool_2, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.WarnIntersectionAction);
         }
 
         private bool Method6(NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0, bool bool_0, bool bool_1)
@@ -192,11 +192,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 bool bool_3 = newLeadPointInput_0.IsAllowedToValidate;
                 return bool_0
                     ? newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings
-                        ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapes, ref bool_3, bool2: false)
-                        : MicroJointLeadPoint.GetMicroJointLeadForCutEdgeNotCutEdge(this, newLeadPointInput_0.NestedShapes, ref bool_3, bool1: true, OriginalSideCloseShape, newLeadPointInput_0.Configuration, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction)
+                        ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_3, bool2: false)
+                        : MicroJointLeadPoint.GetMicroJointLeadForCutEdgeNotCutEdge(this, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_3, bool1: true, OriginalSideCloseShape, newLeadPointInput_0.Configuration, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction)
                     : newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings
-                    ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapes, ref bool_3, bool2: false)
-                    : Method_12(drawObject, drawObject2, leadPoint_0, startPoint, endPoint, configuration, newLeadPointInput_0.BevelType, ref bool_2, newLeadPointInput_0.NestedShapes, newLeadPointInput_0.WarnIntersectionAction);
+                    ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_3, bool2: false)
+                    : Method_12(drawObject, drawObject2, leadPoint_0, startPoint, endPoint, configuration, newLeadPointInput_0.BevelType, ref bool_2, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.WarnIntersectionAction);
             }
             if (bool_1)
             {
@@ -206,13 +206,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 bool bool_4 = newLeadPointInput_0.IsAllowedToValidate;
                 return newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings
-                    ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapes, ref bool_4, bool2: true)
-                    : MicroJointLeadPoint.GenerateMicroJointLeadForCutEdgeNotCutEdgeV2(this, newLeadPointInput_0.NestedShapes, ref bool_4, bool1: false, OriginalSideCloseShape, newLeadPointInput_0.Configuration, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction);
+                    ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_4, bool2: true)
+                    : MicroJointLeadPoint.GenerateMicroJointLeadForCutEdgeNotCutEdgeV2(this, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_4, bool1: false, OriginalSideCloseShape, newLeadPointInput_0.Configuration, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction);
             }
-            return Method7(drawObject, drawObject2, leadPoint_0, startPoint, endPoint, isInnerCloseShape, configuration, newLeadPointInput_0.BevelType, ref bool_2, newLeadPointInput_0.NestedShapes, newLeadPointInput_0.WarnIntersectionAction);
+            return Method7(drawObject, drawObject2, leadPoint_0, startPoint, endPoint, isInnerCloseShape, configuration, newLeadPointInput_0.BevelType, ref bool_2, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.WarnIntersectionAction);
         }
 
-        private static void Smethod24(LeadPoint leadPoint_0, Configuration configuration_0)
+        private static void Smethod24(LeadPoint leadPoint_0, Configuration? configuration_0)
         {
             if (LeadHelper.Smethod108(leadPoint_0))
             {
@@ -221,7 +221,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private bool Method7(IDrawObject idrawObject_0, IDrawObject idrawObject_1, LeadPoint leadPoint_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_0, Configuration configuration_0, BevelCuttingType bevelCuttingType_0, ref bool bool_1, List<CAMShapeTool> list_0, Func<bool> func_0)
+        private bool Method7(IDrawObject idrawObject_0, IDrawObject idrawObject_1, LeadPoint leadPoint_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_0, Configuration configuration_0, BevelCuttingType bevelCuttingType_0, ref bool bool_1, List<CAMShapeTool> list_0, Func<bool>? func_0)
         {
             MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_0, bevelCuttingType_0);
             leadPoint_0.LiPointOnShape = unitPoint_0;
@@ -880,7 +880,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return flag;
         }
 
-        private bool Method_12(IDrawObject idrawObject_0, IDrawObject idrawObject_1, LeadPoint leadPoint_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, Configuration configuration_0, BevelCuttingType bevelCuttingType_0, ref bool bool_1, List<CAMShapeTool> list_0, Func<bool> func_0)
+        private bool Method_12(IDrawObject idrawObject_0, IDrawObject idrawObject_1, LeadPoint leadPoint_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, Configuration configuration_0, BevelCuttingType bevelCuttingType_0, ref bool bool_1, List<CAMShapeTool> list_0, Func<bool>? func_0)
         {
             leadPoint_0.IsLeadInAsArcSelected = false;
             leadPoint_0.IsLeadOutAsArcSelected = false;
@@ -941,7 +941,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             double num = Class208.Smethod1(configuration_0, leadPoint_0.IsOuterLead);
             _ = ShapeHelper.CloneCloseShapeWithSameId(OriginalDrawObject as CloseShapeTool);
-            IDrawObject? drawObject = null;
             LineTool? lineTool = null;
             LineTool? lineTool_ = null;
             if (idrawObject_0.ObjectType == CommonEnums.eShape.Line)
@@ -951,17 +950,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
             else if (idrawObject_0.ObjectType == CommonEnums.eShape.Curve)
             {
                 lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)idrawObject_0, bool0: true);
-            }
-            if (drawObject != null)
-            {
-                if (drawObject.ObjectType == CommonEnums.eShape.Line)
-                {
-                    lineTool_ = drawObject as LineTool;
-                }
-                else if (drawObject.ObjectType == CommonEnums.eShape.Curve)
-                {
-                    lineTool_ = ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)drawObject, bool0: false);
-                }
             }
             double num2 = LineHelper.GetAngleBetweenLines(lineTool, lineTool_);
             double num3 = num2 == -1.0 || num2.EqualsInPrecision4(0.0) ? lineTool.LineParam.Angle + 90.0 : lineTool.LineParam.Angle + (num2 / 2.0);
@@ -1069,7 +1057,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 LeadStrategyHelper.Smethod70(leadPoint_0);
             }
             _ = ShapeHelper.CloneCloseShapeWithSameId(OriginalDrawObject as CloseShapeTool);
-            IDrawObject? drawObject = null;
             LineTool? lineTool = null;
             LineTool? lineTool_ = null;
             if (idrawObject_0.ObjectType == CommonEnums.eShape.Line)
@@ -1079,17 +1066,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
             else if (idrawObject_0.ObjectType == CommonEnums.eShape.Curve)
             {
                 lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)idrawObject_0, bool0: false);
-            }
-            if (drawObject != null)
-            {
-                if (drawObject.ObjectType == CommonEnums.eShape.Line)
-                {
-                    lineTool_ = drawObject as LineTool;
-                }
-                else if (drawObject.ObjectType == CommonEnums.eShape.Curve)
-                {
-                    lineTool_ = ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)drawObject, bool0: true);
-                }
             }
             double num = LineHelper.GetAngleBetweenLines(lineTool, lineTool_);
             double num2 = leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CW

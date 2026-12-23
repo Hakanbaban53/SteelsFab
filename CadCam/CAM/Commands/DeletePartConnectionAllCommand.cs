@@ -44,7 +44,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     piece.IsSelected = false;
                 }
 
-                int leadIndex = canvas.ToolPath.FindLeadPointIndex(part.CAMShapeParam.ClosedShapeOuterLayer);
+                int leadIndex = canvas.ToolPath.FindLeadPointIndex(part.CAMShapeParam.RequireClosedShapeOuterLayer());
                 if (leadIndex >= 0 && leadIndex < canvas.ToolPath.Count)
                 {
                     canvas.ToolPath.RemoveAt(leadIndex);

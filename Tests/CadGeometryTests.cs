@@ -206,7 +206,7 @@ namespace SteelsCAM.Tests
             CircleTool outline = CircleTool.GetCircle(new CircleParameter(new UnitPoint(8, 8), 5));
             CloseShapeTool boundary = CloseShapeTool.CreateCloseShapeFromShapes([outline]);
             CAMShapeTool part = CAMShapeTool.CreateDirectCAMShape(boundary);
-            IDrawObject originalEdge = Assert.Single(part.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects);
+            IDrawObject originalEdge = Assert.Single(part.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
             ConnectionData connection = new()
             {
                 ConnectionLine1 = LineTool.GetLine(new LineParameter(new UnitPoint(1, 0), new UnitPoint(1, 4))),
@@ -217,7 +217,7 @@ namespace SteelsCAM.Tests
             Assert.Null(ConnectPartCommandHelper.DeletePartConnectionV2(part, connection));
 
             Assert.Same(connection, Assert.Single(part.CAMShapeParam.ConnectionDataContainer.ConnectionsList));
-            Assert.Same(originalEdge, Assert.Single(part.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects));
+            Assert.Same(originalEdge, Assert.Single(part.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects));
         }
 
         /// <summary>Verifies that missing parts sort before defined parts.</summary>
@@ -496,7 +496,7 @@ namespace SteelsCAM.Tests
             {
                 ShapeParam = new CAMShapeParameter { ClosedShapeOuterLayer = outline }
             };
-            IDrawObject edge = part.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects[1];
+            IDrawObject edge = part.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects[1];
             CommonEnums.eOperationMode originalMode = edge.OperationMode.Mode;
             edge.OperationMode.Mode = CommonEnums.eOperationMode.MicroJoint;
 
@@ -1035,7 +1035,7 @@ namespace SteelsCAM.Tests
             CAMShapeTool? part = CAMShapeTool.CreateCAMShape([outer, hole], null, null);
 
             Assert.NotNull(part);
-            Assert.Equal(outer.Id, part.CAMShapeParam.ClosedShapeOuterLayer.Id);
+            Assert.Equal(outer.Id, part.CAMShapeParam.RequireClosedShapeOuterLayer().Id);
             Assert.Equal(hole.Id, Assert.Single(part.CAMShapeParam.ClosedShapeInnerObjects).Id);
             Assert.Null(CAMShapeTool.CreateCAMShape([], null, null));
             Assert.Null(CAMShapeTool.CreateCAMShape([outer, separate], null, null));
@@ -1056,7 +1056,7 @@ namespace SteelsCAM.Tests
 
             Assert.NotNull(offset);
             Assert.Empty(offset.CAMShapeParam.ClosedShapeInnerObjects);
-            CircleTool enlarged = Assert.IsType<CircleTool>(Assert.Single(offset.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects));
+            CircleTool enlarged = Assert.IsType<CircleTool>(Assert.Single(offset.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects));
             Assert.Equal(21, enlarged.CircleParam.Radius, precision: 7);
             _ = Assert.Single(part.CAMShapeParam.ClosedShapeInnerObjects);
         }
@@ -1300,7 +1300,7 @@ namespace SteelsCAM.Tests
             Assert.NotNull(validated);
 
             CAMShapeTool part = new(source.CloneWithSameId());
-            Assert.NotNull(part.CAMShapeParam.ClosedShapeOuterLayer);
+            Assert.NotNull(part.CAMShapeParam.RequireClosedShapeOuterLayer());
             _ = Assert.Single(part.CAMShapeParam.ClosedShapeInnerObjects);
             _ = Assert.Single(part.CAMShapeParam.MarkingShapes);
             Assert.True(validated.Matches([part], 0.1));
@@ -1350,7 +1350,7 @@ namespace SteelsCAM.Tests
             Assert.NotNull(validated);
 
             CAMShapeTool part = new([outer.Clone()]);
-            part.CAMShapeParam.ClosedShapeInnerObjects.Add(new CAMShapeTool([inner.Clone()]).CAMShapeParam.ClosedShapeOuterLayer);
+            part.CAMShapeParam.ClosedShapeInnerObjects.Add(new CAMShapeTool([inner.Clone()]).CAMShapeParam.RequireClosedShapeOuterLayer());
             Assert.Equal(expected, validated.Matches([part], 0.1));
         }
 

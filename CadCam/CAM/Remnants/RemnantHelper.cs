@@ -179,7 +179,7 @@ namespace SteelsCAM.CadCam
                 List<CAMShapeTool> list5 = [];
                 foreach (UsedPortionTool item in list3)
                 {
-                    if (ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(item.CAMShapeParam.ClosedShapeOuterLayer, closeShapeTool_).IntersectionResult == IntersectionDetectionHelper.IntersectionResult.Intersection)
+                    if (ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(item.CAMShapeParam.RequireClosedShapeOuterLayer(), closeShapeTool_).IntersectionResult == IntersectionDetectionHelper.IntersectionResult.Intersection)
                     {
                         if (item.BoundingBox.Right == rectangleF_1.Right)
                         {
@@ -195,7 +195,7 @@ namespace SteelsCAM.CadCam
                 {
                     foreach (CAMShapeTool item2 in list5)
                     {
-                        list = MegerPolyLineWithCloseShape(list, item2.CAMShapeParam.ClosedShapeOuterLayer);
+                        list = MegerPolyLineWithCloseShape(list, item2.CAMShapeParam.RequireClosedShapeOuterLayer());
                         if (list == null)
                         {
                             return null;
@@ -858,7 +858,7 @@ namespace SteelsCAM.CadCam
             List<UnitPoint> list = [];
             foreach (CAMShapeTool item in list_0)
             {
-                UnitPoint firstShapePoint = item.CAMShapeParam.ClosedShapeOuterLayer.FirstShapePoint;
+                UnitPoint firstShapePoint = item.CAMShapeParam.RequireClosedShapeOuterLayer().FirstShapePoint;
                 if (!(firstShapePoint == UnitPoint.Empty))
                 {
                     list.Add(firstShapePoint);
@@ -1116,7 +1116,7 @@ namespace SteelsCAM.CadCam
             {
                 return list;
             }
-            CloseShapeTool closedShapeOuterLayer = cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer;
+            CloseShapeTool closedShapeOuterLayer = cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer();
             List<IDrawObject> drawingObjects = closedShapeOuterLayer.CloseShapeParam.DrawingObjects;
             drawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects);
             for (int num3 = 0; num3 < list.Count; num3++)
@@ -1193,12 +1193,12 @@ namespace SteelsCAM.CadCam
             for (int i = 0; i < list_1.Count; i++)
             {
                 UsedPortionTool usedPortionTool = list_1[i];
-                if (usedPortionTool != null && usedPortionTool.CAMShapeParam != null && usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer != null && usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects != null)
+                if (usedPortionTool != null && usedPortionTool.CAMShapeParam != null && usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer != null && usedPortionTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects != null)
                 {
-                    List<IDrawObject> list = ShapeHelper.ConvertShapesToLinesAndCurves(usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.CloneWithSameId());
+                    List<IDrawObject> list = ShapeHelper.ConvertShapesToLinesAndCurves(usedPortionTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.CloneWithSameId());
                     if (list != null && list.Count != 0)
                     {
-                        dictionary.Add(usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer, list);
+                        dictionary.Add(usedPortionTool.CAMShapeParam.RequireClosedShapeOuterLayer(), list);
                     }
                 }
             }

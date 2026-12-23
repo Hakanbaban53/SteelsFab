@@ -437,11 +437,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     CloseShapeTool? closeShapeTool2 = null;
                     if (ReferenceCamShapeDetail.BevelCuttingType_0 == BevelCuttingType.Bottom)
                     {
-                        closeShapeTool2 = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape;
+                        closeShapeTool2 = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape;
                     }
                     if (ReferenceCamShapeDetail.BevelCuttingType_0 == BevelCuttingType.Top)
                     {
-                        closeShapeTool2 = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape;
+                        closeShapeTool2 = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().TopBevelCloseShape;
                     }
                     if (closeShapeTool2 != null)
                     {

@@ -9,14 +9,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     {
         private readonly DrawingInputForm form;
 
-        public object SelectedObject => form.SelectedObject;
+        public object? SelectedObject => form.SelectedObject;
         internal bool Accepted => form.Accepted;
 
         public DrawingInputWindow() : this(null, false, false)
         {
         }
 
-        public DrawingInputWindow(object inputParameter, bool showMouseInput, bool inlineActions)
+        public DrawingInputWindow(object? inputParameter, bool showMouseInput, bool inlineActions)
         {
             InitializeComponent();
             form = new DrawingInputForm(inputParameter, showMouseInput, inlineActions);

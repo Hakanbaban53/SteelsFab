@@ -26,7 +26,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         private UnitPoint unitPoint_0;
 
         [field: CompilerGenerated]
-        private LineTool _GuideLine
+        private LineTool? _GuideLine
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -79,7 +79,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             set;
         }
 
-        protected LineTool GuideLine
+        protected LineTool? GuideLine
         {
             get => _GuideLine; private set => _GuideLine = value;
         }

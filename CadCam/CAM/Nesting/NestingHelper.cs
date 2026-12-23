@@ -229,8 +229,8 @@ namespace SteelsCAM.CadCam.CAM.Nesting
                 List<CAMShapeTool> list = [cAMShapeTool];
                 return list;
             }
-            CloseShapeTool closedShapeOuterLayer = cAMShapeTool3.CAMShapeParam.ClosedShapeOuterLayer;
-            CloseShapeTool? closeShapeTool_ = ShapeHelperExtended.CloseShapeOffsetTestAlgo(num, bool0: false, (CloseShapeTool)cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer.Clone(), bool1: false) as CloseShapeTool;
+            CloseShapeTool closedShapeOuterLayer = cAMShapeTool3.CAMShapeParam.RequireClosedShapeOuterLayer();
+            CloseShapeTool? closeShapeTool_ = ShapeHelperExtended.CloseShapeOffsetTestAlgo(num, bool0: false, (CloseShapeTool)cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer().Clone(), bool1: false) as CloseShapeTool;
             UnitPoint unitPoint = new(0.0 - closeShapeTool_.CurrentLocation.Left, 0.0 - closeShapeTool_.CurrentLocation.Height);
             closeShapeTool_.Move(unitPoint);
             closeShapeTool_.DistanceOffset = distanceOffset;
@@ -369,7 +369,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
                             closeShapeTool2.UpdateMeasurements();
                             UnitPoint offSet2 = cAMShapeTool3.BoundingBoxCenter - cAMShapeTool.BoundingBoxCenter;
                             bool flag = false;
-                            if (cAMShapeTool3.CAMShapeParam.ClosedShapeOuterLayer.IsPointOn(cAMShapeTool3.BoundingBoxCenter, bool0: false))
+                            if (cAMShapeTool3.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointOn(cAMShapeTool3.BoundingBoxCenter, bool0: false))
                             {
                                 offSet2 = cAMShapeTool3.CenterOfGravityPoint - cAMShapeTool.CenterOfGravityPoint;
                                 flag = true;
@@ -538,7 +538,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         public static List<CAMShapeTool> FilterRotations(List<CAMShapeTool> list1)
         {
             ArgumentNullException.ThrowIfNull(list1);
-            if (list1[0].CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(list1[0].CenterOfGravityPoint))
+            if (list1[0].CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(list1[0].CenterOfGravityPoint))
             {
                 for (int i = 0; i < list1.Count; i++)
                 {
@@ -548,7 +548,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
                     {
                         CAMShapeTool cAMShapeTool2 = list1[j];
                         cAMShapeTool2.MoveShape(new UnitPoint(0.0 - cAMShapeTool2.CurrentLocation.Left, 0.0 - cAMShapeTool2.CurrentLocation.Top));
-                        if (!(PointHelper.Distance(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CenterOfGravityPoint, cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer.CenterOfGravityPoint).Round(3) > 0.1))
+                        if (!(PointHelper.Distance(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CenterOfGravityPoint, cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer().CenterOfGravityPoint).Round(3) > 0.1))
                         {
                             _ = list1.Remove(cAMShapeTool2);
                             j = i;
@@ -628,8 +628,8 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool_0.Clone();
             RectangleF boundingBox = cAMShapeTool.BoundingBox;
             _ = RectangleHelper.GetRectangleTool(boundingBox);
-            _ = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CenterOfGravityPoint;
-            CloseShapeTool closeShapeTool = (CloseShapeTool)cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.Clone();
+            _ = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CenterOfGravityPoint;
+            CloseShapeTool closeShapeTool = (CloseShapeTool)cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().Clone();
             OBBData oBBData = CCOMBBGenerator.CreateOrientedBoundingBox(closeShapeTool.CloseShapeParam.DrawingObjects);
             if (oBBData?.OBB == null || oBBData.OBB.Count < 4)
             {
@@ -663,7 +663,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         private static CAMShapeTool Smethod7(CAMShapeTool camshapeTool_0)
         {
             UnitPoint boundingBoxCenter = camshapeTool_0.BoundingBoxCenter;
-            CloseShapeTool closeShapeTool = (CloseShapeTool)camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.Clone();
+            CloseShapeTool closeShapeTool = (CloseShapeTool)camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().Clone();
             UnitPoint centerOfGravityPoint = closeShapeTool.CenterOfGravityPoint;
             int num = 0;
             closeShapeTool.RotateShape(180.0, boundingBoxCenter);

@@ -51,10 +51,10 @@ namespace SteelsCAM.CadCam.UndoRedo
                     {
                         canvas.DataModel.UndoRedoBuffer.AddUndoCommand(new UndoRedoWholeSheet(fileName));
                     }
-                    if (canvas.SelectedPanel != null)
+                    if (canvas.SelectedPanel is { } selectedPanel)
                     {
-                        canvas.SelectedPanel.UpdateSheetSize(sheetInfo.SheetSize);
-                        canvas.SelectedPanel.SetDynamicSheetImage();
+                        selectedPanel.UpdateSheetSize(sheetInfo.SheetSize);
+                        selectedPanel.SetDynamicSheetImage();
                     }
                     File.Delete(currentSheetName);
                 }
