@@ -4386,11 +4386,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return CommonEnums.LeadPointType.AutoOrderedCommonCutCloseShapeLeadPoint;
             }
-            if (leadPoint_0 is AutoOrderedCommonCutLeadPoint)
-            {
-                return CommonEnums.LeadPointType.AutoOrderedCommonCutLeadPoint;
-            }
-            return leadPoint_0 is CommonCutLeadPoint
+            return leadPoint_0 is AutoOrderedCommonCutLeadPoint
+                ? CommonEnums.LeadPointType.AutoOrderedCommonCutLeadPoint
+                : leadPoint_0 is CommonCutLeadPoint
                 ? CommonEnums.LeadPointType.CommonCutLeadPoint
                 : leadPoint_0 is GroupedCommonCutLeadPoint
                 ? CommonEnums.LeadPointType.GroupedCommonCutLeadPoint
@@ -4458,14 +4456,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return null;
             }
-            List<IDrawObject>? list;
-            if (leadPoint_0 is BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_)
-            {
-                list = BevelShapeHelper.Smethod7(bevelCloseShapeLeadPoint_);
-            }
-            else
-            {
-                list = leadPoint_0 is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint_
+            List<IDrawObject>? list = leadPoint_0 is BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_
+                ? BevelShapeHelper.Smethod7(bevelCloseShapeLeadPoint_)
+                : leadPoint_0 is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint_
                     ? LastCutEdgeHelper.Smethod1(lastCutCloseShapeLeadPoint_, bevelCuttingType_0)
                     : leadPoint_0 is MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_
                     ? MicroJointHelper.Smethod_6(microJointCloseShapeLeadPoint_)
@@ -4474,7 +4467,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     : leadPoint_0 is CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint
                     ? cutEdgeNotCutEdgeCloseShapeLeadPoint.GetLeadPointDrawingObjectsToDraw(BevelCuttingType.Side)
                     : leadPoint_0.DrawObjects;
-            }
             if (list != null && list.Count != 0)
             {
                 CloseShapeTool? closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(leadPoint_0.OriginalDrawObject as CloseShapeTool);

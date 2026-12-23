@@ -881,14 +881,12 @@ namespace SteelsCAM.CadCam
             {
                 UnitPoint ciP = default;
                 UnitPoint ciP2 = default;
-                return CloseShapeParam.DrawingObjects[0].ShapeParam is not CircleParameter circle
-                    ? false
-                    : ShapeIntersectionHelperExtended.CircleLineIntersectionExtended(circle, lightLineParameter, tolerance, ref iP, ref iP2, ref ciP, ref ciP2) switch
-                    {
-                        0 => false,
-                        1 => true,
-                        _ => false,
-                    };
+                return CloseShapeParam.DrawingObjects[0].ShapeParam is CircleParameter circle && ShapeIntersectionHelperExtended.CircleLineIntersectionExtended(circle, lightLineParameter, tolerance, ref iP, ref iP2, ref ciP, ref ciP2) switch
+                {
+                    0 => false,
+                    1 => true,
+                    _ => false,
+                };
             }
             List<IShapeParameter> lineCurvesLight = LineCurvesLight;
             foreach (IShapeParameter item in lineCurvesLight)

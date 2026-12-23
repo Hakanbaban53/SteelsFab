@@ -1420,11 +1420,9 @@ namespace SteelsCAM.CadCam.Canvases
 
         private static bool Method13(ObjectForCorrectContour objectForCorrectContour_0, ObjectForCorrectContour objectForCorrectContour_1)
         {
-            if (objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.Line && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.Line)
-            {
-                return Smethod7(objectForCorrectContour_0, objectForCorrectContour_1);
-            }
-            return objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.PolyLine && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.PolyLine
+            return objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.Line && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.Line
+                ? Smethod7(objectForCorrectContour_0, objectForCorrectContour_1)
+                : objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.PolyLine && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.PolyLine
                 ? Smethod8(objectForCorrectContour_0, objectForCorrectContour_1)
                 : objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.Line && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.PolyLine
                 ? Smethod9(objectForCorrectContour_0, objectForCorrectContour_1)
@@ -2097,7 +2095,7 @@ namespace SteelsCAM.CadCam.Canvases
                 SaveFileDialogWithPreview saveFileDialogWithPreview = new(CurrentApplicationMode, CommonEnums.FileExtension.CCA)
                 {
                     FileName = FileName,
-                InitialDirectory = Path.GetDirectoryName(FileName) ?? string.Empty
+                    InitialDirectory = Path.GetDirectoryName(FileName) ?? string.Empty
                 };
                 using SaveFileDialogWithPreview saveFileDialogWithPreview2 = saveFileDialogWithPreview;
                 if (!saveFileDialogWithPreview2.ShowForSave())

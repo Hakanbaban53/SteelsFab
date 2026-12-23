@@ -159,9 +159,6 @@ namespace SteelsCAM.CadCam.Canvases
         public List<string> MultiSheetFileNames = [];
 
         public int CurrentSheetIndex;
-
-        private int int_0 = 1;
-
         private ToolPath toolPath_0;
         [NonSerialized]
         private long toolPathGeometryRevision;
@@ -264,10 +261,7 @@ namespace SteelsCAM.CadCam.Canvases
             }
         }
 
-        public int CurrentSheetReplicateCount
-        {
-            get => int_0; set => int_0 = value;
-        }
+        public int CurrentSheetReplicateCount { get; set; } = 1;
 
         public ToolPath ToolPath
         {
