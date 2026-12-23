@@ -35,6 +35,6 @@ namespace SteelsCAM.CadCam
         }
 
         [ProtoMember(4)]
-        public ExtraInfo Notes { get; set; }
+        public ExtraInfo? Notes { get; set; }
     }
 }

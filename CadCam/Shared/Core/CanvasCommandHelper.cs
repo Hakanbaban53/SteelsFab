@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam
 
         public List<CAMShapeTool> CopyOfCAMShapes => list_6;
 
-        public IPartInfo LastPartInfo { get; private set; }
+        public IPartInfo? LastPartInfo { get; private set; }
 
         public UnitPoint OriginPoint
         {

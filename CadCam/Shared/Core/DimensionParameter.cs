@@ -58,7 +58,7 @@ namespace SteelsCAM.CadCam
         public LineTool ReferencedLine1 { get; set; }
 
         [ProtoMember(15, AsReference = true)]
-        public LineTool ReferencedLine2 { get; set; }
+        public LineTool? ReferencedLine2 { get; set; }
 
         [ProtoMember(16)]
         public UnitPoint ArcCenterPoint { get; set; }

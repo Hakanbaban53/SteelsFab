@@ -25,7 +25,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             internal SKPath Outline { get; set; }
             internal StockUsedSheetInfo Stock { get; init; }
             internal List<UsedPortionTool> UsedPortions { get; } = [];
-            internal TextTool Label { get; set; }
+            internal TextTool? Label { get; set; }
         }
 
         private readonly StockHelper.DummyUsedSheetInfo source;

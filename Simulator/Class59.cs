@@ -20,7 +20,7 @@ internal class Class59
     private (double X, double Y) cameraOffset;
     private bool followTorch;
 
-    internal SceneMesh SheetMesh { get; private set; }
+    internal SceneMesh? SheetMesh { get; private set; }
     internal TorchPoint TorchOffset { get; set; }
     public double Double_1 { get; set; }
     public double Double_2 { get; set; }

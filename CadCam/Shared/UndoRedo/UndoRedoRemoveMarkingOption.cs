@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         public MarkingOptions MarkingOptionType { get; set; }
 
         [ProtoMember(2)]
-        public Dictionary<string, List<CloseShapeTool>> CamShapeAndMakedShapes { get; set; }
+        public Dictionary<string, List<CloseShapeTool>>? CamShapeAndMakedShapes { get; set; }
 
         [ProtoMember(3)]
         public Dictionary<string, List<IDrawObject>> DrawObjectsWithParentShapes { get; set; }

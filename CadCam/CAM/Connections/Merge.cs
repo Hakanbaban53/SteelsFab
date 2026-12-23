@@ -25,7 +25,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             RevertConnectionType = RevertConnectionTypes.Merge;
         }
 
-        public IDrawObject PerformRevert(CAMShapeTool selectedCamshapeToDisconnect, ShapeData shapeData, List<CAMShapeTool> participantCamShapes, LineTool connectionLine1, LineTool connectionLine2)
+        public IDrawObject? PerformRevert(CAMShapeTool selectedCamshapeToDisconnect, ShapeData shapeData, List<CAMShapeTool> participantCamShapes, LineTool connectionLine1, LineTool connectionLine2)
         {
             ArgumentNullException.ThrowIfNull(selectedCamshapeToDisconnect);
             List<IDrawObject> list_ = [.. selectedCamshapeToDisconnect.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects];

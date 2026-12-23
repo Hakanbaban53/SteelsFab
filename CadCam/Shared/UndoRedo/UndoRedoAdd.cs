@@ -39,7 +39,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             _drawObjects.AddRange(list0);
         }
 
-        public IDrawObject GetFirstDrawingObject()
+        public IDrawObject? GetFirstDrawingObject()
         {
             return _drawObjects.IsNullOrEmpty() ? null : _drawObjects.FirstOrDefault();
         }

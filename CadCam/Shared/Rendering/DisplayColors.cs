@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.Rendering
         internal bool UsesScreenColors { get; private set; }
         internal Color SheetColor { get; private set; }
         internal Color GridColor { get; private set; }
-        internal IBrush SelectedPartFill { get; private set; }
+        internal IBrush? SelectedPartFill { get; private set; }
 
         public Color BackgroundColor { get; private set; }
         public Color DrawingColor { get; private set; }

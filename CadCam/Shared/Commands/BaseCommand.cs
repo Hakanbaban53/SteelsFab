@@ -117,7 +117,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         {
         }
 
-        protected Avalonia.Controls.Window GetParentWindow()
+        protected Avalonia.Controls.Window? GetParentWindow()
         {
             return CurrentCanvas?.GetOwnerWindow();
         }

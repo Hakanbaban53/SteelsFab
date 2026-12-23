@@ -20,7 +20,7 @@ namespace SteelsCAM.Pipe
         private double zoom = 1;
         private readonly TwoFingerGesture touchGesture = new();
         private Point dragFrom;
-        private IPointer dragPointer;
+        private IPointer? dragPointer;
         private StreamGeometry[] paths = [];
         private Pen[] strokes = [];
         private double strokeScale;

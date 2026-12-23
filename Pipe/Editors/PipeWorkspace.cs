@@ -76,7 +76,7 @@ namespace SteelsCAM.Pipe
         public string CatalogTitle => catalogPage.Title;
         internal Func<string> SelectDxfExportPath { get; }
         internal Func<PipeBranchEditor, Task> PresentBranchEditor { get; set; }
-        public Func<string, List<IDrawObject>, bool, Task> TransferDevelopment { get; set; }
+        public Func<string, List<IDrawObject>, bool, Task>? TransferDevelopment { get; set; }
         public bool IsCatalogSelected => SelectedPage == catalogPage;
         public bool CanCloseSelectedPage => SelectedPage?.Editor != null;
         public bool CanSaveSelectedDraft => CanCloseSelectedPage;

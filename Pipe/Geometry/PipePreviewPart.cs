@@ -15,7 +15,7 @@ namespace SteelsCAM.Pipe
         private readonly Vector3 startNormal;
         private readonly Vector3 endNormal;
         private readonly IReadOnlyList<PipeSurfaceQuad> cutSurface;
-        private readonly IReadOnlyList<Vector3[]> cutEdges;
+        private readonly IReadOnlyList<Vector3[]>? cutEdges;
         private readonly IReadOnlyList<Vector3[]>? wireLines;
         private readonly IReadOnlyList<PipeSurfaceGuide>? surfaceGuides;
         private readonly bool sharedJoint;

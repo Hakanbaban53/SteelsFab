@@ -32,7 +32,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
         public class OffsetData
         {
-            public IDrawObject DrawingObject { get; set; }
+            public IDrawObject? DrawingObject { get; set; }
 
             public double OffsetBy { get; set; }
 

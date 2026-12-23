@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
         private ExtraInfo mExtraInfo;
 
         [ProtoMember(1, AsReference = true)]
-        public IDrawObject RealPart { get; set; }
+        public IDrawObject? RealPart { get; set; }
 
         [ProtoMember(2)]
         public new int TotalParts
