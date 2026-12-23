@@ -787,7 +787,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 {
                     return;
                 }
-                EllipseParameter? ellipseParameter = param as EllipseParameter;
+                EllipseParameter ellipseParameter = (EllipseParameter)param;
                 double num = LineHelper.LineAngle(ellipseParameter.CenterPoint, ip1);
                 double num2 = LineHelper.LineAngle(ellipseParameter.CenterPoint, ip2);
                 double num3 = LineHelper.LineAngle(ellipseParameter.CenterPoint, ellipseParameter.GetRotatedStartPoint());

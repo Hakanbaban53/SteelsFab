@@ -113,7 +113,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     return;
                 }
-                if (!(cAMShapeTool.ShapeParam as CAMShapeParameter).RequireClosedShapeOuterLayer().IsPointInsideContour(unitPoint))
+                if (!((CAMShapeParameter)cAMShapeTool.ShapeParam).RequireClosedShapeOuterLayer().IsPointInsideContour(unitPoint))
                 {
                     _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("MARKING_OUT_OF_SHAPE"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                     return;
@@ -173,13 +173,13 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             if (TextMarkCommandType == TextMarkType.OnPart)
             {
-                if (!(InputParam as TextToolInputData).IsPickLocationPoint)
+                if (!((TextToolInputData)InputParam).IsPickLocationPoint)
                 {
                     await MarkPart().ConfigureAwait(false);
                     CurrentCanvas.SetCommand(new SelectCommand());
                 }
             }
-            else if (!(InputParam as TextToolInputData).IsPickLocationPoint)
+            else if (!((TextToolInputData)InputParam).IsPickLocationPoint)
             {
                 Method_1(CurrentCanvas as CamCanvas);
             }

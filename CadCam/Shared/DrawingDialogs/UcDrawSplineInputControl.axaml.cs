@@ -146,7 +146,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             StartPoint.SetPoint(mousePoint.XWhole, mousePoint.YWhole);
             if (commandStatus == CommandEnums.CommandStatusExtended.Step2 && drawingObject != null && drawingObject.PointToDraw >= 2)
             {
-                SplineParameter? splineParameter = drawingObject.ShapeParam as SplineParameter;
+                SplineParameter splineParameter = (SplineParameter)drawingObject.ShapeParam;
                 if (splineParameter.ControlPoints.Count > drawingObject.PointToDraw)
                 {
                     UnitPoint unitPoint = splineParameter.ControlPoints.ElementAtOrDefault(drawingObject.PointToDraw);

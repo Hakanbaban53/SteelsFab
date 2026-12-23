@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             foreach (IDrawObject selectedObject in wPFCamCanvas.DataModel.SelectedObjects)
             {
-                CAMShapeTool? cAMShapeTool = selectedObject as CAMShapeTool;
+                CAMShapeTool cAMShapeTool = (CAMShapeTool)selectedObject;
                 if (cAMShapeTool.CAMShapeParam.CommonCutObjects != null && cAMShapeTool.CAMShapeParam.CommonCutObjects.Count != 0)
                 {
                     CAMShapeTool camshapeTool_ = cAMShapeTool;

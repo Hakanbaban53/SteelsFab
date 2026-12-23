@@ -159,7 +159,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private void Method4()
         {
-            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
             wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             List<CAMShapeTool> selectedCAMShapes = wPFCamCanvas.GetSelectedCAMShapes();
             foreach (CAMShapeTool item in selectedCAMShapes)

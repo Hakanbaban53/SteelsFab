@@ -90,7 +90,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                             continue;
                         }
                         drawObject2.SetOperationMode(CommonEnums.eOperationMode.Marking);
-                        drawObject2 = (drawObject2 as PointTool).GetIDrawForCAM();
+                        drawObject2 = ((PointTool)drawObject2).GetIDrawForCAM();
                         drawObject2.IsMarkingCommandApplied = true;
                         CloseShapeTool closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromDrawObject(drawObject2);
                         closeShapeTool2.IsMarkingCommandApplied = true;

@@ -2410,9 +2410,9 @@ namespace SteelsCAM.Desktop
                 {
                     continue;
                 }
-                CAMShapeTool cAMShapeTool = addPartDataGrid.DrawingShapes.First() as CAMShapeTool;
+                CAMShapeTool cAMShapeTool = (CAMShapeTool)addPartDataGrid.DrawingShapes.First();
                 cAMShapeTool.RotateShape(0.0 - cAMShapeTool.RotationAngleAdjusted, cAMShapeTool.BoundingBoxCenter);
-                CAMShapeTool cAMShapeTool2 = addPartDataGrid.OffsetDrawingShapes.First() as CAMShapeTool;
+                CAMShapeTool cAMShapeTool2 = (CAMShapeTool)addPartDataGrid.OffsetDrawingShapes.First();
                 cAMShapeTool2.RotateShape(0.0 - cAMShapeTool2.RotationAngleAdjusted, cAMShapeTool2.BoundingBoxCenter);
                 SinglePartInfo? singlePartInfo = PartPanelHelper.CreateSinglePart(cAMShapeTool, cAMShapeTool2, addPartDataGrid.Quantity, addPartDataGrid.ShapeName, string_0, addPartDataGrid.DrawingFillColor, addPartDataGrid.Notes);
                 if (singlePartInfo == null)
@@ -2534,7 +2534,7 @@ namespace SteelsCAM.Desktop
                         {
                             continue;
                         }
-                        SinglePartInfo singlePartInfo_0 = item2 as SinglePartInfo;
+                        SinglePartInfo singlePartInfo_0 = (SinglePartInfo)item2;
                         string string_0 = singlePartInfo_0.Data.ToLowerInvariant();
                         addPart.LstCAMShapes.ForEach(camshapeTool_0 =>
                         {
@@ -2917,7 +2917,7 @@ namespace SteelsCAM.Desktop
                         SinglePartInfo singlePartInfo = item2 as SinglePartInfo;
                         if (!singlePartInfo.Exclude && singlePartInfo.RemainingParts != 0)
                         {
-                            CAMShapeTool cAMShapeTool = singlePartInfo.Part.Clone() as CAMShapeTool;
+                            CAMShapeTool cAMShapeTool = (CAMShapeTool)singlePartInfo.Part.Clone();
                             cAMShapeTool.Data = singlePartInfo.Data;
                             Configuration configurationSettings = camCanvas.ConfigurationSettings;
                             double num = configurationSettings.SheetHeight - configurationSettings.SheetTopMargin - configurationSettings.SheetBottomMargin - configurationSettings.CuttingOffset;
@@ -3479,7 +3479,7 @@ namespace SteelsCAM.Desktop
         {
             foreach (object child in pnlMultiSheet.Children)
             {
-                UcSheetInfo ucSheetInfo = child as UcSheetInfo;
+                UcSheetInfo ucSheetInfo = (UcSheetInfo)child;
                 ucSheetInfo.IsSelected = false;
             }
             SelectedPanel = ucSheetInfo_1;
@@ -3866,7 +3866,7 @@ namespace SteelsCAM.Desktop
                 }
                 else if (camCanvas.CurrentCommand is SelectCommand or SetEdgeCutModeCommand)
                 {
-                    (camCanvas.CurrentCommand as SelectCommand).ParentCommand = null;
+                    ((SelectCommand)camCanvas.CurrentCommand).ParentCommand = null;
                 }
                 camCanvas.IsBevelEdgeSelectionModeOn = !camCanvas.IsBevelEdgeSelectionModeOn;
             }
@@ -4574,7 +4574,7 @@ namespace SteelsCAM.Desktop
             if (openFileCommand.CurrentCanvas is CamCanvas)
             {
                 method_17();
-                if ((openFileCommand.CurrentCanvas as CamCanvas).ToolPath.Count > 0)
+                if (((CamCanvas)openFileCommand.CurrentCanvas).ToolPath.Count > 0)
                 {
                     bool_1 = true;
                 }
@@ -5291,7 +5291,7 @@ namespace SteelsCAM.Desktop
         {
             if (CurrentAppMode == CommonEnums.eApplicationMode.CAD && cadCanvas.CurrentCommand is DrawCommand)
             {
-                (cadCanvas.CurrentCommand as DrawCommand).UpdateLayerGeometry();
+                ((DrawCommand)cadCanvas.CurrentCommand).UpdateLayerGeometry();
                 if (!cadCanvas.DataModel.CanUndo())
                 {
                     return;
@@ -5969,7 +5969,7 @@ namespace SteelsCAM.Desktop
                     {
                         if (child is UcSheetInfo)
                         {
-                            UcSheetInfo ucSheetInfo = child as UcSheetInfo;
+                            UcSheetInfo ucSheetInfo = (UcSheetInfo)child;
                             ucSheetInfo.UpdateSheetSize(ucSheetInfo.SheetSize.Width * factorForMeasurementUnitConversion, ucSheetInfo.SheetSize.Height * factorForMeasurementUnitConversion);
                             string name = ucSheetInfo.Name;
                             if (SheetHelper.LoadSheet(name, out SheetInfo sheetInfo_) && sheetInfo_ != null)
@@ -6026,7 +6026,7 @@ namespace SteelsCAM.Desktop
                     list_2.ForEach(idrawObject_0 =>
                     {
                         RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(cadCanvas.DataModel.DrawingObjects);
-                        CAMShapeTool cAMShapeTool = idrawObject_0 as CAMShapeTool;
+                        CAMShapeTool cAMShapeTool = (CAMShapeTool)idrawObject_0;
                         RectangleF boundingBox = cAMShapeTool.BoundingBox;
                         UnitPoint unitPoint_ = new(boundingRectangle.X - boundingBox.X, boundingRectangle.Bottom - boundingBox.Top);
                         cAMShapeTool.MoveShape(unitPoint_);

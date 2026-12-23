@@ -37,7 +37,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
         public override object Clone()
         {
-            ConnectedPartInfo? connectedPartInfo = base.Clone() as ConnectedPartInfo;
+            ConnectedPartInfo connectedPartInfo = (ConnectedPartInfo)base.Clone();
             connectedPartInfo.RealCamShapes = [.. _realCamShapes];
             connectedPartInfo.Lines = [.. _lines];
             return connectedPartInfo;

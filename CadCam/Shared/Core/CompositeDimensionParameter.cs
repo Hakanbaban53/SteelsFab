@@ -283,7 +283,7 @@ namespace SteelsCAM.CadCam
                 ? null
                 : drawObject.ObjectType == CommonEnums.eShape.Text
                 ? drawObject.ShapeParam as TextParameter
-                : GetDimensionTextParameter((drawObject.ShapeParam as InsertParameter).InsertObjects);
+                : GetDimensionTextParameter(((InsertParameter)drawObject.ShapeParam).InsertObjects);
         }
     }
 }

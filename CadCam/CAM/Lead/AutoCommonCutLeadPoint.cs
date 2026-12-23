@@ -79,13 +79,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     case CommonEnums.eShape.Curve:
                         {
-                            CurveParameter? curveParameter = drawObject2.ShapeParam as CurveParameter;
+                            CurveParameter curveParameter = (CurveParameter)drawObject2.ShapeParam;
                             flag = startPoint.EqualsInPrecision(curveParameter.StartPoint, 0.001);
                             break;
                         }
                     case CommonEnums.eShape.Line:
                         {
-                            LineParameter? lineParameter2 = drawObject2.ShapeParam as LineParameter;
+                            LineParameter lineParameter2 = (LineParameter)drawObject2.ShapeParam;
                             flag = startPoint.EqualsInPrecision(lineParameter2.StartPoint, 0.001);
                             break;
                         }
@@ -128,13 +128,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     case CommonEnums.eShape.Curve:
                         {
-                            CurveParameter? curveParameter2 = drawObject3.ShapeParam as CurveParameter;
+                            CurveParameter curveParameter2 = (CurveParameter)drawObject3.ShapeParam;
                             flag2 = endPoint.EqualsInPrecision(curveParameter2.StartPoint, 0.001);
                             break;
                         }
                     case CommonEnums.eShape.Line:
                         {
-                            LineParameter? lineParameter3 = drawObject3.ShapeParam as LineParameter;
+                            LineParameter lineParameter3 = (LineParameter)drawObject3.ShapeParam;
                             flag2 = endPoint.EqualsInPrecision(lineParameter3.StartPoint, 0.001);
                             break;
                         }
@@ -257,13 +257,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     case CommonEnums.eShape.Curve:
                         {
-                            CurveParameter? curveParameter = item.ShapeParam as CurveParameter;
+                            CurveParameter curveParameter = (CurveParameter)item.ShapeParam;
                             result = unitPoint_0.EqualsInPrecision(curveParameter.StartPoint, 0.001 * CommonConstants.MMScan);
                             break;
                         }
                     case CommonEnums.eShape.Line:
                         {
-                            LineParameter? lineParameter = item.ShapeParam as LineParameter;
+                            LineParameter lineParameter = (LineParameter)item.ShapeParam;
                             result = unitPoint_0.EqualsInPrecision(lineParameter.StartPoint, 0.001 * CommonConstants.MMScan);
                             break;
                         }
@@ -331,13 +331,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     case CommonEnums.eShape.Curve:
                         {
-                            CurveParameter? curveParameter = drawObject2.ShapeParam as CurveParameter;
+                            CurveParameter curveParameter = (CurveParameter)drawObject2.ShapeParam;
                             flag = startPoint.EqualsInPrecision(curveParameter.StartPoint, 0.001);
                             break;
                         }
                     case CommonEnums.eShape.Line:
                         {
-                            LineParameter? lineParameter2 = drawObject2.ShapeParam as LineParameter;
+                            LineParameter lineParameter2 = (LineParameter)drawObject2.ShapeParam;
                             flag = startPoint.EqualsInPrecision(lineParameter2.StartPoint, 0.001);
                             break;
                         }
@@ -380,13 +380,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     case CommonEnums.eShape.Curve:
                         {
-                            CurveParameter? curveParameter2 = drawObject3.ShapeParam as CurveParameter;
+                            CurveParameter curveParameter2 = (CurveParameter)drawObject3.ShapeParam;
                             flag2 = endPoint.EqualsInPrecision(curveParameter2.StartPoint, 0.001);
                             break;
                         }
                     case CommonEnums.eShape.Line:
                         {
-                            LineParameter? lineParameter3 = drawObject3.ShapeParam as LineParameter;
+                            LineParameter lineParameter3 = (LineParameter)drawObject3.ShapeParam;
                             flag2 = endPoint.EqualsInPrecision(lineParameter3.StartPoint, 0.001);
                             break;
                         }

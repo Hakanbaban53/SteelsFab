@@ -159,7 +159,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private void Method_1()
         {
-            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
             ToolPath toolPath = wPFCamCanvas.ToolPath;
             LoopSetting loopSetting = Configuration.GetConfiguration().LoopSetting;
             double num = wPFCamCanvas.CoOrdinateSys.GetHitWidth();
@@ -174,7 +174,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             else
             {
-                if (leadPointBasedOnLeadDrawingObjects.LeadPoint is LastCutCloseShapeLeadPoint && (leadPointBasedOnLeadDrawingObjects.ChildLeadPoint as LastCutEdgeLeadPoint).HasLastCut)
+                if (leadPointBasedOnLeadDrawingObjects.LeadPoint is LastCutCloseShapeLeadPoint && ((LastCutEdgeLeadPoint)leadPointBasedOnLeadDrawingObjects.ChildLeadPoint).HasLastCut)
                 {
                     return;
                 }
@@ -287,7 +287,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                 if (selectedLeadPoint_0.LeadPoint.LeadPointType == CommonEnums.LeadPointType.TransitBevelLeadpoint)
                 {
-                    closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId((selectedLeadPoint_0.LeadPoint.OriginalDrawObject as CloseShapeTool).TopBevelCloseShape);
+                    closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(((CloseShapeTool)selectedLeadPoint_0.LeadPoint.OriginalDrawObject).TopBevelCloseShape);
                 }
                 closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(selectedLeadPoint_0.LeadPoint.DrawObjects);
             }

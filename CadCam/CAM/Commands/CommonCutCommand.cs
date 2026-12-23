@@ -209,7 +209,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         int num2 = 0;
                         foreach (IDrawObject item in list2.SelectMany(string_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.Id.Equals(string_0, StringComparison.Ordinal))))
                         {
-                            LineTool? lineTool3 = item as LineTool;
+                            LineTool lineTool3 = (LineTool)item;
                             UnitPoint unitPoint_0 = lineTool3.LineParam.StartPoint;
                             UnitPoint unitPoint_1 = lineTool3.LineParam.EndPoint;
                             Dictionary<ShapesMatrixEntry, List<Edge>> source2 = shapesMatrix.ShapesMatrixEntries.ToDictionary(shapesMatrixEntry_0 => shapesMatrixEntry_0, shapesMatrixEntry_0 => shapesMatrixEntry_0.AllEdges.Where(edge_0 =>
@@ -619,7 +619,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             Configuration configurationSettings = CurrentCanvas.ConfigurationSettings;
             List<IDrawObject> list2 = [.. modifiedShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Line)];
             IDrawObject item = list2[int_5];
-            list2 = [.. list2.OrderByDescending(idrawObject_0 => (idrawObject_0.ShapeParam as LineParameter).Length)];
+            list2 = [.. list2.OrderByDescending(idrawObject_0 => ((LineParameter)idrawObject_0.ShapeParam).Length)];
             int int_0 = list2.IndexOf(item);
             List<int> list3 = [];
             if (int_0 != -1)
@@ -1422,7 +1422,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     if (drawObject.ObjectType == CommonEnums.eShape.Line && drawObject2.ObjectType == CommonEnums.eShape.Line)
                     {
                         LineTool? lineTool = drawObject as LineTool;
-                        LineTool? lineTool2 = drawObject2 as LineTool;
+                        LineTool lineTool2 = (LineTool)drawObject2;
                         if (lineTool.LineParam.Angle.EqualsInPrecision(lineTool2.LineParam.Angle, 0.01))
                         {
                             lineTool.LineParam.EndPoint = lineTool2.LineParam.EndPoint;
@@ -1579,7 +1579,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 int num3 = 0;
                 foreach (IDrawObject item7 in list_1.SelectMany(value2 => closeShapeTool_1.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.Id.Equals(value2, StringComparison.Ordinal))))
                 {
-                    LineTool? lineTool = item7 as LineTool;
+                    LineTool lineTool = (LineTool)item7;
                     UnitPoint unitPoint_3 = lineTool.LineParam.StartPoint;
                     UnitPoint unitPoint_4 = lineTool.LineParam.EndPoint;
                     Dictionary<ShapesMatrixEntry, List<Edge>> source4 = list_0.ToDictionary(shapesMatrixEntry_0 => shapesMatrixEntry_0, shapesMatrixEntry_0 => shapesMatrixEntry_0.AllEdges.Where(edge_0 =>

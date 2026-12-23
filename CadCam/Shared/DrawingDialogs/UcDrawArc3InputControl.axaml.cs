@@ -155,7 +155,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (commandStatus == CommandEnums.CommandStatusExtended.Step2)
             {
                 System.ArgumentNullException.ThrowIfNull(drawingObject);
-                (drawingObject.ShapeParam as Arc3Parameter).P2 = StartPoint.Point;
+                ((Arc3Parameter)drawingObject.ShapeParam).P2 = StartPoint.Point;
             }
             UpdateControl(commandStatus);
         }

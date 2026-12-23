@@ -152,7 +152,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             UpdateControl(commandStatus);
             if (drawingObject != null)
             {
-                (drawingObject.ShapeParam as PolygonParameter).Sides = Sides.Value;
+                ((PolygonParameter)drawingObject.ShapeParam).Sides = Sides.Value;
             }
         }
 

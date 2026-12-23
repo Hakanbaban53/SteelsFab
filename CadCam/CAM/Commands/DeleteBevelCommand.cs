@@ -626,7 +626,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             leadPoint = wpfcamCanvas_0.ToolPath.FindLeadPointByCloseShapeID(closeShapeTool_0, BevelCuttingType.Side);
             if (leadPoint is not null and LastCutCloseShapeLeadPoint)
             {
-                LastCutCloseShapeLeadPoint? lastCutCloseShapeLeadPoint = leadPoint.Clone() as LastCutCloseShapeLeadPoint;
+                LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint = (LastCutCloseShapeLeadPoint)leadPoint.Clone();
                 _ = lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.RemoveAll(lastCutEdgeLeadPoint_0 => lastCutEdgeLeadPoint_0.Type == bevelCuttingType_0);
                 bool flag = true;
                 foreach (LastCutEdgeLeadPoint lastCutEdgeLeadPoint in lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints)
@@ -771,7 +771,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 if (flag)
                 {
                     LoopSetting loopSetting = Configuration.GetConfiguration().LoopSetting;
-                    List<CAMShapeTool> list_ = [.. from cAMShapeTool in (CurrentCanvas as CamCanvas).GetCamShapes()
+                    List<CAMShapeTool> list_ = [.. from cAMShapeTool in ((CamCanvas)CurrentCanvas).GetCamShapes()
                                                 where cAMShapeTool.UniqueID != camshapeTool_0.UniqueID
                                                 select cAMShapeTool];
                     CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer();
@@ -1364,7 +1364,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         private List<string> Method28(CloseShapeTool closeShapeTool_0, List<UnitPoint> list_0, CloseShapeTool closeShapeTool_1)
         {
             List<IDrawObject> drawingObjects = closeShapeTool_0.CloseShapeParam.DrawingObjects;
-            _ = (CurrentCanvas as CamCanvas).CoOrdinateSys.GetHitWidth();
+            _ = ((CamCanvas)CurrentCanvas).CoOrdinateSys.GetHitWidth();
             double hitWidth = 0.1;
             List<string> list = [];
             if (!closeShapeTool_1.IsOuterShape && !closeShapeTool_0.IsOuterShape)

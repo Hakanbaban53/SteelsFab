@@ -134,7 +134,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static bool Method6(CloseShapeTool closeShapeTool_0, LeadPointInput leadPointInput_0)
         {
-            return leadPointInput_0 is not NewLeadPointManuallyInput || closeShapeTool_0.IsPointOn((leadPointInput_0 as NewLeadPointManuallyInput).MousePoint, bool0: false);
+            return leadPointInput_0 is not NewLeadPointManuallyInput || closeShapeTool_0.IsPointOn(((NewLeadPointManuallyInput)leadPointInput_0).MousePoint, bool0: false);
         }
 
         private List<CutEdgeNotCutEdgeLeadPoint>? Method7(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_1, NewLeadPointInput newLeadPointInput_0, bool bool_0, bool bool_1)

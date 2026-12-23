@@ -79,7 +79,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                             continue;
                         }
                         IDrawObject drawObject = closeShapeTool.CloseShapeParam.DrawingObjects.First();
-                        CircleParameter? circleParameter = drawObject.ShapeParam as CircleParameter;
+                        CircleParameter circleParameter = (CircleParameter)drawObject.ShapeParam;
                         UnitPoint centerPoint = circleParameter.CenterPoint;
                         double radius = circleParameter.Radius;
                         List<CloseShapeTool> list3 = MarkingCommandOptionHelper.CreateCrossLineCloseShape(centerPoint, radius);
@@ -147,7 +147,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
         private List<IDrawObject> AddMark(IDrawObject drawObject)
         {
-            CircleParameter? circleParameter = drawObject.ShapeParam as CircleParameter;
+            CircleParameter circleParameter = (CircleParameter)drawObject.ShapeParam;
             UnitPoint centerPoint = circleParameter.CenterPoint;
             double radius = circleParameter.Radius;
             List<IDrawObject> list = MarkingCommandOptionHelper.CreateCadCrossLineIDrawObjects(centerPoint, radius);

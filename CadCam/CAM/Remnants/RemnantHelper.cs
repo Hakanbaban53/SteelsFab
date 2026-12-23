@@ -1652,7 +1652,7 @@ namespace SteelsCAM.CadCam
                 {
                     if (item != null && item.ObjectType == CommonEnums.eShape.Line)
                     {
-                        LineTool? lineTool = item as LineTool;
+                        LineTool lineTool = (LineTool)item;
                         if (LineHelper.IsFloatingPointInLine(lineTool.LineParam, empty, 0.0))
                         {
                             return true;

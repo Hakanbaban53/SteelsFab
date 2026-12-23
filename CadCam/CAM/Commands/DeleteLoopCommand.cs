@@ -157,7 +157,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         private void Method_1()
         {
             CurrentLoop = null;
-            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
             ToolPath toolPath = wPFCamCanvas.ToolPath;
             double num = wPFCamCanvas.CoOrdinateSys.GetHitWidth();
             if (num > 3.0)
@@ -363,7 +363,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         }
                     }
                     bool result;
-                    if (result = (bevelCuttingType == BevelCuttingType.Bottom) ? LoopHelper.DeleteLoopsManually(bevelCuttingType, closeShapeTool, clickedLoop, (selectedLeadPoint_0.OriginalLeadPoint as BevelCloseShapeLeadPoint).OriginalSideCloseShape) : LoopHelper.DeleteLoopsManually(bevelCuttingType, closeShapeTool, clickedLoop))
+                    if (result = (bevelCuttingType == BevelCuttingType.Bottom) ? LoopHelper.DeleteLoopsManually(bevelCuttingType, closeShapeTool, clickedLoop, ((BevelCloseShapeLeadPoint)selectedLeadPoint_0.OriginalLeadPoint).OriginalSideCloseShape) : LoopHelper.DeleteLoopsManually(bevelCuttingType, closeShapeTool, clickedLoop))
                     {
                         if (BevelShapeHelper.HasBevelParameters(closeShapeTool))
                         {

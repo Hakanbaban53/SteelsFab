@@ -952,7 +952,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 {
                     return true;
                 }
-                UnitPoint empty = (quadrantDrawingObject_0.ObjectType != CommonEnums.eShape.Curve) ? LineHelper.LineMidpointWhole(list_0.First(), list_0.Last()) : (quadrantDrawingObject_0.DrawingObject.ShapeParam as CurveParameter).ArcCenter;
+                UnitPoint empty = (quadrantDrawingObject_0.ObjectType != CommonEnums.eShape.Curve) ? LineHelper.LineMidpointWhole(list_0.First(), list_0.Last()) : ((CurveParameter)quadrantDrawingObject_0.DrawingObject.ShapeParam).ArcCenter;
                 if (!ShapeHelper.IsPointOnGeometry(quadrantDrawingObject_1.DrawingObject, empty, double_3))
                 {
                     return false;

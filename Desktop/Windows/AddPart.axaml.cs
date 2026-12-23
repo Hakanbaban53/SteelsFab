@@ -348,7 +348,7 @@ namespace SteelsCAM.Desktop
                     {
                         return false;
                     }
-                    CAMShapeTool cAMShapeTool = item3.DrawingShapes.First() as CAMShapeTool;
+                    CAMShapeTool cAMShapeTool = (CAMShapeTool)item3.DrawingShapes.First();
                     if (cAMShapeTool.BoundingBox.Width <= CommonConstants.MMScan || !(cAMShapeTool.BoundingBox.Height > CommonConstants.MMScan))
                     {
                         return false;
@@ -370,7 +370,7 @@ namespace SteelsCAM.Desktop
                     }
                     else
                     {
-                        CAMShapeTool cAMShapeTool3 = item3.OffsetDrawingShapes.First() as CAMShapeTool;
+                        CAMShapeTool cAMShapeTool3 = (CAMShapeTool)item3.OffsetDrawingShapes.First();
                         cAMShapeTool3.RotateShape(cAMShapeTool.RotationAngleAdjusted, cAMShapeTool3.BoundingBoxCenter);
                         cAMShapeTool3.Rotation = 1;
                         cAMShapeTool3.RotationAngle = 0.0;

@@ -547,7 +547,7 @@ namespace SteelsCAM.CadCam
                     empty = ApplicationExtensions.GetUniqueTmpGroupPartFileName(Path.GetExtension(string_0));
                     if (partInfo.Part is CAMShapeTool)
                     {
-                        (partInfo.Part as CAMShapeTool).Data = empty;
+                        ((CAMShapeTool)partInfo.Part).Data = empty;
                     }
                     List<CAMShapeTool> list = [];
                     List<IDrawObject> parts = groupedPartInfo.Parts;
@@ -563,7 +563,7 @@ namespace SteelsCAM.CadCam
                     empty = ApplicationExtensions.GetUniqueTmpGroupPartFileName(Path.GetExtension(string_0));
                     if (partInfo.Part is CAMShapeTool)
                     {
-                        (partInfo.Part as CAMShapeTool).Data = empty;
+                        ((CAMShapeTool)partInfo.Part).Data = empty;
                     }
                     list2.Add(partInfo.Part);
                     _ = Class2453.Smethod_0(string_0).Save(list2, empty);
@@ -571,7 +571,7 @@ namespace SteelsCAM.CadCam
                 else
                 {
                     List<IDrawObject> list3 = [];
-                    CAMShapeTool? cAMShapeTool = partInfo.Part as CAMShapeTool;
+                    CAMShapeTool cAMShapeTool = (CAMShapeTool)partInfo.Part;
                     empty = (string)(cAMShapeTool.Data = ApplicationExtensions.GetUniqueTmpStandardPartFileName(Path.GetExtension(string_0)));
                     if (partInfo is SinglePartInfo { RealPart: CAMShapeTool original })
                     {
@@ -584,7 +584,7 @@ namespace SteelsCAM.CadCam
                         IDrawObject? drawObject = cAMShapeTool.Offset(double0 / 2.0, isInsideOffset: true, (CloseShapeTool)cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().Clone());
                         if (drawObject != null)
                         {
-                            list3.AddRange((drawObject as CAMShapeTool).GetDrawingObjects());
+                            list3.AddRange(((CAMShapeTool)drawObject).GetDrawingObjects());
                         }
                         else
                         {

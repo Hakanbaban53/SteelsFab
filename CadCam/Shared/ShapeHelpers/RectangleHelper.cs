@@ -171,13 +171,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     list = list0;
                 }
                 rectangleF = list[0] is CAMShapeTool
-                    ? (list[0] as CAMShapeTool).BoundingBox
-                    : (list[0] is not CloseShapeTool) ? list[0].GetBoundingRect() : (list[0] as CloseShapeTool).BoundingBox;
+                    ? ((CAMShapeTool)list[0]).BoundingBox
+                    : (list[0] is not CloseShapeTool) ? list[0].GetBoundingRect() : ((CloseShapeTool)list[0]).BoundingBox;
                 for (int num = 1; num < list.Count; num++)
                 {
                     rectangleF = list[num] is not CloseShapeTool
-                        ? (list[num] is not CAMShapeTool) ? RectangleF.Union(rectangleF, list[num].GetBoundingRect()) : RectangleF.Union(rectangleF, (list[num] as CAMShapeTool).BoundingBox)
-                        : RectangleF.Union(rectangleF, (list[num] as CloseShapeTool).BoundingBox);
+                        ? (list[num] is not CAMShapeTool) ? RectangleF.Union(rectangleF, list[num].GetBoundingRect()) : RectangleF.Union(rectangleF, ((CAMShapeTool)list[num]).BoundingBox)
+                        : RectangleF.Union(rectangleF, ((CloseShapeTool)list[num]).BoundingBox);
                 }
             }
             else

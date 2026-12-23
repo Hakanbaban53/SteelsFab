@@ -706,7 +706,7 @@ namespace SteelsCAM.CadCam
                     }
                 case { ObjectType: CommonEnums.eShape.Arc2 }:
                 case { ObjectType: CommonEnums.eShape.Arc3 }:
-                    return (idrawObject_0 as Arc3Tool).Arc3Param.SweepAngle;
+                    return ((Arc3Tool)idrawObject_0).Arc3Param.SweepAngle;
                 case ArcTool arc when arc.ObjectType == CommonEnums.eShape.Arc:
                     return arc.ArcParam.SweepAngle;
             }

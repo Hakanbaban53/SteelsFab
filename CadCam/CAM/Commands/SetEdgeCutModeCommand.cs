@@ -160,7 +160,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private void Method0()
         {
-            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
             List<IDrawObject> hitObjects = wPFCamCanvas.DataModel.GetHitObjects(wPFCamCanvas, MousePoint);
             if (hitObjects == null || hitObjects.Count == 0 || hitObjects.First() is not CAMShapeTool)
             {

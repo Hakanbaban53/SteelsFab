@@ -93,7 +93,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
         public override object Clone()
         {
-            GroupedPartInfo? groupedPartInfo = base.Clone() as GroupedPartInfo;
+            GroupedPartInfo groupedPartInfo = (GroupedPartInfo)base.Clone();
             groupedPartInfo.Parts = [];
             groupedPartInfo.Parts.AddRange(Parts);
             return groupedPartInfo;

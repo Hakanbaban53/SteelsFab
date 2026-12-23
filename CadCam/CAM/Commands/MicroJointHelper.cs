@@ -316,7 +316,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     return null;
                 }
-                closeShapeTool.IsOuterShape = (microJointCloseShapeLeadPoint_0.OriginalDrawObject as CloseShapeTool).IsOuterShape;
+                closeShapeTool.IsOuterShape = ((CloseShapeTool)microJointCloseShapeLeadPoint_0.OriginalDrawObject).IsOuterShape;
                 return closeShapeTool;
             }
             return null;

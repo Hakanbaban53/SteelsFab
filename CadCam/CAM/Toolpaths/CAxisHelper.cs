@@ -68,7 +68,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             case CommonEnums.eShape.Curve:
                                 {
                                     flag4 = false;
-                                    CurveTool? curveTool = edge as CurveTool;
+                                    CurveTool curveTool = (CurveTool)edge;
                                     num4 = curveTool.CurveParam.StartAngle;
                                     num5 = curveTool.CurveParam.EndAngle;
                                     eArc3PDirection = curveTool.CurveParam.Direction;
@@ -77,7 +77,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             case CommonEnums.eShape.Line:
                                 {
                                     flag4 = true;
-                                    double angle = (edge as LineTool).LineParam.Angle;
+                                    double angle = ((LineTool)edge).LineParam.Angle;
                                     num4 = angle;
                                     num5 = angle;
                                     num4 += 180 - (num6 * 180);
@@ -98,7 +98,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             case CommonEnums.eShape.Arc:
                                 {
                                     flag4 = false;
-                                    ArcTool? arcTool = edge as ArcTool;
+                                    ArcTool arcTool = (ArcTool)edge;
                                     num4 = arcTool.ArcParam.StartAngle;
                                     num5 = arcTool.ArcParam.EndAngle;
                                     eArc3PDirection = arcTool.ArcParam.Direction;
@@ -376,13 +376,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         switch (edge.ObjectType)
                         {
                             case CommonEnums.eShape.Curve:
-                                eArc3PDirection_2 = (edge as CurveTool).CurveParam.Direction;
+                                eArc3PDirection_2 = ((CurveTool)edge).CurveParam.Direction;
                                 break;
                             case CommonEnums.eShape.Line:
                                 eArc3PDirection_2 = (!bool2) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
                                 break;
                             case CommonEnums.eShape.Arc:
-                                eArc3PDirection_2 = (edge as ArcTool).ArcParam.Direction;
+                                eArc3PDirection_2 = ((ArcTool)edge).ArcParam.Direction;
                                 break;
                             case CommonEnums.eShape.Circle or CommonEnums.eShape.Rectangle or
                                 CommonEnums.eShape.Ellipse or CommonEnums.eShape.PolyLine or
@@ -536,7 +536,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 case CommonEnums.eShape.Curve:
                     {
                         flag = false;
-                        CurveTool? curveTool = idrawObject_0 as CurveTool;
+                        CurveTool curveTool = (CurveTool)idrawObject_0;
                         num3 = curveTool.CurveParam.StartAngle;
                         num4 = curveTool.CurveParam.EndAngle;
                         eArc3PDirection_1 = curveTool.CurveParam.Direction;
@@ -545,7 +545,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 case CommonEnums.eShape.Line:
                     {
                         flag = true;
-                        double angle = (idrawObject_0 as LineTool).LineParam.Angle;
+                        double angle = ((LineTool)idrawObject_0).LineParam.Angle;
                         num3 = angle;
                         num4 = angle;
                         num3 += 180 - (num5 * 180);
@@ -560,7 +560,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 case CommonEnums.eShape.Arc:
                     {
                         flag = false;
-                        ArcTool? arcTool = idrawObject_0 as ArcTool;
+                        ArcTool arcTool = (ArcTool)idrawObject_0;
                         num3 = arcTool.ArcParam.StartAngle;
                         num4 = arcTool.ArcParam.EndAngle;
                         eArc3PDirection_1 = arcTool.ArcParam.Direction;

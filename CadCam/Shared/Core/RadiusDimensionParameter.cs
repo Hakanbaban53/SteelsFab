@@ -274,7 +274,7 @@ namespace SteelsCAM.CadCam
                 {
                     case CommonEnums.eShape.Curve:
                         {
-                            CurveParameter? curveParameter = targetObject.ShapeParam as CurveParameter;
+                            CurveParameter curveParameter = (CurveParameter)targetObject.ShapeParam;
                             num4 = curveParameter.StartAngle;
                             num5 = curveParameter.EndAngle;
                             eArc3PDirection = curveParameter.Direction;
@@ -283,7 +283,7 @@ namespace SteelsCAM.CadCam
                         }
                     case CommonEnums.eShape.Arc3:
                         {
-                            ArcParameter arcParameter2 = (targetObject.ShapeParam as Arc3Parameter).GetArcParameter();
+                            ArcParameter arcParameter2 = ((Arc3Parameter)targetObject.ShapeParam).GetArcParameter();
                             num4 = arcParameter2.StartAngle;
                             num5 = arcParameter2.EndAngle;
                             eArc3PDirection = arcParameter2.Direction;
@@ -293,7 +293,7 @@ namespace SteelsCAM.CadCam
                     case CommonEnums.eShape.Arc:
                     case CommonEnums.eShape.Arc2:
                         {
-                            ArcParameter? arcParameter = targetObject.ShapeParam as ArcParameter;
+                            ArcParameter arcParameter = (ArcParameter)targetObject.ShapeParam;
                             num4 = arcParameter.StartAngle;
                             num5 = arcParameter.EndAngle;
                             eArc3PDirection = arcParameter.Direction;

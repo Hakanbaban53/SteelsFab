@@ -464,7 +464,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             drawObject.SetOperationMode(eOperationMode0);
             if (!bool0)
             {
-                drawObject = (drawObject as PointTool).GetIDrawForCAM();
+                drawObject = ((PointTool)drawObject).GetIDrawForCAM();
             }
             return drawObject;
         }
@@ -475,7 +475,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             {
                 return false;
             }
-            double double_ = Smethod0((shapeParameter as CircleParameter).Radius);
+            double double_ = Smethod0(((CircleParameter)shapeParameter).Radius);
             return double_.LessThanInPrecision(valueToCheck, 4);
         }
 
@@ -525,7 +525,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                     {
                         continue;
                     }
-                    UndoRedoRemoveMarkingOption? undoRedoRemoveMarkingOption = item as UndoRedoRemoveMarkingOption;
+                    UndoRedoRemoveMarkingOption undoRedoRemoveMarkingOption = (UndoRedoRemoveMarkingOption)item;
                     if (undoRedoRemoveMarkingOption.DrawObjectsWithParentShapes != null)
                     {
                         List<string> list5 = [.. from keyValuePair2 in undoRedoRemoveMarkingOption.DrawObjectsWithParentShapes
@@ -588,7 +588,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                     string string_0 = item2.Item1;
                     List<IDrawObject> list_2 = [.. item2.Item2];
                     Dictionary<string, List<Tuple<string, MarkingOptions, List<CloseShapeTool>>>> dictionary = [];
-                    IEnumerable<CAMShapeTool> camShapes = (icanvas0 as CamCanvas).GetCamShapes();
+                    IEnumerable<CAMShapeTool> camShapes = ((CamCanvas)icanvas0).GetCamShapes();
                     CAMShapeTool? cAMShapeTool = camShapes.FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_0, StringComparison.Ordinal));
                     if (cAMShapeTool != null)
                     {
@@ -746,7 +746,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                     {
                         string string_0 = item4.Item1;
                         List<IDrawObject> list_3 = [.. item4.Item2];
-                        IEnumerable<CAMShapeTool> camShapes = (icanvas0 as CamCanvas).GetCamShapes();
+                        IEnumerable<CAMShapeTool> camShapes = ((CamCanvas)icanvas0).GetCamShapes();
                         CAMShapeTool? cAMShapeTool = camShapes.FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_0, StringComparison.Ordinal));
                         if (cAMShapeTool == null)
                         {
@@ -922,7 +922,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             ArgumentNullException.ThrowIfNull(icanvas0);
             bool flag = false;
             bool flag2 = false;
-            CamCanvas? wPFCamCanvas = icanvas0 as CamCanvas;
+            CamCanvas wPFCamCanvas = (CamCanvas)icanvas0;
             if (wPFCamCanvas.ToolPath.Count <= 1)
             {
                 return true;
@@ -988,7 +988,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             ArgumentNullException.ThrowIfNull(icanvas0);
             bool flag = false;
             bool flag2 = false;
-            CamCanvas? wPFCamCanvas = icanvas0 as CamCanvas;
+            CamCanvas wPFCamCanvas = (CamCanvas)icanvas0;
             if (wPFCamCanvas.ToolPath.Count <= 1)
             {
                 return true;

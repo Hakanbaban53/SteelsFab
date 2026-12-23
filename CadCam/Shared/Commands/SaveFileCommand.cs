@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
         private void Method0()
         {
-            CadCanvas? wPFCadCanvas = CurrentCanvas as CadCanvas;
+            CadCanvas wPFCadCanvas = (CadCanvas)CurrentCanvas;
             string text = Path.GetExtension(wPFCadCanvas.FileName).ToUpperInvariant();
             if (text == ".DXF")
             {

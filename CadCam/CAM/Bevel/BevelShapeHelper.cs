@@ -589,7 +589,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     return null;
                 }
-                closeShapeTool.IsOuterShape = (bevelCloseShapeLeadPoint_0.OriginalDrawObject as CloseShapeTool).IsOuterShape;
+                closeShapeTool.IsOuterShape = ((CloseShapeTool)bevelCloseShapeLeadPoint_0.OriginalDrawObject).IsOuterShape;
                 return closeShapeTool;
             }
             return null;

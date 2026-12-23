@@ -220,7 +220,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                     if (flag)
                     {
-                        CamCanvas? camCanvas = CurrentCanvas as CamCanvas;
+                        CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
                         camCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
                         {
                             camCanvas.ToolPath[FoundLeadPoint.LeadPointIndex] = FoundLeadPoint.LeadPoint;
@@ -234,7 +234,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             else if (LeadPointLoop != null && CloseShapeLoop == null && (flag = LoopHelper.ModifyLoopSize(LeadPointLoop, MousePoint)))
             {
-                CamCanvas? camCanvas2 = CurrentCanvas as CamCanvas;
+                CamCanvas camCanvas2 = (CamCanvas)CurrentCanvas;
                 camCanvas2.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
                 {
                     camCanvas2.ToolPath[FoundLeadPoint.LeadPointIndex] = FoundLeadPoint.LeadPoint;
@@ -358,7 +358,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         {
             if (FoundLeadPoint != null)
             {
-                CamCanvas? camCanvas = CurrentCanvas as CamCanvas;
+                CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
                 camCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
                 {
                     camCanvas.ToolPath[FoundLeadPoint.LeadPointIndex] = FoundLeadPoint.OriginalLeadPoint;

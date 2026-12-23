@@ -2453,7 +2453,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             if (idrawObject_0.ObjectType == CommonEnums.eShape.Circle)
             {
-                CircleParameter? circleParameter = idrawObject_0.ShapeParam as CircleParameter;
+                CircleParameter circleParameter = (CircleParameter)idrawObject_0.ShapeParam;
                 return CircleHelper.PointOnCircleAtAngle(circleParameter.CenterPoint, circleParameter.Radius, item);
             }
             return UnitPoint.Empty;
@@ -2522,7 +2522,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 UnitPoint unitPoint = LineHelper.FindApparentIntersectPoint((LineTool)tuple3.Item1, item, bool0: false, bool1: false);
                                 if (unitPoint.IsEmpty || unitPoint == UnitPoint.Empty)
                                 {
-                                    LineTool? lineTool = tuple3.Item1 as LineTool;
+                                    LineTool lineTool = (LineTool)tuple3.Item1;
                                     if (!(PointHelper.Distance(lineTool.LineParam.StartPoint, item.LineParam.EndPoint) <= CommonConstants.ConnectionTolerance) && !(PointHelper.Distance(lineTool.LineParam.EndPoint, item.LineParam.EndPoint) <= CommonConstants.ConnectionTolerance))
                                     {
                                         continue;

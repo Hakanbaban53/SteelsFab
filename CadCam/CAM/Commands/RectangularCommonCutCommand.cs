@@ -190,7 +190,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         {
                             break;
                         }
-                        if (CurrentCanvas.DataModel.SelectedObjects.Any(idrawObject_0 => (idrawObject_0 as CAMShapeTool).CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId))
+                        if (CurrentCanvas.DataModel.SelectedObjects.Any(idrawObject_0 => ((CAMShapeTool)idrawObject_0).CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId))
                         {
                             List<CAMShapeTool> list = [.. CurrentCanvas.DataModel.SelectedObjects.Cast<CAMShapeTool>()];
                             List<int> list2 = [.. list.Select(cAMShapeTool => cAMShapeTool.CommoncutGroupId).Distinct()];
@@ -336,7 +336,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     return;
                 }
                 CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
-                if (list_0.Any(idrawObject_0 => (idrawObject_0 as CAMShapeTool).CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId))
+                if (list_0.Any(idrawObject_0 => ((CAMShapeTool)idrawObject_0).CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId))
                 {
                     List<CAMShapeTool> list = [.. list_0.Cast<CAMShapeTool>()];
                     List<int> list2 = [.. list.Select(camshapeTool_1 => camshapeTool_1.CommoncutGroupId).Distinct()];
@@ -455,7 +455,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 CAMShapeTool cAMShapeTool4 = (CAMShapeTool)cAMShapeTool.Clone();
                 cAMShapeTool = cAMShapeTool4;
                 camshapeTool_0 = cAMShapeTool;
-                wPFCamCanvas.ToolPath.RemoveAll(leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().UniqueID == (list_0.First() as CAMShapeTool).UniqueID);
+                wPFCamCanvas.ToolPath.RemoveAll(leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().UniqueID == ((CAMShapeTool)list_0.First()).UniqueID);
                 camshapeTool_0 = Smethod43((CAMShapeTool)camshapeTool_0.Clone(), 3);
                 CAMShapeTool? cAMShapeTool5 = list_0.First() as CAMShapeTool;
                 string? string_2 = Convert.ToString(cAMShapeTool5.Data, CultureInfo.CurrentCulture);
@@ -709,7 +709,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             Configuration configurationSettings = CurrentCanvas.ConfigurationSettings;
             List<IDrawObject> list = [.. cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Line)];
             IDrawObject item = list[int_5];
-            list = [.. list.OrderByDescending(idrawObject_0 => (idrawObject_0.ShapeParam as LineParameter).Length)];
+            list = [.. list.OrderByDescending(idrawObject_0 => ((LineParameter)idrawObject_0.ShapeParam).Length)];
             int int_10 = list.IndexOf(item);
             List<int> list2 = [];
             if (int_10 != -1)
@@ -807,7 +807,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             list = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.eArc3PDirection.kCW);
             IDrawObject item = list[int_5];
-            list = [.. list.OrderByDescending(idrawObject_0 => (idrawObject_0.ShapeParam as LineParameter).Length)];
+            list = [.. list.OrderByDescending(idrawObject_0 => ((LineParameter)idrawObject_0.ShapeParam).Length)];
             int int_11 = list.IndexOf(item);
             List<int> list2 = [];
             if (int_11 != -1)
@@ -1728,7 +1728,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 int num3 = 0;
                 foreach (IDrawObject item7 in list_4.SelectMany(value2 => closeShapeTool_1.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.Id.Equals(value2, StringComparison.Ordinal))))
                 {
-                    LineTool? lineTool = item7 as LineTool;
+                    LineTool lineTool = (LineTool)item7;
                     UnitPoint unitPoint_3 = lineTool.LineParam.StartPoint;
                     UnitPoint unitPoint_4 = lineTool.LineParam.EndPoint;
                     Dictionary<ShapesMatrixEntry, List<Edge>> source4 = list_3.ToDictionary(shapesMatrixEntry_0 => shapesMatrixEntry_0, shapesMatrixEntry_0 => shapesMatrixEntry_0.AllEdges.Where(edge_0 =>

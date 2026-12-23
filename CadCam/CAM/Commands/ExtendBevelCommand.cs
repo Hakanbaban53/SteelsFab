@@ -211,7 +211,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                 case { ObjectType: CommonEnums.eShape.Line }:
                     {
-                        LineTool? lineTool = idrawObject_0 as LineTool;
+                        LineTool lineTool = (LineTool)idrawObject_0;
                         double num = PointHelper.Distance(lineTool.LineParam.StartPoint, unitPoint_1);
                         double num2 = PointHelper.Distance(lineTool.LineParam.EndPoint, unitPoint_1);
                         if (num < num2)

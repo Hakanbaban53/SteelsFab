@@ -216,7 +216,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                                    select camshapeTool_0];
                 if (!LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint_0, ienumerable_))
                 {
-                    (CurrentCanvas as CamCanvas).ToolPath[int_0] = leadPoint_0;
+                    ((CamCanvas)CurrentCanvas).ToolPath[int_0] = leadPoint_0;
                     return;
                 }
             }
@@ -227,7 +227,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             else
             {
-                (CurrentCanvas as CamCanvas).ToolPath[int_0] = leadPoint_0;
+                ((CamCanvas)CurrentCanvas).ToolPath[int_0] = leadPoint_0;
             }
         }
 

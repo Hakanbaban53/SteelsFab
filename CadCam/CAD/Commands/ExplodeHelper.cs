@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 }
                 else if (drawObject is JoinTool { IsDxfHatch: false })
                 {
-                    JoinTool? joinTool = drawObject as JoinTool;
+                    JoinTool joinTool = (JoinTool)drawObject;
                     list.AddRange(joinTool.JointToolParameter.DrawingObjects);
                 }
                 else if (drawObject is EllipseTool ellipseTool)
@@ -143,7 +143,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 }
                 else if (drawObject is JoinTool { IsDxfHatch: false })
                 {
-                    JoinTool? joinTool = drawObject as JoinTool;
+                    JoinTool joinTool = (JoinTool)drawObject;
                     list.AddRange(joinTool.JointToolParameter.DrawingObjects);
                 }
                 else

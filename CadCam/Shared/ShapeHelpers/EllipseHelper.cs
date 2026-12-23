@@ -190,7 +190,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         case CommonEnums.eShape.Arc2:
                         case CommonEnums.eShape.Arc3:
                             {
-                                Arc3Tool? arc3Tool = idrawObject0 as Arc3Tool;
+                                Arc3Tool arc3Tool = (Arc3Tool)idrawObject0;
                                 flag = ArcHelper.IsPointOnArc(arc3Tool.Arc3Param.GetArcParameter(), list2[j]);
                                 break;
                             }
@@ -381,7 +381,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 case { ObjectType: CommonEnums.eShape.Arc2 }:
                 case { ObjectType: CommonEnums.eShape.Arc3 }:
                     {
-                        Arc3Tool? arc3Tool = idrawObject_0 as Arc3Tool;
+                        Arc3Tool arc3Tool = (Arc3Tool)idrawObject_0;
                         return CircleTool.GetCircle(new CircleParameter(arc3Tool.Arc3Param.CenterPoint, arc3Tool.Arc3Param.Radius));
                     }
                 case ArcTool arc when arc.ObjectType == CommonEnums.eShape.Arc:
@@ -393,7 +393,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     return idrawObject_0;
                 case { ObjectType: CommonEnums.eShape.Ellipse }:
                     {
-                        EllipseTool? ellipseTool = idrawObject_0.Clone() as EllipseTool;
+                        EllipseTool ellipseTool = (EllipseTool)idrawObject_0.Clone();
                         ellipseTool.EllipseParam.StartAngleR = 0.0;
                         ellipseTool.EllipseParam.EndAngleR = Math.PI * 2.0;
                         return ellipseTool;

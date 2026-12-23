@@ -269,7 +269,7 @@ namespace SteelsCAM.CadCam.Rendering
                             }
                             else if (currentCommand is RotateCommand)
                             {
-                                if (CurrentCanvas.DataModel.TemporaryLayer.IsDirty && !(CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry as TempCamLayerGeometry).StopGeometryEditing)
+                                if (CurrentCanvas.DataModel.TemporaryLayer.IsDirty && !((TempCamLayerGeometry)CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry).StopGeometryEditing)
                                 {
                                     CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Method_1();
                                 }
@@ -297,7 +297,7 @@ namespace SteelsCAM.CadCam.Rendering
                         }
                         else if (CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry != null)
                         {
-                            if (CurrentCanvas.DataModel.TemporaryLayer.IsDirty && !(CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry as TempCamLayerGeometry).StopGeometryEditing)
+                            if (CurrentCanvas.DataModel.TemporaryLayer.IsDirty && !((TempCamLayerGeometry)CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry).StopGeometryEditing)
                             {
                                 CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Method_1();
                             }

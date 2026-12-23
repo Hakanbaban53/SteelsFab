@@ -86,7 +86,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                             continue;
                         }
                         drawObject2.SetOperationMode(CommonEnums.eOperationMode.OpenShape);
-                        drawObject2 = (drawObject2 as PointTool).GetIDrawForCAM();
+                        drawObject2 = ((PointTool)drawObject2).GetIDrawForCAM();
                         CloseShapeTool closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromDrawObject(drawObject2);
                         CAMShapeTool? cAMShapeTool = list.FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_0, StringComparison.Ordinal));
                         if (cAMShapeTool != null)

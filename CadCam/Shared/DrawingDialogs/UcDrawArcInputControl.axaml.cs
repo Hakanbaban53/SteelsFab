@@ -169,15 +169,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 case CommandEnums.CommandStatusExtended.Step2:
                     ArgumentNullException.ThrowIfNull(drawingObject);
-                    (drawingObject.ShapeParam as ArcParameter).Radius = Radius.Value;
+                    ((ArcParameter)drawingObject.ShapeParam).Radius = Radius.Value;
                     break;
                 case CommandEnums.CommandStatusExtended.Step3:
                     ArgumentNullException.ThrowIfNull(drawingObject);
-                    (drawingObject.ShapeParam as ArcParameter).StartPoint = GetStartPoint();
+                    ((ArcParameter)drawingObject.ShapeParam).StartPoint = GetStartPoint();
                     break;
                 case CommandEnums.CommandStatusExtended.Step4:
                     ArgumentNullException.ThrowIfNull(drawingObject);
-                    (drawingObject.ShapeParam as ArcParameter).EndPoint = GetEndPoint();
+                    ((ArcParameter)drawingObject.ShapeParam).EndPoint = GetEndPoint();
                     break;
                 case CommandEnums.CommandStatusExtended.None:
                 case CommandEnums.CommandStatusExtended.Step1:

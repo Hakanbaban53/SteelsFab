@@ -247,7 +247,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                         num += item.ShapeParam.Points.Length - 1;
                         break;
                     case CommonEnums.eShape.Spline:
-                        num += (item.ShapeParam as SplineParameter).SplinePoints.Count;
+                        num += ((SplineParameter)item.ShapeParam).SplinePoints.Count;
                         break;
                     case CommonEnums.eShape.Line:
                     case CommonEnums.eShape.Arc:
@@ -255,7 +255,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                         num++;
                         break;
                     case CommonEnums.eShape.PolyLine:
-                        num += (item.ShapeParam as PolyLineParameter).PolylinePoints.Count - 1;
+                        num += ((PolyLineParameter)item.ShapeParam).PolylinePoints.Count - 1;
                         break;
                     case CommonEnums.eShape.Circle:
                     case CommonEnums.eShape.Rectangle:
@@ -368,7 +368,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 switch (item.ObjectType)
                 {
                     case CommonEnums.eShape.PolyLine:
-                        int_3 += (item.ShapeParam as PolyLineParameter).PolylinePoints.Count - 1;
+                        int_3 += ((PolyLineParameter)item.ShapeParam).PolylinePoints.Count - 1;
                         break;
                     case CommonEnums.eShape.Line:
                         int_3++;
@@ -586,14 +586,14 @@ namespace SteelsCAM.CadCam.CAD.Commands
                         }
                     case CommonEnums.eShape.Arc3:
                         {
-                            ArcTool arc = ArcTool.GetArc((idrawObject_0 as Arc3Tool).Arc3Param.GetArcParameter());
+                            ArcTool arc = ArcTool.GetArc(((Arc3Tool)idrawObject_0).Arc3Param.GetArcParameter());
                             IDrawObject item = ArcHelper.ConvertArcToCurve(arc);
                             list.Add(item);
                             continue;
                         }
                     case CommonEnums.eShape.JoinTool:
                         {
-                            List<IDrawObject> list2 = Method13((idrawObject_0.ShapeParam as JointToolParameter).DrawingObjects);
+                            List<IDrawObject> list2 = Method13(((JointToolParameter)idrawObject_0.ShapeParam).DrawingObjects);
                             if (!list2.IsNullOrEmpty())
                             {
                                 list.AddRange(list2);

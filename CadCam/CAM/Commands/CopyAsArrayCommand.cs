@@ -312,7 +312,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             if (CurrentCanvas is CamCanvas)
             {
-                CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
+                CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
                 double num10 = wPFCamCanvas.ConfigurationSettings.SheetHeight - wPFCamCanvas.ConfigurationSettings.SheetTopMargin - wPFCamCanvas.ConfigurationSettings.SheetBottomMargin;
                 if (num9 * num3 > num10)
                 {

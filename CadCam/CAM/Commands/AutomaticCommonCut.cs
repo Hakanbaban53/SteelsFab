@@ -59,7 +59,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 return;
             }
-            CAMShapeTool cAMShapeTool = autoCommonCutShapes.Keys.OrderByDescending(camshapeTool_2 => camshapeTool_2.CAMShapeParam.CommonCutObjects.Sum(idrawObject_0 => PolylineHelper.GetLength((idrawObject_0 as PolyLineTool).PolyLineParam.Points))).First();
+            CAMShapeTool cAMShapeTool = autoCommonCutShapes.Keys.OrderByDescending(camshapeTool_2 => camshapeTool_2.CAMShapeParam.CommonCutObjects.Sum(idrawObject_0 => PolylineHelper.GetLength(((PolyLineTool)idrawObject_0).PolyLineParam.Points))).First();
             Tuple<CAMShapeTool, List<CommonCutType>> tuple = Method_1(cAMShapeTool, autoCommonCutShapes[cAMShapeTool]);
             CAMShapeTool item = tuple.Item1;
             item.UniqueID = IDrawObject.GenerateNewID("UID");

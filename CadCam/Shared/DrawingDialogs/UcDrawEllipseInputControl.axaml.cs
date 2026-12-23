@@ -150,7 +150,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             UpdateControl(commandStatus);
             if (drawingObject != null)
             {
-                EllipseParameter? ellipseParameter = drawingObject.ShapeParam as EllipseParameter;
+                EllipseParameter ellipseParameter = (EllipseParameter)drawingObject.ShapeParam;
                 ellipseParameter.YRadius = GetRadius(YRadius.Value);
                 ellipseParameter.XRadius = GetRadius(XRadius.Value);
             }

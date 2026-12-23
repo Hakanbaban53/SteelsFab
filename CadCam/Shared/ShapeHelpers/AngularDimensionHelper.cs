@@ -373,7 +373,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 foreach (IDrawObject item in list)
                 {
-                    LineTool? lineTool = item as LineTool;
+                    LineTool lineTool = (LineTool)item;
                     if (LineHelper.IsPointInLine(lineTool.LineParam, unitPoint_0, double_0))
                     {
                         result = lineTool;

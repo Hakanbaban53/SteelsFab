@@ -771,7 +771,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     child.PartInfo.DrawingFillColor = drawingFillColor;
                     if (child.PartInfo.Part is CAMShapeTool)
                     {
-                        (child.PartInfo.Part as CAMShapeTool).DrawingFillColor = drawingFillColor;
+                        ((CAMShapeTool)child.PartInfo.Part).DrawingFillColor = drawingFillColor;
                     }
                     child.FillPart = SortConfiguration.IsFillPartsWithColor;
                     child.UpdatePartPreview();

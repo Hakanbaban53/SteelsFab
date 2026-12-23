@@ -30,9 +30,9 @@ namespace SteelsCAM.CadCam.UndoRedo
             _shape2.UpdateMeasurementsAndLocation();
             canvas.DataModel.AddObjects([_shape1, _shape2]);
             UndoRedoPartConnectionData.SwapDictionaryValue(_dicShapeWithCommonCutGroupId);
-            (canvas as CamCanvas).ToolPath.Clear();
+            ((CamCanvas)canvas).ToolPath.Clear();
             canvas.DataModel.UndoRedoBuffer.CanCapture = true;
-            (canvas as CamCanvas).RaiseOnUndoRedoConnectedPartsQuantityChanged([_newConnectedShape]);
+            ((CamCanvas)canvas).RaiseOnUndoRedoConnectedPartsQuantityChanged([_newConnectedShape]);
             return true;
         }
 
@@ -45,8 +45,8 @@ namespace SteelsCAM.CadCam.UndoRedo
             _newConnectedShape.UpdateMeasurementsAndLocation();
             canvas.DataModel.AddObject(_newConnectedShape);
             UndoRedoPartConnectionData.SwapDictionaryValue(_dicShapeWithCommonCutGroupId);
-            (canvas as CamCanvas).ToolPath.Clear();
-            (canvas as CamCanvas).RaiseOnUndoRedoConnectedPartsQuantityChanged([_newConnectedShape]);
+            ((CamCanvas)canvas).ToolPath.Clear();
+            ((CamCanvas)canvas).RaiseOnUndoRedoConnectedPartsQuantityChanged([_newConnectedShape]);
             canvas.DataModel.UndoRedoBuffer.CanCapture = true;
             return true;
         }

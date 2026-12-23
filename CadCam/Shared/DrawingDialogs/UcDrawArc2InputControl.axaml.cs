@@ -170,11 +170,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 case CommandEnums.CommandStatusExtended.Step2:
                     ArgumentNullException.ThrowIfNull(drawingObject);
                     StartPoint.SetPoint(mousePoint.XWhole, mousePoint.YWhole);
-                    (drawingObject.ShapeParam as Arc3Parameter).P3 = StartPoint.Point;
+                    ((Arc3Parameter)drawingObject.ShapeParam).P3 = StartPoint.Point;
                     break;
                 case CommandEnums.CommandStatusExtended.Step3:
                     ArgumentNullException.ThrowIfNull(drawingObject);
-                    (drawingObject.ShapeParam as Arc3Parameter).P3 = mousePoint;
+                    ((Arc3Parameter)drawingObject.ShapeParam).P3 = mousePoint;
                     MinRadius = (Length.Value / 2.0).RoundToThreePrecision();
                     break;
                 case CommandEnums.CommandStatusExtended.None:

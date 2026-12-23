@@ -84,7 +84,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             Type = newLeadPointInput0.BevelType;
             CuttingDirection = (!isInnerCloseShape) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
             OperationMode = CommonEnums.eOperationMode.Cutting;
-            CutEdgeNotCutEdgeLeadPoint? cutEdgeNotCutEdgeLeadPoint = leadPoint0 as CutEdgeNotCutEdgeLeadPoint;
+            CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint = (CutEdgeNotCutEdgeLeadPoint)leadPoint0;
             targetCloseShape = cutEdgeNotCutEdgeLeadPoint.OriginalDrawObject as CloseShapeTool;
             isInnerCloseShape = !targetCloseShape.IsOuterShape;
             DrawObjects = bool1 ? targetCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId() : cutEdgeNotCutEdgeLeadPoint.DrawObjects.CloneWithSameId();

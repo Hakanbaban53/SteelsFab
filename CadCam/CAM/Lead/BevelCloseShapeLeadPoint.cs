@@ -124,7 +124,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             BevelLeadPoints = [];
             LeadPointsObjectsCollection = [];
             ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
-            BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint = updateLeadPointInput0.OldLeadPoint as BevelCloseShapeLeadPoint;
+            BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = (BevelCloseShapeLeadPoint)updateLeadPointInput0.OldLeadPoint;
             OriginalSideCloseShape = bevelCloseShapeLeadPoint.OriginalSideCloseShape;
             CloseShapeTool closeShapeTool = updateLeadPointInput0.RequireTargetCloseShape();
             CAMShapeTool targetCamShape = updateLeadPointInput0.RequireTargetCamShape();
@@ -163,7 +163,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             BevelLeadPoints = [];
             LeadPointsObjectsCollection = [];
             ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
-            BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint = updateLeadPointInput0.OldLeadPoint as BevelCloseShapeLeadPoint;
+            BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = (BevelCloseShapeLeadPoint)updateLeadPointInput0.OldLeadPoint;
             OriginalSideCloseShape = bevelCloseShapeLeadPoint.OriginalSideCloseShape;
             CloseShapeTool closeShapeTool = updateLeadPointInput0.RequireTargetCloseShape();
             CAMShapeTool targetCamShape = updateLeadPointInput0.RequireTargetCamShape();

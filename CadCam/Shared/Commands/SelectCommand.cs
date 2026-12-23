@@ -156,7 +156,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             string empty;
             if (CurrentCanvas is CamCanvas)
             {
-                empty = (!(CurrentCanvas as CamCanvas).IsBevelEdgeSelectionModeOn) ? CurrentCanvas.GetStatusBarMessage("SELECT_OBJECT_PRESS_CTRL_FOR_MULTI_SELECTION_OR_RIGHT_CLICK_FOR_EDGE_SELECTION_MODE") : CurrentCanvas.GetStatusBarMessage("SELECT_EDGE_PRESS_CTRL_FOR_MULTI_SELECTION_OR_RIGHT_CLICK_FOR_OBJECT_SELECTION_MODE");
+                empty = (!((CamCanvas)CurrentCanvas).IsBevelEdgeSelectionModeOn) ? CurrentCanvas.GetStatusBarMessage("SELECT_OBJECT_PRESS_CTRL_FOR_MULTI_SELECTION_OR_RIGHT_CLICK_FOR_EDGE_SELECTION_MODE") : CurrentCanvas.GetStatusBarMessage("SELECT_EDGE_PRESS_CTRL_FOR_MULTI_SELECTION_OR_RIGHT_CLICK_FOR_OBJECT_SELECTION_MODE");
             }
             else
             {
@@ -165,7 +165,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 {
                     IDrawObject drawObject = CurrentCanvas.DataModel.SelectedObjects.First();
                     string_ = string.Empty;
-                    empty = (drawObject.ObjectType != CommonEnums.eShape.PolyLine) ? drawObject.GetInfoAsString() : (drawObject as PolyLineTool).GetInfoAsString(bool0: false);
+                    empty = (drawObject.ObjectType != CommonEnums.eShape.PolyLine) ? drawObject.GetInfoAsString() : ((PolyLineTool)drawObject).GetInfoAsString(bool0: false);
                 }
             }
             CurrentCanvas.SetStatusBarMessage(string_, empty);
@@ -261,7 +261,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 }
                 CurrentCanvas.SelectionRectangle = null;
             }
-            else if (ParentCommand != null && ParentCommand is SetEdgeCutModeCommand && !(ParentCommand as SetEdgeCutModeCommand).SelectedEdges.IsNullOrEmpty())
+            else if (ParentCommand != null && ParentCommand is SetEdgeCutModeCommand && !((SetEdgeCutModeCommand)ParentCommand).SelectedEdges.IsNullOrEmpty())
             {
                 ParentCommand.CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
                 ParentCommand.Execute();
@@ -294,12 +294,12 @@ namespace SteelsCAM.CadCam.Shared.Commands
                         List<IDrawObject>? list = Method9();
                         if (!list.IsNullOrEmpty())
                         {
-                            (ParentCommand as SetEdgeCutModeCommand).SelectedEdges = list;
+                            ((SetEdgeCutModeCommand)ParentCommand).SelectedEdges = list;
                         }
                     }
                     else
                     {
-                        (ParentCommand as SetEdgeCutModeCommand).Execute(MousePoint, CommandEnums.CommandSenderType.MouseDown);
+                        ((SetEdgeCutModeCommand)ParentCommand).Execute(MousePoint, CommandEnums.CommandSenderType.MouseDown);
                     }
                     CurrentCanvas.SelectionRectangle = null;
                 }

@@ -1876,9 +1876,9 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                     {
                         if (item.OriginalDrawObject is CloseShapeTool)
                         {
-                            LeadPoint? leadPoint = (item.OriginalDrawObject as CloseShapeTool).LeadPoint;
+                            LeadPoint? leadPoint = ((CloseShapeTool)item.OriginalDrawObject).LeadPoint;
                             FlyCutCommand.CleaupAndReset(leadPoint);
-                            (item.OriginalDrawObject as CloseShapeTool).LeadPoint = null;
+                            ((CloseShapeTool)item.OriginalDrawObject).LeadPoint = null;
                         }
                     }
                     list_4.AddRange(sheetInfo_.GetAllCamShapes());

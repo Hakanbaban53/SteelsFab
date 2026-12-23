@@ -82,7 +82,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 return;
             }
-            _ = (CurrentCanvas as CamCanvas).ToolPath;
+            _ = ((CamCanvas)CurrentCanvas).ToolPath;
             if (!Method3(mousePoint) || !Method7(camshapeTool_0, camshapeTool_1))
             {
                 return;
@@ -364,7 +364,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private bool Method7(CAMShapeTool camshapeTool_3, CAMShapeTool camshapeTool_4)
         {
-            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
             ToolPath toolPath_0 = wPFCamCanvas.ToolPath;
             List<CAMShapeTool> source = [.. wPFCamCanvas.DataModel.ActiveDrawingObjects.Cast<CAMShapeTool>()];
             List<CAMShapeTool> list = [camshapeTool_3];
@@ -413,7 +413,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             IDrawObject? drawObject2 = ShapeHelper.Smethod65(lineTool_3, camshapeTool_3.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
             IDrawObject? drawObject3 = ShapeHelper.Smethod64(lineTool_4, camshapeTool_4.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
             IDrawObject? drawObject4 = ShapeHelper.Smethod65(lineTool_4, camshapeTool_4.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
-            return (drawObject is not LineTool || drawObject.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint || !(drawObject as LineTool).LineParam.Angle.EqualsInPrecision(lineTool_3.LineParam.Angle, double_)) && (drawObject2 is not LineTool || drawObject2.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint || !(drawObject2 as LineTool).LineParam.Angle.EqualsInPrecision(lineTool_3.LineParam.Angle, double_)) && (drawObject3 is not LineTool || drawObject3.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint || !(drawObject3 as LineTool).LineParam.Angle.EqualsInPrecision(lineTool_4.LineParam.Angle, double_)) && (drawObject4 is not LineTool || drawObject4.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint || !(drawObject4 as LineTool).LineParam.Angle.EqualsInPrecision(lineTool_4.LineParam.Angle, double_));
+            return (drawObject is not LineTool || drawObject.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint || !((LineTool)drawObject).LineParam.Angle.EqualsInPrecision(lineTool_3.LineParam.Angle, double_)) && (drawObject2 is not LineTool || drawObject2.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint || !((LineTool)drawObject2).LineParam.Angle.EqualsInPrecision(lineTool_3.LineParam.Angle, double_)) && (drawObject3 is not LineTool || drawObject3.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint || !((LineTool)drawObject3).LineParam.Angle.EqualsInPrecision(lineTool_4.LineParam.Angle, double_)) && (drawObject4 is not LineTool || drawObject4.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint || !((LineTool)drawObject4).LineParam.Angle.EqualsInPrecision(lineTool_4.LineParam.Angle, double_));
         }
 
         private bool Method9(List<CAMShapeTool> list_2, LineTool lineTool_3, List<CAMShapeTool> list_3, LineTool lineTool_4, ref UnitPoint unitPoint_1)
@@ -690,7 +690,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     double double_2 = ConversionHelper.DegressToRadians(double_1);
                     UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(unitPoint_1, double_2, arcParameter.Radius, bool0: false);
                     UnitPoint unitPoint3 = LineHelper.LinesIntersectPoint(unitPoint_1, unitPoint2, arcParameter.CenterPoint, arcParameter.ArcCenter, bool0: true, bool1: true);
-                    if ((drawObject2 as ArcTool).GetBoundingRect().ContainsIn4Precision(unitPoint3.XWhole, unitPoint3.YWhole))
+                    if (((ArcTool)drawObject2).GetBoundingRect().ContainsIn4Precision(unitPoint3.XWhole, unitPoint3.YWhole))
                     {
                         unitPoint2 = unitPoint3;
                     }
@@ -704,7 +704,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     double double_4 = ConversionHelper.DegressToRadians(double_3);
                     UnitPoint unitPoint5 = HitUtil.LineEndpointFloating(unitPoint_0, double_4, arcParameter2.Radius, bool0: false);
                     UnitPoint unitPoint6 = LineHelper.LinesIntersectPoint(unitPoint_0, unitPoint5, arcParameter2.CenterPoint, arcParameter2.ArcCenter, bool0: true, bool1: true);
-                    if ((drawObject as ArcTool).GetBoundingRect().ContainsIn4Precision(unitPoint6.XWhole, unitPoint6.YWhole))
+                    if (((ArcTool)drawObject).GetBoundingRect().ContainsIn4Precision(unitPoint6.XWhole, unitPoint6.YWhole))
                     {
                         unitPoint5 = unitPoint6;
                     }
@@ -732,7 +732,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 double double_6 = ConversionHelper.DegressToRadians(double_5);
                 UnitPoint unitPoint8 = HitUtil.LineEndpointFloating(unitPoint_3, double_6, arcParameter3.Radius, bool0: false);
                 UnitPoint unitPoint9 = LineHelper.LinesIntersectPoint(unitPoint_3, unitPoint8, arcParameter3.CenterPoint, arcParameter3.ArcCenter, bool0: true, bool1: true);
-                if (((drawObject4 is CurveTool curveTool4) ? curveTool4.GetBoundingRect() : (drawObject4 as ArcTool).GetBoundingRect()).ContainsIn4Precision(unitPoint9.XWhole, unitPoint9.YWhole))
+                if (((drawObject4 is CurveTool curveTool4) ? curveTool4.GetBoundingRect() : ((ArcTool)drawObject4).GetBoundingRect()).ContainsIn4Precision(unitPoint9.XWhole, unitPoint9.YWhole))
                 {
                     unitPoint8 = unitPoint9;
                 }
@@ -746,7 +746,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 double double_8 = ConversionHelper.DegressToRadians(double_7);
                 UnitPoint unitPoint11 = HitUtil.LineEndpointFloating(unitPoint_2, double_8, arcParameter4.Radius, bool0: false);
                 UnitPoint unitPoint12 = LineHelper.LinesIntersectPoint(unitPoint_2, unitPoint11, arcParameter4.CenterPoint, arcParameter4.ArcCenter, bool0: true, bool1: true);
-                if (((drawObject3 is CurveTool curveTool6) ? curveTool6.GetBoundingRect() : (drawObject3 as ArcTool).GetBoundingRect()).ContainsIn4Precision(unitPoint12.XWhole, unitPoint12.YWhole))
+                if (((drawObject3 is CurveTool curveTool6) ? curveTool6.GetBoundingRect() : ((ArcTool)drawObject3).GetBoundingRect()).ContainsIn4Precision(unitPoint12.XWhole, unitPoint12.YWhole))
                 {
                     unitPoint11 = unitPoint12;
                 }

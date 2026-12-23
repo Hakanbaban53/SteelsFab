@@ -586,7 +586,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     case { ObjectType: CommonEnums.eShape.Arc }:
                     case { ObjectType: CommonEnums.eShape.Arc2 }:
                         {
-                            ArcParameter arcParam = (idrawObject_0 as ArcTool).ArcParam;
+                            ArcParameter arcParam = ((ArcTool)idrawObject_0).ArcParam;
                             if (!(result = ArcHelper.IsPointInsideArcSegment(arcParam.CenterPoint, arcParam.Radius, arcParam.StartAngle, arcParam.EndAngle, unitPoint_0)))
                             {
                                 result = idrawObject_0.PointInObject(icanvas_0, unitPoint_0);

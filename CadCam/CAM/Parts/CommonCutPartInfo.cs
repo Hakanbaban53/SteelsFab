@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
         public override object Clone()
         {
-            CommonCutPartInfo? commonCutPartInfo = base.Clone() as CommonCutPartInfo;
+            CommonCutPartInfo commonCutPartInfo = (CommonCutPartInfo)base.Clone();
             commonCutPartInfo.CommonCutTypes = [.. CommonCutTypes.Select(commonCutType_0 => commonCutType_0.Clone() as CommonCutType)];
             return commonCutPartInfo;
         }
