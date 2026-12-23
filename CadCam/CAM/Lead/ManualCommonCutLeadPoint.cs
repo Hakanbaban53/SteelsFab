@@ -67,7 +67,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             leadPoint0.LiPointOnShape = liPointOnShape;
             leadPoint0.LoPointOnShape = loPointOnShape;
             leadPoint0.IsLiloPointOnShapeDifferent = true;
-            (leadPoint0 as CommonCutLeadPoint).SetLeadObject();
+            ((CommonCutLeadPoint)leadPoint0).SetLeadObject();
             return true;
         }
 

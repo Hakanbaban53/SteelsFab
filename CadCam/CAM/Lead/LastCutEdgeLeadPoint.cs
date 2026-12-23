@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static double MExtraOffsetDistance { get; set; }
 
-        private static List<CloseShapeTool> MLastCutCloseShapes { get; set; }
+        private static List<CloseShapeTool> MLastCutCloseShapes { get; set; } = [];
 
         [ProtoMember(1)]
         private bool mIsNonTransitBevelEdgesCase { get; set; }
@@ -48,7 +48,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         public LastCutEdgeLeadPoint(NewLeadPointInput newLeadPointInput0, IDrawObject idrawObject0, bool bool0 = false)
-            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), !(newLeadPointInput0.TargetShape as CloseShapeTool).IsOuterShape)
+            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), !newLeadPointInput0.RequireTargetCloseShape().IsOuterShape)
         {
             IsLiloPointOnShapeDifferent = true;
             mIsNonTransitBevelEdgesCase = bool0;
@@ -71,7 +71,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         public LastCutEdgeLeadPoint(NewLeadPointInput newLeadPointInput0, IDrawObject idrawObject0, LeadPoint leadPoint0, bool bool0 = false)
-            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), !(newLeadPointInput0.TargetShape as CloseShapeTool).IsOuterShape)
+            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), !newLeadPointInput0.RequireTargetCloseShape().IsOuterShape)
         {
             IsLiloPointOnShapeDifferent = true;
             if (newLeadPointInput0.BevelType != BevelCuttingType.Side)
@@ -487,7 +487,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             bool useManualLeadInLeadOutSettings = configuration_0.UseManualLeadInLeadOutSettings;
             if (leadPoint_0.IsModified && leadPoint_0.LeadInObject is LineTool)
             {
-                num3 = (leadPoint_0.RequireLeadInObject().ShapeParam as LineParameter).Length;
+                num3 = ((LineParameter)leadPoint_0.RequireLeadInObject().ShapeParam).Length;
             }
             if (!useManualLeadInLeadOutSettings)
             {
@@ -704,7 +704,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double leadInLength = (2.0 * num) + MExtraOffsetDistance;
             if (leadPoint_0.IsModified && leadPoint_0.LeadInObject is LineTool)
             {
-                leadInLength = (leadPoint_0.RequireLeadInObject().ShapeParam as LineParameter).Length;
+                leadInLength = ((LineParameter)leadPoint_0.RequireLeadInObject().ShapeParam).Length;
             }
             if (leadInLength == 0.0)
             {
@@ -747,7 +747,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double leadOutLength = num + MExtraOffsetDistance;
             if (leadPoint_0.IsModified && leadPoint_0.LeadOutObject is LineTool)
             {
-                leadOutLength = (leadPoint_0.RequireLeadOutObject().ShapeParam as LineParameter).Length;
+                leadOutLength = ((LineParameter)leadPoint_0.RequireLeadOutObject().ShapeParam).Length;
             }
             if (configuration_0.IsLaserMachine)
             {
@@ -1491,7 +1491,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CloseShapeTool originalSideCloseShape = OriginalSideCloseShape;
             if (leadPoint_0.IsModified && leadPoint_0.LeadInObject is LineTool)
             {
-                leadInLength = (leadPoint_0.RequireLeadInObject().ShapeParam as LineParameter).Length;
+                leadInLength = ((LineParameter)leadPoint_0.RequireLeadInObject().ShapeParam).Length;
             }
             if (leadInLength == 0.0)
             {
@@ -1579,7 +1579,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double leadOutLength = (1.5 * num) + MExtraOffsetDistance;
             if (leadPoint_0.IsModified && leadPoint_0.LeadOutObject is LineTool)
             {
-                leadOutLength = (leadPoint_0.RequireLeadOutObject().ShapeParam as LineParameter).Length;
+                leadOutLength = ((LineParameter)leadPoint_0.RequireLeadOutObject().ShapeParam).Length;
             }
             if (configuration_0.IsLaserMachine)
             {

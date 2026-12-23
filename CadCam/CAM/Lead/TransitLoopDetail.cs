@@ -5,7 +5,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
     public class TransitLoopDetail
     {
         [field: CompilerGenerated]
-        public IDrawObject CurrentObject
+        public required IDrawObject CurrentObject
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -13,7 +13,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         [field: CompilerGenerated]
-        public IDrawObject NextObject
+        public required IDrawObject NextObject
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         [field: CompilerGenerated]
-        public LoopSetting LoopSetting
+        public required LoopSetting LoopSetting
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

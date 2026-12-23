@@ -170,7 +170,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         }
                         break;
                     case { ObjectType: CommonEnums.eShape.Line }:
-                        if ((item as LineTool).PointInObject(wpfcamCanvas_0, unitPoint_0))
+                        if (((LineTool)item).PointInObject(wpfcamCanvas_0, unitPoint_0))
                         {
                             drawObject = item;
                             UnitPoint unitPoint_1 = item.ShapeParam.Points[0];

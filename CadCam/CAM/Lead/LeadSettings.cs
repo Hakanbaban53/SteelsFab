@@ -239,7 +239,7 @@ namespace SteelsCAM.CadCam
 
         private void Method2(int int_0, bool bool_0)
         {
-            LeadValues leadSettingsFromFormulas = LeadSettingsHelper.GetLeadSettingsFromFormulas(int_0, bool_0);
+            LeadValues? leadSettingsFromFormulas = LeadSettingsHelper.GetLeadSettingsFromFormulas(int_0, bool_0);
             if (leadSettingsFromFormulas != null)
             {
                 OuterLeadInAngle = leadSettingsFromFormulas.OuterLeadInAngle;

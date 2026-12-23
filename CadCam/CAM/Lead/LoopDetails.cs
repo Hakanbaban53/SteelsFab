@@ -25,7 +25,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public IDrawObject CuttingObject
+        public IDrawObject? CuttingObject
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public List<IDrawObject> Loop
+        public required List<IDrawObject> Loop
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

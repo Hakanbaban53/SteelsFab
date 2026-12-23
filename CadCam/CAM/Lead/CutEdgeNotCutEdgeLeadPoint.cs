@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         public CutEdgeNotCutEdgeLeadPoint(NewLeadPointInput newLeadPointInput0, bool bool0, bool bool1)
-            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), !(newLeadPointInput0.TargetShape as CloseShapeTool).IsOuterShape)
+            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), !newLeadPointInput0.RequireTargetCloseShape().IsOuterShape)
         {
             IsLiloPointOnShapeDifferent = true;
             CAMShapeTool targetCamShape = newLeadPointInput0.RequireTargetCamShape();
@@ -68,7 +68,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         public CutEdgeNotCutEdgeLeadPoint(NewLeadPointInput newLeadPointInput0, LeadPoint leadPoint0, bool bool0, bool bool1)
-            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).Configuration.DefaultLeadSettings, !(newLeadPointInput0.TargetShape as CloseShapeTool).IsOuterShape)
+            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).Configuration.DefaultLeadSettings, !newLeadPointInput0.RequireTargetCloseShape().IsOuterShape)
         {
             ArgumentNullException.ThrowIfNull(leadPoint0);
             IsLiloPointOnShapeDifferent = true;
@@ -968,7 +968,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 num3 = 0.0;
             }
             leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiPointOnShape, double_3, num3, bool0: true);
-            CloseShapeTool originalSideCloseShape = (leadPoint_0 as CutEdgeNotCutEdgeLeadPoint).OriginalSideCloseShape;
+            CloseShapeTool originalSideCloseShape = ((CutEdgeNotCutEdgeLeadPoint)leadPoint_0).OriginalSideCloseShape;
             if (!originalSideCloseShape.IsLeadPointValid(leadPoint_0.LeadInPoint, leadPoint_0.IsOuterLead))
             {
                 num3 += 180.0;
@@ -1021,7 +1021,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (double_ != 0.0 && double_2 != 0.0)
             {
                 leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiPointOnShape, double_3, num3, bool0: true);
-                CloseShapeTool originalSideCloseShape = (leadPoint_0 as CutEdgeNotCutEdgeLeadPoint).OriginalSideCloseShape;
+                CloseShapeTool originalSideCloseShape = ((CutEdgeNotCutEdgeLeadPoint)leadPoint_0).OriginalSideCloseShape;
                 if (!originalSideCloseShape.IsLeadPointValid(leadPoint_0.LeadInPoint, leadPoint_0.IsOuterLead))
                 {
                     num3 += 180.0;
@@ -1136,7 +1136,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     num2 -= 360.0;
                 }
                 leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_0.LoPointOnShape, double_3, num2, bool0: true);
-                CloseShapeTool originalSideCloseShape = (leadPoint_0 as CutEdgeNotCutEdgeLeadPoint).OriginalSideCloseShape;
+                CloseShapeTool originalSideCloseShape = ((CutEdgeNotCutEdgeLeadPoint)leadPoint_0).OriginalSideCloseShape;
                 if (!originalSideCloseShape.IsLeadPointValid(leadPoint_0.LeadOutPoint, leadPoint_0.IsOuterLead))
                 {
                     leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(double1: (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CW) ? (num2 + 180.0) : (num2 - 180.0), unitPoint0: leadPoint_0.LoPointOnShape, double0: double_3, bool0: true);

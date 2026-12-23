@@ -1849,7 +1849,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             foreach (LoopDetails item in list0)
             {
-                IDrawObject idrawObject_0 = item.CuttingObject;
+                IDrawObject? idrawObject_0 = item.CuttingObject;
                 if (idrawObject_0 == null)
                 {
                     continue;
@@ -1900,7 +1900,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return;
             }
-            IDrawObject idrawObject_0 = loopDetails0.CuttingObject;
+            IDrawObject? idrawObject_0 = loopDetails0.CuttingObject;
             if (idrawObject_0 == null)
             {
                 return;

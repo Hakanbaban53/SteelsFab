@@ -56,7 +56,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CamShape = targetCamShape;
             OriginalDrawObject = closeShapeTool;
             UnitPoint unitPoint_ = UnitPoint.Empty;
-            Configuration? configuration_ = null;
+            Configuration configuration_;
             if (leadPointInput_0 is NewLeadPointInput newLeadPointInput)
             {
                 configuration_ = newLeadPointInput.Configuration;
@@ -70,6 +70,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 configuration_ = updateLeadPointInput.Configuration;
                 unitPoint_ = updateLeadPointInput.MousePoint;
+            }
+            else
+            {
+                throw new InvalidOperationException("The lead input has no configuration.");
             }
             if (!Method7(unitPoint_, this, configuration_))
             {
@@ -88,12 +92,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CamShape = targetCamShape;
             OriginalDrawObject = originalDrawObject;
             UnitPoint unitPoint_ = UnitPoint.Empty;
-            Configuration? configuration_ = null;
-            if (updateLeadPointInput_0 != null)
-            {
-                configuration_ = updateLeadPointInput_0.Configuration;
-                unitPoint_ = updateLeadPointInput_0.MousePoint;
-            }
+            Configuration configuration_ = updateLeadPointInput_0.Configuration;
+            unitPoint_ = updateLeadPointInput_0.MousePoint;
             SetManualCuttingDirectionSettings(updateLeadPointInput_0);
             LeadCuttingDirection.SetDirection((LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CW) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW);
             if (!Method8(unitPoint_, this, configuration_))

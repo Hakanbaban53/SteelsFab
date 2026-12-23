@@ -601,7 +601,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return Smethod49(newLeadPointInput =>
                 {
-                    bool bool_ = !(newLeadPointInput.TargetShape as CloseShapeTool).IsOuterShape;
+                    bool bool_ = !newLeadPointInput.RequireTargetCloseShape().IsOuterShape;
                     AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint = new(newLeadPointInput, bool_);
                     autoOrderedCommonCutCloseShapeLeadPoint.SetLeadObject();
                     return autoOrderedCommonCutCloseShapeLeadPoint;
@@ -617,7 +617,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         return Smethod49(newLeadPointInput =>
                         {
                             newLeadPointInput.CanUseAlternativeLeadSettings = true;
-                            bool bool_ = !(newLeadPointInput.TargetShape as CloseShapeTool).IsOuterShape;
+                            bool bool_ = !newLeadPointInput.RequireTargetCloseShape().IsOuterShape;
                             AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint = new(newLeadPointInput, bool_);
                             autoOrderedCommonCutCloseShapeLeadPoint.SetLeadObject();
                             return autoOrderedCommonCutCloseShapeLeadPoint;
@@ -643,7 +643,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return Smethod49(newLeadPointInput =>
                 {
-                    bool bool_ = !(newLeadPointInput.TargetShape as CloseShapeTool).IsOuterShape;
+                    bool bool_ = !newLeadPointInput.RequireTargetCloseShape().IsOuterShape;
                     AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint = new(newLeadPointInput, bool_, unitPoint_0);
                     autoOrderedCommonCutCloseShapeLeadPoint.SetLeadObject();
                     return autoOrderedCommonCutCloseShapeLeadPoint;
@@ -659,7 +659,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         return Smethod49(newLeadPointInput =>
                         {
                             newLeadPointInput.CanUseAlternativeLeadSettings = true;
-                            bool bool_ = !(newLeadPointInput.TargetShape as CloseShapeTool).IsOuterShape;
+                            bool bool_ = !newLeadPointInput.RequireTargetCloseShape().IsOuterShape;
                             AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint = new(newLeadPointInput, bool_, unitPoint_0);
                             autoOrderedCommonCutCloseShapeLeadPoint.SetLeadObject();
                             return autoOrderedCommonCutCloseShapeLeadPoint;
@@ -685,7 +685,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return Smethod49(newLeadPointInput =>
                 {
-                    bool bool_ = !(newLeadPointInput.TargetShape as CloseShapeTool).IsOuterShape;
+                    bool bool_ = !newLeadPointInput.RequireTargetCloseShape().IsOuterShape;
                     BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = new(newLeadPointInput, bool_);
                     bevelCloseShapeLeadPoint.SetLeadObject();
                     return bevelCloseShapeLeadPoint;
@@ -752,7 +752,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             try
             {
-                return Smethod50(updateLeadPointInput_1 => (!bool_0) ? new BevelLeadPoint(updateLeadPointInput_1, idrawObject_0, bool_1, !(idrawObject_0 as CloseShapeTool).IsOuterShape) : new BevelLeadPoint(updateLeadPointInput_1, idrawObject_0, bool_0, bool_1, !(idrawObject_0 as CloseShapeTool).IsOuterShape), updateLeadPointInput_0);
+                return Smethod50(updateLeadPointInput_1 => (!bool_0) ? new BevelLeadPoint(updateLeadPointInput_1, idrawObject_0, bool_1, !((CloseShapeTool)idrawObject_0).IsOuterShape) : new BevelLeadPoint(updateLeadPointInput_1, idrawObject_0, bool_0, bool_1, !((CloseShapeTool)idrawObject_0).IsOuterShape), updateLeadPointInput_0);
             }
             catch (LeadPointFailedException)
             {
@@ -771,7 +771,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return Smethod49(newLeadPointInput =>
                 {
-                    bool bool_ = !(newLeadPointInput.TargetShape as CloseShapeTool).IsOuterShape;
+                    bool bool_ = !newLeadPointInput.RequireTargetCloseShape().IsOuterShape;
                     LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint = new(newLeadPointInput, bool_);
                     lastCutCloseShapeLeadPoint.SetLeadObject();
                     return lastCutCloseShapeLeadPoint;
@@ -823,7 +823,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return Smethod49(newLeadPointInput =>
                 {
-                    bool bool_ = !(newLeadPointInput.TargetShape as CloseShapeTool).IsOuterShape;
+                    bool bool_ = !newLeadPointInput.RequireTargetCloseShape().IsOuterShape;
                     CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint = new(newLeadPointInput, bool_);
                     cutEdgeNotCutEdgeCloseShapeLeadPoint.SetLeadObject();
                     return cutEdgeNotCutEdgeCloseShapeLeadPoint;
@@ -902,7 +902,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return Smethod49(newLeadPointInput =>
                 {
-                    bool bool_ = !(newLeadPointInput.TargetShape as CloseShapeTool).IsOuterShape;
+                    bool bool_ = !newLeadPointInput.RequireTargetCloseShape().IsOuterShape;
                     MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint = new(newLeadPointInput, bool_);
                     microJointCloseShapeLeadPoint.SetLeadObject();
                     return microJointCloseShapeLeadPoint;
@@ -1018,7 +1018,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             bool? isValid = gparam_0.IsValid;
             if (isValid.HasValue && isValid != true && gparam_0.IsAllowedToValidate)
             {
-                if (gparam_0.WarnIntersectionAction())
+                if ((gparam_0.WarnIntersectionAction
+                    ?? throw new InvalidOperationException("The lead input has no intersection warning."))())
                 {
                     gparam_0.IsAllowedToValidate = false;
                     return result;
@@ -1075,7 +1076,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             if ((((!gparam_0.IsValid) ?? false) || !gparam_0.IsValid.HasValue) && gparam_0.IsAllowedToValidate)
             {
-                if (gparam_0.WarnIntersectionAction())
+                if ((gparam_0.WarnIntersectionAction
+                    ?? throw new InvalidOperationException("The lead input has no intersection warning."))())
                 {
                     gparam_0.IsAllowedToValidate = false;
                     return leadPoint;
@@ -1109,7 +1111,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             if ((((!gparam_0.IsValid) ?? false) || !gparam_0.IsValid.HasValue) && gparam_0.IsAllowedToValidate)
             {
-                if (gparam_0.WarnIntersectionAction())
+                if ((gparam_0.WarnIntersectionAction
+                    ?? throw new InvalidOperationException("The lead input has no intersection warning."))())
                 {
                     gparam_0.IsAllowedToValidate = false;
                     return result;

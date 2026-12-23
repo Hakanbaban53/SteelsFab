@@ -1369,9 +1369,9 @@ namespace SteelsCAM.CadCam
                     }
                     foreach (IDrawObject item in list_0)
                     {
-                        if (!((item as LineTool).LineParam.Length < 0.001))
+                        if (!(((LineTool)item).LineParam.Length < 0.001))
                         {
-                            CommonEnums.LineOverLapType lineOverLapType = LineHelper.IsLinesOverlapping((drawingObject as LineTool).LineParam, (item as LineTool).LineParam);
+                            CommonEnums.LineOverLapType lineOverLapType = LineHelper.IsLinesOverlapping(((LineTool)drawingObject).LineParam, ((LineTool)item).LineParam);
                             if (lineOverLapType != CommonEnums.LineOverLapType.NoOverlap)
                             {
                                 return true;

@@ -5,7 +5,7 @@ namespace SteelsCAM.CadCam
 {
     public static class LeadSettingsHelper
     {
-        public static LeadValues GetLeadSettingsFromFormulas(int int0, bool bool0)
+        public static LeadValues? GetLeadSettingsFromFormulas(int int0, bool bool0)
         {
             LeadValues leadValues = new();
             double num = (int0 > 0) ? MaterialThickness.GetOffSetValueforSelectedThicknessId(int0).ConvertToDouble() : 1.0;

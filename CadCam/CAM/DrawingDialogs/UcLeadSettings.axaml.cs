@@ -394,7 +394,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return double.Parse(text, CultureInfo.CurrentCulture);
         }
 
-        internal LeadValues ReadLeadFormulaValues()
+        internal LeadValues? ReadLeadFormulaValues()
         {
             Configuration configuration = Configuration.GetConfiguration();
             bool flag = configuration.IsLaserMachine;
@@ -417,7 +417,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void Method6()
         {
             Configuration configuration = Configuration.GetConfiguration();
-            LeadValues leadSettingsFromFormulas = ReadLeadFormulaValues();
+            LeadValues? leadSettingsFromFormulas = ReadLeadFormulaValues();
             if (leadSettingsFromFormulas != null)
             {
                 int num = (configuration.MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 1 : 3;

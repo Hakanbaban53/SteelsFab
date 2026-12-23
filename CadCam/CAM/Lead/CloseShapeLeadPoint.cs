@@ -191,7 +191,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 }
                                 if (drawObject != null && drawObject.ObjectType == CommonEnums.eShape.Line)
                                 {
-                                    double angle = (drawObject.ShapeParam as LineParameter).Angle;
+                                    double angle = ((LineParameter)drawObject.ShapeParam).Angle;
                                     double num7 = angle - lineParameter.Angle;
                                     num2 = num7;
                                 }
@@ -258,7 +258,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 }
                                 if (drawObject3 != null && drawObject3.ObjectType == CommonEnums.eShape.Line)
                                 {
-                                    double angle2 = (drawObject3.ShapeParam as LineParameter).Angle;
+                                    double angle2 = ((LineParameter)drawObject3.ShapeParam).Angle;
                                     double num10 = 0.0 - angle2 + lineParameter2.Angle;
                                     num3 = num10;
                                 }
@@ -309,15 +309,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return false;
             }
-            Configuration? configuration = null;
-            if (newLeadPointManuallyInput_0 != null)
-            {
-                configuration = newLeadPointManuallyInput_0.Configuration;
-            }
-            if (updateLeadPointInput_0 != null)
-            {
-                configuration = updateLeadPointInput_0.Configuration;
-            }
+            Configuration configuration = updateLeadPointInput_0?.Configuration
+                ?? newLeadPointManuallyInput_0?.Configuration
+                ?? throw new InvalidOperationException("The lead input has no configuration.");
             double num12 = Class208.Smethod1(configuration, !bool_0);
             CommonEnums.eShape eShape_ = ShapeHelper.Smethod97(list_);
             _ = ShapeHelper.Smethod98(eShape_, list_);

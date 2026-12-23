@@ -100,7 +100,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             case CurveTool curve2 when curve2.ObjectType == CommonEnums.eShape.Curve:
                                 return Smethod5(closeShapeTool_0, leadPoint_0, idrawObject_0, curve, curve2, configuration, bool_0);
                             case { ObjectType: CommonEnums.eShape.Line }:
-                                return Smethod4(closeShapeTool_0, leadPoint_0, idrawObject_0, curve, idrawObject_2 as LineTool, configuration, bool_0);
+                                return Smethod4(closeShapeTool_0, leadPoint_0, idrawObject_0, curve, (LineTool)idrawObject_2, configuration, bool_0);
                             default:
                                 break;
                         }
@@ -109,9 +109,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         switch (idrawObject_2)
                         {
                             case CurveTool curve3 when curve3.ObjectType == CommonEnums.eShape.Curve:
-                                return Smethod3(closeShapeTool_0, leadPoint_0, idrawObject_0, idrawObject_1 as LineTool, curve3, configuration, bool_0);
+                                return Smethod3(closeShapeTool_0, leadPoint_0, idrawObject_0, (LineTool)idrawObject_1, curve3, configuration, bool_0);
                             case { ObjectType: CommonEnums.eShape.Line }:
-                                return Smethod2(leadPoint_0, idrawObject_0, idrawObject_1 as LineTool, idrawObject_2 as LineTool, configuration, bool_0);
+                                return Smethod2(leadPoint_0, idrawObject_0, (LineTool)idrawObject_1, (LineTool)idrawObject_2, configuration, bool_0);
                             default:
                                 break;
                         }
@@ -747,8 +747,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             Configuration configuration = Configuration.GetConfiguration();
             return idrawObject_1.ObjectType switch
             {
-                CommonEnums.eShape.Curve => Smethod21(bevelLeadPoint_0, idrawObject_0, idrawObject_1 as CurveTool, configuration, bool_0),
-                CommonEnums.eShape.Line => Smethod20(bevelLeadPoint_0, idrawObject_0, idrawObject_1 as LineTool, configuration, bool_0),
+                CommonEnums.eShape.Curve => Smethod21(bevelLeadPoint_0, idrawObject_0, (CurveTool)idrawObject_1, configuration, bool_0),
+                CommonEnums.eShape.Line => Smethod20(bevelLeadPoint_0, idrawObject_0, (LineTool)idrawObject_1, configuration, bool_0),
                 CommonEnums.eShape.Circle => throw new NotImplementedException(),
                 CommonEnums.eShape.Arc => throw new NotImplementedException(),
                 CommonEnums.eShape.Rectangle => throw new NotImplementedException(),
@@ -1021,8 +1021,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             Configuration configuration = Configuration.GetConfiguration();
             return idrawObject_1.ObjectType switch
             {
-                CommonEnums.eShape.Curve => Smethod24(bevelLeadPoint_0, idrawObject_0, idrawObject_1 as CurveTool, configuration, bool_0),
-                CommonEnums.eShape.Line => Smethod23(bevelCuttingType_0, bevelLeadPoint_0, idrawObject_0, idrawObject_1 as LineTool, configuration, bool_0),
+                CommonEnums.eShape.Curve => Smethod24(bevelLeadPoint_0, idrawObject_0, (CurveTool)idrawObject_1, configuration, bool_0),
+                CommonEnums.eShape.Line => Smethod23(bevelCuttingType_0, bevelLeadPoint_0, idrawObject_0, (LineTool)idrawObject_1, configuration, bool_0),
                 CommonEnums.eShape.Circle => throw new NotImplementedException(),
                 CommonEnums.eShape.Arc => throw new NotImplementedException(),
                 CommonEnums.eShape.Rectangle => throw new NotImplementedException(),
@@ -1308,7 +1308,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                     return Smethod28(lastCutEdgeLeadPoint_0, idrawObject_0, curve, configuration, bool_0);
                 case { ObjectType: CommonEnums.eShape.Line }:
-                    return Smethod26(lastCutEdgeLeadPoint_0, idrawObject_0, idrawObject_1 as LineTool, configuration, bool_0);
+                    return Smethod26(lastCutEdgeLeadPoint_0, idrawObject_0, (LineTool)idrawObject_1, configuration, bool_0);
             }
         }
 
@@ -1607,8 +1607,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 Configuration configuration = Configuration.GetConfiguration();
                 return idrawObject_1.ObjectType switch
                 {
-                    CommonEnums.eShape.Curve => Smethod31(lastCutEdgeLeadPoint_0, idrawObject_0, idrawObject_1 as CurveTool, configuration, bool_0),
-                    CommonEnums.eShape.Line => Smethod30(lastCutEdgeLeadPoint_0, idrawObject_0, idrawObject_1 as LineTool, configuration, bool_0),
+                    CommonEnums.eShape.Curve => Smethod31(lastCutEdgeLeadPoint_0, idrawObject_0, (CurveTool)idrawObject_1, configuration, bool_0),
+                    CommonEnums.eShape.Line => Smethod30(lastCutEdgeLeadPoint_0, idrawObject_0, (LineTool)idrawObject_1, configuration, bool_0),
                     CommonEnums.eShape.Circle => throw new NotImplementedException(),
                     CommonEnums.eShape.Arc => throw new NotImplementedException(),
                     CommonEnums.eShape.Rectangle => throw new NotImplementedException(),

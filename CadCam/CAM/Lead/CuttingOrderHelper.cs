@@ -2255,7 +2255,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             }
                             break;
                         case { ObjectType: CommonEnums.eShape.Line }:
-                            if (LineHelper.IsPointInLine((item2 as LineTool).LineParam, item, 4.0))
+                            if (LineHelper.IsPointInLine(((LineTool)item2).LineParam, item, 4.0))
                             {
                                 list_1.Add(item2);
                             }
@@ -2379,8 +2379,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         break;
                     }
                 case { ObjectType: CommonEnums.eShape.Line }:
-                    list.Add((idrawObject_0 as LineTool).LineParam.StartPoint);
-                    list.Add((idrawObject_0 as LineTool).LineParam.EndPoint);
+                    list.Add(((LineTool)idrawObject_0).LineParam.StartPoint);
+                    list.Add(((LineTool)idrawObject_0).LineParam.EndPoint);
                     break;
                 default:
                     break;
@@ -2401,7 +2401,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             LineTool item2 = tuple.Item2;
             if (idrawObject_0.ObjectType == CommonEnums.eShape.Line)
             {
-                return LineHelper.FindApparentIntersectPoint(idrawObject_0 as LineTool, item2, bool0: false, bool1: false);
+                return LineHelper.FindApparentIntersectPoint((LineTool)idrawObject_0, item2, bool0: false, bool1: false);
             }
             if (idrawObject_0.ObjectType == CommonEnums.eShape.Curve)
             {
@@ -2519,7 +2519,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             }
                             if (tuple3.Item1.ObjectType == CommonEnums.eShape.Line)
                             {
-                                UnitPoint unitPoint = LineHelper.FindApparentIntersectPoint(tuple3.Item1 as LineTool, item, bool0: false, bool1: false);
+                                UnitPoint unitPoint = LineHelper.FindApparentIntersectPoint((LineTool)tuple3.Item1, item, bool0: false, bool1: false);
                                 if (unitPoint.IsEmpty || unitPoint == UnitPoint.Empty)
                                 {
                                     LineTool? lineTool = tuple3.Item1 as LineTool;
@@ -2534,7 +2534,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             {
                                 UnitPoint unitPoint_1 = UnitPoint.Empty;
                                 UnitPoint unitPoint_2 = UnitPoint.Empty;
-                                if (IntersectionHelper.CurveLineIntersection(tuple3.Item1 as CurveTool, item, ref unitPoint_1, ref unitPoint_2, bool0: false) != 0)
+                                if (IntersectionHelper.CurveLineIntersection((CurveTool)tuple3.Item1, item, ref unitPoint_1, ref unitPoint_2, bool0: false) != 0)
                                 {
                                     list5.Add(tuple3);
                                 }
@@ -2962,7 +2962,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 IDrawObject drawObject = list0[num3];
                 if (drawObject != null && drawObject.ObjectType == CommonEnums.eShape.Line && (!bool0 || !drawObject.ShapeParam.IsGeneratedObject()))
                 {
-                    double length = (drawObject.ShapeParam as LineParameter).Length;
+                    double length = ((LineParameter)drawObject.ShapeParam).Length;
                     if (length.GreaterThanInP4(num))
                     {
                         num2 = num3;
