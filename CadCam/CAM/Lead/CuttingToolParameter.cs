@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam
@@ -8,11 +9,11 @@ namespace SteelsCAM.CadCam
     public class CuttingToolParameter : IShapeParameter
     {
         [ProtoMember(1, AsReference = true)]
-        private CAMShapeTool mCAMShape;
+        private CAMShapeTool? mCAMShape;
 
         public CAMShapeTool CAMShape
         {
-            get => mCAMShape; set => mCAMShape = value;
+            get => mCAMShape ?? throw new UnreachableException("The cutting tool has no shape."); set => mCAMShape = value;
         }
 
         public override UnitPoint[] Points
@@ -37,8 +38,7 @@ namespace SteelsCAM.CadCam
         {
             CuttingToolParameter cuttingToolParameter = new()
             {
-                CAMShape = mCAMShape,
-                Points = Points
+                mCAMShape = mCAMShape
             };
             return cuttingToolParameter;
         }

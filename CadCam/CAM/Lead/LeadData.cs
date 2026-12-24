@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Lead
@@ -8,10 +9,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
     public class LeadData
     {
         [ProtoMember(1)]
-        public LeadPoint LeadPoint { get; set; }
+        public LeadPoint? LeadPoint { get; set; }
 
         public IDrawObject? OriginalDrawObject => LeadPoint?.OriginalDrawObject;
 
-        public BevelCuttingType Type => LeadPoint.Type;
+        public BevelCuttingType Type => (LeadPoint ?? throw new UnreachableException("LeadPoint has no value.")).Type;
     }
 }

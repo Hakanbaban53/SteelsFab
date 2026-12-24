@@ -1,23 +1,23 @@
-using System.Runtime.CompilerServices;
+using System.Diagnostics;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
     public class LeadFormulaOutput
     {
-        [field: CompilerGenerated]
+        // a formula only fills the sides it was asked for
+        private LeadMeasurement? leadIn;
+        private LeadMeasurement? leadOut;
+
         public LeadMeasurement LeadIn
         {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
+            get => leadIn ?? throw new UnreachableException("The formula has no lead-in.");
+            set => leadIn = value;
         }
 
-        [field: CompilerGenerated]
         public LeadMeasurement LeadOut
         {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
+            get => leadOut ?? throw new UnreachableException("The formula has no lead-out.");
+            set => leadOut = value;
         }
     }
 }
