@@ -329,7 +329,7 @@ namespace SteelsCAM.CadCam.CAM.Rendering
             Draw(drawGeometry, Open, new Pen(colors.GetBrush(colors.OpenShapeColor), strokeWidth));
         }
 
-        internal static IBrush PartBrush(Dictionary<string, IBrush> brushes, string text)
+        internal static IBrush PartBrush(Dictionary<string, IBrush> brushes, string? text)
         {
             if (string.IsNullOrEmpty(text))
             {
@@ -343,7 +343,7 @@ namespace SteelsCAM.CadCam.CAM.Rendering
             return brush;
         }
 
-        private static Color ParsePartColor(string text)
+        private static Color ParsePartColor(string? text)
         {
             if (Color.TryParse(text, out Color color))
             {

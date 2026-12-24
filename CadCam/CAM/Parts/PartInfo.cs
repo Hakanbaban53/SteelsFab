@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam
     public class PartInfo : ICloneable
     {
         [field: CompilerGenerated]
-        public string Name
+        public string? Name
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -71,7 +71,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public string Note
+        public string? Note
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -79,7 +79,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public string Note1
+        public string? Note1
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -87,7 +87,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public List<PartInfo> BevelParts
+        public List<PartInfo>? BevelParts
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -95,7 +95,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public string ShapesImgFilePath
+        public string? ShapesImgFilePath
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

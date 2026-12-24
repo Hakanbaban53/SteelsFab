@@ -185,8 +185,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 unitPoint = firstContact.Point;
                 unitPoint2 = secondContact.Point;
             }
-            List<IDrawObject> list2 = ConnectPartCommandHelper.UpdateCloseShape(connectingResult_2.OuterCloseShapeDrawObjects, connectionData_0.ShapeData1.EffectiveObject1, connectionData_0.ShapeData1.EffectiveObject2, connectionLine, connectionLine2, 0.01, unitPoint, bool0: true, ref connectionData_0);
-            List<IDrawObject> collection = ConnectPartCommandHelper.UpdateCloseShape(connectingResult_3.OuterCloseShapeDrawObjects, connectionData_0.ShapeData2.EffectiveObject1, connectionData_0.ShapeData2.EffectiveObject2, connectionLine, connectionLine2, 0.01, unitPoint2, bool0: false, ref connectionData_0);
+            List<IDrawObject> list2 = ConnectPartCommandHelper.UpdateCloseShape(connectingResult_2.OuterCloseShapeDrawObjects, connectionData_0.ShapeData1.RequireEffectiveObject1(), connectionData_0.ShapeData1.EffectiveObject2, connectionLine, connectionLine2, 0.01, unitPoint, bool0: true, ref connectionData_0);
+            List<IDrawObject> collection = ConnectPartCommandHelper.UpdateCloseShape(connectingResult_3.OuterCloseShapeDrawObjects, connectionData_0.ShapeData2.RequireEffectiveObject1(), connectionData_0.ShapeData2.EffectiveObject2, connectionLine, connectionLine2, 0.01, unitPoint2, bool0: false, ref connectionData_0);
             if (!ConnectPartCommandHelper.IsvalidConnectionToConnection(wPFCamCanvas, camshapeTool_2, camshapeTool_3, connectionLine, connectionLine2))
             {
                 return;
@@ -1150,11 +1150,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 if (objectsBetweenIndexes.Any(drawObject3 => drawObject3.Id.Equals(idrawObject_2.Id, StringComparison.Ordinal)))
                 {
-                    connectionData_0.ShapeData1.ListOfRemovedObjects.AddRange(objectsBetweenIndexes.CloneWithSameId());
+                    connectionData_0.ShapeData1.RequireRemovedObjects().AddRange(objectsBetweenIndexes.CloneWithSameId());
                 }
                 if (objectsBetweenIndexes2.Any(drawObject3 => drawObject3.Id.Equals(idrawObject_2.Id, StringComparison.Ordinal)))
                 {
-                    connectionData_0.ShapeData1.ListOfRemovedObjects.AddRange(objectsBetweenIndexes2.CloneWithSameId());
+                    connectionData_0.ShapeData1.RequireRemovedObjects().AddRange(objectsBetweenIndexes2.CloneWithSameId());
                 }
             }
             IDrawObject drawObject = list_3[index];
@@ -1179,7 +1179,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             RecordCornerMeetingPoints(connectionData_0.ShapeData1, drawObject2, drawObject);
             _ = list_3.RemoveAll(drawObject3 => list_3.FirstOrDefault(drawObject4 => drawObject4 is LineTool line && line.LineParam.Length.EqualsInPrecision4(0.0))?.Id.Equals(drawObject3.Id, StringComparison.Ordinal) ?? false);
             _ = list_3.RemoveAll(drawObject3 => list_3.FirstOrDefault(drawObject4 => drawObject4 is CurveTool curve && Method30(curve.CurveParam.SweepAngle).EqualsInPrecision4(0.0))?.Id.Equals(drawObject3.Id, StringComparison.Ordinal) ?? false);
-            List<IDrawObject> list4 = ConnectPartCommandHelper.UpdateCloseShape(connectingResult3.OuterCloseShapeDrawObjects, connectionData_0.ShapeData2.EffectiveObject1, connectionData_0.ShapeData2.EffectiveObject2, connectionLine, connectionLine2, 0.01, unitPoint3, bool0: false, ref connectionData_0);
+            List<IDrawObject> list4 = ConnectPartCommandHelper.UpdateCloseShape(connectingResult3.OuterCloseShapeDrawObjects, connectionData_0.ShapeData2.RequireEffectiveObject1(), connectionData_0.ShapeData2.EffectiveObject2, connectionLine, connectionLine2, 0.01, unitPoint3, bool0: false, ref connectionData_0);
             if (!ConnectPartCommandHelper.IsvalidConnectionToConnection(wPFCamCanvas, camshapeTool2, camshapeTool3, connectionLine, connectionLine2))
             {
                 return;
@@ -1423,11 +1423,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 if (objectsBetweenIndexes.Any(drawObject5 => drawObject5.Id.Equals(idrawObject_4.Id, StringComparison.Ordinal)))
                 {
-                    connectionData_0.ShapeData1.ListOfRemovedObjects.AddRange(objectsBetweenIndexes.CloneWithSameId());
+                    connectionData_0.ShapeData1.RequireRemovedObjects().AddRange(objectsBetweenIndexes.CloneWithSameId());
                 }
                 if (objectsBetweenIndexes2.Any(drawObject5 => drawObject5.Id.Equals(idrawObject_4.Id, StringComparison.Ordinal)))
                 {
-                    connectionData_0.ShapeData1.ListOfRemovedObjects.AddRange(objectsBetweenIndexes2.CloneWithSameId());
+                    connectionData_0.ShapeData1.RequireRemovedObjects().AddRange(objectsBetweenIndexes2.CloneWithSameId());
                 }
             }
             IDrawObject drawObject = list_3[index];
@@ -1469,11 +1469,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 if (objectsBetweenIndexes.Any(drawObject5 => drawObject5.Id.Equals(idrawObject_5.Id, StringComparison.Ordinal)))
                 {
-                    connectionData_0.ShapeData2.ListOfRemovedObjects.AddRange(objectsBetweenIndexes.CloneWithSameId());
+                    connectionData_0.ShapeData2.RequireRemovedObjects().AddRange(objectsBetweenIndexes.CloneWithSameId());
                 }
                 if (objectsBetweenIndexes2.Any(drawObject5 => drawObject5.Id.Equals(idrawObject_5.Id, StringComparison.Ordinal)))
                 {
-                    connectionData_0.ShapeData2.ListOfRemovedObjects.AddRange(objectsBetweenIndexes2.CloneWithSameId());
+                    connectionData_0.ShapeData2.RequireRemovedObjects().AddRange(objectsBetweenIndexes2.CloneWithSameId());
                 }
             }
             IDrawObject drawObject3 = list_4[index3];
@@ -1481,7 +1481,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             IDrawObject drawObject4 = list_4[index4];
             list_4[index4] = idrawObject_0;
             list_4 = ConnectPartCommandHelper.UpdateCloseShapeForCorner(list_4,
-                bool_ ? connectionData_0.ShapeData2.EffectiveObject1 : connectionData_0.ShapeData2.EffectiveObject2,
+                bool_ ? connectionData_0.ShapeData2.RequireEffectiveObject1() : connectionData_0.ShapeData2.RequireEffectiveObject2(),
                 bool_ ? connectionData_0.ShapeData2.EffectiveObject2 : connectionData_0.ShapeData2.EffectiveObject1,
                 connectionLine, connectionLine2, 0.01, !bool_, bool1: false, objectsBetweenIndexes, objectsBetweenIndexes2, unitPoint4, ref connectionData_0);
             RecordCornerMeetingPoints(connectionData_0.ShapeData2, drawObject4, drawObject3);

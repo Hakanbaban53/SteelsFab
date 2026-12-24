@@ -10,7 +10,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
     {
         bool IsVisible { get; set; }
 
-        string Title { get; set; }
+        string? Title { get; set; }
 
         int TotalParts { get; set; }
 
@@ -18,15 +18,15 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
         int RemainingParts { get; }
 
-        IDrawObject Part { get; set; }
+        IDrawObject? Part { get; set; }
 
-        string DrawingFillColor { get; set; }
+        string? DrawingFillColor { get; set; }
 
-        string Data { get; set; }
+        string? Data { get; set; }
 
-        Dictionary<IPartInfo, int> ParentParts { get; set; }
+        Dictionary<IPartInfo, int>? ParentParts { get; set; }
 
-        HashSet<IPartInfo> DependentParts { get; set; }
+        HashSet<IPartInfo>? DependentParts { get; set; }
 
         bool Exclude { get; set; }
 

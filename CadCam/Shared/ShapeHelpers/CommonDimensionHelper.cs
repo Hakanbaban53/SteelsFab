@@ -113,11 +113,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static ConnectingLineDetails GetConnectingLine(UnitPoint unitPoint0, UnitPoint unitPoint1)
         {
-            ConnectingLineDetails connectingLineDetails = new();
-            LineParameter lineParameter_ = new(unitPoint0, unitPoint1);
-            connectingLineDetails.Line = LineTool.GetLine(lineParameter_);
-            connectingLineDetails.MidPoint = connectingLineDetails.Line.GetCenterPoint();
-            return connectingLineDetails;
+            LineTool line = LineTool.GetLine(new LineParameter(unitPoint0, unitPoint1));
+            return new ConnectingLineDetails { Line = line, MidPoint = line.GetCenterPoint() };
         }
 
         public static LineTool GetBrokenConnectingLine(UnitPoint unitPoint0, UnitPoint unitPoint1, double double4)

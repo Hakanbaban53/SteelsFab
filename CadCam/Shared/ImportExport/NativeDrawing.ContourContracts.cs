@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using ProtoBuf;
 using SteelsCAM.DrawingGeometry;
@@ -127,7 +128,7 @@ namespace SteelsCAM.CadCam
         internal const string TransparentFill = "#00FFFFFF";
 
         [ProtoMember(3)]
-        private string _shapeName = string.Empty;
+        private string? _shapeName = string.Empty;
 
 #pragma warning disable CS0414 // Written to and read back by protobuf-net only.
         [ProtoMember(4)]
@@ -144,7 +145,7 @@ namespace SteelsCAM.CadCam
         public bool IsEditShape;
 
         [ProtoMember(8)]
-        private string _DrawingFillColor = TransparentFill;
+        private string? _DrawingFillColor = TransparentFill;
 
         [ProtoMember(9)]
         private int mRotation = 1;
@@ -192,6 +193,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
+        [AllowNull]
         public string ShapeName
         {
             get

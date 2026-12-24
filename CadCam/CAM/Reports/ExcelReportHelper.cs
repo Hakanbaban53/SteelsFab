@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -1834,14 +1835,14 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 IReadOnlyList<PartInfo> bevelSummary = nestingReportSheet.BevelSummary;
                 for (int j = 0; j < nestingReportSheet.BevelSummary.Count; j++)
                 {
-                    if (bevelSummary[j].BevelParts.IsNullOrEmpty())
+                    if (bevelSummary[j].BevelParts is not { Count: > 0 } bevelParts)
                     {
                         continue;
                     }
-                    for (int k = 0; k < bevelSummary[j].BevelParts.Count; k++)
+                    for (int k = 0; k < bevelParts.Count; k++)
                     {
                         _ = class2230_0.Method_1(bool_0: true);
-                        PartInfo partInfo = bevelSummary[j].BevelParts[k];
+                        PartInfo partInfo = bevelParts[k];
                         num++;
                         Row row5 = new()
                         {
@@ -1870,7 +1871,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                         row6.Append(Method26(class2230_0.Method_3(), 2));
                         row6.Append(Method26(class2230_0.Method_3(), 2));
                         row6.Append(Method26(class2230_0.Method_3(), 2));
-                        string shapesImgFilePath = partInfo.ShapesImgFilePath;
+                        string shapesImgFilePath = partInfo.ShapesImgFilePath ?? throw new UnreachableException("ShapesImgFilePath has no value.");
                         list_0.Add(new Class2229
                         {
                             String_0 = shapesImgFilePath,
@@ -2524,19 +2525,19 @@ namespace SteelsCAM.CadCam.CAM.Reports
             return cell;
         }
 
-        private static Cell Method27(string string_4, int int_2, string string_5)
+        private static Cell Method27(string string_4, int int_2, string? string_5)
         {
             return Method28(string_4, int_2, CellValues.String, string_5);
         }
 
-        private static Cell Method28(string string_4, int int_2, CellValues cellValues_0, string string_5)
+        private static Cell Method28(string string_4, int int_2, CellValues cellValues_0, string? string_5)
         {
             Cell cell = new()
             {
                 CellReference = string_4,
                 StyleIndex = Convert.ToUInt32(int_2),
                 DataType = cellValues_0,
-                CellValue = new CellValue(string_5)
+                CellValue = new CellValue(string_5 ?? string.Empty)
             };
             return cell;
         }

@@ -114,18 +114,18 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private static bool Smethod1(ConnectionData connectionData_0)
         {
-            UnitPoint startPoint = connectionData_0.ConnectionLine1.LineParam.StartPoint;
-            UnitPoint endPoint = connectionData_0.ConnectionLine2.LineParam.EndPoint;
+            UnitPoint startPoint = connectionData_0.RequireConnectionLine1().LineParam.StartPoint;
+            UnitPoint endPoint = connectionData_0.RequireConnectionLine2().LineParam.EndPoint;
             LineTool line = LineTool.GetLine(new LineParameter(startPoint, endPoint));
             RectangleF rectangle = line.GetRectangle();
             double mMScan = CommonConstants.MMScan;
             rectangle.Inflate(mMScan, mMScan);
-            UnitPoint endPoint2 = connectionData_0.ConnectionLine1.LineParam.EndPoint;
-            UnitPoint startPoint2 = connectionData_0.ConnectionLine2.LineParam.StartPoint;
+            UnitPoint endPoint2 = connectionData_0.RequireConnectionLine1().LineParam.EndPoint;
+            UnitPoint startPoint2 = connectionData_0.RequireConnectionLine2().LineParam.StartPoint;
             LineTool line2 = LineTool.GetLine(new LineParameter(endPoint2, startPoint2));
             RectangleF rectangle2 = line2.GetRectangle();
             rectangle2.Inflate(mMScan, mMScan);
-            List<IDrawObject> list = [.. connectionData_0.ShapeData1.ListOfRemovedObjects];
+            List<IDrawObject> list = [.. connectionData_0.ShapeData1.RequireRemovedObjects()];
             if (!list.IsNullOrEmpty())
             {
                 foreach (IDrawObject item in list)
@@ -137,7 +137,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                 }
             }
-            List<IDrawObject> list2 = [.. connectionData_0.ShapeData2.ListOfRemovedObjects];
+            List<IDrawObject> list2 = [.. connectionData_0.ShapeData2.RequireRemovedObjects()];
             if (!list2.IsNullOrEmpty())
             {
                 foreach (IDrawObject item2 in list2)
@@ -149,8 +149,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                 }
             }
-            LineTool connectionLine = connectionData_0.ConnectionLine1;
-            LineTool connectionLine2 = connectionData_0.ConnectionLine2;
+            LineTool connectionLine = connectionData_0.RequireConnectionLine1();
+            LineTool connectionLine2 = connectionData_0.RequireConnectionLine2();
             double num = PointHelper.Distance(connectionLine.LineParam.StartPoint, connectionLine2.LineParam.EndPoint);
             double num2 = PointHelper.Distance(connectionLine.LineParam.EndPoint, connectionLine2.LineParam.StartPoint);
             if (num > num2)
@@ -158,7 +158,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 num = num2;
             }
             double num3 = Math.PI * num * 180.0 / 360.0;
-            list = connectionData_0.ShapeData1.ListOfRemovedObjects;
+            list = connectionData_0.ShapeData1.RequireRemovedObjects();
             if (!list.IsNullOrEmpty())
             {
                 double num4 = Utils.CalculatePerimeter(list, CommonEnums.eOperationMode.Cutting);
@@ -167,7 +167,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     return false;
                 }
             }
-            list2 = connectionData_0.ShapeData2.ListOfRemovedObjects;
+            list2 = connectionData_0.ShapeData2.RequireRemovedObjects();
             if (!list2.IsNullOrEmpty())
             {
                 double num5 = Utils.CalculatePerimeter(list2, CommonEnums.eOperationMode.Cutting);
@@ -447,8 +447,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
         protected bool IsValidConnectionData(ConnectionData connectionData0, CAMShapeTool camshapeTool0, CAMShapeTool camshapeTool1)
         {
             ArgumentNullException.ThrowIfNull(connectionData0);
-            LineTool connectionLine = connectionData0.ConnectionLine1;
-            LineTool connectionLine2 = connectionData0.ConnectionLine2;
+            LineTool? connectionLine = connectionData0.ConnectionLine1;
+            LineTool? connectionLine2 = connectionData0.ConnectionLine2;
             if (connectionLine != null && connectionLine2 != null)
             {
                 ArgumentNullException.ThrowIfNull(camshapeTool0);
@@ -566,7 +566,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             else if (!camshapeTool_0.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
             {
-                camshapeTool_0.CAMShapeParam.ConnectionDataContainer.ParticipantCamShapes.ForEach(item =>
+                camshapeTool_0.CAMShapeParam.ConnectionDataContainer.RequireParticipantCamShapes().ForEach(item =>
                 {
                     _ = list_0.Remove(item);
                 });

@@ -1019,7 +1019,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 CAMShapeTool cAMShapeTool = list_0[i];
                 List<CAMShapeTool> list = [cAMShapeTool];
                 KeyValuePair<SinglePartInfo, int> keyValuePair = PartPanelHelper.GetSinglePartInfosFromCamShapes(list, wpfcamCanvas_0).ToList().FirstOrDefault();
-                dictionary.Add(cAMShapeTool.UniqueID, keyValuePair.Key.Part.Id);
+                dictionary.Add(cAMShapeTool.UniqueID, keyValuePair.Key.RequirePart().Id);
             }
             return dictionary;
         }
@@ -1226,7 +1226,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
         private static TimeSpan Smethod22(double double_2, ConnectedPartInfo connectedPartInfo_0)
         {
             TimeSpan result = TimeSpan.Zero;
-            foreach (KeyValuePair<IPartInfo, int> parentPart in connectedPartInfo_0.ParentParts)
+            foreach (KeyValuePair<IPartInfo, int> parentPart in connectedPartInfo_0.RequireParentParts())
             {
                 if (parentPart.Key is SinglePartInfo singlePart)
                 {
@@ -1243,7 +1243,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
         private static TimeSpan Smethod23(double double_2, ConnectedPartInfo connectedPartInfo_0, List<LeadPoint> list_0)
         {
             TimeSpan result = TimeSpan.Zero;
-            List<CAMShapeTool> list_1 = [.. connectedPartInfo_0.ParentParts.Keys.OfType<SinglePartInfo>().Select(part => part.RealPart).OfType<CAMShapeTool>()];
+            List<CAMShapeTool> list_1 = [.. connectedPartInfo_0.RequireParentParts().Keys.OfType<SinglePartInfo>().Select(part => part.RealPart).OfType<CAMShapeTool>()];
             for (int num = 0; num < list_0.Count; num++)
             {
                 LeadPoint leadPoint = list_0[num];
@@ -1578,7 +1578,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 connectedPartInfoFromSinglePart.ForEach(connectedPartInfo_0 =>
                 {
                     list_0.AddRange([.. from leadPoint_0 in toolPath_0.Skip(1).ToList()
-                                     where leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().Id == connectedPartInfo_0.Part.Id
+                                     where leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().Id == connectedPartInfo_0.RequirePart().Id
                                      select leadPoint_0]);
                 });
                 if (list_0.Count == 0)

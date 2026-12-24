@@ -24,25 +24,25 @@ namespace SteelsCAM.CadCam.CAM.Parts
         private int _nestedParts;
 
         [ProtoMember(5)]
-        private string _title;
+        private string? _title;
 
         [ProtoMember(6)]
-        private string _drawingFillColor;
+        private string? _drawingFillColor;
 
         [ProtoMember(7)]
-        private string _data;
+        private string? _data;
 
         [ProtoMember(8)]
         private string? _backgroundString;
 
         [ProtoMember(9, AsReference = true)]
-        private IDrawObject _part;
+        private IDrawObject? _part;
 
         [ProtoMember(10)]
-        private Dictionary<IPartInfo, int> _parentParts;
+        private Dictionary<IPartInfo, int>? _parentParts;
 
         [ProtoMember(11, AsReference = true)]
-        private HashSet<IPartInfo> _dependentParts;
+        private HashSet<IPartInfo>? _dependentParts;
 
         public virtual List<IDrawObject>? PreviewParts => null;
 
@@ -83,7 +83,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
             }
         }
 
-        public virtual string Title
+        public virtual string? Title
         {
             get => _title;
             set
@@ -93,7 +93,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
             }
         }
 
-        public virtual string DrawingFillColor
+        public virtual string? DrawingFillColor
         {
             get => _drawingFillColor;
             set
@@ -103,7 +103,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
             }
         }
 
-        public virtual string Data
+        public virtual string? Data
         {
             get => _data;
             set
@@ -118,7 +118,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
             get => _backgroundString; set => _backgroundString = value;
         }
 
-        public virtual IDrawObject Part
+        public virtual IDrawObject? Part
         {
             get => _part;
             set
@@ -128,7 +128,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
             }
         }
 
-        public virtual Dictionary<IPartInfo, int> ParentParts
+        public virtual Dictionary<IPartInfo, int>? ParentParts
         {
             get => _parentParts;
             set
@@ -138,7 +138,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
             }
         }
 
-        public virtual HashSet<IPartInfo> DependentParts
+        public virtual HashSet<IPartInfo>? DependentParts
         {
             get => _dependentParts;
             set

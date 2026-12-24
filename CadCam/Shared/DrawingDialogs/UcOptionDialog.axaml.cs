@@ -73,7 +73,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
             public event PropertyChangedEventHandler? PropertyChanged;
 
-            public string Note
+            public string? Note
             {
                 get => ExtraInfo.Note;
                 set
@@ -88,7 +88,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
             }
 
-            public string Note1
+            public string? Note1
             {
                 get => ExtraInfo.Note1;
                 set

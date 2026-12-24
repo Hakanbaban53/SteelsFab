@@ -11,9 +11,9 @@ namespace SteelsCAM.CadCam.CAM.Parts
     public class GroupedPartInfo : BasePartInfo
     {
         [ProtoMember(1, AsReference = true)]
-        private List<IDrawObject> _parts;
+        private List<IDrawObject>? _parts;
 
-        public List<IDrawObject> Parts
+        public List<IDrawObject>? Parts
         {
             get => _parts;
             set
@@ -24,7 +24,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
             }
         }
 
-        public override List<IDrawObject> PreviewParts => Parts;
+        public override List<IDrawObject>? PreviewParts => Parts;
 
         public GroupedPartInfo()
         {
@@ -54,10 +54,15 @@ namespace SteelsCAM.CadCam.CAM.Parts
             }
         }
 
+        internal List<IDrawObject> RequireParts()
+        {
+            return Parts ?? throw new InvalidOperationException("The group has no parts.");
+        }
+
         public override void UpdateNestedPartQuantity(int quantity, int sheetRepeatCount)
         {
             base.UpdateNestedPartQuantity(quantity, sheetRepeatCount);
-            foreach (KeyValuePair<IPartInfo, int> parentPart in ParentParts)
+            foreach (KeyValuePair<IPartInfo, int> parentPart in this.RequireParentParts())
             {
                 parentPart.Key.UpdateNestedPartQuantity(quantity * parentPart.Value, sheetRepeatCount);
             }
@@ -67,7 +72,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
         public override void UpdateTotalPartsQuantity()
         {
             int num = 0;
-            foreach (KeyValuePair<IPartInfo, int> parentPart in ParentParts)
+            foreach (KeyValuePair<IPartInfo, int> parentPart in this.RequireParentParts())
             {
                 if (parentPart.Key != null)
                 {
@@ -85,7 +90,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
         public override void Inflect(int inflectQuantity)
         {
             base.Inflect(inflectQuantity);
-            foreach (KeyValuePair<IPartInfo, int> parentPart in ParentParts)
+            foreach (KeyValuePair<IPartInfo, int> parentPart in this.RequireParentParts())
             {
                 parentPart.Key.Inflect(inflectQuantity);
             }
@@ -95,7 +100,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
         {
             GroupedPartInfo groupedPartInfo = (GroupedPartInfo)base.Clone();
             groupedPartInfo.Parts = [];
-            groupedPartInfo.Parts.AddRange(Parts);
+            groupedPartInfo.Parts.AddRange(RequireParts());
             return groupedPartInfo;
         }
     }

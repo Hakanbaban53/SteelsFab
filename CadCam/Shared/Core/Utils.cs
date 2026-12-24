@@ -2,6 +2,7 @@ using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -186,7 +187,7 @@ namespace SteelsCAM.CadCam
             List<LeadPoint> source = [.. wpfcamCanvas_0.ToolPath.Where(leadPoint_0 => leadPoint_0 is not OriginLeadPoint)];
             List<LeadPoint> list_0 = [.. source.Where(leadPoint_0 => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint && autoOrderedCommonCutCloseShapeLeadPoint.IsSliceCut)];
             List<LeadPoint> source2 = [.. source.Where(leadPoint_0 => !list_0.Contains(leadPoint_0) && leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().Id == camshapeTool_0.Id)];
-            CAMShapeTool? cAMShapeTool = ((wpfcamCanvas_0.PartsCollection.First(ipartInfo_0 => ipartInfo_0 is SinglePartInfo && ipartInfo_0.Part.FamilyId.ToString().Equals(camshapeTool_0.FamilyId.ToString(), StringComparison.Ordinal)) as SinglePartInfo) ?? throw new UnreachableException("Ordinal has no value.")).RealPart as CAMShapeTool;
+            CAMShapeTool? cAMShapeTool = ((wpfcamCanvas_0.PartsCollection.First(ipartInfo_0 => ipartInfo_0 is SinglePartInfo && ipartInfo_0.RequirePart().FamilyId.ToString().Equals(camshapeTool_0.FamilyId.ToString(), StringComparison.Ordinal)) as SinglePartInfo) ?? throw new UnreachableException("Ordinal has no value.")).RealPart as CAMShapeTool;
             List<CloseShapeTool> list =
             [
                 (cAMShapeTool ?? throw new UnreachableException("cAMShapeTool has no value.")).CAMShapeParam.RequireClosedShapeOuterLayer(),
@@ -352,7 +353,7 @@ namespace SteelsCAM.CadCam
                     {
                         continue;
                     }
-                    IPartInfo? partInfo = source.FirstOrDefault(ipartInfo_0 => ipartInfo_0.Part.Id == camshapeTool_2.Id);
+                    IPartInfo? partInfo = source.FirstOrDefault(ipartInfo_0 => ipartInfo_0.RequirePart().Id == camshapeTool_2.Id);
                     if (partInfo == null || partInfo.ParentParts == null)
                     {
                         continue;
@@ -383,7 +384,7 @@ namespace SteelsCAM.CadCam
                     {
                         ToolPath toolPath2 = wpfcamCanvas_0.ToolPath;
                         List<LeadPoint> source2 = [.. toolPath2.Where(leadPoint_0 => leadPoint_0 is not OriginLeadPoint && leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().UniqueID == camshapeTool_2.UniqueID)];
-                        CAMShapeTool? cAMShapeTool = ((wpfcamCanvas_0.PartsCollection.First(ipartInfo_0 => ipartInfo_0 is SinglePartInfo && ipartInfo_0.Part.FamilyId.ToString().Equals(camshapeTool_0.FamilyId.ToString(), StringComparison.Ordinal)) as SinglePartInfo) ?? throw new UnreachableException("Ordinal has no value.")).RealPart as CAMShapeTool;
+                        CAMShapeTool? cAMShapeTool = ((wpfcamCanvas_0.PartsCollection.First(ipartInfo_0 => ipartInfo_0 is SinglePartInfo && ipartInfo_0.RequirePart().FamilyId.ToString().Equals(camshapeTool_0.FamilyId.ToString(), StringComparison.Ordinal)) as SinglePartInfo) ?? throw new UnreachableException("Ordinal has no value.")).RealPart as CAMShapeTool;
                         List<CloseShapeTool> list4 =
                         [
                             (cAMShapeTool ?? throw new UnreachableException("cAMShapeTool has no value.")).CAMShapeParam.RequireClosedShapeOuterLayer(),
@@ -562,9 +563,9 @@ namespace SteelsCAM.CadCam
                 {
                     foreach (IPartInfo item in list)
                     {
-                        foreach (IPartInfo item2 in item.ParentParts.Keys.ToList())
+                        foreach (IPartInfo item2 in item.RequireParentParts().Keys.ToList())
                         {
-                            if (item2 is SinglePartInfo singlePartInfo && singlePartInfo.Part.Id == camshapeTool_0.Id)
+                            if (item2 is SinglePartInfo singlePartInfo && singlePartInfo.RequirePart().Id == camshapeTool_0.Id)
                             {
                                 list2.Add(item.Part as CAMShapeTool);
                             }
@@ -630,7 +631,7 @@ namespace SteelsCAM.CadCam
                 func = leadPoint_0 => leadPoint_0 is not OriginLeadPoint && leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().UniqueID == camshapeTool_0.UniqueID;
                 if (toolPath.Any(func))
                 {
-                    IPartInfo? partInfo = source.FirstOrDefault(ipartInfo_0 => ipartInfo_0.Part.Id == camshapeTool_0.Id);
+                    IPartInfo? partInfo = source.FirstOrDefault(ipartInfo_0 => ipartInfo_0.RequirePart().Id == camshapeTool_0.Id);
                     if (partInfo != null && partInfo.ParentParts != null && partInfo.ParentParts.Count > 0)
                     {
                         int_0 += partInfo.ParentParts.FirstOrDefault().Value;
@@ -665,14 +666,14 @@ namespace SteelsCAM.CadCam
                     {
                         continue;
                     }
-                    IPartInfo? partInfo = source.FirstOrDefault(ipartInfo_0 => ipartInfo_0.Part.Id == camshapeTool_2.Id);
+                    IPartInfo? partInfo = source.FirstOrDefault(ipartInfo_0 => ipartInfo_0.RequirePart().Id == camshapeTool_2.Id);
                     if (partInfo == null || partInfo.ParentParts == null)
                     {
                         continue;
                     }
                     foreach (IPartInfo item in partInfo.ParentParts.Keys.ToList())
                     {
-                        if (item.Part.Id == camshapeTool_0.Id)
+                        if (item.RequirePart().Id == camshapeTool_0.Id)
                         {
                             int_0 += partInfo.ParentParts[item];
                         }
@@ -798,7 +799,8 @@ namespace SteelsCAM.CadCam
             return num;
         }
 
-        public static string WrapLargeWord(string string0, int int0)
+        [return: NotNullIfNotNull(nameof(string0))]
+        public static string? WrapLargeWord(string? string0, int int0)
         {
             if (string.IsNullOrEmpty(string0))
             {
@@ -858,7 +860,7 @@ namespace SteelsCAM.CadCam
             return num + 1;
         }
 
-        public static bool IsStringASCII(string string0)
+        public static bool IsStringASCII([NotNullWhen(true)] string? string0)
         {
             if (string.IsNullOrEmpty(string0))
             {

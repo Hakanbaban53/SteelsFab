@@ -1223,8 +1223,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 unitPoint = new UnitPoint(cAMShapeTool.CurrentLocation.Location);
             }
             unitPoint0 -= unitPoint;
-            List<CommonCutType> list2 = Class1542.Smethod_9(commonCutPartInfo.CommonCutTypes);
-            RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list2.Select(commonCutType_0 => commonCutType_0.ModifiedShape).ToList());
+            List<CommonCutType> list2 = Class1542.Smethod_9(commonCutPartInfo.RequireCommonCutTypes());
+            RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list2.Select(commonCutType_0 => commonCutType_0.RequireModifiedShape()).ToList());
             UnitPoint unitPoint_2 = new UnitPoint(0.0, 0.0) - new UnitPoint(boundingRectangle.Location);
             if (!unitPoint_2.IsZero)
             {
@@ -3214,7 +3214,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     {
                                         if (item.Key != null)
                                         {
-                                            autoOrderedCommonCutCloseShapeLeadPoint_0.PartQtyDetails.Add(item.Key.Part.Id, item.Value);
+                                            autoOrderedCommonCutCloseShapeLeadPoint_0.PartQtyDetails.Add(item.Key.RequirePart().Id, item.Value);
                                         }
                                     }
                                     list10.ForEach(cAMShapeTool =>
@@ -3893,7 +3893,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     {
                                         if (item.Key != null)
                                         {
-                                            autoOrderedCommonCutCloseShapeLeadPoint_0.PartQtyDetails.Add(item.Key.Part.Id, item.Value);
+                                            autoOrderedCommonCutCloseShapeLeadPoint_0.PartQtyDetails.Add(item.Key.RequirePart().Id, item.Value);
                                         }
                                     }
                                     list7.ForEach(cAMShapeTool =>

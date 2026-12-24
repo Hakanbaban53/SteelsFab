@@ -30,8 +30,8 @@ namespace SteelsCAM.CadCam.CAM.Parts
         {
             RotatedCommonCut rotatedCommonCut = new()
             {
-                ModifiedShape = (CAMShapeTool)ModifiedShape.Clone(),
-                OriginalShape = (CAMShapeTool)OriginalShape.Clone(),
+                ModifiedShape = (CAMShapeTool)RequireModifiedShape().Clone(),
+                OriginalShape = (CAMShapeTool)RequireOriginalShape().Clone(),
                 RefPoint = RefPoint,
                 Angle = Angle
             };
