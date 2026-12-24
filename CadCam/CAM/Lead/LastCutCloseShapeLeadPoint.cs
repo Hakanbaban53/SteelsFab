@@ -60,7 +60,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         private List<NestedList<IDrawObject>>? storedBottomContours;
 
         [ProtoBeforeSerialization]
-        private void CaptureContours()
+        internal void CaptureContours()
         {
             storedTopContours = TopLeadPointsObjectsCollection?.Select(contour => new NestedList<IDrawObject>(contour)).ToList();
             storedSideContours = SideLeadPointsObjectsCollection?.Select(contour => new NestedList<IDrawObject>(contour)).ToList();
@@ -68,7 +68,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         [ProtoAfterDeserialization]
-        private void RestoreContours()
+        internal void RestoreContours()
         {
             TopLeadPointsObjectsCollection = storedTopContours?.ConvertAll(contour => contour.List ?? []) ?? [];
             storedTopContours = null;
