@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         }
 
         [field: CompilerGenerated]
-        private object InputParam
+        private object? InputParam
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -119,7 +119,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("MARKING_OUT_OF_SHAPE"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                     return;
                 }
-                TextToolInputData textToolInputData = (TextToolInputData)InputParam;
+                TextToolInputData textToolInputData = (TextToolInputData)(InputParam ?? throw new UnreachableException("InputParam has no value."));
                 textToolInputData.XLocation = num;
                 textToolInputData.YLocation = num2;
                 textToolInputData.IsPickLocationPoint = false;
@@ -136,7 +136,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                     else
                     {
-                        Method_1(CurrentCanvas as CamCanvas);
+                        Method_1((CamCanvas)CurrentCanvas);
                     }
                 }
             }
@@ -168,7 +168,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
             Method16();
-            if (!await EditTextSettings(InputParam).ConfigureAwait(true))
+            if (!await EditTextSettings(InputParam ?? throw new UnreachableException("InputParam has no value.")).ConfigureAwait(true))
             {
                 return;
             }
@@ -182,7 +182,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             else if (!((TextToolInputData)InputParam).IsPickLocationPoint)
             {
-                Method_1(CurrentCanvas as CamCanvas);
+                Method_1((CamCanvas)CurrentCanvas);
             }
         }
 
@@ -202,7 +202,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 return;
             }
             MarkingFailtype markingFailtype_ = MarkingFailtype.None;
-            List<CloseShapeTool> list_ = [];
+            List<CloseShapeTool>? list_ = [];
             UnitPoint unitPoint_ = new(textToolInputData.XLocation, textToolInputData.YLocation);
             CommonEnums.ApplyOperationMode mode = await ((CamCanvas)CurrentCanvas).SelectPartScope(ApplyOperationMode).ConfigureAwait(true);
             if (mode == CommonEnums.ApplyOperationMode.Cancel)
@@ -423,7 +423,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             return Smethod0(camshapeTool_0, rectangleLight_0, rectangleLight_1, out markingFailtype_0);
         }
 
-        private bool Method7(CAMShapeTool camshapeTool_0, UnitPoint unitPoint_1, out MarkingFailtype markingFailtype_0, out List<CloseShapeTool> list_0)
+        private bool Method7(CAMShapeTool camshapeTool_0, UnitPoint unitPoint_1, out MarkingFailtype markingFailtype_0, out List<CloseShapeTool>? list_0)
         {
             list_0 = [];
             markingFailtype_0 = MarkingFailtype.None;
@@ -777,7 +777,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private void Method18(UnitPoint unitPoint_1)
         {
-            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
             TextMarkTool? textMarkTool = Method19(wPFCamCanvas, unitPoint_1);
             if (textMarkTool == null)
             {

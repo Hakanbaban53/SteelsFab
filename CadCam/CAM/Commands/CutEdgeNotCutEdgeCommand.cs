@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -390,7 +391,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                                        select lineTool_1];
                             if (list6 != null && list6.Count > 0)
                             {
-                                LineParameter? line = drawObject.ShapeParam as LineParameter;
+                                LineParameter line = drawObject.ShapeParam as LineParameter ?? throw new UnreachableException("ShapeParam has no value.");
                                 for (int num3 = 0; num3 < list6.Count; num3++)
                                 {
                                     LineTool lineTool = list6[num3];

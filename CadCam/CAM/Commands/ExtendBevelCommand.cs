@@ -59,8 +59,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 return;
             }
             CamShape = cAMShapeTool;
-            CamCanvas? wpfcamCanvas_ = CurrentCanvas as CamCanvas;
-            Method3(wpfcamCanvas_, cAMShapeTool, mousePoint);
+            Method3(CurrentCanvas, cAMShapeTool, mousePoint);
             if (!Method2())
             {
                 SecondObject = null;
@@ -130,29 +129,30 @@ namespace SteelsCAM.CadCam.CAM.Commands
             return true;
         }
 
-        private void Method3(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_1, UnitPoint unitPoint_1)
+        private void Method3(CommonCanvas wpfcommonCanvas_0, CAMShapeTool camshapeTool_1, UnitPoint unitPoint_1)
         {
-            if ((camshapeTool_1.CAMShapeParam.RequireClosedShapeOuterLayer().TopBevelCloseShape != null && Method4(wpfcamCanvas_0, camshapeTool_1.CAMShapeParam.RequireClosedShapeOuterLayer().TopBevelCloseShape, unitPoint_1, BevelCuttingType.Top)) || (camshapeTool_1.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape != null && Method4(wpfcamCanvas_0, camshapeTool_1.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape, unitPoint_1, BevelCuttingType.Bottom)))
+            CloseShapeTool closedShapeOuterLayer = camshapeTool_1.CAMShapeParam.RequireClosedShapeOuterLayer();
+            if ((closedShapeOuterLayer.TopBevelCloseShape != null && Method4(wpfcommonCanvas_0, closedShapeOuterLayer.TopBevelCloseShape, unitPoint_1, BevelCuttingType.Top)) || (closedShapeOuterLayer.BottomBevelCloseShape != null && Method4(wpfcommonCanvas_0, closedShapeOuterLayer.BottomBevelCloseShape, unitPoint_1, BevelCuttingType.Bottom)))
             {
                 return;
             }
             foreach (CloseShapeTool closedShapeInnerObject in camshapeTool_1.CAMShapeParam.ClosedShapeInnerObjects)
             {
-                if ((closedShapeInnerObject.TopBevelCloseShape != null && Method4(wpfcamCanvas_0, closedShapeInnerObject.TopBevelCloseShape, unitPoint_1, BevelCuttingType.Top)) || (closedShapeInnerObject.BottomBevelCloseShape != null && Method4(wpfcamCanvas_0, closedShapeInnerObject.BottomBevelCloseShape, unitPoint_1, BevelCuttingType.Bottom)))
+                if ((closedShapeInnerObject.TopBevelCloseShape != null && Method4(wpfcommonCanvas_0, closedShapeInnerObject.TopBevelCloseShape, unitPoint_1, BevelCuttingType.Top)) || (closedShapeInnerObject.BottomBevelCloseShape != null && Method4(wpfcommonCanvas_0, closedShapeInnerObject.BottomBevelCloseShape, unitPoint_1, BevelCuttingType.Bottom)))
                 {
                     break;
                 }
             }
         }
 
-        private bool Method4(CamCanvas wpfcamCanvas_0, CloseShapeTool closeShapeTool_1, UnitPoint unitPoint_1, BevelCuttingType bevelCuttingType_0)
+        private bool Method4(CommonCanvas wpfcommonCanvas_0, CloseShapeTool closeShapeTool_1, UnitPoint unitPoint_1, BevelCuttingType bevelCuttingType_0)
         {
             UnitPoint unitPoint_2 = UnitPoint.Empty;
             UnitPoint unitPoint_3 = UnitPoint.Empty;
             bool bool_ = false;
             foreach (IDrawObject drawingObject in closeShapeTool_1.CloseShapeParam.DrawingObjects)
             {
-                if (drawingObject.ObjectType != CommonEnums.eShape.Circle && drawingObject.PointInObject(wpfcamCanvas_0, unitPoint_1))
+                if (drawingObject.ObjectType != CommonEnums.eShape.Circle && drawingObject.PointInObject(wpfcommonCanvas_0, unitPoint_1))
                 {
                     Method5(drawingObject, unitPoint_1, ref unitPoint_2, ref unitPoint_3, ref bool_);
                     if (FirstObject == null)
