@@ -31,7 +31,7 @@ namespace SteelsCAM.Pipe.Editors
             grid.Children.Add(control);
         }
 
-        internal static Control SectionHeader(string title, Func<Task> showDiagram)
+        internal static Control SectionHeader(string title, Func<Task>? showDiagram)
         {
             Grid header = new() { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Margin = new Thickness(0, 0, 0, 5) };
             TextBlock heading = new()

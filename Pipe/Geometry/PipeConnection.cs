@@ -65,6 +65,8 @@ namespace SteelsCAM.Pipe.Geometry
             };
         }
 
+        private static readonly int[] BranchAngles = [7, 12, 17];
+
         internal static PipeDrawingResult Calculate(Template template, double[] values)
         {
             PipeDrawingResult? failure = null;
@@ -88,7 +90,7 @@ namespace SteelsCAM.Pipe.Geometry
                     || !Check(lengths[i], values[lengths[i]] >= 0.001,
                         PipeText("LengthMustBeAtLeast0")))
                 {
-                    return failure;
+                    return failure!;
                 }
             }
             if (!Check(5, values[5] >= 0 && values[5] <= values[3],
@@ -96,13 +98,13 @@ namespace SteelsCAM.Pipe.Geometry
                 || !Check(7, values[7] >= 0.01 && values[7] < values[12] && values[12] < values[17] && values[17] <= 179.99,
                     PipeText("EnterAnglesInOrder0B1")))
             {
-                return failure;
+                return failure!;
             }
 
             if (template == Template.Radial && !Check(6, values[6] is >= 12 and <= 1440 && values[6] == Math.Truncate(values[6]),
                 PipeText("EnterAWholeNumberBetween12")))
             {
-                return failure;
+                return failure!;
             }
 
             if (HasSecondary(template) && (!Check(6, values[6] >= 0.001, PipeText("TheBDimensionMustBePositive"))
@@ -110,11 +112,11 @@ namespace SteelsCAM.Pipe.Geometry
                     PipeText("BWallThicknessMustBeSmaller"))
                 || !Check(16, values[16] >= 0.001, PipeText("BLengthMustBePositive"))
                 || !Check(22, values[22] >= 0, PipeText("K2MustBeNonnegative"))
-                || !Check(21, Math.Abs(values[21]) < 90 && new[] { 7, 12, 17 }.All(i =>
+                || !Check(21, Math.Abs(values[21]) < 90 && BranchAngles.All(i =>
                     Math.Abs(values[i] - values[21]) is >= 0.01 and <= 179.99),
                     PipeText("TheBAngleCannotBeParallel"))))
             {
-                return failure;
+                return failure!;
             }
 
             Vector3 axis = MainAxis(template);
@@ -130,7 +132,7 @@ namespace SteelsCAM.Pipe.Geometry
                 if (!Check(lengths[index], values[lengths[index]] > minimum,
                     $"{PipeText("BranchLengthMustExtendBeyondThe")} ({Format(minimum)} mm)."))
                 {
-                    return failure;
+                    return failure!;
                 }
             }
 
@@ -158,6 +160,8 @@ namespace SteelsCAM.Pipe.Geometry
                     PipeCalculations.CalculatePlaneConnection(values[1], values[3], values[5], values[10], values[9], values[8], values[7], values[15],
     values[14], values[13], values[12], values[20], values[19], values[18], values[17], values[21],
     lines[0], indices[0], lines[1], indices[1], lines[2], indices[2], lines[3], indices[3]);
+                    break;
+                default:
                     break;
             }
             PipeDevelopment[] drawings = [.. Enumerable.Range(0, lines.Length)

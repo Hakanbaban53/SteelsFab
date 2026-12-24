@@ -20,7 +20,7 @@ namespace SteelsCAM.Pipe.Diagrams
         private const int DiagramHeight = 250;
         private const int RasterScale = 2;
         private PipeConnection.Template template;
-        private PipePreviewPart[] model;
+        private PipePreviewPart[]? model;
         private (Vector3 Right, Vector3 Up, Vector3 Eye) camera;
         private Matrix4x4 projection;
         private readonly Image illustration = new()
@@ -140,7 +140,7 @@ namespace SteelsCAM.Pipe.Diagrams
                 Point mark = end + (outward * 16);
                 if (secondary)
                 {
-                    PipePreviewPart pipe = model.Single(part => part.SelectionKey == branch + 1);
+                    PipePreviewPart pipe = model!.Single(part => part.SelectionKey == branch + 1);
                     Vector3[] rim = pipe.RimLoops(includeInnerRims: false).Last();
                     Vector3 join = rim.Aggregate(Vector3.Zero, (sum, point) => sum + point) / rim.Length;
                     mark = Screen(join * .66f) + new Vector(branch == 2 ? -19 : 19, 5);

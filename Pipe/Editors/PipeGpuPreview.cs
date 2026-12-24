@@ -20,7 +20,7 @@ namespace SteelsCAM.Pipe.Editors
         {
             internal readonly int Material = source.MaterialIndex;
             internal readonly int SelectionKey = source.SelectionKey;
-            internal readonly (SceneMesh Exterior, SceneMesh Interior) Shell = MakeShell(source);
+            internal readonly (SceneMesh? Exterior, SceneMesh? Interior) Shell = MakeShell(source);
             internal readonly SceneSegments Rims = RimsAndOpenings(source, false);
             internal readonly SceneSegments AllRims = RimsAndOpenings(source, true);
             internal readonly SceneSegments Wire = new(Endpoints(source.WireSegments()));
@@ -98,7 +98,7 @@ namespace SteelsCAM.Pipe.Editors
                 }
             }
 
-            void AddSurface(SceneMesh mesh, RasterColor color, float brightness)
+            void AddSurface(SceneMesh? mesh, RasterColor color, float brightness)
             {
                 if (mesh == null)
                 {
@@ -110,7 +110,7 @@ namespace SteelsCAM.Pipe.Editors
             }
         }
 
-        private static (SceneMesh Exterior, SceneMesh Interior) MakeShell(PipePreviewPart part)
+        private static (SceneMesh? Exterior, SceneMesh? Interior) MakeShell(PipePreviewPart part)
         {
             List<PipeSurfaceQuad> exterior = [];
             List<PipeSurfaceQuad> interior = [];
@@ -121,7 +121,7 @@ namespace SteelsCAM.Pipe.Editors
 
             return (Mesh(exterior), Mesh(interior));
 
-            static SceneMesh Mesh(List<PipeSurfaceQuad> quads)
+            static SceneMesh? Mesh(List<PipeSurfaceQuad> quads)
             {
                 if (quads.Count == 0)
                 {

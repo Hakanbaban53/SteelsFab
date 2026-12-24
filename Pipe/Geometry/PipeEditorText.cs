@@ -6,7 +6,7 @@ namespace SteelsCAM.Pipe.Geometry
     {
         internal static string PipeText(string key)
         {
-            return Localization.LocalizedText.Get("Pipe." + key);
+            return Localization.LocalizedText.GetRequired("Pipe." + key);
         }
 
         internal static bool IsFinite(double value)
@@ -14,11 +14,11 @@ namespace SteelsCAM.Pipe.Geometry
             return !double.IsNaN(value) && !double.IsInfinity(value);
         }
 
-        internal static bool TryNumber(string text, out double value)
+        internal static bool TryNumber(string? text, out double value)
         {
             // The host keeps CurrentCulture invariant for the legacy calculators.
             // Dimension fields use the display language and never accept grouped numbers.
-            if ((double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentUICulture, out value)
+            if ((double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentUICulture.NumberFormat, out value)
                 || double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out value)
                 || double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out value)) && IsFinite(value))
             {
@@ -31,7 +31,7 @@ namespace SteelsCAM.Pipe.Geometry
 
         internal static string Format(double value)
         {
-            return value.ToString("0.###", CultureInfo.CurrentUICulture);
+            return value.ToString("0.###", CultureInfo.CurrentUICulture.NumberFormat);
         }
     }
 }

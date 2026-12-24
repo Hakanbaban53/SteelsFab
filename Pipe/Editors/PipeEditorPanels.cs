@@ -1,4 +1,3 @@
-using SteelsCAM.Pipe.Geometry;
 using System;
 using System.Globalization;
 using Avalonia;
@@ -146,7 +145,7 @@ namespace SteelsCAM.Pipe.Editors
             Reflow();
             _ = close.Focus();
 
-            void OnBack(object sender, RoutedEventArgs e)
+            void OnBack(object? sender, RoutedEventArgs e)
             {
                 if (!IsEffectivelyVisible)
                 {
@@ -157,7 +156,7 @@ namespace SteelsCAM.Pipe.Editors
                 CloseDiagram(restoreFocus: true);
             }
 
-            void OnDetached(object sender, VisualTreeAttachmentEventArgs e)
+            void OnDetached(object? sender, VisualTreeAttachmentEventArgs e)
             {
                 CloseDiagram(restoreFocus: false);
             }
@@ -166,7 +165,11 @@ namespace SteelsCAM.Pipe.Editors
             {
                 topLevel.BackRequested -= OnBack;
                 DetachedFromVisualTree -= OnDetached;
-                _ = Children.Remove(diagramPage);
+                if (diagramPage != null)
+                {
+                    _ = Children.Remove(diagramPage);
+                }
+
                 diagramPage = null;
                 Reflow();
                 if (restoreFocus)

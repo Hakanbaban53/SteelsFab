@@ -14,7 +14,7 @@ using static SteelsCAM.Pipe.Geometry.PipeEditorText;
 
 namespace SteelsCAM.Pipe.Editors
 {
-    internal sealed class cizimFrm : UserControl, IDisposable
+    internal sealed class DrawingEditor : UserControl, IDisposable
     {
         private readonly int secim;
         private readonly Func<PipeBranchEditor, Task> editBranches;
@@ -26,7 +26,7 @@ namespace SteelsCAM.Pipe.Editors
         private ArrayList radialPipeList = [];
         private readonly ArrayList expertPipeList = [];
 
-        internal cizimFrm(int sec, Func<PipeBranchEditor, Task> editBranches)
+        internal DrawingEditor(int sec, Func<PipeBranchEditor, Task> editBranches)
         {
             secim = sec;
             this.editBranches = editBranches;
@@ -41,7 +41,7 @@ namespace SteelsCAM.Pipe.Editors
             }
 
             BuildEditor();
-            button1_Click(this, new RoutedEventArgs());
+            Calculate_Click(this, new RoutedEventArgs());
         }
 
         private void BuildEditor()
@@ -77,14 +77,14 @@ namespace SteelsCAM.Pipe.Editors
             }
 
             WrapPanel toolbar = new();
-            Button calculate = PipeEditorLayout.Button(PipeText("Calculate"), button1_Click, primary: true);
+            Button calculate = PipeEditorLayout.Button(PipeText("Calculate"), Calculate_Click, primary: true);
             calculate.Name = "CalculateDevelopment";
             calculate.IsDefault = true;
             AutomationProperties.SetAutomationId(calculate, calculate.Name);
             toolbar.Children.Add(calculate);
             if (secim == 9)
             {
-                toolbar.Children.Add(PipeEditorLayout.Button(PipeText("EditBranches"), button7_Click));
+                toolbar.Children.Add(PipeEditorLayout.Button(PipeText("EditBranches"), EditBranches_Click));
             }
 
             parameters.Children.Add(toolbar);
@@ -125,7 +125,7 @@ namespace SteelsCAM.Pipe.Editors
             };
         }
 
-        private void button1_Click(object sender, RoutedEventArgs e)
+        private void Calculate_Click(object? sender, RoutedEventArgs e)
         {
             double[] values = new double[17];
             foreach ((int index, TextBox field) in parameterFields)
@@ -138,7 +138,7 @@ namespace SteelsCAM.Pipe.Editors
             }
 
             PipeDrawingResult result = PipeDrawing.Calculate(secim, values, radialPipeList, expertPipeList);
-            if (result.Error != null)
+            if (!result.Succeeded)
             {
                 ShowInputError(parameterFields.GetValueOrDefault(result.ErrorField), result.Error);
                 return;
@@ -194,7 +194,7 @@ namespace SteelsCAM.Pipe.Editors
                 field.Text = Format(draft.Values[index]);
             }
             radialPipeList = new ArrayList(draft.Branches.Select(CloneBranch).ToArray());
-            button1_Click(this, new RoutedEventArgs());
+            Calculate_Click(this, new RoutedEventArgs());
             return !development.IsOutdated;
         }
 
@@ -203,7 +203,7 @@ namespace SteelsCAM.Pipe.Editors
             return new(branch.B, branch.C, branch.D, branch.Vz, branch.Ang) { indexNo = branch.indexNo };
         }
 
-        private void ShowInputError(TextBox field, string message)
+        private void ShowInputError(TextBox? field, string message)
         {
             development.SetOutdated(true);
             feedback.Text = message.Trim();
@@ -211,7 +211,7 @@ namespace SteelsCAM.Pipe.Editors
             field?.SelectAll();
         }
 
-        private async void button7_Click(object sender, RoutedEventArgs e)
+        private async void EditBranches_Click(object? sender, RoutedEventArgs e)
         {
             PipeBranchEditor editor = new(radialPipeList.Cast<VesselRadialPipes>());
             await editBranches(editor).ConfigureAwait(true);
@@ -222,7 +222,7 @@ namespace SteelsCAM.Pipe.Editors
 
             radialPipeList = new ArrayList(branches);
             development.SetOutdated(true);
-            button1_Click(sender, e);
+            Calculate_Click(sender, e);
         }
 
         public void Dispose()

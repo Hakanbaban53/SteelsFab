@@ -16,7 +16,7 @@ namespace SteelsCAM.Pipe.Editors
     internal sealed class PipeDevelopmentView : Control
     {
         private static readonly Cursor PanCursor = new(StandardCursorType.SizeAll);
-        private PipeDevelopment drawing;
+        private PipeDevelopment? drawing;
         private Vector pan;
         private double zoom = 1;
         private readonly TwoFingerGesture touchGesture = new();
@@ -39,7 +39,7 @@ namespace SteelsCAM.Pipe.Editors
             ActualThemeVariantChanged += (_, _) => InvalidateVisual();
         }
 
-        internal PipeDevelopment Drawing
+        internal PipeDevelopment? Drawing
         {
             get => drawing;
             set
@@ -64,9 +64,10 @@ namespace SteelsCAM.Pipe.Editors
 
         private double DrawingScale(Size size)
         {
+            PipeDevelopment shown = drawing ?? throw new InvalidOperationException("There is no development to scale.");
             double padding = Math.Min(32, Math.Min(size.Width, size.Height) * 0.2);
-            double scaleX = drawing.Width > 0 ? Math.Max(1, size.Width - (padding * 2)) / drawing.Width : double.PositiveInfinity;
-            double scaleY = drawing.Height > 0 ? Math.Max(1, size.Height - (padding * 2)) / drawing.Height : double.PositiveInfinity;
+            double scaleX = shown.Width > 0 ? Math.Max(1, size.Width - (padding * 2)) / shown.Width : double.PositiveInfinity;
+            double scaleY = shown.Height > 0 ? Math.Max(1, size.Height - (padding * 2)) / shown.Height : double.PositiveInfinity;
             return Math.Min(scaleX, scaleY) * zoom;
         }
 
@@ -327,18 +328,37 @@ namespace SteelsCAM.Pipe.Editors
                 return;
             }
 
-            switch (e.Key)
+            if (e.Key == Key.Home)
             {
-                case Key.Home: Fit(); break;
-                case Key.Left: Shift(18, 0); break;
-                case Key.Right: Shift(-18, 0); break;
-                case Key.Up: Shift(0, 18); break;
-                case Key.Down: Shift(0, -18); break;
-                case Key.Add:
-                case Key.OemPlus: ZoomBy(1.18); break;
-                case Key.Subtract:
-                case Key.OemMinus: ZoomBy(1 / 1.18); break;
-                default: return;
+                Fit();
+            }
+            else if (e.Key == Key.Left)
+            {
+                Shift(18, 0);
+            }
+            else if (e.Key == Key.Right)
+            {
+                Shift(-18, 0);
+            }
+            else if (e.Key == Key.Up)
+            {
+                Shift(0, 18);
+            }
+            else if (e.Key == Key.Down)
+            {
+                Shift(0, -18);
+            }
+            else if (e.Key is Key.Add or Key.OemPlus)
+            {
+                ZoomBy(1.18);
+            }
+            else if (e.Key is Key.Subtract or Key.OemMinus)
+            {
+                ZoomBy(1 / 1.18);
+            }
+            else
+            {
+                return;
             }
             e.Handled = true;
         }

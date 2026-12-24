@@ -17,8 +17,8 @@ namespace SteelsCAM.Pipe.Editors
     internal sealed partial class PipeDevelopmentPane : UserControl
     {
         private IReadOnlyList<PipeDevelopment> drawings = [];
-        private string detail;
-        private string unavailablePart;
+        private string? detail;
+        private string? unavailablePart;
         private bool updatingPieces;
         private bool exporting;
 
@@ -79,7 +79,7 @@ namespace SteelsCAM.Pipe.Editors
             Resources["PipePaneMuted"] = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Muted));
         }
 
-        internal event Action<int> SelectedPartChanged;
+        internal event Action<int>? SelectedPartChanged;
 
         internal bool IsOutdated { get; private set; }
 
@@ -196,7 +196,7 @@ namespace SteelsCAM.Pipe.Editors
             }
         }
 
-        internal event Action<bool> DraftStateChanged;
+        internal event Action<bool>? DraftStateChanged;
         internal void SetOutdated(bool value)
         {
             if (IsOutdated == value)

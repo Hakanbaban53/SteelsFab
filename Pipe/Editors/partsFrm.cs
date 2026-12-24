@@ -20,7 +20,7 @@ namespace SteelsCAM.Pipe.Editors
         private PipeCatalogCard[] results = [];
         private int displayedColumns;
 
-        internal event Action<PipeCatalogTemplate> OpenEditor;
+        internal event Action<PipeCatalogTemplate>? OpenEditor;
 
         public PipeTemplateCatalog()
         {
@@ -154,7 +154,7 @@ namespace SteelsCAM.Pipe.Editors
 
     internal sealed class PipeCatalogCard : Button
     {
-        private PipePreviewPart[] model;
+        private PipePreviewPart[]? model;
         private WriteableBitmap? light;
         private WriteableBitmap? dark;
 

@@ -14,7 +14,7 @@ namespace SteelsCAM.Pipe.Editors
     {
         public sealed class Page : INotifyPropertyChanged
         {
-            internal Page(UserControl editor, string title)
+            internal Page(UserControl? editor, string title)
             {
                 Editor = editor;
                 Title = title;
@@ -28,8 +28,8 @@ namespace SteelsCAM.Pipe.Editors
             public event PropertyChangedEventHandler? PropertyChanged;
             public string Title { get; }
             public bool HasDraft { get; private set; }
-            internal UserControl Editor { get; }
-            private PipeEditorPanels Panels => Editor?.Content as PipeEditorPanels;
+            internal UserControl? Editor { get; }
+            private PipeEditorPanels? Panels => Editor?.Content as PipeEditorPanels;
 
             private void UpdateDraftState(bool value)
             {
@@ -58,7 +58,7 @@ namespace SteelsCAM.Pipe.Editors
         private readonly Page catalogPage;
         private Page selectedPage;
 
-        public PipeWorkspace(string catalogText, Func<string>? selectDxfExportPath = null)
+        public PipeWorkspace(string catalogText, Func<string?>? selectDxfExportPath = null)
         {
             SelectDxfExportPath = selectDxfExportPath;
             HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Stretch;
@@ -68,15 +68,16 @@ namespace SteelsCAM.Pipe.Editors
             catalogView.OpenEditor += OpenTemplate;
             catalogPage = new Page(null, catalogText);
             pages.Add(catalogPage);
-            SelectedPage = catalogPage;
+            selectedPage = catalogPage;
+            Content = catalogView;
         }
 
         public new event PropertyChangedEventHandler? PropertyChanged;
         public ReadOnlyObservableCollection<Page> Pages { get; }
         public ReadOnlyObservableCollection<Page> Drawings { get; }
         public string CatalogTitle => catalogPage.Title;
-        internal Func<string> SelectDxfExportPath { get; }
-        internal Func<PipeBranchEditor, Task> PresentBranchEditor { get; set; }
+        internal Func<string?>? SelectDxfExportPath { get; }
+        internal Func<PipeBranchEditor, Task>? PresentBranchEditor { get; set; }
         internal Func<string, List<IDrawObject>, bool, Task>? TransferDevelopment { get; set; }
         public bool IsCatalogSelected => SelectedPage == catalogPage;
         public bool CanCloseSelectedPage => SelectedPage?.Editor != null;
@@ -91,7 +92,7 @@ namespace SteelsCAM.Pipe.Editors
 
             PipeDraft? draft = editor switch
             {
-                cizimFrm drawing => drawing.CreateDraft(),
+                DrawingEditor drawing => drawing.CreateDraft(),
                 PipeConnectionEditor connection => connection.CreateDraft(),
                 _ => null
             };
@@ -107,18 +108,16 @@ namespace SteelsCAM.Pipe.Editors
         internal bool OpenDraft(string path, string? title = null)
         {
             PipeDraft draft = PipeDraftFile.Load(path);
-            UserControl editor = draft.IsConnection
-                ? new PipeConnectionEditor((PipeConnection.Template)draft.Editor)
-                : new cizimFrm(draft.Editor, EditBranches);
+            UserControl editor = CreateEditor(draft.IsConnection ? (PipeConnection.Template)draft.Editor : null, draft.Editor);
             bool applied = editor switch
             {
-                cizimFrm drawing => drawing.ApplyDraft(draft),
+                DrawingEditor drawing => drawing.ApplyDraft(draft),
                 PipeConnectionEditor connection => connection.ApplyDraft(draft),
                 _ => false
             };
             if (!applied)
             {
-                (editor as IDisposable)?.Dispose();
+                ((IDisposable)editor).Dispose();
                 return false;
             }
             title ??= Path.GetFileNameWithoutExtension(path);
@@ -129,7 +128,7 @@ namespace SteelsCAM.Pipe.Editors
             return true;
         }
 
-        public Page SelectedDrawing
+        public Page? SelectedDrawing
         {
             get => CanCloseSelectedPage ? SelectedPage : null;
             set
@@ -182,9 +181,7 @@ namespace SteelsCAM.Pipe.Editors
 
         private void OpenTemplate(PipeCatalogTemplate template)
         {
-            UserControl editor = template.ConnectionTemplate is { } connection
-                ? new PipeConnectionEditor(connection)
-                : new cizimFrm(template.Drawing, EditBranches);
+            UserControl editor = CreateEditor(template.ConnectionTemplate, template.Drawing);
             string title = template.Title;
             int number = drawingNumbers.TryGetValue(title, out int previous) ? previous + 1 : 1;
             Page page = new(editor, number == 1 ? title : $"{title} · {number}");
@@ -192,6 +189,11 @@ namespace SteelsCAM.Pipe.Editors
             drawings.Add(page);
             drawingNumbers[title] = number;
             SelectedPage = page;
+        }
+
+        private UserControl CreateEditor(PipeConnection.Template? connection, int drawing)
+        {
+            return connection is { } template ? new PipeConnectionEditor(template) : new DrawingEditor(drawing, EditBranches);
         }
 
         private Task EditBranches(PipeBranchEditor editor)

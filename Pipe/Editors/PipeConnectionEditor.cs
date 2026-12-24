@@ -1,4 +1,5 @@
 using SteelsCAM.Pipe.Geometry;
+using System.Globalization;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -247,7 +248,7 @@ namespace SteelsCAM.Pipe.Editors
 
         private TextBox Input(int id, string title)
         {
-            return inputs[id] = PipeEditorLayout.Input($"textBox{id}", title, defaults[id].ToString());
+            return inputs[id] = PipeEditorLayout.Input($"textBox{id}", title, defaults[id].ToString(CultureInfo.CurrentCulture));
         }
 
         private void Calculate()
@@ -263,7 +264,7 @@ namespace SteelsCAM.Pipe.Editors
             }
 
             PipeDrawingResult result = PipeConnection.Calculate(template, values);
-            if (result.Error != null)
+            if (!result.Succeeded)
             {
                 ShowError(result.ErrorField, result.Error);
                 return;

@@ -8,13 +8,13 @@ namespace SteelsCAM.Pipe.Geometry
     {
         private const int Sides = 72;
         private readonly Vector3[] start;
-        private readonly Vector3[] end;
-        private readonly Vector3[] innerStart;
-        private readonly Vector3[] innerEnd;
-        private readonly Vector3[] normals;
+        private readonly Vector3[]? end;
+        private readonly Vector3[]? innerStart;
+        private readonly Vector3[]? innerEnd;
+        private readonly Vector3[]? normals;
         private readonly Vector3 startNormal;
         private readonly Vector3 endNormal;
-        private readonly IReadOnlyList<PipeSurfaceQuad> cutSurface;
+        private readonly IReadOnlyList<PipeSurfaceQuad>? cutSurface;
         private readonly IReadOnlyList<Vector3[]>? cutEdges;
         private readonly IReadOnlyList<Vector3[]>? wireLines;
         private readonly IReadOnlyList<PipeSurfaceGuide>? surfaceGuides;
@@ -68,7 +68,7 @@ namespace SteelsCAM.Pipe.Geometry
                 return (across * (float)Math.Cos(angle)) + (around * (float)Math.Sin(angle));
             }
 
-            Vector3[] Ring(Vector3 center, float radius, Vector3? plane, Func<Vector3, Vector3> adjust)
+            Vector3[] Ring(Vector3 center, float radius, Vector3? plane, Func<Vector3, Vector3>? adjust)
             {
                 Vector3[] points = new Vector3[Sides];
                 float divisor = plane.HasValue ? Vector3.Dot(axis, plane.Value) : 0;
@@ -128,7 +128,7 @@ namespace SteelsCAM.Pipe.Geometry
 
         internal static PipePreviewPart SurfaceAround(PipePreviewPart pipe, Vector3 center, Vector3 normal)
         {
-            Vector3[] opening = pipe.end;
+            Vector3[] opening = pipe.end ?? throw new InvalidOperationException("A flat plate has no opening to surround.");
             Vector3 across = Vector3.Normalize(opening[0] - center);
             Vector3 along = Vector3.Cross(normal, across);
             float extentX = 0;
@@ -196,7 +196,7 @@ namespace SteelsCAM.Pipe.Geometry
                 }
                 yield break;
             }
-            if (end == null)
+            if (end == null || normals == null)
             {
                 yield return new PipeSurfaceQuad(start[0], start[1], start[2], start[3], startNormal, startNormal);
                 yield break;
@@ -206,7 +206,7 @@ namespace SteelsCAM.Pipe.Geometry
             {
                 int next = (i + 1) % Sides;
                 yield return new PipeSurfaceQuad(start[i], end[i], end[next], start[next], normals[i], normals[next]);
-                if (innerStart != null)
+                if (innerStart != null && innerEnd != null)
                 {
                     yield return new PipeSurfaceQuad(innerStart[i], innerEnd[i], innerEnd[next], innerStart[next], -normals[i], -normals[next], interior: true);
                 }
@@ -222,6 +222,11 @@ namespace SteelsCAM.Pipe.Geometry
 
         private IEnumerable<PipeSurfaceQuad> EndRims()
         {
+            if (end == null || innerStart == null || innerEnd == null)
+            {
+                yield break;
+            }
+
             for (int i = 0; i < Sides; i++)
             {
                 int next = (i + 1) % Sides;
@@ -251,7 +256,7 @@ namespace SteelsCAM.Pipe.Geometry
                 yield return end;
             }
 
-            if (innerStart != null && includeInnerRims)
+            if (innerStart != null && innerEnd != null && includeInnerRims)
             {
                 if (!sharedJoint)
                 {

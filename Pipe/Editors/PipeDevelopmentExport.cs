@@ -27,11 +27,11 @@ namespace SteelsCAM.Pipe.Editors
             return geometry;
         }
 
-        internal static string Save(PipeDevelopment drawing, Control owner)
+        internal static string? Save(PipeDevelopment drawing, Control owner)
         {
             try
             {
-                string path;
+                string? path;
                 if (owner.FindAncestorOfType<PipeWorkspace>()?.SelectDxfExportPath is { } selectPath)
                 {
                     path = selectPath();

@@ -17,7 +17,7 @@ namespace SteelsCAM.Tests
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
             _ = await session.Dispatch(() =>
             {
-                using cizimFrm drawing = new(1, _ => Task.CompletedTask);
+                using DrawingEditor drawing = new(1, _ => Task.CompletedTask);
                 using PipeConnectionDiagram diagram = new();
 
                 Assert.Null(Record.Exception(drawing.Dispose));

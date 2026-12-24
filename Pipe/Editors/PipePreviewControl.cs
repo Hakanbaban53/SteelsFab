@@ -32,20 +32,20 @@ namespace SteelsCAM.Pipe.Editors
         private readonly TwoFingerGesture touchGesture = new();
         private Vector2 pan;
         private Point dragFrom;
-        private IPointer dragPointer;
+        private IPointer? dragPointer;
         private PointerUpdateKind dragButton;
         private bool wireframe;
-        private WriteableBitmap frame;
-        private PipeCatalogArt.Raster raster;
-        private PipeGpuPreview gpuModel;
+        private WriteableBitmap? frame;
+        private PipeCatalogArt.Raster? raster;
+        private PipeGpuPreview? gpuModel;
         private PreviewState? submitted;
         private PreviewState? rasterized;
 
         private readonly record struct PreviewState(PixelSize Size, float Dpi, float Pitch, float Yaw, float Zoom,
             Vector2 Pan, int Selected, bool Wireframe, bool Guides, bool Dark);
         internal int HighlightedPart { get; private set; } = -1;
-        internal event Action OrbitChanged;
-        internal event Action ViewChanged;
+        internal event Action? OrbitChanged;
+        internal event Action? ViewChanged;
 
         internal float Elevation { get; private set; } = IsometricElevation;
         internal float Azimuth { get; private set; } = IsometricAzimuth;
@@ -186,7 +186,7 @@ namespace SteelsCAM.Pipe.Editors
 
             if (!IsGpuActive)
             {
-                if (frame?.PixelSize != size)
+                if (frame?.PixelSize != size || raster == null)
                 {
                     ReleaseBitmap();
                     frame = new WriteableBitmap(size, new Avalonia.Vector(96, 96), PixelFormat.Bgra8888, AlphaFormat.Premul);
@@ -460,18 +460,41 @@ namespace SteelsCAM.Pipe.Editors
                 return;
             }
 
-            switch (e.Key)
+            if (e.Key == Key.Home)
             {
-                case Key.Home: Fit(); break;
-                case Key.Left: SetView(Elevation, Azimuth - 10); OrbitChanged?.Invoke(); break;
-                case Key.Right: SetView(Elevation, Azimuth + 10); OrbitChanged?.Invoke(); break;
-                case Key.Up: SetView(Elevation - 10, Azimuth); OrbitChanged?.Invoke(); break;
-                case Key.Down: SetView(Elevation + 10, Azimuth); OrbitChanged?.Invoke(); break;
-                case Key.Add:
-                case Key.OemPlus: ZoomBy(1.18f); break;
-                case Key.Subtract:
-                case Key.OemMinus: ZoomBy(1 / 1.18f); break;
-                default: return;
+                Fit();
+            }
+            else if (e.Key == Key.Left)
+            {
+                SetView(Elevation, Azimuth - 10);
+                OrbitChanged?.Invoke();
+            }
+            else if (e.Key == Key.Right)
+            {
+                SetView(Elevation, Azimuth + 10);
+                OrbitChanged?.Invoke();
+            }
+            else if (e.Key == Key.Up)
+            {
+                SetView(Elevation - 10, Azimuth);
+                OrbitChanged?.Invoke();
+            }
+            else if (e.Key == Key.Down)
+            {
+                SetView(Elevation + 10, Azimuth);
+                OrbitChanged?.Invoke();
+            }
+            else if (e.Key is Key.Add or Key.OemPlus)
+            {
+                ZoomBy(1.18f);
+            }
+            else if (e.Key is Key.Subtract or Key.OemMinus)
+            {
+                ZoomBy(1 / 1.18f);
+            }
+            else
+            {
+                return;
             }
             e.Handled = true;
         }

@@ -193,6 +193,8 @@ namespace SteelsCAM.Pipe.Geometry
                     }
                     calculator.CalculateCone(values[2] / 2, values[1] / 2, values[3], geometry[0], indices[0]);
                     break;
+                default:
+                    break;
             }
 
             PipeDevelopment[] drawings = [.. Enumerable.Range(0, count)
@@ -211,7 +213,7 @@ namespace SteelsCAM.Pipe.Geometry
             {
                 return new PipeDrawingResult(0, PipeText("TheseDimensionsDidNotProduceAValid3DAssembly"));
             }
-            string detail = template == 12 ? $" · {PipeText("ConeAngle")} {Format(calculator.HA)}°" : null;
+            string? detail = template == 12 ? $" · {PipeText("ConeAngle")} {Format(calculator.HA)}°" : null;
             return new PipeDrawingResult(drawings, assembly, detail);
         }
 

@@ -192,7 +192,7 @@ namespace SteelsCAM.Pipe.Geometry
 
             bool sharedJoint = neighbours?.Count > 0;
             PipeCylinderShell? shell = sharedJoint
-                ? new PipeCylinderShell(branchOrigin, end, branchRadius, wall, neighbours, crossing: true,
+                ? new PipeCylinderShell(branchOrigin, end, branchRadius, wall, neighbours!, crossing: true,
                     firstStation: point => Math.Max(0, Contact(point)), lastStation: endStation)
                 : null;
             Vector3 branchOffset = branchAxis * length;

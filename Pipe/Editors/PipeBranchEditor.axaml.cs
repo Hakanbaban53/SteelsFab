@@ -29,8 +29,8 @@ namespace SteelsCAM.Pipe.Editors
         private static readonly string[] Captions = ["BDiameterMm", "L1ExtensionMm", "L2PositionMm", "VzRotation", "BranchAngle"];
         private readonly ObservableCollection<ObservableCollection<string>> rows;
 
-        internal VesselRadialPipes[] Branches { get; private set; }
-        internal event Action Finished;
+        internal VesselRadialPipes[]? Branches { get; private set; }
+        internal event Action? Finished;
 
         public PipeBranchEditor() : this([])
         {
@@ -43,15 +43,15 @@ namespace SteelsCAM.Pipe.Editors
             hint.Text = PipeText("L1RunsFromTheVesselSurface");
             commands.Children.Add(PipeEditorLayout.Button(PipeText("AddBranch"), (_, _) => FocusNewRow()));
             commands.Children.Add(PipeEditorLayout.Button(PipeText("RemoveSelectedBranch"), (_, _) => RemoveSelectedRow()));
-            Button apply = PipeEditorLayout.Button(LocalizedText.Get("Common.Apply"), (_, _) => ApplyRows(), primary: true);
+            Button apply = PipeEditorLayout.Button(LocalizedText.GetRequired("Common.Apply"), (_, _) => ApplyRows(), primary: true);
             apply.IsDefault = true;
-            Button cancel = PipeEditorLayout.Button(LocalizedText.Get("Common.Cancel"), (_, _) => Finished?.Invoke());
+            Button cancel = PipeEditorLayout.Button(LocalizedText.GetRequired("Common.Cancel"), (_, _) => Finished?.Invoke());
             cancel.IsCancel = true;
             footer.Children.Add(apply);
             footer.Children.Add(cancel);
 
             rows = new ObservableCollection<ObservableCollection<string>>(branches.Select(branch => new ObservableCollection<string>(
-                new[] { branch.B, branch.C, branch.D, branch.Vz, branch.Ang }.Select(value => value.ToString("R", CultureInfo.CurrentUICulture)))));
+                new[] { branch.B, branch.C, branch.D, branch.Vz, branch.Ang }.Select(value => value.ToString("R", CultureInfo.CurrentUICulture.NumberFormat)))));
             BranchDimensions.ItemsSource = rows;
             AutomationProperties.SetName(BranchDimensions, PipeText("BranchDimensions"));
             for (int index = 0; index < Captions.Length; index++)
@@ -108,7 +108,7 @@ namespace SteelsCAM.Pipe.Editors
             hint.Foreground = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Muted));
         }
 
-        private void ValidateBranchCell(object sender, DataGridCellEditEndingEventArgs e)
+        private void ValidateBranchCell(object? sender, DataGridCellEditEndingEventArgs e)
         {
             if (e.EditAction != DataGridEditAction.Commit || e.EditingElement is not TextBox input)
             {
@@ -218,7 +218,7 @@ namespace SteelsCAM.Pipe.Editors
             _ = BranchDimensions.Focus();
         }
 
-        private async void BranchGrid_KeyDown(object sender, KeyEventArgs e)
+        private async void BranchGrid_KeyDown(object? sender, KeyEventArgs e)
         {
             if (e.Key == Key.Escape)
             {
@@ -299,14 +299,14 @@ namespace SteelsCAM.Pipe.Editors
             }
 
             int column = BranchDimensions.CurrentColumn?.DisplayIndex ?? 0;
-            string text = await clipboard.TryGetTextAsync().ConfigureAwait(true);
+            string? text = await clipboard.TryGetTextAsync().ConfigureAwait(true);
             int firstRow = rows.IndexOf(origin);
             if (string.IsNullOrEmpty(text) || firstRow < 0)
             {
                 return;
             }
 
-            string[][] entries = [.. text.Replace("\r\n", "\n").TrimEnd('\n', '\r').Split('\n').Select(line => line.Split('\t'))];
+            string[][] entries = [.. text.Replace("\r\n", "\n", StringComparison.Ordinal).TrimEnd('\n', '\r').Split('\n').Select(line => line.Split('\t'))];
             if (firstRow + entries.Length > MaxBranches || entries.Any(row => row.Length + column > Captions.Length))
             {
                 status.Text = PipeText("ThePastedDimensionsDoNotFit");
