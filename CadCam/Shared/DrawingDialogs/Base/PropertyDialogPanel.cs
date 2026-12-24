@@ -122,7 +122,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.Base
                 {
                     PropertyInputRule.NonZero => value != 0,
                     PropertyInputRule.Positive => value > 0,
-                    _ => true
+                    PropertyInputRule.Number or PropertyInputRule.RequiredText or _ => true
                 };
         }
 

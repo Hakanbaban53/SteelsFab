@@ -721,7 +721,7 @@ namespace SteelsCAM.CadCam
             {
                 ProductionRole.Cut => CommonEnums.eOperationMode.Cutting,
                 ProductionRole.Marking => CommonEnums.eOperationMode.Marking,
-                ProductionRole.Unspecified or _ => OperationMode.Mode
+                ProductionRole.Unspecified or ProductionRole.Auxiliary or ProductionRole.Excluded or _ => OperationMode.Mode
             });
         }
 
