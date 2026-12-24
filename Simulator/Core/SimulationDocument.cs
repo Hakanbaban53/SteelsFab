@@ -190,14 +190,15 @@ namespace SteelsCAM.Simulator
 
         private static bool IsClosed(IReadOnlyList<EssiSimulationMove> moves)
         {
-            UnitPoint? first = null;
-            UnitPoint? last = null;
+            // A loop may close on any point of its path, because a lead-in starts away from the contour.
+            List<UnitPoint> path = [];
             bool closed = false;
+            bool looped = false;
             foreach (EssiSimulationMove move in moves)
             {
                 if (move.IsCircle)
                 {
-                    closed = true;
+                    closed = looped = true;
                     continue;
                 }
                 if (move.Length <= 0)
@@ -205,23 +206,23 @@ namespace SteelsCAM.Simulator
                     continue;
                 }
 
-                if (!last.HasValue || !last.Value.IsConnected(move.Start, .1))
+                if (path.Count == 0 || !path[^1].IsConnected(move.Start, .1))
                 {
-                    if (first is { } initial && last is { } previous && !previous.IsConnected(initial, .1))
+                    if (path.Count > 0 && !looped)
                     {
                         return false;
                     }
 
-                    first = move.Start;
+                    path = [move.Start];
+                    looped = false;
                 }
-                last = move.End;
-                if (first is { } start && move.End.IsConnected(start, .1))
+                if (path.Exists(point => move.End.IsConnected(point, .1)))
                 {
-                    closed = true;
-                    first = last = null;
+                    closed = looped = true;
                 }
+                path.Add(move.End);
             }
-            return closed && !first.HasValue;
+            return closed && (path.Count == 0 || looped);
         }
     }
 

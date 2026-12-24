@@ -276,6 +276,22 @@ namespace SteelsCAM.Tests
         }
 
         [Theory]
+        // lead-in, then a square back to where the lead-in ended
+        [InlineData("+10+0\n+100+0\n+0+100\n-100+0\n+0-100", false)]
+        // lead-in, the same square, then a lead-out
+        [InlineData("+10+0\n+100+0\n+0+100\n-100+0\n+0-100\n+0-10", false)]
+        // lead-in, then three sides only
+        [InlineData("+10+0\n+100+0\n+0+100\n-100+0", true)]
+        public void ContourWithALeadInIsOpenOnlyWhenItNeverClosesALoop(string moves, bool open)
+        {
+            string code = $"3\nSteel's CAM V0.1.0\nSheet 500X300\n+\n+1\nRepeat by 1 times\nOrigin 0|0\n4\n3\n0+83KA|CAM_kaKIag\n4\n5\n+305+155\n6\n7\n{moves}\n8";
+
+            SimulationDocument document = new("lead-in.mpg", code);
+
+            Assert.Equal([open], document.OpenContours);
+        }
+
+        [Theory]
         [InlineData("tr-TR", false)]
         [InlineData("en-US", true)]
         public void ExistingJobRetainsItsSheetAndContoursAcrossCultures(string culture, bool useDecimalComma)
@@ -300,7 +316,8 @@ namespace SteelsCAM.Tests
             }
             Assert.Equal(3, document.Job.Contours.Count);
             Assert.True(document.Job.Contours[0].IsMarking);
-            Assert.Equal([false, true, false], document.OpenContours);
+            // the second contour is a lead-in followed by a whole circle
+            Assert.Equal([false, false, false], document.OpenContours);
             EssiHeaderDetail? header = document.Job.Header;
             Assert.NotNull(header);
             Assert.Equal(1.5, header.OriginPoint.XWhole);
