@@ -1,14 +1,16 @@
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public class SimulationMachineCodePreviewViewModel : INotifyPropertyChanged
     {
-        private string machineFilePath;
+        private string? machineFilePath;
 
-        public string MachineFilePath
+        [DisallowNull]
+        public string? MachineFilePath
         {
             get => machineFilePath;
             set => Load(value, File.ReadAllLines(value));

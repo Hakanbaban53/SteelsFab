@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class UcPartInfo : UserControl
     {
         private INotifyPropertyChanged? observedPart;
-        private IPartInfo GenericPartInfo => DataContext as IPartInfo;
+        private IPartInfo? GenericPartInfo => DataContext as IPartInfo;
 
         public event Action<IPartInfo>? PartSelected;
         public event Action<IPartInfo>? PartDeleted;
@@ -45,15 +45,18 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void UserControl_MouseLeftButtonDown(object sender, PointerPressedEventArgs e)
         {
-            if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
+            if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed && GenericPartInfo is { } part)
             {
-                PartSelected?.Invoke(GenericPartInfo);
+                PartSelected?.Invoke(part);
             }
         }
 
         private void OnPlaceClick(object sender, RoutedEventArgs e)
         {
-            PartSelected?.Invoke(GenericPartInfo);
+            if (GenericPartInfo is { } part)
+            {
+                PartSelected?.Invoke(part);
+            }
         }
 
         private void Method0()
@@ -102,7 +105,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void UpdateCardButtons()
         {
-            IPartInfo part = GenericPartInfo;
+            IPartInfo? part = GenericPartInfo;
             bool single = part is SinglePartInfo;
             btnEdit.IsVisible = single;
             btnDelete.IsVisible = !single;
@@ -173,7 +176,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void OnDeleteClick(object sender, RoutedEventArgs e)
         {
             imgPreviewCanvas.Opacity = 0;
-            PartDeleted?.Invoke(GenericPartInfo);
+            if (GenericPartInfo is { } part)
+            {
+                PartDeleted?.Invoke(part);
+            }
         }
     }
 }

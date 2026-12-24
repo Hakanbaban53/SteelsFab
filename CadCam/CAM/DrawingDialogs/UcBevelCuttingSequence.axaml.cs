@@ -103,7 +103,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private static void PopulateRemainingCuts(ComboBox source, ComboBox target)
         {
             target.Items.Clear();
-            foreach (object item in source.Items)
+            foreach (object? item in source.Items)
             {
                 if (!Equals(item, source.SelectedItem))
                 {

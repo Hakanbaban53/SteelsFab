@@ -162,7 +162,7 @@ namespace SteelsCAM.CadCam.Rendering
             try
             {
                 CanvasRenderTarget renderTarget = renderTargetD2D_0;
-                CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
+                CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
                 float float_ = 1f / renderTarget.Transform.M11;
                 Avalonia.Media.Color background = renderTargetD2D_0.DisplayBrush.DisplayColor.BackgroundColor;
                 if (CanvasD2D.IsPanning && CanvasD2D.PanImage is Bitmap panImage)

@@ -47,7 +47,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 option.Classes.Add("radio-card");
                 Grid? row = (Grid?)option.Parent;
-                Control? label = (Control?)option.Content;
+                Control label = (Control?)option.Content ?? throw new UnreachableException("Content has no value.");
                 Control preview = (row ?? throw new UnreachableException("row has no value.")).Children[1];
                 option.Content = null;
                 _ = row.Children.Remove(preview);

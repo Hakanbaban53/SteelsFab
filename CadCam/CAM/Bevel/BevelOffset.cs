@@ -769,7 +769,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         }
                     }
                 }
-                if (closeShapeTool != null)
+                if (closeShapeTool != null && drawObject != null)
                 {
                     if (!dictionary.TryGetValue(closeShapeTool, out List<IDrawObject>? value))
                     {

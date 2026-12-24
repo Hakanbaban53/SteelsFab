@@ -108,7 +108,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         [field: CompilerGenerated]
-        private List<Tuple<IPartInfo, string, int, bool>>? InitialPartsDetailsCollection
+        private List<Tuple<IPartInfo, string?, int, bool>>? InitialPartsDetailsCollection
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -116,7 +116,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         [field: CompilerGenerated]
-        private Canvas MovingCanvas
+        private Canvas? MovingCanvas
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -158,9 +158,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             DialogHelper.ApplyLocalizedResources(this, "frmsortpartsdialog");
             PartsCollection = list6;
             SortConfiguration = configuration1;
-            IsMinimumPartsQuantityExist = PartsCollection != null && PartsCollection.Count >= 6;
+            IsMinimumPartsQuantityExist = list6 != null && list6.Count >= 6;
             chkFillPartsWithColor.IsChecked = SortConfiguration.IsFillPartsWithColor;
-            int columns = Math.Min(PartsCollection?.Count ?? 0, 6);
+            int columns = Math.Min(list6?.Count ?? 0, 6);
             Width = Math.Max(480, (columns * double_1) + 82);
             Method17();
             AddHandler(KeyDownEvent, Window_KeyDown, RoutingStrategies.Tunnel);
@@ -768,7 +768,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 if (child2 is Grid && child2 is Grid grid && Method56(grid) && !Method59(grid) && grid.Children[0] is Border { Child: UcPartPreview child })
                 {
-                    string drawingFillColor = child.PartInfo.DrawingFillColor;
+                    string? drawingFillColor = child.PartInfo.DrawingFillColor;
                     child.PartInfo.DrawingFillColor = drawingFillColor;
                     if (child.PartInfo.Part is CAMShapeTool)
                     {
@@ -789,7 +789,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
             chkFillPartsWithColor.IsChecked = InitialFilPartsWithColor;
             PartsCollection.Clear();
-            foreach (Tuple<IPartInfo, string, int, bool> snapshot in InitialPartsDetailsCollection)
+            foreach (Tuple<IPartInfo, string?, int, bool> snapshot in InitialPartsDetailsCollection)
             {
                 IPartInfo part = snapshot.Item1;
                 part.DrawingFillColor = snapshot.Item2;
@@ -1141,24 +1141,26 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void Method34(Grid grid_0)
         {
             grid_0.IsHitTestVisible = false;
-            MovingCanvas.Children.Clear();
-            MovingCanvas.Children.Add(grid_0);
+            Canvas movingCanvas = MovingCanvas ?? throw new UnreachableException("MovingCanvas has no value.");
+            movingCanvas.Children.Clear();
+            movingCanvas.Children.Add(grid_0);
             grid_0.ZIndex = int.MaxValue;
         }
 
         private void Method35(Point point_1)
         {
-            if (MovingCanvas.Children.Count == 0)
+            Canvas movingCanvas = MovingCanvas ?? throw new UnreachableException("MovingCanvas has no value.");
+            if (movingCanvas.Children.Count == 0)
             {
                 return;
             }
-            Control uIElement = MovingCanvas.Children[0];
+            Control uIElement = movingCanvas.Children[0];
             if (uIElement != null)
             {
-                Point point = MovingCanvas.TranslatePoint(default, this).GetValueOrDefault();
-                if (!MovingCanvas.IsVisible)
+                Point point = movingCanvas.TranslatePoint(default, this).GetValueOrDefault();
+                if (!movingCanvas.IsVisible)
                 {
-                    MovingCanvas.IsVisible = true;
+                    movingCanvas.IsVisible = true;
                 }
                 Canvas.SetLeft(uIElement, point_1.X - point.X);
                 Canvas.SetTop(uIElement, point_1.Y - point.Y);
@@ -1167,12 +1169,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void Method36()
         {
-            MovingCanvas.Children.Clear();
-            MovingCanvas.IsVisible = false;
-            _ = gridPartsContainer.Children.Remove(MovingCanvas);
-            gridPartsContainer.Children.Add(MovingCanvas);
-            Grid.SetRow(MovingCanvas, 0);
-            Grid.SetColumn(MovingCanvas, 0);
+            Canvas movingCanvas = MovingCanvas ?? throw new UnreachableException("MovingCanvas has no value.");
+            movingCanvas.Children.Clear();
+            movingCanvas.IsVisible = false;
+            _ = gridPartsContainer.Children.Remove(movingCanvas);
+            gridPartsContainer.Children.Add(movingCanvas);
+            Grid.SetRow(movingCanvas, 0);
+            Grid.SetColumn(movingCanvas, 0);
         }
 
         private void Method37()
@@ -1986,7 +1989,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         camShapeTool.DrawingFillColor = color_0.ToString();
                     }
                     tuple.Item3.UpdatePartPreview();
-                    UpdatedPartsColorDetailsCollection.Add(Tuple.Create(tuple.Item3.PartInfo.Part.Id, color_0.ToString()));
+                    UpdatedPartsColorDetailsCollection.Add(Tuple.Create(tuple.Item3.PartInfo.RequirePart().Id, color_0.ToString()));
                 }
             }
             Method43();

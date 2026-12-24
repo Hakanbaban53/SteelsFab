@@ -468,8 +468,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 BevelCuttingType.Top => Smethod3(list0),
                 BevelCuttingType.Bottom => Smethod4(list0),
-                BevelCuttingType.Side => null,
-                _ => null,
+                BevelCuttingType.Side => throw new ArgumentOutOfRangeException(nameof(bevelCuttingType0)),
+                _ => throw new ArgumentOutOfRangeException(nameof(bevelCuttingType0)),
             };
         }
 
@@ -590,7 +590,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     return null;
                 }
-                closeShapeTool.IsOuterShape = ((CloseShapeTool)bevelCloseShapeLeadPoint_0.OriginalDrawObject ?? throw new UnreachableException("OriginalDrawObject has no value.")).IsOuterShape;
+                closeShapeTool.IsOuterShape = ((CloseShapeTool?)bevelCloseShapeLeadPoint_0.OriginalDrawObject ?? throw new UnreachableException("OriginalDrawObject has no value.")).IsOuterShape;
                 return closeShapeTool;
             }
             return null;
@@ -776,8 +776,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     foreach (BevelLeadPoint bevelLeadPoint in bevelCloseShapeLeadPoint.BevelLeadPoints)
                     {
-                        list2.Add(bevelLeadPoint.LeadInObject);
-                        list2.Add(bevelLeadPoint.LeadOutObject);
+                        list2.Add(bevelLeadPoint.LeadInObject ?? throw new UnreachableException("LeadInObject has no value."));
+                        list2.Add(bevelLeadPoint.LeadOutObject ?? throw new UnreachableException("LeadOutObject has no value."));
                     }
                 }
                 else if (leadPoint is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint)
@@ -786,8 +786,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     {
                         if (lastCutEdgeLeadPoint.Type == BevelCuttingType.Bottom)
                         {
-                            list2.Add(lastCutEdgeLeadPoint.LeadInObject);
-                            list2.Add(lastCutEdgeLeadPoint.LeadOutObject);
+                            list2.Add(lastCutEdgeLeadPoint.LeadInObject ?? throw new UnreachableException("LeadInObject has no value."));
+                            list2.Add(lastCutEdgeLeadPoint.LeadOutObject ?? throw new UnreachableException("LeadOutObject has no value."));
                         }
                     }
                 }
