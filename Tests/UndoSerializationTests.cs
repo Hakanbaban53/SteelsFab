@@ -2,9 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using ProtoBuf;
 using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.CAM;
 using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.DrawingGeometry;
 using Xunit;
 
 namespace SteelsCAM.Tests
