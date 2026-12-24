@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.Interfaces
     {
         RevertConnectionTypes RevertConnectionType { get; set; }
 
-        IDrawObject PerformRevert(CAMShapeTool selectedCamshapeToDisconnect, ShapeData shapeData, List<CAMShapeTool> participantCamShapes, LineTool connectionLine1, LineTool connectionLine2);
+        IDrawObject? PerformRevert(CAMShapeTool selectedCamshapeToDisconnect, ShapeData shapeData, List<CAMShapeTool> participantCamShapes, LineTool connectionLine1, LineTool connectionLine2);
 
         IRevertConnectionType Clone();
     }

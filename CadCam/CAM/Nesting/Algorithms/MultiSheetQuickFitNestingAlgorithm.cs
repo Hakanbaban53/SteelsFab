@@ -919,6 +919,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                 List<CAMShapeTool> list = [.. from cAMShapeTool in wpfcamCanvas_1.DataModel.ActiveDrawingObjects.Cast<CAMShapeTool>().Distinct(new CAMShapeIDComparer())
                                            orderby cAMShapeTool.Area() descending
                                            select cAMShapeTool];
+                List<CAMShapeTool> remaining = [.. ienumerable_0];
                 int num = 0;
                 using (List<CAMShapeTool>.Enumerator enumerator = list.GetEnumerator())
                 {
@@ -931,7 +932,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                         func = cAMShapeTool => cAMShapeTool.Id == camshapeTool_0.Id;
                         int num2 = source.Count(func);
                         num2 *= wpfcamCanvas_1.CurrentSheetReplicateCount;
-                        IEnumerable<CAMShapeTool> source2 = ienumerable_0;
+                        List<CAMShapeTool> source2 = remaining;
                         func2 = cAMShapeTool => cAMShapeTool.Id == camshapeTool_0.Id;
                         int num3 = source2.Count(func2);
                         if (num3 != 0)
@@ -956,7 +957,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                     return wpfcamCanvas_1.CurrentSheetReplicateCount;
                 }
                 num *= wpfcamCanvas_1.CurrentSheetReplicateCount;
-                List<CAMShapeTool> list2 = [.. ienumerable_0];
+                List<CAMShapeTool> list2 = [.. remaining];
                 using (List<CAMShapeTool>.Enumerator enumerator2 = list.GetEnumerator())
                 {
                     while (enumerator2.MoveNext())

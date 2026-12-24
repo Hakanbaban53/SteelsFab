@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 
 namespace SteelsCAM.CadCam
 {
-    internal static class WindowsInputLanguage
+    internal static partial class WindowsInputLanguage
     {
         private const uint GetDefaultInputLanguage = 0x0059;
 
@@ -38,16 +38,16 @@ namespace SteelsCAM.CadCam
         }
 
         [System.Runtime.InteropServices.DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
-        [DllImport("user32.dll", ExactSpelling = true)]
-        private static extern int GetKeyboardLayoutList(int count, [Out] nint[]? layouts);
+        [LibraryImport("user32.dll")]
+        private static partial int GetKeyboardLayoutList(int count, [Out] nint[]? layouts);
 
         [System.Runtime.InteropServices.DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
-        [DllImport("user32.dll", ExactSpelling = true)]
-        private static extern nint ActivateKeyboardLayout(nint layout, uint flags);
+        [LibraryImport("user32.dll")]
+        private static partial nint ActivateKeyboardLayout(nint layout, uint flags);
 
         [System.Runtime.InteropServices.DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
-        [DllImport("user32.dll", ExactSpelling = true)]
+        [LibraryImport("user32.dll")]
         [return: MarshalAs(UnmanagedType.Bool)]
-        private static extern bool SystemParametersInfoW(uint action, uint parameter, out nint value, uint flags);
+        private static partial bool SystemParametersInfoW(uint action, uint parameter, out nint value, uint flags);
     }
 }

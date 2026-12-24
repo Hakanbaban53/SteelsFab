@@ -49,7 +49,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             {
                 return null;
             }
-            IDrawObject firstOutline = ShapeData1.PeformRevertFor(camshapeTool0, participantCamShapes, ConnectionLine1, ConnectionLine2);
+            IDrawObject? firstOutline = ShapeData1.PeformRevertFor(camshapeTool0, participantCamShapes, ConnectionLine1, ConnectionLine2);
             return firstOutline is CloseShapeTool first &&
                 ShapeData2.PeformRevertFor(camshapeTool0, participantCamShapes, ConnectionLine1, ConnectionLine2) is CloseShapeTool second
                 ? [first, second] : null;

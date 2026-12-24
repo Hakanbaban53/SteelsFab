@@ -508,6 +508,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 return;
             }
+            List<IDrawObject> edges = [.. ienumerable_0];
+
             Dictionary<IDrawObject, int> dictionary = [];
             foreach (IDrawObject item in list)
             {
@@ -515,7 +517,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     continue;
                 }
-                foreach (IDrawObject item2 in ienumerable_0)
+                foreach (IDrawObject item2 in edges)
                 {
                     if (ShapeHelper.IsObjectsConnected(item, item2))
                     {
