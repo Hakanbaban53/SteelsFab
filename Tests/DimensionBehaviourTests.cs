@@ -6,7 +6,6 @@ using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Headless;
 using SteelsCAM.CadCam;
-using SteelsCAM.DrawingGeometry;
 using Xunit;
 
 namespace SteelsCAM.Tests
