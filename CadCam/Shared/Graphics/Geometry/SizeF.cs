@@ -40,7 +40,7 @@ namespace SteelsCAM.DrawingGeometry
             set
             {
                 width = value;
-                method_0();
+                ResetCachedFlags();
             }
         }
 
@@ -50,7 +50,7 @@ namespace SteelsCAM.DrawingGeometry
             set
             {
                 height = value;
-                method_0();
+                ResetCachedFlags();
             }
         }
 
@@ -105,7 +105,7 @@ namespace SteelsCAM.DrawingGeometry
         }
 
         [ProtoAfterDeserialization]
-        private void method_0()
+        private void ResetCachedFlags()
         {
             localisEmpty = null;
             localisNaN = null;

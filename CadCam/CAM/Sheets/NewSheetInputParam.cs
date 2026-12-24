@@ -68,7 +68,7 @@ namespace SteelsCAM.CadCam
 
         [LocalizedDisplayName("STOCK_MANAGEMENT")]
         [LocCategory("STOCK_MANAGEMENT")]
-        private async void method_0(object sender, RoutedEventArgs e)
+        private async void SelectStockSheet(object sender, RoutedEventArgs e)
         {
             if (((Control)sender).FindAncestorOfType<DrawingInputForm>()?.SelectStock is { } select)
             {
@@ -78,7 +78,7 @@ namespace SteelsCAM.CadCam
 
         [LocalizedDisplayName("ImportDxf")]
         [LocCategory("ImportDxf")]
-        private async void method_1(object sender, RoutedEventArgs e)
+        private async void ImportSheetDxf(object sender, RoutedEventArgs e)
         {
             if (((Control)sender).FindAncestorOfType<DrawingInputForm>()?.ImportSheet is { } import)
             {

@@ -2915,7 +2915,7 @@ namespace SteelsCAM.CadCam
         }
 
         [OnDeserialized]
-        private void method_11(StreamingContext streamingContext_0)
+        private void ResetDerivedGeometry(StreamingContext streamingContext_0)
         {
             mEdges = [];
             mLinesCurvesLightList = [];

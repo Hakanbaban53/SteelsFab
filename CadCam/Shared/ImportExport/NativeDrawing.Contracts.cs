@@ -460,7 +460,7 @@ namespace SteelsCAM.CadCam
         }
 
         [ProtoAfterDeserialization]
-        internal void method_0()
+        internal void RestoreSelectionLists()
         {
             _guideObjects ??= [];
             _SelectedObjects ??= [];

@@ -128,7 +128,7 @@ namespace SteelsCAM.CadCam
             set
             {
                 mdblX = value;
-                method_0();
+                ResetCachedFlags();
             }
         }
 
@@ -143,7 +143,7 @@ namespace SteelsCAM.CadCam
             set
             {
                 mdblY = value;
-                method_0();
+                ResetCachedFlags();
             }
         }
 
@@ -158,7 +158,7 @@ namespace SteelsCAM.CadCam
             set
             {
                 mdblX = value;
-                method_0();
+                ResetCachedFlags();
             }
         }
 
@@ -173,7 +173,7 @@ namespace SteelsCAM.CadCam
             set
             {
                 mdblY = value;
-                method_0();
+                ResetCachedFlags();
             }
         }
 
@@ -181,7 +181,7 @@ namespace SteelsCAM.CadCam
         public readonly PointF Point => new(Math.Round(mdblX, 6), Math.Round(0.0 - mdblY, 6));
 
         [ProtoAfterDeserialization]
-        private void method_0()
+        private void ResetCachedFlags()
         {
             localisEmpty = null;
             localisNaN = null;
@@ -214,6 +214,21 @@ namespace SteelsCAM.CadCam
             unitPoint_0.XWhole += unitPoint_1.XWhole;
             unitPoint_0.YWhole += unitPoint_1.YWhole;
             return unitPoint_0;
+        }
+
+        public static UnitPoint Multiply(UnitPoint point, SizeF scale)
+        {
+            return point * scale;
+        }
+
+        public static UnitPoint Multiply(UnitPoint point, double scale)
+        {
+            return point * scale;
+        }
+
+        public static UnitPoint Divide(UnitPoint point, double divisor)
+        {
+            return point / divisor;
         }
 
         public static UnitPoint operator *(UnitPoint unitPoint_0, SizeF sizeF_0)

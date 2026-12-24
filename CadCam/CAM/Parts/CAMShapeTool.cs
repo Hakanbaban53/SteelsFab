@@ -1585,7 +1585,7 @@ namespace SteelsCAM.CadCam
 
         [ProtoAfterDeserialization]
         [OnDeserialized]
-        private void method_38(StreamingContext streamingContext_0)
+        private void RestoreCommonCutGroup(StreamingContext streamingContext_0)
         {
             if (CommoncutGroupId == -1)
             {

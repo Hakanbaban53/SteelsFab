@@ -263,7 +263,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (!machines.TryGetValue(sheet.MachineId, out string? machineName))
             {
                 string message = string.Format(CultureInfo.CurrentCulture,
-                    CommonFunction.GetUIMessage("VALUE_NOT_FOUND_DATABASE"), sheet.MachineName, sheet.MachineId);
+                    System.Text.CompositeFormat.Parse(CommonFunction.GetUIMessage("VALUE_NOT_FOUND_DATABASE")), sheet.MachineName, sheet.MachineId);
                 _ = await PresentMessage(message, warningTitle, MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(true);
                 return false;
             }
@@ -271,7 +271,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Dictionary<int, string> materials = MaterialMasterDataProvider.Instance.GetMaterialMasterByMachineId(sheet.MachineId);
             if (!materials.TryGetValue(sheet.MaterialId, out string? materialName))
             {
-                string message = string.Format(CultureInfo.CurrentCulture, CommonFunction.GetUIMessage("VALUE_NOT_FOUND_DATABASE4"),
+                string message = string.Format(CultureInfo.CurrentCulture, System.Text.CompositeFormat.Parse(CommonFunction.GetUIMessage("VALUE_NOT_FOUND_DATABASE4")),
                     sheet.MaterialName, sheet.MachineName, sheet.MachineId, sheet.MaterialId);
                 _ = await PresentMessage(message, warningTitle, MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(true);
                 return false;
@@ -301,7 +301,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Dictionary<int, string> materialTypes = MaterialTypeDataProvider.Instance.GetMaterialTypeNames(sheet.MaterialId, sheet.MaterialThicknessId);
             if (materialTypes.Count == 0)
             {
-                string message = string.Format(CultureInfo.CurrentCulture, CommonFunction.GetUIMessage("VALUE_NOT_FOUND_DATABASE5"),
+                string message = string.Format(CultureInfo.CurrentCulture, System.Text.CompositeFormat.Parse(CommonFunction.GetUIMessage("VALUE_NOT_FOUND_DATABASE5")),
                     sheet.MaterialName, sheet.MaterialThickness);
                 _ = await PresentMessage(message, warningTitle, MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(true);
             }

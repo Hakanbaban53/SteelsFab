@@ -4158,7 +4158,7 @@ namespace SteelsCAM.Tests
                 {
                     TextBox length = form.GetVisualDescendants().OfType<TextBox>().First();
                     Button stockButton = form.GetVisualDescendants().OfType<Button>().Single(button =>
-                        Avalonia.Automation.AutomationProperties.GetAutomationId(button) == "method_0");
+                        Avalonia.Automation.AutomationProperties.GetAutomationId(button) == "SelectStockSheet");
                     _ = length.Focus();
                     length.Text = "2350";
                     _ = stockButton.Focus();
