@@ -576,7 +576,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             else if (!camshapeTool_0.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
             {
-                camshapeTool_0.CAMShapeParam.ConnectionDataContainer.ParticipantCamShapes.ForEach(item =>
+                camshapeTool_0.CAMShapeParam.ConnectionDataContainer.RequireParticipantCamShapes().ForEach(item =>
                 {
                     _ = list_2.Remove(item);
                 });

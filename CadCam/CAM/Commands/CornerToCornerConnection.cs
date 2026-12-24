@@ -141,11 +141,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 if (objectsBetweenIndexes.Any(drawObject5 => drawObject5.Id.Equals(idrawObject_4.Id, StringComparison.Ordinal)))
                 {
-                    connectionData_0.ShapeData1.ListOfRemovedObjects.AddRange(objectsBetweenIndexes.CloneWithSameId());
+                    connectionData_0.ShapeData1.RequireRemovedObjects().AddRange(objectsBetweenIndexes.CloneWithSameId());
                 }
                 if (objectsBetweenIndexes2.Any(drawObject5 => drawObject5.Id.Equals(idrawObject_4.Id, StringComparison.Ordinal)))
                 {
-                    connectionData_0.ShapeData1.ListOfRemovedObjects.AddRange(objectsBetweenIndexes2.CloneWithSameId());
+                    connectionData_0.ShapeData1.RequireRemovedObjects().AddRange(objectsBetweenIndexes2.CloneWithSameId());
                 }
             }
             int index = list_3.FindIndex(drawObject5 => drawObject5.Id.Equals(idrawObject_3.Id, StringComparison.Ordinal));
@@ -176,8 +176,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
             UpdateMeetingPoints(connectionData_0.ShapeData1, meeting1, drawObject2, drawObject);
             RemoveDegenerateEdges(list_3);
             IDrawObject? idrawObject_5 = null;
-            int_ = list_4.FindIndex(drawObject5 => drawObject5.Id.Equals(connectionData_0.ShapeData2.EffectiveObject1.Id, StringComparison.Ordinal));
-            int_2 = list_4.FindIndex(drawObject5 => drawObject5.Id.Equals(connectionData_0.ShapeData2.EffectiveObject2.Id, StringComparison.Ordinal));
+            int_ = list_4.FindIndex(drawObject5 => drawObject5.Id.Equals(connectionData_0.ShapeData2.RequireEffectiveObject1().Id, StringComparison.Ordinal));
+            int_2 = list_4.FindIndex(drawObject5 => drawObject5.Id.Equals(connectionData_0.ShapeData2.RequireEffectiveObject2().Id, StringComparison.Ordinal));
             objectsBetweenIndexes = ShapeHelper.GetObjectsBetweenIndexes(list_4, int_, int_2);
             objectsBetweenIndexes2 = ShapeHelper.GetObjectsBetweenIndexes(list_4, int_2, int_);
             if (cornerToCornerConnectionStrategyInput_1.ConnectingResult2.IsGeneratedObject)
@@ -188,11 +188,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 if (objectsBetweenIndexes.Any(drawObject5 => drawObject5.Id.Equals(idrawObject_5.Id, StringComparison.Ordinal)))
                 {
-                    connectionData_0.ShapeData2.ListOfRemovedObjects.AddRange(objectsBetweenIndexes.CloneWithSameId());
+                    connectionData_0.ShapeData2.RequireRemovedObjects().AddRange(objectsBetweenIndexes.CloneWithSameId());
                 }
                 if (objectsBetweenIndexes2.Any(drawObject5 => drawObject5.Id.Equals(idrawObject_5.Id, StringComparison.Ordinal)))
                 {
-                    connectionData_0.ShapeData2.ListOfRemovedObjects.AddRange(objectsBetweenIndexes2.CloneWithSameId());
+                    connectionData_0.ShapeData2.RequireRemovedObjects().AddRange(objectsBetweenIndexes2.CloneWithSameId());
                 }
             }
             int index3 = list_4.FindIndex(drawObject5 => drawObject5.Id.Equals(idrawObject_1.Id, StringComparison.Ordinal));
@@ -203,8 +203,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
             IDrawObject drawObject4 = list_4[index4];
             list_4.RemoveAt(index4);
             list_4.Insert(index4, idrawObject_0);
-            IDrawObject firstUpdate2 = bool_ ? connectionData_0.ShapeData2.EffectiveObject1 : connectionData_0.ShapeData2.EffectiveObject2;
-            IDrawObject secondUpdate2 = bool_ ? connectionData_0.ShapeData2.EffectiveObject2 : connectionData_0.ShapeData2.EffectiveObject1;
+            IDrawObject firstUpdate2 = bool_ ? connectionData_0.ShapeData2.RequireEffectiveObject1() : connectionData_0.ShapeData2.RequireEffectiveObject2();
+            IDrawObject secondUpdate2 = bool_ ? connectionData_0.ShapeData2.RequireEffectiveObject2() : connectionData_0.ShapeData2.RequireEffectiveObject1();
             list_4 = ConnectPartCommandHelper.UpdateCloseShapeForCorner(list_4, firstUpdate2, secondUpdate2, connectionLine, connectionLine2, 0.01, !bool_, bool1: false, objectsBetweenIndexes, objectsBetweenIndexes2, unitPoint_4, ref connectionData_0);
             if (connectionData_0.ShapeData2.RevertConnectionType is not Meet meeting2)
             {

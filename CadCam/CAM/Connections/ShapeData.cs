@@ -11,23 +11,38 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
     public class ShapeData : IShapeMovement
     {
         [ProtoMember(1, AsReference = true)]
-        public List<IDrawObject> ListOfRemovedObjects { get; set; }
+        public List<IDrawObject>? ListOfRemovedObjects { get; set; }
 
         [ProtoMember(2, AsReference = true)]
-        public IDrawObject EffectiveObject1 { get; set; }
+        public IDrawObject? EffectiveObject1 { get; set; }
 
         [ProtoMember(3, AsReference = true)]
-        public IDrawObject EffectiveObject2 { get; set; }
+        public IDrawObject? EffectiveObject2 { get; set; }
 
         [ProtoMember(4)]
         public string? CamShapeId { get; set; }
 
         [ProtoMember(5, AsReference = true)]
-        public IRevertConnectionType RevertConnectionType { get; set; }
+        public IRevertConnectionType? RevertConnectionType { get; set; }
+
+        internal List<IDrawObject> RequireRemovedObjects()
+        {
+            return ListOfRemovedObjects ?? throw new InvalidOperationException("The connection side has no list of removed objects.");
+        }
+
+        internal IDrawObject RequireEffectiveObject1()
+        {
+            return EffectiveObject1 ?? throw new InvalidOperationException("The connection side has no connected object.");
+        }
+
+        internal IDrawObject RequireEffectiveObject2()
+        {
+            return EffectiveObject2 ?? throw new InvalidOperationException("The connection side has no second connected object.");
+        }
 
         public IDrawObject? PeformRevertFor(CAMShapeTool camshapeTool0, List<CAMShapeTool> list0, LineTool lineTool0, LineTool lineTool1)
         {
-            return RevertConnectionType.PerformRevert(camshapeTool0, this, list0, lineTool0, lineTool1);
+            return (RevertConnectionType ?? throw new InvalidOperationException("The connection side cannot be reverted.")).PerformRevert(camshapeTool0, this, list0, lineTool0, lineTool1);
         }
 
         public void Rotate(double degree, UnitPoint referencePoint)
@@ -79,7 +94,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
         {
             ShapeData shapeData = new()
             {
-                ListOfRemovedObjects = [.. ListOfRemovedObjects.Select(idrawObject_0 => idrawObject_0.Clone())]
+                ListOfRemovedObjects = [.. RequireRemovedObjects().Select(idrawObject_0 => idrawObject_0.Clone())]
             };
             if (EffectiveObject1 != null)
             {

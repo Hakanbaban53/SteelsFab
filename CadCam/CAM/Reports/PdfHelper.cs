@@ -50,14 +50,14 @@ namespace SteelsCAM.CadCam.CAM.Reports
         {
             internal string Page { get; set; } = string.Empty;
             internal string Picture { get; set; } = string.Empty;
-            internal string PartName { get; set; } = string.Empty;
+            internal string? PartName { get; set; } = string.Empty;
             internal string Rectangle { get; set; } = string.Empty;
             internal int Quantity { get; set; }
             internal double NetWeight { get; set; }
             internal TimeSpan CuttingTime { get; set; }
             internal double Perimeter { get; set; }
-            internal string UserData { get; set; } = string.Empty;
-            internal string UserData2 { get; set; } = string.Empty;
+            internal string? UserData { get; set; } = string.Empty;
+            internal string? UserData2 { get; set; } = string.Empty;
             internal CommonEnums.eMeasurementUnit MeasurementUnit { get; set; }
         }
 
@@ -733,7 +733,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             }
             for (int i = 0; i < nestingReportSheet_0.Parts.Count; i++)
             {
-                string name = nestingReportSheet_0.Parts[i].Name;
+                string? name = nestingReportSheet_0.Parts[i].Name;
                 Row row19 = table15.AddRow();
                 Smethod17((i + 1).ToString(CultureInfo.CurrentCulture), row19.Cells[0]);
                 Smethod25(name, nestingReportSheet_0.ShapesImgFilePaths[i], 17, row19.Cells[1], row19.Cells[2]);
@@ -928,13 +928,13 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 IReadOnlyList<PartInfo> bevelSummary = nestingReportSheet.BevelSummary;
                 for (int j = 0; j < bevelSummary.Count; j++)
                 {
-                    if (bevelSummary[j].BevelParts.IsNullOrEmpty())
+                    if (bevelSummary[j].BevelParts is not { Count: > 0 } bevelParts)
                     {
                         continue;
                     }
-                    for (int k = 0; k < bevelSummary[j].BevelParts.Count; k++)
+                    for (int k = 0; k < bevelParts.Count; k++)
                     {
-                        PartInfo partInfo = bevelSummary[j].BevelParts[k];
+                        PartInfo partInfo = bevelParts[k];
                         num++;
                         Row row3 = table2.AddRow();
                         Smethod17(num.ToString(CultureInfo.CurrentCulture), row3.Cells[0]);
@@ -1385,12 +1385,12 @@ namespace SteelsCAM.CadCam.CAM.Reports
             return resourceManager_0.GetString(string_5, CultureInfo.CurrentUICulture) ?? string.Empty;
         }
 
-        private static void Smethod17(string string_5, Cell cell_0)
+        private static void Smethod17(string? string_5, Cell cell_0)
         {
             Smethod21(string_5, cell_0, Colors.Black);
         }
 
-        private static void Smethod18(string string_5, bool bool_0, int int_1, Cell cell_0)
+        private static void Smethod18(string? string_5, bool bool_0, int int_1, Cell cell_0)
         {
             if (bool_0)
             {
@@ -1420,12 +1420,12 @@ namespace SteelsCAM.CadCam.CAM.Reports
             Smethod21(string_5, cell_0, color_3, nullable_0, bool_1);
         }
 
-        private static void Smethod21(string string_5, Cell cell_0, Color color_3, Color? nullable_0 = null, bool bool_0 = false)
+        private static void Smethod21(string? string_5, Cell cell_0, Color color_3, Color? nullable_0 = null, bool bool_0 = false)
         {
             Smethod22(string_5, cell_0, color_3, ParagraphAlignment.Center, VerticalAlignment.Center, nullable_0, bool_0);
         }
 
-        private static void Smethod22(string string_5, Cell cell_0, Color color_3, ParagraphAlignment paragraphAlignment_0, VerticalAlignment verticalAlignment_0, Color? nullable_0 = null, bool bool_0 = false, double double_0 = 7.0)
+        private static void Smethod22(string? string_5, Cell cell_0, Color color_3, ParagraphAlignment paragraphAlignment_0, VerticalAlignment verticalAlignment_0, Color? nullable_0 = null, bool bool_0 = false, double double_0 = 7.0)
         {
             if (string.IsNullOrEmpty(string_5))
             {
@@ -1495,11 +1495,11 @@ namespace SteelsCAM.CadCam.CAM.Reports
             }
         }
 
-        private static void Smethod25(string string_5, string string_6, int int_1, Cell cell_0, Cell cell_1)
+        private static void Smethod25(string? string_5, string? string_6, int int_1, Cell cell_0, Cell cell_1)
         {
             Paragraph paragraph = cell_0.AddParagraph();
             paragraph.Format.LeftIndent = "0.5mm";
-            Image image = paragraph.AddImage(string_6);
+            Image image = paragraph.AddImage(string_6 ?? string.Empty);
             image.Height = int_1;
             cell_0.VerticalAlignment = VerticalAlignment.Center;
             paragraph.Format.Borders.DistanceFromTop = 2;

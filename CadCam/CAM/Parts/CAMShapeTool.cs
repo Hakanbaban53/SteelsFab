@@ -45,7 +45,7 @@ namespace SteelsCAM.CadCam
 
         public RectangleF CurrentLocation => CAMShapeParam.RequireClosedShapeOuterLayer().CurrentLocation;
 
-        public string DrawingFillColor
+        public string? DrawingFillColor
         {
             get => _DrawingFillColor; set => _DrawingFillColor = value;
         }

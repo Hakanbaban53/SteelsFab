@@ -9,28 +9,38 @@ namespace SteelsCAM.CadCam.CAM.Parts
         : ICloneable
     {
         [ProtoMember(1, AsReference = true)]
-        public CAMShapeTool ModifiedShape { get; set; }
+        public CAMShapeTool? ModifiedShape { get; set; }
 
         [ProtoMember(2, AsReference = true)]
-        public CAMShapeTool OriginalShape { get; set; }
+        public CAMShapeTool? OriginalShape { get; set; }
 
         [ProtoMember(3, AsReference = true)]
-        public CommonCutType Parent { get; set; }
+        public CommonCutType? Parent { get; set; }
+
+        internal CAMShapeTool RequireModifiedShape()
+        {
+            return ModifiedShape ?? throw new InvalidOperationException("The common cut has no placed shape.");
+        }
+
+        internal CAMShapeTool RequireOriginalShape()
+        {
+            return OriginalShape ?? throw new InvalidOperationException("The common cut has no original shape.");
+        }
 
         public virtual void Move(UnitPoint movementOffset)
         {
-            ModifiedShape.Move(movementOffset);
-            OriginalShape.Move(movementOffset);
-            ModifiedShape.UpdateMeasurementsAndLocation();
-            OriginalShape.UpdateMeasurementsAndLocation();
+            RequireModifiedShape().Move(movementOffset);
+            RequireOriginalShape().Move(movementOffset);
+            RequireModifiedShape().UpdateMeasurementsAndLocation();
+            RequireOriginalShape().UpdateMeasurementsAndLocation();
         }
 
         public virtual void Rotate(UnitPoint refPoint, double angle)
         {
-            ModifiedShape.RotateShape(angle, refPoint);
-            OriginalShape.RotateShape(angle, refPoint);
-            ModifiedShape.UpdateMeasurementsAndLocation();
-            OriginalShape.UpdateMeasurementsAndLocation();
+            RequireModifiedShape().RotateShape(angle, refPoint);
+            RequireOriginalShape().RotateShape(angle, refPoint);
+            RequireModifiedShape().UpdateMeasurementsAndLocation();
+            RequireOriginalShape().UpdateMeasurementsAndLocation();
         }
 
         public abstract object Clone();

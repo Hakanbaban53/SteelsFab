@@ -254,7 +254,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             return list;
         }
 
-        internal static List<IDrawObject> UpdateCloseShape(List<IDrawObject> list0, IDrawObject idrawObject0, IDrawObject idrawObject1, LineTool lineTool0, LineTool lineTool1, double double1, UnitPoint unitPoint0, bool bool0, ref ConnectionData connectionData0)
+        internal static List<IDrawObject> UpdateCloseShape(List<IDrawObject> list0, IDrawObject idrawObject0, IDrawObject? idrawObject1, LineTool lineTool0, LineTool lineTool1, double double1, UnitPoint unitPoint0, bool bool0, ref ConnectionData connectionData0)
         {
             List<IDrawObject> list = [];
             if (idrawObject1 != null)
@@ -295,11 +295,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     {
                         if (bool0)
                         {
-                            connectionData0.ShapeData1.ListOfRemovedObjects.AddRange(objectsBetweenIndexes.CloneWithSameId());
+                            connectionData0.ShapeData1.RequireRemovedObjects().AddRange(objectsBetweenIndexes.CloneWithSameId());
                         }
                         else
                         {
-                            connectionData0.ShapeData2.ListOfRemovedObjects.AddRange(objectsBetweenIndexes.CloneWithSameId());
+                            connectionData0.ShapeData2.RequireRemovedObjects().AddRange(objectsBetweenIndexes.CloneWithSameId());
                         }
                         list = list3;
                     }
@@ -307,11 +307,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     {
                         if (bool0)
                         {
-                            connectionData0.ShapeData1.ListOfRemovedObjects.AddRange(objectsBetweenIndexes2.CloneWithSameId());
+                            connectionData0.ShapeData1.RequireRemovedObjects().AddRange(objectsBetweenIndexes2.CloneWithSameId());
                         }
                         else
                         {
-                            connectionData0.ShapeData2.ListOfRemovedObjects.AddRange(objectsBetweenIndexes2.CloneWithSameId());
+                            connectionData0.ShapeData2.RequireRemovedObjects().AddRange(objectsBetweenIndexes2.CloneWithSameId());
                         }
                         list = list2;
                     }
@@ -484,11 +484,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         {
                             Func<IDrawObject, bool>? func = null;
                             IDrawObject idrawObject_2 = enumerator.Current;
-                            List<IDrawObject> listOfRemovedObjects = connectionData0.ShapeData1.ListOfRemovedObjects;
+                            List<IDrawObject> listOfRemovedObjects = connectionData0.ShapeData1.RequireRemovedObjects();
                             func = drawObject => drawObject.Id.Equals(idrawObject_2.Id, StringComparison.Ordinal);
                             if (!listOfRemovedObjects.Any(func))
                             {
-                                connectionData0.ShapeData1.ListOfRemovedObjects.Add(idrawObject_2.CloneDrawingObjectWithSameId());
+                                connectionData0.ShapeData1.RequireRemovedObjects().Add(idrawObject_2.CloneDrawingObjectWithSameId());
                             }
                         }
                     }
@@ -503,11 +503,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         {
                             Func<IDrawObject, bool>? func2 = null;
                             IDrawObject idrawObject_3 = enumerator2.Current;
-                            List<IDrawObject> listOfRemovedObjects2 = connectionData0.ShapeData2.ListOfRemovedObjects;
+                            List<IDrawObject> listOfRemovedObjects2 = connectionData0.ShapeData2.RequireRemovedObjects();
                             func2 = drawObject => drawObject.Id.Equals(idrawObject_3.Id, StringComparison.Ordinal);
                             if (!listOfRemovedObjects2.Any(func2))
                             {
-                                connectionData0.ShapeData2.ListOfRemovedObjects.Add(idrawObject_3.CloneDrawingObjectWithSameId());
+                                connectionData0.ShapeData2.RequireRemovedObjects().Add(idrawObject_3.CloneDrawingObjectWithSameId());
                             }
                         }
                     }
@@ -526,8 +526,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     connectionData0.ShapeData2.RevertConnectionType = revertConnectionType;
                 }
                 ConnectionData connectionData_1 = connectionData0;
-                _ = list.RemoveAll(drawObject => connectionData_1.ShapeData1.ListOfRemovedObjects.Any(drawObject2 => drawObject2.Id.Equals(drawObject.Id, StringComparison.Ordinal)));
-                _ = list.RemoveAll(drawObject => connectionData_1.ShapeData2.ListOfRemovedObjects.Any(drawObject2 => drawObject2.Id.Equals(drawObject.Id, StringComparison.Ordinal)));
+                _ = list.RemoveAll(drawObject => connectionData_1.ShapeData1.RequireRemovedObjects().Any(drawObject2 => drawObject2.Id.Equals(drawObject.Id, StringComparison.Ordinal)));
+                _ = list.RemoveAll(drawObject => connectionData_1.ShapeData2.RequireRemovedObjects().Any(drawObject2 => drawObject2.Id.Equals(drawObject.Id, StringComparison.Ordinal)));
             }
             else
             {
@@ -1428,7 +1428,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         private static List<IDrawObject> Smethod18(CAMShapeTool camshapeTool_0, ConnectedPartInfo connectedPartInfo_0)
         {
             List<LineTool> list = [.. connectedPartInfo_0.Lines.Select(line => (LineTool)line.Clone())];
-            CAMShapeTool cAMShapeTool = (CAMShapeTool)connectedPartInfo_0.Part.Clone();
+            CAMShapeTool cAMShapeTool = (CAMShapeTool)connectedPartInfo_0.RequirePart().Clone();
             List<IDrawObject> list_ = [.. camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Loop)];
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_);
             UnitPoint unitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle);
@@ -1679,7 +1679,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 ConnectionData? connectionData = null;
                 foreach (ConnectionData connections in connectionDataContainer0.ConnectionsList)
                 {
-                    if (connections.ConnectionLine1.PointInObject(wpfcamCanvas0, unitPoint0) || connections.ConnectionLine2.PointInObject(wpfcamCanvas0, unitPoint0))
+                    if (connections.RequireConnectionLine1().PointInObject(wpfcamCanvas0, unitPoint0) || connections.RequireConnectionLine2().PointInObject(wpfcamCanvas0, unitPoint0))
                     {
                         connectionData = connections;
                         break;
@@ -1690,7 +1690,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     return false;
                 }
                 double hitWidth = GetHitWidth(wpfcamCanvas0);
-                return unitPoint0.IsConnected(connectionData.ConnectionLine1.LineParam.StartPoint, hitWidth) || unitPoint0.IsConnected(connectionData.ConnectionLine1.LineParam.EndPoint, hitWidth) || unitPoint0.IsConnected(connectionData.ConnectionLine2.LineParam.StartPoint, hitWidth) || unitPoint0.IsConnected(connectionData.ConnectionLine2.LineParam.EndPoint, hitWidth);
+                return unitPoint0.IsConnected(connectionData.RequireConnectionLine1().LineParam.StartPoint, hitWidth) || unitPoint0.IsConnected(connectionData.RequireConnectionLine1().LineParam.EndPoint, hitWidth) || unitPoint0.IsConnected(connectionData.RequireConnectionLine2().LineParam.StartPoint, hitWidth) || unitPoint0.IsConnected(connectionData.RequireConnectionLine2().LineParam.EndPoint, hitWidth);
             }
             return false;
         }
@@ -1720,7 +1720,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 double hitWidth = GetHitWidth(wpfcamCanvas0);
                 foreach (ConnectionData connections in connectionDataContainer0.ConnectionsList)
                 {
-                    if (connections.ConnectionLine1.PointInObject(wpfcamCanvas0, startPoint))
+                    if ((connections.ConnectionLine1 ?? throw new UnreachableException("ConnectionLine1 has no value.")).PointInObject(wpfcamCanvas0, startPoint))
                     {
                         connectionData = connections;
                         flag = true;
@@ -1738,7 +1738,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             return false;
                         }
                     }
-                    if (connections.ConnectionLine2.PointInObject(wpfcamCanvas0, startPoint))
+                    if ((connections.ConnectionLine2 ?? throw new UnreachableException("ConnectionLine2 has no value.")).PointInObject(wpfcamCanvas0, startPoint))
                     {
                         connectionData = connections;
                         flag3 = true;
@@ -1925,7 +1925,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         {
             foreach (ConnectionData item in list_0)
             {
-                UnitPoint unitPoint_ = LineHelper.LineMidpointWhole(item.ConnectionLine1.LineParam.StartPoint, item.ConnectionLine1.LineParam.EndPoint);
+                UnitPoint unitPoint_ = LineHelper.LineMidpointWhole(item.RequireConnectionLine1().LineParam.StartPoint, item.RequireConnectionLine1().LineParam.EndPoint);
                 if (camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointOn(unitPoint_, bool0: true))
                 {
                     if (camshapeTool_0.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
@@ -1956,7 +1956,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private static List<CAMShapeTool> Smethod29(CAMShapeTool camshapeTool_0)
         {
-            return (camshapeTool_0.CAMShapeParam.ConnectionDataContainer ?? throw new UnreachableException("ConnectionDataContainer has no value.")).ParticipantCamShapes;
+            return (camshapeTool_0.CAMShapeParam.ConnectionDataContainer ?? throw new UnreachableException("ConnectionDataContainer has no value.")).RequireParticipantCamShapes();
         }
 
     }

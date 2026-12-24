@@ -278,7 +278,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 ClearPreview();
                 return;
             }
-            Dictionary<string, int> dictionary2 = dictionary_.ToDictionary(item => item.Key.Data, item => item.Value, StringComparer.OrdinalIgnoreCase);
+            Dictionary<string, int> dictionary2 = dictionary_.ToDictionary(item => item.Key.RequireData(), item => item.Value, StringComparer.OrdinalIgnoreCase);
             int num = dictionary.Min(keyValuePair_0 => keyValuePair_0.Value);
             for (int num2 = 0; num2 < dictionary.Count; num2++)
             {
@@ -713,20 +713,20 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             foreach (KeyValuePair<IPartInfo, int> item3 in dictionary.Where(keyValuePair_0 => keyValuePair_0.Key is SinglePartInfo))
             {
-                if (dictionary_1.ContainsKey(item3.Key.Data))
+                if (dictionary_1.ContainsKey(item3.Key.RequireData()))
                 {
-                    dictionary_1[item3.Key.Data] /= item3.Value;
+                    dictionary_1[item3.Key.RequireData()] /= item3.Value;
                 }
                 else
                 {
-                    dictionary_1.Add(item3.Key.Data, item3.Key.RemainingParts / item3.Value);
+                    dictionary_1.Add(item3.Key.RequireData(), item3.Key.RemainingParts / item3.Value);
                 }
             }
             foreach (KeyValuePair<IPartInfo, int> item4 in dictionary.Where(keyValuePair_0 => keyValuePair_0.Key is not SinglePartInfo))
             {
                 Dictionary<SinglePartInfo, int> singleParts2 = PartPanelHelper.GetSingleParts(item4.Key, 1);
-                int num = singleParts2.Where(keyValuePair_0 => dictionary_1.ContainsKey(keyValuePair_0.Key.Data)).Aggregate(int.MaxValue, (int_0, keyValuePair_0) => Math.Min(int_0, dictionary_1[keyValuePair_0.Key.Data]));
-                dictionary_1.Add(item4.Key.Data, (num != int.MaxValue) ? num : 0);
+                int num = singleParts2.Where(keyValuePair_0 => dictionary_1.ContainsKey(keyValuePair_0.Key.RequireData())).Aggregate(int.MaxValue, (int_0, keyValuePair_0) => Math.Min(int_0, dictionary_1[keyValuePair_0.Key.RequireData()]));
+                dictionary_1.Add(item4.Key.RequireData(), (num != int.MaxValue) ? num : 0);
             }
             Dictionary<IPartInfo, int> dictionary_2 = dictionary_0;
             List<string> list = [.. from keyValuePair_0 in dictionary_1
@@ -763,7 +763,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 int selectedCount = group.Count();
                 foreach (SinglePartInfo singlePart in PartPanelHelper.GetSingleParts(part, 1).Keys)
                 {
-                    required[singlePart.Data] = required.GetValueOrDefault(singlePart.Data) + selectedCount;
+                    required[singlePart.RequireData()] = required.GetValueOrDefault(singlePart.RequireData()) + selectedCount;
                 }
             }
 

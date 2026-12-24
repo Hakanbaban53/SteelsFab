@@ -17,9 +17,9 @@ namespace SteelsCAM.CadCam.CAM.Parts
         }
 
         [ProtoMember(1)]
-        public string Note { get; set; }
+        public string? Note { get; set; }
 
         [ProtoMember(2)]
-        public string Note1 { get; set; }
+        public string? Note1 { get; set; }
     }
 }

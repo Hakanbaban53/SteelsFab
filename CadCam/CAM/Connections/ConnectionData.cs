@@ -13,10 +13,10 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
         public int ConnectionIndex { get; set; }
 
         [ProtoMember(2, AsReference = true)]
-        public LineTool ConnectionLine1 { get; set; }
+        public LineTool? ConnectionLine1 { get; set; }
 
         [ProtoMember(3, AsReference = true)]
-        public LineTool ConnectionLine2 { get; set; }
+        public LineTool? ConnectionLine2 { get; set; }
 
         [ProtoMember(4, AsReference = true)]
         public ShapeData ShapeData1 { get; set; }
@@ -40,6 +40,16 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             ParticipantCamShapes = [];
         }
 
+        internal LineTool RequireConnectionLine1()
+        {
+            return ConnectionLine1 ?? throw new InvalidOperationException("The connection has no first line.");
+        }
+
+        internal LineTool RequireConnectionLine2()
+        {
+            return ConnectionLine2 ?? throw new InvalidOperationException("The connection has no second line.");
+        }
+
         internal IReadOnlyList<CloseShapeTool>? RemoveConnection(CAMShapeTool camshapeTool0)
         {
             ArgumentNullException.ThrowIfNull(camshapeTool0);
@@ -57,8 +67,8 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
 
         public void Rotate(double degree, UnitPoint referencePoint)
         {
-            ConnectionLine1.RotateShape(degree, referencePoint);
-            ConnectionLine2.RotateShape(degree, referencePoint);
+            RequireConnectionLine1().RotateShape(degree, referencePoint);
+            RequireConnectionLine2().RotateShape(degree, referencePoint);
             ShapeData1.Rotate(degree, referencePoint);
             ShapeData2.Rotate(degree, referencePoint);
         }
@@ -67,8 +77,8 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
         {
             if (!(referencePoint == new UnitPoint(0.0, 0.0)))
             {
-                ConnectionLine1.ShapeParam.AddOffset(referencePoint);
-                ConnectionLine2.ShapeParam.AddOffset(referencePoint);
+                RequireConnectionLine1().ShapeParam.AddOffset(referencePoint);
+                RequireConnectionLine2().ShapeParam.AddOffset(referencePoint);
                 ShapeData1.AddOffset(referencePoint);
                 ShapeData2.AddOffset(referencePoint);
             }
@@ -86,8 +96,8 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
         {
             ConnectionData connectionData = new()
             {
-                ConnectionLine1 = (LineTool)ConnectionLine1.Clone(),
-                ConnectionLine2 = (LineTool)ConnectionLine2.Clone(),
+                ConnectionLine1 = (LineTool)RequireConnectionLine1().Clone(),
+                ConnectionLine2 = (LineTool)RequireConnectionLine2().Clone(),
                 ShapeData1 = ShapeData1.Method_0(),
                 ShapeData2 = ShapeData2.Method_0()
             };

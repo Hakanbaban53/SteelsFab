@@ -10,7 +10,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
     public class CommonCutPartInfo : BasePartInfo
     {
         [ProtoMember(1, AsReference = true)]
-        public List<CommonCutType> CommonCutTypes { get; set; }
+        public List<CommonCutType>? CommonCutTypes { get; set; }
 
         public CommonCutPartInfo()
         {
@@ -35,10 +35,15 @@ namespace SteelsCAM.CadCam.CAM.Parts
             base.Part = camshapeTool0;
         }
 
+        internal List<CommonCutType> RequireCommonCutTypes()
+        {
+            return CommonCutTypes ?? throw new InvalidOperationException("The part has no common cuts.");
+        }
+
         public override void UpdateNestedPartQuantity(int quantity, int sheetRepeatCount)
         {
             base.UpdateNestedPartQuantity(quantity, sheetRepeatCount);
-            foreach (KeyValuePair<IPartInfo, int> parentPart in ParentParts)
+            foreach (KeyValuePair<IPartInfo, int> parentPart in this.RequireParentParts())
             {
                 parentPart.Key.UpdateNestedPartQuantity(quantity * parentPart.Value, sheetRepeatCount);
             }
@@ -48,7 +53,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
         public override void UpdateTotalPartsQuantity()
         {
             int num = int.MaxValue;
-            foreach (KeyValuePair<IPartInfo, int> parentPart in ParentParts)
+            foreach (KeyValuePair<IPartInfo, int> parentPart in this.RequireParentParts())
             {
                 if (parentPart.Key != null)
                 {
@@ -64,7 +69,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
         public override void Inflect(int inflectQuantity)
         {
             base.Inflect(inflectQuantity);
-            foreach (KeyValuePair<IPartInfo, int> parentPart in ParentParts)
+            foreach (KeyValuePair<IPartInfo, int> parentPart in this.RequireParentParts())
             {
                 parentPart.Key.Inflect(inflectQuantity);
             }
@@ -73,7 +78,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
         public override object Clone()
         {
             CommonCutPartInfo commonCutPartInfo = (CommonCutPartInfo)base.Clone();
-            commonCutPartInfo.CommonCutTypes = [.. CommonCutTypes.Select(commonCutType_0 => commonCutType_0.Clone() as CommonCutType)];
+            commonCutPartInfo.CommonCutTypes = [.. RequireCommonCutTypes().Select(commonCutType_0 => (CommonCutType)commonCutType_0.Clone())];
             return commonCutPartInfo;
         }
 

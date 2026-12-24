@@ -49,8 +49,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     unitPoint_ = pointOnShapeV[0].IntersectingPoint;
                     unitPoint_2 = pointOnShapeV[^1].IntersectingPoint;
                 }
-                List<IDrawObject> list = ConnectPartCommandHelper.UpdateCloseShape(connectingResult.OuterCloseShapeDrawObjects, connectionData_.ShapeData1.EffectiveObject1, connectionData_.ShapeData1.EffectiveObject2, connectionLine, connectionLine2, 0.01, unitPoint_, bool0: true, ref connectionData_);
-                List<IDrawObject> collection = ConnectPartCommandHelper.UpdateCloseShape(connectingResult2.OuterCloseShapeDrawObjects, connectionData_.ShapeData2.EffectiveObject1, connectionData_.ShapeData2.EffectiveObject2, connectionLine, connectionLine2, 0.01, unitPoint_2, bool0: false, ref connectionData_);
+                List<IDrawObject> list = ConnectPartCommandHelper.UpdateCloseShape(connectingResult.OuterCloseShapeDrawObjects, connectionData_.ShapeData1.RequireEffectiveObject1(), connectionData_.ShapeData1.EffectiveObject2, connectionLine, connectionLine2, 0.01, unitPoint_, bool0: true, ref connectionData_);
+                List<IDrawObject> collection = ConnectPartCommandHelper.UpdateCloseShape(connectingResult2.OuterCloseShapeDrawObjects, connectionData_.ShapeData2.RequireEffectiveObject1(), connectionData_.ShapeData2.EffectiveObject2, connectionLine, connectionLine2, 0.01, unitPoint_2, bool0: false, ref connectionData_);
                 list.AddRange(collection);
                 list.Add(connectionLine);
                 list.Add(connectionLine2);

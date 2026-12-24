@@ -42,7 +42,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         public IEnumerable<CommonCutType> CommonCutTypes => ShapesMatrixEntries.Select(shapesMatrixEntry_0 => shapesMatrixEntry_0.CommonCutType);
 
         [field: CompilerGenerated]
-        public string DrawingFillColor
+        public string? DrawingFillColor
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

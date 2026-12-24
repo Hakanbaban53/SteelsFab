@@ -80,7 +80,7 @@ namespace SteelsCAM.CadCam
             {
                 ConnectionDataContainer connectionDataContainerClone = currentConnectionDataContainer.Clone();
                 cloneParameter.ConnectionDataContainer = connectionDataContainerClone;
-                foreach (CAMShapeTool participantCamShape in connectionDataContainerClone.ParticipantCamShapes)
+                foreach (CAMShapeTool participantCamShape in connectionDataContainerClone.RequireParticipantCamShapes())
                 {
                     cloneParameter.ClosedShapeInnerObjects.AddRange(participantCamShape.CAMShapeParam.mClosedShapeInnerObjects);
                     cloneParameter.MarkingShapes.AddRange(participantCamShape.CAMShapeParam.MarkingShapes);

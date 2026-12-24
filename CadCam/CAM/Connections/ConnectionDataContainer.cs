@@ -13,7 +13,12 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
         [ProtoMember(1)]
         public List<ConnectionData> ConnectionsList { get; set; }
 
-        public List<CAMShapeTool> ParticipantCamShapes => !ConnectionsList.IsNullOrEmpty() ? ConnectionsList.Last().ParticipantCamShapes : null;
+        public List<CAMShapeTool>? ParticipantCamShapes => !ConnectionsList.IsNullOrEmpty() ? ConnectionsList.Last().ParticipantCamShapes : null;
+
+        internal List<CAMShapeTool> RequireParticipantCamShapes()
+        {
+            return ParticipantCamShapes ?? throw new InvalidOperationException("The connection has no participating parts.");
+        }
 
         public ConnectionDataContainer()
         {

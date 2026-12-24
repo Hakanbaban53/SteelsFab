@@ -114,7 +114,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 return;
             }
-            List<LineTool> lines = [.. connections.ConnectionsList.SelectMany(connection => new[] { connection.ConnectionLine1, connection.ConnectionLine2 })];
+            List<LineTool> lines = [.. connections.ConnectionsList.SelectMany(connection => new[] { connection.RequireConnectionLine1(), connection.RequireConnectionLine2() })];
             ConnectedPartInfo partInfo = PartPanelHelper.CreateConnectedPart(copy, participants, lines, canvas);
             partInfo.NestedParts = 1;
             CommonCanvas.Dispatcher.EnsureUIThread(() => canvas.PartsCollection.Add(partInfo));
