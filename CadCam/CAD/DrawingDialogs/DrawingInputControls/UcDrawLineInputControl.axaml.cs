@@ -49,30 +49,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
 
         protected override void InitializeProperties()
         {
-            if (StartPoint == null)
-            {
-                StartPoint = new UnitPointProperty(txtStartPointX, txtStartPointY);
-            }
-            else
-            {
-                StartPoint.ResetStatus();
-            }
-            if (Length == null)
-            {
-                Length = new DoubleProperty(txtLength);
-            }
-            else
-            {
-                Length.ResetStatus();
-            }
-            if (Angle == null)
-            {
-                Angle = new DoubleProperty(txtAngle);
-            }
-            else
-            {
-                Angle.ResetStatus();
-            }
+            CreateOrResetProperties(txtStartPointX, txtStartPointY, txtLength, txtAngle);
         }
 
         public override void OnKeyDown(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject? drawingObject, Avalonia.Input.Key key)

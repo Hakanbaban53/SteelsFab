@@ -53,30 +53,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         protected override void InitializeProperties()
         {
-            if (CenterPoint == null)
-            {
-                CenterPoint = new UnitPointProperty(txtCenterPointX, txtCenterPointY);
-            }
-            else
-            {
-                CenterPoint.ResetStatus();
-            }
-            if (XRadius == null)
-            {
-                XRadius = new DoubleProperty(txtXRadius);
-            }
-            else
-            {
-                XRadius.ResetStatus();
-            }
-            if (YRadius == null)
-            {
-                YRadius = new DoubleProperty(txtYRadius);
-            }
-            else
-            {
-                YRadius.ResetStatus();
-            }
+            CreateOrResetProperties(txtCenterPointX, txtCenterPointY, txtXRadius, txtYRadius);
         }
 
         public override void OnKeyDown(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject? drawingObject, Avalonia.Input.Key key)

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Avalonia.Controls;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Shared.Commands;
@@ -6,17 +7,17 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 {
     public class UcArcInputControlBase : UcDrawingInputControlBase
     {
-        private UnitPointProperty unitPointProperty_0;
+        private UnitPointProperty? unitPointProperty_0;
 
-        private DoubleProperty doubleProperty_0;
+        private DoubleProperty? doubleProperty_0;
 
-        private DoubleProperty doubleProperty_1;
+        private DoubleProperty? doubleProperty_1;
 
-        private DoubleProperty doubleProperty_2;
+        private DoubleProperty? doubleProperty_2;
 
         public UnitPointProperty CenterPoint
         {
-            get => unitPointProperty_0;
+            get => unitPointProperty_0 ?? throw new UnreachableException("CenterPoint has no value.");
             protected set
             {
                 unitPointProperty_0 = value;
@@ -26,7 +27,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         public DoubleProperty Radius
         {
-            get => doubleProperty_0;
+            get => doubleProperty_0 ?? throw new UnreachableException("Radius has no value.");
             protected set
             {
                 doubleProperty_0 = value;
@@ -36,7 +37,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         public DoubleProperty StartAngle
         {
-            get => doubleProperty_1;
+            get => doubleProperty_1 ?? throw new UnreachableException("StartAngle has no value.");
             protected set
             {
                 doubleProperty_1 = value;
@@ -46,11 +47,47 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         public DoubleProperty EndAngle
         {
-            get => doubleProperty_2;
+            get => doubleProperty_2 ?? throw new UnreachableException("EndAngle has no value.");
             protected set
             {
                 doubleProperty_2 = value;
                 OnPropertyChanged(nameof(EndAngle));
+            }
+        }
+
+        protected void CreateOrResetProperties(TextBox centerPointXTextBox, TextBox centerPointYTextBox, TextBox radiusTextBox, TextBox startAngleTextBox, TextBox endAngleTextBox)
+        {
+            if (unitPointProperty_0 == null)
+            {
+                CenterPoint = new UnitPointProperty(centerPointXTextBox, centerPointYTextBox);
+            }
+            else
+            {
+                unitPointProperty_0.ResetStatus();
+            }
+            if (doubleProperty_0 == null)
+            {
+                Radius = new DoubleProperty(radiusTextBox);
+            }
+            else
+            {
+                doubleProperty_0.ResetStatus();
+            }
+            if (doubleProperty_1 == null)
+            {
+                StartAngle = new DoubleProperty(startAngleTextBox);
+            }
+            else
+            {
+                doubleProperty_1.ResetStatus();
+            }
+            if (doubleProperty_2 == null)
+            {
+                EndAngle = new DoubleProperty(endAngleTextBox);
+            }
+            else
+            {
+                doubleProperty_2.ResetStatus();
             }
         }
 

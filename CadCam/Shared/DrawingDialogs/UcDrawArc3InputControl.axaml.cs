@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -8,15 +9,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcDrawArc3InputControl : UcDrawingInputControlBase
     {
-        private UnitPointProperty unitPointProperty_0;
+        private UnitPointProperty? unitPointProperty_0;
 
-        private DoubleProperty doubleProperty_0;
+        private DoubleProperty? doubleProperty_0;
 
-        private DoubleProperty doubleProperty_1;
+        private DoubleProperty? doubleProperty_1;
 
         public UnitPointProperty StartPoint
         {
-            get => unitPointProperty_0;
+            get => unitPointProperty_0 ?? throw new UnreachableException("StartPoint has no value.");
             private set
             {
                 unitPointProperty_0 = value;
@@ -26,7 +27,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public DoubleProperty Length
         {
-            get => doubleProperty_0;
+            get => doubleProperty_0 ?? throw new UnreachableException("Length has no value.");
             private set
             {
                 doubleProperty_0 = value;
@@ -36,7 +37,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public DoubleProperty Angle
         {
-            get => doubleProperty_1;
+            get => doubleProperty_1 ?? throw new UnreachableException("Angle has no value.");
             private set
             {
                 doubleProperty_1 = value;
@@ -254,29 +255,29 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void Method0()
         {
-            if (StartPoint == null)
+            if (unitPointProperty_0 == null)
             {
                 StartPoint = new UnitPointProperty(txtStartPointX, txtStartPointY);
             }
             else
             {
-                StartPoint.ResetStatus();
+                unitPointProperty_0.ResetStatus();
             }
-            if (Length == null)
+            if (doubleProperty_0 == null)
             {
                 Length = new DoubleProperty(txtLength);
             }
             else
             {
-                Length.ResetStatus();
+                doubleProperty_0.ResetStatus();
             }
-            if (Angle == null)
+            if (doubleProperty_1 == null)
             {
                 Angle = new DoubleProperty(txtAngle);
             }
             else
             {
-                Angle.ResetStatus();
+                doubleProperty_1.ResetStatus();
             }
         }
 
