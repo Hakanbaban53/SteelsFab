@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -111,7 +112,7 @@ namespace SteelsCAM.CadCam
                         linearDimension.SetDxfDefinitionPoint(new Vector3(empty3.XWhole, empty3.YWhole, 0.0));
                         linearDimension.Rotation = 0.0;
                         linearDimension.Block = dimensionBlock;
-                        linearDimension.SetDxfStep(1, new Vector3(horizontalDimensionParameter.Step1point.XWhole, horizontalDimensionParameter.Step1point.YWhole, 0.0));
+                        linearDimension.SetDxfStep(1, new Vector3((horizontalDimensionParameter ?? throw new UnreachableException("horizontalDimensionParameter has no value.")).Step1point.XWhole, horizontalDimensionParameter.Step1point.YWhole, 0.0));
                         linearDimension.SetDxfStep(2, new Vector3(horizontalDimensionParameter.Step2point.XWhole, horizontalDimensionParameter.Step2point.YWhole, 0.0));
                         linearDimension.SetDxfStep(3, new Vector3(horizontalDimensionParameter.Step3point.XWhole, horizontalDimensionParameter.Step3point.YWhole, 0.0));
                         return linearDimension;
@@ -134,7 +135,7 @@ namespace SteelsCAM.CadCam
                 linearDimension2.SetDxfDefinitionPoint(new Vector3(empty3.XWhole, empty3.YWhole, 0.0));
                 linearDimension2.Rotation = 0.0;
                 linearDimension2.Block = dimensionBlock;
-                linearDimension2.SetDxfStep(1, new Vector3(horizontalDimensionParameter.Step1point.XWhole, horizontalDimensionParameter.Step1point.YWhole, 0.0));
+                linearDimension2.SetDxfStep(1, new Vector3((horizontalDimensionParameter ?? throw new UnreachableException("horizontalDimensionParameter has no value.")).Step1point.XWhole, horizontalDimensionParameter.Step1point.YWhole, 0.0));
                 linearDimension2.SetDxfStep(2, new Vector3(horizontalDimensionParameter.Step2point.XWhole, horizontalDimensionParameter.Step2point.YWhole, 0.0));
                 linearDimension2.SetDxfStep(3, new Vector3(horizontalDimensionParameter.Step3point.XWhole, horizontalDimensionParameter.Step3point.YWhole, 0.0));
                 return linearDimension2;

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -78,7 +79,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else
                 {
                     List<IDrawObject>? sideEdges = bool1 && newLeadPointInput0.RequireOriginalSideCloseShape().IsOuterShape && LeadHelper.Smethod43(newLeadPointInput0.OriginalSideCloseShape)
-                        ? newLeadPointInput0.OriginalSideCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId()
+                        ? (newLeadPointInput0.OriginalSideCloseShape ?? throw new UnreachableException("OriginalSideCloseShape has no value.")).CloseShapeParam.DrawingObjects.CloneWithSameId()
                         : null;
                     List<IDrawObject> bevelEdges = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
                     if (sideEdges != null)
@@ -125,7 +126,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             LeadPointsObjectsCollection = [];
             ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
             BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = (BevelCloseShapeLeadPoint)updateLeadPointInput0.OldLeadPoint;
-            OriginalSideCloseShape = bevelCloseShapeLeadPoint.OriginalSideCloseShape;
+            OriginalSideCloseShape = (bevelCloseShapeLeadPoint ?? throw new UnreachableException("bevelCloseShapeLeadPoint has no value.")).OriginalSideCloseShape;
             CloseShapeTool closeShapeTool = updateLeadPointInput0.RequireTargetCloseShape();
             CAMShapeTool targetCamShape = updateLeadPointInput0.RequireTargetCamShape();
             List<CAMShapeTool> nestedShapes = updateLeadPointInput0.NestedShapesOrEmpty;
@@ -164,7 +165,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             LeadPointsObjectsCollection = [];
             ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
             BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = (BevelCloseShapeLeadPoint)updateLeadPointInput0.OldLeadPoint;
-            OriginalSideCloseShape = bevelCloseShapeLeadPoint.OriginalSideCloseShape;
+            OriginalSideCloseShape = (bevelCloseShapeLeadPoint ?? throw new UnreachableException("bevelCloseShapeLeadPoint has no value.")).OriginalSideCloseShape;
             CloseShapeTool closeShapeTool = updateLeadPointInput0.RequireTargetCloseShape();
             CAMShapeTool targetCamShape = updateLeadPointInput0.RequireTargetCamShape();
             List<CAMShapeTool> nestedShapes = updateLeadPointInput0.NestedShapesOrEmpty;
@@ -331,8 +332,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             CurveTool idrawObject_3 = curve;
                             CurveTool? curveTool = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_3) as CurveTool;
                             CurveTool? curveTool2 = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_3) as CurveTool;
-                            curveTool.CurveParam.EndPoint = unitPoint_0;
-                            curveTool2.CurveParam.StartPoint = unitPoint_0;
+                            (curveTool ?? throw new UnreachableException("curveTool has no value.")).CurveParam.EndPoint = unitPoint_0;
+                            (curveTool2 ?? throw new UnreachableException("curveTool2 has no value.")).CurveParam.StartPoint = unitPoint_0;
                             list.Add(curveTool);
                             list.Add(curveTool2);
                             break;
@@ -342,8 +343,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             Arc3Tool idrawObject_2 = arc3;
                             Arc3Tool? arc3Tool = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_2) as Arc3Tool;
                             Arc3Tool? arc3Tool2 = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_2) as Arc3Tool;
-                            arc3Tool.Arc3Param.P1 = unitPoint_0;
-                            arc3Tool2.Arc3Param.P3 = unitPoint_0;
+                            (arc3Tool ?? throw new UnreachableException("arc3Tool has no value.")).Arc3Param.P1 = unitPoint_0;
+                            (arc3Tool2 ?? throw new UnreachableException("arc3Tool2 has no value.")).Arc3Param.P3 = unitPoint_0;
                             list.Add(arc3Tool);
                             list.Add(arc3Tool2);
                             break;
@@ -353,8 +354,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             LineTool? idrawObject_4 = idrawObject_0 as LineTool;
                             LineTool? lineTool = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_4) as LineTool;
                             LineTool? lineTool2 = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_4) as LineTool;
-                            lineTool.LineParam.EndPoint = unitPoint_0;
-                            lineTool2.LineParam.StartPoint = unitPoint_0;
+                            (lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.EndPoint = unitPoint_0;
+                            (lineTool2 ?? throw new UnreachableException("lineTool2 has no value.")).LineParam.StartPoint = unitPoint_0;
                             list.Add(lineTool);
                             list.Add(lineTool2);
                             break;
@@ -377,8 +378,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             ArcTool? idrawObject_1 = idrawObject_0 as ArcTool;
                             ArcTool? arcTool = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_1) as ArcTool;
                             ArcTool? arcTool2 = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_1) as ArcTool;
-                            arcTool.ArcParam.EndPoint = unitPoint_0;
-                            arcTool2.ArcParam.StartPoint = unitPoint_0;
+                            (arcTool ?? throw new UnreachableException("arcTool has no value.")).ArcParam.EndPoint = unitPoint_0;
+                            (arcTool2 ?? throw new UnreachableException("arcTool2 has no value.")).ArcParam.StartPoint = unitPoint_0;
                             list.Add(arcTool);
                             list.Add(arcTool2);
                             break;
@@ -671,7 +672,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             ToolPath toolPath = camCanvas.ToolPath;
             int int_ = toolPath.IndexOf(this);
             BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint = Clone() as LeadPoint as BevelCloseShapeLeadPoint;
-            BevelLeadPoint leadPoint_ = bevelCloseShapeLeadPoint.BevelLeadPoints[childLeadPointIndex];
+            BevelLeadPoint leadPoint_ = (bevelCloseShapeLeadPoint ?? throw new UnreachableException("bevelCloseShapeLeadPoint has no value.")).BevelLeadPoints[childLeadPointIndex];
             if (deleteLeadIn)
             {
                 if (BevelLeadPoints.Count > 1)

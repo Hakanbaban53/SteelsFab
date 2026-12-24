@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -45,7 +46,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 {
                     list_0.AddRange(objects);
                 }
-                wPFCamCanvas.RemnantShapes?.ForEach(list_0.Add);
+                (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).RemnantShapes?.ForEach(list_0.Add);
                 if (!wPFCamCanvas.RemanantMarkingTexts.IsNullOrEmpty())
                 {
                     wPFCamCanvas.RemanantMarkingTexts.ForEach(list_0.Add);

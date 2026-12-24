@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -132,7 +133,7 @@ namespace SteelsCAM.CadCam
                     };
                     alignedDimension.SetDxfDefinitionPoint(new Vector3(unitPoint3.XWhole, unitPoint3.YWhole, 0.0));
                     alignedDimension.Block = dimensionBlock;
-                    alignedDimension.SetDxfStep(1, new Vector3(alignDimensionParameter.Step1point.XWhole, alignDimensionParameter.Step1point.YWhole, 0.0));
+                    alignedDimension.SetDxfStep(1, new Vector3((alignDimensionParameter ?? throw new UnreachableException("alignDimensionParameter has no value.")).Step1point.XWhole, alignDimensionParameter.Step1point.YWhole, 0.0));
                     alignedDimension.SetDxfStep(2, new Vector3(alignDimensionParameter.Step2point.XWhole, alignDimensionParameter.Step2point.YWhole, 0.0));
                     alignedDimension.SetDxfStep(3, new Vector3(alignDimensionParameter.Step3point.XWhole, alignDimensionParameter.Step3point.YWhole, 0.0));
                     return alignedDimension;
@@ -174,7 +175,7 @@ namespace SteelsCAM.CadCam
                 };
                 alignedDimension2.SetDxfDefinitionPoint(new Vector3(unitPoint3.XWhole, unitPoint3.YWhole, 0.0));
                 alignedDimension2.Block = dimensionBlock;
-                alignedDimension2.SetDxfStep(1, new Vector3(alignDimensionParameter.Step1point.XWhole, alignDimensionParameter.Step1point.YWhole, 0.0));
+                alignedDimension2.SetDxfStep(1, new Vector3((alignDimensionParameter ?? throw new UnreachableException("alignDimensionParameter has no value.")).Step1point.XWhole, alignDimensionParameter.Step1point.YWhole, 0.0));
                 alignedDimension2.SetDxfStep(2, new Vector3(alignDimensionParameter.Step2point.XWhole, alignDimensionParameter.Step2point.YWhole, 0.0));
                 alignedDimension2.SetDxfStep(3, new Vector3(alignDimensionParameter.Step3point.XWhole, alignDimensionParameter.Step3point.YWhole, 0.0));
                 return alignedDimension2;
@@ -195,7 +196,7 @@ namespace SteelsCAM.CadCam
                     };
                     alignedDimension3.SetDxfDefinitionPoint(new Vector3(unitPoint3.XWhole, unitPoint3.YWhole, 0.0));
                     alignedDimension3.Block = dimensionBlock;
-                    alignedDimension3.SetDxfStep(1, new Vector3(alignDimensionParameter.Step1point.XWhole, alignDimensionParameter.Step1point.YWhole, 0.0));
+                    alignedDimension3.SetDxfStep(1, new Vector3((alignDimensionParameter ?? throw new UnreachableException("alignDimensionParameter has no value.")).Step1point.XWhole, alignDimensionParameter.Step1point.YWhole, 0.0));
                     alignedDimension3.SetDxfStep(2, new Vector3(alignDimensionParameter.Step2point.XWhole, alignDimensionParameter.Step2point.YWhole, 0.0));
                     alignedDimension3.SetDxfStep(3, new Vector3(alignDimensionParameter.Step3point.XWhole, alignDimensionParameter.Step3point.YWhole, 0.0));
                     return alignedDimension3;

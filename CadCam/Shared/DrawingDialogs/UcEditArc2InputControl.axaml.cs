@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using System;
@@ -196,7 +197,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         ArgumentNullException.ThrowIfNull(drawingObject);
                         Arc3Parameter? arc3Parameter = drawingObject.ShapeParam as Arc3Parameter;
                         StartPoint.SetPoint(mousePoint.X, mousePoint.Y);
-                        MinRadius = (PointHelper.Distance(arc3Parameter.P1, arc3Parameter.P3) / 2.0).RoundToThreePrecision();
+                        MinRadius = (PointHelper.Distance((arc3Parameter ?? throw new UnreachableException("arc3Parameter has no value.")).P1, arc3Parameter.P3) / 2.0).RoundToThreePrecision();
                         break;
                     }
                 case CommandEnums.CommandStatusExtended.None:

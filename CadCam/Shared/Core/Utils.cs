@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -185,10 +186,10 @@ namespace SteelsCAM.CadCam
             List<LeadPoint> source = [.. wpfcamCanvas_0.ToolPath.Where(leadPoint_0 => leadPoint_0 is not OriginLeadPoint)];
             List<LeadPoint> list_0 = [.. source.Where(leadPoint_0 => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint && autoOrderedCommonCutCloseShapeLeadPoint.IsSliceCut)];
             List<LeadPoint> source2 = [.. source.Where(leadPoint_0 => !list_0.Contains(leadPoint_0) && leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().Id == camshapeTool_0.Id)];
-            CAMShapeTool? cAMShapeTool = (wpfcamCanvas_0.PartsCollection.First(ipartInfo_0 => ipartInfo_0 is SinglePartInfo && ipartInfo_0.Part.FamilyId.ToString().Equals(camshapeTool_0.FamilyId.ToString(), StringComparison.Ordinal)) as SinglePartInfo).RealPart as CAMShapeTool;
+            CAMShapeTool? cAMShapeTool = ((wpfcamCanvas_0.PartsCollection.First(ipartInfo_0 => ipartInfo_0 is SinglePartInfo && ipartInfo_0.Part.FamilyId.ToString().Equals(camshapeTool_0.FamilyId.ToString(), StringComparison.Ordinal)) as SinglePartInfo) ?? throw new UnreachableException("Ordinal has no value.")).RealPart as CAMShapeTool;
             List<CloseShapeTool> list =
             [
-                cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer(),
+                (cAMShapeTool ?? throw new UnreachableException("cAMShapeTool has no value.")).CAMShapeParam.RequireClosedShapeOuterLayer(),
                 .. cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects,
                 .. cAMShapeTool.CAMShapeParam.OpenShapes,
                 .. cAMShapeTool.CAMShapeParam.MarkingShapes,
@@ -382,10 +383,10 @@ namespace SteelsCAM.CadCam
                     {
                         ToolPath toolPath2 = wpfcamCanvas_0.ToolPath;
                         List<LeadPoint> source2 = [.. toolPath2.Where(leadPoint_0 => leadPoint_0 is not OriginLeadPoint && leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().UniqueID == camshapeTool_2.UniqueID)];
-                        CAMShapeTool? cAMShapeTool = (wpfcamCanvas_0.PartsCollection.First(ipartInfo_0 => ipartInfo_0 is SinglePartInfo && ipartInfo_0.Part.FamilyId.ToString().Equals(camshapeTool_0.FamilyId.ToString(), StringComparison.Ordinal)) as SinglePartInfo).RealPart as CAMShapeTool;
+                        CAMShapeTool? cAMShapeTool = ((wpfcamCanvas_0.PartsCollection.First(ipartInfo_0 => ipartInfo_0 is SinglePartInfo && ipartInfo_0.Part.FamilyId.ToString().Equals(camshapeTool_0.FamilyId.ToString(), StringComparison.Ordinal)) as SinglePartInfo) ?? throw new UnreachableException("Ordinal has no value.")).RealPart as CAMShapeTool;
                         List<CloseShapeTool> list4 =
                         [
-                            cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer(),
+                            (cAMShapeTool ?? throw new UnreachableException("cAMShapeTool has no value.")).CAMShapeParam.RequireClosedShapeOuterLayer(),
                             .. cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects,
                             .. cAMShapeTool.CAMShapeParam.OpenShapes,
                             .. cAMShapeTool.CAMShapeParam.MarkingShapes,
@@ -427,7 +428,7 @@ namespace SteelsCAM.CadCam
                                 double num5 = CalculatePerimeter(closeShapeTool_0) * source3.Count();
                                 num += num5;
                                 CloseShapeTool? closeShapeTool = list5.Find(closeShapeTool2 => closeShapeTool2.FamilyId.Equals(closeShapeTool_0.FamilyId, StringComparison.Ordinal));
-                                num2 += CalculateExtraPerimeter(closeShapeTool.CloseShapeParam.DrawingObjects);
+                                num2 += CalculateExtraPerimeter((closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value.")).CloseShapeParam.DrawingObjects);
                             }
                         }
                         KeyValuePair<IPartInfo, int> keyValuePair = partInfo.ParentParts.FirstOrDefault(keyValuePair_0 => keyValuePair_0.Key.Part == camshapeTool_4);
@@ -515,7 +516,7 @@ namespace SteelsCAM.CadCam
                         {
                             if (closedShapeInnerObject.FamilyId == leadPoint_0.RequireOriginalDrawObject().FamilyId)
                             {
-                                list2.AddRange(leadPoint_0.DrawObjects);
+                                (list2 ?? throw new UnreachableException("list2 has no value.")).AddRange(leadPoint_0.DrawObjects);
                                 break;
                             }
                         }

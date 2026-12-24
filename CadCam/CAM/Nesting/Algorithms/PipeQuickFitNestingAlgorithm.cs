@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -874,9 +875,9 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                     Func<CAMShapeTool, bool>? func2 = null;
                     CAMShapeTool camshapeTool_0 = enumerator.Current;
                     List<CAMShapeTool> shapes = nestingShapeGroup_0.Shapes;
-                    func = cAMShapeTool => cAMShapeTool.Data.ToString().Equals(camshapeTool_0.Data.ToString(), StringComparison.OrdinalIgnoreCase);
+                    func = cAMShapeTool => ((cAMShapeTool.Data ?? throw new UnreachableException("Data has no value.")).ToString() ?? throw new UnreachableException("ToString has no value.")).Equals((camshapeTool_0.Data ?? throw new UnreachableException("Data has no value.")).ToString(), StringComparison.OrdinalIgnoreCase);
                     int num2 = Enumerable.Count(shapes, func);
-                    func2 = cAMShapeTool => cAMShapeTool.Data.ToString().Equals(camshapeTool_0.Data.ToString(), StringComparison.OrdinalIgnoreCase);
+                    func2 = cAMShapeTool => ((cAMShapeTool.Data ?? throw new UnreachableException("Data has no value.")).ToString() ?? throw new UnreachableException("ToString has no value.")).Equals((camshapeTool_0.Data ?? throw new UnreachableException("Data has no value.")).ToString(), StringComparison.OrdinalIgnoreCase);
                     int num3 = parts.Count(func2);
                     int num4 = num3 / num2;
                     if (num == -1 || num > num4)
@@ -1365,7 +1366,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                     List<CAMShapeTool> list2 = [];
                     int num;
                     _ = SheetHelper.LoadSheet(currentSheetName, out SheetInfo sheetInfo_);
-                    list2.AddRange(sheetInfo_.GetAllCamShapes());
+                    list2.AddRange((sheetInfo_ ?? throw new UnreachableException("sheetInfo_ has no value.")).GetAllCamShapes());
                     num = sheetInfo_.ReplicationCount;
                     wpfcamCanvas_1.CurrentSheetName = currentSheetName;
                     wpfcamCanvas_1.CurrentSheetReplicateCount = num;
@@ -1422,7 +1423,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
             ArgumentNullException.ThrowIfNull(canvas);
             ArgumentNullException.ThrowIfNull(nestingTaskContext);
             CamCanvas? wPFCamCanvas = wpfcamCanvas_0 = canvas as CamCanvas;
-            bool isAddPart = wPFCamCanvas.IsAddPart;
+            bool isAddPart = (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).IsAddPart;
             nestingTaskContext_0 = nestingTaskContext;
             int_0 = lstCloseShapes.Count;
             Method41(canvas);
@@ -2899,7 +2900,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                     }
                     List<CAMShapeTool> collection = [.. @class.List_0.Where(cAMShapeTool2 => !string.Equals(cAMShapeTool2.Id, string_0, StringComparison.Ordinal))];
                     List<CAMShapeTool> list4 = [.. list];
-                    List<CAMShapeTool> list5 = [.. list_11];
+                    List<CAMShapeTool> list5 = [.. list_11 ?? throw new UnreachableException("list_11 has no value.")];
                     int num2 = -1;
                     List<CAMShapeTool> list6 = [.. list4.Distinct(new CAMShapeIDComparer())];
                     using (List<CAMShapeTool>.Enumerator enumerator = list6.GetEnumerator())
@@ -3024,7 +3025,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
             Configuration configuration = Configuration.GetConfiguration();
             double offsetBy = (configuration.DistanceBetweenShapes / 2.0) + 0.0001;
             CAMShapeTool? cAMShapeTool = camshapeTool_0.Offset(offsetBy, isInsideOffset: false, camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), canResolveLoops: false) as CAMShapeTool;
-            double height = cAMShapeTool.BoundingBox.Height;
+            double height = (cAMShapeTool ?? throw new UnreachableException("cAMShapeTool has no value.")).BoundingBox.Height;
             double width = cAMShapeTool.BoundingBox.Width;
             double num = Math.Floor(rectangleF_2.Height / height);
             double num2 = Math.Floor(rectangleF_2.Width / width);
@@ -3041,7 +3042,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                 rectangleF = new RectangleF(rectangleF_2.Left, rectangleF_2.Top, num2 * width, num * height);
             }
             CircleTool? circleTool = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects[0] as CircleTool;
-            UnitPoint centerPoint = circleTool.CircleParam.CenterPoint;
+            UnitPoint centerPoint = (circleTool ?? throw new UnreachableException("circleTool has no value.")).CircleParam.CenterPoint;
             double num4 = ConversionHelper.DegressToRadians(60.0);
             UnitPoint unitPoint = HitUtil.LineEndpointFloating(centerPoint, num4, circleTool.CircleParam.Radius * 2.0, bool0: false);
             double num5 = unitPoint.YWhole - centerPoint.YWhole;

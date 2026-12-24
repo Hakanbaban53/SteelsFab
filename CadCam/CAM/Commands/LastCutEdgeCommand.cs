@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -576,11 +577,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
             ShapeHelper.ConvertCurveToArc(closeShapeTool3.CloseShapeParam.DrawingObjects, bool0: true);
             if (flag3)
             {
-                ShapeHelper.ConvertCurveToArc(closeShapeTool3.TopBevelCloseShape.CloseShapeParam.DrawingObjects, bool0: true);
+                ShapeHelper.ConvertCurveToArc((closeShapeTool3.TopBevelCloseShape ?? throw new UnreachableException("TopBevelCloseShape has no value.")).CloseShapeParam.DrawingObjects, bool0: true);
             }
             if (flag4)
             {
-                ShapeHelper.ConvertCurveToArc(closeShapeTool3.BottomBevelCloseShape.CloseShapeParam.DrawingObjects, bool0: true);
+                ShapeHelper.ConvertCurveToArc((closeShapeTool3.BottomBevelCloseShape ?? throw new UnreachableException("BottomBevelCloseShape has no value.")).CloseShapeParam.DrawingObjects, bool0: true);
             }
             foreach (KeyValuePair<int, LeadPoint> item in dictionary2)
             {

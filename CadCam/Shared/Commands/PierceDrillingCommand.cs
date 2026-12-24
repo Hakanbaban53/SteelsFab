@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -79,8 +80,8 @@ namespace SteelsCAM.CadCam.Shared.Commands
                             continue;
                         }
                         IDrawObject? drawObject = closeShapeTool.CloseShapeParam.DrawingObjects.FirstOrDefault();
-                        CircleParameter? circleParameter = drawObject.ShapeParam as CircleParameter;
-                        IDrawObject drawObject2 = ShapeFactory.Smethod_0(CommonEnums.eShape.Point, circleParameter.CenterPoint);
+                        CircleParameter? circleParameter = (drawObject ?? throw new UnreachableException("drawObject has no value.")).ShapeParam as CircleParameter;
+                        IDrawObject drawObject2 = ShapeFactory.Smethod_0(CommonEnums.eShape.Point, (circleParameter ?? throw new UnreachableException("circleParameter has no value.")).CenterPoint);
                         if (drawObject2 == null)
                         {
                             continue;
@@ -110,7 +111,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                             {
                                 List<MappedData>? value = [];
                                 _ = dictionary.TryGetValue(string_0, out value);
-                                value.Add(new MappedData
+                                (value ?? throw new UnreachableException("value has no value.")).Add(new MappedData
                                 {
                                     ParentCloseShapeId = closeShapeTool.Id,
                                     MarkedCloseShape = closeShapeTool2

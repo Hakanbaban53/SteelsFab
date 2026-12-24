@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -2860,7 +2861,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (drawObject2.ShapeParam.IsGeneratedObject())
                     {
                         IDrawObject? drawObject3 = ShapeHelper.Smethod64(drawObject2, list0);
-                        if (drawObject3.ObjectType == CommonEnums.eShape.Line)
+                        if ((drawObject3 ?? throw new UnreachableException("drawObject3 has no value.")).ObjectType == CommonEnums.eShape.Line)
                         {
                             lineTool = drawObject as LineTool;
                             lineTool2 = drawObject3 as LineTool;
@@ -2870,7 +2871,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (drawObject.ObjectType == CommonEnums.eShape.Curve && drawObject2.ObjectType == CommonEnums.eShape.Line && drawObject.ShapeParam.IsGeneratedObject())
                 {
                     IDrawObject? drawObject4 = ShapeHelper.Smethod65(drawObject, list0);
-                    if (drawObject4.ObjectType == CommonEnums.eShape.Line)
+                    if ((drawObject4 ?? throw new UnreachableException("drawObject4 has no value.")).ObjectType == CommonEnums.eShape.Line)
                     {
                         lineTool = drawObject4 as LineTool;
                         lineTool2 = drawObject2 as LineTool;

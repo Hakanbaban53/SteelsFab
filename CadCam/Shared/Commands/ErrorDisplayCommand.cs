@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -533,7 +534,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                             }
                             LineTool? lineTool = list_1[0] as LineTool;
                             LineTool? lineTool2 = list_1[1] as LineTool;
-                            UnitPoint unitPoint_1 = LineHelper.LinesIntersectPoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint);
+                            UnitPoint unitPoint_1 = LineHelper.LinesIntersectPoint((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.StartPoint, lineTool.LineParam.EndPoint, (lineTool2 ?? throw new UnreachableException("lineTool2 has no value.")).LineParam.StartPoint, lineTool2.LineParam.EndPoint);
                             int index = 0;
                             double num4 = PointHelper.Distance(list2[0], unitPoint_1);
                             for (int num5 = 1; num5 < list2.Count; num5++)
@@ -1640,7 +1641,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 {
                     LineTool? lineTool = errorTool.ErrorParam.ShapesToDrawError[0] as LineTool;
                     LineTool? lineTool2 = errorTool.ErrorParam.ShapesToDrawError[1] as LineTool;
-                    UnitPoint unitPoint_1 = LineHelper.LinesIntersectPoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint);
+                    UnitPoint unitPoint_1 = LineHelper.LinesIntersectPoint((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.StartPoint, lineTool.LineParam.EndPoint, (lineTool2 ?? throw new UnreachableException("lineTool2 has no value.")).LineParam.StartPoint, lineTool2.LineParam.EndPoint);
                     int index = 0;
                     double num = PointHelper.Distance(list2[0], unitPoint_1);
                     for (int num2 = 1; num2 < list2.Count; num2++)

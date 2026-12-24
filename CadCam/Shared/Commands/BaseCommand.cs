@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
@@ -134,7 +135,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
         protected static void IsCancellationRequested(NestingTaskContext nestingTaskContext0)
         {
-            if (nestingTaskContext0 != null && nestingTaskContext0.CancellationToken.IsCancellationRequested && nestingTaskContext0.NestingTask.Status != TaskStatus.Canceled)
+            if (nestingTaskContext0 != null && nestingTaskContext0.CancellationToken.IsCancellationRequested && (nestingTaskContext0.NestingTask ?? throw new UnreachableException("NestingTask has no value.")).Status != TaskStatus.Canceled)
             {
                 nestingTaskContext0.CancellationToken.ThrowIfCancellationRequested();
             }

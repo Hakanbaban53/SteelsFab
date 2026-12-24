@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -176,7 +177,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     return;
                 }
 
-                SelectedSSHFilesStockInfo = ucSheetStockHolding_0.SelectedSheetStockList;
+                SelectedSSHFilesStockInfo = (ucSheetStockHolding_0 ?? throw new UnreachableException("ucSheetStockHolding_0 has no value.")).SelectedSheetStockList;
                 MaterialThicknessId = ucSheetStockHolding_0.GetMaterialThicknessId();
             }
             else

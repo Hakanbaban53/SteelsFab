@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -103,7 +104,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                             {
                                 List<MappedData>? value = [];
                                 _ = dictionary.TryGetValue(string_0, out value);
-                                value.Add(new MappedData
+                                (value ?? throw new UnreachableException("value has no value.")).Add(new MappedData
                                 {
                                     ParentCloseShapeId = item2.Id,
                                     CrossMarkedCloseShape = list3

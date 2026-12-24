@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -355,7 +356,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             _ = leadPoint_0.LeadInLength;
             _ = leadPoint_0.LeadInRadius;
             double num = Class208.Smethod1(configuration_0, leadPoint_0.IsOuterLead);
-            double num2 = LineHelper.LineAngle(curveTool.CurveParam.CenterPoint, leadPoint_0.LiPointOnShape);
+            double num2 = LineHelper.LineAngle((curveTool ?? throw new UnreachableException("curveTool has no value.")).CurveParam.CenterPoint, leadPoint_0.LiPointOnShape);
             if (configuration_0.UseManualLeadInLeadOutSettings)
             {
                 if (leadPoint_0.IsLeadInAsArcSelected)
@@ -426,7 +427,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double num4 = Class208.Smethod1(configuration_0, leadPoint_0.IsOuterLead);
             if (configuration_0.UseManualLeadInLeadOutSettings)
             {
-                leadPoint_0.LiloPointOnShape = CircleHelper.PointOnCircle(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, num3, bool0: true);
+                leadPoint_0.LiloPointOnShape = CircleHelper.PointOnCircle((circleTool ?? throw new UnreachableException("circleTool has no value.")).CircleParam.CenterPoint, circleTool.CircleParam.Radius, num3, bool0: true);
                 if (leadPoint_0.IsLeadInAsArcSelected)
                 {
                     if (leadPoint_0.LeadInLength == 0.0 && leadPoint_0.LeadInRadius == 0.0)
@@ -464,7 +465,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 leadPoint_0.IsLeadInAsArcSelected = true;
                 num = 2.0 * num4;
                 num2 = num * 2.0 * 3.14 / 2.0;
-                leadPoint_0.LiloPointOnShape = CircleHelper.PointOnCircle(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, num3, bool0: true);
+                leadPoint_0.LiloPointOnShape = CircleHelper.PointOnCircle((circleTool ?? throw new UnreachableException("circleTool has no value.")).CircleParam.CenterPoint, circleTool.CircleParam.Radius, num3, bool0: true);
                 if (num2 != 0.0 && num != 0.0)
                 {
                     double num6 = num2 / (Math.PI * 2.0 * num) * 360.0;

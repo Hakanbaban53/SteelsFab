@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -2678,7 +2679,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         break;
                     }
                 }
-                CAMShapeTool sourceShape = leadPoint_0.RequireCamShape();
+                CAMShapeTool sourceShape = (leadPoint_0 ?? throw new UnreachableException("leadPoint_0 has no value.")).RequireCamShape();
                 List<LeadPoint> list2 = [.. list_0.FindAll(leadPoint5 =>
                     leadPoint5 is InnerCloseShapeLeadPoint inner
                     && inner.CamShape == sourceShape)];

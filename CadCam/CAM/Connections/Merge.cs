@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -217,8 +218,8 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                 double double_2 = 0.0;
                 double double_3 = 0.0;
                 double double_4 = 0.0;
-                CurveParameter curveParam = curveTool3.CurveParam;
-                LineParameter lineParam = lineTool3.LineParam;
+                CurveParameter curveParam = (curveTool3 ?? throw new UnreachableException("curveTool3 has no value.")).CurveParam;
+                LineParameter lineParam = (lineTool3 ?? throw new UnreachableException("lineTool3 has no value.")).LineParam;
                 if (CircleHelper.FindLineCircleIntersections(curveParam.CenterPoint.XWhole, curveParam.CenterPoint.YWhole, curveParam.Radius, lineParam.StartPoint.XWhole, lineParam.StartPoint.YWhole, lineParam.EndPoint.XWhole, lineParam.EndPoint.YWhole, ref double_, ref double_2, ref double_3, ref double_4) == 0)
                 {
                     return null;

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -135,7 +136,7 @@ namespace SteelsCAM.CadCam
                 CloseShapeTool closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromShapes(item2)
                     ?? throw new InvalidOperationException("A connected marking group must not be empty.");
                 closeShapeTool2.IsOuterShape = false;
-                closeShapeTool2.MarkingGroupId = closeShapeTool2.CloseShapeParam.DrawingObjects.FirstOrDefault().MarkingGroupId;
+                closeShapeTool2.MarkingGroupId = (closeShapeTool2.CloseShapeParam.DrawingObjects.FirstOrDefault() ?? throw new UnreachableException("FirstOrDefault has no value.")).MarkingGroupId;
                 list.Add(closeShapeTool2);
             }
             return list;

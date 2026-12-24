@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.CAM.Lead;
@@ -142,7 +143,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     System.ArgumentNullException.ThrowIfNull(multipleLastCutEdgeClickOrder0);
                     bool flag6 = false;
                     List<LastCutEdgeLeadPoint> list2 = [.. lastCutCloseShapeLeadPoint0.LastCutEdgeLeadPoints.Where(lastCutEdgeLeadPoint_0 => lastCutEdgeLeadPoint_0.Type == BevelCuttingType.Top && lastCutEdgeLeadPoint_0.HasLastCut)];
-                    SetExistingMultipleLastCutParameter(multipleLastCutEdgeClickOrder0.TopLastCutEdges, closeShapeTool0.TopBevelCloseShape.CloseShapeParam.DrawingObjects);
+                    SetExistingMultipleLastCutParameter(multipleLastCutEdgeClickOrder0.TopLastCutEdges, (closeShapeTool0.TopBevelCloseShape ?? throw new UnreachableException("TopBevelCloseShape has no value.")).CloseShapeParam.DrawingObjects);
                     flag6 = (list2 == null || list2.Count <= 0) ? Smethod2(BevelCuttingType.Top, idrawObject0, closeShapeTool0.TopBevelCloseShape, [], multipleLastCutEdgeClickOrder0) : Smethod2(BevelCuttingType.Top, idrawObject0, closeShapeTool0.TopBevelCloseShape, [.. list2.Cast<LeadPoint>()], multipleLastCutEdgeClickOrder0);
                     if (!flag6 && idrawObject0.BevelObjects != null && idrawObject0.BevelObjects.TopBevelObject != null)
                     {
@@ -155,7 +156,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     System.ArgumentNullException.ThrowIfNull(multipleLastCutEdgeClickOrder0);
                     bool flag7 = false;
                     List<LastCutEdgeLeadPoint> list3 = [.. lastCutCloseShapeLeadPoint0.LastCutEdgeLeadPoints.Where(lastCutEdgeLeadPoint_0 => lastCutEdgeLeadPoint_0.Type == BevelCuttingType.Bottom && lastCutEdgeLeadPoint_0.HasLastCut)];
-                    SetExistingMultipleLastCutParameter(multipleLastCutEdgeClickOrder0.BottomLastCutEdges, closeShapeTool0.BottomBevelCloseShape.CloseShapeParam.DrawingObjects);
+                    SetExistingMultipleLastCutParameter(multipleLastCutEdgeClickOrder0.BottomLastCutEdges, (closeShapeTool0.BottomBevelCloseShape ?? throw new UnreachableException("BottomBevelCloseShape has no value.")).CloseShapeParam.DrawingObjects);
                     flag7 = (list3 == null || list3.Count <= 0) ? Smethod2(BevelCuttingType.Bottom, idrawObject0, closeShapeTool0.BottomBevelCloseShape, [], multipleLastCutEdgeClickOrder0) : Smethod2(BevelCuttingType.Bottom, idrawObject0, closeShapeTool0.BottomBevelCloseShape, [.. list3.Cast<LeadPoint>()], multipleLastCutEdgeClickOrder0);
                     if (!flag7 && idrawObject0.BevelObjects != null && idrawObject0.BevelObjects.BottomBevelObject != null)
                     {

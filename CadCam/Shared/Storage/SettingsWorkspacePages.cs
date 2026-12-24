@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -278,7 +279,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private static void MoveWorkspaceControl(Control editor)
         {
-            _ = ((Panel?)editor.Parent).Children.Remove(editor);
+            _ = ((Panel?)editor.Parent ?? throw new UnreachableException("Parent has no value.")).Children.Remove(editor);
             editor.HorizontalAlignment = AvLayout.HorizontalAlignment.Stretch;
             editor.VerticalAlignment = AvLayout.VerticalAlignment.Center;
         }

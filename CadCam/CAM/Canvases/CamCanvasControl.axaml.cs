@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.Data;
 using RectangleF = System.Drawing.RectangleF;
 using Vector2 = System.Numerics.Vector2;
@@ -170,7 +171,7 @@ namespace SteelsCAM.CadCam.Rendering
                     Display.DrawImage(renderTargetD2D_0, panImage, CanvasD2D.PanRect, 1f);
                     if (CurrentCanvas.CanDrawNewDrawingObject())
                     {
-                        CurrentCanvas.NewDrawingObject.DrawDx(CanvasD2D.CanvasRenderTarget, CurrentCanvas);
+                        (CurrentCanvas.NewDrawingObject ?? throw new UnreachableException("NewDrawingObject has no value.")).DrawDx(CanvasD2D.CanvasRenderTarget, CurrentCanvas);
                     }
                     Display.DrawSnapPoint(CanvasD2D.CanvasRenderTarget, new OriginSnapPoint(SheetOriginPointOffset));
                     DrawRulers(renderTargetD2D_0, float_, wPFCamCanvas);
@@ -384,7 +385,7 @@ namespace SteelsCAM.CadCam.Rendering
                 DrawSelectedBevelEdges(wPFCamCanvas, float_);
                 if (CurrentCanvas.CanDrawNewDrawingObject())
                 {
-                    CurrentCanvas.NewDrawingObject.DrawDx(CanvasD2D.CanvasRenderTarget, CurrentCanvas);
+                    (CurrentCanvas.NewDrawingObject ?? throw new UnreachableException("NewDrawingObject has no value.")).DrawDx(CanvasD2D.CanvasRenderTarget, CurrentCanvas);
                 }
                 if (CurrentCanvas.SnapPoint != null)
                 {
@@ -478,7 +479,7 @@ namespace SteelsCAM.CadCam.Rendering
             {
                 return CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.MovingStartPoint;
             }
-            if (CurrentCanvas.CurrentCommand is ManualNestingCommand && ManualNesting.CurrentShape is { } currentShape)
+            if ((CurrentCanvas ?? throw new UnreachableException("CurrentCanvas has no value.")).CurrentCommand is ManualNestingCommand && ManualNesting.CurrentShape is { } currentShape)
             {
                 return new UnitPoint(currentShape.CurrentLocation.Left - currentShape.GeometryOffset.XWhole, currentShape.CurrentLocation.Top - currentShape.GeometryOffset.YWhole);
             }

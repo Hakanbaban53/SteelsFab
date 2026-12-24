@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -318,7 +319,7 @@ namespace SteelsCAM.CadCam
             List<UnitPoint> list = [];
             for (int i = 0; i < JointToolParameter.DrawingObjects.Count; i++)
             {
-                List<UnitPoint> list2 = [.. JointToolParameter.DrawingObjects[i].GetPolyLinePointsForDirection()];
+                List<UnitPoint> list2 = [.. JointToolParameter.DrawingObjects[i].GetPolyLinePointsForDirection() ?? throw new UnreachableException("GetPolyLinePointsForDirection has no value.")];
                 if (i == 0)
                 {
                     list.AddRange(list2);

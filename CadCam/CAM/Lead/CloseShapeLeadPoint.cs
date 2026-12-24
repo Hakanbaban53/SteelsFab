@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -168,7 +169,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         case CommonEnums.eShape.Line:
                             {
                                 LineParameter? lineParameter = leadPoint_0.RequireLeadInObject().ShapeParam as LineParameter;
-                                double_1 = lineParameter.Length;
+                                double_1 = (lineParameter ?? throw new UnreachableException("lineParameter has no value.")).Length;
                                 IDrawObject? drawObject = null;
                                 for (int num5 = 0; num5 < list_.Count; num5++)
                                 {
@@ -235,7 +236,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         case CommonEnums.eShape.Line:
                             {
                                 LineParameter? lineParameter2 = leadPoint_0.RequireLeadOutObject().ShapeParam as LineParameter;
-                                num4 = lineParameter2.Length;
+                                num4 = (lineParameter2 ?? throw new UnreachableException("lineParameter2 has no value.")).Length;
                                 IDrawObject? drawObject3 = null;
                                 for (int num8 = 0; num8 < list_.Count; num8++)
                                 {
@@ -416,13 +417,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         return false;
                     }
-                    if ((!leadPoint_0.IsModified || updateLeadPointInput_0.OldLeadPoint?.IsGeneratedBasedOnNewStrategy == true) && !configuration.UseManualLeadInLeadOutSettings)
+                    if ((!leadPoint_0.IsModified || (updateLeadPointInput_0 ?? throw new UnreachableException("updateLeadPointInput_0 has no value.")).OldLeadPoint?.IsGeneratedBasedOnNewStrategy == true) && !(configuration ?? throw new UnreachableException("configuration has no value.")).UseManualLeadInLeadOutSettings)
                     {
                         flag9 = true;
                         flag10 = true;
                         leadPoint_0.IsLeadInAsArcSelected = true;
                         leadPoint_0.IsLeadOutAsArcSelected = true;
-                        if (!flag13 && configuration != null)
+                        if (!flag13)
                         {
                             if (drawObject5.ObjectType == CommonEnums.eShape.Circle)
                             {
@@ -445,7 +446,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         }
                     }
                 }
-                if (bool_0 && !configuration.UseManualLeadInLeadOutSettings && ShapeHelper.Smethod100(list_, bool_0: true) == CommonEnums.DrawingObjectCollectionType.OnlyLines)
+                if (bool_0 && !(configuration ?? throw new UnreachableException("configuration has no value.")).UseManualLeadInLeadOutSettings && ShapeHelper.Smethod100(list_, bool_0: true) == CommonEnums.DrawingObjectCollectionType.OnlyLines)
                 {
                     UnitPoint unitPoint_3 = UnitPoint.Empty;
                     if (LeadHelper.CanGenerateLeadPointUsingExtensionMethod(drawObject5, unitPoint_0, double_0, ref unitPoint_3))
@@ -476,7 +477,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         }
                     }
                 }
-                if (bool_0 && !configuration.UseManualLeadInLeadOutSettings)
+                if (bool_0 && !(configuration ?? throw new UnreachableException("configuration has no value.")).UseManualLeadInLeadOutSettings)
                 {
                     flag7 = true;
                     flag8 = true;
@@ -484,7 +485,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     leadPoint_0.IsLeadOutAsArcSelected = true;
                     flag8 = false;
                     leadPoint_0.IsLeadOutAsArcSelected = false;
-                    if (!leadPoint_0.IsModified && !flag13 && configuration != null)
+                    if (!leadPoint_0.IsModified && !flag13)
                     {
                         double_2 = 3.0 * num12;
                         double_4 = double_2 * 2.0 * 3.14 / 5.0;
@@ -716,7 +717,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     }
                                     else
                                     {
-                                        if (!leadPoint_0.IsModified && !configuration.UseManualLeadInLeadOutSettings)
+                                        if (!leadPoint_0.IsModified && !(configuration ?? throw new UnreachableException("configuration has no value.")).UseManualLeadInLeadOutSettings)
                                         {
                                             num3 = double_5 / (Math.PI * 2.0 * double_3) * 360.0;
                                         }
@@ -732,7 +733,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                             leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_0.LiloPointOnShape, num4, num40, bool0: true);
                                         }
                                     }
-                                    if (configuration != null && !configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
+                                    if (!configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
                                     {
                                         LeadStrategyHelper.Smethod70(leadPoint_0);
                                     }
@@ -823,7 +824,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     }
                                     else
                                     {
-                                        if (!leadPoint_0.IsModified && !configuration.UseManualLeadInLeadOutSettings)
+                                        if (!leadPoint_0.IsModified && !(configuration ?? throw new UnreachableException("configuration has no value.")).UseManualLeadInLeadOutSettings)
                                         {
                                             num3 = double_5 / (Math.PI * 2.0 * double_3) * 360.0;
                                         }
@@ -853,7 +854,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                             leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_0.LiloPointOnShape, num4, double_7, bool0: true);
                                         }
                                     }
-                                    if (configuration != null && !configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
+                                    if (!configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
                                     {
                                         LeadStrategyHelper.Smethod70(leadPoint_0);
                                     }
@@ -929,7 +930,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 {
                                     if (flag7)
                                     {
-                                        if (!leadPoint_0.IsModified && !flag13 && !configuration.UseManualLeadInLeadOutSettings)
+                                        if (!leadPoint_0.IsModified && !flag13 && !(configuration ?? throw new UnreachableException("configuration has no value.")).UseManualLeadInLeadOutSettings)
                                         {
                                             LeadStrategyHelper.GetInnerLeadInRadiusAndLengthForSmallCurvyObject(flag7, drawObject5, ref double_2, ref double_4);
                                             leadPoint_0.LeadInRadius = double_2;
@@ -964,7 +965,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     }
                                     else
                                     {
-                                        if (!leadPoint_0.IsModified && !flag13 && !configuration.UseManualLeadInLeadOutSettings)
+                                        if (!leadPoint_0.IsModified && !flag13 && !(configuration ?? throw new UnreachableException("configuration has no value.")).UseManualLeadInLeadOutSettings)
                                         {
                                             num2 = double_4 / (Math.PI * 2.0 * double_2) * 360.0;
                                         }
@@ -1004,7 +1005,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     }
                                     else
                                     {
-                                        if (!leadPoint_0.IsModified && !flag13 && !configuration.UseManualLeadInLeadOutSettings)
+                                        if (!leadPoint_0.IsModified && !flag13 && !(configuration ?? throw new UnreachableException("configuration has no value.")).UseManualLeadInLeadOutSettings)
                                         {
                                             num3 = double_5 / (Math.PI * 2.0 * double_3) * 360.0;
                                         }
@@ -1049,7 +1050,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     }
                                     else
                                     {
-                                        if (!leadPoint_0.IsModified && !flag13 && !configuration.UseManualLeadInLeadOutSettings)
+                                        if (!leadPoint_0.IsModified && !flag13 && !(configuration ?? throw new UnreachableException("configuration has no value.")).UseManualLeadInLeadOutSettings)
                                         {
                                             num2 = double_4 * 360.0 / (Math.PI * 2.0 * double_2);
                                         }
@@ -1083,7 +1084,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     }
                                     else
                                     {
-                                        if (!leadPoint_0.IsModified && !flag13 && !configuration.UseManualLeadInLeadOutSettings)
+                                        if (!leadPoint_0.IsModified && !flag13 && !(configuration ?? throw new UnreachableException("configuration has no value.")).UseManualLeadInLeadOutSettings)
                                         {
                                             num3 = double_5 * 360.0 / (Math.PI * 2.0 * double_3);
                                         }
@@ -1095,7 +1096,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                         leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_0.LiloPointOnShape, num4, double_7, bool0: true);
                                     }
                                 }
-                                if (configuration != null && !configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
+                                if (!configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
                                 {
                                     LeadStrategyHelper.Smethod70(leadPoint_0);
                                 }
@@ -1158,7 +1159,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 {
                                     if (flag7)
                                     {
-                                        if (!leadPoint_0.IsModified && !flag13 && !configuration.UseManualLeadInLeadOutSettings)
+                                        if (!leadPoint_0.IsModified && !flag13 && !(configuration ?? throw new UnreachableException("configuration has no value.")).UseManualLeadInLeadOutSettings)
                                         {
                                             LeadStrategyHelper.GetInnerLeadInRadiusAndLengthForSmallCurvyObject(flag7, drawObject5, ref double_2, ref double_4);
                                             leadPoint_0.LeadInRadius = double_2;
@@ -1184,7 +1185,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     }
                                     else
                                     {
-                                        if (!leadPoint_0.IsModified && !flag13 && !configuration.UseManualLeadInLeadOutSettings)
+                                        if (!leadPoint_0.IsModified && !flag13 && !(configuration ?? throw new UnreachableException("configuration has no value.")).UseManualLeadInLeadOutSettings)
                                         {
                                             num2 = double_4 / (Math.PI * 2.0 * double_2) * 360.0;
                                         }
@@ -1286,7 +1287,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                         leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_0.LiloPointOnShape, num4, double_7, bool0: true);
                                     }
                                 }
-                                if (configuration != null && !configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
+                                if (!configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
                                 {
                                     LeadStrategyHelper.Smethod70(leadPoint_0);
                                 }
@@ -1357,7 +1358,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 }
                                 leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(unitPoint, double_4, double_6, bool0: true);
                                 leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint, double_5, double_7, bool0: true);
-                                if (configuration != null && !configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
+                                if (!configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
                                 {
                                     LeadStrategyHelper.Smethod70(leadPoint_0);
                                 }
@@ -1490,7 +1491,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                             }
                                         }
                                     }
-                                    if (configuration != null && !configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
+                                    if (!configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
                                     {
                                         LeadStrategyHelper.Smethod70(leadPoint_0);
                                     }
@@ -1608,7 +1609,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             }
                             if (bool_0 || updateLeadPointInput_0 == null || !updateLeadPointInput_0.RequireOldLeadPoint().IsGeneratedBasedOnNewStrategy || flag17 || flag13)
                             {
-                                if (flag17 && configuration != null && !configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
+                                if (flag17 && !configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
                                 {
                                     LeadStrategyHelper.Smethod70(leadPoint_0);
                                 }

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -467,7 +468,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 break;
                             }
                             EllipseTool? ellipseTool = drawObject as EllipseTool;
-                            CompareEllipseData compareEllipseData = new(drawObject, num, ellipseTool.EllipseParam.XRadius, ellipseTool.EllipseParam.YRadius);
+                            CompareEllipseData compareEllipseData = new(drawObject, num, (ellipseTool ?? throw new UnreachableException("ellipseTool has no value.")).EllipseParam.XRadius, ellipseTool.EllipseParam.YRadius);
                             list_3.Add(compareEllipseData);
                             compareShapeDataBase = compareEllipseData;
                         }

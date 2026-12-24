@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -276,7 +277,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 LineTool? lineTool = drawObject as LineTool;
                 LineTool? lineTool2 = drawObject2 as LineTool;
-                UnitPoint unitPoint = LineHelper.LinesIntersectPoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint, bool0: false, bool1: false);
+                UnitPoint unitPoint = LineHelper.LinesIntersectPoint((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.StartPoint, lineTool.LineParam.EndPoint, (lineTool2 ?? throw new UnreachableException("lineTool2 has no value.")).LineParam.StartPoint, lineTool2.LineParam.EndPoint, bool0: false, bool1: false);
                 if (unitPoint == UnitPoint.Empty)
                 {
                     return collisionStatus2;
@@ -619,7 +620,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 LineTool? lineTool = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_1) as LineTool;
                 ShapeHelper.OrderShape(idrawObject_0, lineTool_0);
-                UnitPoint unitPoint = LineHelper.LinesIntersectPoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint, lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, bool0: true, bool1: false);
+                UnitPoint unitPoint = LineHelper.LinesIntersectPoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint, (lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.StartPoint, lineTool.LineParam.EndPoint, bool0: true, bool1: false);
                 if (unitPoint == UnitPoint.Empty)
                 {
                     return false;

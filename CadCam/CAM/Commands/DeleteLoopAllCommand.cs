@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -125,11 +126,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
             ShapeHelper.ConvertCurveToArc(closeShapeTool_0.CloseShapeParam.DrawingObjects, bool0: true);
             if (bool_5)
             {
-                ShapeHelper.ConvertCurveToArc(closeShapeTool_0.TopBevelCloseShape.CloseShapeParam.DrawingObjects, bool0: true);
+                ShapeHelper.ConvertCurveToArc((closeShapeTool_0.TopBevelCloseShape ?? throw new UnreachableException("TopBevelCloseShape has no value.")).CloseShapeParam.DrawingObjects, bool0: true);
             }
             if (bool_6)
             {
-                ShapeHelper.ConvertCurveToArc(closeShapeTool_0.BottomBevelCloseShape.CloseShapeParam.DrawingObjects, bool0: true);
+                ShapeHelper.ConvertCurveToArc((closeShapeTool_0.BottomBevelCloseShape ?? throw new UnreachableException("BottomBevelCloseShape has no value.")).CloseShapeParam.DrawingObjects, bool0: true);
             }
             if (flag && !bool_5 && !bool_6)
             {
@@ -312,7 +313,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 if (!flag7 && flag6 && (flag8 || flag8))
                 {
                     LastCutCloseShapeLeadPoint? lastCutCloseShapeLeadPoint2 = leadPoint4 as LastCutCloseShapeLeadPoint;
-                    foreach (LastCutEdgeLeadPoint lastCutEdgeLeadPoint2 in lastCutCloseShapeLeadPoint2.LastCutEdgeLeadPoints)
+                    foreach (LastCutEdgeLeadPoint lastCutEdgeLeadPoint2 in (lastCutCloseShapeLeadPoint2 ?? throw new UnreachableException("lastCutCloseShapeLeadPoint2 has no value.")).LastCutEdgeLeadPoints)
                     {
                         if (!lastCutEdgeLeadPoint2.HasLastCut)
                         {
@@ -328,11 +329,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 if (flag8 && !flag6)
                 {
                     BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint = leadPoint5 as BevelCloseShapeLeadPoint;
-                    foreach (BevelLeadPoint item in bevelCloseShapeLeadPoint.BevelLeadPoints.ToList())
+                    foreach (BevelLeadPoint item in (bevelCloseShapeLeadPoint ?? throw new UnreachableException("bevelCloseShapeLeadPoint has no value.")).BevelLeadPoints.ToList())
                     {
                         CloseShapeTool? closeShapeTool_10 = null;
                         bool flag13;
-                        if ((flag13 = Method6(item, ref closeShapeTool_10)) && closeShapeTool_10.CloseShapeParam.DrawingObjects.IsNullOrEmpty())
+                        if ((flag13 = Method6(item, ref closeShapeTool_10)) && (closeShapeTool_10 ?? throw new UnreachableException("closeShapeTool_10 has no value.")).CloseShapeParam.DrawingObjects.IsNullOrEmpty())
                         {
                             _ = bevelCloseShapeLeadPoint.BevelLeadPoints.Remove(item);
                             flag11 = true;
@@ -348,11 +349,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 if (flag9 && !flag6)
                 {
                     BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint2 = leadPoint6 as BevelCloseShapeLeadPoint;
-                    foreach (BevelLeadPoint item2 in bevelCloseShapeLeadPoint2.BevelLeadPoints.ToList())
+                    foreach (BevelLeadPoint item2 in (bevelCloseShapeLeadPoint2 ?? throw new UnreachableException("bevelCloseShapeLeadPoint2 has no value.")).BevelLeadPoints.ToList())
                     {
                         CloseShapeTool? closeShapeTool_11 = null;
                         bool flag14;
-                        if ((flag14 = Method6(item2, ref closeShapeTool_11, item2.Type, closedShapeOuterLayer)) && closeShapeTool_11.CloseShapeParam.DrawingObjects.IsNullOrEmpty())
+                        if ((flag14 = Method6(item2, ref closeShapeTool_11, item2.Type, closedShapeOuterLayer)) && (closeShapeTool_11 ?? throw new UnreachableException("closeShapeTool_11 has no value.")).CloseShapeParam.DrawingObjects.IsNullOrEmpty())
                         {
                             _ = bevelCloseShapeLeadPoint2.BevelLeadPoints.Remove(item2);
                             flag12 = true;

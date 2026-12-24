@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -201,7 +202,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (drawObject.ObjectType == CommonEnums.eShape.Line)
                 {
                     LineTool? lineTool = drawObject as LineTool;
-                    if (!lineTool.LineParam.StartPoint.EqualsInPrecision4(unitPoint) && !lineTool.LineParam.EndPoint.EqualsInPrecision4(unitPoint))
+                    if (!(lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.StartPoint.EqualsInPrecision4(unitPoint) && !lineTool.LineParam.EndPoint.EqualsInPrecision4(unitPoint))
                     {
                         flag = true;
                         IDrawObject drawObject2 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(lineTool.LineParam.StartPoint, unitPoint));
@@ -362,7 +363,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             IDrawObject idrawObject_1 = DrawObjects.First();
             IDrawObject idrawObject_2 = DrawObjects.Last();
             bool flag = Method5(idrawObject_1, idrawObject_2, autoOrderedCommonCutLeadPoint);
-            if (leadPoint_0.IsModified && closeShapeTool.OperationMode.Mode.Equals(CommonEnums.eOperationMode.OpenShape) && !flag)
+            if ((leadPoint_0 ?? throw new UnreachableException("leadPoint_0 has no value.")).IsModified && closeShapeTool.OperationMode.Mode.Equals(CommonEnums.eOperationMode.OpenShape) && !flag)
             {
                 GetMovedSlicedCommonCutLeadPoint(newLeadPointInput_0, autoOrderedCommonCutLeadPoint, list_0);
             }
@@ -1644,7 +1645,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             leadPoint_0.IsLiloPointOnShapeDifferent = false;
             newLeadPointInput_0.CanUseAlternativeLeadSettings = false;
             List<IDrawObject> list = [.. leadPoint_0.DrawObjects];
-            CloseShapeTool closeShapeTool = (CloseShapeTool)OriginalSideCloseShape.Clone();
+            CloseShapeTool closeShapeTool = (CloseShapeTool)(OriginalSideCloseShape ?? throw new UnreachableException("OriginalSideCloseShape has no value.")).Clone();
             closeShapeTool.Id = OriginalSideCloseShape.Id;
             closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
             closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list);
@@ -1667,7 +1668,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             leadPoint_0.IsOuterLead = false;
             leadPoint_0.IsLiloPointOnShapeDifferent = false;
             List<IDrawObject> list = [.. leadPoint_0.DrawObjects];
-            CloseShapeTool closeShapeTool = (CloseShapeTool)OriginalSideCloseShape.Clone();
+            CloseShapeTool closeShapeTool = (CloseShapeTool)(OriginalSideCloseShape ?? throw new UnreachableException("OriginalSideCloseShape has no value.")).Clone();
             closeShapeTool.Id = OriginalSideCloseShape.Id;
             closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
             closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list);

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.CAM.Lead;
@@ -133,7 +134,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         }
                     }
                 }
-                _ = list5.RemoveAll(MicroJointHelper.IsMicroJointUsedForBevel);
+                _ = (list5 ?? throw new UnreachableException("list5 has no value.")).RemoveAll(MicroJointHelper.IsMicroJointUsedForBevel);
                 if (list5.Count > 0 && !MicroJointHelper.HasMicroJoint(list5))
                 {
                     list5.Clear();

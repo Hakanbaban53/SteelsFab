@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -237,7 +238,7 @@ namespace SteelsCAM.CadCam
             }
             IBrush brush = colors.GetBrush(color);
             DashStyle? dash = style.Pattern == null || style.Filled ? null : CreateDashStyle(style.Pattern, style.Scale, strokeWidth);
-            PenLineCap cap = dash != null && style.Pattern.Segments.Contains(0) ? PenLineCap.Round : PenLineCap.Flat;
+            PenLineCap cap = dash != null && (style.Pattern ?? throw new UnreachableException("Pattern has no value.")).Segments.Contains(0) ? PenLineCap.Round : PenLineCap.Flat;
             context.DrawGeometry(style.Filled ? brush : null, new Pen(brush, strokeWidth, dash, cap), geometry);
 
             static Color IndexedColor(short index)

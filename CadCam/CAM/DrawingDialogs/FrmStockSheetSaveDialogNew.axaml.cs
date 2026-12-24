@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -15,7 +16,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public FrmStockSheetSaveDialogNew(StockHelper.DummyUsedSheetInfo sheets) : this(new RemnantSavePreview(sheets))
         {
-            ((RemnantSavePreview?)Content).SaveStock = sheet => Task.FromResult(SaveSheetStockDelegate?.Invoke(sheet, false) == true);
+            ((RemnantSavePreview?)Content ?? throw new UnreachableException("RemnantSavePreview has no value.")).SaveStock = sheet => Task.FromResult(SaveSheetStockDelegate?.Invoke(sheet, false) == true);
         }
 
         internal FrmStockSheetSaveDialogNew(RemnantSavePreview preview)

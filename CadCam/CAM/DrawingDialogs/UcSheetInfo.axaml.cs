@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using Avalonia;
@@ -207,7 +208,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     txtRepeatCount.Text = lastRepeatCount.ToString(System.Globalization.CultureInfo.CurrentCulture);
                     if (exceedsStock)
                     {
-                        _ = Common.ShowMessage(string.Format(System.Globalization.CultureInfo.CurrentCulture, Localization.LocalizedText.GetRequired("Cam.AvailableStockQuantity"), stockSheetInfo_0.Quantity));
+                        _ = Common.ShowMessage(string.Format(System.Globalization.CultureInfo.CurrentCulture, Localization.LocalizedText.GetRequired("Cam.AvailableStockQuantity"), (stockSheetInfo_0 ?? throw new UnreachableException("stockSheetInfo_0 has no value.")).Quantity));
                     }
                 });
                 return;

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -351,11 +352,11 @@ namespace SteelsCAM.CadCam.Shared.Commands
                     foreach (IDrawObject item in list_)
                     {
                         CAMShapeTool? cAMShapeTool = item as CAMShapeTool;
-                        if (!string.IsNullOrEmpty(wPFCamCanvas.CurrentBevelCamShapeId) && wPFCamCanvas.CurrentBevelCamShapeId != cAMShapeTool.UniqueID)
+                        if (!string.IsNullOrEmpty(wPFCamCanvas.CurrentBevelCamShapeId) && wPFCamCanvas.CurrentBevelCamShapeId != (cAMShapeTool ?? throw new UnreachableException("cAMShapeTool has no value.")).UniqueID)
                         {
                             continue;
                         }
-                        Method7([.. cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects], empty);
+                        Method7([.. (cAMShapeTool ?? throw new UnreachableException("cAMShapeTool has no value.")).CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects], empty);
                         foreach (CloseShapeTool closedShapeInnerObject in cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects)
                         {
                             List<IDrawObject> list_2 = [.. closedShapeInnerObject.CloseShapeParam.DrawingObjects];
@@ -470,7 +471,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                     foreach (IDrawObject item in list_)
                     {
                         CAMShapeTool? cAMShapeTool = item as CAMShapeTool;
-                        PartSelectionHelper.HandleRectangleSelectionWithEdges([.. cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects], rectangleF_, ref list_2);
+                        PartSelectionHelper.HandleRectangleSelectionWithEdges([.. (cAMShapeTool ?? throw new UnreachableException("cAMShapeTool has no value.")).CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects], rectangleF_, ref list_2);
                         foreach (CloseShapeTool closedShapeInnerObject in cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects)
                         {
                             List<IDrawObject> list = [.. closedShapeInnerObject.CloseShapeParam.DrawingObjects];
@@ -522,9 +523,9 @@ namespace SteelsCAM.CadCam.Shared.Commands
             if (flag2 && num > 0)
             {
                 DataModel? dataModel = CurrentCanvas.DataModel as DataModel;
-                foreach (IDrawObject item in icollection_0)
+                foreach (IDrawObject item in icollection_0 ?? throw new UnreachableException("icollection_0 has no value."))
                 {
-                    if (dataModel.IsObjectSelected(item))
+                    if ((dataModel ?? throw new UnreachableException("dataModel has no value.")).IsObjectSelected(item))
                     {
                         dataModel.RemoveFromSelectedObjectList(item);
                     }
@@ -536,7 +537,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             }
             if (flag && num > 0)
             {
-                foreach (IDrawObject item2 in icollection_0)
+                foreach (IDrawObject item2 in icollection_0 ?? throw new UnreachableException("icollection_0 has no value."))
                 {
                     CurrentCanvas.DataModel.AddObjectToSelectedList(item2);
                 }
@@ -550,7 +551,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             if (!flag && !flag2 && num > 0)
             {
                 CurrentCanvas.DataModel.RemoveSelectedObjects();
-                foreach (IDrawObject item3 in icollection_0)
+                foreach (IDrawObject item3 in icollection_0 ?? throw new UnreachableException("icollection_0 has no value."))
                 {
                     CurrentCanvas.DataModel.AddObjectToSelectedList(item3);
                 }
@@ -586,7 +587,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         private IDrawObject? Method16(CAMShapeTool camshapeTool_0, UnitPoint unitPoint_1)
         {
             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
-            if (!wPFCamCanvas.IsBevelEdgeSelectionModeOn)
+            if (!(wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).IsBevelEdgeSelectionModeOn)
             {
                 return camshapeTool_0;
             }

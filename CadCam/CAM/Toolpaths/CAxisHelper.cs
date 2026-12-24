@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -306,7 +307,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         }
                         if (!bool5 && flag6)
                         {
-                            edge.ShapeParam.Bevel.CAxisStartAngle = num2.Round(1);
+                            (edge.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).CAxisStartAngle = num2.Round(1);
                             edge.ShapeParam.Bevel.CAxisEndAngle = num3.Round(1);
                             bool3 = true;
                             return list0;
@@ -330,7 +331,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 goto IL_07f8;
                             }
                         }
-                        edge.ShapeParam.Bevel.CAxisStartAngle = num2.Round(1);
+                        (edge.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).CAxisStartAngle = num2.Round(1);
                         edge.ShapeParam.Bevel.CAxisEndAngle = num3.Round(1);
                     }
                     goto IL_07f8;
@@ -884,13 +885,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 if (leadPoint0.LeadInObject != null && leadPoint0.RequireLeadInObject().ShapeParam.Bevel != null)
                 {
-                    leadPoint0.RequireLeadInObject().ShapeParam.Bevel.CAxisStartAngle = leadPoint0.LeadInCAxisStartAngle;
-                    leadPoint0.RequireLeadInObject().ShapeParam.Bevel.CAxisEndAngle = leadPoint0.LeadInCAxisEndAngle;
+                    (leadPoint0.RequireLeadInObject().ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).CAxisStartAngle = leadPoint0.LeadInCAxisStartAngle;
+                    (leadPoint0.RequireLeadInObject().ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).CAxisEndAngle = leadPoint0.LeadInCAxisEndAngle;
                 }
                 if (leadPoint0.LeadOutObject != null && leadPoint0.RequireLeadOutObject().ShapeParam.Bevel != null)
                 {
-                    leadPoint0.RequireLeadOutObject().ShapeParam.Bevel.CAxisStartAngle = leadPoint0.LeadOutCAxisStartAngle;
-                    leadPoint0.RequireLeadOutObject().ShapeParam.Bevel.CAxisEndAngle = leadPoint0.LeadOutCAxisEndAngle;
+                    (leadPoint0.RequireLeadOutObject().ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).CAxisStartAngle = leadPoint0.LeadOutCAxisStartAngle;
+                    (leadPoint0.RequireLeadOutObject().ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).CAxisEndAngle = leadPoint0.LeadOutCAxisEndAngle;
                 }
             }
         }
@@ -1175,7 +1176,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         break;
                     }
                     List<IDrawObject>? list4 = null;
-                    for (int j = 0; j < list.Count; j++)
+                    for (int j = 0; j < (list ?? throw new UnreachableException("list has no value.")).Count; j++)
                     {
                         List<IDrawObject> list5 = list[j];
                         if (list5 != null && list5.Exists(drawObject6 => drawObject6.FamilyId == idrawObject_0.FamilyId))
@@ -1227,7 +1228,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             break;
                         }
                         List<IDrawObject>? list8 = null;
-                        for (int num6 = 0; num6 < list2.Count; num6++)
+                        for (int num6 = 0; num6 < (list2 ?? throw new UnreachableException("list2 has no value.")).Count; num6++)
                         {
                             List<IDrawObject> list9 = list2[num6];
                             if (list9 != null && list9.Exists(drawObject6 => drawObject6.FamilyId == idrawObject_2.FamilyId))
@@ -1337,7 +1338,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         break;
                     }
                     List<IDrawObject>? list4 = null;
-                    for (int j = 0; j < list.Count; j++)
+                    for (int j = 0; j < (list ?? throw new UnreachableException("list has no value.")).Count; j++)
                     {
                         List<IDrawObject> list5 = list[j];
                         if (list5 != null && list5.Exists(drawObject6 => drawObject6.FamilyId == idrawObject_0.FamilyId))
@@ -1389,7 +1390,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             break;
                         }
                         List<IDrawObject>? list8 = null;
-                        for (int num6 = 0; num6 < list2.Count; num6++)
+                        for (int num6 = 0; num6 < (list2 ?? throw new UnreachableException("list2 has no value.")).Count; num6++)
                         {
                             List<IDrawObject> list9 = list2[num6];
                             if (list9 != null && list9.Exists(drawObject6 => drawObject6.FamilyId == idrawObject_2.FamilyId))
@@ -1494,7 +1495,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static bool Smethod15(IDrawObject idrawObject_0)
         {
-            return !idrawObject_0.ShapeParam.Bevel.IsTemp && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint;
+            return !(idrawObject_0.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).IsTemp && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint;
         }
 
         private static bool Smethod16(IDrawObject idrawObject_0)
@@ -1800,7 +1801,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     int num = list_1.IndexOf(list_1.FirstOrDefault(drawObject2 => drawObject2.FamilyId == idrawObject_1.FamilyId));
                     if (num < 0)
                     {
-                        list.Add(ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_1));
+                        (list ?? throw new UnreachableException("list has no value.")).Add(ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_1));
                         continue;
                     }
                     idrawObject_0 = idrawObject_1;
@@ -1919,7 +1920,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         {
                             _ = list_1.Remove(item);
                         });
-                        _ = list3.Remove(item2);
+                        _ = (list3 ?? throw new UnreachableException("list3 has no value.")).Remove(item2);
                     }
                 }
             }
@@ -2049,7 +2050,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             foreach (IDrawObject idrawObject_0 in list_0)
             {
                 bool flag;
-                if (!(flag = !idrawObject_0.ShapeParam.Bevel.IsTemp) && idrawObject_0.ShapeParam.Bevel.IsTemp && list_1.Exists(drawObject => drawObject.FamilyId == idrawObject_0.FamilyId))
+                if (!(flag = !(idrawObject_0.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).IsTemp) && idrawObject_0.ShapeParam.Bevel.IsTemp && list_1.Exists(drawObject => drawObject.FamilyId == idrawObject_0.FamilyId))
                 {
                     flag = true;
                 }

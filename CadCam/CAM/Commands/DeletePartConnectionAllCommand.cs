@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -70,7 +71,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
 
             CAMShapeTool copy = (CAMShapeTool)part.Clone();
-            return copy.CAMShapeParam.ConnectionDataContainer.ParticipantCamShapes ?? [];
+            return (copy.CAMShapeParam.ConnectionDataContainer ?? throw new UnreachableException("ConnectionDataContainer has no value.")).ParticipantCamShapes ?? [];
         }
     }
 }

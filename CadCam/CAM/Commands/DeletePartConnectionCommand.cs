@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.CAM.Lead;
@@ -48,7 +49,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
             (CAMShapeTool part, int connectionIndex) = hit;
             CAMShapeTool copy = (CAMShapeTool)part.Clone();
-            List<ConnectionData> connections = copy.CAMShapeParam.ConnectionDataContainer.ConnectionsList;
+            List<ConnectionData> connections = (copy.CAMShapeParam.ConnectionDataContainer ?? throw new UnreachableException("ConnectionDataContainer has no value.")).ConnectionsList;
             if (connectionIndex >= connections.Count ||
                 ConnectPartCommandHelper.DeletePartConnectionV2(copy, connections[connectionIndex]) is not { Count: > 0 } pieces)
             {

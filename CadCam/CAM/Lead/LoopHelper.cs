@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -1633,9 +1634,9 @@ namespace SteelsCAM.CadCam
                 int num = toolPath0.FindLeadPointIndexByCloseShapeID(closedShapeOuterLayer.Id, BevelCuttingType.Side);
                 if (num == -1)
                 {
-                    if (!BevelShapeHelper.HasBevelCloseShape(closedShapeOuterLayer, BevelCuttingType.Top) || toolPath0.FindLeadPointIndexByCloseShapeID(closedShapeOuterLayer.TopBevelCloseShape.Id, BevelCuttingType.Top) == -1)
+                    if (!BevelShapeHelper.HasBevelCloseShape(closedShapeOuterLayer, BevelCuttingType.Top) || toolPath0.FindLeadPointIndexByCloseShapeID((closedShapeOuterLayer.TopBevelCloseShape ?? throw new UnreachableException("TopBevelCloseShape has no value.")).Id, BevelCuttingType.Top) == -1)
                     {
-                        if (BevelShapeHelper.HasBevelCloseShape(closedShapeOuterLayer, BevelCuttingType.Bottom) && toolPath0.FindLeadPointIndexByCloseShapeID(closedShapeOuterLayer.BottomBevelCloseShape.Id, BevelCuttingType.Bottom) != -1)
+                        if (BevelShapeHelper.HasBevelCloseShape(closedShapeOuterLayer, BevelCuttingType.Bottom) && toolPath0.FindLeadPointIndexByCloseShapeID((closedShapeOuterLayer.BottomBevelCloseShape ?? throw new UnreachableException("BottomBevelCloseShape has no value.")).Id, BevelCuttingType.Bottom) != -1)
                         {
                             return true;
                         }
@@ -2424,7 +2425,7 @@ namespace SteelsCAM.CadCam
             {
                 BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint = selectedLeadPoint0.LeadPoint as BevelCloseShapeLeadPoint;
                 bool flag;
-                if (!(flag = BevelShapeHelper.IsBevelAppliedOnEdges(bevelCloseShapeLeadPoint.OriginalSideCloseShape)))
+                if (!(flag = BevelShapeHelper.IsBevelAppliedOnEdges((bevelCloseShapeLeadPoint ?? throw new UnreachableException("bevelCloseShapeLeadPoint has no value.")).OriginalSideCloseShape)))
                 {
                     flag = BevelShapeHelper.IsBevelExistOnEdgesOnly(bevelCloseShapeLeadPoint.OriginalSideCloseShape, bevelCuttingType_);
                 }

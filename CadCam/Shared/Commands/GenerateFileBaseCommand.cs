@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Globalization;
 using System.IO;
@@ -75,7 +76,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             else
             {
                 ArgumentNullException.ThrowIfNull(string4);
-                empty = func_0(wpfcamCanvas0, Method_1(string4), sheetInfo0);
+                empty = (func_0 ?? throw new UnreachableException("func_0 has no value."))(wpfcamCanvas0, Method_1(string4), sheetInfo0);
                 if (string.IsNullOrEmpty(empty))
                 {
                     return string.Empty;

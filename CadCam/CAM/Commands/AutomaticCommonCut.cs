@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -65,7 +66,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             item.UniqueID = IDrawObject.GenerateNewID("UID");
             string fileName = (string)(item.Data = ApplicationExtensions.GetUniqueGroupPartFileName());
             _ = new CCAImportExport().Save([item], fileName);
-            UnitPoint offSet = new(wPFCamCanvas.ConfigurationSettings.SheetLeftMargin - item.BoundingBox.X, wPFCamCanvas.ConfigurationSettings.SheetTopMargin - item.BoundingBox.Y);
+            UnitPoint offSet = new((wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).ConfigurationSettings.SheetLeftMargin - item.BoundingBox.X, wPFCamCanvas.ConfigurationSettings.SheetTopMargin - item.BoundingBox.Y);
             item.Move(offSet);
             item.UpdateMeasurementsAndLocation();
             CommonCutShape = item;

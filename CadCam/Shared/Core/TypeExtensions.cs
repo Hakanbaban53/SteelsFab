@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -221,7 +222,7 @@ namespace SteelsCAM.CadCam
                 drawObject.Id = item.Id;
                 if (item.BevelObjects.TopBevelObject != null)
                 {
-                    drawObject.BevelObjects.TopBevelObject.Id = item.BevelObjects.TopBevelObject.Id;
+                    (drawObject.BevelObjects.TopBevelObject ?? throw new UnreachableException("TopBevelObject has no value.")).Id = item.BevelObjects.TopBevelObject.Id;
                 }
                 if (item.BevelObjects.TopBevelAttachedObjects != null)
                 {
@@ -232,7 +233,7 @@ namespace SteelsCAM.CadCam
                 }
                 if (item.BevelObjects.BottomBevelObject != null)
                 {
-                    drawObject.BevelObjects.BottomBevelObject.Id = item.BevelObjects.BottomBevelObject.Id;
+                    (drawObject.BevelObjects.BottomBevelObject ?? throw new UnreachableException("BottomBevelObject has no value.")).Id = item.BevelObjects.BottomBevelObject.Id;
                 }
                 if (item.BevelObjects.BottomBevelAttachedObjects != null)
                 {
@@ -476,7 +477,7 @@ namespace SteelsCAM.CadCam
                     IDrawObject idrawObject_0 = list0[i];
                     ArgumentNullException.ThrowIfNull(closeShapeTool0);
                     IDrawObject? drawObject = closeShapeTool0.CloseShapeParam.DrawingObjects.FirstOrDefault(d => d.Id.Equals(idrawObject_0.Id, StringComparison.Ordinal));
-                    if (!drawObject.ShapeParam.HasBevel() || drawObject.BevelObjects == null)
+                    if (!(drawObject ?? throw new UnreachableException("drawObject has no value.")).ShapeParam.HasBevel() || drawObject.BevelObjects == null)
                     {
                         continue;
                     }

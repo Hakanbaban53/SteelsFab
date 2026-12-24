@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -148,7 +149,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         contour = [Convert(points[0])];
                         break;
                     case SKPathVerb.Line:
-                        contour.Add(Convert(points[1]));
+                        (contour ?? throw new UnreachableException("contour has no value.")).Add(Convert(points[1]));
                         break;
                     case SKPathVerb.Quad:
                         AddQuadratic(points[0], points[1], points[2]);
@@ -206,7 +207,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 if (depth == 16 || (DistanceToChord(b, a, d) <= tolerance && DistanceToChord(c, a, d) <= tolerance))
                 {
-                    contour.Add(d);
+                    (contour ?? throw new UnreachableException("contour has no value.")).Add(d);
                     return;
                 }
 

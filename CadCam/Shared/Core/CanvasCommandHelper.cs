@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -1469,7 +1470,7 @@ namespace SteelsCAM.CadCam
                 flag = value.Outer.CheckBothSideShapes;
                 flag2 = value.Outer.ShapeHasBottomBevel;
             }
-            List<PreparedDataShape> list = [.. list_8];
+            List<PreparedDataShape> list = [.. list_8 ?? throw new UnreachableException("list_8 has no value.")];
             for (int num = 0; num < list.Count; num++)
             {
                 PreparedDataShape preparedDataShape2 = list[num];
@@ -1645,7 +1646,7 @@ namespace SteelsCAM.CadCam
             while (!flag)
             {
                 flag = true;
-                offsettedPart.Move(unitPoint_3 + RectangleHelper.RectangleCenterPoint(closedShapeOuterLayer.BoundingBox) - RectangleHelper.RectangleCenterPoint(offsettedPart.BoundingBox));
+                (offsettedPart ?? throw new UnreachableException("offsettedPart has no value.")).Move(unitPoint_3 + RectangleHelper.RectangleCenterPoint(closedShapeOuterLayer.BoundingBox) - RectangleHelper.RectangleCenterPoint(offsettedPart.BoundingBox));
                 closedShapeOuterLayer.Move(unitPoint_3);
                 unitPoint2 += unitPoint_3;
                 offsettedPart.UpdateMeasurementsAndLocation();
@@ -1692,7 +1693,7 @@ namespace SteelsCAM.CadCam
                     break;
                 }
                 closedShapeOuterLayer.Move(unitPoint_3);
-                offsettedPart.Move(unitPoint_3);
+                (offsettedPart ?? throw new UnreachableException("offsettedPart has no value.")).Move(unitPoint_3);
                 unitPoint2 += unitPoint_3;
                 if (Smethod5(closedShapeOuterLayer, offsettedPart, list_9, RectangleHelper.GetBoundingRectangleLight(closedShapeOuterLayer), rectangleLight_0))
                 {
@@ -1735,11 +1736,11 @@ namespace SteelsCAM.CadCam
                 for (int i = 0; i < list_9.Count; i++)
                 {
                     CAMShapeTool cAMShapeTool = list_9[i];
-                    cAMShapeTool.OffsettedPart.Move(cAMShapeTool.BoundingBoxCenter - RectangleHelper.RectangleCenterPoint(cAMShapeTool.OffsettedPart.BoundingBox));
+                    (cAMShapeTool.OffsettedPart ?? throw new UnreachableException("OffsettedPart has no value.")).Move(cAMShapeTool.BoundingBoxCenter - RectangleHelper.RectangleCenterPoint(cAMShapeTool.OffsettedPart.BoundingBox));
                     cAMShapeTool.OffsettedPart.Move(unitPoint_3);
                     if (BevelShapeHelper.HasBevelCloseShape(cAMShapeTool.OffsettedPart, BevelCuttingType.Bottom) && !BevelShapeHelper.IsBevelAppliedOnEdges(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer))
                     {
-                        UnitPoint unitPoint_4 = RectangleHelper.RectangleCenterPoint(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape.BoundingBox) - RectangleHelper.RectangleCenterPoint(cAMShapeTool.OffsettedPart.BottomBevelCloseShape.BoundingBox);
+                        UnitPoint unitPoint_4 = RectangleHelper.RectangleCenterPoint((cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape ?? throw new UnreachableException("BottomBevelCloseShape has no value.")).BoundingBox) - RectangleHelper.RectangleCenterPoint((cAMShapeTool.OffsettedPart.BottomBevelCloseShape ?? throw new UnreachableException("BottomBevelCloseShape has no value.")).BoundingBox);
                         Method30(cAMShapeTool.OffsettedPart, BevelCuttingType.Bottom, unitPoint_4);
                     }
                     Method30(cAMShapeTool.OffsettedPart, BevelCuttingType.Bottom, unitPoint_3);
@@ -1753,7 +1754,7 @@ namespace SteelsCAM.CadCam
                         for (int j = 0; j <= i; j++)
                         {
                             CAMShapeTool cAMShapeTool2 = list_9[j];
-                            cAMShapeTool2.OffsettedPart.Move(unitPoint2);
+                            (cAMShapeTool2.OffsettedPart ?? throw new UnreachableException("OffsettedPart has no value.")).Move(unitPoint2);
                             Method30(cAMShapeTool2.OffsettedPart, BevelCuttingType.Bottom, unitPoint2);
                             cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer().Move(unitPoint2);
                             Method30(cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer(), BevelCuttingType.Bottom, unitPoint2);
@@ -1803,7 +1804,7 @@ namespace SteelsCAM.CadCam
                 {
                     CAMShapeTool cAMShapeTool3 = list_9[k];
                     cAMShapeTool3.CAMShapeParam.RequireClosedShapeOuterLayer().Move(unitPoint_3);
-                    cAMShapeTool3.OffsettedPart.Move(unitPoint_3);
+                    (cAMShapeTool3.OffsettedPart ?? throw new UnreachableException("OffsettedPart has no value.")).Move(unitPoint_3);
                     Method30(cAMShapeTool3.OffsettedPart, BevelCuttingType.Bottom, unitPoint_3);
                     Method30(cAMShapeTool3.CAMShapeParam.RequireClosedShapeOuterLayer(), BevelCuttingType.Bottom, unitPoint_3);
                     cAMShapeTool3.OffsettedPart.UpdateMeasurementsAndLocation();
@@ -1814,7 +1815,7 @@ namespace SteelsCAM.CadCam
                         for (int l = 0; l <= k; l++)
                         {
                             CAMShapeTool cAMShapeTool4 = list_9[l];
-                            cAMShapeTool4.OffsettedPart.Move(unitPoint3);
+                            (cAMShapeTool4.OffsettedPart ?? throw new UnreachableException("OffsettedPart has no value.")).Move(unitPoint3);
                             Method30(cAMShapeTool4.OffsettedPart, BevelCuttingType.Bottom, unitPoint3);
                             cAMShapeTool4.CAMShapeParam.RequireClosedShapeOuterLayer().Move(unitPoint3);
                             Method30(cAMShapeTool4.CAMShapeParam.RequireClosedShapeOuterLayer(), BevelCuttingType.Bottom, unitPoint3);
@@ -1841,7 +1842,7 @@ namespace SteelsCAM.CadCam
         {
             foreach (CAMShapeTool item in list_9)
             {
-                item.OffsettedPart.Move(unitPoint_3);
+                (item.OffsettedPart ?? throw new UnreachableException("OffsettedPart has no value.")).Move(unitPoint_3);
                 item.CAMShapeParam.RequireClosedShapeOuterLayer().Move(unitPoint_3);
                 Method30(item.OffsettedPart, BevelCuttingType.Bottom, unitPoint_3);
                 Method30(item.CAMShapeParam.RequireClosedShapeOuterLayer(), BevelCuttingType.Bottom, unitPoint_3);
@@ -1857,11 +1858,11 @@ namespace SteelsCAM.CadCam
                 switch (bevelCuttingType_0)
                 {
                     case BevelCuttingType.Top:
-                        closeShapeTool_0.TopBevelCloseShape.Move(unitPoint_3);
+                        (closeShapeTool_0.TopBevelCloseShape ?? throw new UnreachableException("TopBevelCloseShape has no value.")).Move(unitPoint_3);
                         closeShapeTool_0.TopBevelCloseShape.UpdateMeasurementsAndLocation();
                         break;
                     case BevelCuttingType.Bottom:
-                        closeShapeTool_0.BottomBevelCloseShape.Move(unitPoint_3);
+                        (closeShapeTool_0.BottomBevelCloseShape ?? throw new UnreachableException("BottomBevelCloseShape has no value.")).Move(unitPoint_3);
                         closeShapeTool_0.BottomBevelCloseShape.UpdateMeasurementsAndLocation();
                         break;
                     case BevelCuttingType.Side:

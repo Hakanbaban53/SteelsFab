@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -34,7 +35,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                             foreach (KeyValuePair<string, List<MappedData>> item in dictionary0)
                             {
                                 string string_2 = item.Key;
-                                CAMShapeTool? camshapeTool_1 = wPFCamCanvas3.GetCamShapes().FirstOrDefault(cAMShapeTool3 => cAMShapeTool3.UniqueID.Equals(string_2, StringComparison.Ordinal));
+                                CAMShapeTool? camshapeTool_1 = (wPFCamCanvas3 ?? throw new UnreachableException("wPFCamCanvas3 has no value.")).GetCamShapes().FirstOrDefault(cAMShapeTool3 => cAMShapeTool3.UniqueID.Equals(string_2, StringComparison.Ordinal));
                                 if (camshapeTool_1 == null)
                                 {
                                     continue;
@@ -73,7 +74,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                             foreach (KeyValuePair<string, List<MappedData>> item2 in dictionary0)
                             {
                                 string string_1 = item2.Key;
-                                CAMShapeTool? camshapeTool_0 = wPFCamCanvas2.GetCamShapes().FirstOrDefault(cAMShapeTool3 => cAMShapeTool3.UniqueID.Equals(string_1, StringComparison.Ordinal));
+                                CAMShapeTool? camshapeTool_0 = (wPFCamCanvas2 ?? throw new UnreachableException("wPFCamCanvas2 has no value.")).GetCamShapes().FirstOrDefault(cAMShapeTool3 => cAMShapeTool3.UniqueID.Equals(string_1, StringComparison.Ordinal));
                                 if (camshapeTool_0 == null)
                                 {
                                     continue;
@@ -113,7 +114,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                             {
                                 string string_3 = item3.Key;
                                 List<MappedData> value3 = item3.Value;
-                                CAMShapeTool? cAMShapeTool2 = wPFCamCanvas4.GetCamShapes().FirstOrDefault(cAMShapeTool3 => cAMShapeTool3.UniqueID.Equals(string_3, StringComparison.Ordinal));
+                                CAMShapeTool? cAMShapeTool2 = (wPFCamCanvas4 ?? throw new UnreachableException("wPFCamCanvas4 has no value.")).GetCamShapes().FirstOrDefault(cAMShapeTool3 => cAMShapeTool3.UniqueID.Equals(string_3, StringComparison.Ordinal));
                                 if (cAMShapeTool2 == null)
                                 {
                                     continue;
@@ -157,7 +158,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                             {
                                 string string_0 = item4.Key;
                                 List<MappedData> list = [.. item4.Value];
-                                CAMShapeTool? cAMShapeTool = wPFCamCanvas.GetCamShapes().FirstOrDefault(cAMShapeTool3 => cAMShapeTool3.UniqueID.Equals(string_0, StringComparison.Ordinal));
+                                CAMShapeTool? cAMShapeTool = (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).GetCamShapes().FirstOrDefault(cAMShapeTool3 => cAMShapeTool3.UniqueID.Equals(string_0, StringComparison.Ordinal));
                                 if (cAMShapeTool == null)
                                 {
                                     continue;
@@ -456,7 +457,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         {
             ArgumentNullException.ThrowIfNull(idrawObject0);
             CircleParameter? circleParameter = idrawObject0.ShapeParam as CircleParameter;
-            IDrawObject drawObject = ShapeFactory.Smethod_0(CommonEnums.eShape.Point, circleParameter.CenterPoint);
+            IDrawObject drawObject = ShapeFactory.Smethod_0(CommonEnums.eShape.Point, (circleParameter ?? throw new UnreachableException("circleParameter has no value.")).CenterPoint);
             if (drawObject == null)
             {
                 return null;

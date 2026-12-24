@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -42,7 +43,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             {
                 if (commandSenderType == CommandEnums.CommandSenderType.MouseDown && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
                 {
-                    OriginDetails.PickOriginPoint = false;
+                    (OriginDetails ?? throw new UnreachableException("OriginDetails has no value.")).PickOriginPoint = false;
                     OriginDetails.NewOriginPoint = mousePoint;
                     CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                     ShowCommandStatus();
@@ -126,7 +127,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         private bool Method2()
         {
             RectangleF canvasRect = CurrentCanvas.CanvasRect;
-            UnitPoint newOriginPoint = OriginDetails.NewOriginPoint;
+            UnitPoint newOriginPoint = (OriginDetails ?? throw new UnreachableException("OriginDetails has no value.")).NewOriginPoint;
             return !(newOriginPoint.X < canvasRect.Left) && newOriginPoint.X <= canvasRect.Right && !(newOriginPoint.Y < canvasRect.Top) && newOriginPoint.Y <= canvasRect.Bottom;
         }
 

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -858,7 +859,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 case { ObjectType: CommonEnums.eShape.Circle }:
                     {
                         CircleParameter? circleParameter = idrawObject_0.ShapeParam as CircleParameter;
-                        return Math.PI * 2.0 * circleParameter.Radius;
+                        return Math.PI * 2.0 * (circleParameter ?? throw new UnreachableException("circleParameter has no value.")).Radius;
                     }
                 case { ObjectType: CommonEnums.eShape.Arc }:
                     return ArcHelper.GetArcLenght(idrawObject_0.ShapeParam as ArcParameter);

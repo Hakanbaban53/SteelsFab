@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -564,7 +565,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             List<RemnantTool>? originalRemnants = wpfcamCanvas_0.RemnantShapes;
             if (originalRemnants.IsNullOrEmpty())
             {
-                List<CAMShapeTool> list_3 = [.. sheetInfo_0.ActiveLayer.Objects.OfType<CAMShapeTool>()];
+                List<CAMShapeTool> list_3 = [.. (sheetInfo_0.ActiveLayer ?? throw new UnreachableException("ActiveLayer has no value.")).Objects.OfType<CAMShapeTool>()];
                 List<IDrawObject> list_4 = [.. (IEnumerable<IDrawObject>)wpfcamCanvas_0.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()];
                 try
                 {

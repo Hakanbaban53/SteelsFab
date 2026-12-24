@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -224,7 +225,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     continue;
                 }
                 CAMShapeTool? cAMShapeTool = item as CAMShapeTool;
-                foreach (IDrawObject drawingObject in cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects)
+                foreach (IDrawObject drawingObject in (cAMShapeTool ?? throw new UnreachableException("cAMShapeTool has no value.")).CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects)
                 {
                     list.Add(drawingObject);
                 }

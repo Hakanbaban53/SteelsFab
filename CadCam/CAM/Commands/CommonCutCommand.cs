@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -375,7 +376,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             else
             {
                 cAMShapeTool = list.First() as CAMShapeTool;
-                if (cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().IsSymmetricAfterYFlip(0.01))
+                if ((cAMShapeTool ?? throw new UnreachableException("cAMShapeTool has no value.")).CAMShapeParam.RequireClosedShapeOuterLayer().IsSymmetricAfterYFlip(0.01))
                 {
                     bool_5 = true;
                 }
@@ -400,7 +401,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             _ = Method_1(this.camshapeTool_0, wPFCamCanvas);
             this.camshapeTool_0 = Smethod39((CAMShapeTool)this.camshapeTool_0.Clone(), 3);
             CAMShapeTool? camshapeTool_0 = list.First() as CAMShapeTool;
-            string? string_ = Convert.ToString(camshapeTool_0.Data, CultureInfo.CurrentCulture);
+            string? string_ = Convert.ToString((camshapeTool_0 ?? throw new UnreachableException("camshapeTool_0 has no value.")).Data, CultureInfo.CurrentCulture);
             IPartInfo? partInfoFromData = PartPanelHelper.GetPartInfoFromData(string_, wPFCamCanvas);
             if (partInfoFromData != null)
             {
@@ -507,7 +508,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     if (cAMShapeTool2.CAMShapeParam.CommonCutObjects.Count > 0)
                     {
                         CommonCutPartInfo? commonCutPartInfo = PartPanelHelper.GetPartInfoFromData(cAMShapeTool2.Data as string, wPFCamCanvas) as CommonCutPartInfo;
-                        num = commonCutPartInfo.ParentParts.Values.ElementAt(0);
+                        num = (commonCutPartInfo ?? throw new UnreachableException("commonCutPartInfo has no value.")).ParentParts.Values.ElementAt(0);
                         item = commonCutPartInfo.ParentParts.Keys.Last().Data;
                     }
                     for (int num3 = 0; num3 < num2 * num; num3++)
@@ -532,7 +533,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         LeadHelper.SetAutoCommonCutCuttingOrder(ref cAMShapeTool4, wPFCamCanvas);
                         wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
                         flag = true;
-                        autoCommonCutPartCutOrderPostEventHandler_0();
+                        (autoCommonCutPartCutOrderPostEventHandler_0 ?? throw new UnreachableException("autoCommonCutPartCutOrderPostEventHandler_0 has no value."))();
                     }
                     if (!flag)
                     {
@@ -944,7 +945,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool_1.Clone();
             cAMShapeTool.RotateShape(180.0, camshapeTool_1.CenterOfGravityPoint);
             LineTool? lineTool2 = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects[index] as LineTool;
-            UnitPoint offSet = lineTool.LineParam.StartPoint - lineTool2.LineParam.EndPoint;
+            UnitPoint offSet = lineTool.LineParam.StartPoint - (lineTool2 ?? throw new UnreachableException("lineTool2 has no value.")).LineParam.EndPoint;
             cAMShapeTool.Move(offSet);
             cAMShapeTool.UpdateMeasurementsAndLocation();
             cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.ForEach(idrawObject_0 =>
@@ -1423,7 +1424,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     {
                         LineTool? lineTool = drawObject as LineTool;
                         LineTool lineTool2 = (LineTool)drawObject2;
-                        if (lineTool.LineParam.Angle.EqualsInPrecision(lineTool2.LineParam.Angle, 0.01))
+                        if ((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle.EqualsInPrecision(lineTool2.LineParam.Angle, 0.01))
                         {
                             lineTool.LineParam.EndPoint = lineTool2.LineParam.EndPoint;
                             drawingObjects.RemoveAt(index);

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -852,7 +853,7 @@ namespace SteelsCAM.CadCam
         {
             if (dictionary_0.IsNullOrEmpty() || !dictionary_0.ContainsKey(quadrantDrawingObject_0.Id))
             {
-                dictionary_0.Add(quadrantDrawingObject_0.Id, quadrantDrawingObject_0.DrawingObject);
+                (dictionary_0 ?? throw new UnreachableException("dictionary_0 has no value.")).Add(quadrantDrawingObject_0.Id, quadrantDrawingObject_0.DrawingObject);
             }
         }
 
@@ -868,7 +869,7 @@ namespace SteelsCAM.CadCam
         {
             if (!list_1.IsNullOrEmpty())
             {
-                list_0.Add([.. list_1]);
+                (list_0 ?? throw new UnreachableException("list_0 has no value.")).Add([.. list_1]);
             }
         }
 

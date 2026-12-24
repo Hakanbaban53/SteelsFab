@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -63,7 +64,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 switch (CurrentCommandStatusExtended)
                 {
                     case CommandEnums.CommandStatusExtended.Step1:
-                        if (wPFCamCanvas.DataModel.SelectedCount > 0)
+                        if ((wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).DataModel.SelectedCount > 0)
                         {
                             wPFCamCanvas.DataModel.RemoveSelectedObjects();
                         }

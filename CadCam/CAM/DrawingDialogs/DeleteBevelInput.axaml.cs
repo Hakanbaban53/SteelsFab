@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Globalization;
 using System.Threading.Tasks;
@@ -49,7 +50,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             btnApply.IsEnabled = false;
             try
             {
-                Result = await SelectScope(operation).ConfigureAwait(false);
+                Result = await (SelectScope ?? throw new UnreachableException("SelectScope has no value."))(operation).ConfigureAwait(false);
                 if (Result != ApplyMode.Cancel)
                 {
                     Finished?.Invoke();

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Globalization;
 using System.Linq;
@@ -68,7 +69,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             ConsumableCostInfo? edited = (ConsumableCostInfo?)DataContext;
             if (cbCurrency.SelectedItem is CurrencyOption selected)
             {
-                edited.Currency = selected.Culture;
+                (edited ?? throw new UnreachableException("edited has no value.")).Currency = selected.Culture;
             }
 
             _ = ConsumableCostHelper.SaveConsumableCostInfo(edited);

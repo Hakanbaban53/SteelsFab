@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -1832,7 +1833,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
             CAMShapeTool firstPart = CAMShapeTool.CreateDirectCAMShape(first);
             CAMShapeTool secondPart = CAMShapeTool.CreateDirectCAMShape(second);
-            List<ConnectionData> otherConnections = [.. part.CAMShapeParam.ConnectionDataContainer.ConnectionsList];
+            List<ConnectionData> otherConnections = [.. (part.CAMShapeParam.ConnectionDataContainer ?? throw new UnreachableException("ConnectionDataContainer has no value.")).ConnectionsList];
             _ = otherConnections.Remove(connection);
             Smethod27(firstPart, secondPart, otherConnections);
             List<CAMShapeTool> originalParts = Smethod29(part);
@@ -1955,7 +1956,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private static List<CAMShapeTool> Smethod29(CAMShapeTool camshapeTool_0)
         {
-            return camshapeTool_0.CAMShapeParam.ConnectionDataContainer.ParticipantCamShapes;
+            return (camshapeTool_0.CAMShapeParam.ConnectionDataContainer ?? throw new UnreachableException("ConnectionDataContainer has no value.")).ParticipantCamShapes;
         }
 
     }

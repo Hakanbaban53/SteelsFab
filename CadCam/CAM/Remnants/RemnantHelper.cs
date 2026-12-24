@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -1110,7 +1111,7 @@ namespace SteelsCAM.CadCam
             List<List<IDrawObject>> list3 = [.. (list1 ?? [])
                 .Select(portion => portion?.CAMShapeParam.ClosedShapeOuterLayer?.CloseShapeParam.DrawingObjects)
                 .Where(objects => objects is { Count: > 0 })
-                .Select(objects => ShapeHelper.ConvertShapesToLinesAndCurves([.. objects]))];
+                .Select(objects => ShapeHelper.ConvertShapesToLinesAndCurves([.. objects ?? throw new UnreachableException("objects has no value.")]))];
             CAMShapeTool? cAMShapeTool2 = CreateCamShapeFromStock(remaining);
             if (cAMShapeTool2 == null)
             {

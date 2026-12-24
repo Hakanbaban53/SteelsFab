@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -113,7 +114,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 return;
             }
             CloseShapeTool? closeShapeTool = @class.BevelCuttingType_0 != BevelCuttingType.Side ? ShapeHelper.CloneCloseShapeWithSameId(@class.IDrawObject_1 as CloseShapeTool, bool0: true) : ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_, bool0: true);
-            List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
+            List<IDrawObject> drawingObjects = (closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value.")).CloseShapeParam.DrawingObjects;
             CloseShapeTool? topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
             CloseShapeTool? bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
             Method5(closeShapeTool_);
@@ -226,11 +227,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                     bool flag4 = false;
                     CloseShapeTool? closeShapeTool2 = (@class.BevelCuttingType_0 != BevelCuttingType.Side) ? ShapeHelper.CloneCloseShapeWithSameId(@class.IDrawObject_1 as CloseShapeTool, bool0: true) : ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool0: true);
-                    List<IDrawObject> drawingObjects = closeShapeTool2.CloseShapeParam.DrawingObjects;
+                    List<IDrawObject> drawingObjects = (closeShapeTool2 ?? throw new UnreachableException("closeShapeTool2 has no value.")).CloseShapeParam.DrawingObjects;
                     CloseShapeTool? topBevelCloseShape = closeShapeTool2.TopBevelCloseShape;
                     CloseShapeTool? bottomBevelCloseShape = closeShapeTool2.BottomBevelCloseShape;
                     Method5(closeShapeTool);
-                    _ = class2.Int32_0;
+                    _ = (class2 ?? throw new UnreachableException("class2 has no value.")).Int32_0;
                     CAMShapeTool cAMShapeTool_ = class2.CAMShapeTool_0;
                     List<List<IDrawObject>> loops = LoopHelper.GetLoops(closeShapeTool);
                     if (loops != null && loops.Count > 0)
@@ -278,7 +279,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     if (!list_.IsNullOrEmpty())
                     {
                         CAMShapeTool? camShape = leadPointBasedOnLeadDrawingObjects.LeadPoint.CamShape;
-                        CloseShapeTool closedShapeOuterLayer = camShape.CAMShapeParam.RequireClosedShapeOuterLayer();
+                        CloseShapeTool closedShapeOuterLayer = (camShape ?? throw new UnreachableException("camShape has no value.")).CAMShapeParam.RequireClosedShapeOuterLayer();
                         CloseShapeTool closeShapeTool3 = ShapeHelper.CloneCloseShapeWithSameId(closedShapeOuterLayer, bool0: true);
                         List<IDrawObject> drawingObjects2 = closeShapeTool3.CloseShapeParam.DrawingObjects;
                         string uniqueID = camShape.UniqueID;
@@ -325,7 +326,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             else
             {
-                bevelCuttingType = selectedLeadPoint_0.ChildLeadPoint.Type;
+                bevelCuttingType = (selectedLeadPoint_0.ChildLeadPoint ?? throw new UnreachableException("ChildLeadPoint has no value.")).Type;
                 closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                 closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(selectedLeadPoint_0.ChildLeadPoint.DrawObjects);
             }
@@ -340,8 +341,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     {
                         IDrawObject? idrawObject_0 = ShapeHelper.Smethod64(clickedLoop[0], closeShapeTool.CloseShapeParam.DrawingObjects, bool_0: false);
                         IDrawObject? idrawObject_1 = ShapeHelper.Smethod65(clickedLoop.Last(), closeShapeTool.CloseShapeParam.DrawingObjects, bool_0: false);
-                        bool flag = idrawObject_0.ShapeParam.HasBevel() || idrawObject_0.ShapeParam.Bevel.SideHeight == 0.0;
-                        bool flag2 = idrawObject_1.ShapeParam.HasBevel() || idrawObject_1.ShapeParam.Bevel.SideHeight == 0.0;
+                        bool flag = (idrawObject_0 ?? throw new UnreachableException("idrawObject_0 has no value.")).ShapeParam.HasBevel() || (idrawObject_0.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).SideHeight == 0.0;
+                        bool flag2 = (idrawObject_1 ?? throw new UnreachableException("idrawObject_1 has no value.")).ShapeParam.HasBevel() || (idrawObject_1.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).SideHeight == 0.0;
                         if (flag || flag2)
                         {
                             CloseShapeTool closedShapeOuterLayer = selectedLeadPoint_0.LeadPoint.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer();

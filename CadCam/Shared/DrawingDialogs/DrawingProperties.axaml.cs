@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -992,7 +993,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         return null;
                     }
                     ArcInputParameter arcInputParameter = new();
-                    if (selectedObjectShapeParamList.All(x => ((x is ArcParameter) ? (x as ArcParameter) : ((Arc3Parameter)x).GetArcParameter()).CenterPoint.EqualsInPrecision4(firstArcParam.CenterPoint)))
+                    if (selectedObjectShapeParamList.All(x => ((x is ArcParameter) ? (ArcParameter)x : ((Arc3Parameter)x).GetArcParameter()).CenterPoint.EqualsInPrecision4(firstArcParam.CenterPoint)))
                     {
                         arcInputParameter.CenterPoint = firstArcParam.CenterPoint;
                     }
@@ -1000,23 +1001,23 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     {
                         double double_ = double.PositiveInfinity;
                         double double_2 = double.PositiveInfinity;
-                        if (selectedObjectShapeParamList.All(x => ((x is ArcParameter) ? (x as ArcParameter) : ((Arc3Parameter)x).GetArcParameter()).CenterPoint.XWhole.EqualsInPrecision4(firstArcParam.CenterPoint.XWhole)))
+                        if (selectedObjectShapeParamList.All(x => ((x is ArcParameter) ? (ArcParameter)x : ((Arc3Parameter)x).GetArcParameter()).CenterPoint.XWhole.EqualsInPrecision4(firstArcParam.CenterPoint.XWhole)))
                         {
                             double_ = firstArcParam.CenterPoint.XWhole;
                         }
-                        if (selectedObjectShapeParamList.All(x => ((x is ArcParameter) ? (x as ArcParameter) : ((Arc3Parameter)x).GetArcParameter()).CenterPoint.YWhole.EqualsInPrecision4(firstArcParam.CenterPoint.YWhole)))
+                        if (selectedObjectShapeParamList.All(x => ((x is ArcParameter) ? (ArcParameter)x : ((Arc3Parameter)x).GetArcParameter()).CenterPoint.YWhole.EqualsInPrecision4(firstArcParam.CenterPoint.YWhole)))
                         {
                             double_2 = firstArcParam.CenterPoint.YWhole;
                         }
                         arcInputParameter.CenterPoint = new UnitPoint(double_, double_2);
                     }
-                    int num = Enumerable.Count(selectedObjectShapeParamList, x => ((x is ArcParameter) ? (x as ArcParameter) : ((Arc3Parameter)x).GetArcParameter()).Radius.EqualsInPrecision4(firstArcParam.Radius));
+                    int num = Enumerable.Count(selectedObjectShapeParamList, x => ((x is ArcParameter) ? (ArcParameter)x : ((Arc3Parameter)x).GetArcParameter()).Radius.EqualsInPrecision4(firstArcParam.Radius));
                     bool flag = num == selectedObjectShapeParamList.Count;
                     arcInputParameter.Radius = flag ? firstArcParam.Radius : double.NaN;
-                    int num2 = Enumerable.Count(selectedObjectShapeParamList, x => ((x is ArcParameter) ? (x as ArcParameter) : ((Arc3Parameter)x).GetArcParameter()).StartAngle.EqualsInPrecision4(firstArcParam.StartAngle));
+                    int num2 = Enumerable.Count(selectedObjectShapeParamList, x => ((x is ArcParameter) ? (ArcParameter)x : ((Arc3Parameter)x).GetArcParameter()).StartAngle.EqualsInPrecision4(firstArcParam.StartAngle));
                     bool flag2 = num2 == selectedObjectShapeParamList.Count;
                     arcInputParameter.StartAngle = flag2 ? firstArcParam.StartAngle : double.NaN;
-                    int num3 = Enumerable.Count(selectedObjectShapeParamList, x => ((x is ArcParameter) ? (x as ArcParameter) : ((Arc3Parameter)x).GetArcParameter()).EndAngle.EqualsInPrecision4(firstArcParam.EndAngle));
+                    int num3 = Enumerable.Count(selectedObjectShapeParamList, x => ((x is ArcParameter) ? (ArcParameter)x : ((Arc3Parameter)x).GetArcParameter()).EndAngle.EqualsInPrecision4(firstArcParam.EndAngle));
                     bool flag3 = num3 == selectedObjectShapeParamList.Count;
                     arcInputParameter.EndAngle = flag3 ? firstArcParam.EndAngle : double.NaN;
                     return DrawingInputControlHelper.GetPropertyInputControlV2(drawingObjectType, new ArcInputParameter(arcInputParameter));
@@ -1033,7 +1034,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             IEnumerable<IDrawObject> selectedIDrawObjects = SelectedIDrawObjects;
             CurrentCanvas.DataModel.RemoveSelectedObjects();
             selectedIDrawObjects.ToList().ForEach(CurrentCanvas.DataModel.AddObjectToSelectedList);
-            wPFCadCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+            (wPFCadCanvas ?? throw new UnreachableException("wPFCadCanvas has no value.")).DataModel.UndoRedoBuffer.StartNewCommandBunch();
             foreach (KeyValuePair<string, DrawingItem> updateDrawingItem in UpdateDrawingItems)
             {
                 ShapeEditInputParameters? matchedObjectParameter = updateDrawingItem.Value.MatchedObjectParameter;

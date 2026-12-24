@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -230,7 +231,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 return;
             }
             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
-            List<CAMShapeTool> list = [.. wPFCamCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
+            List<CAMShapeTool> list = [.. (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).DataModel.SelectedObjects.OfType<CAMShapeTool>()];
             double_1 = wPFCamCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle;
             UnitPoint rotationReferencePoint = wPFCamCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationReferencePoint;
             RotationHelper.RotateParts(CurrentCanvas as CamCanvas, list, double_1, rotationReferencePoint, bool0: false, bool1: false, bool2: false);

@@ -553,7 +553,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 item4.UpdateInRTreeDirect();
             }
             camCanvas.SaveShapesToMultiSheetDirectory();
-            eventHandler_0(null, EventArgs.Empty);
+            (eventHandler_0 ?? throw new UnreachableException("eventHandler_0 has no value."))(null, EventArgs.Empty);
             camCanvas.DataModel.RemoveSelectedObjects();
             camCanvas.SetCommand(new NoneCommand());
             camCanvas.DataModel.UpdateRTree();

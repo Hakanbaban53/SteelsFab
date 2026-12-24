@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Shared.Commands;
@@ -42,8 +43,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     wPFCamCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
                     {
                         wPFCamCanvas.ClearAll();
-                        wPFCamCanvas.DataModel.ActiveLayer.AddObject([.. sheetInfo_0.ActiveLayer.Objects]);
-                        wPFCamCanvas.DataModel.InformerLayer.AddObject([.. sheetInfo_0.InformerLayer.Objects]);
+                        wPFCamCanvas.DataModel.ActiveLayer.AddObject([.. (sheetInfo_0.ActiveLayer ?? throw new UnreachableException("ActiveLayer has no value.")).Objects]);
+                        wPFCamCanvas.DataModel.InformerLayer.AddObject([.. (sheetInfo_0.InformerLayer ?? throw new UnreachableException("InformerLayer has no value.")).Objects]);
                         wPFCamCanvas.ToolPath = sheetInfo_0.ToolPath;
                         wPFCamCanvas.LoadRemnantFromSheetInfo(sheetInfo_0);
                         wPFCamCanvas.CurrentSheetReplicateCount = sheetInfo_0.ReplicationCount;
@@ -57,8 +58,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 wPFCamCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
                 {
                     wPFCamCanvas.ClearAll();
-                    wPFCamCanvas.DataModel.ActiveLayer.AddObject([.. sheetInfo_0.ActiveLayer.Objects]);
-                    wPFCamCanvas.DataModel.InformerLayer.AddObject([.. sheetInfo_0.InformerLayer.Objects]);
+                    wPFCamCanvas.DataModel.ActiveLayer.AddObject([.. (sheetInfo_0.ActiveLayer ?? throw new UnreachableException("ActiveLayer has no value.")).Objects]);
+                    wPFCamCanvas.DataModel.InformerLayer.AddObject([.. (sheetInfo_0.InformerLayer ?? throw new UnreachableException("InformerLayer has no value.")).Objects]);
                     wPFCamCanvas.ToolPath = sheetInfo_0.ToolPath;
                     wPFCamCanvas.LoadRemnantFromSheetInfo(sheetInfo_0);
                     wPFCamCanvas.CurrentSheetReplicateCount = sheetInfo_0.ReplicationCount;

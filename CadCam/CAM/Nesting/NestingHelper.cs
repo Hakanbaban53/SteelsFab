@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -231,7 +232,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             }
             CloseShapeTool closedShapeOuterLayer = cAMShapeTool3.CAMShapeParam.RequireClosedShapeOuterLayer();
             CloseShapeTool? closeShapeTool_ = ShapeHelperExtended.CloseShapeOffsetTestAlgo(num, bool0: false, (CloseShapeTool)cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer().Clone(), bool1: false) as CloseShapeTool;
-            UnitPoint unitPoint = new(0.0 - closeShapeTool_.CurrentLocation.Left, 0.0 - closeShapeTool_.CurrentLocation.Height);
+            UnitPoint unitPoint = new(0.0 - (closeShapeTool_ ?? throw new UnreachableException("closeShapeTool_ has no value.")).CurrentLocation.Left, 0.0 - closeShapeTool_.CurrentLocation.Height);
             closeShapeTool_.Move(unitPoint);
             closeShapeTool_.DistanceOffset = distanceOffset;
             closeShapeTool_.UpdateMeasurements();
@@ -514,9 +515,9 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         {
             _ = list_0.RemoveAll(list_1 => list_1.Count == 0);
             List<CAMShapeTool>? list = null;
-            if (list_0.Any(list_0 => list_0.FirstOrDefault().Id == camshapeTool0.Id))
+            if (list_0.Any(list_0 => (list_0.FirstOrDefault() ?? throw new UnreachableException("FirstOrDefault has no value.")).Id == camshapeTool0.Id))
             {
-                list = [.. list_0.FirstOrDefault(list_0 => list_0.FirstOrDefault().Id == camshapeTool0.Id)];
+                list = [.. list_0.FirstOrDefault(list_0 => (list_0.FirstOrDefault() ?? throw new UnreachableException("FirstOrDefault has no value.")).Id == camshapeTool0.Id) ?? throw new UnreachableException("Id has no value.")];
             }
             else
             {

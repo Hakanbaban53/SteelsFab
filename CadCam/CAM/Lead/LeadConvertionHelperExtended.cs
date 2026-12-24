@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -602,7 +603,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             double extraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_1, leadPoint_0.Type);
                             num3 = (num4 * 2.0 * 3.14 / 5.0) + extraOffsetDistance;
                         }
-                        double num6 = LineHelper.LineAngle(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
+                        double num6 = LineHelper.LineAngle((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.StartPoint, lineTool.LineParam.EndPoint);
                         double num7 = num3 / (Math.PI * 2.0 * num4) * 360.0;
                         UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint_0.LiloPointOnShape, ConversionHelper.DegressToRadians(num6 + 90.0), num4, bool0: false);
                         double num8 = LineHelper.LineAngle(unitPoint, leadPoint_0.LiloPointOnShape);
@@ -708,7 +709,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         {
                             num3 = CommonConstants.MMScan;
                         }
-                        double num6 = LineHelper.LineAngle(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
+                        double num6 = LineHelper.LineAngle((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.StartPoint, lineTool.LineParam.EndPoint);
                         double num7 = num3 / (Math.PI * 2.0 * num4) * 360.0;
                         UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint_0.LiloPointOnShape, ConversionHelper.DegressToRadians(num6 + 90.0), num4, bool0: false);
                         double num8 = LineHelper.LineAngle(unitPoint, leadPoint_0.LiloPointOnShape);

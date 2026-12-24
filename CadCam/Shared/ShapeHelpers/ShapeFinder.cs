@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -354,11 +355,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     {
                         if (cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape != null)
                         {
-                            rectangleF_2 = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape.BoundingBox;
+                            rectangleF_2 = (cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape ?? throw new UnreachableException("BottomBevelCloseShape has no value.")).BoundingBox;
                         }
                         if (cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().TopBevelCloseShape != null)
                         {
-                            rectangleF_ = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().TopBevelCloseShape.BoundingBox;
+                            rectangleF_ = (cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().TopBevelCloseShape ?? throw new UnreachableException("TopBevelCloseShape has no value.")).BoundingBox;
                         }
                     }
                     RectangleF rectangleF_3 = RectangleF.Union(rectangleF_2, boundingBox);
@@ -599,7 +600,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     case { ObjectType: CommonEnums.eShape.JoinTool }:
                         {
                             JointToolParameter? jointToolParameter = idrawObject_0.ShapeParam as JointToolParameter;
-                            for (int i = 0; i < jointToolParameter.DrawingObjects.Count; i++)
+                            for (int i = 0; i < (jointToolParameter ?? throw new UnreachableException("jointToolParameter has no value.")).DrawingObjects.Count; i++)
                             {
                                 IDrawObject idrawObject_1 = jointToolParameter.DrawingObjects[i];
                                 if (result = Smethod21(icanvas_0, idrawObject_1, unitPoint_0))

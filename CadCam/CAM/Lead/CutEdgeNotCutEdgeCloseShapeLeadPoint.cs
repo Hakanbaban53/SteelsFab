@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -231,7 +232,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     CutEdgeNotCutEdgeLeadPoint current = enumerator.Current;
                     bool flag = !cutEdgeNotCutEdgeCloseShapeLeadPoint0.RequireOriginalSideCloseShape().IsOuterShape;
                     CloseShapeTool? closeShapeTool = CutEdgeNotCutEdgeHelper.Smethod20(cutEdgeNotCutEdgeCloseShapeLeadPoint0);
-                    closeShapeTool.IsOuterShape = !flag;
+                    (closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value.")).IsOuterShape = !flag;
                     LeadPoint leadPoint_ = current;
                     return IsValidLeadPoints(closeShapeTool, ref leadPoint_, flag) && !LeadValidationHelper.CheckLeadPointCamShapeIntersectionV2(current, newLeadPointInput0.NestedShapesOrEmpty);
                 }
@@ -436,7 +437,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             ToolPath toolPath = camCanvas.ToolPath;
             int int_ = toolPath.IndexOf(this);
             CutEdgeNotCutEdgeCloseShapeLeadPoint? cutEdgeNotCutEdgeCloseShapeLeadPoint = Clone() as LeadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint;
-            CutEdgeNotCutEdgeLeadPoint leadPoint_ = cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints[childLeadPointIndex];
+            CutEdgeNotCutEdgeLeadPoint leadPoint_ = (cutEdgeNotCutEdgeCloseShapeLeadPoint ?? throw new UnreachableException("cutEdgeNotCutEdgeCloseShapeLeadPoint has no value.")).CutEdgeNotCutEdgeLeadPoints[childLeadPointIndex];
             if (deleteLeadIn)
             {
                 if (CutEdgeNotCutEdgeLeadPoints.Count > 1)

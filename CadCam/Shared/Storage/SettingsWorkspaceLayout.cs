@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using Avalonia.Controls;
 using Avalonia.Media;
@@ -58,7 +59,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
 
             MoveWorkspaceControl(picker);
-            ((Panel?)picker.Content).Children.RemoveAt(1);
+            ((Panel?)picker.Content ?? throw new UnreachableException("Content has no value.")).Children.RemoveAt(1);
             picker.Margin = new Avalonia.Thickness(6, 0, 0, 0);
             picker.MinWidth = 0;
             picker.Width = 54;

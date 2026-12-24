@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -28,7 +29,7 @@ namespace SteelsCAM.CadCam
         {
             Entities = [.. new[] { sheet.ActiveLayer, sheet.InformerLayer, sheet.DimensionLayer }
                 .Where(layer => layer != null)
-                .SelectMany(layer => layer.Objects)
+                .SelectMany(layer => (layer ?? throw new UnreachableException("layer has no value.")).Objects)
                 .SelectMany(shape => (shape ?? throw new InvalidDataException("The NEST sheet contains an empty shape.")).GetSheetGeometry())];
         }
 

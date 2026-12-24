@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -287,7 +288,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             {
                 return detectErrorResult;
             }
-            list.Clear();
+            (list ?? throw new UnreachableException("list has no value.")).Clear();
             double_0 = 0.0;
             double_1 = quadrant.TotalDistributedDrawingObjects;
             dictionary_0 = [];
@@ -732,7 +733,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                     Class1182 @class = Method22(item2.QuadrantDrawingObject_0, item2.QuadrantDrawingObject_1);
                     if (Method20(@class.String_0) && (!@class.Boolean_0 || Method20(@class.String_1)))
                     {
-                        dictionary_1.Add(@class.String_0, new IntersectionErrorToolData(item2.QuadrantDrawingObject_0.DrawingObject, item2.QuadrantDrawingObject_1.DrawingObject, item2.QuadrantDrawingObject_0.DetectErrorData.ConnectionData, item2.QuadrantDrawingObject_1.DetectErrorData.ConnectionData, [item2.UnitPoint_0], bool1: true));
+                        (dictionary_1 ?? throw new UnreachableException("dictionary_1 has no value.")).Add(@class.String_0, new IntersectionErrorToolData(item2.QuadrantDrawingObject_0.DrawingObject, item2.QuadrantDrawingObject_1.DrawingObject, item2.QuadrantDrawingObject_0.DetectErrorData.ConnectionData, item2.QuadrantDrawingObject_1.DetectErrorData.ConnectionData, [item2.UnitPoint_0], bool1: true));
                         continue;
                     }
                     return;
@@ -779,7 +780,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             {
                 return;
             }
-            foreach (KeyValuePair<string, OverlapErrorToolData> item in dictionary_0)
+            foreach (KeyValuePair<string, OverlapErrorToolData> item in dictionary_0 ?? throw new UnreachableException("dictionary_0 has no value."))
             {
                 if (!item.Value.IsFullOverlap)
                 {
@@ -793,7 +794,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                     }
                 }
             }
-            List<IntersectionErrorToolData> list = [.. dictionary_1.Values.Where(intersectionErrorToolData_0 => intersectionErrorToolData_0.ShapesToCheck.Contains(quadrantDrawingObject_0.DrawingObject))];
+            List<IntersectionErrorToolData> list = [.. (dictionary_1 ?? throw new UnreachableException("dictionary_1 has no value.")).Values.Where(intersectionErrorToolData_0 => intersectionErrorToolData_0.ShapesToCheck.Contains(quadrantDrawingObject_0.DrawingObject))];
             foreach (IntersectionErrorToolData item3 in list)
             {
                 foreach (UnitPoint intersectionPoint in item3.IntersectionPoints)
@@ -820,14 +821,14 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 {
                     dictionary.Add(item4.Key, new ConnectionErrorToolData(item4.Key, item4.Value, quadrantDrawingObject_0.DrawingObject, quadrantDrawingObject_0.DetectErrorData.ConnectionData.ConnectionStatus));
                 }
-                dictionary_2.Add(quadrantDrawingObject_0.Id, dictionary);
+                (dictionary_2 ?? throw new UnreachableException("dictionary_2 has no value.")).Add(quadrantDrawingObject_0.Id, dictionary);
                 if (!quadrantDrawingObject_0.DetectErrorData.ConnectionData.IsDataCollected)
                 {
                     quadrantDrawingObject_0.DetectErrorData.ConnectionData.IsDataCollected = dictionary.Keys.Distinct().Count() == 2;
                 }
                 return;
             }
-            Dictionary<CommonEnums.DisConnectedPoint, ConnectionErrorToolData> dictionary2 = dictionary_2[quadrantDrawingObject_0.Id];
+            Dictionary<CommonEnums.DisConnectedPoint, ConnectionErrorToolData> dictionary2 = (dictionary_2 ?? throw new UnreachableException("dictionary_2 has no value."))[quadrantDrawingObject_0.Id];
             if (dictionary2 == null)
             {
                 return;
@@ -875,7 +876,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         private void Method_12(QuadrantDrawingObject quadrantDrawingObject_0)
         {
             string id = quadrantDrawingObject_0.Id;
-            if (string.IsNullOrEmpty(id) || !dictionary_2.ContainsKey(id))
+            if (string.IsNullOrEmpty(id) || !(dictionary_2 ?? throw new UnreachableException("dictionary_2 has no value.")).ContainsKey(id))
             {
                 return;
             }
@@ -923,7 +924,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 Class1182 @class = Method22(intersectionData_0.TargetQuadrantDrawingObject, intersectionData_0.IntersectingQuadrantDrawingObject);
                 if (Method20(@class.String_0) && (!@class.Boolean_0 || Method20(@class.String_1)))
                 {
-                    dictionary_1.Add(@class.String_0, new IntersectionErrorToolData(drawingObject, drawingObject2, intersectionData_0.TargetQuadrantDrawingObject.DetectErrorData.ConnectionData, intersectionData_0.IntersectingQuadrantDrawingObject.DetectErrorData.ConnectionData, list));
+                    (dictionary_1 ?? throw new UnreachableException("dictionary_1 has no value.")).Add(@class.String_0, new IntersectionErrorToolData(drawingObject, drawingObject2, intersectionData_0.TargetQuadrantDrawingObject.DetectErrorData.ConnectionData, intersectionData_0.IntersectingQuadrantDrawingObject.DetectErrorData.ConnectionData, list));
                 }
             }
         }
@@ -966,7 +967,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 {
                     return true;
                 }
-                dictionary_0.Add(@class.String_0, new OverlapErrorToolData(bool1: true, empty, quadrantDrawingObject_1.DrawingObject, quadrantDrawingObject_0.DrawingObject));
+                (dictionary_0 ?? throw new UnreachableException("dictionary_0 has no value.")).Add(@class.String_0, new OverlapErrorToolData(bool1: true, empty, quadrantDrawingObject_1.DrawingObject, quadrantDrawingObject_0.DrawingObject));
                 return true;
             }
             return false;
@@ -993,7 +994,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 {
                     return true;
                 }
-                dictionary_0.Add(@class.String_0, new OverlapErrorToolData(bool1: false, unitPoint_1, quadrantDrawingObject_0.DrawingObject, quadrantDrawingObject_1.DrawingObject));
+                (dictionary_0 ?? throw new UnreachableException("dictionary_0 has no value.")).Add(@class.String_0, new OverlapErrorToolData(bool1: false, unitPoint_1, quadrantDrawingObject_0.DrawingObject, quadrantDrawingObject_1.DrawingObject));
                 return true;
             }
             return false;
@@ -1084,7 +1085,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
         private bool Method23()
         {
-            return dictionary_0.Count > 0 || dictionary_1.Count > 0 || dictionary_2.Count > 0;
+            return (dictionary_0 ?? throw new UnreachableException("dictionary_0 has no value.")).Count > 0 || (dictionary_1 ?? throw new UnreachableException("dictionary_1 has no value.")).Count > 0 || (dictionary_2 ?? throw new UnreachableException("dictionary_2 has no value.")).Count > 0;
         }
 
         private List<OverlapErrorTool> Method24()

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -303,7 +304,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 Class2035 class3 = new()
                 {
                     Boolean_0 = !bool_3,
-                    Double_0 = ArcHelper.GetArcLenght(arcTool.ArcParam),
+                    Double_0 = ArcHelper.GetArcLenght((arcTool ?? throw new UnreachableException("arcTool has no value.")).ArcParam),
                     Radius = arcTool.ArcParam.Radius,
                     UnitPoint_0 = leadPoint_0.LiloPointOnShape
                 };
@@ -325,7 +326,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 Class2035 class4 = new()
                 {
                     Boolean_0 = !bool_3,
-                    Double_0 = ArcHelper.GetArcLenght(arcTool2.ArcParam),
+                    Double_0 = ArcHelper.GetArcLenght((arcTool2 ?? throw new UnreachableException("arcTool2 has no value.")).ArcParam),
                     Radius = arcTool2.ArcParam.Radius,
                     UnitPoint_0 = leadPoint_0.LiloPointOnShape
                 };

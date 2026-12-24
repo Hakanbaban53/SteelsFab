@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
@@ -223,7 +224,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
                         camCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
                         {
-                            camCanvas.ToolPath[FoundLeadPoint.LeadPointIndex] = FoundLeadPoint.LeadPoint;
+                            camCanvas.ToolPath[(FoundLeadPoint ?? throw new UnreachableException("FoundLeadPoint has no value.")).LeadPointIndex] = FoundLeadPoint.LeadPoint;
                         });
                     }
                 }
@@ -237,7 +238,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 CamCanvas camCanvas2 = (CamCanvas)CurrentCanvas;
                 camCanvas2.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
                 {
-                    camCanvas2.ToolPath[FoundLeadPoint.LeadPointIndex] = FoundLeadPoint.LeadPoint;
+                    camCanvas2.ToolPath[(FoundLeadPoint ?? throw new UnreachableException("FoundLeadPoint has no value.")).LeadPointIndex] = FoundLeadPoint.LeadPoint;
                 });
             }
             if (flag && TargetCamShape != null)
@@ -280,7 +281,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 CloseShapeTool? closeShapeTool2 = @class.BevelCuttingType_0 == BevelCuttingType.Side
                     ? ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool0: true)
                     : ShapeHelper.CloneCloseShapeWithSameId(@class.IDrawObject_1 as CloseShapeTool, bool0: true);
-                OldSideDrawingObjects = closeShapeTool2.CloseShapeParam.DrawingObjects;
+                OldSideDrawingObjects = (closeShapeTool2 ?? throw new UnreachableException("closeShapeTool2 has no value.")).CloseShapeParam.DrawingObjects;
                 OldTopBevelCloseShape = closeShapeTool2.TopBevelCloseShape;
                 OldBottomBevelCloseShape = closeShapeTool2.BottomBevelCloseShape;
                 TargetCloseShape = closeShapeTool;
@@ -321,7 +322,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             else
             {
-                _ = FoundLeadPoint.ChildLeadPoint.Type;
+                _ = (FoundLeadPoint.ChildLeadPoint ?? throw new UnreachableException("ChildLeadPoint has no value.")).Type;
                 closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                 closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(FoundLeadPoint.ChildLeadPoint.DrawObjects);
             }

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -55,7 +56,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 return;
             }
-            ApplyOperationMode = await wPFCamCanvas.SelectPartScope(CommonEnums.ApplyOperationMode.Cancel, BevelScopePreview.Operation.SingleEdge).ConfigureAwait(false);
+            ApplyOperationMode = await (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).SelectPartScope(CommonEnums.ApplyOperationMode.Cancel, BevelScopePreview.Operation.SingleEdge).ConfigureAwait(false);
             if (ApplyOperationMode == CommonEnums.ApplyOperationMode.Cancel)
             {
                 return;
@@ -430,7 +431,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         continue;
                     }
                     CloseShapeTool? closeShapeTool = ReferenceCamShapeDetail.IDrawObject_0 as CloseShapeTool;
-                    if (!closeShapeTool.IsOuterShape)
+                    if (!(closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value.")).IsOuterShape)
                     {
                         _ = Method10(cAMShapeTool, closeShapeTool, ReferenceCamShapeDetail.BevelCuttingType_0);
                         continue;

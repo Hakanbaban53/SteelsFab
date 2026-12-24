@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -76,7 +77,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             if (OperationType == CommonEnums.TextMarkOperationType.InsertTextMark)
             {
-                if (wPFCamCanvas.DataModel.SelectedCount == 0 && (wPFCamCanvas.RemnantShapes.IsNullOrEmpty() || wPFCamCanvas.RemnantShapes.Where(remnantTool_0 => remnantTool_0.IsValidRemnant).ToList().IsNullOrEmpty()))
+                if ((wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).DataModel.SelectedCount == 0 && (wPFCamCanvas.RemnantShapes.IsNullOrEmpty() || wPFCamCanvas.RemnantShapes.Where(remnantTool_0 => remnantTool_0.IsValidRemnant).ToList().IsNullOrEmpty()))
                 {
                     _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                     CurrentCanvas.SetCommand(new SelectCommand());
@@ -89,7 +90,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     return false;
                 }
             }
-            else if (OperationType == CommonEnums.TextMarkOperationType.DeleteTextMark && wPFCamCanvas.RemanantMarkingTexts.IsNullOrEmpty())
+            else if (OperationType == CommonEnums.TextMarkOperationType.DeleteTextMark && (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).RemanantMarkingTexts.IsNullOrEmpty())
             {
                 CurrentCanvas.SetCommand(new NoneCommand());
                 return false;
@@ -153,7 +154,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         public override async void Execute()
         {
             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
-            if (!wPFCamCanvas.RemnantShapes.IsNullOrEmpty())
+            if (!(wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).RemnantShapes.IsNullOrEmpty())
             {
                 TextMarkCommandType = TextMarkType.OnRemnantArea;
             }

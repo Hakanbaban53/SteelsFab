@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -589,7 +590,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     return null;
                 }
-                closeShapeTool.IsOuterShape = ((CloseShapeTool)bevelCloseShapeLeadPoint_0.OriginalDrawObject).IsOuterShape;
+                closeShapeTool.IsOuterShape = ((CloseShapeTool)bevelCloseShapeLeadPoint_0.OriginalDrawObject ?? throw new UnreachableException("OriginalDrawObject has no value.")).IsOuterShape;
                 return closeShapeTool;
             }
             return null;

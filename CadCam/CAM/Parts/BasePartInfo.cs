@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Globalization;
 using System;
 using System.Collections.Generic;
@@ -191,7 +192,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
         public virtual object Clone()
         {
             BasePartInfo? partInfo = (BasePartInfo?)Activator.CreateInstance(GetType());
-            partInfo.BackgroundString = BackgroundString;
+            (partInfo ?? throw new UnreachableException("partInfo has no value.")).BackgroundString = BackgroundString;
             partInfo.Data = Data;
             partInfo.DependentParts = DependentParts;
             partInfo.DrawingFillColor = DrawingFillColor;

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -58,7 +59,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             LeadCuttingDirection.SetDirection(CuttingDirection);
             OperationMode = CommonEnums.eOperationMode.Cutting;
             targetCloseShape = newLeadPointInput0.TargetShape as CloseShapeTool;
-            isInnerCloseShape = !targetCloseShape.IsOuterShape;
+            isInnerCloseShape = !(targetCloseShape ?? throw new UnreachableException("targetCloseShape has no value.")).IsOuterShape;
             DrawObjects = targetCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
             OriginalDrawObject = targetCloseShape;
             IsOuterLead = !isInnerCloseShape;
@@ -86,7 +87,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             OperationMode = CommonEnums.eOperationMode.Cutting;
             CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint = (CutEdgeNotCutEdgeLeadPoint)leadPoint0;
             targetCloseShape = cutEdgeNotCutEdgeLeadPoint.OriginalDrawObject as CloseShapeTool;
-            isInnerCloseShape = !targetCloseShape.IsOuterShape;
+            isInnerCloseShape = !(targetCloseShape ?? throw new UnreachableException("targetCloseShape has no value.")).IsOuterShape;
             DrawObjects = bool1 ? targetCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId() : cutEdgeNotCutEdgeLeadPoint.DrawObjects.CloneWithSameId();
             OriginalDrawObject = targetCloseShape;
             IsOuterLead = !isInnerCloseShape;
@@ -958,7 +959,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)idrawObject_0, bool0: true);
             }
             double num2 = LineHelper.GetAngleBetweenLines(lineTool, lineTool_);
-            double num3 = num2 == -1.0 || num2.EqualsInPrecision4(0.0) ? lineTool.LineParam.Angle + 90.0 : lineTool.LineParam.Angle + (num2 / 2.0);
+            double num3 = num2 == -1.0 || num2.EqualsInPrecision4(0.0) ? (lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle + 90.0 : (lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle + (num2 / 2.0);
             if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CW)
             {
                 num3 = (num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle - 90.0) : (lineTool.LineParam.Angle + (num2 / 2.0));
@@ -1075,8 +1076,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             double num = LineHelper.GetAngleBetweenLines(lineTool, lineTool_);
             double num2 = leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CW
-                ? (num == -1.0 || num.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle - 45.0) : (lineTool.LineParam.Angle - (num / 2.0))
-                : (num == -1.0 || num.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle + 45.0) : (lineTool.LineParam.Angle + (num / 2.0));
+                ? (num == -1.0 || num.EqualsInPrecision4(0.0)) ? ((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle - 45.0) : ((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle - (num / 2.0))
+                : (num == -1.0 || num.EqualsInPrecision4(0.0)) ? ((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle + 45.0) : ((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle + (num / 2.0));
             leadPoint_0.IsLeadOutAsArcSelected = false;
             if (configuration_0.PipeZeroLeadInOut)
             {

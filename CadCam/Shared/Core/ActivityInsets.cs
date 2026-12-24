@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Platform;
@@ -43,7 +44,7 @@ namespace SteelsCAM.CadCam
                 }
 
                 inputPane.StateChanged -= InputPaneStateChanged;
-                host.InsetsManager.SafeAreaChanged -= SafeAreaChanged;
+                ((host ?? throw new UnreachableException("host has no value.")).InsetsManager ?? throw new UnreachableException("InsetsManager has no value.")).SafeAreaChanged -= SafeAreaChanged;
                 host.SizeChanged -= HostSizeChanged;
                 host = null;
                 inputPane = null;

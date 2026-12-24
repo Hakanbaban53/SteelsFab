@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -491,7 +492,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             }
             lock (object_0)
             {
-                list_0.AddRange(list2);
+                (list_0 ?? throw new UnreachableException("list_0 has no value.")).AddRange(list2);
             }
         }
 
@@ -525,7 +526,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
         private int Method11()
         {
             int num = 0;
-            foreach (KeyValuePair<CommonEnums.eOperationMode, List<List<IDrawObject>>> item in dictionary_0)
+            foreach (KeyValuePair<CommonEnums.eOperationMode, List<List<IDrawObject>>> item in dictionary_0 ?? throw new UnreachableException("dictionary_0 has no value."))
             {
                 num += item.Value.Count;
             }

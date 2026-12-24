@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -266,7 +267,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     if (i > 0)
                     {
                         CAMShapeTool? camShape = selectedLeadPoint.OriginalLeadPoint.CamShape;
-                        camShape.UpdateMeasurementsAndLocation();
+                        (camShape ?? throw new UnreachableException("camShape has no value.")).UpdateMeasurementsAndLocation();
                         UnitPoint centerOfGravityPoint = camShape.CenterOfGravityPoint;
                         UnitPoint unitPoint = UnitPoint.Empty;
                         if (camshapeTool_0 == camShape)
@@ -355,7 +356,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
                 else
                 {
-                    selectedLeadPoint_0.ChildLeadPoint.LeadOutObject = leadObject;
+                    (selectedLeadPoint_0.ChildLeadPoint ?? throw new UnreachableException("ChildLeadPoint has no value.")).LeadOutObject = leadObject;
                 }
             }
             else if (selectedLeadPoint_0.Type == BevelCuttingType.Side)
@@ -365,7 +366,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             else
             {
-                selectedLeadPoint_0.ChildLeadPoint.LeadInObject = leadObject;
+                (selectedLeadPoint_0.ChildLeadPoint ?? throw new UnreachableException("ChildLeadPoint has no value.")).LeadInObject = leadObject;
                 Method9(selectedLeadPoint_0.ChildLeadPoint, CurrentCanvas.ConfigurationSettings);
             }
             return true;

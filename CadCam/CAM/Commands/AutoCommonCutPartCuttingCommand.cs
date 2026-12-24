@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
@@ -32,7 +33,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         private void Method0()
         {
             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
-            foreach (IDrawObject selectedObject in wPFCamCanvas.DataModel.SelectedObjects)
+            foreach (IDrawObject selectedObject in (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).DataModel.SelectedObjects)
             {
                 CAMShapeTool cAMShapeTool = (CAMShapeTool)selectedObject;
                 if (cAMShapeTool.CAMShapeParam.CommonCutObjects != null && cAMShapeTool.CAMShapeParam.CommonCutObjects.Count != 0)

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using Avalonia;
@@ -39,7 +40,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     break;
             }
 
-            CircleTool circle = CircleTool.GetCircle(new CircleParameter(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius));
+            CircleTool circle = CircleTool.GetCircle(new CircleParameter((curveTool ?? throw new UnreachableException("curveTool has no value.")).CurveParam.CenterPoint, curveTool.CurveParam.Radius));
             bool flag = CircleHelper.IsPointInsideCircle(circle.CircleParam, unitPoint0);
             LineTool line = LineTool.GetLine(new LineParameter(curveTool.CurveParam.CenterPoint, unitPoint0));
             LineTool lineTool;

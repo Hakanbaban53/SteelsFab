@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.IO;
@@ -72,7 +73,7 @@ namespace SteelsCAM.CadCam
             try
             {
                 WshShell? wshShell = (WshShell?)Activator.CreateInstance(Marshal.GetTypeFromCLSID(new Guid("72C24DD5-D70A-438B-8A42-98424B88AFB8")));
-                IWshShortcut wshShortcut = (IWshShortcut)(dynamic)wshShell.CreateShortcut(string_0);
+                IWshShortcut wshShortcut = (IWshShortcut)(dynamic)(wshShell ?? throw new UnreachableException("wshShell has no value.")).CreateShortcut(string_0);
                 return wshShortcut.TargetPath;
             }
             catch (COMException)

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -265,8 +266,8 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                 CurveTool? curveTool = idrawObject_1 as CurveTool;
                 lineTool3 ??= idrawObject_1 as LineTool;
                 curveTool ??= idrawObject_0 as CurveTool;
-                CurveParameter curveParam = curveTool.CurveParam;
-                LineParameter lineParam3 = lineTool3.LineParam;
+                CurveParameter curveParam = (curveTool ?? throw new UnreachableException("curveTool has no value.")).CurveParam;
+                LineParameter lineParam3 = (lineTool3 ?? throw new UnreachableException("lineTool3 has no value.")).LineParam;
                 if (idrawObject_0 is LineTool && idrawObject_1 is CurveTool)
                 {
                     if (lineParam3.StartPoint.EqualsInPrecision4(unitPoint_2))

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.Generic;
 using SteelsCAM.DrawingGeometry;
 
@@ -78,7 +79,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
         private void Method3(RectangleF rectangleF_0)
         {
-            CurrentCanvas.DirectXCanvas.FitToWindow(rectangleF_0);
+            (CurrentCanvas.DirectXCanvas ?? throw new UnreachableException("DirectXCanvas has no value.")).FitToWindow(rectangleF_0);
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
             CurrentCanvas.SelectionRectangle = null;
             CurrentCanvas.DirectXCanvas.DoInvalidate();

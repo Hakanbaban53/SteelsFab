@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections;
 using System.Collections.Concurrent;
@@ -328,7 +329,7 @@ namespace SteelsCAM.CadCam
 
             using MemoryStream output = new();
             ISettingValue? holder = (ISettingValue?)Activator.CreateInstance(typeof(SettingValue<>).MakeGenericType(type));
-            holder.Value = value;
+            (holder ?? throw new UnreachableException("holder has no value.")).Value = value;
             Serializer.NonGeneric.Serialize(output, holder);
             return output.ToArray();
         }
@@ -351,7 +352,7 @@ namespace SteelsCAM.CadCam
             [.. resolved.GetMembers(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
                 .Select(member => (Member: member, Attribute: member.GetCustomAttribute<ProtoMemberAttribute>()))
                 .Where(pair => pair.Attribute != null)
-                .Select(pair => new SettingMember(pair.Member, pair.Attribute.Tag))
+                .Select(pair => new SettingMember(pair.Member, (pair.Attribute ?? throw new UnreachableException("Attribute has no value.")).Tag))
                 .OrderBy(member => member.Tag)]);
         }
 

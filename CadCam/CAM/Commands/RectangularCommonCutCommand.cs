@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -379,7 +380,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         {
                             Predicate<LeadPoint>? predicate = null;
                             CAMShapeTool shape = enumerator.Current;
-                            ToolPath toolPath = wPFCamCanvas.ToolPath;
+                            ToolPath toolPath = (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).ToolPath;
                             predicate = leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().UniqueID == shape.UniqueID;
                             toolPath.RemoveAll(predicate);
                         }
@@ -391,7 +392,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     camshapeTool_0 = Smethod43((CAMShapeTool)camshapeTool_0.Clone(), 3);
                     CAMShapeTool? cAMShapeTool2 = list_0.First() as CAMShapeTool;
                     GeneratedCurveAddRemoveHelper.RemoveGeneratedCurves(cAMShapeTool);
-                    string? string_ = Convert.ToString(cAMShapeTool2.Data, CultureInfo.CurrentCulture);
+                    string? string_ = Convert.ToString((cAMShapeTool2 ?? throw new UnreachableException("cAMShapeTool2 has no value.")).Data, CultureInfo.CurrentCulture);
                     IPartInfo? partInfoFromData = PartPanelHelper.GetPartInfoFromData(string_, wPFCamCanvas);
                     if (partInfoFromData == null)
                     {
@@ -455,10 +456,10 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 CAMShapeTool cAMShapeTool4 = (CAMShapeTool)cAMShapeTool.Clone();
                 cAMShapeTool = cAMShapeTool4;
                 camshapeTool_0 = cAMShapeTool;
-                wPFCamCanvas.ToolPath.RemoveAll(leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().UniqueID == ((CAMShapeTool)list_0.First()).UniqueID);
+                (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).ToolPath.RemoveAll(leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().UniqueID == ((CAMShapeTool)list_0.First()).UniqueID);
                 camshapeTool_0 = Smethod43((CAMShapeTool)camshapeTool_0.Clone(), 3);
                 CAMShapeTool? cAMShapeTool5 = list_0.First() as CAMShapeTool;
-                string? string_2 = Convert.ToString(cAMShapeTool5.Data, CultureInfo.CurrentCulture);
+                string? string_2 = Convert.ToString((cAMShapeTool5 ?? throw new UnreachableException("cAMShapeTool5 has no value.")).Data, CultureInfo.CurrentCulture);
                 IPartInfo? partInfoFromData2 = PartPanelHelper.GetPartInfoFromData(string_2, wPFCamCanvas);
                 if (partInfoFromData2 != null)
                 {
@@ -579,7 +580,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                 camshapeTool_0.CommoncutGroupId = int_0;
                             });
                             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
-                            PartPanelHelper.GetPartInfoFromData(camshapeTool_0.Data.ToString(), wPFCamCanvas)?.UpdateNestedPartQuantity(shapesInCuttingOrder.Count, wPFCamCanvas.CurrentSheetReplicateCount);
+                            PartPanelHelper.GetPartInfoFromData((camshapeTool_0.Data ?? throw new UnreachableException("Data has no value.")).ToString(), wPFCamCanvas)?.UpdateNestedPartQuantity(shapesInCuttingOrder.Count, wPFCamCanvas.CurrentSheetReplicateCount);
                             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
                         }
                     }
@@ -604,7 +605,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         camshapeTool_0.CommoncutGroupId = int_1;
                     });
                     CamCanvas? wPFCamCanvas2 = CurrentCanvas as CamCanvas;
-                    PartPanelHelper.GetPartInfoFromData(camshapeTool_0.Data.ToString(), wPFCamCanvas2)?.UpdateNestedPartQuantity(shapesInCuttingOrder2.Count, wPFCamCanvas2.CurrentSheetReplicateCount);
+                    PartPanelHelper.GetPartInfoFromData((camshapeTool_0.Data ?? throw new UnreachableException("Data has no value.")).ToString(), wPFCamCanvas2)?.UpdateNestedPartQuantity(shapesInCuttingOrder2.Count, wPFCamCanvas2.CurrentSheetReplicateCount);
                     CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
                 }
             }
@@ -1200,7 +1201,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool_1.Clone();
             cAMShapeTool.RotateShape(180.0, camshapeTool_1.CenterOfGravityPoint);
             LineTool? lineTool2 = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects[index] as LineTool;
-            UnitPoint offSet = lineTool.LineParam.StartPoint - lineTool2.LineParam.EndPoint;
+            UnitPoint offSet = lineTool.LineParam.StartPoint - (lineTool2 ?? throw new UnreachableException("lineTool2 has no value.")).LineParam.EndPoint;
             cAMShapeTool.Move(offSet);
             cAMShapeTool.UpdateMeasurementsAndLocation();
             cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.ForEach(idrawObject_0 =>

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -335,13 +336,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             if (SelectedFormat is CommonEnums.FileExtension format && !UsesStockLibrary(format))
             {
-                fileBrowser.FileExplorer.BindFiles(fileBrowser.SelectedImagePath, FileManager.GetSearchPattern(format));
+                (fileBrowser ?? throw new UnreachableException("fileBrowser has no value.")).FileExplorer.BindFiles(fileBrowser.SelectedImagePath, FileManager.GetSearchPattern(format));
             }
         }
 
         public void OnFileExplorerSelectionChanged()
         {
-            if (!string.IsNullOrEmpty(fileBrowser.FileExplorer.SelectedFilePath))
+            if (!string.IsNullOrEmpty((fileBrowser ?? throw new UnreachableException("fileBrowser has no value.")).FileExplorer.SelectedFilePath))
             {
                 string fileName = Path.GetFileName(fileBrowser.FileExplorer.SelectedFilePath);
                 if (!string.IsNullOrEmpty(fileName))
@@ -372,7 +373,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             bool saveToStock = UsesStockLibrary(format);
             string directory = string.Empty;
-            if (!saveToStock && !fileBrowser.TryGetCurrentDirectory(out directory))
+            if (!saveToStock && !(fileBrowser ?? throw new UnreachableException("fileBrowser has no value.")).TryGetCurrentDirectory(out directory))
             {
                 return;
             }

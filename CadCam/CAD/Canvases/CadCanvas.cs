@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.Threading.Tasks;
@@ -320,7 +321,7 @@ namespace SteelsCAM.CadCam.Canvases
 
         private RectangleF Method47()
         {
-            return DirectXCanvas.GetViewPort();
+            return (DirectXCanvas ?? throw new UnreachableException("DirectXCanvas has no value.")).GetViewPort();
         }
 
     }

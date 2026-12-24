@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -445,7 +446,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 for (int num7 = 0; num7 < autoOrderedCommonCutCloseShapeLeadPoint3.AutoOrderedCommonCutLeadPoints.Count; num7++)
                 {
                     AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint4 = autoOrderedCommonCutCloseShapeLeadPoint3.AutoOrderedCommonCutLeadPoints[num7];
-                    if (autoOrderedCommonCutLeadPoint4 == null || autoOrderedCommonCutLeadPoint.IsOuterLead != autoOrderedCommonCutLeadPoint4.IsOuterLead)
+                    if (autoOrderedCommonCutLeadPoint4 == null || (autoOrderedCommonCutLeadPoint ?? throw new UnreachableException("autoOrderedCommonCutLeadPoint has no value.")).IsOuterLead != autoOrderedCommonCutLeadPoint4.IsOuterLead)
                     {
                         continue;
                     }
@@ -455,7 +456,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     {
                         continue;
                     }
-                    UnitPoint unitPoint2 = LeadHelper.Smethod125(closeShapeTool, autoOrderedCommonCutLeadPoint4.OriginalSideCloseShape, closeShapeTool.CenterOfGravityPoint, unitPoint_1, tuple.Item1, tuple.Item2, tuple.Item3, tuple.Item4, camshapeTool_0.RotationAngle, autoOrderedCommonCutCloseShapeLeadPoint3.RequireCamShape().RotationAngle, autoOrderedCommonCutCloseShapeLeadPoint3.RequireCamShape().Rotation);
+                    UnitPoint unitPoint2 = LeadHelper.Smethod125(closeShapeTool, autoOrderedCommonCutLeadPoint4.OriginalSideCloseShape, (closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value.")).CenterOfGravityPoint, unitPoint_1, (tuple ?? throw new UnreachableException("tuple has no value.")).Item1, tuple.Item2, tuple.Item3, tuple.Item4, camshapeTool_0.RotationAngle, autoOrderedCommonCutCloseShapeLeadPoint3.RequireCamShape().RotationAngle, autoOrderedCommonCutCloseShapeLeadPoint3.RequireCamShape().Rotation);
                     if (unitPoint2.IsEmpty)
                     {
                         continue;

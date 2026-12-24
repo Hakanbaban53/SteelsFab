@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -67,7 +68,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             LeadCuttingDirection.SetDirection(CuttingDirection);
             OperationMode = CommonEnums.eOperationMode.Cutting;
             targetCloseShape = newLeadPointInput0.TargetShape as CloseShapeTool;
-            isInnerCloseShape = !targetCloseShape.IsOuterShape;
+            isInnerCloseShape = !(targetCloseShape ?? throw new UnreachableException("targetCloseShape has no value.")).IsOuterShape;
             DrawObjects = targetCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
             IsOuterLead = !isInnerCloseShape;
             if (!Method5(newLeadPointInput0, this))
@@ -92,7 +93,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CuttingDirection = (!isInnerCloseShape) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
             OperationMode = CommonEnums.eOperationMode.Cutting;
             targetCloseShape = newLeadPointInput0.TargetShape as CloseShapeTool;
-            isInnerCloseShape = !targetCloseShape.IsOuterShape;
+            isInnerCloseShape = !(targetCloseShape ?? throw new UnreachableException("targetCloseShape has no value.")).IsOuterShape;
             DrawObjects = targetCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
             IsOuterLead = !isInnerCloseShape;
             if (leadPoint0 != null && leadPoint0.IsModified)
@@ -1836,12 +1837,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             num2 = LineHelper.GetAngleBetweenLines(lineTool, lineTool_);
             double num3 = leadPoint_0.LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CCW
-                ? (num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle + 90.0) : (lineTool.LineParam.Angle + (num2 / 2.0))
-                : (num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle - 90.0) : (lineTool.LineParam.Angle - (num2 / 2.0));
+                ? (num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? ((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle + 90.0) : ((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle + (num2 / 2.0))
+                : (num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? ((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle - 90.0) : ((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle - (num2 / 2.0));
             leadPoint_0.IsLeadInAsArcSelected = false;
             double leadInLength = (2.0 * num) + MExtraOffsetDistance;
             leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiPointOnShape, leadInLength, num3, bool0: true);
-            if (!closeShapeTool.IsLeadPointValid(leadPoint_0.LeadInPoint, leadPoint_0.IsOuterLead))
+            if (!(closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value.")).IsLeadPointValid(leadPoint_0.LeadInPoint, leadPoint_0.IsOuterLead))
             {
                 num3 += 180.0;
                 leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiPointOnShape, leadInLength, num3, bool0: true);
@@ -1892,7 +1893,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (leadInLength != 0.0 && leadInRadius != 0.0)
             {
                 leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiPointOnShape, leadInLength, num3, bool0: true);
-                if (!closeShapeTool.IsLeadPointValid(leadPoint_0.LeadInPoint, leadPoint_0.IsOuterLead))
+                if (!(closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value.")).IsLeadPointValid(leadPoint_0.LeadInPoint, leadPoint_0.IsOuterLead))
                 {
                     num3 += 180.0;
                     leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiPointOnShape, leadInLength, num3, bool0: true);
@@ -1944,7 +1945,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             num = LineHelper.GetAngleBetweenLines(lineTool_, lineTool);
             double num2;
-            num2 = (num == -1.0 || num.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle + 45.0) : (lineTool.LineParam.Angle + (num / 2.0));
+            num2 = (num == -1.0 || num.EqualsInPrecision4(0.0)) ? ((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle + 45.0) : ((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle + (num / 2.0));
             leadPoint_0.IsLeadOutAsArcSelected = false;
             leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_0.LoPointOnShape, double_3, num2, bool0: true);
             leadPoint_0.LeadOutLength = double_3;
@@ -1981,7 +1982,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             num = LineHelper.GetAngleBetweenLines(lineTool, lineTool2);
             double num2;
-            num2 = (num == -1.0 || num.EqualsInPrecision4(0.0)) ? (lineTool2.LineParam.Angle + 45.0) : (lineTool2.LineParam.Angle + (num / 2.0));
+            num2 = (num == -1.0 || num.EqualsInPrecision4(0.0)) ? ((lineTool2 ?? throw new UnreachableException("lineTool2 has no value.")).LineParam.Angle + 45.0) : ((lineTool2 ?? throw new UnreachableException("lineTool2 has no value.")).LineParam.Angle + (num / 2.0));
             UnitPoint endPoint = curveTool_0.CurveParam.EndPoint;
             leadPoint_0.LoPointOnShape = endPoint;
             if (double_ != 0.0 && double_2 != 0.0)
@@ -1991,7 +1992,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     num2 += 180.0;
                 }
                 leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_0.LoPointOnShape, double_, num2, bool0: true);
-                if (!closeShapeTool.IsLeadPointValid(leadPoint_0.LeadOutPoint, leadPoint_0.IsOuterLead))
+                if (!(closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value.")).IsLeadPointValid(leadPoint_0.LeadOutPoint, leadPoint_0.IsOuterLead))
                 {
                     num2 += 180.0;
                     leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_0.LoPointOnShape, double_, num2, bool0: true);

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -163,30 +164,30 @@ namespace SteelsCAM.CadCam
                 {
                     if (!string.IsNullOrEmpty(Text) && !Text.Equals("*VARIES*", StringComparison.Ordinal))
                     {
-                        textParameter.Text = Text;
+                        (textParameter ?? throw new UnreachableException("textParameter has no value.")).Text = Text;
                     }
                     if (ParameterHelper.IsValidValue(FontSize))
                     {
-                        textParameter.FontSize = FontSize;
+                        (textParameter ?? throw new UnreachableException("textParameter has no value.")).FontSize = FontSize;
                     }
                     if (ParameterHelper.IsValidValue(TextWidth))
                     {
-                        textParameter.TextWidth = TextWidth;
+                        (textParameter ?? throw new UnreachableException("textParameter has no value.")).TextWidth = TextWidth;
                     }
                     if (ParameterHelper.IsValidValue(SkewAngle))
                     {
-                        textParameter.ObliqueAngle = SkewAngle;
+                        (textParameter ?? throw new UnreachableException("textParameter has no value.")).ObliqueAngle = SkewAngle;
                     }
                     if (ParameterHelper.IsValidValue(FontAngle))
                     {
-                        textParameter.Angle = FontAngle;
+                        (textParameter ?? throw new UnreachableException("textParameter has no value.")).Angle = FontAngle;
                     }
                     if (!string.IsNullOrEmpty(FontStyleValue) && !FontStyleValue.Equals("*VARIES*", StringComparison.Ordinal))
                     {
-                        textParameter.FontStyle = Enum.Parse<CadFontStyle>(FontStyleValue);
+                        (textParameter ?? throw new UnreachableException("textParameter has no value.")).FontStyle = Enum.Parse<CadFontStyle>(FontStyleValue);
                     }
                     if (!string.IsNullOrEmpty(FontFamilyValue) && !FontFamilyValue.Equals("*VARIES*", StringComparison.Ordinal) &&
-                        TextHelper.IsStyleAvailable(FontFamilyValue, textParameter.FontStyle))
+                        TextHelper.IsStyleAvailable(FontFamilyValue, (textParameter ?? throw new UnreachableException("textParameter has no value.")).FontStyle))
                     {
                         textParameter.TextFont = new CadFont(FontFamilyValue, (float)textParameter.FontSize, textParameter.FontStyle);
                     }
@@ -200,14 +201,14 @@ namespace SteelsCAM.CadCam
                     }
                     if (!string.IsNullOrEmpty(vectorTextParam.Text) && vectorTextParam.Text.Equals("*VARIES*", StringComparison.Ordinal))
                     {
-                        vectorTextParam.Text = textParameter.Text;
+                        vectorTextParam.Text = (textParameter ?? throw new UnreachableException("textParameter has no value.")).Text;
                     }
                     UnitPoint unitPoint_ = new(item.GetBoundingRect().Location);
                     if (iCurrentCanvas != null)
                     {
                         CommonCanvas? wPFCommonCanvas = iCurrentCanvas as CommonCanvas;
                         bool isCommandBunchStarted;
-                        if (!(isCommandBunchStarted = wPFCommonCanvas.DataModel.UndoRedoBuffer.IsCommandBunchStarted))
+                        if (!(isCommandBunchStarted = (wPFCommonCanvas ?? throw new UnreachableException("wPFCommonCanvas has no value.")).DataModel.UndoRedoBuffer.IsCommandBunchStarted))
                         {
                             wPFCommonCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                         }

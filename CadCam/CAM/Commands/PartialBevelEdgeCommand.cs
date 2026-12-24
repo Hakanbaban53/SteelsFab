@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -128,7 +129,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             bool isBevelEdgeSelectionModeOn;
-            if (!(isBevelEdgeSelectionModeOn = wPFCamCanvas.IsBevelEdgeSelectionModeOn) && wPFCamCanvas.DataModel.SelectedCount > 1)
+            if (!(isBevelEdgeSelectionModeOn = (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).IsBevelEdgeSelectionModeOn) && wPFCamCanvas.DataModel.SelectedCount > 1)
             {
                 Method_1(wPFCamCanvas, isBevelEdgeSelectionModeOn);
                 return;
@@ -165,7 +166,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         int_1 = 0;
                         IDrawObject idrawObject_0 = SelectedEdges.Last();
                         CloseShapeTool? closeShapeTool = null;
-                        closeShapeTool = (!cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Any(drawObject2 => drawObject2.Id == idrawObject_0.Id)) ? cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault(closeShapeTool2 => closeShapeTool2.CloseShapeParam.DrawingObjects.Any(drawObject2 => drawObject2.Id == idrawObject_0.Id)) : cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
+                        closeShapeTool = (!(cAMShapeTool ?? throw new UnreachableException("cAMShapeTool has no value.")).CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Any(drawObject2 => drawObject2.Id == idrawObject_0.Id)) ? cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault(closeShapeTool2 => closeShapeTool2.CloseShapeParam.DrawingObjects.Any(drawObject2 => drawObject2.Id == idrawObject_0.Id)) : cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
                         if (closeShapeTool != null)
                         {
                             closeShapeCuttingSequence = closeShapeTool.CloseShapeCuttingSequence;
@@ -644,7 +645,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 _ = CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error);
                 CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
-                Method_1(wPFCamCanvas, wPFCamCanvas.IsBevelEdgeSelectionModeOn);
+                Method_1(wPFCamCanvas, (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).IsBevelEdgeSelectionModeOn);
                 return false;
             }
             return true;

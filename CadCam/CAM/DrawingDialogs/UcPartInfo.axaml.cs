@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -158,7 +159,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void EditPart(IPartInfo part)
         {
             FrmEditPartQuantityDialog frmEditPartQuantityDialog = new(part);
-            EditPartRequested(frmEditPartQuantityDialog);
+            (EditPartRequested ?? throw new UnreachableException("EditPartRequested has no value."))(frmEditPartQuantityDialog);
             if (!frmEditPartQuantityDialog.IsCancel)
             {
                 part.TotalParts = frmEditPartQuantityDialog.PartInfo.TotalParts;

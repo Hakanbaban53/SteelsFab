@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -64,13 +65,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 list = [.. ((LineParameter)drawObject.ShapeParam).Points];
             }
             LineParameter? lineParameter = null;
-            for (int i = 0; i < list.Count - 1; i++)
+            for (int i = 0; i < (list ?? throw new UnreachableException("list has no value.")).Count - 1; i++)
             {
                 lineParameter = new LineParameter(list[i], list[i + 1]);
             }
             int num = -1;
             int num2 = -1;
-            UnitPoint startPoint = lineParameter.StartPoint;
+            UnitPoint startPoint = (lineParameter ?? throw new UnreachableException("lineParameter has no value.")).StartPoint;
             for (int j = 0; j < list_.Count; j++)
             {
                 IDrawObject drawObject2 = list_[j];
@@ -316,13 +317,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 list = [.. ((LineParameter)drawObject.ShapeParam).Points];
             }
             LineParameter? lineParameter = null;
-            for (int i = 0; i < list.Count - 1; i++)
+            for (int i = 0; i < (list ?? throw new UnreachableException("list has no value.")).Count - 1; i++)
             {
                 lineParameter = new LineParameter(list[i], list[i + 1]);
             }
             int num = -1;
             int num2 = -1;
-            UnitPoint startPoint = lineParameter.StartPoint;
+            UnitPoint startPoint = (lineParameter ?? throw new UnreachableException("lineParameter has no value.")).StartPoint;
             for (int j = 0; j < list_.Count; j++)
             {
                 IDrawObject drawObject2 = list_[j];

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -95,7 +96,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             CurrentCanvas.DataModel.DeleteAllObject();
             if (flag)
             {
-                eventHandler_0(list, EventArgs.Empty);
+                (eventHandler_0 ?? throw new UnreachableException("eventHandler_0 has no value."))(list, EventArgs.Empty);
             }
             CurrentOperationStatus = CommandEnums.CommandStatus.DeletedShape;
             CurrentCanvas.NewDrawingObject = null;
@@ -159,9 +160,9 @@ namespace SteelsCAM.CadCam.Shared.Commands
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             list.ForEach(camshapeTool_0 =>
             {
-                camCanvas.ToolPath.RemoveAll(leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().UniqueID == camshapeTool_0.UniqueID);
+                (camCanvas ?? throw new UnreachableException("camCanvas has no value.")).ToolPath.RemoveAll(leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().UniqueID == camshapeTool_0.UniqueID);
             });
-            if (camCanvas.ToolPath.Count == 1 && camCanvas.ToolPath[0] is OriginLeadPoint)
+            if ((camCanvas ?? throw new UnreachableException("camCanvas has no value.")).ToolPath.Count == 1 && camCanvas.ToolPath[0] is OriginLeadPoint)
             {
                 camCanvas.ToolPath.Clear();
             }

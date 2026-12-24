@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -374,7 +375,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 DragStart = true;
                 DragStartPoint = e.GetPosition(this);
                 dragSource = grid;
-                Method33(grid, grid.Name.Contains(string_3, StringComparison.Ordinal));
+                Method33(grid, (grid.Name ?? throw new UnreachableException("Name has no value.")).Contains(string_3, StringComparison.Ordinal));
             }
         }
         private void Method9(Grid grid_, Grid grid)

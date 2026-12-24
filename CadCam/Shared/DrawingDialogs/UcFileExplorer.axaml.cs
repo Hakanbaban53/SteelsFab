@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public string SelectedFilePath => lstFiles.SelectedItem is KeyValuePair<string, string> file
             ? file.Key : string.Empty;
 
-        public List<string>? SelectedFilePaths => lstFiles.SelectedItems.Count <= 0
+        public List<string>? SelectedFilePaths => (lstFiles.SelectedItems ?? throw new UnreachableException("SelectedItems has no value.")).Count <= 0
                     ? null
                     : [.. from item in lstFiles.SelectedItems.OfType<KeyValuePair<string, string>>()
                           select item.Key];
@@ -93,7 +93,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void OnFilesKeyDown(object sender, KeyEventArgs e)
         {
-            if (e.Key == Key.Enter && lstFiles.SelectedItems.Count != 0 && OnMultipleFilesSelected != null)
+            if (e.Key == Key.Enter && (lstFiles.SelectedItems ?? throw new UnreachableException("SelectedItems has no value.")).Count != 0 && OnMultipleFilesSelected != null)
             {
                 OnMultipleFilesSelected();
                 e.Handled = true;

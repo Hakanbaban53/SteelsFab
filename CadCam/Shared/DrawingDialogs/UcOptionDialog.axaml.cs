@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -794,7 +795,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             CmbSimulationKurf.Items.Clear();
             ComboBoxItem comboBoxItem = new() { Content = OptionText("Real") };
             _ = CmbSimulationKurf.Items.Add(comboBoxItem);
-            CommonEnums.eMeasurementUnit eMeasurementUnit_ = Enum.Parse<CommonEnums.eMeasurementUnit>(CmbMeasurementUnit.SelectedItem.ToString());
+            CommonEnums.eMeasurementUnit eMeasurementUnit_ = Enum.Parse<CommonEnums.eMeasurementUnit>((CmbMeasurementUnit.SelectedItem ?? throw new UnreachableException("SelectedItem has no value.")).ToString());
             for (int i = 1; i < 6; i++)
             {
                 ComboBoxItem comboBoxItem2 = new()
@@ -988,7 +989,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             configuration.PdfExportSettings.ShowTotalJobList = ChbPdfShowTotalJobList.IsChecked ?? false;
             configuration.PdfExportSettings.IsAddNumberCounterForFileName = ChkAddNumberCounterForFileName.IsChecked ?? true;
             configuration.PdfExportSettings.IsExcludeFirstFileFromCounting = ChkExcludeFirstfileFromCounting.IsChecked ?? false;
-            configuration.PdfExportSettings.FileCounterV7 = string.IsNullOrEmpty(TxtFileCounter.Text.Trim()) ? 1 : (Convert.ToInt32(TxtFileCounter.Text.Trim(), CultureInfo.CurrentCulture).Equals(0) ? 1 : Convert.ToInt32(TxtFileCounter.Text.Trim(), CultureInfo.CurrentCulture));
+            configuration.PdfExportSettings.FileCounterV7 = string.IsNullOrEmpty((TxtFileCounter.Text ?? throw new UnreachableException("Text has no value.")).Trim()) ? 1 : (Convert.ToInt32(TxtFileCounter.Text.Trim(), CultureInfo.CurrentCulture).Equals(0) ? 1 : Convert.ToInt32(TxtFileCounter.Text.Trim(), CultureInfo.CurrentCulture));
             configuration.PdfExportSettings.SymbolBetweenFileNameAndNumber = TxtSymbolBetweenFileNameAndNumber.Text?.Trim() ?? string.Empty;
             configuration.ExcelExportSettings = PdfExportSettings.GetDefaultPdfExportSettings();
             configuration.ExcelExportSettings.IsFillColorAllowed = ChbExIsFillColorAllowed.IsChecked ?? false;
@@ -1010,7 +1011,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             configuration.IsReverseZoom = ChkReverseZoom.IsChecked ?? false;
             configuration.RotationAngle = double.Parse(TxtRotationAngle.Text, CultureInfo.CurrentCulture);
             configuration.ExportDirectoryPath = ApplicationPaths.EnsureUserDirectory(TxtExportDirectoryPath.Text);
-            configuration.SheetStockHoldingDirectoryPath = ApplicationPaths.EnsureUserDirectory(TxtNestFileLocation.Text.Trim());
+            configuration.SheetStockHoldingDirectoryPath = ApplicationPaths.EnsureUserDirectory((TxtNestFileLocation.Text ?? throw new UnreachableException("Text has no value.")).Trim());
             configuration.EssiDistanceTolerance = double.Parse(TxtEssiDistanceTolerance.Text, CultureInfo.CurrentCulture);
             configuration.PointRadius = double.Parse(TxtPointRadius.Text, CultureInfo.CurrentCulture);
             configuration.ZoomFactor = int.Parse(TxtZoomFactor.Text, CultureInfo.CurrentCulture);
@@ -1022,7 +1023,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 configuration.RulerStyle = CommonEnums.RulerStyle.Thick;
             }
-            configuration.BevelSetting.WorkDistance = Convert.ToDouble(TxtWorkDistance.Text.Trim(), CultureInfo.CurrentCulture);
+            configuration.BevelSetting.WorkDistance = Convert.ToDouble((TxtWorkDistance.Text ?? throw new UnreachableException("Text has no value.")).Trim(), CultureInfo.CurrentCulture);
             configuration.BevelSetting.CuttingAmperage = Method4();
             configuration.BevelSetting.HeightControl = ChkHeightControl.IsChecked == true;
             configuration.ShowBevelTopObjects = ChkShowTopBevelObjects.IsChecked ?? false;
@@ -1030,8 +1031,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             configuration.ShowBevelBottomObjects = ChkShowBottomBevelObjects.IsChecked ?? false;
             configuration.IsFillPartsWithColor = ChkIsFillPartsDisplay.IsChecked ?? false;
             configuration.IsNewTorch = ChkNewTorchType.IsChecked == true;
-            configuration.EssiCodeXYTolerance = TxtEssiTolerance.Text.Trim().ConvertToDoubleSafe().RoundToSmallPrecision();
-            CommonEnums.eLanguare eLanguare = Enum.Parse<CommonEnums.eLanguare>(CmbLanguage.SelectedValue.ToString());
+            configuration.EssiCodeXYTolerance = (TxtEssiTolerance.Text ?? throw new UnreachableException("Text has no value.")).Trim().ConvertToDoubleSafe().RoundToSmallPrecision();
+            CommonEnums.eLanguare eLanguare = Enum.Parse<CommonEnums.eLanguare>((CmbLanguage.SelectedValue ?? throw new UnreachableException("SelectedValue has no value.")).ToString());
             if (eLanguare != configuration.CurrentLanguage)
             {
                 configuration.CurrentLanguage = eLanguare;
@@ -1059,20 +1060,20 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             configuration.ConvertToArcsTolerance = TxtConvertToArcsTolerance.Text.ConvertToDoubleSafe();
             configuration.ToleranceValue = TxtDetectErrorTolerance.Text.ConvertToDoubleSafe();
             configuration.ReduceNodesTolerance = TxtReduceNodesTolerance.Text.ConvertToDoubleSafe();
-            double num = TxtCAxis.Text.Trim().ConvertToDoubleSafe();
+            double num = (TxtCAxis.Text ?? throw new UnreachableException("Text has no value.")).Trim().ConvertToDoubleSafe();
             configuration.PipeCAxis = (num is < -90.0 or > 450.0) ? (num % 360.0) : num;
             if (configuration.PipeCAxis < -90.0)
             {
                 configuration.PipeCAxis = -90.0;
             }
-            configuration.PipeMinDAxis = TxtDAxisMinvalue.Text.Trim().ConvertToDoubleSafe();
-            configuration.PipeMaxDAxis = TxtDAxisMaxvalue.Text.Trim().ConvertToDoubleSafe();
-            configuration.PipeSegmentLength = TxtSegmentLength.Text.Trim().ConvertToDoubleSafe();
+            configuration.PipeMinDAxis = (TxtDAxisMinvalue.Text ?? throw new UnreachableException("Text has no value.")).Trim().ConvertToDoubleSafe();
+            configuration.PipeMaxDAxis = (TxtDAxisMaxvalue.Text ?? throw new UnreachableException("Text has no value.")).Trim().ConvertToDoubleSafe();
+            configuration.PipeSegmentLength = (TxtSegmentLength.Text ?? throw new UnreachableException("Text has no value.")).Trim().ConvertToDoubleSafe();
             configuration.PipeZeroLeadInOut = ChkZeroLeadInOut.IsChecked ?? true;
-            double num2 = TxtDAIBValue.Text.Trim().ConvertToDoubleSafe();
+            double num2 = (TxtDAIBValue.Text ?? throw new UnreachableException("Text has no value.")).Trim().ConvertToDoubleSafe();
             configuration.DAngleIncreaseByValue = (num2 <= 0.0) ? configuration.DAngleIncreaseByValue : num2;
             configuration.MergeLinesHavingSameDAngle = ChkMergeLinesHavingSameDangle.IsChecked ?? false;
-            CommonEnums.eMeasurementUnit eMeasurementUnit = Enum.Parse<CommonEnums.eMeasurementUnit>(CmbMeasurementUnit.SelectedItem.ToString());
+            CommonEnums.eMeasurementUnit eMeasurementUnit = Enum.Parse<CommonEnums.eMeasurementUnit>((CmbMeasurementUnit.SelectedItem ?? throw new UnreachableException("SelectedItem has no value.")).ToString());
             if (eMeasurementUnit != configuration.MeasurementUnit)
             {
                 configuration.SetDraftMeasurementUnit(eMeasurementUnit);
@@ -1670,7 +1671,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (bool_0 && CmbMaterilType.SelectedValue != null)
             {
                 Method24();
-                CmbThickness.SelectedValue = stockSheetInfo_0.MaterialThicknessId;
+                CmbThickness.SelectedValue = (stockSheetInfo_0 ?? throw new UnreachableException("stockSheetInfo_0 has no value.")).MaterialThicknessId;
                 OnThicknessSelectionChanged(CmbThickness, e);
                 if (CmbThickness.SelectedValue == null)
                 {
@@ -1992,7 +1993,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             MaterialThicknessDataProvider materialThicknessDataProvider = MaterialThicknessDataProvider.Instance;
             int int_ = (int)CmbMaterilType.SelectedValue;
-            DataView materialThicknesses = materialThicknessDataProvider.GetMaterialThicknesses(stockSheetInfo_0.MaterialId, int_);
+            DataView materialThicknesses = materialThicknessDataProvider.GetMaterialThicknesses((stockSheetInfo_0 ?? throw new UnreachableException("stockSheetInfo_0 has no value.")).MaterialId, int_);
             int materialThicknessId = stockSheetInfo_0.MaterialThicknessId;
             foreach (DataRowView item in materialThicknesses)
             {
@@ -2294,7 +2295,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
                 if (!configuration.LastNestingShapes.IsNullOrEmpty())
                 {
-                    string? string_0 = (@class.Part as CAMShapeTool).Data as string;
+                    string? string_0 = ((@class.Part as CAMShapeTool) ?? throw new UnreachableException("Part has no value.")).Data as string;
                     NestingShape? nestingShape = configuration.LastNestingShapes.FirstOrDefault(nestingShape_0 => nestingShape_0.ShapeFilePath == string_0);
                     if (nestingShape != null && nestingShape.Notes != null)
                     {

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -100,7 +101,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     continue;
                 }
-                LeadPoint? leadPoint = wPFCamCanvas.ToolPath.FindLeadPoint(item);
+                LeadPoint? leadPoint = (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).ToolPath.FindLeadPoint(item);
                 if (leadPoint != null || !item.CloseShapeParam.DrawingObjects.TrueForAll(idrawObject_0 => idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.None) || !ShapeHelper.Smethod110(item.CloseShapeParam.DrawingObjects))
                 {
                     continue;

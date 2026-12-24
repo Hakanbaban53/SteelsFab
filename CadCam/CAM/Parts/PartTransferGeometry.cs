@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -123,7 +124,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
         {
             CAMShapeParameter geometry = part.CAMShapeParam;
             return geometry.ClosedShapeInnerObjects.Prepend(geometry.ClosedShapeOuterLayer)
-                .SelectMany(contour => contour.CloseShapeParam.DrawingObjects.Select(edge => (edge, Operation.Cutting)))
+                .SelectMany(contour => (contour ?? throw new UnreachableException("contour has no value.")).CloseShapeParam.DrawingObjects.Select(edge => (edge, Operation.Cutting)))
                 .Concat(geometry.MarkingShapes.SelectMany(contour =>
                     contour.CloseShapeParam.DrawingObjects.Select(edge => (edge, Operation.Marking))))
                 .Concat(geometry.OpenShapes.SelectMany(contour =>

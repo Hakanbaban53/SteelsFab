@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -74,7 +75,7 @@ namespace SteelsCAM.CadCam
                                     _ = list0.Remove(lineTool);
                                     break;
                                 }
-                                double double_1 = LineHelper.LineAngleR(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, 0.0);
+                                double double_1 = LineHelper.LineAngleR((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.StartPoint, lineTool.LineParam.EndPoint, 0.0);
                                 if (bool0)
                                 {
                                     lineTool.LineParam.StartPoint = HitUtil.LineEndpointFloating(lineTool.LineParam.StartPoint, double_1, double0, bool0: false);

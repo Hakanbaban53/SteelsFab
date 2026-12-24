@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -996,7 +997,7 @@ namespace SteelsCAM.CadCam
                 return currentObject;
             }
             CamCanvas? wPFCamCanvas = canvas as CamCanvas;
-            if (!wPFCamCanvas.IsBevelEdgeSelectionModeOn)
+            if (!(wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).IsBevelEdgeSelectionModeOn)
             {
                 return currentObject;
             }

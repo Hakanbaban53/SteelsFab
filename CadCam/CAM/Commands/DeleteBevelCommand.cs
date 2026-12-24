@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -62,7 +63,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         camCanvas.IsBevelEdgeSelectionModeOn = true;
                         return;
                     }
-                    if (camCanvas.DataModel.SelectedCount > 1)
+                    if ((camCanvas ?? throw new UnreachableException("camCanvas has no value.")).DataModel.SelectedCount > 1)
                     {
                         camCanvas.IsBevelEdgeSelectionModeOn = false;
                         Method10(camCanvas, bool_3: false);
@@ -75,7 +76,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     break;
                 case CommandEnums.CommandStatusExtended.Step2:
                     {
-                        CAMShapeTool? cAMShapeTool = camCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>().FirstOrDefault();
+                        CAMShapeTool? cAMShapeTool = (camCanvas ?? throw new UnreachableException("camCanvas has no value.")).DataModel.SelectedObjects.OfType<CAMShapeTool>().FirstOrDefault();
                         if (cAMShapeTool == null && camCanvas.DataModel.SelectedObjects.Any())
                         {
                             flag = true;
@@ -94,7 +95,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 default:
                     break;
             }
-            bool isBevelEdgeSelectionModeOn = camCanvas.IsBevelEdgeSelectionModeOn;
+            bool isBevelEdgeSelectionModeOn = (camCanvas ?? throw new UnreachableException("camCanvas has no value.")).IsBevelEdgeSelectionModeOn;
             if (flag)
             {
                 if (!Method26([.. camCanvas.DataModel.SelectedObjects]))
@@ -997,7 +998,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         List<CloseShapeTool> list2 = [cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer()];
                         List<CloseShapeTool> list_1 = list2;
                         dictionary = Method23(list_1, value);
-                        if (dictionary.Count > 0 && Method19(cAMShapeTool.UniqueID, dictionary, int_2, wpfcamCanvas_0))
+                        if ((dictionary ?? throw new UnreachableException("dictionary has no value.")).Count > 0 && Method19(cAMShapeTool.UniqueID, dictionary, int_2, wpfcamCanvas_0))
                         {
                             Method13(cAMShapeTool);
                         }

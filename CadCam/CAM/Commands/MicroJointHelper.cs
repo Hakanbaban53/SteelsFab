@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -316,7 +317,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     return null;
                 }
-                closeShapeTool.IsOuterShape = ((CloseShapeTool)microJointCloseShapeLeadPoint_0.OriginalDrawObject).IsOuterShape;
+                closeShapeTool.IsOuterShape = ((CloseShapeTool)microJointCloseShapeLeadPoint_0.OriginalDrawObject ?? throw new UnreachableException("OriginalDrawObject has no value.")).IsOuterShape;
                 return closeShapeTool;
             }
             return null;
@@ -614,7 +615,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                 }
             }
-            list.ForEach(list_1 =>
+            (list ?? throw new UnreachableException("list has no value.")).ForEach(list_1 =>
             {
                 Smethod16(ref list_1);
             });
