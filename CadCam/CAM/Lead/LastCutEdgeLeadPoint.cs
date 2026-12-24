@@ -21,9 +21,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
         private bool mIsNonTransitBevelEdgesCase { get; set; }
 
         [ProtoMember(2, AsReference = true)]
-        private CloseShapeTool targetCloseShape { get; set; }
+        private CloseShapeTool? targetCloseShape { get; set; }
 
-        public CloseShapeTool OriginalTargetCloseShape => targetCloseShape;
+        public CloseShapeTool? OriginalTargetCloseShape => targetCloseShape;
 
         [ProtoMember(3, AsReference = true)]
         public CloseShapeTool? OriginalSideCloseShape { get; set; }
@@ -2163,6 +2163,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private IDrawObject? Method38()
         {
+            if (targetCloseShape == null)
+            {
+                return null;
+            }
+
             int num = MLastCutCloseShapes.IndexOf(targetCloseShape);
             if (num == -1)
             {
@@ -2187,6 +2192,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private IDrawObject? Method39()
         {
+            if (targetCloseShape == null)
+            {
+                return null;
+            }
+
             int num = MLastCutCloseShapes.IndexOf(targetCloseShape);
             if (num == -1)
             {

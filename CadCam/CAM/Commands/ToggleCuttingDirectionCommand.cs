@@ -616,7 +616,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 return null;
             }
-            CloseShapeTool originalTargetCloseShape = originalChildLeadPoint.OriginalTargetCloseShape;
+            CloseShapeTool? originalTargetCloseShape = originalChildLeadPoint.OriginalTargetCloseShape;
             if (originalTargetCloseShape != null)
             {
                 closeShapeTool.FamilyId = originalTargetCloseShape.FamilyId;
