@@ -89,6 +89,9 @@ namespace SteelsCAM.Tests
             _ = await session.Dispatch(() =>
             {
                 UcLeadSettings settings = new();
+                // Radio buttons outside a window share one group across test threads.
+                Window window = new() { Content = settings };
+                window.Show();
                 using MaterialDataSet catalog = new();
                 Dictionary<string, TextBox> standard = settings.GetLeadEditors(
                     catalog.MaterialLeadSettings.NewMaterialLeadSettingsRow(), alternative: false);
@@ -106,6 +109,7 @@ namespace SteelsCAM.Tests
                 Assert.True(settings.CheckLeadInLeadOutLength(5));
                 line.IsChecked = false;
                 Assert.False(settings.CheckLeadInLeadOutLength(5));
+                window.Close();
                 return true;
             }, CancellationToken.None).ConfigureAwait(true);
         }
