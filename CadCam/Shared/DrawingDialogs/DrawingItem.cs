@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         [field: CompilerGenerated]
-        public string ShapeType
+        public required string ShapeType
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         [field: CompilerGenerated]
-        public List<IDrawObject> ObjectList
+        public required List<IDrawObject> ObjectList
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

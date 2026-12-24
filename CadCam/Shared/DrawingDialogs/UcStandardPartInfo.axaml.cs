@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Drawing;
 using System.Globalization;
 using System.IO;
@@ -10,9 +11,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcStandardPartInfo : UserControl
     {
+        private readonly string? path;
+
         public string? FileName { get; set; }
 
-        public string FilePath { get; set; }
+        public string FilePath => path ?? throw new UnreachableException("FilePath has no value.");
 
         public UcStandardPartInfo()
         {
@@ -31,7 +34,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             imgPart.DrawingShapes = part == null ? drawing : [part];
             txtPartName.Text = CultureInfo.GetCultureInfo("en-US").TextInfo.ToTitleCase(Path.GetFileNameWithoutExtension(filePath));
             AutomationProperties.SetName(this, txtPartName.Text);
-            FilePath = filePath;
+            path = filePath;
             FileName = Path.GetFileName(filePath);
         }
 

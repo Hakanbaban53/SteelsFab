@@ -239,9 +239,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 : value.ToString();
         }
 
-        private sealed record Choice(object? Value, string Label)
+        private sealed record Choice(object? Value, string? Label)
         {
-            public override string ToString()
+            public override string? ToString()
             {
                 return Label;
             }

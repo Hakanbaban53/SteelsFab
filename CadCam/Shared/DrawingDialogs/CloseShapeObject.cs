@@ -13,7 +13,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         [field: CompilerGenerated]
-        public IDrawObject OuterObject
+        public required IDrawObject OuterObject
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         [field: CompilerGenerated]
-        public IDrawObject SheetObject
+        public required IDrawObject SheetObject
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

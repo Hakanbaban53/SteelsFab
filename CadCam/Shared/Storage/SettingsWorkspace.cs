@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -20,7 +21,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private bool synchronizingSettings;
         private bool workspaceChanged;
         private bool workspaceUnitChanged;
-        private Configuration.PreferenceSession preferenceSession;
+        private Configuration.PreferenceSession? preferenceSession;
         private Configuration.PreferenceSession? cuttingPreferenceSession;
         private Action? finishTextEdit;
         private Action? saveAngleList;
@@ -192,7 +193,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Func<Configuration, T> read, Action<Configuration, T>? write, Func<T>? defaultValue = null, Func<T, bool>? commit = null,
             Configuration.PreferenceSession? scope = null, Action? onCommitted = null)
         {
-            scope ??= preferenceSession;
+            scope ??= preferenceSession ?? throw new UnreachableException("preferenceSession has no value.");
             defaultValue ??= () => scope.Default(read);
             bool customCommit = commit != null;
             commit ??= scope.Edit(read, write ?? throw new ArgumentNullException(nameof(write)));
@@ -405,7 +406,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 value => CmbMeasurementUnit.SelectedIndex = (int)value, s => s.MeasurementUnit, null,
                 () => CommonEnums.eMeasurementUnit.MM, unit =>
                 {
-                    if (!preferenceSession.CommitUnit(unit))
+                    if (!(preferenceSession ?? throw new UnreachableException("preferenceSession has no value.")).CommitUnit(unit))
                     {
                         return false;
                     }
@@ -459,7 +460,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void SaveWorkspaceLogo(AvImaging.Bitmap? image)
         {
-            commitLogo ??= preferenceSession.Edit(s => s.PdfExportSettings.GetCustomerLogoLocalValue(), (s, v) => s.PdfExportSettings.CustomerLogo = v);
+            commitLogo ??= (preferenceSession ?? throw new UnreachableException("preferenceSession has no value.")).Edit(s => s.PdfExportSettings.GetCustomerLogoLocalValue(), (s, v) => s.PdfExportSettings.CustomerLogo = v);
             _ = TrySaveSetting(() =>
             {
                 string path = string.Empty;

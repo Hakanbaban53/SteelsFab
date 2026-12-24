@@ -26,35 +26,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class DrawingProperties : UserControl
     {
 
-        public const string All = "All";
-
         private UcPropertyGridControlBase? ucPropertyGridControlBase_0;
 
-        [field: CompilerGenerated]
-        public IEnumerable<IDrawObject> SelectedIDrawObjects
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
-        [field: CompilerGenerated]
-        public Dictionary<string, DrawingItem>? SelectedDrawingItem
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private readonly IEnumerable<IDrawObject>? selectedIDrawObjects;
 
         public ObservableCollection<KeyValuePair<string, DrawingItem>> UpdateDrawingItems { get; } = [];
 
-        [field: CompilerGenerated]
-        public CommonCanvas CurrentCanvas
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private readonly CommonCanvas? currentCanvas;
+
+        private CommonCanvas CurrentCanvas => currentCanvas ?? throw new UnreachableException("CurrentCanvas has no value.");
 
         public UcDrawingPropertyInputControlBase? CurrentControl { get; private set; }
 
@@ -74,7 +54,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         internal event Action? Finished;
         internal Action? SelectPoint { get; set; }
         internal Func<bool>? ShowNative { get; set; }
-        internal Action<Control>? ResumeEmbedded { get; set; }
+        internal Action<Control?>? ResumeEmbedded { get; set; }
 
         public DrawingProperties()
         {
@@ -87,8 +67,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         internal DrawingProperties(CadCanvas canvas, IEnumerable<IDrawObject> selection) : this()
         {
-            SelectedIDrawObjects = selection;
-            CurrentCanvas = canvas;
+            selectedIDrawObjects = selection;
+            currentCanvas = canvas;
         }
 
         internal bool ShowModal()
@@ -103,7 +83,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return ShowNative?.Invoke() == true;
         }
 
-        internal Control TakePointSelectionButton()
+        internal Control? TakePointSelectionButton()
         {
             Control? button = pointSelectionButton;
             pointSelectionButton = null;
@@ -173,7 +153,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 if (CurrentControl is UcDimensionInputControl)
                 {
-                    if (CurrentCanvas is { CurrentCommand: DimensionBaseCommand { ExistingObject: CompositeDimensionTool existing } } canvas)
+                    if (currentCanvas is { CurrentCommand: DimensionBaseCommand { ExistingObject: CompositeDimensionTool existing } } canvas)
                     {
                         canvas.NewDrawingObject = existing;
                     }
@@ -278,7 +258,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             try
             {
-                if (SelectedIDrawObjects == null || !SelectedIDrawObjects.Any())
+                if (selectedIDrawObjects == null || !selectedIDrawObjects.Any())
                 {
                     return;
                 }
@@ -292,7 +272,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 DrawingItem value = drawingItem;
                 KeyValuePair<string, DrawingItem> allShapes = new("All", value);
                 UpdateDrawingItems.Add(allShapes);
-                foreach (IDrawObject selectedIDrawObject in SelectedIDrawObjects)
+                foreach (IDrawObject selectedIDrawObject in selectedIDrawObjects)
                 {
                     string text = Smethod2(selectedIDrawObject);
                     DrawingItem group = UpdateDrawingItems.FirstOrDefault(item => item.Key == text).Value;
@@ -501,7 +481,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void Method9(object object_0)
         {
-            if (CurrentCanvas != null)
+            if (currentCanvas != null)
             {
                 CurrentCanvas.CurrentCommand.CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                 ((DimensionBaseCommand)CurrentCanvas.CurrentCommand).UpdateRuntimeDimensionTool();
@@ -511,7 +491,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void Method10(object object_0)
         {
-            if (CurrentCanvas != null)
+            if (currentCanvas != null)
             {
                 CurrentCanvas.CurrentCommand.CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
                 ((DimensionBaseCommand)CurrentCanvas.CurrentCommand).UpdateRuntimeDimensionTool();
@@ -521,7 +501,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void Method11(object object_0)
         {
-            if (CurrentCanvas != null)
+            if (currentCanvas != null)
             {
                 if (CurrentCanvas.CurrentCommand is SmartDimensionCommand)
                 {
@@ -1030,10 +1010,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public void UpdateAllSelectedItems()
         {
-            CadCanvas? wPFCadCanvas = CurrentCanvas as CadCanvas;
-            IEnumerable<IDrawObject> selectedIDrawObjects = SelectedIDrawObjects;
+            CadCanvas? wPFCadCanvas = currentCanvas as CadCanvas;
             CurrentCanvas.DataModel.RemoveSelectedObjects();
-            selectedIDrawObjects.ToList().ForEach(CurrentCanvas.DataModel.AddObjectToSelectedList);
+            (selectedIDrawObjects ?? throw new UnreachableException("selectedIDrawObjects has no value.")).ToList().ForEach(CurrentCanvas.DataModel.AddObjectToSelectedList);
             (wPFCadCanvas ?? throw new UnreachableException("wPFCadCanvas has no value.")).DataModel.UndoRedoBuffer.StartNewCommandBunch();
             foreach (KeyValuePair<string, DrawingItem> updateDrawingItem in UpdateDrawingItems)
             {

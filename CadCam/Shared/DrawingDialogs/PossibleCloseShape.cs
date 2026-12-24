@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public class PossibleCloseShape
     {
         [field: CompilerGenerated]
-        public List<IDrawObject> SheetObjects
+        public required List<IDrawObject> SheetObjects
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         [field: CompilerGenerated]
-        public List<IDrawObject> OuterObjects
+        public required List<IDrawObject> OuterObjects
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         [field: CompilerGenerated]
-        public List<IDrawObject> AllObjects
+        public required List<IDrawObject> AllObjects
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

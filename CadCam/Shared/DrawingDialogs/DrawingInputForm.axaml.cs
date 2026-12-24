@@ -262,7 +262,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (SelectedObject is ScaleInputParam scale)
             {
                 TextBox? dimensionEditor = fields.Find(field => field.Property.Name == nameof(ScaleInputParam.DesiredScalingFactor))?.Editor;
-                if (groups.Exists(group => group.IsExpanded &&
+                if (dimensionEditor != null && groups.Exists(group => group.IsExpanded &&
                     group.Content is Border { Child: StackPanel panel } && panel.Children.Contains(dimensionEditor)))
                 {
                     scale.UpdateScaleFromDimensions();
