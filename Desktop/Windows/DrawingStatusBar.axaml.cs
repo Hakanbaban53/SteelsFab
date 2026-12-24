@@ -4,17 +4,17 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal partial class DrawingStatusBar : UserControl
     {
         private const double SingleRowHeight = 34;
         private bool commandCanCancel;
-        private Action repeatAction;
-        internal event EventHandler CancelRequested;
-        internal event EventHandler SnapToggleRequested;
-        internal event EventHandler OrthogonalToggleRequested;
-        internal event EventHandler TrackingToggleRequested;
+        private Action? repeatAction;
+        internal event EventHandler? CancelRequested;
+        internal event EventHandler? SnapToggleRequested;
+        internal event EventHandler? OrthogonalToggleRequested;
+        internal event EventHandler? TrackingToggleRequested;
 
         private void CancelCommand_Click(object? sender, RoutedEventArgs e)
         {
@@ -35,19 +35,19 @@ namespace SteelsCAM.Desktop
                 SnapToggleRequested?.Invoke(this, EventArgs.Empty);
                 e.Handled = true;
             };
-            snapMode.KeyDown += (_, e) => ActivateModeOnKey(e, SnapToggleRequested);
+            snapMode.KeyDown += (_, e) => ActivateModeOnKey(e, SnapToggleRequested!);
             orthogonalMode.PointerPressed += (_, e) =>
             {
                 OrthogonalToggleRequested?.Invoke(this, EventArgs.Empty);
                 e.Handled = true;
             };
-            orthogonalMode.KeyDown += (_, e) => ActivateModeOnKey(e, OrthogonalToggleRequested);
+            orthogonalMode.KeyDown += (_, e) => ActivateModeOnKey(e, OrthogonalToggleRequested!);
             trackingMode.PointerPressed += (_, e) =>
             {
                 TrackingToggleRequested?.Invoke(this, EventArgs.Empty);
                 e.Handled = true;
             };
-            trackingMode.KeyDown += (_, e) => ActivateModeOnKey(e, TrackingToggleRequested);
+            trackingMode.KeyDown += (_, e) => ActivateModeOnKey(e, TrackingToggleRequested!);
         }
 
         private void ActivateModeOnKey(KeyEventArgs e, EventHandler handler)

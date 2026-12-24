@@ -2,6 +2,8 @@ using SteelsCAM.Pipe.Editors;
 using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.IO;
+using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -9,10 +11,9 @@ using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.Platform.Storage;
 using SteelsCAM.Data;
-using SteelsCAM.Pipe;
 using System.Collections.Generic;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal sealed partial class PipeWorkspaceHeader : UserControl
     {
@@ -61,7 +62,7 @@ namespace SteelsCAM.Desktop
 
         private void PipeCloseEditor_Click(object? sender, RoutedEventArgs e)
         {
-            ((PipeWorkspace)DataContext).CloseSelectedPage();
+            ((PipeWorkspace)DataContext!).CloseSelectedPage();
             _ = PipePageTabs.SelectedItem is { } page && PipePageTabs.ContainerFromItem(page) is TabItem selected
                 ? selected.Focus()
                 : PipeCatalogButton.Focus();
@@ -69,7 +70,7 @@ namespace SteelsCAM.Desktop
 
         private void PipeCatalogButton_Click(object? sender, RoutedEventArgs e)
         {
-            ((PipeWorkspace)DataContext).ShowCatalog();
+            ((PipeWorkspace)DataContext!).ShowCatalog();
         }
 
         private async void PipeOpenDraft_Click(object? sender, RoutedEventArgs e)
@@ -81,10 +82,10 @@ namespace SteelsCAM.Desktop
 
             IReadOnlyList<IStorageFile> files = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
             {
-                Title = (string)Resources["PipeOpenDraft"],
+                Title = (string)Resources["PipeOpenDraft"]!,
                 AllowMultiple = false,
-                FileTypeFilter = [new FilePickerFileType((string)Resources["PipeOpenDraft"]) { Patterns = ["*.pipejob"] }]
-            });
+                FileTypeFilter = [new FilePickerFileType((string)Resources["PipeOpenDraft"]!) { Patterns = ["*.pipejob"] }]
+            }).ConfigureAwait(true);
             if (files.Count == 0)
             {
                 return;
@@ -92,16 +93,18 @@ namespace SteelsCAM.Desktop
 
             try
             {
-                await using Stream stream = await files[0].OpenReadAsync();
+                Stream stream = await files[0].OpenReadAsync().ConfigureAwait(true);
+                await using ConfiguredAsyncDisposable streamScope = stream.ConfigureAwait(true);
                 string temporary = Path.Combine(Path.GetTempPath(), "steelscam-pipe-" + Guid.NewGuid().ToString("N") + ".pipejob");
                 try
                 {
-                    await using (FileStream output = File.Create(temporary))
+                    FileStream output = File.Create(temporary);
+                    await using (output.ConfigureAwait(true))
                     {
-                        await stream.CopyToAsync(output);
+                        await stream.CopyToAsync(output).ConfigureAwait(true);
                     }
 
-                    _ = ((PipeWorkspace)DataContext).OpenDraft(temporary, Path.GetFileNameWithoutExtension(files[0].Name));
+                    _ = ((PipeWorkspace)DataContext!).OpenDraft(temporary, Path.GetFileNameWithoutExtension(files[0].Name));
                 }
                 finally
                 {
@@ -121,13 +124,13 @@ namespace SteelsCAM.Desktop
                 return;
             }
 
-            IStorageFile file = await storage.SaveFilePickerAsync(new FilePickerSaveOptions
+            IStorageFile? file = await storage.SaveFilePickerAsync(new FilePickerSaveOptions
             {
-                Title = (string)Resources["PipeSaveDraft"],
+                Title = (string)Resources["PipeSaveDraft"]!,
                 SuggestedFileName = "pipe-draft.pipejob",
                 DefaultExtension = "pipejob",
-                FileTypeChoices = [new FilePickerFileType((string)Resources["PipeSaveDraft"]) { Patterns = ["*.pipejob"] }]
-            });
+                FileTypeChoices = [new FilePickerFileType((string)Resources["PipeSaveDraft"]!) { Patterns = ["*.pipejob"] }]
+            }).ConfigureAwait(true);
             if (file == null)
             {
                 return;
@@ -136,15 +139,17 @@ namespace SteelsCAM.Desktop
             string temporary = Path.Combine(Path.GetTempPath(), "steelscam-pipe-" + Guid.NewGuid().ToString("N") + ".pipejob");
             try
             {
-                _ = ((PipeWorkspace)DataContext).SaveSelectedDraft(temporary);
-                await using FileStream input = File.OpenRead(temporary);
-                await using Stream output = await file.OpenWriteAsync();
+                _ = ((PipeWorkspace)DataContext!).SaveSelectedDraft(temporary);
+                FileStream input = File.OpenRead(temporary);
+                await using ConfiguredAsyncDisposable inputScope = input.ConfigureAwait(true);
+                Stream output = await file.OpenWriteAsync().ConfigureAwait(true);
+                await using ConfiguredAsyncDisposable outputScope = output.ConfigureAwait(true);
                 if (output.CanSeek)
                 {
                     output.SetLength(0);
                 }
 
-                await input.CopyToAsync(output);
+                await input.CopyToAsync(output).ConfigureAwait(true);
             }
             catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
             {

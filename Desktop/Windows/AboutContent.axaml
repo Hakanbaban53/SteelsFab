@@ -1,4 +1,4 @@
-<UserControl x:Class="SteelsCAM.Desktop.AboutContent"
+<UserControl x:Class="SteelsCAM.Desktop.Windows.AboutContent"
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:product="clr-namespace:SteelsCAM.Data;assembly=SteelsCAM.Data">

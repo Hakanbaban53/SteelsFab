@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.DrawingDialogs;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.Shared.Core;
@@ -14,9 +15,9 @@ using SteelsCAM.Localization;
 using Buttons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
 using IconKind = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
-    public partial class MainWorkspace
+    internal sealed partial class MainWorkspace
     {
         private async Task<CommonEnums.SheetOperationMode> SelectToolPathScope(bool marking = false)
         {
@@ -71,10 +72,10 @@ namespace SteelsCAM.Desktop
             {
                 StockSheetEditor editor = new(sheet, creating);
                 editor.UseTouchLayout();
-                await ShowWorkspaceDialog(editor, editor.Title, handler => editor.Finished += handler, null, width: 700).ConfigureAwait(true);
+                await ShowWorkspaceDialog(editor, editor.Title, handler => editor.Finished += handler, null!, width: 700).ConfigureAwait(true);
                 return editor.Accepted;
             };
-            selection.ExportStock = (name, write) => ExportStockSheet(name, (string)selection.Resources["ExportExcel"], write);
+            selection.ExportStock = (name, write) => ExportStockSheet(name, (string)selection.Resources["ExportExcel"]!, write);
             await ShowWorkspaceDialog(selection, selection.Title, handler => selection.Finished += handler,
                 selection.FocusSelection, width: 1000).ConfigureAwait(true);
             return selection.Accepted ? selection.SelectedStockSheetInfo : null;
@@ -82,13 +83,13 @@ namespace SteelsCAM.Desktop
 
         private async Task<bool?> ExportStockSheet(string name, string title, Func<string, Task<bool>> write)
         {
-            IStorageProvider storage = TopLevel.GetTopLevel(this)?.StorageProvider;
+            IStorageProvider? storage = TopLevel.GetTopLevel(this)?.StorageProvider;
             if (storage?.CanSave != true)
             {
                 return false;
             }
 
-            using IStorageFile document = await storage.SaveFilePickerAsync(new FilePickerSaveOptions
+            using IStorageFile? document = await storage.SaveFilePickerAsync(new FilePickerSaveOptions
             {
                 Title = title,
                 SuggestedFileName = name,
@@ -98,7 +99,7 @@ namespace SteelsCAM.Desktop
                     Patterns = ["*.xlsx"],
                     MimeTypes = ["application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"]
                 }]
-            });
+            }).ConfigureAwait(true);
             if (document == null)
             {
                 return null;
@@ -108,19 +109,21 @@ namespace SteelsCAM.Desktop
             try
             {
                 string path = Path.Combine(folder.FullName, "stock.xlsx");
-                if (!await write(path))
+                if (!await write(path).ConfigureAwait(true))
                 {
                     return false;
                 }
 
-                await using FileStream input = File.OpenRead(path);
-                await using Stream output = await document.OpenWriteAsync();
+                FileStream input = File.OpenRead(path);
+                await using ConfiguredAsyncDisposable inputScope = input.ConfigureAwait(true);
+                Stream output = await document.OpenWriteAsync().ConfigureAwait(true);
+                await using ConfiguredAsyncDisposable outputScope = output.ConfigureAwait(true);
                 if (output.CanSeek)
                 {
                     output.SetLength(0);
                 }
 
-                await input.CopyToAsync(output);
+                await input.CopyToAsync(output).ConfigureAwait(true);
                 return true;
             }
             finally
@@ -131,14 +134,14 @@ namespace SteelsCAM.Desktop
 
         private async Task<bool> ImportCamSheet(Control form, Func<string, bool> import)
         {
-            IStorageProvider storage = TopLevel.GetTopLevel(this)?.StorageProvider;
+            IStorageProvider? storage = TopLevel.GetTopLevel(this)?.StorageProvider;
             if (storage?.CanOpen != true || !form.IsEnabled)
             {
                 return false;
             }
 
-            string title = LocalizedText.Get("Wpf.ucoptiondialog.ImportDxf");
-            IInputElement previousFocus = TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement();
+            string? title = LocalizedText.Get("Wpf.ucoptiondialog.ImportDxf");
+            IInputElement? previousFocus = TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement();
             form.IsEnabled = false;
             try
             {
@@ -147,7 +150,7 @@ namespace SteelsCAM.Desktop
                     Title = title,
                     // Android providers may publish DXF files with bytestream MIME types.
                     FileTypeFilter = [FilePickerFileTypes.All]
-                });
+                }).ConfigureAwait(true);
                 if (documents.Count == 0)
                 {
                     return false;
@@ -165,16 +168,20 @@ namespace SteelsCAM.Desktop
                     try
                     {
                         string path = Path.Combine(folder.FullName, "drawing.dxf");
-                        await using (Stream input = await document.OpenReadAsync())
-                        await using (FileStream output = File.Create(path))
+                        Stream input = await document.OpenReadAsync().ConfigureAwait(true);
+                        await using (input.ConfigureAwait(true))
                         {
-                            await input.CopyToAsync(output);
+                            FileStream output = File.Create(path);
+                            await using (output.ConfigureAwait(true))
+                            {
+                                await input.CopyToAsync(output).ConfigureAwait(true);
+                            }
                         }
 
                         using OpenFileSelection selection = new(null, fileSystemOnly: false, CommonEnums.FileExtension.DXF);
                         selection.PreviewDocument(path);
                         await ShowWorkspaceDialog(selection, $"{title} · {document.Name}", handler => selection.Finished += handler,
-                            selection.FocusCancel, width: 750);
+                            selection.FocusCancel, width: 750).ConfigureAwait(true);
                         if (selection.SelectedFiles.Count == 0)
                         {
                             return false;
@@ -201,7 +208,7 @@ namespace SteelsCAM.Desktop
                 _ = (previousFocus?.Focus());
             }
 
-            _ = await ShowWorkspaceMessage(LocalizedText.Get("Wpf.ucoptiondialog.FailedToAddDXFSheet"), title, Buttons.Ok, IconKind.Warning);
+            _ = await ShowWorkspaceMessage(LocalizedText.Get("Wpf.ucoptiondialog.FailedToAddDXFSheet")!, title!, Buttons.Ok, IconKind.Warning).ConfigureAwait(true);
             return false;
         }
     }

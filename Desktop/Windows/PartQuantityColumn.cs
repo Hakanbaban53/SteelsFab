@@ -1,7 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Input.TextInput;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal sealed class PartQuantityColumn : DataGridTextColumn
     {

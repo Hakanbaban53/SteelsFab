@@ -8,20 +8,20 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using SteelsCAM.Data;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal partial class UpdateContent : UserControl, IDisposable
     {
         private readonly UpdateClient client;
         private readonly string target;
         private AvailableUpdate? availableUpdate;
-        private string downloadedPackage;
-        private CancellationTokenSource cancellation;
+        private string downloadedPackage = null!;
+        private CancellationTokenSource? cancellation;
 
-        internal event Action Finished;
-        internal event Action InstallRequested;
+        internal event Action? Finished;
+        internal event Action? InstallRequested;
 
-        internal string Title => (string)Resources["UpdateTitle"];
+        internal string Title => (string)Resources["UpdateTitle"]!;
 
         internal UpdateContent(UpdateClient client, string target, AvailableUpdate? availableUpdate = null)
         {
@@ -53,7 +53,7 @@ namespace SteelsCAM.Desktop
             return Resources[key] as string ?? key;
         }
 
-        private void SetStatus(string titleKey, string details = null)
+        private void SetStatus(string titleKey, string? details = null)
         {
             StatusText.Text = Text(titleKey);
             StatusDetails.Text = details ?? string.Empty;
@@ -77,7 +77,7 @@ namespace SteelsCAM.Desktop
                 availableUpdate = await client.CheckAsync(ProductIdentity.Version, target, cancellationToken: cancellation.Token).ConfigureAwait(true);
                 if (availableUpdate == null)
                 {
-                    SetStatus("NoUpdatesAvailable", string.Format(CultureInfo.CurrentUICulture, Text("UpToDateDetails"), ProductIdentity.Version));
+                    SetStatus("NoUpdatesAvailable", string.Format(CultureInfo.CurrentUICulture.NumberFormat, Text("UpToDateDetails"), ProductIdentity.Version));
                 }
                 else
                 {
@@ -88,7 +88,7 @@ namespace SteelsCAM.Desktop
             {
                 SetStatus("UpdateCheckCancelled");
             }
-            catch (Exception error)
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
                 Data.CommonHelpers.ExceptionHelper.LogError(error);
                 SetStatus("UpdateCheckFailed", error.Message);
@@ -103,9 +103,9 @@ namespace SteelsCAM.Desktop
         private void ShowAvailableUpdate(AvailableUpdate update)
         {
             AvailableCard.IsVisible = true;
-            AvailableVersionText.Text = string.Format(CultureInfo.CurrentUICulture, Text("AvailableVersion"), update.Version);
+            AvailableVersionText.Text = string.Format(CultureInfo.CurrentUICulture.NumberFormat, Text("AvailableVersion"), update.Version);
             PackageText.Text = $"{update.Artifact.Asset} · {FormatSize(update.Artifact.Size)}";
-            ChecksumText.Text = string.Format(CultureInfo.CurrentUICulture, Text("Checksum"), update.Artifact.Sha256);
+            ChecksumText.Text = string.Format(CultureInfo.CurrentUICulture.NumberFormat, Text("Checksum"), update.Artifact.Sha256);
             SetStatus("UpdateReady", Text("UpdateReadyDetails"));
             if (update.ReleaseUri is { } release)
             {
@@ -136,7 +136,7 @@ namespace SteelsCAM.Desktop
             {
                 SetStatus("UpdateDownloadCancelled");
             }
-            catch (Exception error)
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
                 Data.CommonHelpers.ExceptionHelper.LogError(error);
                 SetStatus("UpdateDownloadFailed", error.Message);
@@ -160,7 +160,7 @@ namespace SteelsCAM.Desktop
                 _ = Process.Start(UpdateInstaller.CreateStartInfo(downloadedPackage, availableUpdate.Artifact.Target));
                 InstallRequested?.Invoke();
             }
-            catch (Exception error)
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
                 Data.CommonHelpers.ExceptionHelper.LogError(error);
                 SetStatus("UpdateInstallFailed", error.Message);
@@ -184,14 +184,15 @@ namespace SteelsCAM.Desktop
 
         protected override void OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs e)
         {
-            cancellation?.Cancel();
-            cancellation?.Dispose();
+            Dispose();
             base.OnDetachedFromVisualTree(e);
         }
 
         public void Dispose()
         {
-            throw new NotImplementedException();
+            cancellation?.Cancel();
+            cancellation?.Dispose();
+            cancellation = null;
         }
     }
 }

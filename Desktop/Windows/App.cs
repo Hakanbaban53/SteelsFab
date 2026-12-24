@@ -1,4 +1,3 @@
-using SteelsCAM.Simulator.Core;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.CadCam.Shared.ShapeHelpers;
@@ -20,17 +19,17 @@ using SteelsCAM.Data;
 using SteelsCAM.Data.Storage;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal sealed class App : Application, IDisposable
     {
-        private Mutex instanceMutex;
-        private DesktopArguments startup;
+        private Mutex? instanceMutex;
+        private DesktopArguments startup = null!;
 
         [STAThread]
         public static int Main(string[] args)
         {
-            AppDomain.CurrentDomain.UnhandledException += (_, e) => ExceptionHelper.LogError(e.ExceptionObject as Exception);
+            AppDomain.CurrentDomain.UnhandledException += (_, e) => ExceptionHelper.LogError((e.ExceptionObject as Exception)!);
             TaskScheduler.UnobservedTaskException += (_, e) => ExceptionHelper.LogError(e.Exception);
 
             DesktopArguments arguments = DesktopArguments.Parse(args);
@@ -38,7 +37,7 @@ namespace SteelsCAM.Desktop
             {
                 if (OperatingSystem.IsWindows() && arguments.UninstallProduct != null)
                 {
-                    using Process installer = Process.Start(arguments.CreateUninstallStartInfo());
+                    using Process? installer = Process.Start(arguments.CreateUninstallStartInfo());
                     try
                     {
                         string gallery = ApplicationPaths.LegacyUninstallGalleryDirectory;
@@ -63,7 +62,7 @@ namespace SteelsCAM.Desktop
                 }
                 return builder.StartWithClassicDesktopLifetime(args, ShutdownMode.OnExplicitShutdown);
             }
-            catch (Exception exception)
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
                 ExceptionHelper.LogError(exception);
                 if (arguments.VerifyStartup)
@@ -134,9 +133,9 @@ namespace SteelsCAM.Desktop
                 AppDomain.CurrentDomain.AssemblyResolve += ResolveEmbeddedAssembly;
                 instanceMutex = new Mutex(initiallyOwned: false, Path.GetFileName(ApplicationPaths.InstanceDirectory));
 
-                string path = startup.VerifyStartup ? Path.GetFullPath(startup.DrawingPath) : startup.DrawingPath;
+                string? path = startup.VerifyStartup ? Path.GetFullPath(startup.DrawingPath!) : startup.DrawingPath;
 
-                MainWindow window = new(path, startup.VerifyStartup);
+                MainWindow window = new(path!, startup.VerifyStartup);
                 ApplicationExtensions.BaseOwner = window;
                 desktop.MainWindow = window;
                 desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
@@ -145,7 +144,7 @@ namespace SteelsCAM.Desktop
                 {
                     Dispatcher.UIThread.Post(() => window.RequestAnimationFrame(_ =>
                     {
-                        bool opened = window.HasOpenedDrawing(path);
+                        bool opened = window.HasOpenedDrawing(path!);
                         if (!opened)
                         {
                             Console.Error.WriteLine($"The desktop did not load the startup drawing '{path}'.");
@@ -155,7 +154,7 @@ namespace SteelsCAM.Desktop
                     }), DispatcherPriority.ApplicationIdle);
                 }
             }
-            catch (Exception exception)
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
                 ExceptionHelper.LogError(exception);
                 if (startup.VerifyStartup)
@@ -203,16 +202,16 @@ namespace SteelsCAM.Desktop
         {
             string dllName = new AssemblyName(args.Name).Name + ".dll";
             Assembly assembly = typeof(CommonResources.MessageContainer).Assembly;
-            string resource = assembly.GetManifestResourceNames().FirstOrDefault(name => name.EndsWith(dllName));
+            string? resource = assembly.GetManifestResourceNames().FirstOrDefault(name => name.EndsWith(dllName, StringComparison.Ordinal));
             if (string.IsNullOrEmpty(resource))
             {
-                return null;
+                return null!;
             }
 
-            using Stream stream = assembly.GetManifestResourceStream(resource);
+            using Stream? stream = assembly.GetManifestResourceStream(resource);
             if (stream == null)
             {
-                return null;
+                return null!;
             }
 
             byte[] bytes = new byte[checked((int)stream.Length)];
@@ -222,7 +221,8 @@ namespace SteelsCAM.Desktop
 
         public void Dispose()
         {
-            throw new NotImplementedException();
+            instanceMutex?.Dispose();
+            instanceMutex = null;
         }
     }
 }

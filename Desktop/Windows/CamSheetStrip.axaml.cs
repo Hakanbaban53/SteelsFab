@@ -2,7 +2,7 @@ using SteelsCAM.CadCam.CAM.DrawingDialogs;
 using System.Linq;
 using Avalonia.Controls;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal partial class CamSheetStrip : UserControl
     {

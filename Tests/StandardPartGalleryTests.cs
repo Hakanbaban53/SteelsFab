@@ -7,7 +7,7 @@ using System.Reflection;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Headless;
-using SteelsCAM.Desktop;
+using SteelsCAM.Desktop.Windows;
 using Xunit;
 
 namespace SteelsCAM.Tests

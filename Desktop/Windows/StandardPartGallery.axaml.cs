@@ -23,7 +23,7 @@ using MessageBoxButtons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxBut
 using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal partial class StandardPartGallery : UserControl
     {
@@ -31,11 +31,11 @@ namespace SteelsCAM.Desktop
         private readonly StandardPartWindowMode mode;
         internal IReadOnlyList<AddPartDataGrid> AddedParts => addedParts;
 
-        public CommonCanvas CurrentCanvas { get; set; }
-        internal string Title => (string)Resources["StandardPartsGallery"];
+        public CommonCanvas? CurrentCanvas { get; set; }
+        internal string Title => (string)Resources["StandardPartsGallery"]!;
         internal Func<AddStandardPart, Task> PresentEditor { get; set; }
         internal Func<string, string, MessageBoxButtons, MessageBoxIcon, Task> PresentMessage { get; set; }
-        internal event Action Finished;
+        internal event Action? Finished;
         private bool editing;
 
         public StandardPartGallery() : this(StandardPartWindowMode.CAD)
@@ -52,7 +52,7 @@ namespace SteelsCAM.Desktop
             PresentEditor = editor =>
             {
                 editor.ShowMessage = (message, title, buttons, icon) => ShowPartMessage(editor, message, title, buttons, icon);
-                return ShowPartWindow((Window)TopLevel.GetTopLevel(this), editor, editor.Title,
+                return ShowPartWindow((Window)TopLevel.GetTopLevel(this)!, editor, editor.Title,
                     new Size(808, 596), canResize: false, close => editor.Finished += close);
             };
             PresentMessage = (message, title, buttons, icon) => ShowPartMessage(this, message, title, buttons, icon);
@@ -60,10 +60,10 @@ namespace SteelsCAM.Desktop
 
         private static async Task ShowPartMessage(Control view, string message, string title, MessageBoxButtons buttons, MessageBoxIcon icon)
         {
-            Window owner = (Window)TopLevel.GetTopLevel(view);
+            Window? owner = (Window)TopLevel.GetTopLevel(view)!;
             FrmMessageBoxExtended dialog = new(message, title, buttons, icon);
             DialogHelper.FitToWorkingArea(owner, dialog);
-            await dialog.ShowDialog(owner).ConfigureAwait(true);
+            await dialog.ShowDialog(owner!).ConfigureAwait(true);
         }
 
         internal Task ShowInWindow(Window owner)
@@ -143,7 +143,7 @@ namespace SteelsCAM.Desktop
 
         private static int GetPartNumber(string file)
         {
-            string name = Path.GetFileNameWithoutExtension(file).ToLowerInvariant().Replace("shape", " ");
+            string name = Path.GetFileNameWithoutExtension(file).Replace("shape", " ", StringComparison.OrdinalIgnoreCase);
             return int.TryParse(name.Trim(), out int result) ? result : 0;
         }
 
@@ -154,8 +154,8 @@ namespace SteelsCAM.Desktop
 
         private async void CardTapped(object? sender, TappedEventArgs e)
         {
-            UcStandardPartInfo card = (UcStandardPartInfo)sender;
-            _ = card.Focus(NavigationMethod.Pointer);
+            UcStandardPartInfo? card = (UcStandardPartInfo)sender!;
+            _ = card!.Focus(NavigationMethod.Pointer);
             await EditPart(card).ConfigureAwait(true);
         }
 
@@ -167,7 +167,7 @@ namespace SteelsCAM.Desktop
             }
 
             e.Handled = true;
-            await EditPart((UcStandardPartInfo)sender).ConfigureAwait(true);
+            await EditPart((UcStandardPartInfo)sender!).ConfigureAwait(true);
         }
 
         private async Task EditPart(UcStandardPartInfo card)
@@ -183,8 +183,8 @@ namespace SteelsCAM.Desktop
                 child.Classes.Set("selected", ReferenceEquals(child, card));
             }
 
-            CurrentCanvas.SetStatusBarMessage(CurrentCanvas.GetStatusBarMessage("SHAPELIBRARY"), CurrentCanvas.GetStatusBarMessage("INPUT_THE_DIMENSION"));
-            AddStandardPart editor = null;
+            CurrentCanvas!.SetStatusBarMessage(CurrentCanvas.GetStatusBarMessage("SHAPELIBRARY"), CurrentCanvas.GetStatusBarMessage("INPUT_THE_DIMENSION"));
+            AddStandardPart? editor = null;
             bool submitted = false;
             try
             {
@@ -196,14 +196,14 @@ namespace SteelsCAM.Desktop
                     submitted = true;
                 }
             }
-            catch (Exception error)
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
                 ExceptionHelper.LogError(error);
             }
             finally
             {
                 editing = false;
-                editor?.DisposeResources();
+                editor?.Dispose();
                 CurrentCanvas?.SetStatusBarMessage(CurrentCanvas.GetStatusBarMessage("SHAPELIBRARY"), CurrentCanvas.GetStatusBarMessage("SELECT_SHAPE"));
             }
             if (submitted && this.IsAttachedToVisualTree())
@@ -256,7 +256,7 @@ namespace SteelsCAM.Desktop
                 }
                 addedParts.Add(part);
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }

@@ -4,17 +4,17 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal partial class CamWorkspacePanel : UserControl
     {
-        private readonly ContextMenu partSortMenu;
+        private readonly ContextMenu partSortMenu = null!;
         private bool partsEmpty = true;
 
         public CamWorkspacePanel()
         {
             InitializeComponent();
-            partSortMenu = (ContextMenu)Resources["CamPartSortMenu"];
+            partSortMenu = (ContextMenu)Resources["CamPartSortMenu"]!;
             tabCam.SelectionChanged += CamTabs_SelectionChanged;
             CamPanelDisclosure.IsCheckedChanged += (_, _) => Classes.Set("collapsed", !IsExpanded);
             foreach (TabItem tab in new[] { tabParts, tabSheets })
@@ -26,15 +26,15 @@ namespace SteelsCAM.Desktop
             camPartStrip.SortRequested += () => OpenPartSortMenu(camPartStrip, PlacementMode.Pointer);
         }
 
-        internal event Action AddPartRequested;
-        internal event Action AddSheetRequested;
-        internal event Action DeleteSheetRequested;
-        internal event Action SheetSizeRequested;
-        internal event Action SheetMarginsRequested;
-        internal event Action CuttingStrategyRequested;
-        internal event Action CustomPartSortRequested;
-        internal event Action<CamCanvas.PartSort, bool> PartSortRequested;
-        internal event Action<TextBox> PartSpacingCommitRequested;
+        internal event Action? AddPartRequested;
+        internal event Action? AddSheetRequested;
+        internal event Action? DeleteSheetRequested;
+        internal event Action? SheetSizeRequested;
+        internal event Action? SheetMarginsRequested;
+        internal event Action? CuttingStrategyRequested;
+        internal event Action? CustomPartSortRequested;
+        internal event Action<CamCanvas.PartSort, bool>? PartSortRequested;
+        internal event Action<TextBox>? PartSpacingCommitRequested;
 
         internal CamPartStrip Parts => camPartStrip;
         internal CamSheetStrip Sheets => camSheetStrip;
@@ -155,7 +155,7 @@ namespace SteelsCAM.Desktop
 
         private void CamSheetActions_Click(object? sender, RoutedEventArgs e)
         {
-            CamSheetActions.ContextMenu.FlowDirection = FlowDirection;
+            CamSheetActions.ContextMenu!.FlowDirection = FlowDirection;
             CamSheetActions.ContextMenu.Open(CamSheetActions);
         }
 
@@ -178,12 +178,12 @@ namespace SteelsCAM.Desktop
 
         private void PartSortAscending_Click(object? sender, RoutedEventArgs e)
         {
-            SortPartClick((MenuItem)sender, true);
+            SortPartClick((MenuItem)sender!, true);
         }
 
         private void PartSortDescending_Click(object? sender, RoutedEventArgs e)
         {
-            SortPartClick((MenuItem)sender, false);
+            SortPartClick((MenuItem)sender!, false);
         }
 
         private void SortPartClick(MenuItem item, bool ascending)

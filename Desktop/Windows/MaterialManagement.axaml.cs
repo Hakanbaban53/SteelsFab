@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.CadCam.Shared.DrawingDialogs;
 using System;
@@ -24,16 +25,16 @@ using MessageBoxButtons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxBut
 using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal partial class MaterialManagement : UserControl
     {
         private bool loadingGrids;
 
-        internal string Title => (string)Resources["MaterialManagement"];
-        internal event Action Finished;
-        internal Func<Task> PresentConsumableCosts { get; set; }
-        internal Func<DialogMessage, string, Task> PresentMessage { get; set; }
+        internal string Title => (string)Resources["MaterialManagement"]!;
+        internal event Action? Finished;
+        internal Func<Task> PresentConsumableCosts { get; set; } = null!;
+        internal Func<DialogMessage, string, Task>? PresentMessage { get; set; }
 
         public MaterialManagement()
         {
@@ -62,7 +63,7 @@ namespace SteelsCAM.Desktop
                 if (args.EditingElement is ComboBox choices)
                 {
                     choices.SelectionChanged += (_, selection) =>
-                        ShowThicknessColumns(choices.SelectedItem as string);
+                        ShowThicknessColumns((choices.SelectedItem as string)!);
                 }
             };
         }
@@ -114,7 +115,7 @@ namespace SteelsCAM.Desktop
                 HorizontalContentAlignment = HorizontalAlignment.Center,
                 Content = new AvaloniaCommandIcon { IconName = "deletered", Width = 18, Height = 18 },
             };
-            string label = LocalizedText.Get("Wpf.ucoptiondialog.Delete");
+            string? label = LocalizedText.Get("Wpf.ucoptiondialog.Delete");
             Avalonia.Automation.AutomationProperties.SetName(button, label);
             ToolTip.SetTip(button, label);
             void Update()
@@ -169,7 +170,7 @@ namespace SteelsCAM.Desktop
             SetRows(dgvMaterialThickness, HasSelectedRow(dgvMaterialType)
                 ? MaterialThicknessDataProvider.Instance.GetMaterialThicknesses(SelectedMaterialId, SelectedMaterialTypeId)
                 : null, selectedIndex);
-            ShowThicknessColumns((dgvMaterialType.SelectedItem as MaterialGridRow)?["CuttingType"] as string);
+            ShowThicknessColumns(((dgvMaterialType.SelectedItem as MaterialGridRow)?["CuttingType"] as string)!);
         }
 
         private static bool HasSelectedRow(DataGrid grid)
@@ -177,7 +178,7 @@ namespace SteelsCAM.Desktop
             return grid.SelectedItem is MaterialGridRow { IsPlaceholder: false };
         }
 
-        private static void SetRows(DataGrid grid, DataView view, int selectedIndex)
+        private static void SetRows(DataGrid grid, DataView? view, int selectedIndex)
         {
             ObservableCollection<MaterialGridRow> rows = [];
             if (view != null)
@@ -299,12 +300,12 @@ namespace SteelsCAM.Desktop
             {
                 if (column.Field == "CuttingType")
                 {
-                    ShowThicknessColumns(row["CuttingType"] as string);
+                    ShowThicknessColumns((row["CuttingType"] as string)!);
                 }
 
                 return;
             }
-            object value = e.EditingElement switch
+            object? value = e.EditingElement switch
             {
                 TextBox box => box.Text,
                 ComboBox combo => combo.SelectedItem,
@@ -315,19 +316,19 @@ namespace SteelsCAM.Desktop
                 return;
             }
 
-            DataGrid grid = (DataGrid)sender;
+            DataGrid? grid = (DataGrid)sender!;
             try
             {
-                UpdateRow(grid, row, column.Field, value);
+                UpdateRow(grid!, row, column.Field, value);
                 if (column.Field == "CuttingType" && row == dgvMaterialType.SelectedItem)
                 {
-                    ShowThicknessColumns(value.ToString());
+                    ShowThicknessColumns(value.ToString()!);
                 }
             }
             catch (Exception error) when (error is FormatException or OverflowException or DataException)
             {
                 e.Cancel = true;
-                DataValidationErrors.SetErrors(e.EditingElement, [LocalizedText.Get("Common.InvalidText")]);
+                DataValidationErrors.SetErrors(e.EditingElement, [LocalizedText.Get("Common.InvalidText")!]);
             }
         }
 
@@ -359,9 +360,9 @@ namespace SteelsCAM.Desktop
 
         private void Grid_KeyDown(object? sender, KeyEventArgs e)
         {
-            DataGrid grid = (DataGrid)sender;
+            DataGrid? grid = (DataGrid)sender!;
             if (e.Key == Key.Delete && e.KeyModifiers == KeyModifiers.None && e.Source is not (TextBox or ComboBox) &&
-                grid.SelectedItem is MaterialGridRow row)
+                grid!.SelectedItem is MaterialGridRow row)
             {
                 e.Handled = DeleteRow(grid, row);
             }
@@ -416,7 +417,7 @@ namespace SteelsCAM.Desktop
                 MaterialDataProvider.ResetDataSet();
                 InitializeMaterialGrids(machineIndex, materialIndex, typeIndex, thicknessIndex);
             }
-            catch (Exception error)
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
                 ExceptionHelper.LogError(error);
                 ShowMaterialError("LEAD_SETTINGS_SAVING_FAILED");
@@ -521,9 +522,9 @@ namespace SteelsCAM.Desktop
 
     internal sealed class MaterialGridColumn : DataGridTemplateColumn
     {
-        private string field;
-        internal IEnumerable<string> Choices { get; set; }
-        public string TitleKey { get; set; }
+        private string field = null!;
+        internal IEnumerable<string>? Choices { get; set; }
+        public string TitleKey { get; set; } = null!;
 
         public string Field
         {
@@ -569,7 +570,7 @@ namespace SteelsCAM.Desktop
                 Padding = new Thickness(6, 0),
                 VerticalContentAlignment = VerticalAlignment.Center
             };
-            if (row.View.Table.Columns[Field]?.DataType is { } type && type != typeof(string))
+            if (row.View.Table!.Columns[Field]?.DataType is { } type && type != typeof(string))
             {
                 TextInputOptions.SetContentType(editor, TextInputContentType.Number);
             }
@@ -580,14 +581,14 @@ namespace SteelsCAM.Desktop
         }
     }
 
-    internal sealed class MaterialGridRow(DataView view, DataRowView item = null)
+    internal sealed class MaterialGridRow(DataView view, DataRowView? item = null)
     {
-        private DataRowView item = item;
+        private DataRowView item = item!;
         internal DataView View { get; } = view;
         internal bool IsPlaceholder => item == null;
-        internal event Action Changed;
+        internal event Action? Changed;
 
-        public object this[string field] => item?[field] is { } value && value != DBNull.Value ? value : null;
+        public object this[string field] => (item?[field] is { } value && value != DBNull.Value ? value : null)!;
 
         internal bool IsModified(string field)
         {
@@ -597,7 +598,7 @@ namespace SteelsCAM.Desktop
 
         internal void SetValue(string field, object value)
         {
-            Type targetType = View.Table.Columns[field].DataType;
+            Type targetType = View.Table!.Columns[field]!.DataType;
             object converted = targetType != typeof(string) && value is string { Length: 0 }
                 ? DBNull.Value : Convert.ChangeType(value, targetType, CultureInfo.CurrentCulture);
             if (item != null)

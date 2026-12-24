@@ -16,23 +16,22 @@ using Avalonia.Media;
 using Avalonia.VisualTree;
 using SteelsCAM.Data;
 using SteelsCAM.Localization;
-using SteelsCAM.Pipe;
 using SteelsCAM.Printing.Views;
 using Buttons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
 using IconKind = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using Result = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
-    public partial class MainWorkspace
+    internal sealed partial class MainWorkspace
     {
-        private Action dismissWorkspaceDialog;
+        private Action? dismissWorkspaceDialog;
 
         private Task ShowPrintPreview(PrintControlView preview)
         {
             preview.Classes.Add("touch");
             return ShowWorkspaceDialog(preview, PrintControlView.PreviewLabel, handler => preview.Finished += (_, _) => handler(),
-                focus: null, width: 760, canDismiss: () => preview.CanDismiss);
+                focus: null!, width: 760, canDismiss: () => preview.CanDismiss);
         }
 
         private Task ShowPipeBranchEditor(PipeBranchEditor editor)
@@ -52,14 +51,14 @@ namespace SteelsCAM.Desktop
             if (dialog is FrmPipeOptionDialog pipeOptions)
             {
                 pipeOptions.ucPipesOptionDialog.PresentRequiredMessage = message =>
-                    ShowWorkspaceMessage(message, dialog.Title, Buttons.Ok, IconKind.Error);
+                    ShowWorkspaceMessage(message, dialog.Title!, Buttons.Ok, IconKind.Error);
             }
 
             dialog.Content = null;
             try
             {
                 await ShowWorkspaceDialog(content, dialog.Title, handler =>
-                    dialog.Closed += (_, _) => handler(), focus: null, width: 700).ConfigureAwait(true);
+                    dialog.Closed += (_, _) => handler(), focus: null!, width: 700).ConfigureAwait(true);
             }
             finally
             {
@@ -97,7 +96,7 @@ namespace SteelsCAM.Desktop
         private async Task ShowCopyArrayInput(CopyArrayInput form)
         {
             form.Classes.Add("touch");
-            Action finish = null;
+            Action? finish = null;
             try
             {
                 await ShowWorkspaceDialog(form, form.Title, handler =>
@@ -138,7 +137,7 @@ namespace SteelsCAM.Desktop
         {
             form.UseTouchLayout();
             return ShowWorkspaceDialog(form, form.Title, handler => form.Finished += handler,
-                focus: null, width: 480, compact: true);
+                focus: null!, width: 480, compact: true);
         }
 
         private Task ShowPartScope(PartScopeSelection form)
@@ -167,13 +166,13 @@ namespace SteelsCAM.Desktop
             form.Classes.Add("touch");
             form.PresentMessage = ShowWorkspaceMessage;
             return ShowWorkspaceDialog(form, form.Title, handler => form.Finished += handler,
-                focus: null, width: 1120, canDismiss: form.TryClose);
+                focus: null!, width: 1120, canDismiss: form.TryClose);
         }
 
         private async Task ShowLoopSettings(LoopSettingForm form)
         {
             form.Classes.Add("touch");
-            Action finish = null;
+            Action? finish = null;
             try
             {
                 await ShowWorkspaceDialog(form, LoopSettingForm.Title, handler =>
@@ -203,15 +202,15 @@ namespace SteelsCAM.Desktop
         }
 
         private async Task ShowWorkspaceDialog(Control view, string? title, Action<Action> subscribeToFinish,
-            Action focus, double width, bool compact = false, string titleResource = null, Func<bool> canDismiss = null)
+            Action focus, double width, bool compact = false, string? titleResource = null, Func<bool>? canDismiss = null)
         {
             if (Content is not Grid surface || TopLevel.GetTopLevel(this) is not { } topLevel)
             {
                 return;
             }
 
-            IInputElement previousFocus = topLevel.FocusManager?.GetFocusedElement();
-            Action previousDismiss = dismissWorkspaceDialog;
+            IInputElement? previousFocus = topLevel.FocusManager?.GetFocusedElement();
+            Action? previousDismiss = dismissWorkspaceDialog;
             Control previousView = surface.Children[^1];
             bool startsTask = previousDismiss == null;
             TaskCompletionSource completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -222,7 +221,7 @@ namespace SteelsCAM.Desktop
 
             subscribeToFinish(Finish);
 
-            DockPanel panel = null;
+            DockPanel? panel = null;
             Control cardContent = view;
             if (!string.IsNullOrWhiteSpace(title) || titleResource != null)
             {
@@ -339,6 +338,8 @@ namespace SteelsCAM.Desktop
                         case Control { ContextMenu: { IsOpen: true } menu }:
                             menu.Close();
                             return;
+                        default:
+                            break;
                     }
                 }
                 dismissWorkspaceDialog?.Invoke();

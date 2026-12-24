@@ -1,4 +1,3 @@
-using SteelsCAM.Pipe.Geometry;
 using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.CAM.Canvases;
 using SteelsCAM.CadCam.CAM.DrawingDialogs;
@@ -37,34 +36,34 @@ using System.Collections;
 using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal partial class AddPart : UserControl
     {
         private int int_0;
 
         private ObservableCollection<AddPartDataGrid> observableCollection_0 = [];
-        private AddPartDataGrid contextPart;
+        private AddPartDataGrid? contextPart;
 
         private bool viewDisposed;
         private bool finishRequested;
-        private TaskCompletionSource operation;
-        private CancellationTokenSource dxfImportCancellation;
+        private TaskCompletionSource? operation;
+        private CancellationTokenSource? dxfImportCancellation;
 
-        internal event Action Finished;
-        internal string Title => (string)Resources["AddCAMShapes"];
+        internal event Action? Finished;
+        internal string Title => (string)Resources["AddCAMShapes"]!;
         internal bool CanDismiss => operation == null;
-        internal Func<Task<List<string>>> PickPartFiles { get; set; }
-        internal Func<StandardPartGallery, Task> PresentGallery { get; set; }
-        internal Func<CamShapeError, Task> PresentShapeError { get; set; }
-        internal Func<DialogMessage, string, Task> PresentDxfUnits { get; set; }
-        internal List<IDrawObject> CorrectionGeometry { get; private set; }
-        internal Func<string, string, MessageBoxButtons, MessageBoxIcon, Task<MessageBoxResult>> PresentMessage { get; set; }
-        private Window OwnerWindow => TopLevel.GetTopLevel(this) as Window;
+        internal Func<Task<List<string>>>? PickPartFiles { get; set; }
+        internal Func<StandardPartGallery, Task>? PresentGallery { get; set; }
+        internal Func<CamShapeError, Task>? PresentShapeError { get; set; }
+        internal Func<DialogMessage, string, Task> PresentDxfUnits { get; set; } = null!;
+        internal List<IDrawObject>? CorrectionGeometry { get; private set; }
+        internal Func<string, string, MessageBoxButtons, MessageBoxIcon, Task<MessageBoxResult>>? PresentMessage { get; set; }
+        private Window OwnerWindow => (TopLevel.GetTopLevel(this) as Window)!;
 
         private bool keepResults;
 
-        private readonly string string_2;
+        private readonly string string_2 = null!;
         public bool IsEditShape;
 
         public List<CAMShapeTool> LstCAMShapes = [];
@@ -77,20 +76,14 @@ namespace SteelsCAM.Desktop
 
         public string DxfToEditInCad = string.Empty;
         [CompilerGenerated]
-        private Configuration configuration_0;
+        private Configuration configuration_0 = null!;
 
-        internal Configuration JobSettings { get; init; }
+        internal Configuration? JobSettings { get; init; }
         internal StockSheetInfo? JobStock { get; init; }
 
         public List<NestingShapeGroup> NestingShapeGroupList { get; private set; } = [];
 
-        [field: CompilerGenerated]
-        private CommonCanvas _Canvas
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private CommonCanvas? TargetCanvas { get; set; }
 
         private Configuration CurrentConfiguration
         {
@@ -132,15 +125,15 @@ namespace SteelsCAM.Desktop
             wPFExplorerTree1.FileExplorer.OnFileDoubleClick += AddSelectedFile;
             wPFExplorerTree1.FileExplorer.OnMultipleFilesSelected += AddSelectedFiles;
             CurrentConfiguration = Configuration.GetConfiguration();
-            txtPartTolerance.Text = CurrentConfiguration.ToleranceValue.ToString();
-            string_2 = LocalizedText.Get("Common.PleaseWait");
+            txtPartTolerance.Text = CurrentConfiguration.ToleranceValue.ToString(CultureInfo.CurrentCulture);
+            string_2 = LocalizedText.Get("Common.PleaseWait")!;
         }
 
         public AddPart(CommonCanvas wpfcommonCanvas_1, List<IPartInfo> list_2)
             : this()
         {
             list_1 = list_2;
-            _Canvas = wpfcommonCanvas_1;
+            TargetCanvas = wpfcommonCanvas_1;
         }
 
         [Obsolete]
@@ -202,14 +195,14 @@ namespace SteelsCAM.Desktop
             NestingType = CommonEnums.NestingAlgorithm.Cancel;
             if (JobSettings != null)
             {
-                txtPartTolerance.Text = JobSettings.ToleranceValue.ToString();
+                txtPartTolerance.Text = JobSettings.ToleranceValue.ToString(CultureInfo.CurrentCulture);
             }
         }
 
         internal async Task EndPresentation()
         {
             FormClosed = true;
-            dxfImportCancellation?.Cancel();
+            CancelDxfImport();
             if (operation != null)
             {
                 await operation.Task.ConfigureAwait(true);
@@ -278,14 +271,14 @@ namespace SteelsCAM.Desktop
             }
 
             TaskCompletionSource completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
-            IInputElement focus = TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement();
+            IInputElement? focus = TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement();
             operation = completion;
             ShowBusy();
             try
             {
                 await action().ConfigureAwait(true);
             }
-            catch (Exception error)
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
                 ExceptionHelper.LogError(error);
                 if (!FormClosed)
@@ -383,7 +376,7 @@ namespace SteelsCAM.Desktop
                         cAMShapeTool3.UpdateMeasurements();
                         cAMShapeTool = cAMShapeTool3;
                     }
-                    BevelShapeHelper.ApplyBevelForPipeMode(cAMShapeTool, _Canvas as CamCanvas);
+                    BevelShapeHelper.ApplyBevelForPipeMode(cAMShapeTool, (TargetCanvas as CamCanvas)!);
                     NestingHelper.AddRotationsToRealShapes(cAMShapeTool);
                     if (automatic)
                     {
@@ -442,7 +435,7 @@ namespace SteelsCAM.Desktop
                     btnQuickNesting.IsVisible = false;
                 }
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }
@@ -454,33 +447,33 @@ namespace SteelsCAM.Desktop
             {
                 return;
             }
-            switch (e.Key)
+            if (e.Key == Key.Escape)
             {
-                case Key.Escape:
-                    Cancel();
+                Cancel();
+                e.Handled = true;
+            }
+            else if (e.Key == Key.Enter)
+            {
+                if (txtPartTolerance.IsFocused)
+                {
                     e.Handled = true;
-                    break;
-                default:
-                    int_0 = 0;
-                    break;
-                case Key.Enter:
-                    if (txtPartTolerance.IsFocused)
+                    CurrentConfiguration.ToleranceValue = txtPartTolerance.Text.ConvertToDoubleSafe();
+                    if (JobSettings == null)
                     {
-                        e.Handled = true;
-                        CurrentConfiguration.ToleranceValue = txtPartTolerance.Text.ConvertToDoubleSafe();
-                        if (JobSettings == null)
-                        {
-                            Configuration.Save(CurrentConfiguration);
-                            Configuration.ReadAndUpdateLastJobConfig();
-                        }
-                        _ = btnOpenNestFile.Focus();
+                        Configuration.Save(CurrentConfiguration);
+                        Configuration.ReadAndUpdateLastJobConfig();
                     }
-                    int_0++;
-                    if (e.Source != btnQuickNesting && int_0 > 1)
-                    {
-                        FocusControl(btnQuickNesting);
-                    }
-                    break;
+                    _ = btnOpenNestFile.Focus();
+                }
+                int_0++;
+                if (e.Source != btnQuickNesting && int_0 > 1)
+                {
+                    FocusControl(btnQuickNesting);
+                }
+            }
+            else
+            {
+                int_0 = 0;
             }
         }
 
@@ -612,9 +605,9 @@ namespace SteelsCAM.Desktop
                     MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(true);
                 return;
             }
-            string directory = Path.GetDirectoryName(files[0]);
-            CurrentConfiguration.OpenFileDialogFolderPath = directory;
-            wPFExplorerTree1.SetSelectedFilePath(directory);
+            string? directory = Path.GetDirectoryName(files[0]);
+            CurrentConfiguration.OpenFileDialogFolderPath = directory!;
+            wPFExplorerTree1.SetSelectedFilePath(directory!);
             await AddFiles(files).ConfigureAwait(true);
         }
 
@@ -739,7 +732,7 @@ namespace SteelsCAM.Desktop
 
         private void NumberRow(object? sender, DataGridRowEventArgs e)
         {
-            e.Row.Header = (e.Row.Index + 1).ToString();
+            e.Row.Header = (e.Row.Index + 1).ToString(CultureInfo.CurrentCulture);
         }
 
         private static void ShowSelectedPartPreview(AddPartDataGrid addPartDataGrid_0)
@@ -769,12 +762,12 @@ namespace SteelsCAM.Desktop
                     if (int_0 < observableCollection_0.Count)
                     {
                         NestingShapeGroup nestingShapeGroup = NestingShapeGroupList.First(nestingShapeGroup_0 => Equals(nestingShapeGroup_0.Shapes[0].Data, observableCollection_0[int_0].FilePath));
-                        string text = nestingShapeGroup.Shapes[0].Data.ToString();
+                        string? text = nestingShapeGroup.Shapes[0].Data!.ToString();
                         string shapeName = observableCollection_0[int_0].ShapeName;
                         if (File.Exists(text))
                         {
-                            CAMShapeTool cAMShapeTool = nestingShapeGroup.Shapes[0].Clone() as CAMShapeTool;
-                            if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer == null)
+                            CAMShapeTool? cAMShapeTool = nestingShapeGroup.Shapes[0].Clone() as CAMShapeTool;
+                            if (cAMShapeTool!.CAMShapeParam.ClosedShapeOuterLayer == null)
                             {
                                 break;
                             }
@@ -816,7 +809,7 @@ namespace SteelsCAM.Desktop
                     settings.LastNestingShapes = list2;
                     if (!string.IsNullOrEmpty(wPFExplorerTree1.FileExplorer.SelectedFilePath))
                     {
-                        settings.OpenFileDialogFolderPath = Path.GetDirectoryName(wPFExplorerTree1.FileExplorer.SelectedFilePath);
+                        settings.OpenFileDialogFolderPath = Path.GetDirectoryName(wPFExplorerTree1.FileExplorer.SelectedFilePath)!;
                     }
 
                     if (JobSettings == null)
@@ -828,7 +821,7 @@ namespace SteelsCAM.Desktop
                 }
                 _ = await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(true);
             }
-            catch (Exception)
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
                 _ = await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(true);
             }
@@ -842,7 +835,7 @@ namespace SteelsCAM.Desktop
                 List<CAMShapeTool> list = [];
                 Dictionary<string, int> dictionary = [];
                 List<NestingShape> list2 = [];
-                List<NestingShape> lastNestingShapes = CurrentConfiguration.LastNestingShapes;
+                List<NestingShape>? lastNestingShapes = CurrentConfiguration.LastNestingShapes;
                 if (lastNestingShapes != null && lastNestingShapes.Count > 0)
                 {
                     list2 = lastNestingShapes;
@@ -856,8 +849,8 @@ namespace SteelsCAM.Desktop
                         string shapeName = observableCollection_0[num].ShapeName;
                         if (File.Exists(string_0))
                         {
-                            CAMShapeTool cAMShapeTool = observableCollection_0[num].DrawingShapes.First() as CAMShapeTool;
-                            if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer == null)
+                            CAMShapeTool? cAMShapeTool = observableCollection_0[num].DrawingShapes.First() as CAMShapeTool;
+                            if (cAMShapeTool!.CAMShapeParam.ClosedShapeOuterLayer == null)
                             {
                                 break;
                             }
@@ -867,7 +860,7 @@ namespace SteelsCAM.Desktop
                             list.Add(cAMShapeTool);
                             int quantity = observableCollection_0[num].Quantity;
                             dictionary[cAMShapeTool.Id] = quantity;
-                            NestingShape nestingShape = list2.Find(nestingShape_0 => nestingShape_0.ShapeFilePath == string_0);
+                            NestingShape? nestingShape = list2.Find(nestingShape_0 => nestingShape_0.ShapeFilePath == string_0);
                             if (nestingShape == null)
                             {
                                 list2.Add(new NestingShape
@@ -880,7 +873,7 @@ namespace SteelsCAM.Desktop
                             }
                             else
                             {
-                                list2.Find(nestingShape_0 => nestingShape_0.ShapeFilePath == string_0).Quantity += quantity;
+                                list2.Find(nestingShape_0 => nestingShape_0.ShapeFilePath == string_0)!.Quantity += quantity;
                             }
                             num++;
                             continue;
@@ -904,7 +897,7 @@ namespace SteelsCAM.Desktop
                     settings.LastNestingShapes = list2;
                     if (!string.IsNullOrEmpty(wPFExplorerTree1.FileExplorer.SelectedFilePath))
                     {
-                        settings.OpenFileDialogFolderPath = Path.GetDirectoryName(wPFExplorerTree1.FileExplorer.SelectedFilePath);
+                        settings.OpenFileDialogFolderPath = Path.GetDirectoryName(wPFExplorerTree1.FileExplorer.SelectedFilePath)!;
                     }
 
                     if (JobSettings == null)
@@ -916,7 +909,7 @@ namespace SteelsCAM.Desktop
                 }
                 _ = await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(true);
             }
-            catch (Exception)
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
                 _ = await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(true);
             }
@@ -925,7 +918,7 @@ namespace SteelsCAM.Desktop
 
         private async Task LoadPreviousParts()
         {
-            List<NestingShape> list_ = CurrentConfiguration.LastNestingShapes?.ToList();
+            List<NestingShape>? list_ = CurrentConfiguration.LastNestingShapes?.ToList();
             btnOpenNestFile.IsVisible = false;
             wPFExplorerTree1.SetSelectedFilePath(CurrentConfiguration.OpenFileDialogFolderPath);
             if (IsAddPart)
@@ -933,12 +926,12 @@ namespace SteelsCAM.Desktop
                 return;
             }
             btnOpenNestFile.IsVisible = true;
-            if (AllShapeFilesExist(list_))
+            if (AllShapeFilesExist(list_!))
             {
-                RemoveTemporaryFiles(list_);
+                RemoveTemporaryFiles(list_!);
                 if (await ShowMessage(CommonFunction.GetUIMessage("LoadPrevioiusNestingShapes"), CommonFunction.GetUIMessage("Loading"), MessageBoxButtons.YesNo, MessageBoxIcon.Question).ConfigureAwait(true) == MessageBoxResult.Yes)
                 {
-                    CreateTemporaryCopies(ref list_);
+                    CreateTemporaryCopies(ref list_!);
                     await RunOperation(() => RestoreParts(list_)).ConfigureAwait(true);
                 }
                 else
@@ -960,7 +953,7 @@ namespace SteelsCAM.Desktop
             List<int> list = [];
             foreach (NestingShape item in list_2)
             {
-                if (item.ShapeFilePath.Contains("StandardPart") && !item.ShapeFilePath.Contains(value))
+                if (item.ShapeFilePath!.Contains("StandardPart", StringComparison.Ordinal) && !item.ShapeFilePath.Contains(value, StringComparison.Ordinal))
                 {
                     string text = Path.Combine(tmpStandardPartDirectory, Path.GetFileName(item.ShapeFilePath));
                     File.Copy(item.ShapeFilePath, text, overwrite: true);
@@ -983,7 +976,7 @@ namespace SteelsCAM.Desktop
             list_3 = [];
             list_2.FilterShapes(out List<IDrawObject> list, out List<IDrawObject> list_4, out List<IDrawObject> list_5);
             ContourChainBuilder closeShapeHelperV = new();
-            List<CloseShapeTool> closeShapes = closeShapeHelperV.GetCloseShapes(CurrentConfiguration.ToleranceValue, bool0: false, bool1: false, list);
+            List<CloseShapeTool>? closeShapes = closeShapeHelperV.GetCloseShapes(CurrentConfiguration.ToleranceValue, bool0: false, bool1: false, list);
             if (closeShapes.IsNullOrEmpty())
             {
                 return [];
@@ -1148,14 +1141,14 @@ namespace SteelsCAM.Desktop
                 Data = camshapeTool_0.Data
             };
             CAMShapeTool cAMShapeTool2 = cAMShapeTool;
-            return cAMShapeTool2 != null && cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer != null ? cAMShapeTool2 : camshapeTool_0;
+            return cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer != null ? cAMShapeTool2 : camshapeTool_0;
         }
 
         internal void DeleteUncommittedTransferFiles()
         {
             foreach (string path in transferredFiles)
             {
-                Directory.Delete(Path.GetDirectoryName(path), recursive: true);
+                Directory.Delete(Path.GetDirectoryName(path)!, recursive: true);
             }
 
             transferredFiles.Clear();
@@ -1166,11 +1159,11 @@ namespace SteelsCAM.Desktop
             correctedFiles = paths;
         }
 
-        internal static string DescribeSuggestedProductionRoles(List<IDrawObject> geometry)
+        internal static string? DescribeSuggestedProductionRoles(List<IDrawObject> geometry)
         {
             List<IDrawObject> suggested = [.. geometry.ExpandInsertsForTransfer().Where(shape => IsTransferCandidate(shape) &&
                 !string.IsNullOrEmpty(shape.DxfLayerName) && shape.EffectiveProductionRole == ProductionRole.Unspecified)];
-            return suggested.Count == 0 ? null : string.Format(LocalizedText.Get("Workspace.ConfirmSuggestedProductionRoles"),
+            return suggested.Count == 0 ? null : string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("Workspace.ConfirmSuggestedProductionRoles")!,
                 suggested.Count(shape => shape.OperationMode.Mode == CommonEnums.EOperationMode.Cutting),
                 suggested.Count(shape => shape.OperationMode.Mode == CommonEnums.EOperationMode.Marking),
                 suggested.Count(shape => shape.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape));
@@ -1183,10 +1176,10 @@ namespace SteelsCAM.Desktop
              CommonEnums.EShape.Image or CommonEnums.EShape.ErrorTool or CommonEnums.EShape.Remnant);
         }
 
-        internal bool PrepareTransferredGeometry(string name, List<IDrawObject> geometry, int excluded = 0, string sourcePath = null)
+        internal bool PrepareTransferredGeometry(string name, List<IDrawObject> geometry, int excluded = 0, string? sourcePath = null)
         {
             excluded += geometry.Sum(CountExcludedGeometry);
-            List<IDrawObject> expanded = PartTransferGeometry.ExpandMarkingText(geometry.ExpandInsertsForTransfer(), out int excludedAnnotations);
+            List<IDrawObject>? expanded = PartTransferGeometry.ExpandMarkingText(geometry.ExpandInsertsForTransfer(), out int excludedAnnotations);
             if (expanded == null)
             {
                 return false;
@@ -1201,7 +1194,7 @@ namespace SteelsCAM.Desktop
 
             List<IDrawObject> flattened = RemoveTinyObjects(ShapeHelper.ConvertSplinesToPolylines(reference, CurrentConfiguration.MeasurementUnit));
             List<IDrawObject> processed = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(flattened, bool0: false);
-            PartTransferGeometry validation = PartTransferGeometry.Check(processed);
+            PartTransferGeometry? validation = PartTransferGeometry.Check(processed);
             if (validation == null)
             {
                 return false;
@@ -1251,11 +1244,11 @@ namespace SteelsCAM.Desktop
                 }
                 foreach ((CAMShapeTool part, CAMShapeTool offset) in prepared)
                 {
-                    AddShapeRow(part, offset, 1, null, sourcePath);
+                    AddShapeRow(part, offset, 1, null!, sourcePath);
                 }
 
                 transferredFiles.AddRange(paths);
-                string summary = string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("Workspace.TransferSummary"),
+                string summary = string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("Workspace.TransferSummary")!,
                     parts.Count, parts.Sum(part => part.CAMShapeParam.ClosedShapeInnerObjects.Count),
                     parts.Sum(part => part.CAMShapeParam.MarkingShapes.Count),
                     parts.Sum(part => part.CAMShapeParam.OpenShapes.Count), excluded + expanded.Count - flattened.Count,
@@ -1268,7 +1261,7 @@ namespace SteelsCAM.Desktop
             {
                 foreach (string path in paths)
                 {
-                    Directory.Delete(Path.GetDirectoryName(path), recursive: true);
+                    Directory.Delete(Path.GetDirectoryName(path)!, recursive: true);
                 }
 
                 throw;
@@ -1290,7 +1283,7 @@ namespace SteelsCAM.Desktop
         internal bool HasTransferredParts => transferredFiles.Count > 0;
 
         private readonly List<string> transferredFiles = [];
-        private List<string> correctedFiles;
+        private List<string>? correctedFiles;
 
         private Task AddFiles(List<string>? paths)
         {
@@ -1340,7 +1333,7 @@ namespace SteelsCAM.Desktop
             }
 
             IReadOnlyList<IDrawObject>? preview = !multiple ? wPFExplorerTree1.GetDrawingObjects(path) : null;
-            (CAMShapeTool Shape, List<IDrawObject> Objects) Read()
+            (CAMShapeTool? Shape, List<IDrawObject> Objects) Read()
             {
                 if (preview.IsNullOrEmpty())
                 {
@@ -1351,7 +1344,7 @@ namespace SteelsCAM.Desktop
                 CAMShapeTool fromPreview = BuildShapesFromObjects(path, [.. preview], out List<IDrawObject> processed, bool_9: true, options);
                 return (options.IsSelfIntersectionFound ? null : fromPreview, processed);
             }
-            (CAMShapeTool shape, List<IDrawObject> objects) = IsLargeFile(path) ? await Task.Run(Read).ConfigureAwait(true) : Read();
+            (CAMShapeTool? shape, List<IDrawObject> objects) = IsLargeFile(path) ? await Task.Run(Read).ConfigureAwait(true) : Read();
             if (!FormClosed)
             {
                 await ValidatePart(path, objects, shape).ConfigureAwait(true);
@@ -1392,7 +1385,7 @@ namespace SteelsCAM.Desktop
             }
             finally
             {
-                dxfImportCancellation = null;
+                dxfImportCancellation = null!;
                 btnCancelImport.IsVisible = false;
             }
 
@@ -1408,7 +1401,7 @@ namespace SteelsCAM.Desktop
             }
 
             if (DescribeSuggestedProductionRoles(drawing) is { } message &&
-                await ShowMessage(Path.GetFileName(path) + Environment.NewLine + message, LocalizedText.Get("Workspace.ProductionRole"),
+                await ShowMessage(Path.GetFileName(path) + Environment.NewLine + message, LocalizedText.Get("Workspace.ProductionRole")!,
                     MessageBoxButtons.YesNo, MessageBoxIcon.Question).ConfigureAwait(true) != MessageBoxResult.Yes)
             {
                 return;
@@ -1430,13 +1423,13 @@ namespace SteelsCAM.Desktop
             if (PresentDxfUnits is { } present)
             {
                 DialogMessage message = OpenFileCommand.CreateDxfUnitsMessage(bounds, target);
-                await present(message, LocalizedText.Get("Properties.UNITS")).ConfigureAwait(true);
+                await present(message, LocalizedText.Get("Properties.UNITS")!).ConfigureAwait(true);
                 return OpenFileCommand.DxfUnitsFromChoice(message.Outcome);
             }
             return OpenFileCommand.ResolveMissingDxfUnits(OwnerWindow, bounds, target);
         }
 
-        private async Task ValidatePart(string string_3, List<IDrawObject> list_2, CAMShapeTool camshapeTool_0)
+        private async Task ValidatePart(string string_3, List<IDrawObject> list_2, CAMShapeTool? camshapeTool_0)
         {
             try
             {
@@ -1450,7 +1443,7 @@ namespace SteelsCAM.Desktop
                 {
                     if (!(camshapeTool_0.BoundingBox.Width < CommonConstants.MMScan) && camshapeTool_0.BoundingBox.Height >= CommonConstants.MMScan)
                     {
-                        if (IsLargeEnoughShape(camshapeTool_0) || await ConfirmShortGeometry(camshapeTool_0.Data.ToString()).ConfigureAwait(true))
+                        if (IsLargeEnoughShape(camshapeTool_0) || await ConfirmShortGeometry(camshapeTool_0.Data!.ToString()!).ConfigureAwait(true))
                         {
                             await AddShape(camshapeTool_0).ConfigureAwait(true);
                         }
@@ -1477,7 +1470,7 @@ namespace SteelsCAM.Desktop
                         {
                             await AskToEditShortGeometry(string_3).ConfigureAwait(true);
                         }
-                        else if (list2.Any(IsLargeEnoughShape) || await ConfirmShortGeometry(list.First().Data.ToString()).ConfigureAwait(true))
+                        else if (list2.Any(IsLargeEnoughShape) || await ConfirmShortGeometry(list.First().Data!.ToString()!).ConfigureAwait(true))
                         {
                             foreach (CAMShapeTool shape in list)
                             {
@@ -1489,7 +1482,7 @@ namespace SteelsCAM.Desktop
                 }
                 await ShowShapeError(string_3).ConfigureAwait(true);
             }
-            catch (Exception)
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
                 if (Debugger.IsAttached)
                 {
@@ -1508,16 +1501,16 @@ namespace SteelsCAM.Desktop
             CAMShapeTool? offset = await OffsetPart(shape).ConfigureAwait(true);
             if (offset != null && !FormClosed)
             {
-                AddShapeRow(shape, offset, 1, null);
+                AddShapeRow(shape, offset, 1, null!);
             }
         }
 
         private async Task AddStandardShape()
         {
-            StandardPartGallery gallery = null;
+            StandardPartGallery? gallery = null;
             try
             {
-                gallery = new StandardPartGallery(StandardPartWindowMode.CAM) { CurrentCanvas = _Canvas };
+                gallery = new StandardPartGallery(StandardPartWindowMode.CAM) { CurrentCanvas = TargetCanvas };
                 if (PresentGallery != null)
                 {
                     await PresentGallery(gallery).ConfigureAwait(true);
@@ -1540,7 +1533,7 @@ namespace SteelsCAM.Desktop
 
                 ScrollToLastRow();
             }
-            catch (Exception exception_)
+            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
             }
@@ -1572,7 +1565,7 @@ namespace SteelsCAM.Desktop
                 CAMShapeTool shape = IsLargeFile(part.ShapeFilePath) ? await Task.Run(Read).ConfigureAwait(true) : Read();
                 if (!FormClosed && shape?.CAMShapeParam.ClosedShapeOuterLayer != null && await OffsetPart(shape).ConfigureAwait(true) is { } offset && !FormClosed)
                 {
-                    AddShapeRow(shape, offset, part.Quantity, part.Notes);
+                    AddShapeRow(shape, offset, part.Quantity, part.Notes!);
                 }
             }
         }
@@ -1595,26 +1588,26 @@ namespace SteelsCAM.Desktop
         }
 
         private void AddShapeRow(CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, int int_3, ExtraInfo extraInfo_0,
-            string sourcePath = null)
+            string? sourcePath = null)
         {
             if (!FormClosed)
             {
                 camshapeTool_0.IsSelected = false;
-                string text = camshapeTool_0.Data.ToString();
+                string? text = camshapeTool_0.Data!.ToString();
                 SizeF size = camshapeTool_0.GetBoundingRectWOThreshold().Size;
-                string empty = ApplicationInfo.IsPipeCAM()
-                    ? (!Path.GetExtension(text).Equals(".pipe", StringComparison.OrdinalIgnoreCase)) ? "#000000" : camshapeTool_0.DrawingFillColor
-                    : PartColor(text);
+                string? empty = ApplicationInfo.IsPipeCAM()
+                    ? (!Path.GetExtension(text)!.Equals(".pipe", StringComparison.OrdinalIgnoreCase)) ? "#000000" : camshapeTool_0.DrawingFillColor
+                    : PartColor(text!);
                 AddPartDataGrid addPartDataGrid_0 = new()
                 {
                     DrawingShapes = [camshapeTool_0],
-                    ShapeName = Path.GetFileNameWithoutExtension(text),
-                    FilePath = text,
-                    SourceFilePath = sourcePath,
+                    ShapeName = Path.GetFileNameWithoutExtension(text)!,
+                    FilePath = text!,
+                    SourceFilePath = sourcePath!,
                     Quantity = int_3,
                     Height = size.Height.Round(2),
                     Width = size.Width.Round(2),
-                    DrawingFillColor = empty,
+                    DrawingFillColor = empty!,
                     Notes = extraInfo_0 ?? new ExtraInfo()
                 };
                 addPartDataGrid_0.OffsetDrawingShapes.Add(camshapeTool_1);
@@ -1637,8 +1630,8 @@ namespace SteelsCAM.Desktop
             {
                 return ShapeHelper.CreateRandomColor();
             }
-            IPartInfo partInfo = list_1.FirstOrDefault(ipartInfo_0 => string.Equals(ipartInfo_0.Data, string_3, StringComparison.Ordinal));
-            return partInfo == null ? ShapeHelper.CreateRandomColor() : partInfo.DrawingFillColor;
+            IPartInfo? partInfo = list_1.FirstOrDefault(ipartInfo_0 => string.Equals(ipartInfo_0.Data, string_3, StringComparison.Ordinal));
+            return (partInfo == null ? ShapeHelper.CreateRandomColor() : partInfo.DrawingFillColor)!;
         }
 
         private bool IsLargeEnoughShape(CAMShapeTool camshapeTool_0)
@@ -1646,12 +1639,12 @@ namespace SteelsCAM.Desktop
             return HasMinimumPerimeters(camshapeTool_0);
         }
 
-        private bool HasMinimumPerimeters(CAMShapeTool camshapeTool_0)
+        private static bool HasMinimumPerimeters(CAMShapeTool camshapeTool_0)
         {
-            return IsContourLargeEnough(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer) && AreAllLargeEnough(camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects) && AreAllLargeEnough(camshapeTool_0.CAMShapeParam.OpenShapes) && AreAllLargeEnough(camshapeTool_0.CAMShapeParam.MarkingShapes) && AreObjectsLargeEnough(camshapeTool_0.CAMShapeParam.CommonCutObjects);
+            return IsContourLargeEnough(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer!) && AreAllLargeEnough(camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects) && AreAllLargeEnough(camshapeTool_0.CAMShapeParam.OpenShapes) && AreAllLargeEnough(camshapeTool_0.CAMShapeParam.MarkingShapes) && AreObjectsLargeEnough(camshapeTool_0.CAMShapeParam.CommonCutObjects);
         }
 
-        private bool AreAllLargeEnough(List<CloseShapeTool> list_2)
+        private static bool AreAllLargeEnough(List<CloseShapeTool> list_2)
         {
             if (list_2.IsNullOrEmpty())
             {
@@ -1667,12 +1660,12 @@ namespace SteelsCAM.Desktop
             return true;
         }
 
-        private bool IsContourLargeEnough(CloseShapeTool closeShapeTool_0)
+        private static bool IsContourLargeEnough(CloseShapeTool closeShapeTool_0)
         {
             return AreObjectsLargeEnough(closeShapeTool_0.CloseShapeParam.DrawingObjects);
         }
 
-        private bool AreObjectsLargeEnough(List<IDrawObject> list_2)
+        private static bool AreObjectsLargeEnough(List<IDrawObject> list_2)
         {
             bool bool_0 = true;
             if (list_2.IsNullOrEmpty())
@@ -1694,7 +1687,7 @@ namespace SteelsCAM.Desktop
         private static bool IsObjectLargeEnough(IDrawObject idrawObject_0)
         {
             return idrawObject_0.ObjectType == CommonEnums.EShape.PolyLine
-                ? ArePolylineSegmentsLargeEnough(idrawObject_0 as PolyLineTool)
+                ? ArePolylineSegmentsLargeEnough((idrawObject_0 as PolyLineTool)!)
                 : IsAboveMinimumLength(Math.Round(Utils.CalculatePerimeter(idrawObject_0), 4));
         }
 
@@ -1741,7 +1734,7 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void EditPartInCad(string path, List<IDrawObject> geometry = null)
+        private void EditPartInCad(string path, List<IDrawObject>? geometry = null)
         {
             if (geometry == null && PickPartFiles != null)
             {
@@ -1769,8 +1762,8 @@ namespace SteelsCAM.Desktop
             {
                 if (File.Exists(item.ShapeFilePath))
                 {
-                    string directoryName = Path.GetDirectoryName(item.ShapeFilePath);
-                    wPFExplorerTree1.SetSelectedFilePath(directoryName);
+                    string? directoryName = Path.GetDirectoryName(item.ShapeFilePath);
+                    wPFExplorerTree1.SetSelectedFilePath(directoryName!);
                     break;
                 }
             }
@@ -1787,15 +1780,15 @@ namespace SteelsCAM.Desktop
 
         private CAMShapeTool OpenShapeFileOrNull(string string_3, out List<IDrawObject> list_2, bool bool_9 = false)
         {
-            List<IDrawObject> list_3 = null;
+            List<IDrawObject>? list_3 = null;
             Dispatcher.UIThread.Invoke(() =>
             {
                 list_3 = StaticCanvas.OpenFile(string_3);
             });
             if (list_3 == null)
             {
-                list_2 = list_3;
-                return null;
+                list_2 = list_3!;
+                return null!;
             }
             list_3 = [.. list_3.FilterIdrawObjectsForInsertTool().Where(shape => shape.ObjectType is not
                 (CommonEnums.EShape.MText or CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension))];
@@ -1808,7 +1801,7 @@ namespace SteelsCAM.Desktop
                 Data = string_3
             };
             CAMShapeTool cAMShapeTool2 = cAMShapeTool;
-            if (cAMShapeTool2 != null && cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer != null)
+            if (cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer != null)
             {
                 double toleranceValue = CurrentConfiguration.ToleranceValue;
                 double num = 0.1 * CommonConstants.MMScan;
@@ -1820,7 +1813,7 @@ namespace SteelsCAM.Desktop
                         DrawingFillColor = cAMShapeTool2.DrawingFillColor
                     };
                     CAMShapeTool cAMShapeTool4 = cAMShapeTool3;
-                    if (cAMShapeTool4 == null || cAMShapeTool4.CAMShapeParam.ClosedShapeOuterLayer == null)
+                    if (cAMShapeTool4.CAMShapeParam.ClosedShapeOuterLayer == null)
                     {
                         list_3 = CorrectCloseShapes(cAMShapeTool2.GetDrawingObjects());
                         CAMShapeTool cAMShapeTool5 = new(list_3, toleranceValue, bool_9)
@@ -1832,25 +1825,25 @@ namespace SteelsCAM.Desktop
                 }
                 return cAMShapeTool2;
             }
-            return cAMShapeTool2;
+            return cAMShapeTool2!;
         }
 
         private CAMShapeTool ReadShapeFile(string string_3, out List<IDrawObject> list_2, bool bool_9 = false)
         {
-            List<IDrawObject> list_3 = null;
+            List<IDrawObject>? list_3 = null;
             Dispatcher.UIThread.Invoke(() =>
             {
                 list_3 = StaticCanvas.OpenFile(string_3);
             });
-            return BuildShapesFromObjects(string_3, list_3, out list_2, bool_9);
+            return BuildShapesFromObjects(string_3, list_3!, out list_2, bool_9);
         }
 
-        private CAMShapeTool BuildShapesFromObjects(string string_3, List<IDrawObject> list_2, out List<IDrawObject> list_3, bool bool_9 = false, CAMShapeToolOptions camshapeToolOptions_0 = null)
+        private CAMShapeTool BuildShapesFromObjects(string string_3, List<IDrawObject> list_2, out List<IDrawObject> list_3, bool bool_9 = false, CAMShapeToolOptions? camshapeToolOptions_0 = null)
         {
             if (list_2.IsNullOrEmpty())
             {
                 list_3 = list_2;
-                return null;
+                return null!;
             }
             list_2 = [.. list_2.FilterIdrawObjectsForInsertTool().Where(shape => shape.ObjectType is not
                 (CommonEnums.EShape.MText or CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension))];
@@ -1863,7 +1856,7 @@ namespace SteelsCAM.Desktop
                 Data = string_3
             };
             CAMShapeTool cAMShapeTool2 = cAMShapeTool;
-            if (cAMShapeTool2 != null && cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer != null)
+            if (cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer != null)
             {
                 List<IDrawObject> drawingObjects = cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
                 if (ShapeHelper.GetDirection(drawingObjects) == CommonEnums.EArc3PDirection.kCCW)
@@ -1871,7 +1864,7 @@ namespace SteelsCAM.Desktop
                     ShapeHelper.ReverseShapes(ref drawingObjects);
                 }
             }
-            return cAMShapeTool2;
+            return cAMShapeTool2!;
         }
 
         private List<CAMShapeTool> BuildShapeFiles(string string_3, List<IDrawObject> list_2)
@@ -1885,17 +1878,17 @@ namespace SteelsCAM.Desktop
             for (int i = 0; i < list.Count; i++)
             {
                 CAMShapeTool camshapeTool_ = list[i];
-                string string_4 = ApplicationExtensions.GetUniqueTmpStandardPartFileNameWithPrefix(fileNameWithoutExtension).Replace(uIMessage, uIMessage2);
+                string string_4 = ApplicationExtensions.GetUniqueTmpStandardPartFileNameWithPrefix(fileNameWithoutExtension).Replace(uIMessage, uIMessage2, StringComparison.Ordinal);
                 bool flag = observableCollection_0.Any(addPartDataGrid_0 => string.Equals(Path.GetFileNameWithoutExtension(addPartDataGrid_0.FilePath), Path.GetFileNameWithoutExtension(string_4), StringComparison.Ordinal));
                 while (flag)
                 {
-                    string_4 = ApplicationExtensions.GetUniqueTmpStandardPartFileNameWithPrefix(fileNameWithoutExtension).Replace(uIMessage, uIMessage2);
+                    string_4 = ApplicationExtensions.GetUniqueTmpStandardPartFileNameWithPrefix(fileNameWithoutExtension).Replace(uIMessage, uIMessage2, StringComparison.Ordinal);
                     flag = observableCollection_0.Any(addPartDataGrid_0 => string.Equals(Path.GetFileNameWithoutExtension(addPartDataGrid_0.FilePath), Path.GetFileNameWithoutExtension(string_4), StringComparison.Ordinal));
                 }
                 if (list.Count == 1)
                 {
                     string fileName = Path.GetFileName(string_3);
-                    string_4 = Path.Combine(Path.GetDirectoryName(string_4), fileName);
+                    string_4 = Path.Combine(Path.GetDirectoryName(string_4)!, fileName);
                 }
                 camshapeTool_ = ReduceNodes(camshapeTool_);
                 List<IDrawObject> drawingObjects = camshapeTool_.GetDrawingObjects();
@@ -1972,7 +1965,7 @@ namespace SteelsCAM.Desktop
             return list != null && list.Count > 0 ? list : list_2;
         }
 
-        private async Task ShowShapeError(string path, List<IDrawObject> geometry = null)
+        private async Task ShowShapeError(string path, List<IDrawObject>? geometry = null)
         {
             if (FormClosed)
             {
@@ -2020,7 +2013,7 @@ namespace SteelsCAM.Desktop
             }
 
             viewDisposed = true;
-            _Canvas = null;
+            TargetCanvas = null;
             wPFExplorerTree1.CancelRequested -= Cancel;
             wPFExplorerTree1.FileExplorer.OnFileDoubleClick -= AddSelectedFile;
             wPFExplorerTree1.FileExplorer.OnMultipleFilesSelected -= AddSelectedFiles;
@@ -2046,16 +2039,21 @@ namespace SteelsCAM.Desktop
                     item?.Dispose();
                 }
             }
-            observableCollection_0 = null;
-            NestingShapeGroupList = null;
-            LstCAMShapes = null;
-            list_1 = null;
+            observableCollection_0 = null!;
+            NestingShapeGroupList = null!;
+            LstCAMShapes = null!;
+            list_1 = null!;
         }
 
         private void OpenNestFileButton_Click(object? sender, RoutedEventArgs e)
         {
             NestingType = CommonEnums.NestingAlgorithm.OpenNestFile;
             Finish();
+        }
+
+        private void CancelDxfImport()
+        {
+            dxfImportCancellation?.Cancel();
         }
     }
 }

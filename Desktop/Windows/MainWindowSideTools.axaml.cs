@@ -7,7 +7,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal sealed partial class MainWindowSideTools : UserControl
     {
@@ -15,14 +15,14 @@ namespace SteelsCAM.Desktop
         private readonly (CommandToolButton Tool, Panel Origin, int Index, ContentControl Slot)[] bottomCommands;
         private readonly List<CommandToolButton> commands = [];
         private readonly Dictionary<CommandToolButton, CommandToolButton> commandMenus = [];
-        private CommandToolButton selectedCommand;
+        private CommandToolButton? selectedCommand;
         private bool phone;
         private bool desktop = true;
         private bool desktopCompact;
         private bool tabletCompact = true;
         private bool applyingLayout;
 
-        internal Func<CommandToolButton, bool> RepeatedCommandHandler { get; set; }
+        internal Func<CommandToolButton, bool>? RepeatedCommandHandler { get; set; }
 
         public MainWindowSideTools()
         {
@@ -70,7 +70,7 @@ namespace SteelsCAM.Desktop
             };
             foreach (CommandToolButton menu in menus)
             {
-                menu.Flyout.PropertyChanged += (_, args) =>
+                menu.Flyout!.PropertyChanged += (_, args) =>
                 {
                     if (args.Property == FlyoutBase.IsOpenProperty && menu.Flyout.IsOpen)
                     {
@@ -80,11 +80,11 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        internal event EventHandler MenuOpened;
-        internal event EventHandler UpdateRequested;
-        internal event EventHandler ReportErrorRequested;
-        internal event EventHandler AboutRequested;
-        internal event Action<string> ThemeSelected;
+        internal event EventHandler? MenuOpened;
+        internal event EventHandler? UpdateRequested;
+        internal event EventHandler? ReportErrorRequested;
+        internal event EventHandler? AboutRequested;
+        internal event Action<string>? ThemeSelected;
 
         internal void BindCommand(CommandToolButton button, Action<object> action, bool closeMenus = true)
         {
@@ -101,7 +101,7 @@ namespace SteelsCAM.Desktop
                     CloseMenus();
                 }
 
-                action(sender);
+                action(sender!);
             };
             button.IsCheckedChanged += (_, _) =>
             {
@@ -110,7 +110,7 @@ namespace SteelsCAM.Desktop
                     return;
                 }
 
-                CommandToolButton previous = selectedCommand;
+                CommandToolButton? previous = selectedCommand;
                 selectedCommand = button;
                 if (previous != null)
                 {
@@ -123,8 +123,8 @@ namespace SteelsCAM.Desktop
 
         private static void SetActionText(CommandToolButton button, string key)
         {
-            string text = Localization.LocalizedText.Get(key);
-            button.Header = text;
+            string? text = Localization.LocalizedText.Get(key);
+            button.Header = text!;
             Avalonia.Automation.AutomationProperties.SetName(button, text);
         }
 
@@ -200,8 +200,8 @@ namespace SteelsCAM.Desktop
 
         private static (CommandToolButton, Panel, int, ContentControl) RememberPlacement(CommandToolButton tool, ContentControl slot)
         {
-            Panel parent = (Panel)tool.Parent;
-            return (tool, parent, parent.Children.IndexOf(tool), slot);
+            Panel? parent = (Panel)tool.Parent!;
+            return (tool, parent, parent!.Children.IndexOf(tool), slot);
         }
 
         private void MoveBottomCommands()
@@ -258,20 +258,20 @@ namespace SteelsCAM.Desktop
 
         private void BottomTheme_Click(object? sender, RoutedEventArgs e)
         {
-            ThemeSelected?.Invoke((string)((Control)sender).Tag);
+            ThemeSelected?.Invoke((string)((Control)sender!).Tag!);
         }
 
         internal void CloseMenus()
         {
             foreach (CommandToolButton menu in menus)
             {
-                menu.Flyout.Hide();
+                menu.Flyout!.Hide();
             }
         }
 
         private void SetMenuActive(CommandToolButton command, bool active)
         {
-            if (commandMenus.TryGetValue(command, out CommandToolButton menu))
+            if (commandMenus.TryGetValue(command, out CommandToolButton? menu))
             {
                 menu.SetActive(active);
             }
@@ -313,8 +313,8 @@ namespace SteelsCAM.Desktop
             SetCurrentValue(IsActiveProperty, active);
         }
 
-        public string HeaderResourceKey { get; set; }
-        public string GroupName { get; set; }
+        public string HeaderResourceKey { get; set; } = null!;
+        public string GroupName { get; set; } = null!;
         public bool IsMomentary { get; set; }
         internal bool SkipCheckAfterClick { get; set; }
 

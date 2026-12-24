@@ -1,6 +1,6 @@
 using Avalonia.Controls;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal sealed partial class MainWindowLayout : UserControl
     {

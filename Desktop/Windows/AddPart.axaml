@@ -2,8 +2,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:parts="using:SteelsCAM.CadCam.CAM.DrawingDialogs" xmlns:parts2="using:SteelsCAM.CadCam.Shared.DrawingDialogs"
         xmlns:input="using:SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls"
-        xmlns:local="using:SteelsCAM.Desktop"
-        x:Class="SteelsCAM.Desktop.AddPart"
+        xmlns:local="using:SteelsCAM.Desktop.Windows"
+        x:Class="SteelsCAM.Desktop.Windows.AddPart"
         Loaded="AddPart_Loaded" SizeChanged="PartWindow_SizeChanged">
   <UserControl.Styles>
     <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />

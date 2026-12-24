@@ -17,7 +17,7 @@
     <ProjectReference Include="..\Data\SteelsCAM.Data.csproj" />
   </ItemGroup>
   <PropertyGroup>
-    <StartupObject>SteelsCAM.Desktop.App</StartupObject>
+    <StartupObject>SteelsCAM.Desktop.Windows.App</StartupObject>
     <ApplicationIcon>..\Assets\Icons\Product\app.ico</ApplicationIcon>
     <RuntimeAssetsDir>$(MSBuildThisFileDirectory)..\RuntimeAssets\</RuntimeAssetsDir>
   </PropertyGroup>

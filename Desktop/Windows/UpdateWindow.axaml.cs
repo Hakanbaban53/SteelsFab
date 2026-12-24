@@ -2,7 +2,7 @@ using SteelsCAM.CadCam.Shared.Core;
 using Avalonia.Controls;
 using SteelsCAM.Data;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal partial class UpdateWindow : Window
     {

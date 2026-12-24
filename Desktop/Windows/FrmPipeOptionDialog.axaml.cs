@@ -8,19 +8,13 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal partial class FrmPipeOptionDialog : Window
     {
         private readonly List<EventHandler> list_0 = [];
 
-        [field: CompilerGenerated]
-        public CamCanvas CamCanvas
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CamCanvas CamCanvas { get; set; } = null!;
 
         [field: CompilerGenerated]
         public Mode DialogMode

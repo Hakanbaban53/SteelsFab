@@ -10,16 +10,16 @@ using SteelsCAM.Localization;
 using SteelsCAM.Data;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal partial class MyGallery : Window
     {
         private readonly string galleryPath;
-        private UcGalleryPart selectedPanel;
+        private UcGalleryPart? selectedPanel;
 
         public bool IsPerformOperation { get; private set; }
         public CommonEnums.EMyGalleryMode MyGalleryMode { get; }
-        public string MyGalleryFileName { get; private set; }
+        public string MyGalleryFileName { get; private set; } = null!;
         public List<string> SelectedShapesFileNames { get; } = [];
 
         public MyGallery() : this(CommonEnums.EMyGalleryMode.OPEN)
@@ -79,7 +79,7 @@ namespace SteelsCAM.Desktop
 
         private void GalleryPartPressed(object? sender, PointerPressedEventArgs e)
         {
-            UcGalleryPart panel = (UcGalleryPart)sender;
+            UcGalleryPart? panel = (UcGalleryPart)sender!;
             if (!e.GetCurrentPoint(panel).Properties.IsLeftButtonPressed)
             {
                 return;
@@ -87,13 +87,13 @@ namespace SteelsCAM.Desktop
 
             if (e.ClickCount == 2 && MyGalleryMode != CommonEnums.EMyGalleryMode.SAVE)
             {
-                ChooseGalleryPart(panel);
+                ChooseGalleryPart(panel!);
                 return;
             }
 
             if (MyGalleryMode == CommonEnums.EMyGalleryMode.OpenFromCAM)
             {
-                bool selected = !SelectedShapesFileNames.Remove(panel.FilePath);
+                bool selected = !SelectedShapesFileNames.Remove(panel!.FilePath);
                 if (selected)
                 {
                     SelectedShapesFileNames.Add(panel.FilePath);
@@ -104,8 +104,8 @@ namespace SteelsCAM.Desktop
             }
 
             selectedPanel?.SetSelected(false);
-            selectedPanel = panel;
-            panel.SetSelected(true);
+            selectedPanel = panel!;
+            panel!.SetSelected(true);
             MyGalleryFileName = panel.FilePath;
             if (MyGalleryMode == CommonEnums.EMyGalleryMode.SAVE)
             {
@@ -153,7 +153,7 @@ namespace SteelsCAM.Desktop
 
         private void SaveGalleryFile()
         {
-            string fileName = txtFileName.Text;
+            string? fileName = txtFileName.Text;
             if (string.IsNullOrWhiteSpace(fileName))
             {
                 ShowValidation("ENTER_FILE_NAME");
@@ -162,7 +162,7 @@ namespace SteelsCAM.Desktop
 
             string extension = Path.GetExtension(fileName);
             string galleryExtension = CommonFunction.GetUIMessage("CCA_FILE_EXT");
-            if (fileName.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || fileName.Contains('/') || fileName.Contains('\\')
+            if (fileName.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || fileName.Contains('/', StringComparison.Ordinal) || fileName.Contains('\\', StringComparison.Ordinal)
                 || (extension.Length > 0 && !string.Equals(extension, galleryExtension, StringComparison.OrdinalIgnoreCase)))
             {
                 ShowValidation("FILE_FORMAT");

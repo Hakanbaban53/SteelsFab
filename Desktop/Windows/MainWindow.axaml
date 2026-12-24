@@ -1,8 +1,8 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:local="using:SteelsCAM.Desktop"
+        xmlns:local="using:SteelsCAM.Desktop.Windows"
         xmlns:product="using:SteelsCAM.Data"
-        x:Class="SteelsCAM.Desktop.MainWindow" x:Name="MainWindow1"
+        x:Class="SteelsCAM.Desktop.Windows.MainWindow" x:Name="MainWindow1"
         Width="800" Height="600" WindowState="Maximized"
         Title="{x:Static product:ProductIdentity.Name}" Icon="avares://SteelsCAM/Assets/app.ico"
         Background="{DynamicResource ThemeWindow}" UseLayoutRounding="True">

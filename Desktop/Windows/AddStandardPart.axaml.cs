@@ -21,20 +21,20 @@ using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using SteelsCAM.Data;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal partial class AddStandardPart : UserControl, IDisposable
     {
-        internal string Title => (string)Resources["AddStandardPart"];
-        internal string AddedPartPath { get; private set; }
-        internal event Action Finished;
-        internal Func<string, string, MessageBoxButtons, MessageBoxIcon, Task> ShowMessage { get; set; }
+        internal string Title => (string)Resources["AddStandardPart"]!;
+        internal string? AddedPartPath { get; private set; }
+        internal event Action? Finished;
+        internal Func<string, string, MessageBoxButtons, MessageBoxIcon, Task> ShowMessage { get; set; } = null!;
 
-        private readonly string string_0;
-        private StandardPartLibHelper.PartLibShape SelectedPart { get; }
-        private List<IDrawObject> previewShapes;
-        private Bitmap preview;
-        private Bitmap diagram;
+        private readonly string string_0 = null!;
+        private StandardPartLibHelper.PartLibShape? SelectedPart { get; }
+        private List<IDrawObject>? previewShapes;
+        private Bitmap? preview;
+        private Bitmap? diagram;
 
         public AddStandardPart()
         {
@@ -48,22 +48,22 @@ namespace SteelsCAM.Desktop
         public AddStandardPart(string file) : this()
         {
             string_0 = file;
-            SelectedPart = StandardPartLibHelper.DeserializePart(file);
+            SelectedPart = StandardPartLibHelper.DeserializePart(file)!;
             string directory = ApplicationPaths.StandardPartImagesDirectory;
             if (!Directory.Exists(directory))
             {
                 return;
             }
 
-            string path = Directory.EnumerateFiles(directory).FirstOrDefault(candidate =>
+            string? path = Directory.EnumerateFiles(directory).FirstOrDefault(candidate =>
                 string.Equals(Path.GetFileNameWithoutExtension(candidate), Path.GetFileNameWithoutExtension(file),
                     StringComparison.OrdinalIgnoreCase));
-            ShowDiagram(path);
+            ShowDiagram(path!);
         }
 
         private void CreateDimensionFields()
         {
-            for (int i = 0; i < SelectedPart.Inputs.Count; i++)
+            for (int i = 0; i < SelectedPart!.Inputs.Count; i++)
             {
                 StandardPartLibHelper.PartLibShapeInput input = SelectedPart.Inputs[i];
                 TextBox field = new() { Text = input.InputValue, Tag = input };
@@ -77,9 +77,9 @@ namespace SteelsCAM.Desktop
                 field.TextChanged += ShapeInputChanged;
                 field.AddHandler(TextInputEvent, RejectNonNumericText, RoutingStrategies.Tunnel);
                 field.LostFocus += FillEmptyWithZero;
-                string key = input.InputName.ToLowerInvariant();
-                string caption = Resources.TryGetResource(key, ActualThemeVariant, out object resource)
-                    ? (string)resource : input.InputName.ToUpperInvariant();
+                string key = new([.. input.InputName.Select(char.ToLowerInvariant)]);
+                string? caption = Resources.TryGetResource(key, ActualThemeVariant, out object? resource)
+                    ? (string)resource! : input.InputName.ToUpperInvariant();
                 Label label = new()
                 {
                     Content = new TextBlock { Text = caption, TextWrapping = TextWrapping.Wrap },
@@ -125,15 +125,15 @@ namespace SteelsCAM.Desktop
 
         private void ShapeInputChanged(object? sender, TextChangedEventArgs e)
         {
-            TextBox field = (TextBox)sender;
-            if (string.IsNullOrWhiteSpace(field.Text))
+            TextBox? field = (TextBox)sender!;
+            if (string.IsNullOrWhiteSpace(field!.Text))
             {
                 return;
             }
 
-            StandardPartLibHelper.PartLibShapeInput input = (StandardPartLibHelper.PartLibShapeInput)field.Tag;
-            input.InputValue = field.Text;
-            ShowPreviewShapes(StandardPartLibHelper.GetCamShapeOfPartLibShape(SelectedPart));
+            StandardPartLibHelper.PartLibShapeInput? input = (StandardPartLibHelper.PartLibShapeInput)field.Tag!;
+            input!.InputValue = field.Text;
+            ShowPreviewShapes(StandardPartLibHelper.GetCamShapeOfPartLibShape(SelectedPart!));
         }
 
         private void ShowPreviewShapes(List<IDrawObject> shapes)
@@ -174,13 +174,13 @@ namespace SteelsCAM.Desktop
             }
 
             if (previewShapes.Count == 1 && previewShapes[0] is CAMShapeTool part &&
-                this.TryFindResource("ThemeAccentFill", out object fill) && fill is ISolidColorBrush brush)
+                this.TryFindResource("ThemeAccentFill", out object? fill) && fill is ISolidColorBrush brush)
             {
                 part.DrawingFillColor = brush.Color.ToString();
             }
 
             double scaling = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
-            RenderTargetBitmap image = CanvasObjectDrawing.RenderPreview(previewShapes, (int)(PreviewViewport.Bounds.Width * scaling),
+            RenderTargetBitmap? image = CanvasObjectDrawing.RenderPreview(previewShapes, (int)(PreviewViewport.Bounds.Width * scaling),
                 (int)(PreviewViewport.Bounds.Height * scaling), screen: true);
             imgPart.Source = image;
             preview?.Dispose();
@@ -188,7 +188,7 @@ namespace SteelsCAM.Desktop
             NoDataMessage.IsVisible = image == null;
         }
 
-        internal void DisposeResources()
+        public void Dispose()
         {
             imgPart.Source = null;
             imgShape.Source = null;
@@ -249,11 +249,6 @@ namespace SteelsCAM.Desktop
 
             CreateDimensionFields();
             ShowPreviewShapes(StandardPartLibHelper.GetCamShapeOfPartLibShape(SelectedPart));
-        }
-
-        public void Dispose()
-        {
-            throw new NotImplementedException();
         }
     }
 }

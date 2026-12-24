@@ -1,4 +1,3 @@
-using SteelsCAM.Pipe.Geometry;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,7 +7,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Data;
 using Avalonia.LogicalTree;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal sealed partial class MainWindowTopTools : UserControl
     {
@@ -20,7 +19,7 @@ namespace SteelsCAM.Desktop
         private bool phone;
         private bool isCam;
 
-        internal Func<CommandToolButton, bool> RepeatedCommandHandler { get; set; }
+        internal Func<CommandToolButton, bool>? RepeatedCommandHandler { get; set; }
 
         public MainWindowTopTools()
         {
@@ -34,8 +33,8 @@ namespace SteelsCAM.Desktop
             ];
             foreach (CommandToolButton menu in menus)
             {
-                Flyout flyout = (Flyout)menu.Flyout;
-                flyout.Content = new ScrollViewer
+                Flyout? flyout = (Flyout)menu.Flyout!;
+                flyout!.Content = new ScrollViewer
                 {
                     Content = flyout.Content,
                     HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
@@ -48,7 +47,7 @@ namespace SteelsCAM.Desktop
                         commandMenus[command] = menu;
                     }
                 }
-                menu.Flyout.PropertyChanged += (_, args) =>
+                menu.Flyout!.PropertyChanged += (_, args) =>
                 {
                     if (args.Property == FlyoutBase.IsOpenProperty && menu.Flyout.IsOpen)
                     {
@@ -59,7 +58,7 @@ namespace SteelsCAM.Desktop
             TopToolsPopup.Opened += (_, _) => MenuOpened?.Invoke(TopToolsPopup, EventArgs.Empty);
         }
 
-        internal event EventHandler MenuOpened;
+        internal event EventHandler? MenuOpened;
 
         internal void BindCommand(CommandToolButton button, Action<object> action)
         {
@@ -72,7 +71,7 @@ namespace SteelsCAM.Desktop
                     return;
                 }
                 CloseMenus();
-                action(sender);
+                action(sender!);
             };
             if (string.IsNullOrEmpty(button.GroupName))
             {
@@ -86,7 +85,7 @@ namespace SteelsCAM.Desktop
                     return;
                 }
 
-                if (selectedCommands.TryGetValue(button.GroupName, out CommandToolButton previous) && previous != button)
+                if (selectedCommands.TryGetValue(button.GroupName, out CommandToolButton? previous) && previous != button)
                 {
                     previous.IsChecked = false;
                     SetMenuActive(previous, false);
@@ -98,7 +97,7 @@ namespace SteelsCAM.Desktop
 
         internal void ClearSelection(bool cad)
         {
-            if (selectedCommands.Remove(cad ? "CAD" : "CAM", out CommandToolButton selected))
+            if (selectedCommands.Remove(cad ? "CAD" : "CAM", out CommandToolButton? selected))
             {
                 selected.IsChecked = false;
                 SetMenuActive(selected, false);
@@ -123,9 +122,9 @@ namespace SteelsCAM.Desktop
             BevelCommands.MaxWidth = Math.Max(1, Math.Min(menuWidth, cutDetailsMenuWidth) - 16);
             foreach (CommandToolButton menu in menus)
             {
-                Flyout flyout = (Flyout)menu.Flyout;
-                ScrollViewer scroll = (ScrollViewer)flyout.Content;
-                scroll.MaxHeight = isDesktop ? double.PositiveInfinity : TopToolsScroll.MaxHeight;
+                Flyout? flyout = (Flyout)menu.Flyout!;
+                ScrollViewer? scroll = (ScrollViewer)flyout!.Content!;
+                scroll!.MaxHeight = isDesktop ? double.PositiveInfinity : TopToolsScroll.MaxHeight;
                 scroll.MaxWidth = isDesktop ? double.PositiveInfinity
                     : menu == btnLoops || menu == btnBevelOperations ? Math.Min(menuWidth, cutDetailsMenuWidth) : menuWidth;
                 flyout.OverlayDismissEventPassThrough = isDesktop;
@@ -162,7 +161,7 @@ namespace SteelsCAM.Desktop
         {
             for (int i = menus.Length - 1; i >= 0; i--)
             {
-                menus[i].Flyout.Hide();
+                menus[i].Flyout!.Hide();
             }
 
             TopToolsPopup.IsOpen = false;
@@ -170,7 +169,7 @@ namespace SteelsCAM.Desktop
 
         private void SetMenuActive(CommandToolButton command, bool active)
         {
-            if (commandMenus.TryGetValue(command, out CommandToolButton menu))
+            if (commandMenus.TryGetValue(command, out CommandToolButton? menu))
             {
                 menu.SetActive(active);
             }
@@ -239,7 +238,7 @@ namespace SteelsCAM.Desktop
             });
             shortcut.Click += (_, _) =>
             {
-                bool open = !menu.Flyout.IsOpen;
+                bool open = !menu.Flyout!.IsOpen;
                 CloseMenus();
                 if (open)
                 {
@@ -250,7 +249,7 @@ namespace SteelsCAM.Desktop
 
         private CommandToolButton AddTouchButton(string label, string icon)
         {
-            string header = Resources.TryGetResource(label, ActualThemeVariant, out object resource)
+            string? header = Resources.TryGetResource(label, ActualThemeVariant, out object? resource)
                 ? resource as string ?? label
                 : label;
             CommandToolButton button = new()

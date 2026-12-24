@@ -1,8 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="using:SteelsCAM.Desktop"
+             xmlns:local="using:SteelsCAM.Desktop.Windows"
              xmlns:icons="clr-namespace:SteelsCAM.Appearance;assembly=SteelsCAM.CadCam"
-             x:Class="SteelsCAM.Desktop.MainWindowRibbon"
+             x:Class="SteelsCAM.Desktop.Windows.MainWindowRibbon"
              Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
   <UserControl.Resources>
     <StreamGeometry x:Key="AppearanceSystemGlyph">M 3,3 H 15 Q 16,3 16,4 V 11 Q 16,12 15,12 H 3 Q 2,12 2,11 V 4 Q 2,3 3,3 Z M 9,12 V 15 M 6,15 H 12</StreamGeometry>

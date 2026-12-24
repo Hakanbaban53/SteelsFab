@@ -7,12 +7,12 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using SteelsCAM.Data;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal partial class AboutContent : UserControl
     {
-        internal event Action Finished;
-        internal string Title => (string)Resources["AboutSteelsCAM"];
+        internal event Action? Finished;
+        internal string Title => (string)Resources["AboutSteelsCAM"]!;
 
         public AboutContent()
         {

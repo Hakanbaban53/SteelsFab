@@ -4,7 +4,7 @@ using SteelsCAM.CadCam.Shared.Controls.RulerControl;
 using Avalonia.Automation;
 using Avalonia.Controls;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal sealed partial class DrawingWorkspaceSurface : UserControl
     {

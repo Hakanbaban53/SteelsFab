@@ -1,6 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Class="SteelsCAM.Desktop.MaterialManagementWindow" x:ClassModifier="internal"
+        x:Class="SteelsCAM.Desktop.Windows.MaterialManagementWindow" x:ClassModifier="internal"
         Height="740" Width="1200" MinHeight="300" MinWidth="344" Classes="fit-work-area"
         Icon="avares://SteelsCAM.CadCam/Assets/app.ico" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" />

@@ -1,4 +1,4 @@
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal enum StandardPartWindowMode
     {

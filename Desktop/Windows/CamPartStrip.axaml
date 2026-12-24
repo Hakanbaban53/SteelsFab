@@ -1,4 +1,4 @@
-<UserControl x:Class="SteelsCAM.Desktop.CamPartStrip"
+<UserControl x:Class="SteelsCAM.Desktop.Windows.CamPartStrip"
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:cards="using:SteelsCAM.CadCam.CAM.DrawingDialogs" UseLayoutRounding="True">
   <Grid Background="{DynamicResource ThemeSurface}">

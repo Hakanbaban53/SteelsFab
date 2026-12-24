@@ -17,9 +17,9 @@ using DrawingKey = Avalonia.Input.Key;
 using DrawingModifiers = Avalonia.Input.KeyModifiers;
 using SteelsCAM.CadCam.Shared.Core;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
-    public partial class MainWorkspace
+    internal sealed partial class MainWorkspace
     {
         public bool IsCompactBottomPanel { get; private set; }
         public bool IsNarrowBottomPanel { get; private set; }
@@ -31,11 +31,11 @@ namespace SteelsCAM.Desktop
         private bool wideCamPanelExpanded = true;
         private bool constrainedCamPanelExpanded;
         private bool camPanelConstrained;
-        private DrawingStatusBar drawingStatusBar;
-        private CamWorkspacePanel camWorkspacePanel;
-        private CamPartStrip camPartStrip;
-        private CamSheetStrip camSheetStrip;
-        private Avalonia.Controls.StackPanel pnlMultiSheet;
+        private DrawingStatusBar? drawingStatusBar;
+        private CamWorkspacePanel? camWorkspacePanel;
+        private CamPartStrip? camPartStrip;
+        private CamSheetStrip? camSheetStrip;
+        private Avalonia.Controls.StackPanel? pnlMultiSheet;
 
         private void InitializeCamWorkspacePanel()
         {
@@ -90,13 +90,13 @@ namespace SteelsCAM.Desktop
                     return [];
                 }
 
-                List<string> paths = [.. files.Select(file => file.TryGetLocalPath())];
+                List<string> paths = [.. files.Select(file => file.TryGetLocalPath()!)];
                 return CurrentAppMode == CommonEnums.EApplicationMode.CAM
                     ? !IsCamBusy && paths.All(path => File.Exists(path) &&
                         FileManager.HasSupportedExtension(path, AddPart.SupportedPartFileTypes())) ? paths : []
                     : paths.Count == 1 && File.Exists(paths[0]) &&
-                    (GCodeProgram.IsProgramExtension(paths[0]) || Path.GetExtension(paths[0]).ToLowerInvariant()
-                        is ".dxf" or ".jpeg" or ".jpg" or ".gif" or ".png" or ".bmp")
+                    (GCodeProgram.IsProgramExtension(paths[0]) || Path.GetExtension(paths[0]).ToUpperInvariant()
+                        is ".DXF" or ".JPEG" or ".JPG" or ".GIF" or ".PNG" or ".BMP")
                     ? paths : [];
             }
 
@@ -146,7 +146,7 @@ namespace SteelsCAM.Desktop
 
         private void RefreshCamWorkspaceResources()
         {
-            DialogHelper.ApplyThemeResources(camWorkspacePanel);
+            DialogHelper.ApplyThemeResources(camWorkspacePanel!);
             foreach (string key in new[] {
                 "Parts", "Sheets", "CuttingStrategy", "PipeCuttingDirection", "CamPanelShow", "CamPanelHide", "AddPart",
                 "CamSortParts", "CamSortShort", "PartSpacing", "CamPartSpacingInvalid", "AddSheet", "CamSheetActions",
@@ -157,10 +157,10 @@ namespace SteelsCAM.Desktop
             {
                 if (TryFindText(key) is string label)
                 {
-                    camWorkspacePanel.Resources[key] = label;
+                    camWorkspacePanel!.Resources[key] = label;
                 }
             }
-            camWorkspacePanel.Resources["CamPanelUnit"] = CamPanelUnit;
+            camWorkspacePanel!.Resources["CamPanelUnit"] = CamPanelUnit;
             RefreshCamSheetActionCaptions();
         }
 
@@ -178,13 +178,13 @@ namespace SteelsCAM.Desktop
         private void InitializeStatusBar()
         {
             drawingStatusBar = drawingSurface.StatusBar;
-            drawingStatusBar.CancelRequested += (_, _) => CancelCommand(this, null);
-            drawingStatusBar.SnapToggleRequested += (_, _) => ToggleSnapPoints(this, null);
+            drawingStatusBar.CancelRequested += (_, _) => CancelCommand(this, null!);
+            drawingStatusBar.SnapToggleRequested += (_, _) => ToggleSnapPoints(this, null!);
             drawingStatusBar.OrthogonalToggleRequested += (_, _) => ToggleOrthogonalMode();
             drawingStatusBar.TrackingToggleRequested += (_, _) => ToggleTrackingMode();
             drawingStatusBar.ConnectZoomButtons(
-                () => StatusZoomWindow_Click(this, null), () => StatusFitToWindow_Click(this, null),
-                () => ZoomWindowZoomOutButton_Click(this, null), () => ZoomWindowZoomInButton_Click(this, null));
+                () => StatusZoomWindow_Click(this, null!), () => StatusFitToWindow_Click(this, null!),
+                () => ZoomWindowZoomOutButton_Click(this, null!), () => ZoomWindowZoomInButton_Click(this, null!));
         }
 
         private void ToggleOrthogonalMode()
@@ -208,20 +208,20 @@ namespace SteelsCAM.Desktop
 
         private void RefreshStatusBarResources()
         {
-            DialogHelper.ApplyLocalizedResources(drawingStatusBar, "ucoptiondialog");
-            DialogHelper.ApplyThemeResources(drawingStatusBar);
+            DialogHelper.ApplyLocalizedResources(drawingStatusBar!, "ucoptiondialog");
+            DialogHelper.ApplyThemeResources(drawingStatusBar!);
             foreach (string key in new[] { "ZoomWindow", "FitToWindow", "ZoomOut", "ZoomIn" })
             {
                 if (TryFindText(key) is string label)
                 {
-                    drawingStatusBar.Resources[key] = label;
+                    drawingStatusBar!.Resources[key] = label;
                 }
             }
         }
 
         private void UpdateStatusMessage(string text)
         {
-            drawingStatusBar.SetOperationStatus(text);
+            drawingStatusBar!.SetOperationStatus(text);
             UpdateCommandCancellation();
             UpdateInteractionModes();
         }
@@ -236,7 +236,7 @@ namespace SteelsCAM.Desktop
             CommonCanvas canvas = CurrentAppMode == CommonEnums.EApplicationMode.CAD
                 ? cadCanvas
                 : camCanvas;
-            SnapPointSettings snapSettings = canvas?.ConfigurationSettings?.SnapPointSettings;
+            SnapPointSettings? snapSettings = canvas?.ConfigurationSettings?.SnapPointSettings;
             drawingStatusBar.SetInteractionModes(
                 snapSettings?.SnapPointEnable == true,
                 canvas?.CanDrawStraight == true,
@@ -315,7 +315,7 @@ namespace SteelsCAM.Desktop
             DrawingCanvasControl canvas = CurrentAppMode == CommonEnums.EApplicationMode.CAD
                 ? cadCanvasDx : camCanvasDx;
             double scale = canvas?.GetZoomValue() ?? 1.0;
-            drawingStatusBar.SetZoomText((scale * 100).ToString("0.##", CultureInfo.CurrentUICulture) + "%");
+            drawingStatusBar.SetZoomText((scale * 100).ToString("0.##", CultureInfo.CurrentUICulture.NumberFormat) + "%");
         }
     }
 }

@@ -1,6 +1,6 @@
 using System;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal static class MemoryManager
     {

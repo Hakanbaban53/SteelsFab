@@ -5,11 +5,11 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal partial class CommonCutSelection : UserControl
     {
-        internal event Action Finished;
+        internal event Action? Finished;
         internal CommonEnums.CommonCutType SelectedCommonCutType { get; private set; } = CommonEnums.CommonCutType.None;
 
         public CommonCutSelection()

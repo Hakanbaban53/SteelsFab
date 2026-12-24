@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using System;
 using System.Diagnostics;
 using System.Threading.Tasks;
@@ -6,7 +7,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal sealed partial class MainWindowRibbon : UserControl
     {
@@ -24,10 +25,10 @@ namespace SteelsCAM.Desktop
             };
         }
 
-        internal event EventHandler SelectedTabChanged;
-        internal event EventHandler VisibilityChanged;
-        internal event EventHandler UpdateRequested;
-        internal event Action<string> ThemeSelected;
+        internal event EventHandler? SelectedTabChanged;
+        internal event EventHandler? VisibilityChanged;
+        internal event EventHandler? UpdateRequested;
+        internal event Action<string>? ThemeSelected;
 
         internal int SelectedTabIndex
         {
@@ -68,7 +69,7 @@ namespace SteelsCAM.Desktop
         {
             try
             {
-                TopLevel topLevel = TopLevel.GetTopLevel(this);
+                TopLevel? topLevel = TopLevel.GetTopLevel(this);
                 if (topLevel?.Launcher is { } launcher && await launcher.LaunchUriAsync(new Uri(url)).ConfigureAwait(true))
                 {
                     return;
@@ -76,10 +77,10 @@ namespace SteelsCAM.Desktop
 
                 if (!OperatingSystem.IsAndroid())
                 {
-                    using Process browser = Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+                    using Process? browser = Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
                 }
             }
-            catch (Exception exception)
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
                 Data.CommonHelpers.ExceptionHelper.LogError(exception);
             }
@@ -87,7 +88,7 @@ namespace SteelsCAM.Desktop
 
         private void ThemeMenu_Click(object? sender, RoutedEventArgs e)
         {
-            ThemeSelected?.Invoke((string)((MenuItem)sender).Tag);
+            ThemeSelected?.Invoke((string)((MenuItem)sender!).Tag!);
         }
 
         internal void UpdateThemeMenu(string mode)
@@ -96,16 +97,16 @@ namespace SteelsCAM.Desktop
             themeLight.IsChecked = mode == "Light";
             themeDark.IsChecked = mode == "Dark";
             string labelKey = "Appearance" + mode;
-            themeGlyph.Data = (Geometry)Resources[labelKey + "Glyph"];
-            string label = Resources[labelKey] as string;
+            themeGlyph.Data = (Geometry)Resources[labelKey + "Glyph"]!;
+            string? label = Resources[labelKey] as string;
             ToolTip.SetTip(themeMenu, $"{Resources["Appearance"]} · {label}");
             AutomationProperties.SetItemStatus(themeMenu, label);
         }
 
         internal void UpdateVisibilityTooltip()
         {
-            string label = Resources[IsMinimized ? "ShowRibbonToolTip" : "HideRibbonToolTip"] as string;
-            RibbonChevron.Data = (Geometry)Resources[IsMinimized ? "ShowRibbonGlyph" : "HideRibbonGlyph"];
+            string? label = Resources[IsMinimized ? "ShowRibbonToolTip" : "HideRibbonToolTip"] as string;
+            RibbonChevron.Data = (Geometry)Resources[IsMinimized ? "ShowRibbonGlyph" : "HideRibbonGlyph"]!;
             ToolTip.SetTip(RibbonVisibilityButton, label);
             AutomationProperties.SetName(RibbonVisibilityButton, label);
         }

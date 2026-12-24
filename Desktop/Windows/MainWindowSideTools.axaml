@@ -1,8 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="using:SteelsCAM.Desktop"
+             xmlns:local="using:SteelsCAM.Desktop.Windows"
              xmlns:icons="using:SteelsCAM.Appearance"
-             x:Class="SteelsCAM.Desktop.MainWindowSideTools">
+             x:Class="SteelsCAM.Desktop.Windows.MainWindowSideTools">
   <UserControl.Styles>
     <Style Selector="Border.tool-group">
       <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />

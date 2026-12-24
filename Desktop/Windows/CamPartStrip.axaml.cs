@@ -9,7 +9,7 @@ using Avalonia.VisualTree;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal partial class CamPartStrip : UserControl
     {
@@ -18,13 +18,13 @@ namespace SteelsCAM.Desktop
             InitializeComponent();
         }
 
-        internal event Action<IPartInfo> PartSelected;
-        internal event Action<IPartInfo> PartDeleted;
-        internal event Action<FrmEditPartQuantityDialog> EditPartRequested;
-        internal event Action<EditPartQuantityForm> EmbeddedEditPartRequested;
-        internal event Action SortRequested;
-        internal event Action<SinglePartInfo> CopyToCadRequested;
-        internal IPartInfo SelectedPart => pnlParts.SelectedItem as IPartInfo;
+        internal event Action<IPartInfo>? PartSelected;
+        internal event Action<IPartInfo>? PartDeleted;
+        internal event Action<FrmEditPartQuantityDialog>? EditPartRequested;
+        internal event Action<EditPartQuantityForm>? EmbeddedEditPartRequested;
+        internal event Action? SortRequested;
+        internal event Action<SinglePartInfo>? CopyToCadRequested;
+        internal IPartInfo SelectedPart => (pnlParts.SelectedItem as IPartInfo)!;
 
         internal void SetParts(ObservableCollection<IPartInfo> parts)
         {
@@ -52,11 +52,20 @@ namespace SteelsCAM.Desktop
             PartSelected?.Invoke(part);
         }
 
-        private void CardPartDeleted(IPartInfo part) => PartDeleted?.Invoke(part);
+        internal void CardPartDeleted(IPartInfo part)
+        {
+            PartDeleted?.Invoke(part);
+        }
 
-        private void CardPartEditRequested(FrmEditPartQuantityDialog dialog) => EditPartRequested?.Invoke(dialog);
+        internal void CardPartEditRequested(FrmEditPartQuantityDialog dialog)
+        {
+            EditPartRequested?.Invoke(dialog);
+        }
 
-        private void CardEmbeddedPartEditRequested(EditPartQuantityForm form) => EmbeddedEditPartRequested?.Invoke(form);
+        internal void CardEmbeddedPartEditRequested(EditPartQuantityForm form)
+        {
+            EmbeddedEditPartRequested?.Invoke(form);
+        }
 
         private void PartsPanel_ContextRequested(object? sender, ContextRequestedEventArgs e)
         {

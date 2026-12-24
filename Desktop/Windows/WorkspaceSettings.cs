@@ -5,14 +5,14 @@ using System;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
-    public partial class MainWorkspace
+    internal sealed partial class MainWorkspace
     {
         private async Task OpenMaterialManagement()
         {
             MaterialManagement form = new();
-            form.PresentConsumableCosts = () => OpenConsumableCosts(TopLevel.GetTopLevel(form) as Window);
+            form.PresentConsumableCosts = () => OpenConsumableCosts((TopLevel.GetTopLevel(form) as Window)!);
             try
             {
                 if (OwnerWindow is { } owner)
@@ -26,7 +26,7 @@ namespace SteelsCAM.Desktop
                     form.PresentMessage = ShowWorkspaceMessage;
                     form.UseTouchLayout();
                     await ShowWorkspaceDialog(form, form.Title, handler => form.Finished += handler,
-                        focus: null, width: 1120).ConfigureAwait(true);
+                        focus: null!, width: 1120).ConfigureAwait(true);
                 }
             }
             finally
@@ -76,7 +76,7 @@ namespace SteelsCAM.Desktop
                     warning.FocusCancel, width: 450, compact: true).ConfigureAwait(true);
                 return warning.Confirmed;
             };
-            Action finish = null;
+            Action? finish = null;
             void Close()
             {
                 finish?.Invoke();
@@ -86,7 +86,7 @@ namespace SteelsCAM.Desktop
             try
             {
                 await ShowWorkspaceDialog(options, FindText(titleKey), handler => finish = handler,
-                    null, width: autosave ? 960 : 700, titleResource: titleKey).ConfigureAwait(true);
+                    null!, width: autosave ? 960 : 700, titleResource: titleKey).ConfigureAwait(true);
                 if (!options.FinishAutosaveWorkspace())
                 {
                     options.RevertLanguageSelection();

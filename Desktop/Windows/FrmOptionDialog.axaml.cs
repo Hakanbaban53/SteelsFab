@@ -9,7 +9,7 @@ using Avalonia.Input;
 using SteelsCAM.Localization;
 using SteelsCAM.CadCam.CAM.Parts;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal partial class FrmOptionDialog : Window
     {
@@ -58,13 +58,13 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        public event EventHandler LanguageChanged;
+        public event EventHandler? LanguageChanged;
 
         public FrmOptionDialog() : this([CommonEnums.OptionDialogTabs.All])
         {
         }
 
-        public FrmOptionDialog(List<CommonEnums.OptionDialogTabs> tabs, List<IPartInfo> parts = null, bool autosave = false)
+        public FrmOptionDialog(List<CommonEnums.OptionDialogTabs> tabs, List<IPartInfo>? parts = null, bool autosave = false)
             : this(CreateOptions(tabs, parts, autosave), autosave)
         {
         }
@@ -95,7 +95,7 @@ namespace SteelsCAM.Desktop
         }
 
         internal static UcOptionDialog CreateOptions(List<CommonEnums.OptionDialogTabs> tabs,
-            List<IPartInfo> parts = null, bool autosave = false)
+            List<IPartInfo>? parts = null, bool autosave = false)
         {
             UcOptionDialog options = new();
             options.LoadTabs(tabs);

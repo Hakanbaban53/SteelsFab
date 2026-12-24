@@ -1,5 +1,5 @@
 <Styles xmlns="https://github.com/avaloniaui"
-        xmlns:local="using:SteelsCAM.Desktop"
+        xmlns:local="using:SteelsCAM.Desktop.Windows"
         xmlns:icons="using:SteelsCAM.Appearance">
     <Style Selector="FlyoutPresenter.command-menu">
       <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />

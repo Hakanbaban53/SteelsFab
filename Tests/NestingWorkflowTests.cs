@@ -10,7 +10,7 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Threading;
 using SteelsCAM.CadCam.Shared.Commands;
-using SteelsCAM.Desktop;
+using SteelsCAM.Desktop.Windows;
 using Xunit;
 
 namespace SteelsCAM.Tests

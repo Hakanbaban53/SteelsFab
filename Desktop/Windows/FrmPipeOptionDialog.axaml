@@ -1,7 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:my="using:SteelsCAM.CadCam.CAM.DrawingDialogs"
-        x:Class="SteelsCAM.Desktop.FrmPipeOptionDialog"
+        x:Class="SteelsCAM.Desktop.Windows.FrmPipeOptionDialog"
         Title="{DynamicResource Settings}" Height="600" Width="950" MinWidth="344" MinHeight="280" Classes="fit-work-area"
         Icon="avares://SteelsCAM.CadCam/Assets/app.ico"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"

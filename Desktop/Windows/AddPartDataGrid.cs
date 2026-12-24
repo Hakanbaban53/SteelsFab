@@ -5,22 +5,16 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Parts;
 
-namespace SteelsCAM.Desktop
+namespace SteelsCAM.Desktop.Windows
 {
     internal class AddPartDataGrid : INotifyPropertyChanged
     {
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
 
         [CompilerGenerated]
         private int int_0;
 
-        [field: CompilerGenerated]
-        public string ShapeName
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string ShapeName { get; set; } = null!;
 
         public int Quantity
         {
@@ -53,34 +47,22 @@ namespace SteelsCAM.Desktop
             set;
         }
 
-        [field: CompilerGenerated]
-        public List<IDrawObject> DrawingShapes
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public List<IDrawObject> DrawingShapes { get; set; } = null!;
 
         public List<IDrawObject> OffsetDrawingShapes { get; private set; } = [];
 
-        [field: CompilerGenerated]
-        public string FilePath
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string FilePath { get; set; } = null!;
 
-        internal string SourceFilePath { get; init; }
+        internal string SourceFilePath { get; init; } = null!;
 
         public string DrawingFillColor { get; set; } = ShapeHelper.TransparentColor;
 
-        public ExtraInfo Notes { get; set; }
+        public ExtraInfo Notes { get; set; } = null!;
 
         public void Dispose()
         {
-            DrawingShapes = null;
-            OffsetDrawingShapes = null;
+            DrawingShapes = null!;
+            OffsetDrawingShapes = null!;
         }
     }
 }
