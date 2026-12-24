@@ -2770,6 +2770,11 @@ namespace SteelsCAM.Desktop
             string key = cancelled ? "NESTING_CANCELED" : outOfSheet ? "SHAPE_OUT_OF_SHEET" : "NESTING_COMPLETED";
             string message = CommonFunction.GetUIMessage(key);
             camCanvas.SetStatusBarMessage(message);
+            // The status bar has one short line, which cuts off why nothing was placed.
+            if (outOfSheet && !cancelled && OwnerWindow is { } owner)
+            {
+                _ = DialogHelper.ShowOwnedMessageAsync(owner, message, null, MessageBoxButtons.Ok, MessageBoxIcon.Warning);
+            }
             Debug.WriteLine($"{message} ({elapsed.TotalSeconds:F2} s)");
         }
 
