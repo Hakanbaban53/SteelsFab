@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Runtime.CompilerServices;
@@ -9,6 +10,10 @@ namespace SteelsCAM.CadCam
     {
         [CompilerGenerated]
         private RectangleF rectangleF_0;
+
+        private DetectErrorData? detectErrorData;
+
+        private CloseShapeData? closeShapeData;
 
         [field: CompilerGenerated]
         public required string Id
@@ -50,7 +55,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public List<UnitPoint> PolyPoints
+        public List<UnitPoint>? PolyPoints
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -59,20 +64,16 @@ namespace SteelsCAM.CadCam
 
         public Collection<Quadrant> Quadrants { get; } = [];
 
-        [field: CompilerGenerated]
         public DetectErrorData DetectErrorData
         {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
+            get => detectErrorData ?? throw new UnreachableException("DetectErrorData has no value.");
+            set => detectErrorData = value;
         }
 
-        [field: CompilerGenerated]
         public CloseShapeData CloseShapeData
         {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
+            get => closeShapeData ?? throw new UnreachableException("CloseShapeData has no value.");
+            set => closeShapeData = value;
         }
     }
 }

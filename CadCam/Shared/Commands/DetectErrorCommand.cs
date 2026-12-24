@@ -6,14 +6,8 @@ using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public class DetectErrorCommand : ErrorBaseCommand
+    public class DetectErrorCommand(double tolerance, IBusyIndicator busyIndicator) : ErrorBaseCommand(tolerance, busyIndicator)
     {
-        public DetectErrorCommand(double tolerance, IBusyIndicator busyIndicator)
-        {
-            _Tolerance = tolerance;
-            _BusyIndicator = busyIndicator;
-        }
-
         public override void Execute()
         {
             if (!CanExecute())

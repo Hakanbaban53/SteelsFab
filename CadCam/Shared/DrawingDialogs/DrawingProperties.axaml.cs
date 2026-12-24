@@ -690,7 +690,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (existinglineInputParam == null)
             {
                 TextToolInputDataParameter textToolInputDataParameter = new();
-                if (selectedObjectShapeParamList.All(x => x.Text.Equals(firstObjectfromList.Text, StringComparison.Ordinal)))
+                if (selectedObjectShapeParamList.All(x => (x.Text ?? throw new UnreachableException("Text has no value.")).Equals(firstObjectfromList.Text, StringComparison.Ordinal)))
                 {
                     textToolInputDataParameter.Text = firstObjectfromList.Text;
                 }

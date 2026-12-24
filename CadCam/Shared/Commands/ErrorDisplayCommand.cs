@@ -2,7 +2,6 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -44,12 +43,12 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
         private readonly string string_9 = CommonFunction.GetUIMessage("ERRORS_ARE_HILIGHTED_PLEASE_CORRECT_ERRORS");
 
-        [field: CompilerGenerated]
+        private NestingTaskContext? errorDisplayTaskContext;
+
         public NestingTaskContext ErrorDisplayTaskContext
         {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
+            get => errorDisplayTaskContext ?? throw new UnreachableException("ErrorDisplayTaskContext has no value.");
+            set => errorDisplayTaskContext = value;
         }
 
         private void Method0()
@@ -624,7 +623,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                         {
                             flag = false;
                             IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.PolygonUsingInputDialog, new PolygonParameter(unitPoint6, ErrorToolDimension.GetToolLength(), 3));
-                            Smethod12(drawObject as PolygonTool);
+                            Smethod12((PolygonTool)drawObject);
                             CloseShapeTool closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromDrawObject(drawObject);
                             if (CAMShapeTool.CreateCAMShape(closeShapeTool_) is { } cAMShapeTool)
                             {
@@ -643,7 +642,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                         {
                             flag = false;
                             IDrawObject drawObject2 = ShapeFactory.CreateShape(CommonEnums.eShape.PolygonUsingInputDialog, new PolygonParameter(unitPoint, ErrorToolDimension.GetToolLength(), 3));
-                            Smethod12(drawObject2 as PolygonTool);
+                            Smethod12((PolygonTool)drawObject2);
                             CloseShapeTool closeShapeTool_2 = CloseShapeTool.CreateCloseShapeFromDrawObject(drawObject2);
                             if (CAMShapeTool.CreateCAMShape(closeShapeTool_2) is { } cAMShapeTool2)
                             {
@@ -1358,11 +1357,10 @@ namespace SteelsCAM.CadCam.Shared.Commands
                     }
                     else
                     {
-                        if (drawObject is not EllipseTool)
+                        if (drawObject is not EllipseTool ellipse)
                         {
                             continue;
                         }
-                        EllipseTool? ellipse = drawObject as EllipseTool;
                         List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint(ellipse, drawObject2, bool0: true, bool1: true);
                         if (intersectionPoint.Count != 0)
                         {

@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Collections.Generic;
 using Avalonia.Input;
@@ -162,7 +163,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private void DrawCrossHair(CadCanvas cadCanvas, Action<CommonEnums.eDrawingColorType> draw)
+        private void DrawCrossHair(CadCanvas? cadCanvas, Action<CommonEnums.eDrawingColorType> draw)
         {
             if (Method7(cadCanvas))
             {
@@ -171,7 +172,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private void DrawExtension(CadCanvas cadCanvas, Action<CommonEnums.eDrawingColorType> draw)
+        private void DrawExtension(CadCanvas? cadCanvas, Action<CommonEnums.eDrawingColorType> draw)
         {
             SetMouseHover(isTrue: false);
             if (!Method8(cadCanvas))
@@ -254,7 +255,7 @@ namespace SteelsCAM.CadCam
             return false;
         }
 
-        private static bool Method7(CadCanvas? wpfcadCanvas_0)
+        private static bool Method7([NotNullWhen(true)] CadCanvas? wpfcadCanvas_0)
         {
             if (wpfcadCanvas_0 == null)
             {
@@ -268,7 +269,7 @@ namespace SteelsCAM.CadCam
             return wpfcadCanvas_0.ViewPort != RectangleF.Empty && RectangleHelper.IsPointInsideRectangle(wpfcadCanvas_0.ViewPort, wpfcadCanvas_0.MousePoint);
         }
 
-        private bool Method8(CadCanvas? wpfcadCanvas_0)
+        private bool Method8([NotNullWhen(true)] CadCanvas? wpfcadCanvas_0)
         {
             if (wpfcadCanvas_0 == null)
             {

@@ -315,7 +315,7 @@ namespace SteelsCAM.CadCam.Command
                         count++;
                     }
                 }
-                else if (SheetHelper.LoadSheet(file, out SheetInfo sheet) && ReportHelper.CanReportSheet(sheet.ReplicationCount, sheet.ToolPath.Count))
+                else if (SheetHelper.LoadSheet(file, out SheetInfo? sheet) && ReportHelper.CanReportSheet(sheet.ReplicationCount, sheet.ToolPath.Count))
                 {
                     count++;
                 }

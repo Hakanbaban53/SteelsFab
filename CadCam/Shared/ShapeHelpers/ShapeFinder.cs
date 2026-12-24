@@ -170,6 +170,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return null;
             }
+            if (idrawObject_ == null)
+            {
+                throw new UnreachableException("A point on the border belongs to a shape.");
+            }
             if (func_0 != null && !func_0(camshapeTool_0, idrawObject_))
             {
                 return null;
@@ -186,7 +190,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             Class2133? @class = Smethod1(unitPoint_0, wpfcamCanvas_0, func_0);
             if (@class != null && @class.IDrawObject_0 is CloseShapeTool)
             {
-                CloseShapeTool? closeShapeTool = @class.IDrawObject_0 as CloseShapeTool;
+                CloseShapeTool closeShapeTool = (CloseShapeTool)@class.IDrawObject_0;
                 int num = Smethod8(closeShapeTool, unitPoint_0, hitWidth, func_1);
                 return num == -1 ? null : new Class2134(num, closeShapeTool, unitPoint_0, @class.CAMShapeTool_0, @class.Double_0, @class.Boolean_0);
             }
@@ -200,7 +204,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return null;
             }
-            CloseShapeTool? closeShapeTool = @class.IDrawObject_0 as CloseShapeTool;
+            CloseShapeTool closeShapeTool = (CloseShapeTool)@class.IDrawObject_0;
             double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
             int num = Smethod8(closeShapeTool, unitPoint_0, hitWidth, func_1);
             return num == -1 ? null : new Class2134(num, closeShapeTool, unitPoint_0, @class.CAMShapeTool_0, @class.Double_0, @class.Boolean_0);
@@ -212,7 +216,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 double_0 = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
             }
-            CloseShapeTool? closeShapeTool = class2133_0.IDrawObject_0 as CloseShapeTool;
+            CloseShapeTool closeShapeTool = (CloseShapeTool)class2133_0.IDrawObject_0;
             int num = Smethod8(closeShapeTool, unitPoint_0, double_0, func_0, bool_0);
             return num == -1
                 ? null
@@ -325,7 +329,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             cAMShapeTool = camshapeTool_0;
             unitPoint_0 = pointOnShapeBorder;
             bool bool_2 = int_ > -1;
-            return new Class2133(idrawObject_, unitPoint_0, cAMShapeTool, double_, bool_2, bevelCuttingType_, idrawObject_2);
+            return new Class2133(idrawObject_ ?? throw new UnreachableException("A point on the border belongs to a shape."), unitPoint_0, cAMShapeTool, double_, bool_2, bevelCuttingType_, idrawObject_2);
         }
 
         internal static List<CAMShapeTool>? Smethod12(CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0, bool bool_0 = true)

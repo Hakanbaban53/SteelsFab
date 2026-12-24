@@ -37,7 +37,7 @@ namespace SteelsCAM.CadCam
                     T legacy = readLegacy(legacyPath);
                     if (legacy != null)
                     {
-                        Dictionary<string, byte[]> changes = [];
+                        Dictionary<string, byte[]?> changes = [];
                         Collect(legacy, defaults(), "", changes);
                         Remember(legacy, path, new Snapshot(changes));
                         return legacy;
@@ -51,11 +51,11 @@ namespace SteelsCAM.CadCam
             using FileStream input = AtomicUserFile.OpenRead(path);
             OverrideDocument persisted = Read(input);
             T result = defaults();
-            foreach (KeyValuePair<string, byte[]> setting in persisted.Values.OrderBy(item => item.Key.Count(c => c == '.')))
+            foreach (KeyValuePair<string, byte[]?> setting in persisted.Values.OrderBy(item => item.Key.Count(c => c == '.')))
             {
                 Apply(result, setting.Key.Split('.'), setting.Value);
             }
-            Dictionary<string, byte[]> loaded = [];
+            Dictionary<string, byte[]?> loaded = [];
             Collect(result, defaults(), "", loaded);
             Remember(result, path, new Snapshot(persisted.Values, loaded));
             return result;
@@ -64,7 +64,7 @@ namespace SteelsCAM.CadCam
         public static void Save<T>(string legacyPath, T value, T defaults) where T : class
         {
             string path = OverridePath(legacyPath);
-            Dictionary<string, byte[]> differences = [];
+            Dictionary<string, byte[]?> differences = [];
             Collect(value, defaults, "", differences);
             if (!File.Exists(path) && !File.Exists(legacyPath) && differences.Count == 0)
             {
@@ -82,15 +82,15 @@ namespace SteelsCAM.CadCam
                 }
                 else if (snapshot is { } durableSnapshot && File.Exists(legacyPath))
                 {
-                    existing.Values = new Dictionary<string, byte[]>(durableSnapshot.Durable);
+                    existing.Values = new Dictionary<string, byte[]?>(durableSnapshot.Durable);
                 }
 
-                Dictionary<string, byte[]> merged = differences;
-                Dictionary<string, byte[]> saved = differences;
+                Dictionary<string, byte[]?> merged = differences;
+                Dictionary<string, byte[]?> saved = differences;
                 if (snapshot is { } currentSnapshot)
                 {
-                    merged = new Dictionary<string, byte[]>(existing.Values);
-                    saved = new Dictionary<string, byte[]>(currentSnapshot.Durable);
+                    merged = new Dictionary<string, byte[]?>(existing.Values);
+                    saved = new Dictionary<string, byte[]?>(currentSnapshot.Durable);
                     string[] edits = [.. currentSnapshot.View.Keys.Union(differences.Keys).Where(key => !SameValue(currentSnapshot.View, differences, key))];
                     foreach (string key in edits)
                     {
@@ -127,16 +127,16 @@ namespace SteelsCAM.CadCam
             Configuration? savedValue = null)
         {
             string path = OverridePath(legacyPath);
-            Dictionary<string, byte[]> before = [];
+            Dictionary<string, byte[]?> before = [];
             Collect(value, defaults, "", before);
             apply();
-            Dictionary<string, byte[]> after = [];
+            Dictionary<string, byte[]?> after = [];
             Collect(value, defaults, "", after);
             _ = TryGetSnapshot(value, path, out Snapshot? snapshot);
             snapshot ??= new Snapshot(before);
 
-            Dictionary<string, byte[]> view = new(snapshot.View);
-            Dictionary<string, byte[]> durable = new(snapshot.Durable);
+            Dictionary<string, byte[]?> view = new(snapshot.View);
+            Dictionary<string, byte[]?> durable = new(snapshot.Durable);
             Snapshot? saved = null;
             if (savedValue != null)
             {
@@ -181,7 +181,7 @@ namespace SteelsCAM.CadCam
             second.StartsWith(first + ".", StringComparison.Ordinal);
         }
 
-        private static void ApplyChange(Dictionary<string, byte[]> target, Dictionary<string, byte[]> values, string key)
+        private static void ApplyChange(Dictionary<string, byte[]?> target, Dictionary<string, byte[]?> values, string key)
         {
             if (values.TryGetValue(key, out byte[]? bytes))
             {
@@ -211,17 +211,17 @@ namespace SteelsCAM.CadCam
             snapshots.GetValue(value, _ => new ConcurrentDictionary<string, Snapshot>(pathComparer))[path] = snapshot;
         }
 
-        private sealed class Snapshot(Dictionary<string, byte[]> durable, Dictionary<string, byte[]>? view = null)
+        private sealed class Snapshot(Dictionary<string, byte[]?> durable, Dictionary<string, byte[]?>? view = null)
         {
-            public Dictionary<string, byte[]> Durable { get; } = durable;
-            public Dictionary<string, byte[]> View { get; } = view ?? durable;
+            public Dictionary<string, byte[]?> Durable { get; } = durable;
+            public Dictionary<string, byte[]?> View { get; } = view ?? durable;
         }
 
         private static OverrideDocument Read(Stream input)
         {
             JsonElement document = UserSettingsSchema.ReadCurrentDocument(input, DocumentVersion);
             UserSettingsSchema.RequireObject(document, nameof(OverrideDocument.Values));
-            return document.Deserialize<OverrideDocument>();
+            return document.Deserialize<OverrideDocument>() ?? throw new InvalidDataException("Settings must contain an object.");
         }
 
         private static string OverridePath(string legacyPath)
@@ -229,7 +229,7 @@ namespace SteelsCAM.CadCam
             return Path.GetFullPath(Path.ChangeExtension(legacyPath, ".overrides.json"));
         }
 
-        private static void Collect(object value, object defaults, string scope, Dictionary<string, byte[]> differences)
+        private static void Collect(object value, object defaults, string scope, Dictionary<string, byte[]?> differences)
         {
             foreach (SettingMember member in GetMembers(value.GetType()))
             {
@@ -243,8 +243,8 @@ namespace SteelsCAM.CadCam
                     continue;
                 }
 
-                object current = member.Get(value);
-                object original = member.Get(defaults);
+                object? current = member.Get(value);
+                object? original = member.Get(defaults);
                 if (Equals(current, original))
                 {
                     continue;
@@ -275,7 +275,7 @@ namespace SteelsCAM.CadCam
             && GetMembers(type).Length != 0;
         }
 
-        private static void Apply(object target, string[] path, byte[] value)
+        private static void Apply(object target, string[] path, byte[]? value)
         {
             for (int index = 0; index < path.Length; index++)
             {
@@ -300,11 +300,12 @@ namespace SteelsCAM.CadCam
                 }
                 else
                 {
-                    target = member.Get(target);
-                    if (target == null)
+                    object? child = member.Get(target);
+                    if (child == null)
                     {
                         return;
                     }
+                    target = child;
                 }
             }
         }
@@ -314,7 +315,7 @@ namespace SteelsCAM.CadCam
             return ReferenceEquals(left, right) || (left != null && right != null && left.SequenceEqual(right));
         }
 
-        private static bool SameValue(Dictionary<string, byte[]> left, Dictionary<string, byte[]> right, string key)
+        private static bool SameValue(Dictionary<string, byte[]?> left, Dictionary<string, byte[]?> right, string key)
         {
             bool present = left.TryGetValue(key, out byte[]? leftBytes);
             return present == right.TryGetValue(key, out byte[]? rightBytes) && (!present || EqualBytes(leftBytes, rightBytes));
@@ -359,14 +360,15 @@ namespace SteelsCAM.CadCam
         private sealed class SettingMember(MemberInfo member, int tag)
         {
             private readonly FieldInfo? field = member as FieldInfo;
-            private readonly PropertyInfo property = member as PropertyInfo;
+            private readonly PropertyInfo? property = member as PropertyInfo;
+            private PropertyInfo Property => property ?? throw new UnreachableException("A setting is a field or a property.");
             public int Tag { get; } = tag;
-            public string Name => field?.Name ?? property.Name;
-            public Type Type => field?.FieldType ?? property.PropertyType;
+            public string Name => field?.Name ?? Property.Name;
+            public Type Type => field?.FieldType ?? Property.PropertyType;
 
-            public object Get(object target)
+            public object? Get(object target)
             {
-                return field != null ? field.GetValue(target) : property.GetValue(target);
+                return field != null ? field.GetValue(target) : Property.GetValue(target);
             }
 
             public void Set(object target, object? value)
@@ -377,14 +379,14 @@ namespace SteelsCAM.CadCam
                 }
                 else
                 {
-                    property.SetValue(target, value);
+                    Property.SetValue(target, value);
                 }
             }
         }
 
         private interface ISettingValue
         {
-            object Value { get; set; }
+            object? Value { get; set; }
         }
 
         [ProtoContract]
@@ -393,19 +395,19 @@ namespace SteelsCAM.CadCam
             public SettingValue() { }
 
             [ProtoMember(1)]
-            public T Data { get; set; }
+            public T? Data { get; set; }
 
-            object ISettingValue.Value
+            object? ISettingValue.Value
             {
                 get => Data;
-                set => Data = (T)value;
+                set => Data = (T?)value;
             }
         }
 
         private sealed class OverrideDocument
         {
             public int Version { get; set; } = DocumentVersion;
-            public Dictionary<string, byte[]> Values { get; set; } = [];
+            public Dictionary<string, byte[]?> Values { get; set; } = [];
         }
     }
 }

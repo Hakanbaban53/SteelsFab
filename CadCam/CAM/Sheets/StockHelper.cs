@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -405,7 +406,7 @@ namespace SteelsCAM.CadCam
                     {
                         RemnantTextMarkInfo remnantTextMarkInfo = new()
                         {
-                            TextInputParameter = remanantMarkingText.TextMarkToolParam.TextInputParameter,
+                            TextInputParameter = remanantMarkingText.TextMarkToolParam.TextInputParameter ?? throw new UnreachableException("TextInputParameter has no value."),
                             Location = remanantMarkingText.TextMarkToolParam.Location
                         };
                         RemnantTextMarkInfo item = remnantTextMarkInfo;

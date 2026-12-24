@@ -10,7 +10,7 @@ using Avalonia.Media.Immutable;
 
 namespace SteelsCAM.CadCam
 {
-    public class ContourErrorTool : IDrawObject
+    public abstract class ContourErrorTool : IDrawObject
     {
         [field: CompilerGenerated]
         public ErrorToolType ErrorToolType
@@ -44,11 +44,6 @@ namespace SteelsCAM.CadCam
         }
 
         public override EntityObject? GetNetDXFEntity()
-        {
-            return null;
-        }
-
-        protected override IDrawObject CloneMembers()
         {
             return null;
         }

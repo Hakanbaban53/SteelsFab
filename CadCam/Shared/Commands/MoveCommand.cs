@@ -579,7 +579,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(CurrentCanvas.MCommandHelper.LstOriginals);
             originPoint = new UnitPoint(boundingRectangle.Left, boundingRectangle.Top);
             Class2078 gparam_ = new(originPoint, num, double_);
-            Class2078 dialogInputV = DialogHelper.GetDialogInputV2(gparam_);
+            Class2078? dialogInputV = DialogHelper.GetDialogInputV2(gparam_);
             if (dialogInputV == null)
             {
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);

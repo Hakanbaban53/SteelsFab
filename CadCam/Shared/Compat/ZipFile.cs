@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -17,7 +18,7 @@ namespace SteelsCAM.CadCam.Compat
 
     public sealed class ZipFile : IDisposable
     {
-        private readonly string _existingPath;
+        private readonly string? _existingPath;
 
         private readonly List<KeyValuePair<string, string>> _toAdd = [];
 
@@ -63,7 +64,7 @@ namespace SteelsCAM.CadCam.Compat
         {
             string root = Path.GetFullPath(directory).TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
             _ = Directory.CreateDirectory(root);
-            using ZipArchive archive = ZipFile_Open(_existingPath);
+            using ZipArchive archive = ZipFile_Open(_existingPath ?? throw new UnreachableException("_existingPath has no value."));
             foreach (ZipArchiveEntry entry in archive.Entries)
             {
                 string target = Path.GetFullPath(Path.Combine(root, entry.FullName));
@@ -76,7 +77,7 @@ namespace SteelsCAM.CadCam.Compat
                     _ = Directory.CreateDirectory(target);
                     continue;
                 }
-                _ = Directory.CreateDirectory(Path.GetDirectoryName(target));
+                _ = Directory.CreateDirectory(Path.GetDirectoryName(target) ?? throw new UnreachableException("An extracted file has no directory."));
                 if (File.Exists(target))
                 {
                     if (extractExistingFile == ExtractExistingFileAction.DoNotOverwrite)

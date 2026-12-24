@@ -56,7 +56,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
         private List<Class2090>? list_0;
 
-        private List<CAMShapeTool> list_1;
+        private List<CAMShapeTool>? list_1;
 
         public event EventHandler OnManualNestingPartRotated
         {
@@ -195,7 +195,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             {
                 return;
             }
-            List<CAMShapeTool> source = list_1;
+            List<CAMShapeTool> source = list_1 ?? throw new UnreachableException("list_1 has no value.");
             UnitPoint empty;
             if (unitPoint_3.IsNull)
             {
@@ -352,7 +352,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 foreach (LeadPoint item2 in list)
                 {
                     int key = toolPath.IndexOf(item2);
-                    dictionary.Add(key, item2.Clone() as LeadPoint);
+                    dictionary.Add(key, (LeadPoint)item2.Clone());
                 }
                 Class2090 @class = new()
                 {

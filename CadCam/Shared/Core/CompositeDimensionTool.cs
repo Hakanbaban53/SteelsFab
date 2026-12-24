@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -43,7 +44,7 @@ namespace SteelsCAM.CadCam
         {
             CompositeDimensionTool clone = new()
             {
-                ShapeParam = DimensionParameter?.CloneParameter() as CompositeDimensionParameter,
+                ShapeParam = (CompositeDimensionParameter)DimensionParameter.CloneParameter(),
                 _DimensionType = _DimensionType
             };
             return clone;
@@ -69,7 +70,7 @@ namespace SteelsCAM.CadCam
 
         public override RectangleF GetRectangle()
         {
-            return RectangleHelper.GetFullBoundingRectangle(DimensionParameter.DimensionObjects);
+            return RectangleHelper.GetFullBoundingRectangle(DimensionParameter.DimensionObjects ?? throw new UnreachableException("DimensionObjects has no value."));
         }
 
         public override Envelope GetEnvelope()

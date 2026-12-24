@@ -263,7 +263,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 FontAngle = vectorTextParam.FontAngle,
                 FontHeight = vectorTextParam.FontHeight,
                 SkewAngle = vectorTextParam.SkewAngle,
-                Text = vectorTextParam.Text,
+                Text = vectorTextParam.Text ?? throw new UnreachableException("Text has no value."),
                 TextWidth = vectorTextParam.TextWidth,
                 Units = vectorTextParam.Units,
                 VectorTextType = vectorTextParam.VectorTextType

@@ -1789,18 +1789,18 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             switch (LineLineIntersectionOnly(lightLineParameter_, lightLineParameter_2, closeShapeTool_0))
                             {
                                 case (IntersectionDetectionHelper.IntersectionResult)11:
-                                    if (!dictionary_0.TryGetValue(item.OriginalDrawing.Id, out List<string>? value) || value == null)
+                                    if (!dictionary_0.TryGetValue(item.RequireOriginalDrawing().Id, out List<string>? value) || value == null)
                                     {
                                         value = [];
-                                        dictionary_0.Add(item.OriginalDrawing.Id, value);
+                                        dictionary_0.Add(item.RequireOriginalDrawing().Id, value);
                                     }
-                                    if (!value.Contains(item2.OriginalDrawing.Id))
+                                    if (!value.Contains(item2.RequireOriginalDrawing().Id))
                                     {
-                                        value.Add(item2.OriginalDrawing.Id);
+                                        value.Add(item2.RequireOriginalDrawing().Id);
                                     }
                                     break;
                                 case (IntersectionDetectionHelper.IntersectionResult)9:
-                                    list_3.Add(item2.OriginalDrawing.Id);
+                                    list_3.Add(item2.RequireOriginalDrawing().Id);
                                     break;
                                 case IntersectionDetectionHelper.IntersectionResult.Intersection:
                                     {

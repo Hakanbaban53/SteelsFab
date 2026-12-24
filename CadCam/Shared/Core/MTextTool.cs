@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Globalization;
 using System.Collections.Generic;
@@ -200,7 +201,7 @@ namespace SteelsCAM.CadCam
             return [];
         }
 
-        private string DxfContent => MTextParam.ContainsDxfFormatting ? MTextParam.Text : DXFLibrary.MText.EncodePlainText(MTextParam.Text ?? string.Empty);
+        private string DxfContent => MTextParam.ContainsDxfFormatting ? MTextParam.Text ?? throw new UnreachableException("Text has no value.") : DXFLibrary.MText.EncodePlainText(MTextParam.Text ?? string.Empty);
 
         public override EntityObject GetNetDXFEntity()
         {

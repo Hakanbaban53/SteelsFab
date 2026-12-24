@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -57,7 +58,7 @@ namespace SteelsCAM.CadCam
             SetDimensionTextAndFillMode();
         }
 
-        private AlignDimensionParameter(CommonEnums.DimensionOwnerType dimensionOwnerType, UnitPoint mousePoint, List<DimensionOwnerDetail> dimensionData)
+        private AlignDimensionParameter(CommonEnums.DimensionOwnerType dimensionOwnerType, UnitPoint mousePoint, List<DimensionOwnerDetail>? dimensionData)
         {
             MousePoint = mousePoint;
             DimensionOwnerType = dimensionOwnerType;
@@ -274,7 +275,7 @@ namespace SteelsCAM.CadCam
             {
                 if (participatedOwnerDetails.Count == 1)
                 {
-                    DimensionOwnerDetail? dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
+                    DimensionOwnerDetail? dimensionOwnerDetail = (DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value.")).FirstOrDefault();
                     DimensionOwnerDetail? dimensionOwnerDetail2 = participatedOwnerDetails.FirstOrDefault();
                     if (IsNullOrEmpty(dimensionOwnerDetail2))
                     {
@@ -302,7 +303,7 @@ namespace SteelsCAM.CadCam
                 }
                 else if (participatedOwnerDetails.Count == 2)
                 {
-                    DimensionOwnerDetail? dimensionOwnerDetail3 = DimensionOwnerDetails.FirstOrDefault();
+                    DimensionOwnerDetail? dimensionOwnerDetail3 = (DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value.")).FirstOrDefault();
                     DimensionOwnerDetail? dimensionOwnerDetail4 = participatedOwnerDetails.FirstOrDefault();
                     if (IsNullOrEmpty(dimensionOwnerDetail4))
                     {
@@ -370,7 +371,7 @@ namespace SteelsCAM.CadCam
             }
             bool flag = false;
             bool flag2 = false;
-            DimensionOwnerDetail? dimensionOwnerDetail7 = DimensionOwnerDetails.FirstOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail7 = (DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value.")).FirstOrDefault();
             DimensionOwnerDetail? dimensionOwnerDetail8 = participatedOwnerDetails.FirstOrDefault();
             if (IsNullOrEmpty(dimensionOwnerDetail8))
             {
@@ -534,7 +535,7 @@ namespace SteelsCAM.CadCam
             UnitPoint unitPoint2 = UnitPoint.Empty;
             if (DimensionOwnerType == CommonEnums.DimensionOwnerType.SingleOwner)
             {
-                if (DimensionOwnerDetails.Count == 1)
+                if ((DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value.")).Count == 1)
                 {
                     DimensionOwnerDetail? dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
                     DimensionOwnerDetail? dimensionOwnerDetail2 = participatedOwnerDetails.FirstOrDefault();
@@ -632,7 +633,7 @@ namespace SteelsCAM.CadCam
             }
             bool flag = false;
             bool flag2 = false;
-            DimensionOwnerDetail? dimensionOwnerDetail7 = DimensionOwnerDetails.FirstOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail7 = (DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value.")).FirstOrDefault();
             DimensionOwnerDetail? dimensionOwnerDetail8 = participatedOwnerDetails.FirstOrDefault();
             if (IsNullOrEmpty(dimensionOwnerDetail8))
             {

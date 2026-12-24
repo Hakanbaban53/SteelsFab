@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Globalization;
 using System.Threading.Tasks;
@@ -77,7 +78,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             string? error = Validate(outer, inner, start, end);
             if (error != null)
             {
-                string? message = (string?)Resources[error];
+                string message = (string?)Resources[error] ?? throw new UnreachableException($"{error} has no text.");
                 string title = CommonFunction.GetUIMessage("INVALID");
                 if (PresentWarning is { } present)
                 {

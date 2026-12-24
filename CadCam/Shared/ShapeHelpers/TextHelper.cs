@@ -47,7 +47,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 && face.FontSimulations == FontSimulations.None;
         }
 
-        internal static SKPath GetOutline(string text, string family, double size, CadFontStyle style)
+        internal static SKPath GetOutline(string? text, string family, double size, CadFontStyle style)
         {
             using SKPath path = new();
             if (string.IsNullOrWhiteSpace(text) || !double.IsFinite(size) || size <= 0)

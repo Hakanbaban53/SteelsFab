@@ -1,3 +1,4 @@
+using System.Diagnostics;
 namespace SteelsCAM.CadCam
 {
     public class ConnectionErrorParameter : ContourErrorParameter
@@ -13,28 +14,28 @@ namespace SteelsCAM.CadCam
         public ConnectionStatus ConnectionStatus { get; set; }
 
         public ConnectionErrorParameter(CommonEnums.DisConnectedPoint disConnectedPointType, UnitPoint targetPoint, IDrawObject drawingObject, ConnectionStatus connectionStatus)
+            : base([drawingObject])
         {
             DisConnectedPointType = disConnectedPointType;
             TargetPoint = targetPoint;
             DrawingObject = drawingObject;
             ConnectionStatus = connectionStatus;
-            ErrorDrawingObjects = [DrawingObject];
             CreateErrorIndicatorDrawingObjects();
         }
 
         private ConnectionErrorParameter(CommonEnums.DisConnectedPoint disConnectedPointType, UnitPoint disconnectedPoint, IDrawObject drawingObject, IDrawObject outerDrawingObject, ConnectionStatus connectionStatus)
+            : base([drawingObject])
         {
             DisConnectedPointType = disConnectedPointType;
             TargetPoint = disconnectedPoint;
             DrawingObject = drawingObject;
             OuterDrawingObject = outerDrawingObject;
             ConnectionStatus = connectionStatus;
-            ErrorDrawingObjects = [DrawingObject];
         }
 
         public override IShapeParameter CloneParameter()
         {
-            ConnectionErrorParameter connectionErrorParameter = new(DisConnectedPointType, TargetPoint, DrawingObject, OuterDrawingObject.Clone(), ConnectionStatus);
+            ConnectionErrorParameter connectionErrorParameter = new(DisConnectedPointType, TargetPoint, DrawingObject, (OuterDrawingObject ?? throw new UnreachableException("OuterDrawingObject has no value.")).Clone(), ConnectionStatus);
             CloneExtraPropertiesTo(connectionErrorParameter);
             return connectionErrorParameter;
         }

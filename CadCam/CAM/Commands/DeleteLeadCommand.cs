@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.Generic;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Shared.Commands;
@@ -55,7 +56,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 if (!pointOnShapeBorder.IsEmpty)
                 {
                     MousePoint = pointOnShapeBorder;
-                    _ = wPFCamCanvas.ToolPath.DeleteLeadPoint(idrawObject_.Id);
+                    _ = wPFCamCanvas.ToolPath.DeleteLeadPoint((idrawObject_ ?? throw new UnreachableException("A point on the border belongs to a shape.")).Id);
                     break;
                 }
             }

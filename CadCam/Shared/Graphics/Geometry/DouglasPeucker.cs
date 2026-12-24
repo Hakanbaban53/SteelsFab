@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Collections.Generic;
 
@@ -36,7 +37,8 @@ namespace SteelsCAM.CadCam.CAMHelper
             return list2;
         }
 
-        public static List<UnitPoint> DouglasPeuckerReduction(List<UnitPoint> list0, double double0)
+        [return: NotNullIfNotNull(nameof(list0))]
+        public static List<UnitPoint>? DouglasPeuckerReduction(List<UnitPoint>? list0, double double0)
         {
             if (list0 != null && list0.Count >= 3)
             {

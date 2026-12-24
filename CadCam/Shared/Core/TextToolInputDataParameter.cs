@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam
         [Attribute0(0)]
         [TypeConverter(typeof(TextStringConvertor))]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
-        public string Text
+        public string? Text
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -223,7 +223,7 @@ namespace SteelsCAM.CadCam
                 }
                 else
                 {
-                    item.ShapeParam = textParameter;
+                    item.ShapeParam = textParameter ?? throw new UnreachableException("textParameter has no value.");
                     item.UpdateInRTree();
                 }
             }

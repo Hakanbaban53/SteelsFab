@@ -257,7 +257,7 @@ namespace SteelsCAM.CadCam.Rendering
                         {
                             if (currentCommand is CopyAsArrayCommand)
                             {
-                                Dictionary<Vector2, int>? bitmapOffsets = CurrentCanvas.MCommandHelper.CopyArrayMouseMoveCommandData.BitmapOffsets;
+                                Dictionary<Vector2, int>? bitmapOffsets = (CurrentCanvas.MCommandHelper.CopyArrayMouseMoveCommandData ?? throw new UnreachableException("CopyArrayMouseMoveCommandData has no value.")).BitmapOffsets;
                                 if (bitmapOffsets != null && bitmapOffsets.Count > 0)
                                 {
                                     foreach (Vector2 key in bitmapOffsets.Keys)
@@ -270,7 +270,7 @@ namespace SteelsCAM.CadCam.Rendering
                             }
                             else if (currentCommand is RotateCommand)
                             {
-                                if (CurrentCanvas.DataModel.TemporaryLayer.IsDirty && !((TempCamLayerGeometry)CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry).StopGeometryEditing)
+                                if (CurrentCanvas.DataModel.TemporaryLayer.IsDirty && !((TempCamLayerGeometry)(CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry ?? throw new UnreachableException("LayerGeometry has no value."))).StopGeometryEditing)
                                 {
                                     CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Method_1();
                                 }
@@ -289,7 +289,7 @@ namespace SteelsCAM.CadCam.Rendering
                                 renderTarget.Transform = transform3;
                                 Display.DrawImage(renderTargetD2D_0, bitmaps_0.TemporaryLayerBitmap, rectangleF_0, float_0);
                                 renderTarget.Transform = transform2;
-                                CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry.DrawGuideObjects();
+                                (CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry ?? throw new UnreachableException("LayerGeometry has no value.")).DrawGuideObjects();
                             }
                             else
                             {
@@ -373,13 +373,13 @@ namespace SteelsCAM.CadCam.Rendering
                                 Display.DrawImage(renderTargetD2D_0, bitmaps_0.TemporaryLayerBitmapShadow, rectangleF_0, float_0);
                             }
                             renderTarget.Transform = transform2;
-                            CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry.DrawGuideObjects();
+                            (CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry ?? throw new UnreachableException("LayerGeometry has no value.")).DrawGuideObjects();
                         }
                     }
                     else if (CurrentCanvas.DataModel.TemporaryLayer.Objects.Any() || CurrentCanvas.DataModel.TemporaryLayer.GuideObjects.Count != 0)
                     {
                         renderTarget.Transform = transform2;
-                        CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry.Draw();
+                        (CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry ?? throw new UnreachableException("LayerGeometry has no value.")).Draw();
                     }
                 }
                 DrawSelectedBevelEdges(wPFCamCanvas, float_);
@@ -541,7 +541,7 @@ namespace SteelsCAM.CadCam.Rendering
             }
             Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> dictionary = new()
             {
-                { CommonEnums.CanvasLayers.TemporaryLayer, CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry }
+                { CommonEnums.CanvasLayers.TemporaryLayer, CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry ?? throw new UnreachableException("LayerGeometry has no value.") }
             };
             return CanvasImageEncoder.CreatePanBitmap(CanvasD2D.CanvasRenderTarget, dictionary, null, null, rectangleF);
         }

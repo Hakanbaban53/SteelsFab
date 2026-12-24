@@ -47,7 +47,7 @@ namespace SteelsCAM.CadCam
             set;
         }
 
-        public QuadrantLocation Location { get; }
+        public QuadrantLocation? Location { get; }
 
         [field: CompilerGenerated]
         public List<Quadrant> ChildQuadrants

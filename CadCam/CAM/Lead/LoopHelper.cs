@@ -1469,7 +1469,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        public static List<IDrawObject> GetLoop(IReadOnlyList<IDrawObject> list0, string string0)
+        public static List<IDrawObject> GetLoop(IReadOnlyList<IDrawObject> list0, string? string0)
         {
             return [.. list0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Loop && idrawObject_0.LoopId == string0)];
         }

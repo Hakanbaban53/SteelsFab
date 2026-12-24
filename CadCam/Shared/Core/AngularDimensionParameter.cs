@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -63,7 +64,7 @@ namespace SteelsCAM.CadCam
             SetDimensionTextAndFillMode();
         }
 
-        private AngularDimensionParameter(CommonEnums.DimensionOwnerType dimensionOwnerType, UnitPoint mousePoint, List<DimensionOwnerDetail> dimensionData)
+        private AngularDimensionParameter(CommonEnums.DimensionOwnerType dimensionOwnerType, UnitPoint mousePoint, List<DimensionOwnerDetail>? dimensionData)
         {
             MousePoint = mousePoint;
             DimensionOwnerType = dimensionOwnerType;
@@ -274,7 +275,7 @@ namespace SteelsCAM.CadCam
             UnitPoint empty4 = UnitPoint.Empty;
             if (DimensionOwnerType == CommonEnums.DimensionOwnerType.SingleOwner)
             {
-                DimensionOwnerDetail? dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
+                DimensionOwnerDetail? dimensionOwnerDetail = (DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value.")).FirstOrDefault();
                 DimensionOwnerDetail? dimensionOwnerDetail2 = participatedOwnerDetails.FirstOrDefault();
                 if (IsNullOrEmpty(dimensionOwnerDetail2))
                 {
@@ -376,7 +377,7 @@ namespace SteelsCAM.CadCam
             }
             bool flag = false;
             bool flag2 = false;
-            DimensionOwnerDetail? dimensionOwnerDetail5 = DimensionOwnerDetails.FirstOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail5 = (DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value.")).FirstOrDefault();
             DimensionOwnerDetail? dimensionOwnerDetail6 = participatedOwnerDetails.FirstOrDefault();
             if (IsNullOrEmpty(dimensionOwnerDetail6))
             {

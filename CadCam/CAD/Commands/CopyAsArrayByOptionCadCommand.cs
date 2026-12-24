@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -13,9 +14,14 @@ namespace SteelsCAM.CadCam.CAD.Commands
         private List<IDrawObject> list_0 = [];
 
 
-        private CopyAsArrayByOptionCadInputParam copyAsArrayByOptionCadInputParam_0;
+        private CopyAsArrayByOptionCadInputParam? copyAsArrayByOptionCadInputParam_0;
 
-        private CopyArrayInput options;
+        private CopyArrayInput? options;
+
+        private CopyAsArrayByOptionCadInputParam InputParam => copyAsArrayByOptionCadInputParam_0 ?? throw new UnreachableException("copyAsArrayByOptionCadInputParam_0 has no value.");
+
+        private CopyArrayInput Options => options ?? throw new UnreachableException("options has no value.");
+
         private bool optionsOpen;
         internal Task OptionsCompletion { get; private set; } = Task.CompletedTask;
 
@@ -111,11 +117,11 @@ namespace SteelsCAM.CadCam.CAD.Commands
             {
                 if (canvas.PresentCopyArrayInput is { } present)
                 {
-                    await present(options).ConfigureAwait(true);
+                    await present(Options).ConfigureAwait(true);
                 }
                 else
                 {
-                    DialogHelper.ShowAvaloniaDialog(canvas.GetOwnerWindow(), new FrmCopyAsArrayDialog(options));
+                    DialogHelper.ShowAvaloniaDialog(canvas.GetOwnerWindow(), new FrmCopyAsArrayDialog(Options));
                 }
             }
             finally
@@ -127,16 +133,16 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 return;
             }
 
-            if (options.Accepted)
+            if (Options.Accepted)
             {
-                if (copyAsArrayByOptionCadInputParam_0.IsPcikCenterPoint)
+                if (InputParam.IsPcikCenterPoint)
                 {
                     CaptureSnapPoint = true;
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
                     CurrentCanvas.DoInvalidate();
                     return;
                 }
-                if (copyAsArrayByOptionCadInputParam_0.IsRectangularArray)
+                if (InputParam.IsRectangularArray)
                 {
                     Method2();
                 }
@@ -152,10 +158,10 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private void PickCenter(UnitPoint point)
         {
-            copyAsArrayByOptionCadInputParam_0.IsPcikCenterPoint = false;
-            copyAsArrayByOptionCadInputParam_0.CenterPointX = point.X;
-            copyAsArrayByOptionCadInputParam_0.CenterPointY = point.Y;
-            options.UpdatePickedCenter();
+            InputParam.IsPcikCenterPoint = false;
+            InputParam.CenterPointX = point.X;
+            InputParam.CenterPointY = point.Y;
+            Options.UpdatePickedCenter();
             OptionsCompletion = ShowOptions();
         }
 
@@ -184,14 +190,14 @@ namespace SteelsCAM.CadCam.CAD.Commands
         private void Method4(List<IDrawObject> list_2)
         {
             decimal d = 360.0m;
-            decimal d2 = copyAsArrayByOptionCadInputParam_0.PartsQty;
+            decimal d2 = InputParam.PartsQty;
             decimal num = decimal.Divide(d, d2);
-            _ = 360 / copyAsArrayByOptionCadInputParam_0.PartsQty;
+            _ = 360 / InputParam.PartsQty;
             double num2 = num.ConvertToDoubleSafe();
-            UnitPoint unitPoint = new(copyAsArrayByOptionCadInputParam_0.CenterPointX, copyAsArrayByOptionCadInputParam_0.CenterPointY);
-            if (copyAsArrayByOptionCadInputParam_0.IsOrientElementsAboutAxis)
+            UnitPoint unitPoint = new(InputParam.CenterPointX, InputParam.CenterPointY);
+            if (InputParam.IsOrientElementsAboutAxis)
             {
-                for (int i = 0; i < copyAsArrayByOptionCadInputParam_0.PartsQty; i++)
+                for (int i = 0; i < InputParam.PartsQty; i++)
                 {
                     if (i == 0)
                     {
@@ -212,7 +218,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 return;
             }
             UnitPoint unitPoint2 = new(RectangleHelper.GetBoundingRectangle(list_2).Location);
-            for (int l = 0; l < copyAsArrayByOptionCadInputParam_0.PartsQty; l++)
+            for (int l = 0; l < InputParam.PartsQty; l++)
             {
                 if (l == 0)
                 {
@@ -237,11 +243,11 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private void Method5(List<IDrawObject> list_2)
         {
-            double horizontalDistanceBetweenParts = copyAsArrayByOptionCadInputParam_0.HorizontalDistanceBetweenParts;
-            double verticalDistanceBetweenParts = copyAsArrayByOptionCadInputParam_0.VerticalDistanceBetweenParts;
-            for (int i = 0; i < copyAsArrayByOptionCadInputParam_0.RowPartsQty; i++)
+            double horizontalDistanceBetweenParts = InputParam.HorizontalDistanceBetweenParts;
+            double verticalDistanceBetweenParts = InputParam.VerticalDistanceBetweenParts;
+            for (int i = 0; i < InputParam.RowPartsQty; i++)
             {
-                for (int j = 0; j < copyAsArrayByOptionCadInputParam_0.ColumnPartsQty; j++)
+                for (int j = 0; j < InputParam.ColumnPartsQty; j++)
                 {
                     if (i == 0 && j == 0)
                     {

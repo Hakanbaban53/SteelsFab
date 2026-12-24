@@ -1309,7 +1309,7 @@ namespace SteelsCAM.Desktop
                 _ => new UnitPoint(bounds.X + (bounds.Width / 2), bounds.Y + (bounds.Height / 2))
             };
             IEnumerable<string> layers = (focusedContourIssue.InspectedSources ?? focusedContourIssue.ErrorParameter.ErrorDrawingObjects)
-                .Select(shape => shape.DxfLayerName).Where(layer => !string.IsNullOrEmpty(layer)).Distinct(StringComparer.OrdinalIgnoreCase);
+                .Select(shape => shape.DxfLayerName).OfType<string>().Where(layer => layer.Length != 0).Distinct(StringComparer.OrdinalIgnoreCase);
             string source = string.Join(", ", layers);
             string status = string.Format(CultureInfo.CurrentCulture, "{0}/{1} {2} · X {3:G6} Y {4:G6} {5}",
                 index + 1, issues.Length, issue, location.XWhole, location.YWhole, unit);
@@ -7163,7 +7163,7 @@ namespace SteelsCAM.Desktop
                 Diameter = configuration.PipeDiameter,
                 Width = configuration.SheetWidth
             };
-            NewPipeSheetSize gparam_ = newPipeSheetSize;
+            NewPipeSheetSize? gparam_ = newPipeSheetSize;
             gparam_ = DialogHelper.GetDialogInputV2(gparam_, bool0: false);
             if (gparam_ != null)
             {

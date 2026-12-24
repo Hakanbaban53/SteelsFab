@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -112,7 +113,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 {
                     Method6(eFlipType_1);
                 }
-                CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry.ForceUpdateGeometry();
+                (CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry ?? throw new UnreachableException("LayerGeometry has no value.")).ForceUpdateGeometry();
                 CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Method_0();
             }
             else
@@ -182,7 +183,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
         private void Method6(CommonEnums.eFlipType eFlipType_1)
         {
-            CamCanvas? camCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
             List<CAMShapeTool> list = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
             Method7(list, eFlipType_1);
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();

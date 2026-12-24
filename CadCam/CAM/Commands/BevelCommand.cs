@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -953,7 +954,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 Dictionary<int, IDrawObject>.ValueCollection values = dictionary_2.Values;
                 List<int> list2 = [];
-                using (Dictionary<int, string>.Enumerator enumerator = closeShapeTool_1.CloseShapeParam.OriginalDrawingObjectMapping.GetEnumerator())
+                using (Dictionary<int, string>.Enumerator enumerator = (closeShapeTool_1.CloseShapeParam.OriginalDrawingObjectMapping ?? throw new UnreachableException("OriginalDrawingObjectMapping has no value.")).GetEnumerator())
                 {
                     while (enumerator.MoveNext())
                     {

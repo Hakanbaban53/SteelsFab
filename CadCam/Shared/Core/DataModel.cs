@@ -1249,7 +1249,7 @@ namespace SteelsCAM.CadCam
         {
             return icanvasLayer_9 == null
                 ? -1
-                : CanvasLayers.IndexOf(CanvasLayers.FirstOrDefault(canvasLayer => canvasLayer.Id == icanvasLayer_9.Id));
+                : CanvasLayers.FindIndex(canvasLayer => canvasLayer.Id == icanvasLayer_9.Id);
         }
 
         public override void ClearAllRTree()

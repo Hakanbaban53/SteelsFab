@@ -60,7 +60,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         public class OpenNestingEventArgs : EventArgs
         {
             [field: CompilerGenerated]
-            public List<string> SelectedFiles
+            public required List<string> SelectedFiles
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -76,7 +76,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             }
 
             [field: CompilerGenerated]
-            public List<SheetStockDetails> SelectedSSHFiles
+            public required List<SheetStockDetails> SelectedSSHFiles
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]

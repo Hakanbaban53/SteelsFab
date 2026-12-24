@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam
         internal UnitPoint[]? ApproximateForCam(double maxDeviation)
         {
             int count = mControlPoints?.Count ?? 0;
-            if (mDegree is < 1 or > MaxDegree || count <= mDegree || count > MaxCamPolylineSegments)
+            if (mControlPoints == null || mDegree is < 1 or > MaxDegree || count <= mDegree || count > MaxCamPolylineSegments)
             {
                 return null;
             }

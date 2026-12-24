@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using ProtoBuf;
@@ -83,7 +84,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         private static List<DimensionOwnerDetail> Method2(CompositeDimensionTool dimensionToolV7_0)
         {
             List<DimensionOwnerDetail> list = [];
-            foreach (DimensionOwnerDetail dimensionOwnerDetail in dimensionToolV7_0.DimensionParameter.DimensionOwnerDetails)
+            foreach (DimensionOwnerDetail dimensionOwnerDetail in dimensionToolV7_0.DimensionParameter.DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value."))
             {
                 if (dimensionOwnerDetail.OwnerObject != null && dimensionOwnerDetail.OwnerObject.IsSelected)
                 {

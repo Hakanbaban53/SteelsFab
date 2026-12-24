@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -16,7 +17,7 @@ namespace SteelsCAM.CadCam
         private readonly bool _FillDimensionText = true;
 
         [ProtoMember(6, AsReference = true)]
-        private List<IDrawObject> dimensionObjects = [];
+        private List<IDrawObject>? dimensionObjects = [];
 
         [ProtoMember(2)]
         public UnitPoint MousePoint { get; set; }
@@ -28,17 +29,17 @@ namespace SteelsCAM.CadCam
         public CommonEnums.DimensionOwnerType DimensionOwnerType { get; set; }
 
         [ProtoMember(5, AsReference = true)]
-        public List<DimensionOwnerDetail> DimensionOwnerDetails { get; set; }
+        public List<DimensionOwnerDetail>? DimensionOwnerDetails { get; set; }
 
         public override UnitPoint[] Points
         {
-            get => GetPoints();
+            get => GetPoints() ?? throw new UnreachableException("DimensionOwnerDetails has no value.");
             set
             {
             }
         }
 
-        public List<IDrawObject> DimensionObjects
+        public List<IDrawObject>? DimensionObjects
         {
             get => dimensionObjects;
             set
@@ -108,7 +109,7 @@ namespace SteelsCAM.CadCam
             return clone;
         }
 
-        protected List<DimensionOwnerDetail> CloneDimensionOwnerDetails()
+        protected List<DimensionOwnerDetail>? CloneDimensionOwnerDetails()
         {
             if (DimensionOwnerDetails.IsNullOrEmpty())
             {
@@ -272,7 +273,7 @@ namespace SteelsCAM.CadCam
             return DipHelper.PtToDip(double_);
         }
 
-        private static TextParameter? GetDimensionTextParameter(List<IDrawObject> drawingObjects)
+        private static TextParameter? GetDimensionTextParameter(List<IDrawObject>? drawingObjects)
         {
             if (drawingObjects.IsNullOrEmpty())
             {

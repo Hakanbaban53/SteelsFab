@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
@@ -13,25 +15,22 @@ namespace SteelsCAM.CadCam.Shared.Commands
             set;
         }
 
-        [field: CompilerGenerated]
+        private CloseShapeTool? markedCloseShape;
+
+        private List<CloseShapeTool>? crossMarkedCloseShape = [];
+
+        // Only drilling and pierce marks have a single marked shape.
         public CloseShapeTool MarkedCloseShape
         {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
+            get => markedCloseShape ?? throw new UnreachableException("MarkedCloseShape has no value.");
+            set => markedCloseShape = value;
         }
 
-        [field: CompilerGenerated]
+        [AllowNull]
         public List<CloseShapeTool> CrossMarkedCloseShape
         {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
-        public MappedData()
-        {
-            CrossMarkedCloseShape = [];
+            get => crossMarkedCloseShape ?? throw new UnreachableException("CrossMarkedCloseShape has no value.");
+            set => crossMarkedCloseShape = value;
         }
     }
 }

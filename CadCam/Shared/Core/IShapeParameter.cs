@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -31,6 +32,11 @@ namespace SteelsCAM.CadCam
                 _Bevel = value;
                 SetDirty(isDirty: true);
             }
+        }
+
+        public IDrawObject RequireOriginalDrawing()
+        {
+            return OriginalDrawing ?? throw new UnreachableException("OriginalDrawing has no value.");
         }
 
         public bool IsDirty => _IsDirty;

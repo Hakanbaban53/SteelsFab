@@ -1437,7 +1437,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private void Method14()
         {
-            LineInputDialog dialogInput = DialogHelper.GetDialogInput(new LineInputDialog(MousePoint));
+            LineInputDialog? dialogInput = DialogHelper.GetDialogInput(new LineInputDialog(MousePoint));
             if (dialogInput != null)
             {
                 CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CurrentCanvas.CurrentShape, new LineParameter(dialogInput.StartPoint, HitUtil.LineEndpoint(dialogInput.StartPoint, ConversionHelper.DegressToRadians(dialogInput.Angle), dialogInput.Length)));
@@ -1448,7 +1448,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private void Method15()
         {
-            RectangleWithWidthHeight dialogInput = DialogHelper.GetDialogInput(new RectangleWithWidthHeight(MousePoint));
+            RectangleWithWidthHeight? dialogInput = DialogHelper.GetDialogInput(new RectangleWithWidthHeight(MousePoint));
             if (dialogInput != null)
             {
                 RectangleParameter rectangleParameter = new(dialogInput.StartPoint, dialogInput.Width, dialogInput.Height)
@@ -1463,7 +1463,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private void Method16()
         {
-            PolygonParameter dialogInput = DialogHelper.GetDialogInput(new PolygonParameter(MousePoint, 100.0, 3));
+            PolygonParameter? dialogInput = DialogHelper.GetDialogInput(new PolygonParameter(MousePoint, 100.0, 3));
             if (dialogInput != null)
             {
                 int num = 360 / dialogInput.Sides;
@@ -1491,7 +1491,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private void Method17()
         {
-            EllipseWithWidthHeight dialogInput = DialogHelper.GetDialogInput(new EllipseWithWidthHeight(MousePoint, 100.0, 50.0));
+            EllipseWithWidthHeight? dialogInput = DialogHelper.GetDialogInput(new EllipseWithWidthHeight(MousePoint, 100.0, 50.0));
             if (dialogInput != null)
             {
                 CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CurrentCanvas.CurrentShape, new EllipseParameter(dialogInput.StartPoint, dialogInput.Width / 2.0, dialogInput.Height / 2.0, 0.0));
@@ -1502,7 +1502,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private void Method18()
         {
-            CircleParameter dialogInput = DialogHelper.GetDialogInput(new CircleParameter(MousePoint, 100.0));
+            CircleParameter? dialogInput = DialogHelper.GetDialogInput(new CircleParameter(MousePoint, 100.0));
             if (dialogInput != null)
             {
                 CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CurrentCanvas.CurrentShape, dialogInput);

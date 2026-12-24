@@ -115,9 +115,9 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 foreach (CAMShapeTool item in list)
                 {
                     CAMShapeTool cAMShapeTool = item;
-                    if (cAMShapeTool != null && cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape != null)
+                    if (cAMShapeTool != null && cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape is { } bottomBevel)
                     {
-                        List<IDrawObject> list2 = [cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape];
+                        List<IDrawObject> list2 = [bottomBevel];
                         RectangleF fullBoundingRectangle = RectangleHelper.GetFullBoundingRectangle(list2);
                         rectangleF = RectangleF.Union(rectangleF, fullBoundingRectangle);
                     }

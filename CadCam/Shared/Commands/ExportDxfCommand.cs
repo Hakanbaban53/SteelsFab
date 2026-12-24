@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -42,7 +43,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             }
             else
             {
-                string_2 = ExportDirectory;
+                string_2 = ExportDirectory ?? throw new UnreachableException("ExportDirectory has no value.");
                 string_1 = ExportFileNameOnly;
             }
             SheetHelper.ExecuteOnSheets(camCanvas, (wpfcamCanvas_0, sheetInfo_0, int_0, flag) =>

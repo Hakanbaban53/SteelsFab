@@ -99,7 +99,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                                 {
                                     camshapeTool_1.CAMShapeParam.ClosedShapeInnerObjects.Where(closeShapeTool => !closeShapeTool.CloseShapeParam.MarkingMappingShapes.IsNullOrEmpty()).ToList().ForEach(closeShapeTool =>
                                     {
-                                        if (closeShapeTool.CloseShapeParam.MarkingMappingShapes.RemoveAll(obj => mappedData.MarkedCloseShape.Equals(obj)) > 0)
+                                        if (closeShapeTool.CloseShapeParam.RequireMarkingMappingShapes().RemoveAll(obj => mappedData.MarkedCloseShape.Equals(obj)) > 0)
                                         {
                                             CutEdgeNotCutEdgeHelper.RemoveCutEdgeNotCutEdge(CutEdgeNotCutEdgeHelper.RemoveCutEdgeNotCutEdgeMode.NotCutEdge, closeShapeTool);
                                         }
@@ -157,7 +157,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                                 {
                                     camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Where(closeShapeTool => !closeShapeTool.CloseShapeParam.MarkingMappingShapes.IsNullOrEmpty()).ToList().ForEach(closeShapeTool =>
                                     {
-                                        if (closeShapeTool.CloseShapeParam.MarkingMappingShapes.RemoveAll(obj => mappedData.MarkedCloseShape.Equals(obj)) > 0)
+                                        if (closeShapeTool.CloseShapeParam.RequireMarkingMappingShapes().RemoveAll(obj => mappedData.MarkedCloseShape.Equals(obj)) > 0)
                                         {
                                             CutEdgeNotCutEdgeHelper.RemoveCutEdgeNotCutEdge(CutEdgeNotCutEdgeHelper.RemoveCutEdgeNotCutEdgeMode.NotCutEdge, closeShapeTool);
                                         }
@@ -253,7 +253,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                                         _ = markingShapes.RemoveAll(predicate);
                                         cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Where(closeShapeTool => closeShapeTool.CloseShapeParam.MarkingMappingShapes != null).ToList().ForEach(closeShapeTool =>
                                         {
-                                            if (closeShapeTool.CloseShapeParam.MarkingMappingShapes.RemoveAll(closeShapeTool2 => mappedData_0.CrossMarkedCloseShape.Any(closeShapeTool3 => closeShapeTool3.Id.Equals(closeShapeTool2.Id, StringComparison.Ordinal))) > 0)
+                                            if (closeShapeTool.CloseShapeParam.RequireMarkingMappingShapes().RemoveAll(closeShapeTool2 => mappedData_0.CrossMarkedCloseShape.Any(closeShapeTool3 => closeShapeTool3.Id.Equals(closeShapeTool2.Id, StringComparison.Ordinal))) > 0)
                                             {
                                                 CutEdgeNotCutEdgeHelper.RemoveCutEdgeNotCutEdge(CutEdgeNotCutEdgeHelper.RemoveCutEdgeNotCutEdgeMode.NotCutEdge, closeShapeTool);
                                             }
@@ -313,7 +313,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                                     {
                                         if (closedShapeInnerObject.Id.Equals(item2.ParentCloseShapeId, StringComparison.Ordinal))
                                         {
-                                            closedShapeInnerObject.CloseShapeParam.MarkingMappingShapes.Add(item2.MarkedCloseShape);
+                                            closedShapeInnerObject.CloseShapeParam.RequireMarkingMappingShapes().Add(item2.MarkedCloseShape);
                                             _ = CutEdgeNotCutEdgeHelper.Smethod10(closedShapeInnerObject);
                                             break;
                                         }
@@ -353,7 +353,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                                     {
                                         if (closedShapeInnerObject2.Id.Equals(item4.ParentCloseShapeId, StringComparison.Ordinal))
                                         {
-                                            closedShapeInnerObject2.CloseShapeParam.MarkingMappingShapes.Add(item4.MarkedCloseShape);
+                                            closedShapeInnerObject2.CloseShapeParam.RequireMarkingMappingShapes().Add(item4.MarkedCloseShape);
                                             _ = CutEdgeNotCutEdgeHelper.Smethod10(closedShapeInnerObject2);
                                             break;
                                         }
@@ -447,7 +447,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                                     {
                                         if (closedShapeInnerObject3.Id.Equals(item8.ParentCloseShapeId, StringComparison.Ordinal))
                                         {
-                                            closedShapeInnerObject3.CloseShapeParam.MarkingMappingShapes.AddRange(item8.CrossMarkedCloseShape);
+                                            closedShapeInnerObject3.CloseShapeParam.RequireMarkingMappingShapes().AddRange(item8.CrossMarkedCloseShape);
                                             _ = CutEdgeNotCutEdgeHelper.Smethod10(closedShapeInnerObject3);
                                             break;
                                         }

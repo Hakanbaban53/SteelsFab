@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -375,13 +376,14 @@ namespace SteelsCAM.CadCam
                 IDrawObject item = idrawObject_0.Clone();
                 closeShapeParameter_0.DrawingObjects.Add(item);
             });
-            closeShapeParameter_0.OriginalDrawingObjectMapping = [];
+            Dictionary<int, string> originalDrawingObjectMapping = [];
+            closeShapeParameter_0.OriginalDrawingObjectMapping = originalDrawingObjectMapping;
             for (int num = 0; num < closeShapeParameter_0.DrawingObjects.Count; num++)
             {
                 IDrawObject drawObject = closeShapeParameter_0.DrawingObjects[num];
-                if (!closeShapeParameter_0.OriginalDrawingObjectMapping.ContainsKey(num))
+                if (!originalDrawingObjectMapping.ContainsKey(num))
                 {
-                    closeShapeParameter_0.OriginalDrawingObjectMapping.Add(num, drawObject.Id);
+                    originalDrawingObjectMapping.Add(num, drawObject.Id);
                 }
             }
             CloseShapeTool closeShapeTool = new(closeShapeParameter_0)
@@ -1556,7 +1558,7 @@ namespace SteelsCAM.CadCam
                     {
                         break;
                     }
-                    if (!dictionary_0.ContainsKey(pointOfShape3.OtherReference.Id))
+                    if (!dictionary_0.ContainsKey((pointOfShape3.OtherReference ?? throw new UnreachableException("OtherReference has no value.")).Id))
                     {
                         drawObject2 = null;
                         continue;
@@ -1649,7 +1651,7 @@ namespace SteelsCAM.CadCam
                                 unitPoint_1 = pointOfShape_4.PointOfObject;
                             }
                             _ = dictionary_0.Remove(pointOfShape_4.Id);
-                            _ = dictionary_0.Remove(pointOfShape_4.OtherReference.Id);
+                            _ = dictionary_0.Remove((pointOfShape_4.OtherReference ?? throw new UnreachableException("OtherReference has no value.")).Id);
                             num9 = -1;
                         }
                         if (pointOfShape_2 == null)

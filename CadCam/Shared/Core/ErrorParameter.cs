@@ -26,10 +26,6 @@ namespace SteelsCAM.CadCam
             set => throw new NotImplementedException();
         }
 
-        public ErrorParameter()
-        {
-        }
-
         public ErrorParameter(List<IDrawObject> shapesToDraw, List<IDrawObject> shapesToCheck)
         {
             ArgumentNullException.ThrowIfNull(shapesToDraw);

@@ -822,7 +822,7 @@ namespace SteelsCAM.CadCam
             return CAMShapeParam.RequireClosedShapeOuterLayer().GetEnvelope();
         }
 
-        public UnitPoint GetPointOnShapeBorder(ICanvas icanvas0, UnitPoint unitPoint0, ref IDrawObject idrawObject0, ref double double0, bool bool0 = true)
+        public UnitPoint GetPointOnShapeBorder(ICanvas icanvas0, UnitPoint unitPoint0, ref IDrawObject? idrawObject0, ref double double0, bool bool0 = true)
         {
             ArgumentNullException.ThrowIfNull(icanvas0);
             CloseShapeTool outerLayer = CAMShapeParam.RequireClosedShapeOuterLayer();
@@ -919,7 +919,7 @@ namespace SteelsCAM.CadCam
             return UnitPoint.Empty;
         }
 
-        public UnitPoint GetPointOnShapeBorder(ICanvas icanvas0, UnitPoint unitPoint0, ref IDrawObject idrawObject0, ref double double0, ref int int0, bool bool0 = true)
+        public UnitPoint GetPointOnShapeBorder(ICanvas icanvas0, UnitPoint unitPoint0, ref IDrawObject? idrawObject0, ref double double0, ref int int0, bool bool0 = true)
         {
             ArgumentNullException.ThrowIfNull(icanvas0);
             CloseShapeTool outerLayer = CAMShapeParam.RequireClosedShapeOuterLayer();
@@ -1022,7 +1022,7 @@ namespace SteelsCAM.CadCam
             return result;
         }
 
-        public UnitPoint GetPointOnShapeBorder(ICanvas icanvas0, UnitPoint unitPoint0, ref IDrawObject idrawObject0, ref IDrawObject idrawObject1, ref double double0, ref int int0, ref BevelCuttingType bevelCuttingType0, bool bool0 = true, bool bool1 = false)
+        public UnitPoint GetPointOnShapeBorder(ICanvas icanvas0, UnitPoint unitPoint0, ref IDrawObject? idrawObject0, ref IDrawObject? idrawObject1, ref double double0, ref int int0, ref BevelCuttingType bevelCuttingType0, bool bool0 = true, bool bool1 = false)
         {
             ArgumentNullException.ThrowIfNull(icanvas0);
             CloseShapeTool outerLayer = CAMShapeParam.RequireClosedShapeOuterLayer();

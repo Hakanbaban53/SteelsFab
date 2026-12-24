@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -97,8 +98,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
             Workspace.MCommandHelper.HandleCancelMove();
             Configuration configuration = Configuration.GetConfiguration();
             _ = configuration.PdfExportSettings.FileNamePrefix;
-            string exportDirectory = ExportDirectory;
-            string exportFileNameOnly = ExportFileNameOnly;
+            string? exportDirectory = ExportDirectory;
+            string? exportFileNameOnly = ExportFileNameOnly;
             StockHelper.UpdateSheetStock(Workspace, bool0: false);
             List<string> list = Method4(exportFileNameOnly);
             if (!list.All(string_4 => string.IsNullOrEmpty(string_4)))
@@ -107,7 +108,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 CamCanvas.SetFitToScreen();
                 string name = Workspace.SelectedPanel?.Name ?? Workspace.CurrentSheetName;
                 exportFileNameOnly = list.First(string_4 => !string.IsNullOrEmpty(string_4));
-                string text = Path.Combine(exportDirectory, FileManager.GetFileNameWithoutExtension(exportFileNameOnly) + ".pdf");
+                string text = Path.Combine(exportDirectory ?? throw new UnreachableException("ExportDirectory has no value."), FileManager.GetFileNameWithoutExtension(exportFileNameOnly) + ".pdf");
                 bool reportSaved = ReportHelper.CreateSheetReport(name, text, Workspace, list, configuration.PdfExportSettings, configuration.ExcelExportSettings);
                 Avalonia.Controls.Window? parentWindow = CurrentCanvas.GetOwnerWindow();
                 _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage(reportSaved ? "FILES_SAVED" : "MPG_SAVED_PDF_FAILED"),
@@ -120,20 +121,20 @@ namespace SteelsCAM.CadCam.CAM.Commands
             Workspace.MCommandHelper.HandleCancelMove();
             _ = Configuration.GetConfiguration();
             _ = ExportDirectory;
-            string exportFileNameOnly = ExportFileNameOnly;
+            string? exportFileNameOnly = ExportFileNameOnly;
             _ = Method4(exportFileNameOnly);
             Avalonia.Controls.Window? parentWindow = CurrentCanvas.GetOwnerWindow();
             _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
         }
 
-        private List<string> Method4(string string_5)
+        private List<string> Method4(string? string_5)
         {
             Configuration configuration_0 = Configuration.GetConfiguration();
             Workspace.SaveShapesToMultiSheetDirectory();
             configuration_0.RoundESSI = false;
             _ = configuration_0.PdfExportSettings.FileNamePrefix;
             string fileNameSuggestion = FileManager.GetFileNameSuggestion(configuration_0, CommonEnums.FileExtension.ESSI);
-            _ = fileNameSuggestion.ToUpper(CultureInfo.CurrentCulture).Equals(string_5.Trim().ToUpper(CultureInfo.CurrentCulture), StringComparison.Ordinal);
+            _ = fileNameSuggestion.ToUpper(CultureInfo.CurrentCulture).Equals((string_5 ?? throw new UnreachableException("ExportFileNameOnly has no value.")).Trim().ToUpper(CultureInfo.CurrentCulture), StringComparison.Ordinal);
             string[] string_6 = new string[Workspace.MultiSheetFileNames.Count];
             string string_7 = string.Empty;
             SheetHelper.ExecuteOnSheetsInSquence(Workspace, (wpfcamCanvas_0, sheetInfo_0, int_0, bool_0) =>
@@ -172,8 +173,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
         private void Method5()
         {
             Configuration configuration = Configuration.GetConfiguration();
-            string exportDirectory = ExportDirectory;
-            string exportFileNameOnly = ExportFileNameOnly;
+            string exportDirectory = ExportDirectory ?? throw new UnreachableException("ExportDirectory has no value.");
+            string exportFileNameOnly = ExportFileNameOnly ?? throw new UnreachableException("ExportFileNameOnly has no value.");
             string string_ = Path.Combine(exportDirectory, exportFileNameOnly);
             if (configuration.RoundESSI)
             {

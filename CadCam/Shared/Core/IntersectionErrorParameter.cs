@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -16,17 +17,18 @@ namespace SteelsCAM.CadCam
         public ConnectionStatus IntersectingDrawingObjectConnectionStatus { get; private set; }
 
         public IntersectionErrorParameter(UnitPoint intersectionPoint, IDrawObject drawingObject, IDrawObject intersectingDrawingObject, ConnectionStatus drawingObjectConnectionStatus, ConnectionStatus intersectingDrawingObjectConnectionStatus)
+            : base([drawingObject, intersectingDrawingObject])
         {
             IntersectionPoint = intersectionPoint;
             DrawingObject = drawingObject;
             IntersectingDrawingObject = intersectingDrawingObject;
             DrawingObjectConnectionStatus = drawingObjectConnectionStatus;
             IntersectingDrawingObjectConnectionStatus = intersectingDrawingObjectConnectionStatus;
-            ErrorDrawingObjects = [DrawingObject, IntersectingDrawingObject];
             CreateErrorIndicatorDrawingObjects();
         }
 
         private IntersectionErrorParameter(UnitPoint intersectionPoint, IDrawObject drawingObject, IDrawObject intersectingDrawingObject, IDrawObject outerDrawingObject, List<IDrawObject>? innerDrawingObjects, ConnectionStatus drawingObjectConnectionStatus, ConnectionStatus intersectingDrawingObjectConnectionStatus)
+            : base([drawingObject, intersectingDrawingObject])
         {
             IntersectionPoint = intersectionPoint;
             DrawingObject = drawingObject;
@@ -35,12 +37,11 @@ namespace SteelsCAM.CadCam
             InnerDrawingObjects = innerDrawingObjects;
             DrawingObjectConnectionStatus = drawingObjectConnectionStatus;
             IntersectingDrawingObjectConnectionStatus = intersectingDrawingObjectConnectionStatus;
-            ErrorDrawingObjects = [DrawingObject, IntersectingDrawingObject];
         }
 
         public override IShapeParameter CloneParameter()
         {
-            IntersectionErrorParameter intersectionErrorParameter = new(IntersectionPoint, DrawingObject, IntersectingDrawingObject, OuterDrawingObject.Clone(), InnerDrawingObjects.IsNullOrEmpty() ? null : [.. InnerDrawingObjects.Select((IDrawObject x) => x.Clone())], DrawingObjectConnectionStatus, IntersectingDrawingObjectConnectionStatus);
+            IntersectionErrorParameter intersectionErrorParameter = new(IntersectionPoint, DrawingObject, IntersectingDrawingObject, (OuterDrawingObject ?? throw new UnreachableException("OuterDrawingObject has no value.")).Clone(), InnerDrawingObjects.IsNullOrEmpty() ? null : [.. InnerDrawingObjects.Select((IDrawObject x) => x.Clone())], DrawingObjectConnectionStatus, IntersectingDrawingObjectConnectionStatus);
             CloneExtraPropertiesTo(intersectionErrorParameter);
             return intersectionErrorParameter;
         }

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -132,7 +133,7 @@ namespace SteelsCAM.CadCam
         private long mExportFileNumber = 1L;
 
         [ProtoMember(62, AsReference = true)]
-        private PdfExportSettings mPdfExportSettings;
+        private PdfExportSettings? mPdfExportSettings;
 
         [ProtoMember(63, AsReference = true)]
         private SnapPointSettings mSnapPointSettings = new(bool0: true);
@@ -244,7 +245,7 @@ namespace SteelsCAM.CadCam
         private bool mergeLinesHavingSameDAngle;
 
         [ProtoMember(123, AsReference = true)]
-        private PdfExportSettings mExcelExportSettings;
+        private PdfExportSettings? mExcelExportSettings;
 
         [ProtoMember(124, IsRequired = true)]
         private double minCAxisInterpolation = 1.2;
@@ -680,12 +681,12 @@ namespace SteelsCAM.CadCam
 
         public PdfExportSettings PdfExportSettings
         {
-            get => mPdfExportSettings; set => mPdfExportSettings = value;
+            get => mPdfExportSettings ?? throw new UnreachableException("PdfExportSettings has no value."); set => mPdfExportSettings = value;
         }
 
         public PdfExportSettings ExcelExportSettings
         {
-            get => mExcelExportSettings; set => mExcelExportSettings = value;
+            get => mExcelExportSettings ?? throw new UnreachableException("ExcelExportSettings has no value."); set => mExcelExportSettings = value;
         }
 
         public SnapPointSettings SnapPointSettings
@@ -1051,7 +1052,7 @@ namespace SteelsCAM.CadCam
             destination.OpenFileDialogFolderPath = source.OpenFileDialogFolderPath;
             destination.OpenShapeColor = source.OpenShapeColor;
             destination.OutputFilePrefix = source.OutputFilePrefix;
-            destination.PdfExportSettings = source.PdfExportSettings;
+            destination.mPdfExportSettings = source.mPdfExportSettings;
             destination.PiercingHoleColor = source.PiercingHoleColor;
             destination.PipeDiameter = source.PipeDiameter;
             destination.PointRadius = source.PointRadius;
@@ -1156,8 +1157,8 @@ namespace SteelsCAM.CadCam
             destination.OpenFileDialogFolderPath = source.OpenFileDialogFolderPath;
             destination.OpenShapeColor = source.OpenShapeColor;
             destination.OutputFilePrefix = source.OutputFilePrefix;
-            destination.PdfExportSettings = source.PdfExportSettings;
-            destination.ExcelExportSettings = source.ExcelExportSettings;
+            destination.mPdfExportSettings = source.mPdfExportSettings;
+            destination.mExcelExportSettings = source.mExcelExportSettings;
             destination.PiercingHoleColor = source.PiercingHoleColor;
             destination.PointRadius = source.PointRadius;
             destination.ReduceNodesTolerance = source.ReduceNodesTolerance;
@@ -1441,10 +1442,15 @@ namespace SteelsCAM.CadCam
 
         private static Configuration InitializeLoadedSettings(Configuration configuration)
         {
-            configuration.PdfExportSettings ??= PdfExportSettings.GetDefaultPdfExportSettings();
-            configuration.ExcelExportSettings ??= PdfExportSettings.GetDefaultPdfExportSettings();
+            configuration.AddMissingExportSettings();
             configuration.Validate();
             return configuration;
+        }
+
+        internal void AddMissingExportSettings()
+        {
+            mPdfExportSettings ??= PdfExportSettings.GetDefaultPdfExportSettings();
+            mExcelExportSettings ??= PdfExportSettings.GetDefaultPdfExportSettings();
         }
 
         private void Validate()

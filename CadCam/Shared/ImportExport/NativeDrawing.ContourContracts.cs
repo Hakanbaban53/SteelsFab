@@ -109,10 +109,10 @@ namespace SteelsCAM.CadCam
         private List<IDrawObject> mlstDrawingObjects = [];
 
         [ProtoMember(3)]
-        private Dictionary<int, string> originalDrawingObjectMapping = [];
+        private Dictionary<int, string>? originalDrawingObjectMapping = [];
 
         [ProtoMember(2, AsReference = true)]
-        public List<CloseShapeTool> MarkingMappingShapes { get; set; }
+        public List<CloseShapeTool>? MarkingMappingShapes { get; set; }
 
         public List<IDrawObject> DrawingObjects
         {

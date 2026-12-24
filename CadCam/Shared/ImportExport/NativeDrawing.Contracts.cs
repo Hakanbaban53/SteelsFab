@@ -66,7 +66,7 @@ namespace SteelsCAM.CadCam
         private BevelObjects? mBevelObjects { get; set; }
 
         [ProtoMember(14)]
-        public string LoopId { get; set; }
+        public string? LoopId { get; set; }
 
         [ProtoMember(15)]
         public CommonEnums.BevelOperationMode BevelOperationMode { get; set; }
@@ -96,7 +96,7 @@ namespace SteelsCAM.CadCam
         internal ProductionRole ProductionRole { get; set; }
 
         [ProtoMember(26)]
-        internal string DxfLayerName { get; set; }
+        internal string? DxfLayerName { get; set; }
 
         [ProtoMember(27)]
         internal bool DxfLayerLocked { get; set; }
@@ -161,7 +161,7 @@ namespace SteelsCAM.CadCam
         private bool hasEmptyPoint;
 
         [ProtoMember(5, AsReference = true)]
-        public IDrawObject OriginalDrawing;
+        public IDrawObject? OriginalDrawing;
 
         [ProtoMember(10)]
         private bool _IsDirty = true;

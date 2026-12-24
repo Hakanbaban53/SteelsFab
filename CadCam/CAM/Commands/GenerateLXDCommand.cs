@@ -71,7 +71,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             camCanvas.MCommandHelper.HandleCancelMove();
             _ = Configuration.GetConfiguration();
             _ = ExportDirectory;
-            string string_0 = ExportFileNameOnly;
+            string? string_0 = ExportFileNameOnly;
             SheetHelper.ExecuteOnSheets(camCanvas, (wpfcamCanvas_0, sheetInfo_0, int_0, bool_0) =>
             {
                 if (sheetInfo_0.ReplicationCount != 0 && !sheetInfo_0.ToolPath.IsNullOrEmpty())

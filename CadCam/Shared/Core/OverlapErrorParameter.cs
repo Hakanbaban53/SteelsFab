@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using SteelsCAM.CadCam.ShapeHelpers;
 
@@ -14,28 +15,28 @@ namespace SteelsCAM.CadCam
         public IDrawObject OverlappingDrawingObject { get; set; }
 
         public OverlapErrorParameter(bool isFullOverlap, UnitPoint overlappingPoint, IDrawObject drawingObject, IDrawObject overlappingDrawingObject)
+            : base([drawingObject, overlappingDrawingObject])
         {
             IsFullOverlap = isFullOverlap;
             OverlappingPoint = overlappingPoint;
             DrawingObject = drawingObject;
             OverlappingDrawingObject = overlappingDrawingObject;
-            ErrorDrawingObjects = [DrawingObject, OverlappingDrawingObject];
             CreateErrorIndicatorDrawingObjects();
         }
 
         private OverlapErrorParameter(bool isFullOverlap, UnitPoint overlappingPoint, IDrawObject drawingObject, IDrawObject overlappingDrawingObject, IDrawObject outerDrawingObject)
+            : base([drawingObject, overlappingDrawingObject])
         {
             IsFullOverlap = isFullOverlap;
             OverlappingPoint = overlappingPoint;
             DrawingObject = drawingObject;
             OverlappingDrawingObject = overlappingDrawingObject;
             OuterDrawingObject = outerDrawingObject;
-            ErrorDrawingObjects = [DrawingObject, OverlappingDrawingObject];
         }
 
         public override IShapeParameter CloneParameter()
         {
-            OverlapErrorParameter overlapErrorParameter = new(IsFullOverlap, OverlappingPoint, DrawingObject, OverlappingDrawingObject, OuterDrawingObject.Clone());
+            OverlapErrorParameter overlapErrorParameter = new(IsFullOverlap, OverlappingPoint, DrawingObject, OverlappingDrawingObject, (OuterDrawingObject ?? throw new UnreachableException("OuterDrawingObject has no value.")).Clone());
             CloneExtraPropertiesTo(overlapErrorParameter);
             return overlapErrorParameter;
         }
@@ -43,7 +44,7 @@ namespace SteelsCAM.CadCam
         private void CreateErrorIndicatorDrawingObjects()
         {
             IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.PolygonUsingInputDialog, new PolygonParameter(OverlappingPoint, GetToolLength(), 3));
-            CalculatePolygonPoints(drawObject.ShapeParam as PolygonParameter);
+            CalculatePolygonPoints((PolygonParameter)drawObject.ShapeParam);
             OuterDrawingObject = drawObject;
         }
 

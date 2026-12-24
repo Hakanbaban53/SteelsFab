@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -60,7 +61,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private UnitPoint unitPoint_2;
 
-        private LineTool lineTool_1;
+        private LineTool? lineTool_1;
 
         public override void Execute()
         {
@@ -208,11 +209,11 @@ namespace SteelsCAM.CadCam.CAD.Commands
             {
                 if (CurrentCanvas.CanDrawStraight)
                 {
-                    MousePoint = CanvasCommandHelper.GetAngleSnapPoints(lineTool_1.LineParam.StartPoint, MousePoint);
+                    MousePoint = CanvasCommandHelper.GetAngleSnapPoints((lineTool_1 ?? throw new UnreachableException("lineTool_1 has no value.")).LineParam.StartPoint, MousePoint);
                 }
                 UnitPoint unitPoint_ = MousePoint - unitPoint_2;
                 Method3(list_0, unitPoint_, bool_3: true);
-                lineTool_1.LineParam.EndPoint = MousePoint;
+                (lineTool_1 ?? throw new UnreachableException("lineTool_1 has no value.")).LineParam.EndPoint = MousePoint;
                 unitPoint_2 = MousePoint;
                 CurrentCanvas.DoInvalidate();
             }
@@ -225,7 +226,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 Int32_0 = int_1
             };
             Class1959 gparam_ = @class;
-            Class1959 dialogInputV = DialogHelper.GetDialogInputV2(gparam_);
+            Class1959? dialogInputV = DialogHelper.GetDialogInputV2(gparam_);
             if (dialogInputV != null)
             {
                 if (dialogInputV.Int32_0 <= 0)
@@ -260,7 +261,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 Angle = 0.0
             };
             Class1960 gparam_ = @class;
-            Class1960 dialogInputV = DialogHelper.GetDialogInputV2(gparam_);
+            Class1960? dialogInputV = DialogHelper.GetDialogInputV2(gparam_);
             if (dialogInputV != null)
             {
                 UnitPoint unitPoint = MousePoint = new UnitPoint(0.0, 0.0);

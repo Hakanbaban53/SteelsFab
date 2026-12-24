@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel;
 using System.Resources;
 using System.Threading;
@@ -14,7 +15,8 @@ namespace SteelsCAM.CadCam
             get
             {
                 ResourceManager resourceManager = DrawingPropertyText.ResourceManager;
-                return resourceManager.GetString(string_0, Thread.CurrentThread.CurrentUICulture);
+                return resourceManager.GetString(string_0, Thread.CurrentThread.CurrentUICulture)
+                    ?? throw new InvalidOperationException($"{string_0} has no property description.");
             }
         }
 

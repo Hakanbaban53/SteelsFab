@@ -86,7 +86,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
                 List<(string Path, string Program)> targets = [];
                 HashSet<string> names = new(StringComparer.OrdinalIgnoreCase);
-                string stem = ExportFileNameOnly;
+                string? stem = ExportFileNameOnly;
                 foreach ((SheetInfo sheet, int index, bool multiple, string program) in sheets.OrderBy(item => item.Index))
                 {
                     string path = GenerateFileNameToSave(canvas, stem, index, multiple, CurrentFileExtension, sheet);

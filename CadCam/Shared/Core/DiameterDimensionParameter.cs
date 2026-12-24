@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -62,7 +63,7 @@ namespace SteelsCAM.CadCam
             SetDimensionTextAndFillMode();
         }
 
-        private DiameterDimensionParameter(CommonEnums.DimensionOwnerType dimensionOwnerType, UnitPoint mousePoint, IDrawObject? targetChildObject, List<DimensionOwnerDetail> dimensionData)
+        private DiameterDimensionParameter(CommonEnums.DimensionOwnerType dimensionOwnerType, UnitPoint mousePoint, IDrawObject? targetChildObject, List<DimensionOwnerDetail>? dimensionData)
         {
             _TargetChildObject = targetChildObject?.Clone();
             MousePoint = mousePoint;
@@ -135,7 +136,7 @@ namespace SteelsCAM.CadCam
             {
                 return;
             }
-            DimensionOwnerDetail? dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail = (DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value.")).FirstOrDefault();
             DimensionOwnerDetail? dimensionOwnerDetail2 = participatedOwnerDetails.FirstOrDefault();
             if (IsNullOrEmpty(dimensionOwnerDetail2))
             {
@@ -196,7 +197,7 @@ namespace SteelsCAM.CadCam
             {
                 return;
             }
-            DimensionOwnerDetail? dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail = (DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value.")).FirstOrDefault();
             DimensionOwnerDetail? dimensionOwnerDetail2 = participatedOwnerDetails.FirstOrDefault();
             if (IsNullOrEmpty(dimensionOwnerDetail2))
             {
