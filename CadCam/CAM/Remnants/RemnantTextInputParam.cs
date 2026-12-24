@@ -9,7 +9,7 @@ namespace SteelsCAM.CadCam
     public class RemnantTextInputParam
     {
         [ProtoMember(1)]
-        private string _markingText;
+        private string? _markingText;
 
         [ProtoMember(2)]
         private double _fontHeight;
@@ -29,7 +29,7 @@ namespace SteelsCAM.CadCam
         [ProtoMember(7)]
         private CommonEnums.eMeasurementUnit _units;
 
-        public string Text
+        public string? Text
         {
             get => _markingText; set => _markingText = value;
         }

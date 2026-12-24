@@ -49,7 +49,12 @@ namespace SteelsCAM.CadCam
         public CommonEnums.eMeasurementUnit MeasurementUnit { get; set; }
 
         [ProtoMember(13)]
-        public string SheetFilePath { get; set; }
+        public string? SheetFilePath { get; set; }
+
+        internal string RequireSheetFilePath()
+        {
+            return SheetFilePath ?? throw new InvalidOperationException("The stored sheet has no file.");
+        }
 
         [ProtoMember(14)]
         public bool IsRemnant { get; set; }

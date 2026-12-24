@@ -20,7 +20,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private int lastRepeatCount;
         private StockSheetInfo? stockSheetInfo_0;
 
-        public new string Name { get; set; }
+        private string? sheetName;
+        public new string Name { get => sheetName ?? throw new UnreachableException("Name has no value."); set => sheetName = value; }
 
         public bool IsSelected
         {
@@ -82,13 +83,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
             try
             {
-                if (wpfcamCanvas_0 != null && string.Equals(wpfcamCanvas_0.CurrentSheetName, Name, StringComparison.Ordinal))
+                if (wpfcamCanvas_0 != null && string.Equals(wpfcamCanvas_0.CurrentSheetName, sheetName, StringComparison.Ordinal))
                 {
                     SheetInfo sheet = SheetHelper.GetSheetForPreview(wpfcamCanvas_0, SheetSize);
                     Configuration settings = wpfcamCanvas_0.ConfigurationSettings;
                     ShowSheetPreview(sheet, settings, settings.SheetPosition == CommonEnums.SheetPosition.Type2);
                 }
-                else if (!string.IsNullOrEmpty(Name) && SheetHelper.LoadSheet(Name, out SheetInfo sheet))
+                else if (!string.IsNullOrEmpty(sheetName) && SheetHelper.LoadSheet(sheetName, out SheetInfo? sheet))
                 {
                     ShowSheetPreview(sheet, Configuration.GetConfiguration());
                 }
@@ -223,7 +224,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void Method2(string string_1)
         {
-            if (SheetHelper.LoadSheet(string_1, out SheetInfo sheetInfo_))
+            if (SheetHelper.LoadSheet(string_1, out SheetInfo? sheetInfo_))
             {
                 System.Drawing.SizeF sheetSize = sheetInfo_.SheetSize;
                 int replicationCount = sheetInfo_.ReplicationCount;
@@ -272,7 +273,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             SheetSize = new SizeF(num, num2);
             _ = new SheetInfo();
-            if (SheetHelper.LoadSheet(Name, out SheetInfo sheetInfo_))
+            if (SheetHelper.LoadSheet(sheetName, out SheetInfo? sheetInfo_))
             {
                 sheetInfo_.SheetSize = new System.Drawing.SizeF((float)SheetSize.Width, (float)SheetSize.Height);
                 _ = SheetHelper.SaveSheet(sheetInfo_);

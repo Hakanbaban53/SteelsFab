@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam
     public class SaveRemnantInput
     {
         [field: CompilerGenerated]
-        public string Code
+        public string? Code
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public string UserData
+        public string? UserData
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

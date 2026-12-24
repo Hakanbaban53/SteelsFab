@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public List<CAMShapeTool> Shapes
+        public required List<CAMShapeTool> Shapes
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Drawing;
 using System.IO;
 using System.Linq;
@@ -25,6 +26,7 @@ namespace SteelsCAM.CadCam
             RefreshGeometry();
         }
 
+        [MemberNotNull(nameof(Entities))]
         private void RefreshGeometry()
         {
             Entities = [.. new[] { sheet.ActiveLayer, sheet.InformerLayer, sheet.DimensionLayer }
