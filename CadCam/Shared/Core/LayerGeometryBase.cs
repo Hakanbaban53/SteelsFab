@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam
 
         protected ICanvasLayer layerToDraw = layer;
 
-        protected bool LayerGeometryUpdateRequired = true;
+        protected bool LayerGeometryUpdateRequired { get; set; } = true;
 
         public abstract void Draw();
 

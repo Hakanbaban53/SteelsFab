@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class FrmStockSheetSaveDialogNew : Window
     {
-        public RemnantCommand.SaveSheetStockDelegate? SaveSheetStockDelegate;
+        public RemnantCommand.SaveSheetStockDelegate? SaveSheetStockDelegate { get; set; }
 
         public FrmStockSheetSaveDialogNew() : this(new StockHelper.DummyUsedSheetInfo())
         {

@@ -53,7 +53,7 @@ namespace SteelsCAM.CadCam.Canvases
 
         public class ObjectForCorrectContour
         {
-            public required IDrawObject Shape;
+            public required IDrawObject Shape { get; set; }
 
             public UnitPoint StartPoint = UnitPoint.Empty;
 
@@ -66,48 +66,48 @@ namespace SteelsCAM.CadCam.Canvases
 
         public class MeetShapesPair
         {
-            public required ObjectForCorrectContour First;
+            public required ObjectForCorrectContour First { get; set; }
 
             public required ObjectForCorrectContour Second { get; set; }
         }
 
         private MouseLeftButtonUpCallBackDelegate? mouseLeftButtonUpCallBackDelegate_0;
 
-        public DelegateSetDrawingInputControl? SetDrawingInputControl;
+        public DelegateSetDrawingInputControl? SetDrawingInputControl { get; set; }
 
-        public DelegateSetOtherInputControl? SetOtherInputControl;
+        public DelegateSetOtherInputControl? SetOtherInputControl { get; set; }
 
-        public DelegateGetDrawingInputControl? GetDrawingInputControl;
+        public DelegateGetDrawingInputControl? GetDrawingInputControl { get; set; }
 
-        public DelegateShowDrawingInputControl? ShowDrawingInputControl;
+        public DelegateShowDrawingInputControl? ShowDrawingInputControl { get; set; }
 
-        public DelegateHideDrawingInputControl? HideDrawingInputControl;
+        public DelegateHideDrawingInputControl? HideDrawingInputControl { get; set; }
         private ICommand? icommand_1;
         private DataModel dataModel_0 = new();
         private bool bool_4 = true;
         private DateTime lastMouseMoveErrorUtc;
 
-        protected CommonEnums.eCommandType MCommandType;
+        protected CommonEnums.eCommandType MCommandType { get; set; }
 
         protected PointF MMouseDownPoint;
 
-        protected IDrawObject? MNewDrawingObject;
+        protected IDrawObject? MNewDrawingObject { get; set; }
 
         protected IDrawObject? currentBevelCamShape;
 
 
         public CommonEnums.eShape MCurrentShape { get; set; }
 
-        public CanvasCommandHelper MCommandHelper;
+        public CanvasCommandHelper MCommandHelper { get; set; }
 
         public CoOrdinateHelper MCoOrdinateSystem { get; set; }
 
         public object? OtherValue { get; set; }
 
-        public SheetDimensions MCanvasSize;
+        public SheetDimensions MCanvasSize { get; set; }
 
 
-        public Configuration ObjConfiguration = Configuration.GetConfigurationCloned();
+        public Configuration ObjConfiguration { get; set; } = Configuration.GetConfigurationCloned();
 
         public SelectionRectangle? MSelectionRectangle { get; set; }
 
@@ -117,7 +117,7 @@ namespace SteelsCAM.CadCam.Canvases
 
         public ResourceManager StatusBarResources { get; set; } = CustomResourceManager.StatusBarMessagesResourceManager();
 
-        public CultureInfo CurrentUICulture = Thread.CurrentThread.CurrentUICulture;
+        public CultureInfo CurrentUICulture { get; set; } = Thread.CurrentThread.CurrentUICulture;
 
         internal CanvasOperationArgs? canvasOperationArgs_0;
 

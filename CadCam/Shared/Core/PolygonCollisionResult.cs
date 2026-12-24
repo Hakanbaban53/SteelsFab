@@ -4,12 +4,12 @@ namespace SteelsCAM.CadCam
 {
     public struct PolygonCollisionResult(bool bool0)
     {
-        public bool WillIntersect = true;
+        public bool WillIntersect { get; set; } = true;
 
-        public bool Intersect = true;
+        public bool Intersect { get; set; } = true;
 
         public Vector2 MinimumTranslationVector = new(0f, 0f);
 
-        public CommonEnums.eIntersectionResult IntersectionResult = CommonEnums.eIntersectionResult.IsIntersect;
+        public CommonEnums.eIntersectionResult IntersectionResult { get; set; } = CommonEnums.eIntersectionResult.IsIntersect;
     }
 }

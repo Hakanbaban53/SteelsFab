@@ -2,7 +2,7 @@ namespace SteelsCAM.CadCam
 {
     public class ManualNestingCollisionResult
     {
-        public IntersectionDetectionHelper.IntersectionResult IntersectionResult;
+        public IntersectionDetectionHelper.IntersectionResult IntersectionResult { get; set; }
 
         public ManualNestingCollisionResult()
         {

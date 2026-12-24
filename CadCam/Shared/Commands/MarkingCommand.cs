@@ -3,7 +3,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
 {
     public abstract class MarkingCommand(MarkingCommandArgs markingCommandArgs0) : BaseCommand
     {
-        protected MarkingCommandArgs MarkingCommandArgs = markingCommandArgs0;
+        protected MarkingCommandArgs MarkingCommandArgs { get; set; } = markingCommandArgs0;
 
         public static MarkingCommand? CreateInstance(MarkingOptions markingOptions0, MarkingCommandArgs markingCommandArgs0)
         {

@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private PropertyChangedEventHandler? propertyChangedEventHandler_0;
 
-        public CloseWindowDelegate? CloseWindowHandler;
+        public CloseWindowDelegate? CloseWindowHandler { get; set; }
         internal Func<string, Task>? PresentRequiredMessage { get; set; }
 
         private EventHandler? eventHandler_0;

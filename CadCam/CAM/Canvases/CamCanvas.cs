@@ -144,13 +144,13 @@ namespace SteelsCAM.CadCam.Canvases
         private EventHandler? eventHandler_3;
 
         private EventHandler<UpdateSheetPreviewEventArgs>? eventHandler_4;
-        public RemnantTool? RemnantShape;
+        public RemnantTool? RemnantShape { get; set; }
 
         private readonly double double_1;
 
         private readonly double double_2;
 
-        public CrossSheetCommands? CrossSheetCommandHelper;
+        public CrossSheetCommands? CrossSheetCommandHelper { get; set; }
 
         private IPreparedGeometry? leadValidationRegion;
 
@@ -158,7 +158,7 @@ namespace SteelsCAM.CadCam.Canvases
 
         public List<string> MultiSheetFileNames = [];
 
-        public int CurrentSheetIndex;
+        public int CurrentSheetIndex { get; set; }
         private ToolPath toolPath_0;
         [NonSerialized]
         private long toolPathGeometryRevision;

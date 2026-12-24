@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 {
     public abstract class LeadPointInput(IDrawObject? idrawObject1, CAMShapeTool? camshapeTool1, List<CAMShapeTool>? list1, LeadPointValidityInput leadPointValidityInput1, Func<bool>? func1)
     {
-        public BevelCutProcessType BevelCutProcess;
+        public BevelCutProcessType BevelCutProcess { get; set; }
 
         [field: CompilerGenerated]
         public BevelCuttingType BevelType

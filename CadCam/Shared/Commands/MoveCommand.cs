@@ -85,7 +85,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
         private UnitPoint unitPoint_2 = UnitPoint.Empty;
 
-        public CrossSheetCommands? CrossSheetCommandHelper;
+        public CrossSheetCommands? CrossSheetCommandHelper { get; set; }
 
         private EventHandler? eventHandler_0;
 

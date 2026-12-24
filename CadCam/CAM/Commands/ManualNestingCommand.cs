@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class ManualNestingCommand : BaseCommand
     {
-        public EventHandler? OnManualNestingPartAdded;
+        public EventHandler? OnManualNestingPartAdded { get; set; }
 
         private bool bool_3;
 

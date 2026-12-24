@@ -133,7 +133,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private EventHandler? eventHandler_0;
 
-        public CloseWindowDelegate? CloseWindowHandler;
+        public CloseWindowDelegate? CloseWindowHandler { get; set; }
 
         private double double_2;
 
