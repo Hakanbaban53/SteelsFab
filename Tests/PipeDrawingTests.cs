@@ -11,10 +11,8 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>Pipe drawing tests.</summary>
     public sealed class PipeDrawingTests
     {
-        /// <summary>Flat surface development uses analytic zero angle without artificial skew.</summary>
         [Fact]
         public void FlatSurfaceDevelopmentUsesAnalyticZeroAngleWithoutArtificialSkew()
         {
@@ -33,7 +31,6 @@ namespace SteelsCAM.Tests
                 100, 200, 90, [], [], [], []));
         }
 
-        /// <summary>Flat surface development keeps adaptive chord error within budget.</summary>
         [Fact]
         public void FlatSurfaceDevelopmentKeepsAdaptiveChordErrorWithinBudget()
         {
@@ -60,7 +57,6 @@ namespace SteelsCAM.Tests
             Assert.InRange(maximumError, 0, 0.05 + 1e-9);
         }
 
-        /// <summary>Drawing defaults build the existing model and developments.</summary>
         [Theory]
         [InlineData(1, 2)]
         [InlineData(2, 1)]
@@ -80,7 +76,6 @@ namespace SteelsCAM.Tests
             Assert.True(PipeTemplateModel.TryGetBounds(result.Model!, out _, out _));
         }
 
-        /// <summary>Cone development shows its angle in degrees.</summary>
         [Fact]
         public void ConeDevelopmentShowsItsAngleInDegrees()
         {
@@ -88,7 +83,6 @@ namespace SteelsCAM.Tests
             Assert.Equal($" · {PipeEditorText.PipeText("ConeAngle")} {PipeEditorText.Format(65.854)}°", result.Detail);
         }
 
-        /// <summary>Connection defaults build four developments.</summary>
         [Theory]
         [InlineData(0)]
         [InlineData(1)]
@@ -105,7 +99,6 @@ namespace SteelsCAM.Tests
             Assert.True(PipeTemplateModel.TryGetBounds(result.Model!, out _, out _));
         }
 
-        /// <summary>Plane diagram seats every branch on the plate.</summary>
         [Fact]
         public void PlaneDiagramSeatsEveryBranchOnThePlate()
         {
@@ -122,7 +115,6 @@ namespace SteelsCAM.Tests
             });
         }
 
-        /// <summary>Expert diagram seats branches on the lower cylinder wall.</summary>
         [Fact]
         public void ExpertDiagramSeatsBranchesOnTheLowerCylinderWall()
         {
@@ -148,7 +140,6 @@ namespace SteelsCAM.Tests
             Assert.All(receiver.OpeningEdges.SelectMany(edge => edge), point => Assert.True(point.Y < height));
         }
 
-        /// <summary>Cylinder development exports both cut edges and omits seam guides.</summary>
         [Fact]
         public void CylinderDevelopmentExportsBothCutEdgesAndOmitsSeamGuides()
         {
@@ -168,7 +159,6 @@ namespace SteelsCAM.Tests
             Assert.EndsWith("\n0\nEOF\n", dxf, StringComparison.Ordinal);
         }
 
-        /// <summary>Selected connection development copies the dxf edges in model coordinates.</summary>
         [Theory]
         [InlineData(0)]
         [InlineData(1)]
@@ -203,7 +193,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Invalid cylinder length returns the field and no geometry.</summary>
         [Fact]
         public void InvalidCylinderLengthReturnsTheFieldAndNoGeometry()
         {
@@ -214,7 +203,6 @@ namespace SteelsCAM.Tests
             Assert.Null(result.Model);
         }
 
-        /// <summary>Cylinder preview exposes rims and axial wire segments.</summary>
         [Theory]
         [InlineData(0, 2)]
         [InlineData(2, 4)]
@@ -231,7 +219,6 @@ namespace SteelsCAM.Tests
             Assert.All(wire, segment => Assert.Equal(axis, segment.End - segment.Start));
         }
 
-        /// <summary>Saddle preview exposes cutout as segments alongside the rims.</summary>
         [Fact]
         public void SaddlePreviewExposesCutoutAsSegmentsAlongsideTheRims()
         {

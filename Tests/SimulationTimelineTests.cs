@@ -17,7 +17,6 @@ using System.Collections.Generic;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>Simulation timeline tests.</summary>
     public sealed class SimulationTimelineTests
     {
         private static readonly int[] ExpectedTriangles = [70, 71, 0, 0, 71, 1];
@@ -27,7 +26,6 @@ namespace SteelsCAM.Tests
             return Path.Combine(AppContext.BaseDirectory, "Fixtures", "Simulation", name);
         }
 
-        /// <summary>Simulator reads existing application settings.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -83,7 +81,6 @@ namespace SteelsCAM.Tests
             [ProtoMember(101)] public string? UnrelatedSetting { get; set; }
         }
 
-        /// <summary>Job audio sustains the arc through plasma settling.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -112,7 +109,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Plasma arc remains audible after the strike and through settling.</summary>
         [Theory]
         [InlineData(1)]
         [InlineData(4)]
@@ -160,7 +156,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Pierce starts promptly at normal and fast playback without changing pitch.</summary>
         [Fact]
         public void PierceStartsPromptlyAtNormalAndFastPlaybackWithoutChangingPitch()
         {
@@ -174,7 +169,6 @@ namespace SteelsCAM.Tests
             Assert.True(normal.Max(sample => Math.Abs((int)sample)) > short.MaxValue / 2);
         }
 
-        /// <summary>Audio keeps adjacent cut motions continuous and leaves gap before next pierce.</summary>
         [Fact]
         public void AudioKeepsAdjacentCutMotionsContinuousAndLeavesGapBeforeNextPierce()
         {
@@ -211,7 +205,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Small hole at four times speed has an audible cut without extending the cue.</summary>
         [Fact]
         public void SmallHoleAtFourTimesSpeedHasAnAudibleCutWithoutExtendingTheCue()
         {
@@ -235,7 +228,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Resuming late in pierce does not repeat the strike.</summary>
         [Fact]
         public void ResumingLateInPierceDoesNotRepeatTheStrike()
         {
@@ -250,7 +242,6 @@ namespace SteelsCAM.Tests
             Assert.All(samples, sample => Assert.Equal(0, sample));
         }
 
-        /// <summary>Playback clock preserves position across speed changes and seeking.</summary>
         [Fact]
         public void PlaybackClockPreservesPositionAcrossSpeedChangesAndSeeking()
         {
@@ -288,7 +279,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Contour with a lead in is open only when it never closes a loop.</summary>
         [Theory]
         // lead-in, then a square back to where the lead-in ended
         [InlineData("+10+0\n+100+0\n+0+100\n-100+0\n+0-100", false)]
@@ -305,7 +295,6 @@ namespace SteelsCAM.Tests
             Assert.Equal([open], document.OpenContours);
         }
 
-        /// <summary>Existing job retains its sheet and contours across cultures.</summary>
         [Theory]
         [InlineData("tr-TR", false)]
         [InlineData("en-US", true)]
@@ -345,7 +334,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(document.Home, schedule.Steps[^1].To);
         }
 
-        /// <summary>Timeline uses arc length programmed feed and bevel from the file.</summary>
         [Fact]
         public void TimelineUsesArcLengthProgrammedFeedAndBevelFromTheFile()
         {
@@ -377,7 +365,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(TimeSpan.FromMilliseconds(200), second[1].End - second[1].Start);
         }
 
-        /// <summary>Truncated job returns only finished contours.</summary>
         [Fact]
         public void TruncatedJobReturnsOnlyFinishedContours()
         {
@@ -389,7 +376,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(2, Assert.Single(contour.Moves).End.XWhole);
         }
 
-        /// <summary>Cutting trace joins corners and ends at the playback position.</summary>
         [Fact]
         public void CuttingTraceJoinsCornersAndEndsAtThePlaybackPosition()
         {
@@ -407,7 +393,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(triangles, mesh.Triangles);
         }
 
-        /// <summary>Small cutting circle follows the programmed arc at close zoom.</summary>
         [Theory]
         [InlineData(true)]
         [InlineData(false)]
@@ -426,7 +411,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Piercing ring closes and stays above the overlapping cut.</summary>
         [Fact]
         public void PiercingRingClosesAndStaysAboveTheOverlappingCut()
         {
@@ -453,7 +437,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(0xff0000ffu, first[(80 * size) + 80]);
         }
 
-        /// <summary>Active motion slices preserve flat triangle order and join across blocks.</summary>
         [Theory]
         [InlineData(31.5)]
         [InlineData(32)]
@@ -474,7 +457,6 @@ namespace SteelsCAM.Tests
                 actual.SelectMany(mesh => mesh.Triangles.Select(index => mesh.Vertices[index])));
         }
 
-        /// <summary>Cutting trace skips zero length segments and keeps disconnected paths separate.</summary>
         [Fact]
         public void CuttingTraceSkipsZeroLengthSegmentsAndKeepsDisconnectedPathsSeparate()
         {
@@ -492,7 +474,6 @@ namespace SteelsCAM.Tests
             Assert.Empty(emptyMesh.Triangles);
         }
 
-        /// <summary>Sheet mesh preserves the cutting surface and back face.</summary>
         [Fact]
         public void SheetMeshPreservesTheCuttingSurfaceAndBackFace()
         {
@@ -514,7 +495,6 @@ namespace SteelsCAM.Tests
             Assert.Equal([18, 17, 16, 16, 19, 18], mesh.Triangles.Skip(24).Take(6));
         }
 
-        /// <summary>Viewport strokes keep their screen thickness and depth order.</summary>
         [Theory]
         [InlineData(0, 20)]
         [InlineData(0, 400)]
@@ -536,7 +516,6 @@ namespace SteelsCAM.Tests
             Assert.True(vertices[0].Z > start.Z);
         }
 
-        /// <summary>Viewport clips strokes at the near plane.</summary>
         [Fact]
         public void ViewportClipsStrokesAtTheNearPlane()
         {
@@ -551,7 +530,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(-2, vertices[2].Z, 4);
         }
 
-        /// <summary>Torch beam mesh keeps its open ends and outward winding.</summary>
         [Fact]
         public void TorchBeamMeshKeepsItsOpenEndsAndOutwardWinding()
         {
@@ -568,7 +546,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(ExpectedTriangles, triangles[^6..]);
         }
 
-        /// <summary>Simulation frame keeps the closest triangle regardless of draw order.</summary>
         [Theory]
         [InlineData(0)]
         [InlineData(6)]
@@ -592,7 +569,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(0xff00ff00u, pixels[(20 * 42) + 20]);
         }
 
-        /// <summary>Original torch keeps its mount fixed while the head and beam tilt.</summary>
         [Fact]
         public void OriginalTorchKeepsItsMountFixedWhileTheHeadAndBeamTilt()
         {
@@ -627,7 +603,6 @@ namespace SteelsCAM.Tests
                 Vector3.Transform(Vector3.Zero, meshes[^1].Transform));
         }
 
-        /// <summary>Pitched torch beam runs through programmed entry and calculated exit.</summary>
         [Theory]
         [InlineData(1.5, 0, 45, 10, 1, 30)]
         [InlineData(1.5, 22, 45, 10, 1, 30)]
@@ -679,7 +654,6 @@ namespace SteelsCAM.Tests
                 -.00001, .003);
         }
 
-        /// <summary>Cut exit rejects incomplete and out of sheet cuts.</summary>
         [Fact]
         public void CutExitRejectsIncompleteAndOutOfSheetCuts()
         {
@@ -695,7 +669,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(new Point(5, 0), SimulationController.CutExitPoint(PlaybackSound.Settling, default, face, 10, tilt));
         }
 
-        /// <summary>Sheet drawing is visible only from above.</summary>
         [Theory]
         [InlineData(0, 6, 1, true)]
         [InlineData(0, 4, -1, false)]
@@ -711,7 +684,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(expected, SimulationController.ShowsSheetDrawing(camera, 5));
         }
 
-        /// <summary>Essi bevel keeps its signed tilt and equivalent azimuth.</summary>
         [Theory]
         [InlineData("+45+22", 45, 22)]
         [InlineData("+225-22", -135, -22)]
@@ -725,7 +697,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(tilt, motion.TiltFrom);
         }
 
-        /// <summary>Active contour prefixes match joins and keep previously published frames intact.</summary>
         [Fact]
         public void ActiveContourPrefixesMatchJoinsAndKeepPreviouslyPublishedFramesIntact()
         {
@@ -777,7 +748,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(new[] { ring, blocks[0][0], blocks[0][1] }, savedFrame.ContourMeshes.ToArray());
         }
 
-        /// <summary>Simulation guide lines keep their screen thickness and leave the view when clipped.</summary>
         [Fact]
         public void SimulationGuideLinesKeepTheirScreenThicknessAndLeaveTheViewWhenClipped()
         {
@@ -807,7 +777,6 @@ namespace SteelsCAM.Tests
             Assert.Null(SceneSurface.BuildCpuStroke(projection, Assert.Single(strokes)));
         }
 
-        /// <summary>Guide line snapshots keep their endpoints when the caller reuses an array.</summary>
         [Fact]
         public void GuideLineSnapshotsKeepTheirEndpointsWhenTheCallerReusesAnArray()
         {
@@ -824,7 +793,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(Vector3.UnitY, strokes[1].Segments.Endpoints[1]);
         }
 
-        /// <summary>Scene smooths silhouettes without cracks between adjacent triangles.</summary>
         [Fact]
         public void SceneSmoothsSilhouettesWithoutCracksBetweenAdjacentTriangles()
         {
@@ -849,7 +817,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Simulation frame clips geometry at the camera.</summary>
         [Fact]
         public void SimulationFrameClipsGeometryAtTheCamera()
         {
@@ -868,7 +835,6 @@ namespace SteelsCAM.Tests
             Assert.All(pixels, color => Assert.Equal(0u, color));
         }
 
-        /// <summary>Simulation camera zoom keeps the picked point at the cursor.</summary>
         [Theory]
         [InlineData(0)]
         [InlineData(6)]
@@ -883,7 +849,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(before.Y, after.Y, 3);
         }
 
-        /// <summary>Simulation camera picks the closest mesh and rejects a gap.</summary>
         [Fact]
         public void SimulationCameraPicksTheClosestMeshAndRejectsAGap()
         {
@@ -898,7 +863,6 @@ namespace SteelsCAM.Tests
             Assert.Null(camera.Pick(new Point(400, 300), viewport, [near with { Front = null }]));
         }
 
-        /// <summary>Simulation view cube selects the visible face.</summary>
         [Fact]
         public void SimulationViewCubeSelectsTheVisibleFace()
         {
@@ -910,7 +874,6 @@ namespace SteelsCAM.Tests
             Assert.Null(ViewportGizmos.PickFace(front, new Point(0, 0)));
         }
 
-        /// <summary>Simulation rectangle zoom centers the selected area.</summary>
         [Theory]
         [InlineData(0)]
         [InlineData(6)]

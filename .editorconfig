@@ -53,3 +53,10 @@ dotnet_style_parentheses_in_arithmetic_binary_operators = always_for_clarity:err
 dotnet_style_parentheses_in_relational_binary_operators = always_for_clarity:error
 dotnet_style_parentheses_in_other_binary_operators = always_for_clarity:error
 dotnet_style_parentheses_in_other_operators = never_if_unnecessary:error
+
+# Tests only. xUnit runs test classes only when they are public, so CA1515
+# (make types internal) cannot be met here. Test method names already say what
+# is tested, so XML documentation (CS1591) is not required either.
+[Tests/**.cs]
+dotnet_diagnostic.CA1515.severity = none
+dotnet_diagnostic.CS1591.severity = none

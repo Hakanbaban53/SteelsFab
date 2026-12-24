@@ -19,12 +19,10 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>Native drawing tests.</summary>
     public sealed class NativeDrawingTests
     {
         internal static string Fixture => Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "workspace.CCA");
 
-        /// <summary>Protobuf header requires both magic bytes.</summary>
         [Theory]
         [InlineData("PBpayload", true)]
         [InlineData("PB", true)]
@@ -43,7 +41,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Saving a copy and failed writes preserve the drawing dirty state.</summary>
         [Fact]
         public void SavingACopyAndFailedWritesPreserveTheDrawingDirtyState()
         {
@@ -81,7 +78,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Native part background retains the legacy string field.</summary>
         [Fact]
         public void NativePartBackgroundRetainsTheLegacyStringField()
         {
@@ -100,7 +96,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(part.BackgroundString, reopened.BackgroundString);
         }
 
-        /// <summary>Flattening glyph outline keeps curved hole and closes both contours.</summary>
         [Fact]
         public void FlatteningGlyphOutlineKeepsCurvedHoleAndClosesBothContours()
         {
@@ -148,7 +143,6 @@ namespace SteelsCAM.Tests
             public string FontString { get; set; } = string.Empty;
         }
 
-        /// <summary>Old cca retains wire data and supports an edit round trip.</summary>
         [Fact]
         public void OldCcaRetainsWireDataAndSupportsAnEditRoundTrip()
         {
@@ -193,7 +187,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Shared layer and marking references are preserved.</summary>
         [Fact]
         public void SharedLayerAndMarkingReferencesArePreserved()
         {
@@ -219,7 +212,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Legacy nested part keeps its outer offset hole and wire references.</summary>
         [Fact]
         public void LegacyNestedPartKeepsItsOuterOffsetHoleAndWireReferences()
         {
@@ -255,7 +247,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Margin changes translate placed parts and keep the legacy undo record on disk.</summary>
         [Fact]
         public void MarginChangesTranslatePlacedPartsAndKeepTheLegacyUndoRecordOnDisk()
         {
@@ -314,7 +305,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Resizing preserves contours history and margins and only successful save clears changes.</summary>
         [Fact]
         public void ResizingPreservesContoursHistoryAndMarginsAndOnlySuccessfulSaveClearsChanges()
         {
@@ -365,7 +355,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Empty sheet can omit layers but requires positive dimensions.</summary>
         [Fact]
         public void EmptySheetCanOmitLayersButRequiresPositiveDimensions()
         {
@@ -393,7 +382,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Reads and rewrites the legacy nest sheet metadata and layer.</summary>
         [Fact]
         public void ReadsAndRewritesTheLegacyNestSheetMetadataAndLayer()
         {
@@ -453,7 +441,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Rejects truncated and foreign cca payloads.</summary>
         [Fact]
         public void RejectsTruncatedAndForeignCcaPayloads()
         {

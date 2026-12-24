@@ -15,7 +15,6 @@ namespace SteelsCAM.Tests
     [Collection(nameof(DialogInteractionTests))]
     public sealed class DimensionBehaviourTests
     {
-        /// <summary>Dimension geometry matches the recorded output.</summary>
         [Fact]
         public async Task DimensionGeometryMatchesTheRecordedOutput()
         {

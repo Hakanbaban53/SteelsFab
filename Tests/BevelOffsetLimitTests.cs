@@ -11,7 +11,6 @@ using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>Bevel offset limit tests.</summary>
     [Collection(nameof(DialogInteractionTests))]
     public sealed class BevelOffsetLimitTests
     {
@@ -31,7 +30,6 @@ namespace SteelsCAM.Tests
             Assert.False(BevelShapeHelper.IsSameBevelData(top, topAndBottom));
         }
 
-        /// <summary>Bevel faces sample a circular contour and reject generated only contours.</summary>
         [Fact]
         public void BevelFacesSampleACircularContourAndRejectGeneratedOnlyContours()
         {
@@ -61,7 +59,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Bevel faces use line endpoints and keep the hole separate.</summary>
         [Fact]
         public void BevelFacesUseLineEndpointsAndKeepTheHoleSeparate()
         {
@@ -100,7 +97,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Bevel preview joins line and curve edges without changing the source.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -138,7 +134,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Bevel preview rejects an incomplete or unsupported offset contour.</summary>
         [Fact]
         public void BevelPreviewRejectsAnIncompleteOrUnsupportedOffsetContour()
         {
@@ -156,7 +151,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(joint, second.LineParam.StartPoint);
         }
 
-        /// <summary>Bevel preview trims crossing edges without editing the guide.</summary>
         [Fact]
         public void BevelPreviewTrimsCrossingEdgesWithoutEditingTheGuide()
         {
@@ -172,7 +166,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(new UnitPoint(0, 0), second.LineParam.StartPoint);
         }
 
-        /// <summary>Clearing bevel returns the edge to an unbeveled state.</summary>
         [Fact]
         public void ClearingBevelReturnsTheEdgeToAnUnbeveledState()
         {
@@ -233,7 +226,6 @@ namespace SteelsCAM.Tests
             Assert.False(BevelOffset.HasUniformBevelParameters(type, contour));
         }
 
-        /// <summary>Offsets below the intersection tolerance are explained.</summary>
         [Theory]
         [InlineData(30, 0.1)]
         [InlineData(10, 0.5)]
@@ -250,7 +242,6 @@ namespace SteelsCAM.Tests
             Assert.DoesNotContain("{0}", top, StringComparison.Ordinal);
         }
 
-        /// <summary>Offsets at or above the tolerance or without bevel are not reported.</summary>
         [Theory]
         [InlineData(20, 0.4)]
         [InlineData(45, 0.4)]
@@ -264,7 +255,6 @@ namespace SteelsCAM.Tests
             Assert.Null(BevelOffsetLimit.GetTooSmallOffsetMessage(BevelCuttingType.Bottom, height, angle));
         }
 
-        /// <summary>Too small offset messages exist in every language with the minimum placeholder.</summary>
         [Theory]
         [InlineData("en-US")]
         [InlineData("tr-TR")]

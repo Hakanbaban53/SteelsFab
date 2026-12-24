@@ -5,10 +5,8 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>Property input values tests.</summary>
     public sealed class PropertyInputValuesTests
     {
-        /// <summary>Invalid edit leaves the last accepted value.</summary>
         [Theory]
         [InlineData(nameof(ShapeInput.Angle), "360", "361", "ANGLE_VALUE_MESSAGE")]
         [InlineData(nameof(ShapeInput.Sides), "3", "2", "SIDES_VALUE_MESSAGE")]

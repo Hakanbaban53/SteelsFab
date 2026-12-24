@@ -6,10 +6,8 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>Last cut edge lead point tests.</summary>
     public class LastCutEdgeLeadPointTests
     {
-        /// <summary>A copy without a target shape has no neighbouring side.</summary>
         [Theory]
         [InlineData("Method38")]
         [InlineData("Method39")]

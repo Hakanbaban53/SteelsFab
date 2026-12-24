@@ -82,18 +82,15 @@ namespace SteelsCAM.Tests
         }
     }
 
-    /// <summary>Dialog interaction test group.</summary>
     [CollectionDefinition(nameof(DialogInteractionTests), DisableParallelization = true)]
     public sealed class DialogInteractionTestGroup;
 
-    /// <summary>Dialog interaction tests.</summary>
     [Collection(nameof(DialogInteractionTests))]
     public sealed class DialogInteractionTests
     {
         private static readonly string[] LowerCaseExtensions = ["dxf", "cca"];
         private static readonly string[] UpperCaseExtensions = ["DXF", "CCA"];
 
-        /// <summary>Lead spacing uses only the selected mode and tolerates empty fields.</summary>
         [Fact]
         public async Task LeadSpacingUsesOnlyTheSelectedModeAndToleratesEmptyFields()
         {
@@ -132,7 +129,6 @@ namespace SteelsCAM.Tests
             ProtoBufInitializer.Init();
         }
 
-        /// <summary>Preserves solid hatch and islands as non production cad references.</summary>
         [Theory]
         [InlineData(false, false)]
         [InlineData(true, true)]
@@ -241,7 +237,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Normalizes linear dimensions with their drawing and keeps them out of cam.</summary>
         [Fact]
         public async Task NormalizesLinearDimensionsWithTheirDrawingAndKeepsThemOutOfCam()
         {
@@ -319,7 +314,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Preserves simple dxf linetypes and physical scale across nested blocks.</summary>
         [Fact]
         public void PreservesSimpleDxfLinetypesAndPhysicalScaleAcrossNestedBlocks()
         {
@@ -378,7 +372,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Reports unsupported dxf linetypes with their name and location.</summary>
         [Theory]
         [InlineData("Missing", "1")]
         [InlineData("Complex", "1")]
@@ -405,7 +398,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Resolves dxf colors across layers and nested blocks and preserves them on save.</summary>
         [Fact]
         public void ResolvesDxfColorsAcrossLayersAndNestedBlocksAndPreservesThemOnSave()
         {
@@ -482,7 +474,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Dxf layer lock protects geometry and survives both drawing formats.</summary>
         [Fact]
         public void DxfLayerLockProtectsGeometryAndSurvivesBothDrawingFormats()
         {
@@ -541,7 +532,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Checks inch dxf plate before persisting cam geometry.</summary>
         [Theory]
         [InlineData(DrawingUnits.Unitless, false)]
         [InlineData(DrawingUnits.Inches, false)]
@@ -625,7 +615,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Explicitly marks imported text without replacing its editable geometry.</summary>
         [Fact]
         public async Task ExplicitlyMarksImportedTextWithoutReplacingItsEditableGeometry()
         {
@@ -746,7 +735,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Applies cad production roles to the selection or its dxf layer and undoes each change.</summary>
         [Fact]
         public async Task AppliesCadProductionRolesToTheSelectionOrItsDxfLayerAndUndoesEachChange()
         {
@@ -800,7 +788,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Keeps invisible and layout geometry out of cam without removing it from the drawing.</summary>
         [Fact]
         public void KeepsInvisibleAndLayoutGeometryOutOfCamWithoutRemovingItFromTheDrawing()
         {
@@ -879,7 +866,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Keeps turkish text when opening and saving dxf.</summary>
         [Theory]
         [InlineData(DxfVersion.AutoCad2000, 1254, false)]
         [InlineData(DxfVersion.AutoCad2007, 65001, false)]
@@ -932,7 +918,6 @@ namespace SteelsCAM.Tests
             }, token).ConfigureAwait(true);
         }
 
-        /// <summary>Reads R12 text written by earlier steel cam.</summary>
         [Fact]
         public async Task ReadsR12TextWrittenByEarlierSteelCam()
         {
@@ -959,7 +944,6 @@ namespace SteelsCAM.Tests
             }, token).ConfigureAwait(true);
         }
 
-        /// <summary>Contour check highlights errors without editing drawing or selection.</summary>
         [Theory]
         [InlineData(true)]
         [InlineData(false)]
@@ -1028,7 +1012,6 @@ namespace SteelsCAM.Tests
             }, token).ConfigureAwait(true);
         }
 
-        /// <summary>Dxf document open preserves the current drawing when unit selection is cancelled.</summary>
         [Fact]
         public async Task DxfDocumentOpenPreservesTheCurrentDrawingWhenUnitSelectionIsCancelled()
         {
@@ -1083,7 +1066,6 @@ namespace SteelsCAM.Tests
             }, token).ConfigureAwait(true);
         }
 
-        /// <summary>Background dxf open keeps the current drawing when cancelled or superseded.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -1144,7 +1126,6 @@ namespace SteelsCAM.Tests
             }, token).ConfigureAwait(true);
         }
 
-        /// <summary>Cca save failure keeps the previous drawing.</summary>
         [Fact]
         public void CcaSaveFailureKeepsThePreviousDrawing()
         {
@@ -1168,7 +1149,6 @@ namespace SteelsCAM.Tests
 
         private sealed class UnsupportedLine : LineTool;
 
-        /// <summary>Legacy cca preserves world coordinates through desktop open edit and save.</summary>
         [Theory]
         [InlineData("workspace.CCA")]
         [InlineData("layered.CCA")]
@@ -1243,7 +1223,6 @@ namespace SteelsCAM.Tests
             }, token).ConfigureAwait(true);
         }
 
-        /// <summary>Legacy nest applies its stored contour offset before drawing and rotating.</summary>
         [Fact]
         public async Task LegacyNestAppliesItsStoredContourOffsetBeforeDrawingAndRotating()
         {
@@ -1307,7 +1286,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Redoing added parts works while a group is in the part list.</summary>
         [Fact]
         public async Task RedoingAddedPartsWorksWhileAGroupIsInThePartList()
         {
@@ -1334,7 +1312,6 @@ namespace SteelsCAM.Tests
             }, TestContext.Current.CancellationToken).ConfigureAwait(true);
         }
 
-        /// <summary>Saves and reopens an inch drawing placed twice with rotation and part history.</summary>
         [Fact]
         public void SavesAndReopensAnInchDrawingPlacedTwiceWithRotationAndPartHistory()
         {
@@ -1447,7 +1424,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Mirrors nested rational spline using the clicked axis through dxf and cam.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -1586,7 +1562,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Reports and repairs small dxf gaps beside reversed duplicate edges.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -1733,7 +1708,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Contour repair only edits after confirmation and undoes as one step.</summary>
         [Theory]
         [InlineData(0.09, true, true, false, false)]
         [InlineData(0.10, true, true, false, false)]
@@ -1860,7 +1834,6 @@ namespace SteelsCAM.Tests
             }, token).ConfigureAwait(true);
         }
 
-        /// <summary>Cam essi import without cutting geometry keeps the current sheet.</summary>
         [Fact]
         public async Task CamEssiImportWithoutCuttingGeometryKeepsTheCurrentSheet()
         {
@@ -1891,7 +1864,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Pipe assembly cpu preview centers the model at high density.</summary>
         [Fact]
         public async Task PipeAssemblyCpuPreviewCentersTheModelAtHighDensity()
         {
@@ -1928,7 +1900,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Pipe assembly keeps the camera and guides when tools move beside the model.</summary>
         [Fact]
         public async Task PipeAssemblyKeepsTheCameraAndGuidesWhenToolsMoveBesideTheModel()
         {
@@ -1972,7 +1943,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Pipe development preview keeps room in short workspace.</summary>
         [Fact]
         public async Task PipeDevelopmentPreviewKeepsRoomInShortWorkspace()
         {
@@ -2012,7 +1982,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Pipe development actions transfer selected cut geometry.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -2064,7 +2033,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Pipe diagram back restores the draft and returns focus.</summary>
         [Fact]
         public async Task PipeDiagramBackRestoresTheDraftAndReturnsFocus()
         {
@@ -2106,7 +2074,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Simulation workspace loads document through activity entry point.</summary>
         [Fact]
         public async Task SimulationWorkspaceLoadsDocumentThroughActivityEntryPoint()
         {
@@ -2131,7 +2098,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Standalone simulator opens and lists essi cut contours.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -2167,7 +2133,6 @@ namespace SteelsCAM.Tests
             }, token).ConfigureAwait(true);
         }
 
-        /// <summary>Simulation inspector closes after rotation and returns focus to tools.</summary>
         [Fact]
         public async Task SimulationInspectorClosesAfterRotationAndReturnsFocusToTools()
         {
@@ -2222,7 +2187,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Print preview retains scale draft and zoom when settings move below the page.</summary>
         [Fact]
         public async Task PrintPreviewRetainsScaleDraftAndZoomWhenSettingsMoveBelowThePage()
         {
@@ -2266,7 +2230,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Embedded print preview renders and closes without closing the workspace.</summary>
         [Fact]
         public async Task EmbeddedPrintPreviewRendersAndClosesWithoutClosingTheWorkspace()
         {
@@ -2312,7 +2275,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Invalid pipe branch cell keeps keyboard focus until the value can be applied.</summary>
         [Fact]
         public async Task InvalidPipeBranchCellKeepsKeyboardFocusUntilTheValueCanBeApplied()
         {
@@ -2361,7 +2323,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Pipe branch escape cancels cell editing then closes the draft.</summary>
         [Fact]
         public async Task PipeBranchEscapeCancelsCellEditingThenClosesTheDraft()
         {
@@ -2406,7 +2367,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Cca startup read reports open failure through the workspace.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -2452,7 +2412,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Opening a legacy cad document waits for replacement approval.</summary>
         [Fact]
         public async Task OpeningALegacyCadDocumentWaitsForReplacementApproval()
         {
@@ -2640,7 +2599,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Cad text is placed only after confirmation and editing can be cancelled.</summary>
         [Fact]
         public async Task CadTextIsPlacedOnlyAfterConfirmationAndEditingCanBeCancelled()
         {
@@ -2803,7 +2761,6 @@ namespace SteelsCAM.Tests
             ])!;
         }
 
-        /// <summary>Essi export round trips an arc lead in with its original direction.</summary>
         [Fact]
         public async Task EssiExportRoundTripsAnArcLeadInWithItsOriginalDirection()
         {
@@ -2915,7 +2872,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Cad rotation keeps its reference point after cancelling angle entry.</summary>
         [Fact]
         public async Task CadRotationKeepsItsReferencePointAfterCancellingAngleEntry()
         {
@@ -2976,7 +2932,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Radius slot validation keeps the drawing unchanged until apply.</summary>
         [Fact]
         public async Task RadiusSlotValidationKeepsTheDrawingUnchangedUntilApply()
         {
@@ -3037,7 +2992,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Preparing a drawing import waits for placement on the canvas.</summary>
         [Fact]
         public async Task PreparingADrawingImportWaitsForPlacementOnTheCanvas()
         {
@@ -3090,7 +3044,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Dimension properties restore the point button focus after returning from the canvas.</summary>
         [Fact]
         public async Task DimensionPropertiesRestoreThePointButtonFocusAfterReturningFromTheCanvas()
         {
@@ -3137,7 +3090,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Compact lead warning returns the keyboard choice to its owner.</summary>
         [Theory]
         [InlineData(PhysicalKey.Enter, true)]
         [InlineData(PhysicalKey.Escape, false)]
@@ -3171,7 +3123,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Saving without a remnant reports the error through the workspace.</summary>
         [Fact]
         public async Task SavingWithoutARemnantReportsTheErrorThroughTheWorkspace()
         {
@@ -3201,7 +3152,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Cancelling an obstructed part connection keeps the three parts and clears the guides.</summary>
         [Fact]
         public async Task CancellingAnObstructedPartConnectionKeepsTheThreePartsAndClearsTheGuides()
         {
@@ -3262,7 +3212,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Deleting two connections removes the lead for each joined part.</summary>
         [Fact]
         public async Task DeletingTwoConnectionsRemovesTheLeadForEachJoinedPart()
         {
@@ -3320,7 +3269,6 @@ namespace SteelsCAM.Tests
             }, TestContext.Current.CancellationToken).ConfigureAwait(true);
         }
 
-        /// <summary>Full bevel preview triangulates the placed plate and its hole.</summary>
         [Fact]
         public async Task FullBevelPreviewTriangulatesThePlacedPlateAndItsHole()
         {
@@ -3364,7 +3312,6 @@ namespace SteelsCAM.Tests
             }, token).ConfigureAwait(true);
         }
 
-        /// <summary>Bevel scope reads the selected part after the dialog completes.</summary>
         [Fact]
         public async Task BevelScopeReadsTheSelectedPartAfterTheDialogCompletes()
         {
@@ -3405,7 +3352,6 @@ namespace SteelsCAM.Tests
             }, token).ConfigureAwait(true);
         }
 
-        /// <summary>Cancelling full bevel restores the select command after the dialog completes.</summary>
         [Fact]
         public async Task CancellingFullBevelRestoresTheSelectCommandAfterTheDialogCompletes()
         {
@@ -3439,7 +3385,6 @@ namespace SteelsCAM.Tests
             }, token).ConfigureAwait(true);
         }
 
-        /// <summary>Bevel history restores side geometry and allows a contour only entry.</summary>
         [Fact]
         public async Task BevelHistoryRestoresSideGeometryAndAllowsAContourOnlyEntry()
         {
@@ -3497,7 +3442,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Micro joint with an existing lead warns and keeps the tool path.</summary>
         [Fact]
         public async Task MicroJointWithAnExistingLeadWarnsAndKeepsTheToolPath()
         {
@@ -3578,7 +3522,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Common cut guide ignores non parts and clears the previous destination.</summary>
         [Fact]
         public async Task CommonCutGuideIgnoresNonPartsAndClearsThePreviousDestination()
         {
@@ -3636,7 +3579,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Common cut lead pattern keeps only guides for the current selection.</summary>
         [Fact]
         public async Task CommonCutLeadPatternKeepsOnlyGuidesForTheCurrentSelection()
         {
@@ -3717,7 +3659,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Remnant preview selects the same region after resize and escape discards the draft.</summary>
         [Fact]
         public async Task RemnantPreviewSelectsTheSameRegionAfterResizeAndEscapeDiscardsTheDraft()
         {
@@ -3805,7 +3746,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>New sheet rejects invalid length and accepts corrected length after resize.</summary>
         [Fact]
         public async Task NewSheetRejectsInvalidLengthAndAcceptsCorrectedLengthAfterResize()
         {
@@ -3855,7 +3795,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Hosted rectangle properties only update geometry on confirmation.</summary>
         [Theory]
         [InlineData(true, 160)]
         [InlineData(false, 100)]
@@ -3995,7 +3934,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Bevel removal scope cancellation keeps the selected type.</summary>
         [Theory]
         [InlineData(0, (int)BevelScopePreview.Operation.RemoveTop)]
         [InlineData(2, (int)BevelScopePreview.Operation.RemoveBottom)]
@@ -4033,7 +3971,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Cam contour warning returns the edit choice without closing its host.</summary>
         [Theory]
         [InlineData(true)]
         [InlineData(false)]
@@ -4123,7 +4060,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Sheet size form validates after resize and returns only an accepted edit.</summary>
         [Fact]
         public async Task SheetSizeFormValidatesAfterResizeAndReturnsOnlyAnAcceptedEdit()
         {
@@ -4182,7 +4118,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>New cam job returns draft dimensions without changing the active job.</summary>
         [Fact]
         public async Task NewCamJobReturnsDraftDimensionsWithoutChangingTheActiveJob()
         {
@@ -4237,7 +4172,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Detect error keeps invalid tolerance open and returns the valid fix.</summary>
         [Fact]
         public async Task DetectErrorKeepsInvalidToleranceOpenAndReturnsTheValidFix()
         {
@@ -4279,7 +4213,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Invalid sheet dxf leaves the dimensions and stock selection untouched.</summary>
         [Fact]
         public void InvalidSheetDxfLeavesTheDimensionsAndStockSelectionUntouched()
         {
@@ -4306,7 +4239,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Stock cancellation in hosted sheet form keeps the draft and a selection completes it.</summary>
         [Fact]
         public async Task StockCancellationInHostedSheetFormKeepsTheDraftAndASelectionCompletesIt()
         {
@@ -4395,7 +4327,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Canvas warning opens after input while owner remains visible.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -4441,7 +4372,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Part quantity keeps the draft open until an allowed value is confirmed.</summary>
         [Fact]
         public async Task PartQuantityKeepsTheDraftOpenUntilAnAllowedValueIsConfirmed()
         {
@@ -4479,7 +4409,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Part quantity and actions fit beside each other in a short viewport.</summary>
         [Fact]
         public async Task PartQuantityAndActionsFitBesideEachOtherInAShortViewport()
         {
@@ -4613,7 +4542,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Escape closes custom sort without applying.</summary>
         [Fact]
         public async Task EscapeClosesCustomSortWithoutApplying()
         {
@@ -4647,7 +4575,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Restoring consumable costs reverts price and currency.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -4708,7 +4635,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Compact array keeps both drafts and returns the polar center pick.</summary>
         [Fact]
         public async Task CompactArrayKeepsBothDraftsAndReturnsThePolarCenterPick()
         {
@@ -4764,7 +4690,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Cam array reports a selected part missing from the stock list.</summary>
         [Fact]
         public async Task CamArrayReportsASelectedPartMissingFromTheStockList()
         {
@@ -4805,7 +4730,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Polar array returns to the same draft and only copies after confirmation.</summary>
         [Fact]
         public async Task PolarArrayReturnsToTheSameDraftAndOnlyCopiesAfterConfirmation()
         {
@@ -4929,7 +4853,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Cancelling scale input keeps the draft out of the drawing and settings.</summary>
         [Fact]
         public async Task CancellingScaleInputKeepsTheDraftOutOfTheDrawingAndSettings()
         {
@@ -4974,7 +4897,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Short scale form keeps actions next to the focused field.</summary>
         [Fact]
         public async Task ShortScaleFormKeepsActionsNextToTheFocusedField()
         {
@@ -5013,7 +4935,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Nesting document shows a sheet preview before opening.</summary>
         [Theory]
         [InlineData(".NEST")]
         [InlineData(".CCA")]
@@ -5062,7 +4983,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Nesting sheet preserves part history when saved to the working file.</summary>
         [Fact]
         public void NestingSheetPreservesPartHistoryWhenSavedToTheWorkingFile()
         {
@@ -5085,7 +5005,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Folder picker returns only the confirmed directory.</summary>
         [Fact]
         public async Task FolderPickerReturnsOnlyTheConfirmedDirectory()
         {
@@ -5127,7 +5046,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Loop settings commit only after the selected strategy has a valid length.</summary>
         [Fact]
         public async Task LoopSettingsCommitOnlyAfterTheSelectedStrategyHasAValidLength()
         {
@@ -5173,7 +5091,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Cancelling hosted loop settings preserves the current strategy and length.</summary>
         [Fact]
         public async Task CancellingHostedLoopSettingsPreservesTheCurrentStrategyAndLength()
         {
@@ -5204,7 +5121,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Display settings refresh selected labels without changing selections.</summary>
         [Fact]
         public async Task DisplaySettingsRefreshSelectedLabelsWithoutChangingSelections()
         {

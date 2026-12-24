@@ -12,10 +12,8 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>Dxf read cancellation tests.</summary>
     public sealed class DxfReadCancellationTests
     {
-        /// <summary>Stops reading after cancellation.</summary>
         [Theory]
         [InlineData(false, 8192)]
         [InlineData(false, 120_000)]
@@ -32,7 +30,6 @@ namespace SteelsCAM.Tests
             Assert.InRange(input.BytesReadAfterCancel, 0, 128);
         }
 
-        /// <summary>Reads entities and layer across the chunk boundary.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -47,7 +44,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(100_000, line.SourceLine);
         }
 
-        /// <summary>Disposing reader releases an owned file with unread groups.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -72,7 +68,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Truncated drawing leaves caller stream open.</summary>
         [Fact]
         public void TruncatedDrawingLeavesCallerStreamOpen()
         {
@@ -82,7 +77,6 @@ namespace SteelsCAM.Tests
             Assert.True(input.CanRead);
         }
 
-        /// <summary>Cancellation during unit selection discards the parsed drawing.</summary>
         [Fact]
         public void CancellationDuringUnitSelectionDiscardsTheParsedDrawing()
         {

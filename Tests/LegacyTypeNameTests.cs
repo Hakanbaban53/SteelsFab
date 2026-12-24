@@ -7,7 +7,6 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>Legacy type name tests.</summary>
     public sealed class LegacyTypeNameTests
     {
         /// <summary>Binary drawings name their CLR types, so every name once written has to keep loading.</summary>

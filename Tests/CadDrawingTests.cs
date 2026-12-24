@@ -8,12 +8,10 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>Cad drawing tests.</summary>
     public sealed class CadDrawingTests
     {
         internal static string LegacyDxf => Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "legacy-r12.DXF");
 
-        /// <summary>Legacy drawing can be edited saved and reopened.</summary>
         [Fact]
         public void LegacyDrawingCanBeEditedSavedAndReopened()
         {

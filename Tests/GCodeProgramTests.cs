@@ -12,7 +12,6 @@ using SteelsCAM.CadCam.CAM.Commands;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>G code program tests.</summary>
     [Collection(nameof(DialogInteractionTests))]
     public sealed class GCodeProgramTests
     {
@@ -28,7 +27,6 @@ namespace SteelsCAM.Tests
 		G01 X5 Y20
 		""";
 
-        /// <summary>Legacy ajan dispatch imports only the three cut edges.</summary>
         [Theory]
         [InlineData(".NC")]
         [InlineData(".CAM")]
@@ -52,7 +50,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Generic nc coolant words are not interpreted as torch switches.</summary>
         [Fact]
         public void GenericNcCoolantWordsAreNotInterpretedAsTorchSwitches()
         {
@@ -61,7 +58,6 @@ namespace SteelsCAM.Tests
             Assert.Contains("[M07]", error.Message, StringComparison.Ordinal);
         }
 
-        /// <summary>Essi with nc extension uses the essi geometry and source lines.</summary>
         [Fact]
         public void EssiWithNcExtensionUsesTheEssiGeometryAndSourceLines()
         {
@@ -74,7 +70,6 @@ namespace SteelsCAM.Tests
                 actual.Contours.SelectMany(contour => contour.Moves).Select(move => (move.Start, move.End, move.Line)));
         }
 
-        /// <summary>Program uses modal coordinates and separate absolute arc centers.</summary>
         [Fact]
         public void ProgramUsesModalCoordinatesAndSeparateAbsoluteArcCenters()
         {
@@ -105,7 +100,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(7, timeline.Steps[^1].Line);
         }
 
-        /// <summary>Invalid blocks identify the source line.</summary>
         [Theory]
         [InlineData("G2X1Y1R1", "R1")]
         [InlineData("G2X1Y1I.25", "G2X1Y1I.25")]
@@ -125,7 +119,6 @@ namespace SteelsCAM.Tests
             Assert.Contains($"[{word}]", error.Message, StringComparison.OrdinalIgnoreCase);
         }
 
-        /// <summary>Ambiguous or incomplete jobs do not open.</summary>
         [Theory]
         [InlineData("job.nc", "(M7 G90)\nrandom text")]
         [InlineData("job.gcode", "G90\nG1X5")]
@@ -137,7 +130,6 @@ namespace SteelsCAM.Tests
             _ = Assert.Throws<InvalidDataException>(() => GCodeProgram.ReadFile(name, text));
         }
 
-        /// <summary>Exported arc uses its signed sweep and invariant precision.</summary>
         [Theory]
         [InlineData(false, "G02", -270)]
         [InlineData(true, "G03", 90)]
@@ -182,7 +174,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Exported preview program round trips into simulation with the same move.</summary>
         [Fact]
         public void ExportedPreviewProgramRoundTripsIntoSimulationWithTheSameMove()
         {
@@ -218,7 +209,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(new UnitPoint(30, 0), simulatedMove.End);
         }
 
-        /// <summary>Editing the model invalidates the existing tool path.</summary>
         [Fact]
         public void EditingTheModelInvalidatesTheExistingToolPath()
         {
@@ -245,7 +235,6 @@ namespace SteelsCAM.Tests
             Assert.False(canvas.IsToolPathCurrent);
         }
 
-        /// <summary>Tiny full circle uses the previous endpoint.</summary>
         [Fact]
         public void TinyFullCircleUsesThePreviousEndpoint()
         {

@@ -10,7 +10,6 @@ namespace SteelsCAM.Tests
     /// <summary>Protobuf stores no empty lists and skips field initializers when it loads.</summary>
     public sealed class ReloadedDrawingTests
     {
-        /// <summary>Reloaded contours can still be ordered for cutting.</summary>
         [Fact]
         public void ReloadedContoursCanStillBeOrderedForCutting()
         {
@@ -21,7 +20,6 @@ namespace SteelsCAM.Tests
             Assert.Empty(contour.Children);
         }
 
-        /// <summary>Reloaded bevel leads keep their contours.</summary>
         [Fact]
         public void ReloadedBevelLeadsKeepTheirContours()
         {

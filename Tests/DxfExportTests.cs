@@ -20,10 +20,8 @@ using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>Dxf export tests.</summary>
     public sealed class DxfExportTests
     {
-        /// <summary>Saves modern blocks with only exportable children.</summary>
         [Fact]
         public void SavesModernBlocksWithOnlyExportableChildren()
         {
@@ -51,7 +49,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Builds dimension blocks without non exportable children.</summary>
         [Fact]
         public void BuildsDimensionBlocksWithoutNonExportableChildren()
         {
@@ -71,7 +68,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(second.XWhole, savedLine.EndPoint.X);
         }
 
-        /// <summary>Hatch with an unexportable boundary does not fill the remaining loops.</summary>
         [Fact]
         public void HatchWithAnUnexportableBoundaryDoesNotFillTheRemainingLoops()
         {
@@ -89,7 +85,6 @@ namespace SteelsCAM.Tests
             _ = Assert.Single(exported.BoundaryPaths);
         }
 
-        /// <summary>Imports marking groups with or without an identifier.</summary>
         [Theory]
         [InlineData("MarkGroupId|part-17", "part-17")]
         [InlineData("MarkGroupId|", "")]
@@ -103,7 +98,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(new UnitPoint(30, 0), line.LineParam.EndPoint);
         }
 
-        /// <summary>Connects reversed dxf edges and skips geometry without points.</summary>
         [Fact]
         public void ConnectsReversedDxfEdgesAndSkipsGeometryWithoutPoints()
         {
@@ -124,7 +118,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(rightEnd, Assert.IsType<LineTool>(edges[^1]).LineParam.EndPoint);
         }
 
-        /// <summary>Opens dxf cam part with cutting contour and separate marking.</summary>
         [Fact]
         public void OpensDxfCamPartWithCuttingContourAndSeparateMarking()
         {
@@ -170,7 +163,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Keeps planar dxf point in world coordinates through cad and cam.</summary>
         [Theory]
         [InlineData("230\n-1\n")]
         [InlineData("210\n0.6\n230\n0.8\n")]
@@ -227,7 +219,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Rejects dxf point with depth or invalid coordinates.</summary>
         [Theory]
         [InlineData("30\n0.001\n")]
         [InlineData("39\n0.5\n")]
@@ -241,7 +232,6 @@ namespace SteelsCAM.Tests
             _ = Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken));
         }
 
-        /// <summary>Reads legacy polyline closure and planar reflection through cam.</summary>
         [Theory]
         [InlineData(0, false)]
         [InlineData(1, false)]
@@ -297,7 +287,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Rejects legacy polyline geometry outside the supported planar centerline.</summary>
         [Theory]
         [InlineData("30\n-2\n", "")]
         [InlineData("40\n2\n", "")]
@@ -317,7 +306,6 @@ namespace SteelsCAM.Tests
             _ = Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken));
         }
 
-        /// <summary>Opens planar wcs polyline written by earlier desktop versions.</summary>
         [Fact]
         public void OpensPlanarWcsPolylineWrittenByEarlierDesktopVersions()
         {
@@ -343,7 +331,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Exports planar polyline closure and precision in legacy and modern dxf.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -386,7 +373,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Keeps fractional chord precision in polyline arcs.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -429,7 +415,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Keeps closed lightweight polyline bulges and extrusion in cam.</summary>
         [Theory]
         [InlineData(1, 1, false)]
         [InlineData(-1, 1, false)]
@@ -478,7 +463,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Rejects lightweight polylines with unrepresentable geometry or wrong vertex count.</summary>
         [Theory]
         [InlineData(38, "-0.5", 2)]
         [InlineData(39, "1", 2)]
@@ -495,7 +479,6 @@ namespace SteelsCAM.Tests
             _ = Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken));
         }
 
-        /// <summary>Keeps physical endpoints of rotated partial dxf ellipses.</summary>
         [Theory]
         [InlineData(1, -0.7, 0.95)]
         [InlineData(-1, -0.7, 0.95)]
@@ -569,7 +552,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Scales and mirrors round arcs and rotated ellipses inside dxf blocks.</summary>
         [Theory]
         [InlineData(-2, 0.5)]
         [InlineData(-1, 1)]
@@ -648,7 +630,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Rejects invalid or non planar dxf ellipses.</summary>
         [Theory]
         [InlineData(30, "1")]
         [InlineData(31, "-2")]
@@ -663,7 +644,6 @@ namespace SteelsCAM.Tests
             _ = Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken));
         }
 
-        /// <summary>Reads explicit production roles when dxf colors change.</summary>
         [Fact]
         public void ReadsExplicitProductionRolesWhenDxfColorsChange()
         {
@@ -706,7 +686,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Reports patterned non planar and open hatches.</summary>
         [Theory]
         [InlineData("70\n0\n230\n1\n", "73\n1\n")]
         [InlineData("70\n1\n210\n0.6\n230\n0.8\n", "73\n1\n")]
@@ -729,7 +708,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Keeps reflected hatch bulge at its analytic center after save.</summary>
         [Fact]
         public void KeepsReflectedHatchBulgeAtItsAnalyticCenterAfterSave()
         {
@@ -759,7 +737,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Reports unsupported dxf entities when they would affect imported geometry.</summary>
         [Theory]
         [InlineData("HATCH", false, true)]
         [InlineData("BODY", false, true)]
@@ -797,7 +774,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Opens binary dxf through the desktop geometry and unit conversion.</summary>
         [Fact]
         public void OpensBinaryDxfThroughTheDesktopGeometryAndUnitConversion()
         {
@@ -846,7 +822,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Keeps round entity center and mirrored arc angles with reordered dxf groups.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -895,7 +870,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Rejects round dxf entities with depth or invalid numbers.</summary>
         [Theory]
         [InlineData("CIRCLE", "30", "-1")]
         [InlineData("CIRCLE", "40", "NaN")]
@@ -909,7 +883,6 @@ namespace SteelsCAM.Tests
             _ = Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken));
         }
 
-        /// <summary>Reads legacy binary dxf groups and rejects truncation.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -972,7 +945,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Keeps dxf groups aligned after empty value.</summary>
         [Fact]
         public void KeepsDxfGroupsAlignedAfterEmptyValue()
         {
@@ -984,7 +956,6 @@ namespace SteelsCAM.Tests
             Assert.Equal((1d, 2d, 3d, 4d), (line.StartX, line.StartY, line.EndX, line.EndY));
         }
 
-        /// <summary>Legacy reader skips objects and requires their section terminator.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -1006,7 +977,6 @@ namespace SteelsCAM.Tests
             Assert.Equal((1d, 2d, 3d, 4d), (line.StartX, line.StartY, line.EndX, line.EndY));
         }
 
-        /// <summary>Legacy writer skips shapes without a dxf entity.</summary>
         [Fact]
         public void LegacyWriterSkipsShapesWithoutADxfEntity()
         {
@@ -1022,7 +992,6 @@ namespace SteelsCAM.Tests
             Assert.Equal((1d, 2d, 3d, 4d), (line.StartX, line.StartY, line.EndX, line.EndY));
         }
 
-        /// <summary>Declared dxf units convert once to the project unit.</summary>
         [Theory]
         [InlineData(DrawingUnits.Inches, 50.8)]
         [InlineData(DrawingUnits.Millimeters, 2)]
@@ -1091,7 +1060,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Rejects invalid dxf units.</summary>
         [Theory]
         [InlineData("1", "4")]
         [InlineData("70", "bad")]
@@ -1111,7 +1079,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Rational spline keeps its geometry when saved from the desktop drawing.</summary>
         [Fact]
         public void RationalSplineKeepsItsGeometryWhenSavedFromTheDesktopDrawing()
         {
@@ -1160,7 +1127,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Reads rational spline weights through the drawing conversion.</summary>
         [Fact]
         public void ReadsRationalSplineWeightsThroughTheDrawingConversion()
         {
@@ -1184,7 +1150,6 @@ namespace SteelsCAM.Tests
             Assert.InRange(closestPoint.Y, 70.0, 72.0);
         }
 
-        /// <summary>Mirrored nested block keeps spline geometry when saved from the desktop drawing.</summary>
         [Fact]
         public void MirroredNestedBlockKeepsSplineGeometryWhenSavedFromTheDesktopDrawing()
         {
@@ -1256,7 +1221,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Reads spline without weights as an unweighted spline.</summary>
         [Fact]
         public void ReadsSplineWithoutWeightsAsAnUnweightedSpline()
         {
@@ -1272,7 +1236,6 @@ namespace SteelsCAM.Tests
             Assert.InRange(closestPoint.Y, 74.0, 76.0);
         }
 
-        /// <summary>Rejects spline with an incomplete weight list.</summary>
         [Fact]
         public void RejectsSplineWithAnIncompleteWeightList()
         {
@@ -1280,7 +1243,6 @@ namespace SteelsCAM.Tests
             _ = Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken));
         }
 
-        /// <summary>Samples only the actual domain of an unclamped dxf spline.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -1385,7 +1347,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Cam polyline resolves both sides of an inflection and a short knot span.</summary>
         [Fact]
         public void CamPolylineResolvesBothSidesOfAnInflectionAndAShortKnotSpan()
         {
@@ -1425,7 +1386,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Cam polyline keeps geometry when all spline weights share a very small scale.</summary>
         [Fact]
         public void CamPolylineKeepsGeometryWhenAllSplineWeightsShareAVerySmallScale()
         {
@@ -1443,7 +1403,6 @@ namespace SteelsCAM.Tests
             Assert.All(vertices, point => Assert.InRange(double.Hypot(point.XWhole, point.YWhole), 99.9997, 100.0003));
         }
 
-        /// <summary>Cam polyline rejects a spline that would exhaust the segment budget.</summary>
         [Fact]
         public void CamPolylineRejectsASplineThatWouldExhaustTheSegmentBudget()
         {
@@ -1458,7 +1417,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(radius, source.GetPolylinePoints(isAllPoints: true)[0].XWhole);
         }
 
-        /// <summary>Samples a repeated knot even when its spline span is short.</summary>
         [Fact]
         public void SamplesARepeatedKnotEvenWhenItsSplineSpanIsShort()
         {
@@ -1471,7 +1429,6 @@ namespace SteelsCAM.Tests
             Assert.Contains(points, point => point.XWhole is > 7 and < 10 && point.YWhole > 36);
         }
 
-        /// <summary>Round trips the wrapped controls and geometry of a periodic dxf spline.</summary>
         [Fact]
         public void RoundTripsTheWrappedControlsAndGeometryOfAPeriodicDxfSpline()
         {
@@ -1516,7 +1473,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Keeps a clamped closed spline in wcs with a negative normal.</summary>
         [Fact]
         public void KeepsAClampedClosedSplineInWcsWithANegativeNormal()
         {
@@ -1534,7 +1490,6 @@ namespace SteelsCAM.Tests
             Assert.True(Assert.IsType<Spline>(shape.GetNetDXFEntity()).IsClosed);
         }
 
-        /// <summary>Rejects an invalid spline at the dxf entity.</summary>
         [Theory]
         [InlineData("40\nNaN", "40\n0")]
         [InlineData("40\n-1", "40\n1")]
@@ -1556,7 +1511,6 @@ namespace SteelsCAM.Tests
             _ = Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken));
         }
 
-        /// <summary>Applies negative insert rotation to block geometry.</summary>
         [Fact]
         public void AppliesNegativeInsertRotationToBlockGeometry()
         {
@@ -1576,7 +1530,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(-10, line.LineParam.EndPoint.YWhole, 8);
         }
 
-        /// <summary>Invalid block references cannot silently drop geometry.</summary>
         [Theory]
         [InlineData("Absent", "")]
         [InlineData("Body", "30\n-2\n")]
@@ -1597,7 +1550,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Reading nested blocks stops at cycles and the depth limit.</summary>
         [Theory]
         [InlineData(2, true)]
         [InlineData(33, false)]
@@ -1633,7 +1585,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Non uniform block scaling keeps both axes of the ellipse on save.</summary>
         [Fact]
         public void NonUniformBlockScalingKeepsBothAxesOfTheEllipseOnSave()
         {
@@ -1675,7 +1626,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Does not discard line z when importing a dxf.</summary>
         [Theory]
         [InlineData("0", "2.5")]
         [InlineData("-2.5", "-2.5")]
@@ -1715,7 +1665,6 @@ namespace SteelsCAM.Tests
             return groups.Append(otherEntities).Append("0\nENDSEC\n0\nEOF\n").ToString();
         }
 
-        /// <summary>Reads legacy R12 entities in turkish culture.</summary>
         [Fact]
         public void ReadsLegacyR12EntitiesInTurkishCulture()
         {
@@ -1777,7 +1726,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Invalid or truncated drawings fail without closing the input.</summary>
         [Theory]
         [InlineData("not a DXF drawing")]
         [InlineData("0\nSECTION\n2\nCLASSES\n")]
@@ -1789,7 +1737,6 @@ namespace SteelsCAM.Tests
             Assert.True(input.CanRead);
         }
 
-        /// <summary>Desktop open rejects a complete entity followed by an invalid file ending.</summary>
         [Fact]
         public void DesktopOpenRejectsACompleteEntityFollowedByAnInvalidFileEnding()
         {
@@ -1808,7 +1755,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Export replaces an existing file and preserves legacy comments and coordinates.</summary>
         [Fact]
         public void ExportReplacesAnExistingFileAndPreservesLegacyCommentsAndCoordinates()
         {
@@ -1841,7 +1787,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Failed desktop dxf save keeps the drawing dirty and can be retried.</summary>
         [Fact]
         public void FailedDesktopDxfSaveKeepsTheDrawingDirtyAndCanBeRetried()
         {

@@ -7,7 +7,6 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>Pipe dispose tests.</summary>
     [Collection(nameof(DialogInteractionTests))]
     public sealed class PipeDisposeTests
     {

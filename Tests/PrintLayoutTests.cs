@@ -16,10 +16,8 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>Print layout tests.</summary>
     public sealed class PrintLayoutTests
     {
-        /// <summary>Vector print files preserve paper size and vector content.</summary>
         [Fact]
         public async Task VectorPrintFilesPreservePaperSizeAndVectorContent()
         {
@@ -65,7 +63,6 @@ namespace SteelsCAM.Tests
             Assert.Equal("#0000ff", (string)Assert.Single(page.Descendants(ns + "Path")).Attribute("Fill")!);
         }
 
-        /// <summary>Print pages keep the same scale and clip when the drawing starts outside the origin.</summary>
         [Fact]
         public void PrintPagesKeepTheSameScaleAndClipWhenTheDrawingStartsOutsideTheOrigin()
         {
@@ -80,7 +77,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(new Point(150, 75), layout.GetPageNumberOrigin(new Size(20, 16)));
         }
 
-        /// <summary>Printing at page size reserves space for page numbers without an extra horizontal tile.</summary>
         [Theory]
         [InlineData(false, 1)]
         [InlineData(true, 2)]
@@ -93,7 +89,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(pageCount, layout.PageCount);
         }
 
-        /// <summary>Print geometry retains arcs and the closed contour.</summary>
         [Fact]
         public void PrintGeometryRetainsArcsAndTheClosedContour()
         {

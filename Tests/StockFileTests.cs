@@ -7,7 +7,6 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>Stock file tests.</summary>
     public sealed class StockFileTests
     {
         /// <summary>The fixture was written before the stock file had shapes of its own.</summary>

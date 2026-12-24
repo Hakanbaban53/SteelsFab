@@ -7,10 +7,8 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>Close shape nearest point tests.</summary>
     public sealed class CloseShapeNearestPointTests
     {
-        /// <summary>Shuffled rectangles are joined into their own closed shapes.</summary>
         [Fact]
         public void ShuffledRectanglesAreJoinedIntoTheirOwnClosedShapes()
         {
@@ -31,7 +29,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(expected, actual);
         }
 
-        /// <summary>Corners that meet within the connection tolerance are joined.</summary>
         [Fact]
         public void CornersThatMeetWithinTheConnectionToleranceAreJoined()
         {
@@ -51,7 +48,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(DescribeRectangle(rectangle), Describe(closed).Single(), ignoreCase: false);
         }
 
-        /// <summary>Many scattered rectangles keep every contour separate.</summary>
         [Fact]
         public void ManyScatteredRectanglesKeepEveryContourSeparate()
         {
@@ -72,7 +68,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(expected, Describe(closed));
         }
 
-        /// <summary>Nearest points match brute force order including coincident points.</summary>
         [Fact]
         public void NearestPointsMatchBruteForceOrderIncludingCoincidentPoints()
         {
@@ -103,7 +98,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Nearest points return everything when fewer points than requested.</summary>
         [Fact]
         public void NearestPointsReturnEverythingWhenFewerPointsThanRequested()
         {

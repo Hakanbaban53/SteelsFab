@@ -10,7 +10,6 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>Standard part tests.</summary>
     public sealed class StandardPartTests
     {
         private static string TemplatePath(string folder, string file)
@@ -27,7 +26,6 @@ namespace SteelsCAM.Tests
                 CadDrawing.CreateStandardPart(null!, CommonEnums.EMeasurementUnit.MM));
         }
 
-        /// <summary>Existing cca templates produce the same geometry in both units.</summary>
         [Fact]
         public void ExistingCcaTemplatesProduceTheSameGeometryInBothUnits()
         {
@@ -68,7 +66,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Part template round trip retains edited dimensions and history.</summary>
         [Fact]
         public void PartTemplateRoundTripRetainsEditedDimensionsAndHistory()
         {

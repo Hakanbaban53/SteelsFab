@@ -10,11 +10,9 @@ namespace SteelsCAM.Tests
     [CollectionDefinition(nameof(MaterialCatalogTests), DisableParallelization = true)]
     public sealed class MaterialCatalogTestScope;
 
-    /// <summary>Material catalog tests.</summary>
     [Collection(nameof(MaterialCatalogTests))]
     public sealed class MaterialCatalogTests
     {
-        /// <summary>Thickness override round trips without changing defaults.</summary>
         [Theory]
         [InlineData(false, 5400)]
         [InlineData(true, 212)]

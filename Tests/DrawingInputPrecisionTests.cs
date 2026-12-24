@@ -23,7 +23,6 @@ using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>Drawing input precision tests.</summary>
     [Collection(nameof(DialogInteractionTests))]
     public sealed class DrawingInputPrecisionTests
     {
@@ -50,7 +49,6 @@ namespace SteelsCAM.Tests
             Assert.Equal("1,5", converter.ConvertTo(null, culture, 1.5, typeof(string)));
         }
 
-        /// <summary>Double property keeps model precision instead of display precision.</summary>
         [Fact]
         public void DoublePropertyKeepsModelPrecisionInsteadOfDisplayPrecision()
         {
@@ -60,7 +58,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(123.456789, property.Value, 6);
         }
 
-        /// <summary>Double property rejects non finite values.</summary>
         [Fact]
         public void DoublePropertyRejectsNonFiniteValues()
         {
@@ -70,7 +67,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(0, property.Value);
         }
 
-        /// <summary>Drawing input still displays three decimals.</summary>
         [Fact]
         public void DrawingInputStillDisplaysThreeDecimals()
         {
@@ -79,7 +75,6 @@ namespace SteelsCAM.Tests
             Assert.Equal("123.457", converter.Convert(123.456789, typeof(string), null, CultureInfo.InvariantCulture));
         }
 
-        /// <summary>Line input synchronizes unlocked measurements from preview geometry.</summary>
         [Fact]
         public async Task LineInputSynchronizesUnlockedMeasurementsFromPreviewGeometry()
         {
@@ -173,7 +168,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Draw command keeps line input and preview geometry in sync.</summary>
         [Fact]
         public async Task DrawCommandKeepsLineInputAndPreviewGeometryInSync()
         {

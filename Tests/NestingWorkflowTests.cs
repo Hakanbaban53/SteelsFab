@@ -16,13 +16,11 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>Nesting workflow tests.</summary>
     [Collection(nameof(DialogInteractionTests))]
     public sealed class NestingWorkflowTests
     {
         private const BindingFlags Hidden = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
 
-        /// <summary>Quick fit auto nesting places parts or says why it cannot.</summary>
         [Theory]
         [InlineData(100, 3, false)]
         [InlineData(400, 0, true)]

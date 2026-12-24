@@ -24,7 +24,6 @@ namespace SteelsCAM.Tests
     [Collection(nameof(DialogInteractionTests))]
     public sealed class ExportBehaviourTests
     {
-        /// <summary>Essi and g code output matches the recorded programs.</summary>
         [Fact]
         public Task EssiAndGCodeOutputMatchesTheRecordedPrograms()
         {
@@ -36,7 +35,6 @@ namespace SteelsCAM.Tests
             });
         }
 
-        /// <summary>Marked part output matches the recorded programs.</summary>
         [Fact]
         public Task MarkedPartOutputMatchesTheRecordedPrograms()
         {
@@ -52,7 +50,6 @@ namespace SteelsCAM.Tests
             });
         }
 
-        /// <summary>Bevelled part output matches the recorded programs.</summary>
         [Fact]
         public Task BevelledPartOutputMatchesTheRecordedPrograms()
         {
@@ -79,7 +76,6 @@ namespace SteelsCAM.Tests
             });
         }
 
-        /// <summary>Common cut parts output matches the recorded programs.</summary>
         [Fact]
         public Task CommonCutPartsOutputMatchesTheRecordedPrograms()
         {
@@ -110,7 +106,6 @@ namespace SteelsCAM.Tests
             });
         }
 
-        /// <summary>Micro joint part output matches the recorded programs.</summary>
         [Fact]
         public Task MicroJointPartOutputMatchesTheRecordedPrograms()
         {
@@ -136,7 +131,6 @@ namespace SteelsCAM.Tests
             });
         }
 
-        /// <summary>Moved lead output matches the recorded programs.</summary>
         [Fact]
         public Task MovedLeadOutputMatchesTheRecordedPrograms()
         {
@@ -158,7 +152,6 @@ namespace SteelsCAM.Tests
             });
         }
 
-        /// <summary>Deleted lead output matches the recorded programs.</summary>
         [Fact]
         public Task DeletedLeadOutputMatchesTheRecordedPrograms()
         {
@@ -179,7 +172,6 @@ namespace SteelsCAM.Tests
             });
         }
 
-        /// <summary>Missing lead objects output matches the recorded programs.</summary>
         [Fact]
         public Task MissingLeadObjectsOutputMatchesTheRecordedPrograms()
         {
@@ -253,7 +245,6 @@ namespace SteelsCAM.Tests
             }, TestContext.Current.CancellationToken).ConfigureAwait(true);
         }
 
-        /// <summary>Updating a lead length without a lead object keeps the length.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]

@@ -10,7 +10,6 @@ namespace SteelsCAM.Tests
     /// <summary>Undo steps are saved with the drawing, often before the values for redo are recorded.</summary>
     public sealed class UndoSerializationTests
     {
-        /// <summary>Undo steps without redo values can be saved and opened.</summary>
         [Fact]
         public void UndoStepsWithoutRedoValuesCanBeSavedAndOpened()
         {
@@ -24,7 +23,6 @@ namespace SteelsCAM.Tests
             Assert.Null(Reload(new UndoRedoLeadPoint { LeadPointIndex = 3 }).LeadPoint);
         }
 
-        /// <summary>Marking steps keep only the values of their option.</summary>
         [Fact]
         public void MarkingStepsKeepOnlyTheValuesOfTheirOption()
         {

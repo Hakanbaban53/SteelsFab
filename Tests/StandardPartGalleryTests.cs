@@ -13,18 +13,15 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>Standard part gallery tests.</summary>
     [Collection(nameof(DialogInteractionTests))]
     public sealed class StandardPartGalleryTests
     {
-        /// <summary>Part colors can be generated.</summary>
         [Fact]
         public void PartColorsCanBeGenerated()
         {
             Assert.StartsWith("#FF", ShapeHelper.CreateRandomColor(), StringComparison.Ordinal);
         }
 
-        /// <summary>Closing the part editor later keeps the gallery on the ui thread.</summary>
         [Fact]
         public async Task ClosingThePartEditorLaterKeepsTheGalleryOnTheUiThread()
         {

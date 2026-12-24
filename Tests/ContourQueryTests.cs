@@ -6,10 +6,8 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>Contour query tests.</summary>
     public class ContourQueryTests
     {
-        /// <summary>Points are tested against the contour.</summary>
         [Theory]
         [InlineData(50, 50, true)]
         [InlineData(0, 50, true)]
@@ -22,7 +20,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(inside, contour.IsPointInside(new UnitPoint(x, y)));
         }
 
-        /// <summary>Lead points must be on the waste side.</summary>
         [Theory]
         [InlineData(150, 50, true, true)]
         [InlineData(50, 50, true, false)]
@@ -35,7 +32,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(valid, contour.IsLeadPointValid(new UnitPoint(x, y), outerLead));
         }
 
-        /// <summary>Nesting group keeps its part and quantity.</summary>
         [Fact]
         public void NestingGroupKeepsItsPartAndQuantity()
         {

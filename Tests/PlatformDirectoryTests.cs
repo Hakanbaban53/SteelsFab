@@ -22,7 +22,6 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>Platform directory tests.</summary>
     [Collection(nameof(DialogInteractionTests))]
     public sealed class PlatformDirectoryTests
     {
@@ -80,7 +79,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Export name handles windows and unix paths.</summary>
         [Theory]
         [InlineData(@"C:\jobs\plate.v2.DXF", "plate.v2")]
         [InlineData("/tmp/nesting jobs/plate.v2.DXF", "plate.v2")]
@@ -92,7 +90,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(expected, FileManager.GetFileNameWithoutExtension(path));
         }
 
-        /// <summary>Report cleanup removes generated images after missing files.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -146,7 +143,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(prefix, Serializer.Deserialize<PdfExportSettings>(stream).FileNamePrefix);
         }
 
-        /// <summary>Excel summaries use the selected directory.</summary>
         [Fact]
         public void ExcelSummariesUseTheSelectedDirectory()
         {
@@ -182,7 +178,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Excel export keeps the existing workbook when an image cannot be opened.</summary>
         [Fact]
         public void ExcelExportKeepsTheExistingWorkbookWhenAnImageCannotBeOpened()
         {
@@ -210,7 +205,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Excel stock report stores numbers using the workbook format.</summary>
         [Fact]
         public void ExcelStockReportStoresNumbersUsingTheWorkbookFormat()
         {
@@ -259,7 +253,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Pdf sheet report reopens with or without separate files.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -299,7 +292,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Numbered report checks only names it will write.</summary>
         [Theory]
         [InlineData(false, ".PDF", "nesting-1.PDF", 2, 2)]
         [InlineData(true, ".pdf", "nesting-1-2.pdf", 2, 2)]
@@ -334,7 +326,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Default export directory uses the user profile.</summary>
         [Theory]
         [InlineData("DXF")]
         [InlineData("GCode")]
@@ -345,7 +336,6 @@ namespace SteelsCAM.Tests
                 ApplicationPaths.DefaultOutputDirectory(format));
         }
 
-        /// <summary>Output directory creates an explicit path and falls back when it cannot use the path.</summary>
         [Fact]
         public void OutputDirectoryCreatesAnExplicitPathAndFallsBackWhenItCannotUseThePath()
         {

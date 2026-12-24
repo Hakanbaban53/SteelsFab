@@ -12,7 +12,6 @@ using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>Tracking snap tests.</summary>
     [Collection(nameof(DialogInteractionTests))]
     public sealed class TrackingSnapTests
     {
@@ -73,7 +72,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Temporary tracking projects the current cursor point.</summary>
         [Fact]
         public async Task TemporaryTrackingProjectsTheCurrentCursorPoint()
         {
@@ -111,7 +109,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Mouse point uses the current pointer when mouse up skips move.</summary>
         [Fact]
         public async Task MousePointUsesTheCurrentPointerWhenMouseUpSkipsMove()
         {
@@ -132,7 +129,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Mouse up does not reacquire stale temporary track point.</summary>
         [Fact]
         public async Task MouseUpDoesNotReacquireStaleTemporaryTrackPoint()
         {
@@ -167,7 +163,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Missing suggested snap point does not break mouse point resolution.</summary>
         [Fact]
         public async Task MissingSuggestedSnapPointDoesNotBreakMousePointResolution()
         {
@@ -190,7 +185,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Canvas keeps an acquired snap nearby and releases it when the pointer leaves.</summary>
         [Fact]
         public async Task CanvasKeepsAnAcquiredSnapNearbyAndReleasesItWhenThePointerLeaves()
         {

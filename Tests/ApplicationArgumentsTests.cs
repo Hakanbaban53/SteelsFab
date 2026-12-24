@@ -6,12 +6,10 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>Application arguments tests.</summary>
     public sealed class ApplicationArgumentsTests
     {
         private static readonly string[] ExpectedUninstallArguments = ["/x", "{01234567-89AB-CDEF-0123-456789ABCDEF}"];
 
-        /// <summary>Desktop recognizes drawing verification and legacy uninstall.</summary>
         [Fact]
         public void DesktopRecognizesDrawingVerificationAndLegacyUninstall()
         {
@@ -28,7 +26,6 @@ namespace SteelsCAM.Tests
             Assert.Null(DesktopArguments.Parse(["/u="], null).UninstallProduct);
         }
 
-        /// <summary>Simulator launch arguments round trip.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -41,7 +38,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(requested, SimulatorArguments.Parse([.. start.ArgumentList]));
         }
 
-        /// <summary>Simulator supports standalone and legacy invocations.</summary>
         [Fact]
         public void SimulatorSupportsStandaloneAndLegacyInvocations()
         {

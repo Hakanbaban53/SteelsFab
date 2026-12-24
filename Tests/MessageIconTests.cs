@@ -7,7 +7,6 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>Message icon tests.</summary>
     [Collection(nameof(DialogInteractionTests))]
     public sealed class MessageIconTests
     {

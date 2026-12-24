@@ -45,7 +45,6 @@ using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>Cad geometry tests.</summary>
     [Collection(nameof(DialogInteractionTests))]
     public sealed class CadGeometryTests
     {
@@ -151,7 +150,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(lineStart, line.LineParam.StartPoint);
         }
 
-        /// <summary>Connection boundary splits at the guide endpoint without changing the source line.</summary>
         [Fact]
         public void ConnectionBoundarySplitsAtTheGuideEndpointWithoutChangingTheSourceLine()
         {
@@ -172,7 +170,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(end, boundary.LineParam.EndPoint);
         }
 
-        /// <summary>Connection boundary with no meeting point or an unsupported line type produces no split.</summary>
         [Fact]
         public void ConnectionBoundaryWithNoMeetingPointOrAnUnsupportedLineTypeProducesNoSplit()
         {
@@ -189,7 +186,6 @@ namespace SteelsCAM.Tests
             Assert.True(unsupportedMeetingPoint.IsNull);
         }
 
-        /// <summary>Arc connection boundary uses the second guide and rejects guides outside the arc.</summary>
         [Fact]
         public void ArcConnectionBoundaryUsesTheSecondGuideAndRejectsGuidesOutsideTheArc()
         {
@@ -210,7 +206,6 @@ namespace SteelsCAM.Tests
             Assert.True(noMeetingPoint.IsNull);
         }
 
-        /// <summary>Connection without revert geometry leaves the joined part intact.</summary>
         [Fact]
         public void ConnectionWithoutRevertGeometryLeavesTheJoinedPartIntact()
         {
@@ -243,7 +238,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(1, comparer.Compare(shape, null));
         }
 
-        /// <summary>Unit point equality works in hash collections.</summary>
         [Fact]
         public void UnitPointEqualityWorksInHashCollections()
         {
@@ -255,7 +249,6 @@ namespace SteelsCAM.Tests
             Assert.DoesNotContain(new UnitPoint(10.000001, 20), points);
         }
 
-        /// <summary>Read only drawing batches are indexed and recorded for undo.</summary>
         [Fact]
         public void ReadOnlyDrawingBatchesAreIndexedAndRecordedForUndo()
         {
@@ -278,7 +271,6 @@ namespace SteelsCAM.Tests
             Assert.True(drawing.CanUndo());
         }
 
-        /// <summary>Rectangle intersection returns line and curve indices and skips other shapes.</summary>
         [Fact]
         public void RectangleIntersectionReturnsLineAndCurveIndicesAndSkipsOtherShapes()
         {
@@ -294,7 +286,6 @@ namespace SteelsCAM.Tests
             Assert.Empty(ShapeHelper.GetIndicesRectangleLineCurveIntersectionOnly(rectangle, [guide, outside]));
         }
 
-        /// <summary>Empty contours do not create geometry.</summary>
         [Fact]
         public void EmptyContoursDoNotCreateGeometry()
         {
@@ -304,7 +295,6 @@ namespace SteelsCAM.Tests
             Assert.NotNull(CanvasContour.CreateGeometry(line, retainFigures: true));
         }
 
-        /// <summary>Contour endpoints follow clockwise arc direction.</summary>
         [Fact]
         public void ContourEndpointsFollowClockwiseArcDirection()
         {
@@ -319,7 +309,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(end, endpoints.EndPoint);
         }
 
-        /// <summary>Spline pairs use sampled endpoints.</summary>
         [Fact]
         public void SplinePairsUseSampledEndpoints()
         {
@@ -339,7 +328,6 @@ namespace SteelsCAM.Tests
             Assert.Null(ShapeHelper.GetStartPointEndPointPair(spline));
         }
 
-        /// <summary>Shapes without endpoints do not break connections between lines.</summary>
         [Fact]
         public void ShapesWithoutEndpointsDoNotBreakConnectionsBetweenLines()
         {
@@ -359,7 +347,6 @@ namespace SteelsCAM.Tests
                 chain => Assert.Same(guide, Assert.Single(chain)));
         }
 
-        /// <summary>Shape measurements use the typed geometry.</summary>
         [Fact]
         public void ShapeMeasurementsUseTheTypedGeometry()
         {
@@ -375,7 +362,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(-1, ShapeHelper.Smethod87(line));
         }
 
-        /// <summary>Shape projection and hit test keep their own tolerances.</summary>
         [Fact]
         public void ShapeProjectionAndHitTestKeepTheirOwnTolerances()
         {
@@ -389,7 +375,6 @@ namespace SteelsCAM.Tests
             Assert.False(ShapeHelper.IsPointOnGeometry(null, nearby, 0.05));
         }
 
-        /// <summary>Ordering opposing lines keeps the first line and reverses the second.</summary>
         [Fact]
         public void OrderingOpposingLinesKeepsTheFirstLineAndReversesTheSecond()
         {
@@ -404,7 +389,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(new UnitPoint(10, 3), second.LineParam.EndPoint);
         }
 
-        /// <summary>Lightweight contour geometry keeps the original drawing.</summary>
         [Fact]
         public void LightweightContourGeometryKeepsTheOriginalDrawing()
         {
@@ -435,7 +419,6 @@ namespace SteelsCAM.Tests
             Assert.Empty(new CloseShapeData().LightWeightShapeParameters);
         }
 
-        /// <summary>Ellipse lead angle finds the first intersecting segment.</summary>
         [Fact]
         public void EllipseLeadAngleFindsTheFirstIntersectingSegment()
         {
@@ -473,7 +456,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(0.0, CloseShapeTool.GetClosedShape(new CloseShapeParameter()).GetNetArea());
         }
 
-        /// <summary>Safe drawing numbers try us format before the localized fallback.</summary>
         [Fact]
         public void SafeDrawingNumbersTryUsFormatBeforeTheLocalizedFallback()
         {
@@ -493,7 +475,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Rebuilding cam geometry clears removed micro joint arrows.</summary>
         [Fact]
         public async Task RebuildingCamGeometryClearsRemovedMicroJointArrows()
         {
@@ -546,7 +527,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Generated kerf curve connects trimmed edges.</summary>
         [Theory]
         [InlineData(false, 0)]
         [InlineData(false, 1)]
@@ -593,7 +573,6 @@ namespace SteelsCAM.Tests
             Assert.Contains(objects.OfType<LineTool>(), line => line.LineParam.StartPoint.IsEqual(new UnitPoint(1, 25)));
         }
 
-        /// <summary>Removing generated transition restores both corner edges.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -614,7 +593,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(1, next.SpExtendedDistance, 6);
         }
 
-        /// <summary>Removing generated transition preserves the adjacent arc.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -665,7 +643,6 @@ namespace SteelsCAM.Tests
             Assert.True(intersection.EqualsInPrecision(reverse ? line.EndPoint : line.StartPoint, 0.0001));
         }
 
-        /// <summary>Replacing consecutive transitions joins tangents across the contour.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -688,7 +665,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Missing transition connection leaves both original edges unchanged.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -716,7 +692,6 @@ namespace SteelsCAM.Tests
             });
         }
 
-        /// <summary>All generated contour has no replacement neighbors.</summary>
         [Fact]
         public void AllGeneratedContourHasNoReplacementNeighbors()
         {
@@ -761,7 +736,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Lead intersection enumerates nested parts once.</summary>
         [Theory]
         [InlineData(false, false)]
         [InlineData(false, true)]
@@ -834,7 +808,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Error tool geometry queries return safe values.</summary>
         [Fact]
         public void ErrorToolGeometryQueriesReturnSafeValues()
         {
@@ -861,7 +834,6 @@ namespace SteelsCAM.Tests
             _ = Assert.Throws<ArgumentNullException>("rectangleLight0", () => bounds.Contains(null!));
         }
 
-        /// <summary>Bezier envelope falls back to its bounding rectangle.</summary>
         [Fact]
         public void BezierEnvelopeFallsBackToItsBoundingRectangle()
         {
@@ -879,7 +851,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(60, envelope.Y2);
         }
 
-        /// <summary>Open or degenerate polyline has a finite center of gravity.</summary>
         [Fact]
         public void OpenOrDegeneratePolylineHasAFiniteCenterOfGravity()
         {
@@ -896,7 +867,6 @@ namespace SteelsCAM.Tests
             Assert.True(double.IsFinite(center.YWhole));
         }
 
-        /// <summary>Empty polyline and spline return safe bounds.</summary>
         [Fact]
         public void EmptyPolylineAndSplineReturnSafeBounds()
         {
@@ -913,7 +883,6 @@ namespace SteelsCAM.Tests
             Assert.False(string.IsNullOrWhiteSpace(spline.GetInfoAsString()));
         }
 
-        /// <summary>Spline and extended line expose safe interaction geometry.</summary>
         [Fact]
         public void SplineAndExtendedLineExposeSafeInteractionGeometry()
         {
@@ -927,7 +896,6 @@ namespace SteelsCAM.Tests
             _ = Assert.Single(line.GetEndPointsInfo());
         }
 
-        /// <summary>Zero sweep arcs produce finite preview points.</summary>
         [Fact]
         public void ZeroSweepArcsProduceFinitePreviewPoints()
         {
@@ -942,7 +910,6 @@ namespace SteelsCAM.Tests
             });
         }
 
-        /// <summary>Bezier curves expose safe sampled geometry for selection and export.</summary>
         [Fact]
         public void BezierCurvesExposeSafeSampledGeometryForSelectionAndExport()
         {
@@ -964,7 +931,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(curve.GetInfoAsString(), curve.Clone().GetInfoAsString());
         }
 
-        /// <summary>Empty poly bezier has safe bounds and endpoints.</summary>
         [Fact]
         public void EmptyPolyBezierHasSafeBoundsAndEndpoints()
         {
@@ -977,7 +943,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(UnitPoint.Empty, curve.Maximum());
         }
 
-        /// <summary>High degree poly bezier falls back to a valid polyline export.</summary>
         [Fact]
         public void HighDegreePolyBezierFallsBackToAValidPolylineExport()
         {
@@ -988,7 +953,6 @@ namespace SteelsCAM.Tests
             _ = Assert.IsType<netDxf.Entities.Polyline3D>(curve.GetNetDXFEntity());
         }
 
-        /// <summary>Dimension tools have safe completion and clone behavior.</summary>
         [Fact]
         public void DimensionToolsHaveSafeCompletionAndCloneBehavior()
         {
@@ -1001,7 +965,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(CommonEnums.EDrawObjectMouseDown.Done, composite.GetMouseDownDrawingStatus());
         }
 
-        /// <summary>Composite shape parameters clone their children without sharing state.</summary>
         [Fact]
         public void CompositeShapeParametersCloneTheirChildrenWithoutSharingState()
         {
@@ -1017,7 +980,6 @@ namespace SteelsCAM.Tests
             Assert.NotSame(line, closedClone.DrawingObjects[0]);
         }
 
-        /// <summary>Composite shapes expose child endpoints and nearest point.</summary>
         [Fact]
         public void CompositeShapesExposeChildEndpointsAndNearestPoint()
         {
@@ -1048,7 +1010,6 @@ namespace SteelsCAM.Tests
             Assert.Null(JoinTool.CreateJoinToolFromShapes([]));
         }
 
-        /// <summary>Guide shapes expose generated geometry safely.</summary>
         [Fact]
         public void GuideShapesExposeGeneratedGeometrySafely()
         {
@@ -1067,7 +1028,6 @@ namespace SteelsCAM.Tests
             Assert.NotNull(guide.GetEnvelope());
         }
 
-        /// <summary>Part creation distinguishes nested and separate outlines.</summary>
         [Fact]
         public void PartCreationDistinguishesNestedAndSeparateOutlines()
         {
@@ -1088,7 +1048,6 @@ namespace SteelsCAM.Tests
             Assert.Null(CAMShapeTool.CreateCAMShape([outer, separate], null, null));
         }
 
-        /// <summary>Part offset keeps the outer contour when the hole is too small.</summary>
         [Fact]
         public void PartOffsetKeepsTheOuterContourWhenTheHoleIsTooSmall()
         {
@@ -1109,7 +1068,6 @@ namespace SteelsCAM.Tests
             _ = Assert.Single(part.CAMShapeParam.ClosedShapeInnerObjects);
         }
 
-        /// <summary>Connection intersections keep every polyline crossing in edge order.</summary>
         [Fact]
         public void ConnectionIntersectionsKeepEveryPolylineCrossingInEdgeOrder()
         {
@@ -1146,7 +1104,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Missing or unsupported guide geometry cannot be hit.</summary>
         [Fact]
         public void MissingOrUnsupportedGuideGeometryCannotBeHit()
         {
@@ -1165,7 +1122,6 @@ namespace SteelsCAM.Tests
             Assert.False(CommonCutGuideHelper.IsMousePointInArrowRange(unsupportedDirection, new UnitPoint(10, 10)));
         }
 
-        /// <summary>Native guide round trip preserves the shape and its selected edge.</summary>
         [Fact]
         public void NativeGuideRoundTripPreservesTheShapeAndItsSelectedEdge()
         {
@@ -1188,7 +1144,6 @@ namespace SteelsCAM.Tests
             Assert.NotEmpty(reopened.GetPolylinePoints(isAllPoints: false));
         }
 
-        /// <summary>Composite parameters can reverse their geometry order.</summary>
         [Fact]
         public void CompositeParametersCanReverseTheirGeometryOrder()
         {
@@ -1209,7 +1164,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(new UnitPoint(0, 0), dimension.DimensionReferencePoint2);
         }
 
-        /// <summary>Text marks expose safe selection geometry and clone input.</summary>
         [Fact]
         public void TextMarksExposeSafeSelectionGeometryAndCloneInput()
         {
@@ -1230,7 +1184,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(12.5, clone.TextMarkToolParam.TextInputParameter!.TextWidth);
         }
 
-        /// <summary>Cam shape center and image interaction contracts are safe.</summary>
         [Fact]
         public void CamShapeCenterAndImageInteractionContractsAreSafe()
         {
@@ -1241,7 +1194,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(CommonEnums.EDrawObjectMouseDown.Done, camShape.GetMouseDownDrawingStatus());
         }
 
-        /// <summary>Nesting keeps degenerate cam shape when oriented bounds are unavailable.</summary>
         [Fact]
         public void NestingKeepsDegenerateCamShapeWhenOrientedBoundsAreUnavailable()
         {
@@ -1255,7 +1207,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(camShape.BoundingBox, result.BoundingBox);
         }
 
-        /// <summary>Closed shapes export as closed polylines.</summary>
         [Fact]
         public void ClosedShapesExportAsClosedPolylines()
         {
@@ -1266,7 +1217,6 @@ namespace SteelsCAM.Tests
             _ = Assert.IsType<netDxf.Entities.Polyline2D>(closeShape.GetNetDXFEntity());
         }
 
-        /// <summary>Closed shapes expose safe endpoint segments.</summary>
         [Fact]
         public void ClosedShapesExposeSafeEndpointSegments()
         {
@@ -1287,7 +1237,6 @@ namespace SteelsCAM.Tests
             Assert.Empty(PointTool.GetPoint(new PointParameter(new UnitPoint(0, 0))).GetEndPointsInfo());
         }
 
-        /// <summary>Open ellipse and composite slots expose their endpoints.</summary>
         [Fact]
         public void OpenEllipseAndCompositeSlotsExposeTheirEndpoints()
         {
@@ -1302,7 +1251,6 @@ namespace SteelsCAM.Tests
             Assert.NotNull(radiusSlot.GetNetDXFEntity());
         }
 
-        /// <summary>Insert bounds use maximum coordinates and bounding center.</summary>
         [Fact]
         public void InsertBoundsUseMaximumCoordinatesAndBoundingCenter()
         {
@@ -1321,7 +1269,6 @@ namespace SteelsCAM.Tests
             Assert.NotEmpty(insert.GetPolylinePoints(isAllPoints: true));
         }
 
-        /// <summary>Cam report label checks the part and its holes without a canvas.</summary>
         [Fact]
         public void CamReportLabelChecksThePartAndItsHolesWithoutACanvas()
         {
@@ -1340,7 +1287,6 @@ namespace SteelsCAM.Tests
             Assert.False(part.ContainsMaterialPoint(new UnitPoint(25, 0)));
         }
 
-        /// <summary>Cam transfer checks closure position and operation roles.</summary>
         [Fact]
         public void CamTransferChecksClosurePositionAndOperationRoles()
         {
@@ -1383,7 +1329,6 @@ namespace SteelsCAM.Tests
                 [Line(0, 0, 200, 100), Line(200, 100, 200, 0), Line(200, 0, 0, 100), Line(0, 100, 0, 0)]));
         }
 
-        /// <summary>Cam transfer retains marking inside nested inserts.</summary>
         [Fact]
         public void CamTransferRetainsMarkingInsideNestedInserts()
         {
@@ -1399,7 +1344,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(mark.LineParam.EndPoint, expanded.LineParam.EndPoint);
         }
 
-        /// <summary>Cam transfer rejects cut contours that touch or cross.</summary>
         [Theory]
         [InlineData(15, true)]
         [InlineData(5, false)]
@@ -1417,7 +1361,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(expected, validated.Matches([part], 0.1));
         }
 
-        /// <summary>Pre rename binary drawing keeps its dimension geometry.</summary>
         [Fact]
         public void PreRenameBinaryDrawingKeepsItsDimensionGeometry()
         {
@@ -1430,7 +1373,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(-2.5, dimension.MousePoint.YWhole);
         }
 
-        /// <summary>Legacy drawing font keeps its name size and style without gdi.</summary>
         [Fact]
         public void LegacyDrawingFontKeepsItsNameSizeAndStyleWithoutGdi()
         {
@@ -1445,7 +1387,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(CadFontStyle.Bold | CadFontStyle.Italic, imported.Font.Style);
         }
 
-        /// <summary>Lxd coordinate rotation preserves the arc bulge.</summary>
         [Theory]
         [InlineData(4, 3, -3, 4)]
         [InlineData(0, 0, 0, 0)]
@@ -1565,7 +1506,6 @@ namespace SteelsCAM.Tests
             Assert.Null(LeadHelper.FindLoopBasedOnLoopObject(edge, []));
         }
 
-        /// <summary>Bevel surface hole point lies inside a concave contour in either winding.</summary>
         [Fact]
         public void BevelSurfaceHolePointLiesInsideAConcaveContourInEitherWinding()
         {
@@ -1578,14 +1518,12 @@ namespace SteelsCAM.Tests
             Assert.Equal(new Point(0.5, 4.996), GeometryHelper.GetAnyPointInside(contour));
         }
 
-        /// <summary>Bevel surface hole point requires a contour.</summary>
         [Fact]
         public void BevelSurfaceHolePointRequiresAContour()
         {
             _ = Assert.Throws<ArgumentNullException>(() => GeometryHelper.GetAnyPointInside(null!));
         }
 
-        /// <summary>Unit point retains full precision and protobuf field numbers.</summary>
         [Fact]
         public void UnitPointRetainsFullPrecisionAndProtobufFieldNumbers()
         {
@@ -1602,7 +1540,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(legacyPoint, saved.ToArray());
         }
 
-        /// <summary>Tangent point rejects impossible circle geometry.</summary>
         [Fact]
         public void TangentPointRejectsImpossibleCircleGeometry()
         {
@@ -1611,7 +1548,6 @@ namespace SteelsCAM.Tests
             Assert.True(point.IsEmpty);
         }
 
-        /// <summary>Degenerate unit point calculations remain finite.</summary>
         [Fact]
         public void DegenerateUnitPointCalculationsRemainFinite()
         {
@@ -1625,7 +1561,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(0, nonFinite.YWhole);
         }
 
-        /// <summary>Oriented bounds preserve the area of a rotated rectangle.</summary>
         [Fact]
         public void OrientedBoundsPreserveTheAreaOfARotatedRectangle()
         {
@@ -1645,7 +1580,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(24, Math.Abs(twiceArea) / 2, 7);
         }
 
-        /// <summary>Intersection includes touching edges at legacy precision.</summary>
         [Fact]
         public void IntersectionIncludesTouchingEdgesAtLegacyPrecision()
         {
@@ -1684,7 +1618,6 @@ namespace SteelsCAM.Tests
             Assert.True(double.IsFinite(clearance.VerticalDistance));
         }
 
-        /// <summary>Circle nesting uses the placed center without changing circle geometry.</summary>
         [Fact]
         public void CircleNestingUsesThePlacedCenterWithoutChangingCircleGeometry()
         {
@@ -1708,7 +1641,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(new UnitPoint(20, 0), movingContour.CenterOfGravityPoint);
         }
 
-        /// <summary>Circle clearance and hole checks use their own offsets.</summary>
         [Fact]
         public void CircleClearanceAndHoleChecksUseTheirOwnOffsets()
         {
@@ -1724,7 +1656,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(new UnitPoint(20, 0), Assert.IsType<CircleParameter>(movingContour.CloseShapeParam.DrawingObjects[0].ShapeParam).CenterPoint);
         }
 
-        /// <summary>Lead boundary intersection accepts arc parameters.</summary>
         [Theory]
         [InlineData(10, true)]
         [InlineData(15, false)]
@@ -1738,7 +1669,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(intersects, ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(contour, outsideLead, leadArc));
         }
 
-        /// <summary>Boundary clipping skips elements outside its line and curve domain.</summary>
         [Fact]
         public void BoundaryClippingSkipsElementsOutsideItsLineAndCurveDomain()
         {
@@ -1755,7 +1685,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(0, ShapeIntersectionHelperExtended.LineCurveLineCurveInsideRemovalVerticalDistanceExtended([crossing], [], 5, 0.03));
         }
 
-        /// <summary>Copy nesting checks both contours when bevel applies to an edge.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -1773,7 +1702,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(edgeBevel, ShapeIntersectionRemovalHelper.IsShapeIntersectionForCopyAsArray([beveled], [moving]));
         }
 
-        /// <summary>Bevel contour containment checks the moving contour.</summary>
         [Fact]
         public void BevelContourContainmentChecksTheMovingContour()
         {
@@ -1786,7 +1714,6 @@ namespace SteelsCAM.Tests
                 ShapeIntersectionRemovalHelper.CheckBevelContourContainment(inner, outer).IntersectionResult);
         }
 
-        /// <summary>Quick contour collision finds line arc crossings in either order.</summary>
         [Fact]
         public void QuickContourCollisionFindsLineArcCrossingsInEitherOrder()
         {
@@ -1801,7 +1728,6 @@ namespace SteelsCAM.Tests
                 ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(rectangle, cap!).IntersectionResult);
         }
 
-        /// <summary>Corner validation finds line and curve contacts without moving endpoints.</summary>
         [Fact]
         public void CornerValidationFindsLineAndCurveContactsWithoutMovingEndpoints()
         {
@@ -1826,7 +1752,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(new UnitPoint(3, 6), crossing.LineParam.EndPoint);
         }
 
-        /// <summary>Manual connection builds the same guides from either edge of a corner.</summary>
         [Theory]
         [InlineData(0)]
         [InlineData(1)]
@@ -1867,7 +1792,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(new UnitPoint(10, 12), lines[1].LineParam.EndPoint);
         }
 
-        /// <summary>Automatic corner connection updates corners only after finding two distinct guides.</summary>
         [Fact]
         public async Task AutomaticCornerConnectionUpdatesCornersOnlyAfterFindingTwoDistinctGuides()
         {
@@ -1913,7 +1837,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Automatic connection uses boundary points for lines and radial edges.</summary>
         [Fact]
         public void AutomaticConnectionUsesBoundaryPointsForLinesAndRadialEdges()
         {
@@ -1930,7 +1853,6 @@ namespace SteelsCAM.Tests
                 ConnectPartsAutomaticallyCommand.FindConnectionPoints(circle, arc, 100));
         }
 
-        /// <summary>Automatic connection skips empty and unsupported edges.</summary>
         [Fact]
         public void AutomaticConnectionSkipsEmptyAndUnsupportedEdges()
         {
@@ -1946,7 +1868,6 @@ namespace SteelsCAM.Tests
                 ConnectPartsAutomaticallyCommand.FindConnectionPoints(line, polyline, 100));
         }
 
-        /// <summary>Sharp bevel lead checks the edges on both sides of the closing seam.</summary>
         [Fact]
         public void SharpBevelLeadChecksTheEdgesOnBothSidesOfTheClosingSeam()
         {
@@ -1969,7 +1890,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(new UnitPoint(0, 1), closing.LineParam.EndPoint);
         }
 
-        /// <summary>Bevel lead formula leaves the contour alone when selection is stale.</summary>
         [Fact]
         public void BevelLeadFormulaLeavesTheContourAloneWhenSelectionIsStale()
         {
@@ -1992,7 +1912,6 @@ namespace SteelsCAM.Tests
             Assert.False(failedIntersection);
         }
 
-        /// <summary>Bottom bevel lead check requires a separate bottom contour.</summary>
         [Fact]
         public void BottomBevelLeadCheckRequiresASeparateBottomContour()
         {
@@ -2033,7 +1952,6 @@ namespace SteelsCAM.Tests
                 LineTool.GetLine(new LineParameter(fourth, first))])!;
         }
 
-        /// <summary>Nesting intersection uses only the contours selected by the bevel mode.</summary>
         [Fact]
         public void NestingIntersectionUsesOnlyTheContoursSelectedByTheBevelMode()
         {
@@ -2046,14 +1964,12 @@ namespace SteelsCAM.Tests
                 CanvasCommandHelper.CheckIntersection(first, null, second, null, bool1: false, bool2: true, bool3: false, bool4: false));
         }
 
-        /// <summary>Cam hit test returns no shape without a canvas.</summary>
         [Fact]
         public void CamHitTestReturnsNoShapeWithoutACanvas()
         {
             Assert.Null(ShapeFinder.Smethod_9(null, new UnitPoint(2, 3)));
         }
 
-        /// <summary>Tool path lookup distinguishes an absent contour from an indexed lead.</summary>
         [Fact]
         public void ToolPathLookupDistinguishesAnAbsentContourFromAnIndexedLead()
         {
@@ -2069,7 +1985,6 @@ namespace SteelsCAM.Tests
             Assert.Null(path.FindLeadPointByCloseShapeID(contour, BevelCuttingType.Top));
         }
 
-        /// <summary>Full intersection converts arcs and preserves unsupported pairs.</summary>
         [Fact]
         public void FullIntersectionConvertsArcsAndPreservesUnsupportedPairs()
         {
@@ -2083,7 +1998,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(CollisionStatus.IntersectionStatus.NoIntersection, IntersectionHelper.CheckIntersection([rectangle], [rectangle]).Intersection);
         }
 
-        /// <summary>Circle parameter copy requires a source and preserves its geometry.</summary>
         [Fact]
         public void CircleParameterCopyRequiresASourceAndPreservesItsGeometry()
         {
@@ -2371,7 +2285,6 @@ namespace SteelsCAM.Tests
             Assert.Same(arc, target.LeadOutObject);
         }
 
-        /// <summary>Lead neighbour search handles ordinary and empty contours.</summary>
         [Fact]
         public void LeadNeighbourSearchHandlesOrdinaryAndEmptyContours()
         {
@@ -2413,7 +2326,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(BevelCuttingType.Side, LeadPoint.GetTransitType((IBevel?)null));
         }
 
-        /// <summary>Bevel lead filtering removes only the matching family.</summary>
         [Fact]
         public void BevelLeadFilteringRemovesOnlyTheMatchingFamily()
         {
@@ -2431,7 +2343,6 @@ namespace SteelsCAM.Tests
             Assert.Same(other, Assert.Single(candidates));
         }
 
-        /// <summary>Stock contour union keeps each closed region.</summary>
         [Theory]
         [InlineData(0, 5, 1, 150)]
         [InlineData(0, 15, 2, 200)]
@@ -2452,7 +2363,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Stock sheet clipping keeps a circular opening and uses cad coordinates for labels.</summary>
         [Fact]
         public void StockSheetClippingKeepsACircularOpeningAndUsesCadCoordinatesForLabels()
         {
@@ -2472,7 +2382,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(100, contours.SelectMany(contour => contour).Max(point => point.YWhole));
         }
 
-        /// <summary>Stock sheet clipping can remove the entire sheet.</summary>
         [Fact]
         public void StockSheetClippingCanRemoveTheEntireSheet()
         {
@@ -2484,7 +2393,6 @@ namespace SteelsCAM.Tests
             Assert.Empty(ShapeClippingHelper.GetStockContours(sheet));
         }
 
-        /// <summary>Widened remnant cut splits the sheet at the specified width.</summary>
         [Fact]
         public void WidenedRemnantCutSplitsTheSheetAtTheSpecifiedWidth()
         {
@@ -2504,7 +2412,6 @@ namespace SteelsCAM.Tests
             Assert.Equal(95, ShapeClippingHelper.GetArea(sheet));
         }
 
-        /// <summary>Lead validation rejects the sheet edge and previously cut material.</summary>
         [Fact]
         public void LeadValidationRejectsTheSheetEdgeAndPreviouslyCutMaterial()
         {
@@ -2525,7 +2432,6 @@ namespace SteelsCAM.Tests
             }
         }
 
-        /// <summary>Arc lead validation uses the whole arc.</summary>
         [Fact]
         public void ArcLeadValidationUsesTheWholeArc()
         {
@@ -2539,7 +2445,6 @@ namespace SteelsCAM.Tests
             Assert.False(ShapeClippingHelper.ContainsLead(stock, crossing));
         }
 
-        /// <summary>Stock area subtracts a hole with the same direction as the outer contour.</summary>
         [Fact]
         public void StockAreaSubtractsAHoleWithTheSameDirectionAsTheOuterContour()
         {

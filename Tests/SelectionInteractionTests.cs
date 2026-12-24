@@ -16,7 +16,6 @@ using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.Tests
 {
-    /// <summary>Selection interaction tests.</summary>
     [Collection(nameof(DialogInteractionTests))]
     public sealed class SelectionInteractionTests
     {
@@ -46,7 +45,6 @@ namespace SteelsCAM.Tests
                 DrawingInputControlHelper.GetPropertyInputControlV2((CommonEnums.EShape)(-1), new CircleInputParameter()));
         }
 
-        /// <summary>Clicking the only selected shape again clears selection.</summary>
         [Fact]
         public async Task ClickingTheOnlySelectedShapeAgainClearsSelection()
         {
@@ -74,7 +72,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Canvas command changes notify both command apis.</summary>
         [Fact]
         public async Task CanvasCommandChangesNotifyBothCommandApis()
         {
@@ -97,7 +94,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Joined node preview cancel and undo preserve both connected edges.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -179,7 +175,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Joined edit without a hit leaves the drawing on its layer.</summary>
         [Fact]
         public async Task JoinedEditWithoutAHitLeavesTheDrawingOnItsLayer()
         {
@@ -208,7 +203,6 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Editing a joined circle changes its radius and leaves the other edges alone.</summary>
         [Fact]
         public async Task EditingAJoinedCircleChangesItsRadiusAndLeavesTheOtherEdgesAlone()
         {
