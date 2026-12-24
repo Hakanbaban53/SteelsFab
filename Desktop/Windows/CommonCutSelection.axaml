@@ -36,8 +36,8 @@
       </HeaderedContentControl.Template>
       <DockPanel LastChildFill="True">
         <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right">
-          <Button Name="btnOk" Content="{DynamicResource Ok}" Classes="application-dialog" IsDefault="True" Click="btnOk_Click" />
-          <Button Name="btnCancel" Content="{DynamicResource Cancel}" Classes="application-dialog" IsCancel="True" Click="btnCancel_Click" />
+          <Button Name="btnOk" Content="{DynamicResource Ok}" Classes="application-dialog" IsDefault="True" Click="OkButton_Click" />
+          <Button Name="btnCancel" Content="{DynamicResource Cancel}" Classes="application-dialog" IsCancel="True" Click="CancelButton_Click" />
         </WrapPanel>
         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
           <Grid ColumnDefinitions="*,*" ColumnSpacing="5" Margin="5">

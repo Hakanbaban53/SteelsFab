@@ -58,7 +58,7 @@ namespace SteelsCAM.Desktop
 
         private void CardEmbeddedPartEditRequested(EditPartQuantityForm form) => EmbeddedEditPartRequested?.Invoke(form);
 
-        private void pnlParts_ContextRequested(object sender, ContextRequestedEventArgs e)
+        private void PartsPanel_ContextRequested(object? sender, ContextRequestedEventArgs e)
         {
             if ((e.Source as Control)?.DataContext is not SinglePartInfo { RealPart: CAMShapeTool } part)
             {
@@ -77,7 +77,7 @@ namespace SteelsCAM.Desktop
             e.Handled = true;
         }
 
-        private void pnlParts_KeyDown(object sender, KeyEventArgs e)
+        private void PartsPanel_KeyDown(object? sender, KeyEventArgs e)
         {
             if (e.Source is ListBoxItem && e.Key is Key.Enter or Key.Space && pnlParts.SelectedItem is IPartInfo part)
             {

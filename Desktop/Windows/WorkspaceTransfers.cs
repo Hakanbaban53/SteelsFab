@@ -25,7 +25,7 @@ namespace SteelsCAM.Desktop
         private IReadOnlyList<string> lastGCodeOutputs = [];
         private (IStorageFile File, string Name) cadSaveDestination;
 
-        private async void ExportGCode_Click(object sender, RoutedEventArgs e)
+        private async void ExportGCode_Click(object? sender, RoutedEventArgs e)
         {
             if (IsPipeWorkspaceSelected || CurrentAppMode == CommonEnums.EApplicationMode.CAD || IsCamBusy)
             {
@@ -84,8 +84,8 @@ namespace SteelsCAM.Desktop
                     return;
                 }
 
-                method_316(CommonEnums.EApplicationMode.CAD);
-                method_161();
+                SelectRibbonTab(CommonEnums.EApplicationMode.CAD);
+                CancelActiveCommand();
                 cadCanvas.DataModel.DeleteAllObject();
                 cadCanvas.DataModel.UndoRedoBuffer.Clear();
                 cadCanvas.SetShapes(geometry, bool6: false);
@@ -94,7 +94,7 @@ namespace SteelsCAM.Desktop
                 cadCanvas.DataModel.UndoRedoBuffer.Dirty = false;
                 cadCanvasDx.FitToWindow(geometry);
                 UpdateDocumentTitle();
-                method_17();
+                FitCanvasToWindow();
             }
             catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
             {
@@ -107,7 +107,7 @@ namespace SteelsCAM.Desktop
         private bool cadDirtyBeforeCorrection;
         private bool applyingCorrection;
 
-        private async void method_115(AddPart parts)
+        private async void EditPartDrawing(AddPart parts)
         {
             if (cadBeforeCorrection != null)
             {
@@ -122,8 +122,8 @@ namespace SteelsCAM.Desktop
                     throw new InvalidDataException(LocalizedText.Get("Workspace.InvalidTransfer"));
                 }
 
-                method_316(CommonEnums.EApplicationMode.CAD);
-                method_161();
+                SelectRibbonTab(CommonEnums.EApplicationMode.CAD);
+                CancelActiveCommand();
                 cadFileBeforeCorrection = cadCanvas.FileName;
                 cadDirtyBeforeCorrection = cadCanvas.IsDirty;
                 cadBeforeCorrection = cadCanvas.ExchangeDrawingModel(new DataModel());
@@ -133,7 +133,7 @@ namespace SteelsCAM.Desktop
                 cadCanvas.SetShapes(geometry, bool6: false);
                 cadCanvasDx.FitToWindow(geometry);
                 SetCorrectionActions(true);
-                method_17();
+                FitCanvasToWindow();
                 UpdateDocumentTitle();
                 cadCanvas.DoInvalidate();
                 FocusDrawingInput();
@@ -161,7 +161,7 @@ namespace SteelsCAM.Desktop
                     return;
                 }
 
-                method_161();
+                CancelActiveCommand();
                 _ = cadCanvas.ExchangeDrawingModel(cadBeforeCorrection);
                 cadBeforeCorrection = null;
                 cadCanvas.FileName = cadFileBeforeCorrection;
@@ -169,7 +169,7 @@ namespace SteelsCAM.Desktop
                 SetCorrectionActions(false);
                 addPart_0 = null;
                 parts.ContinueAfterCorrection();
-                method_316(CommonEnums.EApplicationMode.CAM);
+                SelectRibbonTab(CommonEnums.EApplicationMode.CAM);
                 if (parts.JobSettings != null)
                 {
                     await ShowAddPart(parts).ConfigureAwait(true);
@@ -244,7 +244,7 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private async void SendDrawingToCam_Click(object sender, RoutedEventArgs e)
+        private async void SendDrawingToCam_Click(object? sender, RoutedEventArgs e)
         {
             if (IsPipeWorkspaceSelected || CurrentAppMode != CommonEnums.EApplicationMode.CAD || transferringParts ||
                 cadBeforeCorrection != null || cadCanvas.CurrentCommand is not (null or NoneCommand or SelectCommand))
@@ -336,7 +336,7 @@ namespace SteelsCAM.Desktop
                     parts.Dispose();
                     return;
                 }
-                method_316(CommonEnums.EApplicationMode.CAM);
+                SelectRibbonTab(CommonEnums.EApplicationMode.CAM);
                 camWorkspacePanel.ShowParts();
                 accepted = await PresentExistingCamParts(parts).ConfigureAwait(true);
             }
@@ -386,13 +386,13 @@ namespace SteelsCAM.Desktop
                 return;
             }
 
-            method_316(CommonEnums.EApplicationMode.CAD);
-            method_161();
+            SelectRibbonTab(CommonEnums.EApplicationMode.CAD);
+            CancelActiveCommand();
             cadCanvas.DataModel.DeselectedAllShapes();
             cadCanvas.DataModel.AddObjects(cadCanvas.DataModel.ActiveLayer, geometry);
             geometry.ForEach(cadCanvas.DataModel.AddObjectToSelectedList);
             cadCanvas.IsDirty = true;
-            method_17();
+            FitCanvasToWindow();
             cadCanvas.DoInvalidate();
             UpdateDocumentTitle();
             FocusDrawingInput();
@@ -474,7 +474,7 @@ namespace SteelsCAM.Desktop
                         this.IsAttachedToVisualTree() && !IsPipeWorkspaceSelected && CurrentAppMode == CommonEnums.EApplicationMode.CAD).ConfigureAwait(true))
                     {
                         cadCanvasDx.FitToWindow(cadCanvas.DataModel.ActiveDrawingObjects);
-                        method_17();
+                        FitCanvasToWindow();
                         UpdateDocumentTitle();
                         FocusDrawingInput();
                     }
@@ -482,7 +482,7 @@ namespace SteelsCAM.Desktop
                 }
 
                 command = new OpenFileCommand();
-                method_1(command);
+                RunCommand(command);
                 cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnOpen.HeaderResourceKey);
                 if (!await command.PrepareCadImportAsync(path).ConfigureAwait(true))
                 {

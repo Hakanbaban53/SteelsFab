@@ -61,7 +61,7 @@ namespace SteelsCAM.Desktop
             }
             if (prepare != null)
             {
-                method_316(CommonEnums.EApplicationMode.CAM);
+                SelectRibbonTab(CommonEnums.EApplicationMode.CAM);
             }
 
             await ShowAddPart(parts).ConfigureAwait(true);
@@ -72,14 +72,14 @@ namespace SteelsCAM.Desktop
         {
             if (parts.IsEditShape)
             {
-                method_115(parts);
+                EditPartDrawing(parts);
                 return true;
             }
             if (parts.NestingType == CommonEnums.NestingAlgorithm.OpenNestFile)
             {
                 if (OwnerWindow != null)
                 {
-                    method_106([CommonEnums.FileExtension.CCA, CommonEnums.FileExtension.ESSI]);
+                    OpenDrawingFile([CommonEnums.FileExtension.CCA, CommonEnums.FileExtension.ESSI]);
                 }
                 else
                 {
@@ -120,7 +120,7 @@ namespace SteelsCAM.Desktop
             camCanvas.ResetJobDrawing();
             camCanvas.ObjConfiguration = Configuration.GetConfigurationByApplicationMode(CommonEnums.EApplicationMode.CAM);
             StockManager.SelectedSheetInfo = parts.JobStock;
-            method_100();
+            ApplyConfigurationToCanvas();
             FileManager.DeleteFiles(ApplicationPaths.MultiSheetDirectory);
             FileManager.CheckDirectoryExistsOrCreate(ApplicationPaths.GroupPartsDirectory);
             FileManager.DeleteFiles(ApplicationPaths.GroupPartsDirectory);
@@ -129,8 +129,8 @@ namespace SteelsCAM.Desktop
             camCanvas.ClearAll();
             pnlMultiSheet.IsVisible = false;
             camCanvas.DoInvalidate();
-            method_54(parts);
-            method_11();
+            NestAddedParts(parts);
+            ShowMaterialSummary();
             UpdateDocumentTitle();
             topTools.txtMicroJointLenght.Text = Math.Round(camCanvas.ConfigurationSettings.MicroJointLength,
                 camCanvas.ConfigurationSettings.MeasurementUnit == CommonEnums.EMeasurementUnit.MM ? 2 : 3).ToString();
@@ -167,7 +167,7 @@ namespace SteelsCAM.Desktop
             string name = Path.GetFileNameWithoutExtension(camCanvas.FileName);
             try
             {
-                if (pnlMultiSheet.Children.Count > 0 && method_177(camCanvas, name))
+                if (pnlMultiSheet.Children.Count > 0 && SaveSheetStock(camCanvas, name))
                 {
                     return true;
                 }
@@ -246,15 +246,15 @@ namespace SteelsCAM.Desktop
                 if (Path.GetExtension(path).Equals(".MPG", StringComparison.OrdinalIgnoreCase))
                 {
                     OpenFileCommand command = new();
-                    command.EssiImported += method_107;
+                    command.EssiImported += ImportEssiFile;
                     command.CurrentCanvas = camCanvas;
                     if (!command.OpenCamEssi(path))
                     {
                         throw new InvalidDataException(CommonFunction.GetUIMessage("FILE_FORMAT"));
                     }
 
-                    method_1(new NoneCommand());
-                    method_134(bool_6: true);
+                    RunCommand(new NoneCommand());
+                    UpdateToolPathButtons(bool_6: true);
                 }
                 else
                 {
@@ -269,7 +269,7 @@ namespace SteelsCAM.Desktop
 
                     await OpenNestingSheets([sheet], camCanvas.ConfigurationSettings.MaterialThicknessId, []).ConfigureAwait(true);
                 }
-                method_17();
+                FitCanvasToWindow();
                 UpdateDocumentTitle();
                 FocusDrawingInput();
             }

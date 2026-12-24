@@ -241,22 +241,22 @@ namespace SteelsCAM.Desktop
             BottomGlobalTools.IsVisible = !desktop;
         }
 
-        private void BottomUpdates_Click(object sender, RoutedEventArgs e)
+        private void BottomUpdates_Click(object? sender, RoutedEventArgs e)
         {
             UpdateRequested?.Invoke(this, e);
         }
 
-        private void BottomReportError_Click(object sender, RoutedEventArgs e)
+        private void BottomReportError_Click(object? sender, RoutedEventArgs e)
         {
             ReportErrorRequested?.Invoke(this, e);
         }
 
-        private void BottomAbout_Click(object sender, RoutedEventArgs e)
+        private void BottomAbout_Click(object? sender, RoutedEventArgs e)
         {
             AboutRequested?.Invoke(this, e);
         }
 
-        private void BottomTheme_Click(object sender, RoutedEventArgs e)
+        private void BottomTheme_Click(object? sender, RoutedEventArgs e)
         {
             ThemeSelected?.Invoke((string)((Control)sender).Tag);
         }

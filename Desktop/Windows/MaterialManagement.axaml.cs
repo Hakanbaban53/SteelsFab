@@ -62,7 +62,7 @@ namespace SteelsCAM.Desktop
                 if (args.EditingElement is ComboBox choices)
                 {
                     choices.SelectionChanged += (_, selection) =>
-                        method_12(choices.SelectedItem as string);
+                        ShowThicknessColumns(choices.SelectedItem as string);
                 }
             };
         }
@@ -77,7 +77,7 @@ namespace SteelsCAM.Desktop
             return grid.SelectedItem is MaterialGridRow row && row[field] is long id ? checked((int)id) : -1;
         }
 
-        private void InitializeSession(object sender, RoutedEventArgs e)
+        private void InitializeSession(object? sender, RoutedEventArgs e)
         {
             Loaded -= InitializeSession;
             InitializeMaterialGrids();
@@ -149,7 +149,7 @@ namespace SteelsCAM.Desktop
             {
                 loadingGrids = false;
             }
-            method_22(SelectedMaterialThicknessId);
+            LoadLeadSettings(SelectedMaterialThicknessId);
         }
 
         private void LoadMaterials(int selectedIndex = 0)
@@ -169,7 +169,7 @@ namespace SteelsCAM.Desktop
             SetRows(dgvMaterialThickness, HasSelectedRow(dgvMaterialType)
                 ? MaterialThicknessDataProvider.Instance.GetMaterialThicknesses(SelectedMaterialId, SelectedMaterialTypeId)
                 : null, selectedIndex);
-            method_12((dgvMaterialType.SelectedItem as MaterialGridRow)?["CuttingType"] as string);
+            ShowThicknessColumns((dgvMaterialType.SelectedItem as MaterialGridRow)?["CuttingType"] as string);
         }
 
         private static bool HasSelectedRow(DataGrid grid)
@@ -199,7 +199,7 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void dgvMachines_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void MachinesGrid_SelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
             if (loadingGrids || e.Source != dgvMachines)
             {
@@ -217,10 +217,10 @@ namespace SteelsCAM.Desktop
             {
                 loadingGrids = false;
             }
-            method_22(SelectedMaterialThicknessId);
+            LoadLeadSettings(SelectedMaterialThicknessId);
         }
 
-        private void dgvMaterials_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void MaterialsGrid_SelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
             if (loadingGrids || e.Source != dgvMaterials)
             {
@@ -237,10 +237,10 @@ namespace SteelsCAM.Desktop
             {
                 loadingGrids = false;
             }
-            method_22(SelectedMaterialThicknessId);
+            LoadLeadSettings(SelectedMaterialThicknessId);
         }
 
-        private void dgvMaterialType_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void MaterialTypeGrid_SelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
             if (loadingGrids || e.Source != dgvMaterialType)
             {
@@ -256,10 +256,10 @@ namespace SteelsCAM.Desktop
             {
                 loadingGrids = false;
             }
-            method_22(SelectedMaterialThicknessId);
+            LoadLeadSettings(SelectedMaterialThicknessId);
         }
 
-        private void method_12(string cuttingType)
+        private void ShowThicknessColumns(string cuttingType)
         {
             bool oxy = cuttingType == MaterialTypeDataProvider.MaterialTypeCuttingType.Oxy.ToString();
             foreach (MaterialGridColumn column in dgvMaterialThickness.Columns.OfType<MaterialGridColumn>())
@@ -275,20 +275,20 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void dgvMaterialThickness_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void MaterialThicknessGrid_SelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
             if (!loadingGrids && e.Source == dgvMaterialThickness)
             {
-                method_22(SelectedMaterialThicknessId);
+                LoadLeadSettings(SelectedMaterialThicknessId);
             }
         }
 
-        private void method_22(int thicknessId)
+        private void LoadLeadSettings(int thicknessId)
         {
             leadSettings.Load(SelectedMachineId, SelectedMaterialId, SelectedMaterialTypeId, thicknessId);
         }
 
-        private void MarkEditedCell(object sender, DataGridCellEditEndingEventArgs e)
+        private void MarkEditedCell(object? sender, DataGridCellEditEndingEventArgs e)
         {
             if (e.Row.DataContext is not MaterialGridRow row || e.Column is not MaterialGridColumn column)
             {
@@ -299,7 +299,7 @@ namespace SteelsCAM.Desktop
             {
                 if (column.Field == "CuttingType")
                 {
-                    method_12(row["CuttingType"] as string);
+                    ShowThicknessColumns(row["CuttingType"] as string);
                 }
 
                 return;
@@ -321,7 +321,7 @@ namespace SteelsCAM.Desktop
                 UpdateRow(grid, row, column.Field, value);
                 if (column.Field == "CuttingType" && row == dgvMaterialType.SelectedItem)
                 {
-                    method_12(value.ToString());
+                    ShowThicknessColumns(value.ToString());
                 }
             }
             catch (Exception error) when (error is FormatException or OverflowException or DataException)
@@ -331,7 +331,7 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void method_46(object sender, RoutedEventArgs e)
+        private void MachineEnabledChanged(object? sender, RoutedEventArgs e)
         {
             if (sender is CheckBox { DataContext: MaterialGridRow row, IsChecked: bool enabled } checkBox)
             {
@@ -357,7 +357,7 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void Grid_KeyDown(object sender, KeyEventArgs e)
+        private void Grid_KeyDown(object? sender, KeyEventArgs e)
         {
             DataGrid grid = (DataGrid)sender;
             if (e.Key == Key.Delete && e.KeyModifiers == KeyModifiers.None && e.Source is not (TextBox or ComboBox) &&
@@ -398,7 +398,7 @@ namespace SteelsCAM.Desktop
             return true;
         }
 
-        private void btnSaveLeadSettings_Click(object sender, RoutedEventArgs e)
+        private void SaveLeadSettingsButton_Click(object? sender, RoutedEventArgs e)
         {
             if (!dgvMachines.CommitEdit() || !dgvMaterials.CommitEdit() ||
                 !dgvMaterialType.CommitEdit() || !dgvMaterialThickness.CommitEdit())
@@ -433,7 +433,7 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void btnResetLeadSettings_Click(object sender, RoutedEventArgs e)
+        private void ResetLeadSettingsButton_Click(object? sender, RoutedEventArgs e)
         {
             _ = dgvMachines.CancelEdit();
             _ = dgvMaterials.CancelEdit();
@@ -443,7 +443,7 @@ namespace SteelsCAM.Desktop
             InitializeMaterialGrids();
         }
 
-        private void MaterialSizeChanged(object sender, SizeChangedEventArgs e)
+        private void MaterialSizeChanged(object? sender, SizeChangedEventArgs e)
         {
             bool narrow = e.NewSize.Width < 780;
             bool shortWindow = e.NewSize.Height < 440;
@@ -497,12 +497,12 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void btnClose_Click(object sender, RoutedEventArgs e)
+        private void CloseButton_Click(object? sender, RoutedEventArgs e)
         {
             Finished?.Invoke();
         }
 
-        private void CloseOnEscape(object sender, KeyEventArgs e)
+        private void CloseOnEscape(object? sender, KeyEventArgs e)
         {
             if (e.Key != Key.Escape)
             {
@@ -513,7 +513,7 @@ namespace SteelsCAM.Desktop
             Finished?.Invoke();
         }
 
-        private async void btnConsumableCosts_Click(object sender, RoutedEventArgs e)
+        private async void ConsumableCostsButton_Click(object? sender, RoutedEventArgs e)
         {
             await PresentConsumableCosts().ConfigureAwait(true);
         }

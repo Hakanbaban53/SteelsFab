@@ -6,6 +6,6 @@
         Icon="avares://SteelsCAM.CadCam/Assets/app.ico"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}"
-        Loaded="Window_Loaded" Closed="method_1" KeyDown="Window_KeyDown">
+        Loaded="Window_Loaded" Closed="DisposeOptions" KeyDown="Window_KeyDown">
   <my:UcPipeOptionDialog Name="ucPipesOptionDialog" Margin="7" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
 </Window>

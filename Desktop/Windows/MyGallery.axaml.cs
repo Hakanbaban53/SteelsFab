@@ -33,18 +33,18 @@ namespace SteelsCAM.Desktop
             lblFileName.Content = LocalizedText.Get("Wpf.sheetstockholding.Name");
             MyGalleryMode = mode;
             galleryPath = ApplicationPaths.MyGalleryDirectory;
-            method_1();
-            method_2();
+            ShowModePanel();
+            LoadGalleryParts();
         }
 
-        private void method_1()
+        private void ShowModePanel()
         {
             pnlEdit.IsVisible = MyGalleryMode == CommonEnums.EMyGalleryMode.OPEN;
             pnlSave.IsVisible = MyGalleryMode == CommonEnums.EMyGalleryMode.SAVE;
             pnlSelect.IsVisible = MyGalleryMode == CommonEnums.EMyGalleryMode.OpenFromCAM;
         }
 
-        private void Window_Opened(object sender, EventArgs e)
+        private void Window_Opened(object? sender, EventArgs e)
         {
             if (pnlSave.IsVisible)
             {
@@ -56,7 +56,7 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void method_2()
+        private void LoadGalleryParts()
         {
             if (!Directory.Exists(galleryPath))
             {
@@ -72,12 +72,12 @@ namespace SteelsCAM.Desktop
                 }
 
                 UcGalleryPart part = new(file.FullName);
-                part.PointerPressed += method_3;
+                part.PointerPressed += GalleryPartPressed;
                 mainPanel.Children.Add(part);
             }
         }
 
-        private void method_3(object sender, PointerPressedEventArgs e)
+        private void GalleryPartPressed(object? sender, PointerPressedEventArgs e)
         {
             UcGalleryPart panel = (UcGalleryPart)sender;
             if (!e.GetCurrentPoint(panel).Properties.IsLeftButtonPressed)
@@ -87,7 +87,7 @@ namespace SteelsCAM.Desktop
 
             if (e.ClickCount == 2 && MyGalleryMode != CommonEnums.EMyGalleryMode.SAVE)
             {
-                method_4(panel);
+                ChooseGalleryPart(panel);
                 return;
             }
 
@@ -113,7 +113,7 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void method_4(UcGalleryPart panel)
+        private void ChooseGalleryPart(UcGalleryPart panel)
         {
             MyGalleryFileName = panel.FilePath;
             if (MyGalleryMode == CommonEnums.EMyGalleryMode.OpenFromCAM && !SelectedShapesFileNames.Contains(panel.FilePath))
@@ -125,7 +125,7 @@ namespace SteelsCAM.Desktop
             Close();
         }
 
-        private void btnSelect_Click(object sender, RoutedEventArgs e)
+        private void SelectButton_Click(object? sender, RoutedEventArgs e)
         {
             bool hasSelection = MyGalleryMode == CommonEnums.EMyGalleryMode.OpenFromCAM
                 ? SelectedShapesFileNames.Count > 0
@@ -141,17 +141,17 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void btnSelectCancel_Click(object sender, RoutedEventArgs e)
+        private void SelectCancelButton_Click(object? sender, RoutedEventArgs e)
         {
             Close();
         }
 
-        private void btnSave_Click(object sender, RoutedEventArgs e)
+        private void SaveButton_Click(object? sender, RoutedEventArgs e)
         {
-            method_5();
+            SaveGalleryFile();
         }
 
-        private void method_5()
+        private void SaveGalleryFile()
         {
             string fileName = txtFileName.Text;
             if (string.IsNullOrWhiteSpace(fileName))
@@ -181,7 +181,7 @@ namespace SteelsCAM.Desktop
             _ = DialogHelper.ShowMessage(this, message, message, icon: CommonEnums.MessageBoxIcon.Information);
         }
 
-        private void Window_KeyDown(object sender, KeyEventArgs e)
+        private void Window_KeyDown(object? sender, KeyEventArgs e)
         {
             if (e.Key == Key.Escape)
             {

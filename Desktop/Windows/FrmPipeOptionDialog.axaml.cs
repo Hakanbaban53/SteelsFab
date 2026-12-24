@@ -62,7 +62,7 @@ namespace SteelsCAM.Desktop
             ucPipeOptionDialog.CloseWindowHandler = (UcPipeOptionDialog.CloseWindowDelegate)Delegate.Combine(ucPipeOptionDialog.CloseWindowHandler, new UcPipeOptionDialog.CloseWindowDelegate(Close));
         }
 
-        private void Window_Loaded(object sender, RoutedEventArgs e)
+        private void Window_Loaded(object? sender, RoutedEventArgs e)
         {
             if (DialogMode == Mode.NewPipeJobDialog)
             {
@@ -71,7 +71,7 @@ namespace SteelsCAM.Desktop
             ucPipesOptionDialog.CamCanvas = CamCanvas;
         }
 
-        private void Window_KeyDown(object sender, KeyEventArgs e)
+        private void Window_KeyDown(object? sender, KeyEventArgs e)
         {
             if (e.Key == Key.Escape)
             {
@@ -80,7 +80,7 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void method_1(object sender, EventArgs e)
+        private void DisposeOptions(object? sender, EventArgs e)
         {
             ucPipesOptionDialog.Dispose();
         }

@@ -9,7 +9,7 @@
     </Border>
     <ListBox Name="pnlParts" SelectionMode="Single" Background="Transparent" BorderThickness="0" Padding="10,4"
              ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Disabled"
-             AutomationProperties.AutomationId="pnlParts" ContextRequested="pnlParts_ContextRequested" KeyDown="pnlParts_KeyDown">
+             AutomationProperties.AutomationId="pnlParts" ContextRequested="PartsPanel_ContextRequested" KeyDown="PartsPanel_KeyDown">
       <ListBox.Styles>
         <Style Selector="ListBoxItem">
           <Setter Property="Padding" Value="1" />

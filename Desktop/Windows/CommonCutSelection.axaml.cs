@@ -24,13 +24,13 @@ namespace SteelsCAM.Desktop
             _ = rbtnStrategy1.Focus();
         }
 
-        private void btnOk_Click(object sender, RoutedEventArgs e)
+        private void OkButton_Click(object? sender, RoutedEventArgs e)
         {
             SelectedCommonCutType = rbtnStrategy1.IsChecked == true ? CommonEnums.CommonCutType.Type1 : CommonEnums.CommonCutType.Type2;
             Finished?.Invoke();
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        private void CancelButton_Click(object? sender, RoutedEventArgs e)
         {
             Finished?.Invoke();
         }

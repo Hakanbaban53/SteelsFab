@@ -16,12 +16,12 @@ namespace SteelsCAM.Desktop
         internal event EventHandler OrthogonalToggleRequested;
         internal event EventHandler TrackingToggleRequested;
 
-        private void CancelCommand_Click(object sender, RoutedEventArgs e)
+        private void CancelCommand_Click(object? sender, RoutedEventArgs e)
         {
             CancelRequested?.Invoke(this, EventArgs.Empty);
         }
 
-        private void RepeatCommand_Click(object sender, RoutedEventArgs e)
+        private void RepeatCommand_Click(object? sender, RoutedEventArgs e)
         {
             repeatAction?.Invoke();
         }

@@ -35,12 +35,12 @@ namespace SteelsCAM.Desktop
             PipeCloseButton.Width = size;
         }
 
-        private void PipePageTabs_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void PipePageTabs_SelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
             BringPipeTabIntoView();
         }
 
-        private void PipePageTabs_SizeChanged(object sender, SizeChangedEventArgs e)
+        private void PipePageTabs_SizeChanged(object? sender, SizeChangedEventArgs e)
         {
             if (e.WidthChanged)
             {
@@ -59,7 +59,7 @@ namespace SteelsCAM.Desktop
             }, DispatcherPriority.Loaded);
         }
 
-        private void PipeCloseEditor_Click(object sender, RoutedEventArgs e)
+        private void PipeCloseEditor_Click(object? sender, RoutedEventArgs e)
         {
             ((PipeWorkspace)DataContext).CloseSelectedPage();
             _ = PipePageTabs.SelectedItem is { } page && PipePageTabs.ContainerFromItem(page) is TabItem selected
@@ -67,12 +67,12 @@ namespace SteelsCAM.Desktop
                 : PipeCatalogButton.Focus();
         }
 
-        private void PipeCatalogButton_Click(object sender, RoutedEventArgs e)
+        private void PipeCatalogButton_Click(object? sender, RoutedEventArgs e)
         {
             ((PipeWorkspace)DataContext).ShowCatalog();
         }
 
-        private async void PipeOpenDraft_Click(object sender, RoutedEventArgs e)
+        private async void PipeOpenDraft_Click(object? sender, RoutedEventArgs e)
         {
             if (TopLevel.GetTopLevel(this)?.StorageProvider is not { CanOpen: true } storage)
             {
@@ -114,7 +114,7 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private async void PipeSaveDraft_Click(object sender, RoutedEventArgs e)
+        private async void PipeSaveDraft_Click(object? sender, RoutedEventArgs e)
         {
             if (TopLevel.GetTopLevel(this)?.StorageProvider is not { CanSave: true } storage)
             {
@@ -165,7 +165,7 @@ namespace SteelsCAM.Desktop
             AddHandler(KeyDownEvent, NavigateTabs, RoutingStrategies.Tunnel);
         }
 
-        private void NavigateTabs(object sender, KeyEventArgs e)
+        private void NavigateTabs(object? sender, KeyEventArgs e)
         {
             if (e.Source is not TabItem || e.KeyModifiers != KeyModifiers.None || ItemCount == 0)
             {

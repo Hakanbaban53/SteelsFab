@@ -27,22 +27,22 @@
     </ScrollViewer>
     <Border Name="pnlEdit" Grid.Row="1" Classes="gallery-footer">
       <StackPanel Classes="gallery-actions" HorizontalAlignment="Right">
-        <Button Name="btnEdit" Content="{DynamicResource Edit}" Margin="0,0,10,0" Click="btnSelect_Click" />
-        <Button Name="btnClose" Content="{DynamicResource Close}" Click="btnSelectCancel_Click" />
+        <Button Name="btnEdit" Content="{DynamicResource Edit}" Margin="0,0,10,0" Click="SelectButton_Click" />
+        <Button Name="btnClose" Content="{DynamicResource Close}" Click="SelectCancelButton_Click" />
       </StackPanel>
     </Border>
     <Border Name="pnlSave" Grid.Row="1" Classes="gallery-footer" IsVisible="False">
       <StackPanel Classes="gallery-actions" HorizontalAlignment="Left">
         <Label Name="lblFileName" VerticalAlignment="Center" Target="{Binding #txtFileName}" />
         <TextBox Name="txtFileName" Width="100" VerticalAlignment="Center" />
-        <Button Name="btnSave" Content="{DynamicResource Save}" Margin="0,0,10,0" Click="btnSave_Click" />
-        <Button Name="btnCancel" Content="{DynamicResource Cancel}" Click="btnSelectCancel_Click" />
+        <Button Name="btnSave" Content="{DynamicResource Save}" Margin="0,0,10,0" Click="SaveButton_Click" />
+        <Button Name="btnCancel" Content="{DynamicResource Cancel}" Click="SelectCancelButton_Click" />
       </StackPanel>
     </Border>
     <Border Name="pnlSelect" Grid.Row="1" Classes="gallery-footer" IsVisible="False">
       <StackPanel Classes="gallery-actions" HorizontalAlignment="Right">
-        <Button Name="btnSelect" Content="{DynamicResource Select}" Margin="0,0,10,0" Click="btnSelect_Click" />
-        <Button Name="btnSelectCancel" Content="{DynamicResource Cancel}" Click="btnSelectCancel_Click" />
+        <Button Name="btnSelect" Content="{DynamicResource Select}" Margin="0,0,10,0" Click="SelectButton_Click" />
+        <Button Name="btnSelectCancel" Content="{DynamicResource Cancel}" Click="SelectCancelButton_Click" />
       </StackPanel>
     </Border>
   </Grid>

@@ -26,7 +26,7 @@
     </Border>
     <Border Grid.Row="1" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1" CornerRadius="2" Margin="2">
       <Button Name="btnCancel" Classes="application-dialog" IsCancel="True" HorizontalAlignment="Right" MinWidth="100"
-              Margin="1" Content="{DynamicResource Cancel}" Click="btnCancel_Click" />
+              Margin="1" Content="{DynamicResource Cancel}" Click="CancelButton_Click" />
     </Border>
   </Grid>
 </UserControl>

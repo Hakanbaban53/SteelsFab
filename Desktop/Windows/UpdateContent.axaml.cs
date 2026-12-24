@@ -59,7 +59,7 @@ namespace SteelsCAM.Desktop
             StatusDetails.Text = details ?? string.Empty;
         }
 
-        private async void CheckForUpdates(object sender, RoutedEventArgs e)
+        private async void CheckForUpdates(object? sender, RoutedEventArgs e)
         {
             if (string.IsNullOrWhiteSpace(target))
             {
@@ -113,7 +113,7 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private async void DownloadUpdate(object sender, RoutedEventArgs e)
+        private async void DownloadUpdate(object? sender, RoutedEventArgs e)
         {
             if (availableUpdate == null)
             {
@@ -148,7 +148,7 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void InstallUpdate(object sender, RoutedEventArgs e)
+        private void InstallUpdate(object? sender, RoutedEventArgs e)
         {
             if (string.IsNullOrWhiteSpace(downloadedPackage) || availableUpdate == null)
             {
@@ -167,7 +167,7 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void CloseDialog(object sender, RoutedEventArgs e)
+        private void CloseDialog(object? sender, RoutedEventArgs e)
         {
             Finished?.Invoke();
         }

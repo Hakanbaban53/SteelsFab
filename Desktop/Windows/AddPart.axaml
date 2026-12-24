@@ -32,11 +32,11 @@
         <parts2:UcDesktopFolderBrowser Name="wPFExplorerTree1" Margin="5" />
         <Border Margin="5,2,5,0" CornerRadius="5" BorderBrush="{DynamicResource ThemeBorder}" Grid.Row="1" BorderThickness="1">
           <WrapPanel Orientation="Horizontal">
-            <Button Classes="application-dialog add-part-action" Name="btnBrowseFiles" Content="{DynamicResource BrowseFiles}" MinWidth="112" Click="btnBrowseFiles_Click" />
-            <Button Classes="application-dialog add-part-action" Name="btnAddShapesFromGallery" IsVisible="False" HorizontalAlignment="Left" Content="{DynamicResource AddShapeFromMyGallery}" Width="135" Click="btnAddShapesFromGallery_Click" />
-            <Button Classes="application-dialog add-part-action" Name="btnAddStandardShape" HorizontalAlignment="Left" Content="{DynamicResource AddStandardShape}" MinWidth="135" Click="btnAddStandardShape_Click" />
-            <Button Classes="application-dialog add-part-action" Name="btnAddShapes" HorizontalAlignment="Left" Content="{DynamicResource AddShape}" MinWidth="135" Click="btnAddShapes_Click" />
-            <Button Classes="application-dialog add-part-action" Name="btnOpenNestFile" MinWidth="100" HorizontalAlignment="Left" Content="{DynamicResource OpenNestFile}" Click="btnOpenNestFile_Click" />
+            <Button Classes="application-dialog add-part-action" Name="btnBrowseFiles" Content="{DynamicResource BrowseFiles}" MinWidth="112" Click="BrowseFilesButton_Click" />
+            <Button Classes="application-dialog add-part-action" Name="btnAddShapesFromGallery" IsVisible="False" HorizontalAlignment="Left" Content="{DynamicResource AddShapeFromMyGallery}" Width="135" Click="AddShapesFromGalleryButton_Click" />
+            <Button Classes="application-dialog add-part-action" Name="btnAddStandardShape" HorizontalAlignment="Left" Content="{DynamicResource AddStandardShape}" MinWidth="135" Click="AddStandardShapeButton_Click" />
+            <Button Classes="application-dialog add-part-action" Name="btnAddShapes" HorizontalAlignment="Left" Content="{DynamicResource AddShape}" MinWidth="135" Click="AddShapesButton_Click" />
+            <Button Classes="application-dialog add-part-action" Name="btnOpenNestFile" MinWidth="100" HorizontalAlignment="Left" Content="{DynamicResource OpenNestFile}" Click="OpenNestFileButton_Click" />
             <TextBlock Text="{DynamicResource PartTolerance}" Margin="5" IsVisible="False" HorizontalAlignment="Left" VerticalAlignment="Center" />
             <input:DrawingNumericTextBox Name="txtPartTolerance" IsVisible="False" Margin="0,5" TextBoxType="Double"
                                          MinWidth="60" TextAlignment="Left" IsInputNonZeroPositiveOnly="True" />
@@ -49,11 +49,11 @@
             <TextBlock Name="transferSummary" DockPanel.Dock="Top" IsVisible="False" Margin="8,0,8,5" TextWrapping="Wrap" />
             <DataGrid Name="dgvShapeDetails" AutoGenerateColumns="False" SelectionMode="Extended"
                       HeadersVisibility="All" GridLinesVisibility="All" RowHeight="52" HorizontalScrollBarVisibility="Auto"
-                      LoadingRow="method_12" KeyDown="dgvShapeDetails_KeyDown" PreparingCellForEdit="dgvShapeDetails_PreparingCellForEdit">
+                      LoadingRow="NumberRow" KeyDown="ShapeDetailsGrid_KeyDown" PreparingCellForEdit="ShapeDetailsGrid_PreparingCellForEdit">
               <DataGrid.ContextMenu>
                 <ContextMenu>
-                  <MenuItem Name="cmiSetQtySelParts" Header="{DynamicResource SetThisQuantityToAllSelectedParts}" Click="cmiSetQtySelParts_Click" />
-                  <MenuItem Name="cmiSetQtyAllParts" Header="{DynamicResource SetThisQuantityToAllParts}" Click="cmiSetQtyAllParts_Click" />
+                  <MenuItem Name="cmiSetQtySelParts" Header="{DynamicResource SetThisQuantityToAllSelectedParts}" Click="SetQtySelPartsMenuItem_Click" />
+                  <MenuItem Name="cmiSetQtyAllParts" Header="{DynamicResource SetThisQuantityToAllParts}" Click="SetQtyAllPartsMenuItem_Click" />
                 </ContextMenu>
               </DataGrid.ContextMenu>
               <DataGrid.Columns>
@@ -96,9 +96,9 @@
           </DockPanel>
         </Border>
         <WrapPanel Grid.Row="3" HorizontalAlignment="Right" Grid.ColumnSpan="2">
-          <Button Classes="application-dialog add-part-action" Name="btnQuickNesting" Content="{DynamicResource AutoNesting}" MinWidth="100" Click="btnQuickNesting_Click" />
-          <Button Classes="application-dialog add-part-action" Name="btnManualNesting" Content="{DynamicResource ManualNesting}" MinWidth="100" Click="btnManualNesting_Click" />
-          <Button Classes="application-dialog add-part-action" Name="btnCancel" Content="{DynamicResource Cancel}" MinWidth="100" Click="btnCancel_Click" />
+          <Button Classes="application-dialog add-part-action" Name="btnQuickNesting" Content="{DynamicResource AutoNesting}" MinWidth="100" Click="QuickNestingButton_Click" />
+          <Button Classes="application-dialog add-part-action" Name="btnManualNesting" Content="{DynamicResource ManualNesting}" MinWidth="100" Click="ManualNestingButton_Click" />
+          <Button Classes="application-dialog add-part-action" Name="btnCancel" Content="{DynamicResource Cancel}" MinWidth="100" Click="CancelButton_Click" />
         </WrapPanel>
       </Grid>
       <Grid Name="busyIndicator" IsVisible="False">
@@ -107,7 +107,7 @@
           <TextBlock Name="busyTitle" HorizontalAlignment="Center" />
           <ProgressBar Width="150" IsIndeterminate="True" />
           <Button Classes="application-dialog add-part-action" Name="btnCancelImport" Content="{DynamicResource Cancel}"
-                  MinWidth="100" HorizontalAlignment="Center" IsVisible="False" Click="btnCancel_Click" />
+                  MinWidth="100" HorizontalAlignment="Center" IsVisible="False" Click="CancelButton_Click" />
         </StackPanel>
       </Grid>
   </Grid>

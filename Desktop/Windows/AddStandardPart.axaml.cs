@@ -58,7 +58,7 @@ namespace SteelsCAM.Desktop
             string path = Directory.EnumerateFiles(directory).FirstOrDefault(candidate =>
                 string.Equals(Path.GetFileNameWithoutExtension(candidate), Path.GetFileNameWithoutExtension(file),
                     StringComparison.OrdinalIgnoreCase));
-            method_3(path);
+            ShowDiagram(path);
         }
 
         private void CreateDimensionFields()
@@ -74,9 +74,9 @@ namespace SteelsCAM.Desktop
 
                 field.Classes.Add("application-dialog");
                 field.Classes.Add("dimension-field");
-                field.TextChanged += method_6;
-                field.AddHandler(TextInputEvent, method_4, RoutingStrategies.Tunnel);
-                field.LostFocus += method_5;
+                field.TextChanged += ShapeInputChanged;
+                field.AddHandler(TextInputEvent, RejectNonNumericText, RoutingStrategies.Tunnel);
+                field.LostFocus += FillEmptyWithZero;
                 string key = input.InputName.ToLowerInvariant();
                 string caption = Resources.TryGetResource(key, ActualThemeVariant, out object resource)
                     ? (string)resource : input.InputName.ToUpperInvariant();
@@ -98,7 +98,7 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void method_3(string path)
+        private void ShowDiagram(string path)
         {
             if (string.IsNullOrEmpty(path))
             {
@@ -110,12 +110,12 @@ namespace SteelsCAM.Desktop
             DiagramFrame.IsVisible = true;
         }
 
-        private void method_4(object sender, TextInputEventArgs e)
+        private void RejectNonNumericText(object? sender, TextInputEventArgs e)
         {
             e.Handled = e.Text?.Any(character => character != '.' && !char.IsNumber(character)) == true;
         }
 
-        private void method_5(object sender, RoutedEventArgs e)
+        private void FillEmptyWithZero(object? sender, RoutedEventArgs e)
         {
             if (sender is TextBox field && string.IsNullOrEmpty(field.Text))
             {
@@ -123,7 +123,7 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void method_6(object sender, TextChangedEventArgs e)
+        private void ShapeInputChanged(object? sender, TextChangedEventArgs e)
         {
             TextBox field = (TextBox)sender;
             if (string.IsNullOrWhiteSpace(field.Text))
@@ -133,17 +133,17 @@ namespace SteelsCAM.Desktop
 
             StandardPartLibHelper.PartLibShapeInput input = (StandardPartLibHelper.PartLibShapeInput)field.Tag;
             input.InputValue = field.Text;
-            method_7(StandardPartLibHelper.GetCamShapeOfPartLibShape(SelectedPart));
+            ShowPreviewShapes(StandardPartLibHelper.GetCamShapeOfPartLibShape(SelectedPart));
         }
 
-        private void method_7(List<IDrawObject> shapes)
+        private void ShowPreviewShapes(List<IDrawObject> shapes)
         {
             CAMShapeTool? part = CAMShapeTool.CreateCAMShape(shapes);
             previewShapes = part == null ? shapes : [part];
             RefreshPreview();
         }
 
-        private void StandardPartSizeChanged(object sender, SizeChangedEventArgs e)
+        private void StandardPartSizeChanged(object? sender, SizeChangedEventArgs e)
         {
             bool touch = Classes.Contains("touch");
             bool shortTouch = touch && e.NewSize.Height < 400;
@@ -161,7 +161,7 @@ namespace SteelsCAM.Desktop
             DimensionsCard.Margin = compact ? new Thickness(0, 8, 0, 0) : default;
         }
 
-        private void PreviewViewport_SizeChanged(object sender, SizeChangedEventArgs e)
+        private void PreviewViewport_SizeChanged(object? sender, SizeChangedEventArgs e)
         {
             RefreshPreview();
         }
@@ -198,7 +198,7 @@ namespace SteelsCAM.Desktop
             diagram = null;
         }
 
-        private async void btnAdd_Click(object sender, RoutedEventArgs e)
+        private async void AddButton_Click(object? sender, RoutedEventArgs e)
         {
             if (SelectedPart == null || AddedPartPath != null)
             {
@@ -218,7 +218,7 @@ namespace SteelsCAM.Desktop
             Finished?.Invoke();
         }
 
-        private async void btnSetAsDefault_Click(object sender, RoutedEventArgs e)
+        private async void SetAsDefaultButton_Click(object? sender, RoutedEventArgs e)
         {
             if (SelectedPart == null)
             {
@@ -235,12 +235,12 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        private void CancelButton_Click(object? sender, RoutedEventArgs e)
         {
             Finished?.Invoke();
         }
 
-        private void Editor_Loaded(object sender, RoutedEventArgs e)
+        private void Editor_Loaded(object? sender, RoutedEventArgs e)
         {
             if (SelectedPart == null || pnlProperty.Children.Count != 0)
             {
@@ -248,7 +248,7 @@ namespace SteelsCAM.Desktop
             }
 
             CreateDimensionFields();
-            method_7(StandardPartLibHelper.GetCamShapeOfPartLibShape(SelectedPart));
+            ShowPreviewShapes(StandardPartLibHelper.GetCamShapeOfPartLibShape(SelectedPart));
         }
 
         public void Dispose()

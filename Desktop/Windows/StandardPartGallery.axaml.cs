@@ -147,19 +147,19 @@ namespace SteelsCAM.Desktop
             return int.TryParse(name.Trim(), out int result) ? result : 0;
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        private void CancelButton_Click(object? sender, RoutedEventArgs e)
         {
             Finished?.Invoke();
         }
 
-        private async void CardTapped(object sender, TappedEventArgs e)
+        private async void CardTapped(object? sender, TappedEventArgs e)
         {
             UcStandardPartInfo card = (UcStandardPartInfo)sender;
             _ = card.Focus(NavigationMethod.Pointer);
             await EditPart(card).ConfigureAwait(true);
         }
 
-        private async void CardKeyDown(object sender, KeyEventArgs e)
+        private async void CardKeyDown(object? sender, KeyEventArgs e)
         {
             if (e.Key is not (Key.Enter or Key.Space))
             {

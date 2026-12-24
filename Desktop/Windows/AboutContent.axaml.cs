@@ -33,12 +33,12 @@ namespace SteelsCAM.Desktop
             _ = CloseButton.Focus();
         }
 
-        private void CloseDialog(object sender, RoutedEventArgs e)
+        private void CloseDialog(object? sender, RoutedEventArgs e)
         {
             Finished?.Invoke();
         }
 
-        private void ShowHardwareInformation(object sender, RoutedEventArgs e)
+        private void ShowHardwareInformation(object? sender, RoutedEventArgs e)
         {
             if (!string.IsNullOrEmpty(HardwareInformationText.Text))
             {

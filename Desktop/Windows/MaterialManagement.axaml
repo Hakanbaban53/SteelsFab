@@ -63,7 +63,7 @@
             <RowDefinition Height="1.2*" />
           </Grid.RowDefinitions>
           <HeaderedContentControl Classes="application-dialog" Header="{DynamicResource Machine}" Margin="0,0,0,8">
-            <DataGrid Name="dgvMachines" Classes="material" AutoGenerateColumns="False" CanUserSortColumns="False" CanUserReorderColumns="False" SelectionMode="Single" CellEditEnding="MarkEditedCell" SelectionChanged="dgvMachines_SelectionChanged">
+            <DataGrid Name="dgvMachines" Classes="material" AutoGenerateColumns="False" CanUserSortColumns="False" CanUserReorderColumns="False" SelectionMode="Single" CellEditEnding="MarkEditedCell" SelectionChanged="MachinesGrid_SelectionChanged">
               <DataGrid.Columns>
                 <DataGridTemplateColumn Width="32" IsReadOnly="True">
                   <DataGridTemplateColumn.CellTemplate>
@@ -71,7 +71,7 @@
                       <Border BorderBrush="{Binding #machineEnabled.BorderBrush}" BorderThickness="1"
                               CornerRadius="4" Padding="2" HorizontalAlignment="Center" VerticalAlignment="Center">
                         <CheckBox x:Name="machineEnabled" Classes="material-enable" Padding="0" MinWidth="0" AutomationProperties.Name="{DynamicResource IsEnable}"
-                                  IsChecked="{Binding [IsEnable], Mode=OneWay}" Click="method_46" />
+                                  IsChecked="{Binding [IsEnable], Mode=OneWay}" Click="MachineEnabledChanged" />
                       </Border>
                     </DataTemplate>
                   </DataGridTemplateColumn.CellTemplate>
@@ -81,7 +81,7 @@
             </DataGrid>
           </HeaderedContentControl>
           <HeaderedContentControl Classes="application-dialog" Header="{DynamicResource MaterialMaster}" Grid.Row="1" Margin="0,0,0,8">
-            <DataGrid Name="dgvMaterials" Classes="material" AutoGenerateColumns="False" CanUserSortColumns="False" CanUserReorderColumns="False" SelectionMode="Single" CellEditEnding="MarkEditedCell" SelectionChanged="dgvMaterials_SelectionChanged">
+            <DataGrid Name="dgvMaterials" Classes="material" AutoGenerateColumns="False" CanUserSortColumns="False" CanUserReorderColumns="False" SelectionMode="Single" CellEditEnding="MarkEditedCell" SelectionChanged="MaterialsGrid_SelectionChanged">
               <DataGrid.Columns>
                 <local:MaterialGridColumn TitleKey="Material" Field="MaterialName" Width="2*" MinWidth="140" />
                 <local:MaterialGridColumn TitleKey="Density" Field="MaterialDensity" Width="*" MinWidth="96" />
@@ -89,7 +89,7 @@
             </DataGrid>
           </HeaderedContentControl>
           <HeaderedContentControl Classes="application-dialog" Header="{DynamicResource MaterialType}" Grid.Row="2">
-            <DataGrid Name="dgvMaterialType" Classes="material" AutoGenerateColumns="False" SelectionMode="Single" CanUserSortColumns="False" CanUserReorderColumns="False" CellEditEnding="MarkEditedCell" SelectionChanged="dgvMaterialType_SelectionChanged">
+            <DataGrid Name="dgvMaterialType" Classes="material" AutoGenerateColumns="False" SelectionMode="Single" CanUserSortColumns="False" CanUserReorderColumns="False" CellEditEnding="MarkEditedCell" SelectionChanged="MaterialTypeGrid_SelectionChanged">
               <DataGrid.Columns>
                 <local:MaterialGridColumn TitleKey="MaterialTypeName" Field="MaterialTypeName" Width="*" MinWidth="115" />
                 <local:MaterialGridColumn TitleKey="CuttingType" Field="CuttingType" Width="*" MinWidth="105" />
@@ -104,7 +104,7 @@
             <RowDefinition Height="5*" MinHeight="195" />
           </Grid.RowDefinitions>
           <HeaderedContentControl Classes="application-dialog" Header="{DynamicResource MaterialThickness}">
-            <DataGrid Name="dgvMaterialThickness" Classes="material" SelectionMode="Single" AutoGenerateColumns="False" CanUserSortColumns="False" CanUserReorderColumns="False" CellEditEnding="MarkEditedCell" SelectionChanged="dgvMaterialThickness_SelectionChanged">
+            <DataGrid Name="dgvMaterialThickness" Classes="material" SelectionMode="Single" AutoGenerateColumns="False" CanUserSortColumns="False" CanUserReorderColumns="False" CellEditEnding="MarkEditedCell" SelectionChanged="MaterialThicknessGrid_SelectionChanged">
               <DataGrid.Columns>
                 <local:MaterialGridColumn TitleKey="Thickness" Field="Thickness" Width="2*" MinWidth="112" />
                 <local:MaterialGridColumn TitleKey="Offset" Field="Offset" Width="1.5*" MinWidth="92" />
@@ -134,15 +134,15 @@
         <WrapPanel Name="MaterialPrimaryActions" DockPanel.Dock="Right" HorizontalAlignment="Right">
           <Button Name="btnSaveLeadSettings" Classes="application-dialog" MinWidth="92" Margin="0,0,8,0"
                   Background="{DynamicResource ThemeSelected}" FontWeight="SemiBold"
-                  Content="{DynamicResource Save}" Click="btnSaveLeadSettings_Click" />
+                  Content="{DynamicResource Save}" Click="SaveLeadSettingsButton_Click" />
           <Button Name="btnClose" Classes="application-dialog" MinWidth="92"
-                  Content="{DynamicResource Close}" Click="btnClose_Click" />
+                  Content="{DynamicResource Close}" Click="CloseButton_Click" />
         </WrapPanel>
         <WrapPanel>
           <Button Name="btnConsumableCosts" Classes="application-dialog" Margin="0,0,8,0"
-                  Content="{DynamicResource ConsumableCost}" Click="btnConsumableCosts_Click" />
+                  Content="{DynamicResource ConsumableCost}" Click="ConsumableCostsButton_Click" />
           <Button Name="btnResetLeadSettings" Classes="application-dialog"
-                  Content="{DynamicResource RestoreDefaultSettings}" Click="btnResetLeadSettings_Click" />
+                  Content="{DynamicResource RestoreDefaultSettings}" Click="ResetLeadSettingsButton_Click" />
         </WrapPanel>
       </DockPanel>
     </Border>

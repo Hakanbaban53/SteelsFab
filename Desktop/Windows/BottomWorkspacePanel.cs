@@ -57,18 +57,18 @@ namespace SteelsCAM.Desktop
                 Dispatcher.UIThread.Post(() => command(this, new RoutedEventArgs()), DispatcherPriority.Normal);
             }
 
-            camWorkspacePanel.AddPartRequested += () => Run(btnAddPart_Click);
+            camWorkspacePanel.AddPartRequested += () => Run(AddPartButton_Click);
             camWorkspacePanel.AddSheetRequested += () => Run(CamAddSheet_Click);
             camWorkspacePanel.DeleteSheetRequested += () => Run(async (_, _) => await DeleteSelectedCamSheets().ConfigureAwait(true));
             camWorkspacePanel.SheetSizeRequested += () => Run(CamSheetSize_Click);
             camWorkspacePanel.SheetMarginsRequested += () => Run(CamSheetMargins_Click);
             camWorkspacePanel.CuttingStrategyRequested += () => Run(CamCuttingStrategy_Click);
-            camWorkspacePanel.CustomPartSortRequested += () => Run(method_221);
+            camWorkspacePanel.CustomPartSortRequested += () => Run(ToggleHiddenParts);
             camWorkspacePanel.PartSortRequested += camCanvas.SetPartSort;
             camWorkspacePanel.PartSpacingCommitRequested += CommitCamPartSpacing;
 
-            camPartStrip.PartSelected += method_49;
-            camPartStrip.PartDeleted += method_50;
+            camPartStrip.PartSelected += NestPartManually;
+            camPartStrip.PartDeleted += HidePart;
             camPartStrip.CopyToCadRequested += CopyCamPartToCad;
             camPartStrip.EditPartRequested += dialog => DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, dialog);
             camPartStrip.EmbeddedEditPartRequested += form => _ = PresentEditPartQuantity(form);
@@ -100,7 +100,7 @@ namespace SteelsCAM.Desktop
                     ? paths : [];
             }
 
-            void OnDragOver(object sender, DragEventArgs e)
+            void OnDragOver(object? sender, DragEventArgs e)
             {
                 e.DragEffects = SupportedPaths(e).Count > 0 ? DragDropEffects.Copy : DragDropEffects.None;
             }
@@ -139,7 +139,7 @@ namespace SteelsCAM.Desktop
                 }
                 else
                 {
-                    method_151(paths[0]);
+                    LoadImage(paths[0]);
                 }
             });
         }
@@ -179,12 +179,12 @@ namespace SteelsCAM.Desktop
         {
             drawingStatusBar = drawingSurface.StatusBar;
             drawingStatusBar.CancelRequested += (_, _) => CancelCommand(this, null);
-            drawingStatusBar.SnapToggleRequested += (_, _) => method_230(this, null);
+            drawingStatusBar.SnapToggleRequested += (_, _) => ToggleSnapPoints(this, null);
             drawingStatusBar.OrthogonalToggleRequested += (_, _) => ToggleOrthogonalMode();
             drawingStatusBar.TrackingToggleRequested += (_, _) => ToggleTrackingMode();
             drawingStatusBar.ConnectZoomButtons(
-                () => stbtnZoomWindow_Click(this, null), () => stbtnFitToWindow_Click(this, null),
-                () => btnZoomWindowZoomOut_Click(this, null), () => btnZoomWindowZoomIn_Click(this, null));
+                () => StatusZoomWindow_Click(this, null), () => StatusFitToWindow_Click(this, null),
+                () => ZoomWindowZoomOutButton_Click(this, null), () => ZoomWindowZoomInButton_Click(this, null));
         }
 
         private void ToggleOrthogonalMode()
@@ -258,7 +258,7 @@ namespace SteelsCAM.Desktop
                 ? cadCanvas : camCanvas;
             if (drawingStatusBar != null && drawing?.ConfigurationSettings != null)
             {
-                method_14(0.0, 0.0, drawing.ConfigurationSettings.MeasurementUnit);
+                ShowCoordinates(0.0, 0.0, drawing.ConfigurationSettings.MeasurementUnit);
             }
         }
 
@@ -293,7 +293,7 @@ namespace SteelsCAM.Desktop
             camWorkspacePanel?.SetLayout(IsCompactBottomPanel, IsNarrowBottomPanel, bodyMaxHeight);
         }
 
-        private void CadViewportPanned(object sender, EventArgs e)
+        private void CadViewportPanned(object? sender, EventArgs e)
         {
             if (CurrentAppMode != CommonEnums.EApplicationMode.CAD)
             {
@@ -301,7 +301,7 @@ namespace SteelsCAM.Desktop
             }
 
             UnitPoint point = cadCanvasDx.MousePoint;
-            method_14(Math.Round(point.X, 3), Math.Round(point.Y, 3), cadCanvas.ConfigurationSettings.MeasurementUnit);
+            ShowCoordinates(Math.Round(point.X, 3), Math.Round(point.Y, 3), cadCanvas.ConfigurationSettings.MeasurementUnit);
             RefreshCadRulers();
         }
 

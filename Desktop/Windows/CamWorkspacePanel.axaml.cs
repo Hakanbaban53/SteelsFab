@@ -15,7 +15,7 @@ namespace SteelsCAM.Desktop
         {
             InitializeComponent();
             partSortMenu = (ContextMenu)Resources["CamPartSortMenu"];
-            tabCam.SelectionChanged += tabCam_SelectionChanged;
+            tabCam.SelectionChanged += CamTabs_SelectionChanged;
             CamPanelDisclosure.IsCheckedChanged += (_, _) => Classes.Set("collapsed", !IsExpanded);
             foreach (TabItem tab in new[] { tabParts, tabSheets })
             {
@@ -68,7 +68,7 @@ namespace SteelsCAM.Desktop
             UpdateSelectedTab();
         }
 
-        private void tabCam_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void CamTabs_SelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
             if (!ReferenceEquals(e.Source, tabCam))
             {
@@ -87,7 +87,7 @@ namespace SteelsCAM.Desktop
             Classes.Set("empty-parts", showParts && partsEmpty);
         }
 
-        private void CamPanelTab_PointerPressed(object sender, PointerPressedEventArgs e)
+        private void CamPanelTab_PointerPressed(object? sender, PointerPressedEventArgs e)
         {
             if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
             {
@@ -95,7 +95,7 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void CamPanelTab_KeyDown(object sender, KeyEventArgs e)
+        private void CamPanelTab_KeyDown(object? sender, KeyEventArgs e)
         {
             if (!IsExpanded && e.Key is Key.Enter or Key.Space)
             {
@@ -104,7 +104,7 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void CamPartSpacing_KeyDown(object sender, KeyEventArgs e)
+        private void CamPartSpacing_KeyDown(object? sender, KeyEventArgs e)
         {
             if (e.Key == Key.Enter)
             {
@@ -113,53 +113,53 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void CamPartSpacing_LostFocus(object sender, RoutedEventArgs e)
+        private void CamPartSpacing_LostFocus(object? sender, RoutedEventArgs e)
         {
             PartSpacingCommitRequested?.Invoke(CamPartSpacing);
         }
 
-        private void CamAddPart_Click(object sender, RoutedEventArgs e)
+        private void CamAddPart_Click(object? sender, RoutedEventArgs e)
         {
             AddPartRequested?.Invoke();
         }
 
-        private void CamAddSheet_Click(object sender, RoutedEventArgs e)
+        private void CamAddSheet_Click(object? sender, RoutedEventArgs e)
         {
             AddSheetRequested?.Invoke();
         }
 
-        private void CamCuttingStrategy_Click(object sender, RoutedEventArgs e)
+        private void CamCuttingStrategy_Click(object? sender, RoutedEventArgs e)
         {
             CuttingStrategyRequested?.Invoke();
         }
 
-        private void CamSheetSize_Click(object sender, RoutedEventArgs e)
+        private void CamSheetSize_Click(object? sender, RoutedEventArgs e)
         {
             SheetSizeRequested?.Invoke();
         }
 
-        private void CamSheetMargins_Click(object sender, RoutedEventArgs e)
+        private void CamSheetMargins_Click(object? sender, RoutedEventArgs e)
         {
             SheetMarginsRequested?.Invoke();
         }
 
-        private void DeleteSheet_Click(object sender, RoutedEventArgs e)
+        private void DeleteSheet_Click(object? sender, RoutedEventArgs e)
         {
             DeleteSheetRequested?.Invoke();
         }
 
-        private void CustomPartSort_Click(object sender, RoutedEventArgs e)
+        private void CustomPartSort_Click(object? sender, RoutedEventArgs e)
         {
             CustomPartSortRequested?.Invoke();
         }
 
-        private void CamSheetActions_Click(object sender, RoutedEventArgs e)
+        private void CamSheetActions_Click(object? sender, RoutedEventArgs e)
         {
             CamSheetActions.ContextMenu.FlowDirection = FlowDirection;
             CamSheetActions.ContextMenu.Open(CamSheetActions);
         }
 
-        private void CamSortParts_Click(object sender, RoutedEventArgs e)
+        private void CamSortParts_Click(object? sender, RoutedEventArgs e)
         {
             OpenPartSortMenu(CamSortParts, PlacementMode.Bottom);
         }
@@ -176,12 +176,12 @@ namespace SteelsCAM.Desktop
             partSortMenu.Open(anchor);
         }
 
-        private void PartSortAscending_Click(object sender, RoutedEventArgs e)
+        private void PartSortAscending_Click(object? sender, RoutedEventArgs e)
         {
             SortPartClick((MenuItem)sender, true);
         }
 
-        private void PartSortDescending_Click(object sender, RoutedEventArgs e)
+        private void PartSortDescending_Click(object? sender, RoutedEventArgs e)
         {
             SortPartClick((MenuItem)sender, false);
         }

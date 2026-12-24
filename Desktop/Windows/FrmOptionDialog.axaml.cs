@@ -16,12 +16,12 @@ namespace SteelsCAM.Desktop
         private readonly List<EventHandler> list_0 = [];
 
         private Mode mode_0;
-        internal UcOptionDialog ucOptionDialog { get; }
+        internal UcOptionDialog OptionsView { get; }
 
         public CamCanvas? CamCanvas
         {
-            get => ucOptionDialog.CamCanvas;
-            set => ucOptionDialog.CamCanvas = value;
+            get => OptionsView.CamCanvas;
+            set => OptionsView.CamCanvas = value;
         }
 
         public Mode DialogMode
@@ -32,14 +32,14 @@ namespace SteelsCAM.Desktop
                 mode_0 = value;
                 if (value == Mode.OptionDialog)
                 {
-                    ucOptionDialog.MakeSheetOptionsDisable();
+                    OptionsView.MakeSheetOptionsDisable();
                 }
 
                 if (value == Mode.NewJobDialog)
                 {
                     Title = LocalizedText.Get("Wpf.mainwindow.NewJob");
-                    ucOptionDialog.IsContinuous = false;
-                    ucOptionDialog.IsJobPreparation = true;
+                    OptionsView.IsContinuous = false;
+                    OptionsView.IsJobPreparation = true;
                 }
             }
         }
@@ -49,12 +49,12 @@ namespace SteelsCAM.Desktop
             add
             {
                 list_0.Add(value);
-                ucOptionDialog.SettingsChanged += value;
+                OptionsView.SettingsChanged += value;
             }
             remove
             {
                 _ = list_0.Remove(value);
-                ucOptionDialog.SettingsChanged -= value;
+                OptionsView.SettingsChanged -= value;
             }
         }
 
@@ -73,7 +73,7 @@ namespace SteelsCAM.Desktop
         {
             InitializeComponent();
             DialogHelper.ApplyDialogResources(this, "mainwindow");
-            ucOptionDialog = options;
+            OptionsView = options;
             options.Margin = new Thickness(7);
             Content = options;
             if (titleKey != "Settings")
@@ -112,7 +112,7 @@ namespace SteelsCAM.Desktop
             return options;
         }
 
-        private void Window_KeyDown(object sender, KeyEventArgs e)
+        private void Window_KeyDown(object? sender, KeyEventArgs e)
         {
             if (e.Key == Key.Escape)
             {
@@ -121,17 +121,17 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void method_1(object sender, WindowClosingEventArgs e)
+        private void SaveOrRevertOnClosing(object? sender, WindowClosingEventArgs e)
         {
-            if (!ucOptionDialog.FinishAutosaveWorkspace())
+            if (!OptionsView.FinishAutosaveWorkspace())
             {
-                ucOptionDialog.RevertLanguageSelection();
+                OptionsView.RevertLanguageSelection();
             }
         }
 
-        private void Window_Closed(object sender, EventArgs e)
+        private void Window_Closed(object? sender, EventArgs e)
         {
-            ucOptionDialog.Dispose();
+            OptionsView.Dispose();
         }
     }
 }

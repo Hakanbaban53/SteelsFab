@@ -5,5 +5,5 @@
         Icon="avares://SteelsCAM.CadCam/Assets/app.ico"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}"
-        Closing="method_1" Closed="Window_Closed" KeyDown="Window_KeyDown">
+        Closing="SaveOrRevertOnClosing" Closed="Window_Closed" KeyDown="Window_KeyDown">
 </Window>

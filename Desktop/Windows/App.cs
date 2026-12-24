@@ -181,7 +181,7 @@ namespace SteelsCAM.Desktop
             Configuration.ValidateConfiguration();
         }
 
-        private void OnExit(object sender, ControlledApplicationLifetimeExitEventArgs e)
+        private void OnExit(object? sender, ControlledApplicationLifetimeExitEventArgs e)
         {
             AppDomain.CurrentDomain.AssemblyResolve -= ResolveEmbeddedAssembly;
             AppTheme.Shutdown();
@@ -199,7 +199,7 @@ namespace SteelsCAM.Desktop
             WindowsInputLanguage.Apply(CultureInfo.CurrentUICulture);
         }
 
-        private static Assembly ResolveEmbeddedAssembly(object sender, ResolveEventArgs args)
+        private static Assembly ResolveEmbeddedAssembly(object? sender, ResolveEventArgs args)
         {
             string dllName = new AssemblyName(args.Name).Name + ".dll";
             Assembly assembly = typeof(CommonResources.MessageContainer).Assembly;

@@ -323,7 +323,7 @@ namespace SteelsCAM.Desktop
                     }
                 }
             };
-            void BackRequested(object sender, RoutedEventArgs args)
+            void BackRequested(object? sender, RoutedEventArgs args)
             {
                 args.Handled = true;
                 foreach (Visual control in surface.Children[^1].GetVisualDescendants())
@@ -343,7 +343,7 @@ namespace SteelsCAM.Desktop
                 }
                 dismissWorkspaceDialog?.Invoke();
             }
-            void OnDetached(object sender, VisualTreeAttachmentEventArgs args)
+            void OnDetached(object? sender, VisualTreeAttachmentEventArgs args)
             {
                 dismissWorkspaceDialog?.Invoke();
             }

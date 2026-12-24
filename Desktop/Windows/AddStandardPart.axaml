@@ -96,12 +96,12 @@
     <Border Grid.Row="1" Classes="notice-footer" Padding="16,10">
       <WrapPanel HorizontalAlignment="Right">
         <Button x:Name="btnSetAsDefault" Classes="application-dialog dialog-action" Margin="0,0,8,4"
-                Content="{DynamicResource SetasDefault}" Click="btnSetAsDefault_Click" />
+                Content="{DynamicResource SetasDefault}" Click="SetAsDefaultButton_Click" />
         <Button x:Name="btnCancel" Classes="application-dialog dialog-action"
-                Content="{DynamicResource Cancel}" IsCancel="True" Click="btnCancel_Click" />
+                Content="{DynamicResource Cancel}" IsCancel="True" Click="CancelButton_Click" />
         <Button x:Name="btnAdd" Classes="application-dialog dialog-action" Margin="8,0,0,0"
                 Background="{DynamicResource ThemeSelected}" BorderBrush="{DynamicResource ThemeAccent}"
-                FontWeight="SemiBold" Content="{DynamicResource Add}" IsDefault="True" Click="btnAdd_Click" />
+                FontWeight="SemiBold" Content="{DynamicResource Add}" IsDefault="True" Click="AddButton_Click" />
       </WrapPanel>
     </Border>
   </Grid>
