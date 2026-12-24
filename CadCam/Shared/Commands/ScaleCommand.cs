@@ -124,14 +124,14 @@ namespace SteelsCAM.CadCam.Shared.Commands
             bool accepted;
             if (canvas.PresentScaleInput is { } present)
             {
-                accepted = await present(draft).ConfigureAwait(false);
+                accepted = await present(draft).ConfigureAwait(true);
             }
             else if (canvas.GetOwnerWindow() is { IsVisible: true } owner)
             {
                 DrawingInputWindow window = new(draft, showMouseInput: true, inlineActions: false);
                 DialogHelper.ApplyDialogResources(window, "frminputdialogv2");
                 DialogHelper.FitToWorkingArea(owner, window);
-                await window.ShowDialog(owner).ConfigureAwait(false);
+                await window.ShowDialog(owner).ConfigureAwait(true);
                 accepted = window.Accepted;
             }
             else

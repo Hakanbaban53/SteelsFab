@@ -19,7 +19,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         {
             if (CanExecute() && commandSenderType == CommandEnums.CommandSenderType.MouseDown && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
             {
-                await MoveAt(mousePoint).ConfigureAwait(false);
+                await MoveAt(mousePoint).ConfigureAwait(true);
             }
         }
 

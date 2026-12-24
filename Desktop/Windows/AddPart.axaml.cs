@@ -180,13 +180,13 @@ namespace SteelsCAM.Desktop
             try
             {
                 DialogHelper.FitToWorkingArea(owner, window);
-                await window.ShowDialog(owner).ConfigureAwait(false);
+                await window.ShowDialog(owner).ConfigureAwait(true);
             }
             finally
             {
                 Finished -= window.Close;
                 window.Content = null;
-                await EndPresentation().ConfigureAwait(false);
+                await EndPresentation().ConfigureAwait(true);
             }
         }
 
@@ -207,7 +207,7 @@ namespace SteelsCAM.Desktop
             dxfImportCancellation?.Cancel();
             if (operation != null)
             {
-                await operation.Task.ConfigureAwait(false);
+                await operation.Task.ConfigureAwait(true);
             }
 
             if (IsEditShape)
@@ -278,7 +278,7 @@ namespace SteelsCAM.Desktop
             method_14();
             try
             {
-                await action().ConfigureAwait(false);
+                await action().ConfigureAwait(true);
             }
             catch (Exception error)
             {
@@ -286,7 +286,7 @@ namespace SteelsCAM.Desktop
                 if (!FormClosed)
                 {
                     _ = await ShowMessage(error is InvalidDataException ? error.Message : CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"),
-                        Title, MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(false);
+                        Title, MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(true);
                 }
             }
             finally
@@ -317,7 +317,7 @@ namespace SteelsCAM.Desktop
 
             if (PresentMessage != null)
             {
-                return await PresentMessage(message, title, buttons, icon).ConfigureAwait(false);
+                return await PresentMessage(message, title, buttons, icon).ConfigureAwait(true);
             }
 
             if (OwnerWindow is not { } owner)
@@ -327,7 +327,7 @@ namespace SteelsCAM.Desktop
 
             FrmMessageBoxExtended dialog = new(message, title, buttons, icon);
             DialogHelper.FitToWorkingArea(owner, dialog);
-            await dialog.ShowDialog(owner).ConfigureAwait(false);
+            await dialog.ShowDialog(owner).ConfigureAwait(true);
             return dialog.Outcome;
         }
 
@@ -425,11 +425,11 @@ namespace SteelsCAM.Desktop
                 if (correctedFiles is { } files)
                 {
                     correctedFiles = null;
-                    await AddFiles(files).ConfigureAwait(false);
+                    await AddFiles(files).ConfigureAwait(true);
                 }
                 else if (transferredFiles.Count == 0)
                 {
-                    await LoadPreviousParts().ConfigureAwait(false);
+                    await LoadPreviousParts().ConfigureAwait(true);
                 }
 
                 if (ApplicationInfo.IsPipeCAM() && IsAddPart)
@@ -497,22 +497,22 @@ namespace SteelsCAM.Desktop
 
         private async void method_5()
         {
-            await AddFiles(wPFExplorerTree1.FileExplorer.SelectedFilePaths).ConfigureAwait(false);
+            await AddFiles(wPFExplorerTree1.FileExplorer.SelectedFilePaths).ConfigureAwait(true);
         }
 
         private async void method_6()
         {
-            await AddFiles(wPFExplorerTree1.FileExplorer.SelectedFilePaths).ConfigureAwait(false);
+            await AddFiles(wPFExplorerTree1.FileExplorer.SelectedFilePaths).ConfigureAwait(true);
         }
 
         private async void btnManualNesting_Click(object sender, RoutedEventArgs e)
         {
-            await SubmitNesting(automatic: false).ConfigureAwait(false);
+            await SubmitNesting(automatic: false).ConfigureAwait(true);
         }
 
         private async void btnQuickNesting_Click(object sender, RoutedEventArgs e)
         {
-            await SubmitNesting(automatic: true).ConfigureAwait(false);
+            await SubmitNesting(automatic: true).ConfigureAwait(true);
         }
 
         private void btnCancel_Click(object sender, RoutedEventArgs e)
@@ -530,18 +530,18 @@ namespace SteelsCAM.Desktop
             if (observableCollection_0.Count == 0)
             {
                 string message = CommonFunction.GetUIMessage("ADD_FILE");
-                _ = await ShowMessage(message, message, MessageBoxButtons.Ok, MessageBoxIcon.Information).ConfigureAwait(false);
+                _ = await ShowMessage(message, message, MessageBoxButtons.Ok, MessageBoxIcon.Information).ConfigureAwait(true);
                 return;
             }
 
             await RunOperation(async () =>
             {
-                if (!await PrepareNesting(automatic).ConfigureAwait(false) || FormClosed)
+                if (!await PrepareNesting(automatic).ConfigureAwait(true) || FormClosed)
                 {
                     return;
                 }
 
-                bool added = await (automatic || !IsAddPart ? PrepareAutomaticParts() : PrepareManualParts()).ConfigureAwait(false);
+                bool added = await (automatic || !IsAddPart ? PrepareAutomaticParts() : PrepareManualParts()).ConfigureAwait(true);
                 if (!added || FormClosed)
                 {
                     return;
@@ -550,13 +550,13 @@ namespace SteelsCAM.Desktop
                 NestingType = automatic ? CommonEnums.NestingAlgorithm.QuickFitAutoNesting : CommonEnums.NestingAlgorithm.ManualNesting;
                 keepResults = true;
                 Finish();
-            }).ConfigureAwait(false);
+            }).ConfigureAwait(true);
         }
 
         private async void btnAddShapesFromGallery_Click(object sender, RoutedEventArgs e)
         {
             MyGallery myGallery = new(CommonEnums.eMyGalleryMode.OpenFromCAM);
-            await myGallery.ShowDialog(OwnerWindow).ConfigureAwait(false);
+            await myGallery.ShowDialog(OwnerWindow).ConfigureAwait(true);
             if (!myGallery.IsPerformOperation)
             {
                 return;
@@ -566,25 +566,25 @@ namespace SteelsCAM.Desktop
                 using CancellationTokenSource cancellation = new();
                 foreach (string item in myGallery.SelectedShapesFileNames)
                 {
-                    await ImportFile(PathOfFileToEdit = item, multiple: true, cancellation).ConfigureAwait(false);
+                    await ImportFile(PathOfFileToEdit = item, multiple: true, cancellation).ConfigureAwait(true);
                     if (IsEditShape || FormClosed || cancellation.IsCancellationRequested)
                     {
                         break;
                     }
                 }
-            }).ConfigureAwait(false);
+            }).ConfigureAwait(true);
         }
 
         private async void btnAddShapes_Click(object sender, RoutedEventArgs e)
         {
-            await AddFiles(wPFExplorerTree1.FileExplorer.SelectedFilePaths).ConfigureAwait(false);
+            await AddFiles(wPFExplorerTree1.FileExplorer.SelectedFilePaths).ConfigureAwait(true);
         }
 
         private async void btnBrowseFiles_Click(object sender, RoutedEventArgs e)
         {
             if (PickPartFiles != null)
             {
-                await RunOperation(async () => await ImportFiles(await PickPartFiles().ConfigureAwait(false)).ConfigureAwait(false)).ConfigureAwait(false);
+                await RunOperation(async () => await ImportFiles(await PickPartFiles().ConfigureAwait(true)).ConfigureAwait(true)).ConfigureAwait(true);
                 return;
             }
 
@@ -594,7 +594,7 @@ namespace SteelsCAM.Desktop
             CommonEnums.FileExtension[] types = SupportedPartFileTypes();
             using OpenFileDialogWithPreview dialog = new(initialDirectory, allowMultiple: true, types);
             DialogHelper.FitToWorkingArea(OwnerWindow, dialog);
-            await dialog.ShowDialog(OwnerWindow).ConfigureAwait(false);
+            await dialog.ShowDialog(OwnerWindow).ConfigureAwait(true);
             List<string> files = dialog.SelectedFiles;
             if (files.Count == 0 || FormClosed)
             {
@@ -604,13 +604,13 @@ namespace SteelsCAM.Desktop
             if (files.Any(path => !File.Exists(path) || !FileManager.HasSupportedExtension(path, types)))
             {
                 _ = await ShowMessage(CommonFunction.GetUIMessage("INVALID_OPERATION"), Title,
-                    MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(false);
+                    MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(true);
                 return;
             }
             string directory = Path.GetDirectoryName(files[0]);
             CurrentConfiguration.OpenFileDialogFolderPath = directory;
             wPFExplorerTree1.SetSelectedFilePath(directory);
-            await AddFiles(files).ConfigureAwait(false);
+            await AddFiles(files).ConfigureAwait(true);
         }
 
         private void dgvShapeDetails_PreparingCellForEdit(object sender, DataGridPreparingCellForEditEventArgs e)
@@ -634,7 +634,7 @@ namespace SteelsCAM.Desktop
 
         private async void btnAddStandardShape_Click(object sender, RoutedEventArgs e)
         {
-            await AddStandardShape().ConfigureAwait(false);
+            await AddStandardShape().ConfigureAwait(true);
         }
 
         private void cmiSetQtyAllParts_Click(object sender, RoutedEventArgs e)
@@ -791,7 +791,7 @@ namespace SteelsCAM.Desktop
                             int_0++;
                             continue;
                         }
-                        _ = await ShowMessage(CommonFunction.GetUIMessage("FILE_NOT_FOUND"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(false);
+                        _ = await ShowMessage(CommonFunction.GetUIMessage("FILE_NOT_FOUND"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(true);
                         return false;
                     }
                     IOrderedEnumerable<CAMShapeTool> orderedEnumerable = list.OrderByDescending(camshapeTool_0 => camshapeTool_0.BoundingArea);
@@ -821,11 +821,11 @@ namespace SteelsCAM.Desktop
                     }
                     return true;
                 }
-                _ = await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(false);
+                _ = await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(true);
             }
             catch (Exception)
             {
-                _ = await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(false);
+                _ = await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(true);
             }
             return false;
         }
@@ -880,7 +880,7 @@ namespace SteelsCAM.Desktop
                             num++;
                             continue;
                         }
-                        _ = await ShowMessage(CommonFunction.GetUIMessage("FILE_NOT_FOUND"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(false);
+                        _ = await ShowMessage(CommonFunction.GetUIMessage("FILE_NOT_FOUND"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(true);
                         return false;
                     }
                     IOrderedEnumerable<CAMShapeTool> orderedEnumerable = list.OrderByDescending(camshapeTool_0 => camshapeTool_0.CurrentLocation, new RectangleAreaComparer());
@@ -909,11 +909,11 @@ namespace SteelsCAM.Desktop
                     }
                     return true;
                 }
-                _ = await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(false);
+                _ = await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(true);
             }
             catch (Exception)
             {
-                _ = await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(false);
+                _ = await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(true);
             }
             return false;
         }
@@ -931,10 +931,10 @@ namespace SteelsCAM.Desktop
             if (smethod_9(list_))
             {
                 method_51(list_);
-                if (await ShowMessage(CommonFunction.GetUIMessage("LoadPrevioiusNestingShapes"), CommonFunction.GetUIMessage("Loading"), MessageBoxButtons.YesNo, MessageBoxIcon.Question).ConfigureAwait(false) == MessageBoxResult.Yes)
+                if (await ShowMessage(CommonFunction.GetUIMessage("LoadPrevioiusNestingShapes"), CommonFunction.GetUIMessage("Loading"), MessageBoxButtons.YesNo, MessageBoxIcon.Question).ConfigureAwait(true) == MessageBoxResult.Yes)
                 {
                     smethod_3(ref list_);
-                    await RunOperation(() => RestoreParts(list_)).ConfigureAwait(false);
+                    await RunOperation(() => RestoreParts(list_)).ConfigureAwait(true);
                 }
                 else
                 {
@@ -1298,7 +1298,7 @@ namespace SteelsCAM.Desktop
             bool multiple = paths.Count > 1;
             foreach (string path in paths)
             {
-                await ImportFile(path, multiple, cancellation).ConfigureAwait(false);
+                await ImportFile(path, multiple, cancellation).ConfigureAwait(true);
                 if (IsEditShape || FormClosed || cancellation.IsCancellationRequested)
                 {
                     break;
@@ -1322,7 +1322,7 @@ namespace SteelsCAM.Desktop
             {
                 if (!multiple)
                 {
-                    _ = await ShowMessage(CommonFunction.GetUIMessage("File_Already_Added"), Title, MessageBoxButtons.Ok, MessageBoxIcon.Information).ConfigureAwait(false);
+                    _ = await ShowMessage(CommonFunction.GetUIMessage("File_Already_Added"), Title, MessageBoxButtons.Ok, MessageBoxIcon.Information).ConfigureAwait(true);
                 }
 
                 return;
@@ -1330,7 +1330,7 @@ namespace SteelsCAM.Desktop
 
             if (!ApplicationInfo.IsPipeCAM() && Path.GetExtension(path).Equals(".dxf", StringComparison.OrdinalIgnoreCase))
             {
-                await ImportDxfPart(path, cancellation).ConfigureAwait(false);
+                await ImportDxfPart(path, cancellation).ConfigureAwait(true);
                 return;
             }
 
@@ -1346,10 +1346,10 @@ namespace SteelsCAM.Desktop
                 CAMShapeTool fromPreview = method_57(path, [.. preview], out List<IDrawObject> processed, bool_9: true, options);
                 return (options.IsSelfIntersectionFound ? null : fromPreview, processed);
             }
-            (CAMShapeTool shape, List<IDrawObject> objects) = method_35(path) ? await Task.Run(Read).ConfigureAwait(false) : Read();
+            (CAMShapeTool shape, List<IDrawObject> objects) = method_35(path) ? await Task.Run(Read).ConfigureAwait(true) : Read();
             if (!FormClosed)
             {
-                await ValidatePart(path, objects, shape).ConfigureAwait(false);
+                await ValidatePart(path, objects, shape).ConfigureAwait(true);
             }
         }
 
@@ -1374,13 +1374,13 @@ namespace SteelsCAM.Desktop
                         : AskDxfUnits(bounds, target)).GetAwaiter().GetResult();
                     cancelled = unit == null;
                     return unit;
-                })).ConfigureAwait(false);
+                })).ConfigureAwait(true);
             }
             catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException or FormatException)
             {
                 if (!cancellation.IsCancellationRequested)
                 {
-                    _ = await ShowMessage(error.Message, Title, MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(false);
+                    _ = await ShowMessage(error.Message, Title, MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(true);
                 }
 
                 return;
@@ -1398,20 +1398,20 @@ namespace SteelsCAM.Desktop
 
             if (drawing.Count == 0)
             {
-                _ = await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), Title, MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(false);
+                _ = await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), Title, MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(true);
                 return;
             }
 
             if (DescribeSuggestedProductionRoles(drawing) is { } message &&
                 await ShowMessage(Path.GetFileName(path) + Environment.NewLine + message, LocalizedText.Get("Workspace.ProductionRole"),
-                    MessageBoxButtons.YesNo, MessageBoxIcon.Question).ConfigureAwait(false) != MessageBoxResult.Yes)
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Question).ConfigureAwait(true) != MessageBoxResult.Yes)
             {
                 return;
             }
 
             if (!FormClosed && !PrepareTransferredGeometry(Path.GetFileNameWithoutExtension(path), drawing.CloneWithSameId(), sourcePath: path))
             {
-                await ShowShapeError(path, drawing).ConfigureAwait(false);
+                await ShowShapeError(path, drawing).ConfigureAwait(true);
             }
         }
 
@@ -1425,7 +1425,7 @@ namespace SteelsCAM.Desktop
             if (PresentDxfUnits is { } present)
             {
                 DialogMessage message = OpenFileCommand.CreateDxfUnitsMessage(bounds, target);
-                await present(message, LocalizedText.Get("Properties.UNITS")).ConfigureAwait(false);
+                await present(message, LocalizedText.Get("Properties.UNITS")).ConfigureAwait(true);
                 return OpenFileCommand.DxfUnitsFromChoice(message.Outcome);
             }
             return OpenFileCommand.ResolveMissingDxfUnits(OwnerWindow, bounds, target);
@@ -1437,7 +1437,7 @@ namespace SteelsCAM.Desktop
             {
                 if (list_2.IsNullOrEmpty())
                 {
-                    _ = await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), Title, MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(false);
+                    _ = await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), Title, MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(true);
                     return;
                 }
                 PathOfFileToEdit = string_3;
@@ -1445,13 +1445,13 @@ namespace SteelsCAM.Desktop
                 {
                     if (!(camshapeTool_0.BoundingBox.Width < CommonConstants.MMScan) && camshapeTool_0.BoundingBox.Height >= CommonConstants.MMScan)
                     {
-                        if (method_41(camshapeTool_0) || await ConfirmShortGeometry(camshapeTool_0.Data.ToString()).ConfigureAwait(false))
+                        if (method_41(camshapeTool_0) || await ConfirmShortGeometry(camshapeTool_0.Data.ToString()).ConfigureAwait(true))
                         {
-                            await AddShape(camshapeTool_0).ConfigureAwait(false);
+                            await AddShape(camshapeTool_0).ConfigureAwait(true);
                         }
                         return;
                     }
-                    await AskToEditShortGeometry(string_3).ConfigureAwait(false);
+                    await AskToEditShortGeometry(string_3).ConfigureAwait(true);
                     return;
                 }
                 if (camshapeTool_0 != null)
@@ -1470,19 +1470,19 @@ namespace SteelsCAM.Desktop
                         }
                         if (list2.IsNullOrEmpty())
                         {
-                            await AskToEditShortGeometry(string_3).ConfigureAwait(false);
+                            await AskToEditShortGeometry(string_3).ConfigureAwait(true);
                         }
-                        else if (list2.Any(method_41) || await ConfirmShortGeometry(list.First().Data.ToString()).ConfigureAwait(false))
+                        else if (list2.Any(method_41) || await ConfirmShortGeometry(list.First().Data.ToString()).ConfigureAwait(true))
                         {
                             foreach (CAMShapeTool shape in list)
                             {
-                                await AddShape(shape).ConfigureAwait(false);
+                                await AddShape(shape).ConfigureAwait(true);
                             }
                         }
                         return;
                     }
                 }
-                await ShowShapeError(string_3).ConfigureAwait(false);
+                await ShowShapeError(string_3).ConfigureAwait(true);
             }
             catch (Exception)
             {
@@ -1500,7 +1500,7 @@ namespace SteelsCAM.Desktop
                 return;
             }
 
-            CAMShapeTool? offset = await OffsetPart(shape).ConfigureAwait(false);
+            CAMShapeTool? offset = await OffsetPart(shape).ConfigureAwait(true);
             if (offset != null && !FormClosed)
             {
                 method_38(shape, offset, 1, null);
@@ -1515,11 +1515,11 @@ namespace SteelsCAM.Desktop
                 gallery = new StandardPartGallery(StandardPartWindowMode.CAM) { CurrentCanvas = _Canvas };
                 if (PresentGallery != null)
                 {
-                    await PresentGallery(gallery).ConfigureAwait(false);
+                    await PresentGallery(gallery).ConfigureAwait(true);
                 }
                 else
                 {
-                    await gallery.ShowInWindow(OwnerWindow).ConfigureAwait(false);
+                    await gallery.ShowInWindow(OwnerWindow).ConfigureAwait(true);
                 }
 
                 if (FormClosed)
@@ -1564,8 +1564,8 @@ namespace SteelsCAM.Desktop
                     return method_56(part.ShapeFilePath, out _);
                 }
 
-                CAMShapeTool shape = method_35(part.ShapeFilePath) ? await Task.Run(Read).ConfigureAwait(false) : Read();
-                if (!FormClosed && shape?.CAMShapeParam.ClosedShapeOuterLayer != null && await OffsetPart(shape).ConfigureAwait(false) is { } offset && !FormClosed)
+                CAMShapeTool shape = method_35(part.ShapeFilePath) ? await Task.Run(Read).ConfigureAwait(true) : Read();
+                if (!FormClosed && shape?.CAMShapeParam.ClosedShapeOuterLayer != null && await OffsetPart(shape).ConfigureAwait(true) is { } offset && !FormClosed)
                 {
                     method_38(shape, offset, part.Quantity, part.Notes);
                 }
@@ -1583,7 +1583,7 @@ namespace SteelsCAM.Desktop
             CAMShapeTool? offset = ShapeHelperExtended.OffsetCamShape(method_39(), (CAMShapeTool)shape.Clone());
             if (offset == null)
             {
-                _ = await ShowMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"), CommonFunction.GetUIMessage("Offset_Failure_Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(false);
+                _ = await ShowMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"), CommonFunction.GetUIMessage("Offset_Failure_Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(true);
             }
 
             return offset;
@@ -1718,7 +1718,7 @@ namespace SteelsCAM.Desktop
         private async Task<bool> ConfirmShortGeometry(string path)
         {
             MessageBoxResult answer = await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_NOT_VALID_LENGTH_MESSAGE"),
-                CommonFunction.GetUIMessage("ERROR_IN_SHAPE"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning).ConfigureAwait(false);
+                CommonFunction.GetUIMessage("ERROR_IN_SHAPE"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning).ConfigureAwait(true);
             if (answer == MessageBoxResult.Yes)
             {
                 EditPartInCad(path);
@@ -1730,7 +1730,7 @@ namespace SteelsCAM.Desktop
         private async Task AskToEditShortGeometry(string path)
         {
             if (await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_NOT_VALID_LENGTH_MESSAGE"), CommonFunction.GetUIMessage("ERROR_IN_SHAPE"),
-                MessageBoxButtons.YesNo, MessageBoxIcon.Warning).ConfigureAwait(false) == MessageBoxResult.Yes)
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning).ConfigureAwait(true) == MessageBoxResult.Yes)
             {
                 EditPartInCad(path);
             }
@@ -1977,13 +1977,13 @@ namespace SteelsCAM.Desktop
             CamShapeError content = new();
             if (PresentShapeError != null)
             {
-                await PresentShapeError(content).ConfigureAwait(false);
+                await PresentShapeError(content).ConfigureAwait(true);
             }
             else if (OwnerWindow is { } owner)
             {
                 FrmCAMShapeErrorDialog dialog = new(content);
                 DialogHelper.FitToWorkingArea(owner, dialog);
-                await dialog.ShowDialog(owner).ConfigureAwait(false);
+                await dialog.ShowDialog(owner).ConfigureAwait(true);
             }
             if (content.EditInCad)
             {

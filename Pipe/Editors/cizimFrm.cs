@@ -213,7 +213,7 @@ namespace SteelsCAM.Pipe
         private async void button7_Click(object sender, RoutedEventArgs e)
         {
             PipeBranchEditor editor = new(radialPipeList.Cast<VesselRadialPipes>());
-            await editBranches(editor).ConfigureAwait(false);
+            await editBranches(editor).ConfigureAwait(true);
             if (editor.Branches is not { } branches)
             {
                 return;

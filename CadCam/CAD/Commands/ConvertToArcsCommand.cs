@@ -79,12 +79,12 @@ namespace SteelsCAM.CadCam.CAD.Commands
         {
             if (!CanExecute())
             {
-                await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error).ConfigureAwait(false);
+                await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error).ConfigureAwait(true);
                 CurrentCanvas.SetCommand(new NoneCommand());
             }
             else
             {
-                await StartConversion().ConfigureAwait(false);
+                await StartConversion().ConfigureAwait(true);
             }
         }
 
@@ -165,7 +165,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             List<IDrawObject> list = Method15(CurrentCanvas.DataModel.SelectedObjects);
             if (list.IsNullOrEmpty())
             {
-                await CurrentCanvas.ShowCommandMessage(string_3, string_0, MessageBoxIcon.Information).ConfigureAwait(false);
+                await CurrentCanvas.ShowCommandMessage(string_3, string_0, MessageBoxIcon.Information).ConfigureAwait(true);
                 CurrentCanvas.SetCommand(new NoneCommand());
             }
             else
@@ -183,7 +183,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 Method22(list_1);
                 int_1 = Method8(list_1);
                 int_0 = Method9(list_1);
-                await ConfirmConversion().ConfigureAwait(false);
+                await ConfirmConversion().ConfigureAwait(true);
             });
         }
 
@@ -196,7 +196,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             IsCancellationRequested(nestingTaskContext_0);
             bool apply = await CommonCanvas.Dispatcher.InvokeAsync(async () =>
             {
-                if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.ConvertToArcs, input, useApplyButton: true).ConfigureAwait(false))
+                if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.ConvertToArcs, input, useApplyButton: true).ConfigureAwait(true))
                 {
                     Method17();
                     CurrentCanvas.SetCommand(new NoneCommand());
@@ -211,7 +211,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 CurrentCanvas.DisableMouseMove();
                 ibusyIndicator_0.IsBusy = true;
                 return true;
-            }).ConfigureAwait(false);
+            }).ConfigureAwait(true);
             if (apply)
             {
                 nestingTaskContext_0.ReportProgress(0.0, string_1, string_0);

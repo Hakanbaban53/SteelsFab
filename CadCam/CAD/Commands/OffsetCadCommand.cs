@@ -54,14 +54,14 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 IsCloseShapeOffset = true;
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                 HitList = list;
-                await Method_1(UnitPoint.Empty).ConfigureAwait(false);
+                await Method_1(UnitPoint.Empty).ConfigureAwait(true);
             }
             else if (CurrentCanvas.DataModel.SelectedCount == 1 && list.First().IsCloseShape)
             {
                 IsCloseShapeOffset = true;
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                 HitList = list;
-                await Method_1(UnitPoint.Empty).ConfigureAwait(false);
+                await Method_1(UnitPoint.Empty).ConfigureAwait(true);
             }
             else if (CurrentCanvas.DataModel.SelectedCount == 1)
             {
@@ -70,14 +70,14 @@ namespace SteelsCAM.CadCam.CAD.Commands
                     IsCloseShapeOffset = true;
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                     HitList = list;
-                    await Method_1(UnitPoint.Empty).ConfigureAwait(false);
+                    await Method_1(UnitPoint.Empty).ConfigureAwait(true);
                 }
                 else
                 {
                     IsCloseShapeOffset = false;
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                     HitList = list;
-                    await Method0(UnitPoint.Empty).ConfigureAwait(false);
+                    await Method0(UnitPoint.Empty).ConfigureAwait(true);
                 }
             }
             else
@@ -95,12 +95,12 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 MousePoint = mousePoint;
                 if (IsCloseShapeOffset)
                 {
-                    await Method_1(MousePoint).ConfigureAwait(false);
+                    await Method_1(MousePoint).ConfigureAwait(true);
                 }
                 else
                 {
                     HitList = hitList;
-                    await Method0(MousePoint).ConfigureAwait(false);
+                    await Method0(MousePoint).ConfigureAwait(true);
                 }
                 ShowCommandStatus(CurrentCommandStatusExtended);
             }
@@ -408,7 +408,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                         if (HitList.Count > 1)
                         {
                             await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("MULTIPLE_LINES_SELECTED"),
-                                CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error).ConfigureAwait(false);
+                                CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error).ConfigureAwait(true);
                             break;
                         }
                         IDrawObject? idrawObject_0 = HitList.FirstOrDefault();
@@ -416,7 +416,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                         {
                             break;
                         }
-                        OffsetShapeCadParam? offsetShapeCadParam = await EditOffsetSettings().ConfigureAwait(false);
+                        OffsetShapeCadParam? offsetShapeCadParam = await EditOffsetSettings().ConfigureAwait(true);
                         if (offsetShapeCadParam == null)
                         {
                             CurrentCanvas.SetCommand(new NoneCommand());
@@ -495,7 +495,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                         {
                             break;
                         }
-                        OffsetShapeCadParam? offsetShapeCadParam = await EditOffsetSettings().ConfigureAwait(false);
+                        OffsetShapeCadParam? offsetShapeCadParam = await EditOffsetSettings().ConfigureAwait(true);
                         if (offsetShapeCadParam == null)
                         {
                             CurrentCanvas.SetCommand(new NoneCommand());
@@ -518,7 +518,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                         if (cAMShapeTool == null)
                         {
                             await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"),
-                                CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxIcon.Error).ConfigureAwait(false);
+                                CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxIcon.Error).ConfigureAwait(true);
                             CurrentCanvas.SetCommand(new NoneCommand());
                             ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
                             break;
@@ -555,7 +555,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
         {
             OffsetShapeCadParam settings = CurrentCanvas.ConfigurationSettings.OffsetInputCadParam;
             OffsetShapeCadParam offsetShapeCadParam = new() { OffsetBy = settings.OffsetBy, KeepOriginalShape = settings.KeepOriginalShape };
-            if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.OffsetCAD, offsetShapeCadParam).ConfigureAwait(false))
+            if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.OffsetCAD, offsetShapeCadParam).ConfigureAwait(true))
             {
                 return null;
             }

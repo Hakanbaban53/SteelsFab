@@ -43,7 +43,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 try
                 {
                     RepairPlan? plan = ProposeRepair(source, layer);
-                    await Canvases.CommonCanvas.Dispatcher.InvokeAsync(() => ReviewRepair(plan, model)).ConfigureAwait(false);
+                    await Canvases.CommonCanvas.Dispatcher.InvokeAsync(() => ReviewRepair(plan, model)).ConfigureAwait(true);
                 }
                 finally
                 {
@@ -227,7 +227,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                     plan.Changes.Length, plan.Changes.Count(change => change.Replacement.Length == 0),
                     plan.MaximumDisplacement, unit, plan.BeforeLength, plan.AfterLength);
                 bool approved = ConfirmRepair != null
-                    ? await ConfirmRepair(text).ConfigureAwait(false)
+                    ? await ConfirmRepair(text).ConfigureAwait(true)
                     : DialogHelper.ShowMessage(GetParentWindow(), text, title, CommonEnums.MessageBoxButtons.YesNo,
                         MessageBoxIcon.Question) == CommonEnums.MessageBoxResult.Yes;
                 token.ThrowIfCancellationRequested();

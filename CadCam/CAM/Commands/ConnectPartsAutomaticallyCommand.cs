@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 return;
             }
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-            LineOffset = await ConnectPartCommandHelper.GetLineOffset(CurrentCanvas).ConfigureAwait(false);
+            LineOffset = await ConnectPartCommandHelper.GetLineOffset(CurrentCanvas).ConfigureAwait(true);
             if (LineOffset == -1.0)
             {
                 taskContext.StartNestingTask(taskContext.CancelTask);

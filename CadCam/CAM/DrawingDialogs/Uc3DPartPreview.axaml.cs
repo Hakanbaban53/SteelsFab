@@ -65,7 +65,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
 
                 RectangleF bounds = part.BoundingBox;
-                IReadOnlyList<SceneMesh>? meshes = await Task.Run(generateMeshes).ConfigureAwait(false);
+                IReadOnlyList<SceneMesh>? meshes = await Task.Run(generateMeshes).ConfigureAwait(true);
                 if (version != previewVersion || meshes == null)
                 {
                     return;

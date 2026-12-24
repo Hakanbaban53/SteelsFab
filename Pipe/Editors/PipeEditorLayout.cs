@@ -45,7 +45,7 @@ namespace SteelsCAM.Pipe
             Add(header, heading, 0, 0);
             if (showDiagram != null)
             {
-                Button button = Button(PipeText("Diagram"), async (_, _) => await showDiagram().ConfigureAwait(false));
+                Button button = Button(PipeText("Diagram"), async (_, _) => await showDiagram().ConfigureAwait(true));
                 AutomationProperties.SetName(button, PipeText("DimensionDiagram"));
                 Add(header, button, 1, 0);
             }
@@ -214,7 +214,7 @@ namespace SteelsCAM.Pipe
             dialog.Opened += (_, _) => scroll.Focus();
             Arrange(dialog.Width);
             CadCam.DialogHelper.FitToWorkingArea(window, dialog);
-            await dialog.ShowDialog(window).ConfigureAwait(false);
+            await dialog.ShowDialog(window).ConfigureAwait(true);
         }
     }
 }

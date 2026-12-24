@@ -23,7 +23,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 FrmStockSheetCreateModify editor = new(sheet, creating);
                 DialogHelper.FitToWorkingArea(this, editor);
-                await editor.ShowDialog(this).ConfigureAwait(false);
+                await editor.ShowDialog(this).ConfigureAwait(true);
                 return editor.Accepted;
             };
             selection.ExportStock = async (name, save) =>
@@ -35,7 +35,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     InitialDirectory = Configuration.GetConfiguration().ExportDirectoryPath.Trim(),
                     SelectPathOnly = true
                 };
-                return dialog.ShowForSave(this) ? await save(dialog.GetFilePath()).ConfigureAwait(false) : null;
+                return dialog.ShowForSave(this) ? await save(dialog.GetFilePath()).ConfigureAwait(true) : null;
             };
         }
     }

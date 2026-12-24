@@ -111,7 +111,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (TopLevel.GetTopLevel(this) is Window owner)
             {
                 FrmEditPartQuantityDialog dialog = new(part);
-                await dialog.ShowDialog(owner).ConfigureAwait(false);
+                await dialog.ShowDialog(owner).ConfigureAwait(true);
             }
             else
             {

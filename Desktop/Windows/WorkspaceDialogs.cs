@@ -55,7 +55,7 @@ namespace SteelsCAM.Desktop
             try
             {
                 await ShowWorkspaceDialog(content, dialog.Title, handler =>
-                    dialog.Closed += (_, _) => handler(), focus: null, width: 700).ConfigureAwait(false);
+                    dialog.Closed += (_, _) => handler(), focus: null, width: 700).ConfigureAwait(true);
             }
             finally
             {
@@ -79,7 +79,7 @@ namespace SteelsCAM.Desktop
                 {
                     form.Init();
                     form.FocusSelection();
-                }, width: 560).ConfigureAwait(false);
+                }, width: 560).ConfigureAwait(true);
         }
 
         private Task ShowRadiusSlotInput(RadiusSlotInput form)
@@ -100,7 +100,7 @@ namespace SteelsCAM.Desktop
                 {
                     finish = handler;
                     form.Finished += handler;
-                }, form.FocusCancel, width: 620).ConfigureAwait(false);
+                }, form.FocusCancel, width: 620).ConfigureAwait(true);
             }
             finally
             {
@@ -114,7 +114,7 @@ namespace SteelsCAM.Desktop
             DialogHelper.ApplyLocalizedResources(form, "frminputdialogv2");
             form.UseTouchLayout();
             await ShowWorkspaceDialog(form, LocalizedText.Get("Wpf.frminputdialogv2.Title"),
-                handler => form.Finished += handler, form.FocusConfirmation, width: 460, compact: true).ConfigureAwait(false);
+                handler => form.Finished += handler, form.FocusConfirmation, width: 460, compact: true).ConfigureAwait(true);
             return form.Accepted;
         }
 
@@ -176,7 +176,7 @@ namespace SteelsCAM.Desktop
                 {
                     finish = handler;
                     form.Finished += handler;
-                }, form.FocusCancel, width: 400, compact: true).ConfigureAwait(false);
+                }, form.FocusCancel, width: 400, compact: true).ConfigureAwait(true);
             }
             finally
             {
@@ -187,7 +187,7 @@ namespace SteelsCAM.Desktop
         private async Task<Result> ShowWorkspaceMessage(string text, string title, Buttons buttons, IconKind icon)
         {
             DialogMessage message = new(text, buttons, icon, noIsCancel: true);
-            await ShowWorkspaceMessage(message, title ?? ProductIdentity.Name).ConfigureAwait(false);
+            await ShowWorkspaceMessage(message, title ?? ProductIdentity.Name).ConfigureAwait(true);
             return message.Outcome == Result.None ? message.CloseResult : message.Outcome;
         }
 
@@ -368,7 +368,7 @@ namespace SteelsCAM.Desktop
             surface.Children.Add(layer);
             try
             {
-                await completion.Task.ConfigureAwait(false);
+                await completion.Task.ConfigureAwait(true);
             }
             finally
             {

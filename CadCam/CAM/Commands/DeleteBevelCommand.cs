@@ -101,7 +101,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 if (!Method26([.. camCanvas.DataModel.SelectedObjects]))
                 {
                     Method29();
-                    await CurrentCanvas.ShowCommandMessage(CurrentCanvas.GetUIMessage("BEVEL_IS_REQUIRE_TO_PERFORM_DELETE_BEVEL"), CurrentCanvas.GetUIMessage("BEVEL"), MessageBoxIcon.Information).ConfigureAwait(false);
+                    await CurrentCanvas.ShowCommandMessage(CurrentCanvas.GetUIMessage("BEVEL_IS_REQUIRE_TO_PERFORM_DELETE_BEVEL"), CurrentCanvas.GetUIMessage("BEVEL"), MessageBoxIcon.Information).ConfigureAwait(true);
                     return;
                 }
                 camshapeTool_0 = (from cAMShapeTool2 in camCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
@@ -119,7 +119,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 if (!BevelShapeHelper.HasAnyBevelCloseShape(camshapeTool_0))
                 {
                     Method29();
-                    await CurrentCanvas.ShowCommandMessage(CurrentCanvas.GetUIMessage("BEVEL_IS_REQUIRE_TO_PERFORM_DELETE_BEVEL"), CurrentCanvas.GetUIMessage("BEVEL"), MessageBoxIcon.Information).ConfigureAwait(false);
+                    await CurrentCanvas.ShowCommandMessage(CurrentCanvas.GetUIMessage("BEVEL_IS_REQUIRE_TO_PERFORM_DELETE_BEVEL"), CurrentCanvas.GetUIMessage("BEVEL"), MessageBoxIcon.Information).ConfigureAwait(true);
                     return;
                 }
                 int_0 = 2;
@@ -131,7 +131,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             string_0 = camshapeTool_0.UniqueID;
             DeleteBevelInput form = new(int_1);
-            await camCanvas.EditBevelRemoval(form).ConfigureAwait(false);
+            await camCanvas.EditBevelRemoval(form).ConfigureAwait(true);
             if (form.Result == CommonEnums.ApplyOperationMode.Cancel)
             {
                 Method10(camCanvas, isBevelEdgeSelectionModeOn);

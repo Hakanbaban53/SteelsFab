@@ -18,14 +18,14 @@ namespace SteelsCAM.Desktop
                 {
                     MaterialManagementWindow window = new(form);
                     DialogHelper.FitToWorkingArea(owner, window);
-                    await window.ShowDialog(owner).ConfigureAwait(false);
+                    await window.ShowDialog(owner).ConfigureAwait(true);
                 }
                 else
                 {
                     form.PresentMessage = ShowWorkspaceMessage;
                     form.UseTouchLayout();
                     await ShowWorkspaceDialog(form, form.Title, handler => form.Finished += handler,
-                        focus: null, width: 1120).ConfigureAwait(false);
+                        focus: null, width: 1120).ConfigureAwait(true);
                 }
             }
             finally
@@ -41,13 +41,13 @@ namespace SteelsCAM.Desktop
             {
                 FrmConsumableCostManagment window = new(form);
                 DialogHelper.FitToWorkingArea(owner, window);
-                await window.ShowDialog(owner).ConfigureAwait(false);
+                await window.ShowDialog(owner).ConfigureAwait(true);
                 return;
             }
 
             form.Classes.Add("touch");
             await ShowWorkspaceDialog(form, form.Title, handler => form.Finished += handler,
-                form.FocusCurrency, width: 430, compact: true).ConfigureAwait(false);
+                form.FocusCurrency, width: 430, compact: true).ConfigureAwait(true);
         }
 
         private async Task OpenOptions(UcOptionDialog options, string titleKey, bool autosave = false)
@@ -56,7 +56,7 @@ namespace SteelsCAM.Desktop
             {
                 FrmOptionDialog dialog = new(options, autosave, options.IsJobPreparation ? titleKey : "Settings");
                 DialogHelper.FitToWorkingArea(owner, dialog);
-                await dialog.ShowDialog(owner).ConfigureAwait(false);
+                await dialog.ShowDialog(owner).ConfigureAwait(true);
                 return;
             }
 
@@ -66,13 +66,13 @@ namespace SteelsCAM.Desktop
             if (options.IsJobPreparation)
             {
                 options.SelectJobStock = SelectCamStockSheet;
-                options.ImportJobSheet = async import => await ImportCamSheet(options, import).ConfigureAwait(false);
+                options.ImportJobSheet = async import => await ImportCamSheet(options, import).ConfigureAwait(true);
             }
             options.ConfirmLeadSpacing = async () =>
             {
                 LeadSpacingWarning warning = new();
                 await ShowWorkspaceDialog(warning, warning.Title, handler => warning.Finished += handler,
-                    warning.FocusCancel, width: 450, compact: true).ConfigureAwait(false);
+                    warning.FocusCancel, width: 450, compact: true).ConfigureAwait(true);
                 return warning.Confirmed;
             };
             Action finish = null;
@@ -85,7 +85,7 @@ namespace SteelsCAM.Desktop
             try
             {
                 await ShowWorkspaceDialog(options, FindText(titleKey), handler => finish = handler,
-                    null, width: autosave ? 960 : 700, titleResource: titleKey).ConfigureAwait(false);
+                    null, width: autosave ? 960 : 700, titleResource: titleKey).ConfigureAwait(true);
                 if (!options.FinishAutosaveWorkspace())
                 {
                     options.RevertLanguageSelection();

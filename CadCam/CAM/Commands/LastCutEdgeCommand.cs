@@ -80,7 +80,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     return;
                 }
-                ApplyOperationMode = await wPFCamCanvas.SelectPartScope(CommonEnums.ApplyOperationMode.Cancel, BevelScopePreview.Operation.LastCutEdge).ConfigureAwait(false);
+                ApplyOperationMode = await wPFCamCanvas.SelectPartScope(CommonEnums.ApplyOperationMode.Cancel, BevelScopePreview.Operation.LastCutEdge).ConfigureAwait(true);
                 if (ApplyOperationMode == CommonEnums.ApplyOperationMode.Cancel)
                 {
                     return;

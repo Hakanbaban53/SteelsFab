@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 MousePoint = mousePoint;
                 if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
                 {
-                    await DeleteAt(mousePoint).ConfigureAwait(false);
+                    await DeleteAt(mousePoint).ConfigureAwait(true);
                 }
             }
         }
@@ -74,7 +74,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 return;
             }
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-            CommonEnums.ApplyOperationMode applyOperationMode = await wPFCamCanvas.SelectPartScope(MApplyOperationMode).ConfigureAwait(false);
+            CommonEnums.ApplyOperationMode applyOperationMode = await wPFCamCanvas.SelectPartScope(MApplyOperationMode).ConfigureAwait(true);
             if (applyOperationMode == CommonEnums.ApplyOperationMode.Cancel)
             {
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);

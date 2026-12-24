@@ -29,12 +29,12 @@ namespace SteelsCAM.CadCam.CAM.Commands
         public override async void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
         {
             ShowCommandStatus();
-            await HandlePointer(mousePoint, commandSenderType).ConfigureAwait(false);
+            await HandlePointer(mousePoint, commandSenderType).ConfigureAwait(true);
         }
 
         public override async void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
         {
-            await HandlePointer(mousePoint, commandSenderType).ConfigureAwait(false);
+            await HandlePointer(mousePoint, commandSenderType).ConfigureAwait(true);
         }
 
         private async Task HandlePointer(UnitPoint unitPoint_1, CommandEnums.CommandSenderType commandSenderType_0)
@@ -42,7 +42,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             if (commandSenderType_0 == CommandEnums.CommandSenderType.MouseDown && CanExecute())
             {
                 MousePoint = unitPoint_1;
-                await ConvertAtPointer().ConfigureAwait(false);
+                await ConvertAtPointer().ConfigureAwait(true);
                 LeadHelper.Smethod5();
                 CurrentCanvas.DoInvalidate();
             }
@@ -84,7 +84,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 return;
             }
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-            CommonEnums.ApplyOperationMode mode = await wPFCamCanvas.SelectPartScope(MApplyOperationMode).ConfigureAwait(false);
+            CommonEnums.ApplyOperationMode mode = await wPFCamCanvas.SelectPartScope(MApplyOperationMode).ConfigureAwait(true);
             if (mode == CommonEnums.ApplyOperationMode.Cancel)
             {
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);

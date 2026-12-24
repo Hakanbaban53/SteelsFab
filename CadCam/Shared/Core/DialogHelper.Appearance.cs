@@ -56,7 +56,7 @@ namespace SteelsCAM.CadCam
         {
             FrmMessageBoxExtended dialog = CreateMessage(text, title, buttons, icon, noIsCancel: false);
             FitToWorkingArea(owner, dialog);
-            await dialog.ShowDialog(owner).ConfigureAwait(false);
+            await dialog.ShowDialog(owner).ConfigureAwait(true);
             return dialog.Outcome;
         }
 

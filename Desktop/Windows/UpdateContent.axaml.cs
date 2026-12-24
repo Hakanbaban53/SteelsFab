@@ -74,7 +74,7 @@ namespace SteelsCAM.Desktop
             SetStatus("CheckingForUpdates", Text("UpdateServerHint"));
             try
             {
-                availableUpdate = await client.CheckAsync(ProductIdentity.Version, target, cancellationToken: cancellation.Token).ConfigureAwait(false);
+                availableUpdate = await client.CheckAsync(ProductIdentity.Version, target, cancellationToken: cancellation.Token).ConfigureAwait(true);
                 if (availableUpdate == null)
                 {
                     SetStatus("NoUpdatesAvailable", string.Format(CultureInfo.CurrentUICulture, Text("UpToDateDetails"), ProductIdentity.Version));
@@ -128,7 +128,7 @@ namespace SteelsCAM.Desktop
             try
             {
                 string directory = ApplicationPaths.DefaultOutputDirectory("Updates");
-                downloadedPackage = await client.DownloadAsync(availableUpdate, directory, cancellation.Token).ConfigureAwait(false);
+                downloadedPackage = await client.DownloadAsync(availableUpdate, directory, cancellation.Token).ConfigureAwait(true);
                 InstallButton.IsVisible = true;
                 SetStatus("UpdateDownloaded", downloadedPackage);
             }

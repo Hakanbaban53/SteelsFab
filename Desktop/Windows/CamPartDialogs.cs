@@ -26,7 +26,7 @@ namespace SteelsCAM.Desktop
         {
             form.UseTouchLayout();
             await ShowWorkspaceDialog(form, LocalizedText.Get("Wpf.frmeditpartquantitydialog.Title"),
-                handler => form.Finished += handler, form.FocusQuantity, width: 430, compact: true).ConfigureAwait(false);
+                handler => form.Finished += handler, form.FocusQuantity, width: 430, compact: true).ConfigureAwait(true);
         }
 
         private async Task<bool> StartNewCamJob(Func<AddPart, Task<bool>> prepare = null)
@@ -42,7 +42,7 @@ namespace SteelsCAM.Desktop
             options.CamCanvas = camCanvas;
             options.IsContinuous = false;
             options.IsJobPreparation = true;
-            await OpenOptions(options, "NewJob").ConfigureAwait(false);
+            await OpenOptions(options, "NewJob").ConfigureAwait(true);
             if (options.PreparedJob is not { } draft)
             {
                 return false;
@@ -53,7 +53,7 @@ namespace SteelsCAM.Desktop
                 JobSettings = draft,
                 JobStock = options.PreparedStock
             };
-            if (prepare != null && !await prepare(parts).ConfigureAwait(false))
+            if (prepare != null && !await prepare(parts).ConfigureAwait(true))
             {
                 parts.Dispose();
                 return false;
@@ -63,8 +63,8 @@ namespace SteelsCAM.Desktop
                 method_316(CommonEnums.eApplicationMode.CAM);
             }
 
-            await ShowAddPart(parts).ConfigureAwait(false);
-            return await CompleteNewCamJob(parts).ConfigureAwait(false);
+            await ShowAddPart(parts).ConfigureAwait(true);
+            return await CompleteNewCamJob(parts).ConfigureAwait(true);
         }
 
         private async Task<bool> CompleteNewCamJob(AddPart parts)
@@ -82,7 +82,7 @@ namespace SteelsCAM.Desktop
                 }
                 else
                 {
-                    await OpenCamNestingDocument().ConfigureAwait(false);
+                    await OpenCamNestingDocument().ConfigureAwait(true);
                 }
 
                 return true;
@@ -92,7 +92,7 @@ namespace SteelsCAM.Desktop
                 return false;
             }
 
-            if (!await ConfirmNewCamJob().ConfigureAwait(false))
+            if (!await ConfirmNewCamJob().ConfigureAwait(true))
             {
                 parts.DeleteUncommittedTransferFiles();
                 parts.Dispose();
@@ -108,7 +108,7 @@ namespace SteelsCAM.Desktop
                 ExceptionHelper.LogError(error);
                 parts.DeleteUncommittedTransferFiles();
                 parts.Dispose();
-                await ShowCamJobMessage(LocalizedText.Get("Settings.SaveFailed"), CommonFunction.GetUIMessage("ERROR"), IconKind.Error).ConfigureAwait(false);
+                await ShowCamJobMessage(LocalizedText.Get("Settings.SaveFailed"), CommonFunction.GetUIMessage("ERROR"), IconKind.Error).ConfigureAwait(true);
                 return false;
             }
 
@@ -147,7 +147,7 @@ namespace SteelsCAM.Desktop
             string title = CommonFunction.GetUIMessage("SAVE_FILE");
             CommonEnums.MessageBoxResult answer = OwnerWindow is { } owner
                 ? DialogHelper.ShowMessage(owner, text, title, Buttons.YesNoCancel, IconKind.Question)
-                : await ShowWorkspaceMessage(text, title, Buttons.YesNoCancel, IconKind.Question).ConfigureAwait(false);
+                : await ShowWorkspaceMessage(text, title, Buttons.YesNoCancel, IconKind.Question).ConfigureAwait(true);
             if (answer == CommonEnums.MessageBoxResult.No)
             {
                 return true;
@@ -175,7 +175,7 @@ namespace SteelsCAM.Desktop
             {
                 ExceptionHelper.LogError(error);
             }
-            await ShowCamJobMessage(CommonFunction.GetUIMessage("FAILED_TO_SAVE_SHEET"), title, IconKind.Error).ConfigureAwait(false);
+            await ShowCamJobMessage(CommonFunction.GetUIMessage("FAILED_TO_SAVE_SHEET"), title, IconKind.Error).ConfigureAwait(true);
             return false;
         }
 
@@ -183,7 +183,7 @@ namespace SteelsCAM.Desktop
         {
             _ = OwnerWindow is { } owner
                 ? DialogHelper.ShowMessage(owner, text, title, Buttons.Ok, icon)
-                : await ShowWorkspaceMessage(text, title, Buttons.Ok, icon).ConfigureAwait(false);
+                : await ShowWorkspaceMessage(text, title, Buttons.Ok, icon).ConfigureAwait(true);
         }
 
         private bool openingCamDocument;
@@ -212,7 +212,7 @@ namespace SteelsCAM.Desktop
                     {
                         Title = title,
                         FileTypeFilter = [FilePickerFileTypes.All]
-                    }).ConfigureAwait(false);
+                    }).ConfigureAwait(true);
                 }
                 finally
                 {
@@ -236,7 +236,7 @@ namespace SteelsCAM.Desktop
                     throw new InvalidDataException(CommonFunction.GetUIMessage("INVALID_OPERATION"));
                 }
 
-                string path = await PreviewImportedFile(this, file, name, extensions, "ImportedParts").ConfigureAwait(false);
+                string path = await PreviewImportedFile(this, file, name, extensions, "ImportedParts").ConfigureAwait(true);
                 if (path == null || CurrentAppMode != mode || IsPipeWorkspaceSelected || IsCamBusy)
                 {
                     return;
@@ -266,7 +266,7 @@ namespace SteelsCAM.Desktop
                         throw new InvalidDataException(CommonFunction.GetUIMessage("FILE_FORMAT"));
                     }
 
-                    await OpenNestingSheets([sheet], camCanvas.ConfigurationSettings.MaterialThicknessId, []).ConfigureAwait(false);
+                    await OpenNestingSheets([sheet], camCanvas.ConfigurationSettings.MaterialThicknessId, []).ConfigureAwait(true);
                 }
                 method_17();
                 UpdateDocumentTitle();
@@ -277,7 +277,7 @@ namespace SteelsCAM.Desktop
                 ExceptionHelper.LogError(error);
                 if (this.IsAttachedToVisualTree())
                 {
-                    await ShowCamJobMessage(error.Message, title, IconKind.Warning).ConfigureAwait(false);
+                    await ShowCamJobMessage(error.Message, title, IconKind.Warning).ConfigureAwait(true);
                 }
             }
             finally
@@ -290,7 +290,7 @@ namespace SteelsCAM.Desktop
         {
             if (OwnerWindow is { } owner)
             {
-                await form.ShowInWindow(owner).ConfigureAwait(false);
+                await form.ShowInWindow(owner).ConfigureAwait(true);
                 return;
             }
 
@@ -313,12 +313,12 @@ namespace SteelsCAM.Desktop
                 {
                     finish = handler;
                     form.Finished += handler;
-                }, null, width: 840, canDismiss: () => form.CanDismiss).ConfigureAwait(false);
+                }, null, width: 840, canDismiss: () => form.CanDismiss).ConfigureAwait(true);
             }
             finally
             {
                 form.Finished -= finish;
-                await form.EndPresentation().ConfigureAwait(false);
+                await form.EndPresentation().ConfigureAwait(true);
             }
         }
 

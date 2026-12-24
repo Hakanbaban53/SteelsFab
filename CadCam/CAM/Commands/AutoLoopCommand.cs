@@ -24,19 +24,19 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             if (CurrentCanvas.DataModel.SelectedCount == 0)
             {
-                await canvas.ShowCommandMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error).ConfigureAwait(false);
+                await canvas.ShowCommandMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error).ConfigureAwait(true);
                 CurrentCanvas.SetCommand(new NoneCommand());
                 return;
             }
             if (!bool_3 && LoopHelper.IsToolPathExist(canvas))
             {
-                await canvas.ShowCommandMessage(canvas.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), canvas.GetUIMessage("INVALID_OPERATION"), MessageBoxIcon.Information).ConfigureAwait(false);
+                await canvas.ShowCommandMessage(canvas.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), canvas.GetUIMessage("INVALID_OPERATION"), MessageBoxIcon.Information).ConfigureAwait(true);
                 canvas.DataModel.RemoveSelectedObjects();
                 canvas.DoInvalidate();
                 return;
             }
             Configuration configuration = Configuration.GetConfiguration();
-            bool accepted = await canvas.EditLoopSettings(configuration.LoopSetting).ConfigureAwait(false);
+            bool accepted = await canvas.EditLoopSettings(configuration.LoopSetting).ConfigureAwait(true);
             if (canvas.CurrentCommand != this)
             {
                 return;

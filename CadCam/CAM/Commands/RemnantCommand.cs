@@ -61,7 +61,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         public override async void Execute()
         {
-            await ExecuteAsync().ConfigureAwait(false);
+            await ExecuteAsync().ConfigureAwait(true);
         }
 
         internal async Task ExecuteAsync()
@@ -89,7 +89,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         CurrentOperationStatus = CommandEnums.CommandStatus.None;
                         break;
                     case CommandEnums.CommandType.RemnantSave:
-                        await SaveRemnants().ConfigureAwait(false);
+                        await SaveRemnants().ConfigureAwait(true);
                         CurrentOperationStatus = CommandEnums.CommandStatus.None;
                         break;
                     case CommandEnums.CommandType.RemnantDelete:
@@ -333,13 +333,13 @@ namespace SteelsCAM.CadCam.CAM.Commands
         {
             if (camCanvas.RemnantShapes is not { Count: > 0 })
             {
-                await camCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("REMNANT_IS_REQUIRED"), CommonFunction.GetUIMessage("ERROR"), MessageBoxIcon.Error).ConfigureAwait(false);
+                await camCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("REMNANT_IS_REQUIRED"), CommonFunction.GetUIMessage("ERROR"), MessageBoxIcon.Error).ConfigureAwait(true);
                 return;
             }
             if (camCanvas.RemnantShapes.Any(remnant => !remnant.IsValidRemnant))
             {
                 string message = string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0} {1}", CommonFunction.GetUIMessage("INVALID_REMNANT_EXIST_ON_SHEET"), CommonFunction.GetUIMessage("DO_YOU_WANT_TO_CONTINUE"));
-                MessageBoxResult answer = await camCanvas.ShowCommandDialog(message, CommonFunction.GetUIMessage("REMNANT"), MessageBoxButtons.YesNo, MessageBoxIcon.Question).ConfigureAwait(false);
+                MessageBoxResult answer = await camCanvas.ShowCommandDialog(message, CommonFunction.GetUIMessage("REMNANT"), MessageBoxButtons.YesNo, MessageBoxIcon.Question).ConfigureAwait(true);
                 if (answer != MessageBoxResult.Yes)
                 {
                     return;
@@ -350,7 +350,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             StockHelper.DummyUsedSheetInfo? sheets = StockHelper.Smethod7(camCanvas);
             if (sheets?.LatestStockUsedSheetInfos is not { Count: > 0 })
             {
-                await camCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("FAILED_TO_SAVE_SHEET"), CommonFunction.GetUIMessage("ERROR"), MessageBoxIcon.Error).ConfigureAwait(false);
+                await camCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("FAILED_TO_SAVE_SHEET"), CommonFunction.GetUIMessage("ERROR"), MessageBoxIcon.Error).ConfigureAwait(true);
                 return;
             }
 
@@ -358,7 +358,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             using RemnantSavePreview preview = new(sheets) { SaveStock = SaveRemnant };
             if (camCanvas.PresentRemnantSavePreview is { } present)
             {
-                await present(preview).ConfigureAwait(false);
+                await present(preview).ConfigureAwait(true);
             }
             else
             {
@@ -374,7 +374,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     StockHelper.UpdateSheetStock(camCanvas, false);
                 }
-                else if (!await ConfirmStockUpdate().ConfigureAwait(false))
+                else if (!await ConfirmStockUpdate().ConfigureAwait(true))
                 {
                     return false;
                 }
@@ -383,10 +383,10 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             if (Method8(camCanvas, stock))
             {
-                await camCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("REMAINING_SHEET_SAVED_TO_STOCK"), string.Empty, MessageBoxIcon.None).ConfigureAwait(false);
+                await camCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("REMAINING_SHEET_SAVED_TO_STOCK"), string.Empty, MessageBoxIcon.None).ConfigureAwait(true);
                 return true;
             }
-            await camCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("FAILED_TO_SAVE_SHEET"), CommonFunction.GetUIMessage("ERROR"), MessageBoxIcon.Error).ConfigureAwait(false);
+            await camCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("FAILED_TO_SAVE_SHEET"), CommonFunction.GetUIMessage("ERROR"), MessageBoxIcon.Error).ConfigureAwait(true);
             return false;
         }
 
@@ -399,7 +399,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
 
             string title = CommonFunction.GetUIMessage("UPDATE_SHEET_STOCK");
-            MessageBoxResult answer = await camCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("DO_YOU_WANT_TO_UPDATE_SHEET_STOCK_QUANTITY_IN_DATABASE"), title, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question).ConfigureAwait(false);
+            MessageBoxResult answer = await camCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("DO_YOU_WANT_TO_UPDATE_SHEET_STOCK_QUANTITY_IN_DATABASE"), title, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question).ConfigureAwait(true);
             if (answer is not (MessageBoxResult.Yes or MessageBoxResult.No))
             {
                 return false;
@@ -411,7 +411,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 StockHelper.DeductSheetStock(camCanvas, sheets);
             }
 
-            await camCanvas.ShowCommandMessage(StockHelper.StockUpdateMessage(deduct), title, MessageBoxIcon.Information).ConfigureAwait(false);
+            await camCanvas.ShowCommandMessage(StockHelper.StockUpdateMessage(deduct), title, MessageBoxIcon.Information).ConfigureAwait(true);
             return true;
         }
 

@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 return;
             }
             Configuration configuration = Configuration.GetConfiguration();
-            bool accepted = await canvas.EditLoopSettings(configuration.LoopSetting).ConfigureAwait(false);
+            bool accepted = await canvas.EditLoopSettings(configuration.LoopSetting).ConfigureAwait(true);
             if (canvas.CurrentCommand != this)
             {
                 return;

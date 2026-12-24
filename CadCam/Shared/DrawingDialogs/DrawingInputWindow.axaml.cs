@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 {
                     FrmStockSheetSelection dialog = new();
                     DialogHelper.FitToWorkingArea(this, dialog);
-                    await dialog.ShowDialog(this).ConfigureAwait(false);
+                    await dialog.ShowDialog(this).ConfigureAwait(true);
                     if (dialog is { Accepted: true, SelectedStockSheetInfo: StockSheetInfo selected })
                     {
                         sheet.SelectStock(selected);
@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 {
                     using OpenFileDialogWithPreview selector = new(CommonEnums.FileExtension.DXF);
                     DialogHelper.FitToWorkingArea(this, selector);
-                    await selector.ShowDialog(this).ConfigureAwait(false);
+                    await selector.ShowDialog(this).ConfigureAwait(true);
                     if (selector.SelectedFiles.Count == 0)
                     {
                         return;
@@ -53,7 +53,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     }
                     else
                     {
-                        _ = await ImportDxfHelper.ShowFailedToLoadDXFSheetAsync(this).ConfigureAwait(false);
+                        _ = await ImportDxfHelper.ShowFailedToLoadDXFSheetAsync(this).ConfigureAwait(true);
                     }
                 };
             }

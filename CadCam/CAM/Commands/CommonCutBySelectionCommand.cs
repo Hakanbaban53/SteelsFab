@@ -1130,14 +1130,14 @@ namespace SteelsCAM.CadCam.CAM.Commands
             if (selectedParts.Count == 0)
             {
                 await canvas.ShowCommandMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"),
-                    CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error).ConfigureAwait(false);
+                    CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error).ConfigureAwait(true);
                 return;
             }
             List<CAMShapeTool> groupedParts = [.. selectedParts.Where(shape => shape.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)];
             if (groupedParts.Count == 0)
             {
                 await canvas.ShowCommandMessage(CommonFunction.GetUIMessage("SHAPES_ARE_ALREADY_EXPLODED"),
-                    CommonFunction.GetUIMessage("Explode"), MessageBoxIcon.Error).ConfigureAwait(false);
+                    CommonFunction.GetUIMessage("Explode"), MessageBoxIcon.Error).ConfigureAwait(true);
                 if (canvas.CurrentCommand == this)
                 {
                     canvas.DataModel.RemoveSelectedObjects();
@@ -1147,7 +1147,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
 
             MessageBoxResult answer = await canvas.ShowCommandDialog(CommonFunction.GetUIMessage("COMMONCUT_EXPLODE_CONFIRMATION_MESSAGE"),
-                CommonFunction.GetUIMessage("COMMONCUT_EXPLODE"), MessageBoxButtons.YesNo, MessageBoxIcon.Question).ConfigureAwait(false);
+                CommonFunction.GetUIMessage("COMMONCUT_EXPLODE"), MessageBoxButtons.YesNo, MessageBoxIcon.Question).ConfigureAwait(true);
             if (answer != MessageBoxResult.Yes || canvas.CurrentCommand != this)
             {
                 return;

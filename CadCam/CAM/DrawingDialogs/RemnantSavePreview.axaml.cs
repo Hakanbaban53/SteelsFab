@@ -62,7 +62,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             activeEditor.IsEnabled = false;
             try
             {
-                if (await SaveStock(currentDraft).ConfigureAwait(false) && editor == activeEditor)
+                if (await SaveStock(currentDraft).ConfigureAwait(true) && editor == activeEditor)
                 {
                     region.Shape.DrawingFillColor = Colors.LightYellow.ToString("X", null);
                     CloseEditor();

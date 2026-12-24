@@ -35,7 +35,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private async void Apply(object sender, RoutedEventArgs e)
         {
-            await Confirm().ConfigureAwait(false);
+            await Confirm().ConfigureAwait(true);
         }
 
         internal async Task Confirm()
@@ -50,7 +50,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             btnApply.IsEnabled = false;
             try
             {
-                Result = await (SelectScope ?? throw new UnreachableException("SelectScope has no value."))(operation).ConfigureAwait(false);
+                Result = await (SelectScope ?? throw new UnreachableException("SelectScope has no value."))(operation).ConfigureAwait(true);
                 if (Result != ApplyMode.Cancel)
                 {
                     Finished?.Invoke();

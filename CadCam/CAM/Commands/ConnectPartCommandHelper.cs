@@ -27,7 +27,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         internal static async Task<double> GetLineOffset(CommonCanvas canvas)
         {
             ConnectPartCommandHelper settings = new();
-            if (!await canvas.EditProperties(CommonEnums.PropertyGridUserControlType.ConnectPartManually, settings).ConfigureAwait(false))
+            if (!await canvas.EditProperties(CommonEnums.PropertyGridUserControlType.ConnectPartManually, settings).ConfigureAwait(true))
             {
                 return -1.0;
             }

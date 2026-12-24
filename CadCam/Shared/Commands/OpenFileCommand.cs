@@ -263,7 +263,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         {
             if (!Dispatcher.UIThread.CheckAccess())
             {
-                return await Dispatcher.UIThread.InvokeAsync(() => PrepareCadImportAsync(file)).ConfigureAwait(false);
+                return await Dispatcher.UIThread.InvokeAsync(() => PrepareCadImportAsync(file)).ConfigureAwait(true);
             }
 
             if (file == null || CurrentCanvas.CancellationToken.CanBeCanceled || CurrentCanvas.DirectXCanvas?.ProgressOverlay.IsBusy == true)

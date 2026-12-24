@@ -43,12 +43,12 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         public override async void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
         {
-            await HandlePointer(mousePoint, commandSenderType).ConfigureAwait(false);
+            await HandlePointer(mousePoint, commandSenderType).ConfigureAwait(true);
         }
 
         public override async void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
         {
-            await HandlePointer(mousePoint, commandSenderType).ConfigureAwait(false);
+            await HandlePointer(mousePoint, commandSenderType).ConfigureAwait(true);
         }
 
         private async Task HandlePointer(UnitPoint unitPoint_1, CommandEnums.CommandSenderType commandSenderType_0)
@@ -57,7 +57,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 if (commandSenderType_0 == CommandEnums.CommandSenderType.MouseUp)
                 {
-                    await ToggleAt(CurrentCanvas, unitPoint_1).ConfigureAwait(false);
+                    await ToggleAt(CurrentCanvas, unitPoint_1).ConfigureAwait(true);
                 }
                 ShowCommandStatus();
                 CurrentCanvas.DoInvalidate();
@@ -92,21 +92,21 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     selectedLeadPoint ??= LeadSelectionHelper.FindLeadPointBasedOnLeadPointOnly(wPFCamCanvas, wPFCamCanvas.ToolPath, unitPoint_1);
                     if (selectedLeadPoint == null || selectedLeadPoint.OriginalLeadPoint == null)
                     {
-                        await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("SHAPE_HAS_NO_LEAD"), CommonFunction.GetUIMessage("GENERATE_TOOLPATH"), MessageBoxIcon.Error).ConfigureAwait(false);
+                        await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("SHAPE_HAS_NO_LEAD"), CommonFunction.GetUIMessage("GENERATE_TOOLPATH"), MessageBoxIcon.Error).ConfigureAwait(true);
                         CurrentCanvas.SetCommand(new NoneCommand());
                         return;
                     }
 
                     LeadHelper.Smethod_4(bool_2: false, bool_3: true);
                     LeadHelper.InitializeLeadValidationParameters(wPFCamCanvas);
-                    await ChangeCuttingDirection(selectedLeadPoint, iDrawObject_, cAMShapeTool_, wPFCamCanvas, boolean_, unitPoint_1, @class.BevelCuttingType_0).ConfigureAwait(false);
+                    await ChangeCuttingDirection(selectedLeadPoint, iDrawObject_, cAMShapeTool_, wPFCamCanvas, boolean_, unitPoint_1, @class.BevelCuttingType_0).ConfigureAwait(true);
                 }
                 else if (remnantTool != null)
                 {
                     SelectedLeadPoint? leadPointBasedOnLeadDrawingObjects = LeadSelectionHelper.GetLeadPointBasedOnLeadDrawingObjects(wPFCamCanvas, unitPoint_1);
                     if (leadPointBasedOnLeadDrawingObjects == null)
                     {
-                        await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("SHAPE_HAS_NO_LEAD"), CommonFunction.GetUIMessage("GENERATE_TOOLPATH"), MessageBoxIcon.Error).ConfigureAwait(false);
+                        await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("SHAPE_HAS_NO_LEAD"), CommonFunction.GetUIMessage("GENERATE_TOOLPATH"), MessageBoxIcon.Error).ConfigureAwait(true);
                         CurrentCanvas.SetCommand(new NoneCommand());
                         return;
                     }
@@ -271,7 +271,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     return;
                 }
-                CommonEnums.ApplyOperationMode mode = await wpfcamCanvas_0.SelectPartScope(ApplyOperationMode).ConfigureAwait(false);
+                CommonEnums.ApplyOperationMode mode = await wpfcamCanvas_0.SelectPartScope(ApplyOperationMode).ConfigureAwait(true);
                 if (mode == CommonEnums.ApplyOperationMode.Cancel)
                 {
                     return;
@@ -305,7 +305,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
-                await CurrentCanvas.ShowCommandMessage(Localization.LocalizedText.GetRequired("Cam.CuttingDirectionChangeFailed"), Localization.LocalizedText.GetRequired("Common.OperationFailed"), MessageBoxIcon.Error).ConfigureAwait(false);
+                await CurrentCanvas.ShowCommandMessage(Localization.LocalizedText.GetRequired("Cam.CuttingDirectionChangeFailed"), Localization.LocalizedText.GetRequired("Common.OperationFailed"), MessageBoxIcon.Error).ConfigureAwait(true);
                 ExceptionHelper.LogError(exception_);
             }
         }

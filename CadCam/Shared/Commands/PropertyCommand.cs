@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             }
             if (CurrentCanvas is CadCanvas wPFCadCanvas && wPFCadCanvas.DataModel.SelectedCount > 0)
             {
-                await UpdateProperties(wPFCadCanvas, wPFCadCanvas.DataModel.SelectedObjects).ConfigureAwait(false);
+                await UpdateProperties(wPFCadCanvas, wPFCadCanvas.DataModel.SelectedObjects).ConfigureAwait(true);
                 if (CurrentCanvas.CurrentCommand is not DimensionBaseCommand)
                 {
                     Method2();
@@ -129,7 +129,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 if (wpfcadCanvas_0.PresentProperties is { } present)
                 {
                     DrawingProperties form = new(wpfcadCanvas_0, [.. enumerable]);
-                    await present(form).ConfigureAwait(false);
+                    await present(form).ConfigureAwait(true);
                     if (form.Accepted)
                     {
                         form.UpdateAllSelectedItems();

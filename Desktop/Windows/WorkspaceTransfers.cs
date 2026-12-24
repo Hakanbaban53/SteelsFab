@@ -34,7 +34,7 @@ namespace SteelsCAM.Desktop
             }
 
             CommonEnums.SheetOperationMode scope = CamSheetsCount > 1
-                ? await SelectToolPathScope().ConfigureAwait(false) : CommonEnums.SheetOperationMode.Selected;
+                ? await SelectToolPathScope().ConfigureAwait(true) : CommonEnums.SheetOperationMode.Selected;
             if (scope == CommonEnums.SheetOperationMode.Cancel)
             {
                 return;
@@ -80,7 +80,7 @@ namespace SteelsCAM.Desktop
                     throw new InvalidDataException(LocalizedText.Get("Program.UnknownFormat"));
                 }
 
-                if (!await ConfirmCadReplacement().ConfigureAwait(false))
+                if (!await ConfirmCadReplacement().ConfigureAwait(true))
                 {
                     return;
                 }
@@ -99,7 +99,7 @@ namespace SteelsCAM.Desktop
             }
             catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
             {
-                await ShowCamJobMessage(error.Message, LocalizedText.Get("Simulation.CannotOpenJob"), MessageBoxIconKind.Error).ConfigureAwait(false);
+                await ShowCamJobMessage(error.Message, LocalizedText.Get("Simulation.CannotOpenJob"), MessageBoxIconKind.Error).ConfigureAwait(true);
             }
         }
 
@@ -141,7 +141,7 @@ namespace SteelsCAM.Desktop
             }
             catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
             {
-                await ShowCamJobMessage(error.Message, FindText("AddPart"), MessageBoxIconKind.Error).ConfigureAwait(false);
+                await ShowCamJobMessage(error.Message, FindText("AddPart"), MessageBoxIconKind.Error).ConfigureAwait(true);
             }
         }
 
@@ -158,7 +158,7 @@ namespace SteelsCAM.Desktop
                 if (apply && !parts.PrepareCorrection(Path.GetFileNameWithoutExtension(cadCanvas.FileName),
                     CopyGeometry(cadCanvas.DataModel.ActiveDrawingObjects)))
                 {
-                    await ShowCamJobMessage(LocalizedText.Get("Workspace.InvalidTransfer"), FindText("AddPart"), MessageBoxIconKind.Warning).ConfigureAwait(false);
+                    await ShowCamJobMessage(LocalizedText.Get("Workspace.InvalidTransfer"), FindText("AddPart"), MessageBoxIconKind.Warning).ConfigureAwait(true);
                     return;
                 }
 
@@ -173,17 +173,17 @@ namespace SteelsCAM.Desktop
                 method_316(CommonEnums.eApplicationMode.CAM);
                 if (parts.JobSettings != null)
                 {
-                    await ShowAddPart(parts).ConfigureAwait(false);
-                    _ = await CompleteNewCamJob(parts).ConfigureAwait(false);
+                    await ShowAddPart(parts).ConfigureAwait(true);
+                    _ = await CompleteNewCamJob(parts).ConfigureAwait(true);
                 }
                 else
                 {
-                    _ = await PresentExistingCamParts(parts).ConfigureAwait(false);
+                    _ = await PresentExistingCamParts(parts).ConfigureAwait(true);
                 }
             }
             catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
             {
-                await ShowCamJobMessage(error.Message, FindText("AddPart"), MessageBoxIconKind.Error).ConfigureAwait(false);
+                await ShowCamJobMessage(error.Message, FindText("AddPart"), MessageBoxIconKind.Error).ConfigureAwait(true);
             }
             finally
             {
@@ -271,7 +271,7 @@ namespace SteelsCAM.Desktop
             }
 
             await PrepareWorkspaceParts(parts => parts.PrepareTransferredGeometry(name,
-                CopyGeometry(geometry), source.Count - geometry.Count)).ConfigureAwait(false);
+                CopyGeometry(geometry), source.Count - geometry.Count)).ConfigureAwait(true);
         }
 
         private Task TransferPipeDevelopment(string name, List<IDrawObject> geometry, bool toCam)
@@ -308,9 +308,9 @@ namespace SteelsCAM.Desktop
                 {
                     message = error.Message;
                 }
-                await ShowCamJobMessage(message, FindText("AddPart"), MessageBoxIconKind.Warning).ConfigureAwait(false);
+                await ShowCamJobMessage(message, FindText("AddPart"), MessageBoxIconKind.Warning).ConfigureAwait(true);
                 return false;
-            }).ConfigureAwait(false);
+            }).ConfigureAwait(true);
         }
 
         private async Task AddWorkspaceParts(Func<AddPart, Task<bool>> prepare)
@@ -327,24 +327,24 @@ namespace SteelsCAM.Desktop
             {
                 if (SelectedPanel == null || pnlMultiSheet.Children.Count == 0)
                 {
-                    accepted = await StartNewCamJob(prepare).ConfigureAwait(false);
+                    accepted = await StartNewCamJob(prepare).ConfigureAwait(true);
                     return;
                 }
 
                 AddPart parts = new(camCanvas, [.. camCanvas.PartsCollection]) { IsAddPart = true };
-                if (!await prepare(parts).ConfigureAwait(false))
+                if (!await prepare(parts).ConfigureAwait(true))
                 {
                     parts.Dispose();
                     return;
                 }
                 method_316(CommonEnums.eApplicationMode.CAM);
                 camWorkspacePanel.ShowParts();
-                accepted = await PresentExistingCamParts(parts).ConfigureAwait(false);
+                accepted = await PresentExistingCamParts(parts).ConfigureAwait(true);
             }
             catch (Exception error)
             {
                 ExceptionHelper.LogError(error);
-                await ShowCamJobMessage(LocalizedText.Get("Workspace.InvalidTransfer"), FindText("AddPart"), MessageBoxIconKind.Error).ConfigureAwait(false);
+                await ShowCamJobMessage(LocalizedText.Get("Workspace.InvalidTransfer"), FindText("AddPart"), MessageBoxIconKind.Error).ConfigureAwait(true);
             }
             finally
             {
@@ -409,11 +409,11 @@ namespace SteelsCAM.Desktop
             string message = CommonFunction.GetUIMessage("DO_YOU_WANT_TO_SAVE_FILE");
             string title = CommonFunction.GetUIMessage("SAVE_FILE");
             CommonEnums.MessageBoxResult answer = OwnerWindow is { } owner
-                ? await DialogHelper.ShowOwnedMessageAsync(owner, message, title, CommonEnums.MessageBoxButtons.YesNoCancel, MessageBoxIconKind.Question).ConfigureAwait(false)
-                : await ShowWorkspaceMessage(message, title, CommonEnums.MessageBoxButtons.YesNoCancel, MessageBoxIconKind.Question).ConfigureAwait(false);
+                ? await DialogHelper.ShowOwnedMessageAsync(owner, message, title, CommonEnums.MessageBoxButtons.YesNoCancel, MessageBoxIconKind.Question).ConfigureAwait(true)
+                : await ShowWorkspaceMessage(message, title, CommonEnums.MessageBoxButtons.YesNoCancel, MessageBoxIconKind.Question).ConfigureAwait(true);
             return answer != CommonEnums.MessageBoxResult.Yes
                 ? answer == CommonEnums.MessageBoxResult.No
-                : OwnerWindow != null ? SaveCadOnClose(saveCurrentDxf) : await SaveCadWithStorage(title).ConfigureAwait(false) != null;
+                : OwnerWindow != null ? SaveCadOnClose(saveCurrentDxf) : await SaveCadWithStorage(title).ConfigureAwait(true) != null;
         }
 
         private async Task PickCadDrawing()
@@ -438,7 +438,7 @@ namespace SteelsCAM.Desktop
                     {
                         Title = title,
                         FileTypeFilter = [FilePickerFileTypes.All]
-                    }).ConfigureAwait(false);
+                    }).ConfigureAwait(true);
                 }
                 finally
                 {
@@ -463,7 +463,7 @@ namespace SteelsCAM.Desktop
                     throw new InvalidDataException(CommonFunction.GetUIMessage("INVALID_OPERATION"));
                 }
 
-                string path = await PreviewImportedFile(this, file, name, extensions, "ImportedDrawings").ConfigureAwait(false);
+                string path = await PreviewImportedFile(this, file, name, extensions, "ImportedDrawings").ConfigureAwait(true);
                 if (path == null || IsPipeWorkspaceSelected || CurrentAppMode != CommonEnums.eApplicationMode.CAD)
                 {
                     return;
@@ -471,8 +471,8 @@ namespace SteelsCAM.Desktop
 
                 if (Path.GetExtension(path).Equals(".cca", StringComparison.OrdinalIgnoreCase))
                 {
-                    if (await cadCanvas.ReadCcaAsync(path, async () => await ConfirmCadReplacement().ConfigureAwait(false) &&
-                        this.IsAttachedToVisualTree() && !IsPipeWorkspaceSelected && CurrentAppMode == CommonEnums.eApplicationMode.CAD).ConfigureAwait(false))
+                    if (await cadCanvas.ReadCcaAsync(path, async () => await ConfirmCadReplacement().ConfigureAwait(true) &&
+                        this.IsAttachedToVisualTree() && !IsPipeWorkspaceSelected && CurrentAppMode == CommonEnums.eApplicationMode.CAD).ConfigureAwait(true))
                     {
                         cadCanvasDx.FitToWindow(cadCanvas.DataModel.ActiveDrawingObjects);
                         method_17();
@@ -485,7 +485,7 @@ namespace SteelsCAM.Desktop
                 command = new OpenFileCommand();
                 method_1(command);
                 cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnOpen.HeaderResourceKey);
-                if (!await command.PrepareCadImportAsync(path).ConfigureAwait(false))
+                if (!await command.PrepareCadImportAsync(path).ConfigureAwait(true))
                 {
                     if (cadCanvas.CurrentCommand == command)
                     {
@@ -506,7 +506,7 @@ namespace SteelsCAM.Desktop
 
                 if (this.IsAttachedToVisualTree())
                 {
-                    _ = await ShowWorkspaceMessage(error.Message, title, CommonEnums.MessageBoxButtons.Ok, MessageBoxIconKind.Warning).ConfigureAwait(false);
+                    _ = await ShowWorkspaceMessage(error.Message, title, CommonEnums.MessageBoxButtons.Ok, MessageBoxIconKind.Warning).ConfigureAwait(true);
                 }
             }
         }
@@ -531,10 +531,10 @@ namespace SteelsCAM.Desktop
             }
 
             string title = FindText(saveAs ? "LPB_SaveAs" : "LPB_Save");
-            if (await SaveCadWithStorage(title, saveAs, selection).ConfigureAwait(false) is { } savedName)
+            if (await SaveCadWithStorage(title, saveAs, selection).ConfigureAwait(true) is { } savedName)
             {
                 _ = await ShowWorkspaceMessage(string.Format(LocalizedText.Get("Diagnostics.SavedFile"), savedName), title,
-                    CommonEnums.MessageBoxButtons.Ok, MessageBoxIconKind.Information).ConfigureAwait(false);
+                    CommonEnums.MessageBoxButtons.Ok, MessageBoxIconKind.Information).ConfigureAwait(true);
             }
         }
 
@@ -576,7 +576,7 @@ namespace SteelsCAM.Desktop
                         SuggestedFileName = Path.GetFileNameWithoutExtension(currentPath),
                         DefaultExtension = "dxf",
                         FileTypeChoices = allowPipe ? [dxf, new FilePickerFileType("PIPE") { Patterns = ["*.pipe"] }] : [dxf]
-                    }).ConfigureAwait(false);
+                    }).ConfigureAwait(true);
                     if (pickedDocument == null || !this.IsAttachedToVisualTree())
                     {
                         return null;
@@ -592,7 +592,7 @@ namespace SteelsCAM.Desktop
                     document = pickedDocument;
                 }
                 writesCurrentDocument = currentDocument != null && currentDocument.Path == document?.Path;
-                await WriteCadDrawing(drawing, selection, document, localPath, extension).ConfigureAwait(false);
+                await WriteCadDrawing(drawing, selection, document, localPath, extension).ConfigureAwait(true);
                 if (!this.IsAttachedToVisualTree() || cadCanvas.DataModel != drawing)
                 {
                     return null;
@@ -636,7 +636,7 @@ namespace SteelsCAM.Desktop
             if (this.IsAttachedToVisualTree())
             {
                 _ = await ShowWorkspaceMessage(LocalizedText.Get("Workspace.DrawingSaveFailed"), title,
-                    CommonEnums.MessageBoxButtons.Ok, MessageBoxIconKind.Error).ConfigureAwait(false);
+                    CommonEnums.MessageBoxButtons.Ok, MessageBoxIconKind.Error).ConfigureAwait(true);
             }
 
             return null;
@@ -657,13 +657,13 @@ namespace SteelsCAM.Desktop
                     return;
                 }
                 await using FileStream input = File.OpenRead(stagedPath);
-                await using Stream output = await document.OpenWriteAsync().ConfigureAwait(false);
+                await using Stream output = await document.OpenWriteAsync().ConfigureAwait(true);
                 if (output.CanSeek)
                 {
                     output.SetLength(0);
                 }
 
-                await input.CopyToAsync(output).ConfigureAwait(false);
+                await input.CopyToAsync(output).ConfigureAwait(true);
             }
             finally
             {

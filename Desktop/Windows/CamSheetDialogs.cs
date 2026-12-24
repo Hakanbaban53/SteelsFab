@@ -23,13 +23,13 @@ namespace SteelsCAM.Desktop
             {
                 ToolPathDialogWindow dialog = new(scope);
                 DialogHelper.FitToWorkingArea(owner, dialog);
-                await dialog.ShowDialog(owner).ConfigureAwait(false);
+                await dialog.ShowDialog(owner).ConfigureAwait(true);
             }
             else
             {
                 scope.Classes.Add("touch");
                 await ShowWorkspaceDialog(scope, scope.Title, handler => scope.Finished += handler,
-                    scope.FocusSelectedChoice, width: 512, compact: true).ConfigureAwait(false);
+                    scope.FocusSelectedChoice, width: 512, compact: true).ConfigureAwait(true);
             }
             return scope.Selection;
         }
@@ -41,7 +41,7 @@ namespace SteelsCAM.Desktop
             form.UseTouchLayout();
             form.SelectStock = async () =>
             {
-                if (await SelectCamStockSheet().ConfigureAwait(false) is { } stock)
+                if (await SelectCamStockSheet().ConfigureAwait(true) is { } stock)
                 {
                     sheet.SelectStock(stock);
                     form.Accept();
@@ -49,14 +49,14 @@ namespace SteelsCAM.Desktop
             };
             form.ImportSheet = async () =>
             {
-                if (await ImportCamSheet(form, sheet.TryImportDxf).ConfigureAwait(false))
+                if (await ImportCamSheet(form, sheet.TryImportDxf).ConfigureAwait(true))
                 {
                     form.Accept();
                 }
             };
 
             await ShowWorkspaceDialog(form, FindText("AddSheet"), handler => form.Finished += handler,
-                form.FocusConfirmation, width: 450, compact: true).ConfigureAwait(false);
+                form.FocusConfirmation, width: 450, compact: true).ConfigureAwait(true);
             return form.Accepted;
         }
 
@@ -69,12 +69,12 @@ namespace SteelsCAM.Desktop
             {
                 StockSheetEditor editor = new(sheet, creating);
                 editor.UseTouchLayout();
-                await ShowWorkspaceDialog(editor, editor.Title, handler => editor.Finished += handler, null, width: 700).ConfigureAwait(false);
+                await ShowWorkspaceDialog(editor, editor.Title, handler => editor.Finished += handler, null, width: 700).ConfigureAwait(true);
                 return editor.Accepted;
             };
             selection.ExportStock = (name, write) => ExportStockSheet(name, (string)selection.Resources["ExportExcel"], write);
             await ShowWorkspaceDialog(selection, selection.Title, handler => selection.Finished += handler,
-                selection.FocusSelection, width: 1000).ConfigureAwait(false);
+                selection.FocusSelection, width: 1000).ConfigureAwait(true);
             return selection.Accepted ? selection.SelectedStockSheetInfo : null;
         }
 

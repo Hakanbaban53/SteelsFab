@@ -411,7 +411,7 @@ namespace SteelsCAM.CadCam.Canvases
                 return new FrmPropertyGridDialog(form).ShowModal();
             }
 
-            await PresentPropertyGrid(form).ConfigureAwait(false);
+            await PresentPropertyGrid(form).ConfigureAwait(true);
             return form.Accepted;
         }
 
@@ -422,7 +422,7 @@ namespace SteelsCAM.CadCam.Canvases
 
         internal async Task<MessageBoxResult> ShowCommandDialog(string message, string title, MessageBoxButtons buttons, MessageBoxIcon icon)
         {
-            return AvaloniaDispatcher.UIThread.CheckAccess() ? await Present().ConfigureAwait(false) : await AvaloniaDispatcher.UIThread.InvokeAsync(Present).ConfigureAwait(false);
+            return AvaloniaDispatcher.UIThread.CheckAccess() ? await Present().ConfigureAwait(true) : await AvaloniaDispatcher.UIThread.InvokeAsync(Present).ConfigureAwait(true);
             Task<MessageBoxResult> Present()
             {
                 if (PresentCommandDialog is { } present)
@@ -2199,7 +2199,7 @@ namespace SteelsCAM.CadCam.Canvases
         {
             if (!AvaloniaDispatcher.UIThread.CheckAccess())
             {
-                return await AvaloniaDispatcher.UIThread.InvokeAsync(() => ReadDXFAsync(path, resolveMissingUnits)).ConfigureAwait(false);
+                return await AvaloniaDispatcher.UIThread.InvokeAsync(() => ReadDXFAsync(path, resolveMissingUnits)).ConfigureAwait(true);
             }
 
             BusyIndicatorManager? progress = DirectXCanvas?.ProgressOverlay;
@@ -2350,7 +2350,7 @@ namespace SteelsCAM.CadCam.Canvases
         {
             if (!AvaloniaDispatcher.UIThread.CheckAccess())
             {
-                return await AvaloniaDispatcher.UIThread.InvokeAsync(() => ReadCcaAsync(path, confirmReplacement)).ConfigureAwait(false);
+                return await AvaloniaDispatcher.UIThread.InvokeAsync(() => ReadCcaAsync(path, confirmReplacement)).ConfigureAwait(true);
             }
 
             string title = GetUIMessage("CCA_FILE_IMPORT");

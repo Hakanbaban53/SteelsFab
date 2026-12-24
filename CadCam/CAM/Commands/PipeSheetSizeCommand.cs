@@ -59,7 +59,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 Width = num,
                 UsedWidth = num2
             };
-            if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.PipeSheetSize, newSheetSize).ConfigureAwait(false))
+            if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.PipeSheetSize, newSheetSize).ConfigureAwait(true))
             {
                 CurrentCanvas.SetCommand(new NoneCommand());
                 return;

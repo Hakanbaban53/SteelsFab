@@ -97,7 +97,7 @@ namespace SteelsCAM.CadCam.Canvases
             {
                 PropertyCommand propertyCommand = new(this);
                 SetCommand(propertyCommand);
-                await propertyCommand.UpdateProperties(this, hitObjects).ConfigureAwait(false);
+                await propertyCommand.UpdateProperties(this, hitObjects).ConfigureAwait(true);
                 if (CurrentCommand is not DimensionBaseCommand)
                 {
                     SetCommand(new SelectCommand());

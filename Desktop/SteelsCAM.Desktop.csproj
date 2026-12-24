@@ -68,4 +68,7 @@
              Targets="Publish"
              Properties="Configuration=$(Configuration);RuntimeIdentifier=$(RuntimeIdentifier);SelfContained=$(SelfContained);PublishDir=$(SimulatorPublishDirectory)" />
   </Target>
+  <ItemGroup>
+    <InternalsVisibleTo Include="SteelsCAM.Tests" />
+  </ItemGroup>
 </Project>

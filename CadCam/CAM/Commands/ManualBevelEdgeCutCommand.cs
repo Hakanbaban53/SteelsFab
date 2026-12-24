@@ -56,7 +56,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 return;
             }
-            ApplyOperationMode = await (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).SelectPartScope(CommonEnums.ApplyOperationMode.Cancel, BevelScopePreview.Operation.SingleEdge).ConfigureAwait(false);
+            ApplyOperationMode = await (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).SelectPartScope(CommonEnums.ApplyOperationMode.Cancel, BevelScopePreview.Operation.SingleEdge).ConfigureAwait(true);
             if (ApplyOperationMode == CommonEnums.ApplyOperationMode.Cancel)
             {
                 return;

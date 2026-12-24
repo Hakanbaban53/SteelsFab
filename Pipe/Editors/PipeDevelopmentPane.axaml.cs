@@ -58,8 +58,8 @@ namespace SteelsCAM.Pipe
             };
             copyToCad.Content = LocalizedText.Get("Workspace.CopyToCad");
             sendToCam.Content = LocalizedText.Get("Workspace.SendToCam");
-            copyToCad.Click += async (_, _) => await Transfer(false).ConfigureAwait(false);
-            sendToCam.Click += async (_, _) => await Transfer(true).ConfigureAwait(false);
+            copyToCad.Click += async (_, _) => await Transfer(false).ConfigureAwait(true);
+            sendToCam.Click += async (_, _) => await Transfer(true).ConfigureAwait(true);
             SizeChanged += (_, e) => Classes.Set("short", PipeEditorLayout.ShouldUsePreviewSideTools(e.NewSize));
             Loaded += (_, _) => UpdateActions();
             ActualThemeVariantChanged += (_, _) => ApplyPalette();
@@ -186,7 +186,7 @@ namespace SteelsCAM.Pipe
             UpdateActions();
             try
             {
-                await transfer(drawing.Name, geometry, toCam).ConfigureAwait(false);
+                await transfer(drawing.Name, geometry, toCam).ConfigureAwait(true);
             }
             finally
             {

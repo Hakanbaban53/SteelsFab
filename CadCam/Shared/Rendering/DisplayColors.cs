@@ -125,12 +125,9 @@ namespace SteelsCAM.CadCam.Rendering
                 CommonEnums.eDrawingColorType.CutEdgeColor => CutEdgeColor,
                 CommonEnums.eDrawingColorType.NotCutEdgeColor => NotCutEdgeColor,
                 CommonEnums.eDrawingColorType.OriginPointColor => OriginPointColor,
-                CommonEnums.eDrawingColorType.DimensionColor => throw new NotImplementedException(),
-                CommonEnums.eDrawingColorType.UsedSheetPortion => throw new NotImplementedException(),
-                CommonEnums.eDrawingColorType.MicroJointShape => throw new NotImplementedException(),
-                CommonEnums.eDrawingColorType.LastCutEdge => throw new NotImplementedException(),
-                CommonEnums.eDrawingColorType.BevelSelectedObjectColor => throw new NotImplementedException(),
-                _ => DrawingColor,
+                CommonEnums.eDrawingColorType.DimensionColor or CommonEnums.eDrawingColorType.UsedSheetPortion
+                    or CommonEnums.eDrawingColorType.MicroJointShape or CommonEnums.eDrawingColorType.LastCutEdge
+                    or CommonEnums.eDrawingColorType.BevelSelectedObjectColor or _ => DrawingColor,
             };
         }
 

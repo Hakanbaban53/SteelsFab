@@ -25,7 +25,7 @@ namespace SteelsCAM.Printing.Utils
                 pageImage.Measure(pageSize);
                 pageImage.Arrange(pageBounds);
                 SKCanvas canvas = document.BeginPage((float)pageSize.Width, (float)pageSize.Height);
-                await DrawingContextHelper.RenderAsync(canvas, pageImage, pageBounds, new Vector(72, 72)).ConfigureAwait(false);
+                await DrawingContextHelper.RenderAsync(canvas, pageImage, pageBounds, new Vector(72, 72)).ConfigureAwait(true);
                 document.EndPage();
             }
             document.Close();

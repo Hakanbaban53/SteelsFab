@@ -36,7 +36,7 @@ namespace SteelsCAM.Printing.ViewModels
         /// <summary>Initializes the scale commands for the supplied view.</summary>
         public PrintControlViewModel(PrintControlView view) : base(view)
         {
-            ApplyFitToPaperCommand = new DelegateCommand(async () => await UpdatePreviewAsync(() => _fitToPaper = true).ConfigureAwait(false));
+            ApplyFitToPaperCommand = new DelegateCommand(async () => await UpdatePreviewAsync(() => _fitToPaper = true).ConfigureAwait(true));
             ApplyFitToScaleRatioCommand = new DelegateCommand(ExecuteFitToScaleRatio);
         }
 
@@ -104,7 +104,7 @@ namespace SteelsCAM.Printing.ViewModels
             {
                 _fitToPaper = false;
                 _scale = scale;
-            }).ConfigureAwait(false);
+            }).ConfigureAwait(true);
         }
 
         /// <summary>Parses a positive finite print scale using the supplied culture.</summary>

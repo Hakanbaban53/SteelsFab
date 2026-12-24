@@ -1452,12 +1452,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private async void OnNextClicked(object sender, RoutedEventArgs e)
         {
-            await NavigateOptions(forward: true).ConfigureAwait(false);
+            await NavigateOptions(forward: true).ConfigureAwait(true);
         }
 
         private async void OnBackClicked(object sender, RoutedEventArgs e)
         {
-            await NavigateOptions(forward: false).ConfigureAwait(false);
+            await NavigateOptions(forward: false).ConfigureAwait(true);
         }
 
         private async Task NavigateOptions(bool forward)
@@ -1471,7 +1471,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             try
             {
                 int selected = tabControl.SelectedIndex;
-                if (selected >= 0 && ((tabControl.Items[selected] == tabSheetSize && !await ValidateJobSheet().ConfigureAwait(false))
+                if (selected >= 0 && ((tabControl.Items[selected] == tabSheetSize && !await ValidateJobSheet().ConfigureAwait(true))
                     || (tabControl.Items[selected] == tabSheetMargins && !ValidateSheetMargins())))
                 {
                     return;
@@ -1511,7 +1511,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
 
                 tabSheetSize.IsSelected = true;
-                _ = await ShowOptionMessage($"{OptionText(key)} {OptionText("Required")}", CommonFunction.GetUIMessage("Warning"), MessageBoxIcon.Error).ConfigureAwait(false);
+                _ = await ShowOptionMessage($"{OptionText(key)} {OptionText("Required")}", CommonFunction.GetUIMessage("Warning"), MessageBoxIcon.Error).ConfigureAwait(true);
                 _ = picker.Focus();
                 return false;
             }
@@ -1523,7 +1523,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
 
                 tabSheetSize.IsSelected = true;
-                _ = await ShowOptionMessage(CommonFunction.GetUIMessage("INVALID_PROPERTY_VALUE_MESSAGE"), CommonFunction.GetUIMessage("Warning"), MessageBoxIcon.Warning).ConfigureAwait(false);
+                _ = await ShowOptionMessage(CommonFunction.GetUIMessage("INVALID_PROPERTY_VALUE_MESSAGE"), CommonFunction.GetUIMessage("Warning"), MessageBoxIcon.Warning).ConfigureAwait(true);
                 DialogHelper.ReportInvalidNumber(field);
                 return false;
             }
@@ -1595,12 +1595,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private async void OnBrowseExportDirectoryClicked(object? sender, RoutedEventArgs e)
         {
-            await BrowseSettingsDirectoryAsync(TxtExportDirectoryPath, "ExportDirectory", saveExportDirectory).ConfigureAwait(false);
+            await BrowseSettingsDirectoryAsync(TxtExportDirectoryPath, "ExportDirectory", saveExportDirectory).ConfigureAwait(true);
         }
 
         private async void OnBrowseNestDirectoryClicked(object? sender, RoutedEventArgs e)
         {
-            await BrowseSettingsDirectoryAsync(TxtNestFileLocation, "NestFileLocation", saveNestDirectory).ConfigureAwait(false);
+            await BrowseSettingsDirectoryAsync(TxtNestFileLocation, "NestFileLocation", saveNestDirectory).ConfigureAwait(true);
         }
 
         private async Task BrowseSettingsDirectoryAsync(SheetTextBox field, string titleKey, Action? save)
@@ -1609,7 +1609,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             string? path;
             if (TopLevel.GetTopLevel(this) is Window owner)
             {
-                path = await DialogHelper.SelectDirectoryAsync(owner, title, field.Text).ConfigureAwait(false);
+                path = await DialogHelper.SelectDirectoryAsync(owner, title, field.Text).ConfigureAwait(true);
             }
             else
             {
@@ -1619,7 +1619,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     return;
                 }
 
-                IReadOnlyList<IStorageFolder> folders = await storage.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = title }).ConfigureAwait(false);
+                IReadOnlyList<IStorageFolder> folders = await storage.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = title }).ConfigureAwait(true);
                 if (folders.Count == 0 || !this.IsAttachedToVisualTree())
                 {
                     return;
@@ -1772,7 +1772,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 if (bool_6)
                 {
                     object obj = OptionText("ThisWillCancelTheAutomaticKerfValueComingFromTheDatabase");
-                    MessageBoxResult dialogResult = await ShowOptionMessage(obj.ToString(), CustomResourceManager.GetUIMessage("Warning"), MessageBoxIcon.Warning).ConfigureAwait(false);
+                    MessageBoxResult dialogResult = await ShowOptionMessage(obj.ToString(), CustomResourceManager.GetUIMessage("Warning"), MessageBoxIcon.Warning).ConfigureAwait(true);
                     if (dialogResult == MessageBoxResult.Cancel)
                     {
                         ChkUseOffsetFromDatabase.IsCheckedChanged -= ChkUseOffsetFromDatabaseUnchecked;
@@ -1813,13 +1813,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             StockSheetInfo? selected;
             if (SelectJobStock != null)
             {
-                selected = await SelectJobStock().ConfigureAwait(false);
+                selected = await SelectJobStock().ConfigureAwait(true);
             }
             else if (TopLevel.GetTopLevel(this) is Window owner)
             {
                 FrmStockSheetSelection dialog = new();
                 DialogHelper.FitToWorkingArea(owner, dialog);
-                await dialog.ShowDialog(owner).ConfigureAwait(false);
+                await dialog.ShowDialog(owner).ConfigureAwait(true);
                 selected = dialog.Accepted ? dialog.SelectedStockSheetInfo : null;
             }
             else
@@ -1905,7 +1905,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             if (ImportJobSheet != null)
             {
-                await ImportJobSheet(TryImportJobSheet).ConfigureAwait(false);
+                await ImportJobSheet(TryImportJobSheet).ConfigureAwait(true);
                 return;
             }
             if (TopLevel.GetTopLevel(this) is not Window owner)
@@ -1915,10 +1915,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
             using OpenFileDialogWithPreview dialog = new(CommonEnums.FileExtension.DXF);
             DialogHelper.FitToWorkingArea(owner, dialog);
-            await dialog.ShowDialog(owner).ConfigureAwait(false);
+            await dialog.ShowDialog(owner).ConfigureAwait(true);
             if (dialog.SelectedFiles.Count > 0 && !TryImportJobSheet(dialog.SelectedFiles[0]))
             {
-                _ = await ShowOptionMessage(OptionText("FailedToAddDXFSheet"), OptionText("ImportDxf"), MessageBoxIcon.Warning).ConfigureAwait(false);
+                _ = await ShowOptionMessage(OptionText("FailedToAddDXFSheet"), OptionText("ImportDxf"), MessageBoxIcon.Warning).ConfigureAwait(true);
             }
         }
 
@@ -2213,7 +2213,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (bool_6)
             {
                 object obj = OptionText("ThisWillCancelAutomaticLeadInLeadOut");
-                MessageBoxResult dialogResult = await ShowOptionMessage(obj.ToString(), CustomResourceManager.GetUIMessage("Warning"), MessageBoxIcon.Warning).ConfigureAwait(false);
+                MessageBoxResult dialogResult = await ShowOptionMessage(obj.ToString(), CustomResourceManager.GetUIMessage("Warning"), MessageBoxIcon.Warning).ConfigureAwait(true);
                 if (dialogResult == MessageBoxResult.Cancel)
                 {
                     ChkManualLeadInput.IsCheckedChanged -= ChkManualLeadInputChecked;
@@ -2329,7 +2329,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             ItemCollection angles = LbIncrementTrackAngles.Items;
             if (angles.Contains(normalized))
             {
-                _ = await ShowOptionMessage(OptionText("AngleAlreadyPresent"), CommonFunction.GetUIMessage("INVALID"), MessageBoxIcon.Warning).ConfigureAwait(false);
+                _ = await ShowOptionMessage(OptionText("AngleAlreadyPresent"), CommonFunction.GetUIMessage("INVALID"), MessageBoxIcon.Warning).ConfigureAwait(true);
             }
             else
             {

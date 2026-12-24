@@ -81,7 +81,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 string title = CommonFunction.GetUIMessage("INVALID");
                 if (PresentWarning is { } present)
                 {
-                    await present(message, title).ConfigureAwait(false);
+                    await present(message, title).ConfigureAwait(true);
                 }
                 else
                 {

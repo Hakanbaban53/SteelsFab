@@ -59,7 +59,7 @@ namespace SteelsCAM.CadCam.Canvases
             LoopSettingForm form = new(settings);
             if (PresentLoopSettings != null)
             {
-                await PresentLoopSettings(form).ConfigureAwait(false);
+                await PresentLoopSettings(form).ConfigureAwait(true);
             }
             else
             {
@@ -102,13 +102,13 @@ namespace SteelsCAM.CadCam.Canvases
                 TopLevel.GetTopLevel(form) as Window);
             if (PresentDeleteBevelInput != null)
             {
-                await PresentDeleteBevelInput(form).ConfigureAwait(false);
+                await PresentDeleteBevelInput(form).ConfigureAwait(true);
             }
             else if (GetOwnerWindow() is { IsVisible: true } owner)
             {
                 FrmDeleteBevelInputDialog dialog = new(form);
                 DialogHelper.FitToWorkingArea(owner, dialog);
-                await dialog.ShowDialog(owner).ConfigureAwait(false);
+                await dialog.ShowDialog(owner).ConfigureAwait(true);
             }
             else
             {

@@ -86,10 +86,10 @@ namespace SteelsCAM.Printing.Utils
             {
                 using (SKDocument document = createDocument(path))
                 {
-                    await VectorPrintDocument.WriteAsync(document, layout, drawing).ConfigureAwait(false);
+                    await VectorPrintDocument.WriteAsync(document, layout, drawing).ConfigureAwait(true);
                 }
 
-                await submit(path).ConfigureAwait(false);
+                await submit(path).ConfigureAwait(true);
             }
             finally
             {

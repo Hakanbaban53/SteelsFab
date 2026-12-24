@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam
         {
             if (((Control)sender).FindAncestorOfType<DrawingInputForm>()?.SelectStock is { } select)
             {
-                await select().ConfigureAwait(false);
+                await select().ConfigureAwait(true);
             }
         }
 
@@ -82,7 +82,7 @@ namespace SteelsCAM.CadCam
         {
             if (((Control)sender).FindAncestorOfType<DrawingInputForm>()?.ImportSheet is { } import)
             {
-                await import().ConfigureAwait(false);
+                await import().ConfigureAwait(true);
             }
         }
 

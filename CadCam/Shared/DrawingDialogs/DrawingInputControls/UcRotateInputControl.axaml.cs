@@ -65,7 +65,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
         {
             if (enterAngleAsync is { } action)
             {
-                await action().ConfigureAwait(false);
+                await action().ConfigureAwait(true);
             }
         }
 

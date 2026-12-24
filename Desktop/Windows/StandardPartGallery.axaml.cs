@@ -63,7 +63,7 @@ namespace SteelsCAM.Desktop
             Window owner = (Window)TopLevel.GetTopLevel(view);
             FrmMessageBoxExtended dialog = new(message, title, buttons, icon);
             DialogHelper.FitToWorkingArea(owner, dialog);
-            await dialog.ShowDialog(owner).ConfigureAwait(false);
+            await dialog.ShowDialog(owner).ConfigureAwait(true);
         }
 
         internal Task ShowInWindow(Window owner)
@@ -95,7 +95,7 @@ namespace SteelsCAM.Desktop
             DialogHelper.ApplyDialogResources(window);
             subscribeToFinish(window.Close);
             DialogHelper.FitToWorkingArea(owner, window);
-            await window.ShowDialog(owner).ConfigureAwait(false);
+            await window.ShowDialog(owner).ConfigureAwait(true);
         }
 
         private void LoadCards()
@@ -156,7 +156,7 @@ namespace SteelsCAM.Desktop
         {
             UcStandardPartInfo card = (UcStandardPartInfo)sender;
             _ = card.Focus(NavigationMethod.Pointer);
-            await EditPart(card).ConfigureAwait(false);
+            await EditPart(card).ConfigureAwait(true);
         }
 
         private async void CardKeyDown(object sender, KeyEventArgs e)
@@ -167,7 +167,7 @@ namespace SteelsCAM.Desktop
             }
 
             e.Handled = true;
-            await EditPart((UcStandardPartInfo)sender).ConfigureAwait(false);
+            await EditPart((UcStandardPartInfo)sender).ConfigureAwait(true);
         }
 
         private async Task EditPart(UcStandardPartInfo card)
@@ -189,10 +189,10 @@ namespace SteelsCAM.Desktop
             try
             {
                 editor = new AddStandardPart(card.FilePath) { ShowMessage = PresentMessage };
-                await PresentEditor(editor).ConfigureAwait(false);
+                await PresentEditor(editor).ConfigureAwait(true);
                 if (editor.AddedPartPath is { } path && this.IsAttachedToVisualTree())
                 {
-                    await AddPart(path).ConfigureAwait(false);
+                    await AddPart(path).ConfigureAwait(true);
                     submitted = true;
                 }
             }
@@ -230,7 +230,7 @@ namespace SteelsCAM.Desktop
                     {
                         await PresentMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"),
                             CommonFunction.GetUIMessage("Offset_Failure_Warning"), MessageBoxButtons.Ok,
-                            MessageBoxIcon.None).ConfigureAwait(false);
+                            MessageBoxIcon.None).ConfigureAwait(true);
                         return;
                     }
                     offset.Data = path;

@@ -515,7 +515,7 @@ namespace SteelsCAM.Desktop
 
         private async void btnConsumableCosts_Click(object sender, RoutedEventArgs e)
         {
-            await PresentConsumableCosts().ConfigureAwait(false);
+            await PresentConsumableCosts().ConfigureAwait(true);
         }
     }
 

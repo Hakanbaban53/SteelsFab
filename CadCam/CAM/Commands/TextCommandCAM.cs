@@ -124,7 +124,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 textToolInputData.YLocation = num2;
                 textToolInputData.IsPickLocationPoint = false;
                 InputParam = textToolInputData;
-                if (!await EditTextSettings(InputParam).ConfigureAwait(false))
+                if (!await EditTextSettings(InputParam).ConfigureAwait(true))
                 {
                     return;
                 }
@@ -132,7 +132,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     if (TextMarkCommandType == TextMarkType.OnPart)
                     {
-                        await MarkPart().ConfigureAwait(false);
+                        await MarkPart().ConfigureAwait(true);
                     }
                     else
                     {
@@ -168,7 +168,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
             Method16();
-            if (!await EditTextSettings(InputParam).ConfigureAwait(false))
+            if (!await EditTextSettings(InputParam).ConfigureAwait(true))
             {
                 return;
             }
@@ -176,7 +176,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 if (!((TextToolInputData)InputParam).IsPickLocationPoint)
                 {
-                    await MarkPart().ConfigureAwait(false);
+                    await MarkPart().ConfigureAwait(true);
                     CurrentCanvas.SetCommand(new SelectCommand());
                 }
             }
@@ -204,7 +204,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             MarkingFailtype markingFailtype_ = MarkingFailtype.None;
             List<CloseShapeTool> list_ = [];
             UnitPoint unitPoint_ = new(textToolInputData.XLocation, textToolInputData.YLocation);
-            CommonEnums.ApplyOperationMode mode = await ((CamCanvas)CurrentCanvas).SelectPartScope(ApplyOperationMode).ConfigureAwait(false);
+            CommonEnums.ApplyOperationMode mode = await ((CamCanvas)CurrentCanvas).SelectPartScope(ApplyOperationMode).ConfigureAwait(true);
             if (mode == CommonEnums.ApplyOperationMode.Cancel)
             {
                 return;
@@ -594,7 +594,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private async Task<bool> EditTextSettings(object input)
         {
-            if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.TextSettings, input).ConfigureAwait(false))
+            if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.TextSettings, input).ConfigureAwait(true))
             {
                 CurrentCanvas.SetCommand(new SelectCommand());
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Select);
