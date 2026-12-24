@@ -231,7 +231,11 @@ namespace SteelsCAM.CadCam.Rendering
         private void ReleaseFrameBuffers()
         {
             OnFrameBuffersReleased?.Invoke(CanvasRenderTarget);
-            CanvasRenderTarget.DisplayBrush?.DisplayColor.PartFillBrushes.Clear();
+            if (CanvasRenderTarget.HasDisplayBrush)
+            {
+                CanvasRenderTarget.DisplayBrush.DisplayColor.PartFillBrushes.Clear();
+            }
+
             LayerBitmaps.Method_0();
             PanImage?.Dispose();
             PanImage = null;

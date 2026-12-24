@@ -1,6 +1,7 @@
 using RectangleF = System.Drawing.RectangleF;
 using Vector2 = System.Numerics.Vector2;
 using System;
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -171,7 +172,8 @@ namespace SteelsCAM.CadCam.Rendering
             Loaded += DrawingCanvasControl_Loaded;
         }
 
-        internal BusyIndicatorManager ProgressOverlay { get; private set; }
+        private BusyIndicatorManager? progressOverlay;
+        internal BusyIndicatorManager ProgressOverlay => progressOverlay ?? throw new UnreachableException("ProgressOverlay has no value.");
         private UcCursorImage? cursorOverlay;
         private UcCursorToolTip? cursorToolTipOverlay;
         private bool cursorToolTipUpdateQueued;
@@ -184,7 +186,7 @@ namespace SteelsCAM.CadCam.Rendering
         {
             ArgumentNullException.ThrowIfNull(host);
             host.Child = CanvasD2D;
-            ProgressOverlay = progressOverlay;
+            this.progressOverlay = progressOverlay;
             ProgressOverlay.BusyChanged += (_, _) => host.IsEnabled = !ProgressOverlay.IsBusy;
         }
 
@@ -466,7 +468,7 @@ namespace SteelsCAM.CadCam.Rendering
             {
                 return false;
             }
-            if (CanvasD2D.CanvasRenderTarget.DisplayBrush == null)
+            if (!CanvasD2D.CanvasRenderTarget.HasDisplayBrush)
             {
                 InitializeDisplayBrushes(CurrentCanvas.ConfigurationSettings);
             }
@@ -475,7 +477,7 @@ namespace SteelsCAM.CadCam.Rendering
 
         protected void DrawFallbackFrame(CanvasRenderTarget target)
         {
-            if (target?.DisplayBrush == null || !target.IsReady)
+            if (target?.HasDisplayBrush != true || !target.IsReady)
             {
                 return;
             }
