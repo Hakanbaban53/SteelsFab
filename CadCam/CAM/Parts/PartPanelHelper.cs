@@ -257,10 +257,10 @@ namespace SteelsCAM.CadCam
             return connectedPartInfo;
         }
 
-        public static CommonCutPartInfo CreateCommonCutPart(CAMShapeTool camshapeTool0, IReadOnlyList<object> list0, List<CommonCutType> list1, CamCanvas wpfcamCanvas0)
+        public static CommonCutPartInfo CreateCommonCutPart(CAMShapeTool camshapeTool0, IReadOnlyList<object?> list0, List<CommonCutType> list1, CamCanvas wpfcamCanvas0)
         {
             Dictionary<IPartInfo, int> dictionary = [];
-            foreach (string item in list0.Cast<string>())
+            foreach (string? item in list0.Cast<string?>())
             {
                 IPartInfo? partInfoFromData = GetPartInfoFromData(item, wpfcamCanvas0);
                 if (partInfoFromData != null)

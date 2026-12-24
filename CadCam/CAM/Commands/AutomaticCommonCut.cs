@@ -12,6 +12,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class AutomaticCommonCut : BaseCommand
     {
+        private List<CommonCutType>? commonCutTypes;
+
         [field: CompilerGenerated]
         public CommonEnums.CommonCutType SelectedCommonCutType
         {
@@ -36,12 +38,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
             set;
         }
 
-        [field: CompilerGenerated]
         public List<CommonCutType> CommonCutTypes
         {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
+            get => commonCutTypes ?? throw new UnreachableException("CommonCutTypes has no value."); set => commonCutTypes = value;
         }
 
         public override void Execute()
