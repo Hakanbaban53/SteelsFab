@@ -233,7 +233,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             bool flag = !closeShapeTool_1.IsOuterShape;
             try
             {
-                BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = new(newLeadPointInput, flag, bool1: false);
+                BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = new(newLeadPointInput, flag);
                 if (leadPoint is not null and BevelCloseShapeLeadPoint)
                 {
                     _ = toolPath.Remove(leadPoint);

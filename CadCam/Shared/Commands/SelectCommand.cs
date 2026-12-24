@@ -49,12 +49,6 @@ namespace SteelsCAM.CadCam.Shared.Commands
             ParentCommand = null;
         }
 
-        public SelectCommand(CommonCanvas wpfcommonCanvas2)
-        {
-            CurrentOperationStatus = CommandEnums.CommandStatus.Select;
-            CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Select;
-        }
-
         public override void Execute()
         {
             if (CanExecute())
@@ -166,7 +160,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 {
                     IDrawObject drawObject = CurrentCanvas.DataModel.SelectedObjects.First();
                     string_ = string.Empty;
-                    empty = (drawObject.ObjectType != CommonEnums.eShape.PolyLine) ? drawObject.GetInfoAsString() : ((PolyLineTool)drawObject).GetInfoAsString(bool0: false);
+                    empty = (drawObject.ObjectType != CommonEnums.eShape.PolyLine) ? drawObject.GetInfoAsString() : ((PolyLineTool)drawObject).GetPointInfoAsString();
                 }
             }
             CurrentCanvas.SetStatusBarMessage(string_, empty);
@@ -715,6 +709,5 @@ namespace SteelsCAM.CadCam.Shared.Commands
             }
             return null;
         }
-
     }
 }

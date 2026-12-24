@@ -15,7 +15,7 @@ namespace SteelsCAM.Tests
         public void QuickFitAlgorithmsRejectNullInputs()
         {
             CamCanvas canvas = new();
-            using NestingTaskContext context = new(TaskScheduler.Default);
+            using NestingTaskContext context = new();
             MultiSheetQuickFitNestingAlgorithm multiSheet = new();
             PipeQuickFitNestingAlgorithm pipe = new();
 

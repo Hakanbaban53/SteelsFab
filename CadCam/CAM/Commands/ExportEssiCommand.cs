@@ -1864,7 +1864,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     IBevel contourBevel = EssiHelper.RequireBevel(leadPoint2.DrawObjects[0]);
                     double sheetThicknessBasedOnCurrentCuttingSequence17 = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(contourBevel, bevelCuttingType, list_);
                     double double_11 = bevelCuttingType == BevelCuttingType.Bottom ? contourBevel.BottomAngle : contourBevel.TopAngle;
-                    double_4 = BevelOffset.GetBevelCuttingSpeed(double_11, sheetThicknessBasedOnCurrentCuttingSequence17, configuration);
+                    double_4 = BevelOffset.GetBevelCuttingSpeed(double_11, sheetThicknessBasedOnCurrentCuttingSequence17);
                     Smethod12(double_3, double_4, ref stringBuilder_);
                     if (double_4 > 0.0)
                     {
@@ -2025,7 +2025,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                 if (drawObject9.ShapeParam.HasBevel())
                                 {
                                     sheetThicknessBasedOnCurrentCuttingSequence17 = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(drawObject9.ShapeParam.Bevel, bevelCuttingType, list_);
-                                    double_4 = BevelOffset.GetBevelCuttingSpeed(double_14, sheetThicknessBasedOnCurrentCuttingSequence17, configuration);
+                                    double_4 = BevelOffset.GetBevelCuttingSpeed(double_14, sheetThicknessBasedOnCurrentCuttingSequence17);
                                     Smethod12(double_3, double_4, ref stringBuilder_2);
                                     if (double_4 > 0.0)
                                     {
@@ -2063,7 +2063,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                                 if (drawObject9.ShapeParam.HasBevel())
                                                 {
                                                     sheetThicknessBasedOnCurrentCuttingSequence17 = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(drawObject9.ShapeParam.Bevel, bevelCuttingType, list_);
-                                                    double_4 = BevelOffset.GetBevelCuttingSpeed(double_14, sheetThicknessBasedOnCurrentCuttingSequence17, configuration);
+                                                    double_4 = BevelOffset.GetBevelCuttingSpeed(double_14, sheetThicknessBasedOnCurrentCuttingSequence17);
                                                     Smethod12(double_3, double_4, ref stringBuilder_2);
                                                     if (double_4 > 0.0)
                                                     {
@@ -2098,7 +2098,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                         if (drawObject9.ShapeParam.HasBevel())
                                         {
                                             sheetThicknessBasedOnCurrentCuttingSequence17 = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(drawObject9.ShapeParam.Bevel, bevelCuttingType, list_);
-                                            double_4 = BevelOffset.GetBevelCuttingSpeed(double_14, sheetThicknessBasedOnCurrentCuttingSequence17, configuration);
+                                            double_4 = BevelOffset.GetBevelCuttingSpeed(double_14, sheetThicknessBasedOnCurrentCuttingSequence17);
                                             Smethod12(double_3, double_4, ref stringBuilder_2);
                                             if (double_4 > 0.0)
                                             {
@@ -2177,7 +2177,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                                 if (drawObject9.ShapeParam.HasBevel())
                                                 {
                                                     sheetThicknessBasedOnCurrentCuttingSequence17 = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(drawObject9.ShapeParam.Bevel, bevelCuttingType, list_);
-                                                    double_4 = BevelOffset.GetBevelCuttingSpeed(double_14, sheetThicknessBasedOnCurrentCuttingSequence17, configuration);
+                                                    double_4 = BevelOffset.GetBevelCuttingSpeed(double_14, sheetThicknessBasedOnCurrentCuttingSequence17);
                                                     Smethod12(double_3, double_4, ref stringBuilder_2);
                                                     if (double_4 > 0.0)
                                                     {
@@ -2212,7 +2212,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                         if (drawObject9.ShapeParam.HasBevel())
                                         {
                                             sheetThicknessBasedOnCurrentCuttingSequence17 = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(drawObject9.ShapeParam.Bevel, bevelCuttingType, list_);
-                                            double_4 = BevelOffset.GetBevelCuttingSpeed(double_14, sheetThicknessBasedOnCurrentCuttingSequence17, configuration);
+                                            double_4 = BevelOffset.GetBevelCuttingSpeed(double_14, sheetThicknessBasedOnCurrentCuttingSequence17);
                                             Smethod12(double_3, double_4, ref stringBuilder_2);
                                             if (double_4 > 0.0)
                                             {
@@ -2294,7 +2294,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             if (drawObject9.ShapeParam.HasBevel())
                             {
                                 sheetThicknessBasedOnCurrentCuttingSequence17 = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(drawObject9.ShapeParam.Bevel, bevelCuttingType, list_);
-                                double_4 = BevelOffset.GetBevelCuttingSpeed(double_14, sheetThicknessBasedOnCurrentCuttingSequence17, configuration);
+                                double_4 = BevelOffset.GetBevelCuttingSpeed(double_14, sheetThicknessBasedOnCurrentCuttingSequence17);
                                 Smethod12(double_3, double_4, ref stringBuilder_2);
                                 if (double_4 > 0.0)
                                 {
@@ -2316,7 +2316,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             if (drawObject9.ShapeParam.HasBevel())
                             {
                                 sheetThicknessBasedOnCurrentCuttingSequence17 = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(drawObject9.ShapeParam.Bevel, bevelCuttingType, list_);
-                                double_4 = BevelOffset.GetBevelCuttingSpeed(double_14, sheetThicknessBasedOnCurrentCuttingSequence17, configuration);
+                                double_4 = BevelOffset.GetBevelCuttingSpeed(double_14, sheetThicknessBasedOnCurrentCuttingSequence17);
                                 Smethod12(double_3, double_4, ref stringBuilder_2);
                                 if (double_4 > 0.0)
                                 {

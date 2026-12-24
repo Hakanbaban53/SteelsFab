@@ -44,7 +44,7 @@ namespace SteelsCAM.Tests
                 CAMShapeTool part = new([.. Square(side)]) { Data = Path.Combine(Path.GetTempPath(), "part.dxf") };
                 AddPart parts = new(canvas, []) { NestingType = CommonEnums.NestingAlgorithm.QuickFitAutoNesting };
                 parts.LstCAMShapes = [.. Enumerable.Range(0, 3).Select(_ => (CAMShapeTool)part.Clone())];
-                parts.lstNestingShapeGroup.Add(new(part, 3, 2, new RectangleF(0, 0, 490, 290)));
+                parts.lstNestingShapeGroup.Add(new(part, 3));
                 _ = typeof(MainWorkspace).GetMethod("method_54", Hidden)!.Invoke(workspace, [parts]);
                 object statusBar = typeof(MainWorkspace).GetField("drawingStatusBar", Hidden)!.GetValue(workspace)!;
                 TextBlock status = (TextBlock)statusBar.GetType().GetField("lblOperationStatus", Hidden)!.GetValue(statusBar)!;

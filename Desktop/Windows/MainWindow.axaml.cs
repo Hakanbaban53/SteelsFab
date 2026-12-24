@@ -1326,7 +1326,7 @@ namespace SteelsCAM.Desktop
             CorrectContourCommand correctContourCommand2 = correctContourCommand;
             TaskScheduler taskScheduler_ = TaskScheduler.FromCurrentSynchronizationContext();
             method_326();
-            nestingTaskContext_0 = new NestingTaskContext(taskScheduler_);
+            nestingTaskContext_0 = new NestingTaskContext();
             nestingTaskContext_0.NestingProgressChanged += (double_5, string_1, string_2) =>
             {
                 if (!string.IsNullOrEmpty(string_1))
@@ -1445,7 +1445,7 @@ namespace SteelsCAM.Desktop
                     {
                         TaskScheduler taskScheduler_2 = TaskScheduler.FromCurrentSynchronizationContext();
                         method_326();
-                        nestingTaskContext_0 = new NestingTaskContext(taskScheduler_2);
+                        nestingTaskContext_0 = new NestingTaskContext();
                         nestingTaskContext_0.NestingProgressChanged += (double_5, string_1, string_2) =>
                         {
                             ibusyIndicator_0.SetProgress((int)double_5);
@@ -1497,7 +1497,7 @@ namespace SteelsCAM.Desktop
                     {
                         TaskScheduler taskScheduler_ = TaskScheduler.FromCurrentSynchronizationContext();
                         method_326();
-                        nestingTaskContext_0 = new NestingTaskContext(taskScheduler_);
+                        nestingTaskContext_0 = new NestingTaskContext();
                         nestingTaskContext_0.NestingProgressChanged += (double_5, string_1, string_2) =>
                         {
                             ibusyIndicator_0.SetProgress((int)double_5);
@@ -2643,7 +2643,7 @@ namespace SteelsCAM.Desktop
             Stopwatch stopwatch = new();
             TaskScheduler taskScheduler_ = TaskScheduler.FromCurrentSynchronizationContext();
             method_326();
-            nestingTaskContext_0 = new NestingTaskContext(taskScheduler_);
+            nestingTaskContext_0 = new NestingTaskContext();
             nestingTaskContext_0.NestingProgressChanged += method_56;
             nestingTaskContext_0.NestingCompleted += method_58;
             nestingTaskContext_0.NestingErrorOccured += method_55;
@@ -2954,7 +2954,7 @@ namespace SteelsCAM.Desktop
                         method_326();
                     });
                     Stopwatch stopwatch = new();
-                    nestingTaskContext_0 = new NestingTaskContext(taskScheduler_0);
+                    nestingTaskContext_0 = new NestingTaskContext();
                     nestingTaskContext_0.NestingProgressChanged += method_56;
                     nestingTaskContext_0.NestingCompleted += method_64;
                     nestingTaskContext_0.NestingErrorOccured += method_55;
@@ -4138,7 +4138,7 @@ namespace SteelsCAM.Desktop
                 int num = ((IPartInfo)item3).RemainingParts / 2;
                 CAMShapeTool commonCutShape = automaticCommonCut2.CommonCutShape;
                 NestingHelper.AddRotationsToRealShapes(commonCutShape);
-                NestingShapeGroup item = new(commonCutShape, num, distanceBetweenShapes, new RectangleF(0.0, 0.0, sheetWidth, sheetHeight));
+                NestingShapeGroup item = new(commonCutShape, num);
                 list.Add(item);
                 for (int i = 0; i < num; i++)
                 {
@@ -4189,7 +4189,7 @@ namespace SteelsCAM.Desktop
                 Stopwatch stopwatch = new();
                 TaskScheduler taskScheduler_ = TaskScheduler.FromCurrentSynchronizationContext();
                 method_326();
-                nestingTaskContext_0 = new NestingTaskContext(taskScheduler_);
+                nestingTaskContext_0 = new NestingTaskContext();
                 nestingTaskContext_0.NestingProgressChanged += method_56;
                 nestingTaskContext_0.NestingCompleted += method_65;
                 nestingTaskContext_0.NestingErrorOccured += method_55;
@@ -4248,7 +4248,7 @@ namespace SteelsCAM.Desktop
             method_1(connectPartsAutomaticallyCommand2);
             TaskScheduler taskScheduler_ = TaskScheduler.FromCurrentSynchronizationContext();
             method_326();
-            nestingTaskContext_0 = new NestingTaskContext(taskScheduler_);
+            nestingTaskContext_0 = new NestingTaskContext();
             nestingTaskContext_0.NestingProgressChanged += method_56;
             nestingTaskContext_0.NestingCompleted += nestingCompletedEventArgument_0 =>
             {
@@ -6856,7 +6856,7 @@ namespace SteelsCAM.Desktop
 
         private void method_279(CommonEnums.eCommandType eCommandType_0, CommandEnums.CommandStatusExtended commandStatusExtended_0 = CommandEnums.CommandStatusExtended.Step1)
         {
-            ucDrawingInputControlBase_0 = DrawingInputControlHelper.GetOtherInputControl(eCommandType_0, commandStatusExtended_0);
+            ucDrawingInputControlBase_0 = DrawingInputControlHelper.GetOtherInputControl(eCommandType_0);
             method_281();
         }
 

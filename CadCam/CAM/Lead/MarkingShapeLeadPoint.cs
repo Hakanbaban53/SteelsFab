@@ -38,7 +38,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             Method5(leadPointInput0);
         }
 
-        public MarkingShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool bool0)
+        public MarkingShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool _)
         {
             SetManualCuttingDirectionSettings(updateLeadPointInput0);
             updateLeadPointInput0.MousePoint = updateLeadPointInput0.RequireOldLeadPoint().LiloPointOnShape;
@@ -92,9 +92,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             DrawObjects = updateLeadPointInput_0.RequireOldLeadPoint().DrawObjects;
             CamShape = targetCamShape;
             OriginalDrawObject = originalDrawObject;
-            UnitPoint unitPoint_ = UnitPoint.Empty;
+
             Configuration configuration_ = updateLeadPointInput_0.Configuration;
-            unitPoint_ = updateLeadPointInput_0.MousePoint;
+            UnitPoint unitPoint_ = updateLeadPointInput_0.MousePoint;
             SetManualCuttingDirectionSettings(updateLeadPointInput_0);
             LeadCuttingDirection.SetDirection((LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CW) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW);
             if (!Method8(unitPoint_, this, configuration_))

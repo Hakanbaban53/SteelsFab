@@ -382,7 +382,7 @@ namespace SteelsCAM.Desktop
                     NestingHelper.AddRotationsToRealShapes(cAMShapeTool);
                     if (automatic)
                     {
-                        NestingShapeGroup item = new(cAMShapeTool, item3.Quantity, double_0, new RectangleF(0.0, 0.0, double_3, double_2));
+                        NestingShapeGroup item = new(cAMShapeTool, item3.Quantity);
                         lstNestingShapeGroup.Add(item);
                     }
                     else

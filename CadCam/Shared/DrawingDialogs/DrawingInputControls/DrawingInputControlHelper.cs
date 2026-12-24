@@ -53,9 +53,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
             };
         }
 
-        public static UcDrawingInputControlBase? GetOtherInputControl(CommonEnums.eCommandType eCommandType0, CommandEnums.CommandStatusExtended commandStatusExtended0)
+        public static UcDrawingInputControlBase? GetOtherInputControl(CommonEnums.eCommandType eCommandType0)
         {
-            return Smethod2(eCommandType0, commandStatusExtended0);
+            return Smethod2(eCommandType0);
         }
 
         public static UcDrawingPropertyInputControlBase? GetPropertyInputControl(CommonEnums.eShape drawingObjectType, IShapeParameter drawingObjectParameter)
@@ -82,7 +82,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
                 CommonEnums.eShape.Oval => new UcDrawSlotInputControl(commandStatusExtended_0),
                 CommonEnums.eShape.RadiusSlot => new UcDrawRadiusSlotInputControl(commandStatusExtended_0),
                 CommonEnums.eShape.Spline => new UcDrawSplineInputControl(commandStatusExtended_0),
-                CommonEnums.eShape.Line => new UcDrawLineInputControl(commandStatusExtended_0),
+                CommonEnums.eShape.Line => new UcDrawLineInputControl(),
                 CommonEnums.eShape.Circle => new UcDrawCircleInputControl(commandStatusExtended_0),
                 CommonEnums.eShape.Arc => new UcDrawArcInputControl(commandStatusExtended_0),
                 CommonEnums.eShape.Rectangle => new UcDrawRectangleInputControl(commandStatusExtended_0),
@@ -173,12 +173,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
             };
         }
 
-        private static UcDrawingInputControlBase? Smethod2(CommonEnums.eCommandType eCommandType_0, CommandEnums.CommandStatusExtended commandStatusExtended_0)
+        private static UcDrawingInputControlBase? Smethod2(CommonEnums.eCommandType eCommandType_0)
         {
             return eCommandType_0 switch
             {
-                CommonEnums.eCommandType.Rotate => new UcRotateInputControl(commandStatusExtended_0),
-                CommonEnums.eCommandType.Move or CommonEnums.eCommandType.Copy => new UcMoveCopyInputControl(commandStatusExtended_0),
+                CommonEnums.eCommandType.Rotate => new UcRotateInputControl(),
+                CommonEnums.eCommandType.Move or CommonEnums.eCommandType.Copy => new UcMoveCopyInputControl(),
                 CommonEnums.eCommandType.None => throw new System.NotImplementedException(),
                 CommonEnums.eCommandType.Select => throw new System.NotImplementedException(),
                 CommonEnums.eCommandType.Pan => throw new System.NotImplementedException(),

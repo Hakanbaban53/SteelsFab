@@ -256,7 +256,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (flag2)
                 {
                     ArgumentNullException.ThrowIfNull(closeShapeTool0);
-                    if (!(flag5 = closeShapeTool0.IsLeadPointValid(leadPoint0.LeadInPoint, leadPoint0.IsOuterLead, bool1: true)))
+                    if (!(flag5 = closeShapeTool0.IsLeadPointValid(leadPoint0.LeadInPoint, leadPoint0.IsOuterLead)))
                     {
                         return false;
                     }
@@ -265,7 +265,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     flag5 = true;
                 }
-                if (flag5 && flag && !(flag5 = closeShapeTool0.IsLeadPointValid(leadPoint0.LeadOutPoint, leadPoint0.IsOuterLead, bool1: true)))
+                if (flag5 && flag && !(flag5 = closeShapeTool0.IsLeadPointValid(leadPoint0.LeadOutPoint, leadPoint0.IsOuterLead)))
                 {
                     return false;
                 }
@@ -274,7 +274,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 if (flag4)
                 {
-                    if (!(flag5 = closeShapeTool0.IsLeadPointValid(leadPoint0.LeadInPoint, leadPoint0.IsOuterLead, bool1: true)))
+                    if (!(flag5 = closeShapeTool0.IsLeadPointValid(leadPoint0.LeadInPoint, leadPoint0.IsOuterLead)))
                     {
                         return false;
                     }
@@ -283,7 +283,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     flag5 = true;
                 }
-                if (flag5 && flag3 && !(flag5 = closeShapeTool0.IsLeadPointValid(leadPoint0.LeadOutPoint, leadPoint0.IsOuterLead, bool1: true)))
+                if (flag5 && flag3 && !(flag5 = closeShapeTool0.IsLeadPointValid(leadPoint0.LeadOutPoint, leadPoint0.IsOuterLead)))
                 {
                     return false;
                 }

@@ -387,7 +387,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return Smethod48(updateLeadPointInput =>
                 {
-                    LeadPoint? leadPoint = (!bool_0) ? new OuterCloseShapeLeadPoint(updateLeadPointInput, double_0, bool0: true) : ((CloseShapeLeadPoint)new InnerCloseShapeLeadPoint(updateLeadPointInput, bool0: true));
+                    LeadPoint? leadPoint = (!bool_0) ? new OuterCloseShapeLeadPoint(updateLeadPointInput, double_0, true) : ((CloseShapeLeadPoint)new InnerCloseShapeLeadPoint(updateLeadPointInput, bool0: true));
                     if (leadPoint != null && !((!updateLeadPointInput.IsValid) ?? false))
                     {
                         leadPoint.SetLeadObject();

@@ -398,7 +398,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return -1.0;
         }
 
-        public static double GetBevelCuttingSpeed(double double0, double double1, Configuration configuration0)
+        public static double GetBevelCuttingSpeed(double double0, double double1)
         {
             Smethod5();
             if (MaterialThicknessDetails != null && MaterialThicknessDetails.Rows.Count != 0)

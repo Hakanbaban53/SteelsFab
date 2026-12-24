@@ -95,7 +95,7 @@ namespace SteelsCAM.CadCam
                         result /= 2.0;
                         ArgumentNullException.ThrowIfNull(config);
                         num5 = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(this, bevelCuttingType, config.BevelSetting);
-                        cuttingSpeed = BevelOffset.GetBevelCuttingSpeed(TopAngle, num5, config);
+                        cuttingSpeed = BevelOffset.GetBevelCuttingSpeed(TopAngle, num5);
                         break;
                     }
                 case BevelCuttingType.Bottom:
@@ -118,7 +118,7 @@ namespace SteelsCAM.CadCam
                         result -= cuttingOffset;
                         result /= 2.0;
                         num5 = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(this, bevelCuttingType, config.BevelSetting);
-                        cuttingSpeed = BevelOffset.GetBevelCuttingSpeed(BottomAngle, num5, config);
+                        cuttingSpeed = BevelOffset.GetBevelCuttingSpeed(BottomAngle, num5);
                         break;
                     }
                 default:

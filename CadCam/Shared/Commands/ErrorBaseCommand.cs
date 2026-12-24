@@ -689,7 +689,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                     {
                         if (num3 == 0)
                         {
-                            flag = Method15(double_4, double_5, intersectionData.TargetQuadrantDrawingObject, intersectionData.IntersectingQuadrantDrawingObject, intersectionData.TargetQuadrantDrawingObject.DetectErrorData.PolyPointsToCheck);
+                            flag = Method15(double_4, intersectionData.TargetQuadrantDrawingObject, intersectionData.IntersectingQuadrantDrawingObject, intersectionData.TargetQuadrantDrawingObject.DetectErrorData.PolyPointsToCheck);
                         }
                         if (!flag)
                         {
@@ -929,10 +929,10 @@ namespace SteelsCAM.CadCam.Shared.Commands
             }
         }
 
-        private bool Method15(double double_2, double double_3, QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1, List<UnitPoint> list_0)
+        private bool Method15(double double_2, QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1, List<UnitPoint> list_0)
         {
             _ = new List<ErrorTool>();
-            double_3 = 0.001 * CommonConstants.MMScan;
+            double double_3 = 0.001 * CommonConstants.MMScan;
             if (quadrantDrawingObject_0.ObjectType == CommonEnums.eShape.Curve)
             {
                 double_3 = 0.1 * CommonConstants.MMScan;

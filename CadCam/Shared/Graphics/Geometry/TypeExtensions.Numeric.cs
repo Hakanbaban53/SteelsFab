@@ -11,11 +11,6 @@ namespace SteelsCAM.CadCam
             return double.IsPositiveInfinity(double1);
         }
 
-        public static double Null(this double double1)
-        {
-            return double.PositiveInfinity;
-        }
-
         public static bool EqualsInPrecision4Rounded(this double double1, double double2)
         {
             return Math.Round(double1).AngleEqualsInPrecision4(Math.Round(double2));

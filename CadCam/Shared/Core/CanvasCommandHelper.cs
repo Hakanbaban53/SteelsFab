@@ -402,7 +402,7 @@ namespace SteelsCAM.CadCam
                 }
                 else
                 {
-                    ManualNestingMovingCamShapeData.Offset += Method3(ref list_6, unitPoint, rectangleLight);
+                    ManualNestingMovingCamShapeData.Offset += Method3(ref list_6, rectangleLight);
                 }
                 return true;
             }
@@ -442,12 +442,12 @@ namespace SteelsCAM.CadCam
             return result;
         }
 
-        private UnitPoint Method3(ref List<CAMShapeTool> list_9, UnitPoint unitPoint_3, RectangleLight rectangleLight_0)
+        private UnitPoint Method3(ref List<CAMShapeTool> list_9, RectangleLight rectangleLight_0)
         {
             UnitPoint unitPoint = new(0.0, 0.0);
-            unitPoint += Method26(ref list_9, unitPoint_3, rectangleLight_0, 0);
-            unitPoint += Method26(ref list_9, unitPoint_3, rectangleLight_0, 1);
-            return unitPoint + Method26(ref list_9, unitPoint_3, rectangleLight_0, 2);
+            unitPoint += Method26(ref list_9, rectangleLight_0, 0);
+            unitPoint += Method26(ref list_9, rectangleLight_0, 1);
+            return unitPoint + Method26(ref list_9, rectangleLight_0, 2);
         }
 
         private void Method5(CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_9, RectangleLight rectangleLight_0)
@@ -1711,11 +1711,11 @@ namespace SteelsCAM.CadCam
             ManualNestingMovingCamShapeData.Offset += unitPoint2;
         }
 
-        private UnitPoint Method26(ref List<CAMShapeTool> list_9, UnitPoint unitPoint_3, RectangleLight rectangleLight_0, int int_0)
+        private UnitPoint Method26(ref List<CAMShapeTool> list_9, RectangleLight rectangleLight_0, int int_0)
         {
             RectangleF boundingRectangleIncludingBevel = RectangleHelper.GetBoundingRectangleIncludingBevel(list_9);
             RectangleF boundingRectangleIncludingBevel2 = RectangleHelper.GetBoundingRectangleIncludingBevel(ShadowCopyOfCAMShapes);
-            unitPoint_3 = new UnitPoint(boundingRectangleIncludingBevel2.Left - boundingRectangleIncludingBevel.Left, boundingRectangleIncludingBevel2.Top - boundingRectangleIncludingBevel.Top);
+            UnitPoint unitPoint_3 = new UnitPoint(boundingRectangleIncludingBevel2.Left - boundingRectangleIncludingBevel.Left, boundingRectangleIncludingBevel2.Top - boundingRectangleIncludingBevel.Top);
             UnitPoint unitPoint = unitPoint_3;
             UnitPoint result = new(0.0, 0.0);
             switch (int_0)

@@ -13,11 +13,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
     {
         private Func<Task>? enterAngleAsync;
 
-        public UcRotateInputControl() : this(CommandEnums.CommandStatusExtended.Step1)
-        {
-        }
-
-        public UcRotateInputControl(CommandEnums.CommandStatusExtended commandStatusExtended0)
+        public UcRotateInputControl()
         {
             InitializeComponent();
             SetLanguangeDictionary();

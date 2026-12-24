@@ -8,11 +8,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
 {
     public partial class UcMoveCopyInputControl : UcMoveCopyInputControlBase
     {
-        public UcMoveCopyInputControl() : this(CommandEnums.CommandStatusExtended.Step1)
-        {
-        }
-
-        public UcMoveCopyInputControl(CommandEnums.CommandStatusExtended commandStatusExtended0)
+        public UcMoveCopyInputControl()
         {
             InitializeComponent();
             SetLanguangeDictionary();

@@ -1313,7 +1313,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
 
         private static TimeSpan Smethod25(CommonEnums.eOperationMode eOperationMode_0, double double_2, LeadPoint leadPoint_0, CAMShapeTool camshapeTool_0)
         {
-            Configuration configuration = Configuration.GetConfiguration();
+            _ = Configuration.GetConfiguration();
             CloseShapeTool? closeShapeTool_ = Smethod28(leadPoint_0.OriginalDrawObject as CloseShapeTool, camshapeTool_0);
             ExportEssiCommand generateEssiCommandV = new();
             if (leadPoint_0 is BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint)
@@ -1328,7 +1328,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                         }
                         double sheetThicknessBasedOnCurrentCuttingSequence = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(bevel, leadPoint_0.Type, leadPoint_0.GetCuttingSequence());
                         double num = leadPoint_0.Type == BevelCuttingType.Bottom ? bevel.BottomAngle : bevel.TopAngle;
-                        double bevelCuttingSpeed = BevelOffset.GetBevelCuttingSpeed(num, sheetThicknessBasedOnCurrentCuttingSequence, configuration);
+                        double bevelCuttingSpeed = BevelOffset.GetBevelCuttingSpeed(num, sheetThicknessBasedOnCurrentCuttingSequence);
                         double_2 = bevelCuttingSpeed;
                         closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromShapes(bevelLeadPoint.DrawObjects);
                         zero += Smethod27(eOperationMode_0, double_2, closeShapeTool_);
@@ -1733,7 +1733,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                         num += num3;
                         double sheetThicknessBasedOnCurrentCuttingSequence = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(bevel, item.Type, item.GetCuttingSequence());
                         double num4 = bevelLeadPoint.Type == BevelCuttingType.Bottom ? bevel.BottomAngle : bevel.TopAngle;
-                        double bevelCuttingSpeed = BevelOffset.GetBevelCuttingSpeed(num4, sheetThicknessBasedOnCurrentCuttingSequence, Configuration.GetConfiguration());
+                        double bevelCuttingSpeed = BevelOffset.GetBevelCuttingSpeed(num4, sheetThicknessBasedOnCurrentCuttingSequence);
                         double value4 = num3 / bevelCuttingSpeed * 60.0;
                         TimeSpan ts4 = TimeSpan.FromSeconds(value4);
                         result = result.Add(ts4);

@@ -153,7 +153,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        public BevelLeadPoint(UpdateLeadPointInput updateLeadPointInput0, IDrawObject idrawObject0, bool bool0, bool bool1)
+        public BevelLeadPoint(UpdateLeadPointInput updateLeadPointInput0, IDrawObject idrawObject0, bool _, bool bool1)
         {
             ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
             OriginalSideCloseShape = updateLeadPointInput0.OriginalSideCloseShape;
@@ -205,7 +205,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        public BevelLeadPoint(UpdateLeadPointInput updateLeadPointInput0, IDrawObject idrawObject0, bool bool0, bool bool1, bool bool2)
+        public BevelLeadPoint(UpdateLeadPointInput updateLeadPointInput0, IDrawObject idrawObject0, bool bool0, bool _, bool bool2)
             : base((updateLeadPointInput0 ?? throw new ArgumentNullException(nameof(updateLeadPointInput0))).Configuration.DefaultLeadSettings, bool2)
         {
             OriginalSideCloseShape = updateLeadPointInput0.OriginalSideCloseShape;

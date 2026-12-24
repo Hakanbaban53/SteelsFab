@@ -70,7 +70,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CuttingDirection = bool0 ? CommonEnums.eRotationDirection.CCW : CommonEnums.eRotationDirection.CW;
         }
 
-        public BevelCloseShapeLeadPoint(NewLeadPointInput newLeadPointInput0, bool bool0, bool bool1 = true)
+        public BevelCloseShapeLeadPoint(NewLeadPointInput newLeadPointInput0, bool bool0)
             : this((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), bool0)
         {
             OriginalSideCloseShape = newLeadPointInput0.OriginalSideCloseShape;
@@ -81,7 +81,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             IsOuterLead = !bool0;
             Type = newLeadPointInput0.BevelType;
             CamShape = targetCamShape;
-            bool1 = newLeadPointInput0.BevelCutProcess.IsOnePiercing();
+            bool bool1 = newLeadPointInput0.BevelCutProcess.IsOnePiercing();
             bool flag;
             if (!(flag = BevelShapeHelper.IsBevelAppliedOnEdges(newLeadPointInput0.OriginalSideCloseShape)))
             {
@@ -620,7 +620,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     newLeadPointInput2.BevelCutProcess = BevelCutProcessType.OnePiercing;
                 }
-                BevelCloseShapeLeadPoint result = new(newLeadPointInput2, bool0, flag);
+                BevelCloseShapeLeadPoint result = new(newLeadPointInput2, bool0);
                 MOldLeadPoint = null;
                 return result;
             }
@@ -659,7 +659,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     newLeadPointInput2.BevelCutProcess = BevelCutProcessType.OnePiercing;
                 }
-                BevelCloseShapeLeadPoint result = new(newLeadPointInput2, bool0, flag);
+                BevelCloseShapeLeadPoint result = new(newLeadPointInput2, bool0);
                 MOldLeadPoint = null;
                 return result;
             }

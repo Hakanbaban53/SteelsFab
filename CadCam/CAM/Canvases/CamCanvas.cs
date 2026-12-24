@@ -401,25 +401,6 @@ namespace SteelsCAM.CadCam.Canvases
             CurrentInstance = this;
         }
 
-        public CamCanvas(bool bool12)
-        {
-            double_1 = ConfigurationSettings.SheetWidth;
-            double_2 = ConfigurationSettings.SheetHeight;
-            Height = double_2;
-            Width = double_1;
-            MCanvasSize = new SizeF(double_1, double_2);
-            SetCommand(CommonEnums.eCommandType.Select);
-            Configuration configuration = Configuration.GetConfiguration();
-            AllowDrop = true;
-            PartsCollection = [];
-            PartsCollection.CollectionChanged += Method52;
-            ActivePartsCollection = [];
-            toolPath_0 = new ToolPath(this);
-            ToolPath = toolPath_0;
-            StockSheetId = -1;
-            IsStockSheetQtyUpdated = false;
-        }
-
         internal override async void OnMouseLeftButtonDownDoubleClick(PointF position)
         {
             if (CurrentCommand is ModifyLeadParentCommand command)
@@ -460,7 +441,7 @@ namespace SteelsCAM.CadCam.Canvases
             }
             else if (CurrentCommand is ManualNestingCommand manualNestingCommand)
             {
-                manualNestingCommand.ToggleRotation(new UnitPoint(MousePoint));
+                manualNestingCommand.ToggleShapeRotation();
             }
         }
 
@@ -1493,6 +1474,5 @@ namespace SteelsCAM.CadCam.Canvases
                 PreviousCommand = null;
             }
         }
-
     }
 }

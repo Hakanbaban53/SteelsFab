@@ -305,7 +305,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             while ((object?)action != action2);
         }
 
-        public NestingTaskContext(TaskScheduler taskScheduler1)
+        public NestingTaskContext()
         {
             CancellationToken = cancellationTokenSource_0.Token;
         }

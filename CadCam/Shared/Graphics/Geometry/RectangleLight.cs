@@ -44,7 +44,7 @@ namespace SteelsCAM.DrawingGeometry
             Bottom = double1 + double3;
         }
 
-        public RectangleLight(int int0, double double0, double double1, double double2, double double3)
+        public RectangleLight(int _, double double0, double double1, double double2, double double3)
         {
             Left = double0;
             Top = double1;

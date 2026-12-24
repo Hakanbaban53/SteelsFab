@@ -29,7 +29,7 @@ namespace SteelsCAM.CadCam
             Quadrant quadrant = new(unitPoint, rectangleF);
             double_2 = double3;
             quadrant.SetSmallestQuadrantSize(Smethod0(rectangleF));
-            Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> dictionary = Smethod3(unitPoint, list0, quadrant.GetQuadrantBoundingBoxes(), quadrant.GetInnerQuadrantLines(), quadrant.GetOuterQuadrantLines());
+            Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> dictionary = Smethod3(list0, quadrant.GetQuadrantBoundingBoxes(), quadrant.GetInnerQuadrantLines(), quadrant.GetOuterQuadrantLines());
             if (!Smethod2(dictionary))
             {
                 return null;
@@ -71,7 +71,7 @@ namespace SteelsCAM.CadCam
                 List<LineTool> innerQuadrantLines = newChildQuadrant.GetInnerQuadrantLines();
                 List<List<LineTool>> outerQuadrantLines = newChildQuadrant.GetOuterQuadrantLines();
                 List<RectangleF> quadrantBoundingBoxes = newChildQuadrant.GetQuadrantBoundingBoxes();
-                Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> dictionary = Smethod3(newChildQuadrant.GetOriginPoint(), list_0, quadrantBoundingBoxes, innerQuadrantLines, outerQuadrantLines);
+                Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> dictionary = Smethod3(list_0, quadrantBoundingBoxes, innerQuadrantLines, outerQuadrantLines);
                 if (!Smethod2(dictionary))
                 {
                     Smethod9(quadrant_1, list_0);
@@ -99,7 +99,7 @@ namespace SteelsCAM.CadCam
             return !dictionary_0.IsNullOrEmpty() && dictionary_0.Any(keyValuePair_0 => !keyValuePair_0.Value.IsNullOrEmpty());
         }
 
-        private static Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> Smethod3(UnitPoint unitPoint_0, IReadOnlyList<QuadrantDrawingObject> list_0, List<RectangleF> list_1, List<LineTool> list_2, List<List<LineTool>> list_3)
+        private static Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> Smethod3(IReadOnlyList<QuadrantDrawingObject> list_0, List<RectangleF> list_1, List<LineTool> list_2, List<List<LineTool>> list_3)
         {
             int count = list_0.Count;
             bool[] bool_0 = new bool[count];

@@ -8,11 +8,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
 {
     public partial class UcDrawLineInputControl : UcLineInputControlBase
     {
-        public UcDrawLineInputControl() : this(CommandEnums.CommandStatusExtended.Step1)
-        {
-        }
-
-        public UcDrawLineInputControl(CommandEnums.CommandStatusExtended commandStatusExtended0)
+        public UcDrawLineInputControl()
         {
             InitializeComponent();
             SetLanguangeDictionary();

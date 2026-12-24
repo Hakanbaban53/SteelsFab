@@ -422,7 +422,6 @@ namespace SteelsCAM.CadCam.CAM.Commands
             List<CAMShapeTool> list_4 = [.. list_2.Where(camshapeTool_3 => camshapeTool_3 != camshapeTool_0)];
             if (!Method16(list_4, lineTool_3, list_3, lineTool_4, ref unitPoint_1))
             {
-                Method21("Adjustment fail");
                 return false;
             }
             List<IDrawObject> list_5 = [];
@@ -460,7 +459,6 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                     if (lineOverLapType == CommonEnums.LineOverLapType.PartialOverlap)
                     {
-                        Method21("Partial Overlapping", "CheckAndUpdateCommonCutWithOthers");
                     }
                     if (lineTool2.LineParam.Length > lineTool.LineParam.Length)
                     {
@@ -1073,7 +1071,6 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     num--;
                 }
             }
-            Method21(list.Count.ToString(System.Globalization.CultureInfo.CurrentCulture));
         }
 
         public static void ProcessCommoncutLinesByLengthForMoveLead(List<CAMShapeTool> list2)
@@ -1095,10 +1092,6 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
             }
             return list;
-        }
-
-        private static void Method21(string string_0, string string_1 = "")
-        {
         }
 
         public static void PrepeareShapeForToolPathGeneration(IReadOnlyList<CAMShapeTool> list2)

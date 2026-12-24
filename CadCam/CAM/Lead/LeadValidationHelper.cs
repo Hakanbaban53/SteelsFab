@@ -44,20 +44,20 @@ namespace SteelsCAM.CadCam.CAM.Lead
             bool flag5;
             if (bool0)
             {
-                flag5 = !flag2 || closeShapeTool0.IsLeadPointValid(leadPoint0.LeadInPoint, leadPoint0.IsOuterLead, bool1: true);
+                flag5 = !flag2 || closeShapeTool0.IsLeadPointValid(leadPoint0.LeadInPoint, leadPoint0.IsOuterLead);
                 if (flag5 && flag)
                 {
-                    flag5 = closeShapeTool0.IsLeadPointValid(leadPoint0.LeadOutPoint, leadPoint0.IsOuterLead, bool1: true);
+                    flag5 = closeShapeTool0.IsLeadPointValid(leadPoint0.LeadOutPoint, leadPoint0.IsOuterLead);
                 }
             }
             else
             {
                 bool flag7;
                 bool flag6 = !(flag7 = leadPoint0 is BevelCloseShapeLeadPoint or BevelLeadPoint) && leadPoint0.DrawObjects.First().BevelOperationMode == CommonEnums.BevelOperationMode.Bevel;
-                flag5 = !flag4 || flag6 || closeShapeTool0.IsLeadPointValid(leadPoint0.LeadInPoint, leadPoint0.IsOuterLead, bool1: true);
+                flag5 = !flag4 || flag6 || closeShapeTool0.IsLeadPointValid(leadPoint0.LeadInPoint, leadPoint0.IsOuterLead);
                 if (flag5 && flag3 && !flag7 && leadPoint0.DrawObjects.Last().BevelOperationMode != CommonEnums.BevelOperationMode.Bevel)
                 {
-                    flag5 = closeShapeTool0.IsLeadPointValid(leadPoint0.LeadOutPoint, leadPoint0.IsOuterLead, bool1: true);
+                    flag5 = closeShapeTool0.IsLeadPointValid(leadPoint0.LeadOutPoint, leadPoint0.IsOuterLead);
                 }
             }
             return (_ = (!flag5) ? Smethod0(leadPoint0) : flag5) && !CheckLeadPointCloseShapeIntersection(leadPoint0, (CloseShapeTool)closeShapeTool0.Clone());
@@ -101,10 +101,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 flag = double1 > 0.0;
             }
-            bool flag3 = !flag2 || closeShapeTool0.IsLeadPointValid(leadPoint0.LeadInPoint, leadPoint0.IsOuterLead, bool1: true);
+            bool flag3 = !flag2 || closeShapeTool0.IsLeadPointValid(leadPoint0.LeadInPoint, leadPoint0.IsOuterLead);
             if (flag3 && flag)
             {
-                flag3 = closeShapeTool0.IsLeadPointValid(leadPoint0.LeadOutPoint, leadPoint0.IsOuterLead, bool1: true);
+                flag3 = closeShapeTool0.IsLeadPointValid(leadPoint0.LeadOutPoint, leadPoint0.IsOuterLead);
             }
             return (_ = (!flag3) ? Smethod0(leadPoint0) : flag3) && !CheckLeadPointCloseShapeIntersection(leadPoint0, (CloseShapeTool)closeShapeTool0.Clone());
         }

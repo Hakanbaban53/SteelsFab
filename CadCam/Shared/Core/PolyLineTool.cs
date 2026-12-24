@@ -101,7 +101,7 @@ namespace SteelsCAM.CadCam
             return text;
         }
 
-        public string GetInfoAsString(bool bool0)
+        public string GetPointInfoAsString()
         {
             string text = CustomResourceManager.GetUIMessage("POLY_LINE") + ":";
             List<UnitPoint> list = [.. PolyLineParam.PolylinePoints];
@@ -483,6 +483,5 @@ namespace SteelsCAM.CadCam
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.MidPointSnapPoint, list);
         }
-
     }
 }

@@ -667,7 +667,7 @@ namespace SteelsCAM.CadCam
                     return true;
                 }
             }
-            return IsPointInside(unitPoint0, bool0);
+            return IsPointInside(unitPoint0);
         }
 
         public bool IsPointOn(UnitPoint unitPoint0, bool bool0, double double0 = 0.001)
@@ -817,22 +817,12 @@ namespace SteelsCAM.CadCam
 
         public bool IsPointInside(UnitPoint unitPoint0)
         {
-            return IsPointInside(unitPoint0, bool0: false);
-        }
-
-        public bool IsPointInside(UnitPoint unitPoint0, bool bool0)
-        {
             return CloseShapeParam.DrawingObjects.Count == 1 && CloseShapeParam.DrawingObjects.First() is CircleTool circleTool
                 ? CircleHelper.IsPointInsideCircle(circleTool.CircleParam, unitPoint0)
                 : IsPointInsideContour(unitPoint0);
         }
 
         public bool IsLeadPointValid(UnitPoint unitPoint0, bool bool0)
-        {
-            return IsLeadPointValid(unitPoint0, bool0, bool1: false);
-        }
-
-        public bool IsLeadPointValid(UnitPoint unitPoint0, bool bool0, bool bool1)
         {
             if (CloseShapeParam.DrawingObjects.Count == 1 && CloseShapeParam.DrawingObjects.First() is CircleTool circleTool)
             {
@@ -2102,7 +2092,7 @@ namespace SteelsCAM.CadCam
         public override IDrawObject? Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
         {
             ArgumentNullException.ThrowIfNull(closeShape);
-            if (!Offset(offsetBy, isInsideOffset, closeShape, closeShape.IsOuterShape, canResolveLoops))
+            if (!OffsetContour(offsetBy, isInsideOffset, closeShape, canResolveLoops))
             {
                 CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShape);
                 if (cAMShapeTool == null)
@@ -2122,7 +2112,7 @@ namespace SteelsCAM.CadCam
             });
         }
 
-        private static bool Offset(double double_0, bool bool_0, CloseShapeTool closeShapeTool_0, bool bool_1, bool bool_2 = true)
+        private static bool OffsetContour(double double_0, bool bool_0, CloseShapeTool closeShapeTool_0, bool bool_2 = true)
         {
             OffsetShape offsetShape = new()
             {
@@ -3223,6 +3213,5 @@ namespace SteelsCAM.CadCam
             }
             return list;
         }
-
     }
 }

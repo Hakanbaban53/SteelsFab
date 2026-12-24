@@ -958,7 +958,7 @@ namespace SteelsCAM.Tests
                 DetectErrorCommand command = new(0.1, control.ProgressOverlay)
                 {
                     CurrentCanvas = canvas,
-                    ErrorDisplayTaskContext = new NestingTaskContext(TaskScheduler.Default),
+                    ErrorDisplayTaskContext = new NestingTaskContext(),
                     PresentResult = (_, _, _) => { }
                 };
 
@@ -1617,7 +1617,7 @@ namespace SteelsCAM.Tests
                         DetectErrorCommand check = new(0.1, canvas.DirectXCanvas.ProgressOverlay)
                         {
                             CurrentCanvas = canvas,
-                            ErrorDisplayTaskContext = new NestingTaskContext(TaskScheduler.Default),
+                            ErrorDisplayTaskContext = new NestingTaskContext(),
                             PresentResult = (_, _, _) => { }
                         };
                         canvas.SetCommand(check);
@@ -1631,7 +1631,7 @@ namespace SteelsCAM.Tests
                         FixErrorCommand repair = new(0.1, canvas.DirectXCanvas.ProgressOverlay)
                         {
                             CurrentCanvas = canvas,
-                            ErrorDisplayTaskContext = new NestingTaskContext(TaskScheduler.Default),
+                            ErrorDisplayTaskContext = new NestingTaskContext(),
                             PresentResult = (_, _, _) => { },
                             ConfirmRepair = _ =>
                             {
@@ -1721,7 +1721,7 @@ namespace SteelsCAM.Tests
                 FixErrorCommand command = new(0.1, control.ProgressOverlay)
                 {
                     CurrentCanvas = canvas,
-                    ErrorDisplayTaskContext = new NestingTaskContext(TaskScheduler.Default),
+                    ErrorDisplayTaskContext = new NestingTaskContext(),
                     PresentResult = (_, _, _) => { },
                     ConfirmRepair = _ =>
                     {

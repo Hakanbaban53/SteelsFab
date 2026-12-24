@@ -78,7 +78,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal AutoOrderedCommonCutCloseShapeLeadPoint(NewLeadPointManuallyInput newLeadPointManuallyInput_0, bool bool_0, double double_0)
+        internal AutoOrderedCommonCutCloseShapeLeadPoint(NewLeadPointManuallyInput newLeadPointManuallyInput_0, bool bool_0)
             : this(newLeadPointManuallyInput_0.GetLeadSettings(), bool_0)
         {
             CAMShapeTool targetCamShape = newLeadPointManuallyInput_0.RequireTargetCamShape();

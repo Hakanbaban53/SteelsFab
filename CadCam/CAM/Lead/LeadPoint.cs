@@ -406,7 +406,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        protected LeadPoint(LeadPoint leadPoint0, bool bool0)
+        protected LeadPoint(LeadPoint leadPoint0, bool _)
         {
             ArgumentNullException.ThrowIfNull(leadPoint0);
             Type = leadPoint0.Type;

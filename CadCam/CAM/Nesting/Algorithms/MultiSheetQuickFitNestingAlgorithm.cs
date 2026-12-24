@@ -357,7 +357,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                 {
                     list_11.Add((CAMShapeTool)camshapeTool_0.Clone());
                 });
-                sizeF_0 = Method10(list_11, rectangleF_2.Size);
+                sizeF_0 = Method10(list_11);
                 int num2 = (int)(rectangleF_2.Height / sizeF_0.Height);
                 int num3 = (int)(rectangleF_2.Width / sizeF_0.Width);
                 num = num2 * num3;
@@ -387,7 +387,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                     continue;
                 }
                 NestingHelper.MoveShapesToZeroLocation(list_12);
-                SizeF sizeF = Method10(list_12, rectangleF_2.Size);
+                SizeF sizeF = Method10(list_12);
                 if (sizeF_0.IsZero)
                 {
                     list_11 = list_12;
@@ -568,7 +568,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
             return new SizeF((float)num7, (float)num4);
         }
 
-        private SizeF Method10(IEnumerable<CAMShapeTool> ienumerable_0, SizeF sizeF_0)
+        private SizeF Method10(IEnumerable<CAMShapeTool> ienumerable_0)
         {
             Method3();
             return CopyAsArrayHelper.GetSizeForCopyAsArray(ienumerable_0, Method3);

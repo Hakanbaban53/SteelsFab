@@ -146,7 +146,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
         private void Method4()
         {
             NestingTaskContext.Dispose(nestingTaskContext_0);
-            nestingTaskContext_0 = new NestingTaskContext(TaskScheduler.FromCurrentSynchronizationContext());
+            nestingTaskContext_0 = new NestingTaskContext();
             nestingTaskContext_0.NestingProgressChanged += Method2;
             nestingTaskContext_0.NestingCompleted += Method3;
             nestingTaskContext_0.NestingCancelled += Method0;

@@ -133,7 +133,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
         }
 
-        public OuterCloseShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, double double0, bool bool0)
+        public OuterCloseShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, double double0, bool _)
             : base((updateLeadPointInput0 ?? throw new ArgumentNullException(nameof(updateLeadPointInput0))).Configuration.DefaultLeadSettings, bool0: false)
         {
             CAMShapeTool targetCamShape = updateLeadPointInput0.RequireTargetCamShape();

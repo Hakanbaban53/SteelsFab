@@ -36,7 +36,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                     break;
                 case CommandEnums.CommandSenderType.MouseUp:
-                    Method0(mousePoint);
+                    Method0();
                     break;
                 case CommandEnums.CommandSenderType.None:
                 case CommandEnums.CommandSenderType.MouseDown:
@@ -57,7 +57,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         _ = CurrentCanvas.MCommandHelper.HandleMouseMoveForManualNestingExtended(ref mousePoint);
                         break;
                     case CommandEnums.CommandSenderType.MouseUp:
-                        Method0(mousePoint);
+                        Method0();
                         break;
                     case CommandEnums.CommandSenderType.None:
                     case CommandEnums.CommandSenderType.MouseDown:
@@ -69,11 +69,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
         }
 
-        private void Method0(UnitPoint unitPoint_4)
+        private void Method0()
         {
             if (bool_3)
             {
-                ToggleRotation(unitPoint_4);
+                ToggleShapeRotation();
             }
             if (CurrentCanvas.MCommandHelper.HandleMouseUpForManualNestingExtended() && OnManualNestingPartAdded != null)
             {
@@ -81,7 +81,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
         }
 
-        public void ToggleRotation(UnitPoint unitPoint4)
+        public void ToggleShapeRotation()
         {
             CAMShapeTool? currentShape = ManualNesting.CurrentShape;
             CAMShapeTool? currentShapeShadow = ManualNesting.CurrentShapeShadow;

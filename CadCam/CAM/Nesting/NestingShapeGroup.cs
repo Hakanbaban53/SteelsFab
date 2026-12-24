@@ -72,12 +72,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         }
 
         public NestingShapeGroup(CAMShapeTool camshapeTool0, int int1)
-            : this(camshapeTool0, int1, Configuration.GetConfiguration().DistanceBetweenShapes, new RectangleF(0.0, 0.0, Configuration.GetConfiguration().SheetWidth, Configuration.GetConfiguration().SheetHeight))
-        {
-        }
-
-        public NestingShapeGroup(CAMShapeTool camshapeTool0, int int1, double double1, RectangleF rectangleF0)
-        {
+            {
             Shapes = [camshapeTool0];
             double_0 = Method0();
             PossibleQuantity = int1;
