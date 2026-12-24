@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Avalonia.Controls;
 using SteelsCAM.CadCam.Shared.Commands;
 
@@ -5,13 +6,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 {
     public class UcArc2InputControlBase : UcDrawingInputControlBase
     {
-        private UnitPointProperty unitPointProperty_0;
+        private UnitPointProperty? unitPointProperty_0;
 
-        private DoubleProperty doubleProperty_0;
+        private DoubleProperty? doubleProperty_0;
 
-        private DoubleProperty doubleProperty_1;
+        private DoubleProperty? doubleProperty_1;
 
-        private DoubleProperty doubleProperty_2;
+        private DoubleProperty? doubleProperty_2;
 
         private double double_0;
 
@@ -19,7 +20,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         public UnitPointProperty StartPoint
         {
-            get => unitPointProperty_0;
+            get => unitPointProperty_0 ?? throw new UnreachableException("StartPoint has no value.");
             protected set
             {
                 unitPointProperty_0 = value;
@@ -29,7 +30,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         public DoubleProperty Length
         {
-            get => doubleProperty_0;
+            get => doubleProperty_0 ?? throw new UnreachableException("Length has no value.");
             protected set
             {
                 doubleProperty_0 = value;
@@ -39,7 +40,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         public DoubleProperty Angle
         {
-            get => doubleProperty_1;
+            get => doubleProperty_1 ?? throw new UnreachableException("Angle has no value.");
             protected set
             {
                 doubleProperty_1 = value;
@@ -49,7 +50,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         public DoubleProperty Radius
         {
-            get => doubleProperty_2;
+            get => doubleProperty_2 ?? throw new UnreachableException("Radius has no value.");
             protected set
             {
                 doubleProperty_2 = value;
@@ -64,6 +65,42 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             {
                 double_0 = value;
                 OnPropertyChanged(nameof(MinRadius));
+            }
+        }
+
+        protected void CreateOrResetProperties(TextBox startPointXTextBox, TextBox startPointYTextBox, TextBox lengthTextBox, TextBox angleTextBox, TextBox radiusTextBox)
+        {
+            if (unitPointProperty_0 == null)
+            {
+                StartPoint = new UnitPointProperty(startPointXTextBox, startPointYTextBox);
+            }
+            else
+            {
+                unitPointProperty_0.ResetStatus();
+            }
+            if (doubleProperty_0 == null)
+            {
+                Length = new DoubleProperty(lengthTextBox);
+            }
+            else
+            {
+                doubleProperty_0.ResetStatus();
+            }
+            if (doubleProperty_1 == null)
+            {
+                Angle = new DoubleProperty(angleTextBox);
+            }
+            else
+            {
+                doubleProperty_1.ResetStatus();
+            }
+            if (doubleProperty_2 == null)
+            {
+                Radius = new DoubleProperty(radiusTextBox);
+            }
+            else
+            {
+                doubleProperty_2.ResetStatus();
             }
         }
 

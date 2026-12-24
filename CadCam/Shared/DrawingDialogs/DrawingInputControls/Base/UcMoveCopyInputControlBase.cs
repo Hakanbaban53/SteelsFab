@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Avalonia.Controls;
 using SteelsCAM.CadCam.Shared.Commands;
 
@@ -5,15 +6,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 {
     public class UcMoveCopyInputControlBase : UcDrawingInputControlBase
     {
-        private UnitPointProperty unitPointProperty_0;
+        private UnitPointProperty? unitPointProperty_0;
 
-        private DoubleProperty doubleProperty_0;
+        private DoubleProperty? doubleProperty_0;
 
-        private DoubleProperty doubleProperty_1;
+        private DoubleProperty? doubleProperty_1;
 
         public UnitPointProperty ReferencePoint
         {
-            get => unitPointProperty_0;
+            get => unitPointProperty_0 ?? throw new UnreachableException("ReferencePoint has no value.");
             protected set
             {
                 unitPointProperty_0 = value;
@@ -23,7 +24,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         public DoubleProperty Length
         {
-            get => doubleProperty_0;
+            get => doubleProperty_0 ?? throw new UnreachableException("Length has no value.");
             protected set
             {
                 doubleProperty_0 = value;
@@ -33,11 +34,39 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         public DoubleProperty Angle
         {
-            get => doubleProperty_1;
+            get => doubleProperty_1 ?? throw new UnreachableException("Angle has no value.");
             protected set
             {
                 doubleProperty_1 = value;
                 OnPropertyChanged(nameof(Angle));
+            }
+        }
+
+        protected void CreateOrResetProperties(TextBox referencePointXTextBox, TextBox referencePointYTextBox, TextBox lengthTextBox, TextBox angleTextBox)
+        {
+            if (unitPointProperty_0 == null)
+            {
+                ReferencePoint = new UnitPointProperty(referencePointXTextBox, referencePointYTextBox);
+            }
+            else
+            {
+                unitPointProperty_0.ResetStatus();
+            }
+            if (doubleProperty_0 == null)
+            {
+                Length = new DoubleProperty(lengthTextBox);
+            }
+            else
+            {
+                doubleProperty_0.ResetStatus();
+            }
+            if (doubleProperty_1 == null)
+            {
+                Angle = new DoubleProperty(angleTextBox);
+            }
+            else
+            {
+                doubleProperty_1.ResetStatus();
             }
         }
 

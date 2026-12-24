@@ -1,11 +1,18 @@
 using System;
+using System.Collections.Generic;
+using System.Diagnostics;
 using System.Globalization;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.ExceptionServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Headless;
 using Avalonia.Controls;
+using Avalonia.Threading;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls;
+using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.Converters;
@@ -81,6 +88,78 @@ namespace SteelsCAM.Tests
 
                 Assert.Equal(line.LineParam.Length, input.Length.Value);
                 Assert.Equal(line.LineParam.Angle, input.Angle.Value);
+                return true;
+            }, CancellationToken.None);
+        }
+
+        /// <summary>Shows every drawing input and checks that its fields follow the values, also after the values are reset.</summary>
+        [Fact]
+        public async Task EveryDrawingInputShowsItsValues()
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                Type[] inputs = [.. typeof(UcDrawingInputControlBase).Assembly.GetTypes()
+                    .Where(type => type.IsSubclassOf(typeof(UcDrawingInputControlBase)) && !type.Name.EndsWith("Base", StringComparison.Ordinal))];
+                Assert.NotEmpty(inputs);
+                int thread = Environment.CurrentManagedThreadId;
+                List<Exception> missingValues = [];
+                void Record(object? sender, FirstChanceExceptionEventArgs e)
+                {
+                    if (Environment.CurrentManagedThreadId == thread && e.Exception is UnreachableException or NullReferenceException)
+                    {
+                        missingValues.Add(e.Exception);
+                    }
+                }
+
+                AppDomain.CurrentDomain.FirstChanceException += Record;
+                try
+                {
+                    foreach (Type type in inputs)
+                    {
+                        UcDrawingInputControlBase input = Assert.IsAssignableFrom<UcDrawingInputControlBase>(Activator.CreateInstance(type));
+                        if (input is UcEditArcInputControl)
+                        {
+                            // Node editing always selects the edited arc value before the input is shown.
+                            input.OnMouseLeftButtonDown(CommandEnums.CommandStatusExtended.Step2, UnitPoint.Empty, null);
+                        }
+
+                        Window window = new() { Content = input };
+                        window.Show();
+                        Dispatcher.UIThread.RunJobs();
+                        input.OnCompleteAndRepeateNew(CommandEnums.CommandStatusExtended.Step1);
+
+                        double value = 12;
+                        foreach (PropertyInfo property in type.GetProperties().Where(property => property.GetIndexParameters().Length == 0))
+                        {
+                            switch (property.GetValue(input))
+                            {
+                                case UnitPointProperty point:
+                                    point.SetPoint(++value, ++value);
+                                    Assert.Equal(value - 1, point.TextBoxX.Text.ConvertToDoubleSafe());
+                                    Assert.Equal(value, point.TextBoxY.Text.ConvertToDoubleSafe());
+                                    break;
+                                case DoubleProperty number:
+                                    number.SetValue(++value);
+                                    Assert.Equal(value, number.TextBox.Text.ConvertToDoubleSafe());
+                                    break;
+                                case IntProperty count:
+                                    Assert.Equal(6, count.Value);
+                                    Assert.Equal(6, count.TextBox.Text.ConvertToInt32Safe());
+                                    break;
+                            }
+                        }
+
+                        Assert.True(value > 12, type.Name);
+                        window.Close();
+                    }
+                }
+                finally
+                {
+                    AppDomain.CurrentDomain.FirstChanceException -= Record;
+                }
+
+                Assert.Empty(missingValues);
                 return true;
             }, CancellationToken.None);
         }

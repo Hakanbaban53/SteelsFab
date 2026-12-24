@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using System;
@@ -8,15 +9,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcDrawSlotInputControl : UcDrawingInputControlBase
     {
-        private UnitPointProperty unitPointProperty_0;
+        private UnitPointProperty? unitPointProperty_0;
 
-        private DoubleProperty doubleProperty_0;
+        private DoubleProperty? doubleProperty_0;
 
-        private DoubleProperty doubleProperty_1;
+        private DoubleProperty? doubleProperty_1;
 
         public UnitPointProperty StartPoint
         {
-            get => unitPointProperty_0;
+            get => unitPointProperty_0 ?? throw new UnreachableException("StartPoint has no value.");
             private set
             {
                 unitPointProperty_0 = value;
@@ -26,7 +27,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public DoubleProperty SlotWidth
         {
-            get => doubleProperty_0;
+            get => doubleProperty_0 ?? throw new UnreachableException("SlotWidth has no value.");
             private set
             {
                 doubleProperty_0 = value;
@@ -36,7 +37,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public DoubleProperty SlotHeight
         {
-            get => doubleProperty_1;
+            get => doubleProperty_1 ?? throw new UnreachableException("SlotHeight has no value.");
             private set
             {
                 doubleProperty_1 = value;
@@ -258,29 +259,29 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void Method0()
         {
-            if (StartPoint == null)
+            if (unitPointProperty_0 == null)
             {
                 StartPoint = new UnitPointProperty(txtStartPointX, txtStartPointY);
             }
             else
             {
-                StartPoint.ResetStatus();
+                unitPointProperty_0.ResetStatus();
             }
-            if (SlotWidth == null)
+            if (doubleProperty_0 == null)
             {
                 SlotWidth = new DoubleProperty(txtWidth);
             }
             else
             {
-                SlotWidth.ResetStatus();
+                doubleProperty_0.ResetStatus();
             }
-            if (SlotHeight == null)
+            if (doubleProperty_1 == null)
             {
                 SlotHeight = new DoubleProperty(txtHeight);
             }
             else
             {
-                SlotHeight.ResetStatus();
+                doubleProperty_1.ResetStatus();
             }
         }
 
@@ -308,7 +309,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return false;
             }
             double double_ = txtStartPointX.Text.ConvertToDoubleSafe();
-            return (unitPointProperty_0.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || unitPointProperty_0.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.X.EqualsInPrecision4(double_);
+            return (StartPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || StartPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.X.EqualsInPrecision4(double_);
         }
 
         private bool Method4()

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
@@ -7,11 +8,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcDrawRadiusSlotInputControl : UcDrawingInputControlBase
     {
-        private UnitPointProperty unitPointProperty_0;
+        private UnitPointProperty? unitPointProperty_0;
 
         public UnitPointProperty CenterPoint
         {
-            get => unitPointProperty_0;
+            get => unitPointProperty_0 ?? throw new UnreachableException("CenterPoint has no value.");
             private set
             {
                 unitPointProperty_0 = value;
@@ -111,13 +112,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void Method0()
         {
-            if (CenterPoint == null)
+            if (unitPointProperty_0 == null)
             {
                 CenterPoint = new UnitPointProperty(txtCenterPointX, txtCenterPointY);
             }
             else
             {
-                CenterPoint.ResetStatus();
+                unitPointProperty_0.ResetStatus();
             }
         }
 
