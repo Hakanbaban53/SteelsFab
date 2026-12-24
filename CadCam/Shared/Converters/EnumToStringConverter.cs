@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam.Converters
 
             ArgumentNullException.ThrowIfNull(targetType);
             return targetType.IsEnum
-                ? Enum.Parse(targetType, value.ToString(), ignoreCase: true)
+                ? Enum.Parse(targetType, value.ToString() ?? string.Empty, ignoreCase: true)
                 : value.GetType().IsEnum ? value.ToString() : (object?)null;
         }
 

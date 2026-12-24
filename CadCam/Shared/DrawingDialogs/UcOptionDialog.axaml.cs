@@ -551,7 +551,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private static string OptionText(string key)
         {
-            return LocalizedText.Get("Wpf.ucoptiondialog." + key);
+            return LocalizedText.Get("Wpf.ucoptiondialog." + key) ?? key;
         }
 
         private void LoadMachineChoices()
@@ -795,7 +795,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             CmbSimulationKurf.Items.Clear();
             ComboBoxItem comboBoxItem = new() { Content = OptionText("Real") };
             _ = CmbSimulationKurf.Items.Add(comboBoxItem);
-            CommonEnums.eMeasurementUnit eMeasurementUnit_ = Enum.Parse<CommonEnums.eMeasurementUnit>((CmbMeasurementUnit.SelectedItem ?? throw new UnreachableException("SelectedItem has no value.")).ToString());
+            CommonEnums.eMeasurementUnit eMeasurementUnit_ = Enum.Parse<CommonEnums.eMeasurementUnit>((CmbMeasurementUnit.SelectedItem ?? throw new UnreachableException("SelectedItem has no value.")).ToString() ?? string.Empty);
             for (int i = 1; i < 6; i++)
             {
                 ComboBoxItem comboBoxItem2 = new()
@@ -984,7 +984,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             configuration.PdfExportSettings.ShowLeadInOutCuttingTime = ChbLeadInOutTime.IsChecked ?? false;
             configuration.PdfExportSettings.ShowRapidTraverseTime = ChbRapidTraverseTime.IsChecked ?? false;
             configuration.PdfExportSettings.NumbersFillColor = CpPdfNumberColor.Color;
-            configuration.PdfExportSettings.CustomerName = TxtCustomerName.Text;
+            configuration.PdfExportSettings.CustomerName = TxtCustomerName.Text ?? string.Empty;
             configuration.PdfExportSettings.CustomerLogo = SaveSelectedPdfLogo(previousPdfLogo);
             configuration.PdfExportSettings.ShowTotalJobList = ChbPdfShowTotalJobList.IsChecked ?? false;
             configuration.PdfExportSettings.IsAddNumberCounterForFileName = ChkAddNumberCounterForFileName.IsChecked ?? true;
@@ -1009,12 +1009,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             configuration.IsRulerVisible = ChkShowRuler.IsChecked ?? false;
             configuration.IsCrossHairLinesVisible = ChkShowCrossHairLines.IsChecked ?? false;
             configuration.IsReverseZoom = ChkReverseZoom.IsChecked ?? false;
-            configuration.RotationAngle = double.Parse(TxtRotationAngle.Text, CultureInfo.CurrentCulture);
+            configuration.RotationAngle = double.Parse(TxtRotationAngle.Text ?? string.Empty, CultureInfo.CurrentCulture);
             configuration.ExportDirectoryPath = ApplicationPaths.EnsureUserDirectory(TxtExportDirectoryPath.Text);
             configuration.SheetStockHoldingDirectoryPath = ApplicationPaths.EnsureUserDirectory((TxtNestFileLocation.Text ?? throw new UnreachableException("Text has no value.")).Trim());
-            configuration.EssiDistanceTolerance = double.Parse(TxtEssiDistanceTolerance.Text, CultureInfo.CurrentCulture);
-            configuration.PointRadius = double.Parse(TxtPointRadius.Text, CultureInfo.CurrentCulture);
-            configuration.ZoomFactor = int.Parse(TxtZoomFactor.Text, CultureInfo.CurrentCulture);
+            configuration.EssiDistanceTolerance = double.Parse(TxtEssiDistanceTolerance.Text ?? string.Empty, CultureInfo.CurrentCulture);
+            configuration.PointRadius = double.Parse(TxtPointRadius.Text ?? string.Empty, CultureInfo.CurrentCulture);
+            configuration.ZoomFactor = int.Parse(TxtZoomFactor.Text ?? string.Empty, CultureInfo.CurrentCulture);
             if (CmbRulerStyle.SelectedIndex == 0)
             {
                 configuration.RulerStyle = CommonEnums.RulerStyle.Thin;
@@ -1032,7 +1032,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             configuration.IsFillPartsWithColor = ChkIsFillPartsDisplay.IsChecked ?? false;
             configuration.IsNewTorch = ChkNewTorchType.IsChecked == true;
             configuration.EssiCodeXYTolerance = (TxtEssiTolerance.Text ?? throw new UnreachableException("Text has no value.")).Trim().ConvertToDoubleSafe().RoundToSmallPrecision();
-            CommonEnums.eLanguare eLanguare = Enum.Parse<CommonEnums.eLanguare>((CmbLanguage.SelectedValue ?? throw new UnreachableException("SelectedValue has no value.")).ToString());
+            CommonEnums.eLanguare eLanguare = Enum.Parse<CommonEnums.eLanguare>((CmbLanguage.SelectedValue ?? throw new UnreachableException("SelectedValue has no value.")).ToString() ?? string.Empty);
             if (eLanguare != configuration.CurrentLanguage)
             {
                 configuration.CurrentLanguage = eLanguare;
@@ -1073,7 +1073,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             double num2 = (TxtDAIBValue.Text ?? throw new UnreachableException("Text has no value.")).Trim().ConvertToDoubleSafe();
             configuration.DAngleIncreaseByValue = (num2 <= 0.0) ? configuration.DAngleIncreaseByValue : num2;
             configuration.MergeLinesHavingSameDAngle = ChkMergeLinesHavingSameDangle.IsChecked ?? false;
-            CommonEnums.eMeasurementUnit eMeasurementUnit = Enum.Parse<CommonEnums.eMeasurementUnit>((CmbMeasurementUnit.SelectedItem ?? throw new UnreachableException("SelectedItem has no value.")).ToString());
+            CommonEnums.eMeasurementUnit eMeasurementUnit = Enum.Parse<CommonEnums.eMeasurementUnit>((CmbMeasurementUnit.SelectedItem ?? throw new UnreachableException("SelectedItem has no value.")).ToString() ?? string.Empty);
             if (eMeasurementUnit != configuration.MeasurementUnit)
             {
                 configuration.SetDraftMeasurementUnit(eMeasurementUnit);
@@ -1772,7 +1772,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 if (bool_6)
                 {
                     object obj = OptionText("ThisWillCancelTheAutomaticKerfValueComingFromTheDatabase");
-                    MessageBoxResult dialogResult = await ShowOptionMessage(obj.ToString(), CustomResourceManager.GetUIMessage("Warning"), MessageBoxIcon.Warning).ConfigureAwait(true);
+                    MessageBoxResult dialogResult = await ShowOptionMessage(obj.ToString() ?? string.Empty, CustomResourceManager.GetUIMessage("Warning"), MessageBoxIcon.Warning).ConfigureAwait(true);
                     if (dialogResult == MessageBoxResult.Cancel)
                     {
                         ChkUseOffsetFromDatabase.IsCheckedChanged -= ChkUseOffsetFromDatabaseUnchecked;
@@ -1997,9 +1997,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             int materialThicknessId = stockSheetInfo_0.MaterialThicknessId;
             foreach (DataRowView item in materialThicknesses)
             {
-                if (double.Parse(item["Thickness"].ToString(), CultureInfo.CurrentCulture) == stockSheetInfo_0.MaterialThickness)
+                if (double.Parse(item["Thickness"].ToString() ?? string.Empty, CultureInfo.CurrentCulture) == stockSheetInfo_0.MaterialThickness)
                 {
-                    materialThicknessId = int.Parse(item["MaterialThicknessId"].ToString(), CultureInfo.CurrentCulture);
+                    materialThicknessId = int.Parse(item["MaterialThicknessId"].ToString() ?? string.Empty, CultureInfo.CurrentCulture);
                     break;
                 }
             }
@@ -2213,7 +2213,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (bool_6)
             {
                 object obj = OptionText("ThisWillCancelAutomaticLeadInLeadOut");
-                MessageBoxResult dialogResult = await ShowOptionMessage(obj.ToString(), CustomResourceManager.GetUIMessage("Warning"), MessageBoxIcon.Warning).ConfigureAwait(true);
+                MessageBoxResult dialogResult = await ShowOptionMessage(obj.ToString() ?? string.Empty, CustomResourceManager.GetUIMessage("Warning"), MessageBoxIcon.Warning).ConfigureAwait(true);
                 if (dialogResult == MessageBoxResult.Cancel)
                 {
                     ChkManualLeadInput.IsCheckedChanged -= ChkManualLeadInputChecked;

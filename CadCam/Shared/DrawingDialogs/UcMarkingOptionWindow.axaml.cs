@@ -102,10 +102,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
             }
 
-            MarkingOptionsValue.MarkDrillingPoint = TbMarkDrilling.Text;
-            MarkingOptionsValue.PierceDrillingPoint = TbPierceDrilling.Text;
-            MarkingOptionsValue.MarkCirclePoint = TbMarkCircle.Text;
-            MarkingOptionsValue.MarkCenterCross = TbMarkCenterCross.Text;
+            MarkingOptionsValue.MarkDrillingPoint = TbMarkDrilling.Text ?? string.Empty;
+            MarkingOptionsValue.PierceDrillingPoint = TbPierceDrilling.Text ?? string.Empty;
+            MarkingOptionsValue.MarkCirclePoint = TbMarkCircle.Text ?? string.Empty;
+            MarkingOptionsValue.MarkCenterCross = TbMarkCenterCross.Text ?? string.Empty;
             return true;
         }
     }

@@ -237,7 +237,7 @@ namespace SteelsCAM.CadCam
             ConnectedPartInfo connectedPartInfo = new(camshapeTool0, dictionary, list0, list1)
             {
                 Title = camshapeTool0.ShapeName,
-                Data = (camshapeTool0.Data ?? throw new UnreachableException("Data has no value.")).ToString(),
+                Data = (camshapeTool0.Data ?? throw new UnreachableException("Data has no value.")).ToString() ?? string.Empty,
                 DrawingFillColor = camshapeTool0.DrawingFillColor
             };
             int num = -1;
@@ -279,7 +279,7 @@ namespace SteelsCAM.CadCam
             CommonCutPartInfo commonCutPartInfo = new(camshapeTool0, dictionary)
             {
                 Title = camshapeTool0.ShapeName,
-                Data = (camshapeTool0.Data ?? throw new UnreachableException("Data has no value.")).ToString(),
+                Data = (camshapeTool0.Data ?? throw new UnreachableException("Data has no value.")).ToString() ?? string.Empty,
                 CommonCutTypes = list1
             };
             int num = -1;
