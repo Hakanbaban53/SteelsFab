@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -91,16 +92,16 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
         }
 
-        private LeadPoint leadPoint_0;
+        private LeadPoint? leadPoint_0;
 
-        private LeadPoint leadPoint_1;
+        private LeadPoint? leadPoint_1;
 
         private int int_0 = -1;
 
         private bool bool_3 = true;
 
         [field: CompilerGenerated]
-        private IDrawObject SelectedLead
+        private IDrawObject? SelectedLead
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -135,6 +136,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
         }
 
+        [MemberNotNullWhen(true, nameof(leadPoint_0), nameof(SelectedLead))]
         private bool Method0()
         {
             if (CurrentCanvas is not CamCanvas wPFCamCanvas)
@@ -196,28 +198,29 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private void Method3()
         {
+            LeadPoint leadPoint = leadPoint_0 ?? throw new UnreachableException("leadPoint_0 has no value.");
             if (bool_3)
             {
-                leadPoint_0.LeadOutObject = SelectedLead;
+                leadPoint.LeadOutObject = SelectedLead;
             }
             else
             {
-                leadPoint_0.LeadInObject = SelectedLead;
+                leadPoint.LeadInObject = SelectedLead;
             }
-            CloseShapeTool? closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint_0.DrawObjects);
+            CloseShapeTool? closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint.DrawObjects);
             if (closeShapeTool_ is null)
             {
                 return;
             }
-            bool bool_ = leadPoint_0 is not OuterCloseShapeLeadPoint;
-            if (Smethod0(closeShapeTool_, ref leadPoint_0, bool_))
+            bool bool_ = leadPoint is not OuterCloseShapeLeadPoint;
+            if (Smethod0(closeShapeTool_, leadPoint, bool_))
             {
                 List<CAMShapeTool> ienumerable_ = [.. from CAMShapeTool camshapeTool_0 in CurrentCanvas.DataModel.DrawingObjects
-                                                   where camshapeTool_0.UniqueID != leadPoint_0.RequireCamShape().UniqueID
+                                                   where camshapeTool_0.UniqueID != leadPoint.RequireCamShape().UniqueID
                                                    select camshapeTool_0];
-                if (!LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint_0, ienumerable_))
+                if (!LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, ienumerable_))
                 {
-                    ((CamCanvas)CurrentCanvas).ToolPath[int_0] = leadPoint_0;
+                    ((CamCanvas)CurrentCanvas).ToolPath[int_0] = leadPoint;
                     return;
                 }
             }
@@ -228,11 +231,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             else
             {
-                ((CamCanvas)CurrentCanvas).ToolPath[int_0] = leadPoint_0;
+                ((CamCanvas)CurrentCanvas).ToolPath[int_0] = leadPoint;
             }
         }
 
-        private static bool Smethod0(CloseShapeTool closeShapeTool_0, ref LeadPoint leadPoint_2, bool bool_4)
+        private static bool Smethod0(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_2, bool bool_4)
         {
             LeadSettings defaultLeadSettings = Configuration.GetConfiguration().DefaultLeadSettings;
             bool flag = (defaultLeadSettings.IsInnerLeadOutAsArcSelected ? defaultLeadSettings.InnerLeadOutArcLength : defaultLeadSettings.InnerLeadOutLength) > 0.0;

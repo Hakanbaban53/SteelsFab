@@ -10,7 +10,6 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
-using SteelsCAM.CommonResources;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using SteelsCAM.CadCam.Shared.Commands;
 
@@ -75,7 +74,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             if (commandSenderType == CommandEnums.CommandSenderType.MouseDown)
             {
-                CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
+                CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
                 if (!Method7(wPFCamCanvas, mousePoint))
                 {
                     return;
@@ -170,7 +169,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             else
             {
-                _ = CurrentCanvas.ShowCommandMessage(CustomResourceManager.GetUIMessage("LEAD_CAN_NOT_BE_GENERATE_DUE_TO_INTERSECTION"), CustomResourceManager.GetUIMessage("Warning"), MessageBoxIcon.Warning);
+                _ = CurrentCanvas.ShowCommandMessage(CurrentCanvas.GetUIMessage("LEAD_CAN_NOT_BE_GENERATE_DUE_TO_INTERSECTION"), CurrentCanvas.GetUIMessage("Warning"), MessageBoxIcon.Warning);
             }
         }
 
@@ -187,7 +186,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private bool Method6(ShapeFinder.Class2133 class2133_0)
         {
-            if (MicroJointHelper.HasMicroJoint(class2133_0.IDrawObject_0 as CloseShapeTool))
+            if (MicroJointHelper.HasMicroJoint(class2133_0.IDrawObject_0 as CloseShapeTool ?? throw new UnreachableException("IDrawObject_0 has no value.")))
             {
                 CloseShapeTool? closeShapeTool_ = class2133_0.IDrawObject_0 as CloseShapeTool;
                 if (!Method3(closeShapeTool_))
@@ -594,11 +593,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 if (num5 >= toolPath.Count)
                 {
-                    toolPath.Add(leadPoint7);
+                    toolPath.Add(leadPoint7 ?? throw new UnreachableException("leadPoint7 has no value."));
                 }
                 else
                 {
-                    toolPath.Insert(num5, leadPoint7);
+                    toolPath.Insert(num5, leadPoint7 ?? throw new UnreachableException("leadPoint7 has no value."));
                 }
             }
             else
@@ -651,7 +650,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private void Method9(List<CAMShapeTool> list_3, CAMShapeTool? camshapeTool_0, Class1029 class1029_0, bool bool_3)
         {
-            CamCanvas? wpfcamCanvas_ = CurrentCanvas as CamCanvas;
+            CamCanvas wpfcamCanvas_ = (CamCanvas)CurrentCanvas;
             for (int i = 0; i < list_3.Count; i++)
             {
                 CAMShapeTool cAMShapeTool = list_3[i];

@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         public static List<IDrawObject> DeleteMicroJoints(List<IDrawObject> list0, bool bool0, int int0 = -1)
         {
             ArgumentNullException.ThrowIfNull(list0);
-            int int_1 = (int0 != -1) ? int0 : list0.IndexOf(list0.FirstOrDefault(LeadHelper.HasMicroJoint));
+            int int_1 = (int0 != -1) ? int0 : list0.FindIndex(LeadHelper.HasMicroJoint);
             int0 = int_1;
             int int_2 = -1;
             GetIndexies(ref int_1, ref int_2, list0, bool0);
@@ -69,14 +69,14 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     case true:
                         if (drawObject2.ObjectType == CommonEnums.eShape.Line)
                         {
-                            LineTool? lineTool_ = drawObject2 as LineTool;
-                            LineTool? lineTool_2 = drawObject as LineTool;
+                            LineTool lineTool_ = drawObject2 as LineTool ?? throw new UnreachableException("drawObject2 has no value.");
+                            LineTool lineTool_2 = drawObject as LineTool ?? throw new UnreachableException("drawObject has no value.");
                             list = Smethod0(lineTool_, lineTool_2);
                         }
                         else if (drawObject2.ObjectType == CommonEnums.eShape.Arc)
                         {
                             ArcTool arcTool = (ArcTool)drawObject2;
-                            ArcTool? arcTool_ = drawObject as ArcTool;
+                            ArcTool arcTool_ = drawObject as ArcTool ?? throw new UnreachableException("drawObject has no value.");
                             list = Smethod1(arcTool, arcTool_);
                             if (arcTool.ArcParam.StartAngle.EqualsInPrecision(arcTool.ArcParam.EndAngle, 0.1))
                             {
@@ -317,7 +317,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     return null;
                 }
-                closeShapeTool.IsOuterShape = ((CloseShapeTool)microJointCloseShapeLeadPoint_0.OriginalDrawObject ?? throw new UnreachableException("OriginalDrawObject has no value.")).IsOuterShape;
+                closeShapeTool.IsOuterShape = ((CloseShapeTool)(microJointCloseShapeLeadPoint_0.OriginalDrawObject ?? throw new UnreachableException("OriginalDrawObject has no value."))).IsOuterShape;
                 return closeShapeTool;
             }
             return null;
@@ -412,10 +412,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             if (leadPoint_0 != null && leadPoint_0.DrawObjects.Count < item4.CloseShapeParam.DrawingObjects.Count)
                             {
                                 List<IDrawObject> drawingObjects = item4.CloseShapeParam.DrawingObjects;
-                                IDrawObject? item = drawingObjects.FirstOrDefault(drawObject2 => drawObject2.FamilyId == leadPoint_0.DrawObjects.First().FamilyId);
-                                IDrawObject? item2 = drawingObjects.FirstOrDefault(drawObject2 => drawObject2.FamilyId == leadPoint_0.DrawObjects.Last().FamilyId);
-                                int count = drawingObjects.IndexOf(item);
-                                int num = drawingObjects.IndexOf(item2);
+                                int count = drawingObjects.FindIndex(drawObject2 => drawObject2.FamilyId == leadPoint_0.DrawObjects.First().FamilyId);
+                                int num = drawingObjects.FindIndex(drawObject2 => drawObject2.FamilyId == leadPoint_0.DrawObjects.Last().FamilyId);
                                 List<IDrawObject> list4 = [.. drawingObjects.Take(count)];
                                 list4.AddRange([.. leadPoint_0.DrawObjects]);
                                 list4.AddRange([.. drawingObjects.Skip(num + 1)]);

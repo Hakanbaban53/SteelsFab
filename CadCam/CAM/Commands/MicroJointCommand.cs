@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
 
             [field: CompilerGenerated]
-            public required List<IDrawObject> List_2
+            public required List<IDrawObject>? List_2
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -213,7 +213,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             foreach (Class2005 item3 in list)
             {
-                UndoRedoMicroJoint iundoRedoBase_ = new(item3.CAMShapeTool_0.UniqueID, item3.CloseShapeTool_0.Id, item3.List_2, item3.List_1);
+                UndoRedoMicroJoint iundoRedoBase_ = new(item3.CAMShapeTool_0.UniqueID, item3.CloseShapeTool_0.Id, item3.List_2 ?? throw new UnreachableException("List_2 has no value."), item3.List_1);
                 CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(iundoRedoBase_);
                 item3.CloseShapeTool_0.LineCurvesLight.Clear();
                 item3.CloseShapeTool_0.LineCurves.Clear();
@@ -862,7 +862,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         return Math.PI * 2.0 * (circleParameter ?? throw new UnreachableException("circleParameter has no value.")).Radius;
                     }
                 case { ObjectType: CommonEnums.eShape.Arc }:
-                    return ArcHelper.GetArcLenght(idrawObject_0.ShapeParam as ArcParameter);
+                    return ArcHelper.GetArcLenght(idrawObject_0.ShapeParam as ArcParameter ?? throw new UnreachableException("ShapeParam has no value."));
                 default:
                     return 0.0;
                 case PolyLineTool polyLine when polyLine.ObjectType == CommonEnums.eShape.PolyLine:

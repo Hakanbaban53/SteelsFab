@@ -154,7 +154,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private void Method0()
         {
-            CamCanvas? wpfcamCanvas_ = CurrentCanvas as CamCanvas;
+            CamCanvas wpfcamCanvas_ = (CamCanvas)CurrentCanvas;
             if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
             {
                 Method6();
@@ -337,7 +337,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 if (BevelType == BevelCuttingType.Side)
                 {
-                    wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify(TargetCamShape.UniqueID, TargetCloseShape.Id, OldSideDrawingObjects));
+                    wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify(TargetCamShape.UniqueID, TargetCloseShape.Id, OldSideDrawingObjects ?? throw new UnreachableException("OldSideDrawingObjects has no value.")));
                 }
                 else
                 {
@@ -368,7 +368,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             if (TargetCamShape != null)
             {
                 TargetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Clear();
-                TargetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.AddRange(OldSideDrawingObjects);
+                TargetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.AddRange(OldSideDrawingObjects ?? throw new UnreachableException("OldSideDrawingObjects has no value."));
                 if (TargetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().TopBevelCloseShape != null && OldTopBevelCloseShape != null)
                 {
                     TargetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().SetTopBevelCloseShape(OldTopBevelCloseShape);

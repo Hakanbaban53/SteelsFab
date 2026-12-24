@@ -3,7 +3,6 @@ using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
@@ -23,20 +22,18 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private string string_0 = string.Empty;
 
-        [field: CompilerGenerated]
+        private Dictionary<CloseShapeTool, Dictionary<int, IDrawObject>>? closeShapeBevelShapeIndexMapping;
+
+        private Dictionary<CloseShapeTool, Dictionary<IDrawObject, UnitPoint>>? innerCloseShapeBevelShapeIndexMapping;
+
         public Dictionary<CloseShapeTool, Dictionary<int, IDrawObject>> CloseShapeBevelShapeIndexMapping
         {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
+            get => closeShapeBevelShapeIndexMapping ?? throw new UnreachableException("CloseShapeBevelShapeIndexMapping has no value."); set => closeShapeBevelShapeIndexMapping = value;
         }
 
-        [field: CompilerGenerated]
         public Dictionary<CloseShapeTool, Dictionary<IDrawObject, UnitPoint>> InnerCloseShapeBevelShapeIndexMapping
         {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
+            get => innerCloseShapeBevelShapeIndexMapping ?? throw new UnreachableException("InnerCloseShapeBevelShapeIndexMapping has no value."); set => innerCloseShapeBevelShapeIndexMapping = value;
         }
 
         public DeleteBevelCommand()
@@ -59,7 +56,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 case CommandEnums.CommandStatusExtended.Step1:
                     if (CurrentCanvas.DataModel.SelectedCount == 0)
                     {
-                        Method10(camCanvas, bool_3: true);
+                        Method10(camCanvas ?? throw new UnreachableException("camCanvas has no value."), bool_3: true);
                         camCanvas.IsBevelEdgeSelectionModeOn = true;
                         return;
                     }
@@ -1013,7 +1010,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         {
                             CloseShapeTool? closeShapeTool = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault(closeShapeTool2 => closeShapeTool2.FamilyId == closeShapeTool_0.FamilyId);
                             List<UnitPoint> list_2 = Method27(value2, camshapeTool_0, cAMShapeTool);
-                            List<string> list3 = Method28(closeShapeTool, list_2, closeShapeTool);
+                            List<string> list3 = Method28(closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value."), list_2, closeShapeTool);
                             if (!list3.IsNullOrEmpty() && !dictionary2.ContainsKey(closeShapeTool))
                             {
                                 dictionary2[closeShapeTool] = list3;
@@ -1397,7 +1394,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private void Method29()
         {
-            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.");
             Method10(wPFCamCanvas, bool_3: true);
             wPFCamCanvas.IsBevelEdgeSelectionModeOn = false;
             wPFCamCanvas.CurrentBevelCamShapeId = string.Empty;

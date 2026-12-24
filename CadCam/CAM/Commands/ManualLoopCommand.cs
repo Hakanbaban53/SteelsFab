@@ -175,7 +175,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             else
             {
-                if (leadPointBasedOnLeadDrawingObjects.LeadPoint is LastCutCloseShapeLeadPoint && ((LastCutEdgeLeadPoint)leadPointBasedOnLeadDrawingObjects.ChildLeadPoint ?? throw new UnreachableException("ChildLeadPoint has no value.")).HasLastCut)
+                if (leadPointBasedOnLeadDrawingObjects.LeadPoint is LastCutCloseShapeLeadPoint && ((LastCutEdgeLeadPoint)(leadPointBasedOnLeadDrawingObjects.ChildLeadPoint ?? throw new UnreachableException("ChildLeadPoint has no value."))).HasLastCut)
                 {
                     return;
                 }
@@ -288,7 +288,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                 if (selectedLeadPoint_0.LeadPoint.LeadPointType == CommonEnums.LeadPointType.TransitBevelLeadpoint)
                 {
-                    closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(((CloseShapeTool)selectedLeadPoint_0.LeadPoint.OriginalDrawObject ?? throw new UnreachableException("OriginalDrawObject has no value.")).TopBevelCloseShape);
+                    closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(((CloseShapeTool)(selectedLeadPoint_0.LeadPoint.OriginalDrawObject ?? throw new UnreachableException("OriginalDrawObject has no value."))).TopBevelCloseShape);
                 }
                 (closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value.")).CloseShapeParam.DrawingObjects.AddRange(selectedLeadPoint_0.LeadPoint.DrawObjects);
             }

@@ -482,11 +482,10 @@ namespace SteelsCAM.CadCam.CAM.Commands
         {
             ToolPath toolPath = wpfcamCanvas_0.ToolPath;
             List<CloseShapeTool>? list = null;
-            if (idrawObject_0 is not CloseShapeTool)
+            if (idrawObject_0 is not CloseShapeTool closeShapeTool)
             {
                 return;
             }
-            CloseShapeTool? closeShapeTool = idrawObject_0 as CloseShapeTool;
             list = ShapeHelper.Smethod72(camshapeTool_0, closeShapeTool, BevelCuttingType.Side);
             if (list != null && list.Count > 0)
             {
@@ -521,13 +520,13 @@ namespace SteelsCAM.CadCam.CAM.Commands
             ShapeHelper.Smethod79(list);
         }
 
-        private static void Method7(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, List<CloseShapeTool>? list_0, CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_1, bool bool_3, bool bool_4 = true)
+        private static void Method7(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, List<CloseShapeTool>? list_0, CloseShapeTool? closeShapeTool_0, UnitPoint unitPoint_1, bool bool_3, bool bool_4 = true)
         {
-            CloseShapeTool closeShapeTool = closeShapeTool_0;
-            if (closeShapeTool == null)
+            if (closeShapeTool_0 == null)
             {
                 return;
             }
+            CloseShapeTool closeShapeTool = closeShapeTool_0;
             LeadPoint? leadPoint = toolPath_0.FindLeadPointByCloseShapeID(closeShapeTool.Id, BevelCuttingType.Side);
             if (leadPoint == null)
             {
@@ -575,7 +574,6 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
                 if (leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint)
                 {
-                    List<CloseShapeTool> list = [autoOrderedCommonCutCloseShapeLeadPoint.OriginalDrawObject as CloseShapeTool];
                     if (autoOrderedCommonCutCloseShapeLeadPoint.DrawObjects.Any(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint))
                     {
                         return false;
