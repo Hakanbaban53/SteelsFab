@@ -141,7 +141,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        public static List<RemnantTool> CreateAutoRemnantOptimized(IReadOnlyList<CAMShapeTool> list0, IReadOnlyList<IDrawObject> list1, RectangleF rectangleF0)
+        public static List<RemnantTool>? CreateAutoRemnantOptimized(IReadOnlyList<CAMShapeTool> list0, IReadOnlyList<IDrawObject> list1, RectangleF rectangleF0)
         {
             ArgumentNullException.ThrowIfNull(list0);
             double_0 = 10.0 * CommonConstants.MMScan;
@@ -1043,7 +1043,7 @@ namespace SteelsCAM.CadCam
             return text;
         }
 
-        public static List<UsedPortionTool> GetExistingUsedPortionTools(CamCanvas? wpfcamCanvas0)
+        public static List<UsedPortionTool>? GetExistingUsedPortionTools(CamCanvas? wpfcamCanvas0)
         {
             if (wpfcamCanvas0 == null)
             {

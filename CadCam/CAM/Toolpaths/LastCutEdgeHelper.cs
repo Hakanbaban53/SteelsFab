@@ -215,7 +215,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list2;
         }
 
-        public static IReadOnlyList<List<List<IDrawObject>>> ArrangeShapesAsPerMultipleLastCut(IReadOnlyList<IDrawObject> list0, IReadOnlyList<IDrawObject> list1)
+        public static IReadOnlyList<List<List<IDrawObject>>>? ArrangeShapesAsPerMultipleLastCut(IReadOnlyList<IDrawObject> list0, IReadOnlyList<IDrawObject> list1)
         {
             if (list0 != null && list0.Count != 0)
             {

@@ -1508,7 +1508,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return idrawObject_0.ShapeParam.Bevel != null && !idrawObject_0.ShapeParam.Bevel.IsTemp && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Bottom;
         }
 
-        public static List<CloseShapeTool> GetSplittedCloseShapesAccordingToCAxis(List<IDrawObject> list0, CloseShapeTool closeShapeTool0, BevelCuttingType bevelCuttingType0, bool bool2, CommonEnums.eRotationDirection eRotationDirection0, bool bool3 = false)
+        public static List<CloseShapeTool>? GetSplittedCloseShapesAccordingToCAxis(List<IDrawObject> list0, CloseShapeTool closeShapeTool0, BevelCuttingType bevelCuttingType0, bool bool2, CommonEnums.eRotationDirection eRotationDirection0, bool bool3 = false)
         {
             if (list0.IsNullOrEmpty())
             {

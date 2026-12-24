@@ -151,7 +151,7 @@ namespace SteelsCAM.CadCam
             return GetCloseShapes(double1, bool0: false, bool1: false, list1);
         }
 
-        public List<CloseShapeTool> GetCloseShapes(double double1, bool bool0, bool bool1, IReadOnlyList<IDrawObject> list1)
+        public List<CloseShapeTool>? GetCloseShapes(double double1, bool bool0, bool bool1, IReadOnlyList<IDrawObject> list1)
         {
             List<IDrawObject> ienumerable_ = list1.ExcludeDrawingObjects(CommonEnums.eShape.Dimension, CommonEnums.eShape.Insert, CommonEnums.eShape.MText);
             if (!bool0)
