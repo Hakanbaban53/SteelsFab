@@ -104,7 +104,7 @@ namespace SteelsCAM.CadCam
                 {
                     Class2574 @class = new()
                     {
-                        String_0 = item2.Part.Id,
+                        String_0 = item2.RequirePart().Id,
                         NestedParts = item2.NestedParts
                     };
                     Class2574 item = @class;
@@ -117,7 +117,7 @@ namespace SteelsCAM.CadCam
             {
                 if (part is not GroupedPartInfo)
                 {
-                    Class2574? class2 = list.FirstOrDefault(class2574_0 => class2574_0.String_0.Equals(part.Part.Id, StringComparison.Ordinal));
+                    Class2574? class2 = list.FirstOrDefault(class2574_0 => class2574_0.String_0.Equals(part.RequirePart().Id, StringComparison.Ordinal));
                     if (class2 != null)
                     {
                         part.NestedParts = class2.NestedParts;
@@ -140,10 +140,10 @@ namespace SteelsCAM.CadCam
                 });
                 foreach (KeyValuePair<SinglePartInfo, int> item in singlePartInfosFromCamShapes)
                 {
-                    string id = item.Key.Part.Id;
+                    string id = item.Key.RequirePart().Id;
                     foreach (IPartInfo item2 in parts)
                     {
-                        if (item2 is not GroupedPartInfo && item2.Part.Id.Equals(id, StringComparison.Ordinal))
+                        if (item2 is not GroupedPartInfo && item2.RequirePart().Id.Equals(id, StringComparison.Ordinal))
                         {
                             item2.NestedParts = item.Value;
                         }

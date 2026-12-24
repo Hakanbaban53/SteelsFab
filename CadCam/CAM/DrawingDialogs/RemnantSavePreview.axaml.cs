@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
@@ -21,9 +22,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     {
         private sealed class RemnantRegion
         {
-            internal CAMShapeTool Shape { get; init; }
-            internal SKPath Outline { get; set; }
-            internal StockUsedSheetInfo Stock { get; init; }
+            internal required CAMShapeTool Shape { get; init; }
+            internal required SKPath Outline { get; set; }
+            internal required StockUsedSheetInfo Stock { get; init; }
             internal List<UsedPortionTool> UsedPortions { get; } = [];
             internal TextTool? Label { get; set; }
         }
@@ -34,7 +35,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private RemnantRegion? selectedRegion;
         private StockUsedSheetInfo? draft;
         private UcStockSheetSaveDialog? editor;
-        private Configuration configuration;
+        private Configuration? configuration;
+        private Configuration LoadedConfiguration => configuration ?? throw new UnreachableException("configuration has no value.");
         private bool previewReady;
         private bool saving;
 
@@ -180,7 +182,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 List<UsedPortionTool> list2 = StockHelper.CreateUsedPortionTools(item);
                 RectangleF remainingSheetBoundingBox = item.RemainingSheetBoundingBox;
-                CAMShapeTool? cAMShapeTool = RemnantHelper.Smethod36(remainingSheetBoundingBox, configuration.BackgroundColor);
+                CAMShapeTool? cAMShapeTool = RemnantHelper.Smethod36(remainingSheetBoundingBox, LoadedConfiguration.BackgroundColor);
                 if (cAMShapeTool == null)
                 {
                     continue;
@@ -200,7 +202,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     using SKPath cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(item2));
                     ShapeClippingHelper.Exclude(geometry, cut);
                 }
-                if (closeShapeTool_0 != null)
+                if (closeShapeTool_0 != null && reusableCloseShapes != null)
                 {
                     List<CloseShapeTool> list3 = [.. reusableCloseShapes.Where(closeShapeTool2 => closeShapeTool2 != closeShapeTool_0)];
                     if (!list3.IsNullOrEmpty())
@@ -256,7 +258,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 return;
             }
-            CAMShapeTool? cAMShapeTool2 = RemnantHelper.Smethod36(stockUsedSheetInfo.RemainingSheetBoundingBox, configuration.BackgroundColor);
+            CAMShapeTool? cAMShapeTool2 = RemnantHelper.Smethod36(stockUsedSheetInfo.RemainingSheetBoundingBox, LoadedConfiguration.BackgroundColor);
             if (cAMShapeTool2 == null)
             {
                 return;
@@ -310,7 +312,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Size viewport = previewViewport.Bounds.Size;
             RectangleF sheetBounds = source.SheetRectangle;
             Rect sheet = new(sheetBounds.Left, -sheetBounds.Bottom, sheetBounds.Width, sheetBounds.Height);
-            bool rotated = configuration.SheetPosition == CommonEnums.SheetPosition.Type2;
+            Configuration settings = LoadedConfiguration;
+            bool rotated = settings.SheetPosition == CommonEnums.SheetPosition.Type2;
             previewTransform = CAM.DrawingDialogs.StockSheetPreview.CreateTransform(sheet, viewport, rotated, out double scale);
             previewReady = double.IsFinite(scale) && scale > 0;
             if (!previewReady)
@@ -319,11 +322,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return;
             }
 
-            DisplayColors colors = new(configuration, screen: true);
+            DisplayColors colors = new(settings, screen: true);
             Pen outline = new(colors.GetBrush(colors.DrawingColor), 1 / scale);
             Pen marking = new(colors.GetBrush(colors.MarkingColor), 1 / scale);
             Dictionary<string, IBrush> partBrushes = [];
-            string defaultFill = configuration.BackgroundColor.ToString("X", null);
+            string defaultFill = settings.BackgroundColor.ToString("X", null);
             DrawingGroup drawing = new();
             using (DrawingContext context = drawing.Open())
             {
@@ -334,7 +337,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 context.DrawRectangle(null, outline, sheet);
                 foreach (RemnantRegion stockSheetDetail in regions)
                 {
-                    string fillColor = stockSheetDetail.Shape.DrawingFillColor;
+                    string? fillColor = stockSheetDetail.Shape.DrawingFillColor;
                     IBrush fill = string.Equals(fillColor, defaultFill, StringComparison.Ordinal)
                         ? colors.GetBrush(colors.SheetColor)
                         : CamGeometry.PartBrush(partBrushes, fillColor);

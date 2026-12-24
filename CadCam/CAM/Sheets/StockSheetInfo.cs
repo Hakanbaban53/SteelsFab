@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Xml.Serialization;
@@ -31,7 +32,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public string Code
+        public string? Code
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -61,14 +62,14 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        private string MMachineName
+        private string? MMachineName
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
         }
 
-        public string MachineName
+        public string? MachineName
         {
             get
             {
@@ -91,7 +92,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public string MaterialName
+        public string? MaterialName
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -149,7 +150,7 @@ namespace SteelsCAM.CadCam
         public int Quantity { get; set; }
 
         [field: CompilerGenerated]
-        public string UserData
+        public string? UserData
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -210,7 +211,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        private Dictionary<int, string> MaterialTypes
+        private Dictionary<int, string>? MaterialTypes
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -223,7 +224,7 @@ namespace SteelsCAM.CadCam
         {
             get
             {
-                string? result = null;
+                string result = string.Empty;
                 if (columnName == "Code" && string.IsNullOrEmpty(Code))
                 {
                     result = "Please enter a sheet code";
@@ -310,7 +311,7 @@ namespace SteelsCAM.CadCam
 
         internal IEnumerable Method_1()
         {
-            return MaterialTypes;
+            return MaterialTypes ?? throw new UnreachableException("MaterialTypes has no value.");
         }
 
         internal void Method_2(Dictionary<int, string> dictionary_2)

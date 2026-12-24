@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
@@ -11,7 +12,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcStockSheetSaveDialog : UserControl
     {
-        private StockUsedSheetInfo _SelectedStockSheetInfo;
+        private StockUsedSheetInfo? _SelectedStockSheetInfo;
 
         public event EventHandler? ExecuteOkMethod;
         public event EventHandler? ExecuteCancelMethod;
@@ -25,8 +26,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public void UpdateStockUsedSheetInfo(StockUsedSheetInfo stockUsedSheetInfo1)
         {
             _SelectedStockSheetInfo = stockUsedSheetInfo1;
-            DataContext = _SelectedStockSheetInfo;
-            imgPrev.SheetInfo = _SelectedStockSheetInfo;
+            DataContext = stockUsedSheetInfo1;
+            imgPrev.SheetInfo = stockUsedSheetInfo1;
         }
 
         private void OnFrmMainLoaded(object sender, RoutedEventArgs e)
@@ -76,54 +77,58 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void OnMirrorHClick(object sender, RoutedEventArgs e)
         {
-            RectangleF rectangleF_ = new(0.0, 0.0, _SelectedStockSheetInfo.Width, _SelectedStockSheetInfo.Height);
-            if (_SelectedStockSheetInfo.UsedPortionInfo is { } usedPortionInfo)
+            StockUsedSheetInfo selected = _SelectedStockSheetInfo ?? throw new UnreachableException("_SelectedStockSheetInfo has no value.");
+            RectangleF rectangleF_ = new(0.0, 0.0, selected.Width, selected.Height);
+            if (selected.UsedPortionInfo is { } usedPortionInfo)
             {
                 Method2(usedPortionInfo, CommonEnums.eFlipType.YFlip, rectangleF_);
             }
-            Method_1(_SelectedStockSheetInfo.RemnantMarkingTexts, CommonEnums.eFlipType.YFlip, rectangleF_);
+            Method_1(selected.RemnantMarkingTexts, CommonEnums.eFlipType.YFlip, rectangleF_);
             imgPrev.Invalidate();
         }
 
         private void OnMirrorVClick(object sender, RoutedEventArgs e)
         {
-            RectangleF rectangleF_ = new(0.0, 0.0, _SelectedStockSheetInfo.Width, _SelectedStockSheetInfo.Height);
-            if (_SelectedStockSheetInfo.UsedPortionInfo is { } usedPortionInfo)
+            StockUsedSheetInfo selected = _SelectedStockSheetInfo ?? throw new UnreachableException("_SelectedStockSheetInfo has no value.");
+            RectangleF rectangleF_ = new(0.0, 0.0, selected.Width, selected.Height);
+            if (selected.UsedPortionInfo is { } usedPortionInfo)
             {
                 Method2(usedPortionInfo, CommonEnums.eFlipType.XFlip, rectangleF_);
             }
-            Method_1(_SelectedStockSheetInfo.RemnantMarkingTexts, CommonEnums.eFlipType.XFlip, rectangleF_);
+            Method_1(selected.RemnantMarkingTexts, CommonEnums.eFlipType.XFlip, rectangleF_);
             imgPrev.Invalidate();
         }
 
         private void OnRotateCWClick(object sender, RoutedEventArgs e)
         {
+            StockUsedSheetInfo selected = _SelectedStockSheetInfo ?? throw new UnreachableException("_SelectedStockSheetInfo has no value.");
             int num = -90;
-            UnitPoint unitPoint_ = new(0.0, _SelectedStockSheetInfo.Width);
-            (_SelectedStockSheetInfo.Height, _SelectedStockSheetInfo.Width) = (_SelectedStockSheetInfo.Width, _SelectedStockSheetInfo.Height);
-            if (_SelectedStockSheetInfo.UsedPortionInfo is { } usedPortionInfo)
+            UnitPoint unitPoint_ = new(0.0, selected.Width);
+            (selected.Height, selected.Width) = (selected.Width, selected.Height);
+            if (selected.UsedPortionInfo is { } usedPortionInfo)
             {
                 Method3(usedPortionInfo, -90.0, unitPoint_);
             }
-            if (!_SelectedStockSheetInfo.RemnantMarkingTexts.IsNullOrEmpty())
+            if (!selected.RemnantMarkingTexts.IsNullOrEmpty())
             {
-                Method0(_SelectedStockSheetInfo.RemnantMarkingTexts, num, unitPoint_);
+                Method0(selected.RemnantMarkingTexts, num, unitPoint_);
             }
             imgPrev.Invalidate();
         }
 
         private void OnRotateCCWClick(object sender, RoutedEventArgs e)
         {
+            StockUsedSheetInfo selected = _SelectedStockSheetInfo ?? throw new UnreachableException("_SelectedStockSheetInfo has no value.");
             int num = 90;
-            UnitPoint unitPoint_ = new(_SelectedStockSheetInfo.Height, 0.0);
-            (_SelectedStockSheetInfo.Height, _SelectedStockSheetInfo.Width) = (_SelectedStockSheetInfo.Width, _SelectedStockSheetInfo.Height);
-            if (_SelectedStockSheetInfo.UsedPortionInfo is { } usedPortionInfo)
+            UnitPoint unitPoint_ = new(selected.Height, 0.0);
+            (selected.Height, selected.Width) = (selected.Width, selected.Height);
+            if (selected.UsedPortionInfo is { } usedPortionInfo)
             {
                 Method3(usedPortionInfo, 90.0, unitPoint_);
             }
-            if (!_SelectedStockSheetInfo.RemnantMarkingTexts.IsNullOrEmpty())
+            if (!selected.RemnantMarkingTexts.IsNullOrEmpty())
             {
-                Method0(_SelectedStockSheetInfo.RemnantMarkingTexts, num, unitPoint_);
+                Method0(selected.RemnantMarkingTexts, num, unitPoint_);
             }
             imgPrev.Invalidate();
         }

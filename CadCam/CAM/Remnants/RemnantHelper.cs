@@ -606,8 +606,8 @@ namespace SteelsCAM.CadCam
                 return PolyLineTool.GetPolyLine(new PolyLineParameter([.. list_0]));
             }
             List<UnitPoint> list4 = [.. list_0, unitPoint_0];
-            int num = list2.IndexOf(lineTool);
-            int num2 = list2.IndexOf(lineTool2);
+            int num = list2.IndexOf(lineTool ?? throw new UnreachableException("lineTool has no value."));
+            int num2 = lineTool2 == null ? -1 : list2.IndexOf(lineTool2);
             list3.Add(lineTool.LineParam.EndPoint);
             int num3 = (num + 1) % list2.Count;
             while (num3 != num && num3 != num2)

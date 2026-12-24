@@ -106,7 +106,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             })
             {
                 string error = StockSheetInfo[property];
-                ToolTip.SetTip(field, error);
+                ToolTip.SetTip(field, string.IsNullOrEmpty(error) ? null : error);
                 if (string.IsNullOrEmpty(error))
                 {
                     continue;

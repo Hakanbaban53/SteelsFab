@@ -651,25 +651,25 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 row4.Append(Method6(class2230_0.Method_3(), 2, CellValues.Number, Math.Round(list_0[i].Cost, 4).ToString(CultureInfo.InvariantCulture)));
                 row4.Append(Method6(class2230_0.Method_3(), 2, CellValues.Number, Math.Round(list_0[i].TotalCost, 4).ToString(CultureInfo.InvariantCulture)));
                 row4.Append(Method5(class2230_0.Method_3(), 2, list_0[i].Date.ToString(CultureInfo.CurrentCulture)));
-                row4.Append(Method5(class2230_0.Method_3(), 2, string.IsNullOrEmpty(list_0[i].UserData) ? string.Empty : list_0[i].UserData.ToString()));
+                row4.Append(Method5(class2230_0.Method_3(), 2, list_0[i].UserData));
                 row4.Append(Method5(class2230_0.Method_3(), 2, list_0[i].IsBlocked ? "Yes" : "No"));
                 sheetData_0.Append(row4);
             }
         }
 
-        private static Cell Method5(string string_0, int int_0, string string_1)
+        private static Cell Method5(string string_0, int int_0, string? string_1)
         {
             return Method6(string_0, int_0, CellValues.String, string_1);
         }
 
-        private static Cell Method6(string string_0, int int_0, CellValues cellValues_0, string string_1)
+        private static Cell Method6(string string_0, int int_0, CellValues cellValues_0, string? string_1)
         {
             Cell cell = new()
             {
                 CellReference = string_0,
                 StyleIndex = Convert.ToUInt32(int_0),
                 DataType = cellValues_0,
-                CellValue = new CellValue(string_1)
+                CellValue = new CellValue(string_1 ?? string.Empty)
             };
             return cell;
         }

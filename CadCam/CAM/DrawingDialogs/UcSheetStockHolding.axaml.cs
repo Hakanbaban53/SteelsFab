@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             sheetStockDetails_0 = selected;
             SelectedSheetStockList = [.. dgSheetStock.SelectedItems.OfType<SheetStockDetails>()];
             string directory = ApplicationExtensions.SheetStockHoldingDirectory();
-            return [.. SelectedSheetStockList.Select(sheet => Path.Combine(directory, Path.GetFileName(sheet.SheetFilePath)))];
+            return [.. SelectedSheetStockList.Select(sheet => Path.Combine(directory, Path.GetFileName(sheet.RequireSheetFilePath())))];
         }
 
         public int GetMaterialThicknessId()
@@ -143,7 +143,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
             int index = dgSheetStock.SelectedIndex;
             string directory = ApplicationExtensions.SheetStockHoldingDirectory();
-            File.Delete(Path.Combine(directory, Path.GetFileName(selected.SheetFilePath)));
+            File.Delete(Path.Combine(directory, Path.GetFileName(selected.RequireSheetFilePath())));
             File.Delete(Path.Combine(directory, selected.Code + ".ssh"));
             _ = observableCollection_0.Remove(selected);
             dgSheetStock.SelectedIndex = Math.Min(index, observableCollection_0.Count - 1);
@@ -155,8 +155,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             previewSheet = null;
             if (PreviewSheet && sheetStockDetails_0 != null)
             {
-                string path = Path.Combine(ApplicationExtensions.SheetStockHoldingDirectory(), Path.GetFileName(sheetStockDetails_0.SheetFilePath));
-                if (SheetHelper.LoadSheet(path, out SheetInfo sheet))
+                string path = Path.Combine(ApplicationExtensions.SheetStockHoldingDirectory(), Path.GetFileName(sheetStockDetails_0.RequireSheetFilePath()));
+                if (SheetHelper.LoadSheet(path, out SheetInfo? sheet))
                 {
                     if (sheet.ToolPath != null && wpfcamCanvas_0 != null)
                     {
@@ -526,7 +526,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 string text2 = Path.GetFileName(item.FullName);
                 cancellationToken.ThrowIfCancellationRequested();
                 ReportProgress((num + 1) * 100.0 / count, text2);
-                string text3 = Path.GetFileName(sheetStockDetails.SheetFilePath);
+                string text3 = Path.GetFileName(sheetStockDetails.RequireSheetFilePath());
                 string text4 = Path.Combine(string_1, text3);
                 if (!File.Exists(text4))
                 {

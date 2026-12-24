@@ -1,6 +1,7 @@
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using Avalonia;
 using Avalonia.Media;
 using SkiaSharp;
@@ -137,10 +138,10 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
                     UnitPoint location = item.Location;
                     VectorTextParam vectorTextParam = new()
                     {
-                        FontAngle = item.TextInputParameter.FontAngle,
+                        FontAngle = (item.TextInputParameter ?? throw new UnreachableException("TextInputParameter has no value.")).FontAngle,
                         FontHeight = item.TextInputParameter.FontHeight,
                         SkewAngle = item.TextInputParameter.SkewAngle,
-                        Text = item.TextInputParameter.Text,
+                        Text = item.TextInputParameter.Text ?? throw new UnreachableException("Text has no value."),
                         TextWidth = item.TextInputParameter.TextWidth,
                         Units = item.TextInputParameter.Units,
                         VectorTextType = item.TextInputParameter.VectorTextType
