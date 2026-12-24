@@ -76,11 +76,11 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
 
         private int int_1;
 
-        private NestingTaskContext nestingTaskContext_0;
+        private NestingTaskContext? nestingTaskContext_0;
 
         private readonly bool bool_0 = true;
 
-        private CamCanvas wpfcamCanvas_0;
+        private CamCanvas? wpfcamCanvas_0;
 
         private RectangleF rectangleF_0;
 
@@ -136,12 +136,16 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
             set => rectangleF_1 = value;
         }
 
+        private NestingTaskContext TaskContext => nestingTaskContext_0 ?? throw new UnreachableException("Nesting has not started.");
+
+        private CamCanvas NestingCanvas => wpfcamCanvas_0 ?? throw new UnreachableException("Nesting has not started.");
+
         private void Method0(int int_4, string? string_0 = null, string? string_1 = null)
         {
             if (bool_0)
             {
                 int_1 += int_4;
-                nestingTaskContext_0.ReportProgress(int_1 / (double)int_0 * 100.0, string_0, string_1);
+                TaskContext.ReportProgress(int_1 / (double)int_0 * 100.0, string_0, string_1);
             }
         }
 
@@ -149,26 +153,26 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
         {
             if (bool_0)
             {
-                nestingTaskContext_0.ReportProgress(int_4, string_0, string_1);
+                TaskContext.ReportProgress(int_4, string_0, string_1);
             }
         }
 
         private void Method2()
         {
-            nestingTaskContext_0.ResetProgress();
+            TaskContext.ResetProgress();
         }
 
         private void Method3()
         {
-            Method4(wpfcamCanvas_0);
+            Method4(NestingCanvas);
         }
 
         private void Method4(CamCanvas wpfcamCanvas_1)
         {
-            if (bool_0 && nestingTaskContext_0.CancellationToken.IsCancellationRequested)
+            if (bool_0 && TaskContext.CancellationToken.IsCancellationRequested)
             {
                 wpfcamCanvas_1.IsCancelNesting = true;
-                nestingTaskContext_0.CancellationToken.ThrowIfCancellationRequested();
+                TaskContext.CancellationToken.ThrowIfCancellationRequested();
             }
         }
 
@@ -1388,8 +1392,8 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                     string currentSheetName = wpfcamCanvas_1.CurrentSheetName;
                     List<CAMShapeTool> list2 = [];
                     int num;
-                    _ = SheetHelper.LoadSheet(currentSheetName, out SheetInfo sheetInfo_);
-                    list2.AddRange((sheetInfo_ ?? throw new UnreachableException("sheetInfo_ has no value.")).GetAllCamShapes());
+                    _ = SheetHelper.LoadSheet(currentSheetName, out SheetInfo? sheetInfo_);
+                    list2.AddRange((sheetInfo_ ?? throw new UnreachableException("sheetInfo_ has no value.")).GetAllCamShapes() ?? throw new UnreachableException("The sheet has no active layer."));
                     num = sheetInfo_.ReplicationCount;
                     wpfcamCanvas_1.CurrentSheetName = currentSheetName;
                     wpfcamCanvas_1.CurrentSheetReplicateCount = num;
@@ -1445,8 +1449,8 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
             ArgumentNullException.ThrowIfNull(lstCloseShapes);
             ArgumentNullException.ThrowIfNull(canvas);
             ArgumentNullException.ThrowIfNull(nestingTaskContext);
-            CamCanvas? wPFCamCanvas = wpfcamCanvas_0 = canvas as CamCanvas;
-            bool isAddPart = (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).IsAddPart;
+            CamCanvas wPFCamCanvas = wpfcamCanvas_0 = canvas as CamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.");
+            bool isAddPart = wPFCamCanvas.IsAddPart;
             List<string> multiSheetFileNames = wPFCamCanvas.MultiSheetFileNames;
             int num = 0;
             nestingTaskContext_0 = nestingTaskContext;
@@ -1464,7 +1468,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                 }
                 return lstCloseShapes;
             }
-            Method30(lstNestingShapeGroup, double_6 * 2.0, rectangleF_0, nestingTaskContext_0.CancellationToken);
+            Method30(lstNestingShapeGroup, double_6 * 2.0, rectangleF_0, TaskContext.CancellationToken);
             Method3();
             List<CAMShapeTool> list;
             if (isAddPart)
@@ -1875,7 +1879,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                     camCanvas.DataModel.DeleteAllObject();
                     string text = list_11[int_3 - 1];
                     int num2 = 1;
-                    _ = SheetHelper.LoadSheet(text, out SheetInfo sheetInfo_);
+                    _ = SheetHelper.LoadSheet(text, out SheetInfo? sheetInfo_);
                     foreach (LeadPoint item in (sheetInfo_ ?? throw new UnreachableException("sheetInfo_ has no value.")).ToolPath.Skip(0))
                     {
                         if (item.OriginalDrawObject is CloseShapeTool)
@@ -1885,7 +1889,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                             ((CloseShapeTool)item.OriginalDrawObject).LeadPoint = null;
                         }
                     }
-                    list_4.AddRange(sheetInfo_.GetAllCamShapes());
+                    list_4.AddRange(sheetInfo_.GetAllCamShapes() ?? throw new UnreachableException("The sheet has no active layer."));
                     num2 = sheetInfo_.ReplicationCount;
                     camCanvas.CurrentSheetName = text;
                     camCanvas.CurrentSheetReplicateCount = num2;
@@ -2938,23 +2942,23 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
 
         private CAMShapeTool Method45(CAMShapeTool camshapeTool_0)
         {
-            return (CAMShapeTool)list_2.Find(list_0 => list_0.First().Id == camshapeTool_0.Id).First(cAMShapeTool => cAMShapeTool.Rotation == camshapeTool_0.Rotation).Clone();
+            return (CAMShapeTool)(list_2.Find(list_0 => list_0.First().Id == camshapeTool_0.Id) ?? throw new UnreachableException("The shape has no rotations.")).First(cAMShapeTool => cAMShapeTool.Rotation == camshapeTool_0.Rotation).Clone();
         }
 
         private CAMShapeTool Method_46(CAMShapeTool camshapeTool_0)
         {
-            return (CAMShapeTool)list_3.Find(list_0 => list_0.First().Id == camshapeTool_0.Id).First(cAMShapeTool => cAMShapeTool.Rotation == camshapeTool_0.Rotation).Clone();
+            return (CAMShapeTool)(list_3.Find(list_0 => list_0.First().Id == camshapeTool_0.Id) ?? throw new UnreachableException("The shape has no rotations.")).First(cAMShapeTool => cAMShapeTool.Rotation == camshapeTool_0.Rotation).Clone();
         }
 
         private List<CAMShapeTool> Method47(CAMShapeTool camshapeTool_0)
         {
-            return [.. from cAMShapeTool in list_2.Find(list_0 => list_0.First().Id == camshapeTool_0.Id)
+            return [.. from cAMShapeTool in list_2.Find(list_0 => list_0.First().Id == camshapeTool_0.Id) ?? throw new UnreachableException("The shape has no rotations.")
                     select (CAMShapeTool)cAMShapeTool.Clone()];
         }
 
         private List<CAMShapeTool> Method48(CAMShapeTool camshapeTool_0)
         {
-            return [.. from cAMShapeTool in list_3.Find(list_0 => list_0.First().Id == camshapeTool_0.Id)
+            return [.. from cAMShapeTool in list_3.Find(list_0 => list_0.First().Id == camshapeTool_0.Id) ?? throw new UnreachableException("The shape has no rotations.")
                     select (CAMShapeTool)cAMShapeTool.Clone()];
         }
 

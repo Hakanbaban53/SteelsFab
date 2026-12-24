@@ -197,7 +197,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             DistanceBetweenShapes = double1;
             SheetRectangle = rectangleF1;
             List<CAMShapeTool> list3 = Smethod5(camshapeTool0);
-            if (list3 != null && list3.Count > 1)
+            if (list3.Count > 1)
             {
                 List<CAMShapeTool> list4 = CreatePairWith180Angle(list3[0], list3[1], DistanceBetweenShapes, cancellationToken0);
                 MoveShapesToZeroLocation(list4);
@@ -501,7 +501,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
                 return list3;
             }
             int int_0 = FindOptimumRotation(list_);
-            CAMShapeTool? camshapeTool_1 = list_.Find(cAMShapeTool2 => cAMShapeTool2.Rotation == int_0);
+            CAMShapeTool camshapeTool_1 = list_.Find(cAMShapeTool2 => cAMShapeTool2.Rotation == int_0) ?? throw new UnreachableException("The optimum rotation has no shape.");
             list.Add(camshapeTool_1);
             CAMShapeTool? cAMShapeTool = list_.FirstOrDefault(cAMShapeTool2 => Math.Abs(cAMShapeTool2.RotationAngle - camshapeTool_1.RotationAngle).Round() == 180.0);
             if (cAMShapeTool != null)

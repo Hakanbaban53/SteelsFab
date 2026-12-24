@@ -51,10 +51,6 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             set => sizeF_0 = value;
         }
 
-        public NestingShapeGroup()
-        {
-        }
-
         public NestingShapeGroup(List<CAMShapeTool> list1)
         {
             Shapes = list1;
