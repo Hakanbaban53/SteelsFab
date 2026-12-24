@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using SteelsCAM.DrawingGeometry;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -13,6 +14,7 @@ using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.Data;
+using SteelsCAM.CadCam.Shared.Commands;
 using Xunit;
 
 namespace SteelsCAM.Tests
@@ -73,7 +75,130 @@ namespace SteelsCAM.Tests
             });
         }
 
-        private static async Task AssertProgramsMatch(string name, Func<CamCanvas, Task> addParts)
+        [Fact]
+        public Task CommonCutPartsOutputMatchesTheRecordedPrograms()
+        {
+            return AssertProgramsMatch("commoncut", canvas =>
+            {
+                CAMShapeTool source = AddPart(canvas, Rectangle(40, 40, 60, 60));
+                CAMShapeTool target = AddPart(canvas, Rectangle(125, 40, 60, 60));
+                source.UniqueID = IDrawObject.GenerateNewID("UID");
+                target.UniqueID = IDrawObject.GenerateNewID("UID");
+                CommonCutBySelectionCommand command = new();
+                canvas.SetCommand(command);
+                try
+                {
+                    UnitPoint nearEdge = new(99.999, 70);
+                    command.Execute(nearEdge, CommandEnums.CommandSenderType.MouseMove);
+                    GuideTool arrow = canvas.DataModel.TemporaryLayer.GuideObjects.OfType<GuideTool>().First();
+                    RectangleF bounds = arrow.GetRectangle();
+                    command.Execute(new UnitPoint(bounds.X + (bounds.Width / 2f), bounds.Y + (bounds.Height / 2f)), [],
+                        CommandEnums.CommandSenderType.MouseUp);
+                }
+                finally
+                {
+                    command.Cancel();
+                    CommonCutGuideHelper.Reset();
+                }
+                Assert.Contains(canvas.DataModel.ActiveLayer.Objects.OfType<CAMShapeTool>(), part => part.CommoncutGroupId > 0);
+                return Task.CompletedTask;
+            });
+        }
+
+        [Fact]
+        public Task MicroJointPartOutputMatchesTheRecordedPrograms()
+        {
+            return AssertProgramsMatch("microjoint", canvas =>
+            {
+                CAMShapeTool part = AddPart(canvas, Rectangle(20, 20, 100, 70));
+                MicroJointCommand command = new();
+                canvas.SetCommand(command);
+                // The joint length comes from the local profile, so fix it for the recording.
+                double length = canvas.ConfigurationSettings.MicroJointLength;
+                canvas.ConfigurationSettings.MicroJointLength = 5;
+                try
+                {
+                    command.Execute(new UnitPoint(70, 20), [], CommandEnums.CommandSenderType.MouseUp);
+                }
+                finally
+                {
+                    canvas.ConfigurationSettings.MicroJointLength = length;
+                }
+                Assert.Contains(part.CAMShapeParam.ClosedShapeOuterLayer?.CloseShapeParam.DrawingObjects ?? [],
+                    edge => edge.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint);
+                return Task.CompletedTask;
+            });
+        }
+
+        [Fact]
+        public Task MovedLeadOutputMatchesTheRecordedPrograms()
+        {
+            return AssertProgramsMatch("movedlead", AddSimplePart, async canvas =>
+            {
+                canvas.CurrentShape = CommonEnums.eShape.LeadInLeadOut;
+                canvas.PresentPartScope = form =>
+                {
+                    // Stands in for the dialog's Apply button.
+                    typeof(PartScopeSelection).GetProperty("Applied", BindingFlags.Instance | BindingFlags.NonPublic)!
+                        .SetValue(form, true);
+                    return Task.CompletedTask;
+                };
+                MoveLeadCommand command = new();
+                canvas.SetCommand(command);
+                string before = Leads(canvas);
+                await command.MoveAt(new UnitPoint(120, 60));
+                Assert.NotEqual(before, Leads(canvas));
+            });
+        }
+
+        [Fact]
+        public Task DeletedLeadOutputMatchesTheRecordedPrograms()
+        {
+            return AssertProgramsMatch("deletedlead", canvas =>
+            {
+                _ = AddPart(canvas, Rectangle(20, 20, 100, 70));
+                _ = AddPart(canvas, Rectangle(200, 20, 60, 60));
+                return Task.CompletedTask;
+            }, canvas =>
+            {
+                canvas.CurrentShape = CommonEnums.eShape.LeadInLeadOut;
+                DeleteLeadCommand command = new();
+                canvas.SetCommand(command);
+                int before = canvas.ToolPath.Count;
+                command.DeleteLead(new UnitPoint(230, 20));
+                Assert.Equal(before - 1, canvas.ToolPath.Count);
+                return Task.CompletedTask;
+            });
+        }
+
+        [Fact]
+        public Task MissingLeadObjectsOutputMatchesTheRecordedPrograms()
+        {
+            return AssertProgramsMatch("missinglead", AddSimplePart, canvas =>
+            {
+                foreach (LeadPoint lead in canvas.ToolPath)
+                {
+                    lead.LeadInObject = null;
+                    lead.LeadOutObject = null;
+                }
+                return Task.CompletedTask;
+            });
+        }
+
+        private static Task AddSimplePart(CamCanvas canvas)
+        {
+            _ = AddPart(canvas, Rectangle(20, 20, 100, 70));
+            return Task.CompletedTask;
+        }
+
+        private static string Leads(CamCanvas canvas)
+        {
+            return string.Join('|', canvas.ToolPath.Select(lead => FormattableString.Invariant(
+                $"{lead.LeadInObject?.GetRectangle().X:F3},{lead.LeadInObject?.GetRectangle().Y:F3}")));
+        }
+
+        private static async Task AssertProgramsMatch(string name, Func<CamCanvas, Task> addParts,
+            Func<CamCanvas, Task>? editToolPath = null)
         {
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
             _ = await session.Dispatch(async () =>
@@ -88,22 +213,27 @@ namespace SteelsCAM.Tests
                 canvas.ToolPath.GenerateToolPathAsPerSequence();
                 canvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
                 Assert.True(canvas.ToolPath.Count > 0);
+                if (editToolPath != null)
+                {
+                    await editToolPath(canvas);
+                }
 
                 DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-export-behaviour-");
                 try
                 {
                     string essi = Path.Combine(directory.FullName, "program.mpg");
+                    string Written(string file, Action<string> write)
+                    {
+                        string path = Path.Combine(directory.FullName, file);
+                        write(path);
+                        return File.ReadAllText(path);
+                    }
                     ExportEssiCommand command = new() { CurrentCanvas = canvas };
-                    command.GenerateEssiCodeWithLeadInLeadOutWithOriginalShapesExtended(essi);
-                    AssertMatches(name + ".mpg.txt", File.ReadAllText(essi));
                     GenerateESSICommand programCommand = new() { CurrentCanvas = canvas };
-                    string shapes = Path.Combine(directory.FullName, "shapes.mpg");
-                    programCommand.GenerateEssiCodeWithLeadInLeadOutWithOriginalShapesExtended(shapes);
-                    AssertMatches(name + ".shapes.txt", File.ReadAllText(shapes));
-                    string versioned = Path.Combine(directory.FullName, "versioned.mpg");
-                    programCommand.GenerateEssiCodeAsPerV6OrV7(versioned);
-                    AssertMatches(name + ".versioned.txt", File.ReadAllText(versioned));
-                    AssertMatches(name + ".nc.txt", ExportGCodeCommand.BuildProgram(canvas.ToolPath, preview: false, inches: false));
+                    AssertMatches(name + ".mpg.txt", Output(() => Written("program.mpg", command.GenerateEssiCodeWithLeadInLeadOutWithOriginalShapesExtended)));
+                    AssertMatches(name + ".shapes.txt", Output(() => Written("shapes.mpg", programCommand.GenerateEssiCodeWithLeadInLeadOutWithOriginalShapesExtended)));
+                    AssertMatches(name + ".versioned.txt", Output(() => Written("versioned.mpg", programCommand.GenerateEssiCodeAsPerV6OrV7)));
+                    AssertMatches(name + ".nc.txt", Output(() => ExportGCodeCommand.BuildProgram(canvas.ToolPath, preview: false, inches: false)));
                 }
                 finally
                 {
@@ -123,6 +253,20 @@ namespace SteelsCAM.Tests
             LeadPoint.UpdateLeadObjectLength(lead, null, leadOut);
 
             Assert.Equal((4, 6), (lead.LeadInLength, lead.LeadOutLength));
+        }
+
+        // A format that refuses a toolpath must keep refusing it with the same message.
+        private static string Output(Func<string> generate)
+        {
+            try
+            {
+                return generate();
+            }
+            catch (Exception error) when (error is InvalidDataException or InvalidOperationException or NullReferenceException
+                or ArgumentException)
+            {
+                return error.GetType().Name + ": " + error.Message;
+            }
         }
 
         private static CAMShapeTool AddPart(CamCanvas canvas, IDrawObject[] shapes)
@@ -149,7 +293,7 @@ namespace SteelsCAM.Tests
             List<string> identifiers = [];
             for (int i = 1; i < lines.Length; i++)
             {
-                if (lines[i - 1] == "3" && lines[i].Length == 6 && lines[i][0] != '+' &&
+                if (lines[i - 1] == "3" && lines[i].Length == 6 && !lines[i].All(c => c == '+' || char.IsAsciiDigit(c)) &&
                     lines[i].All(c => char.IsAsciiLetterOrDigit(c) || c is '+' or '/'))
                 {
                     if (!identifiers.Contains(lines[i]))
