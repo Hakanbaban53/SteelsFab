@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public List<CloseShapeTool> CloseShapes
+        public List<CloseShapeTool>? CloseShapes
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

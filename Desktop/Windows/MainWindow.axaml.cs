@@ -3159,7 +3159,7 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void method_68(StockSheetInfo stockSheetInfo_0, double double_5, double double_6)
+        private void method_68(StockSheetInfo? stockSheetInfo_0, double double_5, double double_6)
         {
             method_78();
             StockManager.RemoveSelection();
@@ -4589,7 +4589,7 @@ namespace SteelsCAM.Desktop
 
         private void method_107(object sender, OpenFileCommand.EssiImportEventArgs e)
         {
-            string fileName = e.FileName;
+            string? fileName = e.FileName;
             bool isNewSheet = e.IsNewSheet;
             bool isAllowAddPartsToPanel = e.IsAllowAddPartsToPanel;
             bool_1 = true;
@@ -5701,7 +5701,7 @@ namespace SteelsCAM.Desktop
             method_161();
         }
 
-        private void method_182(string string_1, string string_2, string string_3, string string_4)
+        private void method_182(string string_1, string? string_2, string? string_3, string string_4)
         {
             string text = FindText("Machine");
             string text2 = FindText("Material");
@@ -5725,9 +5725,9 @@ namespace SteelsCAM.Desktop
                 SheetStockDetails sheetStockDetails = list_2.FirstOrDefault();
                 if (sheetStockDetails != null)
                 {
-                    string materialName = sheetStockDetails.MaterialName;
+                    string? materialName = sheetStockDetails.MaterialName;
                     string string_ = sheetStockDetails.MaterialThicknessName.ToString();
-                    string materialTypeName = sheetStockDetails.MaterialTypeName;
+                    string? materialTypeName = sheetStockDetails.MaterialTypeName;
                     string string_2;
                     if (sheetStockDetails.MachineName == null)
                     {
@@ -5841,7 +5841,7 @@ namespace SteelsCAM.Desktop
         private void method_186()
         {
             List<UsedPortionTool> existingUsedPortionTools = RemnantHelper.GetExistingUsedPortionTools(camCanvas);
-            List<RemnantTool> list = RemnantHelper.ResolveRemnants(null, camCanvas.RemnantShapes, existingUsedPortionTools, camCanvas.CanvasRect, camCanvas.ConfigurationSettings.LeadCuttingOffset);
+            List<RemnantTool>? list = RemnantHelper.ResolveRemnants(null, camCanvas.RemnantShapes, existingUsedPortionTools, camCanvas.CanvasRect, camCanvas.ConfigurationSettings.LeadCuttingOffset);
             if (list == null || camCanvas.RemnantShapes == null)
             {
                 return;

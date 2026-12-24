@@ -1496,7 +1496,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 return Smethod14(offsetShape_0, closeShapeTool_0);
             }
             List<IDrawObject> list_ = Smethod11(drawingObjects);
-            List<CloseShapeTool> closeShapes = new ContourChainBuilder().GetCloseShapes(list_);
+            List<CloseShapeTool>? closeShapes = new ContourChainBuilder().GetCloseShapes(list_);
             if (closeShapes.IsNullOrEmpty())
             {
                 return null;
@@ -9104,7 +9104,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        internal static List<CloseShapeTool>? Smethod72(CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0)
+        internal static List<CloseShapeTool>? Smethod72(CAMShapeTool? camshapeTool_0, CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0)
         {
             if (camshapeTool_0 != null && closeShapeTool_0 != null && !closeShapeTool_0.IsOuterShape)
             {
@@ -9164,7 +9164,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return null;
         }
 
-        internal static List<CloseShapeTool>? Smethod75(CAMShapeTool camshapeTool_0, List<CloseShapeTool>? list_0, BevelCuttingType bevelCuttingType_0)
+        internal static List<CloseShapeTool>? Smethod75(CAMShapeTool? camshapeTool_0, List<CloseShapeTool>? list_0, BevelCuttingType bevelCuttingType_0)
         {
             if (camshapeTool_0 != null && list_0 != null)
             {
@@ -9808,7 +9808,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return shape;
         }
 
-        public static UnitPoint GetMidPoint(IDrawObject idrawObject0)
+        public static UnitPoint GetMidPoint(IDrawObject? idrawObject0)
         {
             ArgumentNullException.ThrowIfNull(idrawObject0);
             switch (idrawObject0)

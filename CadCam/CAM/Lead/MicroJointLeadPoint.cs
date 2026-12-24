@@ -73,14 +73,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        public static bool GetMicroJointLeadForCutEdgeNotCutEdge(LeadPoint leadPoint0, List<CAMShapeTool> list0, ref bool bool0, bool bool1, CloseShapeTool closeShapeTool0, Configuration configuration0, bool bool2, Func<bool>? func0)
+        public static bool GetMicroJointLeadForCutEdgeNotCutEdge(LeadPoint leadPoint0, List<CAMShapeTool> list0, ref bool bool0, bool bool1, CloseShapeTool? closeShapeTool0, Configuration configuration0, bool bool2, Func<bool>? func0)
         {
             ArgumentNullException.ThrowIfNull(leadPoint0);
             ArgumentNullException.ThrowIfNull(configuration0);
             return Smethod27(leadPoint0, list0, ref bool0, bool1, closeShapeTool0, configuration0, bool2, func0);
         }
 
-        internal static bool Smethod_24(bool bool_0, bool bool_1, NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0, CloseShapeTool closeShapeTool_0)
+        internal static bool Smethod_24(bool bool_0, bool bool_1, NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0, CloseShapeTool? closeShapeTool_0)
         {
             bool bool_2 = newLeadPointInput_0.IsAllowedToValidate;
             if (newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings && !bool_1)
@@ -115,7 +115,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return base.Mirror(axisForFlip, flipType);
         }
 
-        private static bool Smethod25(LeadPoint leadPoint_0, List<CAMShapeTool> list_0, ref bool bool_0, bool bool_1, CloseShapeTool closeShapeTool_0, Configuration configuration_0, bool bool_2, Func<bool>? func_0)
+        private static bool Smethod25(LeadPoint leadPoint_0, List<CAMShapeTool> list_0, ref bool bool_0, bool bool_1, CloseShapeTool? closeShapeTool_0, Configuration configuration_0, bool bool_2, Func<bool>? func_0)
         {
             CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint_0.DrawObjects);
             if (closeShapeTool is null)
@@ -253,7 +253,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return false;
         }
 
-        private static bool Smethod27(LeadPoint leadPoint_0, List<CAMShapeTool> list_0, ref bool bool_0, bool bool_1, CloseShapeTool closeShapeTool_0, Configuration configuration_0, bool bool_2, Func<bool>? func_0)
+        private static bool Smethod27(LeadPoint leadPoint_0, List<CAMShapeTool> list_0, ref bool bool_0, bool bool_1, CloseShapeTool? closeShapeTool_0, Configuration configuration_0, bool bool_2, Func<bool>? func_0)
         {
             CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint_0.DrawObjects);
             if (closeShapeTool is null)
@@ -325,7 +325,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return false;
         }
 
-        public static bool GenerateMicroJointLeadForCutEdgeNotCutEdgeV2(LeadPoint leadPoint0, IReadOnlyList<CAMShapeTool> list0, ref bool bool0, bool bool1, CloseShapeTool closeShapeTool0, Configuration configuration0, bool bool2, Func<bool>? func0)
+        public static bool GenerateMicroJointLeadForCutEdgeNotCutEdgeV2(LeadPoint leadPoint0, IReadOnlyList<CAMShapeTool> list0, ref bool bool0, bool bool1, CloseShapeTool? closeShapeTool0, Configuration configuration0, bool bool2, Func<bool>? func0)
         {
             ArgumentNullException.ThrowIfNull(leadPoint0);
             if (leadPoint0.CuttingDrawingObjects is not { Count: > 0 } cuttingObjects)
@@ -393,7 +393,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return false;
         }
 
-        public static bool GetLeadInOut(IDrawObject idrawObject0, IDrawObject idrawObject1, CloseShapeTool closeShapeTool0, LeadPoint leadPoint0, UnitPoint unitPoint0, UnitPoint unitPoint1, bool bool0, Configuration configuration0, bool bool1)
+        public static bool GetLeadInOut(IDrawObject idrawObject0, IDrawObject idrawObject1, CloseShapeTool? closeShapeTool0, LeadPoint leadPoint0, UnitPoint unitPoint0, UnitPoint unitPoint1, bool bool0, Configuration configuration0, bool bool1)
         {
             ArgumentNullException.ThrowIfNull(leadPoint0);
             leadPoint0.LiPointOnShape = unitPoint0;

@@ -754,7 +754,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return num >= 0.0 && num.EqualsInPrecision4(0.0);
         }
 
-        public virtual bool IsMatching(IDrawObject idrawObject0)
+        public virtual bool IsMatching(IDrawObject? idrawObject0)
         {
             return OriginalDrawObject == idrawObject0;
         }
@@ -2106,7 +2106,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 drawObject2 = ArcHelper.ConvertArcToCurve(drawArc2, bool0: true);
             }
-            List<List<IDrawObject>> connectedLoops = LoopHelper.GetConnectedLoops(list0, drawObject);
+            List<List<IDrawObject>>? connectedLoops = LoopHelper.GetConnectedLoops(list0, drawObject);
             if (connectedLoops == null || connectedLoops.Count == 0)
             {
                 return;

@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         public class EssiImportEventArgs : EventArgs
         {
             [field: CompilerGenerated]
-            public string FileName
+            public string? FileName
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]

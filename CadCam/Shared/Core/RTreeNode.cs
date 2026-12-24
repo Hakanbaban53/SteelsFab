@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam
     public class RTreeNode
     {
         [field: CompilerGenerated]
-        public RTreeNode Parent
+        public RTreeNode? Parent
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

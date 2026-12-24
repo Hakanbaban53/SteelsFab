@@ -107,7 +107,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             }
         }
 
-        public static bool GetOutputDirectory(CommandEnums.OutputFileType outputFileType0, string string0, ref string string1, ref string string2)
+        public static bool GetOutputDirectory(CommandEnums.OutputFileType outputFileType0, string string0, ref string string1, ref string? string2)
         {
             CommonEnums.FileExtension extension = outputFileType0 switch
             {
@@ -116,7 +116,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 CommandEnums.OutputFileType.GCode => CommonEnums.FileExtension.GCODE,
                 _ => throw new ArgumentOutOfRangeException(nameof(outputFileType0))
             };
-            string fileName = FileManager.SelectSaveFile(string0, string.Empty, extension);
+            string? fileName = FileManager.SelectSaveFile(string0, string.Empty, extension);
             if (fileName == null)
             {
                 return false;

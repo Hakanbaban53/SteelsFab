@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 {
     public static class DiameterDimensionHelper
     {
-        public static List<IDrawObject> GetDimensionObjects(IDrawObject idrawObject0, UnitPoint unitPoint0, CommonEnums.DimensionType dimensionType0)
+        public static List<IDrawObject> GetDimensionObjects(IDrawObject? idrawObject0, UnitPoint unitPoint0, CommonEnums.DimensionType dimensionType0)
         {
             double dimensionArrowLength = CommonDimensionHelper.GetDimensionArrowLength();
             double dimensionTextSize = CommonDimensionHelper.GetDimensionTextSize();

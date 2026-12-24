@@ -122,7 +122,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             CAMShapeTool cAMShapeTool_ = class2.CAMShapeTool_0;
             MousePoint = class2.UnitPoint_0;
             List<List<IDrawObject>> loops = LoopHelper.GetLoops(closeShapeTool_);
-            List<IDrawObject> clickedLoop = LoopHelper.GetClickedLoop(wPFCamCanvas, loops, MousePoint);
+            List<IDrawObject>? clickedLoop = LoopHelper.GetClickedLoop(wPFCamCanvas, loops, MousePoint);
             if (clickedLoop != null && clickedLoop.Count != 0)
             {
                 wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -236,7 +236,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     List<List<IDrawObject>> loops = LoopHelper.GetLoops(closeShapeTool);
                     if (loops != null && loops.Count > 0)
                     {
-                        List<IDrawObject> clickedLoop = LoopHelper.GetClickedLoop(wPFCamCanvas, loops, MousePoint);
+                        List<IDrawObject>? clickedLoop = LoopHelper.GetClickedLoop(wPFCamCanvas, loops, MousePoint);
                         if (clickedLoop != null)
                         {
                             if ((flag4 = (@class.BevelCuttingType_0 == BevelCuttingType.Bottom) ? LoopHelper.DeleteLoopsManually(@class.BevelCuttingType_0, closeShapeTool, clickedLoop, @class.IDrawObject_1 as CloseShapeTool) : LoopHelper.DeleteLoopsManually(@class.BevelCuttingType_0, closeShapeTool, clickedLoop)) && BevelShapeHelper.HasBevelParameters(closeShapeTool))
@@ -333,7 +333,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             List<List<IDrawObject>> loops = LoopHelper.GetLoops(closeShapeTool);
             if (loops != null && loops.Count != 0)
             {
-                List<IDrawObject> clickedLoop = LoopHelper.GetClickedLoop(wpfcamCanvas_0, loops, unitPoint_1);
+                List<IDrawObject>? clickedLoop = LoopHelper.GetClickedLoop(wpfcamCanvas_0, loops, unitPoint_1);
                 if (clickedLoop != null && clickedLoop.Count >= 3)
                 {
                     CurrentLoop = clickedLoop;

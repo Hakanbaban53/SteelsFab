@@ -957,7 +957,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return Smethod7(list0, eRotationDirection0, bool2, flag, flag2, bool_3);
         }
 
-        public static List<IDrawObject> CalculateCAxisForTranistLeadPointObjects(IReadOnlyList<IDrawObject>? list0, CommonEnums.eRotationDirection eRotationDirection0, bool bool2, bool bool3)
+        public static List<IDrawObject>? CalculateCAxisForTranistLeadPointObjects(IReadOnlyList<IDrawObject>? list0, CommonEnums.eRotationDirection eRotationDirection0, bool bool2, bool bool3)
         {
             if (list0 == null)
             {

@@ -597,7 +597,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return base.Mirror(axisForFlip, flipType);
         }
 
-        public static LeadPoint MirrorBevelLeadPoints(BevelCuttingType bevelCuttingType0, CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, Configuration configuration0, bool bool0, List<CAMShapeTool> list0, BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint0 = null)
+        public static LeadPoint? MirrorBevelLeadPoints(BevelCuttingType bevelCuttingType0, CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, Configuration configuration0, bool bool0, List<CAMShapeTool> list0, BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint0 = null)
         {
             LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
             NewLeadPointInput newLeadPointInput = new(closeShapeTool1, camshapeTool0, list0, leadPointValidityInput_, null, configuration0)
@@ -636,7 +636,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        public static LeadPoint RotateBevelLeadPoints(BevelCuttingType bevelCuttingType0, CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, Configuration configuration0, bool bool0, List<CAMShapeTool> list0, BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint0 = null)
+        public static LeadPoint? RotateBevelLeadPoints(BevelCuttingType bevelCuttingType0, CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, Configuration configuration0, bool bool0, List<CAMShapeTool> list0, BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint0 = null)
         {
             LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
             NewLeadPointInput newLeadPointInput = new(closeShapeTool1, camshapeTool0, list0, leadPointValidityInput_, null, configuration0)
@@ -675,7 +675,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static BevelCloseShapeLeadPoint Smethod25()
+        internal static BevelCloseShapeLeadPoint? Smethod25()
         {
             return MOldLeadPoint;
         }

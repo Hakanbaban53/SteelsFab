@@ -100,7 +100,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             _ = fileNameSuggestion.ToUpper(System.Globalization.CultureInfo.CurrentCulture).Equals(ExportFileNameOnly.Trim().ToUpper(System.Globalization.CultureInfo.CurrentCulture), StringComparison.Ordinal);
             ExecutingCanvas.NewDrawingObject = null;
             ExecutingCanvas.MCommandHelper.HandleCancelMove();
-            string text = string.Empty;
+            string? text = string.Empty;
             if (ExportToExcel)
             {
                 text = Path.Combine(ExportDirectory, ExportFileNameOnly + ".xlsx");

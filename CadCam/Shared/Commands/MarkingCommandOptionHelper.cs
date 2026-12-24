@@ -434,7 +434,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             return list;
         }
 
-        public static List<IDrawObject> FindElligibleMarkingCadObjects(IReadOnlyList<IDrawObject> list0, double double0)
+        public static List<IDrawObject>? FindElligibleMarkingCadObjects(IReadOnlyList<IDrawObject> list0, double double0)
         {
             ArgumentNullException.ThrowIfNull(list0);
             if (list0.Count <= 0)
@@ -857,7 +857,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 else
                 {
                     List<IDrawObject> list6 = [.. list0];
-                    List<IDrawObject> list7 = FindElligibleMarkingCadObjects(list6, double0);
+                    List<IDrawObject>? list7 = FindElligibleMarkingCadObjects(list6, double0);
                     if (!HasAnyHoleFoundFromCad(list7))
                     {
                         return false;
@@ -1047,7 +1047,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             return list0.Any(tuple_0 => tuple_0.Item2.Count != 0);
         }
 
-        public static bool HasAnyHoleFoundFromCad(IReadOnlyList<IDrawObject> list0)
+        public static bool HasAnyHoleFoundFromCad(IReadOnlyList<IDrawObject>? list0)
         {
             ArgumentNullException.ThrowIfNull(list0);
             return list0.Count != 0;

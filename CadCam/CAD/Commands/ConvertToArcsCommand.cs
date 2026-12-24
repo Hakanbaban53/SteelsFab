@@ -274,9 +274,9 @@ namespace SteelsCAM.CadCam.CAD.Commands
             list_1.Clear();
             Dictionary<CommonEnums.eOperationMode, List<IDrawObject>> source = Method_12(list);
             list.Clear();
-            List<List<IDrawObject>> list_2 = [];
-            List<List<IDrawObject>> list_3 = [];
-            List<List<IDrawObject>> list_4 = [];
+            List<List<IDrawObject>>? list_2 = [];
+            List<List<IDrawObject>>? list_3 = [];
+            List<List<IDrawObject>>? list_4 = [];
             dictionary_0 = [];
             _ = Parallel.ForEach(source, keyValuePair_0 =>
             {
@@ -290,7 +290,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                         return;
                     }
 
-                    List<List<IDrawObject>> contours = new ContourChainBuilder().GetContours(bool0: true, double_1, quadrantMatrix_, nestingTaskContext_0.CancellationToken);
+                    List<List<IDrawObject>>? contours = new ContourChainBuilder().GetContours(bool0: true, double_1, quadrantMatrix_, nestingTaskContext_0.CancellationToken);
                     switch (keyValuePair_0.Key)
                     {
                         case CommonEnums.eOperationMode.Cutting:

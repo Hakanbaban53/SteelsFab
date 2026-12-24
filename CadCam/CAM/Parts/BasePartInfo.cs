@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
         private string _data;
 
         [ProtoMember(8)]
-        private string _backgroundString;
+        private string? _backgroundString;
 
         [ProtoMember(9, AsReference = true)]
         private IDrawObject _part;
@@ -113,7 +113,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
             }
         }
 
-        public virtual string BackgroundString
+        public virtual string? BackgroundString
         {
             get => _backgroundString; set => _backgroundString = value;
         }

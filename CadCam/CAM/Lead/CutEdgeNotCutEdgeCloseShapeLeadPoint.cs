@@ -373,7 +373,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return base.Rotate(degree, refPoint);
         }
 
-        public static LeadPoint MirrorCutEdgeNotCutEdgeCloseShapeLeadPoints(CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, Configuration configuration0, bool bool0, List<CAMShapeTool> list0, CutEdgeNotCutEdgeCloseShapeLeadPoint? cutEdgeNotCutEdgeCloseShapeLeadPoint0 = null)
+        public static LeadPoint? MirrorCutEdgeNotCutEdgeCloseShapeLeadPoints(CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, Configuration configuration0, bool bool0, List<CAMShapeTool> list0, CutEdgeNotCutEdgeCloseShapeLeadPoint? cutEdgeNotCutEdgeCloseShapeLeadPoint0 = null)
         {
             LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
             NewLeadPointInput newLeadPointInput = new(closeShapeTool1, camshapeTool0, list0, leadPointValidityInput_, null, configuration0)
@@ -465,7 +465,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return [.. CutEdgeNotCutEdgeLeadPoints.Cast<LeadPoint>()];
         }
 
-        public override List<IDrawObject> GetLeadPointDrawingObjectsToDraw(BevelCuttingType bevelType)
+        public override List<IDrawObject>? GetLeadPointDrawingObjectsToDraw(BevelCuttingType bevelType)
         {
             return Method10();
         }

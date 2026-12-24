@@ -43,7 +43,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public StockSheetInfo SelectedStockSheetInfo
+        public StockSheetInfo? SelectedStockSheetInfo
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

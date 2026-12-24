@@ -283,7 +283,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return (ellipseParam.IsFullEllipse || IsAngleOnEllipse(ellipseParam, num)) && PointHelper.Distance(centerPoint, pointToCheck).LessOrEqualsInPrecision4(PointHelper.Distance(centerPoint, pointOnEllipse));
         }
 
-        public static List<UnitPoint> GetTangentPoints(EllipseTool ellipseTool0, UnitPoint unitPoint0)
+        public static List<UnitPoint>? GetTangentPoints(EllipseTool ellipseTool0, UnitPoint unitPoint0)
         {
             ArgumentNullException.ThrowIfNull(ellipseTool0);
             EllipseParameter ellipseParam = ellipseTool0.EllipseParam;
@@ -317,7 +317,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list3;
         }
 
-        public static List<UnitPoint> GetPerpendicularPoints(EllipseTool ellipseTool0, UnitPoint unitPoint0)
+        public static List<UnitPoint>? GetPerpendicularPoints(EllipseTool ellipseTool0, UnitPoint unitPoint0)
         {
             ArgumentNullException.ThrowIfNull(ellipseTool0);
             EllipseParameter ellipseParam = ellipseTool0.EllipseParam;

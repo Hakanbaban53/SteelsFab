@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             camCanvas.MCommandHelper.HandleCancelMove();
             camCanvas.SaveShapesToMultiSheetDirectory();
             Configuration configuration = Configuration.GetConfiguration();
-            string string_1 = configuration.OutputFilePrefix;
+            string? string_1 = configuration.OutputFilePrefix;
             string string_2;
             if (!bool_4)
             {

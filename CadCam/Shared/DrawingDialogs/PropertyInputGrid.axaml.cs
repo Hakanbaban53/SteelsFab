@@ -15,10 +15,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private enum PropertyOrder { Original, Categorized, Alphabetical }
 
         private readonly List<(PropertyDescriptor Property, Control Editor)> editors = [];
-        private object selectedObject;
+        private object? selectedObject;
         private PropertyOrder order;
 
-        public object SelectedObject
+        public object? SelectedObject
         {
             get => selectedObject;
             set
@@ -239,7 +239,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 : value.ToString();
         }
 
-        private sealed record Choice(object Value, string Label)
+        private sealed record Choice(object? Value, string Label)
         {
             public override string ToString()
             {

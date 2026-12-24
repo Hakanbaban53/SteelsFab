@@ -49,7 +49,7 @@ namespace SteelsCAM.CadCam
         private class Class1526
         {
             [field: CompilerGenerated]
-            public required CloseShapeTool CloseShapeTool_0
+            public required CloseShapeTool? CloseShapeTool_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -1358,7 +1358,7 @@ namespace SteelsCAM.CadCam
             return false;
         }
 
-        private static bool Smethod25(CloseShapeTool closeShapeTool_0, List<IDrawObject> list_0)
+        private static bool Smethod25(CloseShapeTool? closeShapeTool_0, List<IDrawObject> list_0)
         {
             if (closeShapeTool_0 != null && list_0 != null)
             {
@@ -1474,7 +1474,7 @@ namespace SteelsCAM.CadCam
             return [.. list0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Loop && idrawObject_0.LoopId == string0)];
         }
 
-        public static List<List<IDrawObject>> GetConnectedLoops(IReadOnlyList<List<IDrawObject>>? list0, IDrawObject idrawObject0)
+        public static List<List<IDrawObject>>? GetConnectedLoops(IReadOnlyList<List<IDrawObject>>? list0, IDrawObject idrawObject0)
         {
             if (list0 == null)
             {
@@ -1498,7 +1498,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        public static List<IDrawObject> GetClickedLoop(CamCanvas? wpfcamCanvas0, IReadOnlyList<List<IDrawObject>> list0, UnitPoint unitPoint0)
+        public static List<IDrawObject>? GetClickedLoop(CamCanvas? wpfcamCanvas0, IReadOnlyList<List<IDrawObject>> list0, UnitPoint unitPoint0)
         {
             if (wpfcamCanvas0 == null)
             {

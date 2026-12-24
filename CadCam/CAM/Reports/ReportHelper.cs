@@ -735,7 +735,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             }
         }
 
-        public static bool CompareShapesForBevel(CAMShapeTool camshapeTool0, CAMShapeTool camshapeTool1)
+        public static bool CompareShapesForBevel(CAMShapeTool? camshapeTool0, CAMShapeTool camshapeTool1)
         {
             try
             {

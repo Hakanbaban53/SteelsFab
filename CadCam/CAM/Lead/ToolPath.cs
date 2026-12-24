@@ -805,7 +805,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return _originalDrawingObjects.TryGetValue(string0, out LeadPoint? value) && value.Type == bevelCuttingType0 ? value : null;
         }
 
-        public int FindLeadPointIndex(IDrawObject idrawObject0)
+        public int FindLeadPointIndex(IDrawObject? idrawObject0)
         {
             return FindIndex(leadPoint_0 => leadPoint_0.IsMatching(idrawObject0));
         }

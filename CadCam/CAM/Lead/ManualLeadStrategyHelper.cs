@@ -849,7 +849,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     bool flag = Smethod4(list_1, int_1, closeShapeTool, closeShapeTool2, list0, ref leadPoint1, ref bool0, ref bool_3);
                     if (bool2 && flag)
                     {
-                        List<IDrawObject> list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint1.DrawObjects, leadPoint1.CuttingDirection, bool2: false, bool3: false);
+                        List<IDrawObject>? list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint1.DrawObjects, leadPoint1.CuttingDirection, bool2: false, bool3: false);
                         if (list == null)
                         {
                             flag = false;
@@ -1413,7 +1413,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return false;
         }
 
-        public static bool GetMicroJointCloseShapeLeadPoint(LeadPoint leadPoint1, CloseShapeTool closeShapeTool0, IReadOnlyList<CAMShapeTool> list0, ref bool bool0, bool bool2)
+        public static bool GetMicroJointCloseShapeLeadPoint(LeadPoint leadPoint1, CloseShapeTool? closeShapeTool0, IReadOnlyList<CAMShapeTool> list0, ref bool bool0, bool bool2)
         {
             ArgumentNullException.ThrowIfNull(leadPoint1);
             CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint1.DrawObjects);
@@ -1432,7 +1432,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return Smethod9(list, closeShapeTool0, list0, ref leadPoint1, ref bool0, ref bool_3, bool2);
         }
 
-        public static bool GetMicroJointLeadForCutEdgeNotCutEdge(LeadPoint leadPoint1, CloseShapeTool closeShapeTool0, IReadOnlyList<CAMShapeTool> list0, ref bool bool0, bool bool2)
+        public static bool GetMicroJointLeadForCutEdgeNotCutEdge(LeadPoint leadPoint1, CloseShapeTool? closeShapeTool0, IReadOnlyList<CAMShapeTool> list0, ref bool bool0, bool bool2)
         {
             ArgumentNullException.ThrowIfNull(leadPoint1);
             CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint1.DrawObjects);
@@ -1451,7 +1451,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return Smethod10(list, closeShapeTool0, list0, ref leadPoint1, ref bool0, ref bool_3, bool2);
         }
 
-        public static bool UpdateMicroJointCloseShapeLeadInOrLeadOut(LeadPoint leadPoint1, IDrawObject idrawObject0, CloseShapeTool closeShapeTool0, Configuration configuration0, IReadOnlyList<CAMShapeTool> list0, bool bool0, bool bool1, ref bool bool2, bool bool3)
+        public static bool UpdateMicroJointCloseShapeLeadInOrLeadOut(LeadPoint leadPoint1, IDrawObject idrawObject0, CloseShapeTool? closeShapeTool0, Configuration configuration0, IReadOnlyList<CAMShapeTool> list0, bool bool0, bool bool1, ref bool bool2, bool bool3)
         {
             ArgumentNullException.ThrowIfNull(leadPoint1);
             ArgumentNullException.ThrowIfNull(configuration0);
@@ -1482,7 +1482,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return flag;
         }
 
-        private static bool Smethod9(List<IDrawObject> list_0, CloseShapeTool closeShapeTool_0, IReadOnlyList<CAMShapeTool> list_1, ref LeadPoint leadPoint_1, ref bool bool_0, ref bool bool_1, bool bool_3)
+        private static bool Smethod9(List<IDrawObject> list_0, CloseShapeTool? closeShapeTool_0, IReadOnlyList<CAMShapeTool> list_1, ref LeadPoint leadPoint_1, ref bool bool_0, ref bool bool_1, bool bool_3)
         {
             IDrawObject drawObject = list_0.First();
             IDrawObject drawObject2 = list_0.Last();
@@ -1518,7 +1518,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return false;
         }
 
-        private static bool Smethod10(List<IDrawObject> list_0, CloseShapeTool closeShapeTool_0, IReadOnlyList<CAMShapeTool> list_1, ref LeadPoint leadPoint_1, ref bool bool_0, ref bool bool_1, bool bool_3)
+        private static bool Smethod10(List<IDrawObject> list_0, CloseShapeTool? closeShapeTool_0, IReadOnlyList<CAMShapeTool> list_1, ref LeadPoint leadPoint_1, ref bool bool_0, ref bool bool_1, bool bool_3)
         {
             IDrawObject drawObject = list_0.First();
             IDrawObject drawObject2 = list_0.Last();
@@ -1553,7 +1553,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return false;
         }
 
-        private static bool Smethod11(LeadPoint leadPoint_1, IDrawObject idrawObject_0, CloseShapeTool closeShapeTool_0, bool bool_0)
+        private static bool Smethod11(LeadPoint leadPoint_1, IDrawObject idrawObject_0, CloseShapeTool? closeShapeTool_0, bool bool_0)
         {
             if (leadPoint_1 != null && idrawObject_0 != null)
             {
@@ -1637,7 +1637,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return false;
         }
 
-        private static bool Smethod12(LeadPoint leadPoint_1, IDrawObject idrawObject_0, CloseShapeTool closeShapeTool_0, bool bool_0)
+        private static bool Smethod12(LeadPoint leadPoint_1, IDrawObject idrawObject_0, CloseShapeTool? closeShapeTool_0, bool bool_0)
         {
             if (leadPoint_1 != null && idrawObject_0 != null)
             {

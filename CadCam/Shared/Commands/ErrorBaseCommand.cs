@@ -846,7 +846,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             }
         }
 
-        private static List<MultipleParentErrorToolData>? Method11(List<CloseShapeTool> list_0)
+        private static List<MultipleParentErrorToolData>? Method11(List<CloseShapeTool>? list_0)
         {
             if (list_0.IsNullOrEmpty())
             {

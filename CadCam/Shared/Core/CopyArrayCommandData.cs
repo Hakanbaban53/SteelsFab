@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam
     public class CopyArrayCommandData
     {
         [field: CompilerGenerated]
-        public Dictionary<Vector2, int> BitmapOffsets
+        public Dictionary<Vector2, int>? BitmapOffsets
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

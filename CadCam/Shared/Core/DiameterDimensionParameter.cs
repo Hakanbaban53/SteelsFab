@@ -360,7 +360,7 @@ namespace SteelsCAM.CadCam
             Step3point += offset;
         }
 
-        public void UpdatedParameterForImportedDimension(IDrawObject targetParentObject, IDrawObject? targetChildObject)
+        public void UpdatedParameterForImportedDimension(IDrawObject? targetParentObject, IDrawObject? targetChildObject)
         {
             DimensionOwnerDetails =
             [

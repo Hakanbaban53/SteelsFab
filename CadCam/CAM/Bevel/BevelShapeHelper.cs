@@ -421,7 +421,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return true;
         }
 
-        public static CloseShapeTool? GetBevelCloseShape(CloseShapeTool closeShapeTool0, BevelCuttingType bevelCuttingType0)
+        public static CloseShapeTool? GetBevelCloseShape(CloseShapeTool? closeShapeTool0, BevelCuttingType bevelCuttingType0)
         {
             return bevelCuttingType0 != BevelCuttingType.Side && closeShapeTool0 != null
                 ? bevelCuttingType0 switch
@@ -1056,7 +1056,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list;
         }
 
-        internal static List<IDrawObject>? Smethod16(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_0)
+        internal static List<IDrawObject>? Smethod16(BevelCuttingType bevelCuttingType_0, CloseShapeTool? closeShapeTool_0)
         {
             return GetBevelCloseShape(closeShapeTool_0, bevelCuttingType_0)?.CloseShapeParam.DrawingObjects.ToList();
         }
@@ -1352,7 +1352,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return ibevel_0 != null && (ibevel_0.TopHeight > 0.0 || ibevel_0.BottomHeight > 0.0);
         }
 
-        public static bool IsValidPart(CAMShapeTool camshapeTool0, CAMShapeTool camshapeTool1, bool bool1)
+        public static bool IsValidPart(CAMShapeTool camshapeTool0, CAMShapeTool? camshapeTool1, bool bool1)
         {
             if (camshapeTool0 == camshapeTool1)
             {

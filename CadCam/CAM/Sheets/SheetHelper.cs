@@ -188,7 +188,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static bool LoadSheet(string string0, [NotNullWhen(true)] out SheetInfo? sheetInfo0)
+        public static bool LoadSheet(string? string0, [NotNullWhen(true)] out SheetInfo? sheetInfo0)
         {
             sheetInfo0 = null;
             if (!File.Exists(string0))

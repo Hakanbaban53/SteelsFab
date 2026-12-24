@@ -24,7 +24,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public string OriginSheetName
+        public string? OriginSheetName
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

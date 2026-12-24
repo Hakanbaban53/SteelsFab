@@ -989,7 +989,7 @@ namespace SteelsCAM.CadCam
             return SelectedObjects;
         }
 
-        public override IDrawObject GetHitObject(ICanvas canvas, IDrawObject currentObject, UnitPoint mousePoint)
+        public override IDrawObject? GetHitObject(ICanvas canvas, IDrawObject currentObject, UnitPoint mousePoint)
         {
             ArgumentNullException.ThrowIfNull(canvas);
             if (canvas is not CamCanvas)

@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         internal DrawingProperties Form { get; }
         public IEnumerable<IDrawObject> SelectedIDrawObjects { get => Form.SelectedIDrawObjects; set => Form.SelectedIDrawObjects = value; }
-        public Dictionary<string, DrawingItem> SelectedDrawingItem { get => Form.SelectedDrawingItem; set => Form.SelectedDrawingItem = value; }
+        public Dictionary<string, DrawingItem>? SelectedDrawingItem { get => Form.SelectedDrawingItem; set => Form.SelectedDrawingItem = value; }
         public ObservableCollection<KeyValuePair<string, DrawingItem>> UpdateDrawingItems => Form.UpdateDrawingItems;
         public CommonCanvas CurrentCanvas { get => Form.CurrentCanvas; set => Form.CurrentCanvas = value; }
         public UcDrawingPropertyInputControlBase? CurrentControl => Form.CurrentControl;

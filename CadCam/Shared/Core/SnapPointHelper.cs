@@ -76,7 +76,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                     if (idrawObject_1.ObjectType == CommonEnums.eShape.Ellipse)
                     {
                         EllipseTool ellipseTool_ = (EllipseTool)idrawObject_1;
-                        List<UnitPoint> perpendicularPoints = EllipseHelper.GetPerpendicularPoints(ellipseTool_, unitPoint);
+                        List<UnitPoint>? perpendicularPoints = EllipseHelper.GetPerpendicularPoints(ellipseTool_, unitPoint);
                         return FindNearestPoint(perpendicularPoints, unitPoint_0);
                     }
                     return UnitPoint.Empty;
@@ -128,7 +128,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                     if (idrawObject_1.ObjectType == CommonEnums.eShape.Ellipse)
                     {
                         EllipseTool ellipseTool_ = (EllipseTool)idrawObject_1;
-                        List<UnitPoint> tangentPoints = EllipseHelper.GetTangentPoints(ellipseTool_, unitPoint);
+                        List<UnitPoint>? tangentPoints = EllipseHelper.GetTangentPoints(ellipseTool_, unitPoint);
                         return FindNearestPoint(tangentPoints, unitPoint_0);
                     }
                     return UnitPoint.Empty;
@@ -626,7 +626,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             return nearest;
         }
 
-        internal static UnitPoint FindNearestPoint(List<UnitPoint> list_0, UnitPoint unitPoint_0)
+        internal static UnitPoint FindNearestPoint(List<UnitPoint>? list_0, UnitPoint unitPoint_0)
         {
             if (list_0.IsNullOrEmpty())
             {

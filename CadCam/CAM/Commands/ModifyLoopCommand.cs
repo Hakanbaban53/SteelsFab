@@ -288,7 +288,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 TargetCamShape = class2.CAMShapeTool_0;
                 MousePoint = class2.UnitPoint_0;
                 List<List<IDrawObject>> loops = LoopHelper.GetLoops(closeShapeTool);
-                List<IDrawObject> clickedLoop = LoopHelper.GetClickedLoop(wpfcamCanvas_0, loops, MousePoint);
+                List<IDrawObject>? clickedLoop = LoopHelper.GetClickedLoop(wpfcamCanvas_0, loops, MousePoint);
                 return clickedLoop != null && clickedLoop.Count != 0 && clickedLoop.Count >= 3 ? clickedLoop : null;
             }
             return null;

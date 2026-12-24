@@ -1582,7 +1582,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 leadPoint_0.DrawObjects.AddRange(closeShapeTool.CloseShapeParam.DrawingObjects);
                                 if (flag16)
                                 {
-                                    List<IDrawObject> list3 = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint_0.DrawObjects, leadPoint_0.CuttingDirection, bool2: true, bool3: false);
+                                    List<IDrawObject>? list3 = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint_0.DrawObjects, leadPoint_0.CuttingDirection, bool2: true, bool3: false);
                                     if (list3 == null)
                                     {
                                         flag17 = false;

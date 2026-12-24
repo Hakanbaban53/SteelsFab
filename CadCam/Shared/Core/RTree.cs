@@ -105,7 +105,7 @@ namespace SteelsCAM.CadCam
             if (idrawObject0.RTreeNode != null)
             {
                 RTreeNode? rTreeNode = null;
-                RTreeNode parent = idrawObject0.RTreeNode.Parent;
+                RTreeNode? parent = idrawObject0.RTreeNode.Parent;
                 if (parent == null)
                 {
                     Clear();
@@ -132,7 +132,7 @@ namespace SteelsCAM.CadCam
                 {
                     continue;
                 }
-                RTreeNode parent = item.RTreeNode.Parent;
+                RTreeNode? parent = item.RTreeNode.Parent;
                 if (parent == null)
                 {
                     Clear();
@@ -528,7 +528,7 @@ namespace SteelsCAM.CadCam
 
         private void Method6(RTreeNode rtreeNode_1)
         {
-            RTreeNode rTreeNode = rtreeNode_1;
+            RTreeNode? rTreeNode = rtreeNode_1;
             while (true)
             {
                 if (rTreeNode == null)
@@ -537,7 +537,7 @@ namespace SteelsCAM.CadCam
                 }
                 if (rTreeNode.Children.Count == 0)
                 {
-                    RTreeNode parent = rTreeNode.Parent;
+                    RTreeNode? parent = rTreeNode.Parent;
                     if (parent == null)
                     {
                         break;

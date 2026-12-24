@@ -5,7 +5,7 @@ namespace SteelsCAM.CadCam.RotatingCalipers
 {
     public partial class CCOMBBGenerator
     {
-        public static OBBData CreateOrientedBoundingBox(IReadOnlyList<IDrawObject> list0)
+        public static OBBData? CreateOrientedBoundingBox(IReadOnlyList<IDrawObject> list0)
         {
             List<UnitPoint> list_1 = Smethod1(list0);
             return CreateOrientedBoundingBox(list_1);

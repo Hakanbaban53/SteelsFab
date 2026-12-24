@@ -1565,7 +1565,7 @@ namespace SteelsCAM.Tests
                 (int x, int y) = point;
                 return new UnitPoint((x - y) / Math.Sqrt(2), (x + y) / Math.Sqrt(2));
             })];
-            OBBData result = CCOMBBGenerator.CreateOrientedBoundingBox(points);
+            OBBData? result = CCOMBBGenerator.CreateOrientedBoundingBox(points);
             Assert.NotNull(result);
             Assert.Equal(4, result.OBB.Count);
             double twiceArea = result.OBB.Select((p, i) =>

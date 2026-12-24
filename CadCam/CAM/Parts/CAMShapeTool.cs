@@ -265,13 +265,13 @@ namespace SteelsCAM.CadCam
             Method0(double_0, list_1, list_2, list_3, null, bool_0, camshapeToolOptions_0);
         }
 
-        public CAMShapeTool(List<CloseShapeTool> list0, IEnumerable<CloseShapeTool>? ienumerable0, IEnumerable<CloseShapeTool>? ienumerable1, IEnumerable<IDrawObject>? ienumerable2 = null, bool bool0 = false, CAMShapeToolOptions? camshapeToolOptions0 = null)
+        public CAMShapeTool(List<CloseShapeTool>? list0, IEnumerable<CloseShapeTool>? ienumerable0, IEnumerable<CloseShapeTool>? ienumerable1, IEnumerable<IDrawObject>? ienumerable2 = null, bool bool0 = false, CAMShapeToolOptions? camshapeToolOptions0 = null)
         {
             Smethod0(list0);
             Method_1(list0, ienumerable0, ienumerable1, ienumerable2, bool0, camshapeToolOptions0);
         }
 
-        private static void Smethod0(List<CloseShapeTool> list_0)
+        private static void Smethod0(List<CloseShapeTool>? list_0)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -337,11 +337,11 @@ namespace SteelsCAM.CadCam
             ContourChainBuilder closeShapeHelperV = new();
             List<CloseShapeTool> markingCloseShapes = MarkingHelper.GetMarkingCloseShapes(list_1);
             List<CloseShapeTool> openCloseShapes = OpenShapeHelper.GetOpenCloseShapes(list_2);
-            List<CloseShapeTool> list_4 = double.IsNaN(double_0) ? closeShapeHelperV.GetCloseShapes(list_0) : closeShapeHelperV.GetCloseShapes(double_0, list_0);
+            List<CloseShapeTool>? list_4 = double.IsNaN(double_0) ? closeShapeHelperV.GetCloseShapes(list_0) : closeShapeHelperV.GetCloseShapes(double_0, list_0);
             Method_1(list_4, markingCloseShapes, openCloseShapes, list_3, bool_0, camshapeToolOptions_0);
         }
 
-        private void Method_1(List<CloseShapeTool> list_0, IEnumerable<CloseShapeTool>? ienumerable_0, IEnumerable<CloseShapeTool>? ienumerable_1, IEnumerable<IDrawObject>? ienumerable_2 = null, bool bool_0 = false, CAMShapeToolOptions? camshapeToolOptions_0 = null)
+        private void Method_1(List<CloseShapeTool>? list_0, IEnumerable<CloseShapeTool>? ienumerable_0, IEnumerable<CloseShapeTool>? ienumerable_1, IEnumerable<IDrawObject>? ienumerable_2 = null, bool bool_0 = false, CAMShapeToolOptions? camshapeToolOptions_0 = null)
         {
             if (list_0.IsNullOrEmpty())
             {

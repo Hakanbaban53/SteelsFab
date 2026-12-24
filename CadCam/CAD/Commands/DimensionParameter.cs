@@ -7,9 +7,9 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         public UnitPoint Point2 { get; set; }
 
-        public IDrawObject Object1 { get; set; }
+        public IDrawObject? Object1 { get; set; }
 
-        public IDrawObject Object2 { get; set; }
+        public IDrawObject? Object2 { get; set; }
 
         public CommandEnums.CommandType DimensionType { get; set; }
     }

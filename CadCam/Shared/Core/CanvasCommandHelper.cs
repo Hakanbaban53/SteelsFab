@@ -18,7 +18,7 @@ namespace SteelsCAM.CadCam
 
         public class PreparedData
         {
-            public CloseShapeTool SideShape { get; set; }
+            public CloseShapeTool? SideShape { get; set; }
 
             public CloseShapeTool? SideBevelShape { get; set; }
 
@@ -1520,7 +1520,7 @@ namespace SteelsCAM.CadCam
             return false;
         }
 
-        public static IntersectionDetectionHelper.IntersectionResult CheckIntersection(CloseShapeTool closeShapeTool0, CloseShapeTool? closeShapeTool1, CloseShapeTool closeShapeTool2, CloseShapeTool? closeShapeTool3, bool bool1, bool bool2, bool bool3, bool bool4)
+        public static IntersectionDetectionHelper.IntersectionResult CheckIntersection(CloseShapeTool closeShapeTool0, CloseShapeTool? closeShapeTool1, CloseShapeTool? closeShapeTool2, CloseShapeTool? closeShapeTool3, bool bool1, bool bool2, bool bool3, bool bool4)
         {
             IntersectionDetectionHelper.IntersectionResult intersectionResult;
             bool flag;

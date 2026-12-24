@@ -15,8 +15,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     internal partial class InvalidCAxisWarning : UserControl
     {
         private readonly bool fillShape;
-        private readonly CAMShapeTool original;
-        private readonly CAMShapeTool rotated;
+        private readonly CAMShapeTool? original;
+        private readonly CAMShapeTool? rotated;
 
         internal string? Title => (string?)Resources["Warning"];
         internal event Action? Finished;
@@ -66,7 +66,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             bitmap?.Dispose();
         }
 
-        private RenderTargetBitmap? RenderPreview(Image preview, CAMShapeTool shape, DisplayColors colors, double renderScaling)
+        private RenderTargetBitmap? RenderPreview(Image preview, CAMShapeTool? shape, DisplayColors colors, double renderScaling)
         {
             if (shape?.CAMShapeParam.ClosedShapeOuterLayer is not { } outer)
             {

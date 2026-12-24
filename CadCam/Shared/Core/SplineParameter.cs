@@ -39,7 +39,7 @@ namespace SteelsCAM.CadCam
         private double mControlPointTolerance = 1E-10;
 
         [ProtoMember(10)]
-        private List<UnitPoint> mFitPoints;
+        private List<UnitPoint>? mFitPoints;
 
         [ProtoMember(11)]
         private List<double>? preciseKnots;
@@ -108,7 +108,7 @@ namespace SteelsCAM.CadCam
             get => mControlPointTolerance; set => mControlPointTolerance = value;
         }
 
-        public List<UnitPoint> FitPoints
+        public List<UnitPoint>? FitPoints
         {
             get => mFitPoints;
             set

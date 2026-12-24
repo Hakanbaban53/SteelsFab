@@ -13,13 +13,13 @@ namespace SteelsCAM.CadCam.Rendering
 {
     public static class Display
     {
-        public static void DrawLine(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, UnitPoint start, UnitPoint end)
+        public static void DrawLine(CanvasRenderTarget target, IBrush brush, IDashStyle? style, float width, UnitPoint start, UnitPoint end)
         {
             ArgumentNullException.ThrowIfNull(target);
             DrawStroke(target, brush, style, width, new LineGeometry(ToContourPoint(start), ToContourPoint(end)));
         }
 
-        public static void DrawArc(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, UnitPoint start, UnitPoint end,
+        public static void DrawArc(CanvasRenderTarget target, IBrush brush, IDashStyle? style, float width, UnitPoint start, UnitPoint end,
             float radius, float sweep)
         {
             DrawArcByDirection(target, brush, style, width, start, end, radius, sweep, CommonEnums.eArc3PDirection.kCCW);
@@ -34,12 +34,12 @@ namespace SteelsCAM.CadCam.Rendering
             DrawStroke(target, brush, style, width, contour.CreateGeometry());
         }
 
-        public static void DrawCircle(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, UnitPoint center, float radius)
+        public static void DrawCircle(CanvasRenderTarget target, IBrush brush, IDashStyle? style, float width, UnitPoint center, float radius)
         {
             DrawEllipse(target, brush, style, width, center, radius, radius, 0);
         }
 
-        public static void DrawEllipse(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width,
+        public static void DrawEllipse(CanvasRenderTarget target, IBrush brush, IDashStyle? style, float width,
             UnitPoint center, float radiusX, float radiusY, float angle)
         {
             ArgumentNullException.ThrowIfNull(target);
@@ -49,7 +49,7 @@ namespace SteelsCAM.CadCam.Rendering
             DrawStroke(target, brush, style, width, contour.CreateGeometry());
         }
 
-        public static void DrawEllipticalArc(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, UnitPoint center,
+        public static void DrawEllipticalArc(CanvasRenderTarget target, IBrush brush, IDashStyle? style, float width, UnitPoint center,
             UnitPoint start, UnitPoint end, float radiusX, float radiusY, float angle, float sweepRadians, CommonEnums.eArc3PDirection direction)
         {
             ArgumentNullException.ThrowIfNull(target);

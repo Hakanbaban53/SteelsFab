@@ -1117,7 +1117,7 @@ namespace SteelsCAM.CadCam
             return closeShapeTool;
         }
 
-        public static CloseShapeTool? CreateCloseShapeFromShapes(List<IDrawObject> list0)
+        public static CloseShapeTool? CreateCloseShapeFromShapes(List<IDrawObject>? list0)
         {
             ArgumentNullException.ThrowIfNull(list0);
             if (list0.Count == 0)
@@ -3056,7 +3056,7 @@ namespace SteelsCAM.CadCam
                         {
                             if (item is CutEdgeNotCutEdgeCloseShapeLeadPoint { CutEdgeNotCutEdgeLeadPoints: not null } cutEdgeNotCutEdgeCloseShapeLeadPoint)
                             {
-                                List<IDrawObject> list3 = cutEdgeNotCutEdgeCloseShapeLeadPoint.GetLeadPointDrawingObjectsToDraw(BevelCuttingType.Side);
+                                List<IDrawObject>? list3 = cutEdgeNotCutEdgeCloseShapeLeadPoint.GetLeadPointDrawingObjectsToDraw(BevelCuttingType.Side);
                                 if (list3 == null || list3.Count == 0)
                                 {
                                     list3 = leadPoint.DrawObjects;

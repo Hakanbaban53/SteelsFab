@@ -49,10 +49,10 @@ namespace SteelsCAM.CadCam
         public string DimensionText { get; set; }
 
         [ProtoMember(12, AsReference = true)]
-        public IDrawObject Object1 { get; set; }
+        public IDrawObject? Object1 { get; set; }
 
         [ProtoMember(13, AsReference = true)]
-        public IDrawObject Object2 { get; set; }
+        public IDrawObject? Object2 { get; set; }
 
         [ProtoMember(14, AsReference = true)]
         public LineTool? ReferencedLine1 { get; set; }
@@ -125,7 +125,7 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        public DimensionParameter(IDrawObject object1, IDrawObject object2, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType)
+        public DimensionParameter(IDrawObject? object1, IDrawObject? object2, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType)
             : this()
         {
             Object1 = object1;
@@ -136,7 +136,7 @@ namespace SteelsCAM.CadCam
             DimensionText = string.Empty;
         }
 
-        public DimensionParameter(IDrawObject object1, IDrawObject object2, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType, List<IDrawObject> dimensionObjects, string dimensionText)
+        public DimensionParameter(IDrawObject? object1, IDrawObject? object2, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType, List<IDrawObject> dimensionObjects, string dimensionText)
             : this()
         {
             Action<IDrawObject>? action = null;
@@ -168,7 +168,7 @@ namespace SteelsCAM.CadCam
             DimensionText = string.Empty;
         }
 
-        public DimensionParameter(IDrawObject object1, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType, List<IDrawObject> dimensionObjects, string dimensionText)
+        public DimensionParameter(IDrawObject? object1, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType, List<IDrawObject> dimensionObjects, string dimensionText)
             : this()
         {
             Object1 = object1;
@@ -269,8 +269,8 @@ namespace SteelsCAM.CadCam
             List<IDrawObject> result = [];
             UnitPoint dimensionReferencePoint = DimensionReferencePoint1;
             UnitPoint dimensionReferencePoint2 = DimensionReferencePoint2;
-            IDrawObject @object = Object1;
-            IDrawObject object2 = Object2;
+            IDrawObject? @object = Object1;
+            IDrawObject? object2 = Object2;
             UnitPoint dimensionLocationPoint = DimensionLocationPoint;
             switch (DimensionType)
             {

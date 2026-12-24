@@ -22,13 +22,13 @@ namespace SteelsCAM.CadCam
         public int MaterialId { get; set; }
 
         [ProtoMember(4)]
-        public string MaterialName { get; set; }
+        public string? MaterialName { get; set; }
 
         [ProtoMember(5)]
         public int MaterialTypeId { get; set; }
 
         [ProtoMember(6)]
-        public string MaterialTypeName { get; set; }
+        public string? MaterialTypeName { get; set; }
 
         [ProtoMember(7)]
         public int MaterialThicknessId { get; set; }

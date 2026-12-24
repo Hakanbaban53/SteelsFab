@@ -123,7 +123,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             }
             else
             {
-                List<IDrawObject> list3 = MarkingCommandOptionHelper.FindElligibleMarkingCadObjects([.. list_0], double_0);
+                List<IDrawObject>? list3 = MarkingCommandOptionHelper.FindElligibleMarkingCadObjects([.. list_0], double_0);
                 if (list3.IsNullOrEmpty())
                 {
                     return false;

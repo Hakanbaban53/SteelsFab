@@ -431,7 +431,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 if (num2 != -1)
                 {
                     BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint_ = toolPath0[num2] as BevelCloseShapeLeadPoint;
-                    LeadPoint leadPoint6 = BevelCloseShapeLeadPoint.RotateBevelLeadPoints(BevelCuttingType.Top, camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), topBevelCloseShape, configuration0, bool0: false, list0, bevelCloseShapeLeadPoint_);
+                    LeadPoint? leadPoint6 = BevelCloseShapeLeadPoint.RotateBevelLeadPoints(BevelCuttingType.Top, camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), topBevelCloseShape, configuration0, bool0: false, list0, bevelCloseShapeLeadPoint_);
                     if (leadPoint6 == null)
                     {
                         return result;
@@ -446,7 +446,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 if (num3 != -1)
                 {
                     BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint_2 = toolPath0[num3] as BevelCloseShapeLeadPoint;
-                    LeadPoint leadPoint7 = BevelCloseShapeLeadPoint.RotateBevelLeadPoints(BevelCuttingType.Bottom, camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), bottomBevelCloseShape, configuration0, bool0: false, list0, bevelCloseShapeLeadPoint_2);
+                    LeadPoint? leadPoint7 = BevelCloseShapeLeadPoint.RotateBevelLeadPoints(BevelCuttingType.Bottom, camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), bottomBevelCloseShape, configuration0, bool0: false, list0, bevelCloseShapeLeadPoint_2);
                     if (leadPoint7 == null)
                     {
                         return result;
@@ -501,7 +501,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     if (num4 != -1)
                     {
                         BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint_3 = toolPath0[num4] as BevelCloseShapeLeadPoint;
-                        LeadPoint leadPoint12 = BevelCloseShapeLeadPoint.RotateBevelLeadPoints(BevelCuttingType.Top, camshapeTool0, closeShapeTool_0, closeShapeTool_0.TopBevelCloseShape, configuration0, bool0: true, [], bevelCloseShapeLeadPoint_3);
+                        LeadPoint? leadPoint12 = BevelCloseShapeLeadPoint.RotateBevelLeadPoints(BevelCuttingType.Top, camshapeTool0, closeShapeTool_0, closeShapeTool_0.TopBevelCloseShape, configuration0, bool0: true, [], bevelCloseShapeLeadPoint_3);
                         if (leadPoint12 == null)
                         {
                             return result;
@@ -518,7 +518,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 if (num5 != -1)
                 {
                     BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint_4 = toolPath0[num5] as BevelCloseShapeLeadPoint;
-                    LeadPoint leadPoint13 = BevelCloseShapeLeadPoint.RotateBevelLeadPoints(BevelCuttingType.Bottom, camshapeTool0, closeShapeTool_0, closeShapeTool_0.BottomBevelCloseShape, configuration0, bool0: true, [], bevelCloseShapeLeadPoint_4);
+                    LeadPoint? leadPoint13 = BevelCloseShapeLeadPoint.RotateBevelLeadPoints(BevelCuttingType.Bottom, camshapeTool0, closeShapeTool_0, closeShapeTool_0.BottomBevelCloseShape, configuration0, bool0: true, [], bevelCloseShapeLeadPoint_4);
                     if (leadPoint13 == null)
                     {
                         return result;

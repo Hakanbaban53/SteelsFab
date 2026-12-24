@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam
         }
 
         [NonSerialized]
-        private RTreeNode _RTreeNode;
+        private RTreeNode? _RTreeNode;
 
         private static long DrawingObjectsCounter;
 
@@ -146,7 +146,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public RTreeNode RTreeNode
+        public RTreeNode? RTreeNode
         {
             get => _RTreeNode; set => _RTreeNode = value;
         }

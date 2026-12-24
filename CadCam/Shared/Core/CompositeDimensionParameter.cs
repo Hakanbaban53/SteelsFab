@@ -127,7 +127,7 @@ namespace SteelsCAM.CadCam
             return [];
         }
 
-        protected static List<UnitPoint> GetTargetPoints(IDrawObject targetParentObject, IDrawObject? targetChildObject = null)
+        protected static List<UnitPoint> GetTargetPoints(IDrawObject? targetParentObject, IDrawObject? targetChildObject = null)
         {
             ArgumentNullException.ThrowIfNull(targetParentObject);
             IDrawObject edge = targetChildObject ?? targetParentObject;

@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam
 
         public IDrawObject OuterDrawingObject { get; protected set; }
 
-        public List<IDrawObject> InnerDrawingObjects { get; protected set; }
+        public List<IDrawObject>? InnerDrawingObjects { get; protected set; }
 
         public List<IDrawObject> ErrorDrawingObjects { get; protected set; }
 

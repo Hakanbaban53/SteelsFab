@@ -39,7 +39,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         [field: CompilerGenerated]
-        public Dictionary<string, DrawingItem> SelectedDrawingItem
+        public Dictionary<string, DrawingItem>? SelectedDrawingItem
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -387,7 +387,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        public static string FormatTextAsPerCulture(string string0, int int0)
+        public static string FormatTextAsPerCulture(string? string0, int int0)
         {
             string arg = $"({int0})";
             CommonEnums.eLanguare currentLanguage = Configuration.GetConfiguration().CurrentLanguage;

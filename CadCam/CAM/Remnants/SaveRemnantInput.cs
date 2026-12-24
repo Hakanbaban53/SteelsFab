@@ -46,7 +46,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public List<RemnantTextMarkInfo> RemnantMarkTextInfos
+        public List<RemnantTextMarkInfo>? RemnantMarkTextInfos
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

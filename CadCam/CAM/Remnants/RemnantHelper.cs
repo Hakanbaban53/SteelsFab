@@ -1059,7 +1059,7 @@ namespace SteelsCAM.CadCam
                 : stockSheetInfo is not StockUsedSheetInfo stockUsedSheetInfo_ ? null : StockHelper.CreateUsedPortionTools(stockUsedSheetInfo_);
         }
 
-        public static List<RemnantTool> ResolveRemnants(RemnantTool? remnantTool0, IReadOnlyList<RemnantTool>? list0, List<UsedPortionTool> list1, RectangleF rectangleF0, double double1)
+        public static List<RemnantTool>? ResolveRemnants(RemnantTool? remnantTool0, IReadOnlyList<RemnantTool>? list0, List<UsedPortionTool>? list1, RectangleF rectangleF0, double double1)
         {
             List<RemnantTool> list = [];
             if (remnantTool0 != null)

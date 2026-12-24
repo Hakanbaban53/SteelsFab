@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam
         private static int int_0 = 1000;
 
         [field: CompilerGenerated]
-        public static Avalonia.Controls.Window BaseOwner
+        public static Avalonia.Controls.Window? BaseOwner
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

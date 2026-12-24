@@ -52,7 +52,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         }
 
         [field: CompilerGenerated]
-        private List<UsedPortionTool> UsedPortions
+        private List<UsedPortionTool>? UsedPortions
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -176,7 +176,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 Method4();
                 sheetInfo_0.DeleteAllRemnant();
                 List<CAMShapeTool> list_ = [.. sheetInfo_0.ActiveLayer?.Objects.OfType<CAMShapeTool>() ?? []];
-                List<RemnantTool> list_2 = Method_1(list_, new RectangleF(0.0, 0.0, sheetInfo_0.SheetSize.Width, sheetInfo_0.SheetSize.Height));
+                List<RemnantTool>? list_2 = Method_1(list_, new RectangleF(0.0, 0.0, sheetInfo_0.SheetSize.Width, sheetInfo_0.SheetSize.Height));
                 wPFCamCanvas.AddRemnants(list_2, bool12: true);
                 sheetInfo_0.AddRemnants(list_2);
                 if (wPFCamCanvas.RemnantShapes is { Count: > 0 })
@@ -200,7 +200,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 Method4();
                 sheetInfo_0.DeleteAllRemnant();
                 List<CAMShapeTool> list_ = [.. sheetInfo_0.ActiveLayer?.Objects.OfType<CAMShapeTool>() ?? []];
-                List<RemnantTool> list_2 = Method_1(list_, new RectangleF(0.0, 0.0, sheetInfo_0.SheetSize.Width, sheetInfo_0.SheetSize.Height));
+                List<RemnantTool>? list_2 = Method_1(list_, new RectangleF(0.0, 0.0, sheetInfo_0.SheetSize.Width, sheetInfo_0.SheetSize.Height));
                 wPFCamCanvas.AddRemnants(list_2, bool12: true);
                 sheetInfo_0.AddRemnants(list_2);
                 if (wPFCamCanvas.RemnantShapes is { Count: > 0 })
@@ -215,7 +215,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             wpfcamCanvas_0.DoInvalidate();
         }
 
-        private List<RemnantTool> Method_1(List<CAMShapeTool> list_1, RectangleF rectangleF_1)
+        private List<RemnantTool>? Method_1(List<CAMShapeTool> list_1, RectangleF rectangleF_1)
         {
             List<IDrawObject> list_2 = [.. (IEnumerable<IDrawObject>)camCanvas.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()];
             return RemnantHelper.CreateAutoRemnantOptimized(list_1, list_2, rectangleF_1);
@@ -538,7 +538,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 camCanvas.DoInvalidate();
                 return;
             }
-            List<RemnantTool> list = RemnantHelper.ResolveRemnants(remnantShape, camCanvas.RemnantShapes ?? [], UsedPortions, camCanvas.CanvasRect, configuration_0.LeadCuttingOffset);
+            List<RemnantTool>? list = RemnantHelper.ResolveRemnants(remnantShape, camCanvas.RemnantShapes ?? [], UsedPortions, camCanvas.CanvasRect, configuration_0.LeadCuttingOffset);
             if (list.IsNullOrEmpty())
             {
                 camCanvas.RemnantShape = null;

@@ -631,7 +631,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             _ = RectangleHelper.GetRectangleTool(boundingBox);
             _ = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CenterOfGravityPoint;
             CloseShapeTool closeShapeTool = (CloseShapeTool)cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().Clone();
-            OBBData oBBData = CCOMBBGenerator.CreateOrientedBoundingBox(closeShapeTool.CloseShapeParam.DrawingObjects);
+            OBBData? oBBData = CCOMBBGenerator.CreateOrientedBoundingBox(closeShapeTool.CloseShapeParam.DrawingObjects);
             if (oBBData?.OBB == null || oBBData.OBB.Count < 4)
             {
                 return cAMShapeTool;

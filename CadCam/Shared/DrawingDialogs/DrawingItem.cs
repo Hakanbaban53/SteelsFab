@@ -23,7 +23,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         [field: CompilerGenerated]
-        public string ShapeTypeAsPerCulture
+        public string? ShapeTypeAsPerCulture
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

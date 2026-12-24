@@ -83,7 +83,7 @@ namespace SteelsCAM.CadCam
                     markers.Children.Add(marker);
                 }
 
-                List<IDrawObject> objects = parameter.InnerDrawingObjects;
+                List<IDrawObject>? objects = parameter.InnerDrawingObjects;
                 if ((objects == null || objects.Count == 0) && error is MultipleParentErrorTool)
                 {
                     objects = parameter.ErrorDrawingObjects;

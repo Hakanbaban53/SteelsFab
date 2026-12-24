@@ -184,7 +184,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list0 != null && list0.Count != 0 && list0.Any(idrawObject_0 => idrawObject_0.ShapeParam.IsLastCut);
         }
 
-        public static List<IDrawObject> ArrangeShapesAsPerLastCut(IList<IDrawObject> list0, bool bool0 = true)
+        public static List<IDrawObject>? ArrangeShapesAsPerLastCut(IList<IDrawObject> list0, bool bool0 = true)
         {
             System.ArgumentNullException.ThrowIfNull(list0);
             int num = list0.IndexOf(list0.FirstOrDefault(idrawObject_0 => idrawObject_0.ShapeParam.IsLastCut));
@@ -215,7 +215,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list2;
         }
 
-        public static IReadOnlyList<List<List<IDrawObject>>>? ArrangeShapesAsPerMultipleLastCut(IReadOnlyList<IDrawObject> list0, IReadOnlyList<IDrawObject> list1)
+        public static IReadOnlyList<List<List<IDrawObject>>>? ArrangeShapesAsPerMultipleLastCut(IReadOnlyList<IDrawObject> list0, IReadOnlyList<IDrawObject>? list1)
         {
             if (list0 != null && list0.Count != 0)
             {
@@ -545,7 +545,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return multipleLastCutEdgeClickOrder;
         }
 
-        public static MultipleLastCutEdgeClickOrder UpdateMultipleLastCutEdgeClickOrder(MultipleLastCutEdgeClickOrder multipleLastCutEdgeClickOrder0, IDrawObject idrawObject0, BevelCuttingType bevelCuttingType0)
+        public static MultipleLastCutEdgeClickOrder? UpdateMultipleLastCutEdgeClickOrder(MultipleLastCutEdgeClickOrder? multipleLastCutEdgeClickOrder0, IDrawObject idrawObject0, BevelCuttingType bevelCuttingType0)
         {
             if (multipleLastCutEdgeClickOrder0 == null)
             {
@@ -602,7 +602,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return multipleLastCutEdgeClickOrder0;
         }
 
-        public static IReadOnlyList<IDrawObject> GetMultipleLastCutEdgeClickOrder(BevelCuttingType bevelCuttingType0, MultipleLastCutEdgeClickOrder multipleLastCutEdgeClickOrder0)
+        public static IReadOnlyList<IDrawObject>? GetMultipleLastCutEdgeClickOrder(BevelCuttingType bevelCuttingType0, MultipleLastCutEdgeClickOrder multipleLastCutEdgeClickOrder0)
         {
             return multipleLastCutEdgeClickOrder0 == null
                 ? null
@@ -625,7 +625,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return num > 1;
         }
 
-        private static bool Smethod2(BevelCuttingType bevelCuttingType_0, IDrawObject? idrawObject_0, CloseShapeTool? closeShapeTool_0, List<LeadPoint>? list_0, MultipleLastCutEdgeClickOrder multipleLastCutEdgeClickOrder_0)
+        private static bool Smethod2(BevelCuttingType bevelCuttingType_0, IDrawObject? idrawObject_0, CloseShapeTool? closeShapeTool_0, List<LeadPoint>? list_0, MultipleLastCutEdgeClickOrder? multipleLastCutEdgeClickOrder_0)
         {
             if (list_0 == null)
             {

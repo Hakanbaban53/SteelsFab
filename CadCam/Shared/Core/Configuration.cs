@@ -268,7 +268,7 @@ namespace SteelsCAM.CadCam
         public List<NestingShape>? LastNestingShapes { get; set; }
 
         [ProtoMember(101)]
-        public string OutputFilePrefix { get; set; }
+        public string? OutputFilePrefix { get; set; }
 
         [ProtoMember(102)]
         public int ShapesDisplayCount { get; set; }

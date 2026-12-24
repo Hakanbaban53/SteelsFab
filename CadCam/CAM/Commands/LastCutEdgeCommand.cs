@@ -649,7 +649,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             return true;
         }
 
-        private void Method9(List<CAMShapeTool> list_3, CAMShapeTool camshapeTool_0, Class1029 class1029_0, bool bool_3)
+        private void Method9(List<CAMShapeTool> list_3, CAMShapeTool? camshapeTool_0, Class1029 class1029_0, bool bool_3)
         {
             CamCanvas? wpfcamCanvas_ = CurrentCanvas as CamCanvas;
             for (int i = 0; i < list_3.Count; i++)
@@ -680,7 +680,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
         }
 
-        private void Method10(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, int int_0)
+        private void Method10(CamCanvas wpfcamCanvas_0, CAMShapeTool? camshapeTool_0, CloseShapeTool closeShapeTool_0, int int_0)
         {
             if (!closeShapeTool_0.IsOuterShape)
             {

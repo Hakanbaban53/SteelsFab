@@ -196,7 +196,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     bool flag4 = GetOuterCloseShapeLeadPoint(bevelCuttingType0, list_1, num3, closeShapeTool, closeShapeTool2, list0, ref leadPoint1, ref bool0, ref bool_4, bool1, leadLocationStrategy0, tryLeadAt0, bool5: false);
                     if (bool3 && flag4)
                     {
-                        List<IDrawObject> list3 = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint1.DrawObjects, leadPoint1.CuttingDirection, bool2: true, bool3: false);
+                        List<IDrawObject>? list3 = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint1.DrawObjects, leadPoint1.CuttingDirection, bool2: true, bool3: false);
                         if (list3 == null)
                         {
                             flag4 = false;
@@ -274,7 +274,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         flag5 = GetOuterCloseShapeLeadPoint(bevelCuttingType0, list_1, num5, closeShapeTool, closeShapeTool2, list0, ref leadPoint1, ref bool0, ref bool_4, bool1, leadLocationStrategy0, tryLeadAt0);
                         if (bool3 && flag5)
                         {
-                            List<IDrawObject> list4 = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint1.DrawObjects, leadPoint1.CuttingDirection, bool2: true, bool3: false);
+                            List<IDrawObject>? list4 = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint1.DrawObjects, leadPoint1.CuttingDirection, bool2: true, bool3: false);
                             if (list4 == null)
                             {
                                 flag5 = false;
@@ -1690,7 +1690,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 leadPoint_1.DrawObjects.AddRange(closeShapeTool.CloseShapeParam.DrawingObjects);
                                 if (flag16)
                                 {
-                                    List<IDrawObject> list3 = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint_1.DrawObjects, leadPoint_1.CuttingDirection, bool2: true, bool3: false);
+                                    List<IDrawObject>? list3 = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint_1.DrawObjects, leadPoint_1.CuttingDirection, bool2: true, bool3: false);
                                     if (list3 == null)
                                     {
                                         flag3 = false;
@@ -3115,7 +3115,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 leadPoint_1.DrawObjects.AddRange(closeShapeTool.CloseShapeParam.DrawingObjects);
                                 if (flag16)
                                 {
-                                    List<IDrawObject> list3 = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint_1.DrawObjects, leadPoint_1.CuttingDirection, bool2: true, bool3: false);
+                                    List<IDrawObject>? list3 = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint_1.DrawObjects, leadPoint_1.CuttingDirection, bool2: true, bool3: false);
                                     if (list3 == null)
                                     {
                                         flag3 = false;
@@ -5147,7 +5147,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             MOldLeadPoint = null;
             if (bool4 && flag2)
             {
-                List<IDrawObject> list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint1.DrawObjects, leadPoint1.CuttingDirection, bool2: true, bool3: false);
+                List<IDrawObject>? list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint1.DrawObjects, leadPoint1.CuttingDirection, bool2: true, bool3: false);
                 if (list is not null && flag2)
                 {
                     leadPoint1.DrawObjects.Clear();
@@ -5763,7 +5763,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             flag2 = !flag || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool0, ref leadPoint1, bool0: false);
             if (flag2 && flag3)
             {
-                List<IDrawObject> list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint1.DrawObjects, leadPoint1.CuttingDirection, bool2: true, bool3: false);
+                List<IDrawObject>? list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint1.DrawObjects, leadPoint1.CuttingDirection, bool2: true, bool3: false);
                 if (list is not null && flag2)
                 {
                     leadPoint1.DrawObjects.Clear();
@@ -7625,7 +7625,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                     if (bool2 && flag)
                     {
-                        List<IDrawObject> list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint1.DrawObjects, leadPoint1.CuttingDirection, bool2: false, bool3: false);
+                        List<IDrawObject>? list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint1.DrawObjects, leadPoint1.CuttingDirection, bool2: false, bool3: false);
                         if (list is not null && flag)
                         {
                             leadPoint1.DrawObjects.Clear();

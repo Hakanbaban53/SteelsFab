@@ -466,7 +466,7 @@ namespace SteelsCAM.CadCam
                 else if (leadPoint is not null and CutEdgeNotCutEdgeCloseShapeLeadPoint)
                 {
                     CutEdgeNotCutEdgeCloseShapeLeadPoint? cutEdgeNotCutEdgeCloseShapeLeadPoint_ = leadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint;
-                    LeadPoint leadPoint4 = CutEdgeNotCutEdgeCloseShapeLeadPoint.MirrorCutEdgeNotCutEdgeCloseShapeLeadPoints(camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), ShapeHelper.CloneCloseShapeWithSameId(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), bool0: true), configurationSettings, bool0: false, list0, cutEdgeNotCutEdgeCloseShapeLeadPoint_);
+                    LeadPoint? leadPoint4 = CutEdgeNotCutEdgeCloseShapeLeadPoint.MirrorCutEdgeNotCutEdgeCloseShapeLeadPoints(camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), ShapeHelper.CloneCloseShapeWithSameId(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), bool0: true), configurationSettings, bool0: false, list0, cutEdgeNotCutEdgeCloseShapeLeadPoint_);
                     if (leadPoint4 == null)
                     {
                         return result;
@@ -526,7 +526,7 @@ namespace SteelsCAM.CadCam
                 if (num != -1)
                 {
                     BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint_ = toolPath[num] as BevelCloseShapeLeadPoint;
-                    LeadPoint leadPoint7 = BevelCloseShapeLeadPoint.MirrorBevelLeadPoints(BevelCuttingType.Top, camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), topBevelCloseShape, configurationSettings, bool0: false, list0, bevelCloseShapeLeadPoint_);
+                    LeadPoint? leadPoint7 = BevelCloseShapeLeadPoint.MirrorBevelLeadPoints(BevelCuttingType.Top, camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), topBevelCloseShape, configurationSettings, bool0: false, list0, bevelCloseShapeLeadPoint_);
                     if (leadPoint7 == null)
                     {
                         return result;
@@ -541,7 +541,7 @@ namespace SteelsCAM.CadCam
                 if (num != -1)
                 {
                     BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint_2 = toolPath[num] as BevelCloseShapeLeadPoint;
-                    LeadPoint leadPoint8 = BevelCloseShapeLeadPoint.MirrorBevelLeadPoints(BevelCuttingType.Bottom, camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), bottomBevelCloseShape, configurationSettings, bool0: false, list0, bevelCloseShapeLeadPoint_2);
+                    LeadPoint? leadPoint8 = BevelCloseShapeLeadPoint.MirrorBevelLeadPoints(BevelCuttingType.Bottom, camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), bottomBevelCloseShape, configurationSettings, bool0: false, list0, bevelCloseShapeLeadPoint_2);
                     if (leadPoint8 == null)
                     {
                         return result;
@@ -670,7 +670,7 @@ namespace SteelsCAM.CadCam
                         if (num != -1)
                         {
                             BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint_3 = toolPath[num] as BevelCloseShapeLeadPoint;
-                            LeadPoint leadPoint14 = BevelCloseShapeLeadPoint.MirrorBevelLeadPoints(BevelCuttingType.Top, camshapeTool0, closeShapeTool_0, closeShapeTool_0.TopBevelCloseShape, configurationSettings, bool0: true, [], bevelCloseShapeLeadPoint_3);
+                            LeadPoint? leadPoint14 = BevelCloseShapeLeadPoint.MirrorBevelLeadPoints(BevelCuttingType.Top, camshapeTool0, closeShapeTool_0, closeShapeTool_0.TopBevelCloseShape, configurationSettings, bool0: true, [], bevelCloseShapeLeadPoint_3);
                             if (leadPoint14 == null)
                             {
                                 return result;
@@ -687,7 +687,7 @@ namespace SteelsCAM.CadCam
                     if (num != -1)
                     {
                         BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint_4 = toolPath[num] as BevelCloseShapeLeadPoint;
-                        LeadPoint leadPoint15 = BevelCloseShapeLeadPoint.MirrorBevelLeadPoints(BevelCuttingType.Bottom, camshapeTool0, closeShapeTool_0, closeShapeTool_0.BottomBevelCloseShape, configurationSettings, bool0: true, [], bevelCloseShapeLeadPoint_4);
+                        LeadPoint? leadPoint15 = BevelCloseShapeLeadPoint.MirrorBevelLeadPoints(BevelCuttingType.Bottom, camshapeTool0, closeShapeTool_0, closeShapeTool_0.BottomBevelCloseShape, configurationSettings, bool0: true, [], bevelCloseShapeLeadPoint_4);
                         if (leadPoint15 == null)
                         {
                             return result;

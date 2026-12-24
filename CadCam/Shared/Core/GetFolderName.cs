@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam
         [field: CompilerGenerated]
         [LocalizedDisplayName("FOLDER_NAME")]
         [LocCategory("")]
-        public string FolderName
+        public string? FolderName
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

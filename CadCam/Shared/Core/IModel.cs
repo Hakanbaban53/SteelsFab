@@ -317,7 +317,7 @@ namespace SteelsCAM.CadCam
 
         public abstract List<IDrawObject> GetHitObjectsQuick(ICanvas canvas, ICanvasLayer layer, UnitPoint point);
 
-        public abstract IDrawObject GetHitObject(ICanvas canvas, IDrawObject currentObject, UnitPoint mousePoint);
+        public abstract IDrawObject? GetHitObject(ICanvas canvas, IDrawObject currentObject, UnitPoint mousePoint);
 
         public abstract List<IDrawObject> GetHitObjectsWithOverlap(ICanvas canvas, UnitPoint point);
 

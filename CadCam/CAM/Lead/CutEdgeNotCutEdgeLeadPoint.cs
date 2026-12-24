@@ -19,7 +19,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         private static double MExtraOffsetDistance { get; set; }
 
         [ProtoMember(1, AsReference = true)]
-        private CloseShapeTool targetCloseShape { get; set; }
+        private CloseShapeTool? targetCloseShape { get; set; }
 
         [ProtoMember(2, AsReference = true)]
         public CloseShapeTool? OriginalSideCloseShape { get; set; }
@@ -1178,9 +1178,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public bool IsLeadOnSameObject(CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint0)
         {
-            CloseShapeTool closeShapeTool = targetCloseShape;
+            CloseShapeTool? closeShapeTool = targetCloseShape;
             ArgumentNullException.ThrowIfNull(cutEdgeNotCutEdgeLeadPoint0);
-            CloseShapeTool closeShapeTool_0 = cutEdgeNotCutEdgeLeadPoint0.targetCloseShape;
+            CloseShapeTool? closeShapeTool_0 = cutEdgeNotCutEdgeLeadPoint0.targetCloseShape;
             return closeShapeTool != null && closeShapeTool_0 != null && closeShapeTool.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects.Any(drawObject => drawObject.Id == idrawObject_0.Id));
         }
 

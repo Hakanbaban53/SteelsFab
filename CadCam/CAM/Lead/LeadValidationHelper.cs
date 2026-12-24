@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 {
     public static class LeadValidationHelper
     {
-        public static bool IsValidLeadInOutPoints(CloseShapeTool closeShapeTool0, ref LeadPoint leadPoint0, bool bool0)
+        public static bool IsValidLeadInOutPoints(CloseShapeTool? closeShapeTool0, ref LeadPoint leadPoint0, bool bool0)
         {
             ArgumentNullException.ThrowIfNull(closeShapeTool0);
             ArgumentNullException.ThrowIfNull(leadPoint0);

@@ -9,7 +9,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     {
         public bool IsOkClicked { get; private set; }
 
-        public object SelectedObject
+        public object? SelectedObject
         {
             get => PropInputDialog.SelectedObject;
             set => PropInputDialog.SelectedObject = value;

@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     internal static class PropertyInputValues
     {
-        internal static string? SetFromText(object input, PropertyDescriptor property, string text)
+        internal static string? SetFromText(object? input, PropertyDescriptor property, string text)
         {
             object? value;
             try
@@ -24,7 +24,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return SetValue(input, property, value);
         }
 
-        internal static string? SetValue(object input, PropertyDescriptor property, object value)
+        internal static string? SetValue(object? input, PropertyDescriptor property, object? value)
         {
             string? error = Validate(property, value);
             if (error != null)
@@ -36,7 +36,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return null;
         }
 
-        private static string? Validate(PropertyDescriptor property, object value)
+        private static string? Validate(PropertyDescriptor property, object? value)
         {
             return value is double number && !double.IsFinite(number)
                 ? "INVALID_PROPERTY_VALUE_MESSAGE"

@@ -42,7 +42,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             }
             if (_originalShapes.Count > 0)
             {
-                CAMShapeTool camshapeTool_ = Method2(imodel_0, _camShapeUniqId);
+                CAMShapeTool? camshapeTool_ = Method2(imodel_0, _camShapeUniqId);
                 _modifiedShapes = [.. closeShapeTool.CloseShapeParam.DrawingObjects];
                 Method4(camshapeTool_, closeShapeTool, _originalShapes);
             }
@@ -58,21 +58,21 @@ namespace SteelsCAM.CadCam.UndoRedo
             }
             if (_modifiedShapes.Count > 0)
             {
-                CAMShapeTool camshapeTool_ = Method2(imodel_0, _camShapeUniqId);
+                CAMShapeTool? camshapeTool_ = Method2(imodel_0, _camShapeUniqId);
                 _originalShapes = [.. closeShapeTool.CloseShapeParam.DrawingObjects];
                 Method4(camshapeTool_, closeShapeTool, _modifiedShapes);
             }
             return true;
         }
 
-        private static CAMShapeTool Method2(IModel imodel_0, string string_0)
+        private static CAMShapeTool? Method2(IModel imodel_0, string string_0)
         {
             return imodel_0.DrawingObjects.Find(idrawObject_0 => idrawObject_0 is CAMShapeTool camShapeTool && camShapeTool.UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
         }
 
         private static CloseShapeTool? Method3(IModel imodel_0, string string_0, string string_1)
         {
-            CAMShapeTool cAMShapeTool = Method2(imodel_0, string_0);
+            CAMShapeTool? cAMShapeTool = Method2(imodel_0, string_0);
             if (cAMShapeTool != null)
             {
                 CloseShapeTool? result = null;
@@ -97,7 +97,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             return null;
         }
 
-        private static void Method4(CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, List<IDrawObject>? list_0)
+        private static void Method4(CAMShapeTool? camshapeTool_0, CloseShapeTool closeShapeTool_0, List<IDrawObject>? list_0)
         {
             if (camshapeTool_0 != null && closeShapeTool_0 != null && list_0 != null)
             {

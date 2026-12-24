@@ -100,7 +100,7 @@ namespace SteelsCAM.CadCam
             return quadrantMatrix0.Quadrants.IsNullOrEmpty() ? new CloseShapeTestResult() : Method_1(double1, quadrantMatrix0);
         }
 
-        public List<List<IDrawObject>> GetContours(bool bool0, double double1, QuadrantMatrix quadrantMatrix0, CancellationToken cancellationToken0)
+        public List<List<IDrawObject>>? GetContours(bool bool0, double double1, QuadrantMatrix quadrantMatrix0, CancellationToken cancellationToken0)
         {
             dictionary_0 = [];
             list_0 = [];
@@ -141,12 +141,12 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        public List<CloseShapeTool> GetCloseShapes(IReadOnlyList<IDrawObject> list1)
+        public List<CloseShapeTool>? GetCloseShapes(IReadOnlyList<IDrawObject> list1)
         {
             return GetCloseShapes(Configuration.GetConfiguration().ToleranceValue, list1);
         }
 
-        public List<CloseShapeTool> GetCloseShapes(double double1, IReadOnlyList<IDrawObject> list1)
+        public List<CloseShapeTool>? GetCloseShapes(double double1, IReadOnlyList<IDrawObject> list1)
         {
             return GetCloseShapes(double1, bool0: false, bool1: false, list1);
         }

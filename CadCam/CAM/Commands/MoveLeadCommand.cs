@@ -122,7 +122,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             CAxisHelper.ShowInvalidCAxisWarningMessage(wPFCamCanvas);
         }
 
-        private static bool Method2(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, IDrawObject idrawObject_0, UnitPoint unitPoint_1, bool bool_3, ref bool bool_4)
+        private static bool Method2(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, IDrawObject? idrawObject_0, UnitPoint unitPoint_1, bool bool_3, ref bool bool_4)
         {
             return LeadHelper.MoveLeadPointManually(idrawObject_0, camshapeTool_0, unitPoint_1, wpfcamCanvas_0, bool_3, ref bool_4);
         }

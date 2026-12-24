@@ -2053,7 +2053,7 @@ namespace SteelsCAM.CadCam.Canvases
             bool hasExistingFile = File.Exists(FileName);
             string? directory = hasExistingFile ? Path.GetDirectoryName(FileName) : ConfigurationSettings.OpenFileDialogFolderPath;
             string name = extension == ".PIPE" || hasExistingFile ? Path.GetFileNameWithoutExtension(FileName) : string.Empty;
-            string selectedFile = FileManager.SelectSaveFile(directory ?? string.Empty, name, types);
+            string? selectedFile = FileManager.SelectSaveFile(directory ?? string.Empty, name, types);
             if (selectedFile == null)
             {
                 return false;

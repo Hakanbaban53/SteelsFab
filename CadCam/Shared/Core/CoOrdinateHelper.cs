@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam
         private RectangleF rectangleF_1;
 
         [field: CompilerGenerated]
-        public CommonCanvas CurrentCanvas
+        public CommonCanvas? CurrentCanvas
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -27,7 +27,7 @@ namespace SteelsCAM.CadCam
 
         private double GetHitWidth(double pixels)
         {
-            CommonCanvas canvas = CurrentCanvas;
+            CommonCanvas? canvas = CurrentCanvas;
             if (canvas == null)
             {
                 return pixels;

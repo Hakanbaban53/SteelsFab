@@ -59,7 +59,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             func_0 = func1;
         }
 
-        protected string GenerateFileNameToSave(CamCanvas wpfcamCanvas0, string string3, int int1, bool bool4, string string4, SheetInfo sheetInfo0)
+        protected string GenerateFileNameToSave(CamCanvas wpfcamCanvas0, string? string3, int int1, bool bool4, string string4, SheetInfo sheetInfo0)
         {
             string empty = string.Empty;
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
@@ -86,7 +86,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             return empty;
         }
 
-        private string Method0(PdfExportSettings pdfExportSettings_0, string string_3, int int_1, bool bool_4)
+        private string? Method0(PdfExportSettings pdfExportSettings_0, string? string_3, int int_1, bool bool_4)
         {
             int existingCounter = ExistingCounter;
             if (existingCounter > 0)
@@ -96,7 +96,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             return FormatExportStem(pdfExportSettings_0, string_3, int_1, bool_4, existingCounter);
         }
 
-        internal static string FormatExportStem(PdfExportSettings settings, string stem, int sheetIndex, bool multipleSheets, int existingCounter = 0)
+        internal static string? FormatExportStem(PdfExportSettings settings, string? stem, int sheetIndex, bool multipleSheets, int existingCounter = 0)
         {
             if (existingCounter == 0 && (!multipleSheets || (sheetIndex == 0 && settings.IsExcludeFirstFileFromCounting)))
             {

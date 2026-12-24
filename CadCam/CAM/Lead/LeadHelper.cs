@@ -1336,7 +1336,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return null;
         }
 
-        public static bool MoveLeadPointManually(IDrawObject idrawObject0, CAMShapeTool camshapeTool0, UnitPoint unitPoint0, CamCanvas wpfcamCanvas1, bool bool2, ref bool bool3, ToolPath? toolPath0 = null)
+        public static bool MoveLeadPointManually(IDrawObject? idrawObject0, CAMShapeTool camshapeTool0, UnitPoint unitPoint0, CamCanvas wpfcamCanvas1, bool bool2, ref bool bool3, ToolPath? toolPath0 = null)
         {
             ArgumentNullException.ThrowIfNull(idrawObject0);
             ArgumentNullException.ThrowIfNull(camshapeTool0);
@@ -4072,7 +4072,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return null;
         }
 
-        private static List<LeadPoint>? Smethod80(NewLeadPointInput newLeadPointInput_0, List<CloseShapeTool> list_0)
+        private static List<LeadPoint>? Smethod80(NewLeadPointInput newLeadPointInput_0, List<CloseShapeTool>? list_0)
         {
             if (newLeadPointInput_0 != null && !list_0.IsNullOrEmpty())
             {

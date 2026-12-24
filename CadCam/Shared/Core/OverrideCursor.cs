@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam
         {
             Dispatcher.UIThread.Invoke(() =>
             {
-                Window window = canvas.GetOwnerWindow() ?? ApplicationExtensions.BaseOwner;
+                Window? window = canvas.GetOwnerWindow() ?? ApplicationExtensions.BaseOwner;
                 if (window == null)
                 {
                     return;

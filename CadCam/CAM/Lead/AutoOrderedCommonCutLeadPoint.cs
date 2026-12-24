@@ -133,7 +133,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             Method6(newLeadPointInput_0);
         }
 
-        internal AutoOrderedCommonCutLeadPoint(CamCanvas wpfcamCanvas_0, NewLeadPointInput newLeadPointInput_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, UnitPoint unitPoint_0, List<IDrawObject>? list_0 = null)
+        internal AutoOrderedCommonCutLeadPoint(CamCanvas wpfcamCanvas_0, NewLeadPointInput newLeadPointInput_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject? idrawObject_0, UnitPoint unitPoint_0, List<IDrawObject>? list_0 = null)
             : base(newLeadPointInput_0.GetLeadSettings(), idrawObject_0 is CloseShapeTool closeShapeTool2 && !closeShapeTool2.IsOuterShape)
         {
             mIsSliceCut = true;

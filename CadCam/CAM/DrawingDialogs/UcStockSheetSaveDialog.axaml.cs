@@ -150,7 +150,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             imgPrev.RemnantTextTools = list;
         }
 
-        private void Method_1(List<RemnantTextMarkInfo> list_0, CommonEnums.eFlipType eFlipType_0, RectangleF rectangleF_0)
+        private void Method_1(List<RemnantTextMarkInfo>? list_0, CommonEnums.eFlipType eFlipType_0, RectangleF rectangleF_0)
         {
             if (list_0.IsNullOrEmpty())
             {

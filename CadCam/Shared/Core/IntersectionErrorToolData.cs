@@ -5,9 +5,9 @@ namespace SteelsCAM.CadCam
 {
     public class IntersectionErrorToolData : ErrorToolData
     {
-        private readonly QuadrantDrawingObjectConnectionData quadrantDrawingObjectConnectionData_0;
+        private readonly QuadrantDrawingObjectConnectionData? quadrantDrawingObjectConnectionData_0;
 
-        private readonly QuadrantDrawingObjectConnectionData quadrantDrawingObjectConnectionData_1;
+        private readonly QuadrantDrawingObjectConnectionData? quadrantDrawingObjectConnectionData_1;
 
         [field: CompilerGenerated]
         public List<UnitPoint> IntersectionPoints
@@ -55,7 +55,7 @@ namespace SteelsCAM.CadCam
             return Method0(quadrantDrawingObjectConnectionData_1);
         }
 
-        private static ConnectionStatus Method0(QuadrantDrawingObjectConnectionData quadrantDrawingObjectConnectionData_2)
+        private static ConnectionStatus Method0(QuadrantDrawingObjectConnectionData? quadrantDrawingObjectConnectionData_2)
         {
             return quadrantDrawingObjectConnectionData_2 != null && quadrantDrawingObjectConnectionData_2.ConnectionStatus != null
                 ? quadrantDrawingObjectConnectionData_2.ConnectionStatus

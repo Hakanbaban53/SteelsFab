@@ -36,7 +36,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        public static List<IDrawObject> GetDimensionObjects(IDrawObject Object1, IDrawObject Object2, UnitPoint MousePoint, DimensionParameter dimensionParameter)
+        public static List<IDrawObject> GetDimensionObjects(IDrawObject? Object1, IDrawObject? Object2, UnitPoint MousePoint, DimensionParameter dimensionParameter)
         {
             List<IDrawObject> result = [];
             if (Object1 != null && Object2 != null)

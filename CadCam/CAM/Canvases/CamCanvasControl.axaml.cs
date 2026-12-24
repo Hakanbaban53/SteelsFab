@@ -257,7 +257,7 @@ namespace SteelsCAM.CadCam.Rendering
                         {
                             if (currentCommand is CopyAsArrayCommand)
                             {
-                                Dictionary<Vector2, int> bitmapOffsets = CurrentCanvas.MCommandHelper.CopyArrayMouseMoveCommandData.BitmapOffsets;
+                                Dictionary<Vector2, int>? bitmapOffsets = CurrentCanvas.MCommandHelper.CopyArrayMouseMoveCommandData.BitmapOffsets;
                                 if (bitmapOffsets != null && bitmapOffsets.Count > 0)
                                 {
                                     foreach (Vector2 key in bitmapOffsets.Keys)

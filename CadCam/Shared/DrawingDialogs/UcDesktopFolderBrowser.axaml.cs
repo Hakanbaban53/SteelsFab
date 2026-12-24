@@ -416,7 +416,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Window? owner = TopLevel.GetTopLevel(this) as Window;
             while ((folderName = DialogHelper.GetDialogInputV2(folderName, bool0: false, CommonFunction.GetUIMessage("FOLDER_NAME"), owner)) != null)
             {
-                string name = folderName.FolderName;
+                string? name = folderName.FolderName;
                 if (string.IsNullOrWhiteSpace(name) || name.Trim() is "." or ".." || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
                 {
                     _ = ShowMessage(CommonFunction.GetUIMessage("FOLDER_CONTAINS_INVALID_CHARACTERS"),

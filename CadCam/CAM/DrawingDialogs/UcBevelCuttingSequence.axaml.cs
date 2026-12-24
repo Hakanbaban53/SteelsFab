@@ -9,10 +9,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public delegate void OnCuttingSequenceChanged(List<BevelCuttingType> list0);
 
         private bool updating;
-        private BevelCuttingSequence cuttingSequence;
+        private BevelCuttingSequence? cuttingSequence;
 
         public Configuration? Configuration { get; set; }
-        public BevelCuttingSequence CuttingSequence
+        public BevelCuttingSequence? CuttingSequence
         {
             get => cuttingSequence;
             set

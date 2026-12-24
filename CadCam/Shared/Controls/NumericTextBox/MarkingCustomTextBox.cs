@@ -65,14 +65,14 @@ namespace SteelsCAM.CadCam.Controls.NumericTextBox
             return NumberPattern().IsMatch(StripUnit(text, unitType));
         }
 
-        internal static bool IsValidValue(string text, string unitType)
+        internal static bool IsValidValue(string? text, string unitType)
         {
             string number = StripUnit(text, unitType);
             return number == "." ||
                 (double.TryParse(number, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out double value) && double.IsFinite(value));
         }
 
-        private static string StripUnit(string text, string unitType)
+        private static string StripUnit(string? text, string unitType)
         {
             text = text?.Trim() ?? string.Empty;
             string suffix = " " + unitType;

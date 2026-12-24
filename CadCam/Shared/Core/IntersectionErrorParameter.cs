@@ -26,7 +26,7 @@ namespace SteelsCAM.CadCam
             CreateErrorIndicatorDrawingObjects();
         }
 
-        private IntersectionErrorParameter(UnitPoint intersectionPoint, IDrawObject drawingObject, IDrawObject intersectingDrawingObject, IDrawObject outerDrawingObject, List<IDrawObject> innerDrawingObjects, ConnectionStatus drawingObjectConnectionStatus, ConnectionStatus intersectingDrawingObjectConnectionStatus)
+        private IntersectionErrorParameter(UnitPoint intersectionPoint, IDrawObject drawingObject, IDrawObject intersectingDrawingObject, IDrawObject outerDrawingObject, List<IDrawObject>? innerDrawingObjects, ConnectionStatus drawingObjectConnectionStatus, ConnectionStatus intersectingDrawingObjectConnectionStatus)
         {
             IntersectionPoint = intersectionPoint;
             DrawingObject = drawingObject;

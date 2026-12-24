@@ -202,7 +202,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        private Dictionary<int, string> Materials
+        private Dictionary<int, string>? Materials
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -298,7 +298,7 @@ namespace SteelsCAM.CadCam
             return true;
         }
 
-        public Dictionary<int, string> GetMaterials()
+        public Dictionary<int, string>? GetMaterials()
         {
             return Materials;
         }
