@@ -84,26 +84,26 @@ namespace SteelsCAM.CadCam
                         UnitPoint startPoint = dimensionOwnerDetail.Points.First();
                         if (startPoint.IsEmpty)
                         {
-                            return null;
+                            return [];
                         }
                         UnitPoint endPoint = dimensionOwnerDetail.Points.Last();
                         if (endPoint.IsEmpty)
                         {
-                            return null;
+                            return [];
                         }
                         UnitPoint startPoint2 = dimensionOwnerDetail2.Points.First();
                         if (startPoint2.IsEmpty)
                         {
-                            return null;
+                            return [];
                         }
                         UnitPoint endPoint2 = dimensionOwnerDetail2.Points.Last();
-                        return endPoint2.IsEmpty ? null : GetAngularDimensionObjects(startPoint, endPoint, startPoint2, endPoint2);
+                        return endPoint2.IsEmpty ? [] : GetAngularDimensionObjects(startPoint, endPoint, startPoint2, endPoint2);
                     }
-                    return null;
+                    return [];
                 }
-                return null;
+                return [];
             }
-            return null;
+            return [];
         }
 
         private static string GetDimensionText(double startAngle, double endAngle)
@@ -676,14 +676,14 @@ namespace SteelsCAM.CadCam
             return _OldIntersectionPoint;
         }
 
-        private List<IDrawObject>? GetAngularDimensionObjects(UnitPoint startPoint1, UnitPoint endPoint1, UnitPoint startPoint2, UnitPoint endPoint2)
+        private List<IDrawObject> GetAngularDimensionObjects(UnitPoint startPoint1, UnitPoint endPoint1, UnitPoint startPoint2, UnitPoint endPoint2)
         {
             OrderPointsAccordingToYValues(ref startPoint1, ref endPoint1);
             OrderPointsAccordingToYValues(ref startPoint2, ref endPoint2);
             UnitPoint intersectionPoint = GetIntersectionPoint(startPoint1, endPoint1, startPoint2, endPoint2);
             if (intersectionPoint.IsEmpty)
             {
-                return null;
+                return [];
             }
             _OldIntersectionPoint = intersectionPoint;
             SwapPointsAccordingToIntersectionPoint(intersectionPoint, ref startPoint1, ref endPoint1);
@@ -697,7 +697,7 @@ namespace SteelsCAM.CadCam
             return GetAngularDimensionObjects(num, intersectionPoint, startPoint1, endPoint1, startPoint2, endPoint2);
         }
 
-        private List<IDrawObject>? GetAngularDimensionObjects(double dimensionCurveRadius, UnitPoint intersectionPoint, UnitPoint startPoint1, UnitPoint endPoint1, UnitPoint startPoint2, UnitPoint endPoint2)
+        private List<IDrawObject> GetAngularDimensionObjects(double dimensionCurveRadius, UnitPoint intersectionPoint, UnitPoint startPoint1, UnitPoint endPoint1, UnitPoint startPoint2, UnitPoint endPoint2)
         {
             List<IDrawObject> list = [];
             UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(endPoint1, intersectionPoint, 180.0);
@@ -705,7 +705,7 @@ namespace SteelsCAM.CadCam
             Tuple<LineData, LineData> tuple = FindPairOfLines(intersectionPoint, MousePoint, endPoint1, endPoint2, rotatedPoint, rotatedPoint2);
             if (tuple == null)
             {
-                return null;
+                return [];
             }
             CurveParameter curveParameter = new(intersectionPoint, dimensionCurveRadius, tuple.Item1.Angle, tuple.Item2.Angle)
             {

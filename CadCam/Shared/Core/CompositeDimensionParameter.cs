@@ -124,7 +124,7 @@ namespace SteelsCAM.CadCam
 
         protected virtual List<IDrawObject> GetDimensionObjects()
         {
-            return null;
+            return [];
         }
 
         protected static List<UnitPoint> GetTargetPoints(IDrawObject targetParentObject, IDrawObject? targetChildObject = null)

@@ -75,14 +75,14 @@ namespace SteelsCAM.CadCam
         {
             if (DimensionOwnerDetails.IsNullOrEmpty())
             {
-                return null;
+                return [];
             }
             DimensionOwnerDetail? dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
             return dimensionOwnerDetail != null && !dimensionOwnerDetail.Points.IsNullOrEmpty()
                 ? dimensionOwnerDetail.OwnerObject?.ObjectType is not (CommonEnums.eShape.CAMShape or CommonEnums.eShape.JoinTool)
                     ? GetDiameterDimensionObjects(dimensionOwnerDetail.Points.First(), dimensionOwnerDetail.OwnerObject)
                     : GetDiameterDimensionObjects(dimensionOwnerDetail.Points.First(), _TargetChildObject)
-                : null;
+                : [];
         }
 
         public override IShapeParameter CloneParameter()
@@ -223,11 +223,11 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private List<IDrawObject>? GetDiameterDimensionObjects(UnitPoint centerPoint, IDrawObject? targetObject)
+        private List<IDrawObject> GetDiameterDimensionObjects(UnitPoint centerPoint, IDrawObject? targetObject)
         {
             if (targetObject == null)
             {
-                return null;
+                return [];
             }
             double num = ShapeHelper.Smethod87(targetObject);
             List<IDrawObject> list = [];

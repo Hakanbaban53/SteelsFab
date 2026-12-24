@@ -69,7 +69,7 @@ namespace SteelsCAM.CadCam
         {
             if (DimensionOwnerDetails.IsNullOrEmpty())
             {
-                return null;
+                return [];
             }
             if (DimensionOwnerType == CommonEnums.DimensionOwnerType.NoOwner)
             {
@@ -82,14 +82,14 @@ namespace SteelsCAM.CadCam
                         UnitPoint startPoint = dimensionOwnerDetail.Points.First();
                         if (startPoint.IsEmpty)
                         {
-                            return null;
+                            return [];
                         }
                         UnitPoint endPoint = dimensionOwnerDetail2.Points.First();
-                        return endPoint.IsEmpty ? null : GetAlignDimensionObjects(startPoint, endPoint);
+                        return endPoint.IsEmpty ? [] : GetAlignDimensionObjects(startPoint, endPoint);
                     }
-                    return null;
+                    return [];
                 }
-                return null;
+                return [];
             }
             if (DimensionOwnerType == CommonEnums.DimensionOwnerType.SingleOwner)
             {
@@ -100,17 +100,17 @@ namespace SteelsCAM.CadCam
                     DimensionOwnerDetail? dimensionOwnerDetail3 = DimensionOwnerDetails.FirstOrDefault();
                     if (dimensionOwnerDetail3 == null || dimensionOwnerDetail3.Points.IsNullOrEmpty())
                     {
-                        return null;
+                        return [];
                     }
                     startPoint2 = dimensionOwnerDetail3.Points.First();
                     if (startPoint2.IsEmpty)
                     {
-                        return null;
+                        return [];
                     }
                     endPoint2 = dimensionOwnerDetail3.Points.Last();
                     if (endPoint2.IsEmpty)
                     {
-                        return null;
+                        return [];
                     }
                 }
                 else if (DimensionOwnerDetails.Count == 2)
@@ -118,22 +118,22 @@ namespace SteelsCAM.CadCam
                     DimensionOwnerDetail? dimensionOwnerDetail4 = DimensionOwnerDetails.FirstOrDefault();
                     if (dimensionOwnerDetail4 == null || dimensionOwnerDetail4.Points.IsNullOrEmpty())
                     {
-                        return null;
+                        return [];
                     }
                     DimensionOwnerDetail? dimensionOwnerDetail5 = DimensionOwnerDetails.LastOrDefault();
                     if (dimensionOwnerDetail5 == null || dimensionOwnerDetail5.Points.IsNullOrEmpty())
                     {
-                        return null;
+                        return [];
                     }
                     startPoint2 = dimensionOwnerDetail4.Points.First();
                     if (startPoint2.IsEmpty)
                     {
-                        return null;
+                        return [];
                     }
                     endPoint2 = dimensionOwnerDetail5.Points.First();
                     if (endPoint2.IsEmpty)
                     {
-                        return null;
+                        return [];
                     }
                 }
                 return GetAlignDimensionObjects(startPoint2, endPoint2);
@@ -147,14 +147,14 @@ namespace SteelsCAM.CadCam
                     UnitPoint startPoint3 = dimensionOwnerDetail6.Points.First();
                     if (startPoint3.IsEmpty)
                     {
-                        return null;
+                        return [];
                     }
                     UnitPoint endPoint3 = dimensionOwnerDetail7.Points.First();
-                    return endPoint3.IsEmpty ? null : GetAlignDimensionObjects(startPoint3, endPoint3);
+                    return endPoint3.IsEmpty ? [] : GetAlignDimensionObjects(startPoint3, endPoint3);
                 }
-                return null;
+                return [];
             }
-            return null;
+            return [];
         }
 
         protected override string GetDimensionText(params UnitPoint[] targetPoints)
