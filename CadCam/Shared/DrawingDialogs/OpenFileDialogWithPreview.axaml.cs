@@ -13,7 +13,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public List<string> SelectedFiles => selection.SelectedFiles;
         public int MaterialThicknessId { get => selection.MaterialThicknessId; set => selection.MaterialThicknessId = value; }
-        public List<SheetStockDetails> SelectedSSHFilesStockInfo => selection.SelectedSSHFilesStockInfo;
+        public List<SheetStockDetails>? SelectedSSHFilesStockInfo => selection.SelectedSSHFilesStockInfo;
 
         public OpenFileDialogWithPreview() : this(CommonEnums.FileExtension.DXF)
         {

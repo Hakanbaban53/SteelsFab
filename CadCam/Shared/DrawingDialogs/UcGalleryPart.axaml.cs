@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.IO;
 using Avalonia.Controls;
 
@@ -5,7 +6,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcGalleryPart : UserControl
     {
-        public string FilePath { get; }
+        private readonly string? path;
+
+        public string FilePath => path ?? throw new UnreachableException("FilePath has no value.");
         public string? FileName { get; }
 
         public UcGalleryPart()
@@ -15,7 +18,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public UcGalleryPart(string filePath) : this()
         {
-            FilePath = filePath;
+            path = filePath;
             FileName = Path.GetFileName(filePath);
             txtPartName.Text = Path.GetFileNameWithoutExtension(filePath);
             imgPart.SetPreview(filePath);

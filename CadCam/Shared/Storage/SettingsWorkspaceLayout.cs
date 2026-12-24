@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcOptionDialog
     {
-        private Av.Primitives.UniformGrid workspaceColors;
+        private Av.Primitives.UniformGrid? workspaceColors;
 
         private void BuildWorkspaceAppearance()
         {
@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             DockPanel.SetDock(picker, Dock.Right);
             row.Children.Add(picker);
             row.Children.Add(labelText);
-            workspaceColors.Children.Add(row);
+            (workspaceColors ?? throw new UnreachableException("workspaceColors has no value.")).Children.Add(row);
 
             Connect(picker, () => picker.Color, value => picker.Color = value,
                 save => picker.ColorChanged += (_, _) => save(), read, write);

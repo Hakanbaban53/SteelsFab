@@ -76,7 +76,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             }
 
             [field: CompilerGenerated]
-            public List<SheetStockDetails> SelectedSSHFiles
+            public List<SheetStockDetails>? SelectedSSHFiles
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -623,7 +623,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             return true;
         }
 
-        private void Method10(List<SheetStockDetails> list_2)
+        private void Method10(List<SheetStockDetails>? list_2)
         {
             eventHandler_1?.Invoke(this, new OpenNestingEventArgs
             {

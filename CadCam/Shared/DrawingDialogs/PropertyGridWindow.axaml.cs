@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Threading;
@@ -11,13 +10,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class PropertyGridWindow : Window
     {
-        public const string All = DrawingProperties.All;
-
         internal DrawingProperties Form { get; }
-        public IEnumerable<IDrawObject> SelectedIDrawObjects { get => Form.SelectedIDrawObjects; set => Form.SelectedIDrawObjects = value; }
-        public Dictionary<string, DrawingItem>? SelectedDrawingItem { get => Form.SelectedDrawingItem; set => Form.SelectedDrawingItem = value; }
-        public ObservableCollection<KeyValuePair<string, DrawingItem>> UpdateDrawingItems => Form.UpdateDrawingItems;
-        public CommonCanvas CurrentCanvas { get => Form.CurrentCanvas; set => Form.CurrentCanvas = value; }
         public UcDrawingPropertyInputControlBase? CurrentControl => Form.CurrentControl;
         public bool IsHidden { get => Form.IsHidden; set => Form.IsHidden = value; }
 
@@ -60,7 +53,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             base.OnOpened(e);
             Form.Init();
-            Control focusTarget = Form.TakePointSelectionButton();
+            Control? focusTarget = Form.TakePointSelectionButton();
             Dispatcher.UIThread.Post(() =>
             {
                 if (!IsVisible)
@@ -83,10 +76,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 e.Handled = true;
                 Close();
             }
-        }
-        public bool IsValid()
-        {
-            return Form.IsValid();
         }
 
         public void UpdateAllSelectedItems()

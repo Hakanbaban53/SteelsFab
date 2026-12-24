@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class UcOptionDialog
     {
         private readonly List<Action> translateWorkspaceLabels = [];
-        private TextBlock numberingPreview;
+        private TextBlock? numberingPreview;
 
         private void BuildWorkspacePages()
         {
@@ -182,7 +182,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             bool numbered = options.IsAddNumberCounterForFileName;
             ChkExcludeFirstfileFromCounting.IsEnabled = TxtFileCounter.IsEnabled = TxtSymbolBetweenFileNameAndNumber.IsEnabled = numbered;
             string? stem = SettingsText("Settings.Part");
-            numberingPreview.Text = numbered
+            (numberingPreview ?? throw new UnreachableException("numberingPreview has no value.")).Text = numbered
                 ? string.Join(Environment.NewLine, Enumerable.Range(0, 3).Select(index =>
                     GenerateFileBaseCommand.FormatExportStem(options, stem, index, multipleSheets: true) + ".mpg"))
                 : stem + ".mpg";

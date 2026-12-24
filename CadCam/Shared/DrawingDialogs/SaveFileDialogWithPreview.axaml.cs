@@ -27,10 +27,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private string? stockDirectory;
         private bool isBlankSheet;
         private string? initialDirectory;
-        private string mFilePath;
+        private string? mFilePath;
         private bool accepted;
         private SheetInfo? previewSheet;
-        private Configuration previewConfiguration;
+        private Configuration? previewConfiguration;
         private bool previewRotated;
 
         public Func<SaveFileDialogWithPreview, bool>? FuncCustomConfirmSave { get; set; }
@@ -88,7 +88,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public string GetFilePath()
         {
-            return mFilePath;
+            return mFilePath ?? throw new UnreachableException("mFilePath has no value.");
         }
 
         internal void SetConfirmedFilePath(string path)
@@ -229,7 +229,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void RenderOutputPreview()
         {
             Size size = outputPreviewViewport.Bounds.Size;
-            if (previewSheet == null || size.Width <= 0 || size.Height <= 0)
+            if (previewSheet == null || previewConfiguration == null || size.Width <= 0 || size.Height <= 0)
             {
                 return;
             }

@@ -22,7 +22,6 @@ using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CommonResources;
 using SteelsCAM.Data;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.Data.Storage;
@@ -140,8 +139,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private double double_3;
 
         private bool bool_7 = true;
-
-        public char[] InvalidFileNameChar { get; set; }
 
 
         [field: CompilerGenerated]
@@ -1772,7 +1769,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 if (bool_6)
                 {
                     object obj = OptionText("ThisWillCancelTheAutomaticKerfValueComingFromTheDatabase");
-                    MessageBoxResult dialogResult = await ShowOptionMessage(obj.ToString() ?? string.Empty, CustomResourceManager.GetUIMessage("Warning"), MessageBoxIcon.Warning).ConfigureAwait(true);
+                    MessageBoxResult dialogResult = await ShowOptionMessage(obj.ToString() ?? string.Empty, LocalizedText.GetRequired("Messages.Warning"), MessageBoxIcon.Warning).ConfigureAwait(true);
                     if (dialogResult == MessageBoxResult.Cancel)
                     {
                         ChkUseOffsetFromDatabase.IsCheckedChanged -= ChkUseOffsetFromDatabaseUnchecked;
@@ -2213,7 +2210,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (bool_6)
             {
                 object obj = OptionText("ThisWillCancelAutomaticLeadInLeadOut");
-                MessageBoxResult dialogResult = await ShowOptionMessage(obj.ToString() ?? string.Empty, CustomResourceManager.GetUIMessage("Warning"), MessageBoxIcon.Warning).ConfigureAwait(true);
+                MessageBoxResult dialogResult = await ShowOptionMessage(obj.ToString() ?? string.Empty, LocalizedText.GetRequired("Messages.Warning"), MessageBoxIcon.Warning).ConfigureAwait(true);
                 if (dialogResult == MessageBoxResult.Cancel)
                 {
                     ChkManualLeadInput.IsCheckedChanged -= ChkManualLeadInputChecked;
@@ -2333,7 +2330,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             else
             {
-                object[] selected = [.. LbIncrementTrackAngles.SelectedItems.Cast<object>()];
+                object[] selected = [.. (LbIncrementTrackAngles.SelectedItems ?? throw new UnreachableException("SelectedItems has no value.")).Cast<object>()];
                 double[] sorted = [.. angles.Cast<double>().Append(normalized).OrderBy(value => value)];
                 angles.Clear();
                 foreach (double value in sorted)
@@ -2354,7 +2351,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void OnDeleteAngleClicked(object? sender, RoutedEventArgs e)
         {
-            object[] selected = [.. LbIncrementTrackAngles.SelectedItems.Cast<object>()];
+            object[] selected = [.. (LbIncrementTrackAngles.SelectedItems ?? throw new UnreachableException("SelectedItems has no value.")).Cast<object>()];
             foreach (object value in selected)
             {
                 _ = LbIncrementTrackAngles.Items.Remove(value);
@@ -2452,9 +2449,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void Method41()
         {
-            InvalidFileNameChar = Path.GetInvalidFileNameChars();
             StringBuilder stringBuilder_0 = new();
-            InvalidFileNameChar.ToList().ForEach(char_0 =>
+            Path.GetInvalidFileNameChars().ToList().ForEach(char_0 =>
             {
                 _ = stringBuilder_0.Append(Method42(char_0));
             });
@@ -2468,7 +2464,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void TxtSymbolBetweenFileNameAndNumberPreviewTextInput(object? sender, Avalonia.Input.TextInputEventArgs e)
         {
-            if ((e.Text?.IndexOfAny(InvalidFileNameChar) ?? -1) >= 0)
+            if ((e.Text?.IndexOfAny(Path.GetInvalidFileNameChars()) ?? -1) >= 0)
             {
                 e.Handled = true;
             }
