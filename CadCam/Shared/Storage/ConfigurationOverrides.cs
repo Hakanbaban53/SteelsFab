@@ -27,14 +27,14 @@ namespace SteelsCAM.CadCam
             return Load(legacyPath, defaults, ReadLegacyConfiguration<T>);
         }
 
-        public static T Load<T>(string legacyPath, Func<T> defaults, Func<string, T> readLegacy) where T : class
+        public static T Load<T>(string legacyPath, Func<T> defaults, Func<string, T?> readLegacy) where T : class
         {
             string path = OverridePath(legacyPath);
             if (!File.Exists(path))
             {
                 if (File.Exists(legacyPath))
                 {
-                    T legacy = readLegacy(legacyPath);
+                    T? legacy = readLegacy(legacyPath);
                     if (legacy != null)
                     {
                         Dictionary<string, byte[]> changes = [];

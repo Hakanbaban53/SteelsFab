@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
@@ -15,9 +16,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public delegate void PartDeletionHandler(IPartInfo part);
         internal Action<EditPartQuantityForm>? PresentEmbeddedEditPart { get; set; }
 
-        public IPartInfo PartInfo { get; private set; }
-        public bool ShowEditButton { get => btnEdit.IsVisible; set => btnEdit.IsVisible = value && PartInfo is SinglePartInfo; }
-        public bool ShowDeleteButton { get => btnDelete.IsVisible; set => btnDelete.IsVisible = value && PartInfo is not SinglePartInfo; }
+        private readonly IPartInfo? partInfo;
+        public IPartInfo PartInfo => partInfo ?? throw new UnreachableException("PartInfo has no value.");
+        public bool ShowEditButton { get => btnEdit.IsVisible; set => btnEdit.IsVisible = value && partInfo is SinglePartInfo; }
+        public bool ShowDeleteButton { get => btnDelete.IsVisible; set => btnDelete.IsVisible = value && partInfo is not SinglePartInfo; }
         internal bool FillPart { get; set; }
 
         public event PartDeletionHandler? DeletePart;
@@ -29,7 +31,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             tbNoDataMessage.Text = LocalizedText.Get("Wpf.ucdesktopfolderbrowser.NoDataFound");
             Loaded += (_, _) =>
             {
-                if (PartInfo is INotifyPropertyChanged observed)
+                if (partInfo is INotifyPropertyChanged observed)
                 {
                     observed.PropertyChanged += PartInfoChanged;
                 }
@@ -38,7 +40,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             };
             Unloaded += (_, _) =>
             {
-                if (PartInfo is INotifyPropertyChanged observed)
+                if (partInfo is INotifyPropertyChanged observed)
                 {
                     observed.PropertyChanged -= PartInfoChanged;
                 }
@@ -51,7 +53,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public UcPartPreview(IPartInfo part, double imageHeight, double imageWidth, bool showTitle, bool showSize, bool showQuantity)
             : this()
         {
-            PartInfo = part;
+            partInfo = part;
             DataContext = part;
             imgPreview.Width = imageWidth;
             imgPreview.Height = imageHeight;
@@ -71,8 +73,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return;
             }
 
-            List<IDrawObject>? shapes = (PartInfo as BasePartInfo)?.PreviewParts;
-            if (shapes is not { Count: > 0 } && PartInfo?.Part is { } part)
+            List<IDrawObject>? shapes = (partInfo as BasePartInfo)?.PreviewParts;
+            if (shapes is not { Count: > 0 } && partInfo?.Part is { } part)
             {
                 shapes = [part];
             }
@@ -81,8 +83,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 ? CanvasObjectDrawing.RenderPreview(shapes, (int)imgPreview.Width, (int)imgPreview.Height, screen: true, fillCamParts: FillPart)
                 : null);
             tbNoDataMessage.IsVisible = imgPreview.Source == null;
-            tbPartSize.Text = Shared.Converters.PartSizeToString.Format(PartInfo?.Part, brackets: false);
-            imgPreview.Opacity = PartInfo?.Exclude == true || PartInfo?.RemainingParts == 0 ? 0.45 : 1;
+            tbPartSize.Text = Shared.Converters.PartSizeToString.Format(partInfo?.Part, brackets: false);
+            imgPreview.Opacity = partInfo?.Exclude == true || partInfo?.RemainingParts == 0 ? 0.45 : 1;
         }
 
         private void SetBitmap(Bitmap? bitmap)
@@ -103,7 +105,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private async void OnEditClick(object sender, RoutedEventArgs e)
         {
-            if (PartInfo is not SinglePartInfo part)
+            if (partInfo is not SinglePartInfo part)
             {
                 return;
             }

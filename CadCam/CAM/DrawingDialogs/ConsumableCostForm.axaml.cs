@@ -66,10 +66,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     return;
                 }
             }
-            ConsumableCostInfo? edited = (ConsumableCostInfo?)DataContext;
+            ConsumableCostInfo edited = (ConsumableCostInfo?)DataContext ?? throw new UnreachableException("DataContext has no value.");
             if (cbCurrency.SelectedItem is CurrencyOption selected)
             {
-                (edited ?? throw new UnreachableException("edited has no value.")).Currency = selected.Culture;
+                edited.Currency = selected.Culture;
             }
 
             _ = ConsumableCostHelper.SaveConsumableCostInfo(edited);

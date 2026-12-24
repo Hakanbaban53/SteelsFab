@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.Globalization;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -11,7 +12,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class EditPartQuantityForm : UserControl
     {
         internal bool IsCancel { get; private set; } = true;
-        internal IPartInfo PartInfo { get; }
+        private readonly IPartInfo? editedPart;
+        internal IPartInfo PartInfo => editedPart ?? throw new UnreachableException("PartInfo has no value.");
         internal event Action? Finished;
 
         public EditPartQuantityForm()
@@ -22,7 +24,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public EditPartQuantityForm(IPartInfo partInfo) : this()
         {
-            PartInfo = partInfo;
+            editedPart = partInfo;
             DataContext = partInfo;
             ArgumentNullException.ThrowIfNull(partInfo);
             txtQuantity.Text = partInfo.TotalParts.ToString(CultureInfo.CurrentCulture);
