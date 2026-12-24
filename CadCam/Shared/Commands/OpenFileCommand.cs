@@ -60,7 +60,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         public class OpenNestingEventArgs : EventArgs
         {
             [field: CompilerGenerated]
-            public List<string> SelectedFiles
+            public required List<string> SelectedFiles
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Drawing;
 using System.Runtime.CompilerServices;
 using ProtoBuf;
@@ -9,7 +10,7 @@ namespace SteelsCAM.CadCam
     {
         [field: CompilerGenerated]
         [ProtoMember(1)]
-        public string ColorValue
+        public string? ColorValue
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -28,7 +29,7 @@ namespace SteelsCAM.CadCam
         public static implicit operator Color(ColorSurrogate colorSurrogate_0)
         {
             System.ArgumentNullException.ThrowIfNull(colorSurrogate_0);
-            return Color.FromName(colorSurrogate_0.ColorValue);
+            return Color.FromName(colorSurrogate_0.ColorValue ?? throw new UnreachableException("ColorValue has no value."));
         }
 
         public ColorSurrogate ToColorSurrogate()

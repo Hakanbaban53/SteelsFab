@@ -412,7 +412,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return;
             }
 
-            GetFolderName folderName = new();
+            GetFolderName? folderName = new();
             Window? owner = TopLevel.GetTopLevel(this) as Window;
             while ((folderName = DialogHelper.GetDialogInputV2(folderName, bool0: false, CommonFunction.GetUIMessage("FOLDER_NAME"), owner)) != null)
             {

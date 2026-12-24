@@ -14,14 +14,13 @@ namespace SteelsCAM.CadCam.Shared.Commands
 {
     public class SelectCommand : BaseCommand
     {
-        private CommonCanvas wpfcommonCanvas_1;
 
         public override CommonCanvas CurrentCanvas
         {
-            get => wpfcommonCanvas_1;
+            get => base.CurrentCanvas;
             set
             {
-                wpfcommonCanvas_1 = value;
+                base.CurrentCanvas = value;
                 Method0();
             }
         }
@@ -537,7 +536,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 }
             }
             if (!flag && !flag2 && num == 1 && CurrentCanvas.DataModel.SelectedCount == 1 &&
-                icollection_0.First() == CurrentCanvas.DataModel.SelectedObjects.First())
+                (icollection_0 ?? throw new UnreachableException("icollection_0 has no value.")).First() == CurrentCanvas.DataModel.SelectedObjects.First())
             {
                 CurrentCanvas.DataModel.RemoveSelectedObjects();
                 return;
@@ -561,7 +560,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             return CurrentCanvas is CamCanvas wPFCamCanvas && wPFCamCanvas.IsBevelEdgeSelectionModeOn;
         }
 
-        private void Method15(CAMShapeTool camshapeTool_0)
+        private void Method15(CAMShapeTool? camshapeTool_0)
         {
             IDrawObject? drawObject = Method16(camshapeTool_0, MousePoint);
             if (drawObject != null)
@@ -578,18 +577,18 @@ namespace SteelsCAM.CadCam.Shared.Commands
             }
         }
 
-        private IDrawObject? Method16(CAMShapeTool camshapeTool_0, UnitPoint unitPoint_1)
+        private IDrawObject? Method16(CAMShapeTool? camshapeTool_0, UnitPoint unitPoint_1)
         {
             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             if (!(wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).IsBevelEdgeSelectionModeOn)
             {
                 return camshapeTool_0;
             }
-            if (!string.IsNullOrEmpty(wPFCamCanvas.CurrentBevelCamShapeId) && CurrentCanvas.DataModel.SelectedCount > 0 && camshapeTool_0.UniqueID != wPFCamCanvas.CurrentBevelCamShapeId)
+            if (!string.IsNullOrEmpty(wPFCamCanvas.CurrentBevelCamShapeId) && CurrentCanvas.DataModel.SelectedCount > 0 && (camshapeTool_0 ?? throw new UnreachableException("camshapeTool_0 has no value.")).UniqueID != wPFCamCanvas.CurrentBevelCamShapeId)
             {
                 return null;
             }
-            wPFCamCanvas.CurrentBevelCamShapeId = camshapeTool_0.UniqueID;
+            wPFCamCanvas.CurrentBevelCamShapeId = (camshapeTool_0 ?? throw new UnreachableException("camshapeTool_0 has no value.")).UniqueID;
             foreach (IDrawObject drawingObject in camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects)
             {
                 if (Method17(drawingObject) && drawingObject.PointInObject(wPFCamCanvas, unitPoint_1))

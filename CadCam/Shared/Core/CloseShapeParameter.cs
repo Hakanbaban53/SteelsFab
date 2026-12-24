@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Runtime.Serialization;
 using System;
 using System.Collections.Generic;
@@ -15,7 +16,7 @@ namespace SteelsCAM.CadCam
             mlstDrawingObjects ??= [];
         }
 
-        public Dictionary<int, string> OriginalDrawingObjectMapping
+        public Dictionary<int, string>? OriginalDrawingObjectMapping
         {
             get => originalDrawingObjectMapping; set => originalDrawingObjectMapping = value;
         }
@@ -37,6 +38,11 @@ namespace SteelsCAM.CadCam
 
         public CloseShapeParameter()
         {
+        }
+
+        internal List<CloseShapeTool> RequireMarkingMappingShapes()
+        {
+            return MarkingMappingShapes ?? throw new UnreachableException("MarkingMappingShapes has no value.");
         }
 
         public CloseShapeParameter(IDrawObject shape)
@@ -68,7 +74,7 @@ namespace SteelsCAM.CadCam
         {
             CloseShapeParameter clone = new()
             {
-                DrawingObjects = DrawingObjects?.ConvertAll(drawingObject => drawingObject.Clone()),
+                DrawingObjects = DrawingObjects.ConvertAll(drawingObject => drawingObject.Clone()),
                 OriginalDrawingObjectMapping = OriginalDrawingObjectMapping == null
                     ? null
                     : new Dictionary<int, string>(OriginalDrawingObjectMapping),

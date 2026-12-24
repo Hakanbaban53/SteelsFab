@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -572,7 +573,7 @@ namespace SteelsCAM.CadCam
                 throw new InvalidDataException(LocalizedText.Get("DxfImport.DimensionUnitChange"));
             }
 
-            List<IDrawObject> picture = ScaleCommand.ScaleShapes(original.DimensionParameter.DimensionObjects, new UnitPoint(0, 0), scale, scale);
+            List<IDrawObject> picture = ScaleCommand.ScaleShapes(original.DimensionParameter.DimensionObjects ?? throw new UnreachableException("DimensionObjects has no value."), new UnitPoint(0, 0), scale, scale);
             UnitPoint first = Scale(source.FirstReferencePoint);
             UnitPoint second = Scale(source.SecondReferencePoint);
             TextTool[] labels = [.. picture.OfType<TextTool>()];
@@ -596,7 +597,7 @@ namespace SteelsCAM.CadCam
                     _ => PointHelper.Distance(source.FirstReferencePoint, source.SecondReferencePoint)
                 };
                 TextParameter parameter = label.TextParam;
-                string originalValue = parameter.Text;
+                string originalValue = parameter.Text ?? throw new UnreachableException("Text has no value.");
                 int decimalPoint = originalValue.IndexOf('.', StringComparison.Ordinal);
                 int decimals = decimalPoint == -1 ? 0 : originalValue.Length - decimalPoint - 1;
                 if (decimals > 15 || !double.TryParse(originalValue, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out double displayed)
@@ -1331,7 +1332,7 @@ namespace SteelsCAM.CadCam
                             global::SteelsCAM.CadCam.Shared.DXFLibrary.SolidHatch hatch => ImportHatch(hatch),
                             _ => null
                         };
-                        if (shape is TextTool textShape && string.Equals(textShape.TextParam.Text.Trim(), "NIL", StringComparison.OrdinalIgnoreCase))
+                        if (shape is TextTool textShape && string.Equals((textShape.TextParam.Text ?? throw new UnreachableException("Text has no value.")).Trim(), "NIL", StringComparison.OrdinalIgnoreCase))
                         {
                             continue;
                         }

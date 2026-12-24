@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
@@ -295,6 +296,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
+        [MemberNotNull(nameof(rtreeNode_0))]
         public void Clear()
         {
             rtreeNode_0 = new RTreeNode

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -131,7 +132,7 @@ namespace SteelsCAM.CadCam
             List<UnitPoint> list_0 = [];
             RadiusSlotParameter.DrawingObjects.ForEach(idrawObject_0 =>
             {
-                list_0.AddRange(idrawObject_0.GetPolyLinePointsForDirection());
+                list_0.AddRange(idrawObject_0.GetPolyLinePointsForDirection() ?? throw new UnreachableException("The shape has no direction points."));
             });
             return [.. list_0];
         }

@@ -49,7 +49,7 @@ namespace SteelsCAM.CadCam
         {
             JointToolParameter clone = new()
             {
-                DrawingObjects = DrawingObjects?.ConvertAll(drawingObject => drawingObject.Clone())
+                DrawingObjects = DrawingObjects.ConvertAll(drawingObject => drawingObject.Clone())
             };
             CloneExtraPropertiesTo(clone);
             return clone;

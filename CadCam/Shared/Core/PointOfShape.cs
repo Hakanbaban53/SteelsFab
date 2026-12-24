@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam
@@ -6,7 +7,13 @@ namespace SteelsCAM.CadCam
     {
         public UnitPoint PointOfObject;
 
-        public IDrawObject DrawObject { get; set; }
+        private IDrawObject? drawObject;
+
+        public IDrawObject DrawObject
+        {
+            get => drawObject ?? throw new UnreachableException("DrawObject has no value.");
+            set => drawObject = value;
+        }
 
         public CommonEnums.eShapePoints WhichPoint { get; set; }
 
@@ -19,7 +26,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public PointOfShape OtherReference
+        public PointOfShape? OtherReference
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

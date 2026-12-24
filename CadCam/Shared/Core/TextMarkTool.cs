@@ -87,7 +87,7 @@ namespace SteelsCAM.CadCam
         protected override IDrawObject CloneMembers()
         {
             IShapeParameter shapeParameter = ShapeParam.CloneParameter();
-            return new TextMarkTool(shapeParameter as TextMarkParameters);
+            return new TextMarkTool((TextMarkParameters)shapeParameter);
         }
 
         public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()

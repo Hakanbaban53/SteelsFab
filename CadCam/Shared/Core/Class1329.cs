@@ -87,7 +87,10 @@ internal class Class1329
             {
                 Smethod5(class1335_0.List_0, list_1);
             }
-            _ = list_1.Remove(list_1.FirstOrDefault(@class => @class.CloseShapeTool_0 == class1335_0.CloseShapeTool_0));
+            if (list_1.FirstOrDefault(@class => @class.CloseShapeTool_0 == class1335_0.CloseShapeTool_0) is { } nested)
+            {
+                _ = list_1.Remove(nested);
+            }
         }
     }
 

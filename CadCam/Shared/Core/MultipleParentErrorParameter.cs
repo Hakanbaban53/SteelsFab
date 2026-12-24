@@ -1,21 +1,16 @@
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace SteelsCAM.CadCam
 {
-    public class MultipleParentErrorParameter : ContourErrorParameter
+    public class MultipleParentErrorParameter(List<IDrawObject> invalidDrawingObjects) : ContourErrorParameter(invalidDrawingObjects)
     {
-        public List<IDrawObject> DrawingObjects { get; set; }
-
-        public MultipleParentErrorParameter(List<IDrawObject> invalidDrawingObjects)
-        {
-            DrawingObjects = invalidDrawingObjects;
-            ErrorDrawingObjects = [.. invalidDrawingObjects.ToList()];
-        }
+        public List<IDrawObject> DrawingObjects { get; set; } = invalidDrawingObjects;
 
         public override IShapeParameter CloneParameter()
         {
-            MultipleParentErrorParameter multipleParentErrorParameter = new(DrawingObjects.IsNullOrEmpty() ? null : [.. DrawingObjects.Select((IDrawObject x) => x.Clone())]);
+            MultipleParentErrorParameter multipleParentErrorParameter = new(DrawingObjects.IsNullOrEmpty() ? throw new UnreachableException("DrawingObjects has no value.") : [.. DrawingObjects.Select((IDrawObject x) => x.Clone())]);
             CloneExtraPropertiesTo(multipleParentErrorParameter);
             return multipleParentErrorParameter;
         }

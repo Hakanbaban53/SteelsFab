@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public List<UnitPoint> Points
+        public required List<UnitPoint> Points
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public List<UnitPoint> PolyPointsToCheck
+        public required List<UnitPoint> PolyPointsToCheck
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public QuadrantDrawingObjectConnectionData ConnectionData
+        public required QuadrantDrawingObjectConnectionData ConnectionData
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

@@ -162,7 +162,7 @@ namespace SteelsCAM.CadCam.Canvases
                 {
                     IBrush ink = colors.GetBrush(colors.OriginPointColor);
                     context.DrawGeometry(ink, new Pen(ink),
-                        Shared.Core.CanvasMarkerGeometry.GetSnapPoint(CommonEnums.SnapPointType.OriginSnapPoint));
+                        Shared.Core.CanvasMarkerGeometry.OriginSnapPoint);
                 }
                 if (showDimensions)
                 {

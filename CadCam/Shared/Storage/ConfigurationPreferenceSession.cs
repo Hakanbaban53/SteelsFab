@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using SteelsCAM.CadCam.Command;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using SteelsCAM.CadCam.Shared.Commands;
@@ -115,8 +114,7 @@ namespace SteelsCAM.CadCam
             private Configuration LoadPreferences()
             {
                 Configuration preferences = ConfigurationOverrides.Load(path, defaults);
-                preferences.PdfExportSettings ??= PdfExportSettings.GetDefaultPdfExportSettings();
-                preferences.ExcelExportSettings ??= PdfExportSettings.GetDefaultPdfExportSettings();
+                preferences.AddMissingExportSettings();
                 preferences.SnapPointSettings ??= new SnapPointSettings(true);
                 return preferences;
             }

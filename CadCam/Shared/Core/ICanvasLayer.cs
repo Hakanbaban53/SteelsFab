@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam
 
         bool IsSelectionDirty { get; set; }
 
-        LayerGeometryBase LayerGeometry { get; set; }
+        LayerGeometryBase? LayerGeometry { get; set; }
 
         List<IDrawObject> GuideObjects { get; }
 
@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam
 
         void AddObject(IReadOnlyList<IDrawObject>? lstDrawObject);
 
-        void DeleteObject(IDrawObject drawobject);
+        void DeleteObject(IDrawObject? drawobject);
 
         void DeleteObjects(IEnumerable<IDrawObject>? drawobjects);
 

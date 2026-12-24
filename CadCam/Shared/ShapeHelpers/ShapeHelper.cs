@@ -7782,7 +7782,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     ReverseShapes(ref list_1);
                 }
-                List<string> list_6 = [];
+                List<string?> list_6 = [];
                 Smethod43(ref list_1, list_6, double1);
                 return list_1;
             }
@@ -8054,14 +8054,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     ReverseShapes(ref list_1);
                 }
-                List<string> list_6 = [];
+                List<string?> list_6 = [];
                 Smethod43(ref list_1, list_6, double1);
                 return list_1;
             }
             return list_1 ?? [];
         }
 
-        private static void Smethod43(ref List<IDrawObject> list_0, List<string>? list_1, double double_1)
+        private static void Smethod43(ref List<IDrawObject> list_0, List<string?>? list_1, double double_1)
         {
             if (!LoopHelper.HasLoops(list_0))
             {
@@ -8337,7 +8337,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             ArgumentNullException.ThrowIfNull(camShapeParam);
             List<CloseShapeTool> list =
             [
-                camShapeParam.ClosedShapeOuterLayer,
+                camShapeParam.RequireClosedShapeOuterLayer(),
                 .. camShapeParam.ClosedShapeInnerObjects,
                 .. camShapeParam.MarkingShapes,
                 .. camShapeParam.OpenShapes,

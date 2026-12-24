@@ -13,7 +13,7 @@ namespace SteelsCAM.CadCam
         private RTree _RTree = new();
 
         [NonSerialized]
-        private LayerGeometryBase _LayerGeometry;
+        private LayerGeometryBase? _LayerGeometry;
 
         public bool IsSelectionDirty
         {
@@ -24,7 +24,7 @@ namespace SteelsCAM.CadCam
 
         public RTree RTree => _RTree;
 
-        public LayerGeometryBase LayerGeometry
+        public LayerGeometryBase? LayerGeometry
         {
             get => _LayerGeometry; set => _LayerGeometry = value;
         }
@@ -88,7 +88,7 @@ namespace SteelsCAM.CadCam
             _IsDirty = true;
         }
 
-        public void DeleteObject(IDrawObject drawobject)
+        public void DeleteObject(IDrawObject? drawobject)
         {
             if (drawobject != null)
             {

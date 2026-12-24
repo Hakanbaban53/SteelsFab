@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -27,12 +28,17 @@ namespace SteelsCAM.CadCam
                 }
 
                 cursor = new Cursor(type);
-                cursorValues.Add(window.SetValue(InputElement.CursorProperty, cursor, BindingPriority.Animation));
+                KeepCursorValue(window.SetValue(InputElement.CursorProperty, cursor, BindingPriority.Animation));
                 foreach (DrawingCanvasSurface surface in window.GetVisualDescendants().OfType<DrawingCanvasSurface>())
                 {
-                    cursorValues.Add(surface.SetValue(InputElement.CursorProperty, cursor, BindingPriority.Animation));
+                    KeepCursorValue(surface.SetValue(InputElement.CursorProperty, cursor, BindingPriority.Animation));
                 }
             });
+        }
+
+        private void KeepCursorValue(IDisposable? value)
+        {
+            cursorValues.Add(value ?? throw new UnreachableException("The cursor value cannot be released."));
         }
 
         public void Dispose()

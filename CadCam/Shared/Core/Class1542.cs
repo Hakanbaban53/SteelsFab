@@ -466,7 +466,7 @@ internal class Class1542
         List<CommonCutType> list = [];
         for (int i = 0; i < list_0.Count; i++)
         {
-            list.Add(list_0[i].Clone() as CommonCutType);
+            list.Add((CommonCutType)list_0[i].Clone());
             if (list_0[i].Parent is { } parent)
             {
                 list[i].Parent = list[list_0.IndexOf(parent)];

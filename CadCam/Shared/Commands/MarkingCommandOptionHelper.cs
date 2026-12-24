@@ -53,7 +53,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                                 {
                                     camshapeTool_1.CAMShapeParam.ClosedShapeInnerObjects.Where(closeShapeTool => closeShapeTool.CloseShapeParam.MarkingMappingShapes != null).ToList().ForEach(closeShapeTool =>
                                     {
-                                        if (closeShapeTool.CloseShapeParam.MarkingMappingShapes.RemoveAll(obj => mappedData.MarkedCloseShape.Equals(obj)) > 0)
+                                        if (closeShapeTool.CloseShapeParam.RequireMarkingMappingShapes().RemoveAll(obj => mappedData.MarkedCloseShape.Equals(obj)) > 0)
                                         {
                                             CutEdgeNotCutEdgeHelper.RemoveCutEdgeNotCutEdge(CutEdgeNotCutEdgeHelper.RemoveCutEdgeNotCutEdgeMode.NotCutEdge, closeShapeTool);
                                         }
@@ -92,7 +92,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                                 {
                                     camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Where(closeShapeTool => closeShapeTool.CloseShapeParam.MarkingMappingShapes != null).ToList().ForEach(closeShapeTool =>
                                     {
-                                        if (closeShapeTool.CloseShapeParam.MarkingMappingShapes.RemoveAll(obj => mappedData.MarkedCloseShape.Equals(obj)) > 0)
+                                        if (closeShapeTool.CloseShapeParam.RequireMarkingMappingShapes().RemoveAll(obj => mappedData.MarkedCloseShape.Equals(obj)) > 0)
                                         {
                                             CutEdgeNotCutEdgeHelper.RemoveCutEdgeNotCutEdge(CutEdgeNotCutEdgeHelper.RemoveCutEdgeNotCutEdgeMode.NotCutEdge, closeShapeTool);
                                         }
@@ -183,7 +183,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                                         _ = markingShapes.RemoveAll(predicate);
                                         cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Where(closeShapeTool => closeShapeTool.CloseShapeParam.MarkingMappingShapes != null).ToList().ForEach(closeShapeTool =>
                                         {
-                                            if (closeShapeTool.CloseShapeParam.MarkingMappingShapes.RemoveAll(closeShapeTool2 => mappedData_0.CrossMarkedCloseShape.Any(closeShapeTool3 => closeShapeTool3.Id.Equals(closeShapeTool2.Id, StringComparison.Ordinal))) > 0)
+                                            if (closeShapeTool.CloseShapeParam.RequireMarkingMappingShapes().RemoveAll(closeShapeTool2 => mappedData_0.CrossMarkedCloseShape.Any(closeShapeTool3 => closeShapeTool3.Id.Equals(closeShapeTool2.Id, StringComparison.Ordinal))) > 0)
                                             {
                                                 CutEdgeNotCutEdgeHelper.RemoveCutEdgeNotCutEdge(CutEdgeNotCutEdgeHelper.RemoveCutEdgeNotCutEdgeMode.NotCutEdge, closeShapeTool);
                                             }
@@ -588,7 +588,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 {
                     string string_0 = item2.Item1;
                     List<IDrawObject> list_2 = [.. item2.Item2];
-                    Dictionary<string, List<Tuple<string, MarkingOptions, List<CloseShapeTool>>>> dictionary = [];
+                    Dictionary<string, List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>>> dictionary = [];
                     IEnumerable<CAMShapeTool> camShapes = ((CamCanvas)icanvas0).GetCamShapes();
                     CAMShapeTool? cAMShapeTool = camShapes.FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_0, StringComparison.Ordinal));
                     if (cAMShapeTool != null)
@@ -622,12 +622,12 @@ namespace SteelsCAM.CadCam.Shared.Commands
                                     _ = item2.Item2.RemoveAll(idrawObject_0 => idrawObject_0.Id.Equals(closeShapeTool_0.Id, StringComparison.Ordinal));
                                     continue;
                                 }
-                                List<Tuple<string, MarkingOptions, List<CloseShapeTool>>> list =
+                                List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>> list =
                                 [
-                                    new Tuple<string, MarkingOptions, List<CloseShapeTool>>(closeShapeTool_0.Id, item, closeShapeTool_0.CloseShapeParam.MarkingMappingShapes),
+                                    new Tuple<string, MarkingOptions, List<CloseShapeTool>?>(closeShapeTool_0.Id, item, closeShapeTool_0.CloseShapeParam.MarkingMappingShapes),
                                 ];
-                                List<Tuple<string, MarkingOptions, List<CloseShapeTool>>> list2 = list;
-                                if (!dictionary.TryGetValue(string_0, out List<Tuple<string, MarkingOptions, List<CloseShapeTool>>>? list3))
+                                List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>> list2 = list;
+                                if (!dictionary.TryGetValue(string_0, out List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>>? list3))
                                 {
                                     dictionary.Add(string_0, list2);
                                 }
@@ -648,12 +648,12 @@ namespace SteelsCAM.CadCam.Shared.Commands
                                     _ = item2.Item2.RemoveAll(idrawObject_0 => idrawObject_0.Id.Equals(closeShapeTool_0.Id, StringComparison.Ordinal));
                                     continue;
                                 }
-                                List<Tuple<string, MarkingOptions, List<CloseShapeTool>>> list4 =
+                                List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>> list4 =
                                 [
-                                    new Tuple<string, MarkingOptions, List<CloseShapeTool>>(closeShapeTool_0.Id, item, closeShapeTool_0.CloseShapeParam.MarkingMappingShapes),
+                                    new Tuple<string, MarkingOptions, List<CloseShapeTool>?>(closeShapeTool_0.Id, item, closeShapeTool_0.CloseShapeParam.MarkingMappingShapes),
                                 ];
-                                List<Tuple<string, MarkingOptions, List<CloseShapeTool>>> list5 = list4;
-                                if (!dictionary.TryGetValue(string_0, out List<Tuple<string, MarkingOptions, List<CloseShapeTool>>>? list6))
+                                List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>> list5 = list4;
+                                if (!dictionary.TryGetValue(string_0, out List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>>? list6))
                                 {
                                     if (list5.Count != 0)
                                     {
@@ -671,7 +671,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                     {
                         continue;
                     }
-                    foreach (KeyValuePair<string, List<Tuple<string, MarkingOptions, List<CloseShapeTool>>>> item3 in dictionary)
+                    foreach (KeyValuePair<string, List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>>> item3 in dictionary)
                     {
                         Smethod1(icanvas0, MarkingOptions.MarkCirclePoint, item3);
                         Smethod1(icanvas0, MarkingOptions.MarkDrillingPoint, item3);
@@ -686,9 +686,9 @@ namespace SteelsCAM.CadCam.Shared.Commands
             }
         }
 
-        private static void Smethod1(ICanvas icanvas_0, MarkingOptions markingOptions_0, KeyValuePair<string, List<Tuple<string, MarkingOptions, List<CloseShapeTool>>>> keyValuePair_0)
+        private static void Smethod1(ICanvas icanvas_0, MarkingOptions markingOptions_0, KeyValuePair<string, List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>>> keyValuePair_0)
         {
-            List<Tuple<string, MarkingOptions, List<CloseShapeTool>>> list = [.. keyValuePair_0.Value.Where(tuple_0 => tuple_0.Item2 == markingOptions_0)];
+            List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>> list = [.. keyValuePair_0.Value.Where(tuple_0 => tuple_0.Item2 == markingOptions_0)];
             if (list.Count == 0)
             {
                 return;
@@ -696,7 +696,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             string key = keyValuePair_0.Key;
             Dictionary<string, List<MappedData>> dictionary = [];
             List<MappedData> list2 = [];
-            foreach (Tuple<string, MarkingOptions, List<CloseShapeTool>> item in list)
+            foreach (Tuple<string, MarkingOptions, List<CloseShapeTool>?> item in list)
             {
                 MappedData mappedData = new()
                 {
@@ -709,7 +709,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 }
                 else if (markingOptions_0 is MarkingOptions.MarkDrillingPoint or MarkingOptions.PierceDrillingPoint)
                 {
-                    mappedData2.MarkedCloseShape = item.Item3.First();
+                    mappedData2.MarkedCloseShape = (item.Item3 ?? throw new UnreachableException("MarkingMappingShapes has no value.")).First();
                 }
                 list2.Add(mappedData2);
             }

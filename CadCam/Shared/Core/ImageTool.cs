@@ -308,7 +308,7 @@ namespace SteelsCAM.CadCam
             {
                 return;
             }
-            CadCanvas? wPFCadCanvas = canvas as CadCanvas;
+            CadCanvas wPFCadCanvas = (CadCanvas)canvas;
             if (!CanDrawCADSnapPoints(wPFCadCanvas) || !CanDrawCADSnapPointsForCurrentObject() || !wPFCadCanvas.CanDrawNonCalculativeSnapPoints(this))
             {
                 return;

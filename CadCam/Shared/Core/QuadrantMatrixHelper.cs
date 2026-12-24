@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -70,7 +71,7 @@ namespace SteelsCAM.CadCam
                     double double_2 = x + (j * sizeF_.Width);
                     RectangleF rectangleF_1 = Smethod4(double_2, double_, sizeF_);
                     Quadrant quadrant = new(i, j, rectangleF_1);
-                    dictionary.Add(quadrant.Location.Key, quadrant);
+                    dictionary.Add((quadrant.Location ?? throw new UnreachableException("Location has no value.")).Key, quadrant);
                 }
             }
             return new QuadrantMatrix(num, num2, dictionary);

@@ -261,18 +261,20 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
         protected IBusyIndicator _BusyIndicator;
 
+        private NestingTaskContext? errorDisplayTaskContext;
+
         private static readonly object object_0 = new();
 
-        [field: CompilerGenerated]
         public NestingTaskContext ErrorDisplayTaskContext
         {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
+            get => errorDisplayTaskContext ?? throw new UnreachableException("ErrorDisplayTaskContext has no value.");
+            set => errorDisplayTaskContext = value;
         }
 
-        protected ErrorBaseCommand()
+        protected ErrorBaseCommand(double tolerance, IBusyIndicator busyIndicator)
         {
+            _Tolerance = tolerance;
+            _BusyIndicator = busyIndicator;
         }
 
         protected DetectErrorResult GetErrorTools(double double2, IReadOnlyList<IDrawObject> list0, double? connectionTolerance = null)
@@ -981,7 +983,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 {
                     return false;
                 }
-                if (!quadrantDrawingObject_1.PolyPoints.Any(unitPoint => ShapeHelper.IsPointOnGeometry(quadrantDrawingObject_0.DrawingObject, unitPoint, double_2)))
+                if (!(quadrantDrawingObject_1.PolyPoints ?? throw new UnreachableException("PolyPoints has no value.")).Any(unitPoint => ShapeHelper.IsPointOnGeometry(quadrantDrawingObject_0.DrawingObject, unitPoint, double_2)))
                 {
                     return false;
                 }
@@ -1055,7 +1057,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             {
                 UnitPoint unitPoint = list_0.First();
                 UnitPoint unitPoint2 = list_0.Last();
-                UnitPoint unitPoint3 = quadrantDrawingObject_0.PolyPoints.First();
+                UnitPoint unitPoint3 = (quadrantDrawingObject_0.PolyPoints ?? throw new UnreachableException("PolyPoints has no value.")).First();
                 UnitPoint unitPoint4 = quadrantDrawingObject_0.PolyPoints.Last();
                 return (unitPoint.IsConnected(unitPoint3, double_2) && unitPoint.IsConnected(unitPoint4, double_2)) || (unitPoint2.IsConnected(unitPoint3, double_2) && unitPoint2.IsConnected(unitPoint4, double_2)) || (unitPoint3.IsConnected(unitPoint, double_2) && unitPoint3.IsConnected(unitPoint2, double_2)) || (unitPoint4.IsConnected(unitPoint, double_2) && unitPoint4.IsConnected(unitPoint2, double_2));
             }

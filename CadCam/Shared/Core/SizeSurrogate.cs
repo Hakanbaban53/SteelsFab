@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Drawing;
 using System.Globalization;
 using System.Runtime.CompilerServices;
@@ -10,7 +11,7 @@ namespace SteelsCAM.CadCam
     {
         [field: CompilerGenerated]
         [ProtoMember(1)]
-        public string SizeString
+        public string? SizeString
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -29,7 +30,7 @@ namespace SteelsCAM.CadCam
         public static implicit operator SizeF(SizeSurrogate sizeSurrogate_0)
         {
             System.ArgumentNullException.ThrowIfNull(sizeSurrogate_0);
-            string[] array = sizeSurrogate_0.SizeString.Split(':');
+            string[] array = (sizeSurrogate_0.SizeString ?? throw new UnreachableException("SizeString has no value.")).Split(':');
             string s = array[0].Replace(',', '.');
             string s2 = array[1].Replace(',', '.');
             _ = float.TryParse(s, NumberStyles.Any, CultureInfo.InvariantCulture, out float result);

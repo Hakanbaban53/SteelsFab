@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -19,7 +20,7 @@ namespace SteelsCAM.CadCam
 
         public static List<IDrawObject> ReadStandradPart(string fileName)
         {
-            PartLibShape partLibShape = DeserializePart(fileName);
+            PartLibShape partLibShape = DeserializePart(fileName) ?? throw new UnreachableException("The standard part has no value.");
             return GetCamShapeOfPartLibShape(partLibShape);
         }
 
@@ -94,7 +95,7 @@ namespace SteelsCAM.CadCam
             return SerializationHelper.ProtoSerialize(shapeToSave, filePath);
         }
 
-        public static PartLibShape DeserializePart(string filePath)
+        public static PartLibShape? DeserializePart(string filePath)
         {
             return SerializationHelper.ProtoDeserialize<PartLibShape>(filePath);
         }

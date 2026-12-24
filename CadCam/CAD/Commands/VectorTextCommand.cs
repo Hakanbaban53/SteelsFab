@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -65,7 +66,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             double num = vectorTextParam1.FontHeight / 5.0;
             double num2 = 0.0;
             int num3 = 0;
-            char[] array = vectorTextParam1.Text.ToCharArray();
+            char[] array = (vectorTextParam1.Text ?? throw new UnreachableException("Text has no value.")).ToCharArray();
             UnitPoint unitPoint_3 = default;
             foreach (char c in array)
             {

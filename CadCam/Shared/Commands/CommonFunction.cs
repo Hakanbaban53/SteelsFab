@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -24,7 +25,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
         public static string GetUIMessage(string string0)
         {
-            return resourceManager_0.GetString(string0, Thread.CurrentThread.CurrentUICulture);
+            return resourceManager_0.GetString(string0, Thread.CurrentThread.CurrentUICulture) ?? throw new MissingManifestResourceException(string0);
         }
 
         public static string? GetUIMessageByCurrentSettingLanguage(string string0)
@@ -122,7 +123,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 return false;
             }
 
-            string1 = Path.GetDirectoryName(fileName);
+            string1 = Path.GetDirectoryName(fileName) ?? throw new UnreachableException("A saved file has no directory.");
             string2 += Path.GetFileNameWithoutExtension(fileName);
             return true;
         }

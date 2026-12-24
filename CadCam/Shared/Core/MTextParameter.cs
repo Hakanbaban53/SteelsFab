@@ -44,7 +44,7 @@ namespace SteelsCAM.CadCam
         protected DrawingGeometry.PointF mScalePoint;
 
         [ProtoMember(10)]
-        protected string mText;
+        protected string? mText;
 
         [ProtoMember(11)]
         protected double mAngle;
@@ -204,7 +204,7 @@ namespace SteelsCAM.CadCam
         }
 
         [LocalizedDisplayName("Text")]
-        public string Text
+        public string? Text
         {
             get => mText;
             set

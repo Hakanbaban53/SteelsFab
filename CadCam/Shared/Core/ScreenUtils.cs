@@ -347,7 +347,7 @@ namespace SteelsCAM.CadCam
             return GetEnvelope(xWhole, yWhole, xWhole2, yWhole2);
         }
 
-        internal static Envelope Smethod5(List<IDrawObject> list_0)
+        internal static Envelope Smethod5(List<IDrawObject>? list_0)
         {
             if (list_0.IsNullOrEmpty())
             {

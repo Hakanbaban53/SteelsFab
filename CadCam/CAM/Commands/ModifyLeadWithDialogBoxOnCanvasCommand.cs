@@ -278,7 +278,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         UnitPoint_1 = leadPoint_0.LeadOutPoint,
                         UnitPoint_0 = leadPoint_0.LiloPointOnShape
                     };
-                    Class2034 dialogInput = DialogHelper.GetDialogInput(@class);
+                    Class2034? dialogInput = DialogHelper.GetDialogInput(@class);
                     if (dialogInput == null)
                     {
                         return;
@@ -293,7 +293,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         UnitPoint_1 = leadPoint_0.LeadInPoint,
                         UnitPoint_0 = leadPoint_0.LiloPointOnShape
                     };
-                    Class2034 dialogInput2 = DialogHelper.GetDialogInput(class2);
+                    Class2034? dialogInput2 = DialogHelper.GetDialogInput(class2);
                     if (dialogInput2 == null)
                     {
                         return;
@@ -311,7 +311,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     Radius = arcTool.ArcParam.Radius,
                     UnitPoint_0 = leadPoint_0.LiloPointOnShape
                 };
-                Class2035 dialogInput3 = DialogHelper.GetDialogInput(class3);
+                Class2035? dialogInput3 = DialogHelper.GetDialogInput(class3);
                 if (dialogInput3 == null)
                 {
                     return;
@@ -333,7 +333,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     Radius = arcTool2.ArcParam.Radius,
                     UnitPoint_0 = leadPoint_0.LiloPointOnShape
                 };
-                Class2035 dialogInput4 = DialogHelper.GetDialogInput(class4);
+                Class2035? dialogInput4 = DialogHelper.GetDialogInput(class4);
                 if (dialogInput4 == null)
                 {
                     return;

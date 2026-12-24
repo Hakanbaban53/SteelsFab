@@ -66,7 +66,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static Dictionary<CommonEnums.FileExtension, string> GetFilters(params CommonEnums.FileExtension[]? fileExtension0)
+        public static Dictionary<CommonEnums.FileExtension, string>? GetFilters(params CommonEnums.FileExtension[]? fileExtension0)
         {
             if (fileExtension0 == null)
             {

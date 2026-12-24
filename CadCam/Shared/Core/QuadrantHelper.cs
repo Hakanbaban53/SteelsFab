@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -228,7 +229,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        private static List<CommonEnums.Quadrant> Smethod7(IDrawObject idrawObject_0, List<UnitPoint> list_0, List<LineTool> list_1, List<List<LineTool>> list_2)
+        private static List<CommonEnums.Quadrant> Smethod7(IDrawObject idrawObject_0, List<UnitPoint>? list_0, List<LineTool> list_1, List<List<LineTool>> list_2)
         {
             List<CommonEnums.Quadrant> list = [];
             for (int i = 0; i < list_1.Count; i++)
@@ -296,9 +297,9 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        private static bool Smethod8(IDrawObject idrawObject_0, IDrawObject idrawObject_1, List<UnitPoint> list_0)
+        private static bool Smethod8(IDrawObject idrawObject_0, IDrawObject idrawObject_1, List<UnitPoint>? list_0)
         {
-            return list_0.Any(unitPoint_0 => ShapeHelper.IsPointOnGeometry(idrawObject_1, unitPoint_0, double_2)) || idrawObject_1.ShapeParam.Points.Any(unitPoint_0 => ShapeHelper.IsPointOnGeometry(idrawObject_0, unitPoint_0, double_2));
+            return (list_0 ?? throw new UnreachableException("PolyPoints has no value.")).Any(unitPoint_0 => ShapeHelper.IsPointOnGeometry(idrawObject_1, unitPoint_0, double_2)) || idrawObject_1.ShapeParam.Points.Any(unitPoint_0 => ShapeHelper.IsPointOnGeometry(idrawObject_0, unitPoint_0, double_2));
         }
 
         private static void Smethod9(Quadrant quadrant_0, List<QuadrantDrawingObject> list_0)

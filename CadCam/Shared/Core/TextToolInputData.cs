@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDisplayName("EnterText")]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         [LocCategory("EnterText")]
-        public string Text
+        public string? Text
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

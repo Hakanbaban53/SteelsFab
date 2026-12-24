@@ -161,26 +161,26 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 }
                                 if (flag5)
                                 {
-                                    if (!Smethod6(closeShapeTool_0, item, list, list5))
+                                    if (!Smethod6(closeShapeTool_0, item, list ?? throw new UnreachableException("list has no value."), list5))
                                     {
                                         continue;
                                     }
                                 }
                                 else if (flag6)
                                 {
-                                    if (!Smethod9(closeShapeTool_0, item, list3, list7))
+                                    if (!Smethod9(closeShapeTool_0, item, list3 ?? throw new UnreachableException("list3 has no value."), list7))
                                     {
                                         continue;
                                     }
                                 }
                                 else if (flag7)
                                 {
-                                    if (!Smethod8(closeShapeTool_0, item, list2, list6))
+                                    if (!Smethod8(closeShapeTool_0, item, list2 ?? throw new UnreachableException("list2 has no value."), list6))
                                     {
                                         continue;
                                     }
                                 }
-                                else if (flag8 && !Smethod7(closeShapeTool_0, item, list4, list8))
+                                else if (flag8 && !Smethod7(closeShapeTool_0, item, list4 ?? throw new UnreachableException("list4 has no value."), list8))
                                 {
                                     continue;
                                 }
@@ -295,7 +295,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             CompareLineData compareLineData = list_0[0];
             double angle = compareLineData.Angle;
-            double double_ = LineHelper.LineAngle(closeShapeTool_0.CenterOfGravityPoint, compareLineData.Next.DrawingObject.ShapeParam.Points[0]);
+            double double_ = LineHelper.LineAngle(closeShapeTool_0.CenterOfGravityPoint, (compareLineData.Next ?? throw new UnreachableException("Next has no value.")).DrawingObject.ShapeParam.Points[0]);
             int num = 0;
             double num2;
             while (true)
@@ -305,7 +305,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     CompareLineData compareLineData2 = list_1[num];
                     double angle2 = compareLineData2.Angle;
                     num2 = Smethod4(angle, angle2);
-                    if (compareLineData.Next != null && compareLineData2.Next != null)
+                    if (compareLineData2.Next != null)
                     {
                         angle2 = LineHelper.LineAngle(closeShapeTool_1.CenterOfGravityPoint, compareLineData2.Next.DrawingObject.ShapeParam.Points[0]);
                         double double_2 = Smethod4(double_, angle2);
@@ -327,7 +327,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             CompareEllipseData compareEllipseData = list_0[0];
             double double_ = LineHelper.LineAngle(closeShapeTool_0.CenterOfGravityPoint, compareEllipseData.DrawingObject.ShapeParam.Points[0]);
-            double double_2 = LineHelper.LineAngle(closeShapeTool_0.CenterOfGravityPoint, compareEllipseData.Next.DrawingObject.ShapeParam.Points[0]);
+            double double_2 = LineHelper.LineAngle(closeShapeTool_0.CenterOfGravityPoint, (compareEllipseData.Next ?? throw new UnreachableException("Next has no value.")).DrawingObject.ShapeParam.Points[0]);
             int num = 0;
             double num2;
             while (true)
@@ -337,7 +337,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     CompareEllipseData compareEllipseData2 = list_1[num];
                     double double_3 = LineHelper.LineAngle(closeShapeTool_1.CenterOfGravityPoint, compareEllipseData2.DrawingObject.ShapeParam.Points[0]);
                     num2 = Smethod4(double_, double_3);
-                    if (compareEllipseData.Next != null && compareEllipseData2.Next != null)
+                    if (compareEllipseData2.Next != null)
                     {
                         double_3 = LineHelper.LineAngle(closeShapeTool_1.CenterOfGravityPoint, compareEllipseData2.Next.DrawingObject.ShapeParam.Points[0]);
                         double double_4 = Smethod4(double_2, double_3);
@@ -359,7 +359,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             CompareCircleData compareCircleData = list_0[0];
             double double_ = LineHelper.LineAngle(closeShapeTool_0.CenterOfGravityPoint, compareCircleData.DrawingObject.ShapeParam.Points[0]);
-            double double_2 = LineHelper.LineAngle(closeShapeTool_0.CenterOfGravityPoint, compareCircleData.Next.DrawingObject.ShapeParam.Points[0]);
+            double double_2 = LineHelper.LineAngle(closeShapeTool_0.CenterOfGravityPoint, (compareCircleData.Next ?? throw new UnreachableException("Next has no value.")).DrawingObject.ShapeParam.Points[0]);
             int num = 0;
             double num2;
             while (true)
@@ -369,7 +369,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     CompareCircleData compareCircleData2 = list_1[num];
                     double double_3 = LineHelper.LineAngle(closeShapeTool_1.CenterOfGravityPoint, compareCircleData2.DrawingObject.ShapeParam.Points[0]);
                     num2 = Smethod4(double_, double_3);
-                    if (compareCircleData.Next != null && compareCircleData2.Next != null)
+                    if (compareCircleData2.Next != null)
                     {
                         double_3 = LineHelper.LineAngle(closeShapeTool_1.CenterOfGravityPoint, compareCircleData2.Next.DrawingObject.ShapeParam.Points[0]);
                         double double_4 = Smethod4(double_2, double_3);
@@ -391,7 +391,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             CompareCurveData compareCurveData = list_0[0];
             double startAngle = compareCurveData.StartAngle;
-            double double_ = LineHelper.LineAngle(closeShapeTool_0.CenterOfGravityPoint, compareCurveData.Next.DrawingObject.ShapeParam.Points[0]);
+            double double_ = LineHelper.LineAngle(closeShapeTool_0.CenterOfGravityPoint, (compareCurveData.Next ?? throw new UnreachableException("Next has no value.")).DrawingObject.ShapeParam.Points[0]);
             int num = 0;
             double num2;
             while (true)
@@ -401,7 +401,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     CompareCurveData compareCurveData2 = list_1[num];
                     double startAngle2 = compareCurveData2.StartAngle;
                     num2 = Smethod4(startAngle, startAngle2);
-                    if (compareCurveData.Next != null && compareCurveData2.Next != null)
+                    if (compareCurveData2.Next != null)
                     {
                         startAngle2 = LineHelper.LineAngle(closeShapeTool_1.CenterOfGravityPoint, compareCurveData2.Next.DrawingObject.ShapeParam.Points[0]);
                         double double_2 = Smethod4(double_, startAngle2);

@@ -42,7 +42,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             if (Object1 != null && Object2 != null)
             {
                 ArgumentNullException.ThrowIfNull(dimensionParameter);
-                result = Smethod0(Object1 as LineTool, Object2 as LineTool, MousePoint, dimensionParameter);
+                result = Smethod0((LineTool)Object1, (LineTool)Object2, MousePoint, dimensionParameter);
             }
             return result;
         }

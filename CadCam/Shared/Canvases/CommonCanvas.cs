@@ -1259,8 +1259,8 @@ namespace SteelsCAM.CadCam.Canvases
             {
                 CorrectionTolerance = double_0
             };
-            CorrectContoursOperationData dialogInput = DialogHelper.GetDialogInput(correctContoursOperationData);
-            CorrectContoursOperationData correctContoursOperationData2 = dialogInput;
+            CorrectContoursOperationData? dialogInput = DialogHelper.GetDialogInput(correctContoursOperationData);
+            CorrectContoursOperationData? correctContoursOperationData2 = dialogInput;
             if (correctContoursOperationData2 == null)
             {
                 CorrectContoursOperationData correctContoursOperationData3 = new()

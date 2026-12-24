@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -84,6 +85,7 @@ namespace SteelsCAM.CadCam
         public List<float> Weights
         {
             get => mWeights;
+            [MemberNotNull(nameof(mWeights))]
             set
             {
                 mWeights = value;

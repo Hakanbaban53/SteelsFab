@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -506,11 +507,11 @@ namespace SteelsCAM.CadCam.CAD.Commands
             if (IsDimensionCommandCompleted)
             {
                 IsDimensionCommandCompleted = false;
-                CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.InactiveLayer, CurrentCanvas.NewDrawingObject);
+                CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.InactiveLayer, CurrentCanvas.NewDrawingObject ?? throw new UnreachableException("NewDrawingObject has no value."));
             }
             else
             {
-                CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.BackgroundLayer, CurrentCanvas.NewDrawingObject);
+                CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.BackgroundLayer, CurrentCanvas.NewDrawingObject ?? throw new UnreachableException("NewDrawingObject has no value."));
             }
             CurrentCanvas.NewDrawingObject.CompleteDrawingOperation();
             CurrentCanvas.DoInvalidate();

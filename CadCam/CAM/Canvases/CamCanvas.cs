@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -1069,7 +1070,7 @@ namespace SteelsCAM.CadCam.Canvases
                 Method61(num);
             }
             CAxisHelper.ShowInvalidCAxisWarningMessage(this);
-            DataModel.TemporaryLayer.LayerGeometry.ForceUpdateGeometry();
+            (DataModel.TemporaryLayer.LayerGeometry ?? throw new UnreachableException("LayerGeometry has no value.")).ForceUpdateGeometry();
             MCommandHelper.ManualNestingMovingCamShapeData.Method_1();
             MCommandHelper.ResetMoveOffsetData();
             DoInvalidate();

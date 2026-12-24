@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -104,7 +105,7 @@ namespace SteelsCAM.CadCam
 
         public override DrawingGeometry.RectangleF GetRectangle()
         {
-            return RectangleHelper.GetFullBoundingRectangle(DimensionParam.DimensionObjects);
+            return RectangleHelper.GetFullBoundingRectangle(DimensionParam.DimensionObjects ?? throw new UnreachableException("DimensionObjects has no value."));
         }
 
         public override Envelope GetEnvelope()
@@ -114,13 +115,13 @@ namespace SteelsCAM.CadCam
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
         {
-            return DimensionParam.DimensionObjects.Any(idrawObject_0 => idrawObject_0.GetPointInShape(canvas, point));
+            return (DimensionParam.DimensionObjects ?? throw new UnreachableException("DimensionObjects has no value.")).Any(idrawObject_0 => idrawObject_0.GetPointInShape(canvas, point));
         }
 
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
             int int_0 = -1;
-            _ = DimensionParam.DimensionObjects.Any(idrawObject_0 => (int_0 = idrawObject_0.IsHitPoint(canvas, pointToCheck)) != -1);
+            _ = (DimensionParam.DimensionObjects ?? throw new UnreachableException("DimensionObjects has no value.")).Any(idrawObject_0 => (int_0 = idrawObject_0.IsHitPoint(canvas, pointToCheck)) != -1);
             return int_0;
         }
 
@@ -140,7 +141,7 @@ namespace SteelsCAM.CadCam
             block.AddData(70, (short)65);
             block.AddData(10, 0.0);
             block.AddData(20, 0.0);
-            foreach (IDrawObject dimensionObject in DimensionParam.DimensionObjects)
+            foreach (IDrawObject dimensionObject in DimensionParam.DimensionObjects ?? throw new UnreachableException("DimensionObjects has no value."))
             {
                 _ = dimensionObject is TextTool textTool
                     ? block.AddChild(textTool.GetDimensionDXFEntity())
@@ -168,7 +169,7 @@ namespace SteelsCAM.CadCam
             System.Drawing.PointF pointF_3 = new((float)DimensionParam.DimensionLocationPoint.XWhole, (float)DimensionParam.DimensionLocationPoint.YWhole);
             System.Drawing.PointF pointF_4 = new(0f, 0f);
             string string_ = "*D" + blockID;
-            DXFLibrary.Dimension dimension = new("Dimensions", string_, pointF_, pointF_2, pointF_3, pointF_4, DimensionParam.DimensionType, OperationMode.ToColorCode(), DimensionParam.DimensionText, bool1: false);
+            DXFLibrary.Dimension dimension = new("Dimensions", string_, pointF_, pointF_2, pointF_3, pointF_4, DimensionParam.DimensionType, OperationMode.ToColorCode(), DimensionParam.DimensionText ?? throw new UnreachableException("DimensionText has no value."), bool1: false);
             if (DimensionParam.DimensionType == CommonEnums.DimensionType.Angular)
             {
                 if (DimensionParam.Object1 is LineTool && DimensionParam.Object2 is LineTool)

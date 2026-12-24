@@ -12,18 +12,12 @@ using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public class FixErrorCommand : ErrorBaseCommand
+    public class FixErrorCommand(double tolerance, IBusyIndicator busyIndicator) : ErrorBaseCommand(tolerance, busyIndicator)
     {
         private sealed record RepairChange(IDrawObject Original, ICanvasLayer Layer, IDrawObject[] Replacement);
         private sealed record RepairPlan(RepairChange[] Changes, double MaximumDisplacement, double BeforeLength, double AfterLength);
 
         internal Func<string, Task<bool>>? ConfirmRepair { get; set; }
-
-        public FixErrorCommand(double tolerance, IBusyIndicator busyIndicator)
-        {
-            _Tolerance = tolerance;
-            _BusyIndicator = busyIndicator;
-        }
 
         public override void Execute()
         {

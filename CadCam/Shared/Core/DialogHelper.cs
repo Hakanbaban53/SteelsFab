@@ -5,7 +5,7 @@ namespace SteelsCAM.CadCam
 {
     public partial class DialogHelper
     {
-        public static T GetDialogInput<T>(T gparam0, string? string0 = null) where T : class
+        public static T? GetDialogInput<T>(T gparam0, string? string0 = null) where T : class
         {
             FrmInputDialog frmInputDialog = new()
             {
@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam
             return frmInputDialog2.IsOkClicked ? (T)frmInputDialog2.SelectedObject : null;
         }
 
-        public static T GetDialogInputV2<T>(T gparam0, bool bool0 = true, string? string0 = null,
+        public static T? GetDialogInputV2<T>(T gparam0, bool bool0 = true, string? string0 = null,
             Avalonia.Controls.Window? owner = null) where T : class
         {
             DrawingInputWindow frmInputDialogV = new(gparam0, bool0, gparam0 is NewSheetInputParam);

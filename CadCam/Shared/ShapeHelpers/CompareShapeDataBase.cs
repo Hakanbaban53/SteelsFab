@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         } = int1;
 
         [field: CompilerGenerated]
-        public CompareShapeDataBase Next
+        public CompareShapeDataBase? Next
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
@@ -59,7 +60,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private readonly string string_3 = CommonFunction.GetUIMessage("THERE_ARE_NO_ELIGIBLE_OBJECTS_FOUND_FOR_CONVERSION");
 
-        private Dictionary<CommonEnums.eShape, int> dictionary_1;
+        private Dictionary<CommonEnums.eShape, int>? dictionary_1;
 
         public ConvertToArcsCommand(double double2, IBusyIndicator ibusyIndicator1)
         {
@@ -143,6 +144,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             CurrentCanvas.DoInvalidate();
         }
 
+        [MemberNotNull(nameof(nestingTaskContext_0))]
         private void Method4()
         {
             NestingTaskContext.Dispose(nestingTaskContext_0);
@@ -818,10 +820,11 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private void Method23(ConvertToArcsInputParam convertToArcsInputParam_0)
         {
-            convertToArcsInputParam_0.LinesCount = dictionary_1.TryGetValue(CommonEnums.eShape.Line, out int value) ? value : 0;
-            convertToArcsInputParam_0.ArcCount = dictionary_1.TryGetValue(CommonEnums.eShape.Arc, out int value1) ? value1 : 0;
-            convertToArcsInputParam_0.PolyLinesCount = dictionary_1.TryGetValue(CommonEnums.eShape.PolyLine, out int value2) ? value2 : 0;
-            convertToArcsInputParam_0.SplineCount = dictionary_1.TryGetValue(CommonEnums.eShape.Spline, out int value3) ? value3 : 0;
+            Dictionary<CommonEnums.eShape, int> shapeCounts = dictionary_1 ?? throw new UnreachableException("dictionary_1 has no value.");
+            convertToArcsInputParam_0.LinesCount = shapeCounts.TryGetValue(CommonEnums.eShape.Line, out int value) ? value : 0;
+            convertToArcsInputParam_0.ArcCount = shapeCounts.TryGetValue(CommonEnums.eShape.Arc, out int value1) ? value1 : 0;
+            convertToArcsInputParam_0.PolyLinesCount = shapeCounts.TryGetValue(CommonEnums.eShape.PolyLine, out int value2) ? value2 : 0;
+            convertToArcsInputParam_0.SplineCount = shapeCounts.TryGetValue(CommonEnums.eShape.Spline, out int value3) ? value3 : 0;
             convertToArcsInputParam_0.TotalVectorNumber = convertToArcsInputParam_0.LinesCount + convertToArcsInputParam_0.ArcCount + convertToArcsInputParam_0.PolyLinesCount + convertToArcsInputParam_0.SplineCount;
         }
 

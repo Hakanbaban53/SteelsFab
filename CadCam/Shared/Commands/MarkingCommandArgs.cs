@@ -47,7 +47,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         }
 
         [field: CompilerGenerated]
-        public List<IDrawObject> ShapesToPerformMarking
+        public required List<IDrawObject> ShapesToPerformMarking
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

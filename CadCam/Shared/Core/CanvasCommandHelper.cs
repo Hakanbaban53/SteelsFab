@@ -29,14 +29,20 @@ namespace SteelsCAM.CadCam
 
         public class PreparedDataShape
         {
-            public PreparedData Outer { get; set; }
+            private readonly List<PreparedData>? inner;
 
-            public List<PreparedData> Inner;
+            public required PreparedData Outer { get; set; }
+
+            public List<PreparedData> Inner
+            {
+                get => inner ?? throw new UnreachableException("Inner has no value.");
+                init => inner = value;
+            }
         }
 
         public MovingCamShapeData ManualNestingMovingCamShapeData { get; set; } = new();
 
-        public CopyArrayCommandData CopyArrayMouseMoveCommandData { get; set; }
+        public CopyArrayCommandData? CopyArrayMouseMoveCommandData { get; set; }
         private List<CompositeDimensionTool> list_1 = [];
         private List<CompositeDimensionTool> list_3 = [];
         private List<CAMShapeTool> list_6 = [];
@@ -1122,7 +1128,7 @@ namespace SteelsCAM.CadCam
             int num = Canvas.DataModel.ActiveDrawingObjects.Count - list_6.Count;
             for (int l = num; l < Canvas.DataModel.ActiveDrawingObjects.Count; l++)
             {
-                list_7.Add(Canvas.DataModel.ActiveDrawingObjects[l] as CAMShapeTool);
+                list_7.Add((CAMShapeTool)Canvas.DataModel.ActiveDrawingObjects[l]);
             }
             unitPoint_0 = unitPoint_1;
             if (moveCommand != null)
@@ -1377,7 +1383,6 @@ namespace SteelsCAM.CadCam
 
         public static PreparedDataShape PrepareSideData(CAMShapeTool camshapeTool0)
         {
-            PreparedDataShape preparedDataShape = new();
             ArgumentNullException.ThrowIfNull(camshapeTool0);
             CloseShapeTool closedShapeOuterLayer = camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer();
             CloseShapeTool? sideBevelShape = null;
@@ -1395,8 +1400,11 @@ namespace SteelsCAM.CadCam
                 CheckBothSideShapes = checkBothSideShapes,
                 ShapeHasBottomBevel = shapeHasBottomBevel
             };
-            preparedDataShape.Outer = preparedData;
-            preparedDataShape.Inner = [];
+            PreparedDataShape preparedDataShape = new()
+            {
+                Outer = preparedData,
+                Inner = []
+            };
             foreach (CloseShapeTool closedShapeInnerObject in camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects)
             {
                 CloseShapeTool closeShapeTool = closedShapeInnerObject;

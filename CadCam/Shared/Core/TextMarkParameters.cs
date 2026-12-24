@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class TextMarkParameters(List<CloseShapeTool> markingCloseShapes, RemnantTextInputParam textInputParameter, UnitPoint locationPoint) : IShapeParameter
+    public class TextMarkParameters(List<CloseShapeTool> markingCloseShapes, RemnantTextInputParam? textInputParameter, UnitPoint locationPoint) : IShapeParameter
     {
         [ProtoMember(1, AsReference = true)]
         private List<CloseShapeTool> mCloseShapes = markingCloseShapes;
@@ -16,7 +16,7 @@ namespace SteelsCAM.CadCam
         private UnitPoint _location = locationPoint;
 
         [ProtoMember(3, AsReference = true)]
-        private RemnantTextInputParam _textInputparam = textInputParameter;
+        private RemnantTextInputParam? _textInputparam = textInputParameter;
 
         public List<CloseShapeTool> TextMarkCloseShapes
         {
@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam
             get => _location; set => _location = value;
         }
 
-        public RemnantTextInputParam TextInputParameter
+        public RemnantTextInputParam? TextInputParameter
         {
             get => _textInputparam; set => _textInputparam = value;
         }

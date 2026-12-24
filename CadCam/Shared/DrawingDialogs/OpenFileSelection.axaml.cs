@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             fileExplorerHost.Child = wPFExplorerTree1;
             wPFExplorerTree1.CancelRequested += CancelSelection;
             wpfcamCanvas_0 = canvas;
-            List<FileTypeOption> filters = [.. FileManager.GetFilters(extensions).Select(option => new FileTypeOption(option.Value,
+            List<FileTypeOption> filters = [.. (FileManager.GetFilters(extensions) ?? throw new UnreachableException("extensions has no value.")).Select(option => new FileTypeOption(option.Value,
                 FileManager.GetSearchPattern(option.Key), canvas != null && !fileSystemOnly && option.Key == CommonEnums.FileExtension.CCA,
                 option.Key == CommonEnums.FileExtension.IMAGE))];
             if (fileSystemOnly && filters.Count > 1)

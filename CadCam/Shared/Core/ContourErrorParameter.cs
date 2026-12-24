@@ -5,15 +5,15 @@ using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam
 {
-    public class ContourErrorParameter : IShapeParameter
+    public abstract class ContourErrorParameter(IReadOnlyList<IDrawObject> errorDrawingObjects) : IShapeParameter
     {
         private Avalonia.Media.Geometry? overlayGeometry;
 
-        public IDrawObject OuterDrawingObject { get; protected set; }
+        public IDrawObject? OuterDrawingObject { get; protected set; }
 
         public List<IDrawObject>? InnerDrawingObjects { get; protected set; }
 
-        public List<IDrawObject> ErrorDrawingObjects { get; protected set; }
+        public List<IDrawObject> ErrorDrawingObjects { get; protected set; } = [.. errorDrawingObjects];
 
         internal Avalonia.Media.Geometry? OverlayGeometry =>
             OuterDrawingObject == null ? null : overlayGeometry ??= CanvasContour.CreateGeometry(OuterDrawingObject);
@@ -21,10 +21,6 @@ namespace SteelsCAM.CadCam
         public override UnitPoint[] Points
         {
             get => [.. ErrorDrawingObjects.SelectMany(x => x.ShapeParam.Points)]; set => throw new NotImplementedException();
-        }
-
-        protected ContourErrorParameter()
-        {
         }
 
         protected static double GetToolLength()
@@ -45,11 +41,6 @@ namespace SteelsCAM.CadCam
         public override void AddOffset(UnitPoint offset)
         {
             throw new NotImplementedException();
-        }
-
-        public override IShapeParameter CloneParameter()
-        {
-            return null;
         }
 
     }

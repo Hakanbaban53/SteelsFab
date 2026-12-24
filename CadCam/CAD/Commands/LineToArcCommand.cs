@@ -26,7 +26,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             {
                 Accuracy = 30.0
             };
-            LineToArcAccuracyData dialogInput = DialogHelper.GetDialogInput(lineToArcAccuracyData);
+            LineToArcAccuracyData? dialogInput = DialogHelper.GetDialogInput(lineToArcAccuracyData);
             if (dialogInput != null)
             {
                 DrawArcFromLines(dialogInput.Accuracy);

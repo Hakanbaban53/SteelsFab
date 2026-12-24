@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         private Func<CamCanvas, CommonEnums.FileExtension, SheetInfo, string>? func_0;
 
         [field: CompilerGenerated]
-        public string ExportDirectory
+        public string? ExportDirectory
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -23,7 +23,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         }
 
         [field: CompilerGenerated]
-        public string ExportFileNameOnly
+        public string? ExportFileNameOnly
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -38,12 +38,12 @@ namespace SteelsCAM.CadCam.Shared.Commands
             set;
         }
 
-        [field: CompilerGenerated]
+        private string? currentFileExtension;
+
         public string CurrentFileExtension
         {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
+            get => currentFileExtension ?? throw new UnreachableException("CurrentFileExtension has no value.");
+            set => currentFileExtension = value;
         }
 
         [field: CompilerGenerated]
@@ -66,12 +66,12 @@ namespace SteelsCAM.CadCam.Shared.Commands
             if (wpfcamCanvas0.ConfigurationSettings.PdfExportSettings.IsAddNumberCounterForFileName && func_0 != null)
             {
                 ArgumentNullException.ThrowIfNull(string4);
-                empty = Path.Combine(ExportDirectory, string.Format(CultureInfo.CurrentCulture, "{0}.{1}", Method0(wpfcamCanvas0.ConfigurationSettings.PdfExportSettings, string3, int1, bool4), string4.Trim(".".ToCharArray())));
+                empty = Path.Combine(ExportDirectory ?? throw new UnreachableException("ExportDirectory has no value."), string.Format(CultureInfo.CurrentCulture, "{0}.{1}", Method0(wpfcamCanvas0.ConfigurationSettings.PdfExportSettings, string3, int1, bool4), string4.Trim(".".ToCharArray())));
             }
             else if (int1 == 0)
             {
                 ArgumentNullException.ThrowIfNull(string4);
-                empty = Path.Combine(ExportDirectory, string.Format(CultureInfo.CurrentCulture, "{0}.{1}", string3, string4.Trim(".".ToCharArray())));
+                empty = Path.Combine(ExportDirectory ?? throw new UnreachableException("ExportDirectory has no value."), string.Format(CultureInfo.CurrentCulture, "{0}.{1}", string3, string4.Trim(".".ToCharArray())));
             }
             else
             {

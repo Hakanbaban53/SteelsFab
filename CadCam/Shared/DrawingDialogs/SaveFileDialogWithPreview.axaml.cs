@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             AppTheme.Changed += ThemeChanged;
             Closed += (_, _) => AppTheme.Changed -= ThemeChanged;
             ApplicationMode = eApplicationMode1;
-            FileFilter = FileManager.GetFilters(fileExtension1);
+            FileFilter = FileManager.GetFilters(fileExtension1) ?? throw new UnreachableException("FileFilter has no value.");
             if (FileFilter.ContainsKey(CommonEnums.FileExtension.ESSIPDF))
             {
                 FileFilter[CommonEnums.FileExtension.ESSIPDF] = "ESSI + PDF (*.MPG, *.PDF)";

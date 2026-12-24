@@ -356,7 +356,7 @@ namespace SteelsCAM.CadCam
                     Point position = CanvasContour.ToContourPoint(sheet.OriginPoint).Transform(transform);
                     using DrawingContext.PushedState offset = context.PushTransform(Matrix.CreateTranslation(position.X, position.Y));
                     IBrush brush = colors.GetBrush(colors.OriginPointColor);
-                    context.DrawGeometry(brush, new Pen(brush), CanvasMarkerGeometry.GetSnapPoint(CommonEnums.SnapPointType.OriginSnapPoint));
+                    context.DrawGeometry(brush, new Pen(brush), CanvasMarkerGeometry.OriginSnapPoint);
                 }
                 RenderTargetBitmap completed = bitmap;
                 bitmap = null;

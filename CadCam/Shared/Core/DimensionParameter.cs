@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -37,7 +38,7 @@ namespace SteelsCAM.CadCam
         public UnitPoint DimensionReferencePoint2 { get; set; }
 
         [ProtoMember(8, AsReference = true)]
-        public List<IDrawObject> DimensionObjects { get; set; }
+        public List<IDrawObject>? DimensionObjects { get; set; }
 
         [ProtoMember(9)]
         public CommonEnums.DimensionType DimensionType { get; set; }
@@ -46,7 +47,7 @@ namespace SteelsCAM.CadCam
         public UnitPoint DimensionLocationPoint { get; set; }
 
         [ProtoMember(11)]
-        public string DimensionText { get; set; }
+        public string? DimensionText { get; set; }
 
         [ProtoMember(12, AsReference = true)]
         public IDrawObject? Object1 { get; set; }
@@ -86,7 +87,7 @@ namespace SteelsCAM.CadCam
             TextFontSize = 10.0 * CommonConstants.MMScan;
         }
 
-        public DimensionParameter(UnitPoint dimensionReferencePoint1, UnitPoint dimensionReferencePoint2, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType, List<IDrawObject> dimensionObjects, string dimensionText)
+        public DimensionParameter(UnitPoint dimensionReferencePoint1, UnitPoint dimensionReferencePoint2, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType, List<IDrawObject>? dimensionObjects, string? dimensionText)
             : this()
         {
             Action<IDrawObject>? action = null;
@@ -136,7 +137,7 @@ namespace SteelsCAM.CadCam
             DimensionText = string.Empty;
         }
 
-        public DimensionParameter(IDrawObject? object1, IDrawObject? object2, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType, List<IDrawObject> dimensionObjects, string dimensionText)
+        public DimensionParameter(IDrawObject? object1, IDrawObject? object2, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType, List<IDrawObject>? dimensionObjects, string? dimensionText)
             : this()
         {
             Action<IDrawObject>? action = null;
@@ -168,7 +169,7 @@ namespace SteelsCAM.CadCam
             DimensionText = string.Empty;
         }
 
-        public DimensionParameter(IDrawObject? object1, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType, List<IDrawObject> dimensionObjects, string dimensionText)
+        public DimensionParameter(IDrawObject? object1, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType, List<IDrawObject>? dimensionObjects, string? dimensionText)
             : this()
         {
             Object1 = object1;
@@ -227,7 +228,7 @@ namespace SteelsCAM.CadCam
             DimensionReferencePoint1 += offset;
             DimensionReferencePoint2 += offset;
             DimensionLocationPoint += offset;
-            DimensionObjects.ForEach(drawing =>
+            (DimensionObjects ?? throw new UnreachableException("DimensionObjects has no value.")).ForEach(drawing =>
             {
                 drawing.ShapeParam.AddOffset(offset);
             });
