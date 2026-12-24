@@ -186,7 +186,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             List<BevelCuttingType> list = [.. closeShapeCuttingSequence.BevelCuttingSequence];
                             bevelCuttingSequence_ = new BevelCuttingSequence(new KeyValuePair<BevelCuttingType, string>(list[0], list[0].ToString()), new KeyValuePair<BevelCuttingType, string>(list[1], list[1].ToString()), new KeyValuePair<BevelCuttingType, string>(list[2], list[2].ToString()));
                         }
-                        List<CAMShapeTool> list2 = [cAMShapeTool];
+                        List<CAMShapeTool> list2 = [cAMShapeTool ?? throw new UnreachableException("cAMShapeTool has no value.")];
                         Dictionary<IPartInfo, int> partInfosFromCamShapes = PartPanelHelper.GetPartInfosFromCamShapes(list2, wPFCamCanvas);
                         if (partInfosFromCamShapes != null && partInfosFromCamShapes.Count > 0 && partInfosFromCamShapes.Any(keyValuePair_0 => keyValuePair_0.Key is ConnectedPartInfo))
                         {
@@ -647,7 +647,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 _ = CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error);
                 CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
-                Method_1(wPFCamCanvas, (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).IsBevelEdgeSelectionModeOn);
+                Method_1(wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value."), wPFCamCanvas.IsBevelEdgeSelectionModeOn);
                 return false;
             }
             return true;

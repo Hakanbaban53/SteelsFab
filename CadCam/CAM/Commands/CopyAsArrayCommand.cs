@@ -34,7 +34,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private List<CAMShapeTool> list_1 = [];
 
-        private ICanvasLayer icanvasLayer_0;
+        private ICanvasLayer? icanvasLayer_0;
+
+        private ICanvasLayer TemporaryLayer => icanvasLayer_0 ?? throw new UnreachableException("The command has no canvas.");
 
         public override CommonCanvas CurrentCanvas
         {
@@ -178,7 +180,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         public override void Cancel()
         {
-            icanvasLayer_0.DeleteAll();
+            TemporaryLayer.DeleteAll();
             CurrentCanvas.DataModel.DrawingObjects.Where(idrawObject_0 => idrawObject_0.IsCopyAsArrayObject).ToList().ForEach(CurrentCanvas.DataModel.DeleteObject);
             list_1.ForEach(camshapeTool_0 =>
             {
@@ -408,7 +410,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             }
                             cAMShapeTool2.IsCopyAsArrayObject = true;
                             cAMShapeTool2.UpdateMeasurementsAndLocation();
-                            CurrentCanvas.DataModel.AddObject(icanvasLayer_0, cAMShapeTool2);
+                            CurrentCanvas.DataModel.AddObject(TemporaryLayer, cAMShapeTool2);
                             list2.Add(cAMShapeTool2);
                         }
                     }
@@ -417,7 +419,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 list.AddRange(list2);
             }
             CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
-            _ = icanvasLayer_0.Objects.ToList();
+            _ = TemporaryLayer.Objects.ToList();
             List<CAMShapeTool> list3 = list;
             camCanvas.DataModel.RemoveSelectedObjects();
             double num = camCanvas.ObjConfiguration.DistanceBetweenShapes / 2.0;
@@ -535,7 +537,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
             }
             camCanvas.DataModel.AddObjects(camCanvas.DataModel.ActiveLayer, list6);
-            icanvasLayer_0.DeleteAll();
+            TemporaryLayer.DeleteAll();
             list_1.ForEach(camshapeTool_0 =>
             {
                 camshapeTool_0.ShapeParam.Layer = camCanvas.DataModel.ActiveLayer;

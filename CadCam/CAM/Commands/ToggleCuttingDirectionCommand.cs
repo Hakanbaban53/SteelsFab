@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -455,7 +456,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint = selectedLeadPoint_0.LeadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint ?? throw new LeadPointFailedException();
             int childLeadPointIndex = selectedLeadPoint_0.ChildLeadPointIndex;
             LeadPoint childLeadPoint = selectedLeadPoint_0.ChildLeadPoint ?? throw new LeadPointFailedException();
-            CloseShapeTool? closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(cutEdgeNotCutEdgeCloseShapeLeadPoint.OriginalSideCloseShape, bool0: true);
+            CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(cutEdgeNotCutEdgeCloseShapeLeadPoint.OriginalSideCloseShape, bool0: true) ?? throw new UnreachableException("OriginalSideCloseShape has no value.");
             bool flag = MicroJointHelper.HasMicroJoint(closeShapeTool);
             bool flag2 = CommonCutHelper.HasCommonCut(closeShapeTool);
             List<IDrawObject> list = [];

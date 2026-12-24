@@ -119,7 +119,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     {
                         list2.AddRange(list6);
                     }
-                    dictionary_0.Add(item, [.. list5.Union(list6)]);
+                    dictionary_0.Add(item, [.. (list5 ?? throw new UnreachableException("list5 has no value.")).Union(list6 ?? throw new UnreachableException("list6 has no value."))]);
                 }
             }
             return result;
@@ -210,8 +210,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 for (int i = 0; i < list_0.Count; i++)
                 {
                     int nextIndex = ShapeHelper.GetNextIndex(i, list_0.Count);
-                    LineTool? lineTool = list_0[i] as LineTool;
-                    LineTool? lineTool2 = list_0[nextIndex] as LineTool;
+                    LineTool lineTool = (LineTool)list_0[i];
+                    LineTool lineTool2 = (LineTool)list_0[nextIndex];
                     bool flag = ShapeHelper.IsObjectsConnected(lineTool, lineTool2, bool0: false, bool1: true);
                     int num = i + 1;
                     List<IDrawObject> list2 = [];
@@ -222,7 +222,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         num++;
                         if (num < list_0.Count)
                         {
-                            lineTool2 = list_0[num] as LineTool;
+                            lineTool2 = (LineTool)list_0[num];
                             if (!(flag = ShapeHelper.IsObjectsConnected(lineTool, lineTool2, bool0: false, bool1: true)))
                             {
                                 list2.Add(lineTool);
@@ -371,7 +371,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         {
                             return;
                         }
-                        CloseShapeTool? closeShapeTool = @class.IDrawObject_0 as CloseShapeTool;
+                        CloseShapeTool closeShapeTool = @class.IDrawObject_0 as CloseShapeTool ?? throw new UnreachableException("IDrawObject_0 has no value.");
                         if (!hashSet.Contains(@class.IDrawObject_0))
                         {
                             _ = hashSet.Add(closeShapeTool);

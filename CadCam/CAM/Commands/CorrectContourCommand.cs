@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -27,7 +28,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         private List<List<IDrawObject>> list_0 = [];
 
         [field: CompilerGenerated]
-        public NestingTaskContext CorrectContourTaskContext
+        public NestingTaskContext? CorrectContourTaskContext
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -72,17 +73,18 @@ namespace SteelsCAM.CadCam.CAM.Commands
             if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
             {
                 ibusyIndicator_0.IsBusy = true;
-                CorrectContourTaskContext.ReportProgress(0.0, null, null);
+                NestingTaskContext taskContext = CorrectContourTaskContext ?? throw new UnreachableException("CorrectContourTaskContext has no value.");
+                taskContext.ReportProgress(0.0, null, null);
                 if (CurrentCanvas.DataModel.SelectedCount == 0)
                 {
-                    CorrectContourTaskContext.StartNestingTask(() =>
+                    taskContext.StartNestingTask(() =>
                     {
                         Method_1();
                     });
                 }
                 else
                 {
-                    CorrectContourTaskContext.StartNestingTask(() =>
+                    taskContext.StartNestingTask(() =>
                     {
                         Method_1([.. CurrentCanvas.DataModel.SelectedObjects]);
                     });
@@ -91,8 +93,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
             else
             {
                 ibusyIndicator_0.IsBusy = true;
-                CorrectContourTaskContext.ReportProgress(0.0, null, null);
-                CorrectContourTaskContext.StartNestingTask(() =>
+                NestingTaskContext taskContext = CorrectContourTaskContext ?? throw new UnreachableException("CorrectContourTaskContext has no value.");
+                taskContext.ReportProgress(0.0, null, null);
+                taskContext.StartNestingTask(() =>
                 {
                     _ = Method0();
                 });

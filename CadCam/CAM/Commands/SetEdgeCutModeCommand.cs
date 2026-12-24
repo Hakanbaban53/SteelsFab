@@ -85,7 +85,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             }
                             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
                         }
-                        Method5(wPFCamCanvas);
+                        Method5(wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value."));
                         Method4(wPFCamCanvas);
                         break;
                     case CommandEnums.CommandStatusExtended.None:
@@ -463,7 +463,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                                        select lineTool_1];
                             if (list4 != null && list4.Count > 0)
                             {
-                                LineParameter? line = drawObject.ShapeParam as LineParameter;
+                                LineParameter line = drawObject.ShapeParam as LineParameter ?? throw new UnreachableException("ShapeParam has no value.");
                                 for (int num3 = 0; num3 < list4.Count; num3++)
                                 {
                                     LineTool lineTool = list4[num3];

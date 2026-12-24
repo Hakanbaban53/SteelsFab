@@ -19,6 +19,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private bool bool_3;
 
+        private ShapeFinder.Class2133? class2133_0;
+
         [field: CompilerGenerated]
         private CommonEnums.ApplyOperationMode ApplyOperationMode
         {
@@ -27,12 +29,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
             set;
         }
 
-        [field: CompilerGenerated]
         private ShapeFinder.Class2133 ReferenceCamShapeDetail
         {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
+            get => class2133_0 ?? throw new UnreachableException("ReferenceCamShapeDetail has no value."); set => class2133_0 = value;
         }
 
         public ManualBevelEdgeCutCommand()
@@ -74,7 +73,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     if (Method0(mousePoint))
                     {
                         bool_3 = false;
-                        _ = Method10(ReferenceCamShapeDetail.CAMShapeTool_0, ReferenceCamShapeDetail.IDrawObject_0 as CloseShapeTool, ReferenceCamShapeDetail.BevelCuttingType_0);
+                        _ = Method10(ReferenceCamShapeDetail.CAMShapeTool_0, ReferenceCamShapeDetail.IDrawObject_0 as CloseShapeTool ?? throw new UnreachableException("IDrawObject_0 has no value."), ReferenceCamShapeDetail.BevelCuttingType_0);
                         List<CAMShapeTool> list_2 = [.. from camshapeTool_0 in CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
                                                      where camshapeTool_0.UniqueID != ReferenceCamShapeDetail.CAMShapeTool_0.UniqueID
                                                      select camshapeTool_0];
@@ -85,7 +84,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     if (Method0(mousePoint))
                     {
                         bool_3 = false;
-                        _ = Method10(ReferenceCamShapeDetail.CAMShapeTool_0, ReferenceCamShapeDetail.IDrawObject_0 as CloseShapeTool, ReferenceCamShapeDetail.BevelCuttingType_0);
+                        _ = Method10(ReferenceCamShapeDetail.CAMShapeTool_0, ReferenceCamShapeDetail.IDrawObject_0 as CloseShapeTool ?? throw new UnreachableException("IDrawObject_0 has no value."), ReferenceCamShapeDetail.BevelCuttingType_0);
                         List<CAMShapeTool> list_ = [.. from camshapeTool_0 in CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
                                                     where camshapeTool_0.UniqueID != ReferenceCamShapeDetail.CAMShapeTool_0.UniqueID
                                                     select camshapeTool_0];
@@ -426,7 +425,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 CAMShapeTool cAMShapeTool = list_0[i];
                 try
                 {
-                    if (!BevelShapeHelper.IsValidPart(cAMShapeTool, camshapeTool_0, bool_4) || !ReportHelper.CompareShapesForBevel(camshapeTool_0, cAMShapeTool) || ReferenceCamShapeDetail == null)
+                    if (!BevelShapeHelper.IsValidPart(cAMShapeTool, camshapeTool_0, bool_4) || !ReportHelper.CompareShapesForBevel(camshapeTool_0, cAMShapeTool) || class2133_0 == null)
                     {
                         continue;
                     }
