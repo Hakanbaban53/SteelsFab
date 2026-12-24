@@ -21,10 +21,10 @@ namespace SteelsCAM.CadCam.UndoRedo
         public Dictionary<string, List<CloseShapeTool>>? CamShapeAndMakedShapes { get; set; }
 
         [ProtoMember(3)]
-        public Dictionary<string, List<IDrawObject>> DrawObjectsWithParentShapes { get; set; }
+        public Dictionary<string, List<IDrawObject>>? DrawObjectsWithParentShapes { get; set; }
 
         [ProtoMember(4)]
-        public Dictionary<string, List<MappedData>> CamShapeAndMarkedShapesMapping { get; set; }
+        public Dictionary<string, List<MappedData>>? CamShapeAndMarkedShapesMapping { get; set; }
 
         public UndoRedoAddMarkingOption(MarkingOptions markingOptions0, Dictionary<string, List<CloseShapeTool>> dictionary0)
         {
@@ -44,6 +44,16 @@ namespace SteelsCAM.CadCam.UndoRedo
             CamShapeAndMarkedShapesMapping = dictionary0;
         }
 
+        internal Dictionary<string, List<IDrawObject>> RequireDrawObjectsWithParentShapes()
+        {
+            return DrawObjectsWithParentShapes ?? throw new UnreachableException("DrawObjectsWithParentShapes has no value.");
+        }
+
+        private Dictionary<string, List<MappedData>> RequireCamShapeAndMarkedShapesMapping()
+        {
+            return CamShapeAndMarkedShapesMapping ?? throw new UnreachableException("CamShapeAndMarkedShapesMapping has no value.");
+        }
+
         public bool DoUndo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
@@ -55,7 +65,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                         {
                             if (((CommonCanvas)canvas).CurrentApplicationMode is not CommonEnums.eApplicationMode.CAM and not CommonEnums.eApplicationMode.PipeCam)
                             {
-                                foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape in DrawObjectsWithParentShapes)
+                                foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape in RequireDrawObjectsWithParentShapes())
                                 {
                                     if (drawObjectsWithParentShape.Value == null)
                                     {
@@ -78,7 +88,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                                 break;
                             }
                             CamCanvas? wPFCamCanvas3 = canvas as CamCanvas;
-                            foreach (KeyValuePair<string, List<MappedData>> item in CamShapeAndMarkedShapesMapping)
+                            foreach (KeyValuePair<string, List<MappedData>> item in RequireCamShapeAndMarkedShapesMapping())
                             {
                                 string string_2 = item.Key;
                                 CAMShapeTool? camshapeTool_1 = (wPFCamCanvas3 ?? throw new UnreachableException("wPFCamCanvas3 has no value.")).GetCamShapes().FirstOrDefault(cAMShapeTool3 => cAMShapeTool3.UniqueID.Equals(string_2, StringComparison.Ordinal));
@@ -113,7 +123,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                         {
                             if (((CommonCanvas)canvas).CurrentApplicationMode is not CommonEnums.eApplicationMode.CAM and not CommonEnums.eApplicationMode.PipeCam)
                             {
-                                foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape2 in DrawObjectsWithParentShapes)
+                                foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape2 in RequireDrawObjectsWithParentShapes())
                                 {
                                     if (drawObjectsWithParentShape2.Value == null)
                                     {
@@ -136,7 +146,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                                 break;
                             }
                             CamCanvas? wPFCamCanvas2 = canvas as CamCanvas;
-                            foreach (KeyValuePair<string, List<MappedData>> item2 in CamShapeAndMarkedShapesMapping)
+                            foreach (KeyValuePair<string, List<MappedData>> item2 in RequireCamShapeAndMarkedShapesMapping())
                             {
                                 string string_1 = item2.Key;
                                 CAMShapeTool? camshapeTool_0 = (wPFCamCanvas2 ?? throw new UnreachableException("wPFCamCanvas2 has no value.")).GetCamShapes().FirstOrDefault(cAMShapeTool3 => cAMShapeTool3.UniqueID.Equals(string_1, StringComparison.Ordinal));
@@ -171,7 +181,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                         if (((CommonCanvas)canvas).CurrentApplicationMode == CommonEnums.eApplicationMode.CAM)
                         {
                             CamCanvas? wPFCamCanvas4 = canvas as CamCanvas;
-                            foreach (KeyValuePair<string, List<MappedData>> item3 in CamShapeAndMarkedShapesMapping)
+                            foreach (KeyValuePair<string, List<MappedData>> item3 in RequireCamShapeAndMarkedShapesMapping())
                             {
                                 string string_3 = item3.Key;
                                 List<MappedData> value4 = item3.Value;
@@ -207,7 +217,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                             }
                             break;
                         }
-                        foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape3 in DrawObjectsWithParentShapes)
+                        foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape3 in RequireDrawObjectsWithParentShapes())
                         {
                             if (drawObjectsWithParentShape3.Value == null)
                             {
@@ -223,7 +233,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                         {
                             if (((CommonCanvas)canvas).CurrentApplicationMode is not CommonEnums.eApplicationMode.CAM and not CommonEnums.eApplicationMode.PipeCam)
                             {
-                                foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape4 in DrawObjectsWithParentShapes)
+                                foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape4 in RequireDrawObjectsWithParentShapes())
                                 {
                                     if (drawObjectsWithParentShape4.Value != null)
                                     {
@@ -233,7 +243,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                                 break;
                             }
                             CamCanvas? wPFCamCanvas = canvas as CamCanvas;
-                            foreach (KeyValuePair<string, List<MappedData>> item5 in CamShapeAndMarkedShapesMapping)
+                            foreach (KeyValuePair<string, List<MappedData>> item5 in RequireCamShapeAndMarkedShapesMapping())
                             {
                                 string string_0 = item5.Key;
                                 List<MappedData> value = item5.Value;
@@ -287,7 +297,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                         {
                             if (((CommonCanvas)canvas).CurrentApplicationMode is not CommonEnums.eApplicationMode.CAM and not CommonEnums.eApplicationMode.PipeCam)
                             {
-                                foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape in DrawObjectsWithParentShapes)
+                                foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape in RequireDrawObjectsWithParentShapes())
                                 {
                                     if (drawObjectsWithParentShape.Value != null)
                                     {
@@ -297,7 +307,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                                 break;
                             }
                             CamCanvas? wPFCamCanvas3 = canvas as CamCanvas;
-                            foreach (KeyValuePair<string, List<MappedData>> item in CamShapeAndMarkedShapesMapping)
+                            foreach (KeyValuePair<string, List<MappedData>> item in RequireCamShapeAndMarkedShapesMapping())
                             {
                                 string string_2 = item.Key;
                                 CAMShapeTool? cAMShapeTool3 = (wPFCamCanvas3 ?? throw new UnreachableException("wPFCamCanvas3 has no value.")).GetCamShapes().FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_2, StringComparison.Ordinal));
@@ -327,7 +337,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                         {
                             if (((CommonCanvas)canvas).CurrentApplicationMode is not CommonEnums.eApplicationMode.CAM and not CommonEnums.eApplicationMode.PipeCam)
                             {
-                                foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape2 in DrawObjectsWithParentShapes)
+                                foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape2 in RequireDrawObjectsWithParentShapes())
                                 {
                                     if (drawObjectsWithParentShape2.Value != null)
                                     {
@@ -337,7 +347,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                                 break;
                             }
                             CamCanvas? wPFCamCanvas2 = canvas as CamCanvas;
-                            foreach (KeyValuePair<string, List<MappedData>> item3 in CamShapeAndMarkedShapesMapping)
+                            foreach (KeyValuePair<string, List<MappedData>> item3 in RequireCamShapeAndMarkedShapesMapping())
                             {
                                 string string_1 = item3.Key;
                                 CAMShapeTool? cAMShapeTool2 = (wPFCamCanvas2 ?? throw new UnreachableException("wPFCamCanvas2 has no value.")).GetCamShapes().FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_1, StringComparison.Ordinal));
@@ -367,7 +377,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                         {
                             if (((CommonCanvas)canvas).CurrentApplicationMode is not CommonEnums.eApplicationMode.CAM and not CommonEnums.eApplicationMode.PipeCam)
                             {
-                                foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape3 in DrawObjectsWithParentShapes)
+                                foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape3 in RequireDrawObjectsWithParentShapes())
                                 {
                                     if (drawObjectsWithParentShape3.Value == null)
                                     {
@@ -381,7 +391,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                                 break;
                             }
                             CamCanvas? wPFCamCanvas4 = canvas as CamCanvas;
-                            foreach (KeyValuePair<string, List<MappedData>> item6 in CamShapeAndMarkedShapesMapping)
+                            foreach (KeyValuePair<string, List<MappedData>> item6 in RequireCamShapeAndMarkedShapesMapping())
                             {
                                 string string_3 = item6.Key;
                                 List<MappedData> value2 = item6.Value;
@@ -421,7 +431,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                         {
                             if (((CommonCanvas)canvas).CurrentApplicationMode is not CommonEnums.eApplicationMode.CAM and not CommonEnums.eApplicationMode.PipeCam)
                             {
-                                foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape4 in DrawObjectsWithParentShapes)
+                                foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape4 in RequireDrawObjectsWithParentShapes())
                                 {
                                     if (drawObjectsWithParentShape4.Value != null)
                                     {
@@ -431,7 +441,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                                 break;
                             }
                             CamCanvas? wPFCamCanvas = canvas as CamCanvas;
-                            foreach (KeyValuePair<string, List<MappedData>> item7 in CamShapeAndMarkedShapesMapping)
+                            foreach (KeyValuePair<string, List<MappedData>> item7 in RequireCamShapeAndMarkedShapesMapping())
                             {
                                 string string_0 = item7.Key;
                                 List<MappedData> value = item7.Value;

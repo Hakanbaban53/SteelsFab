@@ -9,7 +9,7 @@ namespace SteelsCAM.CadCam.UndoRedo
     public class UndoRedoLeadPoint
     {
         [ProtoMember(1, AsReference = true)]
-        public LeadPoint LeadPoint { get; set; }
+        public LeadPoint? LeadPoint { get; set; }
 
         [ProtoMember(2)]
         public int LeadPointIndex { get; set; }

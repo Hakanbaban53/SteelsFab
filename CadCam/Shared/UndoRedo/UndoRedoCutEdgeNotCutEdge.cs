@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using ProtoBuf;
 
@@ -16,7 +17,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         private readonly string _closeShapeId = string1;
 
         [ProtoMember(3, AsReference = true)]
-        private List<IDrawObject> _modifiedShapes;
+        private List<IDrawObject>? _modifiedShapes;
 
         [ProtoMember(4, AsReference = true)]
         private List<IDrawObject> _originalShapes = list0;
@@ -56,7 +57,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             {
                 return false;
             }
-            if (_modifiedShapes.Count > 0)
+            if ((_modifiedShapes ?? throw new UnreachableException("_modifiedShapes has no value.")).Count > 0)
             {
                 CAMShapeTool? camshapeTool_ = Method2(imodel_0, _camShapeUniqId);
                 _originalShapes = [.. closeShapeTool.CloseShapeParam.DrawingObjects];

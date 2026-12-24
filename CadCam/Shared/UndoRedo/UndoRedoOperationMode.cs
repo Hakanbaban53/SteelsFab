@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using ProtoBuf;
 
@@ -16,7 +17,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         private readonly List<CommonEnums.eOperationMode> _OldOperationModes = list1;
 
         [ProtoMember(3)]
-        private List<CommonEnums.eOperationMode> _NewOperationModes;
+        private List<CommonEnums.eOperationMode>? _NewOperationModes;
 
         [ProtoMember(4)]
         private readonly List<ProductionRole>? oldProductionRoles;
@@ -66,7 +67,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             for (int i = 0; i < _DrawingObjects.Count; i++)
             {
                 IDrawObject drawObject = _DrawingObjects[i];
-                drawObject.SetOperationMode(_NewOperationModes[i]);
+                drawObject.SetOperationMode((_NewOperationModes ?? throw new UnreachableException("_NewOperationModes has no value."))[i]);
                 if (newProductionRoles != null)
                 {
                     drawObject.ProductionRole = newProductionRoles[i];

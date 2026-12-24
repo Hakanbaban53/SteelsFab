@@ -26,14 +26,14 @@ namespace SteelsCAM.CadCam.UndoRedo
                 return false;
             }
 
-            List<SinglePartInfo> entries = [.. parts.Select(part => cam.PartsCollection.OfType<SinglePartInfo>()
+            List<SinglePartInfo?> entries = [.. parts.Select(part => cam.PartsCollection.OfType<SinglePartInfo>()
                 .SingleOrDefault(current => current.Part.Id == part.Part.Id))];
             if (entries.Any(part => part == null || part.NestedParts != 0 || part.DependentParts is { Count: > 0 }))
             {
                 return false;
             }
 
-            parts = entries;
+            parts = [.. entries.OfType<SinglePartInfo>()];
             foreach (SinglePartInfo part in parts)
             {
                 _ = cam.PartsCollection.Remove(part);

@@ -1,6 +1,7 @@
 using System.Runtime.Serialization;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
@@ -59,7 +60,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                         {
                             if (item.LeadPointIndex >= 0 && item.LeadPointIndex <= wPFCamCanvas.ToolPath.Count)
                             {
-                                wPFCamCanvas.ToolPath.Insert(item.LeadPointIndex, item.LeadPoint);
+                                wPFCamCanvas.ToolPath.Insert(item.LeadPointIndex, item.LeadPoint ?? throw new UnreachableException("LeadPoint has no value."));
                             }
                         }
                     }
@@ -79,7 +80,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 {
                     _leadObjs.ForEach(undoRedoLeadPoint_0 =>
                     {
-                        _ = camCanvas.ToolPath.Remove(undoRedoLeadPoint_0.LeadPoint);
+                        _ = camCanvas.ToolPath.Remove(undoRedoLeadPoint_0.LeadPoint ?? throw new UnreachableException("LeadPoint has no value."));
                     });
                     camCanvas.RaiseUndoRedoPartsQuantityChanged(_drawObjs.Values.First().OfType<CAMShapeTool>(), bool12: false);
                 }
