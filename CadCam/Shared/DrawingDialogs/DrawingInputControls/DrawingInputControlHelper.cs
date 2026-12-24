@@ -1,12 +1,15 @@
+using SteelsCAM.CadCam.CAD.DrawingDialogs;
+using SteelsCAM.CadCam.CAD.DrawingDialogs.DrawingInputControls;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property;
 using SteelsCAM.CadCam.CAD.Commands;
 using SteelsCAM.CadCam.CAD.Input.InputParamClasses;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls
 {
-    public static class DrawingInputControlHelper
+    internal static class DrawingInputControlHelper
     {
         public static UcDrawingInputControlBase? GetDrawingInputControl(CommonEnums.eShape eShape0, CommonEnums.eCommandType eCommandType0, CommandEnums.CommandStatusExtended commandStatusExtended0)
         {

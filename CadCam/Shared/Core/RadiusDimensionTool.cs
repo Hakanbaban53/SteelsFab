@@ -1,19 +1,19 @@
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using SteelsCAM.CadCam.ShapeHelpers;
 using netDxf;
 using netDxf.Blocks;
 using netDxf.Entities;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class RadiusDimensionTool : CompositeDimensionTool
+    internal class RadiusDimensionTool : CompositeDimensionTool
     {
         public RadiusDimensionParameter RadiusDimensionParameter => (RadiusDimensionParameter)ShapeParam;
 

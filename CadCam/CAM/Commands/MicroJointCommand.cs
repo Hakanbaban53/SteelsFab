@@ -1,18 +1,20 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsCAM.CadCam.Shared.UndoRedo;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.Canvases;
-using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Commands
 {
-    public class MicroJointCommand : BaseCommand
+    internal class MicroJointCommand : BaseCommand
     {
         private class Class2005
         {

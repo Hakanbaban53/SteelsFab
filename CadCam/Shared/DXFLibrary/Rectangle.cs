@@ -1,3 +1,5 @@
+using SteelsCAM.CadCam.Shared.Core;
+
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     internal class Rectangle : Entity

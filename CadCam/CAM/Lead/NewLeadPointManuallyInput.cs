@@ -1,10 +1,12 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public class NewLeadPointManuallyInput : NewLeadPointInput
+    internal class NewLeadPointManuallyInput : NewLeadPointInput
     {
         [CompilerGenerated]
         private UnitPoint unitPoint_0;

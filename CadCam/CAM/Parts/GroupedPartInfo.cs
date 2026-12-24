@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -8,7 +9,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 {
     [Serializable]
     [ProtoContract]
-    public class GroupedPartInfo : BasePartInfo
+    internal class GroupedPartInfo : BasePartInfo
     {
         [ProtoMember(1, AsReference = true)]
         private List<IDrawObject>? _parts;

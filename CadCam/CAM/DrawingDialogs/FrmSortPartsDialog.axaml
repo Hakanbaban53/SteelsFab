@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<UserControl x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmSortPartsDialog"
+<UserControl x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.FrmSortPartsDialog" x:ClassModifier="internal"
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Loaded="WindowBase_Loaded" Width="928" Classes="fit-work-area" UseLayoutRounding="True"
         Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">

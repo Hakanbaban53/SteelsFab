@@ -1,10 +1,11 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.ExceptionHandling
+namespace SteelsCAM.CadCam.Shared.ExceptionHandling
 {
-    public class CustomException : Exception
+    internal class CustomException : Exception
     {
         [field: CompilerGenerated]
         public List<IDrawObject>? Shapes

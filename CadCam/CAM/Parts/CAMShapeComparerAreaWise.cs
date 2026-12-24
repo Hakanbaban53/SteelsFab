@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Parts
 {
-    public class CAMShapeComparerAreaWise : IComparer<CAMShapeTool>
+    internal class CAMShapeComparerAreaWise : IComparer<CAMShapeTool>
     {
         public int Compare(CAMShapeTool? x, CAMShapeTool? y)
         {

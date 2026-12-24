@@ -1,8 +1,8 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.Base;
 using System;
 using System.IO;
-using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.DrawingDialogs;
-using SteelsCAM.CadCam.DrawingDialogs.Base;
 using Xunit;
 
 namespace SteelsCAM.Tests

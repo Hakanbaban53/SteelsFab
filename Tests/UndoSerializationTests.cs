@@ -1,8 +1,8 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.UndoRedo;
 using System.Collections.Generic;
 using System.IO;
 using ProtoBuf;
-using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.UndoRedo;
 using Xunit;
 
 namespace SteelsCAM.Tests

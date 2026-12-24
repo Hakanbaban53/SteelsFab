@@ -1,10 +1,10 @@
 using System;
 using System.ComponentModel.DataAnnotations;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field, AllowMultiple = false, Inherited = true)]
-    public sealed class GreaterThanZeroValueAttribute : ValidationAttribute
+    internal sealed class GreaterThanZeroValueAttribute : ValidationAttribute
     {
         public override bool IsValid(object? value)
         {

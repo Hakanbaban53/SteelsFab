@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.RotatingCalipers
+namespace SteelsCAM.CadCam.Shared.RotatingCalipers
 {
-    public class CCOMBB
+    internal class CCOMBB
     {
         private List<UnitPoint>? list_0;
 

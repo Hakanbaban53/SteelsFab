@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -7,7 +8,6 @@ using System.Text;
 using System.Threading;
 using SteelsCAM.CadCam.Shared.DXFLibrary;
 using netDxf.Units;
-using SteelsCAM.CadCam;
 using Xunit;
 
 namespace SteelsCAM.Tests

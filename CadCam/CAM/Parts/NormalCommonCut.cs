@@ -5,7 +5,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 {
     [Serializable]
     [ProtoContract]
-    public class NormalCommonCut : CommonCutType
+    internal class NormalCommonCut : CommonCutType
     {
         public override object Clone()
         {

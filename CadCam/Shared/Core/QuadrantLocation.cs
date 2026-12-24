@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class QuadrantLocation(int int2, int int3)
+    internal class QuadrantLocation(int int2, int int3)
     {
         [field: CompilerGenerated]
         public string Key

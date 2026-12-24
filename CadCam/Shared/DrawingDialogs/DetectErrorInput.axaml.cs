@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Globalization;
 using Avalonia.Controls;
@@ -8,7 +9,7 @@ using Avalonia.Media;
 using SteelsCAM.Localization;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
     internal partial class DetectErrorInput : UserControl
     {

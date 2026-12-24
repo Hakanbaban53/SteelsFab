@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.RotatingCalipers
+namespace SteelsCAM.CadCam.Shared.RotatingCalipers
 {
-    public class OBBData
+    internal class OBBData
     {
         [field: CompilerGenerated]
         public List<UnitPoint> OBB

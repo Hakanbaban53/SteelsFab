@@ -1,6 +1,6 @@
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public interface ICommandParameter
+    internal interface ICommandParameter
     {
     }
 }

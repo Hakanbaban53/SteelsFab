@@ -1,13 +1,13 @@
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.ComponentModel;
-using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [TypeConverter(typeof(PropertyTypeConvertor))]
     [Description("Expand to see the Ellipse Parameters")]
-    public partial class EllipseParameter : IShapeParameter
+    internal partial class EllipseParameter : IShapeParameter
     {
         protected UnitPoint mPoint0;
 

@@ -1,10 +1,10 @@
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Globalization;
-using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static partial class TypeExtensions
+    internal static partial class TypeExtensions
     {
         public static bool IsNull(this double double1)
         {

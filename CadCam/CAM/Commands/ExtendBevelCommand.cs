@@ -1,15 +1,18 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Canvases;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Canvases;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxButtons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Commands
 {
-    public class ExtendBevelCommand : BaseCommand
+    internal class ExtendBevelCommand : BaseCommand
     {
         [field: CompilerGenerated]
         private CAMShapeTool? CamShape

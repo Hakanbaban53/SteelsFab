@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.CAM.Parts;
 using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.CAM.Nesting
 {
-    public class NestingShapeQuantity
+    internal class NestingShapeQuantity
     {
         [field: CompilerGenerated]
         public CAMShapeTool? Camshape

@@ -1,18 +1,23 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.CAM.Remnants;
+using SteelsCAM.CadCam.CAM.Rendering;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsCAM.CadCam.Shared.UndoRedo;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Runtime.Serialization;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.DrawingGeometry;
 using SteelsCAM.CadCam.CAM.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
     [Serializable]
-    public class ToolPath : Collection<LeadPoint>
+    internal class ToolPath : Collection<LeadPoint>
     {
         [NonSerialized]
         private CamCanvas? _parentCamCanvas;

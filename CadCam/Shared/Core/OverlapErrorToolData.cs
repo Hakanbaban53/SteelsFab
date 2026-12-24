@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class OverlapErrorToolData : ErrorToolData
+    internal class OverlapErrorToolData : ErrorToolData
     {
         [CompilerGenerated]
         private UnitPoint unitPoint_0;

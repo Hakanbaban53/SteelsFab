@@ -1,8 +1,10 @@
+using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsCAM.CadCam.Shared.Storage;
 using System.IO;
 using Avalonia.Media;
 using ProtoBuf;
-using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.Rendering;
 using Xunit;
 
 namespace SteelsCAM.Tests

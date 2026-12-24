@@ -1,17 +1,18 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using SteelsCAM.CadCam.Rendering;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.DrawingGeometry;
 using netDxf;
 using netDxf.Entities;
 using SteelsCAM.CadCam.Shared.DXFLibrary;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class RadiusSlotTool : IDrawObject
+    internal class RadiusSlotTool : IDrawObject
     {
         public override bool IsCloseShape => true;
 

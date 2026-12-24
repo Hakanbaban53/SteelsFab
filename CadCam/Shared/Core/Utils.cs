@@ -1,3 +1,6 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
@@ -10,13 +13,10 @@ using System.Text;
 using System.Threading.Tasks;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.DrawingGeometry;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static class Utils
+    internal static class Utils
     {
         public class PerimeterDetail
         {

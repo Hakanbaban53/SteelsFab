@@ -1,16 +1,18 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
     [Serializable]
     [ProtoContract]
-    public class MarkingShapeLeadPoint : LeadPoint
+    internal class MarkingShapeLeadPoint : LeadPoint
     {
         public MarkingShapeLeadPoint()
         {

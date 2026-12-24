@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<UserControl x:Class="SteelsCAM.CadCam.DrawingDialogs.UcStockSheetSaveDialog"
+<UserControl x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.UcStockSheetSaveDialog" x:ClassModifier="internal"
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="using:SteelsCAM.CadCam.DrawingDialogs"
-             xmlns:cad="using:SteelsCAM.CadCam" xmlns:icons="using:SteelsCAM.Appearance"
+             xmlns:local="using:SteelsCAM.CadCam.CAM.DrawingDialogs"
+             xmlns:cad="using:SteelsCAM.CadCam.CAM.Sheets" xmlns:icons="using:SteelsCAM.Appearance"
              x:DataType="cad:StockUsedSheetInfo" x:Name="frmMain" Loaded="OnFrmMainLoaded" SizeChanged="EditorSizeChanged"
              UseLayoutRounding="True">
   <UserControl.Styles>

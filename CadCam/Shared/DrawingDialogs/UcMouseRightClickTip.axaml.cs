@@ -1,10 +1,12 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.Shared.Canvases;
+using SteelsCAM.CadCam.Shared.Core;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using SteelsCAM.CadCam.Canvases;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class UcMouseRightClickTip : Window
+    internal partial class UcMouseRightClickTip : Window
     {
         public UcMouseRightClickTip()
         {

@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using Avalonia;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public static class DiameterDimensionHelper
+    internal static class DiameterDimensionHelper
     {
         public static List<IDrawObject> GetDimensionObjects(IDrawObject? idrawObject0, UnitPoint unitPoint0, CommonEnums.DimensionType dimensionType0)
         {

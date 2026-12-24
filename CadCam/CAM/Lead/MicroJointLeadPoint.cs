@@ -1,14 +1,17 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
     [Serializable]
     [ProtoContract]
-    public class MicroJointLeadPoint : LeadPoint
+    internal class MicroJointLeadPoint : LeadPoint
     {
         public MicroJointLeadPoint()
         {

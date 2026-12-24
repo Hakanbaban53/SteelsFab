@@ -1,6 +1,6 @@
-<base:PropertyDialogPanel x:Class="SteelsCAM.CadCam.DrawingDialogs.UcTextToolsInputDialog"
+<base:PropertyDialogPanel x:Class="SteelsCAM.CadCam.Shared.DrawingDialogs.UcTextToolsInputDialog" x:ClassModifier="internal"
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:base="using:SteelsCAM.CadCam.DrawingDialogs.Base"
+        xmlns:base="using:SteelsCAM.CadCam.Shared.DrawingDialogs.Base"
         Loaded="UcTextToolsInputDialog_Loaded" SizeChanged="UpdateTouchColumns"
         MinWidth="406" MaxWidth="560" x:CompileBindings="False">
   <base:PropertyDialogPanel.Styles>

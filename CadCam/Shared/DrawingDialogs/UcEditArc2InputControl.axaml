@@ -1,10 +1,10 @@
 <drawing:UcArc2InputControlBase xmlns="https://github.com/avaloniaui"
          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-         xmlns:drawing="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base"
-         xmlns:input="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls"
-         xmlns:converters="using:SteelsCAM.CadCam.Converters"
-         xmlns:panel="using:SteelsCAM.CadCam.DrawingDialogs"
-         x:Class="SteelsCAM.CadCam.DrawingDialogs.UcEditArc2InputControl" x:DataType="panel:UcEditArc2InputControl"
+         xmlns:drawing="using:SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base"
+         xmlns:input="using:SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls"
+         xmlns:converters="using:SteelsCAM.CadCam.Shared.Converters"
+         xmlns:panel="using:SteelsCAM.CadCam.Shared.DrawingDialogs"
+         x:Class="SteelsCAM.CadCam.Shared.DrawingDialogs.UcEditArc2InputControl" x:ClassModifier="internal" x:DataType="panel:UcEditArc2InputControl"
          ResourceName="UcArc2InputControl" Loaded="UcDrawingInputControlBase_Loaded">
   <drawing:UcArc2InputControlBase.Resources>
     <converters:DrawingInputLockConverter x:Key="drawingInputLockConverter" />

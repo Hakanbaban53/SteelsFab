@@ -1,12 +1,14 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public static class LeadSelectionHelper
+    internal static class LeadSelectionHelper
     {
         public static SelectedLeadPoint? GetLeadPoint(CamCanvas? wpfcamCanvas0, UnitPoint unitPoint0)
         {

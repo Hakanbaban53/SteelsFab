@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     public class CollisionStatus
     {

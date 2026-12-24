@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public interface ICanvasOwner
+    internal interface ICanvasOwner
     {
     }
 }

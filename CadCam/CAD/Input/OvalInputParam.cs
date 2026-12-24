@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.ComponentModel;
 
 namespace SteelsCAM.CadCam.CAD.Input
 {
-    public class OvalInputParam(OvalParameter ovalParam) : BaseInputParam<OvalParameter>(ovalParam), INotifyPropertyChanged
+    internal class OvalInputParam(OvalParameter ovalParam) : BaseInputParam<OvalParameter>(ovalParam), INotifyPropertyChanged
     {
         [LocalizedDisplayName("StartPoint", "-X")]
         [LocCategory("COORDINATES")]

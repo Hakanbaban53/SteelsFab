@@ -3,9 +3,9 @@ using System.Resources;
 using System.Threading;
 using SteelsCAM.CommonResources;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public sealed class LocCategoryAttribute(string string0) : CategoryAttribute(string0)
+    internal sealed class LocCategoryAttribute(string string0) : CategoryAttribute(string0)
     {
         protected override string GetLocalizedString(string value)
         {

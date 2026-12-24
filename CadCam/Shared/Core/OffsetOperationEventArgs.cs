@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class OffsetOperationEventArgs : CanvasOperationArgs
+    internal class OffsetOperationEventArgs : CanvasOperationArgs
     {
         [field: CompilerGenerated]
         public OffsetOperationData Data

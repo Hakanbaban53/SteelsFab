@@ -1,8 +1,10 @@
-using SteelsCAM.CadCam.Rendering;
 
-namespace SteelsCAM.CadCam
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Rendering;
+
+namespace SteelsCAM.CadCam.CAM.Rendering
 {
-    public class CamLayerFactory : ILayerFactory
+    internal class CamLayerFactory : ILayerFactory
     {
         public LayerGeometryBase CreateLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer)
         {

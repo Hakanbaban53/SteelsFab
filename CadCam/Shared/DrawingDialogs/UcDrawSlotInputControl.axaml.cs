@@ -1,13 +1,14 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
 using System.Diagnostics;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using System;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class UcDrawSlotInputControl : UcDrawingInputControlBase
+    internal partial class UcDrawSlotInputControl : UcDrawingInputControlBase
     {
         private UnitPointProperty? unitPointProperty_0;
 

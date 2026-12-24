@@ -1,6 +1,8 @@
+using SteelsCAM.CadCam.Shared.Core;
+
 namespace SteelsCAM.CadCam.CAM.Commands
 {
-    public class PossibleConnectionObject(IDrawObject idrawObject0, UnitPoint unitPoint0)
+    internal class PossibleConnectionObject(IDrawObject idrawObject0, UnitPoint unitPoint0)
     {
         public IDrawObject DrawObject { get; set; } = idrawObject0;
 

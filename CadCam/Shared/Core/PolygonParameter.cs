@@ -4,13 +4,13 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [Description("Expand to see the Polygon Parameters")]
     [ProtoContract(SkipConstructor = true)]
     [TypeConverter(typeof(PropertyTypeConvertor))]
-    public class PolygonParameter : IShapeParameter
+    internal class PolygonParameter : IShapeParameter
     {
         // Empty lists are not stored, and loading skips the field initializers.
         [OnDeserialized]

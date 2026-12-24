@@ -1,3 +1,7 @@
+using SteelsCAM.CadCam.Shared.DrawingDialogs;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
+using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using SteelsCAM.Data;
 using RectangleF = System.Drawing.RectangleF;
 using Vector2 = System.Numerics.Vector2;
@@ -11,10 +15,6 @@ using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.DrawingDialogs;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 using Bitmap = Avalonia.Media.Imaging.Bitmap;
 using Point = Avalonia.Point;
 using Avalonia.Media;
@@ -22,9 +22,9 @@ using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.CadCam.CAD.Commands;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Rendering
+namespace SteelsCAM.CadCam.CAD.Canvases
 {
-    public partial class CadCanvasControl : DrawingCanvasControl
+    internal partial class CadCanvasControl : DrawingCanvasControl
     {
         private readonly Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> dictionary_0 = [];
 

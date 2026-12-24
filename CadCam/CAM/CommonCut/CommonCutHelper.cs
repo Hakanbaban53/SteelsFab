@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.CommonCut
 {
-    public static class CommonCutHelper
+    internal static class CommonCutHelper
     {
         public static bool HasCommonCut(CloseShapeTool? closeShapeTool0)
         {

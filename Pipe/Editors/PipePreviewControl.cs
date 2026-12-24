@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Numerics;
@@ -12,7 +13,6 @@ using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Avalonia.Styling;
 using SteelsCAM.Appearance;
-using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using RasterColor = System.Drawing.Color;
 

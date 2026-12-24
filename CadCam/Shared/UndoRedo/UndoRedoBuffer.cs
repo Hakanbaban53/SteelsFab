@@ -1,14 +1,15 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.UndoRedo
+namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
     [Serializable]
     [ProtoContract]
-    public class UndoRedoBuffer : INotifyPropertyChanged
+    internal class UndoRedoBuffer : INotifyPropertyChanged
     {
         [ProtoMember(1)]
         private bool _canCapture = true;

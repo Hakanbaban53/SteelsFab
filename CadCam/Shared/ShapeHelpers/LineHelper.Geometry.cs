@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public static partial class LineHelper
+    internal static partial class LineHelper
     {
         public static double LineAngle(UnitPoint unitPoint0, UnitPoint unitPoint1)
         {

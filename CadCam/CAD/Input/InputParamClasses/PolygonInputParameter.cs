@@ -1,10 +1,11 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
-using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
 {
-    public class PolygonInputParameter : ShapeEditInputParameters
+    internal class PolygonInputParameter : ShapeEditInputParameters
     {
         private int _sides = 6;
 

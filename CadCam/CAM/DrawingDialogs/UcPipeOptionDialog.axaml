@@ -1,8 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:input="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls"
+             xmlns:input="using:SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls"
              xmlns:icons="using:SteelsCAM.Appearance"
-             x:Class="SteelsCAM.CadCam.DrawingDialogs.UcPipeOptionDialog"
+             x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.UcPipeOptionDialog" x:ClassModifier="internal"
              x:CompileBindings="False" Loaded="Window_Loaded">
   <UserControl.Styles>
     <Style Selector="TextBlock.pipe-setting-label">

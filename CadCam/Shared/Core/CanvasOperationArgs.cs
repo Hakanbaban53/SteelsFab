@@ -1,8 +1,8 @@
 using System;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class CanvasOperationArgs : EventArgs
+    internal class CanvasOperationArgs : EventArgs
     {
     }
 }

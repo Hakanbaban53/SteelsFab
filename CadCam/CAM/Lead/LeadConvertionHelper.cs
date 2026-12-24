@@ -1,11 +1,14 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Toolpaths;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Linq;
-using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.CAM.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public static class LeadConvertionHelper
+    internal static class LeadConvertionHelper
     {
         public static bool ConvertLead(LeadPoint leadPoint0, IDrawObject idrawObject0, bool bool0)
         {

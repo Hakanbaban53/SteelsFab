@@ -1,8 +1,9 @@
-using SteelsCAM.DrawingGeometry;
 
-namespace SteelsCAM.CadCam
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public interface ISnapPoint
+    internal interface ISnapPoint
     {
         IDrawObject? Owner { get; }
 

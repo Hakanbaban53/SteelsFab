@@ -1,12 +1,13 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using ProtoBuf;
 using SteelsCAM.CadCam.CAD.Commands;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Remnants
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class RemnantTextInputParam
+    internal class RemnantTextInputParam
     {
         [ProtoMember(1)]
         private string? _markingText;

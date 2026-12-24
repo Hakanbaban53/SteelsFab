@@ -1,13 +1,16 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Toolpaths;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam.CAM.Commands
 {
-    public static class MicroJointHelper
+    internal static class MicroJointHelper
     {
 
         private const double double_0 = 0.01;

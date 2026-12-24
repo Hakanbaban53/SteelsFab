@@ -1,10 +1,10 @@
+using SteelsCAM.CadCam.Shared.Rendering;
 using Avalonia;
 using Avalonia.Media;
-using SteelsCAM.CadCam.Rendering;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class DimensionLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer) : LayerGeometryBase(target, canvas, layer)
+    internal class DimensionLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer) : LayerGeometryBase(target, canvas, layer)
     {
         private readonly GeometryGroup lines = new();
         private readonly GeometryGroup lettering = new() { FillRule = FillRule.EvenOdd };

@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public enum MarkingOptions
+    internal enum MarkingOptions
     {
         MarkDrillingPoint,
         PierceDrillingPoint,

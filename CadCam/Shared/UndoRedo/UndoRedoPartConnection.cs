@@ -1,13 +1,15 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
-using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.UndoRedo
+namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoPartConnection(CAMShapeTool camshapeTool0, CAMShapeTool camshapeTool1, CAMShapeTool camshapeTool2, Dictionary<string, UndoRedoPartConnectionData>? dictionary0) : IUndoRedoBase
+    internal class UndoRedoPartConnection(CAMShapeTool camshapeTool0, CAMShapeTool camshapeTool1, CAMShapeTool camshapeTool2, Dictionary<string, UndoRedoPartConnectionData>? dictionary0) : IUndoRedoBase
     {
         [ProtoMember(1, AsReference = true)]
         private readonly CAMShapeTool _shape1 = camshapeTool0;

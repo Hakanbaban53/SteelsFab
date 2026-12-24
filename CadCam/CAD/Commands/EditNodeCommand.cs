@@ -1,10 +1,11 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.UndoRedo;
 using System.Collections.Generic;
-using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAD.Commands
 {
-    public class EditNodeCommand : BaseCommand
+    internal class EditNodeCommand : BaseCommand
     {
         private UnitPoint unitPoint_1 = UnitPoint.Empty;
 

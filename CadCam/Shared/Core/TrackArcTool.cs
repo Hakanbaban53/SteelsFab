@@ -1,17 +1,16 @@
+using SteelsCAM.CadCam.CAD.Canvases;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using SteelsCAM.CadCam.Rendering;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.DrawingGeometry;
-using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
-    public partial class TrackArcTool : ArcTool
+    internal partial class TrackArcTool : ArcTool
     {
         public TrackArcTool(ArcParameter arcParameter0)
         {

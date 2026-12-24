@@ -1,9 +1,9 @@
 using System;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class ExtraTime
+    internal class ExtraTime
     {
         [field: CompilerGenerated]
         public TimeSpan NotCutEdgesCuttingTime

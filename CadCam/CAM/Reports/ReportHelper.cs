@@ -1,3 +1,11 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Nesting;
+using SteelsCAM.CadCam.CAM.Remnants;
+using SteelsCAM.CadCam.Shared.Canvases;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
@@ -13,18 +21,13 @@ using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.CAMHelper;
-using SteelsCAM.CadCam.Command;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CommonResources;
 using SteelsCAM.Data;
-using SteelsCAM.DrawingGeometry;
 using Avalonia.Media.Imaging;
 
 namespace SteelsCAM.CadCam.CAM.Reports
 {
-    public static class ReportHelper
+    internal static class ReportHelper
     {
         internal static NumberFormatInfo GetReportCurrencyFormat(string cultureName)
         {

@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Sheets
 {
     [Serializable]
     [ProtoContract]
-    public class SheetMargins
+    internal class SheetMargins
     {
         [LocalizedDescription("ENTER_TOP_MARGIN")]
         [LocalizedDisplayName("Top")]

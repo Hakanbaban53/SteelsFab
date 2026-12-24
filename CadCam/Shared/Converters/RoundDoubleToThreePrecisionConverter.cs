@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Globalization;
 using Avalonia.Data;
 using Avalonia.Data.Converters;
 
-namespace SteelsCAM.CadCam.Converters
+namespace SteelsCAM.CadCam.Shared.Converters
 {
-    public class RoundDoubleToThreePrecisionConverter : IValueConverter
+    internal class RoundDoubleToThreePrecisionConverter : IValueConverter
     {
         public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {

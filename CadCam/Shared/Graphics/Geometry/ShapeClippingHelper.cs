@@ -1,3 +1,5 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,12 +10,10 @@ using NetTopologySuite.Geometries.Prepared;
 using AffineTransformation = NetTopologySuite.Geometries.Utilities.AffineTransformation;
 using NetTopologySuite.Operation.Polygonize;
 using SkiaSharp;
-using SteelsCAM.CadCam.ShapeHelpers;
-using Geometry = Avalonia.Media.Geometry;
 using Region = NetTopologySuite.Geometries.Geometry;
 using NtsLocation = NetTopologySuite.Geometries.Location;
 
-namespace SteelsCAM.CadCam.CAMHelper
+namespace SteelsCAM.CadCam.Shared.Graphics.Geometry
 {
     internal enum ContourRelation
     {
@@ -178,10 +178,10 @@ namespace SteelsCAM.CadCam.CAMHelper
             return remainder is { IsEmpty: false };
         }
 
-        internal static Geometry ToGeometry(SKPath path)
+        internal static Avalonia.Media.Geometry ToGeometry(SKPath path)
         {
             return path.IsEmpty ? new StreamGeometry() :
-                Geometry.Parse((path.FillType == SKPathFillType.EvenOdd ? "F0 " : "F1 ") + path.ToSvgPathData());
+                Avalonia.Media.Geometry.Parse((path.FillType == SKPathFillType.EvenOdd ? "F0 " : "F1 ") + path.ToSvgPathData());
         }
 
         internal static List<List<UnitPoint>> GetStockContours(SKPath path, double scale = 1)

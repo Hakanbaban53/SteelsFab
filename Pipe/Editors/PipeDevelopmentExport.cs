@@ -1,9 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.IO;
 using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.VisualTree;
-using SteelsCAM.CadCam;
 
 namespace SteelsCAM.Pipe
 {

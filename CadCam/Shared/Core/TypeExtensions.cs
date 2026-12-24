@@ -1,3 +1,7 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Connections;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
@@ -8,12 +12,10 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static partial class TypeExtensions
+    internal static partial class TypeExtensions
     {
 
         public static List<T> ToListExtended<T>(this T[] gparam0)

@@ -1,11 +1,11 @@
 using System;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract]
-    public class ChamferInputValues
+    internal class ChamferInputValues
     {
         [ProtoMember(1)]
         [NonZeroPositiveDoubleIndicator]

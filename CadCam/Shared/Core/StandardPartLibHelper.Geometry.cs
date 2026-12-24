@@ -1,13 +1,13 @@
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public partial class StandardPartLibHelper
+    internal partial class StandardPartLibHelper
     {
         internal readonly struct PartContour(CommonEnums.eShape kind, UnitPoint[] points,
             double radius = 0, double startAngle = 0, double endAngle = 0)

@@ -1,12 +1,15 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.DrawingGeometry;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public partial class RectangleHelper
+    internal partial class RectangleHelper
     {
         public static RectangleLight GetBoundingRectangleLight(IReadOnlyList<IDrawObject> list0)
         {

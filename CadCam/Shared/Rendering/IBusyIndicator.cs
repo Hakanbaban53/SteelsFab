@@ -1,8 +1,8 @@
 using System;
 
-namespace SteelsCAM.CadCam.Rendering
+namespace SteelsCAM.CadCam.Shared.Rendering
 {
-    public interface IBusyIndicator
+    internal interface IBusyIndicator
     {
         bool IsBusy { get; set; }
 

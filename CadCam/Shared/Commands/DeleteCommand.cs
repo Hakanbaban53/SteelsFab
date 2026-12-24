@@ -1,16 +1,18 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.Canvases;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxButtons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public class DeleteCommand : BaseCommand
+    internal class DeleteCommand : BaseCommand
     {
 
         private EventHandler? eventHandler_0;

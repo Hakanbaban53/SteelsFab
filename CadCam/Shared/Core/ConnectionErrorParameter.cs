@@ -1,7 +1,8 @@
+using SteelsCAM.CadCam.CAM.Connections;
 using System.Diagnostics;
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class ConnectionErrorParameter : ContourErrorParameter
+    internal class ConnectionErrorParameter : ContourErrorParameter
     {
         public CommonEnums.DisConnectedPoint DisConnectedPointType { get; set; }
 

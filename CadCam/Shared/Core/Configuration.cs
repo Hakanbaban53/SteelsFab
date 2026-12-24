@@ -1,18 +1,23 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Commands;
+using SteelsCAM.CadCam.CAM.Lead;
+using SteelsCAM.CadCam.CAM.Nesting;
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsCAM.CadCam.Shared.Storage;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
 using System.Runtime.Serialization;
-using SteelsCAM.CadCam.Command;
-using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.Data;
 using SteelsCAM.Data.Storage;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public sealed partial class Configuration
+    internal sealed partial class Configuration
     {
         public enum ConfigurationType
         {
@@ -47,19 +52,19 @@ namespace SteelsCAM.CadCam
         private static string strCamConfigurationFileName = string.Empty;
 
         [ProtoMember(24, IsRequired = true)]
-        private double mSheetTopMargin = CAM.Sheets.SheetInfo.DefaultMargin;
+        private double mSheetTopMargin = SheetInfo.DefaultMargin;
 
         [ProtoMember(25, IsRequired = true)]
-        private double mSheetLeftMargin = CAM.Sheets.SheetInfo.DefaultMargin;
+        private double mSheetLeftMargin = SheetInfo.DefaultMargin;
 
         [ProtoMember(26, IsRequired = true)]
-        private double mSheetBottomMargin = CAM.Sheets.SheetInfo.DefaultMargin;
+        private double mSheetBottomMargin = SheetInfo.DefaultMargin;
 
         [ProtoMember(27, IsRequired = true)]
-        private double mSheetRightMargin = CAM.Sheets.SheetInfo.DefaultMargin;
+        private double mSheetRightMargin = SheetInfo.DefaultMargin;
 
         [ProtoMember(30, IsRequired = true)]
-        private double mDistanceBetweenShapes = CAM.Sheets.SheetInfo.DefaultPartSpacing;
+        private double mDistanceBetweenShapes = SheetInfo.DefaultPartSpacing;
 
         [ProtoMember(32)]
         private double mLeadInOutThickness = 1.0;

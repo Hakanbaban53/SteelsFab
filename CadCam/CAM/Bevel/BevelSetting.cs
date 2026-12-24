@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Bevel
 {
     [Serializable]
     [ProtoContract]
-    public class BevelSetting
+    internal class BevelSetting
     {
         [ProtoMember(1)]
         private double _WorkDistance = 3.0;

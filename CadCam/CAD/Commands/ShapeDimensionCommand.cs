@@ -1,13 +1,14 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAD.Commands
 {
-    public class ShapeDimensionCommand : BaseCommand
+    internal class ShapeDimensionCommand : BaseCommand
     {
         public interface IDrawObjDimension
         {

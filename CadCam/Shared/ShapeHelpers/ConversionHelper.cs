@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public static class ConversionHelper
+    internal static class ConversionHelper
     {
         public static double RadiansToDegrees(double double0)
         {

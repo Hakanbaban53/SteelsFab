@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Remnants
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class RemnantParameter(UnitPoint[] points) : IShapeParameter
+    internal class RemnantParameter(UnitPoint[] points) : IShapeParameter
     {
         [ProtoMember(1, AsReference = true)]
         private PolyLineTool mRemnant = PolyLineTool.GetPolyLine(new PolyLineParameter(points));

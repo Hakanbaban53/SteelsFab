@@ -1,14 +1,15 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.UndoRedo
+namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoOperationMode(List<IDrawObject> list0, List<CommonEnums.eOperationMode> list1) : IUndoRedoBase
+    internal class UndoRedoOperationMode(List<IDrawObject> list0, List<CommonEnums.eOperationMode> list1) : IUndoRedoBase
     {
         [ProtoMember(1, AsReference = true)]
         private readonly List<IDrawObject> _DrawingObjects = list0;

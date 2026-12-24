@@ -1,6 +1,7 @@
+using SteelsCAM.CadCam.Shared.Core;
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
     internal partial class FrmDeleteBevelInputDialog : Window
     {

@@ -1,16 +1,17 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsCAM.CadCam.Shared.UndoRedo;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.UndoRedo;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxButtons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAD.Commands
 {
-    public class RoundCornerCommand : BaseCommand
+    internal class RoundCornerCommand : BaseCommand
     {
         private RoundCornerLinesInputValues? roundCornerLinesInputValues_0;
 

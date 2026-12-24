@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam.CAM.ImportExport
 {
-    public sealed class EssiSimulationJob
+    internal sealed class EssiSimulationJob
     {
         private readonly List<EssiSimulationContour> contours = [];
 
@@ -185,7 +186,7 @@ namespace SteelsCAM.CadCam.CAM.ImportExport
         }
     }
 
-    public sealed class EssiSimulationContour
+    internal sealed class EssiSimulationContour
     {
         private readonly List<EssiSimulationMove> moves = [];
 
@@ -217,7 +218,7 @@ namespace SteelsCAM.CadCam.CAM.ImportExport
         }
     }
 
-    public readonly struct EssiSimulationMove : IEquatable<EssiSimulationMove>
+    internal readonly struct EssiSimulationMove : IEquatable<EssiSimulationMove>
     {
         internal EssiSimulationMove(UnitPoint start, UnitPoint end, UnitPoint? center, bool counterClockwise,
             UnitPoint bevel, int line, int? feedOverride = null)

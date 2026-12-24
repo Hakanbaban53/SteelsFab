@@ -1,8 +1,10 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
-using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.DrawingGeometry;
 using Xunit;
 
 namespace SteelsCAM.Tests

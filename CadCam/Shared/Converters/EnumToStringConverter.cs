@@ -2,9 +2,9 @@ using System;
 using System.Globalization;
 using Avalonia.Data.Converters;
 
-namespace SteelsCAM.CadCam.Converters
+namespace SteelsCAM.CadCam.Shared.Converters
 {
-    public class EnumToStringConverter : IValueConverter
+    internal class EnumToStringConverter : IValueConverter
     {
         public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {

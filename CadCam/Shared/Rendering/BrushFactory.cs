@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam.Rendering
+namespace SteelsCAM.CadCam.Shared.Rendering
 {
-    public class BrushFactory
+    internal class BrushFactory
     {
     }
 }

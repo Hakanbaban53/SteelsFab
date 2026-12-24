@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using SteelsCAM.CadCam;
 using Xunit;
 using SteelsCAM.CadCam.Shared.Core;
 

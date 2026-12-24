@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public class LeadValues
+    internal class LeadValues
     {
         [field: CompilerGenerated]
         public double InnerLeadInAngle

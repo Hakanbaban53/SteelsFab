@@ -1,6 +1,6 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam;
 
 internal class Class1335(CloseShapeTool closeShapeTool_1)
 {

@@ -1,3 +1,6 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -6,11 +9,11 @@ using netDxf.Entities;
 using SteelsCAM.CadCam.Shared.DXFLibrary;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Lead
 {
     [Serializable]
     [ProtoContract]
-    public class CuttingTool : IDrawObject
+    internal class CuttingTool : IDrawObject
     {
         [ProtoMember(1)]
         private bool mIsValidCuttingToolShape = true;
@@ -122,9 +125,9 @@ namespace SteelsCAM.CadCam
             return "Cutting tool shape.";
         }
 
-        public override DrawingGeometry.RectangleF GetRectangle()
+        public override SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF GetRectangle()
         {
-            DrawingGeometry.RectangleF boundingRectWOThreshold = GetBoundingRectWOThreshold();
+            SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectWOThreshold = GetBoundingRectWOThreshold();
             boundingRectWOThreshold.Inflate(2.0, 2.0);
             return boundingRectWOThreshold;
         }
@@ -174,7 +177,7 @@ namespace SteelsCAM.CadCam
             throw new NotSupportedException("The method or operation is not supported.");
         }
 
-        public override DrawingGeometry.RectangleF GetBoundingRectWOThreshold()
+        public override SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF GetBoundingRectWOThreshold()
         {
             return ScreenUtils.GetRect(CuttingToolParam.CAMShape.GetPolylinePoints(isAllPoints: true));
         }

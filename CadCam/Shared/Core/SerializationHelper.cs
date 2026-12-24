@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using System.Xml;
 using SteelsCAM.Data;
 using System;
@@ -9,9 +10,9 @@ using ProtoBuf;
 // Keep the binary fallback for drawings saved before the protobuf format was introduced.
 #pragma warning disable SYSLIB0011
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static class SerializationHelper
+    internal static class SerializationHelper
     {
 
         public static bool ProtoSerialize<T>(T gparam0, string string0)

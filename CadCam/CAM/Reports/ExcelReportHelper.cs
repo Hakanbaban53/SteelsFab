@@ -1,3 +1,6 @@
+using SteelsCAM.CadCam.CAM.Commands;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -7,7 +10,6 @@ using System.Linq;
 using System.Resources;
 using System.Text;
 using System.Xml;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.CommonResources;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Drawing;

@@ -1,3 +1,9 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Nesting;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.CAM.Toolpaths;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
@@ -5,14 +11,12 @@ using System.Linq;
 using System.Threading;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Commands;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Canvases;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxButtons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public class MirrorCommand(CommonEnums.eFlipType eFlipType1) : BaseCommand
+    internal class MirrorCommand(CommonEnums.eFlipType eFlipType1) : BaseCommand
     {
         private EventHandler? eventHandler_0;
 

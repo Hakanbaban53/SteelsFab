@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.CAM.Commands
 {
-    public class BevelOffsetInput
+    internal class BevelOffsetInput
     {
         [field: CompilerGenerated]
         public double TopAngle

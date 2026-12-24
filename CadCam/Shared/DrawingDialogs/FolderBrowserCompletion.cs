@@ -3,9 +3,9 @@ using System.IO;
 using System.Linq;
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class UcDesktopFolderBrowser
+    internal partial class UcDesktopFolderBrowser
     {
         private void FolderPath_Populating(object sender, PopulatingEventArgs e)
         {

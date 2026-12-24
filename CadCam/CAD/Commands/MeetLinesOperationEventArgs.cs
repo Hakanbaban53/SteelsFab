@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.CAD.Commands
 {
-    public class MeetLinesOperationEventArgs : CanvasOperationArgs
+    internal class MeetLinesOperationEventArgs : CanvasOperationArgs
     {
         [field: CompilerGenerated]
         public MeetLinesOperationData Data

@@ -1,10 +1,11 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using System;
 using System.Collections.Generic;
-using SteelsCAM.DrawingGeometry;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public partial class PointHelper
+    internal partial class PointHelper
     {
 
         public static UnitPoint GetRotatedPoint(UnitPoint unitPoint0, UnitPoint unitPoint1, double double0)

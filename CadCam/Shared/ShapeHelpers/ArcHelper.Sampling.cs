@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public partial class ArcHelper
+    internal partial class ArcHelper
     {
         internal static UnitPoint[] SampleCurve(UnitPoint center, double radius, UnitPoint start, UnitPoint end,
             double num, double num2, double sweep, bool clockwise, int int_0)

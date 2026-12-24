@@ -4,9 +4,9 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Styling;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public sealed class BevelPiercingPreview : Control
+    internal sealed class BevelPiercingPreview : Control
     {
         private static readonly Geometry MultipleApproaches = StreamGeometry.Parse(
             "M 4,32 H 27 M 245,32 H 266 M 268,110 H 245 M 27,110 H 6 M 245,4 V 16 M 27,126 V 139");

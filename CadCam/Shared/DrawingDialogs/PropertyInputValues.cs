@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.ComponentModel;
 using System.Globalization;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
     internal static class PropertyInputValues
     {

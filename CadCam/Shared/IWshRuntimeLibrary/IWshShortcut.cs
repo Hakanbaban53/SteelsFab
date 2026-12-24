@@ -2,14 +2,14 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-namespace IWshRuntimeLibrary
+namespace SteelsCAM.CadCam.Shared.IWshRuntimeLibrary
 {
     [ComImport]
     [TypeIdentifier]
     [Guid("F935DC23-1CF0-11D0-ADB9-00C04FD58A0B")]
     [CompilerGenerated]
     [DefaultMember("FullName")]
-    public interface IWshShortcut
+    internal interface IWshShortcut
     {
         void VtblGap110();
 

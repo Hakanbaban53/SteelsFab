@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace SteelsCAM.CadCam.RotatingCalipers
+namespace SteelsCAM.CadCam.Shared.RotatingCalipers
 {
-    public partial class CCOMBBGenerator
+    internal partial class CCOMBBGenerator
     {
         public static OBBData? CreateOrientedBoundingBox(IReadOnlyList<IDrawObject> list0)
         {

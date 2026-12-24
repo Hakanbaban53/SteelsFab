@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Bevel
 {
     [Serializable]
     [ProtoContract]
-    public abstract class IBevel
+    internal abstract class IBevel
     {
         [LocCategory("Top Bevel")]
         [ProtoMember(1)]

@@ -1,13 +1,14 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.UndoRedo
+namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
     [Serializable]
     [ProtoContract]
-    public class UndoRedoBunch : IUndoRedoBase
+    internal class UndoRedoBunch : IUndoRedoBase
     {
 
         [ProtoMember(1, AsReference = true)]

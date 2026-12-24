@@ -1,6 +1,6 @@
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public enum ToolPathType
+    internal enum ToolPathType
     {
         Top,
         Side,

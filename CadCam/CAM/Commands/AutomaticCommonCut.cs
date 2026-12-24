@@ -1,16 +1,17 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Commands
 {
-    public class AutomaticCommonCut : BaseCommand
+    internal class AutomaticCommonCut : BaseCommand
     {
         private List<CommonCutType>? commonCutTypes;
 

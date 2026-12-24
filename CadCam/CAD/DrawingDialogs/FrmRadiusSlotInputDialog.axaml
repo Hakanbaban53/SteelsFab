@@ -1,4 +1,4 @@
-<Window x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmRadiusSlotInputDialog"
+<Window x:Class="SteelsCAM.CadCam.CAD.DrawingDialogs.FrmRadiusSlotInputDialog" x:ClassModifier="internal"
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         WindowStartupLocation="CenterOwner" CanResize="False" ShowInTaskbar="False"
         Width="810" SizeToContent="Height" Classes="fit-work-area"

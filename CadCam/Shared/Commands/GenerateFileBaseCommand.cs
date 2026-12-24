@@ -1,15 +1,16 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Commands;
+using SteelsCAM.CadCam.Shared.Core;
 using System.Diagnostics;
 using System;
 using System.Globalization;
 using System.IO;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.Command;
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public abstract class GenerateFileBaseCommand : BaseCommand
+    internal abstract class GenerateFileBaseCommand : BaseCommand
     {
 
         private Func<CamCanvas, CommonEnums.FileExtension, SheetInfo, string>? func_0;

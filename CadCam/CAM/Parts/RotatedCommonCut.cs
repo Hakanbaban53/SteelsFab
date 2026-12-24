@@ -1,12 +1,13 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
-using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Parts
 {
     [Serializable]
     [ProtoContract]
-    public class RotatedCommonCut : CommonCutType
+    internal class RotatedCommonCut : CommonCutType
     {
         [ProtoMember(1)]
         public double Angle { get; set; }

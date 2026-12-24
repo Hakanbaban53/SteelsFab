@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 using nkast.Aether.Physics2D.Common;
 using nkast.Aether.Physics2D.Common.PolygonManipulation;
 using Vector2 = nkast.Aether.Physics2D.Common.Vector2;
 
-namespace SteelsCAM.CadCam.CAMHelper
+namespace SteelsCAM.CadCam.Shared.Graphics.Geometry
 {
-    public static class FPSimplifyHelper
+    internal static class FPSimplifyHelper
     {
         public static List<PolyLineTool> Simplify(IReadOnlyList<PolyLineTool> list0, float float0)
         {

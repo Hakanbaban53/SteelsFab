@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -8,9 +9,9 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.VisualTree;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class UcFileExplorer : UserControl
+    internal partial class UcFileExplorer : UserControl
     {
         public delegate void delOnFileDoubleClick();
 

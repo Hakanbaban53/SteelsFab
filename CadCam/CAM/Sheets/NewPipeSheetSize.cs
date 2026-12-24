@@ -1,10 +1,11 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using System;
 using System.Runtime.CompilerServices;
-using SteelsCAM.DrawingGeometry;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Sheets
 {
-    public class NewPipeSheetSize
+    internal class NewPipeSheetSize
     {
         private double Height => Diameter * Math.PI;
 

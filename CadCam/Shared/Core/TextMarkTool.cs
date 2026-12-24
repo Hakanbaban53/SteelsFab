@@ -1,18 +1,19 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
 using SteelsCAM.CadCam.Shared.DXFLibrary;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class TextMarkTool : IDrawObject
+    internal class TextMarkTool : IDrawObject
     {
         public TextMarkParameters TextMarkToolParam => (TextMarkParameters)ShapeParam;
 

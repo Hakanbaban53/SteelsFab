@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -16,7 +17,6 @@ using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using SteelsCAM.Appearance;
-using SteelsCAM.CadCam;
 using SteelsCAM.Localization;
 using static SteelsCAM.Pipe.PipeEditorText;
 

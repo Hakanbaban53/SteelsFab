@@ -4,9 +4,9 @@ using Avalonia.Controls;
 using SteelsCAM.Data.Storage;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class DisplaySettings : UserControl
+    internal partial class DisplaySettings : UserControl
     {
         public DisplaySettings()
         {

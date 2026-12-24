@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public static partial class ShapeHelper
+    internal static partial class ShapeHelper
     {
         public static double GetConvertedSimulationKerf(double kerf, CommonEnums.eMeasurementUnit unit)
         {

@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.IO;
 using System.IO.Compression;
@@ -8,7 +9,6 @@ using Avalonia;
 using Avalonia.Media;
 using Avalonia.Skia;
 using SkiaSharp;
-using SteelsCAM.CadCam;
 using SteelsCAM.Printing.Paginators;
 using SteelsCAM.Printing.Utils;
 using Xunit;

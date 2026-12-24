@@ -1,8 +1,7 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 using System.Reflection;
-using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.DrawingGeometry;
 using Xunit;
 
 namespace SteelsCAM.Tests

@@ -1,15 +1,16 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Rendering;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Media;
-using SteelsCAM.CadCam.Rendering;
-using static SteelsCAM.CadCam.CanvasContour;
+using static SteelsCAM.CadCam.Shared.Core.CanvasContour;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Rendering
 {
-    public class ToolPathGeometryDrawingObjects
+    internal class ToolPathGeometryDrawingObjects
     {
         [CompilerGenerated]
         private IReadOnlyList<IDrawObject> list_0;

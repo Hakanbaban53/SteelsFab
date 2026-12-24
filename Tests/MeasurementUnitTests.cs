@@ -1,6 +1,6 @@
-using SteelsCAM.CadCam.ShapeHelpers;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using Xunit;
-using Unit = SteelsCAM.CadCam.CommonEnums.eMeasurementUnit;
+using Unit = SteelsCAM.CadCam.Shared.Core.CommonEnums.eMeasurementUnit;
 
 namespace SteelsCAM.Tests
 {

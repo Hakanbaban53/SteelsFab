@@ -1,12 +1,12 @@
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.DrawingGeometry;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class Quadrant
+    internal class Quadrant
     {
 
         private UnitPoint unitPoint_0;

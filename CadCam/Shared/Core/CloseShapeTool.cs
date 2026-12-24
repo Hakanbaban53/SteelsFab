@@ -1,3 +1,11 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.ImportExport;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.CAM.Toolpaths;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.ImportExport;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
@@ -7,10 +15,6 @@ using System.Linq;
 using System.Runtime.Serialization;
 using System.Threading;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.CAMHelper;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
 using SteelsCAM.CadCam.Shared.DXFLibrary;
 using ProtoBuf;
@@ -18,10 +22,10 @@ using NetTopologySuite.Geometries.Utilities;
 using ContourRegion = NetTopologySuite.Geometries.Geometry;
 using SteelsCAM.CadCam.CAM.Commands;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
-    public partial class CloseShapeTool : IDrawObject
+    internal partial class CloseShapeTool : IDrawObject
     {
         public enum RayCastScanType
         {

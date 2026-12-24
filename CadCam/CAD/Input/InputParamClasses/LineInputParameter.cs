@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Collections.Generic;
-using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
 {
-    public class LineInputParameter : ShapeEditInputParameters
+    internal class LineInputParameter : ShapeEditInputParameters
     {
         private double _length;
 

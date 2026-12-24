@@ -1,12 +1,13 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.UndoRedo;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.DrawingGeometry;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public abstract class IModel
+    internal abstract class IModel
     {
         private ICanvasLayer? activeLayer;
 

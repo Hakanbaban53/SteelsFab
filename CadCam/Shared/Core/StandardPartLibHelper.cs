@@ -6,9 +6,9 @@ using System.Linq;
 using SteelsCAM.Data;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static partial class StandardPartLibHelper
+    internal static partial class StandardPartLibHelper
     {
         public static readonly string Stdpartpath = ApplicationPaths.StandardPartsDirectory;
 

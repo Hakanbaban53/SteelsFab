@@ -1,13 +1,16 @@
+using SteelsCAM.CadCam.CAM.Nesting;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Canvases;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.CAM.Commands
 {
-    public static class CommonCutGuideHelper
+    internal static class CommonCutGuideHelper
     {
         private sealed record GuideIntersection(CAMShapeTool Part, IDrawObject Edge, double Distance);
 

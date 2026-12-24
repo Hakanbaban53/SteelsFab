@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static class ApplicationInfo
+    internal static class ApplicationInfo
     {
         public static CommonEnums.eApplicationMode ApplicationMode { get; set; }
 

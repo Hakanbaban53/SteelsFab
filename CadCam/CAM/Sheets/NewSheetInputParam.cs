@@ -1,3 +1,9 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -6,15 +12,11 @@ using System.Runtime.CompilerServices;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
-using SteelsCAM.CadCam.Rendering;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.DrawingDialogs;
-using SteelsCAM.DrawingGeometry;
 using Avalonia.Media;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Sheets
 {
-    public class NewSheetInputParam
+    internal class NewSheetInputParam
     {
         [field: CompilerGenerated]
         [LocalizedDisplayName("Length")]

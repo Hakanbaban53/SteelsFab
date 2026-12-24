@@ -1,12 +1,15 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Commands;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.CAM.Toolpaths
 {
-    public static class LastCutEdgeHelper
+    internal static class LastCutEdgeHelper
     {
 
         public static bool IsCloseShapeEligible(CloseShapeTool? closeShapeTool0, BevelCuttingType bevelCuttingType0)

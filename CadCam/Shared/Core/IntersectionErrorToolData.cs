@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.CAM.Connections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class IntersectionErrorToolData : ErrorToolData
+    internal class IntersectionErrorToolData : ErrorToolData
     {
         private readonly QuadrantDrawingObjectConnectionData? quadrantDrawingObjectConnectionData_0;
 

@@ -1,9 +1,9 @@
 using System.Collections;
 using System.ComponentModel;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class NoneSortingPropertyDescriptorCollection(PropertyDescriptor[] propertyDescriptor0) : PropertyDescriptorCollection(propertyDescriptor0)
+    internal class NoneSortingPropertyDescriptorCollection(PropertyDescriptor[] propertyDescriptor0) : PropertyDescriptorCollection(propertyDescriptor0)
     {
         public override PropertyDescriptorCollection Sort()
         {

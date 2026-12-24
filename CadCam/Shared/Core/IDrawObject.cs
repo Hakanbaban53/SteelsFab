@@ -1,3 +1,11 @@
+using SteelsCAM.CadCam.CAD.Canvases;
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.ImportExport;
+using SteelsCAM.CadCam.Shared.Canvases;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Runtime.Serialization;
 using SteelsCAM.Data;
 using System;
@@ -6,19 +14,14 @@ using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Threading;
-using SteelsCAM.CadCam.Rendering;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
 using SteelsCAM.CadCam.Shared.DXFLibrary;
-using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.CadCam.CAD.Commands;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
-    public abstract partial class IDrawObject
+    internal abstract partial class IDrawObject
     {
         // Empty lists are not stored, and loading skips the field initializers.
         [OnDeserialized]

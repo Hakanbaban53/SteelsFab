@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 using SteelsCAM.CadCam.Shared.Commands;
 

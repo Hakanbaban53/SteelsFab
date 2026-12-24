@@ -1,6 +1,6 @@
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public class LeadPointIntersectedWithNestedShapes : LeadException
+    internal class LeadPointIntersectedWithNestedShapes : LeadException
     {
         public LeadPointIntersectedWithNestedShapes(string message) : base(message)
         {

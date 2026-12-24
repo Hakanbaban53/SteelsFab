@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Shared.DrawingDialogs;
 using System.Threading.Tasks;
-using SteelsCAM.CadCam.DrawingDialogs;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public partial class DialogHelper
+    internal partial class DialogHelper
     {
         public static T? GetDialogInput<T>(T gparam0, string? string0 = null) where T : class
         {

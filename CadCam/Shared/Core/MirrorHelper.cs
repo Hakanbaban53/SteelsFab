@@ -1,16 +1,21 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.CAM.Remnants;
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.CAM.Toolpaths;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsCAM.CadCam.Shared.UndoRedo;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.DrawingGeometry;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static class MirrorHelper
+    internal static class MirrorHelper
     {
 
         public static void MirrorWholeSheet(CommonEnums.eFlipType eFlipType0, RectangleF rectangleF0, IReadOnlyList<UsedPortionTool> list0, List<CAMShapeTool> list1, CamCanvas wpfcamCanvas0)

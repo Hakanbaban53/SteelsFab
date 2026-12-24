@@ -1,11 +1,15 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.CAM.Toolpaths;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.CAM.Commands;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public static class GeneratedCurveAddRemoveHelper
+    internal static class GeneratedCurveAddRemoveHelper
     {
         public static void AddGeneratedCurves(CAMShapeTool camshapeTool0, double double1)
         {

@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class DetectErrorData
+    internal class DetectErrorData
     {
         [field: CompilerGenerated]
         public double Perimeter

@@ -1,3 +1,10 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Remnants;
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -12,17 +19,12 @@ using SkiaSharp;
 using SteelsCAM.CadCam.CAM.Reports;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.CAMHelper;
-using SteelsCAM.CadCam.Command;
-using SteelsCAM.CadCam.Rendering;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.DrawingGeometry;
 using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Canvases
+namespace SteelsCAM.CadCam.Shared.Canvases
 {
-    public static class StaticCanvas
+    internal static class StaticCanvas
     {
         public static List<IDrawObject> OpenFile(string string0)
         {
@@ -162,7 +164,7 @@ namespace SteelsCAM.CadCam.Canvases
                 {
                     IBrush ink = colors.GetBrush(colors.OriginPointColor);
                     context.DrawGeometry(ink, new Pen(ink),
-                        Shared.Core.CanvasMarkerGeometry.OriginSnapPoint);
+                        CanvasMarkerGeometry.OriginSnapPoint);
                 }
                 if (showDimensions)
                 {

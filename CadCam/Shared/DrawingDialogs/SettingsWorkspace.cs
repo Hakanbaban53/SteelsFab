@@ -1,3 +1,5 @@
+using SteelsCAM.CadCam.CAM.Lead;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -13,9 +15,9 @@ using SteelsCAM.Data.Storage;
 using Av = Avalonia.Controls;
 using SteelsCAM.Data;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class UcOptionDialog
+    internal partial class UcOptionDialog
     {
         private bool autosaveWorkspace;
         private bool synchronizingSettings;

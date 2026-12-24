@@ -1,10 +1,13 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public class NewLeadPointInput : LeadPointInput
+    internal class NewLeadPointInput : LeadPointInput
     {
         [field: CompilerGenerated]
         public Configuration Configuration

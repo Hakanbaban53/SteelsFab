@@ -1,9 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.IO;
 using Avalonia;
 using Avalonia.Media.Imaging;
 using PdfSharp.Drawing;
-using SteelsCAM.CadCam;
 
 internal class Class1276
 {

@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.Base;
 using Avalonia.Interactivity;
-using SteelsCAM.CadCam.DrawingDialogs.Base;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAD.DrawingDialogs
 {
-    public partial class UcReduceNodesInputDialog : PropertyDialogPanel
+    internal partial class UcReduceNodesInputDialog : PropertyDialogPanel
     {
         private bool usesInches;
 

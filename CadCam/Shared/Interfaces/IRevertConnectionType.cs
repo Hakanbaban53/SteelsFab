@@ -1,9 +1,11 @@
+using SteelsCAM.CadCam.CAM.Connections;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
-using SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData;
 
-namespace SteelsCAM.CadCam.Interfaces
+namespace SteelsCAM.CadCam.Shared.Interfaces
 {
-    public interface IRevertConnectionType : IShapeMovement
+    internal interface IRevertConnectionType : IShapeMovement
     {
         RevertConnectionTypes RevertConnectionType { get; set; }
 

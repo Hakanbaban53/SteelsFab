@@ -1,15 +1,16 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsCAM.CadCam.Shared.UndoRedo;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.UndoRedo;
-using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAD.Commands
 {
-    public class StepLinesCommand : BaseCommand
+    internal class StepLinesCommand : BaseCommand
     {
         private StepLinesInputValues? stepLinesInputValues_0;
 

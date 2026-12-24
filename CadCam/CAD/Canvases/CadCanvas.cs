@@ -1,3 +1,8 @@
+using SteelsCAM.CadCam.CAD.DrawingDialogs;
+using SteelsCAM.CadCam.Shared.Canvases;
+using SteelsCAM.CadCam.Shared.DrawingDialogs;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
@@ -7,15 +12,12 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAD.Commands;
-using SteelsCAM.CadCam.DrawingDialogs;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.DrawingGeometry;
 using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Canvases
+namespace SteelsCAM.CadCam.CAD.Canvases
 {
-    public class CadCanvas : CommonCanvas
+    internal class CadCanvas : CommonCanvas
     {
         [CompilerGenerated]
         public override CommonEnums.CanvasType Type => CommonEnums.CanvasType.CAD;

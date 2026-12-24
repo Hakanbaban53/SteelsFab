@@ -6,9 +6,9 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class UcImageOpacity : UserControl
+    internal partial class UcImageOpacity : UserControl
     {
         public delegate void ImageOpacitySliderValueChangedDelegate(double opacity);
         public delegate void ApplyResetImageOpacityDelegate(bool apply);

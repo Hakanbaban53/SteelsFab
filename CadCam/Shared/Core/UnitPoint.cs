@@ -1,17 +1,17 @@
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.ComponentModel;
 using System.Xml;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.DrawingGeometry;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [LocalizedDescription("Expand_to_see_Line_Points")]
     [TypeConverter(typeof(PropertyTypeConvertor))]
     [ProtoContract]
-    public partial struct UnitPoint : IEquatable<UnitPoint>
+    internal partial struct UnitPoint : IEquatable<UnitPoint>
     {
         [NonSerialized]
         public static readonly UnitPoint Empty;

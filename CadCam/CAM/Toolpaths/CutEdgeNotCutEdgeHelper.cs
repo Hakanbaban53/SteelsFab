@@ -1,13 +1,17 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.CommonCut;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.CAM.Commands;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Toolpaths
 {
-    public static class CutEdgeNotCutEdgeHelper
+    internal static class CutEdgeNotCutEdgeHelper
     {
         public enum RemoveCutEdgeNotCutEdgeMode
         {

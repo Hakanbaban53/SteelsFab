@@ -1,17 +1,20 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.RotatingCalipers;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using SteelsCAM.CadCam.RotatingCalipers;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.CAM.Nesting
 {
-    public static class NestingHelper
+    internal static class NestingHelper
     {
         private static readonly List<List<CAMShapeTool>> list_0 = [];
         [CompilerGenerated]

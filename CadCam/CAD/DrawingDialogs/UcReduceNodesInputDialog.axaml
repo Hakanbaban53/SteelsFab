@@ -1,4 +1,4 @@
-<base:PropertyDialogPanel xmlns="https://github.com/avaloniaui" xmlns:base="using:SteelsCAM.CadCam.DrawingDialogs.Base" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="SteelsCAM.CadCam.DrawingDialogs.UcReduceNodesInputDialog" Loaded="ReduceNodes_Loaded" MinWidth="340" x:CompileBindings="False">
+<base:PropertyDialogPanel xmlns="https://github.com/avaloniaui" xmlns:base="using:SteelsCAM.CadCam.Shared.DrawingDialogs.Base" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="SteelsCAM.CadCam.CAD.DrawingDialogs.UcReduceNodesInputDialog" x:ClassModifier="internal" Loaded="ReduceNodes_Loaded" MinWidth="340" x:CompileBindings="False">
   <StackPanel Margin="14,14,14,9">
     <Grid x:Name="propertyGrid">
       <Grid.RowDefinitions>

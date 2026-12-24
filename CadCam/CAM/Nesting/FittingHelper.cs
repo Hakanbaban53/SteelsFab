@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Nesting
 {
-    public class FittingHelper
+    internal class FittingHelper
     {
 
     }

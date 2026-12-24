@@ -1,3 +1,7 @@
+using SteelsCAM.CadCam.CAM.Commands;
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Shared.Commands;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -11,9 +15,7 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
 using PdfSharp.Pdf.IO;
 using ProtoBuf;
-using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Reports;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.Data;
 using Xunit;
 

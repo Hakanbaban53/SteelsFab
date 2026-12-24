@@ -1,3 +1,6 @@
+using SteelsCAM.CadCam.Shared.Controls.RulerControl;
+using SteelsCAM.CadCam.Shared.ImportExport;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -6,17 +9,15 @@ using System.Runtime.Serialization;
 using Avalonia.Skia;
 using SkiaSharp;
 using Matrix = Avalonia.Matrix;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Controls.RulerControl;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
     [Description("Expand to see the Text Parameters")]
     [TypeConverter(typeof(PropertyTypeConvertor))]
-    public class TextParameter : IShapeParameter
+    internal class TextParameter : IShapeParameter
     {
         [ProtoMember(1)]
         private UnitPoint mFirstPoint;
@@ -43,7 +44,7 @@ namespace SteelsCAM.CadCam
         private UnitPoint mMidPoint41;
 
         [ProtoMember(9)]
-        private DrawingGeometry.PointF mScalePoint;
+        private SteelsCAM.CadCam.Shared.Graphics.Geometry.PointF mScalePoint;
 
         [ProtoMember(10)]
         private string? mText;
@@ -182,7 +183,7 @@ namespace SteelsCAM.CadCam
         }
 
         [Browsable(false)]
-        public DrawingGeometry.PointF ScalePoint
+        public SteelsCAM.CadCam.Shared.Graphics.Geometry.PointF ScalePoint
         {
             get => mScalePoint;
             set
@@ -337,7 +338,7 @@ namespace SteelsCAM.CadCam
             Text = T1;
         }
 
-        public TextParameter(UnitPoint P1, string textToDraw, double textHeight, double textWidth, double xScaleFactor, double rotationAngle, double obliqueAngle, DrawingGeometry.PointF S1, CadFont font, CadFontStyle fontStyle)
+        public TextParameter(UnitPoint P1, string textToDraw, double textHeight, double textWidth, double xScaleFactor, double rotationAngle, double obliqueAngle, SteelsCAM.CadCam.Shared.Graphics.Geometry.PointF S1, CadFont font, CadFontStyle fontStyle)
         {
             mFirstPoint = P1;
             mText = textToDraw;

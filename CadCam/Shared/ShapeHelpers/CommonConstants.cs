@@ -1,8 +1,10 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public static class CommonConstants
+    internal static class CommonConstants
     {
         public static class NestedJobSubDirectories
         {

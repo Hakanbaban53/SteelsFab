@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.UndoRedo
+namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
-    public static class UndoRedoHelper
+    internal static class UndoRedoHelper
     {
         public static UnitPoint GetPointToEdit(IShapeParameter shapeParameter, int pointToEdit)
         {

@@ -2,9 +2,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Xml.Serialization;
-using SteelsCAM.CadCam.CAM.Sheets;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Sheets
 {
     public class StockManager
     {
@@ -97,7 +96,7 @@ namespace SteelsCAM.CadCam
             stockManager_0 = null;
         }
 
-        public void UpdateSheetInfo(List<SheetInfo> list1)
+        internal void UpdateSheetInfo(List<SheetInfo> list1)
         {
             System.ArgumentNullException.ThrowIfNull(list1);
             list1.ForEach(sheetInfo_0 =>

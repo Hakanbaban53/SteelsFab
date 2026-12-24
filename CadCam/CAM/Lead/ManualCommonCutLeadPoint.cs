@@ -1,3 +1,5 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,7 +9,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class ManualCommonCutLeadPoint : CommonCutLeadPoint
+    internal class ManualCommonCutLeadPoint : CommonCutLeadPoint
     {
         public ManualCommonCutLeadPoint(LeadPoint leadPoint0)
             : base(leadPoint0)

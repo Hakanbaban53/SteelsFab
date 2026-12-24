@@ -1,3 +1,6 @@
+using SteelsCAM.CadCam.CAM.Rendering;
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.Data;
 using RectangleF = System.Drawing.RectangleF;
 using System;
@@ -7,9 +10,9 @@ using Avalonia;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 
-namespace SteelsCAM.CadCam.Rendering
+namespace SteelsCAM.CadCam.Shared.Rendering
 {
-    public static class CanvasImageEncoder
+    internal static class CanvasImageEncoder
     {
         internal static AvaloniaBitmap? CreateCamPanBitmap(CanvasRenderTarget target, RectangleF sheet,
             List<UsedPortionTool> usedPortions, Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> layers,

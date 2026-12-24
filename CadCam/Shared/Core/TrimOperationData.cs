@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class TrimOperationData
+    internal class TrimOperationData
     {
         [CompilerGenerated]
         private UnitPoint unitPoint_0;

@@ -3,12 +3,12 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [Description("Expand to see the PolyLine Parameters")]
     [TypeConverter(typeof(PropertyTypeConvertor))]
-    public partial class PolyLineParameter : IShapeParameter
+    internal partial class PolyLineParameter : IShapeParameter
     {
         // Empty lists are not stored, and loading skips the field initializers.
         [OnDeserialized]

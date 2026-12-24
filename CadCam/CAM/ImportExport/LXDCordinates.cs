@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Runtime.CompilerServices;
 using Avalonia;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.ImportExport
 {
-    public class LXDCordinates
+    internal class LXDCordinates
     {
         [field: CompilerGenerated]
         public double X

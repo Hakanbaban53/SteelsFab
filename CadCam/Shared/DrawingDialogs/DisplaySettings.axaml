@@ -1,8 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="using:SteelsCAM.CadCam.DrawingDialogs"
-             xmlns:input="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls"
-             x:Class="SteelsCAM.CadCam.DrawingDialogs.DisplaySettings"
+             xmlns:local="using:SteelsCAM.CadCam.Shared.DrawingDialogs"
+             xmlns:input="using:SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls"
+             x:Class="SteelsCAM.CadCam.Shared.DrawingDialogs.DisplaySettings" x:ClassModifier="internal"
              Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" x:CompileBindings="False" SizeChanged="DisplaySizeChanged">
   <UserControl.Styles>
     <Style Selector="local|CanvasColorPicker.canvas-color TextBlock">

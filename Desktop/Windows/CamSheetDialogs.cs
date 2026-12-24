@@ -1,3 +1,7 @@
+using SteelsCAM.CadCam.CAM.DrawingDialogs;
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -6,11 +10,9 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
-using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Localization;
-using Buttons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
-using IconKind = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using Buttons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using IconKind = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.Desktop
 {

@@ -1,9 +1,9 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class LineToArcAccuracyData
+    internal class LineToArcAccuracyData
     {
         [field: CompilerGenerated]
         [LocCategory("Accuracy")]

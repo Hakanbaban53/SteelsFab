@@ -1,6 +1,6 @@
 using System;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Bevel
 {
     [Serializable]
     public enum BevelCuttingType

@@ -1,9 +1,9 @@
-using SteelsCAM.CadCam.CAM.Lead;
+using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.Data;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public static class LeadSettingsHelper
+    internal static class LeadSettingsHelper
     {
         public static LeadValues? GetLeadSettingsFromFormulas(int int0, bool bool0)
         {

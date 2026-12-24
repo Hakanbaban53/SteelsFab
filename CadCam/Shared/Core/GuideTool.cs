@@ -1,22 +1,24 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Canvases;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using SteelsCAM.CadCam.Rendering;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
 using SteelsCAM.CadCam.Shared.DXFLibrary;
 using ProtoBuf;
 using Avalonia.Media;
 using Avalonia.Media.Immutable;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class GuideTool : IDrawObject
+    internal class GuideTool : IDrawObject
     {
         public GuideParameter GuideParam => (GuideParameter)ShapeParam;
 

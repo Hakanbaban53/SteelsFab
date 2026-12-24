@@ -2,11 +2,11 @@ using System;
 using System.ComponentModel;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class PointParameter : IShapeParameter
+    internal class PointParameter : IShapeParameter
     {
         private double mX;
 

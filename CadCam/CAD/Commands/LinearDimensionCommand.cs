@@ -1,15 +1,16 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAD.Input.InputParamClasses;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAD.Commands
 {
-    public class LinearDimensionCommand : DimensionBaseCommand
+    internal class LinearDimensionCommand : DimensionBaseCommand
     {
         private class Class981
         {

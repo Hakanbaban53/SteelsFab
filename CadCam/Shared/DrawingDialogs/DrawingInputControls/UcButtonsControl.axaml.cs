@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 
-namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls
 {
-    public partial class UcButtonsControl : UserControl
+    internal partial class UcButtonsControl : UserControl
     {
         public static readonly StyledProperty<bool> ButtonOkIsEnableProperty =
             AvaloniaProperty.Register<UcButtonsControl, bool>(nameof(ButtonOkIsEnable), true);

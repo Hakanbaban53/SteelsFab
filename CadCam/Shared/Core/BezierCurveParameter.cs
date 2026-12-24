@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class BezierCurveParameter(UnitPoint startPoint, UnitPoint controlPoint1, UnitPoint controlPoint2, UnitPoint endPoint) : IShapeParameter
+    internal class BezierCurveParameter(UnitPoint startPoint, UnitPoint controlPoint1, UnitPoint controlPoint2, UnitPoint endPoint) : IShapeParameter
     {
         private UnitPoint mStartPoint = startPoint;
 

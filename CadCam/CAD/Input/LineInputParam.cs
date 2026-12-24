@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.ComponentModel;
 
 namespace SteelsCAM.CadCam.CAD.Input
 {
-    public class LineInputParam(LineParameter lineParam) : BaseInputParam<LineParameter>(lineParam), INotifyPropertyChanged
+    internal class LineInputParam(LineParameter lineParam) : BaseInputParam<LineParameter>(lineParam), INotifyPropertyChanged
     {
         [LocalizedDisplayName("Length")]
         [LocCategory("")]

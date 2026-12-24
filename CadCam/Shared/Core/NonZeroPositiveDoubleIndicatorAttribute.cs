@@ -1,9 +1,9 @@
 using System;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [AttributeUsage(AttributeTargets.All)]
-    public sealed class NonZeroPositiveDoubleIndicatorAttribute : Attribute
+    internal sealed class NonZeroPositiveDoubleIndicatorAttribute : Attribute
     {
     }
 }

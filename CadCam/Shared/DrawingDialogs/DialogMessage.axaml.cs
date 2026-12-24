@@ -5,11 +5,11 @@ using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
 using SteelsCAM.Localization;
-using Buttons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
-using IconKind = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
-using Result = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
+using Buttons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using IconKind = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
+using Result = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
     internal partial class DialogMessage : UserControl
     {

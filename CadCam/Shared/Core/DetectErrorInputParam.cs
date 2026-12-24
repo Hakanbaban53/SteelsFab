@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class DetectErrorInputParam
+    internal class DetectErrorInputParam
     {
         [field: CompilerGenerated]
         public double Tolerance

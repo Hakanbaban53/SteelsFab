@@ -1,7 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:parts="using:SteelsCAM.CadCam.DrawingDialogs"
-        xmlns:input="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls"
+        xmlns:parts="using:SteelsCAM.CadCam.CAM.DrawingDialogs" xmlns:parts2="using:SteelsCAM.CadCam.Shared.DrawingDialogs"
+        xmlns:input="using:SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls"
         xmlns:local="using:SteelsCAM.Desktop"
         x:Class="SteelsCAM.Desktop.AddPart"
         Loaded="AddPart_Loaded" SizeChanged="PartWindow_SizeChanged">
@@ -29,7 +29,7 @@
           <ColumnDefinition Width="*" />
           <ColumnDefinition Width="0" />
         </Grid.ColumnDefinitions>
-        <parts:UcDesktopFolderBrowser Name="wPFExplorerTree1" Margin="5" />
+        <parts2:UcDesktopFolderBrowser Name="wPFExplorerTree1" Margin="5" />
         <Border Margin="5,2,5,0" CornerRadius="5" BorderBrush="{DynamicResource ThemeBorder}" Grid.Row="1" BorderThickness="1">
           <WrapPanel Orientation="Horizontal">
             <Button Classes="application-dialog add-part-action" Name="btnBrowseFiles" Content="{DynamicResource BrowseFiles}" MinWidth="112" Click="btnBrowseFiles_Click" />

@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.Base;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAD.Input.InputParamClasses;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.DrawingDialogs.Base;
 
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -13,9 +14,9 @@ using Avalonia.Threading;
 using SteelsCAM.Localization;
 using SteelsCAM.CadCam.CAD.Commands;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class UcTextToolsInputShapeDialog : UcPropertyGridControlBase
+    internal partial class UcTextToolsInputShapeDialog : UcPropertyGridControlBase
     {
         [field: CompilerGenerated]
         public TextToolInputDataParameter TextToolInputData

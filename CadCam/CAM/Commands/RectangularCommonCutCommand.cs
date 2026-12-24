@@ -1,3 +1,10 @@
+using SteelsCAM.CadCam.CAD.Canvases;
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Nesting;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.UndoRedo;
 using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
@@ -6,20 +13,15 @@ using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Shared.ShapeHelpers;
-using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.DrawingGeometry;
-using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Commands
 {
-    public class RectangularCommonCutCommand : BaseCommand
+    internal class RectangularCommonCutCommand : BaseCommand
     {
         public delegate void AutoCommonCutPartCutOrderPostEventHandler();
 

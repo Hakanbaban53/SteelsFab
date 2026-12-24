@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using SteelsCAM.CadCam.CAD.Input;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAD.DrawingDialogs
 {
-    public partial class UcArc3PropertyInputControl : UcDrawingPropertyInputControlBase
+    internal partial class UcArc3PropertyInputControl : UcDrawingPropertyInputControlBase
     {
         public UcArc3PropertyInputControl() : this(new Arc3Parameter(default, new UnitPoint(0, 0), 1, 0, 90, default))
         {

@@ -1,9 +1,9 @@
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using System.Threading;
-using SteelsCAM.DrawingGeometry;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public interface ICanvas
+    internal interface ICanvas
     {
         CommonEnums.CanvasType Type { get; }
 

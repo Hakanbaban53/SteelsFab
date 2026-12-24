@@ -1,11 +1,11 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Localization;
 using SteelsCAM.Data;
 using SteelsCAM.CadCam.Shared.Commands;

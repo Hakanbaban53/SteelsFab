@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Globalization;
 using System.Linq;
@@ -8,9 +9,9 @@ using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 
-namespace SteelsCAM.CadCam.DrawingDialogs.Base
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs.Base
 {
-    public class PropertyDialogPanel : UserControl
+    internal class PropertyDialogPanel : UserControl
     {
         protected void LoadText()
         {
@@ -82,7 +83,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.Base
         }
     }
 
-    public enum PropertyInputRule
+    internal enum PropertyInputRule
     {
         Number,
         NonZero,
@@ -90,7 +91,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.Base
         RequiredText
     }
 
-    public sealed class PropertyInputBox : TextBox
+    internal sealed class PropertyInputBox : TextBox
     {
         protected override Type StyleKeyOverride => typeof(TextBox);
         public PropertyInputRule Rule { get; set; }

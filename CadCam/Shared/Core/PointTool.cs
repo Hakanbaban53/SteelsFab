@@ -1,22 +1,22 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Globalization;
 using System.Collections.Generic;
 using System.IO;
-using SteelsCAM.CadCam.Rendering;
-using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CommonResources;
 using netDxf;
 using netDxf.Entities;
 using SteelsCAM.CadCam.Shared.DXFLibrary;
 using ProtoBuf;
 using Avalonia;
-using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class PointTool : IDrawObject
+    internal class PointTool : IDrawObject
     {
         private readonly double pointRadius = Configuration.GetConfiguration().PointRadius;
 
@@ -86,9 +86,9 @@ namespace SteelsCAM.CadCam
             return string.Format(CultureInfo.CurrentCulture, "{0}: X= {1} ,Y= {2}", CustomResourceManager.GetUIMessage("POINT"), PointParam.X.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), PointParam.Y.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture));
         }
 
-        public override DrawingGeometry.RectangleF GetRectangle()
+        public override SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF GetRectangle()
         {
-            return new DrawingGeometry.RectangleF(PointParam.X, PointParam.Y, 0.0, 0.0);
+            return new SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF(PointParam.X, PointParam.Y, 0.0, 0.0);
         }
 
         public override Envelope GetEnvelope()

@@ -1,8 +1,8 @@
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class ToleranceSettings : UserControl
+    internal partial class ToleranceSettings : UserControl
     {
         public ToleranceSettings()
         {

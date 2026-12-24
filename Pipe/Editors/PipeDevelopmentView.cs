@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using Avalonia;
 using Avalonia.Automation;
@@ -8,7 +9,6 @@ using Avalonia.Media;
 using Avalonia.Media.TextFormatting;
 using Avalonia.Styling;
 using SteelsCAM.Appearance;
-using SteelsCAM.CadCam;
 
 namespace SteelsCAM.Pipe
 {

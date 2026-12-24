@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Diagnostics;
 using System.Globalization;
 using System;
@@ -9,7 +10,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 {
     [Serializable]
     [ProtoContract]
-    public abstract class BasePartInfo : IComparer<IPartInfo>, INotifyPropertyChanged, IPartInfo
+    internal abstract class BasePartInfo : IComparer<IPartInfo>, INotifyPropertyChanged, IPartInfo
     {
         [ProtoMember(1)]
         private bool _isExcluded;

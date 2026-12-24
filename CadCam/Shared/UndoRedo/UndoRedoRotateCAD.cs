@@ -1,12 +1,13 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.UndoRedo
+namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoRotateCAD : IUndoRedoBase
+    internal class UndoRedoRotateCAD : IUndoRedoBase
     {
         [ProtoMember(1)]
         private readonly double _Degree;

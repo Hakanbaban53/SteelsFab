@@ -1,7 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:appearance="using:SteelsCAM.Appearance"
-             x:Class="SteelsCAM.CadCam.DrawingDialogs.InnerCuttingStrategySettings"
+             x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.InnerCuttingStrategySettings" x:ClassModifier="internal"
              Foreground="{DynamicResource ThemeText}" x:CompileBindings="False">
   <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
     <Grid Margin="5" MaxWidth="940">

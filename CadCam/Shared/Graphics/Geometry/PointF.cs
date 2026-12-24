@@ -2,13 +2,13 @@ using System;
 using System.ComponentModel;
 using ProtoBuf;
 
-namespace SteelsCAM.DrawingGeometry
+namespace SteelsCAM.CadCam.Shared.Graphics.Geometry
 {
     [Serializable]
     [Description("Expand to see X and Y value for point.")]
     [TypeConverter(typeof(Class2123))]
     [ProtoContract]
-    public struct PointF : IEquatable<PointF>
+    internal struct PointF : IEquatable<PointF>
     {
         [ProtoMember(1)]
         private double x;

@@ -1,8 +1,8 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using SteelsCAM.CadCam;
 using Xunit;
 
 namespace SteelsCAM.Tests

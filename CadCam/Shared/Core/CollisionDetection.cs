@@ -1,13 +1,13 @@
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.DrawingGeometry;
 using Vector2 = nkast.Aether.Physics2D.Common.Vector2;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static class CollisionDetection
+    internal static class CollisionDetection
     {
 
         private static bool Smethod0(RectangleF rectangleF_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1)

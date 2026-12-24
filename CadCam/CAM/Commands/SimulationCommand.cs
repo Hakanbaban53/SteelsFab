@@ -1,12 +1,12 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.DrawingDialogs;
 using Avalonia.Threading;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Commands
 {
-    public class SimulationCommand : BaseCommand
+    internal class SimulationCommand : BaseCommand
     {
         public string SimulationFileName { get; private set; } = string.Empty;
 

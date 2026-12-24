@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public class CommandManager
+    internal class CommandManager
     {
         [field: CompilerGenerated]
         public ICommand CurrentCommand

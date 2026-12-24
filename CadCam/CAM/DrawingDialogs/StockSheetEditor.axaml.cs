@@ -1,3 +1,6 @@
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.Base;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -7,10 +10,9 @@ using Avalonia.Input;
 using Avalonia.Input.TextInput;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using SteelsCAM.CadCam.DrawingDialogs.Base;
 using SteelsCAM.Data.Providers;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
     internal partial class StockSheetEditor : UserControl
     {

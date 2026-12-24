@@ -1,9 +1,9 @@
 using Avalonia.Media;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public sealed partial class Configuration
+    internal sealed partial class Configuration
     {
         private static readonly string DefaultOpenShapeColorStr = Color.FromRgb(byte.MaxValue, 128, 0).ToString("X", null);
         private static readonly string DefaultToolPathColorStr = Color.FromRgb(244, 176, 74).ToString("X", null);

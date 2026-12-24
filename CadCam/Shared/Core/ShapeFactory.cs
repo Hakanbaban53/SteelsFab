@@ -1,8 +1,10 @@
+using SteelsCAM.CadCam.CAM.Lead;
+using SteelsCAM.CadCam.CAM.Remnants;
 using System;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static class ShapeFactory
+    internal static class ShapeFactory
     {
         public static IDrawObject CreateShape(CommonEnums.eShape enShape, IShapeParameter shapeParam)
         {

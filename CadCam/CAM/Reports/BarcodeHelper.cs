@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.Data;
 using System;
 using Avalonia;
@@ -8,7 +9,7 @@ using ZXing.Rendering;
 
 namespace SteelsCAM.CadCam.CAM.Reports
 {
-    public static class BarcodeHelper
+    internal static class BarcodeHelper
     {
         public static unsafe void GenerateBarcode(string string0, string string1)
         {

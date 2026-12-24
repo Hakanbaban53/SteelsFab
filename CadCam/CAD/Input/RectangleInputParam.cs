@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.ComponentModel;
 
 namespace SteelsCAM.CadCam.CAD.Input
 {
-    public class RectangleInputParam(RectangleParameter rectParam) : BaseInputParam<RectangleParameter>(rectParam), INotifyPropertyChanged
+    internal class RectangleInputParam(RectangleParameter rectParam) : BaseInputParam<RectangleParameter>(rectParam), INotifyPropertyChanged
     {
         [LocCategory("")]
         [IsUnsignedDouble(true)]

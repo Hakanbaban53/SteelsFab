@@ -1,11 +1,11 @@
 using System;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract]
-    public class ConfigMeasurementUnitConverter
+    internal class ConfigMeasurementUnitConverter
     {
         internal const double InchesPerMillimeter = 0.03937;
 

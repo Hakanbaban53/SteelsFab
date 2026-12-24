@@ -1,6 +1,8 @@
-namespace SteelsCAM.CadCam.ShapeHelpers
+using SteelsCAM.CadCam.Shared.Core;
+
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public static partial class ArcHelper
+    internal static partial class ArcHelper
     {
         internal static UnitPoint GetCenterPointFrom3Points(UnitPoint first, UnitPoint second, UnitPoint third, double measurementScale)
         {

@@ -1,6 +1,7 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ImportExport;
 using System;
 using System.IO;
-using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Sheets;
 using Xunit;

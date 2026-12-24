@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.ImportExport
+namespace SteelsCAM.CadCam.CAM.ImportExport
 {
-    public static class CAngleProcessor
+    internal static class CAngleProcessor
     {
         public static bool Process(IList<List<CAngleData>> list0)
         {

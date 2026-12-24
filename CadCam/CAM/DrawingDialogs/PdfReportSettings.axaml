@@ -1,7 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="using:SteelsCAM.CadCam.DrawingDialogs"
-             x:Class="SteelsCAM.CadCam.DrawingDialogs.PdfReportSettings"
+             xmlns:local="using:SteelsCAM.CadCam.CAM.DrawingDialogs" xmlns:local2="using:SteelsCAM.CadCam.Shared.DrawingDialogs"
+             x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.PdfReportSettings" x:ClassModifier="internal"
              Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" x:CompileBindings="False"
              SizeChanged="ReportSettingsSizeChanged">
   <UserControl.Styles>
@@ -93,7 +93,7 @@
                 <TextBox Name="txtCustomerName" Classes="application-dialog" Margin="0,5,0,8" MinHeight="27" VerticalContentAlignment="Center"
                          AutomationProperties.LabeledBy="{Binding #pdfCustomerLabel}" />
                 <DockPanel>
-                  <local:CanvasColorPicker Classes="canvas-color" Name="cpPdfNumberColor" DockPanel.Dock="Right" MinWidth="0"
+                  <local2:CanvasColorPicker Classes="canvas-color" Name="cpPdfNumberColor" DockPanel.Dock="Right" MinWidth="0"
                                            Width="54" Height="27" AutomationProperties.Name="{DynamicResource FontColor}"
                                            AutomationProperties.LabeledBy="{Binding #pdfFontColorLabel}" />
                   <TextBlock x:Name="pdfFontColorLabel" Text="{DynamicResource FontColor}" Margin="0,0,8,0" VerticalAlignment="Center"

@@ -1,7 +1,7 @@
 using System;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.ImportExport
 {
     [Serializable]
     [ProtoContract]

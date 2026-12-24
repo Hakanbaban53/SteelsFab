@@ -1,3 +1,6 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -5,10 +8,8 @@ using Avalonia;
 using Avalonia.Media;
 using Avalonia.Skia;
 using SkiaSharp;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Rendering;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     internal sealed class CanvasContour(Point start, IReadOnlyList<CanvasContour.Segment> segments,
         Size? ellipseRadii = null, bool isClosed = false, Matrix? transform = null)

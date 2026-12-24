@@ -1,3 +1,15 @@
+using SteelsCAM.CadCam.CAD.Canvases;
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.DrawingDialogs;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.DrawingDialogs;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
+using SteelsCAM.CadCam.Shared.ExceptionHandling;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsCAM.CadCam.Shared.UndoRedo;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -11,30 +23,23 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Threading;
 using SteelsCAM.CadCam.CAM.Commands;
-using SteelsCAM.CadCam.Rendering;
-using SteelsCAM.CadCam.ExceptionHandling;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.DrawingDialogs;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 using SteelsCAM.CommonResources;
-using SteelsCAM.DrawingGeometry;
 using AvaloniaDispatcher = Avalonia.Threading.Dispatcher;
 using DrawingKey = Avalonia.Input.Key;
 using DrawingKeyModifiers = Avalonia.Input.KeyModifiers;
-using SheetDimensions = SteelsCAM.DrawingGeometry.SizeF;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
-using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
+using SheetDimensions = SteelsCAM.CadCam.Shared.Graphics.Geometry.SizeF;
+using MessageBoxButtons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
 using netDxf.Units;
 using Avalonia;
 using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.CadCam.CAD.Commands;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Canvases
+namespace SteelsCAM.CadCam.Shared.Canvases
 {
-    public abstract class CommonCanvas : ICanvas
+    internal abstract class CommonCanvas : ICanvas
     {
         private readonly object setShapesLock = new();
 

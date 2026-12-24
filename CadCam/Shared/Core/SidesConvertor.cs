@@ -3,9 +3,9 @@ using System.ComponentModel;
 using System.Globalization;
 using SteelsCAM.CommonResources.Properties;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class SidesConvertor : TypeConverter
+    internal class SidesConvertor : TypeConverter
     {
         public override bool CanConvertFrom(ITypeDescriptorContext? context, Type sourceType)
         {

@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.CAM.Commands
 {
-    public class CornerToEdgeConnectionStrategyInput : ConnectionStrategyInput
+    internal class CornerToEdgeConnectionStrategyInput : ConnectionStrategyInput
     {
         [CompilerGenerated]
         private UnitPoint unitPoint_2;

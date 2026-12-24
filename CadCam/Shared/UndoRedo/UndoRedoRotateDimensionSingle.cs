@@ -1,12 +1,13 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Linq;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.UndoRedo
+namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoRotateDimensionSingle(string string0, double double0, UnitPoint unitPoint0) : IUndoRedoBase
+    internal class UndoRedoRotateDimensionSingle(string string0, double double0, UnitPoint unitPoint0) : IUndoRedoBase
     {
         [ProtoMember(1)]
         private readonly double _degree = double0;

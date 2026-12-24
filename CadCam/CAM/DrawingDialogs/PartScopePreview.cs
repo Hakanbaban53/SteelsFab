@@ -2,7 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Styling;
-using ApplyMode = SteelsCAM.CadCam.CommonEnums.ApplyOperationMode;
+using ApplyMode = SteelsCAM.CadCam.Shared.Core.CommonEnums.ApplyOperationMode;
 
 namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {

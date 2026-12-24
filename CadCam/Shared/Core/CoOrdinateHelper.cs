@@ -1,11 +1,11 @@
+using SteelsCAM.CadCam.Shared.Canvases;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using System;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.DrawingGeometry;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class CoOrdinateHelper
+    internal class CoOrdinateHelper
     {
         private double double_0 = 1.0;
 

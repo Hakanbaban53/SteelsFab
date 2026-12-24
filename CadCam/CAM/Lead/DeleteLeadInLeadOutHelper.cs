@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public static class DeleteLeadInLeadOutHelper
+    internal static class DeleteLeadInLeadOutHelper
     {
         public static bool DeleteLeadIn(IList<LeadPoint> list0, LeadPoint leadPoint0)
         {

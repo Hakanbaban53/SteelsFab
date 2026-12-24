@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class SnapPointSettings(bool bool0)
+    internal class SnapPointSettings(bool bool0)
     {
         [ProtoMember(1)]
         private bool? _VertexSnapPointEnable = bool0;

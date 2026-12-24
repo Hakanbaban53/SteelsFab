@@ -2,9 +2,9 @@ using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class MultipleParentErrorParameter(List<IDrawObject> invalidDrawingObjects) : ContourErrorParameter(invalidDrawingObjects)
+    internal class MultipleParentErrorParameter(List<IDrawObject> invalidDrawingObjects) : ContourErrorParameter(invalidDrawingObjects)
     {
         public List<IDrawObject> DrawingObjects { get; set; } = invalidDrawingObjects;
 

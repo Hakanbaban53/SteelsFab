@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class MidPointSnapPoint : SnapPointBase
+    internal class MidPointSnapPoint : SnapPointBase
     {
         public MidPointSnapPoint(IDrawObject idrawObject0, UnitPoint unitPoint0)
             : base(idrawObject0, unitPoint0)

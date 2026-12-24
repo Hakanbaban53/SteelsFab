@@ -1,14 +1,15 @@
+using SteelsCAM.CadCam.Shared.Controls.NumericTextBox;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Media;
-using SteelsCAM.CadCam.Controls.NumericTextBox;
 
-namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls
 {
-    public sealed class DrawingNumericTextBox : TextBox
+    internal sealed class DrawingNumericTextBox : TextBox
     {
         private static readonly Geometry LockGeometry = Geometry.Parse("F0 M2,5 H8 V10 H2 Z M3,6 H7 V9 H3 Z M3,5 V3 A2,2 0 0 1 7,3 V5 H6 V3 A1,1 0 0 0 4,3 V5 Z");
         public static readonly StyledProperty<bool> IsLockedProperty =
@@ -46,7 +47,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
             int insertAt = length == 0 ? CaretIndex : start;
             ArgumentNullException.ThrowIfNull(e);
             string proposed = text.Remove(start, length).Insert(insertAt, e.Text ?? string.Empty);
-            if (!Shared.Controls.NumericTextBox.NumericTextValidation.IsValid(proposed, TextBoxType, IsInputPositiveOnly, IsInputNonZeroPositiveOnly)
+            if (!NumericTextValidation.IsValid(proposed, TextBoxType, IsInputPositiveOnly, IsInputNonZeroPositiveOnly)
                 || !IsWithinRange(proposed))
             {
                 e.Handled = true;
@@ -73,7 +74,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
             if (RestoreInvalidOnBlur)
             {
                 if (!double.TryParse(Text, out double number) || !double.IsFinite(number)
-                    || !Shared.Controls.NumericTextBox.NumericTextValidation.IsValid(Text, TextBoxType, IsInputPositiveOnly, IsInputNonZeroPositiveOnly)
+                    || !NumericTextValidation.IsValid(Text, TextBoxType, IsInputPositiveOnly, IsInputNonZeroPositiveOnly)
                     || !IsWithinRange(Text))
                 {
                     SetCurrentValue(TextProperty, previousText);

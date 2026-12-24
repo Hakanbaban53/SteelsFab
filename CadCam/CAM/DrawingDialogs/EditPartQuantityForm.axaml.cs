@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Diagnostics;
 using System.Globalization;
@@ -7,9 +8,9 @@ using Avalonia.Media;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public partial class EditPartQuantityForm : UserControl
+    internal partial class EditPartQuantityForm : UserControl
     {
         internal bool IsCancel { get; private set; } = true;
         private readonly IPartInfo? editedPart;

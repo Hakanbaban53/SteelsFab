@@ -1,8 +1,7 @@
+using SteelsCAM.CadCam.CAM.Canvases;
 using System;
-using System.Threading.Tasks;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAM.Nesting.Algorithms;
-using SteelsCAM.CadCam.Canvases;
 using Xunit;
 
 namespace SteelsCAM.Tests

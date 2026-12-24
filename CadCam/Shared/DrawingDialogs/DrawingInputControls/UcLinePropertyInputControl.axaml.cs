@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using SteelsCAM.CadCam.CAD.Input;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 
-namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls
 {
-    public partial class UcLinePropertyInputControl : UcDrawingPropertyInputControlBase
+    internal partial class UcLinePropertyInputControl : UcDrawingPropertyInputControlBase
     {
         public UcLinePropertyInputControl() : this(new LineParameter(new UnitPoint(0, 0), new UnitPoint(1, 0)))
         {

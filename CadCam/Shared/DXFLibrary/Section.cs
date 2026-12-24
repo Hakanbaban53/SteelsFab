@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Diagnostics;
 
 namespace SteelsCAM.CadCam.Shared.DXFLibrary

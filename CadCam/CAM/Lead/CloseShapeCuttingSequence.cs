@@ -1,14 +1,17 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Lead
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class CloseShapeCuttingSequence
+    internal class CloseShapeCuttingSequence
     {
         private static readonly List<BevelCuttingType> defaultCuttingDequence = [BevelCuttingType.Side];
 

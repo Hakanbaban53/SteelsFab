@@ -1,10 +1,12 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public partial class ArcHelper
+    internal partial class ArcHelper
     {
         public static bool IsPointInArc(UnitPoint unitPoint0, double double0, double double1, double double2, UnitPoint unitPoint1, double double3)
         {

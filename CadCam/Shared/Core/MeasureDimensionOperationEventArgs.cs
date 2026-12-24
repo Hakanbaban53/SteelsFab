@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class MeasureDimensionOperationEventArgs : CanvasOperationArgs
+    internal class MeasureDimensionOperationEventArgs : CanvasOperationArgs
     {
         [field: CompilerGenerated]
         public MeasureDimensionOperationData Data

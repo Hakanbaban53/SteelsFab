@@ -1,3 +1,20 @@
+using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.CAD.Canvases;
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.DrawingDialogs;
+using SteelsCAM.CadCam.CAM.ImportExport;
+using SteelsCAM.CadCam.CAM.Remnants;
+using SteelsCAM.CadCam.CAM.Toolpaths;
+using SteelsCAM.CadCam.Shared.Canvases;
+using SteelsCAM.CadCam.Shared.Controls.RulerControl;
+using SteelsCAM.CadCam.Shared.DrawingDialogs;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsCAM.CadCam.Shared.UndoRedo;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -11,26 +28,15 @@ using System.Net.Http;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
-using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.Command;
 using SteelsCAM.Appearance;
-using SteelsCAM.CadCam.Rendering;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.Controls.RulerControl;
-using SteelsCAM.CadCam.DrawingDialogs;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 using SteelsCAM.Data;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.Data.Storage;
-using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Localization;
 using SteelsCAM.Simulator;
 using Avalonia;
@@ -43,10 +49,10 @@ using DrawingKey = Avalonia.Input.Key;
 using DrawingModifiers = Avalonia.Input.KeyModifiers;
 using CanvasContextMenu = Avalonia.Controls.ContextMenu;
 using CanvasMenuItem = Avalonia.Controls.MenuItem;
-using SheetDimensions = SteelsCAM.DrawingGeometry.SizeF;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
-using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
+using SheetDimensions = SteelsCAM.CadCam.Shared.Graphics.Geometry.SizeF;
+using MessageBoxButtons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
 using Avalonia.Media;
 using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.CadCam.CAD.Commands;
@@ -205,7 +211,7 @@ namespace SteelsCAM.Desktop
 
         private ICommand CurrentCommand => CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvas.CurrentCommand : camCanvas.CurrentCommand;
 
-        public UcSheetInfo SelectedPanel
+        internal UcSheetInfo SelectedPanel
         {
             [CompilerGenerated]
             get => ucSheetInfo_0;

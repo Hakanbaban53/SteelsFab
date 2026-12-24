@@ -1,3 +1,7 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.Shared.Compat;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -14,18 +18,16 @@ using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.Compat;
-using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.Localization;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
-using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
+using MessageBoxButtons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
 using SteelsCAM.Data;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public sealed partial class UcSheetStockHolding : UserControl, IDisposable
+    internal sealed partial class UcSheetStockHolding : UserControl, IDisposable
     {
         private readonly CamCanvas? wpfcamCanvas_0;
         private ObservableCollection<SheetStockDetails> observableCollection_0 = [];

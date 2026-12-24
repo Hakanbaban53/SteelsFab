@@ -1,3 +1,9 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.CAM.Toolpaths;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
@@ -5,13 +11,11 @@ using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Commands
 {
-    public class MoveLeadCommand : BaseCommand
+    internal class MoveLeadCommand : BaseCommand
     {
         private CommonEnums.ApplyOperationMode applyOperationMode_0 = CommonEnums.ApplyOperationMode.OnlyCurrentPart;
 

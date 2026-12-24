@@ -1,14 +1,16 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Linq;
-using SteelsCAM.CadCam.Canvases;
 
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.UndoRedo
+namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoMoveSingle(UnitPoint unitPoint0, string string0) : IUndoRedoBase
+    internal class UndoRedoMoveSingle(UnitPoint unitPoint0, string string0) : IUndoRedoBase
     {
         [ProtoMember(1)]
         private UnitPoint _offset = unitPoint0;

@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 {
     [Serializable]
     [ProtoContract]
-    public class CommonCutPartInfo : BasePartInfo
+    internal class CommonCutPartInfo : BasePartInfo
     {
         [ProtoMember(1, AsReference = true)]
         public List<CommonCutType>? CommonCutTypes { get; set; }

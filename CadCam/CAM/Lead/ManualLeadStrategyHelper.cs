@@ -1,11 +1,14 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.CAM.Toolpaths;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public static class ManualLeadStrategyHelper
+    internal static class ManualLeadStrategyHelper
     {
         public static bool GetOuterCloseShapeLeadPoint(LeadPoint leadPoint1, IReadOnlyList<CAMShapeTool> list0, ref bool bool0, Func<bool>? func4, bool bool1, CommonEnums.LeadLocationStrategy leadLocationStrategy0, CommonEnums.TryLeadAt tryLeadAt0)
         {

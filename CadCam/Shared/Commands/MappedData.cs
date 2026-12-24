@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Collections.Generic;
@@ -5,7 +6,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public class MappedData
+    internal class MappedData
     {
         [field: CompilerGenerated]
         public string? ParentCloseShapeId

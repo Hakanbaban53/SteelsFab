@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.Shared.Core;
 using Avalonia.Controls;
 using Avalonia.Input;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public partial class FrmLeadInLeadOutValidationErrorDialog : Window
+    internal partial class FrmLeadInLeadOutValidationErrorDialog : Window
     {
         private readonly LeadSpacingWarning warning;
         public bool IsOkClicked => warning.Confirmed;

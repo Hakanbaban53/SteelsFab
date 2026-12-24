@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public enum OperationType
+    internal enum OperationType
     {
         Apply,
         Revert

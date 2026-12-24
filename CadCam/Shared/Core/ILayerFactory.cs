@@ -1,8 +1,9 @@
-using SteelsCAM.CadCam.Rendering;
 
-namespace SteelsCAM.CadCam
+using SteelsCAM.CadCam.Shared.Rendering;
+
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public interface ILayerFactory
+    internal interface ILayerFactory
     {
         LayerGeometryBase CreateLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer);
     }

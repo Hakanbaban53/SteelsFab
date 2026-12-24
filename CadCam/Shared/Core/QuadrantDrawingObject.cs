@@ -1,12 +1,12 @@
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Runtime.CompilerServices;
-using SteelsCAM.DrawingGeometry;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class QuadrantDrawingObject
+    internal class QuadrantDrawingObject
     {
         [CompilerGenerated]
         private RectangleF rectangleF_0;

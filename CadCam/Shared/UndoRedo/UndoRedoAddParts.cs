@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using ProtoBuf;
 using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.Canvases;
 
-namespace SteelsCAM.CadCam.UndoRedo
+namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]

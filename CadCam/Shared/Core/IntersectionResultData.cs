@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class IntersectionResultData(CollisionStatus collisionStatus1, List<UnitPoint> list1)
+    internal class IntersectionResultData(CollisionStatus collisionStatus1, List<UnitPoint> list1)
     {
         [field: CompilerGenerated]
         public CollisionStatus CollisionStatus

@@ -1,10 +1,9 @@
 using System;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.CAM.Sheets;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Sheets
 {
-    public class UpdateSheetPreviewEventArgs : EventArgs
+    internal class UpdateSheetPreviewEventArgs : EventArgs
     {
         [field: CompilerGenerated]
         public SheetInfo? SheetInfo

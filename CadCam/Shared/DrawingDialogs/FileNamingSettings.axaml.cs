@@ -1,8 +1,8 @@
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class FileNamingSettings : UserControl
+    internal partial class FileNamingSettings : UserControl
     {
         public FileNamingSettings()
         {

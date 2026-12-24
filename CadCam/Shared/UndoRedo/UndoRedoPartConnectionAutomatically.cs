@@ -1,13 +1,15 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
-using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.UndoRedo
+namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoPartConnectionAutomatically(IEnumerable<CAMShapeTool> originalParts, CAMShapeTool connectedPart,
+    internal class UndoRedoPartConnectionAutomatically(IEnumerable<CAMShapeTool> originalParts, CAMShapeTool connectedPart,
         Dictionary<string, UndoRedoPartConnectionData>? commonCutSnapshot) : IUndoRedoBase
     {
         [ProtoMember(1, AsReference = true)]

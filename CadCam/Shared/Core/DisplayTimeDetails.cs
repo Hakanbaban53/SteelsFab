@@ -2,9 +2,9 @@ using SteelsCAM.CadCam.CAM.Reports;
 using System;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class DisplayTimeDetails
+    internal class DisplayTimeDetails
     {
         [field: CompilerGenerated]
         public TimeSpan TotalPiercingTime

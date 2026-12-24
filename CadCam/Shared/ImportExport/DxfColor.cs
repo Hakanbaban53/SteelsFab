@@ -1,6 +1,6 @@
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.ImportExport
 {
     [ProtoContract]
     internal readonly record struct DxfColor(

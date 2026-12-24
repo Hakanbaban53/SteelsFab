@@ -7,9 +7,8 @@ using System.Text;
 using netDxf;
 using netDxf.Blocks;
 using netDxf.Entities;
-using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     internal static class DxfExportCompatibility
     {

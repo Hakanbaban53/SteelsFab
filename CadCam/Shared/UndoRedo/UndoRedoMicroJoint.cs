@@ -1,14 +1,15 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.UndoRedo
+namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoMicroJoint(string string0, string string1, List<IDrawObject> list0, List<IDrawObject> list1) : IUndoRedoBase
+    internal class UndoRedoMicroJoint(string string0, string string1, List<IDrawObject> list0, List<IDrawObject> list1) : IUndoRedoBase
     {
         [ProtoMember(1)]
         private readonly string _camShapeUniqeId = string0;

@@ -1,6 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="SteelsCAM.CadCam.DrawingDialogs.UcBevelCuttingSequence"
+             x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.UcBevelCuttingSequence" x:ClassModifier="internal"
              Foreground="{DynamicResource ThemeText}" Loaded="UserControl_Loaded">
   <Grid Name="grdpopBevel" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
     <Grid.ColumnDefinitions>

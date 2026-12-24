@@ -1,13 +1,13 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
-using SteelsCAM.CadCam.CAM.ImportExport;
 using SteelsCAM.Data;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.ImportExport
 {
-    public partial class ESSIImportExport
+    internal partial class ESSIImportExport
     {
         internal static EssiHeaderDetail? ReadEssiComment(TextReader reader, ref string? line, ref int lineNumber, ref string shapeId)
         {

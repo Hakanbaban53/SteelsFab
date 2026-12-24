@@ -1,20 +1,21 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.Serialization;
 using Avalonia;
-using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
 using SkiaSharp;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [TypeConverter(typeof(PropertyTypeConvertor))]
     [ProtoContract(SkipConstructor = true)]
     [Description("Expand to see the Text Parameters")]
-    public class MTextParameter : IShapeParameter
+    internal class MTextParameter : IShapeParameter
     {
         [ProtoMember(1)]
         protected UnitPoint mFirstPoint;
@@ -41,7 +42,7 @@ namespace SteelsCAM.CadCam
         protected UnitPoint mMidPoint41;
 
         [ProtoMember(9)]
-        protected DrawingGeometry.PointF mScalePoint;
+        protected SteelsCAM.CadCam.Shared.Graphics.Geometry.PointF mScalePoint;
 
         [ProtoMember(10)]
         protected string? mText;
@@ -193,7 +194,7 @@ namespace SteelsCAM.CadCam
         }
 
         [Browsable(false)]
-        public DrawingGeometry.PointF ScalePoint
+        public SteelsCAM.CadCam.Shared.Graphics.Geometry.PointF ScalePoint
         {
             get => mScalePoint;
             set
@@ -266,7 +267,7 @@ namespace SteelsCAM.CadCam
             Text = T1;
         }
 
-        public MTextParameter(UnitPoint P1, string T1, double F1, double A1, DrawingGeometry.PointF S1)
+        public MTextParameter(UnitPoint P1, string T1, double F1, double A1, SteelsCAM.CadCam.Shared.Graphics.Geometry.PointF S1)
         {
             FourthPoint = P1;
             Text = T1;

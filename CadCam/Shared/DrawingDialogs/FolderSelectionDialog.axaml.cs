@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Globalization;
 using System.IO;
@@ -6,9 +7,9 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class FolderSelectionDialog : Window
+    internal partial class FolderSelectionDialog : Window
     {
         public FolderSelectionDialog()
         {

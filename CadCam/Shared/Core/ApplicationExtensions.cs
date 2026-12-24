@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.CAM.Nesting;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -5,9 +6,9 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using SteelsCAM.Data;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static class ApplicationExtensions
+    internal static class ApplicationExtensions
     {
         private static int int_0 = 1000;
 

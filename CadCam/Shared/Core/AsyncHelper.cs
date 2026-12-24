@@ -1,9 +1,9 @@
 using System;
 using Avalonia.Threading;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static class AsyncHelper
+    internal static class AsyncHelper
     {
         internal static void EnsureUIThread(this Dispatcher dispatcher, Action action,
             DispatcherPriority? priority = null)

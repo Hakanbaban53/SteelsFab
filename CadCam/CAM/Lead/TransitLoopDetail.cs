@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public class TransitLoopDetail
+    internal class TransitLoopDetail
     {
         [field: CompilerGenerated]
         public required IDrawObject CurrentObject

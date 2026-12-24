@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public class LeadMeasurement(double double2, double double3)
+    internal class LeadMeasurement(double double2, double double3)
     {
         [field: CompilerGenerated]
         public double Length

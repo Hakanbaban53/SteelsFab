@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Rendering
 {
-    public interface ITempCamLayerGeometry
+    internal interface ITempCamLayerGeometry
     {
         void DrawShadow();
     }

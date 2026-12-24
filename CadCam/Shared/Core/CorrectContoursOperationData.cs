@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class CorrectContoursOperationData
+    internal class CorrectContoursOperationData
     {
         [field: CompilerGenerated]
         [LocalizedDisplayName("CorrectionTolerance")]

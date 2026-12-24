@@ -1,17 +1,17 @@
+using SteelsCAM.CadCam.Shared.Controls.RulerControl;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Controls.RulerControl;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract]
-    public class CompositeDimensionParameter : IShapeParameter
+    internal class CompositeDimensionParameter : IShapeParameter
     {
         [ProtoMember(1)]
         private readonly bool _FillDimensionText = true;

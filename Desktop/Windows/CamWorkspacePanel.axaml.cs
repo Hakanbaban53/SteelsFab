@@ -1,8 +1,8 @@
+using SteelsCAM.CadCam.CAM.Canvases;
 using System;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.Desktop
 {

@@ -1,11 +1,11 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [TypeConverter(typeof(TextStringConvertor))]
     [Description("Expand to see the Text String")]
-    public class TextString
+    internal class TextString
     {
         [field: CompilerGenerated]
         [LocalizedDescription("Specify_Text_To_Display")]

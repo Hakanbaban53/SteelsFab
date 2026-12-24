@@ -1,10 +1,12 @@
+using SteelsCAM.CadCam.CAM.Connections;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using Avalonia;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public static class PolarDimensionHelper
+    internal static class PolarDimensionHelper
     {
         public static List<IDrawObject> GetDimensionObjects(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, CommonEnums.DimensionType dimensionType0)
         {

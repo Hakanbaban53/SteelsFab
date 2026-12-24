@@ -1,3 +1,8 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.CAM.Remnants;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -8,15 +13,11 @@ using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.Rendering;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.DrawingGeometry;
-using Shape = SteelsCAM.CadCam.CommonEnums.eShape;
-using Operation = SteelsCAM.CadCam.CommonEnums.eOperationMode;
+using Shape = SteelsCAM.CadCam.Shared.Core.CommonEnums.eShape;
+using Operation = SteelsCAM.CadCam.Shared.Core.CommonEnums.eOperationMode;
 using SteelsCAM.CadCam.CAM.Rendering;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     internal static class CanvasObjectDrawing
     {

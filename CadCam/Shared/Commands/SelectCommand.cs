@@ -1,3 +1,10 @@
+using SteelsCAM.CadCam.CAD.Canvases;
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Canvases;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,13 +13,10 @@ using Avalonia.Input;
 using SteelsCAM.CadCam.CAD.Commands;
 using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public class SelectCommand : BaseCommand
+    internal class SelectCommand : BaseCommand
     {
 
         public override CommonCanvas CurrentCanvas

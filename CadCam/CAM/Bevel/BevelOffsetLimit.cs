@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Globalization;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.CAM.Bevel
 {
     /// <summary>
     /// The intersection tests treat outlines closer than <see cref="CommonConstants.LineIntersectionTestTolerance"/>

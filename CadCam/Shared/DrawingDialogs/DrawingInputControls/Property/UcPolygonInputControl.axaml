@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<base:UcDrawingPropertyInputControlBase x:Class="SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property.UcPolygonInputControl"
+<base:UcDrawingPropertyInputControlBase x:Class="SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property.UcPolygonInputControl" x:ClassModifier="internal"
     xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:base="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base"
-    xmlns:input="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls"
-    xmlns:converters="using:SteelsCAM.CadCam.Converters"
+    xmlns:base="using:SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base"
+    xmlns:input="using:SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls"
+    xmlns:converters="using:SteelsCAM.CadCam.Shared.Converters"
     xmlns:icons="using:SteelsCAM.Appearance"
     x:CompileBindings="False" Loaded="UcDrawingInputControlBase_Loaded">
   <UserControl.Resources>

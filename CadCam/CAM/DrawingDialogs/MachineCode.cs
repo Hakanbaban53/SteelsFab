@@ -1,8 +1,8 @@
 using System;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public class MachineCode : IEquatable<MachineCode>
+    internal class MachineCode : IEquatable<MachineCode>
     {
         public int LineNumber { get; set; }
         public string MachineCodeLine { get; set; } = string.Empty;

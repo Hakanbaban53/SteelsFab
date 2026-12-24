@@ -1,10 +1,10 @@
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
-using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class OverlapErrorParameter : ContourErrorParameter
+    internal class OverlapErrorParameter : ContourErrorParameter
     {
         public bool IsFullOverlap { get; set; }
 

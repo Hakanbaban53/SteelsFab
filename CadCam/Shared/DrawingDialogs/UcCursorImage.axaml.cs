@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.IO;
 using Avalonia;
@@ -5,9 +6,9 @@ using Avalonia.Controls;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public sealed partial class UcCursorImage : UserControl
+    internal sealed partial class UcCursorImage : UserControl
     {
         private static readonly Lazy<Bitmap> Crosshair = new(() => LoadCursorImage("crosshair84x84.png"));
         private static readonly Lazy<Bitmap> ArrowWithSquare = new(() => LoadCursorImage("selection-arrow.png"));

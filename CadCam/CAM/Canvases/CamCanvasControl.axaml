@@ -1,9 +1,9 @@
 <local:DrawingCanvasControl xmlns="https://github.com/avaloniaui"
                          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                         xmlns:local="using:SteelsCAM.CadCam.Rendering"
+                         xmlns:local="using:SteelsCAM.CadCam.Shared.Rendering"
                          xmlns:icons="using:SteelsCAM.Appearance"
-                         xmlns:cursor="using:SteelsCAM.CadCam.DrawingDialogs"
-                         x:Class="SteelsCAM.CadCam.Rendering.CamCanvasControl" Background="#00FFFFFF">
+                         xmlns:cursor="using:SteelsCAM.CadCam.Shared.DrawingDialogs"
+                         x:Class="SteelsCAM.CadCam.CAM.Canvases.CamCanvasControl" x:ClassModifier="internal" Background="#00FFFFFF">
   <Grid>
     <Decorator Name="host" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
     <Canvas IsHitTestVisible="False" ClipToBounds="True">

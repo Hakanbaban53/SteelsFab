@@ -1,17 +1,21 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.CAM.Toolpaths;
+using SteelsCAM.CadCam.Shared.Canvases;
+using SteelsCAM.CadCam.Shared.Core;
 using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.UndoRedo
+namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoAddMarkingOption : IUndoRedoBase
+    internal class UndoRedoAddMarkingOption : IUndoRedoBase
     {
 
         [ProtoMember(1, AsReference = true)]

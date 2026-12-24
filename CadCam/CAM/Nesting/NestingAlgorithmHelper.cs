@@ -2,7 +2,7 @@ using SteelsCAM.CadCam.CAM.Nesting.Algorithms;
 
 namespace SteelsCAM.CadCam.CAM.Nesting
 {
-    public static class NestingAlgorithmHelper
+    internal static class NestingAlgorithmHelper
     {
         public static IGroupedNestingAlgorithm GetPipeNestingAlgorithm()
         {

@@ -1,13 +1,14 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.UndoRedo;
 using System.Collections.Generic;
 using System.Drawing;
 using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.UndoRedo;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Sheets
 {
     [ProtoContract]
-    public partial class SheetInfo
+    internal partial class SheetInfo
     {
         internal const double DefaultWidth = 3000;
         internal const double DefaultHeight = 1500;

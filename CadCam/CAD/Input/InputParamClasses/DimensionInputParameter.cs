@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.CAD.Canvases;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
 {
-    public class DimensionInputParameter : ShapeEditInputParameters
+    internal class DimensionInputParameter : ShapeEditInputParameters
     {
         private double _Xs;
 

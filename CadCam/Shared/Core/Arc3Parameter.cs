@@ -1,13 +1,13 @@
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.ComponentModel;
-using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [Description("Expand to see the Arc3 Parameters")]
     [TypeConverter(typeof(PropertyTypeConvertor))]
-    public partial class Arc3Parameter : IShapeParameter
+    internal partial class Arc3Parameter : IShapeParameter
     {
         public CommonEnums.eArc3Type Arc3Type => mType;
 

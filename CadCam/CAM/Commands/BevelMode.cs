@@ -1,6 +1,8 @@
+using SteelsCAM.CadCam.Shared.Core;
+
 namespace SteelsCAM.CadCam.CAM.Commands
 {
-    public enum BevelMode
+    internal enum BevelMode
     {
         [LocalizedDescription("Selected_IdrawObject")]
         SelectIDrawObject,

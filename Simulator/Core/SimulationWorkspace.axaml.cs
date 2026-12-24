@@ -1,10 +1,10 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Globalization;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
-using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 
 namespace SteelsCAM.Simulator

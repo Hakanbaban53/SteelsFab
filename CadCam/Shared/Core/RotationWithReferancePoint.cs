@@ -1,12 +1,12 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [DefaultValue(0)]
     [TypeConverter(typeof(RotationTypeConvertor))]
     [Description("Expand to see the Rotation Degree")]
-    public class RotationWithReferancePoint
+    internal class RotationWithReferancePoint
     {
         [field: CompilerGenerated]
         [DefaultValue(0)]

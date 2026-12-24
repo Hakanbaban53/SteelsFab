@@ -1,4 +1,4 @@
-<Window x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmInvalidCAxisMessageBox"
+<Window x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.FrmInvalidCAxisMessageBox" x:ClassModifier="internal"
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         WindowStartupLocation="CenterOwner" CanResize="False" Classes="fit-work-area"
         SizeToContent="Height" Width="480" ShowInTaskbar="False"

@@ -1,3 +1,9 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.CAM.Remnants;
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.Rendering;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -9,14 +15,11 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using SkiaSharp;
-using SteelsCAM.CadCam.CAMHelper;
-using SteelsCAM.CadCam.Rendering;
-using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Localization;
 using Avalonia.Media;
 using SteelsCAM.CadCam.CAM.Rendering;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
     internal partial class RemnantSavePreview : UserControl, IDisposable
     {
@@ -314,7 +317,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Rect sheet = new(sheetBounds.Left, -sheetBounds.Bottom, sheetBounds.Width, sheetBounds.Height);
             Configuration settings = LoadedConfiguration;
             bool rotated = settings.SheetPosition == CommonEnums.SheetPosition.Type2;
-            previewTransform = CAM.DrawingDialogs.StockSheetPreview.CreateTransform(sheet, viewport, rotated, out double scale);
+            previewTransform = StockSheetPreview.CreateTransform(sheet, viewport, rotated, out double scale);
             previewReady = double.IsFinite(scale) && scale > 0;
             if (!previewReady)
             {

@@ -1,3 +1,5 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ImportExport;
 using System;
 using System.Globalization;
 

@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class MeasureDimensionOperationData
+    internal class MeasureDimensionOperationData
     {
         [CompilerGenerated]
         private UnitPoint unitPoint_0;

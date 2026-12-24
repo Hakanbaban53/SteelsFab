@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using System;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.CAM.Commands
 {
-    public class Edge : ICloneable
+    internal class Edge : ICloneable
     {
         [CompilerGenerated]
         private RectangleF rectangleF_0;

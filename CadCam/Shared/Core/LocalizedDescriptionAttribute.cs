@@ -4,9 +4,9 @@ using System.Resources;
 using System.Threading;
 using SteelsCAM.CommonResources;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public sealed class LocalizedDescriptionAttribute(string string1) : DescriptionAttribute
+    internal sealed class LocalizedDescriptionAttribute(string string1) : DescriptionAttribute
     {
         private readonly string string_0 = string1;
 

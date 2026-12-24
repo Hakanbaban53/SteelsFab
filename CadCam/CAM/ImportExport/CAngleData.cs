@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.ImportExport
+namespace SteelsCAM.CadCam.CAM.ImportExport
 {
-    public class CAngleData
+    internal class CAngleData
     {
         [field: CompilerGenerated]
         public int Index

@@ -1,12 +1,14 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Connections;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData;
-using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.CAM.Commands
 {
-    public class EdgeToEdgeConnection(ConnectionStrategyInput connectionStrategyInput1) : IConnectionStrategy(connectionStrategyInput1)
+    internal class EdgeToEdgeConnection(ConnectionStrategyInput connectionStrategyInput1) : IConnectionStrategy(connectionStrategyInput1)
     {
         protected override bool PerfromConnection(out CAMShapeTool? resultCamshape)
         {

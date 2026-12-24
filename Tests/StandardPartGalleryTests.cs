@@ -1,12 +1,12 @@
+using SteelsCAM.CadCam.CAD.Canvases;
+using SteelsCAM.CadCam.Shared.DrawingDialogs;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.IO;
 using System.Reflection;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Headless;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.DrawingDialogs;
-using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.Desktop;
 using Xunit;
 

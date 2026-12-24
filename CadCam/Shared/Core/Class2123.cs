@@ -1,8 +1,8 @@
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using System;
 using System.ComponentModel;
 using System.Globalization;
 using System.Threading;
-using SteelsCAM.DrawingGeometry;
 
 internal class Class2123 : ExpandableObjectConverter
 {

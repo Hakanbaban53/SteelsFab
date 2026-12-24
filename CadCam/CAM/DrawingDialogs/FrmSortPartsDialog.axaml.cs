@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
@@ -14,9 +15,9 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using SteelsCAM.CadCam.CAM.Parts;
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public partial class FrmSortPartsDialog : UserControl
+    internal partial class FrmSortPartsDialog : UserControl
     {
         private readonly string string_0 = "partGrid";
 

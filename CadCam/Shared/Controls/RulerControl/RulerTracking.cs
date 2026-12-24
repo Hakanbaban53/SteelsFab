@@ -1,6 +1,5 @@
 using System;
 using Avalonia;
-using SteelsCAM.CadCam.Controls.RulerControl;
 
 namespace SteelsCAM.CadCam.Shared.Controls.RulerControl
 {

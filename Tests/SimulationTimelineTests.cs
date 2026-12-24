@@ -1,10 +1,12 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Storage;
 using System;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Numerics;
 using ProtoBuf;
-using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.ImportExport;
 using SteelsCAM.Simulator;
 using SteelsCAM.Simulator.Visuals;

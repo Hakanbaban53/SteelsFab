@@ -1,12 +1,12 @@
+using SteelsCAM.CadCam.Shared.IWshRuntimeLibrary;
 using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
-using IWshRuntimeLibrary;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [SupportedOSPlatform("windows")]
     internal class ShortCutUtilExtended

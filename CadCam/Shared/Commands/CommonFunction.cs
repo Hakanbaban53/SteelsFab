@@ -1,3 +1,5 @@
+using SteelsCAM.CadCam.Shared.Canvases;
+using SteelsCAM.CadCam.Shared.Core;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
@@ -7,13 +9,12 @@ using System.Linq;
 using System.Resources;
 using System.Threading;
 using Avalonia.Input;
-using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CommonResources;
 using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public static class CommonFunction
+    internal static class CommonFunction
     {
         public static readonly string DefaultDXFOutputDirectory = ApplicationPaths.DefaultOutputDirectory("DXF");
 

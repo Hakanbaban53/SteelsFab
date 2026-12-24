@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class GridSnapPoint : SnapPointBase
+    internal class GridSnapPoint : SnapPointBase
     {
         public GridSnapPoint(UnitPoint unitPoint0)
             : base(null, unitPoint0)

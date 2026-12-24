@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using System;
-using SteelsCAM.DrawingGeometry;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public static partial class RectangleHelper
+    internal static partial class RectangleHelper
     {
         public static UnitPoint RectangleCenterPoint(RectangleF rectangle)
         {

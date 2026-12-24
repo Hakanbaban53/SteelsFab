@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Remnants
 {
     [Serializable]
-    public class RemnantTextMarkInfo
+    internal class RemnantTextMarkInfo
     {
         public RemnantTextInputParam? TextInputParameter { get; set; }
 

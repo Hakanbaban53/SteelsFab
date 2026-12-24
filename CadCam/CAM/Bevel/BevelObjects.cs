@@ -1,12 +1,13 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Bevel
 {
     [Serializable]
     [ProtoContract]
-    public class BevelObjects
+    internal class BevelObjects
     {
         [ProtoMember(1, AsReference = true)]
         private IDrawObject? topBevel;

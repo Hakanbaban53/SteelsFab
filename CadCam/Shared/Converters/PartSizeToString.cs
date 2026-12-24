@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.CAM.Parts;
 using System;
 
 namespace SteelsCAM.CadCam.Shared.Converters

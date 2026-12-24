@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.CAM.Reports
 {
-    public class NestingReportHeader
+    internal class NestingReportHeader
     {
         public string LogoPath { get; set; } = string.Empty;
 

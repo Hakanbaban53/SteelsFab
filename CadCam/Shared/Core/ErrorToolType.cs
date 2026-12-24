@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public enum ErrorToolType
+    internal enum ErrorToolType
     {
         Intersection = 1,
         NotConnectedPoint,

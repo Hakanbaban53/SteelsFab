@@ -1,6 +1,8 @@
-namespace SteelsCAM.CadCam.UndoRedo
+using SteelsCAM.CadCam.Shared.Core;
+
+namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
-    public interface IUndoRedoBase
+    internal interface IUndoRedoBase
     {
         bool DoUndo(ICanvas canvas);
 

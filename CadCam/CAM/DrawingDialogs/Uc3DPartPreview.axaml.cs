@@ -1,3 +1,8 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Canvases;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -7,14 +12,11 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using SteelsCAM.CadCam.CAM.Bevel;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.DrawingGeometry;
 using SteelsCAM.CadCam.CAM.Commands;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public sealed partial class Uc3DPartPreview : UserControl, IDisposable
+    internal sealed partial class Uc3DPartPreview : UserControl, IDisposable
     {
         private IReadOnlyList<SceneMesh> previewMeshes = [];
         private RectangleF previewBounds;
@@ -155,7 +157,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Vector3 endX = new((float)(bounds.Width / 2), y, z);
             Vector3 endY = new(x, (float)(bounds.Height / 2), z);
             Vector3 endZ = new(x, y, (float)(bounds.Height / 2));
-            CAM.DrawingDialogs.PartPreviewAxes.Update(viewPort, origin, endX, endY, endZ, axisDiameter, viewPort.CoordinateSystemLabelForeground);
+            PartPreviewAxes.Update(viewPort, origin, endX, endY, endZ, axisDiameter, viewPort.CoordinateSystemLabelForeground);
             viewPort.SceneLabels =
             [
                 ("X", endX + new Vector3(labelOffset, 0, 0)),

@@ -1,14 +1,14 @@
+using SteelsCAM.CadCam.Shared.Rendering;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using Avalonia;
 using Avalonia.Media;
-using SteelsCAM.CadCam.Rendering;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class TemporaryLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer) : LayerGeometryBase(target, canvas, layer)
+    internal class TemporaryLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer) : LayerGeometryBase(target, canvas, layer)
     {
         private readonly CanvasOperationPaths paths = new();
         private List<IDrawObject> importedObjects = [];

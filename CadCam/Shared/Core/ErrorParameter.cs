@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class ErrorParameter : IShapeParameter
+    internal class ErrorParameter : IShapeParameter
     {
         public List<IDrawObject> ShapesToDrawError { get; set; }
 

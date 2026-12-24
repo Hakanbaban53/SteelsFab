@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public static class CompareShapeHelper
+    internal static class CompareShapeHelper
     {
         internal static List<CloseShapeTool> Smethod_0(List<CloseShapeTool> list_0, CloseShapeTool closeShapeTool_0)
         {

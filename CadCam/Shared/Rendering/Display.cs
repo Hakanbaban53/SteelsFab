@@ -1,3 +1,6 @@
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using SteelsCAM.Data;
 using RectangleF = System.Drawing.RectangleF;
 using System;
@@ -6,12 +9,11 @@ using System.Numerics;
 using Avalonia;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
-using SteelsCAM.CadCam.ShapeHelpers;
-using static SteelsCAM.CadCam.CanvasContour;
+using static SteelsCAM.CadCam.Shared.Core.CanvasContour;
 
-namespace SteelsCAM.CadCam.Rendering
+namespace SteelsCAM.CadCam.Shared.Rendering
 {
-    public static class Display
+    internal static class Display
     {
         public static void DrawLine(CanvasRenderTarget target, IBrush brush, IDashStyle? style, float width, UnitPoint start, UnitPoint end)
         {

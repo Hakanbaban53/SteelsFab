@@ -2,7 +2,7 @@ using System;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public class LeadException : Exception
+    internal class LeadException : Exception
     {
         public LeadException()
         {

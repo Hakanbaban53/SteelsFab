@@ -1,14 +1,15 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Runtime.Serialization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.UndoRedo
+namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoAddDimension(ICanvasLayer icanvasLayer0, IEnumerable<IDrawObject> ienumerable0) : IUndoRedoBase
+    internal class UndoRedoAddDimension(ICanvasLayer icanvasLayer0, IEnumerable<IDrawObject> ienumerable0) : IUndoRedoBase
     {
         // Empty lists are not stored, and loading skips the field initializers.
         [OnDeserialized]

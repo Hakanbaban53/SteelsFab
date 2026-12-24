@@ -1,10 +1,11 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.ComponentModel;
 
 namespace SteelsCAM.CadCam.CAD.Commands
 {
     [Description("Expand to see the Text String")]
     [TypeConverter(typeof(OrderedPropertyObjectConverter))]
-    public class VectorTextParam
+    internal class VectorTextParam
     {
         public enum VectorType
         {

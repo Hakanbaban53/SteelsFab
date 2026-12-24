@@ -1,6 +1,6 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Numerics;
-using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using SteelsCAM.Simulator;
 using TorchPoint = (double X, double Y, double Z);

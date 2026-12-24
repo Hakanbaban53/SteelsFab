@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Sheets
 {
     [Serializable]
     [ProtoContract]
-    public class SheetStockDetails
+    internal class SheetStockDetails
     {
         [ProtoMember(1)]
         private int mStockSheetId = -1;

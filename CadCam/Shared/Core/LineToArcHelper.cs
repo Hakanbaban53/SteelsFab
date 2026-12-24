@@ -1,11 +1,11 @@
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Collections.Generic;
-using SteelsCAM.DrawingGeometry;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static class LineToArcHelper
+    internal static class LineToArcHelper
     {
         public static Arc3Tool? LineToArc(LineParameter lineParameter0, LineParameter lineParameter1)
         {

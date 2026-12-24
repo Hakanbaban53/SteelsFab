@@ -1,14 +1,15 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using System;
 using System.Collections.Generic;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class UcDrawArc2InputControl : UcArc2InputControlBase
+    internal partial class UcDrawArc2InputControl : UcArc2InputControlBase
     {
         public UcDrawArc2InputControl() : this(CommandEnums.CommandStatusExtended.Step1)
         {

@@ -1,16 +1,17 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.DrawingGeometry;
-using SteelsCAM.CadCam.ShapeHelpers;
 using netDxf.Entities;
 using SteelsCAM.CadCam.Shared.DXFLibrary;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class ErrorTool : IDrawObject
+    internal class ErrorTool : IDrawObject
     {
         public ErrorParameter ErrorParam => (ErrorParameter)ShapeParam;
 

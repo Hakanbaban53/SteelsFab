@@ -1,10 +1,11 @@
+using SteelsCAM.CadCam.Shared.Canvases;
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 using Avalonia.Input;
-using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public interface ICommand
+    internal interface ICommand
     {
         bool CanCompleteExecution { get; set; }
 

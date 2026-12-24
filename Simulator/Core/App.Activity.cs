@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.IO;
 using System.Threading.Tasks;
@@ -6,7 +7,6 @@ using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using ExceptionHelper = SteelsCAM.Data.CommonHelpers.ExceptionHelper;
-using SteelsCAM.CadCam;
 using SteelsCAM.Localization;
 using System.Collections.Generic;
 

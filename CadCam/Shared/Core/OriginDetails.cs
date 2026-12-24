@@ -3,9 +3,9 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Threading;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class OriginDetails : INotifyPropertyChanged
+    internal class OriginDetails : INotifyPropertyChanged
     {
         private PropertyChangedEventHandler? propertyChangedEventHandler_0;
 

@@ -3,9 +3,9 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public partial class FrmQuadrantObjectsViewer : Window
+    internal partial class FrmQuadrantObjectsViewer : Window
     {
         private readonly List<IDrawObject>? drawingObjects;
 

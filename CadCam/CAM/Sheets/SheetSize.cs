@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Sheets
 {
-    public class SheetSize
+    internal class SheetSize
     {
         [field: CompilerGenerated]
         [LocCategory("Size")]

@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using ProtoBuf;
 
@@ -5,7 +6,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 {
     [Serializable]
     [ProtoContract]
-    public class SinglePartInfo : BasePartInfo
+    internal class SinglePartInfo : BasePartInfo
     {
         [NonSerialized]
         private ExtraInfo mExtraInfo;

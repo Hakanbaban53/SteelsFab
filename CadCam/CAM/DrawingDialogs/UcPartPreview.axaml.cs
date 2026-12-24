@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -9,9 +10,9 @@ using Avalonia.Threading;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public partial class UcPartPreview : UserControl
+    internal partial class UcPartPreview : UserControl
     {
         public delegate void PartDeletionHandler(IPartInfo part);
         internal Action<EditPartQuantityForm>? PresentEmbeddedEditPart { get; set; }

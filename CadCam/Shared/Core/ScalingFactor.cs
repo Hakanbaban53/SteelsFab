@@ -2,11 +2,11 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CommonResources.Properties;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [TypeConverter(typeof(ScalingFactorTypeConvertor))]
     [Description("Expand to see the Scaling Factors")]
-    public class ScalingFactor
+    internal class ScalingFactor
     {
         [field: CompilerGenerated]
         [DefaultValue(1)]

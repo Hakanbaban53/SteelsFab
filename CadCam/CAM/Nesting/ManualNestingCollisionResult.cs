@@ -1,6 +1,8 @@
-namespace SteelsCAM.CadCam
+using SteelsCAM.CadCam.Shared.Core;
+
+namespace SteelsCAM.CadCam.CAM.Nesting
 {
-    public class ManualNestingCollisionResult
+    internal class ManualNestingCollisionResult
     {
         public IntersectionDetectionHelper.IntersectionResult IntersectionResult { get; set; }
 

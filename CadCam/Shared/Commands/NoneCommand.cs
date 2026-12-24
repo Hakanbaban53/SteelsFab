@@ -1,6 +1,8 @@
+using SteelsCAM.CadCam.Shared.Core;
+
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public class NoneCommand : BaseCommand
+    internal class NoneCommand : BaseCommand
     {
         public NoneCommand()
         {

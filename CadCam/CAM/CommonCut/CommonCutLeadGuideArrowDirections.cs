@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.CommonCut
 {
-    public enum CommonCutLeadGuideArrowDirections
+    internal enum CommonCutLeadGuideArrowDirections
     {
         MidPointToStartPoint,
         MidPointToEndPoint,

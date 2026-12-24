@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -9,9 +10,9 @@ using Avalonia.VisualTree;
 using SteelsCAM.Localization;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 {
-    public class UcDrawingInputControlBase : UserControl, INotifyPropertyChanged
+    internal class UcDrawingInputControlBase : UserControl, INotifyPropertyChanged
     {
         public new event PropertyChangedEventHandler? PropertyChanged;
 

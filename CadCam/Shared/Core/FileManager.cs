@@ -1,15 +1,15 @@
+using SteelsCAM.CadCam.Shared.DrawingDialogs;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Avalonia.Controls;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.DrawingDialogs;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static class FileManager
+    internal static class FileManager
     {
         public static void CheckDirectoryExistsOrCreate(string string0)
         {

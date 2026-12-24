@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using SteelsCAM.CadCam.CAD.Input;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAD.DrawingDialogs
 {
-    public partial class UcPolygonPropertyInputControl : UcDrawingPropertyInputControlBase
+    internal partial class UcPolygonPropertyInputControl : UcDrawingPropertyInputControlBase
     {
         public UcPolygonPropertyInputControl() : this(new PolygonParameter(new UnitPoint(0, 0), 1, 3))
         {

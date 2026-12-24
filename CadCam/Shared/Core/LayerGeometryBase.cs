@@ -1,9 +1,9 @@
+using SteelsCAM.CadCam.Shared.Rendering;
 using Avalonia.Media;
-using SteelsCAM.CadCam.Rendering;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public abstract class LayerGeometryBase(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer)
+    internal abstract class LayerGeometryBase(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer)
     {
         protected object insertRemoveLock = new();
 

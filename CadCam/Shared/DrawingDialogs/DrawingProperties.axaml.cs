@@ -1,3 +1,11 @@
+using SteelsCAM.CadCam.CAD.Canvases;
+using SteelsCAM.CadCam.Shared.Canvases;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.Base;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property;
+using SteelsCAM.CadCam.Shared.UndoRedo;
 using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
@@ -12,18 +20,12 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.VisualTree;
 using SteelsCAM.CadCam.CAD.Input.InputParamClasses;
-using SteelsCAM.CadCam.UndoRedo;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.DrawingDialogs.Base;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property;
 using SteelsCAM.CadCam.CAD.Commands;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class DrawingProperties : UserControl
+    internal partial class DrawingProperties : UserControl
     {
 
         private UcPropertyGridControlBase? ucPropertyGridControlBase_0;

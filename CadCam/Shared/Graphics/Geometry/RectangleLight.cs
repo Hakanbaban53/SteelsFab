@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using ProtoBuf;
 
-namespace SteelsCAM.DrawingGeometry
+namespace SteelsCAM.CadCam.Shared.Graphics.Geometry
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class RectangleLight
+    internal class RectangleLight
     {
         public static readonly RectangleLight Empty = new(double.NaN, double.NaN, double.NaN, double.NaN);
 

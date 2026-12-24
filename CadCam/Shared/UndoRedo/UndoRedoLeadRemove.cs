@@ -1,13 +1,14 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.UndoRedo
+namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoLeadRemove(LeadPoint leadPoint0, int int0) : IUndoRedoBase, IUndoRedoLeadBase
+    internal class UndoRedoLeadRemove(LeadPoint leadPoint0, int int0) : IUndoRedoBase, IUndoRedoLeadBase
     {
         [ProtoMember(1, AsReference = true)]
         private readonly LeadPoint _removedLeadPoint = leadPoint0;

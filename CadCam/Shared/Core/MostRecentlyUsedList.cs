@@ -2,9 +2,9 @@ using System;
 using System.IO;
 using System.Runtime.InteropServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static partial class MostRecentlyUsedList
+    internal static partial class MostRecentlyUsedList
     {
         private const uint SHARD_PATHW = 3;
 

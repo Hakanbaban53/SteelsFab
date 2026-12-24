@@ -2,9 +2,9 @@ using System;
 using System.ComponentModel;
 using System.Globalization;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class RotationTypeConvertor : ExpandableObjectConverter
+    internal class RotationTypeConvertor : ExpandableObjectConverter
     {
         public override bool CanConvertTo(ITypeDescriptorContext? context, Type? destinationType)
         {

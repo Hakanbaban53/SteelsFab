@@ -1,7 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="using:SteelsCAM.CadCam.DrawingDialogs"
-             x:Class="SteelsCAM.CadCam.DrawingDialogs.ExcelReportSettings"
+             xmlns:local="using:SteelsCAM.CadCam.CAM.DrawingDialogs" xmlns:local2="using:SteelsCAM.CadCam.Shared.DrawingDialogs"
+             x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.ExcelReportSettings" x:ClassModifier="internal"
              Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" x:CompileBindings="False">
   <UserControl.Styles>
     <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
@@ -69,7 +69,7 @@
               <RowDefinition />
             </Grid.RowDefinitions>
             <TextBlock Grid.Row="0" Grid.Column="0" Margin="0,3,8,0" FontWeight="Normal" Text="{DynamicResource FontColor}" />
-            <local:CanvasColorPicker Classes="canvas-color" Name="cpExcelNumberColor" MinWidth="0" Width="54" Height="27" AutomationProperties.Name="{DynamicResource FontColor}" Grid.Row="0" Grid.Column="1" Margin="5 5 0 0" HorizontalAlignment="Left" />
+            <local2:CanvasColorPicker Classes="canvas-color" Name="cpExcelNumberColor" MinWidth="0" Width="54" Height="27" AutomationProperties.Name="{DynamicResource FontColor}" Grid.Row="0" Grid.Column="1" Margin="5 5 0 0" HorizontalAlignment="Left" />
             <CheckBox Name="chbExIsAddNumbersAllowed" Grid.Row="1" Grid.Column="0" Classes="report-option" Content="{DynamicResource ShowPartIdentityNumber}" />
             <CheckBox Name="chbExIsFillColorAllowed" Grid.Row="2" Grid.Column="0" Classes="report-option" Content="{DynamicResource FillPartsWithColor}" />
             <CheckBox Name="chbExIsDrawToolPathAllowed" Grid.Row="3" Grid.Column="0" Classes="report-option" Content="{DynamicResource ShowToolpath}" />

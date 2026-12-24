@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam.Controls.RulerControl
+namespace SteelsCAM.CadCam.Shared.Controls.RulerControl
 {
-    public enum RulerOrientation
+    internal enum RulerOrientation
     {
         orHorizontal,
         orVertical

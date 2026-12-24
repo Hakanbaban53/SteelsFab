@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using Avalonia.Controls;
 using Avalonia.Input;
 using SteelsCAM.CadCam.CAD.Commands;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class FrmCopyAsArrayDialog : Window
+    internal partial class FrmCopyAsArrayDialog : Window
     {
         private readonly CopyArrayInput form;
 

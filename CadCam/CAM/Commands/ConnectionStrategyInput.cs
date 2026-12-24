@@ -1,11 +1,13 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.CAM.Commands
 {
-    public class ConnectionStrategyInput
+    internal class ConnectionStrategyInput
     {
         [CompilerGenerated]
         private UnitPoint unitPoint_0;

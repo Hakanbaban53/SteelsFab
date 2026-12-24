@@ -1,17 +1,17 @@
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Runtime.Serialization;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [TypeConverter(typeof(PropertyTypeConvertor))]
     [Description("Expand to see the Oval Parameters")]
     [ProtoContract(SkipConstructor = true)]
-    public class RadiusSlotParameter : IShapeParameter
+    internal class RadiusSlotParameter : IShapeParameter
     {
         // Empty lists are not stored, and loading skips the field initializers.
         [OnDeserialized]

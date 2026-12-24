@@ -1,14 +1,16 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.ImportExport;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using netDxf;
 using netDxf.Entities;
-using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public abstract partial class IDrawObject
+    internal abstract partial class IDrawObject
     {
         internal IEnumerable<EntityObject> GetSheetGeometry()
         {
@@ -143,7 +145,7 @@ namespace SteelsCAM.CadCam
         }
     }
 
-    public partial class LineParameter
+    internal partial class LineParameter
     {
         internal Line ToDxf()
         {
@@ -156,7 +158,7 @@ namespace SteelsCAM.CadCam
         }
     }
 
-    public partial class CircleParameter
+    internal partial class CircleParameter
     {
         internal Circle ToDxf()
         {
@@ -169,7 +171,7 @@ namespace SteelsCAM.CadCam
         }
     }
 
-    public partial class ArcParameter
+    internal partial class ArcParameter
     {
         internal Arc ToDxf()
         {
@@ -182,7 +184,7 @@ namespace SteelsCAM.CadCam
         }
     }
 
-    public partial class Arc3Parameter
+    internal partial class Arc3Parameter
     {
         internal Arc ToDxf()
         {
@@ -192,7 +194,7 @@ namespace SteelsCAM.CadCam
         }
     }
 
-    public partial class RectangleParameter
+    internal partial class RectangleParameter
     {
         internal Polyline2D ToDxf()
         {
@@ -200,7 +202,7 @@ namespace SteelsCAM.CadCam
         }
     }
 
-    public partial class PolyLineParameter
+    internal partial class PolyLineParameter
     {
         internal Polyline2D ToDxf()
         {
@@ -226,7 +228,7 @@ namespace SteelsCAM.CadCam
         }
     }
 
-    public partial class EllipseParameter
+    internal partial class EllipseParameter
     {
         internal Ellipse ToDxf()
         {

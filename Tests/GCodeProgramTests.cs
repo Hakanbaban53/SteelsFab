@@ -1,11 +1,11 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.ImportExport;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.Simulator;
 using Xunit;
 using SteelsCAM.CadCam.CAM.Commands;

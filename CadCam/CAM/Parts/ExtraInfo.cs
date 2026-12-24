@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 {
     [Serializable]
     [ProtoContract]
-    public class ExtraInfo
+    internal class ExtraInfo
     {
         // Empty text is not stored.
         [OnDeserialized]

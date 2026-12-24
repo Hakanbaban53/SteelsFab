@@ -1,13 +1,15 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
-using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
     [Serializable]
     [ProtoContract]
-    public class InnerCloseShapeLeadPoint : CloseShapeLeadPoint
+    internal class InnerCloseShapeLeadPoint : CloseShapeLeadPoint
     {
         private static LeadPoint? MOldLeadPoint { get; set; }
 

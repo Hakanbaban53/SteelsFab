@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class Precision4ComparerDescending : IComparer<double>
+    internal class Precision4ComparerDescending : IComparer<double>
     {
         public int Compare(double x, double y)
         {

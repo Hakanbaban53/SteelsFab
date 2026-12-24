@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 
 namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
 {
-    public class PointInputParameter : ShapeEditInputParameters
+    internal class PointInputParameter : ShapeEditInputParameters
     {
         private double _X;
 

@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -15,14 +16,14 @@ using SteelsCAM.Appearance;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.Localization;
 using SteelsCAM.Data;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
-using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
+using MessageBoxButtons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public sealed partial class UcDesktopFolderBrowser : UserControl, IDisposable
+    internal sealed partial class UcDesktopFolderBrowser : UserControl, IDisposable
     {
         private static readonly object FolderPlaceholderTag = new();
         private static readonly StringComparison PathComparison = OperatingSystem.IsWindows()

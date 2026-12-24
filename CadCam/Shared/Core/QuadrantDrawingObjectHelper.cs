@@ -1,11 +1,11 @@
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static class QuadrantDrawingObjectHelper
+    internal static class QuadrantDrawingObjectHelper
     {
         public static List<QuadrantDrawingObject>? ConvertDrawingObjectsToQuadrantDrawingObjects(CommonEnums.QuadrantWiseOperationType quadrantWiseOperationType0, IReadOnlyList<IDrawObject>? list0)
         {

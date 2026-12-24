@@ -1,6 +1,8 @@
-namespace SteelsCAM.CadCam.UndoRedo
+using SteelsCAM.CadCam.Shared.Core;
+
+namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
-    public class ParameterePair
+    internal class ParameterePair
     {
         public string? shapeId { get; set; }
 

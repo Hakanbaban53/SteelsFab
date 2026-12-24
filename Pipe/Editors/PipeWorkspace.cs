@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -5,7 +6,6 @@ using System.ComponentModel;
 using System.IO;
 using System.Threading.Tasks;
 using Avalonia.Controls;
-using SteelsCAM.CadCam;
 
 namespace SteelsCAM.Pipe
 {
@@ -76,7 +76,7 @@ namespace SteelsCAM.Pipe
         public string CatalogTitle => catalogPage.Title;
         internal Func<string> SelectDxfExportPath { get; }
         internal Func<PipeBranchEditor, Task> PresentBranchEditor { get; set; }
-        public Func<string, List<IDrawObject>, bool, Task>? TransferDevelopment { get; set; }
+        internal Func<string, List<IDrawObject>, bool, Task>? TransferDevelopment { get; set; }
         public bool IsCatalogSelected => SelectedPage == catalogPage;
         public bool CanCloseSelectedPage => SelectedPage?.Editor != null;
         public bool CanSaveSelectedDraft => CanCloseSelectedPage;

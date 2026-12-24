@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class LightLineParameter(double x1, double y1, double x2, double y2) : IShapeParameter
+    internal class LightLineParameter(double x1, double y1, double x2, double y2) : IShapeParameter
     {
         [ProtoMember(1)]
         public double X1 = x1;

@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class QuadrantSnapPoint : SnapPointBase
+    internal class QuadrantSnapPoint : SnapPointBase
     {
         public QuadrantSnapPoint(IDrawObject idrawObject0, UnitPoint unitPoint0)
             : base(idrawObject0, unitPoint0)

@@ -1,8 +1,8 @@
 using System;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public partial class HitUtil
+    internal partial class HitUtil
     {
         public enum ResolveIntersectionStatus
         {

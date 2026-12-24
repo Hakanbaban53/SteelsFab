@@ -4,11 +4,11 @@ using System.Collections.Generic;
 using System.Linq;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public partial class SplineParameter : IShapeParameter
+    internal partial class SplineParameter : IShapeParameter
     {
         internal const int MaxDegree = 10;
 

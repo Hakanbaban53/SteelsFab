@@ -1,3 +1,6 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ImportExport;
+using SteelsCAM.CadCam.Shared.UndoRedo;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
@@ -9,12 +12,10 @@ using System.Threading;
 using netDxf;
 using netDxf.Entities;
 using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.UndoRedo;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Sheets
 {
-    public sealed class CamSheetDocument
+    internal sealed class CamSheetDocument
     {
         public const double DefaultWidth = SheetInfo.DefaultWidth;
         public const double DefaultHeight = SheetInfo.DefaultHeight;

@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam.Controls.NumericTextBox
+namespace SteelsCAM.CadCam.Shared.Controls.NumericTextBox
 {
-    public enum NumericTextBoxType
+    internal enum NumericTextBoxType
     {
         Double,
         Int

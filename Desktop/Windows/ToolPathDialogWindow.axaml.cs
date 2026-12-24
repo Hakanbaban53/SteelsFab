@@ -1,6 +1,6 @@
+using SteelsCAM.CadCam.CAM.DrawingDialogs;
+using SteelsCAM.CadCam.Shared.Core;
 using Avalonia.Controls;
-using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.DrawingDialogs;
 
 namespace SteelsCAM.Desktop
 {

@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam.CAMHelper
+namespace SteelsCAM.CadCam.Shared.Graphics.Geometry
 {
-    public enum eFPSimplifyTools
+    internal enum eFPSimplifyTools
     {
         DouglasPeucker = 1,
         Collinear = 2,

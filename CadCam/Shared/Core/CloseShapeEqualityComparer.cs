@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using SteelsCAM.CadCam.CAM.Reports;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class CloseShapeEqualityComparer : IEqualityComparer<CloseShapeTool>
+    internal class CloseShapeEqualityComparer : IEqualityComparer<CloseShapeTool>
     {
         public bool Equals(CloseShapeTool? x, CloseShapeTool? y)
         {

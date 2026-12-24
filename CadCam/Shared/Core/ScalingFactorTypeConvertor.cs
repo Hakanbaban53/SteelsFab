@@ -3,9 +3,9 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Threading;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class ScalingFactorTypeConvertor : ExpandableObjectConverter
+    internal class ScalingFactorTypeConvertor : ExpandableObjectConverter
     {
         public override bool CanConvertTo(ITypeDescriptorContext? context, Type? destinationType)
         {

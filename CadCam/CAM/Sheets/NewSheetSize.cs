@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Sheets
 {
-    public class NewSheetSize
+    internal class NewSheetSize
     {
         [field: CompilerGenerated]
         [LocalizedDescription("ENTER_NEW_SHEET_SIZE")]

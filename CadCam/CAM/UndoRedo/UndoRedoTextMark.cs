@@ -1,15 +1,17 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.UndoRedo;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.UndoRedo;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoTextMark(Dictionary<string, List<CloseShapeTool>> dictionary0) : IUndoRedoBase
+    internal class UndoRedoTextMark(Dictionary<string, List<CloseShapeTool>> dictionary0) : IUndoRedoBase
     {
 
         [ProtoMember(1)]

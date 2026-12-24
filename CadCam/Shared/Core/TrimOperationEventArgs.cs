@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class TrimOperationEventArgs : CanvasOperationArgs
+    internal class TrimOperationEventArgs : CanvasOperationArgs
     {
         [field: CompilerGenerated]
         public TrimOperationData Data

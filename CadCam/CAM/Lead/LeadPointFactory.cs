@@ -1,12 +1,14 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Remnants;
+using SteelsCAM.CadCam.CAM.Toolpaths;
+using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public static class LeadPointFactory
+    internal static class LeadPointFactory
     {
         internal static LeadPoint? Smethod_0(NewLeadPointInput newLeadPointInput_0)
         {

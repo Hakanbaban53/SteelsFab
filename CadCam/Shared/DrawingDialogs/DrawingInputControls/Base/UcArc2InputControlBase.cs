@@ -1,10 +1,11 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Diagnostics;
 using Avalonia.Controls;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 {
-    public class UcArc2InputControlBase : UcDrawingInputControlBase
+    internal class UcArc2InputControlBase : UcDrawingInputControlBase
     {
         private UnitPointProperty? unitPointProperty_0;
 

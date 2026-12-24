@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Vector2 = System.Numerics.Vector2;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class CopyArrayCommandData
+    internal class CopyArrayCommandData
     {
         [field: CompilerGenerated]
         public Dictionary<Vector2, int>? BitmapOffsets

@@ -1,18 +1,19 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using SteelsCAM.CadCam.Rendering;
-using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.Localization;
 using Coordinate = NetTopologySuite.Geometries.Coordinate;
-using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public class FixErrorCommand(double tolerance, IBusyIndicator busyIndicator) : ErrorBaseCommand(tolerance, busyIndicator)
+    internal class FixErrorCommand(double tolerance, IBusyIndicator busyIndicator) : ErrorBaseCommand(tolerance, busyIndicator)
     {
         private sealed record RepairChange(IDrawObject Original, ICanvasLayer Layer, IDrawObject[] Replacement);
         private sealed record RepairPlan(RepairChange[] Changes, double MaximumDisplacement, double BeforeLength, double AfterLength);

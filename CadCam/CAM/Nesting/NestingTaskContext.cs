@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -9,7 +10,7 @@ using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Nesting
 {
-    public sealed class NestingTaskContext : IDisposable
+    internal sealed class NestingTaskContext : IDisposable
     {
         public class NestingCompletedEventArgument(object? object1, Stopwatch stopwatch1) : EventArgs
         {

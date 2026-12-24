@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     internal static class GeometryMath
     {

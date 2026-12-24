@@ -1,16 +1,19 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Connections;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Canvases;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.CAM.Commands
 {
-    public abstract class IConnectionStrategy(ConnectionStrategyInput connectionStrategyInput1)
+    internal abstract class IConnectionStrategy(ConnectionStrategyInput connectionStrategyInput1)
     {
 
         private static int int_0;

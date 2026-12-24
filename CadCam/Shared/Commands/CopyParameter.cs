@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public class CopyParameter : BaseCommandParameter
+    internal class CopyParameter : BaseCommandParameter
     {
 
         public string? StatusBarMessage { get; set; }

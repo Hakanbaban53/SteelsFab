@@ -1,14 +1,14 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.CAM.ImportExport;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.ImportExport
 {
     internal enum ProgramMotionKind { Rapid, Feed, Cut, Mark }
 

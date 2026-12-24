@@ -1,8 +1,9 @@
-using SteelsCAM.CadCam.Rendering;
 
-namespace SteelsCAM.CadCam
+using SteelsCAM.CadCam.Shared.Rendering;
+
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class GuideLineTool : LineTool
+    internal class GuideLineTool : LineTool
     {
         public GuideLineTool()
         {

@@ -4,19 +4,19 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 
-namespace SteelsCAM.CadCam.Compat
+namespace SteelsCAM.CadCam.Shared.Compat
 {
     // DotNetZip (Ionic.Zip) yerine System.IO.Compression üzerinde ince bir katman. DotNetZip terk edildi ve 1.16.0'da bile
     // bilinen yüksek şiddetli açık (zip-slip, GHSA-xhg6-9j5j-w4vf) var; Linux'ta da çalışır.
     // Yalnızca kod ağacında kullanılan yüzey: ZipFile(), ZipFile(yol), AddFile, AddFiles, Save, ExtractAll(OverwriteSilently), Dispose.
-    public enum ExtractExistingFileAction
+    internal enum ExtractExistingFileAction
     {
         OverwriteSilently,
         DoNotOverwrite,
         Throw
     }
 
-    public sealed class ZipFile : IDisposable
+    internal sealed class ZipFile : IDisposable
     {
         private readonly string? _existingPath;
 

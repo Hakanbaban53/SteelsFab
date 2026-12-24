@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static class RTreeHelper
+    internal static class RTreeHelper
     {
         public static List<IDrawObject> ExtractIDrawObjects(IEnumerable<RTreeNode> ienumerable0)
         {

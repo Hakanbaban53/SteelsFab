@@ -1,9 +1,11 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.Shared.Core;
 using System.Runtime.CompilerServices;
 using System;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public class SelectedLeadPoint
+    internal class SelectedLeadPoint
     {
         [field: CompilerGenerated]
         public required LeadPoint OriginalLeadPoint

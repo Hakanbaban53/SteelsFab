@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class DimensionOwnerDetail(IDrawObject? idrawObject0, List<UnitPoint> list0)
+    internal class DimensionOwnerDetail(IDrawObject? idrawObject0, List<UnitPoint> list0)
     {
         [ProtoMember(1)]
         public List<UnitPoint> Points = list0;

@@ -1,6 +1,6 @@
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public class LeadPointValidityInput(bool bool0)
+    internal class LeadPointValidityInput(bool bool0)
     {
         public bool IsCheckIntersectionWithOtherShapes = bool0;
 

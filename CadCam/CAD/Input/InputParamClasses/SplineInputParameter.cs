@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 
 namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
 {
-    public class SplineInputParameter(SplineParameter splineParam) : ShapeEditInputParameters
+    internal class SplineInputParameter(SplineParameter splineParam) : ShapeEditInputParameters
     {
         private int selectIndex = -1;
 

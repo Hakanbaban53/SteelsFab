@@ -1,3 +1,5 @@
+using DimensionParameter = SteelsCAM.CadCam.Shared.Core.DimensionParameter;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -5,9 +7,9 @@ using System.Runtime.CompilerServices;
 using Avalonia;
 using SteelsCAM.CadCam.CAD.Commands;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public static class AngularDimensionHelper
+    internal static class AngularDimensionHelper
     {
         private class Class1253
         {

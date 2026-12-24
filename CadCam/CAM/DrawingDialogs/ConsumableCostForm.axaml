@@ -1,6 +1,6 @@
-<UserControl x:Class="SteelsCAM.CadCam.DrawingDialogs.ConsumableCostForm"
+<UserControl x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.ConsumableCostForm" x:ClassModifier="internal"
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:base="using:SteelsCAM.CadCam.DrawingDialogs.Base"
+             xmlns:base="using:SteelsCAM.CadCam.Shared.DrawingDialogs.Base"
              xmlns:icons="using:SteelsCAM.Appearance" x:CompileBindings="False"
              Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}"
              FontSize="13" UseLayoutRounding="True">

@@ -1,8 +1,10 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.Shared.Core;
 using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.CAM.Commands
 {
-    public class ExtendBevelObjectDetail
+    internal class ExtendBevelObjectDetail
     {
         [CompilerGenerated]
         private UnitPoint unitPoint_0;

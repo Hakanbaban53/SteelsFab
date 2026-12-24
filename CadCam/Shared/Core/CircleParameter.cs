@@ -1,13 +1,13 @@
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.ComponentModel;
-using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [TypeConverter(typeof(PropertyTypeConvertor))]
     [Description("Expand to see the Circle Parameters")]
-    public partial class CircleParameter : IShapeParameter
+    internal partial class CircleParameter : IShapeParameter
     {
         protected UnitPoint mPoint0;
 

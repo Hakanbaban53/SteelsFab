@@ -5,7 +5,7 @@ using System.Threading;
 
 namespace SteelsCAM.CadCam.CAD.Input
 {
-    public abstract class BaseInputParam<T>(T gparam0) : INotifyPropertyChanged
+    internal abstract class BaseInputParam<T>(T gparam0) : INotifyPropertyChanged
     {
         protected T ShapeParameter { get; } = gparam0;
 

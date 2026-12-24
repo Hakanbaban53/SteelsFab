@@ -1,11 +1,11 @@
 using System;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract]
-    public class DistanceInputParam
+    internal class DistanceInputParam
     {
         [ProtoMember(1)]
         public double Distance1 { get; set; }

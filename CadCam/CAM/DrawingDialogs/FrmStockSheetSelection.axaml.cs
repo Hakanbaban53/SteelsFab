@@ -1,8 +1,11 @@
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs;
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public partial class FrmStockSheetSelection : Window
+    internal partial class FrmStockSheetSelection : Window
     {
         private readonly StockSheetSelection selection;
 

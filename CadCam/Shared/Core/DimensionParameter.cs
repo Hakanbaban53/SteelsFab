@@ -1,15 +1,15 @@
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
-using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract]
     // This parameter is part of the original CCA dimension contract.
-    public class DimensionParameter : IShapeParameter
+    internal class DimensionParameter : IShapeParameter
     {
         [ProtoMember(1)]
         private readonly double ArrowLength;

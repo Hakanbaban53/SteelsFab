@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public partial class CircleHelper
+    internal partial class CircleHelper
     {
         internal static UnitPoint[] SampleCircle(UnitPoint center, double radius, int int_0)
         {

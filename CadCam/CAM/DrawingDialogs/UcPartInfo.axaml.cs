@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
@@ -9,9 +10,9 @@ using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using SteelsCAM.CadCam.CAM.Parts;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public partial class UcPartInfo : UserControl
+    internal partial class UcPartInfo : UserControl
     {
         private INotifyPropertyChanged? observedPart;
         private IPartInfo? GenericPartInfo => DataContext as IPartInfo;

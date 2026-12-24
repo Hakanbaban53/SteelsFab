@@ -1,8 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="using:SteelsCAM.CadCam.DrawingDialogs"
+             xmlns:local="using:SteelsCAM.CadCam.Shared.DrawingDialogs"
              xmlns:icons="using:SteelsCAM.Appearance"
-             x:Class="SteelsCAM.CadCam.DrawingDialogs.UcDesktopFolderBrowser"
+             x:Class="SteelsCAM.CadCam.Shared.DrawingDialogs.UcDesktopFolderBrowser" x:ClassModifier="internal"
              Loaded="UserControlBase_Loaded" SizeChanged="BrowserSizeChanged"
              Foreground="{DynamicResource ThemeText}">
   <ThemeVariantScope Name="themeScope">

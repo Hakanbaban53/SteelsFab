@@ -1,13 +1,15 @@
+using SteelsCAM.CadCam.CAD.Canvases;
+using SteelsCAM.CadCam.Shared.Canvases;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.CAD.Commands;
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public class PropertyCommand : BaseCommand
+    internal class PropertyCommand : BaseCommand
     {
         public override CommandEnums.CommandStatus CurrentOperationStatus
         {

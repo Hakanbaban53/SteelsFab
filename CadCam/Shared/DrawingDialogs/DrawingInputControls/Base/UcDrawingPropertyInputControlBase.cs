@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.ComponentModel;
 using Avalonia.Controls;
 using Avalonia.Threading;
 
-namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 {
-    public class UcDrawingPropertyInputControlBase : UserControl, INotifyPropertyChanged
+    internal class UcDrawingPropertyInputControlBase : UserControl, INotifyPropertyChanged
     {
         public CommonEnums.eShape ShapeType { get; set; }
         public object? InputParameter { get; }

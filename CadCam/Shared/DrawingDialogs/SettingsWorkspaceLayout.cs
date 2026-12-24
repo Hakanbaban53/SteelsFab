@@ -1,12 +1,13 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Diagnostics;
 using System;
 using Avalonia.Controls;
 using Avalonia.Media;
 using Av = Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class UcOptionDialog
+    internal partial class UcOptionDialog
     {
         private Av.Primitives.UniformGrid? workspaceColors;
 

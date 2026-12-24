@@ -1,9 +1,8 @@
 using System.Collections.Generic;
-using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Bevel
 {
-    public class BevelEqualityComparer : IEqualityComparer<IBevel>
+    internal class BevelEqualityComparer : IEqualityComparer<IBevel>
     {
         public bool Equals(IBevel? x, IBevel? y)
         {

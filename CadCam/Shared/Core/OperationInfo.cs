@@ -1,11 +1,11 @@
 using System;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class OperationInfo
+    internal class OperationInfo
     {
         [ProtoMember(1)]
         private CommonEnums.eOperationMode mMode;

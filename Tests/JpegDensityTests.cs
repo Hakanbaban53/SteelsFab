@@ -1,6 +1,6 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.IO;
-using SteelsCAM.CadCam;
 using Xunit;
 
 namespace SteelsCAM.Tests

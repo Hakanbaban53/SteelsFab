@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public class LoopDetails
+    internal class LoopDetails
     {
         [CompilerGenerated]
         private UnitPoint unitPoint_0;

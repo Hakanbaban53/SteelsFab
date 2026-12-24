@@ -1,13 +1,13 @@
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.CAD.Commands;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Description("Expand to see the Text String")]
     [TypeConverter(typeof(OrderedPropertyObjectConverter))]
-    public class TextToolInputData
+    internal class TextToolInputData
     {
         [field: CompilerGenerated]
         [Attribute0(0)]

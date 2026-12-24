@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class GetFolderName
+    internal class GetFolderName
     {
         [field: CompilerGenerated]
         [LocalizedDisplayName("FOLDER_NAME")]

@@ -1,11 +1,11 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.ImportExport;
-using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Localization;
 
 namespace SteelsCAM.Simulator

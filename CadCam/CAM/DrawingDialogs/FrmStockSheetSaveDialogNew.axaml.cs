@@ -1,12 +1,14 @@
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Shared.Core;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Input;
 using SteelsCAM.CadCam.CAM.Commands;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public partial class FrmStockSheetSaveDialogNew : Window
+    internal partial class FrmStockSheetSaveDialogNew : Window
     {
         public RemnantCommand.SaveSheetStockDelegate? SaveSheetStockDelegate { get; set; }
 

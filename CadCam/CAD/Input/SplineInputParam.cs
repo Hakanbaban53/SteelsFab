@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.ComponentModel;
 
 namespace SteelsCAM.CadCam.CAD.Input
 {
-    public class SplineInputParam(SplineParameter splineParam) : BaseInputParam<SplineParameter>(splineParam), INotifyPropertyChanged
+    internal class SplineInputParam(SplineParameter splineParam) : BaseInputParam<SplineParameter>(splineParam), INotifyPropertyChanged
     {
         private int int_0 = -1;
 

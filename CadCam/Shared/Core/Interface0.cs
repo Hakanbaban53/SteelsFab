@@ -1,6 +1,6 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 using System.Threading;
-using SteelsCAM.CadCam;
 
 internal interface Interface0
 {

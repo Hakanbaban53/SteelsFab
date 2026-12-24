@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class EndPointsInfo(UnitPoint unitPoint2, UnitPoint unitPoint3)
+    internal class EndPointsInfo(UnitPoint unitPoint2, UnitPoint unitPoint3)
     {
         private UnitPoint unitPoint_0 = unitPoint2;
 

@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public class MeetLinesParam : ICommandParameter
+    internal class MeetLinesParam : ICommandParameter
     {
         public string? StatusBarMessage { get; set; }
 

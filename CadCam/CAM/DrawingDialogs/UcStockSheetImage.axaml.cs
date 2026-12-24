@@ -1,13 +1,15 @@
+using SteelsCAM.CadCam.CAM.Remnants;
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Controls;
-using SteelsCAM.CadCam.CAM.DrawingDialogs;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public partial class UcStockSheetImage : UserControl
+    internal partial class UcStockSheetImage : UserControl
     {
         public static readonly StyledProperty<StockSheetInfo> SheetInfoProperty =
             AvaloniaProperty.Register<UcStockSheetImage, StockSheetInfo>(nameof(SheetInfo));

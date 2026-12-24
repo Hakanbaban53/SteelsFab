@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -5,9 +6,9 @@ using Avalonia.Controls;
 using Avalonia.Media.Imaging;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class UcPreviewImage : UserControl
+    internal partial class UcPreviewImage : UserControl
     {
         private IReadOnlyList<IDrawObject>? drawingShapes;
 

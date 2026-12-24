@@ -1,6 +1,9 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
+
 namespace SteelsCAM.CadCam.CAM.Commands
 {
-    public class CommonCutCombination
+    internal class CommonCutCombination
     {
         public CAMShapeTool? SelectedCamShape { get; set; }
 

@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections;
 using System.IO;
@@ -5,7 +6,6 @@ using System.Linq;
 using System.Numerics;
 using System.Text;
 using SteelsCAM.Pipe;
-using SteelsCAM.CadCam;
 using Xunit;
 
 namespace SteelsCAM.Tests

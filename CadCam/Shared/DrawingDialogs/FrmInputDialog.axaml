@@ -1,6 +1,6 @@
-<Window x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmInputDialog"
+<Window x:Class="SteelsCAM.CadCam.Shared.DrawingDialogs.FrmInputDialog" x:ClassModifier="internal"
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:local="using:SteelsCAM.CadCam.DrawingDialogs"
+        xmlns:local="using:SteelsCAM.CadCam.Shared.DrawingDialogs"
         WindowStartupLocation="CenterScreen" CanResize="False" Title="{DynamicResource Title}"
         Height="300" Width="350" ShowInTaskbar="False"
         Icon="avares://SteelsCAM.CadCam/Assets/app.ico"

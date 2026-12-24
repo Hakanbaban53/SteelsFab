@@ -213,7 +213,7 @@ namespace SteelsCAM.Pipe
             };
             dialog.Opened += (_, _) => scroll.Focus();
             Arrange(dialog.Width);
-            CadCam.DialogHelper.FitToWorkingArea(window, dialog);
+            SteelsCAM.CadCam.Shared.Core.DialogHelper.FitToWorkingArea(window, dialog);
             await dialog.ShowDialog(window).ConfigureAwait(true);
         }
     }

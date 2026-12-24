@@ -1,6 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:local="using:SteelsCAM.CadCam.DrawingDialogs"
-        x:Class="SteelsCAM.CadCam.DrawingDialogs.FolderSelectionDialog"
+        xmlns:local="using:SteelsCAM.CadCam.Shared.DrawingDialogs"
+        x:Class="SteelsCAM.CadCam.Shared.DrawingDialogs.FolderSelectionDialog" x:ClassModifier="internal"
         Width="480" Height="460" MinWidth="310" MinHeight="230" WindowStartupLocation="CenterOwner"
         ShowInTaskbar="False" Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}"
         Icon="avares://SteelsCAM.CadCam/Assets/app.ico">

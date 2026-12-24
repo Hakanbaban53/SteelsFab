@@ -1,11 +1,14 @@
+using SteelsCAM.CadCam.CAM.DrawingDialogs;
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using Avalonia.Controls;
 using Avalonia.Input;
-using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class DrawingInputWindow : Window
+    internal partial class DrawingInputWindow : Window
     {
         private readonly DrawingInputForm form;
 

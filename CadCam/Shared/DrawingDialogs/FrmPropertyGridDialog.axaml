@@ -1,4 +1,4 @@
-<Window x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmPropertyGridDialog"
+<Window x:Class="SteelsCAM.CadCam.Shared.DrawingDialogs.FrmPropertyGridDialog" x:ClassModifier="internal"
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Classes="fit-work-area" WindowStartupLocation="CenterOwner" CanResize="False" SizeToContent="WidthAndHeight"
         ShowInTaskbar="False" KeyDown="Window_KeyDown"

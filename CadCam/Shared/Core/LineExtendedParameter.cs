@@ -1,9 +1,9 @@
 using System;
 using System.ComponentModel;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class LineExtendedParameter : IShapeParameter
+    internal class LineExtendedParameter : IShapeParameter
     {
         protected UnitPoint mStartPoint;
 

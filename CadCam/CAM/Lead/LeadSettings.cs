@@ -1,13 +1,14 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.Data.Model;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Lead
 {
     [Serializable]
     [ProtoContract]
-    public class LeadSettings
+    internal class LeadSettings
     {
         [ProtoMember(1)]
         private double mOuterLeadInLength = 3.0;

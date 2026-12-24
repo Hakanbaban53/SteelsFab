@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public partial class SplineParameter
+    internal partial class SplineParameter
     {
         private const int MaxCamSubdivisionDepth = 32;
         private const int MaxCamPolylineSegments = 32_768;

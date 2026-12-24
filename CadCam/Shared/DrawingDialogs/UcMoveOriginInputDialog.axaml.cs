@@ -1,10 +1,11 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.Base;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using SteelsCAM.CadCam.DrawingDialogs.Base;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class UcMoveOriginInputDialog : PropertyDialogPanel
+    internal partial class UcMoveOriginInputDialog : PropertyDialogPanel
     {
         private bool bool_0;
 

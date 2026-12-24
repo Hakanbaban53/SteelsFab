@@ -1,26 +1,26 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Globalization;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using SteelsCAM.CadCam.Rendering;
-using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CommonResources;
-using SteelsCAM.DrawingGeometry;
 using netDxf;
 using netDxf.Entities;
 using netDxf.Tables;
 using SteelsCAM.CadCam.Shared.DXFLibrary;
 using ProtoBuf;
 using Avalonia.Media;
-using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class TextTool : IDrawObject
+    internal class TextTool : IDrawObject
     {
         public TextParameter TextParam => (TextParameter)ShapeParam;
 

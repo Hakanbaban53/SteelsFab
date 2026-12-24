@@ -1,13 +1,14 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using NetTopologySuite.Index.Strtree;
-using SteelsCAM.CadCam.CAMHelper;
-using SteelsCAM.CadCam.ShapeHelpers;
 using NtsEnvelope = NetTopologySuite.Geometries.Envelope;
 using Region = NetTopologySuite.Geometries.Geometry;
-using Operation = SteelsCAM.CadCam.CommonEnums.eOperationMode;
+using Operation = SteelsCAM.CadCam.Shared.Core.CommonEnums.eOperationMode;
 using SteelsCAM.CadCam.CAD.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Parts

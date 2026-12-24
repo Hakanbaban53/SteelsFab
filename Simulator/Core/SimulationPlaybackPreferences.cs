@@ -1,7 +1,8 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Storage;
 using System;
 using ExceptionHelper = SteelsCAM.Data.CommonHelpers.ExceptionHelper;
 using ProtoBuf;
-using SteelsCAM.CadCam;
 using SteelsCAM.Data.Storage;
 
 namespace SteelsCAM.Simulator

@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading;
-using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.Localization;
 
 namespace SteelsCAM.CadCam.CAM.ImportExport

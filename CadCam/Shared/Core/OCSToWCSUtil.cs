@@ -1,8 +1,8 @@
 using netDxf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static class OCSToWCSUtil
+    internal static class OCSToWCSUtil
     {
         public static UnitPoint ConvertOCSToWCS(UnitPoint unitPoint0, double double0, double double1, double double2)
         {

@@ -1,5 +1,5 @@
+using SteelsCAM.CadCam.Shared.Core;
 using Avalonia.Controls;
-using SteelsCAM.CadCam;
 using SteelsCAM.Data;
 
 namespace SteelsCAM.Desktop

@@ -1,8 +1,8 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Media;
-using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 
 namespace SteelsCAM.Simulator

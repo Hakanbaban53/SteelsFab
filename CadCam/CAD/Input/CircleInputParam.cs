@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.ComponentModel;
 
 namespace SteelsCAM.CadCam.CAD.Input
 {
-    public class CircleInputParam(CircleParameter circleParam) : BaseInputParam<CircleParameter>(circleParam), INotifyPropertyChanged
+    internal class CircleInputParam(CircleParameter circleParam) : BaseInputParam<CircleParameter>(circleParam), INotifyPropertyChanged
     {
         [LocCategory("")]
         [LocalizedDisplayName("CenterPoint", "-X")]

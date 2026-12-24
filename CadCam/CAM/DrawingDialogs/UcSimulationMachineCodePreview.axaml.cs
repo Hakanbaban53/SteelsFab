@@ -4,9 +4,9 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public partial class UcSimulationMachineCodePreview : UserControl
+    internal partial class UcSimulationMachineCodePreview : UserControl
     {
         public UcSimulationMachineCodePreview()
         {

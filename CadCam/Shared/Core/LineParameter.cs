@@ -1,14 +1,14 @@
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [TypeConverter(typeof(PropertyTypeConvertor))]
     [Description("Expand to see the Line Parameters")]
-    public partial class LineParameter : IShapeParameter
+    internal partial class LineParameter : IShapeParameter
     {
         [LocalizedDisplayName("Length")]
         [LocalizedDescription("Length")]

@@ -1,8 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:input="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls"
-             xmlns:local="using:SteelsCAM.CadCam.DrawingDialogs"
-             x:Class="SteelsCAM.CadCam.DrawingDialogs.SheetSizeSettings"
+             xmlns:input="using:SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls"
+             xmlns:local="using:SteelsCAM.CadCam.CAM.DrawingDialogs"
+             x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.SheetSizeSettings" x:ClassModifier="internal"
              SizeChanged="UpdateLayoutForSize">
     <UserControl.Styles>
       <Style Selector="Button.application-dialog">

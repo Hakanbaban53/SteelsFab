@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam.Controls.RulerControl
+namespace SteelsCAM.CadCam.Shared.Controls.RulerControl
 {
-    public static class DipHelper
+    internal static class DipHelper
     {
 
         public static double PtToDip(double double1)

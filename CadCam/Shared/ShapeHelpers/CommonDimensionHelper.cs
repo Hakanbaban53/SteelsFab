@@ -1,13 +1,15 @@
+using SteelsCAM.CadCam.CAM.Connections;
+using SteelsCAM.CadCam.Shared.Canvases;
+using SteelsCAM.CadCam.Shared.Controls.RulerControl;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using SkiaSharp;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.Controls.RulerControl;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public static class CommonDimensionHelper
+    internal static class CommonDimensionHelper
     {
         private const double double_0 = 2.5;
 

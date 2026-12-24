@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class UnitPointComparer : IEqualityComparer<UnitPoint>
+    internal class UnitPointComparer : IEqualityComparer<UnitPoint>
     {
         private readonly double double_0 = -1.0;
 

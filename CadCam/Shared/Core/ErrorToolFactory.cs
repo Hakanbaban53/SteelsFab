@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.CAM.Connections;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static class ErrorToolFactory
+    internal static class ErrorToolFactory
     {
 
         public static IReadOnlyList<IntersectionErrorTool> CreateIntersectionErrorToolsV7(IntersectionErrorToolData intersectionErrorToolData0)

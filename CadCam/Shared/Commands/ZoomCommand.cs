@@ -1,6 +1,8 @@
+using SteelsCAM.CadCam.Shared.Core;
+
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public class ZoomCommand : BaseCommand
+    internal class ZoomCommand : BaseCommand
     {
         public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
         {

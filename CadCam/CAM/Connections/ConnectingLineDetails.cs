@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.CAM.Connections
 {
-    public class ConnectingLineDetails
+    internal class ConnectingLineDetails
     {
         [CompilerGenerated]
         private UnitPoint unitPoint_0;

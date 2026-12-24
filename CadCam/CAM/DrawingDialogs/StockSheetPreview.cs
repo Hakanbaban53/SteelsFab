@@ -1,3 +1,8 @@
+using SteelsCAM.CadCam.CAM.Remnants;
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.Rendering;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -5,9 +10,6 @@ using System.Diagnostics;
 using Avalonia;
 using Avalonia.Media;
 using SkiaSharp;
-using SteelsCAM.CadCam.CAMHelper;
-using SteelsCAM.CadCam.Rendering;
-using SteelsCAM.DrawingGeometry;
 using SteelsCAM.CadCam.CAD.Commands;
 
 namespace SteelsCAM.CadCam.CAM.DrawingDialogs

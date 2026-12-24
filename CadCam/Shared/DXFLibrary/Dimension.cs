@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Globalization;
 using System.Runtime.CompilerServices;
@@ -47,13 +48,13 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         private System.Drawing.PointF pointF_6;
 
         [CompilerGenerated]
-        private SteelsCAM.DrawingGeometry.PointF pointF_7;
+        private SteelsCAM.CadCam.Shared.Graphics.Geometry.PointF pointF_7;
 
         [CompilerGenerated]
-        private SteelsCAM.DrawingGeometry.PointF pointF_8;
+        private SteelsCAM.CadCam.Shared.Graphics.Geometry.PointF pointF_8;
 
         [CompilerGenerated]
-        private SteelsCAM.DrawingGeometry.PointF pointF_9;
+        private SteelsCAM.CadCam.Shared.Graphics.Geometry.PointF pointF_9;
 
         [field: CompilerGenerated]
         public short Color
@@ -162,21 +163,21 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             set => pointF_6 = value;
         }
 
-        public SteelsCAM.DrawingGeometry.PointF ArcDefinitionPoint
+        public SteelsCAM.CadCam.Shared.Graphics.Geometry.PointF ArcDefinitionPoint
         {
             [CompilerGenerated]
             get => pointF_7; [CompilerGenerated]
             set => pointF_7 = value;
         }
 
-        public SteelsCAM.DrawingGeometry.PointF CircumferencePoint
+        public SteelsCAM.CadCam.Shared.Graphics.Geometry.PointF CircumferencePoint
         {
             [CompilerGenerated]
             get => pointF_8; [CompilerGenerated]
             set => pointF_8 = value;
         }
 
-        public SteelsCAM.DrawingGeometry.PointF OppositeCircumferencePoint
+        public SteelsCAM.CadCam.Shared.Graphics.Geometry.PointF OppositeCircumferencePoint
         {
             [CompilerGenerated]
             get => pointF_9; [CompilerGenerated]

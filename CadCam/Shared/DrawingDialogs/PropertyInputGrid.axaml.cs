@@ -8,9 +8,9 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class PropertyInputGrid : UserControl
+    internal partial class PropertyInputGrid : UserControl
     {
         private enum PropertyOrder { Original, Categorized, Alphabetical }
 

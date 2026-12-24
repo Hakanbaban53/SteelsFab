@@ -1,9 +1,9 @@
 using System;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class Envelope
+    internal class Envelope
     {
         internal double Area => (X2 - X1) * (Y2 - Y1);
 

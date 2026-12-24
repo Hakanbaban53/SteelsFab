@@ -1,7 +1,8 @@
+using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.CadCam.Shared.Commands;
 namespace SteelsCAM.CadCam.CAD.Commands
 {
-    public class DimensionParameter : BaseCommandParameter
+    internal class DimensionParameter : BaseCommandParameter
     {
         public UnitPoint Point1 { get; set; }
 

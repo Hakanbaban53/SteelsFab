@@ -1,11 +1,10 @@
+using SteelsCAM.CadCam.CAD.Canvases;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Headless;
-using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.DrawingGeometry;
 using Xunit;
 using SteelsCAM.CadCam.CAD.Commands;
 using SteelsCAM.CadCam.Shared.Commands;

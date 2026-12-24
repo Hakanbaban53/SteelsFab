@@ -1,6 +1,8 @@
-namespace SteelsCAM.CadCam.Interfaces
+using SteelsCAM.CadCam.Shared.Core;
+
+namespace SteelsCAM.CadCam.Shared.Interfaces
 {
-    public interface IShapeMovement
+    internal interface IShapeMovement
     {
         void Rotate(double degree, UnitPoint referencePoint);
 

@@ -2,11 +2,11 @@ using System;
 using System.ComponentModel;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract]
-    public class OffsetShapeCadParam
+    internal class OffsetShapeCadParam
     {
         [TypeConverter(typeof(OffsetValueConverter))]
         [ProtoMember(1)]

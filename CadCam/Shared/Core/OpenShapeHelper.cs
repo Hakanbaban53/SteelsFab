@@ -1,10 +1,10 @@
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static class OpenShapeHelper
+    internal static class OpenShapeHelper
     {
         public static List<CloseShapeTool> GetOpenShapes(List<IDrawObject> list0)
         {

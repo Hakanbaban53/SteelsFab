@@ -1,11 +1,11 @@
+using SteelsCAM.CadCam.Shared.Rendering;
 using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Media;
-using SteelsCAM.CadCam.Rendering;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class BackgroundLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer) : LayerGeometryBase(target, canvas, layer)
+    internal class BackgroundLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer) : LayerGeometryBase(target, canvas, layer)
     {
         private readonly GeometryGroup markers = new() { FillRule = FillRule.EvenOdd };
         private readonly GeometryGroup outlines = new();

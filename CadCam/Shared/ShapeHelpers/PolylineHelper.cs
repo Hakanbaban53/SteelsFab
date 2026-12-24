@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public static class PolylineHelper
+    internal static class PolylineHelper
     {
 
         public static List<LineTool> DividePolyLineToLines(PolyLineTool polyLineTool0)

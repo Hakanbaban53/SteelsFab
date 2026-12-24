@@ -1,12 +1,13 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.CAM.Nesting
 {
-    public class NestingShapeGroup
+    internal class NestingShapeGroup
     {
         private double double_0;
 

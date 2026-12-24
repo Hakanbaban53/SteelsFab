@@ -1,9 +1,9 @@
 <drawing:UcLineInputControlBase xmlns="https://github.com/avaloniaui"
          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-         xmlns:drawing="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base"
-         xmlns:input="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls"
-         xmlns:converters="using:SteelsCAM.CadCam.Converters"
-         x:Class="SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.UcEditMultipleDrawingObjectInputControl" x:DataType="input:UcEditMultipleDrawingObjectInputControl"
+         xmlns:drawing="using:SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base"
+         xmlns:input="using:SteelsCAM.CadCam.CAD.DrawingDialogs.DrawingInputControls" xmlns:input2="using:SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls"
+         xmlns:converters="using:SteelsCAM.CadCam.Shared.Converters"
+         x:Class="SteelsCAM.CadCam.CAD.DrawingDialogs.DrawingInputControls.UcEditMultipleDrawingObjectInputControl" x:ClassModifier="internal" x:DataType="input:UcEditMultipleDrawingObjectInputControl"
          ResourceName="UcMultipleDrawingObjectInputControl" Loaded="UcDrawingInputControlBase_Loaded">
   <drawing:UcLineInputControlBase.Resources>
     <converters:DrawingInputLockConverter x:Key="drawingInputLockConverter" />
@@ -22,12 +22,12 @@
         <ColumnDefinition Width="Auto" />
       </Grid.ColumnDefinitions>
       <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource StartPoint}" Classes="drawing-input-label" IsVisible="{Binding ElementName=txtStartPointX, Path=IsVisible, Mode=OneWay}" />
-      <input:DrawingNumericTextBox x:Name="txtStartPointX" LostFocus="TxtStartPointXLostFocus" Grid.Row="0" Grid.Column="1" TextAlignment="Left" IsLocked="{Binding Path=StartPoint.Status.XStatus, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=StartPoint.Point.X, Mode=OneWay}" />
-      <input:DrawingNumericTextBox x:Name="txtStartPointY" LostFocus="TxtStartPointYLostFocus" Grid.Row="0" Grid.Column="2" TextAlignment="Left" IsLocked="{Binding Path=StartPoint.Status.YStatus, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=StartPoint.Point.Y, Mode=OneWay}" />
+      <input2:DrawingNumericTextBox x:Name="txtStartPointX" LostFocus="TxtStartPointXLostFocus" Grid.Row="0" Grid.Column="1" TextAlignment="Left" IsLocked="{Binding Path=StartPoint.Status.XStatus, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=StartPoint.Point.X, Mode=OneWay}" />
+      <input2:DrawingNumericTextBox x:Name="txtStartPointY" LostFocus="TxtStartPointYLostFocus" Grid.Row="0" Grid.Column="2" TextAlignment="Left" IsLocked="{Binding Path=StartPoint.Status.YStatus, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=StartPoint.Point.Y, Mode=OneWay}" />
       <TextBlock Grid.Row="1" Grid.Column="0" Text="{DynamicResource Length}" Classes="drawing-input-label" IsVisible="{Binding ElementName=txtLength, Path=IsVisible, Mode=OneWay}" />
-      <input:DrawingNumericTextBox x:Name="txtLength" LostFocus="TxtLengthLostFocus" Grid.Row="1" Grid.Column="1" TextAlignment="Left" IsInputNonZeroPositiveOnly="True" IsLocked="{Binding Path=Length.Status, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=Length.Value, Mode=OneWay}" />
+      <input2:DrawingNumericTextBox x:Name="txtLength" LostFocus="TxtLengthLostFocus" Grid.Row="1" Grid.Column="1" TextAlignment="Left" IsInputNonZeroPositiveOnly="True" IsLocked="{Binding Path=Length.Status, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=Length.Value, Mode=OneWay}" />
       <TextBlock Grid.Row="2" Grid.Column="0" Text="{DynamicResource Angle}" Classes="drawing-input-label" IsVisible="{Binding ElementName=txtAngle, Path=IsVisible, Mode=OneWay}" />
-      <input:DrawingNumericTextBox x:Name="txtAngle" LostFocus="TxtAngleLostFocus" Grid.Row="2" Grid.Column="1" TextAlignment="Left" IsLocked="{Binding Path=Angle.Status, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=Angle.Value, Mode=OneWay}" />
+      <input2:DrawingNumericTextBox x:Name="txtAngle" LostFocus="TxtAngleLostFocus" Grid.Row="2" Grid.Column="1" TextAlignment="Left" IsLocked="{Binding Path=Angle.Status, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=Angle.Value, Mode=OneWay}" />
     </Grid>
   </Border>
 </drawing:UcLineInputControlBase>

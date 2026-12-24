@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs.Base
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs.Base
 {
-    public class UcPropertyGridControlBase : UserControl
+    internal class UcPropertyGridControlBase : UserControl
     {
         public CommonEnums.eShape ShapeType { get; set; }
     }

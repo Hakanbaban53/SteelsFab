@@ -1,15 +1,16 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.CAMHelper;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public static class LeadValidationHelper
+    internal static class LeadValidationHelper
     {
         public static bool IsValidLeadInOutPoints(CloseShapeTool? closeShapeTool0, ref LeadPoint leadPoint0, bool bool0)
         {

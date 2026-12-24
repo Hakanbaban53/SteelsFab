@@ -1,12 +1,14 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public static class LeadConvertionHelperExtended
+    internal static class LeadConvertionHelperExtended
     {
         private const double double_0 = 90.0;
 

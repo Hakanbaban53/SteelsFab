@@ -1,12 +1,13 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.ComponentModel;
 using System.Threading;
 using Avalonia.Controls;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public class DoubleProperty : INotifyPropertyChanged
+    internal class DoubleProperty : INotifyPropertyChanged
     {
         private double double_0;
 

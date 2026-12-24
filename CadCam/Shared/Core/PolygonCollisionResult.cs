@@ -1,8 +1,8 @@
 using Vector2 = nkast.Aether.Physics2D.Common.Vector2;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public struct PolygonCollisionResult(bool bool0)
+    internal struct PolygonCollisionResult(bool bool0)
     {
         public bool WillIntersect { get; set; } = true;
 

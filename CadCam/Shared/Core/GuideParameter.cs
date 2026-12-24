@@ -1,14 +1,16 @@
+using SteelsCAM.CadCam.CAM.CommonCut;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class GuideParameter : IShapeParameter
+    internal class GuideParameter : IShapeParameter
     {
         [ProtoMember(1)]
         private double GuideArrowHeadWidth = 20.0 * CommonConstants.MMScan;

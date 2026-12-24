@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class IntersectSnapPoint : SnapPointBase
+    internal class IntersectSnapPoint : SnapPointBase
     {
         public IntersectSnapPoint(IDrawObject? idrawObject0, UnitPoint unitPoint0)
             : base(idrawObject0, unitPoint0)

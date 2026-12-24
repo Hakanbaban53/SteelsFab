@@ -1,3 +1,6 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Nesting;
+using SteelsCAM.CadCam.Shared.Core;
 using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
@@ -8,12 +11,11 @@ using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.Canvases;
-using SizeF = SteelsCAM.DrawingGeometry.SizeF;
+using SizeF = SteelsCAM.CadCam.Shared.Graphics.Geometry.SizeF;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public partial class UcSheetInfo : UserControl
+    internal partial class UcSheetInfo : UserControl
     {
         private SizeF sizeF_0;
         private readonly CamCanvas? wpfcamCanvas_0;

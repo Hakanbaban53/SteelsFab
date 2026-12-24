@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:parts="using:SteelsCAM.CadCam.CAM.Parts"
-             x:Class="SteelsCAM.CadCam.DrawingDialogs.UcPartPreview"
+             x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.UcPartPreview" x:ClassModifier="internal"
              x:DataType="parts:IPartInfo" MinWidth="100" MinHeight="100">
   <UserControl.Styles>
     <Style Selector="Button.preview-action">

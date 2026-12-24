@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public class OffsetParameter : ICommandParameter
+    internal class OffsetParameter : ICommandParameter
     {
         public class OffsetOperationData
         {

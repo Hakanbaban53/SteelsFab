@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Window x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmMessageBoxExtended"
+<Window x:Class="SteelsCAM.CadCam.Shared.DrawingDialogs.FrmMessageBoxExtended" x:ClassModifier="internal"
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:icons="using:SteelsCAM.Appearance"
         WindowStartupLocation="CenterOwner" CanResize="False" SizeToContent="Height" Width="445" Classes="fit-work-area"

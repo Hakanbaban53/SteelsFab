@@ -1,8 +1,8 @@
+using SteelsCAM.CadCam.Shared.Controls.RulerControl;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.Rendering;
 using System.Numerics;
-using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.Rendering;
-using SteelsCAM.CadCam.Controls.RulerControl;
-using SteelsCAM.DrawingGeometry;
 using Xunit;
 
 namespace SteelsCAM.Tests

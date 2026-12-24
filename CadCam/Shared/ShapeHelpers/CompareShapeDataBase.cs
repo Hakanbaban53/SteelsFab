@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public class CompareShapeDataBase(IDrawObject idrawObject1, int int1)
+    internal class CompareShapeDataBase(IDrawObject idrawObject1, int int1)
     {
         [field: CompilerGenerated]
         public IDrawObject DrawingObject

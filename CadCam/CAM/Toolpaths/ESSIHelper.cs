@@ -1,3 +1,6 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.ImportExport;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Globalization;
 using SteelsCAM.CadCam.CAM.Lead;

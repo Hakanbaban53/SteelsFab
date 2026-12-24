@@ -1,13 +1,14 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using SteelsCAM.CadCam.CAD.Input.InputParamClasses;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 
-namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
 {
-    public partial class UcSplineInputControl : UcDrawingPropertyInputControlBase
+    internal partial class UcSplineInputControl : UcDrawingPropertyInputControlBase
     {
         private bool bool_0;
 

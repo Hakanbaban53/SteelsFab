@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Parts
 {
-    public class PartInfo : ICloneable
+    internal class PartInfo : ICloneable
     {
         [field: CompilerGenerated]
         public string? Name

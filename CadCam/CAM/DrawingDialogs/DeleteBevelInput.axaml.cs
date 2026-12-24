@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Diagnostics;
 using System;
 using System.Globalization;
@@ -5,10 +6,10 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using ApplyMode = SteelsCAM.CadCam.CommonEnums.ApplyOperationMode;
-using Preview = SteelsCAM.CadCam.DrawingDialogs.BevelScopePreview.Operation;
+using ApplyMode = SteelsCAM.CadCam.Shared.Core.CommonEnums.ApplyOperationMode;
+using Preview = SteelsCAM.CadCam.CAM.DrawingDialogs.BevelScopePreview.Operation;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
     internal partial class DeleteBevelInput : UserControl
     {

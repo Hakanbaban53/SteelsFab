@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 
 namespace SteelsCAM.CadCam.CAM.Reports
 {
-    public class NestingReport
+    internal class NestingReport
     {
         public IReadOnlyList<NestingReportHeader> Headers { get; init; } = [];
 

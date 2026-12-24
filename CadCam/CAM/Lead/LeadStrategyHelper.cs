@@ -1,15 +1,19 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.CAM.Toolpaths;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Commands;
-using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.Data.Model;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public static class LeadStrategyHelper
+    internal static class LeadStrategyHelper
     {
         private class Class282
         {

@@ -1,12 +1,12 @@
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using System;
-using SteelsCAM.DrawingGeometry;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract]
-    public class LWBoundingBox
+    internal class LWBoundingBox
     {
         [ProtoMember(1)]
         public double Left { get; set; }

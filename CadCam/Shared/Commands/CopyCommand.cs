@@ -1,10 +1,11 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxButtons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public class CopyCommand : BaseCommand
+    internal class CopyCommand : BaseCommand
     {
         public CopyParameter CommandParam { get; set; }
 

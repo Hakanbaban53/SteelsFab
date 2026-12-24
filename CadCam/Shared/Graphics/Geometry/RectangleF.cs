@@ -1,13 +1,13 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
-using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
 
-namespace SteelsCAM.DrawingGeometry
+namespace SteelsCAM.CadCam.Shared.Graphics.Geometry
 {
     [Serializable]
     [ProtoContract]
-    public struct RectangleF : IEquatable<RectangleF>
+    internal struct RectangleF : IEquatable<RectangleF>
     {
         public static readonly RectangleF Empty = new(0.0, 0.0, 0.0, 0.0);
 

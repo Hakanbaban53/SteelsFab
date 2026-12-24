@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Connections
 {
-    public class ConnectionStatus
+    internal class ConnectionStatus
     {
         public bool IsConnected => IsFirstPointConnected && IsLastPointConnected;
 

@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.ExceptionHandling
+namespace SteelsCAM.CadCam.Shared.ExceptionHandling
 {
-    public static class CCException
+    internal static class CCException
     {
 
         public static void ThrowException(string string0, List<IDrawObject> list0)

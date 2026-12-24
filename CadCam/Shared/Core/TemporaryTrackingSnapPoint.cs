@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class TemporaryTrackingSnapPoint : SnapPointBase
+    internal class TemporaryTrackingSnapPoint : SnapPointBase
     {
         public TemporaryTrackingSnapPoint(IDrawObject? idrawObject0, UnitPoint unitPoint0)
             : base(idrawObject0, unitPoint0)

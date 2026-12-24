@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class VertextSnapPoint : SnapPointBase
+    internal class VertextSnapPoint : SnapPointBase
     {
         public VertextSnapPoint(IDrawObject? idrawObject0, UnitPoint unitPoint0)
             : base(idrawObject0, unitPoint0)

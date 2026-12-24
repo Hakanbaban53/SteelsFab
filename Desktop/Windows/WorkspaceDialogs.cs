@@ -1,3 +1,7 @@
+using SteelsCAM.CadCam.CAD.DrawingDialogs;
+using SteelsCAM.CadCam.CAM.DrawingDialogs;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs;
 using System;
 using System.Threading.Tasks;
 using Avalonia;
@@ -8,15 +12,13 @@ using Avalonia.Layout;
 using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
 using Avalonia.VisualTree;
-using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Data;
 using SteelsCAM.Localization;
 using SteelsCAM.Pipe;
 using SteelsCAM.Printing.Views;
-using Buttons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
-using IconKind = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
-using Result = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
+using Buttons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using IconKind = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
+using Result = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
 
 namespace SteelsCAM.Desktop
 {

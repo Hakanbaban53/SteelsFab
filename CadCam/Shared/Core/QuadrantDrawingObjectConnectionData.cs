@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.CAM.Connections;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class QuadrantDrawingObjectConnectionData
+    internal class QuadrantDrawingObjectConnectionData
     {
         [field: CompilerGenerated]
         public ConnectionStatus ConnectionStatus

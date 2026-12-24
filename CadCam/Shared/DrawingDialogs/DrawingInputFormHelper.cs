@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Reflection;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public static class DrawingInputFormHelper
+    internal static class DrawingInputFormHelper
     {
         public static string GetMemberLabel(MemberInfo memberInfo0)
         {

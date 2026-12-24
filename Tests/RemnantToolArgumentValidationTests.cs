@@ -1,5 +1,5 @@
+using SteelsCAM.CadCam.CAM.Remnants;
 using System;
-using SteelsCAM.CadCam;
 using Xunit;
 
 namespace SteelsCAM.Tests

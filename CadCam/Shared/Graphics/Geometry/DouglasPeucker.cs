@@ -1,10 +1,11 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.CAMHelper
+namespace SteelsCAM.CadCam.Shared.Graphics.Geometry
 {
-    public static class DouglasPeucker
+    internal static class DouglasPeucker
     {
         public static IReadOnlyList<IDrawObject> DouglasPeuckerSimplify(IReadOnlyList<IDrawObject> list0, float float0)
         {

@@ -1,3 +1,5 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -6,9 +8,9 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using SteelsCAM.Data.Storage;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class CCAImportExport : Interface0
+    internal class CCAImportExport : Interface0
     {
         [field: CompilerGenerated]
         public CancellationToken CancellationToken_0

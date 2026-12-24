@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.Data;
 using System;
 using System.IO;
@@ -11,9 +12,9 @@ using Avalonia.Platform;
 using Avalonia.Threading;
 using RectangleF = System.Drawing.RectangleF;
 
-namespace SteelsCAM.CadCam.Rendering
+namespace SteelsCAM.CadCam.Shared.Rendering
 {
-    public class DrawingCanvasSurface : Control
+    internal class DrawingCanvasSurface : Control
     {
         public delegate void DelOnRender(CanvasRenderTarget renderTarget, Bitmaps bitmaps);
         public delegate void DelegateOnRenderTargetChanged(CanvasRenderTarget renderTarget);
@@ -41,7 +42,7 @@ namespace SteelsCAM.CadCam.Rendering
         private Vector2 lastPointer;
         private bool hasPointer;
         private bool hasInitialView;
-        private DrawingGeometry.RectangleF? pendingFit;
+        private SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF? pendingFit;
         private bool isReadyForRendering;
         private Cursor? canvasCursor;
         private CommonEnums.CursorType currentCursorType = CommonEnums.CursorType.DefaultArrow;
@@ -618,7 +619,7 @@ namespace SteelsCAM.CadCam.Rendering
 
         public bool UpdateViewPort()
         {
-            DrawingGeometry.RectangleF bounds = CanvasRenderTarget is { IsReady: true } target
+            SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF bounds = CanvasRenderTarget is { IsReady: true } target
                 ? CanvasViewport.VisibleBounds(target.Transform, ClientSize.Width, ClientSize.Height)
                 : default;
             bool result = ViewPort.Location.X != bounds.X || ViewPort.Location.Y != bounds.Y;
@@ -626,7 +627,7 @@ namespace SteelsCAM.CadCam.Rendering
             return result;
         }
 
-        public void SetFitToWindow(DrawingGeometry.RectangleF rectangleF1)
+        public void SetFitToWindow(SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF rectangleF1)
         {
             if (ClientSize.Width <= 0 || ClientSize.Height <= 0)
             {

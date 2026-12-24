@@ -1,9 +1,9 @@
 using Avalonia.Controls;
 using Avalonia.Media;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class ObjectSnapSettings : UserControl
+    internal partial class ObjectSnapSettings : UserControl
     {
         public ObjectSnapSettings()
         {

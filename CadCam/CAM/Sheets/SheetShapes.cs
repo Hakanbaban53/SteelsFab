@@ -1,10 +1,10 @@
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using SteelsCAM.DrawingGeometry;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Sheets
 {
-    public class SheetShapes
+    internal class SheetShapes
     {
         [field: CompilerGenerated]
         public int SheetID

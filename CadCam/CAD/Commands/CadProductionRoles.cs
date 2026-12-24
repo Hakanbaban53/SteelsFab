@@ -1,7 +1,8 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.UndoRedo;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.UndoRedo;
 
 namespace SteelsCAM.CadCam.CAD.Commands
 {

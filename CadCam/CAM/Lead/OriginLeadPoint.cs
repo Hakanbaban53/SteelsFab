@@ -1,12 +1,13 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
-using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
     [Serializable]
     [ProtoContract]
-    public class OriginLeadPoint : LeadPoint
+    internal class OriginLeadPoint : LeadPoint
     {
         public OriginLeadPoint()
         {

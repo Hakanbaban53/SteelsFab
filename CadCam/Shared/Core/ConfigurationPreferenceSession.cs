@@ -1,13 +1,14 @@
+using SteelsCAM.CadCam.Shared.Storage;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxButtons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public sealed partial class Configuration
+    internal sealed partial class Configuration
     {
         internal static void CommitJobSettings(CommonEnums.eApplicationMode mode, Configuration draft)
         {

@@ -1,3 +1,6 @@
+using SteelsCAM.CadCam.Shared.Controls.NumericTextBox;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -12,11 +15,9 @@ using Avalonia.Input;
 using Avalonia.Input.TextInput;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using SteelsCAM.CadCam.Controls.NumericTextBox;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
     internal partial class DrawingInputForm : UserControl
     {

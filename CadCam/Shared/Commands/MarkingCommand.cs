@@ -1,7 +1,8 @@
+using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.CadCam.CAD.Commands;
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public abstract class MarkingCommand(MarkingCommandArgs markingCommandArgs0) : BaseCommand
+    internal abstract class MarkingCommand(MarkingCommandArgs markingCommandArgs0) : BaseCommand
     {
         protected MarkingCommandArgs MarkingCommandArgs { get; set; } = markingCommandArgs0;
 

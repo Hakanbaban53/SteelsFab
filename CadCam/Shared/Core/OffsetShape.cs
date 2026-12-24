@@ -1,9 +1,9 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class OffsetShape
+    internal class OffsetShape
     {
         [field: CompilerGenerated]
         [LocalizedDescription("Specify_Offset_value")]

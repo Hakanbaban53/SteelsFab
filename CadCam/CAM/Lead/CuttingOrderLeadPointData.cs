@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public class CuttingOrderLeadPointData
+    internal class CuttingOrderLeadPointData
     {
         [CompilerGenerated]
         private UnitPoint unitPoint_0;

@@ -7,11 +7,11 @@ using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using SteelsCAM.CadCam.Shared.Core;
 using AvaloniaGeometry = Avalonia.Media.Geometry;
-using SnapPointType = SteelsCAM.CadCam.CommonEnums.SnapPointType;
+using SnapPointType = SteelsCAM.CadCam.Shared.Core.CommonEnums.SnapPointType;
 
-namespace SteelsCAM.CadCam.Rendering
+namespace SteelsCAM.CadCam.Shared.Rendering
 {
-    public class CanvasRenderTarget(bool screen = false)
+    internal class CanvasRenderTarget(bool screen = false)
     {
         private DrawingContext? frame;
         private DisplayBrushes? displayBrush;

@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.ComponentModel;
 
 namespace SteelsCAM.CadCam.CAD.Input
 {
-    public class EllipseInputParam(EllipseParameter ellipseParam) : BaseInputParam<EllipseParameter>(ellipseParam), INotifyPropertyChanged
+    internal class EllipseInputParam(EllipseParameter ellipseParam) : BaseInputParam<EllipseParameter>(ellipseParam), INotifyPropertyChanged
     {
         [LocCategory("")]
         [LocalizedDisplayName("Length")]

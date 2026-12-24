@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class IntersectionErrorTool : ContourErrorTool
+    internal class IntersectionErrorTool : ContourErrorTool
     {
         public IntersectionErrorParameter IntersectionErrorParameter => (IntersectionErrorParameter)ShapeParam;
 

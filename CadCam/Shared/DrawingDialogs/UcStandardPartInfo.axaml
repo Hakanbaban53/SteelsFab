@@ -1,7 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="using:SteelsCAM.CadCam.DrawingDialogs"
-             x:Class="SteelsCAM.CadCam.DrawingDialogs.UcStandardPartInfo">
+             xmlns:local="using:SteelsCAM.CadCam.Shared.DrawingDialogs"
+             xmlns:preview="using:SteelsCAM.CadCam.CAM.DrawingDialogs"
+             x:Class="SteelsCAM.CadCam.Shared.DrawingDialogs.UcStandardPartInfo" x:ClassModifier="internal">
   <UserControl.Styles>
     <Style Selector="local|UcStandardPartInfo">
       <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
@@ -12,7 +13,7 @@
   </UserControl.Styles>
   <Border BorderThickness="2" BorderBrush="{DynamicResource ThemeBorder}" Margin="2">
     <Grid RowDefinitions="100,25">
-      <local:ReportPartPreview Name="imgPart" Width="123" Height="100" />
+      <preview:ReportPartPreview Name="imgPart" Width="123" Height="100" />
       <TextBlock Name="txtPartName" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="1" />
     </Grid>
   </Border>

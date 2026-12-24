@@ -1,12 +1,13 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class UcDrawEllipseInputControl : UcEllipseInputControlBase
+    internal partial class UcDrawEllipseInputControl : UcEllipseInputControlBase
     {
         public UcDrawEllipseInputControl() : this(CommandEnums.CommandStatusExtended.Step1)
         {

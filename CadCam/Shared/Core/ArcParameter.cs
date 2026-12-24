@@ -1,13 +1,13 @@
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.ComponentModel;
-using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [TypeConverter(typeof(PropertyTypeConvertor))]
     [Description("Expand to see the Arc Parameters")]
-    public partial class ArcParameter : IShapeParameter
+    internal partial class ArcParameter : IShapeParameter
     {
         [LocalizedDisplayName("SweepAngle")]
         public double SweepAngle => GetSweep(StartAngle, EndAngle, Direction);

@@ -1,15 +1,17 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.CAM.Remnants;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Rendering;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using Avalonia.Media;
-using SteelsCAM.CadCam.Rendering;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.CAM.Rendering;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Rendering
 {
-    public class CamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer0) : CamLayerGeometryBase(target, canvas, icanvasLayer0)
+    internal class CamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer0) : CamLayerGeometryBase(target, canvas, icanvasLayer0)
     {
         private HashSet<IDrawObject> hashSet_0 = [];
 

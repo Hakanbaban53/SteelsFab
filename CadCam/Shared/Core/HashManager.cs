@@ -4,9 +4,9 @@ using System.Data.HashFunction.xxHash;
 using System.Runtime.CompilerServices;
 using System.Text;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public sealed class HashManager
+    internal sealed class HashManager
     {
         private const ulong ulong_0 = 123456789uL;
 

@@ -1,10 +1,12 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Connections
 {
-    public class PartConnectionEventArgs : EventArgs
+    internal class PartConnectionEventArgs : EventArgs
     {
         public List<object> PartData { get; set; } = [];
 

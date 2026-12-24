@@ -1,15 +1,15 @@
+using SteelsCAM.CadCam.CAD.Canvases;
+using SteelsCAM.CadCam.CAD.DrawingDialogs.DrawingInputControls;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Styling;
-using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAD.Commands;
 using SteelsCAM.CadCam.CAD.Input.InputParamClasses;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls;
-using SteelsCAM.CadCam.Rendering;
 using Xunit;
 using SteelsCAM.CadCam.Shared.Commands;
 

@@ -1,10 +1,11 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 
 namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
 {
-    public abstract class ShapeEditInputParameters : INotifyPropertyChanged
+    internal abstract class ShapeEditInputParameters : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 

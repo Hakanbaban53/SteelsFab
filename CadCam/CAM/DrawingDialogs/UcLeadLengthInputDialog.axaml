@@ -1,4 +1,4 @@
-<base:PropertyDialogPanel xmlns="https://github.com/avaloniaui" xmlns:base="using:SteelsCAM.CadCam.DrawingDialogs.Base" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="SteelsCAM.CadCam.DrawingDialogs.UcLeadLengthInputDialog" Loaded="UcTextToolsInputDialog_Loaded" MinWidth="350" x:CompileBindings="False">
+<base:PropertyDialogPanel xmlns="https://github.com/avaloniaui" xmlns:base="using:SteelsCAM.CadCam.Shared.DrawingDialogs.Base" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.UcLeadLengthInputDialog" x:ClassModifier="internal" Loaded="UcTextToolsInputDialog_Loaded" MinWidth="350" x:CompileBindings="False">
   <Grid>
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto" />

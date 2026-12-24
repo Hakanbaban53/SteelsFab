@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public class LeadLengthInputParam
+    internal class LeadLengthInputParam
     {
         [field: CompilerGenerated]
         public double LeadInLength

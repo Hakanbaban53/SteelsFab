@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -5,7 +6,7 @@ using System.Text.RegularExpressions;
 
 namespace SteelsCAM.CadCam.CAM.ImportExport
 {
-    public sealed partial class EssiHeaderDetail
+    internal sealed partial class EssiHeaderDetail
     {
         [GeneratedRegex(@"^Sheet (.*?)X(.*?)$")]
         private static partial Regex SheetDimensions();

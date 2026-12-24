@@ -1,3 +1,7 @@
+using SteelsCAM.CadCam.Shared.Canvases;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ImportExport;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -10,10 +14,7 @@ using netDxf.Blocks;
 using netDxf.Entities;
 using netDxf.Header;
 using netDxf.Units;
-using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.ShapeHelpers;
 using Xunit;
 using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
 

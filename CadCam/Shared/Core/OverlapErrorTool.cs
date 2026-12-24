@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class OverlapErrorTool : ContourErrorTool
+    internal class OverlapErrorTool : ContourErrorTool
     {
         public OverlapErrorParameter OverlapErrorParameter => (OverlapErrorParameter)ShapeParam;
 

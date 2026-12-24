@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.CAD.Commands
 {
-    public class MeetLinesOperationData
+    internal class MeetLinesOperationData
     {
         [CompilerGenerated]
         private UnitPoint unitPoint_0;

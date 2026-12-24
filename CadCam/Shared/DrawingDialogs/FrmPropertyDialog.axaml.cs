@@ -1,12 +1,13 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
 using System;
 using Avalonia.Controls;
 using Avalonia.Input;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class FrmPropertyDialog : Window
+    internal partial class FrmPropertyDialog : Window
     {
         private readonly UcDrawingPropertyInputControlBase? input;
 

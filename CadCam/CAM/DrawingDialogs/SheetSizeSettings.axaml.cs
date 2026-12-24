@@ -2,9 +2,9 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input.TextInput;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public partial class SheetSizeSettings : UserControl
+    internal partial class SheetSizeSettings : UserControl
     {
         public SheetSizeSettings()
         {

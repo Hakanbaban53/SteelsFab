@@ -1,4 +1,4 @@
-using SteelsCAM.CadCam.Controls.NumericTextBox;
+using SteelsCAM.CadCam.Shared.Controls.NumericTextBox;
 using Xunit;
 
 namespace SteelsCAM.Tests

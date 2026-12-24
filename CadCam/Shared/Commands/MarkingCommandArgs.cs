@@ -1,10 +1,11 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.DrawingDialogs;
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public class MarkingCommandArgs
+    internal class MarkingCommandArgs
     {
         [field: CompilerGenerated]
         public bool IsCAD

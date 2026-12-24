@@ -1,6 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="SteelsCAM.CadCam.Rendering.BusyIndicatorManager"
+             x:Class="SteelsCAM.CadCam.Shared.Rendering.BusyIndicatorManager" x:ClassModifier="internal"
              ClipToBounds="True" IsVisible="False">
   <Grid>
     <Border Background="{DynamicResource ThemeWindow}" Opacity="0.38" />

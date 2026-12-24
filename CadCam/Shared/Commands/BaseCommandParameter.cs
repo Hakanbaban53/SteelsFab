@@ -1,6 +1,6 @@
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public abstract class BaseCommandParameter : ICommandParameter
+    internal abstract class BaseCommandParameter : ICommandParameter
     {
     }
 }

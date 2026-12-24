@@ -1,8 +1,9 @@
-using SteelsCAM.CadCam.Rendering;
 
-namespace SteelsCAM.CadCam
+using SteelsCAM.CadCam.Shared.Rendering;
+
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class TemporaryTrackingPointLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer0) : LayerGeometryBase(target, canvas, icanvasLayer0)
+    internal class TemporaryTrackingPointLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer0) : LayerGeometryBase(target, canvas, icanvasLayer0)
     {
         public override void Draw()
         {

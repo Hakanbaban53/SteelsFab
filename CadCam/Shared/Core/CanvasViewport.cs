@@ -1,9 +1,9 @@
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Numerics;
-using SteelsCAM.CadCam.ShapeHelpers;
-using RectangleF = SteelsCAM.DrawingGeometry.RectangleF;
+using RectangleF = SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     internal static class CanvasViewport
     {

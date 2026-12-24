@@ -1,13 +1,16 @@
+using SteelsCAM.CadCam.CAM.CommonCut;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Canvases;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Commands
 {
-    public static class CommonCutLeadPatternSelectionHelper
+    internal static class CommonCutLeadPatternSelectionHelper
     {
         internal sealed class LeadObjectDetail
         {

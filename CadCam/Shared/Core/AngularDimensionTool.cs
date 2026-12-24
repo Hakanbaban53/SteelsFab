@@ -1,21 +1,21 @@
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using SteelsCAM.CadCam.ShapeHelpers;
 using netDxf;
 using netDxf.Blocks;
 using netDxf.Entities;
 using netDxf.Tables;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class AngularDimensionTool : CompositeDimensionTool
+    internal class AngularDimensionTool : CompositeDimensionTool
     {
         public AngularDimensionParameter AngularDimensionParameter => (AngularDimensionParameter)ShapeParam;
 

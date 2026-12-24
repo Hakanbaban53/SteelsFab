@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
@@ -5,9 +6,9 @@ using System.Threading;
 using Avalonia.Controls;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public class UnitPointProperty : INotifyPropertyChanged
+    internal class UnitPointProperty : INotifyPropertyChanged
     {
         private UnitPoint unitPoint_0;
 

@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class ReduceNodesInputParam
+    internal class ReduceNodesInputParam
     {
         [field: CompilerGenerated]
         public double NodesCount

@@ -2,11 +2,11 @@ using System;
 using SteelsCAM.CadCam.CAM.Lead;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.UndoRedo
+namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
     [Serializable]
     [ProtoContract]
-    public class UndoRedoLeadPoint
+    internal class UndoRedoLeadPoint
     {
         [ProtoMember(1, AsReference = true)]
         public LeadPoint? LeadPoint { get; set; }

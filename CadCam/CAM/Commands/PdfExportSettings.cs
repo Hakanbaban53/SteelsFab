@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -7,11 +8,11 @@ using SteelsCAM.CadCam.CAM.Parts;
 using ProtoBuf;
 using SteelsCAM.Data;
 
-namespace SteelsCAM.CadCam.Command
+namespace SteelsCAM.CadCam.CAM.Commands
 {
     [Serializable]
     [ProtoContract]
-    public class PdfExportSettings
+    internal class PdfExportSettings
     {
         // Empty lists are not stored, and loading skips the field initializers.
         [OnDeserialized]

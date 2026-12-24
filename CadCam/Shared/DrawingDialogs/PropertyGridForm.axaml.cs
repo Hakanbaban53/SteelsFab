@@ -1,3 +1,9 @@
+using SteelsCAM.CadCam.CAD.DrawingDialogs;
+using SteelsCAM.CadCam.CAM.DrawingDialogs;
+using SteelsCAM.CadCam.CAM.Lead;
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.Base;
 using System;
 using System.Globalization;
 using System.Linq;
@@ -9,11 +15,10 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using SteelsCAM.CadCam.CAM.Commands;
-using SteelsCAM.CadCam.DrawingDialogs.Base;
 using SteelsCAM.Localization;
-using PropertyType = SteelsCAM.CadCam.CommonEnums.PropertyGridUserControlType;
+using PropertyType = SteelsCAM.CadCam.Shared.Core.CommonEnums.PropertyGridUserControlType;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
     internal partial class PropertyGridForm : UserControl
     {

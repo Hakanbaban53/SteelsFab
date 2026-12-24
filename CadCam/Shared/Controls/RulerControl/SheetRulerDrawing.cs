@@ -1,10 +1,11 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using System;
 using System.Globalization;
 using Avalonia;
 using Avalonia.Media;
-using SteelsCAM.DrawingGeometry;
 
-namespace SteelsCAM.CadCam.Controls.RulerControl
+namespace SteelsCAM.CadCam.Shared.Controls.RulerControl
 {
     internal sealed class SheetRulerDrawing(Size size, RulerOrientation orientation, RulerAlignment alignment,
         double zoom, double originOffset, int divisionMarkFactor, Typeface typeface, double fontSize, Color background, Color foreground)

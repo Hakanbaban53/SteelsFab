@@ -1,8 +1,8 @@
 using System;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static class IntersectionDetectionHelper
+    internal static class IntersectionDetectionHelper
     {
         public enum IntersectionResult
         {

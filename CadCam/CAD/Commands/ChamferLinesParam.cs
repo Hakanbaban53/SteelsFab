@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAD.Commands

@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public class ToleranceInput
+    internal class ToleranceInput
     {
         [field: CompilerGenerated]
         [LocalizedDescription("ToleranceDescription")]

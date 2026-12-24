@@ -1,6 +1,6 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using Avalonia;
-using SteelsCAM.CadCam;
 using SteelsCAM.Simulator.Visuals;
 using SceneColor = Avalonia.Media.Color;
 using Vector3 = System.Numerics.Vector3;

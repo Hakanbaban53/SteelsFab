@@ -1,10 +1,10 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Globalization;
 using System.Runtime.InteropServices;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using SteelsCAM.CadCam;
 using SteelsCAM.Data;
 
 namespace SteelsCAM.Desktop

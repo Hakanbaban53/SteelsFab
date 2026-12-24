@@ -1,12 +1,14 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Diagnostics;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Lead
 {
     [Serializable]
     [ProtoContract]
-    public class CuttingToolParameter : IShapeParameter
+    internal class CuttingToolParameter : IShapeParameter
     {
         [ProtoMember(1, AsReference = true)]
         private CAMShapeTool? mCAMShape;

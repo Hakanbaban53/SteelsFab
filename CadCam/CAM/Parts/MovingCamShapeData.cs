@@ -1,6 +1,8 @@
-namespace SteelsCAM.CadCam
+using SteelsCAM.CadCam.Shared.Core;
+
+namespace SteelsCAM.CadCam.CAM.Parts
 {
-    public class MovingCamShapeData
+    internal class MovingCamShapeData
     {
         private UnitPoint unitPoint_0;
 

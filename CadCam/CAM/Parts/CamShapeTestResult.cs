@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Parts
 {
-    public class CamShapeTestResult
+    internal class CamShapeTestResult
     {
         [field: CompilerGenerated]
         public bool IsPassed

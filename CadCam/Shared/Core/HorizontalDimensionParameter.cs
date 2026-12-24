@@ -1,17 +1,17 @@
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
 using Avalonia;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public sealed class HorizontalDimensionParameter : CompositeDimensionParameter
+    internal sealed class HorizontalDimensionParameter : CompositeDimensionParameter
     {
         [ProtoMember(1)]
         public UnitPoint Step1point { get; set; }

@@ -4,11 +4,11 @@ using System.Xml.Serialization;
 using SteelsCAM.CadCam.CAM.Parts;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Nesting
 {
     [Serializable]
     [ProtoContract]
-    public class NestingShape
+    internal class NestingShape
     {
         [ProtoMember(1)]
         private string? _shapeName;

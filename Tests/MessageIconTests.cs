@@ -1,6 +1,6 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs;
 using Avalonia.Headless;
-using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.DrawingDialogs;
 using System.Threading.Tasks;
 using Xunit;
 

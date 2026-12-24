@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.CAM.Commands
 {
-    public class CommonCutShapeDetails
+    internal class CommonCutShapeDetails
     {
         [field: CompilerGenerated]
         public List<string> PositiveEdges

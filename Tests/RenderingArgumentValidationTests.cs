@@ -1,6 +1,6 @@
+using SteelsCAM.CadCam.Shared.Rendering;
 using System;
 using Avalonia.Input;
-using SteelsCAM.CadCam.Rendering;
 using Xunit;
 
 namespace SteelsCAM.Tests

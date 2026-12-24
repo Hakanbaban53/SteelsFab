@@ -1,8 +1,8 @@
 using System.Collections.ObjectModel;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class TemporaryTrackPointData
+    internal class TemporaryTrackPointData
     {
         public required IDrawObject TrackObject { get; init; }
 

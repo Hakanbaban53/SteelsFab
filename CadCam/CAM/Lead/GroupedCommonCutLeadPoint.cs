@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using ProtoBuf;
 
@@ -5,7 +6,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 {
     [Serializable]
     [ProtoContract]
-    public class GroupedCommonCutLeadPoint : OpenShapeLeadPoint
+    internal class GroupedCommonCutLeadPoint : OpenShapeLeadPoint
     {
         public GroupedCommonCutLeadPoint()
         {

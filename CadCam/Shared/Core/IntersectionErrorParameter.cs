@@ -1,10 +1,11 @@
+using SteelsCAM.CadCam.CAM.Connections;
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class IntersectionErrorParameter : ContourErrorParameter
+    internal class IntersectionErrorParameter : ContourErrorParameter
     {
         public UnitPoint IntersectionPoint { get; set; }
 

@@ -1,3 +1,6 @@
+using SteelsCAM.CadCam.CAD.Canvases;
+using SteelsCAM.CadCam.Shared.ImportExport;
+using SteelsCAM.CadCam.Shared.Rendering;
 using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
@@ -6,13 +9,11 @@ using System.Linq;
 using Avalonia;
 using Avalonia.Media;
 using netDxf;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.Rendering;
-using OperationMode = SteelsCAM.CadCam.CommonEnums.eOperationMode;
+using OperationMode = SteelsCAM.CadCam.Shared.Core.CommonEnums.eOperationMode;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class LayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer) : LayerGeometryBase(target, canvas, layer)
+    internal class LayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer) : LayerGeometryBase(target, canvas, layer)
     {
         private readonly Dictionary<IDrawObject, Geometry?> geometries = [];
         private readonly CanvasOperationPaths paths = new();

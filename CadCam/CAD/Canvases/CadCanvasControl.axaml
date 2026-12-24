@@ -1,8 +1,8 @@
 <local:DrawingCanvasControl xmlns="https://github.com/avaloniaui"
                          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                         xmlns:local="using:SteelsCAM.CadCam.Rendering"
-                         xmlns:cursor="using:SteelsCAM.CadCam.DrawingDialogs"
-                         x:Class="SteelsCAM.CadCam.Rendering.CadCanvasControl">
+                         xmlns:local="using:SteelsCAM.CadCam.Shared.Rendering"
+                         xmlns:cursor="using:SteelsCAM.CadCam.Shared.DrawingDialogs"
+                         x:Class="SteelsCAM.CadCam.CAD.Canvases.CadCanvasControl" x:ClassModifier="internal">
   <local:DrawingCanvasControl.Styles>
     <StyleInclude Source="avares://SteelsCAM.CadCam/Shared/DrawingDialogs/DrawingInputControls/DrawingInputControlStyle.axaml" />
   </local:DrawingCanvasControl.Styles>

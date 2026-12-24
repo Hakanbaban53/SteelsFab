@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public static partial class PointHelper
+    internal static partial class PointHelper
     {
         public static double Distance(double double0, double double1, double double2, double double3)
         {

@@ -6,9 +6,9 @@ using System.Runtime.InteropServices;
 using System.Text;
 using SteelsCAM.Data;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static class ExceptionHelper
+    internal static class ExceptionHelper
     {
         public static void LogError(string string0, Exception exception0, bool bool0 = false)
         {

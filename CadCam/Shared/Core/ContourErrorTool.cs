@@ -1,16 +1,17 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.Rendering;
 using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.Rendering;
-using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
 using SteelsCAM.CadCam.Shared.DXFLibrary;
 using Avalonia.Media;
 using Avalonia.Media.Immutable;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public abstract class ContourErrorTool : IDrawObject
+    internal abstract class ContourErrorTool : IDrawObject
     {
         [field: CompilerGenerated]
         public ErrorToolType ErrorToolType

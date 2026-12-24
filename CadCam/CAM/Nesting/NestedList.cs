@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Nesting
 {
     [Serializable]
     [ProtoContract]
-    public class NestedList<T>
+    internal class NestedList<T>
     {
         [ProtoMember(1, AsReference = true)]
         public List<T>? List;

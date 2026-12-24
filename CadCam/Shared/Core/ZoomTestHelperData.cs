@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class ZoomTestHelperData
+    internal class ZoomTestHelperData
     {
         [field: CompilerGenerated]
         public bool ZoomIn

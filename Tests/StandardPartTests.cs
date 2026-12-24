@@ -1,10 +1,11 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ImportExport;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 using netDxf.Entities;
-using SteelsCAM.CadCam;
 using Xunit;
 
 namespace SteelsCAM.Tests

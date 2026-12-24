@@ -1,13 +1,14 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using SteelsCAM.CadCam.CAD.Input.InputParamClasses;
-using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAD.Commands
 {
-    public class AlignDimensionCommand : DimensionBaseCommand
+    internal class AlignDimensionCommand : DimensionBaseCommand
     {
         private UnitPoint unitPoint_1;
 

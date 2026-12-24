@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.ImportExport
 {
-    public class LXDEntity(CommonEnums.eShape eShape1)
+    internal class LXDEntity(CommonEnums.eShape eShape1)
     {
         public CommonEnums.eShape ShapeType { get; } = eShape1;
 

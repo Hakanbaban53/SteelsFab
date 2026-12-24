@@ -1,16 +1,16 @@
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.IO;
 using System.Linq;
 using Avalonia.Media.Imaging;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.DrawingGeometry;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public sealed class ImageParameter : IShapeParameter, IDisposable
+    internal sealed class ImageParameter : IShapeParameter, IDisposable
     {
         [ProtoMember(1)]
         private double _OldOpacity = -1.0;

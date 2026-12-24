@@ -1,13 +1,13 @@
+using SteelsCAM.CadCam.Shared.UndoRedo;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using SteelsCAM.CadCam.UndoRedo;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
-    public partial class DrawingLayer : ICanvasLayer
+    internal partial class DrawingLayer : ICanvasLayer
     {
         [NonSerialized]
         private RTree _RTree = new();

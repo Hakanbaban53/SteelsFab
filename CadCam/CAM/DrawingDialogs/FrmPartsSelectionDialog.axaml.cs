@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.Shared.Core;
 using Avalonia.Controls;
-using ApplyMode = SteelsCAM.CadCam.CommonEnums.ApplyOperationMode;
+using ApplyMode = SteelsCAM.CadCam.Shared.Core.CommonEnums.ApplyOperationMode;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public partial class FrmPartsSelectionDialog : Window
+    internal partial class FrmPartsSelectionDialog : Window
     {
         private readonly PartScopeSelection form;
 

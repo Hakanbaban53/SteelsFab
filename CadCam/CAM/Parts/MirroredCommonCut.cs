@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using ProtoBuf;
 
@@ -5,7 +6,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 {
     [Serializable]
     [ProtoContract]
-    public class MirroredCommonCut : CommonCutType
+    internal class MirroredCommonCut : CommonCutType
     {
         [ProtoMember(1, AsReference = true)]
         public LineTool? RefLine { get; set; }

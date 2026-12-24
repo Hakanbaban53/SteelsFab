@@ -1,8 +1,9 @@
-using SteelsCAM.CadCam.ShapeHelpers;
+
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public static class ErrorToolDimension
+    internal static class ErrorToolDimension
     {
         public static double GetToolLength()
         {

@@ -1,15 +1,16 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Input.TextInput;
 using Avalonia.Interactivity;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls
 {
-    public partial class UcRotateInputControl : UcRotateInputControlBase
+    internal partial class UcRotateInputControl : UcRotateInputControlBase
     {
         private Func<Task>? enterAngleAsync;
 

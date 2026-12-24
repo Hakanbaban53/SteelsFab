@@ -1,16 +1,16 @@
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
 using Avalonia;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public sealed class AngularDimensionParameter : CompositeDimensionParameter
+    internal sealed class AngularDimensionParameter : CompositeDimensionParameter
     {
         private class LineData(bool isOppositeLine, int number, double angle)
         {

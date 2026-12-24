@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Globalization;
 using Avalonia.Data.Converters;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Converters
+namespace SteelsCAM.CadCam.Shared.Converters
 {
-    public sealed class DrawingInputLockConverter : IValueConverter
+    internal sealed class DrawingInputLockConverter : IValueConverter
     {
         public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
@@ -18,7 +19,7 @@ namespace SteelsCAM.CadCam.Converters
         }
     }
 
-    public sealed class DrawingInputPrecisionConverter : IValueConverter
+    internal sealed class DrawingInputPrecisionConverter : IValueConverter
     {
         public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {

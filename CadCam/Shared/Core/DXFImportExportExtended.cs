@@ -1,3 +1,7 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Controls.RulerControl;
+using SteelsCAM.CadCam.Shared.ImportExport;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
@@ -7,8 +11,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Controls.RulerControl;
 using netDxf;
 using netDxf.Header;
 using netDxf.Units;
@@ -18,9 +20,9 @@ using SteelsCAM.Data;
 using SteelsCAM.Localization;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class DXFImportExportExtended : Interface0
+    internal class DXFImportExportExtended : Interface0
     {
         private readonly CommonEnums.eMeasurementUnit? projectUnit;
 
@@ -380,7 +382,7 @@ namespace SteelsCAM.CadCam
         }
 
         internal List<IDrawObject> Open(string FileName, bool reportInvalidFormat,
-            Func<DrawingGeometry.RectangleF, DrawingUnits, DrawingUnits?>? resolveMissingUnits = null)
+            Func<SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF, DrawingUnits, DrawingUnits?>? resolveMissingUnits = null)
         {
             List<IDrawObject> list = [];
             bool bool_ = false;
@@ -775,7 +777,7 @@ namespace SteelsCAM.CadCam
             return segments;
         }
 
-        private static JoinTool ImportHatch(global::SteelsCAM.CadCam.Shared.DXFLibrary.SolidHatch source)
+        private static JoinTool ImportHatch(SteelsCAM.CadCam.Shared.DXFLibrary.SolidHatch source)
         {
             const double connectionTolerance = 1e-9;
             JointToolParameter boundaries = new();
@@ -987,7 +989,7 @@ namespace SteelsCAM.CadCam
                     }
                     foreach (object item2 in item.GetChildren())
                     {
-                        if (item2 is global::SteelsCAM.CadCam.Shared.DXFLibrary.SolidHatch hatch)
+                        if (item2 is SteelsCAM.CadCam.Shared.DXFLibrary.SolidHatch hatch)
                         {
                             list.Add(ImportHatch(hatch));
                             continue;
@@ -1135,9 +1137,9 @@ namespace SteelsCAM.CadCam
                 .GroupBy(layer => layer.Name, StringComparer.OrdinalIgnoreCase)
                 .ToDictionary(group => group.Key, group => group.First(), StringComparer.OrdinalIgnoreCase);
 
-            private readonly Dictionary<string, global::SteelsCAM.CadCam.Shared.DXFLibrary.LineType> linetypes = (tables?.GetChildren().OfType<Table>() ?? [])
+            private readonly Dictionary<string, SteelsCAM.CadCam.Shared.DXFLibrary.LineType> linetypes = (tables?.GetChildren().OfType<Table>() ?? [])
                 .Where(table => table.Name == "LTYPE")
-                .SelectMany(table => table.GetChildren().OfType<global::SteelsCAM.CadCam.Shared.DXFLibrary.LineType>())
+                .SelectMany(table => table.GetChildren().OfType<SteelsCAM.CadCam.Shared.DXFLibrary.LineType>())
                 .GroupBy(type => type.PatternName, StringComparer.OrdinalIgnoreCase)
                 .ToDictionary(group => group.Key, group => group.First(), StringComparer.OrdinalIgnoreCase);
 
@@ -1180,7 +1182,7 @@ namespace SteelsCAM.CadCam
 
                 return string.IsNullOrEmpty(name) || name.Equals(DxfLinePattern.Continuous, StringComparison.OrdinalIgnoreCase)
                     ? null
-                    : linetypes.TryGetValue(name, out global::SteelsCAM.CadCam.Shared.DXFLibrary.LineType? linetype) && linetype.Pattern is { } pattern
+                    : linetypes.TryGetValue(name, out SteelsCAM.CadCam.Shared.DXFLibrary.LineType? linetype) && linetype.Pattern is { } pattern
                     ? pattern
                     : throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture,
                     LocalizedText.GetRequired("DxfImport.UnsupportedLinetype"), name, entity.SourceLine));
@@ -1208,7 +1210,7 @@ namespace SteelsCAM.CadCam
                 shape.DxfEntityColor = new DxfColor(attributes.ColorIndex, attributes.TrueColor);
                 DxfColor effective = ResolveColor(entity, layer, insertColor);
                 shape.DxfEntityLinetype = EntityLinetype(entity);
-                if (!string.IsNullOrEmpty(definition?.Linetype) && linetypes.TryGetValue(definition.Linetype, out global::SteelsCAM.CadCam.Shared.DXFLibrary.LineType? lineType))
+                if (!string.IsNullOrEmpty(definition?.Linetype) && linetypes.TryGetValue(definition.Linetype, out SteelsCAM.CadCam.Shared.DXFLibrary.LineType? lineType))
                 {
                     shape.DxfLayerPattern = lineType.Pattern;
                 }
@@ -1300,7 +1302,7 @@ namespace SteelsCAM.CadCam
                         {
                             case UnsupportedEntity unsupported:
                                 throw unsupported.ImportError();
-                            case global::SteelsCAM.CadCam.Shared.DXFLibrary.SolidHatch hatch:
+                            case SteelsCAM.CadCam.Shared.DXFLibrary.SolidHatch hatch:
                                 remainingEntities -= hatch.EdgeCount;
                                 if (remainingEntities < 0)
                                 {
@@ -1329,7 +1331,7 @@ namespace SteelsCAM.CadCam
                             Insert nested => Expand(nested, layer, color, pattern),
                             MText text => DrawMTextDxf(text, legacyTextPlacement),
                             Point point => DrawPointDXF(point),
-                            global::SteelsCAM.CadCam.Shared.DXFLibrary.SolidHatch hatch => ImportHatch(hatch),
+                            SteelsCAM.CadCam.Shared.DXFLibrary.SolidHatch hatch => ImportHatch(hatch),
                             _ => null
                         };
                         if (shape is TextTool textShape && string.Equals((textShape.TextParam.Text ?? throw new UnreachableException("Text has no value.")).Trim(), "NIL", StringComparison.OrdinalIgnoreCase))

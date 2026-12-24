@@ -1,6 +1,6 @@
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public enum MarkingFailtype
+    internal enum MarkingFailtype
     {
         None,
         MarkingShapeIsBigger,

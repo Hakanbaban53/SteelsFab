@@ -1,10 +1,10 @@
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
-using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static partial class HitUtil
+    internal static partial class HitUtil
     {
         public enum IntersectionStatus
         {

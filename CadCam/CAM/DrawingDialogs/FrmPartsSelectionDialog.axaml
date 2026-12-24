@@ -1,4 +1,4 @@
-<Window x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmPartsSelectionDialog"
+<Window x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.FrmPartsSelectionDialog" x:ClassModifier="internal"
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False" CanResize="False"
         Classes="fit-work-area" SizeToContent="WidthAndHeight" Icon="/Assets/app.ico"

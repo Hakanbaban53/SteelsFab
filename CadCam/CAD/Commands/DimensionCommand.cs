@@ -1,16 +1,19 @@
+using SteelsCAM.CadCam.CAD.Canvases;
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Canvases;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxButtons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAD.Commands
 {
-    public class DimensionCommand : BaseCommand
+    internal class DimensionCommand : BaseCommand
     {
         private string string_0 = string.Empty;
 
@@ -519,7 +522,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private IDrawObject? Method3(UnitPoint unitPoint_1)
         {
-            CadCam.DimensionParameter dimensionParameter = new(CommandParam.Point1, CommandParam.Point2, unitPoint_1, DimensionType);
+            Shared.Core.DimensionParameter dimensionParameter = new(CommandParam.Point1, CommandParam.Point2, unitPoint_1, DimensionType);
             if (!string.IsNullOrEmpty(string_0))
             {
                 dimensionParameter.AssociatedIDrawObjects.Add(string_0);
@@ -534,7 +537,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private IDrawObject? Method4(UnitPoint unitPoint_1)
         {
-            CadCam.DimensionParameter dimensionParameter = new(CommandParam.Object1, CommandParam.Object2, unitPoint_1, DimensionType);
+            Shared.Core.DimensionParameter dimensionParameter = new(CommandParam.Object1, CommandParam.Object2, unitPoint_1, DimensionType);
             if (dimensionParameter.DimensionObjects.IsNullOrEmpty())
             {
                 return null;

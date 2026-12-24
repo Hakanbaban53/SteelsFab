@@ -1,3 +1,7 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
@@ -7,13 +11,11 @@ using System.Threading.Tasks;
 using NetTopologySuite.Index.Strtree;
 using NtsEnvelope = NetTopologySuite.Geometries.Envelope;
 using SteelsCAM.CadCam.CAM.Nesting;
-using SteelsCAM.CadCam.Rendering;
-using SteelsCAM.CadCam.ShapeHelpers;
 using System.Threading;
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public class ErrorBaseCommand : BaseCommand
+    internal class ErrorBaseCommand : BaseCommand
     {
         internal Action<string, string, CommonEnums.MessageBoxIcon>? PresentResult { get; set; }
 

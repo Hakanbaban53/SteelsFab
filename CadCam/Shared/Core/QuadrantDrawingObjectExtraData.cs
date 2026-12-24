@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class QuadrantDrawingObjectExtraData
+    internal class QuadrantDrawingObjectExtraData
     {
         [field: CompilerGenerated]
         public List<UnitPoint>? PolyPointsToCheck

@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.Shared.Core;
 using Avalonia.Controls;
 using SteelsCAM.CadCam.CAM.Parts;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public partial class FrmEditPartQuantityDialog : Window
+    internal partial class FrmEditPartQuantityDialog : Window
     {
         private readonly EditPartQuantityForm form;
 

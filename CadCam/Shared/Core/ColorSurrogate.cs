@@ -3,10 +3,10 @@ using System.Drawing;
 using System.Runtime.CompilerServices;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [ProtoContract]
-    public class ColorSurrogate
+    internal class ColorSurrogate
     {
         [field: CompilerGenerated]
         [ProtoMember(1)]

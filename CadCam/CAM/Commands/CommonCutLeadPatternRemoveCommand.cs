@@ -1,12 +1,14 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Commands
 {
-    public class CommonCutLeadPatternRemoveCommand(bool bool4) : BaseCommand
+    internal class CommonCutLeadPatternRemoveCommand(bool bool4) : BaseCommand
     {
         private readonly List<CloseShapeTool> contours = [];
         private CommonCutLeadPatternSelectionHelper.CommonCutLeadDetail? pattern;

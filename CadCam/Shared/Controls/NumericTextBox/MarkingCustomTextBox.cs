@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Globalization;
 using System.Text.RegularExpressions;
@@ -5,9 +6,9 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 
-namespace SteelsCAM.CadCam.Controls.NumericTextBox
+namespace SteelsCAM.CadCam.Shared.Controls.NumericTextBox
 {
-    public sealed partial class MarkingCustomTextBox : TextBox
+    internal sealed partial class MarkingCustomTextBox : TextBox
     {
         [GeneratedRegex(@"^[0-9]*(\.[0-9]{0,4})?$", RegexOptions.CultureInvariant)]
         private static partial Regex NumberPattern();

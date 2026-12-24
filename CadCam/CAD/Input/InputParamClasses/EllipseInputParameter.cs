@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 
 namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
 {
-    public class EllipseInputParameter : ShapeEditInputParameters
+    internal class EllipseInputParameter : ShapeEditInputParameters
     {
         [LocalizedDisplayName("XRadius")]
         [LocalizedDescription("X_Radius_of_Ellipse")]

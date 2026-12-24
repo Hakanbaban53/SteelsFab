@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam.Interfaces
+namespace SteelsCAM.CadCam.Shared.Interfaces
 {
-    public enum RevertConnectionTypes
+    internal enum RevertConnectionTypes
     {
         Merge,
         Meet

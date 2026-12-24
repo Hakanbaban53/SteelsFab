@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.CAM.Parts;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace SteelsCAM.CadCam.CAM.Nesting
 {
-    public static class NestingShapesOrderManager
+    internal static class NestingShapesOrderManager
     {
         public static List<NestingShapeGroup> GetOrderedShapesGroup(IReadOnlyList<NestingShapeGroup> list0)
         {

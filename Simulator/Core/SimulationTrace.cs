@@ -1,10 +1,10 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Numerics;
 using Avalonia;
-using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
-using SteelsCAM.CadCam.ShapeHelpers;
 using Vector = Avalonia.Vector;
 
 namespace SteelsCAM.Simulator

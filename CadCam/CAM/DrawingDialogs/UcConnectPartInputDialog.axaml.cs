@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.Base;
 using Avalonia.Interactivity;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Commands;
-using SteelsCAM.CadCam.DrawingDialogs.Base;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public partial class UcConnectPartInputDialog : PropertyDialogPanel
+    internal partial class UcConnectPartInputDialog : PropertyDialogPanel
     {
         [field: CompilerGenerated]
         private ConnectPartCommandHelper? ConnectPartCommandHelper

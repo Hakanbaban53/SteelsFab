@@ -1,7 +1,8 @@
+using SteelsCAM.CadCam.CAD.Canvases;
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.Shared.Controls.RulerControl;
 using Avalonia.Automation;
 using Avalonia.Controls;
-using SteelsCAM.CadCam.Rendering;
-using SteelsCAM.CadCam.Controls.RulerControl;
 
 namespace SteelsCAM.Desktop
 {

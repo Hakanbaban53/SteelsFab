@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.DrawingGeometry;
 using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAD.Commands
 {
-    public class LineToArcCommand : BaseCommand
+    internal class LineToArcCommand : BaseCommand
     {
         public override void Execute()
         {

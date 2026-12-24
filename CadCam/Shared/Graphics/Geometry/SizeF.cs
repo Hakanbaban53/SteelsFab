@@ -1,11 +1,11 @@
 using System;
 using ProtoBuf;
 
-namespace SteelsCAM.DrawingGeometry
+namespace SteelsCAM.CadCam.Shared.Graphics.Geometry
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public struct SizeF : IEquatable<SizeF>
+    internal struct SizeF : IEquatable<SizeF>
     {
         [NonSerialized]
         public static readonly SizeF Empty;

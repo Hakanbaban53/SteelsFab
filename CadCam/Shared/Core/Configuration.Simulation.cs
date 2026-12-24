@@ -1,17 +1,19 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.Storage;
 using System;
 using System.Data;
 using System.IO;
 using SteelsCAM.Data;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.Data.Storage;
-using SteelsCAM.DrawingGeometry;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract]
-    public sealed partial class Configuration
+    internal sealed partial class Configuration
     {
         internal CommonEnums.eMeasurementUnit SimulationMeasurementUnit => mMeasurementUnit;
         internal double SimulationCuttingOffset => mCuttingOffset;

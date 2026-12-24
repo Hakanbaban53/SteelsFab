@@ -1,14 +1,14 @@
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [Description("Expand to see the Rectangle Parameters")]
     [TypeConverter(typeof(PropertyTypeConvertor))]
-    public partial class RectangleParameter : IShapeParameter
+    internal partial class RectangleParameter : IShapeParameter
     {
         [LocalizedDisplayName("Height")]
         [LocalizedDescription("Height")]

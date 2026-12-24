@@ -1,3 +1,5 @@
+using SteelsCAM.CadCam.Shared.Canvases;
+using SteelsCAM.CadCam.Shared.Rendering;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
@@ -6,13 +8,11 @@ using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using SteelsCAM.CadCam.Rendering;
-using SteelsCAM.CadCam.Canvases;
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public sealed class OverrideCursor : IDisposable
+    internal sealed class OverrideCursor : IDisposable
     {
         private readonly List<IDisposable> cursorValues = [];
         private Cursor? cursor;

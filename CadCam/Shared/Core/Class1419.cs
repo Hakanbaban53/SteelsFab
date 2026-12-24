@@ -1,4 +1,5 @@
-using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.Shared.Core;
+
 
 internal class Class1419 : SnapPointBase
 {

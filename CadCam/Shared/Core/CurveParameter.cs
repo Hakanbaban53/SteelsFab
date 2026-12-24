@@ -1,15 +1,15 @@
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.ComponentModel;
-using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [Description("Expand to see the Arc Parameters")]
     [ProtoContract(SkipConstructor = true)]
     [TypeConverter(typeof(PropertyTypeConvertor))]
-    public class CurveParameter : IShapeParameter
+    internal class CurveParameter : IShapeParameter
     {
         [ProtoMember(1)]
         protected double mRadius;

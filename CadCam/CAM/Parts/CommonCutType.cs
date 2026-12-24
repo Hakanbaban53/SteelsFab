@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using ProtoBuf;
 
@@ -5,7 +6,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 {
     [Serializable]
     [ProtoContract]
-    public abstract class CommonCutType
+    internal abstract class CommonCutType
         : ICloneable
     {
         [ProtoMember(1, AsReference = true)]

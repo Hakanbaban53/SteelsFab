@@ -1,13 +1,13 @@
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.DrawingGeometry;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static class QuadrantMatrixHelper
+    internal static class QuadrantMatrixHelper
     {
         public static QuadrantMatrix? DistributeDrawingObjects(IReadOnlyList<QuadrantDrawingObject>? list0)
         {

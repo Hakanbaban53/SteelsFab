@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Bevel
 {
-    public static class BevelDAngleRange
+    internal static class BevelDAngleRange
     {
         [field: CompilerGenerated]
         public static double Min

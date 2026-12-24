@@ -1,6 +1,6 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.IO;
 using System.Threading;
-using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.ImportExport;
 
 internal class Class2453

@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -8,7 +9,7 @@ using System.Runtime.CompilerServices;
 using System.Xml.Serialization;
 using SteelsCAM.Data.Providers;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Sheets
 {
     [XmlInclude(typeof(StockUsedSheetInfo))]
     public class StockSheetInfo : ICloneable, IDataErrorInfo, INotifyPropertyChanged

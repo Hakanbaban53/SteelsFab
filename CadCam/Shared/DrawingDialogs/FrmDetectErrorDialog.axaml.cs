@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class FrmDetectErrorDialog : Window
+    internal partial class FrmDetectErrorDialog : Window
     {
         private readonly DetectErrorInput content;
 

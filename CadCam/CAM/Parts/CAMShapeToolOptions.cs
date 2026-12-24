@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Parts
 {
-    public class CAMShapeToolOptions
+    internal class CAMShapeToolOptions
     {
         [field: CompilerGenerated]
         public bool IsSelfIntersectionFound

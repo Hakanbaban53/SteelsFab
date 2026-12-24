@@ -1,12 +1,13 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
-using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
     [Serializable]
     [ProtoContract]
-    public class OpenShapeLeadPoint : MarkingShapeLeadPoint
+    internal class OpenShapeLeadPoint : MarkingShapeLeadPoint
     {
         public OpenShapeLeadPoint()
         {

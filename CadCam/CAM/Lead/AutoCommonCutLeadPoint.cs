@@ -1,15 +1,17 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class AutoCommonCutLeadPoint : CommonCutLeadPoint
+    internal class AutoCommonCutLeadPoint : CommonCutLeadPoint
     {
         public AutoCommonCutLeadPoint(LeadPoint leadPoint0)
             : base(leadPoint0)

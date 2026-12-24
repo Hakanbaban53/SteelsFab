@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using SteelsCAM.CadCam.CAD.Input;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAD.DrawingDialogs
 {
-    public partial class UcEllipsePropertyInputControl : UcDrawingPropertyInputControlBase
+    internal partial class UcEllipsePropertyInputControl : UcDrawingPropertyInputControlBase
     {
         public UcEllipsePropertyInputControl() : this(new EllipseParameter(new UnitPoint(0, 0), 2, 1, 0))
         {

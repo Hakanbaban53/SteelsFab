@@ -1,3 +1,5 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -8,14 +10,13 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.Data;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.Data.Model;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public partial class UcLeadSettings : UserControl
+    internal partial class UcLeadSettings : UserControl
     {
         public static readonly StyledProperty<bool> IsLineArcSelectionVisibleProperty =
             AvaloniaProperty.Register<UcLeadSettings, bool>(nameof(IsLineArcSelectionVisible), true);

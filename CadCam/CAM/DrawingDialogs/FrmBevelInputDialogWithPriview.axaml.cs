@@ -1,7 +1,8 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
     internal partial class FrmBevelInputDialogWithPriview : Window
     {

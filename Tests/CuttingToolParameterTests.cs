@@ -1,5 +1,6 @@
-using SteelsCAM.CadCam;
-using SteelsCAM.DrawingGeometry;
+using SteelsCAM.CadCam.CAM.Lead;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
 using Xunit;
 
 namespace SteelsCAM.Tests

@@ -1,10 +1,7 @@
-using System;
+using SteelsCAM.CadCam.Shared.Core;
 using System.IO;
 using System.Linq;
-using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.DrawingGeometry;
 using ProtoBuf;
 using Xunit;
 

@@ -1,14 +1,16 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Nesting;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.IO;
 using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.UndoRedo
+namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoWholeSheet(string string0) : IUndoRedoBase
+    internal class UndoRedoWholeSheet(string string0) : IUndoRedoBase
     {
         [ProtoMember(1)]
         private string _OldSheetInfoPath { get; set; } = string0;

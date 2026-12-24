@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public class CompareCurveData(IDrawObject idrawObject1, int int1, double double3, double double4, double double5) : CompareShapeDataBase(idrawObject1, int1)
+    internal class CompareCurveData(IDrawObject idrawObject1, int int1, double double3, double double4, double double5) : CompareShapeDataBase(idrawObject1, int1)
     {
         [field: CompilerGenerated]
         public double Radius

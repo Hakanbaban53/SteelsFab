@@ -1,16 +1,19 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Storage;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.Data.Model;
 using SteelsCAM.Data.Storage;
 
 namespace SteelsCAM.CadCam.CAM.Reports
 {
-    public static class ConsumableCostHelper
+    internal static class ConsumableCostHelper
     {
         public static ConsumableCostInfo GetConsumableCostInfo()
         {

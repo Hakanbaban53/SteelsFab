@@ -1,3 +1,5 @@
+using SteelsCAM.CadCam.CAM.DrawingDialogs;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -5,8 +7,6 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.VisualTree;
 using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Localization;
 
 namespace SteelsCAM.Desktop

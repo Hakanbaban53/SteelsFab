@@ -2,9 +2,9 @@ using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Threading;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class CultureManager
+    internal class CultureManager
     {
         [field: CompilerGenerated]
         private CultureInfo? Culture

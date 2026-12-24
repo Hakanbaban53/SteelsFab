@@ -1,9 +1,9 @@
 using Avalonia.Media;
 using Avalonia.Media.Immutable;
 
-namespace SteelsCAM.CadCam.Rendering
+namespace SteelsCAM.CadCam.Shared.Rendering
 {
-    public sealed class DisplayBrushes(DisplayColors colors)
+    internal sealed class DisplayBrushes(DisplayColors colors)
     {
         public DisplayColors DisplayColor { get; } = colors;
         public IBrush DrawingBrush => DisplayColor.GetBrush(DisplayColor.DrawingColor);

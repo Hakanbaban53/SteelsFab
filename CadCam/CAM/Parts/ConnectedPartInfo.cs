@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using ProtoBuf;
@@ -6,7 +7,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 {
     [Serializable]
     [ProtoContract]
-    public class ConnectedPartInfo : CommonCutPartInfo
+    internal class ConnectedPartInfo : CommonCutPartInfo
     {
         [ProtoMember(1, AsReference = true)]
         private List<LineTool> _lines = [];

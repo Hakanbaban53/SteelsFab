@@ -1,26 +1,197 @@
+﻿using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.UndoRedo;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.Serialization;
-using SteelsCAM.CadCam.UndoRedo;
+using System.Text.RegularExpressions;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.ImportExport
 {
-    internal sealed class LegacyDrawingBinder : SerializationBinder
+    internal sealed partial class LegacyDrawingBinder : SerializationBinder
     {
         internal static readonly LegacyDrawingBinder Instance = new();
 
-        // Binary drawings contain CLR type names. Protobuf retains the original field numbers.
+        // Binary drawings contain CLR type names, so every name written before a type moved
+        // or was renamed has to stay here. Protobuf retains the original field numbers.
         private static readonly Dictionary<string, Type> RenamedTypes = new(StringComparer.Ordinal)
         {
-            ["SteelsCAM.CadCam.DimensionToolV7"] = typeof(CompositeDimensionTool),
-            ["SteelsCAM.CadCam.DimensionParameterV7"] = typeof(CompositeDimensionParameter),
-            ["SteelsCAM.CadCam.ErrorToolV7"] = typeof(ContourErrorTool),
-            ["SteelsCAM.CadCam.ErrorParameterV7"] = typeof(ContourErrorParameter),
-            ["SteelsCAM.CadCam.UndoRedo.UndoRedoMoveDimensionV7"] = typeof(UndoRedoMoveCompositeDimension),
-            ["SteelsCAM.CadCam.UndoRedo.UndoRedoRotateDimensionV7"] = typeof(UndoRedoRotateCompositeDimension),
-            ["SteelsCAM.CadCam.UndoRedo.UndoRedoPropertyEditV2"] = typeof(UndoRedoDrawingPropertyEdit)
+            ["SteelsCAM.CadCam.AlignDimensionParameter"] = typeof(Shared.Core.AlignDimensionParameter),
+            ["SteelsCAM.CadCam.AlignDimensionTool"] = typeof(Shared.Core.AlignDimensionTool),
+            ["SteelsCAM.CadCam.AngularDimensionParameter"] = typeof(Shared.Core.AngularDimensionParameter),
+            ["SteelsCAM.CadCam.AngularDimensionTool"] = typeof(Shared.Core.AngularDimensionTool),
+            ["SteelsCAM.CadCam.Arc3Parameter"] = typeof(Shared.Core.Arc3Parameter),
+            ["SteelsCAM.CadCam.Arc3Tool"] = typeof(Shared.Core.Arc3Tool),
+            ["SteelsCAM.CadCam.ArcParameter"] = typeof(Shared.Core.ArcParameter),
+            ["SteelsCAM.CadCam.ArcTool"] = typeof(Shared.Core.ArcTool),
+            ["SteelsCAM.CadCam.BevelCutProcessType"] = typeof(CAM.Bevel.BevelCutProcessType),
+            ["SteelsCAM.CadCam.BevelCuttingType"] = typeof(CAM.Bevel.BevelCuttingType),
+            ["SteelsCAM.CadCam.BevelObjects"] = typeof(CAM.Bevel.BevelObjects),
+            ["SteelsCAM.CadCam.BevelSetting"] = typeof(CAM.Bevel.BevelSetting),
+            ["SteelsCAM.CadCam.BevelType"] = typeof(CAM.Bevel.BevelType),
+            ["SteelsCAM.CadCam.BevelVGroove"] = typeof(CAM.Bevel.BevelVGroove),
+            ["SteelsCAM.CadCam.CAMShapeParameter"] = typeof(CAM.Parts.CAMShapeParameter),
+            ["SteelsCAM.CadCam.CAMShapeTool"] = typeof(CAM.Parts.CAMShapeTool),
+            ["SteelsCAM.CadCam.CadFont"] = typeof(Shared.Core.CadFont),
+            ["SteelsCAM.CadCam.ChamferInputValues"] = typeof(Shared.Core.ChamferInputValues),
+            ["SteelsCAM.CadCam.CircleParameter"] = typeof(Shared.Core.CircleParameter),
+            ["SteelsCAM.CadCam.CircleTool"] = typeof(Shared.Core.CircleTool),
+            ["SteelsCAM.CadCam.CloseShapeCuttingSequence"] = typeof(CAM.Lead.CloseShapeCuttingSequence),
+            ["SteelsCAM.CadCam.CloseShapeParameter"] = typeof(Shared.Core.CloseShapeParameter),
+            ["SteelsCAM.CadCam.CloseShapeTool"] = typeof(Shared.Core.CloseShapeTool),
+            ["SteelsCAM.CadCam.Command.PdfExportSettings"] = typeof(CAM.Commands.PdfExportSettings),
+            ["SteelsCAM.CadCam.CompositeDimensionParameter"] = typeof(Shared.Core.CompositeDimensionParameter),
+            ["SteelsCAM.CadCam.CompositeDimensionTool"] = typeof(Shared.Core.CompositeDimensionTool),
+            ["SteelsCAM.CadCam.ConfigMeasurementUnitConverter"] = typeof(Shared.Core.ConfigMeasurementUnitConverter),
+            ["SteelsCAM.CadCam.Configuration"] = typeof(Shared.Core.Configuration),
+            ["SteelsCAM.CadCam.CurveParameter"] = typeof(Shared.Core.CurveParameter),
+            ["SteelsCAM.CadCam.CurveTool"] = typeof(Shared.Core.CurveTool),
+            ["SteelsCAM.CadCam.CutEdgeNotCutEdgeInfo"] = typeof(CAM.Toolpaths.CutEdgeNotCutEdgeInfo),
+            ["SteelsCAM.CadCam.CuttingTool"] = typeof(CAM.Lead.CuttingTool),
+            ["SteelsCAM.CadCam.CuttingToolParameter"] = typeof(CAM.Lead.CuttingToolParameter),
+            ["SteelsCAM.CadCam.DiameterDimensionParameter"] = typeof(Shared.Core.DiameterDimensionParameter),
+            ["SteelsCAM.CadCam.DiameterDimensionTool"] = typeof(Shared.Core.DiameterDimensionTool),
+            ["SteelsCAM.CadCam.DimensionOwnerDetail"] = typeof(Shared.Core.DimensionOwnerDetail),
+            ["SteelsCAM.CadCam.DimensionParameter"] = typeof(Shared.Core.DimensionParameter),
+            ["SteelsCAM.CadCam.DimensionTool"] = typeof(Shared.Core.DimensionTool),
+            ["SteelsCAM.CadCam.DistanceInputParam"] = typeof(Shared.Core.DistanceInputParam),
+            ["SteelsCAM.CadCam.DrawingLayer"] = typeof(Shared.Core.DrawingLayer),
+            ["SteelsCAM.CadCam.DxfLinePattern"] = typeof(Shared.ImportExport.DxfLinePattern),
+            ["SteelsCAM.CadCam.Edge"] = typeof(Shared.Core.Edge),
+            ["SteelsCAM.CadCam.EllipseParameter"] = typeof(Shared.Core.EllipseParameter),
+            ["SteelsCAM.CadCam.EllipseTool"] = typeof(Shared.Core.EllipseTool),
+            ["SteelsCAM.CadCam.GuideParameter"] = typeof(Shared.Core.GuideParameter),
+            ["SteelsCAM.CadCam.GuideTool"] = typeof(Shared.Core.GuideTool),
+            ["SteelsCAM.CadCam.HorizontalDimensionParameter"] = typeof(Shared.Core.HorizontalDimensionParameter),
+            ["SteelsCAM.CadCam.HorizontalDimensionTool"] = typeof(Shared.Core.HorizontalDimensionTool),
+            ["SteelsCAM.CadCam.IBevel"] = typeof(CAM.Bevel.IBevel),
+            ["SteelsCAM.CadCam.IDrawObject"] = typeof(Shared.Core.IDrawObject),
+            ["SteelsCAM.CadCam.IShapeParameter"] = typeof(Shared.Core.IShapeParameter),
+            ["SteelsCAM.CadCam.ImageParameter"] = typeof(Shared.Core.ImageParameter),
+            ["SteelsCAM.CadCam.ImageTool"] = typeof(Shared.Core.ImageTool),
+            ["SteelsCAM.CadCam.InsertParameter"] = typeof(Shared.Core.InsertParameter),
+            ["SteelsCAM.CadCam.JoinTool"] = typeof(Shared.Core.JoinTool),
+            ["SteelsCAM.CadCam.JointToolParameter"] = typeof(Shared.Core.JointToolParameter),
+            ["SteelsCAM.CadCam.LWBoundingBox"] = typeof(Shared.Core.LWBoundingBox),
+            ["SteelsCAM.CadCam.LeadSettings"] = typeof(CAM.Lead.LeadSettings),
+            ["SteelsCAM.CadCam.LegacyDrawingFont"] = typeof(Shared.ImportExport.LegacyDrawingFont),
+            ["SteelsCAM.CadCam.LightCurveParameter"] = typeof(Shared.Core.LightCurveParameter),
+            ["SteelsCAM.CadCam.LightLineParameter"] = typeof(Shared.Core.LightLineParameter),
+            ["SteelsCAM.CadCam.LineParameter"] = typeof(Shared.Core.LineParameter),
+            ["SteelsCAM.CadCam.LineTool"] = typeof(Shared.Core.LineTool),
+            ["SteelsCAM.CadCam.Location"] = typeof(Shared.Core.Location),
+            ["SteelsCAM.CadCam.LoopSetting"] = typeof(CAM.Lead.LoopSetting),
+            ["SteelsCAM.CadCam.MTextParameter"] = typeof(Shared.Core.MTextParameter),
+            ["SteelsCAM.CadCam.MTextTool"] = typeof(Shared.Core.MTextTool),
+            ["SteelsCAM.CadCam.MarkigOptionSettingValue"] = typeof(Shared.Core.MarkigOptionSettingValue),
+            ["SteelsCAM.CadCam.NestedList`1"] = typeof(CAM.Nesting.NestedList<>),
+            ["SteelsCAM.CadCam.NestingShape"] = typeof(CAM.Nesting.NestingShape),
+            ["SteelsCAM.CadCam.OffsetShapeCadParam"] = typeof(Shared.Core.OffsetShapeCadParam),
+            ["SteelsCAM.CadCam.OperationInfo"] = typeof(Shared.Core.OperationInfo),
+            ["SteelsCAM.CadCam.OvalParameter"] = typeof(Shared.Core.OvalParameter),
+            ["SteelsCAM.CadCam.OvalTool"] = typeof(Shared.Core.OvalTool),
+            ["SteelsCAM.CadCam.PointParameter"] = typeof(Shared.Core.PointParameter),
+            ["SteelsCAM.CadCam.PointTool"] = typeof(Shared.Core.PointTool),
+            ["SteelsCAM.CadCam.PolyLineParameter"] = typeof(Shared.Core.PolyLineParameter),
+            ["SteelsCAM.CadCam.PolyLineTool"] = typeof(Shared.Core.PolyLineTool),
+            ["SteelsCAM.CadCam.PolygonParameter"] = typeof(Shared.Core.PolygonParameter),
+            ["SteelsCAM.CadCam.PolygonTool"] = typeof(Shared.Core.PolygonTool),
+            ["SteelsCAM.CadCam.RadiusDimensionParameter"] = typeof(Shared.Core.RadiusDimensionParameter),
+            ["SteelsCAM.CadCam.RadiusDimensionTool"] = typeof(Shared.Core.RadiusDimensionTool),
+            ["SteelsCAM.CadCam.RadiusSlotParameter"] = typeof(Shared.Core.RadiusSlotParameter),
+            ["SteelsCAM.CadCam.RectangleParameter"] = typeof(Shared.Core.RectangleParameter),
+            ["SteelsCAM.CadCam.RectangleTool"] = typeof(Shared.Core.RectangleTool),
+            ["SteelsCAM.CadCam.RemnantParameter"] = typeof(CAM.Remnants.RemnantParameter),
+            ["SteelsCAM.CadCam.RemnantTextInputParam"] = typeof(CAM.Remnants.RemnantTextInputParam),
+            ["SteelsCAM.CadCam.RemnantTextMarkInfo"] = typeof(CAM.Remnants.RemnantTextMarkInfo),
+            ["SteelsCAM.CadCam.RemnantTool"] = typeof(CAM.Remnants.RemnantTool),
+            ["SteelsCAM.CadCam.RoundCornerLinesInputValues"] = typeof(Shared.Core.RoundCornerLinesInputValues),
+            ["SteelsCAM.CadCam.ScaleInputParam"] = typeof(Shared.Core.ScaleInputParam),
+            ["SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData.ConnectionData"] = typeof(CAM.Connections.ConnectionData),
+            ["SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData.ConnectionDataContainer"] = typeof(CAM.Connections.ConnectionDataContainer),
+            ["SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData.Meet"] = typeof(CAM.Connections.Meet),
+            ["SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData.Merge"] = typeof(CAM.Connections.Merge),
+            ["SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData.ShapeData"] = typeof(CAM.Connections.ShapeData),
+            ["SteelsCAM.CadCam.SheetMargins"] = typeof(CAM.Sheets.SheetMargins),
+            ["SteelsCAM.CadCam.SheetStockDetails"] = typeof(CAM.Sheets.SheetStockDetails),
+            ["SteelsCAM.CadCam.SnapPointSettings"] = typeof(Shared.Core.SnapPointSettings),
+            ["SteelsCAM.CadCam.SplineParameter"] = typeof(Shared.Core.SplineParameter),
+            ["SteelsCAM.CadCam.SplineTool"] = typeof(Shared.Core.SplineTool),
+            ["SteelsCAM.CadCam.StandardPartLibHelper"] = typeof(Shared.Core.StandardPartLibHelper),
+            ["SteelsCAM.CadCam.StepLinesInputValues"] = typeof(Shared.Core.StepLinesInputValues),
+            ["SteelsCAM.CadCam.TextMarkParameters"] = typeof(Shared.Core.TextMarkParameters),
+            ["SteelsCAM.CadCam.TextMarkTool"] = typeof(Shared.Core.TextMarkTool),
+            ["SteelsCAM.CadCam.TextParameter"] = typeof(Shared.Core.TextParameter),
+            ["SteelsCAM.CadCam.TextTool"] = typeof(Shared.Core.TextTool),
+            ["SteelsCAM.CadCam.TrackArcTool"] = typeof(Shared.Core.TrackArcTool),
+            ["SteelsCAM.CadCam.TrackLineTool"] = typeof(Shared.Core.TrackLineTool),
+            ["SteelsCAM.CadCam.UndoRedo.UnDoRedoTextMarkAdd"] = typeof(Shared.UndoRedo.UnDoRedoTextMarkAdd),
+            ["SteelsCAM.CadCam.UndoRedo.UnDoRedoTextMarkRemove"] = typeof(Shared.UndoRedo.UnDoRedoTextMarkRemove),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoAdd"] = typeof(Shared.UndoRedo.UndoRedoAdd),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoAddDimension"] = typeof(Shared.UndoRedo.UndoRedoAddDimension),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoAddErrorTool"] = typeof(Shared.UndoRedo.UndoRedoAddErrorTool),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoAddImage"] = typeof(Shared.UndoRedo.UndoRedoAddImage),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoAddMarkingOption"] = typeof(Shared.UndoRedo.UndoRedoAddMarkingOption),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoAddParts"] = typeof(Shared.UndoRedo.UndoRedoAddParts),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoBevelOffset"] = typeof(Shared.UndoRedo.UndoRedoBevelOffset),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoBevelOffsetExtended"] = typeof(Shared.UndoRedo.UndoRedoBevelOffsetExtended),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoBuffer"] = typeof(Shared.UndoRedo.UndoRedoBuffer),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoBunch"] = typeof(Shared.UndoRedo.UndoRedoBunch),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoCommonCut"] = typeof(Shared.UndoRedo.UndoRedoCommonCut),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoCutEdgeNotCutEdge"] = typeof(Shared.UndoRedo.UndoRedoCutEdgeNotCutEdge),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoDrawingPropertyEdit"] = typeof(Shared.UndoRedo.UndoRedoDrawingPropertyEdit),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoLeadAdd"] = typeof(Shared.UndoRedo.UndoRedoLeadAdd),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoLeadPoint"] = typeof(Shared.UndoRedo.UndoRedoLeadPoint),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoLeadRemove"] = typeof(Shared.UndoRedo.UndoRedoLeadRemove),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoLeadUpdate"] = typeof(Shared.UndoRedo.UndoRedoLeadUpdate),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoMicroJoint"] = typeof(Shared.UndoRedo.UndoRedoMicroJoint),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoMirror"] = typeof(Shared.UndoRedo.UndoRedoMirror),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoMove"] = typeof(Shared.UndoRedo.UndoRedoMove),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoMoveCompositeDimension"] = typeof(Shared.UndoRedo.UndoRedoMoveCompositeDimension),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoMoveDimensionSingle"] = typeof(Shared.UndoRedo.UndoRedoMoveDimensionSingle),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoMoveSingle"] = typeof(Shared.UndoRedo.UndoRedoMoveSingle),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoNodeMove"] = typeof(Shared.UndoRedo.UndoRedoNodeMove),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoNodeMoveMultiple"] = typeof(Shared.UndoRedo.UndoRedoNodeMoveMultiple),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoOperationMode"] = typeof(Shared.UndoRedo.UndoRedoOperationMode),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoPartConnection"] = typeof(Shared.UndoRedo.UndoRedoPartConnection),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoPartConnectionAutomatically"] = typeof(Shared.UndoRedo.UndoRedoPartConnectionAutomatically),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoPartConnectionData"] = typeof(Shared.UndoRedo.UndoRedoPartConnectionData),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoPropertyEdit"] = typeof(Shared.UndoRedo.UndoRedoPropertyEdit),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoRemnantAdd"] = typeof(Shared.UndoRedo.UndoRedoRemnantAdd),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoRemnantRemove"] = typeof(Shared.UndoRedo.UndoRedoRemnantRemove),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoRemove"] = typeof(Shared.UndoRedo.UndoRedoRemove),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoRemoveDimension"] = typeof(Shared.UndoRedo.UndoRedoRemoveDimension),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoRemoveErrorTool"] = typeof(Shared.UndoRedo.UndoRedoRemoveErrorTool),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoRemoveImage"] = typeof(Shared.UndoRedo.UndoRedoRemoveImage),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoRemoveMarkingOption"] = typeof(Shared.UndoRedo.UndoRedoRemoveMarkingOption),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoRotate"] = typeof(Shared.UndoRedo.UndoRedoRotate),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoRotateCAD"] = typeof(Shared.UndoRedo.UndoRedoRotateCAD),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoRotateCompositeDimension"] = typeof(Shared.UndoRedo.UndoRedoRotateCompositeDimension),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoRotateDimensionSingle"] = typeof(Shared.UndoRedo.UndoRedoRotateDimensionSingle),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoRotateImageSingle"] = typeof(Shared.UndoRedo.UndoRedoRotateImageSingle),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoRotateSingle"] = typeof(Shared.UndoRedo.UndoRedoRotateSingle),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoShapeModify"] = typeof(Shared.UndoRedo.UndoRedoShapeModify),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoSheetMargin"] = typeof(Shared.UndoRedo.UndoRedoSheetMargin),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoWholeSheet"] = typeof(Shared.UndoRedo.UndoRedoWholeSheet),
+            ["SteelsCAM.CadCam.UnitPoint"] = typeof(Shared.Core.UnitPoint),
+            ["SteelsCAM.CadCam.UsedPortionTool"] = typeof(CAM.Sheets.UsedPortionTool),
+            ["SteelsCAM.CadCam.VerticalDimensionParameter"] = typeof(Shared.Core.VerticalDimensionParameter),
+            ["SteelsCAM.CadCam.VerticalDimensionTool"] = typeof(Shared.Core.VerticalDimensionTool),
+            ["SteelsCAM.DrawingGeometry.PointF"] = typeof(Shared.Graphics.Geometry.PointF),
+            ["SteelsCAM.DrawingGeometry.RectangleF"] = typeof(Shared.Graphics.Geometry.RectangleF),
+            ["SteelsCAM.DrawingGeometry.RectangleLight"] = typeof(Shared.Graphics.Geometry.RectangleLight),
+            ["SteelsCAM.DrawingGeometry.SizeF"] = typeof(Shared.Graphics.Geometry.SizeF),
+            ["SteelsCAM.CadCam.DimensionToolV7"] = typeof(Shared.Core.CompositeDimensionTool),
+            ["SteelsCAM.CadCam.DimensionParameterV7"] = typeof(Shared.Core.CompositeDimensionParameter),
+            ["SteelsCAM.CadCam.ErrorToolV7"] = typeof(Shared.Core.ContourErrorTool),
+            ["SteelsCAM.CadCam.ErrorParameterV7"] = typeof(Shared.Core.ContourErrorParameter),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoMoveDimensionV7"] = typeof(Shared.UndoRedo.UndoRedoMoveCompositeDimension),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoRotateDimensionV7"] = typeof(Shared.UndoRedo.UndoRedoRotateCompositeDimension),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoPropertyEditV2"] = typeof(Shared.UndoRedo.UndoRedoDrawingPropertyEdit)
         };
+
+        [GeneratedRegex(@"SteelsCAM(\.\w+)+(`\d+)?")]
+        private static partial Regex TypeName();
 
         public override Type BindToType(string assemblyName, string typeName)
         {
@@ -41,11 +212,9 @@ namespace SteelsCAM.CadCam
                 return replacement;
             }
 
-            string updated = typeName;
-            foreach ((string previous, Type current) in RenamedTypes)
-            {
-                updated = updated.Replace(previous, current.FullName, StringComparison.Ordinal);
-            }
+            // Generic arguments and arrays carry further type names inside this one.
+            string updated = TypeName().Replace(typeName, match =>
+                RenamedTypes.TryGetValue(match.Value, out Type? current) ? current.FullName! : match.Value);
 
             return updated == typeName ? null! : Type.GetType($"{updated}, {assemblyName}", throwOnError: false)!;
         }

@@ -1,14 +1,16 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.Interfaces;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
+namespace SteelsCAM.CadCam.CAM.Connections
 {
     [Serializable]
     [ProtoContract]
-    public class ConnectionDataContainer : IShapeMovement
+    internal class ConnectionDataContainer : IShapeMovement
     {
         [ProtoMember(1)]
         public List<ConnectionData> ConnectionsList { get; set; }

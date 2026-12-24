@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.IO;
 using Avalonia.Automation;
@@ -6,7 +7,6 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.Platform.Storage;
-using SteelsCAM.CadCam;
 using SteelsCAM.Data;
 using SteelsCAM.Pipe;
 using System.Collections.Generic;

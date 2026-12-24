@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam.UndoRedo
+namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
-    public interface IUndoRedoLeadBase : IUndoRedoBase
+    internal interface IUndoRedoLeadBase : IUndoRedoBase
     {
     }
 }

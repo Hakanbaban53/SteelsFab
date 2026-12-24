@@ -1,3 +1,9 @@
+using SteelsCAM.CadCam.CAD.Canvases;
+using SteelsCAM.CadCam.Shared.Canvases;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics.CodeAnalysis;
 using System.Diagnostics;
 using SteelsCAM.Data;
@@ -7,16 +13,12 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using SteelsCAM.CadCam.CAM.Nesting;
-using SteelsCAM.CadCam.CAMHelper;
-using SteelsCAM.CadCam.Rendering;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Canvases;
-using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAD.Commands
 {
-    public sealed class ConvertToArcsCommand : BaseCommand, IDisposable
+    internal sealed class ConvertToArcsCommand : BaseCommand, IDisposable
     {
         private double double_0;
 

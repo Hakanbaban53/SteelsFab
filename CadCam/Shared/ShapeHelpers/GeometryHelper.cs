@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using Point = Avalonia.Point;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public static class GeometryHelper
+    internal static class GeometryHelper
     {
         public static Point GetAnyPointInside(IReadOnlyList<Point> list0)
         {

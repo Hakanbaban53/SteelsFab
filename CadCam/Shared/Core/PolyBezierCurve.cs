@@ -1,17 +1,18 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
 using SteelsCAM.CadCam.Shared.DXFLibrary;
 using netDxf;
 using SteelsCAM.CadCam.CAM.Commands;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class PolyBezierCurve : IDrawObject
+    internal class PolyBezierCurve : IDrawObject
     {
         public PolyBezierCurveParameter PolybezierCurveParam => (PolyBezierCurveParameter)ShapeParam;
 

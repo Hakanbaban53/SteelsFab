@@ -1,17 +1,18 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
-using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static class RTreeExternalSearchMethods
+    internal static class RTreeExternalSearchMethods
     {
         public static bool IsDrawObjectIntersectsWithEnvelope(IDrawObject idrawObject0, Envelope envelope0, bool bool0 = false)
         {
             try
             {
-                System.ArgumentNullException.ThrowIfNull(envelope0);
+                ArgumentNullException.ThrowIfNull(envelope0);
                 List<IDrawObject> list =
                 [
                     LineTool.GetLine(new LineParameter(new UnitPoint(envelope0.X1, envelope0.Y1), new UnitPoint(envelope0.X2, envelope0.Y1))),
@@ -70,7 +71,7 @@ namespace SteelsCAM.CadCam
         {
             try
             {
-                System.ArgumentNullException.ThrowIfNull(envelope0);
+                ArgumentNullException.ThrowIfNull(envelope0);
                 List<IDrawObject> list =
                 [
                     LineTool.GetLine(new LineParameter(new UnitPoint(envelope0.X1, envelope0.Y1), new UnitPoint(envelope0.X2, envelope0.Y1))),

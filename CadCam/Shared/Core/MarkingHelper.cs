@@ -1,12 +1,13 @@
+using SteelsCAM.CadCam.CAM.Connections;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static class MarkingHelper
+    internal static class MarkingHelper
     {
         public static List<CloseShapeTool> GetMarkingShapes(List<IDrawObject> list0)
         {

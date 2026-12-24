@@ -1,9 +1,11 @@
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public partial class FrmStockSheetCreateModify : Window
+    internal partial class FrmStockSheetCreateModify : Window
     {
         private readonly StockSheetEditor editor;
 

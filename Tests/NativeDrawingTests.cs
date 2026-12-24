@@ -1,3 +1,6 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ImportExport;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -9,11 +12,9 @@ using netDxf.Entities;
 using ProtoBuf;
 using ProtoBuf.Meta;
 using SkiaSharp;
-using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.ShapeHelpers;
 using Xunit;
 
 namespace SteelsCAM.Tests
@@ -238,7 +239,7 @@ namespace SteelsCAM.Tests
                 SheetInfo reopened = NativeDrawingFile.ReadSheet(saved, TestContext.Current.CancellationToken);
                 Assert.Same(Assert.Single(reopened.ActiveLayer.Objects), Assert.Single(reopened.PartsColletion).Part);
                 Assert.True(reopened.UndoRedoBuffer.CanUndo);
-                _ = Assert.IsType<CadCam.UndoRedo.UndoRedoAdd>(reopened.UndoRedoBuffer.GetLastUndoCommand());
+                _ = Assert.IsType<CadCam.Shared.UndoRedo.UndoRedoAdd>(reopened.UndoRedoBuffer.GetLastUndoCommand());
             }
             finally
             {

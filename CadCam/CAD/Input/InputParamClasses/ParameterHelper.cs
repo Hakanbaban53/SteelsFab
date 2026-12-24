@@ -1,6 +1,8 @@
+using SteelsCAM.CadCam.Shared.Core;
+
 namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
 {
-    public static class ParameterHelper
+    internal static class ParameterHelper
     {
         public static bool IsValidStartEndPoint(double xs, double ys, double xe, double ye)
         {

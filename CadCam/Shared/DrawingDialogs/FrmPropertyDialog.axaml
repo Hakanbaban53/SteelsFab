@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmPropertyDialog"
+        x:Class="SteelsCAM.CadCam.Shared.DrawingDialogs.FrmPropertyDialog" x:ClassModifier="internal"
         Classes="fit-work-area" Background="{DynamicResource ThemeSurface}" Foreground="{DynamicResource ThemeText}"
         SizeToContent="WidthAndHeight" CanResize="False" ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner" UseLayoutRounding="True"

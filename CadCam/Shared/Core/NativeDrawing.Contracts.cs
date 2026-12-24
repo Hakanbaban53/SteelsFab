@@ -1,14 +1,17 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Toolpaths;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.ImportExport;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.Serialization;
-using SteelsCAM.DrawingGeometry;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [ProtoContract]
-    public abstract partial class IDrawObject
+    internal abstract partial class IDrawObject
     {
         [ProtoMember(1)]
         public int ObjectIndex = -1;
@@ -152,7 +155,7 @@ namespace SteelsCAM.CadCam
     }
 
     [ProtoContract]
-    public abstract partial class IShapeParameter
+    internal abstract partial class IShapeParameter
     {
         [ProtoMember(3)]
         private short isEmptyPointSearched = -1;
@@ -202,32 +205,32 @@ namespace SteelsCAM.CadCam
     }
 
     [ProtoContract]
-    public partial class LineTool : IDrawObject { }
+    internal partial class LineTool : IDrawObject { }
 
     [ProtoContract(SkipConstructor = true)]
-    public partial class CircleTool : IDrawObject { }
+    internal partial class CircleTool : IDrawObject { }
 
     [ProtoContract]
-    public partial class ArcTool : IDrawObject { }
+    internal partial class ArcTool : IDrawObject { }
 
     [ProtoContract(SkipConstructor = true)]
-    public partial class Arc3Tool : IDrawObject { }
+    internal partial class Arc3Tool : IDrawObject { }
 
     [ProtoContract(SkipConstructor = true)]
-    public partial class RectangleTool : IDrawObject
+    internal partial class RectangleTool : IDrawObject
     {
         [ProtoMember(1)]
         private RectangleF boundingRectangle = RectangleF.Null;
     }
 
     [ProtoContract(SkipConstructor = true)]
-    public partial class PolyLineTool : IDrawObject { }
+    internal partial class PolyLineTool : IDrawObject { }
 
     [ProtoContract(SkipConstructor = true)]
-    public partial class EllipseTool : IDrawObject { }
+    internal partial class EllipseTool : IDrawObject { }
 
     [ProtoContract(SkipConstructor = true)]
-    public partial class LineParameter : IShapeParameter
+    internal partial class LineParameter : IShapeParameter
     {
         [ProtoMember(1)]
         protected UnitPoint mStartPoint;
@@ -237,7 +240,7 @@ namespace SteelsCAM.CadCam
     }
 
     [ProtoContract(SkipConstructor = true)]
-    public partial class CircleParameter : IShapeParameter
+    internal partial class CircleParameter : IShapeParameter
     {
         [ProtoMember(1)]
         protected UnitPoint mCenterPoint;
@@ -250,7 +253,7 @@ namespace SteelsCAM.CadCam
     }
 
     [ProtoContract(SkipConstructor = true)]
-    public partial class ArcParameter : IShapeParameter
+    internal partial class ArcParameter : IShapeParameter
     {
         [ProtoMember(1)]
         protected double mRadius;
@@ -289,7 +292,7 @@ namespace SteelsCAM.CadCam
     }
 
     [ProtoContract(SkipConstructor = true)]
-    public partial class Arc3Parameter : IShapeParameter
+    internal partial class Arc3Parameter : IShapeParameter
     {
         [ProtoMember(1)]
         private readonly CommonEnums.eArc3Type mType;
@@ -320,7 +323,7 @@ namespace SteelsCAM.CadCam
     }
 
     [ProtoContract(SkipConstructor = true)]
-    public partial class RectangleParameter : IShapeParameter
+    internal partial class RectangleParameter : IShapeParameter
     {
         [ProtoMember(1)]
         private UnitPoint PreviousPS = UnitPoint.Empty;
@@ -369,14 +372,14 @@ namespace SteelsCAM.CadCam
     }
 
     [ProtoContract(SkipConstructor = true)]
-    public partial class PolyLineParameter : IShapeParameter
+    internal partial class PolyLineParameter : IShapeParameter
     {
         [ProtoMember(1)]
         protected List<UnitPoint> mlstPolyLinePoints = [];
     }
 
     [ProtoContract(SkipConstructor = true)]
-    public partial class EllipseParameter : IShapeParameter
+    internal partial class EllipseParameter : IShapeParameter
     {
         [ProtoMember(1)]
         protected double mXRadius;
@@ -398,7 +401,7 @@ namespace SteelsCAM.CadCam
     }
 
     [ProtoContract(SkipConstructor = true)]
-    public partial class DrawingLayer(CommonEnums.CanvasLayers canvasLayers0, bool bool0) : ICanvasLayer
+    internal partial class DrawingLayer(CommonEnums.CanvasLayers canvasLayers0, bool bool0) : ICanvasLayer
     {
         [ProtoMember(1)]
         private readonly string mstrId = Guid.NewGuid().ToString();
@@ -469,14 +472,14 @@ namespace SteelsCAM.CadCam
     }
 
     [ProtoContract]
-    public partial class TrackLineTool : LineTool
+    internal partial class TrackLineTool : LineTool
     {
         [ProtoMember(1)]
         public CommonEnums.TrackingTypes TrackingType { get; set; }
     }
 
     [ProtoContract(SkipConstructor = true)]
-    public partial class TrackArcTool : ArcTool
+    internal partial class TrackArcTool : ArcTool
     {
         [ProtoMember(1)]
         private bool IsVisibleOnCanvas { get; set; }

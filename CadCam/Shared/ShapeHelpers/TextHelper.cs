@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
@@ -9,7 +10,7 @@ using Avalonia.Media.TextFormatting;
 using Avalonia.Skia;
 using SkiaSharp;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
     internal static class TextHelper
     {

@@ -1,3 +1,7 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using SteelsCAM.Data;
 using System;
@@ -5,16 +9,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Nesting;
-using SteelsCAM.CadCam.CAMHelper;
-using SteelsCAM.CadCam.Rendering;
-using SteelsCAM.CadCam.ShapeHelpers;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using MessageBoxButtons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Commands
 {
-    public class CorrectContourCommand(IBusyIndicator ibusyIndicator1) : BaseCommand
+    internal class CorrectContourCommand(IBusyIndicator ibusyIndicator1) : BaseCommand
     {
         public delegate void DelUpdateCount(string string0);
 
@@ -215,7 +216,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
                 ExceptionHelper.LogError(exception_);
-                Canvases.CommonCanvas.Dispatcher.EnsureUIThread(() =>
+                Shared.Canvases.CommonCanvas.Dispatcher.EnsureUIThread(() =>
                 {
                     _ = DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("CORRECT_CONTOUR_FAIL"), CommonFunction.GetUIMessage("REDUCE_NODES"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 });
@@ -223,7 +224,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             CurrentCanvas.DataModel.DeselectedAllShapes();
             CurrentCanvas.DoInvalidate();
-            Canvases.CommonCanvas.Dispatcher.EnsureUIThread(() =>
+            Shared.Canvases.CommonCanvas.Dispatcher.EnsureUIThread(() =>
             {
                 _ = DialogHelper.ShowMessage(ParentWindow, string.Format(System.Globalization.CultureInfo.CurrentCulture, System.Text.CompositeFormat.Parse(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO")), int_0, NodesCount), CommonFunction.GetUIMessage("REDUCE_NODES"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
             });

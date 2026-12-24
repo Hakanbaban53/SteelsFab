@@ -1,11 +1,13 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using Avalonia.Controls;
-using SteelsCAM.CadCam.Canvases;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public sealed partial class OpenFileDialogWithPreview : Window, IDisposable
+    internal sealed partial class OpenFileDialogWithPreview : Window, IDisposable
     {
         private readonly OpenFileSelection selection;
         private readonly string? initialDirectory;

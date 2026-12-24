@@ -4,9 +4,9 @@ using Avalonia.Interactivity;
 using Avalonia.Styling;
 using Avalonia.Threading;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public partial class InnerCuttingStrategySettings : UserControl
+    internal partial class InnerCuttingStrategySettings : UserControl
     {
         private readonly RadioButton[] strategies;
         private readonly RadioButton[] directions;
@@ -32,7 +32,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             if (IsLoaded)
             {
-                CAM.DrawingDialogs.CuttingStrategyPreview.Update(imgInnerStretegy, inner: true, strategies, directions, ActualThemeVariant == ThemeVariant.Dark);
+                CuttingStrategyPreview.Update(imgInnerStretegy, inner: true, strategies, directions, ActualThemeVariant == ThemeVariant.Dark);
             }
         }
 

@@ -5,9 +5,9 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Styling;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public sealed class CanvasColorPicker : ColorPicker
+    internal sealed class CanvasColorPicker : ColorPicker
     {
         public static readonly DirectProperty<CanvasColorPicker, IBrush> PreviewBrushProperty =
             AvaloniaProperty.RegisterDirect<CanvasColorPicker, IBrush>(nameof(PreviewBrush), picker => picker.PreviewBrush);

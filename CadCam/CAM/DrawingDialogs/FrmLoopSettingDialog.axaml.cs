@@ -1,9 +1,11 @@
+using SteelsCAM.CadCam.CAM.Lead;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public partial class FrmLoopSettingDialog : Window
+    internal partial class FrmLoopSettingDialog : Window
     {
         private readonly LoopSettingForm form;
 

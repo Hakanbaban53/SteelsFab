@@ -1,3 +1,5 @@
+using SteelsCAM.CadCam.CAM.Lead;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Globalization;
 using Avalonia.Controls;
@@ -6,7 +8,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
     internal partial class LoopSettingForm : UserControl
     {

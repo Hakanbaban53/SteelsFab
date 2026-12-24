@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Parts
 {
-    public class CAMShapeToolDataComparer : IEqualityComparer<CAMShapeTool>
+    internal class CAMShapeToolDataComparer : IEqualityComparer<CAMShapeTool>
     {
         public bool Equals(CAMShapeTool? x, CAMShapeTool? y)
         {

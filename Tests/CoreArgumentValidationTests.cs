@@ -1,14 +1,17 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.CAM.Remnants;
+using SteelsCAM.CadCam.CAM.Toolpaths;
+using SteelsCAM.CadCam.Shared.Converters;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Globalization;
-using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.CAD.Commands;
-using SteelsCAM.CadCam.Converters;
-using SteelsCAM.CadCam.ShapeHelpers;
 using Xunit;
 
 namespace SteelsCAM.Tests

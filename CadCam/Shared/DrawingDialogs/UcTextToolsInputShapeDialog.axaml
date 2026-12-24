@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<base:UcPropertyGridControlBase x:Class="SteelsCAM.CadCam.DrawingDialogs.UcTextToolsInputShapeDialog"
+<base:UcPropertyGridControlBase x:Class="SteelsCAM.CadCam.Shared.DrawingDialogs.UcTextToolsInputShapeDialog" x:ClassModifier="internal"
     xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:base="using:SteelsCAM.CadCam.DrawingDialogs.Base"
-    xmlns:input="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls"
-    xmlns:converters="using:SteelsCAM.CadCam.Converters"
+    xmlns:base="using:SteelsCAM.CadCam.Shared.DrawingDialogs.Base"
+    xmlns:input="using:SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls"
+    xmlns:converters="using:SteelsCAM.CadCam.Shared.Converters"
     Loaded="UcTextToolsInputDialog_Loaded" MinWidth="406" MaxWidth="560" x:CompileBindings="False">
   <UserControl.Resources>
     <converters:EnumToStringConverter x:Key="enumToStringConverter" />

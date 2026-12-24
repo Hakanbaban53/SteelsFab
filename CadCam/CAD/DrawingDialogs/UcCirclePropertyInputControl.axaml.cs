@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using SteelsCAM.CadCam.CAD.Input;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAD.DrawingDialogs
 {
-    public partial class UcCirclePropertyInputControl : UcDrawingPropertyInputControlBase
+    internal partial class UcCirclePropertyInputControl : UcDrawingPropertyInputControlBase
     {
         public UcCirclePropertyInputControl() : this(new CircleParameter(new UnitPoint(0, 0), 1))
         {

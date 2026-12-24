@@ -1,3 +1,6 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -5,11 +8,10 @@ using System.Globalization;
 using System.IO;
 using Avalonia.Automation;
 using Avalonia.Controls;
-using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class UcStandardPartInfo : UserControl
+    internal partial class UcStandardPartInfo : UserControl
     {
         private readonly string? path;
 

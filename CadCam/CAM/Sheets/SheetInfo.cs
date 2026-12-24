@@ -1,3 +1,6 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.CAM.Remnants;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -8,7 +11,7 @@ using ProtoBuf;
 namespace SteelsCAM.CadCam.CAM.Sheets
 {
     [Serializable]
-    public partial class SheetInfo
+    internal partial class SheetInfo
     {
         [ProtoMember(12, AsReference = true)]
         public RemnantTool? RemnantTool { get; set; }

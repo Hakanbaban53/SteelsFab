@@ -2,7 +2,7 @@ using System;
 using System.Globalization;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Flags]
     public enum CadFontStyle
@@ -16,7 +16,7 @@ namespace SteelsCAM.CadCam
 
     [Serializable]
     [ProtoContract]
-    public sealed class CadFont(string? familyName, float size, CadFontStyle style = CadFontStyle.Regular)
+    internal sealed class CadFont(string? familyName, float size, CadFontStyle style = CadFontStyle.Regular)
     {
         public const string DefaultFamily = "Microsoft Sans Serif";
 

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class PolyBezierCurveParameter : IShapeParameter
+    internal class PolyBezierCurveParameter : IShapeParameter
     {
         private List<UnitPoint> mlstPolyBezierPoints = [];
 

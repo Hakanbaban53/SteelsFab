@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public static partial class CircleHelper
+    internal static partial class CircleHelper
     {
         public static UnitPoint PointOnCircle(UnitPoint unitPoint0, double double0, double double1)
         {

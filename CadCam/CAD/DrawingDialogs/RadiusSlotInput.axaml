@@ -1,6 +1,6 @@
-<UserControl x:Class="SteelsCAM.CadCam.DrawingDialogs.RadiusSlotInput"
+<UserControl x:Class="SteelsCAM.CadCam.CAD.DrawingDialogs.RadiusSlotInput" x:ClassModifier="internal"
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:base="using:SteelsCAM.CadCam.DrawingDialogs.Base"
+             xmlns:base="using:SteelsCAM.CadCam.Shared.DrawingDialogs.Base"
              SizeChanged="UpdateLayout" x:CompileBindings="False">
   <UserControl.Styles>
     <Style Selector="Image">

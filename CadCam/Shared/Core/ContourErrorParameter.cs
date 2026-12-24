@@ -1,11 +1,11 @@
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public abstract class ContourErrorParameter(IReadOnlyList<IDrawObject> errorDrawingObjects) : IShapeParameter
+    internal abstract class ContourErrorParameter(IReadOnlyList<IDrawObject> errorDrawingObjects) : IShapeParameter
     {
         private Avalonia.Media.Geometry? overlayGeometry;
 

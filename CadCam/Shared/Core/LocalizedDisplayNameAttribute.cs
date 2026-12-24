@@ -3,9 +3,9 @@ using System.Resources;
 using System.Threading;
 using SteelsCAM.CommonResources;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public sealed class LocalizedDisplayNameAttribute : DisplayNameAttribute
+    internal sealed class LocalizedDisplayNameAttribute : DisplayNameAttribute
     {
         private readonly string string_0;
 

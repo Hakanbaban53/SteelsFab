@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class ConnectionErrorTool : ContourErrorTool
+    internal class ConnectionErrorTool : ContourErrorTool
     {
         public ConnectionErrorParameter ConnectionErrorParameter => (ConnectionErrorParameter)ShapeParam;
 

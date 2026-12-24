@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class LineToArcOperationEventArgs : CanvasOperationArgs
+    internal class LineToArcOperationEventArgs : CanvasOperationArgs
     {
         [field: CompilerGenerated]
         public LineToArcOperationData Data

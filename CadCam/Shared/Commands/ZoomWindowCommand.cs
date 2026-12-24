@@ -1,10 +1,11 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using System.Diagnostics;
 using System.Collections.Generic;
-using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public class ZoomWindowCommand : BaseCommand
+    internal class ZoomWindowCommand : BaseCommand
     {
         public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
         {

@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public static class ShapeHelperEnums
+    internal static class ShapeHelperEnums
     {
         public enum IntersectionStatus
         {

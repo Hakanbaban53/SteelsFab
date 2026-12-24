@@ -1,16 +1,18 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Interfaces;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.Interfaces;
-using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
+namespace SteelsCAM.CadCam.CAM.Connections
 {
     [Serializable]
     [ProtoContract]
-    public class Merge : IShapeMovement, IRevertConnectionType
+    internal class Merge : IShapeMovement, IRevertConnectionType
     {
         [ProtoMember(1)]
         public UnitPoint ConnectionPoint1 { get; set; }

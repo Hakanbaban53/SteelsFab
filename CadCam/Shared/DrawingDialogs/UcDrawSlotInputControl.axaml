@@ -1,10 +1,10 @@
 <drawing:UcDrawingInputControlBase xmlns="https://github.com/avaloniaui"
          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-         xmlns:drawing="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base"
-         xmlns:input="using:SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls"
-         xmlns:converters="using:SteelsCAM.CadCam.Converters"
-         xmlns:panel="using:SteelsCAM.CadCam.DrawingDialogs"
-         x:Class="SteelsCAM.CadCam.DrawingDialogs.UcDrawSlotInputControl" x:DataType="panel:UcDrawSlotInputControl"
+         xmlns:drawing="using:SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base"
+         xmlns:input="using:SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls"
+         xmlns:converters="using:SteelsCAM.CadCam.Shared.Converters"
+         xmlns:panel="using:SteelsCAM.CadCam.Shared.DrawingDialogs"
+         x:Class="SteelsCAM.CadCam.Shared.DrawingDialogs.UcDrawSlotInputControl" x:ClassModifier="internal" x:DataType="panel:UcDrawSlotInputControl"
          ResourceName="UcSlotInputControl" Loaded="UcDrawingInputControlBase_Loaded">
   <drawing:UcDrawingInputControlBase.Resources>
     <converters:DrawingInputLockConverter x:Key="drawingInputLockConverter" />

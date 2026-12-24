@@ -1,10 +1,12 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.CAM.Reports
 {
-    public class NestingReportSheet
+    internal class NestingReportSheet
     {
         public required string Nesting { get; init; }
 

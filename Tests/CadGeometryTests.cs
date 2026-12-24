@@ -1,3 +1,15 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.CAM.CommonCut;
+using SteelsCAM.CadCam.CAM.Connections;
+using SteelsCAM.CadCam.CAM.ImportExport;
+using SteelsCAM.CadCam.CAM.Remnants;
+using SteelsCAM.CadCam.CAM.Toolpaths;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.ImportExport;
+using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsCAM.CadCam.Shared.RotatingCalipers;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -9,18 +21,11 @@ using Avalonia;
 using Avalonia.Headless;
 using ProtoBuf;
 using SkiaSharp;
-using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAD.Input.InputParamClasses;
-using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.Rendering;
-using SteelsCAM.CadCam.RotatingCalipers;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData;
-using SteelsCAM.DrawingGeometry;
 using ConnectPartsAutomaticallyCommand = SteelsCAM.CadCam.CAM.Commands.ConnectPartsAutomaticallyCommand;
 using ConnectPartsManuallyCommand = SteelsCAM.CadCam.CAM.Commands.ConnectPartsManuallyCommand;
 using ConnectingResult = SteelsCAM.CadCam.CAM.Commands.ConnectingResult;
@@ -1423,7 +1428,7 @@ namespace SteelsCAM.Tests
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
             _ = await session.Dispatch(() =>
             {
-                CadCam.Canvases.CamCanvas canvas = new();
+                CadCam.CAM.Canvases.CamCanvas canvas = new();
                 CAMShapeTool part = new() { Data = "unregistered" };
                 CloseShapeTool contour = CollisionRectangle(0, 0, 10, 10);
                 ToolPath path = canvas.ToolPath;
@@ -1806,7 +1811,7 @@ namespace SteelsCAM.Tests
                 List<IDrawObject> secondCorner = [secondPrevious, secondNext];
                 CornerToCornerConnection strategy = new(new CornerToCornerConnectionStrategyInput
                 {
-                    CamCanvas = new CadCam.Canvases.CamCanvas()
+                    CamCanvas = new CadCam.CAM.Canvases.CamCanvas()
                 });
 
                 Assert.Null(strategy.GetConnectingLinesFromPointsV3(from, to, 0,
@@ -2247,7 +2252,7 @@ namespace SteelsCAM.Tests
                 LeadPoint original = new OuterCloseShapeLeadPoint { LeadInObject = originalGeometry, LeadOutObject = originalGeometry };
                 LeadPoint edited = new OuterCloseShapeLeadPoint { LeadInObject = editedGeometry, LeadOutObject = editedGeometry };
                 LeadPoint target = new OuterCloseShapeLeadPoint { LeadInObject = targetGeometry, LeadOutObject = targetGeometry };
-                ModifyLeadOnCanvasCommand command = new() { CurrentCanvas = new CadCam.Canvases.CamCanvas() };
+                ModifyLeadOnCanvasCommand command = new() { CurrentCanvas = new CadCam.CAM.Canvases.CamCanvas() };
                 bool modified = command.TransferLeadGeometry(leadIn, original, edited, target);
 
                 Assert.True(modified);

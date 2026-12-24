@@ -4,9 +4,9 @@ using Avalonia.Controls;
 using SteelsCAM.Data;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public partial class DialogHelper
+    internal partial class DialogHelper
     {
         internal static void ApplyLocalizedResources(Control control, string section)
         {

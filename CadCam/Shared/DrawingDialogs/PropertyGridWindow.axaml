@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Window x:Class="SteelsCAM.CadCam.DrawingDialogs.PropertyGridWindow"
+<Window x:Class="SteelsCAM.CadCam.Shared.DrawingDialogs.PropertyGridWindow" x:ClassModifier="internal"
     xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     x:CompileBindings="False" KeyDown="Window_KeyDown"
     Title="{DynamicResource Properties}"

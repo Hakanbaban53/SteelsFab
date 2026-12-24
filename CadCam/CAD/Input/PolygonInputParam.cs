@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.ComponentModel;
 
 namespace SteelsCAM.CadCam.CAD.Input
 {
-    public class PolygonInputParam(PolygonParameter polyParam) : BaseInputParam<PolygonParameter>(polyParam), INotifyPropertyChanged
+    internal class PolygonInputParam(PolygonParameter polyParam) : BaseInputParam<PolygonParameter>(polyParam), INotifyPropertyChanged
     {
         [LocalizedDisplayName("Sides")]
         [LocCategory("")]

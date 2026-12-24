@@ -1,8 +1,10 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public partial class FrmInvalidCAxisMessageBox : Window
+    internal partial class FrmInvalidCAxisMessageBox : Window
     {
         public FrmInvalidCAxisMessageBox() : this(false, null)
         {

@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.CAM.Parts;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Sheets
 {
-    public class CrossSheetCommands
+    internal class CrossSheetCommands
     {
         internal static readonly Avalonia.Input.DataFormat<byte[]> DragFormat =
             Avalonia.Input.DataFormat.CreateBytesApplicationFormat("steelscam-cam-parts");

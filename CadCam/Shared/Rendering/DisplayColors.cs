@@ -1,12 +1,13 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using Avalonia.Media;
 using Avalonia.Media.Immutable;
 using RgbColor = System.Drawing.Color;
 
-namespace SteelsCAM.CadCam.Rendering
+namespace SteelsCAM.CadCam.Shared.Rendering
 {
-    public class DisplayColors
+    internal class DisplayColors
     {
         internal static readonly Color DefaultShadowShapeColor = Colors.DarkOliveGreen;
         internal static readonly Color DefaultCommonCutColor = Colors.OrangeRed;

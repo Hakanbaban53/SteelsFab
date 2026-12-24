@@ -1,17 +1,18 @@
+using SteelsCAM.CadCam.CAM.Commands;
+using SteelsCAM.CadCam.Shared.Core;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.Command;
 using Av = Avalonia.Controls;
 using AvMedia = Avalonia.Media;
 using AvLayout = Avalonia.Layout;
 using Avalonia.Controls;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class UcOptionDialog
+    internal partial class UcOptionDialog
     {
         private readonly List<Action> translateWorkspaceLabels = [];
         private TextBlock? numberingPreview;

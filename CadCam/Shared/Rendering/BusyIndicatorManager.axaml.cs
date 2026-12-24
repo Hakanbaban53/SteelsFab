@@ -10,9 +10,9 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.CadCam.Rendering
+namespace SteelsCAM.CadCam.Shared.Rendering
 {
-    public sealed partial class BusyIndicatorManager : UserControl, IBusyIndicator
+    internal sealed partial class BusyIndicatorManager : UserControl, IBusyIndicator
     {
         private readonly DispatcherTimer displayTimer = new();
         private readonly DispatcherTimer progressTimer = new() { Interval = TimeSpan.FromSeconds(1) };

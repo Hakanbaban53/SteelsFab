@@ -1,5 +1,5 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam;
 
 internal class Class209
 {

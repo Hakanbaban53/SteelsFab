@@ -1,4 +1,4 @@
-<Window x:Class="SteelsCAM.CadCam.DrawingDialogs.FrmStockSheetSaveDialogNew"
+<Window x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.FrmStockSheetSaveDialogNew" x:ClassModifier="internal"
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Height="500" Width="800" CanResize="False" Classes="fit-work-area"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Icon="/Assets/app.ico"

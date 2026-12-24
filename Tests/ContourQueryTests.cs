@@ -1,7 +1,7 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
 using System.Linq;
-using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAM.Nesting;
-using SteelsCAM.DrawingGeometry;
 using Xunit;
 
 namespace SteelsCAM.Tests

@@ -1,10 +1,11 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.Base;
 using Avalonia.Interactivity;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.DrawingDialogs.Base;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAD.DrawingDialogs
 {
-    public partial class UcConvertToArcsInputDialog : PropertyDialogPanel
+    internal partial class UcConvertToArcsInputDialog : PropertyDialogPanel
     {
         [field: CompilerGenerated]
         private ConvertToArcsInputParam? ConvertToArcsInputParam

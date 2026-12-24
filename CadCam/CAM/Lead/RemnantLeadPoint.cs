@@ -1,14 +1,16 @@
+using SteelsCAM.CadCam.CAM.Remnants;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class RemnantLeadPoint : LeadPoint
+    internal class RemnantLeadPoint : LeadPoint
     {
         public RemnantLeadPoint(LeadPoint leadPoint0)
             : base(leadPoint0)

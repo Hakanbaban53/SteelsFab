@@ -1,3 +1,6 @@
+using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Diagnostics;
 using System.Globalization;
@@ -12,8 +15,6 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
-using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.Data;
 using SteelsCAM.Data.Storage;
 using SteelsCAM.CadCam.Shared.Commands;

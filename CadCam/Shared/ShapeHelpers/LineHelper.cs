@@ -1,12 +1,13 @@
+using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.CAM.Commands;
 
-namespace SteelsCAM.CadCam.ShapeHelpers
+namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 {
-    public partial class LineHelper
+    internal partial class LineHelper
     {
 
         public static bool IsPointOutOfBound(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, double double0)

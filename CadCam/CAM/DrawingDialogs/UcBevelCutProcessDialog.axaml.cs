@@ -1,9 +1,11 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.Shared.Core;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public partial class UcBevelCutProcessDialog : Window
+    internal partial class UcBevelCutProcessDialog : Window
     {
         public BevelCutProcessType SelectedBevelCutProcess { get; private set; } = BevelCutProcessType.FewPiercing;
 

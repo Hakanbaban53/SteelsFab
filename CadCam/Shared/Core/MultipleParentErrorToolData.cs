@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class MultipleParentErrorToolData : ErrorToolData
+    internal class MultipleParentErrorToolData : ErrorToolData
     {
         public MultipleParentErrorToolData(IReadOnlyList<IDrawObject> list1)
             : base(ErrorToolType.MultipleParent)

@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class CorrectContoursOperationEventArgs : CanvasOperationArgs
+    internal class CorrectContoursOperationEventArgs : CanvasOperationArgs
     {
         [field: CompilerGenerated]
         public CorrectContoursOperationData Data

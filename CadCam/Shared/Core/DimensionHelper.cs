@@ -1,9 +1,9 @@
+using SteelsCAM.CadCam.Shared.Canvases;
 using System.Collections.Generic;
-using SteelsCAM.CadCam.Canvases;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static class DimensionHelper
+    internal static class DimensionHelper
     {
         public static List<CompositeDimensionTool> FindAssociatedDimensions(CommonCanvas wpfcommonCanvas0, IDrawObject idrawObject0)
         {

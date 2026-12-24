@@ -1,13 +1,16 @@
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Nesting;
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
-using SteelsCAM.CadCam.Canvases;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.UndoRedo
+namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoSheetMargin(CommonEnums.MarginType marginType0, double double0, double double1) : IUndoRedoBase
+    internal class UndoRedoSheetMargin(CommonEnums.MarginType marginType0, double double0, double double1) : IUndoRedoBase
     {
         [ProtoMember(1)]
         private CommonEnums.MarginType _marginType { get; set; } = marginType0;

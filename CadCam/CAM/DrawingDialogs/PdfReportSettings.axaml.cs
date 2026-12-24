@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -5,9 +6,9 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media.Imaging;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public partial class PdfReportSettings : UserControl
+    internal partial class PdfReportSettings : UserControl
     {
         public PdfReportSettings()
         {
@@ -20,7 +21,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
     }
 
-    public sealed class ReportPartPreview : Image
+    internal sealed class ReportPartPreview : Image
     {
         public static readonly StyledProperty<IDrawObject> DrawingShapeProperty =
             AvaloniaProperty.Register<ReportPartPreview, IDrawObject>(nameof(DrawingShape));

@@ -1,3 +1,5 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -6,12 +8,10 @@ using System.Threading;
 using netDxf;
 using netDxf.Entities;
 using netDxf.Header;
-using SteelsCAM.CadCam.ShapeHelpers;
-using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.ImportExport
 {
-    public sealed class CadDrawing
+    internal sealed class CadDrawing
     {
         private readonly DxfDocument document;
         private readonly bool legacy;

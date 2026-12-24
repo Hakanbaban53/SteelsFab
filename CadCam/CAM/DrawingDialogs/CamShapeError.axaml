@@ -1,4 +1,4 @@
-<UserControl x:Class="SteelsCAM.CadCam.DrawingDialogs.CamShapeError"
+<UserControl x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.CamShapeError" x:ClassModifier="internal"
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:icons="using:SteelsCAM.Appearance">
   <UserControl.Styles>

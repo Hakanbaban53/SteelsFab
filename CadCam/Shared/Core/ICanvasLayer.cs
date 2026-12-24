@@ -1,9 +1,9 @@
+using SteelsCAM.CadCam.Shared.UndoRedo;
 using System.Collections.Generic;
-using SteelsCAM.CadCam.UndoRedo;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public interface ICanvasLayer
+    internal interface ICanvasLayer
     {
         bool IsDirty { get; set; }
 

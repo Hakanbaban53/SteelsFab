@@ -2,9 +2,9 @@ using System.Diagnostics;
 using System.IO;
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class UcGalleryPart : UserControl
+    internal partial class UcGalleryPart : UserControl
     {
         private readonly string? path;
 

@@ -1,3 +1,5 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
 using System;
 using System.Runtime.CompilerServices;
 using System.Threading;
@@ -5,11 +7,10 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using SteelsCAM.CadCam.CAD.Input.InputParamClasses;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 
-namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
 {
-    public partial class UcDimensionInputControl : UcDrawingPropertyInputControlBase
+    internal partial class UcDimensionInputControl : UcDrawingPropertyInputControlBase
     {
         public delegate void OnFirstPointButtonClick(object object0);
 

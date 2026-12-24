@@ -1,7 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="using:SteelsCAM.CadCam.DrawingDialogs"
-             x:Class="SteelsCAM.CadCam.DrawingDialogs.UcOptionDialog"
+             xmlns:local="using:SteelsCAM.CadCam.CAM.DrawingDialogs" xmlns:local2="using:SteelsCAM.CadCam.Shared.DrawingDialogs"
+             x:Class="SteelsCAM.CadCam.Shared.DrawingDialogs.UcOptionDialog" x:ClassModifier="internal"
              Loaded="Window_Loaded" SizeChanged="SettingsSizeChanged" x:CompileBindings="False"
              Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
   <UserControl.Styles>
@@ -164,7 +164,7 @@
     </Border>
     <TabControl Name="tabControl" SelectionChanged="OnSettingsTabChanged">
       <TabItem Classes="settings-category" Name="tabDisplay" Header="{DynamicResource Display}">
-        <local:DisplaySettings x:Name="displaySettings" />
+        <local2:DisplaySettings x:Name="displaySettings" />
       </TabItem>
       <TabItem Classes="settings-category" Name="tabPdfSettings" Header="{DynamicResource PDFSettings}">
         <local:PdfReportSettings x:Name="pdfReportSettings" />
@@ -173,7 +173,7 @@
         <local:ExcelReportSettings x:Name="excelReportSettings" />
       </TabItem>
       <TabItem Classes="settings-category" Name="tabObjectSnap" Header="{DynamicResource ObjectSnap}">
-        <local:ObjectSnapSettings x:Name="objectSnapSettings" />
+        <local2:ObjectSnapSettings x:Name="objectSnapSettings" />
       </TabItem>
       <TabItem Classes="settings-category" Name="tabSheetSize" Header="{DynamicResource SheetSize}">
         <local:SheetSizeSettings x:Name="sheetSizeSettings" />
@@ -197,10 +197,10 @@
         <local:SimulationSettings x:Name="simulationSettings" />
       </TabItem>
       <TabItem Classes="settings-category" Name="tabTolerances" Header="{DynamicResource Tolerances}">
-        <local:ToleranceSettings x:Name="toleranceSettings" />
+        <local2:ToleranceSettings x:Name="toleranceSettings" />
       </TabItem>
       <TabItem Classes="settings-category" Name="tabFileManagement" Header="{DynamicResource FileManagement}" Margin="-4,-2,0,0">
-        <local:FileNamingSettings x:Name="fileNamingSettings" />
+        <local2:FileNamingSettings x:Name="fileNamingSettings" />
       </TabItem>
     </TabControl>
   </DockPanel>

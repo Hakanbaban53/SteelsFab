@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class InsertParameter : IShapeParameter
+    internal class InsertParameter : IShapeParameter
     {
         [ProtoMember(1)]
         public double StartX { get; set; }

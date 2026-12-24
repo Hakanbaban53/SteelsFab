@@ -1,12 +1,13 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.RegularExpressions;
 using System.Threading;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public partial class MarkingOptionValueModel : INotifyPropertyChanged
+    internal partial class MarkingOptionValueModel : INotifyPropertyChanged
     {
         private readonly Configuration configuration_0 = Configuration.GetConfiguration();
 

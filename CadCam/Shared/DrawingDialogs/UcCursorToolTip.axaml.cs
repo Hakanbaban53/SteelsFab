@@ -1,8 +1,8 @@
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 {
-    public sealed partial class UcCursorToolTip : UserControl
+    internal sealed partial class UcCursorToolTip : UserControl
     {
         public UcCursorToolTip()
         {

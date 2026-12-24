@@ -1,11 +1,11 @@
 using System;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Lead
 {
     [Serializable]
     [ProtoContract]
-    public class LoopSetting
+    internal class LoopSetting
     {
         [ProtoMember(1)]
         private double _radius = 5.0;

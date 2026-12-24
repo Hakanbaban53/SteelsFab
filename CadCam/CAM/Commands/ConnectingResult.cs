@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.CAM.Commands
 {
-    public class ConnectingResult
+    internal class ConnectingResult
     {
         [field: CompilerGenerated]
         public bool IsClickedOnSPorEP

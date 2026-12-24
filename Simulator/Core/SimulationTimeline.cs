@@ -1,7 +1,7 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
-using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.Simulator
 {

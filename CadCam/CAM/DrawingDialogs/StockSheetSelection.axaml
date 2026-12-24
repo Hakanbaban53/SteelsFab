@@ -1,4 +1,4 @@
-<UserControl x:Class="SteelsCAM.CadCam.DrawingDialogs.StockSheetSelection"
+<UserControl x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.StockSheetSelection" x:ClassModifier="internal"
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:CompileBindings="False" SizeChanged="StockWindowSizeChanged">
   <UserControl.Styles>
     <Style Selector="DataGrid">

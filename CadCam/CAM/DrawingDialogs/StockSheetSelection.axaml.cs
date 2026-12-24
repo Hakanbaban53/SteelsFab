@@ -1,3 +1,8 @@
+using SteelsCAM.CadCam.CAM.Remnants;
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -12,15 +17,13 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.VisualTree;
 using SteelsCAM.CadCam.CAM.Reports;
-using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.Data.Providers;
-using SteelsCAM.DrawingGeometry;
-using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
-using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
+using MessageBoxButtons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
     internal partial class StockSheetSelection : UserControl
     {
@@ -29,7 +32,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private bool bool_0;
         private bool isExporting;
 
-        private readonly global::SteelsCAM.CadCam.CAM.DrawingDialogs.StockSheetPreview preview = new();
+        private readonly SteelsCAM.CadCam.CAM.DrawingDialogs.StockSheetPreview preview = new();
 
         public StockSheetInfo? SelectedStockSheetInfo { get; private set; }
         public bool Accepted { get; private set; }
@@ -515,7 +518,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 return;
             }
-            List<TextMarkTool>? list = preview.RemnantTextTools ?? CAM.DrawingDialogs.StockSheetPreview.GetRemnantTextTools(list_0);
+            List<TextMarkTool>? list = preview.RemnantTextTools ?? StockSheetPreview.GetRemnantTextTools(list_0);
             if (list.IsNullOrEmpty())
             {
                 return;
@@ -538,7 +541,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return;
             }
             double axisForFlip = MirrorHelper.GetAxisForFlip(eFlipType_0, rectangleF_0);
-            List<TextMarkTool>? list = preview.RemnantTextTools ?? CAM.DrawingDialogs.StockSheetPreview.GetRemnantTextTools(list_0);
+            List<TextMarkTool>? list = preview.RemnantTextTools ?? StockSheetPreview.GetRemnantTextTools(list_0);
             if (list.IsNullOrEmpty())
             {
                 return;

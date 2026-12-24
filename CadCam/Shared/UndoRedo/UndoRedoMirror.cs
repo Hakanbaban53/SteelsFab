@@ -1,12 +1,14 @@
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.UndoRedo
+namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoMirror(IEnumerable<string> ienumerable0, CommonEnums.eFlipType eFlipType0) : IUndoRedoBase
+    internal class UndoRedoMirror(IEnumerable<string> ienumerable0, CommonEnums.eFlipType eFlipType0) : IUndoRedoBase
     {
 
         [ProtoMember(1, AsReference = true)]

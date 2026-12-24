@@ -1,13 +1,18 @@
+using SteelsCAM.CadCam.CAM.Connections;
+using SteelsCAM.CadCam.CAM.Lead;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.CAM.Remnants;
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Shared.ImportExport;
+using SteelsCAM.CadCam.Shared.Interfaces;
+using SteelsCAM.CadCam.Shared.UndoRedo;
 using System.Drawing;
 using SteelsCAM.CadCam.CAM.UndoRedo;
-using SteelsCAM.CadCam.Interfaces;
-using SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData;
-using SteelsCAM.CadCam.UndoRedo;
 using ProtoBuf.Meta;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static class ProtoBufInitializer
+    internal static class ProtoBufInitializer
     {
         private static readonly object Sync = new();
         private static bool initialized;

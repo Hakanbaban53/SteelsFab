@@ -1,7 +1,7 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.CAMHelper;
-using SteelsCAM.CadCam;
 
 internal class Class1329
 {

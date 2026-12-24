@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class QuadrantMatrix(int int2, int int3, Dictionary<string, Quadrant> dictionary1)
+    internal class QuadrantMatrix(int int2, int int3, Dictionary<string, Quadrant> dictionary1)
     {
         [field: CompilerGenerated]
         public int TotalRows

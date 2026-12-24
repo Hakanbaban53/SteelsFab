@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System.ComponentModel;
 
 namespace SteelsCAM.CadCam.CAD.Input
 {
-    public class ArcInputParam(ArcParameter arcParam) : BaseInputParam<ArcParameter>(arcParam), INotifyPropertyChanged
+    internal class ArcInputParam(ArcParameter arcParam) : BaseInputParam<ArcParameter>(arcParam), INotifyPropertyChanged
     {
         [LocCategory("")]
         [LocalizedDisplayName("StartAngle")]

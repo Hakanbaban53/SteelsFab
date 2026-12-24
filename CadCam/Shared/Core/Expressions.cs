@@ -1,8 +1,8 @@
 using System.Text.RegularExpressions;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static partial class Expressions
+    internal static partial class Expressions
     {
         public static readonly Regex NumericRegex = NumericPattern();
 

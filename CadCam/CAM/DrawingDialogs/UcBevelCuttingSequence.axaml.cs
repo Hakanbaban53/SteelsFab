@@ -1,10 +1,12 @@
+using SteelsCAM.CadCam.CAM.Bevel;
+using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public partial class UcBevelCuttingSequence : UserControl
+    internal partial class UcBevelCuttingSequence : UserControl
     {
         public delegate void OnCuttingSequenceChanged(List<BevelCuttingType> list0);
 

@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Sheets
 {
-    public class SheetFileName
+    internal class SheetFileName
     {
         [field: CompilerGenerated]
         public string? SheetName

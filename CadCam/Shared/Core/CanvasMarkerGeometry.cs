@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Media;
-using SnapPointType = SteelsCAM.CadCam.CommonEnums.SnapPointType;
+using SnapPointType = SteelsCAM.CadCam.Shared.Core.CommonEnums.SnapPointType;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {

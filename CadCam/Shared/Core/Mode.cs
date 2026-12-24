@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public enum Mode
+    internal enum Mode
     {
         None,
         OptionDialog,

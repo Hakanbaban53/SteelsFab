@@ -1,9 +1,9 @@
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam.CAD.Commands
 {
-    public class CopyAsArrayByOptionCadInputParam
+    internal class CopyAsArrayByOptionCadInputParam
     {
         [field: CompilerGenerated]
         public bool IsRectangularArray

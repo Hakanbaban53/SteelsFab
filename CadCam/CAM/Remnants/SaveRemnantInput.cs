@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.CAM.Sheets;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Remnants
 {
-    public class SaveRemnantInput
+    internal class SaveRemnantInput
     {
         [field: CompilerGenerated]
         public string? Code

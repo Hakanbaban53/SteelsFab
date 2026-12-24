@@ -1,10 +1,10 @@
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using System.Runtime.CompilerServices;
-using SteelsCAM.DrawingGeometry;
 using SteelsCAM.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class SnapPointBase : ISnapPoint
+    internal class SnapPointBase : ISnapPoint
     {
         private readonly UnitPoint snapPoint;
         private readonly RectangleF boundingRect;

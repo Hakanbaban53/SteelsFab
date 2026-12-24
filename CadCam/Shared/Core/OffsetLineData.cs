@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class OffsetLineData
+    internal class OffsetLineData
     {
         [CompilerGenerated]
         private UnitPoint unitPoint_0;

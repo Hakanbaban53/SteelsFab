@@ -1,3 +1,5 @@
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,10 +8,8 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.VisualTree;
-using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.Localization;
 using SteelsCAM.Appearance;
-using SteelsCAM.CadCam;
 
 namespace SteelsCAM.Pipe
 {

@@ -1,15 +1,16 @@
+using SteelsCAM.CadCam.Shared.Canvases;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using Avalonia.Input;
 using SteelsCAM.CadCam.CAM.Nesting;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public abstract class BaseCommand : ICommand
+    internal abstract class BaseCommand : ICommand
     {
         private bool bool_0;
 

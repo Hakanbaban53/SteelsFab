@@ -1,3 +1,7 @@
+using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.CAM.ImportExport;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs;
 using System;
 using System.Globalization;
 using System.IO;
@@ -8,8 +12,6 @@ using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 using ExceptionHelper = SteelsCAM.Data.CommonHelpers.ExceptionHelper;
-using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Data;
 using SteelsCAM.Data.Storage;
 using SteelsCAM.Localization;

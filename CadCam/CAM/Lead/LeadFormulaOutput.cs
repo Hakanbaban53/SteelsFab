@@ -2,7 +2,7 @@ using System.Diagnostics;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public class LeadFormulaOutput
+    internal class LeadFormulaOutput
     {
         // a formula only fills the sides it was asked for
         private LeadMeasurement? leadIn;

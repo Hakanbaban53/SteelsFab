@@ -1,12 +1,12 @@
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using System;
-using SteelsCAM.DrawingGeometry;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract]
-    public class Edge
+    internal class Edge
     {
         [ProtoMember(1)]
         private RectangleF mBoundingBox = RectangleF.Null;

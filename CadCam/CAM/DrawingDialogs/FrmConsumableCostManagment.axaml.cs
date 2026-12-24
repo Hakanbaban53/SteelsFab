@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public partial class FrmConsumableCostManagment : Window
+    internal partial class FrmConsumableCostManagment : Window
     {
         public FrmConsumableCostManagment() : this(new ConsumableCostForm())
         {

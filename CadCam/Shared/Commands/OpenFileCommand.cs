@@ -1,3 +1,14 @@
+using SteelsCAM.CadCam.CAD.Canvases;
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.ImportExport;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsCAM.CadCam.Shared.UndoRedo;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -9,18 +20,12 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Threading;
 using netDxf.Units;
-using SteelsCAM.CadCam.ShapeHelpers;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.DrawingDialogs;
-using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Localization;
-using SteelsCAM.CadCam.UndoRedo;
 using Avalonia;
-using SteelsCAM.CadCam.Rendering;
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public class OpenFileCommand : BaseCommand
+    internal class OpenFileCommand : BaseCommand
     {
         private string? importedDxfSize;
 

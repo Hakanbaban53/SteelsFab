@@ -1,8 +1,9 @@
+using SteelsCAM.CadCam.Shared.Core;
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public partial class FrmCAMShapeErrorDialog : Window
+    internal partial class FrmCAMShapeErrorDialog : Window
     {
         public FrmCAMShapeErrorDialog() : this(new CamShapeError())
         {

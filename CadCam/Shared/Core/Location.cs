@@ -1,11 +1,11 @@
 using System;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract]
-    public struct Location(double double0, double double1) : IEquatable<Location>
+    internal struct Location(double double0, double double1) : IEquatable<Location>
     {
         [ProtoMember(1)]
         private double dblX = double0;

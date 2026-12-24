@@ -1,8 +1,8 @@
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public partial class SheetMarginSettings : UserControl
+    internal partial class SheetMarginSettings : UserControl
     {
         public SheetMarginSettings()
         {

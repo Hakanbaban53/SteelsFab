@@ -1,9 +1,10 @@
+using SteelsCAM.CadCam.CAM.Parts;
 using System;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.CommonCut
 {
-    public class PartCommonCutStartEventArgs : EventArgs
+    internal class PartCommonCutStartEventArgs : EventArgs
     {
         [field: CompilerGenerated]
         public CAMShapeTool? OriginalCAMShape

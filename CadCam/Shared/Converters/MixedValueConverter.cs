@@ -1,11 +1,12 @@
+using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Globalization;
 using Avalonia.Data.Converters;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.CadCam.Converters
+namespace SteelsCAM.CadCam.Shared.Converters
 {
-    public sealed class MixedValueConverter : IValueConverter
+    internal sealed class MixedValueConverter : IValueConverter
     {
         internal static string Label => LocalizedText.GetRequired("Common.MixedValues");
 

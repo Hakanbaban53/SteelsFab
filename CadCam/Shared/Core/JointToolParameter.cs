@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
-    public partial class JointToolParameter : IShapeParameter
+    internal partial class JointToolParameter : IShapeParameter
     {
         public override UnitPoint[] Points
         {

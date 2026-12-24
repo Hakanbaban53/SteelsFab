@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class OriginSnapPoint : SnapPointBase
+    internal class OriginSnapPoint : SnapPointBase
     {
         public OriginSnapPoint(UnitPoint unitPoint0)
             : base(null, unitPoint0)

@@ -1,4 +1,4 @@
-<UserControl x:Class="SteelsCAM.CadCam.DrawingDialogs.CopyArrayInput"
+<UserControl x:Class="SteelsCAM.CadCam.Shared.DrawingDialogs.CopyArrayInput" x:ClassModifier="internal"
     xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:icons="using:SteelsCAM.Appearance" SizeChanged="ArrayDialog_SizeChanged">
   <UserControl.Styles>

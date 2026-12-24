@@ -3,9 +3,9 @@ using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
-    public class SimulationMachineCodePreviewViewModel : INotifyPropertyChanged
+    internal class SimulationMachineCodePreviewViewModel : INotifyPropertyChanged
     {
         private string? machineFilePath;
 

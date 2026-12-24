@@ -1,4 +1,7 @@
-using System;
+using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsCAM.CadCam.CAM.Parts;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.DrawingDialogs;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -6,13 +9,8 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Threading;
-using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Shared.Commands;
-using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.DrawingDialogs;
-using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.Desktop;
-using SteelsCAM.DrawingGeometry;
 using Xunit;
 
 namespace SteelsCAM.Tests
