@@ -8132,7 +8132,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list_0;
         }
 
-        public static List<IDrawObject> ArrangeShapesInOrderAsPerReference(CloseShapeTool closeShapeTool0, List<IDrawObject> list0)
+        public static List<IDrawObject> ArrangeShapesInOrderAsPerReference(CloseShapeTool? closeShapeTool0, List<IDrawObject> list0)
         {
             if (closeShapeTool0 != null && !list0.IsNullOrEmpty())
             {
@@ -9493,7 +9493,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        internal static bool Smethod93(CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1)
+        internal static bool Smethod93(CAMShapeTool camshapeTool_0, CAMShapeTool? camshapeTool_1)
         {
             if (camshapeTool_0 != null && camshapeTool_1 != null)
             {

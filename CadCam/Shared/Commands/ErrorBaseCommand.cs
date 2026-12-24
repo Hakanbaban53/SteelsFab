@@ -623,7 +623,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             Method4(hashSet_0, double_2, double_3, double_4, double_5, list_);
         }
 
-        private void Method4(HashSet<Class982> hashSet_0, double double_2, double double_3, double double_4, double double_5, List<QuadrantDrawingObject> list_0)
+        private void Method4(HashSet<Class982> hashSet_0, double double_2, double double_3, double double_4, double double_5, List<QuadrantDrawingObject>? list_0)
         {
             if (!list_0.IsNullOrEmpty())
             {

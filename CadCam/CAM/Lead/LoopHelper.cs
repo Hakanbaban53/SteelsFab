@@ -1779,7 +1779,7 @@ namespace SteelsCAM.CadCam
                     : Smethod41(selectedLeadPoint_0.ChildLeadPoint, closeShapeTool_0));
         }
 
-        internal static bool Smethod41(LeadPoint leadPoint_0, CloseShapeTool closeShapeTool_0)
+        internal static bool Smethod41(LeadPoint? leadPoint_0, CloseShapeTool closeShapeTool_0)
         {
             if (leadPoint_0 != null && closeShapeTool_0 != null)
             {
@@ -2333,7 +2333,7 @@ namespace SteelsCAM.CadCam
             };
         }
 
-        public static bool IsValidLoop(CamCanvas wpfcamCanvas0, CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, IReadOnlyList<IDrawObject> list0)
+        public static bool IsValidLoop(CamCanvas wpfcamCanvas0, CAMShapeTool? camshapeTool0, CloseShapeTool closeShapeTool0, IReadOnlyList<IDrawObject> list0)
         {
             if (list0 != null && camshapeTool0 != null)
             {
@@ -2417,7 +2417,7 @@ namespace SteelsCAM.CadCam
             return false;
         }
 
-        public static bool IsValidLoop(CamCanvas wpfcamCanvas0, CAMShapeTool camshapeTool0, SelectedLeadPoint selectedLeadPoint0, IReadOnlyList<IDrawObject> list0)
+        public static bool IsValidLoop(CamCanvas wpfcamCanvas0, CAMShapeTool? camshapeTool0, SelectedLeadPoint selectedLeadPoint0, IReadOnlyList<IDrawObject> list0)
         {
             ArgumentNullException.ThrowIfNull(selectedLeadPoint0);
             BevelCuttingType bevelCuttingType_ = (selectedLeadPoint0.ChildLeadPoint == null) ? selectedLeadPoint0.LeadPoint.Type : selectedLeadPoint0.ChildLeadPoint.Type;

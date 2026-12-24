@@ -5439,7 +5439,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return UnitPoint.Empty;
         }
 
-        internal static UnitPoint Smethod125(CloseShapeTool? closeShapeTool_0, CloseShapeTool closeShapeTool_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, UnitPoint unitPoint_3, UnitPoint unitPoint_4, UnitPoint unitPoint_5, double double_1, double double_2, int int_0)
+        internal static UnitPoint Smethod125(CloseShapeTool? closeShapeTool_0, CloseShapeTool? closeShapeTool_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, UnitPoint unitPoint_3, UnitPoint unitPoint_4, UnitPoint unitPoint_5, double double_1, double double_2, int int_0)
         {
             if (closeShapeTool_0 != null && closeShapeTool_1 != null)
             {

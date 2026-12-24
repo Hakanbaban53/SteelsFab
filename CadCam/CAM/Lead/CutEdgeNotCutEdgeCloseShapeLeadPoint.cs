@@ -560,7 +560,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return OriginalSideCloseShape;
         }
 
-        private static CloseShapeTool Method11(List<IDrawObject> list_0, CloseShapeCuttingSequence closeShapeCuttingSequence_0, bool bool_0)
+        private static CloseShapeTool Method11(List<IDrawObject> list_0, CloseShapeCuttingSequence? closeShapeCuttingSequence_0, bool bool_0)
         {
             CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list_0)
                 ?? throw new LeadPointFailedException();

@@ -1702,7 +1702,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             return AllowMultiCornerConnectingConnection(wpfcamCanvas0, camshapeTool0.CAMShapeParam.ConnectionDataContainer, lineTool0, lineTool1) && AllowMultiCornerConnectingConnection(wpfcamCanvas0, camshapeTool1.CAMShapeParam.ConnectionDataContainer, lineTool0, lineTool1);
         }
 
-        public static bool AllowMultiCornerConnectingConnection(CamCanvas wpfcamCanvas0, ConnectionDataContainer connectionDataContainer0, LineTool lineTool0, LineTool lineTool1)
+        public static bool AllowMultiCornerConnectingConnection(CamCanvas wpfcamCanvas0, ConnectionDataContainer? connectionDataContainer0, LineTool lineTool0, LineTool lineTool1)
         {
             if (connectionDataContainer0 != null && !connectionDataContainer0.ConnectionsList.IsNullOrEmpty())
             {

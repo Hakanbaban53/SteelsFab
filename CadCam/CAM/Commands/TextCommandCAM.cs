@@ -499,7 +499,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             return true;
         }
 
-        private void Method8(CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, bool bool_3, List<CloseShapeTool> list_1, UnitPoint unitPoint_1)
+        private void Method8(CAMShapeTool camshapeTool_0, List<CAMShapeTool>? list_0, bool bool_3, List<CloseShapeTool> list_1, UnitPoint unitPoint_1)
         {
             if (list_1.IsNullOrEmpty() || list_0.IsNullOrEmpty())
             {

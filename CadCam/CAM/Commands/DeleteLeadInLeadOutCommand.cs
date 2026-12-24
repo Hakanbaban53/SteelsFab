@@ -242,7 +242,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
         }
 
-        private static void Method4(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, AutoOrderedCommonCutCloseShapeLeadPoint? autoOrderedCommonCutCloseShapeLeadPoint_0, AutoOrderedCommonCutCloseShapeLeadPoint? autoOrderedCommonCutCloseShapeLeadPoint_1, bool bool_3, int int_0, List<int> list_0)
+        private static void Method4(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, AutoOrderedCommonCutCloseShapeLeadPoint? autoOrderedCommonCutCloseShapeLeadPoint_0, AutoOrderedCommonCutCloseShapeLeadPoint? autoOrderedCommonCutCloseShapeLeadPoint_1, bool bool_3, int int_0, List<int>? list_0)
         {
             if (autoOrderedCommonCutCloseShapeLeadPoint_0 == null || autoOrderedCommonCutCloseShapeLeadPoint_1 == null || list_0 == null || list_0.Count == 0)
             {

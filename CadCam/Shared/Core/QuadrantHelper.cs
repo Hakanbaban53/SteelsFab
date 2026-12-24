@@ -59,7 +59,7 @@ namespace SteelsCAM.CadCam
             return !(num3 < num) ? num3 : num;
         }
 
-        private static void Smethod1(CommonEnums.Quadrant quadrant_0, Quadrant quadrant_1, List<QuadrantDrawingObject> list_0)
+        private static void Smethod1(CommonEnums.Quadrant quadrant_0, Quadrant quadrant_1, List<QuadrantDrawingObject>? list_0)
         {
             if (list_0.IsNullOrEmpty())
             {

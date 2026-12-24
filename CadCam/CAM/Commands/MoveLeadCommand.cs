@@ -521,7 +521,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             ShapeHelper.Smethod79(list);
         }
 
-        private static void Method7(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, List<CloseShapeTool> list_0, CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_1, bool bool_3, bool bool_4 = true)
+        private static void Method7(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, List<CloseShapeTool>? list_0, CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_1, bool bool_3, bool bool_4 = true)
         {
             CloseShapeTool closeShapeTool = closeShapeTool_0;
             if (closeShapeTool == null)

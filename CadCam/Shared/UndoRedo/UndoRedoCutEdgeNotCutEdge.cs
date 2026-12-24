@@ -97,7 +97,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             return null;
         }
 
-        private static void Method4(CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, List<IDrawObject> list_0)
+        private static void Method4(CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, List<IDrawObject>? list_0)
         {
             if (camshapeTool_0 != null && closeShapeTool_0 != null && list_0 != null)
             {

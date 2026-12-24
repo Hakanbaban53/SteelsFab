@@ -777,7 +777,7 @@ namespace SteelsCAM.CadCam
             Step3point += offset;
         }
 
-        public void UpdatedParameterForImportedDimension(IDrawObject targetObject1, IDrawObject targetObject2)
+        public void UpdatedParameterForImportedDimension(IDrawObject? targetObject1, IDrawObject targetObject2)
         {
             if (targetObject1 != null && targetObject1 == targetObject2)
             {

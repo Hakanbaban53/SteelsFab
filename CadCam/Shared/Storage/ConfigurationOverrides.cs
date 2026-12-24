@@ -309,7 +309,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static bool EqualBytes(byte[] left, byte[] right)
+        private static bool EqualBytes(byte[]? left, byte[]? right)
         {
             return ReferenceEquals(left, right) || (left != null && right != null && left.SequenceEqual(right));
         }

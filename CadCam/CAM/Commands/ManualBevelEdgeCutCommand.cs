@@ -370,7 +370,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             _ = CurrentCanvas.ShowCommandMessage(CurrentCanvas.GetUIMessage("LEAD_IS_ALREADY_EXIST_FOR_SELECTED_EDGE"), CurrentCanvas.GetUIMessage("ONLY_EDGE_BEVEL"), MessageBoxIcon.Information);
         }
 
-        private static List<BevelLeadPoint> Method7(BevelLeadPoint bevelLeadPoint_0, List<BevelLeadPoint> list_0)
+        private static List<BevelLeadPoint> Method7(BevelLeadPoint bevelLeadPoint_0, List<BevelLeadPoint>? list_0)
         {
             List<BevelLeadPoint> list = [];
             if (bevelLeadPoint_0 != null && list_0 != null)

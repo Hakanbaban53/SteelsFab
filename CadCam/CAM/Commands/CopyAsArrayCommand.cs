@@ -437,7 +437,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     cAMShapeTool3.OffsettedPart = cAMShapeTool3.OffsetPart(num, bool0: true);
                     BevelOffset.OffsetBevelCloseShape(cAMShapeTool3.OffsettedPart, BevelCuttingType.Bottom, num, bool3: false);
                 }
-                cAMShapeTool3.OffsettedPart.UpdateMeasurementsAndLocation();
+                (cAMShapeTool3.OffsettedPart ?? throw new UnreachableException("OffsettedPart has no value.")).UpdateMeasurementsAndLocation();
                 bool flag = false;
                 for (int num3 = 0; num3 < list4.Count; num3++)
                 {
@@ -447,7 +447,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         cAMShapeTool4.OffsettedPart = cAMShapeTool4.OffsetPart(num2, bool0: true);
                         BevelOffset.OffsetBevelCloseShape(cAMShapeTool4.OffsettedPart, BevelCuttingType.Bottom, num, bool3: false);
                     }
-                    cAMShapeTool4.OffsettedPart.UpdateMeasurementsAndLocation();
+                    (cAMShapeTool4.OffsettedPart ?? throw new UnreachableException("OffsettedPart has no value.")).UpdateMeasurementsAndLocation();
                     CAMShapeTool cAMShapeTool5 = cAMShapeTool3;
                     CAMShapeTool cAMShapeTool6 = cAMShapeTool4;
                     if (cAMShapeTool4.CAMShapeParam.RequireClosedShapeOuterLayer().BoundingArea < cAMShapeTool3.CAMShapeParam.RequireClosedShapeOuterLayer().BoundingArea)
@@ -472,7 +472,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                 closeShapeTool.OffsettedInner = closeShapeTool.OffsetPartInside(num, bool0: true);
                                 BevelOffset.OffsetBevelCloseShape(closeShapeTool.OffsettedInner, BevelCuttingType.Bottom, num, bool3: true);
                             }
-                            closeShapeTool.OffsettedInner.UpdateMeasurementsAndLocation();
+                            (closeShapeTool.OffsettedInner ?? throw new UnreachableException("OffsettedInner has no value.")).UpdateMeasurementsAndLocation();
                             CloseShapeTool offsettedPart = cAMShapeTool5.OffsettedPart;
                             CloseShapeTool offsettedInner = closeShapeTool.OffsettedInner;
                             ManualNestingCollisionResult manualNestingCollisionResult2 = Method6(cAMShapeTool5.CAMShapeParam.RequireClosedShapeOuterLayer(), offsettedPart, closeShapeTool, offsettedInner);

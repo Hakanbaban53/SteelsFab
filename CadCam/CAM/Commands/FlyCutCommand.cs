@@ -416,7 +416,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
         }
 
-        public static void CleaupAndReset(LeadPoint leadPoint0)
+        public static void CleaupAndReset(LeadPoint? leadPoint0)
         {
             if (leadPoint0 == null || leadPoint0 is not CutEdgeNotCutEdgeCloseShapeLeadPoint || leadPoint0.FlyCutData == null || leadPoint0.OriginalDrawObject is not CloseShapeTool closeShapeTool)
             {

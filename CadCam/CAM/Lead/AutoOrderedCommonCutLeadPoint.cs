@@ -496,7 +496,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private static bool Method8(bool bool_0, IDrawObject idrawObject_0, List<IDrawObject> list_0)
+        private static bool Method8(bool bool_0, IDrawObject? idrawObject_0, List<IDrawObject>? list_0)
         {
             if (idrawObject_0 != null && list_0 != null && list_0.Count != 0)
             {

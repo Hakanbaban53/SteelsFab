@@ -58,7 +58,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        private static bool Smethod1(bool bool_0, List<IDrawObject> list_0, List<IDrawObject>? list_1, BevelCuttingType bevelCuttingType_0)
+        private static bool Smethod1(bool bool_0, List<IDrawObject>? list_0, List<IDrawObject>? list_1, BevelCuttingType bevelCuttingType_0)
         {
             if (list_0 != null && list_1 != null && bevelCuttingType_0 != BevelCuttingType.Side)
             {
@@ -614,7 +614,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return idrawObject_0;
         }
 
-        private static bool Smethod16(LineTool lineTool_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, bool bool_0)
+        private static bool Smethod16(LineTool lineTool_0, IDrawObject idrawObject_0, IDrawObject? idrawObject_1, bool bool_0)
         {
             if (idrawObject_1 != null && idrawObject_1.ObjectType == CommonEnums.eShape.Line)
             {

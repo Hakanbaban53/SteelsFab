@@ -784,7 +784,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return dictionary;
         }
 
-        public static void OffsetBevelCloseShape(CloseShapeTool closeShapeTool0, BevelCuttingType bevelCuttingType0, double double0, bool bool3)
+        public static void OffsetBevelCloseShape(CloseShapeTool? closeShapeTool0, BevelCuttingType bevelCuttingType0, double double0, bool bool3)
         {
             if (closeShapeTool0 != null && BevelShapeHelper.HasBevelCloseShape(closeShapeTool0, bevelCuttingType0))
             {

@@ -134,21 +134,21 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             {
                                 if (flag)
                                 {
-                                    Smethod3(item, list[0].Angle, list5[0].Angle);
+                                    Smethod3(item, (list ?? throw new UnreachableException("list has no value."))[0].Angle, list5[0].Angle);
                                 }
                                 else if (flag2)
                                 {
-                                    Smethod3(item, list3[0].StartAngle, list7[0].StartAngle);
+                                    Smethod3(item, (list3 ?? throw new UnreachableException("list3 has no value."))[0].StartAngle, list7[0].StartAngle);
                                 }
                                 else if (flag3)
                                 {
-                                    IDrawObject drawingObject = list2[0].DrawingObject;
+                                    IDrawObject drawingObject = (list2 ?? throw new UnreachableException("list2 has no value."))[0].DrawingObject;
                                     IDrawObject drawingObject2 = list6[0].DrawingObject;
                                     Smethod2(closeShapeTool_0, item, drawingObject, drawingObject2);
                                 }
                                 else if (flag4)
                                 {
-                                    IDrawObject drawingObject = list4[0].DrawingObject;
+                                    IDrawObject drawingObject = (list4 ?? throw new UnreachableException("list4 has no value."))[0].DrawingObject;
                                     IDrawObject drawingObject2 = list8[0].DrawingObject;
                                     Smethod2(closeShapeTool_0, item, drawingObject, drawingObject2);
                                 }
@@ -194,7 +194,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return [];
         }
 
-        private static bool Smethod1(Precision4ComparerDescending precision4ComparerDescending_0, List<CompareLineData> list_0, List<CompareCurveData> list_1, List<CompareCircleData> list_2, List<CompareEllipseData> list_3, ref List<CompareLineData> list_4, ref List<CompareCurveData> list_5, ref List<CompareCircleData> list_6, ref List<CompareEllipseData> list_7)
+        private static bool Smethod1(Precision4ComparerDescending precision4ComparerDescending_0, List<CompareLineData>? list_0, List<CompareCurveData>? list_1, List<CompareCircleData>? list_2, List<CompareEllipseData>? list_3, ref List<CompareLineData> list_4, ref List<CompareCurveData> list_5, ref List<CompareCircleData> list_6, ref List<CompareEllipseData> list_7)
         {
             if (list_0 != null && list_4 != null && list_4.Count > 0)
             {

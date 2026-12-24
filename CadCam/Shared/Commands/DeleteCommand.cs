@@ -183,7 +183,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        private void Method4(List<CompositeDimensionTool> list_0)
+        private void Method4(List<CompositeDimensionTool>? list_0)
         {
             if (!list_0.IsNullOrEmpty())
             {
