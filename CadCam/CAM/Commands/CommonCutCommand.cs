@@ -22,11 +22,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
     {
         public delegate void AutoCommonCutPartCutOrderPostEventHandler();
 
-        private ShapesMatrix shapesMatrix_0;
+        private ShapesMatrix? shapesMatrix_0;
 
         private bool bool_3;
 
-        private CAMShapeTool camshapeTool_0;
+        private CAMShapeTool? camshapeTool_0;
 
         private RectangleF rectangleF_0;
 
@@ -47,6 +47,16 @@ namespace SteelsCAM.CadCam.CAM.Commands
         private static double double_5;
 
         private AutoCommonCutPartCutOrderPostEventHandler? autoCommonCutPartCutOrderPostEventHandler_0;
+
+        private ShapesMatrix Matrix
+        {
+            get => shapesMatrix_0 ?? throw new UnreachableException("The common cut has no shapes matrix."); set => shapesMatrix_0 = value;
+        }
+
+        private CAMShapeTool BaseShape
+        {
+            get => camshapeTool_0 ?? throw new UnreachableException("The common cut has no base shape."); set => camshapeTool_0 = value;
+        }
 
         [field: CompilerGenerated]
         public CommonEnums.ManualCommonCutType ManualCommonCutType
@@ -336,7 +346,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private void Method2()
         {
-            shapesMatrix_0 = new ShapesMatrix();
+            Matrix = new ShapesMatrix();
             List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects];
             if (list.Count == 0)
             {
@@ -357,7 +367,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private void Method3()
         {
-            shapesMatrix_0 = new ShapesMatrix();
+            Matrix = new ShapesMatrix();
             List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects];
             if (list.Count == 0)
             {
@@ -385,7 +395,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     bool_4 = true;
                 }
                 unitPoint_1 = new UnitPoint(cAMShapeTool.CurrentLocation.Location);
-                shapesMatrix_0.DrawingFillColor = cAMShapeTool.DrawingFillColor;
+                Matrix.DrawingFillColor = cAMShapeTool.DrawingFillColor;
                 object? data = cAMShapeTool.Data;
                 cAMShapeTool = Smethod14(cAMShapeTool);
                 if (cAMShapeTool == null)
@@ -396,10 +406,10 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 cAMShapeTool.Data = data;
             }
             CurrentCanvas.DataModel.BackgroundLayer.DeleteAll();
-            this.camshapeTool_0 = cAMShapeTool;
-            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
-            _ = Method_1(this.camshapeTool_0, wPFCamCanvas);
-            this.camshapeTool_0 = Smethod39((CAMShapeTool)this.camshapeTool_0.Clone(), 3);
+            BaseShape = cAMShapeTool;
+            CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.");
+            _ = Method_1(BaseShape, wPFCamCanvas);
+            BaseShape = Smethod39((CAMShapeTool)BaseShape.Clone(), 3);
             CAMShapeTool? camshapeTool_0 = list.First() as CAMShapeTool;
             string? string_ = Convert.ToString((camshapeTool_0 ?? throw new UnreachableException("camshapeTool_0 has no value.")).Data, CultureInfo.CurrentCulture);
             IPartInfo? partInfoFromData = PartPanelHelper.GetPartInfoFromData(string_, wPFCamCanvas);
@@ -419,7 +429,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 bool_3 = true;
                 if (ManualCommonCutType == CommonEnums.ManualCommonCutType.MovementFirst)
                 {
-                    CAMShapeTool cAMShapeTool2 = (CAMShapeTool)this.camshapeTool_0.Clone();
+                    CAMShapeTool cAMShapeTool2 = (CAMShapeTool)BaseShape.Clone();
                     LineTool lineTool = cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.OfType<LineTool>().ElementAt(int_5);
                     _ = LineHelper.LineMidpointWhole(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
                     double_4 = Smethod7(cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer(), lineTool, bool_6: true);
@@ -432,11 +442,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
         {
             try
             {
-                if (Method7(shapesMatrix_0) && shapesMatrix_0.ShapesMatrixEntries.Count > 0)
+                if (Method7(Matrix) && Matrix.ShapesMatrixEntries.Count > 0)
                 {
-                    Method8(shapesMatrix_0);
+                    Method8(Matrix);
                     CurrentCanvas.DataModel.BackgroundLayer.DeleteAll();
-                    shapesMatrix_0.AllCamShapes.ForEach(camshapeTool_1 =>
+                    Matrix.AllCamShapes.ForEach(camshapeTool_1 =>
                     {
                         CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.BackgroundLayer, camshapeTool_1.Clone());
                     });
@@ -446,44 +456,44 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 ExceptionHelper.LogError(exception_);
                 CurrentCanvas.DataModel.BackgroundLayer.DeleteAll();
-                shapesMatrix_0.ShapesMatrixEntries.Clear();
+                Matrix.ShapesMatrixEntries.Clear();
             }
         }
 
         private void Method5()
         {
             CurrentCanvas.DataModel.BackgroundLayer.DeleteAll();
-            if (CurrentCanvas is CamCanvas)
+            if (CurrentCanvas is CamCanvas wPFCamCanvas)
             {
-                if (shapesMatrix_0.ShapesMatrixEntries.Count == 0)
+                if (Matrix.ShapesMatrixEntries.Count == 0)
                 {
                     NormalCommonCut normalCommonCut = new()
                     {
-                        ModifiedShape = (CAMShapeTool)camshapeTool_0.Clone(),
-                        OriginalShape = (CAMShapeTool)camshapeTool_0.Clone()
+                        ModifiedShape = (CAMShapeTool)BaseShape.Clone(),
+                        OriginalShape = (CAMShapeTool)BaseShape.Clone()
                     };
                     NormalCommonCut commonCutType_ = normalCommonCut;
-                    shapesMatrix_0.AddShapesMatrixEntry(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CenterOfGravityPoint, [], camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), camshapeTool_0, commonCutType_);
-                    camshapeTool_0.DrawingFillColor = shapesMatrix_0.DrawingFillColor;
+                    Matrix.AddShapesMatrixEntry(BaseShape.CAMShapeParam.RequireClosedShapeOuterLayer().CenterOfGravityPoint, [], BaseShape.CAMShapeParam.RequireClosedShapeOuterLayer(), BaseShape, commonCutType_);
+                    BaseShape.DrawingFillColor = Matrix.DrawingFillColor;
                 }
                 else
                 {
-                    foreach (Edge item2 in shapesMatrix_0.ShapesMatrixEntries.SelectMany(shapesMatrixEntry_0 => shapesMatrixEntry_0.AllEdges))
+                    foreach (Edge item2 in Matrix.ShapesMatrixEntries.SelectMany(shapesMatrixEntry_0 => shapesMatrixEntry_0.AllEdges))
                     {
                         item2.IsAdded = false;
                     }
-                    Smethod12(shapesMatrix_0);
-                    if (shapesMatrix_0.OuterCloseshape == null)
+                    Smethod12(Matrix);
+                    if (Matrix.OuterCloseshape == null)
                     {
                         CurrentCanvas.DataModel.BackgroundLayer.DeleteAll();
-                        shapesMatrix_0.ShapesMatrixEntries.Clear();
-                        CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.BackgroundLayer, camshapeTool_0);
+                        Matrix.ShapesMatrixEntries.Clear();
+                        CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.BackgroundLayer, BaseShape);
                         return;
                     }
-                    Smethod11(shapesMatrix_0);
-                    Smethod10(shapesMatrix_0);
+                    Smethod11(Matrix);
+                    Smethod10(Matrix);
                 }
-                CAMShapeTool? cAMShapeTool = Smethod13(shapesMatrix_0);
+                CAMShapeTool? cAMShapeTool = Smethod13(Matrix);
                 if (cAMShapeTool == null)
                 {
                     return;
@@ -491,10 +501,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 cAMShapeTool.UniqueID = IDrawObject.GenerateNewID("UID");
                 string fileName = (string)(cAMShapeTool.Data = ApplicationExtensions.GetUniqueGroupPartFileName());
                 _ = new CCAImportExport().Save([cAMShapeTool], fileName);
-                CAMShapeTool cAMShapeTool2 = camshapeTool_0;
-                int count = shapesMatrix_0.ShapesMatrixEntries.Count;
+                CAMShapeTool cAMShapeTool2 = BaseShape;
+                int count = Matrix.ShapesMatrixEntries.Count;
                 CAMShapeTool cAMShapeTool3 = cAMShapeTool;
-                CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
                 if (count == 0)
                 {
                     return;
@@ -502,7 +511,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 if (cAMShapeTool3 != null)
                 {
                     int num = 1;
-                    List<object> list = [];
+                    List<object?> list = [];
                     int num2 = count;
                     string? item = cAMShapeTool2.Data as string;
                     if (cAMShapeTool2.CAMShapeParam.CommonCutObjects.Count > 0)
@@ -515,7 +524,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     {
                         list.Add(item);
                     }
-                    CommonCutPartInfo commonCutPartInfo2 = PartPanelHelper.CreateCommonCutPart(cAMShapeTool3, list, [.. shapesMatrix_0.CommonCutTypes], wPFCamCanvas);
+                    CommonCutPartInfo commonCutPartInfo2 = PartPanelHelper.CreateCommonCutPart(cAMShapeTool3, list, [.. Matrix.CommonCutTypes], wPFCamCanvas);
                     bool flag = false;
                     if (!unitPoint_1.IsEmpty)
                     {
@@ -547,7 +556,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         private bool Method6()
         {
             UnitPoint unitPoint_ = Smethod38(rectangleF_1, MousePoint);
-            RectangleF rectangleF_ = Smethod9(camshapeTool_0, unitPoint_);
+            RectangleF rectangleF_ = Smethod9(BaseShape, unitPoint_);
             if (!rectangleF_.Equals(rectangleF_0))
             {
                 if (!rectangleF_1.ContainsIn4Precision(rectangleF_))
@@ -596,14 +605,14 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 return false;
             }
-            shapesMatrix_0.ShapesMatrixEntries.Clear();
+            Matrix.ShapesMatrixEntries.Clear();
             NormalCommonCut normalCommonCut = new()
             {
-                ModifiedShape = (CAMShapeTool)camshapeTool_0.Clone(),
-                OriginalShape = (CAMShapeTool)camshapeTool_0.Clone()
+                ModifiedShape = (CAMShapeTool)BaseShape.Clone(),
+                OriginalShape = (CAMShapeTool)BaseShape.Clone()
             };
             NormalCommonCut commonCutType_ = normalCommonCut;
-            shapesMatrix_0.AddShapesMatrixEntry(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CenterOfGravityPoint, [], camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), camshapeTool_0, commonCutType_);
+            Matrix.AddShapesMatrixEntry(BaseShape.CAMShapeParam.RequireClosedShapeOuterLayer().CenterOfGravityPoint, [], BaseShape.CAMShapeParam.RequireClosedShapeOuterLayer(), BaseShape, commonCutType_);
             CAMShapeTool associatedCamShape = shapesMatrix_1.ShapesMatrixEntries.First().AssociatedCamShape;
             bool bool_ = associatedCamShape.CAMShapeParam.CommonCutObjects.Count > 0;
             RectangleF rectangleF_ = rectangleF_0;
@@ -638,7 +647,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             foreach (int item2 in list3)
             {
                 IDrawObject drawObject = list2[item2];
-                foreach (CommonCutType item3 in Method14(modifiedShape, drawObject as LineTool))
+                foreach (CommonCutType item3 in Method14(modifiedShape, drawObject as LineTool ?? throw new UnreachableException("drawObject has no value.")))
                 {
                     CAMShapeTool? modifiedShape2 = item3.RequireModifiedShape();
                     CloseShapeTool? closeShapeTool = CloseShapeTool.GetClosedShape(modifiedShape2.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects, configurationSettings.ToleranceValue, bool0: false, bool1: false).FirstOrDefault();
@@ -703,11 +712,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 NormalCommonCut normalCommonCut = new()
                 {
-                    ModifiedShape = (CAMShapeTool)camshapeTool_0.Clone(),
-                    OriginalShape = (CAMShapeTool)camshapeTool_0.Clone()
+                    ModifiedShape = (CAMShapeTool)BaseShape.Clone(),
+                    OriginalShape = (CAMShapeTool)BaseShape.Clone()
                 };
                 NormalCommonCut commonCutType_ = normalCommonCut;
-                shapesMatrix_0.AddShapesMatrixEntry(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CenterOfGravityPoint, [], camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), camshapeTool_0, commonCutType_);
+                Matrix.AddShapesMatrixEntry(BaseShape.CAMShapeParam.RequireClosedShapeOuterLayer().CenterOfGravityPoint, [], BaseShape.CAMShapeParam.RequireClosedShapeOuterLayer(), BaseShape, commonCutType_);
             }
             CAMShapeTool associatedCamShape = shapesMatrix_1.ShapesMatrixEntries.Last().AssociatedCamShape;
             bool bool_ = associatedCamShape.CAMShapeParam.CommonCutObjects.Count > 0;
@@ -1132,9 +1141,10 @@ namespace SteelsCAM.CadCam.CAM.Commands
         private static void Smethod10(ShapesMatrix shapesMatrix_1)
         {
             shapesMatrix_1.CommonCutObjects = [];
+            CloseShapeTool outerCloseshape = shapesMatrix_1.OuterCloseshape ?? throw new UnreachableException("OuterCloseshape has no value.");
             List<Edge> list = [];
             List<Edge> source = [.. shapesMatrix_1.ShapesMatrixEntries.SelectMany(shapesMatrixEntry_0 => shapesMatrixEntry_0.CommonDrawObjs.Select(idrawObject_0 => new Edge(idrawObject_0)))];
-            CloseShapeTool[] boundaries = [.. shapesMatrix_1.Holes.Union([shapesMatrix_1.OuterCloseshape]).Union(shapesMatrix_1.TempHoles)];
+            CloseShapeTool[] boundaries = [.. shapesMatrix_1.Holes.Union([outerCloseshape]).Union(shapesMatrix_1.TempHoles)];
             CloseShapeTool[] holes = [.. shapesMatrix_1.Holes.Union(shapesMatrix_1.TempHoles)];
             int num = 0;
             do
@@ -1153,15 +1163,15 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     break;
                 }
-                if (!shapesMatrix_1.OuterCloseshape.IsPointOn(edge_0.EndPoint, bool0: true)
-                    && !shapesMatrix_1.OuterCloseshape.IsPointOn(edge_0.StartPoint, bool0: true)
+                if (!outerCloseshape.IsPointOn(edge_0.EndPoint, bool0: true)
+                    && !outerCloseshape.IsPointOn(edge_0.StartPoint, bool0: true)
                     && !holes.Any(hole => hole.IsPointOn(edge_0.EndPoint, bool0: true) || hole.IsPointOn(edge_0.StartPoint, bool0: true)))
                 {
                     edge_0.IsAdded = true;
                     list = [.. source.Where(edge => !edge.IsAdded)];
                     continue;
                 }
-                if (shapesMatrix_1.OuterCloseshape.IsPointOn(edge_0.EndPoint, bool0: true) && !shapesMatrix_1.OuterCloseshape.IsPointOn(edge_0.StartPoint, bool0: true))
+                if (outerCloseshape.IsPointOn(edge_0.EndPoint, bool0: true) && !outerCloseshape.IsPointOn(edge_0.StartPoint, bool0: true))
                 {
                     edge_0.DrawObject.ShapeParam.ChangeParameterOrder();
                 }
@@ -1396,7 +1406,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
         {
             PointF location = camshapeTool_1.CurrentLocation.Location;
             double rotationAngle = camshapeTool_1.RotationAngle;
-            List<IDrawObject> list = Class2453.Smethod_0(camshapeTool_1.Data as string).Open(camshapeTool_1.Data as string);
+            string fileName = camshapeTool_1.Data as string ?? throw new UnreachableException("Data has no value.");
+            List<IDrawObject> list = Class2453.Smethod_0(fileName).Open(fileName);
             if (list.OfType<CAMShapeTool>().Any())
             {
                 camshapeTool_1 = list.OfType<CAMShapeTool>().First();

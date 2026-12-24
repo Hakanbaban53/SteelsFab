@@ -217,7 +217,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             _ = camshapeTool_4.Clone();
             _ = lineTool_3.LineParam.Length;
             _ = lineTool_4.LineParam.Length;
-            UnitPoint unitPoint2 = Method13(camshapeTool_0, lineTool_3, camshapeTool_1, lineTool_4, bool_3);
+            UnitPoint unitPoint2 = Method13(camshapeTool_3, lineTool_3, camshapeTool_4, lineTool_4, bool_3);
             camshapeTool_4.Move(unitPoint2);
             unitPoint_0 += unitPoint2;
             lineTool_4.OperationMode.Mode = CommonEnums.eOperationMode.CommoncutIgnore;

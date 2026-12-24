@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -8,6 +9,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class ShapesMatrix
     {
+        private List<IDrawObject>? commonCutObjects;
 
         [field: CompilerGenerated]
         public List<ShapesMatrixEntry> ShapesMatrixEntries
@@ -18,19 +20,16 @@ namespace SteelsCAM.CadCam.CAM.Commands
         }
 
         [field: CompilerGenerated]
-        public CloseShapeTool OuterCloseshape
+        public CloseShapeTool? OuterCloseshape
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
         }
 
-        [field: CompilerGenerated]
         public List<IDrawObject> CommonCutObjects
         {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
+            get => commonCutObjects ?? throw new UnreachableException("CommonCutObjects has no value."); set => commonCutObjects = value;
         }
 
         public IEnumerable<CloseShapeTool> InnerCloseShapes => ShapesMatrixEntries.SelectMany(shapesMatrixEntry_0 => shapesMatrixEntry_0.AssociatedCamShape.CAMShapeParam.ClosedShapeInnerObjects);
@@ -47,7 +46,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = string.Empty;
 
         [field: CompilerGenerated]
         public List<CloseShapeTool> Holes

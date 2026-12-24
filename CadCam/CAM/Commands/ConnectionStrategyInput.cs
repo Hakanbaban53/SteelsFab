@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Canvases;
@@ -12,6 +13,16 @@ namespace SteelsCAM.CadCam.CAM.Commands
         [CompilerGenerated]
         private UnitPoint unitPoint_1;
 
+        private CAMShapeTool? camShape1;
+
+        private CAMShapeTool? camShape2;
+
+        private ConnectingResult? connectingResult1;
+
+        private ConnectingResult? connectingResult2;
+
+        private CamCanvas? camCanvas;
+
         [field: CompilerGenerated]
         public int ConnectionIndex
         {
@@ -20,20 +31,14 @@ namespace SteelsCAM.CadCam.CAM.Commands
             set;
         }
 
-        [field: CompilerGenerated]
         public CAMShapeTool CamShape1
         {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
+            get => camShape1 ?? throw new UnreachableException("CamShape1 has no value."); set => camShape1 = value;
         }
 
-        [field: CompilerGenerated]
         public CAMShapeTool CamShape2
         {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
+            get => camShape2 ?? throw new UnreachableException("CamShape2 has no value."); set => camShape2 = value;
         }
 
         public UnitPoint Point1
@@ -50,20 +55,14 @@ namespace SteelsCAM.CadCam.CAM.Commands
             set => unitPoint_1 = value;
         }
 
-        [field: CompilerGenerated]
         public ConnectingResult ConnectingResult1
         {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
+            get => connectingResult1 ?? throw new UnreachableException("ConnectingResult1 has no value."); set => connectingResult1 = value;
         }
 
-        [field: CompilerGenerated]
         public ConnectingResult ConnectingResult2
         {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
+            get => connectingResult2 ?? throw new UnreachableException("ConnectingResult2 has no value."); set => connectingResult2 = value;
         }
 
         [field: CompilerGenerated]
@@ -74,12 +73,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
             set;
         }
 
-        [field: CompilerGenerated]
         public CamCanvas CamCanvas
         {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
+            get => camCanvas ?? throw new UnreachableException("CamCanvas has no value."); set => camCanvas = value;
         }
 
         [field: CompilerGenerated]
