@@ -49,7 +49,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private void Method_1()
         {
-            CamCanvas? camCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
             ShapeFinder.Class2134? class2134_0 = ShapeFinder.Smethod_3(MousePoint, camCanvas, null, LeadHelper.HasMicroJoint);
             if (class2134_0 == null)
             {

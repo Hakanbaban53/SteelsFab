@@ -230,7 +230,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     List<IDrawObject> drawingObjects = (closeShapeTool2 ?? throw new UnreachableException("closeShapeTool2 has no value.")).CloseShapeParam.DrawingObjects;
                     CloseShapeTool? topBevelCloseShape = closeShapeTool2.TopBevelCloseShape;
                     CloseShapeTool? bottomBevelCloseShape = closeShapeTool2.BottomBevelCloseShape;
-                    Method5(closeShapeTool);
+                    Method5(closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value."));
                     _ = (class2 ?? throw new UnreachableException("class2 has no value.")).Int32_0;
                     CAMShapeTool cAMShapeTool_ = class2.CAMShapeTool_0;
                     List<List<IDrawObject>> loops = LoopHelper.GetLoops(closeShapeTool);
@@ -353,13 +353,16 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             List<IDrawObject> list = [.. closedShapeOuterLayer.CloseShapeParam.DrawingObjects];
                             IDrawObject? idrawObject_2 = list.FirstOrDefault(drawObject3 => drawObject3.FamilyId == idrawObject_0.FamilyId);
                             IDrawObject? drawObject = list.FirstOrDefault(drawObject3 => drawObject3.FamilyId == idrawObject_1.FamilyId);
-                            IDrawObject? drawObject2 = ShapeHelper.Smethod65(idrawObject_2, list, bool_0: false);
                             list_1 = [];
-                            while (drawObject != drawObject2 && drawObject2 != null)
+                            if (idrawObject_2 != null)
                             {
-                                list_1.Add(drawObject2);
-                                _ = list.Remove(drawObject2);
-                                drawObject2 = ShapeHelper.Smethod65(idrawObject_2, list, bool_0: false);
+                                IDrawObject? drawObject2 = ShapeHelper.Smethod65(idrawObject_2, list, bool_0: false);
+                                while (drawObject != drawObject2 && drawObject2 != null)
+                                {
+                                    list_1.Add(drawObject2);
+                                    _ = list.Remove(drawObject2);
+                                    drawObject2 = ShapeHelper.Smethod65(idrawObject_2, list, bool_0: false);
+                                }
                             }
                         }
                     }

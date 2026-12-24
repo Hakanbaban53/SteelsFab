@@ -102,11 +102,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
             Method7(closeShapeTool_0);
             if (bool_5)
             {
-                Method7(closeShapeTool_0.TopBevelCloseShape);
+                Method7(closeShapeTool_0.TopBevelCloseShape ?? throw new UnreachableException("TopBevelCloseShape has no value."));
             }
             if (bool_6)
             {
-                Method7(closeShapeTool_0.BottomBevelCloseShape);
+                Method7(closeShapeTool_0.BottomBevelCloseShape ?? throw new UnreachableException("BottomBevelCloseShape has no value."));
             }
             bool flag = false;
             bool flag2 = false;
@@ -341,7 +341,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         else if (flag13)
                         {
                             flag11 = true;
-                            LoopHelper.Smethod39(item, closeShapeTool_10, item.Type);
+                            LoopHelper.Smethod39(item, closeShapeTool_10 ?? throw new UnreachableException("closeShapeTool_10 has no value."), item.Type);
                         }
                     }
                     LoopHelper.DeleteLoopCollectionFromParentLeadPoint(bevelCloseShapeLeadPoint);
@@ -361,7 +361,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         else if (flag14)
                         {
                             flag12 = true;
-                            LoopHelper.Smethod39(item2, closeShapeTool_11, item2.Type);
+                            LoopHelper.Smethod39(item2, closeShapeTool_11 ?? throw new UnreachableException("closeShapeTool_11 has no value."), item2.Type);
                         }
                     }
                     LoopHelper.DeleteLoopCollectionFromParentLeadPoint(bevelCloseShapeLeadPoint2);

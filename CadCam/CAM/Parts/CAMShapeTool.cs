@@ -822,7 +822,7 @@ namespace SteelsCAM.CadCam
             return CAMShapeParam.RequireClosedShapeOuterLayer().GetEnvelope();
         }
 
-        public UnitPoint GetPointOnShapeBorder(ICanvas icanvas0, UnitPoint unitPoint0, ref IDrawObject idrawObject0, ref double double0, bool bool0 = true)
+        public UnitPoint GetPointOnShapeBorder(ICanvas icanvas0, UnitPoint unitPoint0, ref IDrawObject? idrawObject0, ref double double0, bool bool0 = true)
         {
             ArgumentNullException.ThrowIfNull(icanvas0);
             CloseShapeTool outerLayer = CAMShapeParam.RequireClosedShapeOuterLayer();
