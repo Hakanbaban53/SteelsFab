@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
         private static readonly CultureInfo LabelCulture = CultureInfo.GetCultureInfo("en-US");
         private Layout previousLayout;
         private DrawingGroup? ticks;
-        private Geometry outline;
+        private Geometry? outline;
         private Color background;
         private Color foreground;
         private Color trackColor;
@@ -53,12 +53,12 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
             double origin = horizontal ? (translation.X / dpi) + size.Height : translation.Y / dpi;
             int major = scale == .01f ? 10000 : SheetRulerDrawing.MajorIntervalAtZoom(scale);
             Layout layout = new(size, origin, scale / dpi, major, background, foreground, fontSize);
-            if (ticks == null || previousLayout != layout)
+            if (ticks == null || outline == null || previousLayout != layout)
             {
                 outline = CreateOutline(size, horizontal);
                 ticks = new DrawingGroup();
                 using DrawingContext drawing = ticks.Open();
-                DrawRuler(drawing, layout, horizontal);
+                DrawRuler(drawing, layout, outline, horizontal);
                 previousLayout = layout;
             }
             ticks.Draw(context);
@@ -88,7 +88,7 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
             return geometry;
         }
 
-        private void DrawRuler(DrawingContext context, Layout layout, bool horizontal)
+        private void DrawRuler(DrawingContext context, Layout layout, Geometry outline, bool horizontal)
         {
             SolidColorBrush brush = new(layout.Foreground);
             context.DrawGeometry(new SolidColorBrush(layout.Background), new Pen(brush), outline);

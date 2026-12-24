@@ -1,6 +1,7 @@
 using RectangleF = System.Drawing.RectangleF;
 using Matrix3x2 = System.Numerics.Matrix3x2;
 using System;
+using System.Diagnostics;
 using Avalonia;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
@@ -12,14 +13,18 @@ namespace SteelsCAM.CadCam.Rendering
 {
     public class CanvasRenderTarget(bool screen = false)
     {
-        private DrawingContext frame;
+        private DrawingContext? frame;
+        private DisplayBrushes? displayBrush;
+
+        private DrawingContext Frame => frame ?? throw new UnreachableException("frame has no value.");
 
         internal bool UsesScreenColors { get; } = screen;
         internal PixelSize Size { get; private set; }
         internal bool IsReady => Size.Width > 0 && Size.Height > 0;
         internal float StrokeWidth => CanvasViewport.IsValidScale(Transform.M11) ? 1f / Transform.M11 : 1f;
         public Matrix3x2 Transform { get; set; } = Matrix3x2.Identity;
-        public DisplayBrushes DisplayBrush { get; private set; }
+        internal bool HasDisplayBrush => displayBrush != null;
+        public DisplayBrushes DisplayBrush => displayBrush ?? throw new UnreachableException("DisplayBrush has no value.");
 
         internal System.Numerics.Vector2 ToScreenPoint(double x, double y)
         {
@@ -33,7 +38,7 @@ namespace SteelsCAM.CadCam.Rendering
 
         public void InitializeDisplayBrushes(DisplayColors colors)
         {
-            DisplayBrush = new DisplayBrushes(colors);
+            displayBrush = new DisplayBrushes(colors);
         }
 
         internal void RenderFrame(RenderTargetBitmap target, Action draw)
@@ -44,7 +49,7 @@ namespace SteelsCAM.CadCam.Rendering
 
         internal void RenderFrame(DrawingContext context, Action draw)
         {
-            DrawingContext previous = frame;
+            DrawingContext? previous = frame;
             frame = context;
             try
             {
@@ -73,7 +78,7 @@ namespace SteelsCAM.CadCam.Rendering
 
         internal void Clear(Color color)
         {
-            frame.FillRectangle(DisplayBrush.DisplayColor.GetBrush(color), new Rect(Size.ToSize(1)));
+            Frame.FillRectangle(DisplayBrush.DisplayColor.GetBrush(color), new Rect(Size.ToSize(1)));
         }
 
         internal void DrawBitmap(Bitmap? bitmap, RectangleF rectangle, float opacity = 1f)
@@ -83,7 +88,7 @@ namespace SteelsCAM.CadCam.Rendering
                 return;
             }
 
-            DrawingContext context = frame;
+            DrawingContext context = Frame;
             using DrawingContext.PushedState transform = context.PushTransform(ViewTransform);
             using DrawingContext.PushedState blend = context.PushOpacity(opacity);
             context.DrawImage(bitmap, new Rect(rectangle.X, rectangle.Y, rectangle.Width, rectangle.Height));
@@ -125,14 +130,14 @@ namespace SteelsCAM.CadCam.Rendering
 
         internal void DrawMarker(AvaloniaGeometry geometry, Color color, bool fill, float x, float y)
         {
-            using DrawingContext.PushedState transform = frame.PushTransform(Matrix.CreateTranslation(x, y));
+            using DrawingContext.PushedState transform = Frame.PushTransform(Matrix.CreateTranslation(x, y));
             IBrush brush = DisplayBrush.DisplayColor.GetBrush(color);
-            frame.DrawGeometry(fill ? brush : null, new Pen(brush), geometry);
+            Frame.DrawGeometry(fill ? brush : null, new Pen(brush), geometry);
         }
 
         internal void DrawGrid()
         {
-            DisplayColors? colors = DisplayBrush?.DisplayColor;
+            DisplayColors? colors = displayBrush?.DisplayColor;
             if (colors == null || !colors.UsesScreenColors)
             {
                 return;
@@ -217,10 +222,10 @@ namespace SteelsCAM.CadCam.Rendering
                 return;
             }
 
-            using DrawingContext.PushedState renderOptions = frame.PushRenderOptions(new RenderOptions { EdgeMode = edgeMode });
-            using DrawingContext.PushedState blend = frame.PushOpacity(opacity);
-            using DrawingContext.PushedState transform = frame.PushTransform(view);
-            draw(frame);
+            using DrawingContext.PushedState renderOptions = Frame.PushRenderOptions(new RenderOptions { EdgeMode = edgeMode });
+            using DrawingContext.PushedState blend = Frame.PushOpacity(opacity);
+            using DrawingContext.PushedState transform = Frame.PushTransform(view);
+            draw(Frame);
         }
 
         private static double FirstGridLine(float origin, double interval)
