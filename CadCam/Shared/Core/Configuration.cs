@@ -872,7 +872,7 @@ namespace SteelsCAM.CadCam
                     List<NestingShape> list = [];
                     foreach (NestingShape lastNestingShape in configuration.LastNestingShapes)
                     {
-                        string shapeFilePath = lastNestingShape.ShapeFilePath;
+                        string? shapeFilePath = lastNestingShape.ShapeFilePath;
                         if (File.Exists(shapeFilePath))
                         {
                             list.Add(lastNestingShape);
@@ -917,7 +917,7 @@ namespace SteelsCAM.CadCam
                 string? directoryName = Path.GetDirectoryName(sheetStockDetails.SheetFilePath);
                 if (!string.IsNullOrEmpty(directoryName) && !string.Equals(text, directoryName, StringComparison.OrdinalIgnoreCase))
                 {
-                    string fileName = Path.GetFileName(sheetStockDetails.SheetFilePath);
+                    string? fileName = Path.GetFileName(sheetStockDetails.SheetFilePath);
                     if (!string.IsNullOrEmpty(fileName))
                     {
                         sheetStockDetails.SheetFilePath = Path.Combine(text, fileName);

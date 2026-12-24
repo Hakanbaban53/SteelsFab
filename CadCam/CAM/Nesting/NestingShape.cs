@@ -14,13 +14,13 @@ namespace SteelsCAM.CadCam
         private string? _shapeName;
 
         [ProtoMember(2)]
-        public string ShapeFilePath { get; set; }
+        public string? ShapeFilePath { get; set; }
 
         [ProtoMember(3)]
         public int Quantity { get; set; }
 
         [XmlElement("ShapeName")]
-        public string ShapeName
+        public string? ShapeName
         {
             get
             {
