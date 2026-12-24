@@ -354,7 +354,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(5 * Math.PI / 2, ShapeHelper.Smethod86(arc), 4);
             Assert.Equal(10, ShapeHelper.Smethod86(line));
             Assert.Equal(-1, ShapeHelper.Smethod86(null));
-            Assert.Throws<NotImplementedException>(() => ShapeHelper.Smethod87(line));
+            Assert.Equal(-1, ShapeHelper.Smethod87(line));
         }
 
         [Fact]

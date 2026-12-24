@@ -588,11 +588,11 @@ namespace SteelsCAM.CadCam
                 {
                     CommonEnums.DimensionType.Horizontal => Math.Abs(source.SecondReferencePoint.XWhole - source.FirstReferencePoint.XWhole),
                     CommonEnums.DimensionType.Vertical => Math.Abs(source.SecondReferencePoint.YWhole - source.FirstReferencePoint.YWhole),
-                    CommonEnums.DimensionType.Diagonal => throw new NotImplementedException(),
-                    CommonEnums.DimensionType.Align => throw new NotImplementedException(),
-                    CommonEnums.DimensionType.Angular => throw new NotImplementedException(),
-                    CommonEnums.DimensionType.Diameter => throw new NotImplementedException(),
-                    CommonEnums.DimensionType.Radius => throw new NotImplementedException(),
+                    CommonEnums.DimensionType.Diagonal
+                        or CommonEnums.DimensionType.Align
+                        or CommonEnums.DimensionType.Angular
+                        or CommonEnums.DimensionType.Diameter
+                        or CommonEnums.DimensionType.Radius => PointHelper.Distance(source.FirstReferencePoint, source.SecondReferencePoint),
                     _ => PointHelper.Distance(source.FirstReferencePoint, source.SecondReferencePoint)
                 };
                 TextParameter parameter = label.TextParam;

@@ -1,3 +1,4 @@
+using System.Runtime.Serialization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,11 +10,18 @@ namespace SteelsCAM.CadCam.UndoRedo
     [ProtoContract(SkipConstructor = true)]
     public class UndoRedoAddErrorTool(ICanvasLayer icanvasLayer0, IEnumerable<IDrawObject> ienumerable0) : IUndoRedoBase
     {
+        // Empty lists are not stored, and loading skips the field initializers.
+        [OnDeserialized]
+        private void RestoreEmptyLists(StreamingContext context)
+        {
+            _ErrorTools ??= [];
+        }
+
         [ProtoMember(1, AsReference = true)]
         private readonly List<string> _ErrorToolIds = [.. ienumerable0.Select(idrawObject_0 => idrawObject_0.Id)];
 
         [ProtoMember(2, AsReference = true)]
-        private readonly List<IDrawObject> _ErrorTools = [];
+        private List<IDrawObject> _ErrorTools = [];
 
         [ProtoMember(3, AsReference = true)]
         private readonly ICanvasLayer _CanvasLayer = icanvasLayer0;

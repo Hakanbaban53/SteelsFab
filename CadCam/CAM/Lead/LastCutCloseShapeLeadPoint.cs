@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.CAM.Nesting;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -45,6 +46,37 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public List<List<IDrawObject>> SideLeadPointsObjectsCollection { get; private set; }
 
         public List<List<IDrawObject>> BottomLeadPointsObjectsCollection { get; private set; }
+
+        [NonSerialized]
+        [ProtoMember(5, AsReference = true)]
+        private List<NestedList<IDrawObject>>? storedTopContours;
+
+        [NonSerialized]
+        [ProtoMember(6, AsReference = true)]
+        private List<NestedList<IDrawObject>>? storedSideContours;
+
+        [NonSerialized]
+        [ProtoMember(7, AsReference = true)]
+        private List<NestedList<IDrawObject>>? storedBottomContours;
+
+        [ProtoBeforeSerialization]
+        private void CaptureContours()
+        {
+            storedTopContours = TopLeadPointsObjectsCollection?.Select(contour => new NestedList<IDrawObject>(contour)).ToList();
+            storedSideContours = SideLeadPointsObjectsCollection?.Select(contour => new NestedList<IDrawObject>(contour)).ToList();
+            storedBottomContours = BottomLeadPointsObjectsCollection?.Select(contour => new NestedList<IDrawObject>(contour)).ToList();
+        }
+
+        [ProtoAfterDeserialization]
+        private void RestoreContours()
+        {
+            TopLeadPointsObjectsCollection = storedTopContours?.ConvertAll(contour => contour.List ?? []) ?? [];
+            storedTopContours = null;
+            SideLeadPointsObjectsCollection = storedSideContours?.ConvertAll(contour => contour.List ?? []) ?? [];
+            storedSideContours = null;
+            BottomLeadPointsObjectsCollection = storedBottomContours?.ConvertAll(contour => contour.List ?? []) ?? [];
+            storedBottomContours = null;
+        }
 
         public LastCutCloseShapeLeadPoint()
         {

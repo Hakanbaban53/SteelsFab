@@ -200,11 +200,11 @@ namespace SteelsCAM.CadCam
                 {
                     OperationMode.Marking => colors.MarkingColor,
                     OperationMode.OpenShape => colors.OpenShapeColor,
-                    OperationMode.Cutting => throw new NotImplementedException(),
-                    OperationMode.Loop => throw new NotImplementedException(),
-                    OperationMode.MicroJoint => throw new NotImplementedException(),
-                    OperationMode.CommonCutConsider => throw new NotImplementedException(),
-                    OperationMode.CommoncutIgnore => throw new NotImplementedException(),
+                    OperationMode.Cutting
+                        or OperationMode.Loop
+                        or OperationMode.MicroJoint
+                        or OperationMode.CommonCutConsider
+                        or OperationMode.CommoncutIgnore => colors.DrawingColor,
                     _ => colors.DrawingColor
                 };
                 target.DrawAvaloniaLayer(bounds, context => context.DrawGeometry(colors.GetBrush(color), null, point),
@@ -223,11 +223,11 @@ namespace SteelsCAM.CadCam
                 {
                     OperationMode.Marking => colors.MarkingColor,
                     OperationMode.OpenShape => colors.OpenShapeColor,
-                    OperationMode.Cutting => throw new NotImplementedException(),
-                    OperationMode.Loop => throw new NotImplementedException(),
-                    OperationMode.MicroJoint => throw new NotImplementedException(),
-                    OperationMode.CommonCutConsider => throw new NotImplementedException(),
-                    OperationMode.CommoncutIgnore => throw new NotImplementedException(),
+                    OperationMode.Cutting
+                        or OperationMode.Loop
+                        or OperationMode.MicroJoint
+                        or OperationMode.CommonCutConsider
+                        or OperationMode.CommoncutIgnore => colors.DrawingColor,
                     _ => colors.DrawingColor
                 }
             };

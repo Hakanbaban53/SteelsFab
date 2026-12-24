@@ -325,7 +325,7 @@ namespace SteelsCAM.Pipe
                 ConnectionTemplate.Radial => "RadialConnection",
                 ConnectionTemplate.Axial => "AxialConnection",
                 ConnectionTemplate.Plane => "PlaneConnection",
-                ConnectionTemplate.Expert => throw new NotImplementedException(),
+                ConnectionTemplate.Expert => "ExpertConnection",
                 _ => "ExpertConnection"
             });
         }

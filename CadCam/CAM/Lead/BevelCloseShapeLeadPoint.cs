@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.CAM.Nesting;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
@@ -25,6 +26,23 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public List<BevelLeadPoint> BevelLeadPoints { get; private set; }
 
         public List<List<IDrawObject>> LeadPointsObjectsCollection { get; private set; }
+
+        [NonSerialized]
+        [ProtoMember(3, AsReference = true)]
+        private List<NestedList<IDrawObject>>? storedContours;
+
+        [ProtoBeforeSerialization]
+        private void CaptureContours()
+        {
+            storedContours = LeadPointsObjectsCollection?.Select(contour => new NestedList<IDrawObject>(contour)).ToList();
+        }
+
+        [ProtoAfterDeserialization]
+        private void RestoreContours()
+        {
+            LeadPointsObjectsCollection = storedContours?.ConvertAll(contour => contour.List ?? []) ?? [];
+            storedContours = null;
+        }
 
         private static BevelCloseShapeLeadPoint? MOldLeadPoint { get; set; }
 

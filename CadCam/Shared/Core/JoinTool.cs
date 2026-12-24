@@ -1,3 +1,4 @@
+using System.Runtime.Serialization;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
@@ -15,6 +16,14 @@ namespace SteelsCAM.CadCam
     [Serializable]
     public partial class JoinTool : IDrawObject
     {
+        // Empty lists are not stored, and loading skips the field initializers.
+        [OnDeserialized]
+        private void RestoreEmptyLists(StreamingContext context)
+        {
+            mPolylinePoints ??= [];
+            _mPolylinePointsAll ??= [];
+        }
+
         [NonSerialized]
         private RectangleF mBoundingBox = RectangleF.Null;
 

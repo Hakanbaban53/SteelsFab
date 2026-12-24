@@ -1,3 +1,4 @@
+using System.Runtime.Serialization;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -12,8 +13,15 @@ namespace SteelsCAM.CadCam
     [ProtoContract(SkipConstructor = true)]
     public class RadiusSlotParameter : IShapeParameter
     {
+        // Empty lists are not stored, and loading skips the field initializers.
+        [OnDeserialized]
+        private void RestoreEmptyLists(StreamingContext context)
+        {
+            mDrawingObjects ??= [];
+        }
+
         [ProtoMember(6, AsReference = true)]
-        private readonly List<IDrawObject> mDrawingObjects = [];
+        private List<IDrawObject> mDrawingObjects = [];
 
         [ProtoMember(1)]
         public UnitPoint CenterPoint { get; set; }

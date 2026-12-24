@@ -1601,6 +1601,20 @@ namespace SteelsCAM.CadCam
             mZoomFactor = 20;
         }
 
+        [OnDeserialized]
+        private void OnDeserialized(StreamingContext context)
+        {
+            mPipeSegmentLength = (mPipeSegmentLength == 0.0) ? (2.0 * CommonConstants.MMScan) : mPipeSegmentLength;
+            foreach (NestingShape shape in LastNestingShapes ?? [])
+            {
+                shape.Notes ??= new CAM.Parts.ExtraInfo { Note = string.Empty, Note1 = string.Empty };
+            }
+            if (defaultSaveFileTypeExtension == CommonEnums.FileExtension.DXF)
+            {
+                defaultSaveFileTypeExtension = CommonEnums.FileExtension.ESSIPDF;
+            }
+        }
+
         private void SetLeadCuttingOffset(double cuttingOffset)
         {
             mLeadCuttingOffset = cuttingOffset.EqualsInPrecision4(0.0)

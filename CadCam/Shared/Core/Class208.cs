@@ -381,43 +381,43 @@ internal class Class208
                 CommonEnums.eShape.Arc3 => ((Arc3Parameter)idrawObject_0.ShapeParam).Radius,
                 CommonEnums.eShape.Circle => ((CircleParameter)idrawObject_0.ShapeParam).Radius,
                 CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 => ((ArcParameter)idrawObject_0.ShapeParam).Radius,
-                CommonEnums.eShape.Line => throw new NotImplementedException(),
-                CommonEnums.eShape.Rectangle => throw new NotImplementedException(),
-                CommonEnums.eShape.Ellipse => throw new NotImplementedException(),
-                CommonEnums.eShape.PolyLine => throw new NotImplementedException(),
-                CommonEnums.eShape.Polygon => throw new NotImplementedException(),
-                CommonEnums.eShape.Text => throw new NotImplementedException(),
-                CommonEnums.eShape.ClosedShape => throw new NotImplementedException(),
-                CommonEnums.eShape.LeadInLeadOut => throw new NotImplementedException(),
-                CommonEnums.eShape.CAMShape => throw new NotImplementedException(),
-                CommonEnums.eShape.CuttingTool => throw new NotImplementedException(),
-                CommonEnums.eShape.BezierCurve => throw new NotImplementedException(),
-                CommonEnums.eShape.PolyBezierCurve => throw new NotImplementedException(),
-                CommonEnums.eShape.Remnant => throw new NotImplementedException(),
-                CommonEnums.eShape.Dimension => throw new NotImplementedException(),
-                CommonEnums.eShape.Insert => throw new NotImplementedException(),
-                CommonEnums.eShape.Spline => throw new NotImplementedException(),
-                CommonEnums.eShape.MText => throw new NotImplementedException(),
-                CommonEnums.eShape.RectangleUsingHeightWidth => throw new NotImplementedException(),
-                CommonEnums.eShape.RectangleUsingStartPointEndPoint => throw new NotImplementedException(),
-                CommonEnums.eShape.LineUsingInputDialog => throw new NotImplementedException(),
-                CommonEnums.eShape.CircleUsingInputDialog => throw new NotImplementedException(),
-                CommonEnums.eShape.PolygonUsingInputDialog => throw new NotImplementedException(),
-                CommonEnums.eShape.EllipseUsingInputDialog => throw new NotImplementedException(),
-                CommonEnums.eShape.ErrorTool => throw new NotImplementedException(),
-                CommonEnums.eShape.Point => throw new NotImplementedException(),
-                CommonEnums.eShape.Oval => throw new NotImplementedException(),
-                CommonEnums.eShape.RadiusSlot => throw new NotImplementedException(),
-                CommonEnums.eShape.CommonCutGuide => throw new NotImplementedException(),
-                CommonEnums.eShape.CommonCutLeadGuide => throw new NotImplementedException(),
-                CommonEnums.eShape.CommonCutLeadDirectionGuide => throw new NotImplementedException(),
-                CommonEnums.eShape.JoinTool => throw new NotImplementedException(),
-                CommonEnums.eShape.Square => throw new NotImplementedException(),
-                CommonEnums.eShape.EquilateralTriangle => throw new NotImplementedException(),
-                CommonEnums.eShape.Triangle => throw new NotImplementedException(),
-                CommonEnums.eShape.IrregularShape => throw new NotImplementedException(),
-                CommonEnums.eShape.Image => throw new NotImplementedException(),
-                CommonEnums.eShape.TextMark => throw new NotImplementedException(),
+                CommonEnums.eShape.Line
+                    or CommonEnums.eShape.Rectangle
+                    or CommonEnums.eShape.Ellipse
+                    or CommonEnums.eShape.PolyLine
+                    or CommonEnums.eShape.Polygon
+                    or CommonEnums.eShape.Text
+                    or CommonEnums.eShape.ClosedShape
+                    or CommonEnums.eShape.LeadInLeadOut
+                    or CommonEnums.eShape.CAMShape
+                    or CommonEnums.eShape.CuttingTool
+                    or CommonEnums.eShape.BezierCurve
+                    or CommonEnums.eShape.PolyBezierCurve
+                    or CommonEnums.eShape.Remnant
+                    or CommonEnums.eShape.Dimension
+                    or CommonEnums.eShape.Insert
+                    or CommonEnums.eShape.Spline
+                    or CommonEnums.eShape.MText
+                    or CommonEnums.eShape.RectangleUsingHeightWidth
+                    or CommonEnums.eShape.RectangleUsingStartPointEndPoint
+                    or CommonEnums.eShape.LineUsingInputDialog
+                    or CommonEnums.eShape.CircleUsingInputDialog
+                    or CommonEnums.eShape.PolygonUsingInputDialog
+                    or CommonEnums.eShape.EllipseUsingInputDialog
+                    or CommonEnums.eShape.ErrorTool
+                    or CommonEnums.eShape.Point
+                    or CommonEnums.eShape.Oval
+                    or CommonEnums.eShape.RadiusSlot
+                    or CommonEnums.eShape.CommonCutGuide
+                    or CommonEnums.eShape.CommonCutLeadGuide
+                    or CommonEnums.eShape.CommonCutLeadDirectionGuide
+                    or CommonEnums.eShape.JoinTool
+                    or CommonEnums.eShape.Square
+                    or CommonEnums.eShape.EquilateralTriangle
+                    or CommonEnums.eShape.Triangle
+                    or CommonEnums.eShape.IrregularShape
+                    or CommonEnums.eShape.Image
+                    or CommonEnums.eShape.TextMark => 0.0,
                 _ => 0.0,
             };
     }

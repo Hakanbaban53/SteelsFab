@@ -52,7 +52,7 @@ namespace SteelsCAM.Pipe
                 {
                     PipeConnection.Template.Radial => 4,
                     PipeConnection.Template.Plane or PipeConnection.Template.Expert => -15,
-                    PipeConnection.Template.Axial => throw new NotImplementedException(),
+                    PipeConnection.Template.Axial => 6,
                     _ => 6
                 };
                 camera = PipeCatalogArt.Camera(elevation, radial ? 0 : 10);

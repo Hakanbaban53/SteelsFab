@@ -1,3 +1,4 @@
+using System.Runtime.Serialization;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -13,6 +14,13 @@ namespace SteelsCAM.CadCam
     [ProtoContract(SkipConstructor = true)]
     public class OvalParameter : IShapeParameter
     {
+        // Empty lists are not stored, and loading skips the field initializers.
+        [OnDeserialized]
+        private void RestoreEmptyLists(StreamingContext context)
+        {
+            mDrawingObjects ??= [];
+        }
+
         [ProtoMember(1)]
         private UnitPoint mStartPoint = UnitPoint.Empty;
 
@@ -26,7 +34,7 @@ namespace SteelsCAM.CadCam
         private double mAngle;
 
         [ProtoMember(5, AsReference = true, IsRequired = true)]
-        private readonly List<IDrawObject> mDrawingObjects = [];
+        private List<IDrawObject> mDrawingObjects = [];
 
         public double Height
         {

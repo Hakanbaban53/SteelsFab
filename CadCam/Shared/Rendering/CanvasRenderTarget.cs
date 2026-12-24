@@ -103,21 +103,21 @@ namespace SteelsCAM.CadCam.Rendering
             {
                 SnapPointType.OriginSnapPoint => colors.OriginPointColor,
                 SnapPointType.AcquiredSnapPoint => colors.AcquiredSnapPointColor,
-                SnapPointType.GridSnapPoint => throw new NotImplementedException(),
-                SnapPointType.CenterSnapPoint => throw new NotImplementedException(),
-                SnapPointType.DivisionSnapPoint => throw new NotImplementedException(),
-                SnapPointType.FromSnapPoint => throw new NotImplementedException(),
-                SnapPointType.IntersectSnapPoint => throw new NotImplementedException(),
-                SnapPointType.InsertionSnapPoint => throw new NotImplementedException(),
-                SnapPointType.MidPointSnapPoint => throw new NotImplementedException(),
-                SnapPointType.NearestSnapPoint => throw new NotImplementedException(),
-                SnapPointType.NodeSnapPoint => throw new NotImplementedException(),
-                SnapPointType.PerpendicularSnapPoint => throw new NotImplementedException(),
-                SnapPointType.QuadrantSnapPoint => throw new NotImplementedException(),
-                SnapPointType.TangentSnapPoint => throw new NotImplementedException(),
-                SnapPointType.VertexSnapPoint => throw new NotImplementedException(),
-                SnapPointType.TemporaryTrackSnapPoint => throw new NotImplementedException(),
-                SnapPointType.ExtensionSnapPoint => throw new NotImplementedException(),
+                SnapPointType.GridSnapPoint
+                    or SnapPointType.CenterSnapPoint
+                    or SnapPointType.DivisionSnapPoint
+                    or SnapPointType.FromSnapPoint
+                    or SnapPointType.IntersectSnapPoint
+                    or SnapPointType.InsertionSnapPoint
+                    or SnapPointType.MidPointSnapPoint
+                    or SnapPointType.NearestSnapPoint
+                    or SnapPointType.NodeSnapPoint
+                    or SnapPointType.PerpendicularSnapPoint
+                    or SnapPointType.QuadrantSnapPoint
+                    or SnapPointType.TangentSnapPoint
+                    or SnapPointType.VertexSnapPoint
+                    or SnapPointType.TemporaryTrackSnapPoint
+                    or SnapPointType.ExtensionSnapPoint => colors.SnapPointColor,
                 _ => colors.SnapPointColor,
             };
             DrawMarker(geometry, color, CanvasMarkerGeometry.IsSnapPointFilled(type), x, y);

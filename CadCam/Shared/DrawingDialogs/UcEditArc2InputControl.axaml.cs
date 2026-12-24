@@ -38,12 +38,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 CommandEnums.CommandStatusExtended.Step2 => txtLength.Focus(),
                 CommandEnums.CommandStatusExtended.Step3 => txtRadius.Focus(),
-                CommandEnums.CommandStatusExtended.None => throw new NotImplementedException(),
-                CommandEnums.CommandStatusExtended.Select => throw new NotImplementedException(),
-                CommandEnums.CommandStatusExtended.OperationFailed => throw new NotImplementedException(),
-                CommandEnums.CommandStatusExtended.EditProperty => throw new NotImplementedException(),
-                CommandEnums.CommandStatusExtended.Step1 => throw new NotImplementedException(),
-                CommandEnums.CommandStatusExtended.Step4 => throw new NotImplementedException(),
+                CommandEnums.CommandStatusExtended.None
+                    or CommandEnums.CommandStatusExtended.Select
+                    or CommandEnums.CommandStatusExtended.OperationFailed
+                    or CommandEnums.CommandStatusExtended.EditProperty
+                    or CommandEnums.CommandStatusExtended.Step1
+                    or CommandEnums.CommandStatusExtended.Step4 => txtStartPointX.Focus(),
                 _ => txtStartPointX.Focus(),
             };
         }

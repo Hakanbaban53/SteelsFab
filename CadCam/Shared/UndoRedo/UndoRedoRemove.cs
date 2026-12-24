@@ -1,3 +1,4 @@
+using System.Runtime.Serialization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,11 +11,18 @@ namespace SteelsCAM.CadCam.UndoRedo
     [ProtoContract(SkipConstructor = true)]
     public class UndoRedoRemove : IUndoRedoBase
     {
+        // Empty lists are not stored, and loading skips the field initializers.
+        [OnDeserialized]
+        private void RestoreEmptyLists(StreamingContext context)
+        {
+            _leadObjs ??= [];
+        }
+
         [ProtoMember(1)]
         private readonly Dictionary<ICanvasLayer, List<IDrawObject>> _drawObjs = [];
 
         [ProtoMember(2, AsReference = true)]
-        private readonly List<UndoRedoLeadPoint> _leadObjs = [];
+        private List<UndoRedoLeadPoint> _leadObjs = [];
 
         public UndoRedoRemove(ICanvasLayer icanvasLayer0, List<IDrawObject> list0)
         {

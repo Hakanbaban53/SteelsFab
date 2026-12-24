@@ -321,14 +321,14 @@ namespace SteelsCAM.CadCam.Rendering
                 PointerUpdateKind.LeftButtonPressed => MouseButton.Left,
                 PointerUpdateKind.MiddleButtonPressed => MouseButton.Middle,
                 PointerUpdateKind.RightButtonPressed => MouseButton.Right,
-                PointerUpdateKind.XButton1Pressed => throw new NotImplementedException(),
-                PointerUpdateKind.XButton2Pressed => throw new NotImplementedException(),
-                PointerUpdateKind.LeftButtonReleased => throw new NotImplementedException(),
-                PointerUpdateKind.MiddleButtonReleased => throw new NotImplementedException(),
-                PointerUpdateKind.RightButtonReleased => throw new NotImplementedException(),
-                PointerUpdateKind.XButton1Released => throw new NotImplementedException(),
-                PointerUpdateKind.XButton2Released => throw new NotImplementedException(),
-                PointerUpdateKind.Other => throw new NotImplementedException(),
+                PointerUpdateKind.XButton1Pressed
+                    or PointerUpdateKind.XButton2Pressed
+                    or PointerUpdateKind.LeftButtonReleased
+                    or PointerUpdateKind.MiddleButtonReleased
+                    or PointerUpdateKind.RightButtonReleased
+                    or PointerUpdateKind.XButton1Released
+                    or PointerUpdateKind.XButton2Released
+                    or PointerUpdateKind.Other => MouseButton.None,
                 _ => MouseButton.None,
             };
             PointerPressedEventArgs? previous = CurrentPointerPress;
@@ -385,14 +385,14 @@ namespace SteelsCAM.CadCam.Rendering
                 PointerUpdateKind.LeftButtonReleased => MouseButton.Left,
                 PointerUpdateKind.MiddleButtonReleased => MouseButton.Middle,
                 PointerUpdateKind.RightButtonReleased => MouseButton.Right,
-                PointerUpdateKind.LeftButtonPressed => throw new NotImplementedException(),
-                PointerUpdateKind.MiddleButtonPressed => throw new NotImplementedException(),
-                PointerUpdateKind.RightButtonPressed => throw new NotImplementedException(),
-                PointerUpdateKind.XButton1Pressed => throw new NotImplementedException(),
-                PointerUpdateKind.XButton2Pressed => throw new NotImplementedException(),
-                PointerUpdateKind.XButton1Released => throw new NotImplementedException(),
-                PointerUpdateKind.XButton2Released => throw new NotImplementedException(),
-                PointerUpdateKind.Other => throw new NotImplementedException(),
+                PointerUpdateKind.LeftButtonPressed
+                    or PointerUpdateKind.MiddleButtonPressed
+                    or PointerUpdateKind.RightButtonPressed
+                    or PointerUpdateKind.XButton1Pressed
+                    or PointerUpdateKind.XButton2Pressed
+                    or PointerUpdateKind.XButton1Released
+                    or PointerUpdateKind.XButton2Released
+                    or PointerUpdateKind.Other => MouseButton.None,
                 _ => MouseButton.None,
             };
             if (ReleasePointer(GetPointer(e), button, () =>
@@ -696,8 +696,8 @@ namespace SteelsCAM.CadCam.Rendering
                 CommonEnums.CursorType.Move => new Cursor(StandardCursorType.SizeAll),
                 CommonEnums.CursorType.Hand => new Cursor(StandardCursorType.Hand),
                 CommonEnums.CursorType.Rotate => LoadCursor("Rotate32x32.png", new PixelPoint(16, 16)),
-                CommonEnums.CursorType.HourGlass => throw new NotImplementedException(),
-                CommonEnums.CursorType.DefaultArrow => throw new NotImplementedException(),
+                CommonEnums.CursorType.HourGlass
+                    or CommonEnums.CursorType.DefaultArrow => new Cursor(StandardCursorType.Arrow),
                 _ => new Cursor(StandardCursorType.Arrow),
             };
             Cursor? previous = canvasCursor;

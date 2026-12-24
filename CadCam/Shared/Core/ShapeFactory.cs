@@ -133,29 +133,29 @@ namespace SteelsCAM.CadCam
                 CommonEnums.eShape.Point => CreateShape(eShape_0, new PointParameter(unitPoint_0)),
                 CommonEnums.eShape.Oval => CreateShape(eShape_0, new OvalParameter(unitPoint_0)),
                 CommonEnums.eShape.RadiusSlot => CreateShape(eShape_0, new RadiusSlotParameter(unitPoint_0)),
-                CommonEnums.eShape.ClosedShape => throw new NotImplementedException(),
-                CommonEnums.eShape.LeadInLeadOut => throw new NotImplementedException(),
-                CommonEnums.eShape.CAMShape => throw new NotImplementedException(),
-                CommonEnums.eShape.Dimension => throw new NotImplementedException(),
-                CommonEnums.eShape.Insert => throw new NotImplementedException(),
-                CommonEnums.eShape.MText => throw new NotImplementedException(),
-                CommonEnums.eShape.RectangleUsingHeightWidth => throw new NotImplementedException(),
-                CommonEnums.eShape.RectangleUsingStartPointEndPoint => throw new NotImplementedException(),
-                CommonEnums.eShape.LineUsingInputDialog => throw new NotImplementedException(),
-                CommonEnums.eShape.CircleUsingInputDialog => throw new NotImplementedException(),
-                CommonEnums.eShape.PolygonUsingInputDialog => throw new NotImplementedException(),
-                CommonEnums.eShape.EllipseUsingInputDialog => throw new NotImplementedException(),
-                CommonEnums.eShape.ErrorTool => throw new NotImplementedException(),
-                CommonEnums.eShape.CommonCutGuide => throw new NotImplementedException(),
-                CommonEnums.eShape.CommonCutLeadGuide => throw new NotImplementedException(),
-                CommonEnums.eShape.CommonCutLeadDirectionGuide => throw new NotImplementedException(),
-                CommonEnums.eShape.JoinTool => throw new NotImplementedException(),
-                CommonEnums.eShape.Square => throw new NotImplementedException(),
-                CommonEnums.eShape.EquilateralTriangle => throw new NotImplementedException(),
-                CommonEnums.eShape.Triangle => throw new NotImplementedException(),
-                CommonEnums.eShape.IrregularShape => throw new NotImplementedException(),
-                CommonEnums.eShape.Image => throw new NotImplementedException(),
-                CommonEnums.eShape.TextMark => throw new NotImplementedException(),
+                CommonEnums.eShape.ClosedShape
+                    or CommonEnums.eShape.LeadInLeadOut
+                    or CommonEnums.eShape.CAMShape
+                    or CommonEnums.eShape.Dimension
+                    or CommonEnums.eShape.Insert
+                    or CommonEnums.eShape.MText
+                    or CommonEnums.eShape.RectangleUsingHeightWidth
+                    or CommonEnums.eShape.RectangleUsingStartPointEndPoint
+                    or CommonEnums.eShape.LineUsingInputDialog
+                    or CommonEnums.eShape.CircleUsingInputDialog
+                    or CommonEnums.eShape.PolygonUsingInputDialog
+                    or CommonEnums.eShape.EllipseUsingInputDialog
+                    or CommonEnums.eShape.ErrorTool
+                    or CommonEnums.eShape.CommonCutGuide
+                    or CommonEnums.eShape.CommonCutLeadGuide
+                    or CommonEnums.eShape.CommonCutLeadDirectionGuide
+                    or CommonEnums.eShape.JoinTool
+                    or CommonEnums.eShape.Square
+                    or CommonEnums.eShape.EquilateralTriangle
+                    or CommonEnums.eShape.Triangle
+                    or CommonEnums.eShape.IrregularShape
+                    or CommonEnums.eShape.Image
+                    or CommonEnums.eShape.TextMark => throw new NotSupportedException("ShapeFactory: Invalid Shape Request.  Please add Shape in Factory."),
                 _ => throw new NotSupportedException("ShapeFactory: Invalid Shape Request.  Please add Shape in Factory."),
             };
         }

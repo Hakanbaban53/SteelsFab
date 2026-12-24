@@ -1,3 +1,4 @@
+using System.Runtime.Serialization;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -7,6 +8,13 @@ namespace SteelsCAM.CadCam
     [Serializable]
     public partial class CloseShapeParameter : IShapeParameter
     {
+        // Empty lists are not stored, and loading skips the field initializers.
+        [OnDeserialized]
+        private void RestoreEmptyLists(StreamingContext context)
+        {
+            mlstDrawingObjects ??= [];
+        }
+
         public Dictionary<int, string> OriginalDrawingObjectMapping
         {
             get => originalDrawingObjectMapping; set => originalDrawingObjectMapping = value;

@@ -1,3 +1,4 @@
+using System.Runtime.Serialization;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -9,6 +10,13 @@ namespace SteelsCAM.CadCam
     [TypeConverter(typeof(PropertyTypeConvertor))]
     public partial class PolyLineParameter : IShapeParameter
     {
+        // Empty lists are not stored, and loading skips the field initializers.
+        [OnDeserialized]
+        private void RestoreEmptyLists(StreamingContext context)
+        {
+            mlstPolyLinePoints ??= [];
+        }
+
         [Browsable(false)]
         [LocalizedDisplayName("PolylinePoints")]
         [LocCategory("PolylinePoints")]

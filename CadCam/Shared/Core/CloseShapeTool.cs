@@ -2922,6 +2922,7 @@ namespace SteelsCAM.CadCam
             mLinesCurvesList = [];
             mPolylinePoints = [];
             _mPolylinePointsAll = [];
+            mChildren ??= [];
             mBoundingBox = RectangleF.Null;
             mArea = double.PositiveInfinity;
             mCenter = UnitPoint.Null;

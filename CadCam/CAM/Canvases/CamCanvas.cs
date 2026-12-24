@@ -624,7 +624,7 @@ namespace SteelsCAM.CadCam.Canvases
                     PartSort.Size => nameof(IPartInfo.Part),
                     PartSort.Quantity => nameof(IPartInfo.TotalParts),
                     PartSort.RemainingQuantity => nameof(IPartInfo.RemainingParts),
-                    PartSort.Manual => throw new NotImplementedException(),
+                    PartSort.Manual => null,
                     _ => null
                 };
                 if (sortProperty != null && (string.IsNullOrEmpty(e.PropertyName) || e.PropertyName == sortProperty))

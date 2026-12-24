@@ -1,3 +1,4 @@
+using System.Runtime.Serialization;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -11,6 +12,13 @@ namespace SteelsCAM.CadCam
     [TypeConverter(typeof(PropertyTypeConvertor))]
     public class PolygonParameter : IShapeParameter
     {
+        // Empty lists are not stored, and loading skips the field initializers.
+        [OnDeserialized]
+        private void RestoreEmptyLists(StreamingContext context)
+        {
+            mlstPolygonPoints ??= [];
+        }
+
         [ProtoMember(1)]
         protected double mRadius;
 

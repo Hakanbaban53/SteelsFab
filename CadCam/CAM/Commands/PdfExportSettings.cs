@@ -13,6 +13,13 @@ namespace SteelsCAM.CadCam.Command
     [ProtoContract]
     public class PdfExportSettings
     {
+        // Empty lists are not stored, and loading skips the field initializers.
+        [OnDeserialized]
+        private void RestoreEmptyLists(StreamingContext context)
+        {
+            _partNotes ??= [];
+        }
+
         private const string DefaultNumbersFillColor = "#FF000000";
         [NonSerialized]
         private Dictionary<IPartInfo, string> _partNotes = [];

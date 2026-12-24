@@ -1,3 +1,4 @@
+using System.Runtime.Serialization;
 using SteelsCAM.Data;
 using System;
 using System.Collections.Generic;
@@ -19,6 +20,13 @@ namespace SteelsCAM.CadCam
     [Serializable]
     public abstract partial class IDrawObject
     {
+        // Empty lists are not stored, and loading skips the field initializers.
+        [OnDeserialized]
+        private void RestoreEmptyLists(StreamingContext context)
+        {
+            mlstParentObjects ??= [];
+        }
+
         [NonSerialized]
         private RTreeNode _RTreeNode;
 
@@ -119,11 +127,11 @@ namespace SteelsCAM.CadCam
             {
                 CommonEnums.eOperationMode.Cutting => ProductionRole.Cut,
                 CommonEnums.eOperationMode.Marking => ProductionRole.Marking,
-                CommonEnums.eOperationMode.OpenShape => throw new NotImplementedException(),
-                CommonEnums.eOperationMode.Loop => throw new NotImplementedException(),
-                CommonEnums.eOperationMode.MicroJoint => throw new NotImplementedException(),
-                CommonEnums.eOperationMode.CommonCutConsider => throw new NotImplementedException(),
-                CommonEnums.eOperationMode.CommoncutIgnore => throw new NotImplementedException(),
+                CommonEnums.eOperationMode.OpenShape
+                    or CommonEnums.eOperationMode.Loop
+                    or CommonEnums.eOperationMode.MicroJoint
+                    or CommonEnums.eOperationMode.CommonCutConsider
+                    or CommonEnums.eOperationMode.CommoncutIgnore => ProductionRole.Unspecified,
                 _ => ProductionRole.Unspecified
             }
             : ProductionRole;

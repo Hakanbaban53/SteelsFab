@@ -428,7 +428,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     BevelCuttingType.Top => closeShapeTool0.TopBevelCloseShape,
                     BevelCuttingType.Bottom => closeShapeTool0.BottomBevelCloseShape,
-                    BevelCuttingType.Side => throw new NotImplementedException(),
+                    BevelCuttingType.Side => null,
                     _ => null,
                 }
                 : null;
@@ -468,7 +468,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 BevelCuttingType.Top => Smethod3(list0),
                 BevelCuttingType.Bottom => Smethod4(list0),
-                BevelCuttingType.Side => throw new NotImplementedException(),
+                BevelCuttingType.Side => null,
                 _ => null,
             };
         }

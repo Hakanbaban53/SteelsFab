@@ -1,3 +1,4 @@
+using System.Runtime.Serialization;
 using System;
 using ProtoBuf;
 
@@ -7,6 +8,14 @@ namespace SteelsCAM.CadCam.CAM.Parts
     [ProtoContract]
     public class ExtraInfo
     {
+        // Empty text is not stored.
+        [OnDeserialized]
+        private void RestoreEmptyText(StreamingContext context)
+        {
+            Note ??= string.Empty;
+            Note1 ??= string.Empty;
+        }
+
         [ProtoMember(1)]
         public string Note { get; set; }
 

@@ -1,0 +1,25 @@
+using Avalonia.Headless;
+using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.DrawingDialogs;
+using System.Threading.Tasks;
+using Xunit;
+
+namespace SteelsCAM.Tests
+{
+    [Collection(nameof(DialogInteractionTests))]
+    public sealed class MessageIconTests
+    {
+        [Theory]
+        [InlineData(CommonEnums.MessageBoxIcon.None)]
+        [InlineData(CommonEnums.MessageBoxIcon.Information)]
+        public async Task PlainAndInformationMessagesOpen(CommonEnums.MessageBoxIcon icon)
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                _ = new FrmMessageBoxExtended("text", "title", CommonEnums.MessageBoxButtons.Ok, icon);
+                return true;
+            }, TestContext.Current.CancellationToken);
+        }
+    }
+}

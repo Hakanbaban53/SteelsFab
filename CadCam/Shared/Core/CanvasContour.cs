@@ -429,10 +429,10 @@ namespace SteelsCAM.CadCam
                 CommonEnums.eOperationMode.Cutting => cutting,
                 CommonEnums.eOperationMode.Marking => marking,
                 CommonEnums.eOperationMode.OpenShape => open,
-                CommonEnums.eOperationMode.Loop => throw new NotImplementedException(),
-                CommonEnums.eOperationMode.MicroJoint => throw new NotImplementedException(),
-                CommonEnums.eOperationMode.CommonCutConsider => throw new NotImplementedException(),
-                CommonEnums.eOperationMode.CommoncutIgnore => throw new NotImplementedException(),
+                CommonEnums.eOperationMode.Loop
+                    or CommonEnums.eOperationMode.MicroJoint
+                    or CommonEnums.eOperationMode.CommonCutConsider
+                    or CommonEnums.eOperationMode.CommoncutIgnore => null,
                 _ => null
             };
         }

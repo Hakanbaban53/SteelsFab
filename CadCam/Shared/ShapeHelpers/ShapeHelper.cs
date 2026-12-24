@@ -9324,7 +9324,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter curve } => ArcHelper.GetCurveLenght(curve),
                 { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line } => line.Length,
                 { ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter arc } => ArcHelper.GetArcLenght(arc),
-                not null when Enum.IsDefined(shape.ObjectType) => throw new NotImplementedException(),
+                not null when Enum.IsDefined(shape.ObjectType) => -1.0,
                 _ => -1.0
             };
         }
@@ -9337,7 +9337,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 { ObjectType: CommonEnums.eShape.Arc3, ShapeParam: Arc3Parameter arc } => arc.Radius,
                 { ObjectType: CommonEnums.eShape.Circle, ShapeParam: CircleParameter circle } => circle.Radius,
                 { ObjectType: CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2, ShapeParam: ArcParameter arc } => arc.Radius,
-                not null when Enum.IsDefined(shape.ObjectType) => throw new NotImplementedException(),
+                not null when Enum.IsDefined(shape.ObjectType) => -1.0,
                 _ => -1.0
             };
         }
@@ -9350,7 +9350,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 { ObjectType: CommonEnums.eShape.Arc3, ShapeParam: Arc3Parameter arc } => arc.CenterPoint,
                 { ObjectType: CommonEnums.eShape.Circle, ShapeParam: CircleParameter circle } => circle.CenterPoint,
                 { ObjectType: CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2, ShapeParam: ArcParameter arc } => arc.CenterPoint,
-                not null when Enum.IsDefined(shape.ObjectType) => throw new NotImplementedException(),
+                not null when Enum.IsDefined(shape.ObjectType) => UnitPoint.Empty,
                 _ => UnitPoint.Empty
             };
         }
