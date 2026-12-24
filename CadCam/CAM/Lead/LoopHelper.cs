@@ -1441,7 +1441,7 @@ namespace SteelsCAM.CadCam
 
         public static List<List<IDrawObject>> GetLoops(CloseShapeTool closeShapeTool0)
         {
-            return closeShapeTool0 == null ? null : GetLoops(closeShapeTool0.CloseShapeParam.DrawingObjects);
+            return GetLoops(closeShapeTool0.CloseShapeParam.DrawingObjects);
         }
 
         public static List<List<IDrawObject>> GetLoops(IReadOnlyList<IDrawObject> list0)

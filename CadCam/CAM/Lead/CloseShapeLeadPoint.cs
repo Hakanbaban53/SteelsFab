@@ -200,7 +200,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             }
                         case CommonEnums.eShape.Arc:
                             {
-                                ArcParameter? arcParameter = leadPoint_0.RequireLeadInObject().ShapeParam as ArcParameter;
+                                ArcParameter arcParameter = (ArcParameter)leadPoint_0.RequireLeadInObject().ShapeParam;
                                 double arcLenght = ArcHelper.GetArcLenght(arcParameter);
                                 double_2 = arcParameter.Radius;
                                 double_4 = arcLenght;
@@ -267,7 +267,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             }
                         case CommonEnums.eShape.Arc:
                             {
-                                ArcParameter? arcParameter2 = leadPoint_0.RequireLeadOutObject().ShapeParam as ArcParameter;
+                                ArcParameter arcParameter2 = (ArcParameter)leadPoint_0.RequireLeadOutObject().ShapeParam;
                                 double arcLenght2 = ArcHelper.GetArcLenght(arcParameter2);
                                 double_3 = arcParameter2.Radius;
                                 double_5 = arcLenght2;
@@ -1587,7 +1587,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     {
                                         flag17 = false;
                                     }
-                                    if (flag17)
+                                    if (flag17 && list3 != null)
                                     {
                                         leadPoint_0.DrawObjects.Clear();
                                         leadPoint_0.DrawObjects.AddRange(list3);

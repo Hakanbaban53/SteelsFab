@@ -67,8 +67,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CuttingDirection = (!isInnerCloseShape) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
             LeadCuttingDirection.SetDirection(CuttingDirection);
             OperationMode = CommonEnums.eOperationMode.Cutting;
-            targetCloseShape = newLeadPointInput0.TargetShape as CloseShapeTool;
-            isInnerCloseShape = !(targetCloseShape ?? throw new UnreachableException("targetCloseShape has no value.")).IsOuterShape;
+            targetCloseShape = newLeadPointInput0.TargetShape as CloseShapeTool ?? throw new UnreachableException("targetCloseShape has no value.");
+            isInnerCloseShape = !targetCloseShape.IsOuterShape;
             DrawObjects = targetCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
             IsOuterLead = !isInnerCloseShape;
             if (!Method5(newLeadPointInput0, this))
@@ -92,8 +92,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             Type = newLeadPointInput0.BevelType;
             CuttingDirection = (!isInnerCloseShape) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
             OperationMode = CommonEnums.eOperationMode.Cutting;
-            targetCloseShape = newLeadPointInput0.TargetShape as CloseShapeTool;
-            isInnerCloseShape = !(targetCloseShape ?? throw new UnreachableException("targetCloseShape has no value.")).IsOuterShape;
+            targetCloseShape = newLeadPointInput0.TargetShape as CloseShapeTool ?? throw new UnreachableException("targetCloseShape has no value.");
+            isInnerCloseShape = !targetCloseShape.IsOuterShape;
             DrawObjects = targetCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
             IsOuterLead = !isInnerCloseShape;
             if (leadPoint0 != null && leadPoint0.IsModified)
@@ -2166,7 +2166,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             int num = MLastCutCloseShapes.IndexOf(targetCloseShape);
             if (num == -1)
             {
-                num = MLastCutCloseShapes.IndexOf(MLastCutCloseShapes.FirstOrDefault(closeShapeTool_0 => closeShapeTool_0.FamilyId == targetCloseShape.FamilyId));
+                num = MLastCutCloseShapes.FindIndex(closeShapeTool_0 => closeShapeTool_0.FamilyId == targetCloseShape.FamilyId);
                 if (num == -1)
                 {
                     return null;
@@ -2190,7 +2190,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             int num = MLastCutCloseShapes.IndexOf(targetCloseShape);
             if (num == -1)
             {
-                num = MLastCutCloseShapes.IndexOf(MLastCutCloseShapes.FirstOrDefault(closeShapeTool_0 => closeShapeTool_0.FamilyId == targetCloseShape.FamilyId));
+                num = MLastCutCloseShapes.FindIndex(closeShapeTool_0 => closeShapeTool_0.FamilyId == targetCloseShape.FamilyId);
                 if (num == -1)
                 {
                     return null;

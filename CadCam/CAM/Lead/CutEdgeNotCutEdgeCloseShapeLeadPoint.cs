@@ -314,7 +314,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 if (cutEdgeNotCutEdgeLeadPoint_0 != null)
                 {
-                    cutEdgeNotCutEdgeCloseShapeLeadPoint_0.CutEdgeNotCutEdgeLeadPoints.Add(cutEdgeNotCutEdgeLeadPoint_0.Clone() as CutEdgeNotCutEdgeLeadPoint);
+                    cutEdgeNotCutEdgeCloseShapeLeadPoint_0.CutEdgeNotCutEdgeLeadPoints.Add((CutEdgeNotCutEdgeLeadPoint)cutEdgeNotCutEdgeLeadPoint_0.Clone());
                 }
             });
             return cutEdgeNotCutEdgeCloseShapeLeadPoint_0;

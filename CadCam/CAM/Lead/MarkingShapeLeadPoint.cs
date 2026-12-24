@@ -489,7 +489,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static void Method_12(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
-            EllipseTool? ellipseTool = idrawObject_0 as EllipseTool;
+            EllipseTool ellipseTool = (EllipseTool)idrawObject_0;
             double leadInRadius = 0.0;
             double num;
             leadPoint_0.LeadInRadius = leadInRadius;

@@ -466,7 +466,7 @@ namespace SteelsCAM.CadCam
             return bevelCutProcessType0 == BevelCutProcessType.OnePiercing;
         }
 
-        public static void UpdateParameterAsPerSide(this CloseShapeTool closeShapeTool0, List<IDrawObject> list0)
+        public static void UpdateParameterAsPerSide(this CloseShapeTool? closeShapeTool0, List<IDrawObject> list0)
         {
             try
             {

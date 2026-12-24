@@ -2411,7 +2411,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             if (leadPoint0 is LastCutEdgeLeadPoint)
             {
-                _ = ((CloseShapeTool)leadPoint0.OriginalDrawObject ?? throw new UnreachableException("OriginalDrawObject has no value.")).IsOuterShape;
+                _ = ((CloseShapeTool?)leadPoint0.OriginalDrawObject ?? throw new UnreachableException("OriginalDrawObject has no value.")).IsOuterShape;
                 UnitPoint unitPoint5 = leadPoint0.IsLiloPointOnShapeDifferent ? leadPoint0.LiPointOnShape : leadPoint0.LiloPointOnShape;
                 UnitPoint unitPoint6 = leadPoint0.IsLiloPointOnShapeDifferent ? leadPoint0.LoPointOnShape : leadPoint0.LiloPointOnShape;
                 if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
@@ -2854,7 +2854,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else if (leadPoint0 is MicroJointLeadPoint)
             {
-                bool isOuterShape = ((CloseShapeTool)leadPoint0.OriginalDrawObject ?? throw new UnreachableException("OriginalDrawObject has no value.")).IsOuterShape;
+                bool isOuterShape = ((CloseShapeTool?)leadPoint0.OriginalDrawObject ?? throw new UnreachableException("OriginalDrawObject has no value.")).IsOuterShape;
                 UnitPoint unitPoint9 = leadPoint0.IsLiloPointOnShapeDifferent ? leadPoint0.LiPointOnShape : leadPoint0.LiloPointOnShape;
                 UnitPoint unitPoint10 = leadPoint0.IsLiloPointOnShapeDifferent ? leadPoint0.LoPointOnShape : leadPoint0.LiloPointOnShape;
                 if (isOuterShape)
@@ -3806,7 +3806,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             if (leadPoint0 is LastCutEdgeLeadPoint)
             {
-                _ = ((CloseShapeTool)leadPoint0.OriginalDrawObject ?? throw new UnreachableException("OriginalDrawObject has no value.")).IsOuterShape;
+                _ = ((CloseShapeTool?)leadPoint0.OriginalDrawObject ?? throw new UnreachableException("OriginalDrawObject has no value.")).IsOuterShape;
                 UnitPoint unitPoint5 = leadPoint0.IsLiloPointOnShapeDifferent ? leadPoint0.LiPointOnShape : leadPoint0.LiloPointOnShape;
                 UnitPoint unitPoint6 = leadPoint0.IsLiloPointOnShapeDifferent ? leadPoint0.LoPointOnShape : leadPoint0.LiloPointOnShape;
                 if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
@@ -4249,7 +4249,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else if (leadPoint0 is MicroJointLeadPoint)
             {
-                bool isOuterShape = ((CloseShapeTool)leadPoint0.OriginalDrawObject ?? throw new UnreachableException("OriginalDrawObject has no value.")).IsOuterShape;
+                bool isOuterShape = ((CloseShapeTool?)leadPoint0.OriginalDrawObject ?? throw new UnreachableException("OriginalDrawObject has no value.")).IsOuterShape;
                 UnitPoint unitPoint9 = leadPoint0.IsLiloPointOnShapeDifferent ? leadPoint0.LiPointOnShape : leadPoint0.LiloPointOnShape;
                 UnitPoint unitPoint10 = leadPoint0.IsLiloPointOnShapeDifferent ? leadPoint0.LoPointOnShape : leadPoint0.LiloPointOnShape;
                 if (isOuterShape)

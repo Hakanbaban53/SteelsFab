@@ -1,4 +1,3 @@
-using SteelsCAM.CadCam.CAM.Nesting;
 using System;
 using System.Collections.Generic;
 using System.Linq;

@@ -4371,19 +4371,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return CommonEnums.LeadPointType.OpenShapeLeadPoint;
             }
-            if (leadPoint_0 is MicroJointCloseShapeLeadPoint)
-            {
-                return CommonEnums.LeadPointType.MicroJointCloseShapeLeadPoint;
-            }
-            if (leadPoint_0 is MicroJointLeadPoint)
-            {
-                return CommonEnums.LeadPointType.MicroJointLeadPoint;
-            }
-            if (leadPoint_0 is AutoCommonCutLeadPoint)
-            {
-                return CommonEnums.LeadPointType.AutoCommonCutLeadPoint;
-            }
-            return leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint
+            return leadPoint_0 is MicroJointCloseShapeLeadPoint
+                ? CommonEnums.LeadPointType.MicroJointCloseShapeLeadPoint
+                : leadPoint_0 is MicroJointLeadPoint
+                ? CommonEnums.LeadPointType.MicroJointLeadPoint
+                : leadPoint_0 is AutoCommonCutLeadPoint
+                ? CommonEnums.LeadPointType.AutoCommonCutLeadPoint
+                : leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint
                 ? CommonEnums.LeadPointType.AutoOrderedCommonCutCloseShapeLeadPoint
                 : leadPoint_0 is AutoOrderedCommonCutLeadPoint
                 ? CommonEnums.LeadPointType.AutoOrderedCommonCutLeadPoint
@@ -4793,9 +4787,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return idrawObject0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint && idrawObject0.ShapeParam.Bevel != null;
         }
 
-        internal static void Smethod98(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, CloseShapeTool closeShapeTool_0, CommonEnums.eOperationMode eOperationMode_0)
+        internal static void Smethod98(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, CloseShapeTool? closeShapeTool_0, CommonEnums.eOperationMode eOperationMode_0)
         {
-            if (!BevelShapeHelper.IsBevelAppliedOnEdges(bevelCloseShapeLeadPoint_0.OriginalSideCloseShape) && !BevelShapeHelper.IsBevelExistOnEdgesOnly(bevelCloseShapeLeadPoint_0.OriginalSideCloseShape, bevelCloseShapeLeadPoint_0.Type))
+            if (closeShapeTool_0 == null || (!BevelShapeHelper.IsBevelAppliedOnEdges(bevelCloseShapeLeadPoint_0.OriginalSideCloseShape) && !BevelShapeHelper.IsBevelExistOnEdgesOnly(bevelCloseShapeLeadPoint_0.OriginalSideCloseShape, bevelCloseShapeLeadPoint_0.Type)))
             {
                 return;
             }
@@ -5032,9 +5026,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return null;
         }
 
-        internal static List<List<IDrawObject>>? Smethod107(List<List<IDrawObject>> list_0)
+        internal static List<List<IDrawObject>> Smethod107(List<List<IDrawObject>> list_0)
         {
-            if (list_0 != null && list_0.Count != 0)
+            if (list_0.Count != 0)
             {
                 List<List<IDrawObject>> list_1 = [];
                 List<List<IDrawObject>> list_2 = [];
@@ -5050,7 +5044,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         list_0 = list_1;
                         return list_0;
                     }
-                    if (list_1.Count < list_2.Count && list_0 != null && list_0.Count > 0)
+                    if (list_1.Count < list_2.Count && list_0.Count > 0)
                     {
                         list_0.ForEach(item =>
                         {

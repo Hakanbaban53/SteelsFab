@@ -260,27 +260,17 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return [.. ienumerable0];
             }
-            List<CAMShapeTool> list;
+
             ArgumentNullException.ThrowIfNull(configuration0);
-            switch (configuration0.CuttingStrategy)
+            List<CAMShapeTool> list = configuration0.CuttingStrategy switch
             {
-                case CommonEnums.CuttingStrategy.Strategy1:
-                    list = Smethod6(ienumerable0, configuration0);
-                    break;
-                case CommonEnums.CuttingStrategy.Strategy2:
-                    list = Smethod8(ienumerable0, configuration0);
-                    break;
-                case CommonEnums.CuttingStrategy.Strategy3:
-                    list = Smethod10(ienumerable0, configuration0);
-                    break;
-                case CommonEnums.CuttingStrategy.Strategy4:
-                    list = Smethod12(ienumerable0, configuration0);
-                    break;
-                case CommonEnums.CuttingStrategy.Strategy5:
-                default:
-                    list = [.. ienumerable0];
-                    break;
-            }
+                CommonEnums.CuttingStrategy.Strategy1 => Smethod6(ienumerable0, configuration0),
+                CommonEnums.CuttingStrategy.Strategy2 => Smethod8(ienumerable0, configuration0),
+                CommonEnums.CuttingStrategy.Strategy3 => Smethod10(ienumerable0, configuration0),
+                CommonEnums.CuttingStrategy.Strategy4 => Smethod12(ienumerable0, configuration0),
+                CommonEnums.CuttingStrategy.Strategy5 => [.. ienumerable0],
+                _ => [.. ienumerable0],
+            };
             foreach (CAMShapeTool item in list.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Count > 0))
             {
                 List<CloseShapeTool> list2 = Smethod16(configuration0.InnerCuttingStrategy, configuration0.InnerXAxisDirection, configuration0.InnerYAxisDirection, item.CAMShapeParam.ClosedShapeInnerObjects);

@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         }
 
         public NestingShapeGroup(CAMShapeTool camshapeTool0, int int1)
-            {
+        {
             Shapes = [camshapeTool0];
             double_0 = Method0();
             PossibleQuantity = int1;

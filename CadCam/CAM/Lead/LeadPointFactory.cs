@@ -337,7 +337,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 return Smethod49(newLeadPointManuallyInput_1 =>
                 {
                     LeadPoint leadPoint = (!bool_0) ? new OuterCloseShapeLeadPoint(newLeadPointManuallyInput_1, double_0) : ((CloseShapeLeadPoint)new InnerCloseShapeLeadPoint(newLeadPointManuallyInput_1, double_0));
-                    leadPoint?.SetLeadObject();
+                    leadPoint.SetLeadObject();
                     return leadPoint;
                 }, newLeadPointManuallyInput_0);
             }
@@ -926,7 +926,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 return Smethod49(newLeadPointManuallyInput_1 =>
                 {
                     LeadPoint leadPoint = new MicroJointCloseShapeLeadPoint(newLeadPointManuallyInput_1, bool_0, double_0);
-                    leadPoint?.SetLeadObject();
+                    leadPoint.SetLeadObject();
                     return leadPoint;
                 }, newLeadPointManuallyInput_0);
             }
@@ -991,7 +991,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return func_19(gparam_0);
         }
 
-        private static LeadPoint? Smethod48<T>(Func<T, LeadPoint> func_19, T gparam_0) where T : LeadPointInput
+        private static LeadPoint? Smethod48<T>(Func<T, LeadPoint?> func_19, T gparam_0) where T : LeadPointInput
         {
             gparam_0.IsValid = null;
             if (!gparam_0.Validity.IsAllowedToContinue)
@@ -1002,7 +1002,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 newLeadPointInput.CanUseAlternativeLeadSettings = false;
             }
-            LeadPoint result;
+            LeadPoint? result;
             try
             {
                 result = func_19(gparam_0);
@@ -1030,14 +1030,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return result;
         }
 
-        private static LeadPoint? Smethod49<T>(Func<T, LeadPoint> func_19, T gparam_0) where T : NewLeadPointInput
+        private static LeadPoint? Smethod49<T>(Func<T, LeadPoint?> func_19, T gparam_0) where T : NewLeadPointInput
         {
             gparam_0.IsValid = null;
             if (!gparam_0.Validity.IsAllowedToContinue)
             {
                 return null;
             }
-            LeadPoint leadPoint;
+            LeadPoint? leadPoint;
             try
             {
                 gparam_0.CanUseAlternativeLeadSettings = false;
@@ -1088,14 +1088,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return leadPoint;
         }
 
-        private static LeadPoint? Smethod50<T>(Func<T, LeadPoint> func_19, T gparam_0) where T : LeadPointInput
+        private static LeadPoint? Smethod50<T>(Func<T, LeadPoint?> func_19, T gparam_0) where T : LeadPointInput
         {
             gparam_0.IsValid = null;
             if (!gparam_0.Validity.IsAllowedToContinue)
             {
                 return null;
             }
-            LeadPoint result;
+            LeadPoint? result;
             try
             {
                 gparam_0.Validity.IsCheckIntersectionWithOtherShapes = true;

@@ -362,7 +362,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             LeadCuttingDirection.SetDirection((LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CW) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW);
             IDrawObject idrawObject_1 = DrawObjects.First();
             IDrawObject idrawObject_2 = DrawObjects.Last();
-            bool flag = Method5(idrawObject_1, idrawObject_2, autoOrderedCommonCutLeadPoint);
+            bool flag = Method5(idrawObject_1, idrawObject_2, autoOrderedCommonCutLeadPoint ?? throw new UnreachableException("autoOrderedCommonCutLeadPoint has no value."));
             if ((leadPoint_0 ?? throw new UnreachableException("leadPoint_0 has no value.")).IsModified && closeShapeTool.OperationMode.Mode.Equals(CommonEnums.eOperationMode.OpenShape) && !flag)
             {
                 GetMovedSlicedCommonCutLeadPoint(newLeadPointInput_0, autoOrderedCommonCutLeadPoint, list_0);

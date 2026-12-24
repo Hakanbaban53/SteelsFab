@@ -607,7 +607,7 @@ namespace SteelsCAM.CadCam
                     if (list8 != null && list8.Count != 0)
                     {
                         List<List<IDrawObject>> list9 = list3;
-                        _ = (list9.RemoveAll(list10 => list10 == null || list10.Count == 0));
+                        _ = list9.RemoveAll(list10 => list10 == null || list10.Count == 0);
                         return new Tuple<List<List<IDrawObject>>, List<List<IDrawObject>>>(list8, list9);
                     }
                     return null;

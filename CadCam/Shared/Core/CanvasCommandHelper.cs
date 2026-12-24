@@ -1715,7 +1715,7 @@ namespace SteelsCAM.CadCam
         {
             RectangleF boundingRectangleIncludingBevel = RectangleHelper.GetBoundingRectangleIncludingBevel(list_9);
             RectangleF boundingRectangleIncludingBevel2 = RectangleHelper.GetBoundingRectangleIncludingBevel(ShadowCopyOfCAMShapes);
-            UnitPoint unitPoint_3 = new UnitPoint(boundingRectangleIncludingBevel2.Left - boundingRectangleIncludingBevel.Left, boundingRectangleIncludingBevel2.Top - boundingRectangleIncludingBevel.Top);
+            UnitPoint unitPoint_3 = new(boundingRectangleIncludingBevel2.Left - boundingRectangleIncludingBevel.Left, boundingRectangleIncludingBevel2.Top - boundingRectangleIncludingBevel.Top);
             UnitPoint unitPoint = unitPoint_3;
             UnitPoint result = new(0.0, 0.0);
             switch (int_0)

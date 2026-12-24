@@ -1,4 +1,3 @@
-using SteelsCAM.CadCam.CAM.Nesting;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
@@ -143,8 +142,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             BevelLeadPoints = [];
             LeadPointsObjectsCollection = [];
             ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
-            BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = (BevelCloseShapeLeadPoint)updateLeadPointInput0.OldLeadPoint;
-            OriginalSideCloseShape = (bevelCloseShapeLeadPoint ?? throw new UnreachableException("bevelCloseShapeLeadPoint has no value.")).OriginalSideCloseShape;
+            BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = (BevelCloseShapeLeadPoint?)updateLeadPointInput0.OldLeadPoint ?? throw new UnreachableException("bevelCloseShapeLeadPoint has no value.");
+            OriginalSideCloseShape = bevelCloseShapeLeadPoint.OriginalSideCloseShape;
             CloseShapeTool closeShapeTool = updateLeadPointInput0.RequireTargetCloseShape();
             CAMShapeTool targetCamShape = updateLeadPointInput0.RequireTargetCamShape();
             List<CAMShapeTool> nestedShapes = updateLeadPointInput0.NestedShapesOrEmpty;
@@ -182,8 +181,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             BevelLeadPoints = [];
             LeadPointsObjectsCollection = [];
             ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
-            BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = (BevelCloseShapeLeadPoint)updateLeadPointInput0.OldLeadPoint;
-            OriginalSideCloseShape = (bevelCloseShapeLeadPoint ?? throw new UnreachableException("bevelCloseShapeLeadPoint has no value.")).OriginalSideCloseShape;
+            BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = (BevelCloseShapeLeadPoint?)updateLeadPointInput0.OldLeadPoint ?? throw new UnreachableException("bevelCloseShapeLeadPoint has no value.");
+            OriginalSideCloseShape = bevelCloseShapeLeadPoint.OriginalSideCloseShape;
             CloseShapeTool closeShapeTool = updateLeadPointInput0.RequireTargetCloseShape();
             CAMShapeTool targetCamShape = updateLeadPointInput0.RequireTargetCamShape();
             List<CAMShapeTool> nestedShapes = updateLeadPointInput0.NestedShapesOrEmpty;
@@ -450,7 +449,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 if (bevelLeadPoint_0 != null)
                 {
-                    bevelCloseShapeLeadPoint_0.BevelLeadPoints.Add(bevelLeadPoint_0.Clone() as BevelLeadPoint);
+                    bevelCloseShapeLeadPoint_0.BevelLeadPoints.Add((BevelLeadPoint)bevelLeadPoint_0.Clone());
                 }
             });
             if (bevelCloseShapeLeadPoint_0.LeadPointsObjectsCollection != null)
