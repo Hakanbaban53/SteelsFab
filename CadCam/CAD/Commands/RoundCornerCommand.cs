@@ -133,7 +133,8 @@ namespace SteelsCAM.CadCam.CAD.Commands
             if (rounded && CommandParam.RoundCornerArc is ArcTool roundedArc)
             {
                 CurrentCanvas.DataModel.AddObject(roundedArc);
-                UndoRedoBunch shapeChanges = UndoRedoHelper.GetShapeChangesInUndoRedoBunch(originals, [firstEdge, pickedEdge]);
+                UndoRedoBunch shapeChanges = UndoRedoHelper.GetShapeChangesInUndoRedoBunch(originals, [firstEdge, pickedEdge])
+                    ?? throw new InvalidOperationException("Neither edge was changed.");
                 shapeChanges.AddUndoRedoCommand(new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, [roundedArc]));
                 if (list_0.Count != 0)
                 {

@@ -230,7 +230,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                             {
                                 dictionary = [];
                                 string string_2 = item.Id;
-                                KeyValuePair<string, List<IDrawObject>> keyValuePair3 = undoRedoAddMarkingOption0.DrawObjectsWithParentShapes.FirstOrDefault(keyValuePair_0 => keyValuePair_0.Key.Equals(string_2, StringComparison.Ordinal));
+                                KeyValuePair<string, List<IDrawObject>> keyValuePair3 = undoRedoAddMarkingOption0.RequireDrawObjectsWithParentShapes().FirstOrDefault(keyValuePair_0 => keyValuePair_0.Key.Equals(string_2, StringComparison.Ordinal));
                                 if (keyValuePair3.Value == null)
                                 {
                                     continue;
@@ -264,7 +264,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                             {
                                 dictionary = [];
                                 string string_1 = item2.Id;
-                                KeyValuePair<string, List<IDrawObject>> keyValuePair2 = undoRedoAddMarkingOption0.DrawObjectsWithParentShapes.FirstOrDefault(keyValuePair_0 => keyValuePair_0.Key.Equals(string_1, StringComparison.Ordinal));
+                                KeyValuePair<string, List<IDrawObject>> keyValuePair2 = undoRedoAddMarkingOption0.RequireDrawObjectsWithParentShapes().FirstOrDefault(keyValuePair_0 => keyValuePair_0.Key.Equals(string_1, StringComparison.Ordinal));
                                 if (keyValuePair2.Value == null)
                                 {
                                     continue;
@@ -287,7 +287,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                             {
                                 dictionary = [];
                                 string string_0 = item4.Id;
-                                KeyValuePair<string, List<IDrawObject>> keyValuePair = undoRedoAddMarkingOption0.DrawObjectsWithParentShapes.FirstOrDefault(keyValuePair_0 => keyValuePair_0.Key.Equals(string_0, StringComparison.Ordinal));
+                                KeyValuePair<string, List<IDrawObject>> keyValuePair = undoRedoAddMarkingOption0.RequireDrawObjectsWithParentShapes().FirstOrDefault(keyValuePair_0 => keyValuePair_0.Key.Equals(string_0, StringComparison.Ordinal));
                                 if (keyValuePair.Value == null)
                                 {
                                     continue;
@@ -880,7 +880,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                         foreach (UndoRedoAddMarkingOption item6 in list8)
                         {
                             List<string> list_4 = [.. list7.Select(idrawObject_0 => idrawObject_0.Id)];
-                            List<string> first2 = [.. from keyValuePair_0 in item6.DrawObjectsWithParentShapes.Where(keyValuePair_0 => list_4.Contains(keyValuePair_0.Key)).ToList()
+                            List<string> first2 = [.. from keyValuePair_0 in item6.RequireDrawObjectsWithParentShapes().Where(keyValuePair_0 => list_4.Contains(keyValuePair_0.Key)).ToList()
                                                    select keyValuePair_0.Key];
                             List<string> list_5 = [.. first2.Except(list9)];
                             list9.AddRange(list_5);

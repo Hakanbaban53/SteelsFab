@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.UndoRedo
@@ -9,7 +10,7 @@ namespace SteelsCAM.CadCam.UndoRedo
     public class UndoRedoPartConnectionData
     {
         [ProtoMember(1, AsReference = true)]
-        public CAMShapeTool Camshape { get; set; }
+        public CAMShapeTool? Camshape { get; set; }
 
         [ProtoMember(2)]
         public int CommonCutGroupId { get; set; }
@@ -22,7 +23,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             }
             foreach (KeyValuePair<string, UndoRedoPartConnectionData> item in dictionary0)
             {
-                CAMShapeTool camshape = item.Value.Camshape;
+                CAMShapeTool camshape = item.Value.Camshape ?? throw new UnreachableException("Camshape has no value.");
                 (item.Value.CommonCutGroupId, camshape.CommoncutGroupId) = (camshape.CommoncutGroupId, item.Value.CommonCutGroupId);
             }
         }

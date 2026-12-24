@@ -105,7 +105,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             };
         }
 
-        public static UndoRedoBunch GetShapeChangesInUndoRedoBunch(IReadOnlyList<IDrawObject> list0, IReadOnlyList<IDrawObject> list1)
+        public static UndoRedoBunch? GetShapeChangesInUndoRedoBunch(IReadOnlyList<IDrawObject> list0, IReadOnlyList<IDrawObject> list1)
         {
             List<IUndoRedoBase> list = [];
             System.ArgumentNullException.ThrowIfNull(list0);

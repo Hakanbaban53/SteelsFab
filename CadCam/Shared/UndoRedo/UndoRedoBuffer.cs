@@ -94,7 +94,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             _canCapture = true;
         }
 
-        public void AddCommand(IUndoRedoBase iundoRedoBase0)
+        public void AddCommand(IUndoRedoBase? iundoRedoBase0)
         {
             if (_canCapture && iundoRedoBase0 != null)
             {

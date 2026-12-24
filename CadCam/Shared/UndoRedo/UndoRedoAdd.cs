@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using SteelsCAM.CadCam.Canvases;
 
@@ -125,7 +126,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                          }];
             _leadObjs.ForEach(undoRedoLeadPoint_0 =>
             {
-                _ = wpfcamCanvas_0.ToolPath.Remove(undoRedoLeadPoint_0.LeadPoint);
+                _ = wpfcamCanvas_0.ToolPath.Remove(undoRedoLeadPoint_0.LeadPoint ?? throw new UnreachableException("LeadPoint has no value."));
             });
         }
 
@@ -139,7 +140,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             {
                 if (leadObj.LeadPointIndex >= 0 && leadObj.LeadPointIndex <= wpfcamCanvas_0.ToolPath.Count)
                 {
-                    wpfcamCanvas_0.ToolPath.Insert(leadObj.LeadPointIndex, leadObj.LeadPoint);
+                    wpfcamCanvas_0.ToolPath.Insert(leadObj.LeadPointIndex, leadObj.LeadPoint ?? throw new UnreachableException("LeadPoint has no value."));
                 }
             }
             _leadObjs.Clear();

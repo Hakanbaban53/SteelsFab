@@ -126,7 +126,8 @@ namespace SteelsCAM.CadCam.CAD.Commands
             if (await Method3(firstLine.LineParam, pickedLine.LineParam).ConfigureAwait(true) && CommandLinesParam.NewLine is LineTool newLine)
             {
                 CurrentCanvas.DataModel.AddObject(newLine);
-                UndoRedoBunch shapeChangesInUndoRedoBunch = UndoRedoHelper.GetShapeChangesInUndoRedoBunch(originals, [firstLine, pickedLine]);
+                UndoRedoBunch shapeChangesInUndoRedoBunch = UndoRedoHelper.GetShapeChangesInUndoRedoBunch(originals, [firstLine, pickedLine])
+                    ?? throw new InvalidOperationException("Neither edge was changed.");
                 shapeChangesInUndoRedoBunch.AddUndoRedoCommand(new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, [newLine]));
                 if (list_0.Count != 0)
                 {
