@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -94,6 +96,13 @@ namespace SteelsCAM.Tests
                     ExportEssiCommand command = new() { CurrentCanvas = canvas };
                     command.GenerateEssiCodeWithLeadInLeadOutWithOriginalShapesExtended(essi);
                     AssertMatches(name + ".mpg.txt", File.ReadAllText(essi));
+                    GenerateESSICommand programCommand = new() { CurrentCanvas = canvas };
+                    string shapes = Path.Combine(directory.FullName, "shapes.mpg");
+                    programCommand.GenerateEssiCodeWithLeadInLeadOutWithOriginalShapesExtended(shapes);
+                    AssertMatches(name + ".shapes.txt", File.ReadAllText(shapes));
+                    string versioned = Path.Combine(directory.FullName, "versioned.mpg");
+                    programCommand.GenerateEssiCodeAsPerV6OrV7(versioned);
+                    AssertMatches(name + ".versioned.txt", File.ReadAllText(versioned));
                     AssertMatches(name + ".nc.txt", ExportGCodeCommand.BuildProgram(canvas.ToolPath, preview: false, inches: false));
                 }
                 finally
@@ -136,6 +145,20 @@ namespace SteelsCAM.Tests
             string[] lines = [.. actual.ReplaceLineEndings("\n").Split('\n')
                 .Select(line => line.StartsWith(ProductIdentity.Name + " V", StringComparison.Ordinal) ? ProductIdentity.Name
                     : line.StartsWith("Sheet ", StringComparison.Ordinal) ? "Sheet" : line)];
+            // Part identifiers are random, so number them in order of appearance.
+            List<string> identifiers = [];
+            for (int i = 1; i < lines.Length; i++)
+            {
+                if (lines[i - 1] == "3" && lines[i].Length == 6 && lines[i][0] != '+' &&
+                    lines[i].All(c => char.IsAsciiLetterOrDigit(c) || c is '+' or '/'))
+                {
+                    if (!identifiers.Contains(lines[i]))
+                    {
+                        identifiers.Add(lines[i]);
+                    }
+                    lines[i] = "part " + identifiers.IndexOf(lines[i]).ToString(CultureInfo.InvariantCulture);
+                }
+            }
             string normalized = string.Join('\n', lines);
             if (Environment.GetEnvironmentVariable("STEELSCAM_RECORD_EXPORTS") is { Length: > 0 } target)
             {
