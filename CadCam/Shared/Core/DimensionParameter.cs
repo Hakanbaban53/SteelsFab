@@ -6,7 +6,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [ProtoContract]
     // This parameter is part of the original CCA dimension contract.
     internal class DimensionParameter : IShapeParameter

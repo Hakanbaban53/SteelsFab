@@ -16,7 +16,8 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
         private bool bool_1 = true;
         [CompilerGenerated]
-        private CommonCanvas wpfcommonCanvas_0;
+        // Assigned by the canvas before the command runs.
+        private CommonCanvas wpfcommonCanvas_0 = null!;
 
         [CompilerGenerated]
         private CommandEnums.CommandStatus commandStatus_0;

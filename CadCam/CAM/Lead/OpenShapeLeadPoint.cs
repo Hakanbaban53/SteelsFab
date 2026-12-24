@@ -5,7 +5,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    [Serializable]
     [ProtoContract]
     internal class OpenShapeLeadPoint : MarkingShapeLeadPoint
     {

@@ -1,29 +1,21 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using System;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [ProtoContract]
     internal struct Location(double double0, double double1) : IEquatable<Location>
     {
-        [ProtoMember(1)]
-        private double dblX = double0;
+        [field: ProtoMember(1)]
+        [LegacyName("dblX")]
+        public double X { readonly get; set; } = double0;
 
-        [ProtoMember(2)]
-        private double dblY = double1;
+        [field: ProtoMember(2)]
+        [LegacyName("dblY")]
+        public double Y { readonly get; set; } = double1;
 
-        public double X
-        {
-            readonly get => dblX; set => dblX = value;
-        }
-
-        public double Y
-        {
-            readonly get => dblY; set => dblY = value;
-        }
-
-        public readonly bool IsEmpty => dblX == double.MinValue && dblY == double.MaxValue;
+        public readonly bool IsEmpty => X == double.MinValue && Y == double.MaxValue;
 
         public static Location Empty => new(double.MinValue, double.MinValue);
 
@@ -34,7 +26,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public override readonly int GetHashCode()
         {
-            return HashCode.Combine(dblX, dblY);
+            return HashCode.Combine(X, Y);
         }
 
         public static bool operator ==(Location left, Location right)
@@ -49,7 +41,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public readonly bool Equals(Location other)
         {
-            return dblX.Equals(other.dblX) && dblY.Equals(other.dblY);
+            return X.Equals(other.X) && Y.Equals(other.Y);
         }
     }
 }

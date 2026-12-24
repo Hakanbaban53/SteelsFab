@@ -7,7 +7,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [TypeConverter(typeof(PropertyTypeConvertor))]
     [Description("Expand to see the Oval Parameters")]
     [ProtoContract(SkipConstructor = true)]

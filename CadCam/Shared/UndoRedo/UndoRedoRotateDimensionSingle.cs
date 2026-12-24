@@ -5,7 +5,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoRotateDimensionSingle(string string0, double double0, UnitPoint unitPoint0) : IUndoRedoBase
     {

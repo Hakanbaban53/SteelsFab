@@ -24,7 +24,6 @@ using SteelsCAM.CadCam.CAM.Commands;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     internal partial class CloseShapeTool : IDrawObject
     {
         public enum RayCastScanType
@@ -64,10 +63,6 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         [NonSerialized]
         private List<UnitPoint> mPolylinePoints = [];
-
-        [NonSerialized]
-        private List<UnitPoint> _mPolylinePointsAll = [];
-
         [NonSerialized]
         private List<IShapeParameter> mLinesCurvesList = [];
 
@@ -117,10 +112,9 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public override bool IsCloseShape => true;
 
-        public bool IsOuterShape
-        {
-            get => isOuterShape; set => isOuterShape = value;
-        }
+        [field: ProtoMember(1)]
+        [LegacyName("isOuterShape")]
+        public bool IsOuterShape { get; set; } = true;
 
         public bool IsTopBevelDirty
         {
@@ -177,7 +171,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
         }
 
-        public List<CAMShapeTool> Children => mChildren;
+        [field: ProtoMember(16, AsReference = true)]
+        [LegacyName("mChildren")]
+        public List<CAMShapeTool> Children { get; private set; } = [];
 
         public RectangleF CurrentLocation => BoundingBox;
 
@@ -256,10 +252,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
         }
 
-        public List<UnitPoint> PolylinePointsAll
-        {
-            get => _mPolylinePointsAll; set => _mPolylinePointsAll = value;
-        }
+        [field: NonSerialized]
+        [LegacyName("_mPolylinePointsAll")]
+        public List<UnitPoint> PolylinePointsAll { get; set; } = [];
 
         public List<IShapeParameter> LineCurves
         {
@@ -396,7 +391,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 BoundingArea = BoundingArea,
                 CenterOfGravityPoint = CenterOfGravityPoint - GeometryOffset,
                 GeometryOffset = GeometryOffset,
-                CloseShapeCuttingSequence = mCloseShapeCuttingSequence?.Clone()
+                CloseShapeCuttingSequence = CloseShapeCuttingSequence?.Clone()
             };
             return closeShapeTool;
         }
@@ -2917,8 +2912,8 @@ namespace SteelsCAM.CadCam.Shared.Core
             mLinesCurvesLightList = [];
             mLinesCurvesList = [];
             mPolylinePoints = [];
-            _mPolylinePointsAll = [];
-            mChildren ??= [];
+            PolylinePointsAll = [];
+            Children ??= [];
             mBoundingBox = RectangleF.Null;
             mArea = double.PositiveInfinity;
             mCenter = UnitPoint.Null;

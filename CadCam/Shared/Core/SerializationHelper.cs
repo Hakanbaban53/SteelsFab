@@ -3,12 +3,8 @@ using System.Xml;
 using SteelsCAM.Data;
 using System;
 using System.IO;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Xml.Serialization;
 using ProtoBuf;
-
-// Keep the binary fallback for drawings saved before the protobuf format was introduced.
-#pragma warning disable SYSLIB0011
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
@@ -51,13 +47,13 @@ namespace SteelsCAM.CadCam.Shared.Core
                     catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
                     {
                         _ = fileStream.Seek(0L, SeekOrigin.Begin);
-                        result = (T)new BinaryFormatter { Binder = LegacyDrawingBinder.Instance }.Deserialize(fileStream);
+                        result = (T)LegacyDrawingReader.Read(fileStream);
                     }
                 }
                 else
                 {
                     _ = fileStream.Seek(0L, SeekOrigin.Begin);
-                    result = (T)new BinaryFormatter { Binder = LegacyDrawingBinder.Instance }.Deserialize(fileStream);
+                    result = (T)LegacyDrawingReader.Read(fileStream);
                 }
                 fileStream.Close();
                 return result;

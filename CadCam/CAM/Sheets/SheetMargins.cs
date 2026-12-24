@@ -1,10 +1,8 @@
 using SteelsCAM.CadCam.Shared.Core;
-using System;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Sheets
 {
-    [Serializable]
     [ProtoContract]
     internal class SheetMargins
     {

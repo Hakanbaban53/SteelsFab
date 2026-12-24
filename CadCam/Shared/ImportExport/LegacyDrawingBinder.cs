@@ -2,15 +2,12 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
-using System.Runtime.Serialization;
 using System.Text.RegularExpressions;
 
 namespace SteelsCAM.CadCam.Shared.ImportExport
 {
-    internal sealed partial class LegacyDrawingBinder : SerializationBinder
+    internal static partial class LegacyDrawingBinder
     {
-        internal static readonly LegacyDrawingBinder Instance = new();
-
         // Binary drawings contain CLR type names, so every name written before a type moved
         // or was renamed has to stay here. Protobuf retains the original field numbers.
         private static readonly Dictionary<string, Type> RenamedTypes = new(StringComparer.Ordinal)
@@ -246,7 +243,7 @@ namespace SteelsCAM.CadCam.Shared.ImportExport
         [GeneratedRegex(@"CommonEnums\+e(?=[A-Z])")]
         private static partial Regex LegacyEnumName();
 
-        public override Type BindToType(string assemblyName, string typeName)
+        public static Type? BindToType(string assemblyName, string typeName)
         {
             if (new AssemblyName(assemblyName).Name is "System.Drawing" or "System.Drawing.Common")
             {
@@ -254,10 +251,8 @@ namespace SteelsCAM.CadCam.Shared.ImportExport
                 {
                     "System.Drawing.Font" => typeof(LegacyDrawingFont),
                     "System.Drawing.FontStyle" => typeof(CadFontStyle),
-                    "System.Drawing.GraphicsUnit" => typeof(LegacyDrawingFont.Unit),
-                    // Null asks the formatter to use its default binding. The base
-                    // signature is annotated as non-null, so it has to be forced.
-                    _ => null!
+                    // Null leaves the name to the default lookup.
+                    _ => null
                 };
             }
             if (RenamedTypes.TryGetValue(typeName, out Type? replacement))
@@ -271,36 +266,13 @@ namespace SteelsCAM.CadCam.Shared.ImportExport
             // Enumerations nested in CommonEnums used to start with a lower case "e".
             updated = LegacyEnumName().Replace(updated, "CommonEnums+E");
 
-            return updated == typeName ? null! : Type.GetType($"{updated}, {assemblyName}", throwOnError: false)!;
+            return updated == typeName ? null : Type.GetType($"{updated}, {assemblyName}", throwOnError: false);
         }
     }
 
-    [Serializable]
-    internal sealed class LegacyDrawingFont : ISerializable
+    /// <summary>A System.Drawing.Font as binary drawings stored it. Its size unit is not used.</summary>
+    internal sealed class LegacyDrawingFont(CadFont font)
     {
-        internal enum Unit { World, Display, Pixel, Point, Inch, Document, Millimeter }
-
-        internal CadFont Font { get; }
-        private readonly Unit unit;
-
-        private LegacyDrawingFont(SerializationInfo info, StreamingContext context)
-        {
-            object? styleValue = info.GetValue("Style", typeof(CadFontStyle));
-            if (styleValue is not CadFontStyle style || info.GetValue("Unit", typeof(Unit)) is not Unit fontUnit)
-            {
-                throw new SerializationException();
-            }
-
-            Font = new CadFont(info.GetString("Name"), info.GetSingle("Size"), style);
-            unit = fontUnit;
-        }
-
-        public void GetObjectData(SerializationInfo info, StreamingContext context)
-        {
-            info.AddValue("Name", Font.FamilyName);
-            info.AddValue("Size", Font.Size);
-            info.AddValue("Style", Font.Style);
-            info.AddValue("Unit", unit);
-        }
+        internal CadFont Font { get; } = font;
     }
 }

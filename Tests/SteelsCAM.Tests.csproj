@@ -4,7 +4,6 @@
     <OutputType>Exe</OutputType>
     <IsTestProject>true</IsTestProject>
     <IsPackable>false</IsPackable>
-    <EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="AndroidGraphics/**/*.cs" />
@@ -14,7 +13,6 @@
     <None Include="../RuntimeAssets/StandardParts/**/*.cca;../RuntimeAssets/StandardParts/**/*.CCA" Link="StandardParts/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <PackageReference Include="Avalonia.Headless" Version="12.2.2" />
     <PackageReference Include="xunit.v3" Version="4.0.4" />
-    <PackageReference Include="System.Runtime.Serialization.Formatters" Version="11.0.1" />
     <ProjectReference Include="../CadCam/SteelsCAM.CadCam.csproj" />
     <ProjectReference Include="../Data/SteelsCAM.Data.csproj" />
     <ProjectReference Include="../Desktop/SteelsCAM.Desktop.csproj" />

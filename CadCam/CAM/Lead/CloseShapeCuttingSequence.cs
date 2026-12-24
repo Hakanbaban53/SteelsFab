@@ -1,7 +1,7 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Shared.Core;
-using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -9,25 +9,23 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class CloseShapeCuttingSequence
     {
         private static readonly List<BevelCuttingType> defaultCuttingDequence = [BevelCuttingType.Side];
 
-        [ProtoMember(1)]
-        private IEnumerable<BevelCuttingType> mBevelCuttingSequence = defaultCuttingDequence;
-
-        public IEnumerable<BevelCuttingType> BevelCuttingSequence => mBevelCuttingSequence;
+        [field: ProtoMember(1)]
+        [LegacyName("mBevelCuttingSequence")]
+        public IEnumerable<BevelCuttingType> BevelCuttingSequence { get; private set; } = defaultCuttingDequence;
 
         private CloseShapeCuttingSequence(IEnumerable<BevelCuttingType> ienumerable_0)
         {
-            mBevelCuttingSequence = ienumerable_0;
+            BevelCuttingSequence = ienumerable_0;
         }
 
         private void Method0(IEnumerable<BevelCuttingType> ienumerable_0)
         {
-            mBevelCuttingSequence = ienumerable_0;
+            BevelCuttingSequence = ienumerable_0;
         }
 
         public CloseShapeCuttingSequence Clone()
@@ -38,10 +36,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public override string ToString()
         {
             string text;
-            if (mBevelCuttingSequence.Any())
+            if (BevelCuttingSequence.Any())
             {
-                text = mBevelCuttingSequence.ElementAt(0).ToString();
-                foreach (BevelCuttingType item in mBevelCuttingSequence.Skip(1))
+                text = BevelCuttingSequence.ElementAt(0).ToString();
+                foreach (BevelCuttingType item in BevelCuttingSequence.Skip(1))
                 {
                     text = text + " | " + item;
                 }

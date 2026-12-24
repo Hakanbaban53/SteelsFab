@@ -1,16 +1,13 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.Shared.Core;
 using System;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Parts
 {
-    [Serializable]
     [ProtoContract]
     internal class SinglePartInfo : BasePartInfo
     {
-        [NonSerialized]
-        private ExtraInfo mExtraInfo;
-
         [ProtoMember(1, AsReference = true)]
         public IDrawObject? RealPart { get; set; }
 
@@ -25,11 +22,10 @@ namespace SteelsCAM.CadCam.CAM.Parts
             }
         }
 
+        [field: NonSerialized]
         [ProtoMember(3)]
-        public ExtraInfo ExtraInfo
-        {
-            get => mExtraInfo; set => mExtraInfo = value;
-        }
+        [LegacyName("mExtraInfo")]
+        public ExtraInfo ExtraInfo { get; set; }
 
         public bool ShouldSerializeExtraInfo()
         {
@@ -38,7 +34,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
         public SinglePartInfo()
         {
-            mExtraInfo = new ExtraInfo();
+            ExtraInfo = new ExtraInfo();
         }
 
         public override object Clone()

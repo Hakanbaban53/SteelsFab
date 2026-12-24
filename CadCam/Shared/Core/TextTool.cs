@@ -18,7 +18,6 @@ using Avalonia.Media;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class TextTool : IDrawObject
     {

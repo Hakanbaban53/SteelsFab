@@ -9,7 +9,6 @@ using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     internal partial class TrackArcTool : ArcTool
     {
         public TrackArcTool(ArcParameter arcParameter0)

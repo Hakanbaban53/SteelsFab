@@ -13,7 +13,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     // The original CCA dimension type is still supported alongside CompositeDimensionTool.
     internal class DimensionTool : IDrawObject

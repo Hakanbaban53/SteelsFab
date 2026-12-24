@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.CAM.Canvases;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.CAM.Sheets;
@@ -8,18 +9,20 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoSheetMargin(CommonEnums.MarginType marginType0, double double0, double double1) : IUndoRedoBase
     {
         [ProtoMember(1)]
-        private CommonEnums.MarginType _marginType { get; set; } = marginType0;
+        [LegacyName("_marginType")]
+        private CommonEnums.MarginType MarginType { get; set; } = marginType0;
 
         [ProtoMember(2)]
-        private double _oldMarginValue { get; set; } = double0;
+        [LegacyName("_oldMarginValue")]
+        private double OldMarginValue { get; set; } = double0;
 
         [ProtoMember(3)]
-        private double _newMarginValue { get; set; } = double1;
+        [LegacyName("_newMarginValue")]
+        private double NewMarginValue { get; set; } = double1;
 
         public static IEnumerable<UndoRedoSheetMargin> Changes(SheetMargins previous, SheetMargins next)
         {
@@ -33,8 +36,8 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
 
         internal void Apply(SheetMargins margins, bool undo)
         {
-            double value = undo ? _oldMarginValue : _newMarginValue;
-            switch (_marginType)
+            double value = undo ? OldMarginValue : NewMarginValue;
+            switch (MarginType)
             {
                 case CommonEnums.MarginType.Left: margins.Left = value; break;
                 case CommonEnums.MarginType.Top: margins.Top = value; break;
@@ -47,12 +50,12 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
-            return canvas is CamCanvas camCanvas && ApplyMargin(camCanvas, _oldMarginValue);
+            return canvas is CamCanvas camCanvas && ApplyMargin(camCanvas, OldMarginValue);
         }
 
         public bool DoRedo(ICanvas canvas)
         {
-            return canvas is CamCanvas camCanvas && ApplyMargin(camCanvas, _newMarginValue);
+            return canvas is CamCanvas camCanvas && ApplyMargin(camCanvas, NewMarginValue);
         }
 
         private bool ApplyMargin(CamCanvas canvas, double margin)
@@ -62,7 +65,7 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
             {
                 return false;
             }
-            switch (_marginType)
+            switch (MarginType)
             {
                 case CommonEnums.MarginType.Left:
                     configurationSettings.SheetLeftMargin = margin;

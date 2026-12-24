@@ -11,7 +11,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class RadiusDimensionTool : CompositeDimensionTool
     {

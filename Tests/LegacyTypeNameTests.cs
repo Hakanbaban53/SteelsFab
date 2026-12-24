@@ -17,7 +17,7 @@ namespace SteelsCAM.Tests
             string assembly = typeof(LegacyDrawingBinder).Assembly.GetName().Name!;
 
             string[] lost = [.. names.Where(name =>
-                (LegacyDrawingBinder.Instance.BindToType(assembly, name) ?? Type.GetType($"{name}, {assembly}"))?.Name
+                (LegacyDrawingBinder.BindToType(assembly, name) ?? Type.GetType($"{name}, {assembly}"))?.Name
                     != Current(name))];
 
             Assert.NotEmpty(names);
@@ -42,7 +42,7 @@ namespace SteelsCAM.Tests
         [InlineData("System.Nullable`1[[SteelsCAM.CadCam.DxfColor, SteelsCAM.CadCam]]")]
         public void CollectionNamesWrittenByEarlierVersionsStillBind(string name)
         {
-            Assert.NotNull(LegacyDrawingBinder.Instance.BindToType("System.Private.CoreLib", name));
+            Assert.NotNull(LegacyDrawingBinder.BindToType("System.Private.CoreLib", name));
         }
 
         private static string Current(string name)

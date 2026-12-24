@@ -1,14 +1,12 @@
 using SteelsCAM.CadCam.CAM.Canvases;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Shared.Core;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoCommonCut(UnitPoint unitPoint0, IEnumerable<IDrawObject> ienumerable0, IEnumerable<IDrawObject> ienumerable1, IEnumerable<IDrawObject> ienumerable2, int int0, int int1) : IUndoRedoBase
     {

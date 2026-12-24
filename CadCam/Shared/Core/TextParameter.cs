@@ -13,7 +13,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     [Description("Expand to see the Text Parameters")]
     [TypeConverter(typeof(PropertyTypeConvertor))]

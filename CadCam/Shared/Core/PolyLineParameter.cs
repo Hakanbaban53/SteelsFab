@@ -5,7 +5,6 @@ using System.ComponentModel;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [Description("Expand to see the PolyLine Parameters")]
     [TypeConverter(typeof(PropertyTypeConvertor))]
     internal partial class PolyLineParameter : IShapeParameter

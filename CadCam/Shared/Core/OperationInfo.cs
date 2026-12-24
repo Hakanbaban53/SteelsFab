@@ -1,17 +1,13 @@
-using System;
+using SteelsCAM.CadCam.Shared.ImportExport;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class OperationInfo
     {
         [ProtoMember(1)]
         private CommonEnums.EOperationMode mMode;
-
-        [ProtoMember(2)]
-        private CommonEnums.EOperationMode mPreviousMode;
 
         public CommonEnums.EOperationMode Mode
         {
@@ -25,15 +21,17 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
             set
             {
-                if (mPreviousMode != mMode)
+                if (PreviousMode != mMode)
                 {
-                    mPreviousMode = mMode;
+                    PreviousMode = mMode;
                 }
                 mMode = value;
             }
         }
 
-        public CommonEnums.EOperationMode PreviousMode => mPreviousMode;
+        [field: ProtoMember(2)]
+        [LegacyName("mPreviousMode")]
+        public CommonEnums.EOperationMode PreviousMode { get; private set; }
 
         public OperationInfo(CommonEnums.EOperationMode eOperationMode0)
         {
@@ -44,7 +42,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         {
             OperationInfo operationInfo = new(Mode)
             {
-                mPreviousMode = PreviousMode
+                PreviousMode = PreviousMode
             };
             return operationInfo;
         }

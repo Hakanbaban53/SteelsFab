@@ -6,7 +6,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
-    [Serializable]
     [ProtoContract]
     internal class UndoRedoBunch : IUndoRedoBase
     {

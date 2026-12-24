@@ -1,9 +1,7 @@
-using System;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.ImportExport
 {
-    [Serializable]
     [ProtoContract]
     internal sealed class DxfLinePattern
     {

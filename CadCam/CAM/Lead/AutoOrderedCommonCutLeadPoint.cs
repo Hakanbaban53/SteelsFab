@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.CAM.Canvases;
 using SteelsCAM.CadCam.CAM.CommonCut;
@@ -12,13 +13,9 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    [Serializable]
     [ProtoContract]
     internal sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
     {
-        [ProtoMember(1)]
-        private bool mIsSliceCut;
-
         [ProtoMember(2, AsReference = true)]
         public CloseShapeTool? OriginalSideCloseShape { get; set; }
 
@@ -34,10 +31,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
         [ProtoMember(4)]
         public UnitPoint OriginalLoPointOnShape { get; set; }
 
-        public bool IsSliceCut
-        {
-            get => mIsSliceCut; set => mIsSliceCut = value;
-        }
+        [field: ProtoMember(1)]
+        [LegacyName("mIsSliceCut")]
+        public bool IsSliceCut { get; set; }
 
         public AutoOrderedCommonCutLeadPoint()
         {
@@ -53,7 +49,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         internal AutoOrderedCommonCutLeadPoint(bool bool_0, NewLeadPointInput newLeadPointInput_0, AutoOrderedCommonCutCloseShapeLeadPoint? autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, List<IDrawObject>? list_0 = null)
             : base(newLeadPointInput_0.GetLeadSettings(), idrawObject_0 is CloseShapeTool closeShapeTool2 && !closeShapeTool2.IsOuterShape)
         {
-            mIsSliceCut = bool_0;
+            IsSliceCut = bool_0;
             IsLiloPointOnShapeDifferent = true;
             CloseShapeTool closeShapeTool = newLeadPointInput_0.TargetShape as CloseShapeTool ?? throw new InvalidOperationException("An ordered common-cut lead requires a closed target shape.");
             CAMShapeTool targetCamShape = newLeadPointInput_0.RequireTargetCamShape();
@@ -140,7 +136,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         internal AutoOrderedCommonCutLeadPoint(CamCanvas wpfcamCanvas_0, NewLeadPointInput newLeadPointInput_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject? idrawObject_0, UnitPoint unitPoint_0, List<IDrawObject>? list_0 = null)
             : base(newLeadPointInput_0.GetLeadSettings(), idrawObject_0 is CloseShapeTool closeShapeTool2 && !closeShapeTool2.IsOuterShape)
         {
-            mIsSliceCut = true;
+            IsSliceCut = true;
             IsLiloPointOnShapeDifferent = true;
             CloseShapeTool closeShapeTool = newLeadPointInput_0.RequireTargetCloseShape();
             CAMShapeTool targetCamShape = newLeadPointInput_0.RequireTargetCamShape();
@@ -344,7 +340,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         internal AutoOrderedCommonCutLeadPoint(NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0, bool bool_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, List<IDrawObject>? list_0 = null)
             : base(newLeadPointInput_0.GetLeadSettings(), idrawObject_0 is CloseShapeTool closeShapeTool2 && !closeShapeTool2.IsOuterShape)
         {
-            mIsSliceCut = bool_0;
+            IsSliceCut = bool_0;
             IsLiloPointOnShapeDifferent = true;
             CloseShapeTool closeShapeTool = newLeadPointInput_0.RequireTargetCloseShape();
             CAMShapeTool targetCamShape = newLeadPointInput_0.RequireTargetCamShape();

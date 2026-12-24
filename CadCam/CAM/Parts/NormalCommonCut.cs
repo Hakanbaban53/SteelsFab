@@ -1,9 +1,7 @@
-using System;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Parts
 {
-    [Serializable]
     [ProtoContract]
     internal class NormalCommonCut : CommonCutType
     {

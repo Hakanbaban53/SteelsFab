@@ -4,7 +4,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.Graphics.Geometry
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class RectangleLight
     {

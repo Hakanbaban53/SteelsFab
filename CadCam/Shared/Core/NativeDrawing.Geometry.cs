@@ -95,7 +95,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 _ => throw new InvalidDataException("The CCA drawing contains an unsupported shape or missing parameters.")
             };
             entity.Color = new AciColor(mOperationMode?.ToColorCode() ?? 93);
-            entity.SetDxfComment(string.IsNullOrEmpty(markingGroupId) ? null : "MarkGroupId|" + markingGroupId);
+            entity.SetDxfComment(string.IsNullOrEmpty(MarkingGroupId) ? null : "MarkGroupId|" + MarkingGroupId);
             return entity;
         }
 
@@ -121,9 +121,9 @@ namespace SteelsCAM.CadCam.Shared.Core
                 _ => throw new InvalidDataException($"The shape {entity.Type} cannot be written to CCA.")
             };
             shape.mId = Guid.NewGuid().ToString("N");
-            shape.mFamilyId = Guid.NewGuid().ToString("N");
+            shape.FamilyId = Guid.NewGuid().ToString("N");
             shape.IsParent = true;
-            shape.mShowNodePoint = true;
+            shape.ShowNodePoint = true;
             OperationInfo operation = new(CommonEnums.EOperationMode.Cutting)
             {
                 Mode = OperationInfo.ToOperationMode(entity.Color.Index)
@@ -133,7 +133,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             string? comment = DxfExportCompatibility.GetDxfComment(entity);
             if (comment != null && comment.StartsWith(markingPrefix, StringComparison.OrdinalIgnoreCase))
             {
-                shape.markingGroupId = comment[markingPrefix.Length..];
+                shape.MarkingGroupId = comment[markingPrefix.Length..];
             }
 
             return shape;

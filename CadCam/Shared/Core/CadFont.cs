@@ -14,7 +14,6 @@ namespace SteelsCAM.CadCam.Shared.Core
         Strikeout = 8
     }
 
-    [Serializable]
     [ProtoContract]
     internal sealed class CadFont(string? familyName, float size, CadFontStyle style = CadFontStyle.Regular)
     {

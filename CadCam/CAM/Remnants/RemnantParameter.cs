@@ -1,20 +1,15 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.Shared.Core;
-using System;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Remnants
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class RemnantParameter(UnitPoint[] points) : IShapeParameter
     {
-        [ProtoMember(1, AsReference = true)]
-        private PolyLineTool mRemnant = PolyLineTool.GetPolyLine(new PolyLineParameter(points));
-
-        public PolyLineTool Remnant
-        {
-            get => mRemnant; set => mRemnant = value;
-        }
+        [field: ProtoMember(1, AsReference = true)]
+        [LegacyName("mRemnant")]
+        public PolyLineTool Remnant { get; set; } = PolyLineTool.GetPolyLine(new PolyLineParameter(points));
 
         public override UnitPoint[] Points
         {
@@ -23,7 +18,7 @@ namespace SteelsCAM.CadCam.CAM.Remnants
 
         public override void ChangeParameterOrder()
         {
-            mRemnant.ShapeParam.ChangeParameterOrder();
+            Remnant.ShapeParam.ChangeParameterOrder();
         }
 
         public override void SetPoint(int pointToChange, UnitPoint point)

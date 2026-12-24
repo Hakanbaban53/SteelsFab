@@ -16,7 +16,6 @@ using SteelsCAM.CadCam.CAM.Commands;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     internal partial class LineTool : IDrawObject
     {
         public LineParameter LineParam => (LineParameter)ShapeParam;

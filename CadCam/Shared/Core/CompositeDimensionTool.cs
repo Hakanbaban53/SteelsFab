@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using SteelsCAM.CadCam.Shared.Rendering;
@@ -14,16 +15,14 @@ using Avalonia.Media;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [ProtoContract]
     internal class CompositeDimensionTool : IDrawObject
     {
-        [ProtoMember(1)]
-        private CommonEnums.DimensionType _DimensionType;
-
         public CompositeDimensionParameter DimensionParameter => (CompositeDimensionParameter)ShapeParam;
 
-        public CommonEnums.DimensionType DimensionType => _DimensionType;
+        [field: ProtoMember(1)]
+        [LegacyName("_DimensionType")]
+        public CommonEnums.DimensionType DimensionType { get; private set; }
 
         public override bool IsCloseShape => false;
 
@@ -46,7 +45,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             CompositeDimensionTool clone = new()
             {
                 ShapeParam = (CompositeDimensionParameter)DimensionParameter.CloneParameter(),
-                _DimensionType = _DimensionType
+                DimensionType = DimensionType
             };
             return clone;
         }
@@ -181,7 +180,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         protected void SetDimensionType(CommonEnums.DimensionType dimensionType0)
         {
-            _DimensionType = dimensionType0;
+            DimensionType = dimensionType0;
         }
 
         public virtual void UpdateDimensionTool(UnitPoint mousePoint)

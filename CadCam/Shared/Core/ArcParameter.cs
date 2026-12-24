@@ -4,7 +4,6 @@ using System.ComponentModel;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [TypeConverter(typeof(PropertyTypeConvertor))]
     [Description("Expand to see the Arc Parameters")]
     internal partial class ArcParameter : IShapeParameter

@@ -38,7 +38,6 @@ using VectorTextCommand = SteelsCAM.CadCam.CAD.Commands.VectorTextCommand;
 using VectorTextParam = SteelsCAM.CadCam.CAD.Commands.VectorTextParam;
 using SplineEntity = netDxf.Entities.Spline;
 using Xunit;
-using System.Runtime.Serialization.Formatters.Binary;
 using NetTopologySuite.Geometries.Prepared;
 using SteelsCAM.CadCam.CAM.Rendering;
 using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
@@ -1380,10 +1379,7 @@ namespace SteelsCAM.Tests
                 "AAEAAAD/////AQAAAAAAAAAMAgAAAFFTeXN0ZW0uRHJhd2luZywgVmVyc2lvbj00LjAuMC4wLCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWIwM2Y1ZjdmMTFkNTBhM2EFAQAAABNTeXN0ZW0uRHJhd2luZy5Gb250BAAAAAROYW1lBFNpemUFU3R5bGUEVW5pdAEABAQLGFN5c3RlbS5EcmF3aW5nLkZvbnRTdHlsZQIAAAAbU3lzdGVtLkRyYXdpbmcuR3JhcGhpY3NVbml0AgAAAAIAAAAGAwAAAAVBcmlhbAAASEEF/P///xhTeXN0ZW0uRHJhd2luZy5Gb250U3R5bGUBAAAAB3ZhbHVlX18ACAIAAAADAAAABfv///8bU3lzdGVtLkRyYXdpbmcuR3JhcGhpY3NVbml0AQAAAAd2YWx1ZV9fAAgCAAAAAwAAAAs=");
 
             using MemoryStream stream = new(legacy);
-#pragma warning disable SYSLIB0011
-            BinaryFormatter formatter = new() { Binder = LegacyDrawingBinder.Instance };
-            LegacyDrawingFont imported = Assert.IsType<LegacyDrawingFont>(formatter.Deserialize(stream));
-#pragma warning restore SYSLIB0011
+            LegacyDrawingFont imported = Assert.IsType<LegacyDrawingFont>(LegacyDrawingReader.Read(stream));
             Assert.Equal("Arial", imported.Font.FamilyName);
             Assert.Equal(12.5f, imported.Font.Size);
             Assert.Equal(CadFontStyle.Bold | CadFontStyle.Italic, imported.Font.Style);

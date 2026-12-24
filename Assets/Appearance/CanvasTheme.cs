@@ -16,11 +16,13 @@ namespace SteelsCAM.CadCam
         [ThreadStatic]
         private static Dictionary<(Color Ink, Color Background), Color>? inkCache;
 
+        /// <summary>The canvas background to show for the configured color.</summary>
         public static Color Background(Color configured, bool dark)
         {
             return configured == LegacyBackground ? (dark ? DarkBackground : LightBackground) : configured;
         }
 
+        /// <summary>The sheet fill that suits a canvas background.</summary>
         public static Color Sheet(Color background)
         {
             return background == DarkBackground ? FromRgb(Dark.Sheet)
@@ -49,6 +51,7 @@ namespace SteelsCAM.CadCam
             return Color.FromRgb((byte)(value >> 16), (byte)(value >> 8), (byte)value);
         }
 
+        /// <summary>A line color that stays readable on the background.</summary>
         public static Color Ink(Color configured, Color background)
         {
             Dictionary<(Color Ink, Color Background), Color> cache = inkCache ??= [];
@@ -102,6 +105,7 @@ namespace SteelsCAM.CadCam
             return Mix(configured, neutral, high);
         }
 
+        /// <summary>The contrast ratio between two colors.</summary>
         public static double Contrast(Color first, Color second)
         {
             double a = Luminance(first);

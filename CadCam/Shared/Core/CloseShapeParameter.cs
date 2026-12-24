@@ -1,3 +1,5 @@
+using ProtoBuf;
+using SteelsCAM.CadCam.Shared.ImportExport;
 using System.Diagnostics;
 using System.Runtime.Serialization;
 using System;
@@ -6,27 +8,25 @@ using System.Threading.Tasks;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     internal partial class CloseShapeParameter : IShapeParameter
     {
         // Empty lists are not stored, and loading skips the field initializers.
         [OnDeserialized]
         private void RestoreEmptyLists(StreamingContext context)
         {
-            mlstDrawingObjects ??= [];
+            DrawingObjects ??= [];
         }
 
-        public Dictionary<int, string>? OriginalDrawingObjectMapping
-        {
-            get => originalDrawingObjectMapping; set => originalDrawingObjectMapping = value;
-        }
+        [field: ProtoMember(3)]
+        [LegacyName("originalDrawingObjectMapping")]
+        public Dictionary<int, string>? OriginalDrawingObjectMapping { get; set; } = [];
 
         public override UnitPoint[] Points
         {
             get
             {
                 List<UnitPoint> list = [];
-                foreach (IDrawObject mlstDrawingObject in mlstDrawingObjects)
+                foreach (IDrawObject mlstDrawingObject in DrawingObjects)
                 {
                     list.AddRange(mlstDrawingObject.ShapeParam.Points);
                 }
@@ -47,7 +47,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public CloseShapeParameter(IDrawObject shape)
         {
-            mlstDrawingObjects.Add(shape);
+            DrawingObjects.Add(shape);
         }
 
         public override void SetPoint(int pointToChange, UnitPoint point)
@@ -56,7 +56,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public override void AddOffset(UnitPoint offset)
         {
-            _ = Parallel.ForEach(mlstDrawingObjects, objDraw =>
+            _ = Parallel.ForEach(DrawingObjects, objDraw =>
             {
                 objDraw.ShapeParam.AddOffset(offset);
             });

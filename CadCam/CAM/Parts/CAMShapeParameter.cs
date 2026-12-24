@@ -9,7 +9,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Parts
 {
-    [Serializable]
     internal partial class CAMShapeParameter : IShapeParameter
     {
         public override UnitPoint[] Points
@@ -84,7 +83,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
                 cloneParameter.ConnectionDataContainer = connectionDataContainerClone;
                 foreach (CAMShapeTool participantCamShape in connectionDataContainerClone.RequireParticipantCamShapes())
                 {
-                    cloneParameter.ClosedShapeInnerObjects.AddRange(participantCamShape.CAMShapeParam.mClosedShapeInnerObjects);
+                    cloneParameter.ClosedShapeInnerObjects.AddRange(participantCamShape.CAMShapeParam.ClosedShapeInnerObjects);
                     cloneParameter.MarkingShapes.AddRange(participantCamShape.CAMShapeParam.MarkingShapes);
                     cloneParameter.OpenShapes.AddRange(participantCamShape.CAMShapeParam.OpenShapes);
                     cloneParameter.CommonCutObjects.AddRange(participantCamShape.CAMShapeParam.CommonCutObjects);

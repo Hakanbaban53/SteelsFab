@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.CAM.ImportExport;
 using SteelsCAM.CadCam.Shared.Canvases;
@@ -22,7 +23,6 @@ using SteelsCAM.CadCam.CAM.Rendering;
 
 namespace SteelsCAM.CadCam.CAM.Parts
 {
-    [Serializable]
     internal partial class CAMShapeTool : IDrawObject
     {
 
@@ -48,10 +48,9 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
         public RectangleF CurrentLocation => CAMShapeParam.RequireClosedShapeOuterLayer().CurrentLocation;
 
-        public string? DrawingFillColor
-        {
-            get => _DrawingFillColor; set => _DrawingFillColor = value;
-        }
+        [field: ProtoMember(8)]
+        [LegacyName("_DrawingFillColor")]
+        public string? DrawingFillColor { get; set; } = TransparentFill;
 
         public UnitPoint DrawingOffset
         {
@@ -85,10 +84,9 @@ namespace SteelsCAM.CadCam.CAM.Parts
             get => CAMShapeParam.RequireClosedShapeOuterLayer().DistanceOffset; set => CAMShapeParam.RequireClosedShapeOuterLayer().DistanceOffset = value;
         }
 
-        public int Rotation
-        {
-            get => mRotation; set => mRotation = value;
-        }
+        [field: ProtoMember(9)]
+        [LegacyName("mRotation")]
+        public int Rotation { get; set; } = 1;
 
         public double RotationAngle
         {
@@ -102,37 +100,30 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
         public bool HasHoles => CAMShapeParam.ClosedShapeInnerObjects.Count > 0;
 
-        public int ShapeIndex
-        {
-            get => mShapeIndex; set => mShapeIndex = value;
-        }
+        [field: ProtoMember(12)]
+        [LegacyName("mShapeIndex")]
+        public int ShapeIndex { get; set; } = -1;
 
-        public int HoleIndex
-        {
-            get => mHoleIndex; set => mHoleIndex = value;
-        }
+        [field: ProtoMember(13)]
+        [LegacyName("mHoleIndex")]
+        public int HoleIndex { get; set; } = -1;
 
         /// <summary>Gets or sets the part index stored independently of its hole index.</summary>
-        public int IDIndex
-        {
-            get => mIDIndex;
-            set => mIDIndex = value;
-        }
+        [field: ProtoMember(14)]
+        [LegacyName("mIDIndex")]
+        public int IDIndex { get; set; } = -1;
 
-        public string UniqueID
-        {
-            get => mUniqueID; set => mUniqueID = value;
-        }
+        [field: ProtoMember(15)]
+        [LegacyName("mUniqueID")]
+        public string UniqueID { get; set; } = string.Empty;
 
-        public int GroupId
-        {
-            get => mGroupId; set => mGroupId = value;
-        }
+        [field: ProtoMember(17)]
+        [LegacyName("mGroupId")]
+        public int GroupId { get; set; } = -1;
 
-        public int CommoncutGroupId
-        {
-            get => mCommoncutGroupId; set => mCommoncutGroupId = value;
-        }
+        [field: ProtoMember(18)]
+        [LegacyName("mCommoncutGroupId")]
+        public int CommoncutGroupId { get; set; } = DefaultCommonCutGroupId;
 
         public void UpdateMeasurements()
         {

@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.CAM.CommonCut;
 using SteelsCAM.CadCam.CAM.Parts;
@@ -11,7 +12,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    [Serializable]
     [ProtoContract]
     internal class CutEdgeNotCutEdgeLeadPoint : LeadPoint
     {
@@ -23,7 +23,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
         private static double MExtraOffsetDistance { get; set; }
 
         [ProtoMember(1, AsReference = true)]
-        private CloseShapeTool? targetCloseShape { get; set; }
+        [LegacyName("targetCloseShape")]
+        private CloseShapeTool? TargetCloseShape { get; set; }
 
         [ProtoMember(2, AsReference = true)]
         public CloseShapeTool? OriginalSideCloseShape { get; set; }
@@ -62,10 +63,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CuttingDirection = (!isInnerCloseShape) ? CommonEnums.ERotationDirection.CW : CommonEnums.ERotationDirection.CCW;
             LeadCuttingDirection.SetDirection(CuttingDirection);
             OperationMode = CommonEnums.EOperationMode.Cutting;
-            targetCloseShape = newLeadPointInput0.TargetShape as CloseShapeTool;
-            isInnerCloseShape = !(targetCloseShape ?? throw new UnreachableException("targetCloseShape has no value.")).IsOuterShape;
-            DrawObjects = targetCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
-            OriginalDrawObject = targetCloseShape;
+            TargetCloseShape = newLeadPointInput0.TargetShape as CloseShapeTool;
+            isInnerCloseShape = !(TargetCloseShape ?? throw new UnreachableException("TargetCloseShape has no value.")).IsOuterShape;
+            DrawObjects = TargetCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
+            OriginalDrawObject = TargetCloseShape;
             IsOuterLead = !isInnerCloseShape;
             cuttingOffset = Class208.Smethod1(newLeadPointInput0.Configuration, IsOuterLead);
             if (!Method5(newLeadPointInput0, this, bool0, bool1))
@@ -90,10 +91,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CuttingDirection = (!isInnerCloseShape) ? CommonEnums.ERotationDirection.CW : CommonEnums.ERotationDirection.CCW;
             OperationMode = CommonEnums.EOperationMode.Cutting;
             CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint = (CutEdgeNotCutEdgeLeadPoint)leadPoint0;
-            targetCloseShape = cutEdgeNotCutEdgeLeadPoint.OriginalDrawObject as CloseShapeTool;
-            isInnerCloseShape = !(targetCloseShape ?? throw new UnreachableException("targetCloseShape has no value.")).IsOuterShape;
-            DrawObjects = bool1 ? targetCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId() : cutEdgeNotCutEdgeLeadPoint.DrawObjects.CloneWithSameId();
-            OriginalDrawObject = targetCloseShape;
+            TargetCloseShape = cutEdgeNotCutEdgeLeadPoint.OriginalDrawObject as CloseShapeTool;
+            isInnerCloseShape = !(TargetCloseShape ?? throw new UnreachableException("TargetCloseShape has no value.")).IsOuterShape;
+            DrawObjects = bool1 ? TargetCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId() : cutEdgeNotCutEdgeLeadPoint.DrawObjects.CloneWithSameId();
+            OriginalDrawObject = TargetCloseShape;
             IsOuterLead = !isInnerCloseShape;
             cuttingOffset = Class208.Smethod1(newLeadPointInput0.Configuration, IsOuterLead);
             List<IDrawObject> cuttingObjects = CuttingDrawingObjects ??= [];
@@ -109,7 +110,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 ShapeHelper.ReverseShapes(ref list_);
             }
-            NewLeadPointInput newLeadPointInput_1 = new(targetCloseShape, newLeadPointInput0.TargetCamShape, newLeadPointInput0.NestedShapesOrEmpty, newLeadPointInput0.Validity, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.Configuration)
+            NewLeadPointInput newLeadPointInput_1 = new(TargetCloseShape, newLeadPointInput0.TargetCamShape, newLeadPointInput0.NestedShapesOrEmpty, newLeadPointInput0.Validity, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.Configuration)
             {
                 OriginalSideCloseShape = newLeadPointInput0.OriginalSideCloseShape,
                 BevelType = Type
@@ -1171,7 +1172,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public override bool Rotate(double degree, UnitPoint refPoint)
         {
-            targetCloseShape?.RotateShape(degree, refPoint);
+            TargetCloseShape?.RotateShape(degree, refPoint);
             return base.Rotate(degree, refPoint);
         }
 
@@ -1182,9 +1183,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public bool IsLeadOnSameObject(CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint0)
         {
-            CloseShapeTool? closeShapeTool = targetCloseShape;
+            CloseShapeTool? closeShapeTool = TargetCloseShape;
             ArgumentNullException.ThrowIfNull(cutEdgeNotCutEdgeLeadPoint0);
-            CloseShapeTool? closeShapeTool_0 = cutEdgeNotCutEdgeLeadPoint0.targetCloseShape;
+            CloseShapeTool? closeShapeTool_0 = cutEdgeNotCutEdgeLeadPoint0.TargetCloseShape;
             return closeShapeTool != null && closeShapeTool_0 != null && closeShapeTool.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects.Any(drawObject => drawObject.Id == idrawObject_0.Id));
         }
 
@@ -1194,7 +1195,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 CuttingDirection = CuttingDirection,
                 OriginalSideCloseShape = OriginalSideCloseShape,
-                targetCloseShape = targetCloseShape.CloneWithSameId()
+                TargetCloseShape = TargetCloseShape.CloneWithSameId()
             };
             return cutEdgeNotCutEdgeLeadPoint;
         }

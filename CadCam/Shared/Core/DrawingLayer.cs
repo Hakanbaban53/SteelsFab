@@ -1,3 +1,5 @@
+using ProtoBuf;
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.Shared.UndoRedo;
 using System;
 using System.Collections.Generic;
@@ -6,39 +8,36 @@ using System.Threading.Tasks;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     internal partial class DrawingLayer : ICanvasLayer
     {
-        [NonSerialized]
-        private RTree _RTree = new();
+        [field: ProtoMember(10)]
+        [LegacyName("_isSelectionDirty")]
+        public bool IsSelectionDirty { get; set; }
 
-        [NonSerialized]
-        private LayerGeometryBase? _LayerGeometry;
+        [field: ProtoMember(12, AsReference = true)]
+        [LegacyName("_guideObjects")]
+        public List<IDrawObject> GuideObjects { get; private set; } = [];
 
-        public bool IsSelectionDirty
-        {
-            get => _isSelectionDirty; set => _isSelectionDirty = value;
-        }
+        [field: NonSerialized]
+        [LegacyName("_RTree")]
+        public RTree RTree { get; private set; } = new();
 
-        public List<IDrawObject> GuideObjects => _guideObjects;
+        [field: NonSerialized]
+        [LegacyName("_LayerGeometry")]
+        public LayerGeometryBase? LayerGeometry { get; set; }
 
-        public RTree RTree => _RTree;
-
-        public LayerGeometryBase? LayerGeometry
-        {
-            get => _LayerGeometry; set => _LayerGeometry = value;
-        }
-
-        public HashSet<IDrawObject> SelectedObjects => _SelectedObjects;
+        [field: ProtoMember(7, AsReference = true)]
+        [LegacyName("_SelectedObjects")]
+        public HashSet<IDrawObject> SelectedObjects { get; private set; } = [];
 
         public void AddGuideObject(IDrawObject guideObject)
         {
-            _guideObjects.Add(guideObject);
+            GuideObjects.Add(guideObject);
         }
 
         public void DeleteGuideObject(IDrawObject guideObject)
         {
-            _ = _guideObjects.Remove(guideObject);
+            _ = GuideObjects.Remove(guideObject);
         }
 
         public void Insert(int index, IDrawObject drawObject)
@@ -48,7 +47,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             drawObject.ShapeParam.Layer = this;
             Method_1(drawObject);
             Method5(drawObject);
-            _IsDirty = true;
+            IsDirty = true;
         }
 
         public void RemoveAt(int index)
@@ -58,8 +57,8 @@ namespace SteelsCAM.CadCam.Shared.Core
             Method3(drawObject);
             Method7(drawObject);
             ClearDrawingObjectLayerReference(drawObject);
-            _ = _SelectedObjects.Remove(drawObject);
-            _IsDirty = true;
+            _ = SelectedObjects.Remove(drawObject);
+            IsDirty = true;
         }
 
         public void AddObject(IDrawObject drawobject)
@@ -69,7 +68,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             drawobject.ShapeParam.Layer = this;
             Method_1(drawobject);
             Method5(drawobject);
-            _IsDirty = true;
+            IsDirty = true;
         }
 
         public void AddObject(IReadOnlyList<IDrawObject>? lstDrawObject)
@@ -85,7 +84,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 Method5(item);
             }
             Method2(lstDrawObject);
-            _IsDirty = true;
+            IsDirty = true;
         }
 
         public void DeleteObject(IDrawObject? drawobject)
@@ -96,8 +95,8 @@ namespace SteelsCAM.CadCam.Shared.Core
                 Method3(drawobject);
                 ClearDrawingObjectLayerReference(drawobject);
                 _ = mlstIdrawObjects.Remove(drawobject);
-                _ = _SelectedObjects.Remove(drawobject);
-                _IsDirty = true;
+                _ = SelectedObjects.Remove(drawobject);
+                IsDirty = true;
             }
         }
 
@@ -119,20 +118,20 @@ namespace SteelsCAM.CadCam.Shared.Core
                 Method4([.. removed]);
                 ClearDrawingObjectsLayerReference(removed);
                 mlstIdrawObjects = [.. mlstIdrawObjects.Except(removed)];
-                _SelectedObjects = [.. _SelectedObjects.Except(removed)];
-                _IsDirty = true;
+                SelectedObjects = [.. SelectedObjects.Except(removed)];
+                IsDirty = true;
             }
         }
 
         public void DeleteSelectedObjects(UndoRedoBuffer undoRedoBuffer)
         {
-            if (_SelectedObjects.IsNullOrEmpty())
+            if (SelectedObjects.IsNullOrEmpty())
             {
                 return;
             }
-            Method8(_SelectedObjects);
-            Method4([.. _SelectedObjects]);
-            ClearDrawingObjectsLayerReference(_SelectedObjects);
+            Method8(SelectedObjects);
+            Method4([.. SelectedObjects]);
+            ClearDrawingObjectsLayerReference(SelectedObjects);
             _ = mlstIdrawObjects.RemoveAll(idrawObject_0 => idrawObject_0.IsSelected);
             ArgumentNullException.ThrowIfNull(undoRedoBuffer);
             if (undoRedoBuffer.CanCapture)
@@ -140,12 +139,12 @@ namespace SteelsCAM.CadCam.Shared.Core
                 switch (Type)
                 {
                     case CommonEnums.CanvasLayers.ImageLayer:
-                        undoRedoBuffer.AddCommand(new UndoRedoRemoveImage(this, [.. _SelectedObjects]));
+                        undoRedoBuffer.AddCommand(new UndoRedoRemoveImage(this, [.. SelectedObjects]));
                         break;
                     case CommonEnums.CanvasLayers.ActiveLayer:
                     case CommonEnums.CanvasLayers.InActiveLayer:
                     case CommonEnums.CanvasLayers.DimensionLayer:
-                        undoRedoBuffer.AddCommand(new UndoRedoRemove(this, [.. _SelectedObjects]));
+                        undoRedoBuffer.AddCommand(new UndoRedoRemove(this, [.. SelectedObjects]));
                         break;
                     case CommonEnums.CanvasLayers.BackgroundLayer:
                     case CommonEnums.CanvasLayers.InformerLayer:
@@ -157,7 +156,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 }
             }
             ClearSelectedObjects();
-            _IsDirty = true;
+            IsDirty = true;
             if (!Objects.Any())
             {
                 Method9();
@@ -169,9 +168,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             ClearRTree();
             Method9();
             mlstIdrawObjects = [];
-            _guideObjects = [];
+            GuideObjects = [];
             ClearSelectedObjects();
-            _IsDirty = true;
+            IsDirty = true;
         }
 
         public static void ClearDrawingObjectsLayerReference(IEnumerable<IDrawObject> ienumerable0)
@@ -195,13 +194,13 @@ namespace SteelsCAM.CadCam.Shared.Core
         {
             if (_CanUpdate)
             {
-                if (_RTree == null)
+                if (RTree == null)
                 {
-                    _RTree = new RTree();
+                    RTree = new RTree();
                 }
                 else
                 {
-                    _RTree.Clear();
+                    RTree.Clear();
                 }
             }
         }
@@ -224,8 +223,8 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public void ClearSelectedObjects()
         {
-            _SelectedObjects = [];
-            _guideObjects = [];
+            SelectedObjects = [];
+            GuideObjects = [];
         }
 
         private void Method_1(IDrawObject idrawObject_0)
@@ -278,9 +277,9 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         private void Method5(IDrawObject idrawObject_0)
         {
-            if (idrawObject_0.IsSelected && !_SelectedObjects.Contains(idrawObject_0))
+            if (idrawObject_0.IsSelected && !SelectedObjects.Contains(idrawObject_0))
             {
-                _ = _SelectedObjects.Add(idrawObject_0);
+                _ = SelectedObjects.Add(idrawObject_0);
             }
         }
 

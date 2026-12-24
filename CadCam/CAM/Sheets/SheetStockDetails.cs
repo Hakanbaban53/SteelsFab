@@ -1,20 +1,16 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.Shared.Core;
 using System;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Sheets
 {
-    [Serializable]
     [ProtoContract]
     internal class SheetStockDetails
     {
-        [ProtoMember(1)]
-        private int mStockSheetId = -1;
-
-        public int StockSheetId
-        {
-            get => mStockSheetId; set => mStockSheetId = value;
-        }
+        [field: ProtoMember(1)]
+        [LegacyName("mStockSheetId")]
+        public int StockSheetId { get; set; } = -1;
 
         [ProtoMember(2)]
         public string? Code { get; set; }

@@ -16,7 +16,6 @@ using Avalonia.Media;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal sealed class ImageTool : IDrawObject, IDisposable
     {

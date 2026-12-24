@@ -1,21 +1,19 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.CAM.Canvases;
 using SteelsCAM.CadCam.CAM.Nesting;
 using SteelsCAM.CadCam.Shared.Core;
-using System;
 using System.IO;
 using SteelsCAM.CadCam.CAM.Sheets;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoWholeSheet(string string0) : IUndoRedoBase
     {
         [ProtoMember(1)]
-        private string _OldSheetInfoPath { get; set; } = string0;
-
-        public string OldSheetInfoPath => _OldSheetInfoPath;
+        [LegacyName("_OldSheetInfoPath")]
+        public string OldSheetInfoPath { get; private set; } = string0;
 
         public bool DoUndo(ICanvas canvas)
         {
@@ -29,11 +27,11 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
 
         private bool RestoreSheet(CamCanvas canvas, bool undo)
         {
-            if (!string.IsNullOrEmpty(_OldSheetInfoPath))
+            if (!string.IsNullOrEmpty(OldSheetInfoPath))
             {
                 using (new OverrideCursor(canvas))
                 {
-                    SheetInfo? sheetInfo = SheetHelper.LoadSheet(_OldSheetInfoPath);
+                    SheetInfo? sheetInfo = SheetHelper.LoadSheet(OldSheetInfoPath);
                     if (sheetInfo == null)
                     {
                         return false;
@@ -43,7 +41,7 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
                     _ = SheetHelper.SaveSheet(canvas, fileName);
                     SheetHelper.LoadCanvasFromSheetInfo(sheetInfo, canvas, bool0: true);
                     ManualNesting.SetSheetRectange(canvas);
-                    _OldSheetInfoPath = string.Empty;
+                    OldSheetInfoPath = string.Empty;
                     canvas.DataModel.UndoRedoBuffer.EnableCapture();
                     if (undo)
                     {

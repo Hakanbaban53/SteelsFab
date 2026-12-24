@@ -1,11 +1,9 @@
 using SteelsCAM.CadCam.CAM.Canvases;
 using SteelsCAM.CadCam.Shared.Core;
-using System;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class UnDoRedoTextMarkAdd(TextMarkTool textMarkTool0, int int0) : IUndoRedoBase, IUndoRedoLeadBase
     {

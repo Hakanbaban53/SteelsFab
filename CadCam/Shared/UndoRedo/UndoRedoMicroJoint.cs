@@ -1,13 +1,11 @@
 using SteelsCAM.CadCam.CAM.Canvases;
 using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.CadCam.Shared.ShapeHelpers;
-using System;
 using System.Collections.Generic;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoMicroJoint(string string0, string string1, List<IDrawObject> list0, List<IDrawObject> list1) : IUndoRedoBase
     {

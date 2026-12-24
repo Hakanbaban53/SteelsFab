@@ -1,32 +1,29 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.Shared.Core;
-using System;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Toolpaths
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class CutEdgeNotCutEdgeInfo(bool bool0, CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode0)
     {
         [ProtoMember(1)]
-        private bool _IsAppliedAutomatically { get; set; } = bool0;
+        [LegacyName("_IsAppliedAutomatically")]
+        public bool IsAppliedAutomatically { get; private set; } = bool0;
 
         [ProtoMember(2)]
-        private CommonEnums.CutEdgeNotCutEdgeMode _Mode { get; set; } = cutEdgeNotCutEdgeMode0;
-
-        public bool IsAppliedAutomatically => _IsAppliedAutomatically;
-
-        public CommonEnums.CutEdgeNotCutEdgeMode Mode => _Mode;
+        [LegacyName("_Mode")]
+        public CommonEnums.CutEdgeNotCutEdgeMode Mode { get; private set; } = cutEdgeNotCutEdgeMode0;
 
         public void SetInfo(CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode0)
         {
-            _Mode = cutEdgeNotCutEdgeMode0;
+            Mode = cutEdgeNotCutEdgeMode0;
         }
 
         public void SetInfo(bool bool0, CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode0)
         {
-            _IsAppliedAutomatically = bool0;
-            _Mode = cutEdgeNotCutEdgeMode0;
+            IsAppliedAutomatically = bool0;
+            Mode = cutEdgeNotCutEdgeMode0;
         }
 
         public CutEdgeNotCutEdgeInfo Clone()

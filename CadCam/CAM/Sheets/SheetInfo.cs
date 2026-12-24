@@ -1,7 +1,6 @@
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.CAM.Remnants;
 using SteelsCAM.CadCam.Shared.Core;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -10,7 +9,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Sheets
 {
-    [Serializable]
     internal partial class SheetInfo
     {
         [ProtoMember(12, AsReference = true)]

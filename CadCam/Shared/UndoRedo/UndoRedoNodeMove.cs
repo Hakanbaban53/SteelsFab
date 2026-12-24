@@ -4,7 +4,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoNodeMove(string string0, int int0, UnitPoint unitPoint0, UnitPoint unitPoint1) : IUndoRedoBase
     {

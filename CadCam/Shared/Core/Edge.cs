@@ -1,10 +1,8 @@
 using SteelsCAM.CadCam.Shared.Graphics.Geometry;
-using System;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [ProtoContract]
     internal class Edge
     {

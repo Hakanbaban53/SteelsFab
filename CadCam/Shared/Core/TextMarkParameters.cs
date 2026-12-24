@@ -1,38 +1,29 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.CAM.Remnants;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class TextMarkParameters(List<CloseShapeTool> markingCloseShapes, RemnantTextInputParam? textInputParameter, UnitPoint locationPoint) : IShapeParameter
     {
-        [ProtoMember(1, AsReference = true)]
-        private List<CloseShapeTool> mCloseShapes = markingCloseShapes;
-
         [ProtoMember(2)]
         private UnitPoint _location = locationPoint;
 
-        [ProtoMember(3, AsReference = true)]
-        private RemnantTextInputParam? _textInputparam = textInputParameter;
-
-        public List<CloseShapeTool> TextMarkCloseShapes
-        {
-            get => mCloseShapes; set => mCloseShapes = value;
-        }
+        [field: ProtoMember(1, AsReference = true)]
+        [LegacyName("mCloseShapes")]
+        public List<CloseShapeTool> TextMarkCloseShapes { get; set; } = markingCloseShapes;
 
         public UnitPoint Location
         {
             get => _location; set => _location = value;
         }
 
-        public RemnantTextInputParam? TextInputParameter
-        {
-            get => _textInputparam; set => _textInputparam = value;
-        }
+        [field: ProtoMember(3, AsReference = true)]
+        [LegacyName("_textInputparam")]
+        public RemnantTextInputParam? TextInputParameter { get; set; } = textInputParameter;
 
         public override UnitPoint[] Points
         {
@@ -83,7 +74,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         public override IShapeParameter CloneParameter()
         {
             List<CloseShapeTool> cloneShapes = [];
-            mCloseShapes?.ForEach(closeShapeTool_0 =>
+            TextMarkCloseShapes?.ForEach(closeShapeTool_0 =>
             {
                 if (closeShapeTool_0 != null)
                 {

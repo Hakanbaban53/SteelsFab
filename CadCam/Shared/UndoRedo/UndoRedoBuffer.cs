@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
@@ -7,19 +8,9 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
-    [Serializable]
     [ProtoContract]
     internal class UndoRedoBuffer : INotifyPropertyChanged
     {
-        [ProtoMember(1)]
-        private bool _canCapture = true;
-
-        [ProtoMember(2)]
-        private bool _dirty;
-
-        [ProtoMember(3)]
-        private bool _isCommandBunchStarted;
-
         [ProtoMember(4)]
         private bool _canUndo;
 
@@ -38,21 +29,20 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
         private readonly object syncObj = new();
 
         [field: NonSerialized]
-        private long geometryRevision;
+        [LegacyName("geometryRevision")]
+        internal long GeometryRevision { get; private set; }
 
-        internal long GeometryRevision => geometryRevision;
+        [field: ProtoMember(1)]
+        [LegacyName("_canCapture")]
+        public bool CanCapture { get; set; } = true;
 
-        public bool CanCapture
-        {
-            get => _canCapture; set => _canCapture = value;
-        }
+        [field: ProtoMember(2)]
+        [LegacyName("_dirty")]
+        public bool Dirty { get; set; }
 
-        public bool Dirty
-        {
-            get => _dirty; set => _dirty = value;
-        }
-
-        public bool IsCommandBunchStarted => _isCommandBunchStarted;
+        [field: ProtoMember(3)]
+        [LegacyName("_isCommandBunchStarted")]
+        public bool IsCommandBunchStarted { get; private set; }
 
         public bool CanUndo
         {
@@ -86,20 +76,20 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
         {
             _undoBuffer = [];
             _redoBuffer = [];
-            geometryRevision++;
+            GeometryRevision++;
             Method2();
         }
 
         public void EnableCapture()
         {
-            _canCapture = true;
+            CanCapture = true;
         }
 
         public void AddCommand(IUndoRedoBase? iundoRedoBase0)
         {
-            if (_canCapture && iundoRedoBase0 != null)
+            if (CanCapture && iundoRedoBase0 != null)
             {
-                if (_isCommandBunchStarted)
+                if (IsCommandBunchStarted)
                 {
                     _commandBunchBuffer.Add(iundoRedoBase0);
                 }
@@ -116,9 +106,9 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
 
         public void AddRedoCommand(IUndoRedoBase iundoRedoBase0)
         {
-            if (_canCapture && iundoRedoBase0 != null)
+            if (CanCapture && iundoRedoBase0 != null)
             {
-                if (_isCommandBunchStarted)
+                if (IsCommandBunchStarted)
                 {
                     _commandBunchBuffer.Add(iundoRedoBase0);
                 }
@@ -134,9 +124,9 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
 
         public void AddUndoCommand(IUndoRedoBase iundoRedoBase0)
         {
-            if (_canCapture && iundoRedoBase0 != null)
+            if (CanCapture && iundoRedoBase0 != null)
             {
-                if (_isCommandBunchStarted)
+                if (IsCommandBunchStarted)
                 {
                     _commandBunchBuffer.Add(iundoRedoBase0);
                 }
@@ -244,38 +234,38 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
 
         private void Method0(Action action_0)
         {
-            _canCapture = false;
+            CanCapture = false;
             action_0();
-            _canCapture = true;
+            CanCapture = true;
             Method2();
             Dirty = true;
         }
 
         public void StartNewCommandBunch()
         {
-            if (_canCapture)
+            if (CanCapture)
             {
-                _isCommandBunchStarted = true;
+                IsCommandBunchStarted = true;
                 _commandBunchBuffer = [];
             }
         }
 
         public void FlushCommandBunch()
         {
-            if (_canCapture && _isCommandBunchStarted)
+            if (CanCapture && IsCommandBunchStarted)
             {
-                _isCommandBunchStarted = false;
+                IsCommandBunchStarted = false;
                 Method_1();
             }
         }
 
         public void CompleteCommandBunch(bool bool0 = false)
         {
-            if (!_canCapture)
+            if (!CanCapture)
             {
                 return;
             }
-            _isCommandBunchStarted = false;
+            IsCommandBunchStarted = false;
             if (_commandBunchBuffer.Count > 0)
             {
                 if (bool0)
@@ -318,7 +308,7 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
         {
             if (!IsToolPathOnly(command))
             {
-                geometryRevision++;
+                GeometryRevision++;
             }
         }
 

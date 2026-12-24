@@ -1,49 +1,31 @@
-using System;
+using SteelsCAM.CadCam.Shared.ImportExport;
 using System.Collections.Generic;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Bevel
 {
-    [Serializable]
     [ProtoContract]
     internal class BevelSetting
     {
-        [ProtoMember(1)]
-        private double _WorkDistance = 3.0;
+        [field: ProtoMember(1)]
+        [LegacyName("_WorkDistance")]
+        public double WorkDistance { get; set; } = 3.0;
 
-        [ProtoMember(2)]
-        private double _CuttingAmperage;
+        [field: ProtoMember(2)]
+        [LegacyName("_CuttingAmperage")]
+        public double CuttingAmperage { get; set; }
 
-        [ProtoMember(3)]
-        private bool _HeightControl = true;
+        [field: ProtoMember(3)]
+        [LegacyName("_HeightControl")]
+        public bool HeightControl { get; set; } = true;
 
-        [ProtoMember(4, OverwriteList = true)]
-        private List<BevelCuttingType> mBevelCuttingSequence =
-        [
+        [field: ProtoMember(4, OverwriteList = true)]
+        [LegacyName("mBevelCuttingSequence")]
+        public List<BevelCuttingType> BevelCuttingSequence { get; set; } = [
             BevelCuttingType.Bottom,
             BevelCuttingType.Side,
             BevelCuttingType.Top
         ];
-
-        public double WorkDistance
-        {
-            get => _WorkDistance; set => _WorkDistance = value;
-        }
-
-        public double CuttingAmperage
-        {
-            get => _CuttingAmperage; set => _CuttingAmperage = value;
-        }
-
-        public bool HeightControl
-        {
-            get => _HeightControl; set => _HeightControl = value;
-        }
-
-        public List<BevelCuttingType> BevelCuttingSequence
-        {
-            get => mBevelCuttingSequence; set => mBevelCuttingSequence = value;
-        }
 
         public static BevelSetting DefaultSetting()
         {

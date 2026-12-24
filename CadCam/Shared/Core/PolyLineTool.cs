@@ -16,7 +16,6 @@ using SteelsCAM.CadCam.Shared.DXFLibrary;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     internal partial class PolyLineTool : IDrawObject
     {
         public PolyLineParameter PolyLineParam => (PolyLineParameter)ShapeParam;

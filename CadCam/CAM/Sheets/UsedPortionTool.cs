@@ -1,13 +1,11 @@
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Shared.Core;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Sheets
 {
-    [Serializable]
     [ProtoContract]
     internal class UsedPortionTool : CAMShapeTool, IStaticObject
     {

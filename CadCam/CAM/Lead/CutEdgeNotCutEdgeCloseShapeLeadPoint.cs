@@ -14,7 +14,6 @@ using SteelsCAM.CadCam.CAM.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    [Serializable]
     [ProtoContract]
     internal class CutEdgeNotCutEdgeCloseShapeLeadPoint : LeadPoint
     {

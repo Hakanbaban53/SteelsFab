@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.CAM.Canvases;
 using SteelsCAM.CadCam.CAM.Parts;
@@ -11,13 +12,9 @@ using SteelsCAM.CadCam.CAM.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    [Serializable]
     [ProtoContract]
     internal class AutoOrderedCommonCutCloseShapeLeadPoint : LeadPoint
     {
-        [ProtoMember(1)]
-        private bool mIsSliceCut;
-
         [ProtoMember(2, AsReference = true)]
         public List<AutoOrderedCommonCutLeadPoint> AutoOrderedCommonCutLeadPoints { get; private set; }
 
@@ -27,10 +24,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
         [ProtoMember(4, AsReference = true)]
         public List<string> ParticipatedCamShapesUniqueIds { get; set; }
 
-        public bool IsSliceCut
-        {
-            get => mIsSliceCut; set => mIsSliceCut = value;
-        }
+        [field: ProtoMember(1)]
+        [LegacyName("mIsSliceCut")]
+        public bool IsSliceCut { get; set; }
 
         public static CamCanvas? CurrentCanvas { get; set; }
 

@@ -220,7 +220,6 @@ SteelsCAM.CadCam.JointToolParameter
 SteelsCAM.CadCam.LWBoundingBox
 SteelsCAM.CadCam.LeadSettings
 SteelsCAM.CadCam.LegacyDrawingFont
-SteelsCAM.CadCam.LegacyDrawingFont+Unit
 SteelsCAM.CadCam.LightCurveParameter
 SteelsCAM.CadCam.LightLineParameter
 SteelsCAM.CadCam.LineParameter

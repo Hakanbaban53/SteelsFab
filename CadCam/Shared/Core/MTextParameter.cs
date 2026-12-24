@@ -11,7 +11,6 @@ using SkiaSharp;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [TypeConverter(typeof(PropertyTypeConvertor))]
     [ProtoContract(SkipConstructor = true)]
     [Description("Expand to see the Text Parameters")]

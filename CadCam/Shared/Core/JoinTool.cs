@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using SteelsCAM.CadCam.Shared.Rendering;
@@ -14,7 +15,6 @@ using SteelsCAM.CadCam.Shared.DXFLibrary;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     internal partial class JoinTool : IDrawObject
     {
         // Empty lists are not stored, and loading skips the field initializers.
@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         private void RestoreEmptyLists(StreamingContext context)
         {
             mPolylinePoints ??= [];
-            _mPolylinePointsAll ??= [];
+            PolylinePointsAll ??= [];
         }
 
         [NonSerialized]
@@ -36,9 +36,6 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         [NonSerialized]
         private List<UnitPoint> mPolylinePoints = [];
-
-        [NonSerialized]
-        private List<UnitPoint> _mPolylinePointsAll = [];
 
         public JointToolParameter JointToolParameter => (JointToolParameter)ShapeParam;
 
@@ -142,10 +139,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
         }
 
-        public List<UnitPoint> PolylinePointsAll
-        {
-            get => _mPolylinePointsAll; set => _mPolylinePointsAll = value;
-        }
+        [field: NonSerialized]
+        [LegacyName("_mPolylinePointsAll")]
+        public List<UnitPoint> PolylinePointsAll { get; set; } = [];
 
         public RectangleF CurrentLocation => BoundingBox;
 

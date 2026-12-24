@@ -3,7 +3,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.Graphics.Geometry
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal struct SizeF : IEquatable<SizeF>
     {

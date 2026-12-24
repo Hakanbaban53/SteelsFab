@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 using System;
@@ -29,39 +30,13 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
         [ProtoMember(7)]
         public bool IsEditShape;
-
-        [ProtoMember(8)]
-        private string? _DrawingFillColor = TransparentFill;
-
-        [ProtoMember(9)]
-        private int mRotation = 1;
-
         [ProtoMember(10)]
         private double _rotationAngle;
 
         [ProtoMember(11)]
         private double _RotationAngleAdjusted;
-
-        [ProtoMember(12)]
-        private int mShapeIndex = -1;
-
-        [ProtoMember(13)]
-        private int mHoleIndex = -1;
-
-        [ProtoMember(14)]
-        private int mIDIndex = -1;
-
-        [ProtoMember(15)]
-        private string mUniqueID = string.Empty;
-
         [ProtoMember(16, AsReference = true)]
         public CloseShapeTool? OffsettedPart;
-
-        [ProtoMember(17)]
-        private int mGroupId = -1;
-
-        [ProtoMember(18)]
-        private int mCommoncutGroupId = DefaultCommonCutGroupId;
 
         [ProtoMember(1, AsReference = true, DynamicType = true)]
         public object? Data { get; set; }
@@ -98,49 +73,29 @@ namespace SteelsCAM.CadCam.CAM.Parts
     [ProtoContract]
     internal partial class CAMShapeParameter : IShapeParameter
     {
-        [ProtoMember(1, AsReference = true)]
-        private CloseShapeTool? mClosedShapeOuterLayer;
-
-        [ProtoMember(2, AsReference = true)]
-        private List<CloseShapeTool> mClosedShapeInnerObjects = [];
-
-        [ProtoMember(3, AsReference = true)]
-        private List<CloseShapeTool> mMarkingShapes = [];
-
-        [ProtoMember(4, AsReference = true)]
-        private List<CloseShapeTool> mOpenShapes = [];
-
-        [ProtoMember(5, AsReference = true)]
-        private List<IDrawObject> mCommonCutObjects = [];
-
-        public CloseShapeTool? ClosedShapeOuterLayer
-        {
-            get => mClosedShapeOuterLayer; set => mClosedShapeOuterLayer = value;
-        }
+        [field: ProtoMember(1, AsReference = true)]
+        [LegacyName("mClosedShapeOuterLayer")]
+        public CloseShapeTool? ClosedShapeOuterLayer { get; set; }
 
         public CloseShapeTool RequireClosedShapeOuterLayer()
         {
             return ClosedShapeOuterLayer ?? throw new InvalidOperationException("The CAM shape does not have an outer closed shape.");
         }
 
-        public List<CloseShapeTool> ClosedShapeInnerObjects
-        {
-            get => mClosedShapeInnerObjects; set => mClosedShapeInnerObjects = value;
-        }
+        [field: ProtoMember(2, AsReference = true)]
+        [LegacyName("mClosedShapeInnerObjects")]
+        public List<CloseShapeTool> ClosedShapeInnerObjects { get; set; } = [];
 
-        public List<CloseShapeTool> MarkingShapes
-        {
-            get => mMarkingShapes; private set => mMarkingShapes = value;
-        }
+        [field: ProtoMember(3, AsReference = true)]
+        [LegacyName("mMarkingShapes")]
+        public List<CloseShapeTool> MarkingShapes { get; private set; } = [];
 
-        public List<CloseShapeTool> OpenShapes
-        {
-            get => mOpenShapes; private set => mOpenShapes = value;
-        }
+        [field: ProtoMember(4, AsReference = true)]
+        [LegacyName("mOpenShapes")]
+        public List<CloseShapeTool> OpenShapes { get; private set; } = [];
 
-        public List<IDrawObject> CommonCutObjects
-        {
-            get => mCommonCutObjects; private set => mCommonCutObjects = value;
-        }
+        [field: ProtoMember(5, AsReference = true)]
+        [LegacyName("mCommonCutObjects")]
+        public List<IDrawObject> CommonCutObjects { get; private set; } = [];
     }
 }

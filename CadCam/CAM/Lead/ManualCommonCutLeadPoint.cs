@@ -7,7 +7,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class ManualCommonCutLeadPoint : CommonCutLeadPoint
     {

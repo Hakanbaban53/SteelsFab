@@ -7,10 +7,13 @@ using Avalonia.Platform;
 
 namespace SteelsCAM.Appearance
 {
+    /// <summary>Draws the icon of a command by its name.</summary>
     public sealed class AvaloniaCommandIcon : Control
     {
+        /// <summary>Defines the <see cref="IconName"/> property.</summary>
         public static readonly StyledProperty<string?> IconNameProperty =
             AvaloniaProperty.Register<AvaloniaCommandIcon, string?>(nameof(IconName));
+        /// <summary>Defines the <see cref="Foreground"/> property.</summary>
         public static readonly StyledProperty<IBrush> ForegroundProperty =
             AvaloniaProperty.Register<AvaloniaCommandIcon, IBrush>(nameof(Foreground), Brushes.Black);
 
@@ -22,18 +25,21 @@ namespace SteelsCAM.Appearance
             AffectsRender<AvaloniaCommandIcon>(IconNameProperty, ForegroundProperty);
         }
 
+        /// <summary>The name of the icon to draw.</summary>
         public string? IconName
         {
             get => GetValue(IconNameProperty);
             set => SetValue(IconNameProperty, value);
         }
 
+        /// <summary>The brush the icon is drawn with.</summary>
         public IBrush Foreground
         {
             get => GetValue(ForegroundProperty);
             set => SetValue(ForegroundProperty, value);
         }
 
+        /// <inheritdoc/>
         public override void Render(DrawingContext context)
         {
             string? name = IconName;

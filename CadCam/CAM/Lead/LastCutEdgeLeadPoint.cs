@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.CAM.Toolpaths;
@@ -11,7 +12,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    [Serializable]
     [ProtoContract]
     internal class LastCutEdgeLeadPoint : LeadPoint
     {
@@ -22,12 +22,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
         private static List<CloseShapeTool> MLastCutCloseShapes { get; set; } = [];
 
         [ProtoMember(1)]
-        private bool mIsNonTransitBevelEdgesCase { get; set; }
+        [LegacyName("mIsNonTransitBevelEdgesCase")]
+        private bool IsNonTransitBevelEdgesCase { get; set; }
 
         [ProtoMember(2, AsReference = true)]
-        private CloseShapeTool? targetCloseShape { get; set; }
+        [LegacyName("targetCloseShape")]
+        private CloseShapeTool? TargetCloseShape { get; set; }
 
-        public CloseShapeTool? OriginalTargetCloseShape => targetCloseShape;
+        public CloseShapeTool? OriginalTargetCloseShape => TargetCloseShape;
 
         [ProtoMember(3, AsReference = true)]
         public CloseShapeTool? OriginalSideCloseShape { get; set; }
@@ -62,7 +64,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), !newLeadPointInput0.RequireTargetCloseShape().IsOuterShape)
         {
             IsLiloPointOnShapeDifferent = true;
-            mIsNonTransitBevelEdgesCase = bool0;
+            IsNonTransitBevelEdgesCase = bool0;
             CAMShapeTool targetCamShape = newLeadPointInput0.RequireTargetCamShape();
             CamShape = targetCamShape;
             OriginalDrawObject = idrawObject0;
@@ -71,9 +73,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CuttingDirection = (!isInnerCloseShape) ? CommonEnums.ERotationDirection.CW : CommonEnums.ERotationDirection.CCW;
             LeadCuttingDirection.SetDirection(CuttingDirection);
             OperationMode = CommonEnums.EOperationMode.Cutting;
-            targetCloseShape = newLeadPointInput0.TargetShape as CloseShapeTool ?? throw new UnreachableException("targetCloseShape has no value.");
-            isInnerCloseShape = !targetCloseShape.IsOuterShape;
-            DrawObjects = targetCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
+            TargetCloseShape = newLeadPointInput0.TargetShape as CloseShapeTool ?? throw new UnreachableException("TargetCloseShape has no value.");
+            isInnerCloseShape = !TargetCloseShape.IsOuterShape;
+            DrawObjects = TargetCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
             IsOuterLead = !isInnerCloseShape;
             if (!Method5(newLeadPointInput0, this))
             {
@@ -87,7 +89,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             IsLiloPointOnShapeDifferent = true;
             if (newLeadPointInput0.BevelType != BevelCuttingType.Side)
             {
-                mIsNonTransitBevelEdgesCase = bool0;
+                IsNonTransitBevelEdgesCase = bool0;
             }
             CAMShapeTool targetCamShape = newLeadPointInput0.RequireTargetCamShape();
             CamShape = targetCamShape;
@@ -96,9 +98,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             Type = newLeadPointInput0.BevelType;
             CuttingDirection = (!isInnerCloseShape) ? CommonEnums.ERotationDirection.CW : CommonEnums.ERotationDirection.CCW;
             OperationMode = CommonEnums.EOperationMode.Cutting;
-            targetCloseShape = newLeadPointInput0.TargetShape as CloseShapeTool ?? throw new UnreachableException("targetCloseShape has no value.");
-            isInnerCloseShape = !targetCloseShape.IsOuterShape;
-            DrawObjects = targetCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
+            TargetCloseShape = newLeadPointInput0.TargetShape as CloseShapeTool ?? throw new UnreachableException("TargetCloseShape has no value.");
+            isInnerCloseShape = !TargetCloseShape.IsOuterShape;
+            DrawObjects = TargetCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
             IsOuterLead = !isInnerCloseShape;
             if (leadPoint0 != null && leadPoint0.IsModified)
             {
@@ -1667,7 +1669,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             leadPoint_0.LiPointOnShape = unitPoint_0;
             if (idrawObject_0 is LineTool line5)
             {
-                if (mIsNonTransitBevelEdgesCase)
+                if (IsNonTransitBevelEdgesCase)
                 {
                     Method32(idrawObject_0, leadPoint_0, configuration_0);
                 }
@@ -1682,7 +1684,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     throw new NotImplementedException();
                 }
-                if (mIsNonTransitBevelEdgesCase)
+                if (IsNonTransitBevelEdgesCase)
                 {
                     Method34(curveTool, leadPoint_0, configuration_0);
                 }
@@ -1695,7 +1697,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             leadPoint_0.LoPointOnShape = unitPoint_1;
             if (idrawObject_1 is LineTool line6)
             {
-                if (mIsNonTransitBevelEdgesCase)
+                if (IsNonTransitBevelEdgesCase)
                 {
                     Method35(idrawObject_1, leadPoint_0, configuration_0);
                 }
@@ -1710,7 +1712,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     throw new NotImplementedException();
                 }
-                if (mIsNonTransitBevelEdgesCase)
+                if (IsNonTransitBevelEdgesCase)
                 {
                     Method37(curveTool2, leadPoint_0, configuration_0);
                 }
@@ -1742,7 +1744,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             leadPoint_0.LiPointOnShape = unitPoint_0;
             if (idrawObject_0 is LineTool line7)
             {
-                if (mIsNonTransitBevelEdgesCase)
+                if (IsNonTransitBevelEdgesCase)
                 {
                     Method33(idrawObject_0, leadPoint_0, configuration_0);
                 }
@@ -1757,7 +1759,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     throw new NotImplementedException();
                 }
-                if (mIsNonTransitBevelEdgesCase)
+                if (IsNonTransitBevelEdgesCase)
                 {
                     Method34(curveTool, leadPoint_0, configuration_0);
                 }
@@ -1770,7 +1772,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             leadPoint_0.LoPointOnShape = unitPoint_1;
             if (idrawObject_1 is LineTool line8)
             {
-                if (mIsNonTransitBevelEdgesCase)
+                if (IsNonTransitBevelEdgesCase)
                 {
                     Method35(idrawObject_1, leadPoint_0, configuration_0);
                 }
@@ -1785,7 +1787,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     throw new NotImplementedException();
                 }
-                if (mIsNonTransitBevelEdgesCase)
+                if (IsNonTransitBevelEdgesCase)
                 {
                     Method37(curveTool2, leadPoint_0, configuration_0);
                 }
@@ -2167,15 +2169,15 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private IDrawObject? Method38()
         {
-            if (targetCloseShape == null)
+            if (TargetCloseShape == null)
             {
                 return null;
             }
 
-            int num = MLastCutCloseShapes.IndexOf(targetCloseShape);
+            int num = MLastCutCloseShapes.IndexOf(TargetCloseShape);
             if (num == -1)
             {
-                num = MLastCutCloseShapes.FindIndex(closeShapeTool_0 => closeShapeTool_0.FamilyId == targetCloseShape.FamilyId);
+                num = MLastCutCloseShapes.FindIndex(closeShapeTool_0 => closeShapeTool_0.FamilyId == TargetCloseShape.FamilyId);
                 if (num == -1)
                 {
                     return null;
@@ -2196,15 +2198,15 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private IDrawObject? Method39()
         {
-            if (targetCloseShape == null)
+            if (TargetCloseShape == null)
             {
                 return null;
             }
 
-            int num = MLastCutCloseShapes.IndexOf(targetCloseShape);
+            int num = MLastCutCloseShapes.IndexOf(TargetCloseShape);
             if (num == -1)
             {
-                num = MLastCutCloseShapes.FindIndex(closeShapeTool_0 => closeShapeTool_0.FamilyId == targetCloseShape.FamilyId);
+                num = MLastCutCloseShapes.FindIndex(closeShapeTool_0 => closeShapeTool_0.FamilyId == TargetCloseShape.FamilyId);
                 if (num == -1)
                 {
                     return null;

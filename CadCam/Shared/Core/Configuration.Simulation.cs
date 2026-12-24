@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using SteelsCAM.CadCam.Shared.Storage;
@@ -11,13 +12,16 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [ProtoContract]
     internal sealed partial class Configuration
     {
-        internal CommonEnums.EMeasurementUnit SimulationMeasurementUnit => mMeasurementUnit;
-        internal double SimulationCuttingOffset => mCuttingOffset;
-        internal double SimulationUnitScale => mMeasurementUnit == CommonEnums.EMeasurementUnit.MM
+        [field: ProtoMember(58)]
+        [LegacyName("mMeasurementUnit")]
+        internal CommonEnums.EMeasurementUnit SimulationMeasurementUnit { get; private set; }
+        [field: ProtoMember(31, IsRequired = true)]
+        [LegacyName("mCuttingOffset")]
+        internal double SimulationCuttingOffset { get; private set; } = 2.0;
+        internal double SimulationUnitScale => SimulationMeasurementUnit == CommonEnums.EMeasurementUnit.MM
             ? 1 : ConfigMeasurementUnitConverter.InchesPerMillimeter;
         internal RectangleF SimulationSheet => new(0, 0,
             SimulationSheetDimension(mSheetWidth, CAM.Sheets.SheetInfo.DefaultWidth),
@@ -44,7 +48,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             configuration.ActivateMaterialCatalog();
             if (configuration.UseOffsetFromDatabase)
             {
-                configuration.mCuttingOffset = configuration.ReadCatalogCuttingOffset();
+                configuration.SimulationCuttingOffset = configuration.ReadCatalogCuttingOffset();
             }
 
             return configuration;
@@ -52,7 +56,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         private void ActivateMaterialCatalog()
         {
-            if (mMeasurementUnit == CommonEnums.EMeasurementUnit.INCH)
+            if (SimulationMeasurementUnit == CommonEnums.EMeasurementUnit.INCH)
             {
                 MaterialDataProvider.SetDbForInch();
             }
@@ -74,41 +78,20 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         [ProtoMember(29)]
         private double mSheetHeight = CAM.Sheets.SheetInfo.DefaultHeight;
-
-        [ProtoMember(31, IsRequired = true)]
-        private double mCuttingOffset = 2.0;
-
-        [ProtoMember(35)]
-        private bool mUseOffsetFromDatabase;
-
-        [ProtoMember(42)]
-        private int mMachineId = 1;
-
-        [ProtoMember(43)]
-        private int mMaterialId = 17;
-
-        [ProtoMember(44)]
-        private int mMaterialTypeId = 41;
-
-        [ProtoMember(45)]
-        private int mMaterialThicknessId = 51;
-
-        [ProtoMember(58)]
-        private CommonEnums.EMeasurementUnit mMeasurementUnit;
-
         [ProtoMember(74, AsReference = true)]
         private BevelSetting mBevelSetting = BevelSetting.DefaultSetting();
 
         [ProtoMember(96)]
         public bool IsLaserMachine { get; set; }
 
+        private CommonEnums.SheetPosition sheetPosition;
+
         [ProtoMember(97)]
         public CommonEnums.SheetPosition SheetPosition
         {
-            get => CommonEnums.SheetPosition.Type1;
-            set
-            {
-            }
+            // Only the first position is supported, whatever a file asks for.
+            get => sheetPosition == default ? CommonEnums.SheetPosition.Type1 : sheetPosition;
+            set => sheetPosition = CommonEnums.SheetPosition.Type1;
         }
 
         [ProtoMember(98)]
@@ -120,30 +103,25 @@ namespace SteelsCAM.CadCam.Shared.Core
         [ProtoMember(104)]
         public bool IsMute { get; set; }
 
-        public int MachineId
-        {
-            get => mMachineId; set => mMachineId = value;
-        }
+        [field: ProtoMember(42)]
+        [LegacyName("mMachineId")]
+        public int MachineId { get; set; } = 1;
 
-        public int MaterialId
-        {
-            get => mMaterialId; set => mMaterialId = value;
-        }
+        [field: ProtoMember(43)]
+        [LegacyName("mMaterialId")]
+        public int MaterialId { get; set; } = 17;
 
-        public int MaterialTypeId
-        {
-            get => mMaterialTypeId; set => mMaterialTypeId = value;
-        }
+        [field: ProtoMember(44)]
+        [LegacyName("mMaterialTypeId")]
+        public int MaterialTypeId { get; set; } = 41;
 
-        public int MaterialThicknessId
-        {
-            get => mMaterialThicknessId; set => mMaterialThicknessId = value;
-        }
+        [field: ProtoMember(45)]
+        [LegacyName("mMaterialThicknessId")]
+        public int MaterialThicknessId { get; set; } = 51;
 
-        public bool UseOffsetFromDatabase
-        {
-            get => mUseOffsetFromDatabase; set => mUseOffsetFromDatabase = value;
-        }
+        [field: ProtoMember(35)]
+        [LegacyName("mUseOffsetFromDatabase")]
+        public bool UseOffsetFromDatabase { get; set; }
 
         public BevelSetting BevelSetting
         {
@@ -156,13 +134,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             set => mBevelSetting = value;
         }
 
-        [ProtoMember(40)]
-        private bool mUseLeadSettingsFromDatabase = true;
-
-        public bool UseLeadSettingsFromDatabase
-        {
-            get => mUseLeadSettingsFromDatabase; set => mUseLeadSettingsFromDatabase = value;
-        }
+        [field: ProtoMember(40)]
+        [LegacyName("mUseLeadSettingsFromDatabase")]
+        public bool UseLeadSettingsFromDatabase { get; set; } = true;
 
         private double ReadCatalogCuttingOffset()
         {

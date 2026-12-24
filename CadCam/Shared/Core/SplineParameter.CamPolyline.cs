@@ -12,14 +12,14 @@ namespace SteelsCAM.CadCam.Shared.Core
         internal UnitPoint[]? ApproximateForCam(double maxDeviation)
         {
             int count = mControlPoints?.Count ?? 0;
-            if (mControlPoints == null || mDegree is < 1 or > MaxDegree || count <= mDegree || count > MaxCamPolylineSegments)
+            if (mControlPoints == null || Degree is < 1 or > MaxDegree || count <= Degree || count > MaxCamPolylineSegments)
             {
                 return null;
             }
 
             IReadOnlyList<double> knots = NurbsKnots;
             IReadOnlyList<double> sourceWeights = NurbsWeights;
-            if (knots.Count != count + mDegree + 1 || sourceWeights.Count != count ||
+            if (knots.Count != count + Degree + 1 || sourceWeights.Count != count ||
                 sourceWeights.Any(weight => !(weight > 0) || !double.IsFinite(weight)))
             {
                 return null;
@@ -50,7 +50,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
 
             int lastSpan = count - 1;
-            while (lastSpan >= mDegree && knots[lastSpan] == knots[lastSpan + 1])
+            while (lastSpan >= Degree && knots[lastSpan] == knots[lastSpan + 1])
             {
                 lastSpan--;
             }
@@ -59,9 +59,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             double chordTolerance = maxDeviation * 0.95;
             double joinTolerance = maxDeviation * 0.01;
             List<UnitPoint> points = [];
-            Span<WeightedPoint> controls = stackalloc WeightedPoint[mDegree + 1];
-            Span<WeightedPoint> work = stackalloc WeightedPoint[mDegree + 1];
-            for (int span = mDegree; span <= lastSpan; span++)
+            Span<WeightedPoint> controls = stackalloc WeightedPoint[Degree + 1];
+            Span<WeightedPoint> work = stackalloc WeightedPoint[Degree + 1];
+            for (int span = Degree; span <= lastSpan; span++)
             {
                 double start = knots[span], end = knots[span + 1];
                 if (start == end)
@@ -69,7 +69,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                     continue;
                 }
                 // A Bézier control point is the blossom at degree - i copies of start and i copies of end.
-                for (int i = 0; i <= mDegree; i++)
+                for (int i = 0; i <= Degree; i++)
                 {
                     controls[i] = EvaluateBlossom(knots, weights, span, start, end, i, work);
                     if (!controls[i].IsFinite)

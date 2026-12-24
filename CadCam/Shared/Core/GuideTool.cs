@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Shared.Canvases;
@@ -16,18 +17,18 @@ using Avalonia.Media.Immutable;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class GuideTool : IDrawObject
     {
         public GuideParameter GuideParam => (GuideParameter)ShapeParam;
 
         [ProtoMember(2)]
-        private CommonEnums.GuideType mGuideType { get; set; }
+        [LegacyName("mGuideType")]
+        private CommonEnums.GuideType GuideType { get; set; }
 
         public override bool IsCloseShape => false;
 
-        public override CommonEnums.EShape ObjectType => mGuideType switch
+        public override CommonEnums.EShape ObjectType => GuideType switch
         {
             CommonEnums.GuideType.CommonCutGuide => CommonEnums.EShape.CommonCutGuide,
             CommonEnums.GuideType.CommonCutLeadGuide => CommonEnums.EShape.CommonCutLeadGuide,
@@ -39,7 +40,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         private GuideTool(GuideParameter guideParameter_0)
         {
-            mGuideType = guideParameter_0.GuideType;
+            GuideType = guideParameter_0.GuideType;
             ShapeParam = new GuideParameter(guideParameter_0);
         }
 
@@ -78,7 +79,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         {
             return new GuideTool((GuideParameter)GuideParam.CloneParameter())
             {
-                mGuideType = mGuideType
+                GuideType = GuideType
             };
         }
 

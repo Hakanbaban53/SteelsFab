@@ -14,7 +14,6 @@ using SteelsCAM.CadCam.Shared.DXFLibrary;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     internal partial class Arc3Tool : IDrawObject
     {
         public Arc3Parameter Arc3Param => (Arc3Parameter)ShapeParam;
@@ -89,21 +88,18 @@ namespace SteelsCAM.CadCam.Shared.Core
                 PointToEdit = Arc3Param.IsArc2() ? 1 : 2;
                 return PointToEdit;
             }
-            if (PointToEdit == -1)
+            if (Arc3Param.IsArc2())
             {
-                if (Arc3Param.IsArc2())
+                if (ArcHelper.IsPointInCurve(Arc3Param.CenterPoint, Arc3Param.Radius, Arc3Param.StartAngle, Arc3Param.EndAngle, pointToCheck, canvas.CoOrdinateSys.GetHitWidth(), Arc3Param.Direction))
                 {
-                    if (ArcHelper.IsPointInCurve(Arc3Param.CenterPoint, Arc3Param.Radius, Arc3Param.StartAngle, Arc3Param.EndAngle, pointToCheck, canvas.CoOrdinateSys.GetHitWidth(), Arc3Param.Direction))
-                    {
-                        PointToEdit = 2;
-                        return PointToEdit;
-                    }
-                }
-                else if (CircleHelper.PointInPoint(Arc3Param.P2, pointToCheck, canvas.CoOrdinateSys.GetHitWidth()))
-                {
-                    PointToEdit = 1;
+                    PointToEdit = 2;
                     return PointToEdit;
                 }
+            }
+            else if (CircleHelper.PointInPoint(Arc3Param.P2, pointToCheck, canvas.CoOrdinateSys.GetHitWidth()))
+            {
+                PointToEdit = 1;
+                return PointToEdit;
             }
             return PointToEdit;
         }

@@ -1,10 +1,8 @@
-using System;
 using System.Collections.Generic;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Nesting
 {
-    [Serializable]
     [ProtoContract]
     internal class NestedList<T>
     {

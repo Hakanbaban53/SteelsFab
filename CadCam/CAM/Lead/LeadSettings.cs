@@ -1,66 +1,14 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.Shared.Core;
-using System;
 using SteelsCAM.Data.Providers;
 using SteelsCAM.Data.Model;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    [Serializable]
     [ProtoContract]
     internal class LeadSettings
     {
-        [ProtoMember(1)]
-        private double mOuterLeadInLength = 3.0;
-
-        [ProtoMember(2)]
-        private double mOuterLeadInAngle = 45.0;
-
-        [ProtoMember(3)]
-        private double mOuterLeadOutLength = 3.0;
-
-        [ProtoMember(4)]
-        private double mOuterLeadOutAngle = 45.0;
-
-        [ProtoMember(5)]
-        private double mInnerLeadInAngle = 45.0;
-
-        [ProtoMember(6)]
-        private double mInnerLeadInLength = 3.0;
-
-        [ProtoMember(7)]
-        private double mInnerLeadOutAngle = 45.0;
-
-        [ProtoMember(8)]
-        private double mInnerLeadOutLength = 3.0;
-
-        [ProtoMember(9)]
-        private double mOuterLeadInArcLength = 3.0;
-
-        [ProtoMember(10)]
-        private double mOuterLeadInArcRadius = 3.0;
-
-        [ProtoMember(11)]
-        private double mOuterLeadOutArcLength = 3.0;
-
-        [ProtoMember(12)]
-        private double mOuterLeadOutArcRadius = 3.0;
-
-        [ProtoMember(13)]
-        private double mInnerLeadInArcRadius = 3.0;
-
-        [ProtoMember(14)]
-        private double mInnerLeadInArcLength = 3.0;
-
-        [ProtoMember(15)]
-        private double mInnerLeadOutArcRadius = 3.0;
-
-        [ProtoMember(16)]
-        private double mInnerLeadOutArcLength = 3.0;
-
-        [ProtoMember(17)]
-        private CommonEnums.ERotationDirection menmDefaultDirection = CommonEnums.ERotationDirection.CW;
-
         [ProtoMember(18)]
         public bool IsOuterLeadInAsArcSelected { get; set; }
 
@@ -73,90 +21,73 @@ namespace SteelsCAM.CadCam.CAM.Lead
         [ProtoMember(21)]
         public bool IsInnerLeadOutAsArcSelected { get; set; }
 
-        public double OuterLeadInLength
-        {
-            get => mOuterLeadInLength; set => mOuterLeadInLength = value;
-        }
+        [field: ProtoMember(1)]
+        [LegacyName("mOuterLeadInLength")]
+        public double OuterLeadInLength { get; set; } = 3.0;
 
-        public double OuterLeadInAngle
-        {
-            get => mOuterLeadInAngle; set => mOuterLeadInAngle = value;
-        }
+        [field: ProtoMember(2)]
+        [LegacyName("mOuterLeadInAngle")]
+        public double OuterLeadInAngle { get; set; } = 45.0;
 
-        public double OuterLeadOutLength
-        {
-            get => mOuterLeadOutLength; set => mOuterLeadOutLength = value;
-        }
+        [field: ProtoMember(3)]
+        [LegacyName("mOuterLeadOutLength")]
+        public double OuterLeadOutLength { get; set; } = 3.0;
 
-        public double OuterLeadOutAngle
-        {
-            get => mOuterLeadOutAngle; set => mOuterLeadOutAngle = value;
-        }
+        [field: ProtoMember(4)]
+        [LegacyName("mOuterLeadOutAngle")]
+        public double OuterLeadOutAngle { get; set; } = 45.0;
 
-        public double InnerLeadInAngle
-        {
-            get => mInnerLeadInAngle; set => mInnerLeadInAngle = value;
-        }
+        [field: ProtoMember(5)]
+        [LegacyName("mInnerLeadInAngle")]
+        public double InnerLeadInAngle { get; set; } = 45.0;
 
-        public double InnerLeadInLength
-        {
-            get => mInnerLeadInLength; set => mInnerLeadInLength = value;
-        }
+        [field: ProtoMember(6)]
+        [LegacyName("mInnerLeadInLength")]
+        public double InnerLeadInLength { get; set; } = 3.0;
 
-        public double InnerLeadOutAngle
-        {
-            get => mInnerLeadOutAngle; set => mInnerLeadOutAngle = value;
-        }
+        [field: ProtoMember(7)]
+        [LegacyName("mInnerLeadOutAngle")]
+        public double InnerLeadOutAngle { get; set; } = 45.0;
 
-        public double InnerLeadOutLength
-        {
-            get => mInnerLeadOutLength; set => mInnerLeadOutLength = value;
-        }
+        [field: ProtoMember(8)]
+        [LegacyName("mInnerLeadOutLength")]
+        public double InnerLeadOutLength { get; set; } = 3.0;
 
-        public double OuterLeadInArcLength
-        {
-            get => mOuterLeadInArcLength; set => mOuterLeadInArcLength = value;
-        }
+        [field: ProtoMember(9)]
+        [LegacyName("mOuterLeadInArcLength")]
+        public double OuterLeadInArcLength { get; set; } = 3.0;
 
-        public double OuterLeadInArcRadius
-        {
-            get => mOuterLeadInArcRadius; set => mOuterLeadInArcRadius = value;
-        }
+        [field: ProtoMember(10)]
+        [LegacyName("mOuterLeadInArcRadius")]
+        public double OuterLeadInArcRadius { get; set; } = 3.0;
 
-        public double OuterLeadOutArcLength
-        {
-            get => mOuterLeadOutArcLength; set => mOuterLeadOutArcLength = value;
-        }
+        [field: ProtoMember(11)]
+        [LegacyName("mOuterLeadOutArcLength")]
+        public double OuterLeadOutArcLength { get; set; } = 3.0;
 
-        public double OuterLeadOutArcRadius
-        {
-            get => mOuterLeadOutArcRadius; set => mOuterLeadOutArcRadius = value;
-        }
+        [field: ProtoMember(12)]
+        [LegacyName("mOuterLeadOutArcRadius")]
+        public double OuterLeadOutArcRadius { get; set; } = 3.0;
 
-        public double InnerLeadInArcRadius
-        {
-            get => mInnerLeadInArcRadius; set => mInnerLeadInArcRadius = value;
-        }
+        [field: ProtoMember(13)]
+        [LegacyName("mInnerLeadInArcRadius")]
+        public double InnerLeadInArcRadius { get; set; } = 3.0;
 
-        public double InnerLeadInArcLength
-        {
-            get => mInnerLeadInArcLength; set => mInnerLeadInArcLength = value;
-        }
+        [field: ProtoMember(14)]
+        [LegacyName("mInnerLeadInArcLength")]
+        public double InnerLeadInArcLength { get; set; } = 3.0;
 
-        public double InnerLeadOutArcRadius
-        {
-            get => mInnerLeadOutArcRadius; set => mInnerLeadOutArcRadius = value;
-        }
+        [field: ProtoMember(15)]
+        [LegacyName("mInnerLeadOutArcRadius")]
+        public double InnerLeadOutArcRadius { get; set; } = 3.0;
 
-        public double InnerLeadOutArcLength
-        {
-            get => mInnerLeadOutArcLength; set => mInnerLeadOutArcLength = value;
-        }
+        [field: ProtoMember(16)]
+        [LegacyName("mInnerLeadOutArcLength")]
+        public double InnerLeadOutArcLength { get; set; } = 3.0;
 
-        public CommonEnums.ERotationDirection DefaultDirectionEnum
-        {
-            get => menmDefaultDirection; set => menmDefaultDirection = value;
-        }
+        [field: ProtoMember(17)]
+        [LegacyName("menmDefaultDirection")]
+        public CommonEnums.ERotationDirection DefaultDirectionEnum { get; set; } = CommonEnums.ERotationDirection.CW;
 
         public void InitializeSettingsFromDB(int int0, bool bool0, bool bool1)
         {
@@ -224,18 +155,18 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         internal void Method_0(ConfigMeasurementUnitConverter configMeasurementUnitConverter_0)
         {
-            mOuterLeadInArcLength = configMeasurementUnitConverter_0.GetConvertedValue(mOuterLeadInArcLength);
-            mOuterLeadInArcRadius = configMeasurementUnitConverter_0.GetConvertedValue(mOuterLeadInArcRadius);
-            mOuterLeadInLength = configMeasurementUnitConverter_0.GetConvertedValue(mOuterLeadInLength);
-            mOuterLeadOutArcLength = configMeasurementUnitConverter_0.GetConvertedValue(mOuterLeadOutArcLength);
-            mOuterLeadOutArcRadius = configMeasurementUnitConverter_0.GetConvertedValue(mOuterLeadOutArcRadius);
-            mOuterLeadOutLength = configMeasurementUnitConverter_0.GetConvertedValue(mOuterLeadOutLength);
-            mInnerLeadInArcLength = configMeasurementUnitConverter_0.GetConvertedValue(mInnerLeadInArcLength);
-            mInnerLeadInArcRadius = configMeasurementUnitConverter_0.GetConvertedValue(mInnerLeadInArcRadius);
-            mInnerLeadInLength = configMeasurementUnitConverter_0.GetConvertedValue(mInnerLeadInLength);
-            mInnerLeadOutArcLength = configMeasurementUnitConverter_0.GetConvertedValue(mInnerLeadOutArcLength);
-            mInnerLeadOutArcRadius = configMeasurementUnitConverter_0.GetConvertedValue(mInnerLeadOutArcRadius);
-            mInnerLeadOutLength = configMeasurementUnitConverter_0.GetConvertedValue(mInnerLeadOutLength);
+            OuterLeadInArcLength = configMeasurementUnitConverter_0.GetConvertedValue(OuterLeadInArcLength);
+            OuterLeadInArcRadius = configMeasurementUnitConverter_0.GetConvertedValue(OuterLeadInArcRadius);
+            OuterLeadInLength = configMeasurementUnitConverter_0.GetConvertedValue(OuterLeadInLength);
+            OuterLeadOutArcLength = configMeasurementUnitConverter_0.GetConvertedValue(OuterLeadOutArcLength);
+            OuterLeadOutArcRadius = configMeasurementUnitConverter_0.GetConvertedValue(OuterLeadOutArcRadius);
+            OuterLeadOutLength = configMeasurementUnitConverter_0.GetConvertedValue(OuterLeadOutLength);
+            InnerLeadInArcLength = configMeasurementUnitConverter_0.GetConvertedValue(InnerLeadInArcLength);
+            InnerLeadInArcRadius = configMeasurementUnitConverter_0.GetConvertedValue(InnerLeadInArcRadius);
+            InnerLeadInLength = configMeasurementUnitConverter_0.GetConvertedValue(InnerLeadInLength);
+            InnerLeadOutArcLength = configMeasurementUnitConverter_0.GetConvertedValue(InnerLeadOutArcLength);
+            InnerLeadOutArcRadius = configMeasurementUnitConverter_0.GetConvertedValue(InnerLeadOutArcRadius);
+            InnerLeadOutLength = configMeasurementUnitConverter_0.GetConvertedValue(InnerLeadOutLength);
         }
 
         private void Method2(int int_0, bool bool_0)

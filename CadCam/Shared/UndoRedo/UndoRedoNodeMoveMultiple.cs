@@ -1,21 +1,23 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.Shared.Core;
-using System;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoNodeMoveMultiple(IDrawObject drawingObject, IShapeParameter originalShapeParameter, IShapeParameter movedShapeParameter) : IUndoRedoBase
     {
         [ProtoMember(1, AsReference = true)]
-        private IDrawObject _DrawingObject { get; set; } = drawingObject;
+        [LegacyName("_DrawingObject")]
+        private IDrawObject DrawingObject { get; set; } = drawingObject;
 
         [ProtoMember(2, AsReference = true)]
-        private IShapeParameter _OriginalShapeParameter { get; set; } = originalShapeParameter.CloneParameter();
+        [LegacyName("_OriginalShapeParameter")]
+        private IShapeParameter OriginalShapeParameter { get; set; } = originalShapeParameter.CloneParameter();
 
         [ProtoMember(3, AsReference = true)]
-        private IShapeParameter _MovedShapeParameter { get; set; } = movedShapeParameter.CloneParameter();
+        [LegacyName("_MovedShapeParameter")]
+        private IShapeParameter MovedShapeParameter { get; set; } = movedShapeParameter.CloneParameter();
 
         public bool DoUndo(ICanvas canvas)
         {
@@ -29,10 +31,10 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
 
         private bool Method0()
         {
-            if (_OriginalShapeParameter != null)
+            if (OriginalShapeParameter != null)
             {
-                _DrawingObject.ShapeParam = _OriginalShapeParameter.CloneParameter();
-                _DrawingObject.UpdateInRTreeDirect();
+                DrawingObject.ShapeParam = OriginalShapeParameter.CloneParameter();
+                DrawingObject.UpdateInRTreeDirect();
                 return true;
             }
             return false;
@@ -40,10 +42,10 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
 
         private bool Method_1()
         {
-            if (_MovedShapeParameter != null)
+            if (MovedShapeParameter != null)
             {
-                _DrawingObject.ShapeParam = _MovedShapeParameter.CloneParameter();
-                _DrawingObject.UpdateInRTreeDirect();
+                DrawingObject.ShapeParam = MovedShapeParameter.CloneParameter();
+                DrawingObject.UpdateInRTreeDirect();
                 return true;
             }
             return false;

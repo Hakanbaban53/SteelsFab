@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
@@ -5,27 +6,21 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.Graphics.Geometry
 {
-    [Serializable]
     [ProtoContract]
     internal struct RectangleF : IEquatable<RectangleF>
     {
         public static readonly RectangleF Empty = new(0.0, 0.0, 0.0, 0.0);
 
         public static readonly RectangleF Null = new(double.PositiveInfinity, double.PositiveInfinity, double.PositiveInfinity, double.PositiveInfinity);
-
-        [ProtoMember(1)]
-        private int id;
-
         [ProtoMember(2)]
         private PointF pt;
 
         [ProtoMember(3)]
         private SizeF sz;
 
-        public int ID
-        {
-            readonly get => id; set => id = value;
-        }
+        [field: ProtoMember(1)]
+        [LegacyName("id")]
+        public int ID { readonly get; set; }
 
         public double X
         {
@@ -75,21 +70,21 @@ namespace SteelsCAM.CadCam.Shared.Graphics.Geometry
 
         public RectangleF(double double0, double double1, double double2, double double3)
         {
-            id = int.MinValue;
+            ID = int.MinValue;
             pt = new PointF(double0, double1);
             sz = new SizeF(double2, double3);
         }
 
         public RectangleF(PointF pointF0, SizeF sizeF0)
         {
-            id = int.MinValue;
+            ID = int.MinValue;
             pt = pointF0;
             sz = sizeF0;
         }
 
         public RectangleF(System.Drawing.RectangleF rectangleF0)
         {
-            id = int.MinValue;
+            ID = int.MinValue;
             pt = new PointF(rectangleF0.Location);
             sz = new SizeF(rectangleF0.Size);
         }
@@ -97,19 +92,19 @@ namespace SteelsCAM.CadCam.Shared.Graphics.Geometry
         public RectangleF(int int0, double double0, double double1, double double2, double double3)
             : this(double0, double1, double2, double3)
         {
-            id = int0;
+            ID = int0;
         }
 
         public RectangleF(int int0, PointF pointF0, SizeF sizeF0)
             : this(pointF0, sizeF0)
         {
-            id = int0;
+            ID = int0;
         }
 
         public RectangleF(int int0, System.Drawing.RectangleF rectangleF0)
             : this(rectangleF0)
         {
-            id = int0;
+            ID = int0;
         }
 
         public static RectangleF FromLTRB(double double0, double double1, double double2, double double3)

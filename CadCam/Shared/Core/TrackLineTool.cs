@@ -10,7 +10,6 @@ using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     internal partial class TrackLineTool : LineTool
     {
         public TrackLineTool()

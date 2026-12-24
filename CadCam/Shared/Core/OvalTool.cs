@@ -3,7 +3,6 @@ using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using SteelsCAM.CadCam.Shared.Rendering;
 using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
-using System;
 using System.Globalization;
 using System.Collections.Generic;
 using System.IO;
@@ -16,7 +15,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class OvalTool : IDrawObject
     {

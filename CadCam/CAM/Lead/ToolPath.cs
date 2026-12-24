@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.CAM.Canvases;
 using SteelsCAM.CadCam.CAM.Parts;
@@ -16,12 +17,8 @@ using SteelsCAM.CadCam.CAM.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    [Serializable]
     internal class ToolPath : Collection<LeadPoint>
     {
-        [NonSerialized]
-        private CamCanvas? _parentCamCanvas;
-
         [NonSerialized]
         private bool _isToolPathDirty;
 
@@ -31,10 +28,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
         [NonSerialized]
         private ToolPathGeometryDrawingObjects? _toolPathGeometryDrawingObjects;
 
-        public CamCanvas? ParentCamCanvas
-        {
-            get => _parentCamCanvas; set => _parentCamCanvas = value;
-        }
+        [field: NonSerialized]
+        [LegacyName("_parentCamCanvas")]
+        public CamCanvas? ParentCamCanvas { get; set; }
 
         private UndoRedoBuffer UndoRedoBuffer => ParentCamCanvas?.DataModel.UndoRedoBuffer
             ?? throw new InvalidOperationException("The tool path is not attached to a CAM canvas.");

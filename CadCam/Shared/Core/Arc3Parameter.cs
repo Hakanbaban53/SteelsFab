@@ -1,15 +1,18 @@
+using ProtoBuf;
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.ComponentModel;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [Description("Expand to see the Arc3 Parameters")]
     [TypeConverter(typeof(PropertyTypeConvertor))]
     internal partial class Arc3Parameter : IShapeParameter
     {
-        public CommonEnums.EArc3Type Arc3Type => mType;
+        [field: ProtoMember(1)]
+        [LegacyName("mType")]
+        public CommonEnums.EArc3Type Arc3Type { get; }
 
         public UnitPoint P1
         {
@@ -133,7 +136,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public Arc3Parameter(CommonEnums.EArc3Type type, UnitPoint centerPoint, double radius, double startAngle, double endAngle, CommonEnums.EArc3PDirection direction)
         {
-            mType = type;
+            Arc3Type = type;
             mP1 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(startAngle), radius, bool0: false);
             mP3 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(endAngle), radius, bool0: false);
             mP2 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(startAngle + (GetSweep(startAngle, endAngle, direction) / 2.0)), radius, bool0: false);
@@ -142,7 +145,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public Arc3Parameter(CommonEnums.EArc3Type type, UnitPoint p1, UnitPoint p2, UnitPoint p3)
         {
-            mType = type;
+            Arc3Type = type;
             mP1 = p1;
             mP2 = p2;
             mP3 = p3;
@@ -150,7 +153,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         }
 
         public Arc3Parameter(Arc3Parameter parameter)
-            : this((parameter ?? throw new ArgumentNullException(nameof(parameter))).mType, parameter.P1, parameter.P2, parameter.P3)
+            : this((parameter ?? throw new ArgumentNullException(nameof(parameter))).Arc3Type, parameter.P1, parameter.P2, parameter.P3)
         {
         }
 
@@ -288,7 +291,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public bool IsArc2()
         {
-            return mType == CommonEnums.EArc3Type.kArc3P132;
+            return Arc3Type == CommonEnums.EArc3Type.kArc3P132;
         }
 
         public ArcParameter GetArcParameter()

@@ -4,9 +4,11 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Reports
 {
+    /// <summary>Prices used to estimate the cost of cutting.</summary>
     [ProtoContract]
     public class ConsumableCostInfo : ICloneable
     {
+        /// <summary>The currency of the prices.</summary>
         [field: CompilerGenerated]
         [ProtoMember(1)]
         public string? Currency
@@ -16,6 +18,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             set;
         }
 
+        /// <summary>Price of a torch.</summary>
         [field: CompilerGenerated]
         [ProtoMember(2)]
         public double TorchPrice
@@ -25,6 +28,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             set;
         }
 
+        /// <summary>Price of a swirl ring.</summary>
         [field: CompilerGenerated]
         [ProtoMember(3)]
         public double SwirlRingPrice
@@ -34,6 +38,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             set;
         }
 
+        /// <summary>Price of a gas ring.</summary>
         [field: CompilerGenerated]
         [ProtoMember(4)]
         public double GasRingPrice
@@ -43,6 +48,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             set;
         }
 
+        /// <summary>Price of a shield cap.</summary>
         [field: CompilerGenerated]
         [ProtoMember(5)]
         public double ShieldCapPrice
@@ -52,6 +58,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             set;
         }
 
+        /// <summary>Price of a nozzle.</summary>
         [field: CompilerGenerated]
         [ProtoMember(6)]
         public double NozzlePrice
@@ -61,6 +68,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             set;
         }
 
+        /// <summary>Price of an electrode.</summary>
         [field: CompilerGenerated]
         [ProtoMember(7)]
         public double ElectrodePrice
@@ -70,6 +78,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             set;
         }
 
+        /// <summary>Price of a shield.</summary>
         [field: CompilerGenerated]
         [ProtoMember(8)]
         public double ShieldPrice
@@ -79,6 +88,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             set;
         }
 
+        /// <summary>Price of electricity.</summary>
         [field: CompilerGenerated]
         [ProtoMember(9)]
         public double Electric
@@ -88,6 +98,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             set;
         }
 
+        /// <summary>Price of a litre of gas.</summary>
         [field: CompilerGenerated]
         [ProtoMember(10)]
         public double GasLiterPrice
@@ -97,6 +108,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             set;
         }
 
+        /// <summary>Price of the operator.</summary>
         [field: CompilerGenerated]
         [ProtoMember(11)]
         public double OperatorPrice
@@ -106,6 +118,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             set;
         }
 
+        /// <summary>Price of a kilogram of metal.</summary>
         [field: CompilerGenerated]
         [ProtoMember(12)]
         public double MetalPerKGPrice
@@ -115,6 +128,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             set;
         }
 
+        /// <summary>Creates a copy of these prices.</summary>
         public object Clone()
         {
             ConsumableCostInfo consumableCostInfo = new()

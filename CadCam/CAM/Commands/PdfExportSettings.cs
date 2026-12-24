@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
@@ -10,7 +11,6 @@ using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam.CAM.Commands
 {
-    [Serializable]
     [ProtoContract]
     internal class PdfExportSettings
     {
@@ -18,13 +18,10 @@ namespace SteelsCAM.CadCam.CAM.Commands
         [OnDeserialized]
         private void RestoreEmptyLists(StreamingContext context)
         {
-            _partNotes ??= [];
+            PartNotes ??= [];
         }
 
         private const string DefaultNumbersFillColor = "#FF000000";
-        [NonSerialized]
-        private Dictionary<IPartInfo, string> _partNotes = [];
-
         [ProtoMember(1)]
         private string mCustomerLogo = string.Empty;
 
@@ -33,16 +30,6 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         [ProtoMember(3)]
         private string mNumbersFillColor = DefaultNumbersFillColor;
-
-        [ProtoMember(4)]
-        private bool mShowCuttingCost;
-
-        [ProtoMember(5)]
-        private bool mShowTotalCutList;
-
-        [ProtoMember(6)]
-        private bool mShowExtraCutting;
-
         [ProtoMember(7)]
         private bool? mShowOnlyLeadGeneratedParts;
 
@@ -54,16 +41,6 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         [ProtoMember(10)]
         private bool? mShowRapidTraverseTime;
-
-        [ProtoMember(14)]
-        private string fileNamePrefix = "";
-
-        [ProtoMember(15)]
-        private bool savePdfSeparately;
-
-        [ProtoMember(16)]
-        private int mFileCounterV7 = 1;
-
         [ProtoMember(23)]
         public bool mShowTotalJobList;
 
@@ -91,10 +68,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
         [ProtoMember(20)]
         public string SymbolBetweenFileNameAndNumber { get; set; } = string.Empty;
 
-        public Dictionary<IPartInfo, string> PartNotes
-        {
-            get => _partNotes; set => _partNotes = value;
-        }
+        [field: NonSerialized]
+        [LegacyName("_partNotes")]
+        public Dictionary<IPartInfo, string> PartNotes { get; set; } = [];
 
         public string CustomerLogo
         {
@@ -120,20 +96,17 @@ namespace SteelsCAM.CadCam.CAM.Commands
             get => Color.Parse((mNumbersFillColor ?? DefaultNumbersFillColor).Trim()); set => mNumbersFillColor = value.ToString("X", null);
         }
 
-        public bool ShowCuttingCost
-        {
-            get => mShowCuttingCost; set => mShowCuttingCost = value;
-        }
+        [field: ProtoMember(4)]
+        [LegacyName("mShowCuttingCost")]
+        public bool ShowCuttingCost { get; set; }
 
-        public bool ShowTotalCutList
-        {
-            get => mShowTotalCutList; set => mShowTotalCutList = value;
-        }
+        [field: ProtoMember(5)]
+        [LegacyName("mShowTotalCutList")]
+        public bool ShowTotalCutList { get; set; }
 
-        public bool ShowExtraCutting
-        {
-            get => mShowExtraCutting; set => mShowExtraCutting = value;
-        }
+        [field: ProtoMember(6)]
+        [LegacyName("mShowExtraCutting")]
+        public bool ShowExtraCutting { get; set; }
 
         public bool? ShowOnlyLeadGeneratedParts
         {
@@ -155,22 +128,18 @@ namespace SteelsCAM.CadCam.CAM.Commands
             get => !mShowRapidTraverseTime.HasValue || mShowRapidTraverseTime.Value; set => mShowRapidTraverseTime = value;
         }
 
-        public string FileNamePrefix
-        {
-            get => fileNamePrefix;
-            set => fileNamePrefix = value;
-        }
+        [field: ProtoMember(14)]
+        [LegacyName("fileNamePrefix")]
+        public string FileNamePrefix { get; set; } = "";
 
+        [field: ProtoMember(16)]
         [ProtoMember(21)]
-        public int FileCounterV7
-        {
-            get => mFileCounterV7; set => mFileCounterV7 = value;
-        }
+        [LegacyName("mFileCounterV7")]
+        public int FileCounterV7 { get; set; } = 1;
 
-        public bool SavePdfSeparately
-        {
-            get => savePdfSeparately; set => savePdfSeparately = value;
-        }
+        [field: ProtoMember(15)]
+        [LegacyName("savePdfSeparately")]
+        public bool SavePdfSeparately { get; set; }
 
         [ProtoMember(22)]
         public bool ShowPartBarcodeCode { get; set; }
@@ -197,9 +166,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
         {
             PdfExportSettings pdfExportSettings = new()
             {
-                mShowExtraCutting = true,
-                mShowCuttingCost = true,
-                mShowTotalCutList = false,
+                ShowExtraCutting = true,
+                ShowCuttingCost = true,
+                ShowTotalCutList = false,
                 mShowPartCuttingTime = true,
                 mShowLeadInOutCuttingTime = true,
                 mShowRapidTraverseTime = true,

@@ -8,7 +8,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class RemnantLeadPoint : LeadPoint
     {

@@ -17,11 +17,12 @@ namespace SteelsCAM.CadCam.Shared.Core
         public int ObjectIndex = -1;
 
         [ProtoMember(2, AsReference = true)]
-        private IShapeParameter mShapeParam;
+        private IShapeParameter? mShapeParam;
 
         public IShapeParameter ShapeParam
         {
-            get => mShapeParam;
+            // Every drawing object creates its parameters as it is constructed or loaded.
+            get => mShapeParam!;
             set
             {
                 mShapeParam = value;
@@ -31,42 +32,17 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         [ProtoMember(3, IsRequired = true)]
         private bool mblnSelected = true;
-
-        [ProtoMember(4)]
-        private int mintPointToEdit;
-
-        [ProtoMember(5)]
-        private int mintPointToDraw;
-
-        [ProtoMember(6)]
-        private int mAngle;
-
         [ProtoMember(7)]
         private string mId = string.Empty;
-
-        [ProtoMember(8)]
-        private bool mIsParent;
-
-        [ProtoMember(9)]
-        private bool mShowNodePoint;
-
-        [ProtoMember(11)]
-        private string mFamilyId = string.Empty;
-
         [ProtoMember(12, AsReference = true)]
         private OperationInfo? mOperationMode;
 
         [ProtoMember(13, AsReference = true)]
         public List<IDrawObject> mlstParentObjects = [];
 
-        [ProtoMember(22)]
-        private CommonEnums.EShape _objectTypePresentingFor;
-
-        [ProtoMember(24)]
-        private string markingGroupId = string.Empty;
-
         [ProtoMember(10, AsReference = true)]
-        private BevelObjects? mBevelObjects { get; set; }
+        [LegacyName("mBevelObjects")]
+        private BevelObjects? StoredBevelObjects { get; set; }
 
         [ProtoMember(14)]
         public string? LoopId { get; set; }
@@ -165,10 +141,6 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         [ProtoMember(5, AsReference = true)]
         public IDrawObject? OriginalDrawing;
-
-        [ProtoMember(10)]
-        private bool _IsDirty = true;
-
         [ProtoMember(11, AsReference = true)]
         private ICanvasLayer? _ICanvasLayer;
 
@@ -194,7 +166,8 @@ namespace SteelsCAM.CadCam.Shared.Core
         public bool IsLastCut { get; set; }
 
         [ProtoMember(9, AsReference = true)]
-        private CutEdgeNotCutEdgeInfo? mCutEdgeNotCutEdgeInfo { get; set; }
+        [LegacyName("mCutEdgeNotCutEdgeInfo")]
+        private CutEdgeNotCutEdgeInfo? StoredCutEdgeNotCutEdgeInfo { get; set; }
 
         [ProtoMember(12)]
         [Browsable(false)]
@@ -294,9 +267,6 @@ namespace SteelsCAM.CadCam.Shared.Core
     [ProtoContract(SkipConstructor = true)]
     internal partial class Arc3Parameter : IShapeParameter
     {
-        [ProtoMember(1)]
-        private readonly CommonEnums.EArc3Type mType;
-
         [ProtoMember(2)]
         private UnitPoint mP1 = UnitPoint.Empty;
 
@@ -368,7 +338,8 @@ namespace SteelsCAM.CadCam.Shared.Core
         protected UnitPoint mSecondPoint;
 
         [ProtoMember(15, AsReference = true)]
-        private List<LineParameter>? _LineParameters { get; set; }
+        [LegacyName("_LineParameters")]
+        private List<LineParameter>? LineParameters { get; set; }
     }
 
     [ProtoContract(SkipConstructor = true)]
@@ -403,70 +374,45 @@ namespace SteelsCAM.CadCam.Shared.Core
     [ProtoContract(SkipConstructor = true)]
     internal partial class DrawingLayer(CommonEnums.CanvasLayers canvasLayers0, bool bool0) : ICanvasLayer
     {
-        [ProtoMember(1)]
-        private readonly string mstrId = Guid.NewGuid().ToString();
-
         [ProtoMember(2, AsReference = true)]
         private List<IDrawObject> mlstIdrawObjects = [];
-
-        [ProtoMember(3)]
-        private bool mblnEnabled = true;
-
-        [ProtoMember(4)]
-        private bool mblnVisible = true;
-
-        [ProtoMember(5)]
-        private readonly string mstrName = string.Empty;
-
-        [ProtoMember(6)]
-        private bool _IsDirty;
-
-        [ProtoMember(7, AsReference = true)]
-        private HashSet<IDrawObject> _SelectedObjects = [];
-
         [ProtoMember(8)]
         private readonly bool _CanSuspendResumeRTreeUpdate = bool0;
 
         [ProtoMember(9)]
         private bool _CanUpdate = bool0;
 
-        [ProtoMember(10)]
-        private bool _isSelectionDirty;
+        [field: ProtoMember(1)]
+        [LegacyName("mstrId")]
+        public string Id { get; } = Guid.NewGuid().ToString();
 
-        [ProtoMember(11)]
-        private readonly CommonEnums.CanvasLayers _Type = canvasLayers0;
+        [field: ProtoMember(5)]
+        [LegacyName("mstrName")]
+        public string Name { get; } = string.Empty;
 
-        [ProtoMember(12, AsReference = true)]
-        private List<IDrawObject> _guideObjects = [];
-
-        public string Id => mstrId;
-
-        public string Name => mstrName;
-
-        public CommonEnums.CanvasLayers Type => _Type;
+        [field: ProtoMember(11)]
+        [LegacyName("_Type")]
+        public CommonEnums.CanvasLayers Type { get; } = canvasLayers0;
 
         public IEnumerable<IDrawObject> Objects => mlstIdrawObjects;
 
-        public bool Enabled
-        {
-            get => mblnEnabled; set => mblnEnabled = value;
-        }
+        [field: ProtoMember(3)]
+        [LegacyName("mblnEnabled")]
+        public bool Enabled { get; set; } = true;
 
-        public bool Visible
-        {
-            get => mblnVisible; set => mblnVisible = value;
-        }
+        [field: ProtoMember(4)]
+        [LegacyName("mblnVisible")]
+        public bool Visible { get; set; } = true;
 
-        public bool IsDirty
-        {
-            get => _IsDirty; set => _IsDirty = value;
-        }
+        [field: ProtoMember(6)]
+        [LegacyName("_IsDirty")]
+        public bool IsDirty { get; set; }
 
         [ProtoAfterDeserialization]
         internal void RestoreSelectionLists()
         {
-            _guideObjects ??= [];
-            _SelectedObjects ??= [];
+            GuideObjects ??= [];
+            SelectedObjects ??= [];
             mlstIdrawObjects ??= [];
         }
     }

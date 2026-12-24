@@ -4,7 +4,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.Graphics.Geometry
 {
-    [Serializable]
     [Description("Expand to see X and Y value for point.")]
     [TypeConverter(typeof(Class2123))]
     [ProtoContract]

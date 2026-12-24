@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Shared.Core;
@@ -11,25 +12,9 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    [Serializable]
     [ProtoContract]
     internal class CuttingTool : IDrawObject
     {
-        [ProtoMember(1)]
-        private bool mIsValidCuttingToolShape = true;
-
-        [ProtoMember(2)]
-        private Color mFillColor;
-
-        [ProtoMember(3)]
-        private Color mIdleColor = Color.Gray;
-
-        [ProtoMember(4)]
-        private Color mMovingColor = Color.Yellow;
-
-        [ProtoMember(5)]
-        private Color mCuttingColor = Color.Red;
-
         [ProtoMember(6)]
         private double halfWidth;
 
@@ -45,30 +30,25 @@ namespace SteelsCAM.CadCam.CAM.Lead
         [ProtoMember(7)]
         public bool AlignCenter { get; set; }
 
-        public bool IsValidCuttingToolShape
-        {
-            get => mIsValidCuttingToolShape; set => mIsValidCuttingToolShape = value;
-        }
+        [field: ProtoMember(1)]
+        [LegacyName("mIsValidCuttingToolShape")]
+        public bool IsValidCuttingToolShape { get; set; } = true;
 
-        public Color FillColor
-        {
-            get => mFillColor; set => mFillColor = value;
-        }
+        [field: ProtoMember(2)]
+        [LegacyName("mFillColor")]
+        public Color FillColor { get; set; }
 
-        public Color IdleColor
-        {
-            get => mIdleColor; set => mIdleColor = value;
-        }
+        [field: ProtoMember(3)]
+        [LegacyName("mIdleColor")]
+        public Color IdleColor { get; set; } = Color.Gray;
 
-        public Color MovingColor
-        {
-            get => mMovingColor; set => mMovingColor = value;
-        }
+        [field: ProtoMember(4)]
+        [LegacyName("mMovingColor")]
+        public Color MovingColor { get; set; } = Color.Yellow;
 
-        public Color CuttingColor
-        {
-            get => mCuttingColor; set => mCuttingColor = value;
-        }
+        [field: ProtoMember(5)]
+        [LegacyName("mCuttingColor")]
+        public Color CuttingColor { get; set; } = Color.Red;
 
         public double HalfWidth
         {

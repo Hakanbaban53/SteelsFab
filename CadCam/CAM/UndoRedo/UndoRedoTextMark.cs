@@ -9,7 +9,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.UndoRedo
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoTextMark(Dictionary<string, List<CloseShapeTool>> dictionary0) : IUndoRedoBase
     {

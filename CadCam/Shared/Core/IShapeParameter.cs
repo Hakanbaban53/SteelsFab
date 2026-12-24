@@ -1,3 +1,5 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
+using ProtoBuf;
 using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.CAM.Toolpaths;
 using System.Diagnostics;
@@ -9,7 +11,6 @@ using System.Linq;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     internal abstract partial class IShapeParameter
     {
         [NonSerialized]
@@ -40,7 +41,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             return OriginalDrawing ?? throw new UnreachableException("OriginalDrawing has no value.");
         }
 
-        public bool IsDirty => _IsDirty;
+        [field: ProtoMember(10)]
+        [LegacyName("_IsDirty")]
+        public bool IsDirty { get; private set; } = true;
 
         [LocalizedDisplayName("HasEmptyPoint")]
         [Browsable(false)]
@@ -64,11 +67,11 @@ namespace SteelsCAM.CadCam.Shared.Core
         {
             get
             {
-                mCutEdgeNotCutEdgeInfo ??= new CutEdgeNotCutEdgeInfo(bool0: true, CommonEnums.CutEdgeNotCutEdgeMode.None);
-                return mCutEdgeNotCutEdgeInfo;
+                StoredCutEdgeNotCutEdgeInfo ??= new CutEdgeNotCutEdgeInfo(bool0: true, CommonEnums.CutEdgeNotCutEdgeMode.None);
+                return StoredCutEdgeNotCutEdgeInfo;
             }
 
-            set => mCutEdgeNotCutEdgeInfo = value;
+            set => StoredCutEdgeNotCutEdgeInfo = value;
         }
 
         public void AddNonCalculativeSnapPoints(CommonEnums.SnapPointType type, List<ISnapPoint> snapPoints)
@@ -143,7 +146,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             shapeParam.IsConvertedToNormal = IsConvertedToNormal;
             shapeParam.IsReplacementObject = IsReplacementObject;
             shapeParam.IsLastCut = IsLastCut;
-            shapeParam.mCutEdgeNotCutEdgeInfo = CutEdgeNotCutEdgeInfo.Clone();
+            shapeParam.StoredCutEdgeNotCutEdgeInfo = CutEdgeNotCutEdgeInfo.Clone();
             shapeParam.Layer = Layer;
             shapeParam.SetDirty(IsDirty);
             shapeParam.DAngle = DAngle;
@@ -185,10 +188,10 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public virtual void SetDirty(bool isDirty)
         {
-            _IsDirty = isDirty;
-            if (_IsDirty && Layer != null)
+            IsDirty = isDirty;
+            if (IsDirty && Layer != null)
             {
-                Layer.IsDirty = _IsDirty;
+                Layer.IsDirty = IsDirty;
                 dicNonCalculativeSnapPoints = [];
             }
         }

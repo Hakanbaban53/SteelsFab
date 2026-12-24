@@ -6,7 +6,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [Description("Expand to see the Polygon Parameters")]
     [ProtoContract(SkipConstructor = true)]
     [TypeConverter(typeof(PropertyTypeConvertor))]

@@ -8,7 +8,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Parts
 {
-    [Serializable]
     [ProtoContract]
     internal abstract class BasePartInfo : IComparer<IPartInfo>, INotifyPropertyChanged, IPartInfo
     {

@@ -9,7 +9,6 @@ namespace SteelsCAM.CadCam.Shared.Core
 {
     internal partial class StandardPartLibHelper
     {
-        [Serializable]
         [ProtoContract]
         public class PartLibParameter
         {
@@ -20,20 +19,15 @@ namespace SteelsCAM.CadCam.Shared.Core
             public string Value { get; set; } = string.Empty;
         }
 
-        [Serializable]
         [ProtoContract]
         public class PartLibObject
         {
-            [ProtoMember(1, AsReference = true)]
-            private List<PartLibParameter> _parameters = [];
-
             [ProtoMember(2)]
             public string Type { get; set; } = string.Empty;
 
-            public List<PartLibParameter> Parameters
-            {
-                get => _parameters; set => _parameters = value;
-            }
+            [field: ProtoMember(1, AsReference = true)]
+            [LegacyName("_parameters")]
+            public List<PartLibParameter> Parameters { get; set; } = [];
 
             public PartLibParameter GetParamByName(string name)
             {
@@ -49,7 +43,6 @@ namespace SteelsCAM.CadCam.Shared.Core
             Line
         }
 
-        [Serializable]
         [ProtoContract]
         public class PartLibShapeInput
         {
@@ -63,7 +56,6 @@ namespace SteelsCAM.CadCam.Shared.Core
             public string InputValue { get; set; } = string.Empty;
         }
 
-        [Serializable]
         [ProtoContract]
         public class PartLibShapeBlock
         {
@@ -77,7 +69,6 @@ namespace SteelsCAM.CadCam.Shared.Core
             public List<string> BlockParameters { get; set; } = [];
         }
 
-        [Serializable]
         [ProtoContract]
         public class PartLibShape
         {

@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.CAM.Canvases;
 using SteelsCAM.CadCam.CAM.Parts;
@@ -13,7 +14,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    [Serializable]
     [ProtoContract]
     internal abstract class LeadPoint : ICloneable
     {
@@ -36,9 +36,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         [ProtoMember(3, AsReference = true)]
         private List<IDrawObject> _drawObjects = [];
-
-        private List<IDrawObject>? _cuttingDrawingObjects = [];
-
         [ProtoMember(4)]
         public bool IsGeneratedBasedOnNewStrategy;
 
@@ -122,9 +119,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         [ProtoMember(41, AsReference = true)]
         private LeadObjectCuttingDirection? m_LeadObjectCuttingDirection;
-
-        [ProtoMember(42, AsReference = true)]
-        private FlyCutData? m_LeadObjectFlyCut;
 
         [ProtoMember(30)]
         public CommonEnums.LeadPointType LeadPointType { get; set; }
@@ -231,20 +225,17 @@ namespace SteelsCAM.CadCam.CAM.Lead
             get => _drawObjects; set => _drawObjects = value;
         }
 
-        public List<IDrawObject>? CuttingDrawingObjects
-        {
-            get => _cuttingDrawingObjects; set => _cuttingDrawingObjects = value;
-        }
+        [LegacyName("_cuttingDrawingObjects")]
+        public List<IDrawObject>? CuttingDrawingObjects { get; set; } = [];
 
         public LeadObjectCuttingDirection LeadCuttingDirection
         {
             get => m_LeadObjectCuttingDirection ??= new LeadObjectCuttingDirection(CuttingDirection); set => m_LeadObjectCuttingDirection = value;
         }
 
-        public FlyCutData? FlyCutData
-        {
-            get => m_LeadObjectFlyCut; set => m_LeadObjectFlyCut = value;
-        }
+        [field: ProtoMember(42, AsReference = true)]
+        [LegacyName("m_LeadObjectFlyCut")]
+        public FlyCutData? FlyCutData { get; set; }
 
         public static void UpdateLeadObjectLength(LeadPoint leadPoint0, IDrawObject? idrawObject0, bool bool0)
         {

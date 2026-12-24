@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.CadCam.Shared.UndoRedo;
 using System.Collections.Generic;
@@ -14,10 +15,6 @@ namespace SteelsCAM.CadCam.CAM.Sheets
         internal const double DefaultHeight = 1500;
         internal const double DefaultMargin = 5;
         internal const double DefaultPartSpacing = 5;
-
-        [ProtoMember(1)]
-        private int mStockSheetId = -1;
-
         [ProtoMember(2)]
         public double mDistanceBetweenShapes = -1.0;
 
@@ -60,10 +57,9 @@ namespace SteelsCAM.CadCam.CAM.Sheets
         [ProtoMember(17)]
         public UnitPoint OriginPoint { get; set; }
 
-        public int StockSheetId
-        {
-            get => mStockSheetId; set => mStockSheetId = value;
-        }
+        [field: ProtoMember(1)]
+        [LegacyName("mStockSheetId")]
+        public int StockSheetId { get; set; } = -1;
 
         public double DistanceBetweenShapes
         {

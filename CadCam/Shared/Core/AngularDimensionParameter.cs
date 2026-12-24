@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
@@ -8,7 +9,6 @@ using Avalonia;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal sealed class AngularDimensionParameter : CompositeDimensionParameter
     {
@@ -22,13 +22,16 @@ namespace SteelsCAM.CadCam.Shared.Core
         }
 
         [ProtoMember(1)]
-        private UnitPoint _OldIntersectionPoint { get; set; }
+        [LegacyName("_OldIntersectionPoint")]
+        private UnitPoint OldIntersectionPoint { get; set; }
 
         [ProtoMember(2)]
-        private double _OldDimensionCurveRadius { get; set; }
+        [LegacyName("_OldDimensionCurveRadius")]
+        private double OldDimensionCurveRadius { get; set; }
 
         [ProtoMember(3)]
-        private UnitPoint _ArcCenterPoint { get; set; }
+        [LegacyName("_ArcCenterPoint")]
+        private UnitPoint AngularArcCenterPoint { get; set; }
 
         [ProtoMember(4)]
         public UnitPoint Step1point { get; set; }
@@ -184,10 +187,10 @@ namespace SteelsCAM.CadCam.Shared.Core
                     UnitPoint intersectionPoint = GetIntersectionPoint(targetPoint, targetPoint2, targetPoint3, targetPoint4);
                     if (!intersectionPoint.IsEmpty)
                     {
-                        _OldIntersectionPoint = intersectionPoint;
+                        OldIntersectionPoint = intersectionPoint;
                         SwapPointsAccordingToIntersectionPoint(intersectionPoint, ref targetPoint, ref targetPoint2);
                         SwapPointsAccordingToIntersectionPoint(intersectionPoint, ref targetPoint3, ref targetPoint4);
-                        DimensionObjects = GetAngularDimensionObjects(_OldDimensionCurveRadius, intersectionPoint, targetPoint, targetPoint2, targetPoint3, targetPoint4);
+                        DimensionObjects = GetAngularDimensionObjects(OldDimensionCurveRadius, intersectionPoint, targetPoint, targetPoint2, targetPoint3, targetPoint4);
                     }
                 }
                 return;
@@ -256,10 +259,10 @@ namespace SteelsCAM.CadCam.Shared.Core
             UnitPoint intersectionPoint2 = GetIntersectionPoint(targetPoint5, targetPoint6, targetPoint7, targetPoint8);
             if (!intersectionPoint2.IsEmpty)
             {
-                _OldIntersectionPoint = intersectionPoint2;
+                OldIntersectionPoint = intersectionPoint2;
                 SwapPointsAccordingToIntersectionPoint(intersectionPoint2, ref targetPoint5, ref targetPoint6);
                 SwapPointsAccordingToIntersectionPoint(intersectionPoint2, ref targetPoint7, ref targetPoint8);
-                DimensionObjects = GetAngularDimensionObjects(_OldDimensionCurveRadius, intersectionPoint2, targetPoint5, targetPoint6, targetPoint7, targetPoint8);
+                DimensionObjects = GetAngularDimensionObjects(OldDimensionCurveRadius, intersectionPoint2, targetPoint5, targetPoint6, targetPoint7, targetPoint8);
             }
         }
 
@@ -368,10 +371,10 @@ namespace SteelsCAM.CadCam.Shared.Core
                 UnitPoint intersectionPoint = GetIntersectionPoint(empty, empty2, empty3, empty4);
                 if (!intersectionPoint.IsEmpty)
                 {
-                    _OldIntersectionPoint = intersectionPoint;
+                    OldIntersectionPoint = intersectionPoint;
                     SwapPointsAccordingToIntersectionPoint(intersectionPoint, ref empty, ref empty2);
                     SwapPointsAccordingToIntersectionPoint(intersectionPoint, ref empty3, ref empty4);
-                    DimensionObjects = GetAngularDimensionObjects(_OldDimensionCurveRadius, intersectionPoint, empty, empty2, empty3, empty4);
+                    DimensionObjects = GetAngularDimensionObjects(OldDimensionCurveRadius, intersectionPoint, empty, empty2, empty3, empty4);
                 }
                 return;
             }
@@ -482,10 +485,10 @@ namespace SteelsCAM.CadCam.Shared.Core
             UnitPoint intersectionPoint2 = GetIntersectionPoint(empty, empty2, empty3, empty4);
             if (!intersectionPoint2.IsEmpty)
             {
-                _OldIntersectionPoint = intersectionPoint2;
+                OldIntersectionPoint = intersectionPoint2;
                 SwapPointsAccordingToIntersectionPoint(intersectionPoint2, ref empty, ref empty2);
                 SwapPointsAccordingToIntersectionPoint(intersectionPoint2, ref empty3, ref empty4);
-                DimensionObjects = GetAngularDimensionObjects(_OldDimensionCurveRadius, intersectionPoint2, empty, empty2, empty3, empty4);
+                DimensionObjects = GetAngularDimensionObjects(OldDimensionCurveRadius, intersectionPoint2, empty, empty2, empty3, empty4);
             }
         }
 
@@ -669,12 +672,12 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public UnitPoint GetArcCenterPoint()
         {
-            return _ArcCenterPoint;
+            return AngularArcCenterPoint;
         }
 
         public UnitPoint GetIntersectionPoint()
         {
-            return _OldIntersectionPoint;
+            return OldIntersectionPoint;
         }
 
         private List<IDrawObject> GetAngularDimensionObjects(UnitPoint startPoint1, UnitPoint endPoint1, UnitPoint startPoint2, UnitPoint endPoint2)
@@ -686,7 +689,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             {
                 return [];
             }
-            _OldIntersectionPoint = intersectionPoint;
+            OldIntersectionPoint = intersectionPoint;
             SwapPointsAccordingToIntersectionPoint(intersectionPoint, ref startPoint1, ref endPoint1);
             SwapPointsAccordingToIntersectionPoint(intersectionPoint, ref startPoint2, ref endPoint2);
             double num = PointHelper.Distance(intersectionPoint, MousePoint);
@@ -694,7 +697,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             {
                 num = 5.0;
             }
-            _OldDimensionCurveRadius = num;
+            OldDimensionCurveRadius = num;
             return GetAngularDimensionObjects(num, intersectionPoint, startPoint1, endPoint1, startPoint2, endPoint2);
         }
 
@@ -713,7 +716,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 Direction = CommonEnums.EArc3PDirection.kCCW
             };
             CurveParameter curveParameter2 = curveParameter;
-            _ArcCenterPoint = curveParameter2.ArcCenter;
+            AngularArcCenterPoint = curveParameter2.ArcCenter;
             bool flag = IsDimensionLineRequired(tuple.Item1.Number, curveParameter2.StartPoint, startPoint1, endPoint1, startPoint2, endPoint2);
             bool flag2 = IsDimensionLineRequired(tuple.Item2.Number, curveParameter2.EndPoint, startPoint1, endPoint1, startPoint2, endPoint2);
             if (flag)

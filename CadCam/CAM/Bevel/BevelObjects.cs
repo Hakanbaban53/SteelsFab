@@ -1,21 +1,16 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.Shared.Core;
-using System;
 using System.Collections.Generic;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Bevel
 {
-    [Serializable]
     [ProtoContract]
     internal class BevelObjects
     {
-        [ProtoMember(1, AsReference = true)]
-        private IDrawObject? topBevel;
-
-        public IDrawObject? TopBevelObject
-        {
-            get => topBevel; set => topBevel = value;
-        }
+        [field: ProtoMember(1, AsReference = true)]
+        [LegacyName("topBevel")]
+        public IDrawObject? TopBevelObject { get; set; }
 
         [ProtoMember(2, AsReference = true)]
         public List<IDrawObject> TopBevelAttachedObjects { get; set; } = [];

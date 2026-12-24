@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.CAM.Commands;
 using SteelsCAM.CadCam.CAM.Lead;
@@ -50,115 +51,15 @@ namespace SteelsCAM.CadCam.Shared.Core
         private static string strPipeConfigurationFileName = string.Empty;
 
         private static string strCamConfigurationFileName = string.Empty;
-
-        [ProtoMember(24, IsRequired = true)]
-        private double mSheetTopMargin = SheetInfo.DefaultMargin;
-
-        [ProtoMember(25, IsRequired = true)]
-        private double mSheetLeftMargin = SheetInfo.DefaultMargin;
-
-        [ProtoMember(26, IsRequired = true)]
-        private double mSheetBottomMargin = SheetInfo.DefaultMargin;
-
-        [ProtoMember(27, IsRequired = true)]
-        private double mSheetRightMargin = SheetInfo.DefaultMargin;
-
-        [ProtoMember(30, IsRequired = true)]
-        private double mDistanceBetweenShapes = SheetInfo.DefaultPartSpacing;
-
-        [ProtoMember(32)]
-        private double mLeadInOutThickness = 1.0;
-
-        [ProtoMember(33)]
-        private double mLeadCuttingOffset;
-
-        [ProtoMember(34)]
-        private double mConnectPartOffset = 2.0;
-
-        [ProtoMember(36)]
-        private bool mUseManualLeadInLeadOutSettings;
-
-        [ProtoMember(37)]
-        private bool mDoNotShowUseManualLeadInLeadOutSettingsWarning;
-
-        [ProtoMember(38)]
-        private bool mDoNotUseLeadCuttingOffsetFromDatabase;
-
-        [ProtoMember(39)]
-        private bool mDoNotUseMicroJointThicknessFromDatabase;
-
-        [ProtoMember(41)]
-        private bool mAllowLeadOutsideSheet;
-
-        [ProtoMember(46)]
-        private CommonEnums.ELanguare mCurrentLanguage;
-
-        [ProtoMember(47)]
-        private int mintNoOfRotations = 4;
-
-        [ProtoMember(48)]
-        private float mfltFirstRotation;
-
-        [ProtoMember(49)]
-        private float mfltSecondRotation = 90f;
-
-        [ProtoMember(50)]
-        private float mfltThirdRotation = 180f;
-
-        [ProtoMember(51)]
-        private float mfltFourthRotation = 270f;
-
-        [ProtoMember(52)]
-        private double mdblHorizontalScanningDistance = 1.0;
-
-        [ProtoMember(53)]
-        private double mdblVerticalScanningDistance = 0.03;
-
-        [ProtoMember(54)]
-        private double mRotationAngle = 90.0;
-
-        [ProtoMember(55)]
-        private double mToleranceValue = 0.1;
-
-        [ProtoMember(56)]
-        [OptionalField]
-        private double mReduceNodesTolerance = 0.1;
-
-        [ProtoMember(57)]
-        [OptionalField]
-        private double mConvertToArcsTolerance = 0.5;
-
-        [ProtoMember(59)]
-        private CommonEnums.EUITheme mUITheme;
-
         [ProtoMember(60, AsReference = true)]
         private readonly ConfigMeasurementUnitConverter mMUnitConverter = new();
-
-        [ProtoMember(61)]
-        private long mExportFileNumber = 1L;
-
         [ProtoMember(62, AsReference = true)]
         private PdfExportSettings? mPdfExportSettings;
-
-        [ProtoMember(63, AsReference = true)]
-        private SnapPointSettings mSnapPointSettings = new(bool0: true);
-
-        [ProtoMember(64)]
-        private bool mIsRulerVisible;
-
-        [ProtoMember(65)]
-        [DefaultValue(false)]
-        private bool mIsReverseZoom;
-
         [ProtoMember(66)]
         private double mPointRadius = 0.3;
 
         [ProtoMember(67)]
         private double mMicroJointLength = 5.0;
-
-        [ProtoMember(71)]
-        private bool mIsAdminUseOnly;
-
         [ProtoMember(72, AsReference = true)]
         private LoopSetting mLoopSetting = LoopSetting.DefaultSetting();
 
@@ -197,25 +98,11 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         [ProtoMember(86)]
         private int mZoomFactor = 20;
-
-        [ProtoMember(87, AsReference = true)]
-        private LeadSettings mDefaultLeadSettings = new();
-
-        [ProtoMember(88, AsReference = true)]
-        private LeadSettings mAlternativeLeadSettings = new();
-
-        [ProtoMember(89)]
-        private CommonEnums.RulerStyle mRulerStyle;
-
         [ProtoMember(90)]
         private string mExportDirectoryPath = string.Empty;
 
         [ProtoMember(91)]
         private bool? mIsFillPartsWithColor = null;
-
-        [ProtoMember(92)]
-        private double mEssiDistanceTolerance = 0.1;
-
         [ProtoMember(93)]
         private bool? mIsCrossHairLinesVisible = null;
 
@@ -224,51 +111,12 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         [ProtoMember(114)]
         private MarkigOptionSettingValue? _markigOptionValueSetting;
-
-        [ProtoMember(115)]
-        private double mPipeDiameter = 100.0;
-
-        [ProtoMember(116)]
-        private double mPipeCAxis = 90.0;
-
-        [ProtoMember(117)]
-        private double mPipeMinDAxis = -45.0;
-
-        [ProtoMember(118)]
-        private double mPipeMaxDAxis = 45.0;
-
-        [ProtoMember(119, IsRequired = true)]
-        private bool mZeroLeadInOut = true;
-
         [ProtoMember(120, IsRequired = true)]
         private double mPipeSegmentLength = 2.0;
-
-        [ProtoMember(121)]
-        private double mDaibValue = 0.2;
-
-        [ProtoMember(122)]
-        private bool mergeLinesHavingSameDAngle;
-
         [ProtoMember(123, AsReference = true)]
         private PdfExportSettings? mExcelExportSettings;
-
-        [ProtoMember(124, IsRequired = true)]
-        private double minCAxisInterpolation = 1.2;
-
-        [ProtoMember(125, IsRequired = true)]
-        private double maxCAxisInterpolation = 20.0;
-
-        [ProtoMember(127, IsRequired = true)]
-        private bool isNewTorch = true;
-
         [ProtoMember(128, IsRequired = true)]
         private string sheetStockHoldingDirectoryPath = ApplicationPaths.SheetStockDirectory;
-
-        [ProtoMember(129, IsRequired = true)]
-        private double essiCodeXYTolerance = 0.0001;
-
-        [ProtoMember(130, IsRequired = true)]
-        private CommonEnums.FileExtension defaultSaveFileTypeExtension = CommonEnums.FileExtension.ESSIPDF;
 
         [ProtoMember(100, AsReference = true)]
         public List<NestingShape>? LastNestingShapes { get; set; }
@@ -325,72 +173,60 @@ namespace SteelsCAM.CadCam.Shared.Core
             set => _markigOptionValueSetting = value;
         }
 
-        public double PipeDiameter
-        {
-            get => mPipeDiameter; set => mPipeDiameter = value;
-        }
+        [field: ProtoMember(115)]
+        [LegacyName("mPipeDiameter")]
+        public double PipeDiameter { get; set; } = 100.0;
 
-        public double PipeCAxis
-        {
-            get => mPipeCAxis; set => mPipeCAxis = value;
-        }
+        [field: ProtoMember(116)]
+        [LegacyName("mPipeCAxis")]
+        public double PipeCAxis { get; set; } = 90.0;
 
-        public double PipeMinDAxis
-        {
-            get => mPipeMinDAxis; set => mPipeMinDAxis = value;
-        }
+        [field: ProtoMember(117)]
+        [LegacyName("mPipeMinDAxis")]
+        public double PipeMinDAxis { get; set; } = -45.0;
 
-        public double PipeMaxDAxis
-        {
-            get => mPipeMaxDAxis; set => mPipeMaxDAxis = value;
-        }
+        [field: ProtoMember(118)]
+        [LegacyName("mPipeMaxDAxis")]
+        public double PipeMaxDAxis { get; set; } = 45.0;
 
-        public bool PipeZeroLeadInOut
-        {
-            get => mZeroLeadInOut; set => mZeroLeadInOut = value;
-        }
+        [field: ProtoMember(119, IsRequired = true)]
+        [LegacyName("mZeroLeadInOut")]
+        public bool PipeZeroLeadInOut { get; set; } = true;
 
         public double PipeSegmentLength
         {
             get => mPipeSegmentLength; set => mPipeSegmentLength = (value == 0.0) ? (3.0 * CommonConstants.MMScan) : value;
         }
 
-        public double DAngleIncreaseByValue
-        {
-            get => mDaibValue; set => mDaibValue = value;
-        }
+        [field: ProtoMember(121)]
+        [LegacyName("mDaibValue")]
+        public double DAngleIncreaseByValue { get; set; } = 0.2;
 
-        public bool MergeLinesHavingSameDAngle
-        {
-            get => mergeLinesHavingSameDAngle; set => mergeLinesHavingSameDAngle = value;
-        }
+        [field: ProtoMember(122)]
+        [LegacyName("mergeLinesHavingSameDAngle")]
+        public bool MergeLinesHavingSameDAngle { get; set; }
 
         public int SelectedEssiFileMethodType { get; set; }
 
-        public double MinCAxisInterpolationAngle
-        {
-            get => minCAxisInterpolation; set => minCAxisInterpolation = value;
-        }
+        [field: ProtoMember(124, IsRequired = true)]
+        [LegacyName("minCAxisInterpolation")]
+        public double MinCAxisInterpolationAngle { get; set; } = 1.2;
 
-        public double MaxCAxisInterpolationAngle
-        {
-            get => maxCAxisInterpolation; set => maxCAxisInterpolation = value;
-        }
+        [field: ProtoMember(125, IsRequired = true)]
+        [LegacyName("maxCAxisInterpolation")]
+        public double MaxCAxisInterpolationAngle { get; set; } = 20.0;
 
-        public bool IsNewTorch
-        {
-            get => isNewTorch; set => isNewTorch = value;
-        }
+        [field: ProtoMember(127, IsRequired = true)]
+        [LegacyName("isNewTorch")]
+        public bool IsNewTorch { get; set; } = true;
 
-        public double EssiCodeXYTolerance
-        {
-            get => essiCodeXYTolerance; set => essiCodeXYTolerance = value;
-        }
+        [field: ProtoMember(129, IsRequired = true)]
+        [LegacyName("essiCodeXYTolerance")]
+        public double EssiCodeXYTolerance { get; set; } = 0.0001;
 
-        public CommonEnums.FileExtension DefaultSaveFileTypeExtension
-        {
-            get => defaultSaveFileTypeExtension; set => defaultSaveFileTypeExtension = value;
-        }
+        [field: ProtoMember(130, IsRequired = true)]
+        [LegacyName("defaultSaveFileTypeExtension")]
+        public CommonEnums.FileExtension DefaultSaveFileTypeExtension { get; set; } = CommonEnums.FileExtension.ESSIPDF;
 
         public bool? CADMouseRightClickTipShow
         {
@@ -431,45 +267,37 @@ namespace SteelsCAM.CadCam.Shared.Core
             get => mMicroJointLength != 0.0 ? mMicroJointLength : 5.0; set => mMicroJointLength = value;
         }
 
-        public bool IsAdminUseOnly
-        {
-            get => mIsAdminUseOnly; set => mIsAdminUseOnly = value;
-        }
+        [field: ProtoMember(71)]
+        [LegacyName("mIsAdminUseOnly")]
+        public bool IsAdminUseOnly { get; set; }
 
-        public LeadSettings DefaultLeadSettings
-        {
-            get => mDefaultLeadSettings; set => mDefaultLeadSettings = value;
-        }
+        [field: ProtoMember(87, AsReference = true)]
+        [LegacyName("mDefaultLeadSettings")]
+        public LeadSettings DefaultLeadSettings { get; set; } = new();
 
-        public LeadSettings AlternativeLeadSettings
-        {
-            get => mAlternativeLeadSettings; set => mAlternativeLeadSettings = value;
-        }
+        [field: ProtoMember(88, AsReference = true)]
+        [LegacyName("mAlternativeLeadSettings")]
+        public LeadSettings AlternativeLeadSettings { get; set; } = new();
 
-        public double DistanceBetweenShapes
-        {
-            get => mDistanceBetweenShapes; set => mDistanceBetweenShapes = value;
-        }
+        [field: ProtoMember(30, IsRequired = true)]
+        [LegacyName("mDistanceBetweenShapes")]
+        public double DistanceBetweenShapes { get; set; } = SheetInfo.DefaultPartSpacing;
 
-        public double SheetTopMargin
-        {
-            get => mSheetTopMargin; set => mSheetTopMargin = value;
-        }
+        [field: ProtoMember(24, IsRequired = true)]
+        [LegacyName("mSheetTopMargin")]
+        public double SheetTopMargin { get; set; } = SheetInfo.DefaultMargin;
 
-        public double SheetLeftMargin
-        {
-            get => mSheetLeftMargin; set => mSheetLeftMargin = value;
-        }
+        [field: ProtoMember(25, IsRequired = true)]
+        [LegacyName("mSheetLeftMargin")]
+        public double SheetLeftMargin { get; set; } = SheetInfo.DefaultMargin;
 
-        public double SheetBottomMargin
-        {
-            get => mSheetBottomMargin; set => mSheetBottomMargin = value;
-        }
+        [field: ProtoMember(26, IsRequired = true)]
+        [LegacyName("mSheetBottomMargin")]
+        public double SheetBottomMargin { get; set; } = SheetInfo.DefaultMargin;
 
-        public double SheetRightMargin
-        {
-            get => mSheetRightMargin; set => mSheetRightMargin = value;
-        }
+        [field: ProtoMember(27, IsRequired = true)]
+        [LegacyName("mSheetRightMargin")]
+        public double SheetRightMargin { get; set; } = SheetInfo.DefaultMargin;
 
         public double SheetWidth
         {
@@ -481,92 +309,79 @@ namespace SteelsCAM.CadCam.Shared.Core
             get => GetValidHeight(mSheetHeight); set => mSheetHeight = GetValidHeight(value);
         }
 
-        public double LeadInOutThickness
-        {
-            get => mLeadInOutThickness; set => mLeadInOutThickness = value;
-        }
+        [field: ProtoMember(32)]
+        [LegacyName("mLeadInOutThickness")]
+        public double LeadInOutThickness { get; set; } = 1.0;
 
         public double CuttingOffset
         {
-            get => mCuttingOffset;
+            get => SimulationCuttingOffset;
             set
             {
-                mCuttingOffset = value;
+                SimulationCuttingOffset = value;
                 SetLeadCuttingOffset(value);
             }
         }
 
-        public double LeadCuttingOffset => mLeadCuttingOffset;
+        [field: ProtoMember(33)]
+        [LegacyName("mLeadCuttingOffset")]
+        public double LeadCuttingOffset { get; private set; }
 
-        public bool DoNotUseLeadCuttingOffsetFromDatabase
-        {
-            get => mDoNotUseLeadCuttingOffsetFromDatabase; set => mDoNotUseLeadCuttingOffsetFromDatabase = value;
-        }
+        [field: ProtoMember(38)]
+        [LegacyName("mDoNotUseLeadCuttingOffsetFromDatabase")]
+        public bool DoNotUseLeadCuttingOffsetFromDatabase { get; set; }
 
-        public bool DoNotUseMicroJointThicknessFromDatabase
-        {
-            get => mDoNotUseMicroJointThicknessFromDatabase; set => mDoNotUseMicroJointThicknessFromDatabase = value;
-        }
+        [field: ProtoMember(39)]
+        [LegacyName("mDoNotUseMicroJointThicknessFromDatabase")]
+        public bool DoNotUseMicroJointThicknessFromDatabase { get; set; }
 
-        public bool UseManualLeadInLeadOutSettings
-        {
-            get => mUseManualLeadInLeadOutSettings; set => mUseManualLeadInLeadOutSettings = value;
-        }
+        [field: ProtoMember(36)]
+        [LegacyName("mUseManualLeadInLeadOutSettings")]
+        public bool UseManualLeadInLeadOutSettings { get; set; }
 
-        public bool DoNotShowUseManualLeadInLeadOutSettingsWarning
-        {
-            get => mDoNotShowUseManualLeadInLeadOutSettingsWarning; set => mDoNotShowUseManualLeadInLeadOutSettingsWarning = value;
-        }
+        [field: ProtoMember(37)]
+        [LegacyName("mDoNotShowUseManualLeadInLeadOutSettingsWarning")]
+        public bool DoNotShowUseManualLeadInLeadOutSettingsWarning { get; set; }
 
-        public bool AllowLeadOutsideSheet
-        {
-            get => mAllowLeadOutsideSheet; set => mAllowLeadOutsideSheet = value;
-        }
+        [field: ProtoMember(41)]
+        [LegacyName("mAllowLeadOutsideSheet")]
+        public bool AllowLeadOutsideSheet { get; set; }
 
-        public double ConnectPartOffset
-        {
-            get => mConnectPartOffset; set => mConnectPartOffset = value;
-        }
+        [field: ProtoMember(34)]
+        [LegacyName("mConnectPartOffset")]
+        public double ConnectPartOffset { get; set; } = 2.0;
 
-        public CommonEnums.ELanguare CurrentLanguage
-        {
-            get => mCurrentLanguage; set => mCurrentLanguage = value;
-        }
+        [field: ProtoMember(46)]
+        [LegacyName("mCurrentLanguage")]
+        public CommonEnums.ELanguare CurrentLanguage { get; set; }
 
-        public int NoOfRotations
-        {
-            get => mintNoOfRotations; set => mintNoOfRotations = value;
-        }
+        [field: ProtoMember(47)]
+        [LegacyName("mintNoOfRotations")]
+        public int NoOfRotations { get; set; } = 4;
 
-        public float FirstRotation
-        {
-            get => mfltFirstRotation; set => mfltFirstRotation = value;
-        }
+        [field: ProtoMember(48)]
+        [LegacyName("mfltFirstRotation")]
+        public float FirstRotation { get; set; }
 
-        public float SecondRotation
-        {
-            get => mfltSecondRotation; set => mfltSecondRotation = value;
-        }
+        [field: ProtoMember(49)]
+        [LegacyName("mfltSecondRotation")]
+        public float SecondRotation { get; set; } = 90f;
 
-        public float ThirdRotation
-        {
-            get => mfltThirdRotation; set => mfltThirdRotation = value;
-        }
+        [field: ProtoMember(50)]
+        [LegacyName("mfltThirdRotation")]
+        public float ThirdRotation { get; set; } = 180f;
 
-        public float FourthRotation
-        {
-            get => mfltFourthRotation; set => mfltFourthRotation = value;
-        }
+        [field: ProtoMember(51)]
+        [LegacyName("mfltFourthRotation")]
+        public float FourthRotation { get; set; } = 270f;
 
-        public double HorizontalScanDistance
-        {
-            get => mdblHorizontalScanningDistance; set => mdblHorizontalScanningDistance = value;
-        }
+        [field: ProtoMember(52)]
+        [LegacyName("mdblHorizontalScanningDistance")]
+        public double HorizontalScanDistance { get; set; } = 1.0;
 
-        public double VerticalScanDistance
-        {
-            get => mdblVerticalScanningDistance; set => mdblVerticalScanningDistance = value;
-        }
+        [field: ProtoMember(53)]
+        [LegacyName("mdblVerticalScanningDistance")]
+        public double VerticalScanDistance { get; set; } = 0.03;
 
         public static string ConfigurationFileName
         {
@@ -630,30 +445,27 @@ namespace SteelsCAM.CadCam.Shared.Core
             set => mExportDirectoryPath = value;
         }
 
-        public double EssiDistanceTolerance
-        {
-            get => mEssiDistanceTolerance; set => mEssiDistanceTolerance = value;
-        }
+        [field: ProtoMember(92)]
+        [LegacyName("mEssiDistanceTolerance")]
+        public double EssiDistanceTolerance { get; set; } = 0.1;
 
-        public double RotationAngle
-        {
-            get => mRotationAngle; set => mRotationAngle = value;
-        }
+        [field: ProtoMember(54)]
+        [LegacyName("mRotationAngle")]
+        public double RotationAngle { get; set; } = 90.0;
 
-        public double ToleranceValue
-        {
-            get => mToleranceValue; set => mToleranceValue = value;
-        }
+        [field: ProtoMember(55)]
+        [LegacyName("mToleranceValue")]
+        public double ToleranceValue { get; set; } = 0.1;
 
-        public double ReduceNodesTolerance
-        {
-            get => mReduceNodesTolerance; set => mReduceNodesTolerance = value;
-        }
+        [field: ProtoMember(56)]
+        [field: OptionalField]
+        [LegacyName("mReduceNodesTolerance")]
+        public double ReduceNodesTolerance { get; set; } = 0.1;
 
-        public double ConvertToArcsTolerance
-        {
-            get => mConvertToArcsTolerance; set => mConvertToArcsTolerance = value;
-        }
+        [field: ProtoMember(57)]
+        [field: OptionalField]
+        [LegacyName("mConvertToArcsTolerance")]
+        public double ConvertToArcsTolerance { get; set; } = 0.5;
 
         public bool GenerateLeadOppositeToCuttingStrategy
         {
@@ -662,27 +474,25 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public CommonEnums.EMeasurementUnit MeasurementUnit
         {
-            get => mMeasurementUnit;
+            get => SimulationMeasurementUnit;
             set
             {
-                if (mMeasurementUnit != value)
+                if (SimulationMeasurementUnit != value)
                 {
-                    mMeasurementUnit = value;
-                    mMUnitConverter.CurrentMeasurementUnit = mMeasurementUnit;
+                    SimulationMeasurementUnit = value;
+                    mMUnitConverter.CurrentMeasurementUnit = SimulationMeasurementUnit;
                     SetMeasurementValues();
                 }
             }
         }
 
-        public CommonEnums.EUITheme UITheme
-        {
-            get => mUITheme; set => mUITheme = value;
-        }
+        [field: ProtoMember(59)]
+        [LegacyName("mUITheme")]
+        public CommonEnums.EUITheme UITheme { get; set; }
 
-        public long ExportFileNumber
-        {
-            get => mExportFileNumber; set => mExportFileNumber = value;
-        }
+        [field: ProtoMember(61)]
+        [LegacyName("mExportFileNumber")]
+        public long ExportFileNumber { get; set; } = 1L;
 
         public PdfExportSettings PdfExportSettings
         {
@@ -694,26 +504,23 @@ namespace SteelsCAM.CadCam.Shared.Core
             get => mExcelExportSettings ?? throw new UnreachableException("ExcelExportSettings has no value."); set => mExcelExportSettings = value;
         }
 
-        public SnapPointSettings SnapPointSettings
-        {
-            get => mSnapPointSettings; set => mSnapPointSettings = value;
-        }
+        [field: ProtoMember(63, AsReference = true)]
+        [LegacyName("mSnapPointSettings")]
+        public SnapPointSettings SnapPointSettings { get; set; } = new(bool0: true);
 
-        public CommonEnums.RulerStyle RulerStyle
-        {
-            get => mRulerStyle; set => mRulerStyle = value;
-        }
+        [field: ProtoMember(89)]
+        [LegacyName("mRulerStyle")]
+        public CommonEnums.RulerStyle RulerStyle { get; set; }
 
+        [field: ProtoMember(64)]
         [DefaultValue(true)]
-        public bool IsRulerVisible
-        {
-            get => mIsRulerVisible; set => mIsRulerVisible = value;
-        }
+        [LegacyName("mIsRulerVisible")]
+        public bool IsRulerVisible { get; set; }
 
-        public bool IsReverseZoom
-        {
-            get => mIsReverseZoom; set => mIsReverseZoom = value;
-        }
+        [field: ProtoMember(65)]
+        [field: DefaultValue(false)]
+        [LegacyName("mIsReverseZoom")]
+        public bool IsReverseZoom { get; set; }
 
         public bool IsFillPartsWithColor
         {
@@ -1049,7 +856,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             destination.MaterialId = source.MaterialId;
             destination.MaterialThicknessId = source.MaterialThicknessId;
             destination.MaterialTypeId = source.MaterialTypeId;
-            destination.mMeasurementUnit = source.MeasurementUnit;
+            destination.SimulationMeasurementUnit = source.MeasurementUnit;
             destination.MicroJointLength = source.MicroJointLength;
             destination.NoOfRotations = source.NoOfRotations;
             destination.NotCutEdgeColor = source.NotCutEdgeColor;
@@ -1154,7 +961,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             destination.LoopSetting = source.LoopSetting;
             destination.MarkigOptionValueSetting = source.MarkigOptionValueSetting;
             destination.MarkingColor = source.MarkingColor;
-            destination.mMeasurementUnit = source.MeasurementUnit;
+            destination.SimulationMeasurementUnit = source.MeasurementUnit;
             destination.MicroJointLength = source.MicroJointLength;
             destination.NoOfRotations = source.NoOfRotations;
             destination.NotCutEdgeColor = source.NotCutEdgeColor;
@@ -1460,11 +1267,11 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         private void Validate()
         {
-            mDefaultLeadSettings ??= new LeadSettings();
-            mAlternativeLeadSettings ??= new LeadSettings();
-            if (mEssiDistanceTolerance == 0.0)
+            DefaultLeadSettings ??= new LeadSettings();
+            AlternativeLeadSettings ??= new LeadSettings();
+            if (EssiDistanceTolerance == 0.0)
             {
-                mEssiDistanceTolerance = 0.1;
+                EssiDistanceTolerance = 0.1;
             }
         }
 
@@ -1476,9 +1283,9 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         internal void SetDraftMeasurementUnit(CommonEnums.EMeasurementUnit unit)
         {
-            if (mMeasurementUnit != unit)
+            if (SimulationMeasurementUnit != unit)
             {
-                mMeasurementUnit = unit;
+                SimulationMeasurementUnit = unit;
                 mMUnitConverter.CurrentMeasurementUnit = unit;
                 ConvertMeasurementValues();
             }
@@ -1486,28 +1293,28 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         private void ConvertMeasurementValues()
         {
-            mToleranceValue = mMUnitConverter.GetConvertedValue(mToleranceValue, 1, 3);
-            mReduceNodesTolerance = mMUnitConverter.GetConvertedValue(mReduceNodesTolerance, 1, 3);
-            mConvertToArcsTolerance = mMUnitConverter.GetConvertedValue(mConvertToArcsTolerance, 1, 3);
-            mConnectPartOffset = mMUnitConverter.GetConvertedValue(mConnectPartOffset);
-            double double_ = mCuttingOffset;
-            mCuttingOffset = mMUnitConverter.GetConvertedValue(mCuttingOffset);
-            if (MeasurementUnit == CommonEnums.EMeasurementUnit.INCH && mCuttingOffset.EqualsInPrecision4(0.0))
+            ToleranceValue = mMUnitConverter.GetConvertedValue(ToleranceValue, 1, 3);
+            ReduceNodesTolerance = mMUnitConverter.GetConvertedValue(ReduceNodesTolerance, 1, 3);
+            ConvertToArcsTolerance = mMUnitConverter.GetConvertedValue(ConvertToArcsTolerance, 1, 3);
+            ConnectPartOffset = mMUnitConverter.GetConvertedValue(ConnectPartOffset);
+            double double_ = SimulationCuttingOffset;
+            SimulationCuttingOffset = mMUnitConverter.GetConvertedValue(SimulationCuttingOffset);
+            if (MeasurementUnit == CommonEnums.EMeasurementUnit.INCH && SimulationCuttingOffset.EqualsInPrecision4(0.0))
             {
-                mCuttingOffset = ConfigMeasurementUnitConverter.MmToInch(double_, 3);
+                SimulationCuttingOffset = ConfigMeasurementUnitConverter.MmToInch(double_, 3);
             }
-            mDistanceBetweenShapes = mMUnitConverter.GetConvertedValue(mDistanceBetweenShapes);
-            mdblHorizontalScanningDistance = mMUnitConverter.GetConvertedValue(mdblHorizontalScanningDistance);
-            mdblVerticalScanningDistance = (mMUnitConverter.CurrentMeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 0.03 : 0.0394;
+            DistanceBetweenShapes = mMUnitConverter.GetConvertedValue(DistanceBetweenShapes);
+            HorizontalScanDistance = mMUnitConverter.GetConvertedValue(HorizontalScanDistance);
+            VerticalScanDistance = (mMUnitConverter.CurrentMeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 0.03 : 0.0394;
             DefaultLeadSettings.Method_0(mMUnitConverter);
             AlternativeLeadSettings.Method_0(mMUnitConverter);
             mSheetHeight = mMUnitConverter.GetConvertedValue(mSheetHeight);
             mSheetWidth = mMUnitConverter.GetConvertedValue(mSheetWidth);
-            mSheetLeftMargin = mMUnitConverter.GetConvertedValue(mSheetLeftMargin);
-            mSheetRightMargin = mMUnitConverter.GetConvertedValue(mSheetRightMargin);
-            mSheetTopMargin = mMUnitConverter.GetConvertedValue(mSheetTopMargin);
-            mSheetBottomMargin = mMUnitConverter.GetConvertedValue(mSheetBottomMargin);
-            mPipeDiameter = mMUnitConverter.GetConvertedValue(mPipeDiameter);
+            SheetLeftMargin = mMUnitConverter.GetConvertedValue(SheetLeftMargin);
+            SheetRightMargin = mMUnitConverter.GetConvertedValue(SheetRightMargin);
+            SheetTopMargin = mMUnitConverter.GetConvertedValue(SheetTopMargin);
+            SheetBottomMargin = mMUnitConverter.GetConvertedValue(SheetBottomMargin);
+            PipeDiameter = mMUnitConverter.GetConvertedValue(PipeDiameter);
             mLoopSetting.Radius = mMUnitConverter.GetConvertedValue(mLoopSetting.Radius);
             BevelSetting.WorkDistance = mMUnitConverter.GetConvertedValue(BevelSetting.WorkDistance);
             if (SnapPointSettings != null)
@@ -1607,8 +1414,8 @@ namespace SteelsCAM.CadCam.Shared.Core
         [OnDeserializing]
         private void OnDeserializing(StreamingContext context)
         {
-            mReduceNodesTolerance = 0.1;
-            mConvertToArcsTolerance = 0.5 * CommonConstants.MMScan;
+            ReduceNodesTolerance = 0.1;
+            ConvertToArcsTolerance = 0.5 * CommonConstants.MMScan;
             mZoomFactor = 20;
         }
 
@@ -1620,15 +1427,15 @@ namespace SteelsCAM.CadCam.Shared.Core
             {
                 shape.Notes ??= new CAM.Parts.ExtraInfo { Note = string.Empty, Note1 = string.Empty };
             }
-            if (defaultSaveFileTypeExtension == CommonEnums.FileExtension.DXF)
+            if (DefaultSaveFileTypeExtension == CommonEnums.FileExtension.DXF)
             {
-                defaultSaveFileTypeExtension = CommonEnums.FileExtension.ESSIPDF;
+                DefaultSaveFileTypeExtension = CommonEnums.FileExtension.ESSIPDF;
             }
         }
 
         private void SetLeadCuttingOffset(double cuttingOffset)
         {
-            mLeadCuttingOffset = cuttingOffset.EqualsInPrecision4(0.0)
+            LeadCuttingOffset = cuttingOffset.EqualsInPrecision4(0.0)
                 ? MaterialThickness.GetOffSetValueforSelectedThicknessId(MaterialThicknessId).ConvertToDouble()
                 : cuttingOffset;
         }
@@ -1711,22 +1518,22 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
             Configuration copy = Serializer.DeepClone(this);
             ConvertJobConfigValues(copy, unit);
-            copy.mMeasurementUnit = unit;
+            copy.SimulationMeasurementUnit = unit;
             return copy;
         }
 
         private void SetMeasurementValuesForAllModes(CommonEnums.EMeasurementUnit currentUnit)
         {
             mMUnitConverter.CurrentMeasurementUnit = currentUnit;
-            mDistanceBetweenShapes = mMUnitConverter.GetConvertedValue(mDistanceBetweenShapes);
+            DistanceBetweenShapes = mMUnitConverter.GetConvertedValue(DistanceBetweenShapes);
             mSheetHeight = mMUnitConverter.GetConvertedValue(mSheetHeight);
             mSheetWidth = mMUnitConverter.GetConvertedValue(mSheetWidth);
-            mSheetLeftMargin = mMUnitConverter.GetConvertedValue(mSheetLeftMargin);
-            mSheetRightMargin = mMUnitConverter.GetConvertedValue(mSheetRightMargin);
-            mSheetTopMargin = mMUnitConverter.GetConvertedValue(mSheetTopMargin);
-            mSheetBottomMargin = mMUnitConverter.GetConvertedValue(mSheetBottomMargin);
-            mPipeDiameter = mMUnitConverter.GetConvertedValue(mPipeDiameter);
-            mCuttingOffset = mMUnitConverter.GetConvertedValue(mCuttingOffset);
+            SheetLeftMargin = mMUnitConverter.GetConvertedValue(SheetLeftMargin);
+            SheetRightMargin = mMUnitConverter.GetConvertedValue(SheetRightMargin);
+            SheetTopMargin = mMUnitConverter.GetConvertedValue(SheetTopMargin);
+            SheetBottomMargin = mMUnitConverter.GetConvertedValue(SheetBottomMargin);
+            PipeDiameter = mMUnitConverter.GetConvertedValue(PipeDiameter);
+            SimulationCuttingOffset = mMUnitConverter.GetConvertedValue(SimulationCuttingOffset);
         }
 
         private static void ExplictUnitconversionForPIPECAMConfig(CommonEnums.EMeasurementUnit currentUnit)

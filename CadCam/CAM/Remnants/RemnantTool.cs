@@ -17,7 +17,6 @@ using SteelsCAM.CadCam.CAM.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Remnants
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class RemnantTool : IDrawObject
     {

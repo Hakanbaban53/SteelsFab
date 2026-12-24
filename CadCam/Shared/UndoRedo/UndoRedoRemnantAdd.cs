@@ -1,12 +1,10 @@
 using SteelsCAM.CadCam.CAM.Canvases;
 using SteelsCAM.CadCam.CAM.Remnants;
 using SteelsCAM.CadCam.Shared.Core;
-using System;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoRemnantAdd(RemnantTool remnantTool0, int int0) : IUndoRedoBase, IUndoRedoLeadBase
     {

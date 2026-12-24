@@ -1,3 +1,5 @@
+using ProtoBuf;
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.CAD.Canvases;
 using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.CAM.Canvases;
@@ -20,7 +22,6 @@ using SteelsCAM.CadCam.CAD.Commands;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     internal abstract partial class IDrawObject
     {
         // Empty lists are not stored, and loading skips the field initializers.
@@ -30,19 +31,15 @@ namespace SteelsCAM.CadCam.Shared.Core
             mlstParentObjects ??= [];
         }
 
-        [NonSerialized]
-        private RTreeNode? _RTreeNode;
-
         private static long DrawingObjectsCounter;
 
-        public string MarkingGroupId
-        {
-            get => markingGroupId; set => markingGroupId = value;
-        }
+        [field: ProtoMember(24)]
+        [LegacyName("markingGroupId")]
+        public string MarkingGroupId { get; set; } = string.Empty;
 
         public BevelObjects BevelObjects
         {
-            get => mBevelObjects ??= new BevelObjects(); set => mBevelObjects = value;
+            get => StoredBevelObjects ??= new BevelObjects(); set => StoredBevelObjects = value;
         }
 
         [Browsable(false)]
@@ -63,37 +60,31 @@ namespace SteelsCAM.CadCam.Shared.Core
             get => mId; set => mId = value;
         }
 
-        public bool IsParent
-        {
-            get => mIsParent; set => mIsParent = value;
-        }
+        [field: ProtoMember(8)]
+        [LegacyName("mIsParent")]
+        public bool IsParent { get; set; }
 
-        public string FamilyId
-        {
-            get => mFamilyId; set => mFamilyId = value;
-        }
+        [field: ProtoMember(11)]
+        [LegacyName("mFamilyId")]
+        public string FamilyId { get; set; } = string.Empty;
 
-        public int PointToEdit
-        {
-            get => mintPointToEdit; set => mintPointToEdit = value;
-        }
+        [field: ProtoMember(4)]
+        [LegacyName("mintPointToEdit")]
+        public int PointToEdit { get; set; }
 
-        public int PointToDraw
-        {
-            get => mintPointToDraw; set => mintPointToDraw = value;
-        }
+        [field: ProtoMember(5)]
+        [LegacyName("mintPointToDraw")]
+        public int PointToDraw { get; set; }
 
-        public int Angle
-        {
-            get => mAngle; set => mAngle = value;
-        }
+        [field: ProtoMember(6)]
+        [LegacyName("mAngle")]
+        public int Angle { get; set; }
 
         public abstract bool IsCloseShape { get; }
 
-        public bool ShowNodePoint
-        {
-            get => mShowNodePoint; set => mShowNodePoint = value;
-        }
+        [field: ProtoMember(9)]
+        [LegacyName("mShowNodePoint")]
+        public bool ShowNodePoint { get; set; }
 
         public abstract CommonEnums.EShape ObjectType { get; }
 
@@ -149,25 +140,23 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
         }
 
-        public RTreeNode? RTreeNode
-        {
-            get => _RTreeNode; set => _RTreeNode = value;
-        }
+        [field: NonSerialized]
+        [LegacyName("_RTreeNode")]
+        public RTreeNode? RTreeNode { get; set; }
 
-        public CommonEnums.EShape ObjectTypePresentingFor
-        {
-            get => _objectTypePresentingFor; set => _objectTypePresentingFor = value;
-        }
+        [field: ProtoMember(22)]
+        [LegacyName("_objectTypePresentingFor")]
+        public CommonEnums.EShape ObjectTypePresentingFor { get; set; }
 
         public abstract List<EndPointsInfo> GetEndPointsInfo();
 
         public IDrawObject()
         {
             mId = GenerateNewID();
-            mFamilyId = GenerateNewID();
-            mShowNodePoint = ObjectType is not CommonEnums.EShape.CAMShape and not CommonEnums.EShape.ClosedShape;
+            FamilyId = GenerateNewID();
+            ShowNodePoint = ObjectType is not CommonEnums.EShape.CAMShape and not CommonEnums.EShape.ClosedShape;
             OperationMode = new OperationInfo(CommonEnums.EOperationMode.Cutting);
-            _objectTypePresentingFor = ObjectType;
+            ObjectTypePresentingFor = ObjectType;
         }
 
         public abstract EntityObject? GetNetDXFEntity();
@@ -263,7 +252,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public void AssignNewIdForgroup()
         {
-            markingGroupId = GenerateNewID();
+            MarkingGroupId = GenerateNewID();
         }
 
         protected static string GetMarkgroupIdInCommentFormat(string mGroupId)
@@ -547,7 +536,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             for (int i = 0; i < ShapeParam.Points.Length; i++)
             {
                 ref UnitPoint reference = ref array[i];
-                reference = PointHelper.GetRotatedPoint(mShapeParam.Points[i], referencePoint, degree);
+                reference = PointHelper.GetRotatedPoint(ShapeParam.Points[i], referencePoint, degree);
             }
             ShapeParam.Points = array;
         }

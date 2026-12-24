@@ -5,7 +5,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Bevel
 {
-    [Serializable]
     [ProtoContract]
     internal class BevelVGroove : IBevel
     {

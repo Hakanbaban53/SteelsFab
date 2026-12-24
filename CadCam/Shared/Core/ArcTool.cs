@@ -16,7 +16,6 @@ using SteelsCAM.CadCam.CAM.Commands;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     internal partial class ArcTool : IDrawObject
     {
         public ArcParameter ArcParam => (ArcParameter)ShapeParam;
@@ -94,7 +93,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 PointToEdit = 3;
                 return PointToEdit;
             }
-            if (PointToEdit == -1 && ArcHelper.IsPointInArc(ArcParam.CenterPoint, ArcParam.Radius, ArcParam.StartAngle, ArcParam.EndAngle, pointToCheck, canvas.CoOrdinateSys.GetHitWidth()))
+            if (ArcHelper.IsPointInArc(ArcParam.CenterPoint, ArcParam.Radius, ArcParam.StartAngle, ArcParam.EndAngle, pointToCheck, canvas.CoOrdinateSys.GetHitWidth()))
             {
                 PointToEdit = 1;
                 return PointToEdit;

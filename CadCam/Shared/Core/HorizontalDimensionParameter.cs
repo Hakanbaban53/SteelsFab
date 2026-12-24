@@ -9,7 +9,6 @@ using Avalonia;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal sealed class HorizontalDimensionParameter : CompositeDimensionParameter
     {

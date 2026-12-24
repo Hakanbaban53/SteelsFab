@@ -7,7 +7,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Connections
 {
-    [Serializable]
     [ProtoContract]
     internal class ConnectionData : IShapeMovement
     {

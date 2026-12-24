@@ -7,7 +7,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [LocalizedDescription("Expand_to_see_Line_Points")]
     [TypeConverter(typeof(PropertyTypeConvertor))]
     [ProtoContract]

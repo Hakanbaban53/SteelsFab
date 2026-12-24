@@ -1,10 +1,8 @@
-using System;
 using System.Collections.Generic;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class SnapPointSettings(bool bool0)
     {

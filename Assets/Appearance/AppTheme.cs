@@ -13,22 +13,31 @@ using SteelsCAM.Data.Storage;
 
 namespace SteelsCAM.CadCam
 {
+    /// <summary>Whether the application follows the system appearance or a chosen one.</summary>
     public enum AppThemeMode
     {
+        /// <summary>Follow the operating system.</summary>
         System,
+        /// <summary>Always light.</summary>
         Light,
+        /// <summary>Always dark.</summary>
         Dark
     }
 
+    /// <summary>The appearance shared by the application windows.</summary>
     public static partial class AppTheme
     {
         private static Application? application;
         private static ResourceDictionary? palette;
 
+        /// <summary>Raised after the mode or the resulting theme changes.</summary>
         public static event EventHandler? Changed;
+        /// <summary>The chosen appearance mode.</summary>
         public static AppThemeMode Mode { get; private set; }
+        /// <summary>Whether the theme in effect is dark.</summary>
         public static bool IsDark { get; private set; }
 
+        /// <summary>Reads the saved appearance mode.</summary>
         public static AppThemeMode ReadMode()
         {
             return ReadMode(UserSettingsPaths.ThemePreference, ApplicationPaths.HasProfileOverride);

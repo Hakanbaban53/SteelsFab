@@ -1,12 +1,10 @@
 using SteelsCAM.CadCam.CAM.Parts;
-using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoPartConnectionData
     {

@@ -1,5 +1,5 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using System.Collections.Generic;
 using ProtoBuf;
@@ -30,21 +30,14 @@ namespace SteelsCAM.CadCam.Shared.Core
     [ProtoContract]
     internal partial class JointToolParameter : IShapeParameter
     {
-        [ProtoMember(1, AsReference = true)]
-        private List<IDrawObject> mDrawingObjects = [];
-
-        public List<IDrawObject> DrawingObjects
-        {
-            get => mDrawingObjects; set => mDrawingObjects = value;
-        }
+        [field: ProtoMember(1, AsReference = true)]
+        [LegacyName("mDrawingObjects")]
+        public List<IDrawObject> DrawingObjects { get; set; } = [];
     }
 
     [ProtoContract(SkipConstructor = true)]
     internal partial class CloseShapeTool : IDrawObject
     {
-        [ProtoMember(1)]
-        private bool isOuterShape = true;
-
         [ProtoMember(2)]
         public bool mIsTopBevelDirty;
 
@@ -78,23 +71,15 @@ namespace SteelsCAM.CadCam.Shared.Core
         [ProtoMember(14)]
         private bool mIsCircle;
 
-        [ProtoMember(16, AsReference = true)]
-        private List<CAMShapeTool> mChildren = [];
-
-        [ProtoMember(18)]
-        private CloseShapeCuttingSequence? mCloseShapeCuttingSequence;
-
         [ProtoMember(7, AsReference = true)]
         public CloseShapeTool? OffsettedInner { get; set; }
 
         [ProtoMember(17)]
         public double RotationAngle { get; set; }
 
-        public CloseShapeCuttingSequence? CloseShapeCuttingSequence
-        {
-            get => mCloseShapeCuttingSequence;
-            set => mCloseShapeCuttingSequence = value;
-        }
+        [field: ProtoMember(18)]
+        [LegacyName("mCloseShapeCuttingSequence")]
+        public CloseShapeCuttingSequence? CloseShapeCuttingSequence { get; set; }
 
         public UnitPoint GeometryOffset
         {
@@ -105,18 +90,11 @@ namespace SteelsCAM.CadCam.Shared.Core
     [ProtoContract]
     internal partial class CloseShapeParameter : IShapeParameter
     {
-        [ProtoMember(1, AsReference = true)]
-        private List<IDrawObject> mlstDrawingObjects = [];
-
-        [ProtoMember(3)]
-        private Dictionary<int, string>? originalDrawingObjectMapping = [];
-
         [ProtoMember(2, AsReference = true)]
         public List<CloseShapeTool>? MarkingMappingShapes { get; set; }
 
-        public List<IDrawObject> DrawingObjects
-        {
-            get => mlstDrawingObjects; set => mlstDrawingObjects = value;
-        }
+        [field: ProtoMember(1, AsReference = true)]
+        [LegacyName("mlstDrawingObjects")]
+        public List<IDrawObject> DrawingObjects { get; set; } = [];
     }
 }

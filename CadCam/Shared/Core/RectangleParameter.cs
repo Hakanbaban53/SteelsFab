@@ -5,7 +5,6 @@ using System.ComponentModel;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [Description("Expand to see the Rectangle Parameters")]
     [TypeConverter(typeof(PropertyTypeConvertor))]
     internal partial class RectangleParameter : IShapeParameter
@@ -342,15 +341,15 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public List<LineParameter> GetLineParameters()
         {
-            if (_LineParameters.IsNullOrEmpty())
+            if (LineParameters.IsNullOrEmpty())
             {
-                _LineParameters = [];
+                LineParameters = [];
             }
-            _LineParameters.Add(new LineParameter(StartPoint, FirstPoint));
-            _LineParameters.Add(new LineParameter(FirstPoint, EndPoint));
-            _LineParameters.Add(new LineParameter(EndPoint, SecondPoint));
-            _LineParameters.Add(new LineParameter(SecondPoint, StartPoint));
-            return _LineParameters;
+            LineParameters.Add(new LineParameter(StartPoint, FirstPoint));
+            LineParameters.Add(new LineParameter(FirstPoint, EndPoint));
+            LineParameters.Add(new LineParameter(EndPoint, SecondPoint));
+            LineParameters.Add(new LineParameter(SecondPoint, StartPoint));
+            return LineParameters;
         }
     }
 }

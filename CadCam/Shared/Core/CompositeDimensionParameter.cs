@@ -9,7 +9,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [ProtoContract]
     internal class CompositeDimensionParameter : IShapeParameter
     {

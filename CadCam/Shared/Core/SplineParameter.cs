@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Shared.ImportExport;
 using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Collections.Generic;
@@ -6,7 +7,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal partial class SplineParameter : IShapeParameter
     {
@@ -29,16 +29,6 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         [ProtoMember(6, AsReference = true)]
         private List<float> mWeights;
-
-        [ProtoMember(7)]
-        private readonly int mDegree = 3;
-
-        [ProtoMember(8)]
-        private double mKnotPointTolerance = 1E-10;
-
-        [ProtoMember(9)]
-        private double mControlPointTolerance = 1E-10;
-
         [ProtoMember(10)]
         private List<UnitPoint>? mFitPoints;
 
@@ -94,21 +84,21 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
         }
 
-        public int Degree => mDegree;
+        [field: ProtoMember(7)]
+        [LegacyName("mDegree")]
+        public int Degree { get; } = 3;
 
         internal IReadOnlyList<double> NurbsKnots => preciseKnots ?? mKnotVector.ConvertAll(value => (double)value);
 
         internal IReadOnlyList<double> NurbsWeights => preciseWeights ?? mWeights.ConvertAll(value => (double)value);
 
-        public double KnotPointTolerance
-        {
-            get => mKnotPointTolerance; set => mKnotPointTolerance = value;
-        }
+        [field: ProtoMember(8)]
+        [LegacyName("mKnotPointTolerance")]
+        public double KnotPointTolerance { get; set; } = 1E-10;
 
-        public double ControlPointTolerance
-        {
-            get => mControlPointTolerance; set => mControlPointTolerance = value;
-        }
+        [field: ProtoMember(9)]
+        [LegacyName("mControlPointTolerance")]
+        public double ControlPointTolerance { get; set; } = 1E-10;
 
         public List<UnitPoint>? FitPoints
         {
@@ -145,7 +135,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             calculateKnotVector = knotValues.Count == 0;
             mControlPoints = controlPoints;
             mKnotVector = knotValues;
-            mDegree = degree;
+            Degree = degree;
             ControlPointTolerance = controlPointTolerance;
             KnotPointTolerance = knotPointTolerance;
             Weights = weights;
@@ -160,9 +150,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             mWeights = weights.ConvertAll(value => (float)value);
             preciseKnots = knots.Exists(value => (double)(float)value != value) ? knots : null;
             preciseWeights = weights.Exists(value => (double)(float)value != value) ? weights : null;
-            mDegree = degree;
-            mControlPointTolerance = controlTolerance;
-            mKnotPointTolerance = knotTolerance;
+            Degree = degree;
+            ControlPointTolerance = controlTolerance;
+            KnotPointTolerance = knotTolerance;
             IsPeriodic = isPeriodic;
             CalculatePoints();
         }
@@ -173,9 +163,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             calculateKnotVector = knotValues.Count == 0;
             mControlPoints = controlPoints;
             mKnotVector = knotValues;
-            mDegree = degree;
-            mControlPointTolerance = controlPointTolerance;
-            mKnotPointTolerance = knotPointTolerance;
+            Degree = degree;
+            ControlPointTolerance = controlPointTolerance;
+            KnotPointTolerance = knotPointTolerance;
             mWeights = weights;
             mSplinePoints = calculatedKnotPoints;
             SetDirty(isDirty: true);
@@ -223,8 +213,8 @@ namespace SteelsCAM.CadCam.Shared.Core
                 mControlPoints[pointToChange] = point;
                 if (IsPeriodic)
                 {
-                    int cycleLength = mControlPoints.Count - mDegree;
-                    if (pointToChange < mDegree)
+                    int cycleLength = mControlPoints.Count - Degree;
+                    if (pointToChange < Degree)
                     {
                         mControlPoints[pointToChange + cycleLength] = point;
                     }
@@ -287,16 +277,16 @@ namespace SteelsCAM.CadCam.Shared.Core
         {
             if (calculateKnotVector)
             {
-                float[] array = new float[mControlPoints.Count + mDegree + 1];
-                for (int i = 0; i < mDegree; i++)
+                float[] array = new float[mControlPoints.Count + Degree + 1];
+                for (int i = 0; i < Degree; i++)
                 {
                     array[i] = 0f;
                 }
-                for (int j = mDegree + 1; j < array.Length - (mDegree + 1); j++)
+                for (int j = Degree + 1; j < array.Length - (Degree + 1); j++)
                 {
-                    array[j] = (j - (float)mDegree) / (mControlPoints.Count - 1f - mDegree + 1f);
+                    array[j] = (j - (float)Degree) / (mControlPoints.Count - 1f - Degree + 1f);
                 }
-                for (int k = array.Length - (mDegree + 1); k < array.Length; k++)
+                for (int k = array.Length - (Degree + 1); k < array.Length; k++)
                 {
                     array[k] = 1f;
                 }
@@ -332,31 +322,31 @@ namespace SteelsCAM.CadCam.Shared.Core
         private WeightedPoint EvaluateBlossom(IReadOnlyList<double> knots, IReadOnlyList<double> weights, int span,
             double start, double end, int endArgumentCount, Span<WeightedPoint> work)
         {
-            for (int i = 0; i <= mDegree; i++)
+            for (int i = 0; i <= Degree; i++)
             {
-                int index = span - mDegree + i;
+                int index = span - Degree + i;
                 UnitPoint point = mControlPoints[index];
                 work[i] = new(point.XWhole, point.YWhole, weights[index]);
             }
 
-            for (int level = 1; level <= mDegree; level++)
+            for (int level = 1; level <= Degree; level++)
             {
-                double argument = level <= mDegree - endArgumentCount ? start : end;
-                for (int i = mDegree; i >= level; i--)
+                double argument = level <= Degree - endArgumentCount ? start : end;
+                for (int i = Degree; i >= level; i--)
                 {
-                    int index = span - mDegree + i;
-                    double fraction = (argument - knots[index]) / (knots[index + mDegree + 1 - level] - knots[index]);
+                    int index = span - Degree + i;
+                    double fraction = (argument - knots[index]) / (knots[index + Degree + 1 - level] - knots[index]);
                     work[i] = WeightedPoint.Blend(work[i - 1], work[i], fraction);
                 }
             }
-            return work[mDegree];
+            return work[Degree];
         }
 
         private void CalculatePoints()
         {
             mSplinePoints.Clear();
             int count = mControlPoints.Count;
-            if (count <= mDegree || mDegree is < 1 or > MaxDegree)
+            if (count <= Degree || Degree is < 1 or > MaxDegree)
             {
                 mSplinePoints.AddRange(mControlPoints);
                 return;
@@ -365,14 +355,14 @@ namespace SteelsCAM.CadCam.Shared.Core
             InitKnotVector();
             IReadOnlyList<double> knots = NurbsKnots;
             IReadOnlyList<double> weights = NurbsWeights;
-            if (knots.Count != count + mDegree + 1 || weights.Count != count)
+            if (knots.Count != count + Degree + 1 || weights.Count != count)
             {
                 mSplinePoints.AddRange(mControlPoints);
                 return;
             }
 
             int spanCount = 0;
-            for (int span = mDegree; span < count; span++)
+            for (int span = Degree; span < count; span++)
             {
                 if (knots[span] < knots[span + 1])
                 {
@@ -386,9 +376,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
 
             int stepsPerSpan = Math.Max(1, count * Math.Max(1, mPointsPerControlPoint) / spanCount);
-            Span<WeightedPoint> work = stackalloc WeightedPoint[mDegree + 1];
-            int lastSpan = mDegree;
-            for (int span = mDegree; span < count; span++)
+            Span<WeightedPoint> work = stackalloc WeightedPoint[Degree + 1];
+            int lastSpan = Degree;
+            for (int span = Degree; span < count; span++)
             {
                 double start = knots[span], end = knots[span + 1];
                 if (start >= end)

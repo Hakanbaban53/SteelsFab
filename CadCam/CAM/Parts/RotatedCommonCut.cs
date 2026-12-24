@@ -1,11 +1,9 @@
 using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.CadCam.Shared.ShapeHelpers;
-using System;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Parts
 {
-    [Serializable]
     [ProtoContract]
     internal class RotatedCommonCut : CommonCutType
     {

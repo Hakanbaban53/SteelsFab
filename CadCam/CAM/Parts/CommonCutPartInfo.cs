@@ -5,7 +5,6 @@ using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Parts
 {
-    [Serializable]
     [ProtoContract]
     internal class CommonCutPartInfo : BasePartInfo
     {

@@ -17,7 +17,6 @@ using SteelsCAM.CadCam.CAM.Commands;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    [Serializable]
     [ProtoContract(SkipConstructor = true)]
     internal class CurveTool : IDrawObject
     {
@@ -101,7 +100,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 PointToEdit = 3;
                 return PointToEdit;
             }
-            if (PointToEdit == -1 && ArcHelper.IsPointInCurve(CurveParam.CenterPoint, CurveParam.Radius, CurveParam.StartAngle, CurveParam.EndAngle, pointToCheck, canvas.CoOrdinateSys.GetHitWidth(), CurveParam.Direction))
+            if (ArcHelper.IsPointInCurve(CurveParam.CenterPoint, CurveParam.Radius, CurveParam.StartAngle, CurveParam.EndAngle, pointToCheck, canvas.CoOrdinateSys.GetHitWidth(), CurveParam.Direction))
             {
                 PointToEdit = 1;
                 return PointToEdit;
