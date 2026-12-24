@@ -1,7 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="using:SteelsCAM.Desktop"
-             xmlns:pipe="using:SteelsCAM.Pipe"
+             xmlns:pipe="using:SteelsCAM.Pipe.Editors"
              x:Class="SteelsCAM.Desktop.PipeWorkspaceHeader"
              x:DataType="pipe:PipeWorkspace"
              Foreground="{DynamicResource ThemeText}">

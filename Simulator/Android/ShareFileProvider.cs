@@ -1,3 +1,4 @@
+using SteelsCAM.Simulator.Core;
 using Android.App;
 using Android.Content;
 using AndroidX.Core.Content;

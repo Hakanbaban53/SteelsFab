@@ -1,3 +1,4 @@
+using SteelsCAM.Pipe.Geometry;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -9,9 +10,9 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using static SteelsCAM.Pipe.PipeEditorText;
+using static SteelsCAM.Pipe.Geometry.PipeEditorText;
 
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Editors
 {
     internal sealed class cizimFrm : UserControl, IDisposable
     {
@@ -226,7 +227,7 @@ namespace SteelsCAM.Pipe
 
         public void Dispose()
         {
-            throw new NotImplementedException();
+            model.Dispose();
         }
     }
 }

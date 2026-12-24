@@ -3,7 +3,7 @@ using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 
-namespace SteelsCAM.Simulator
+namespace SteelsCAM.Simulator.Core
 {
     internal enum PlaybackSound { Silent, Traverse, Preflow, Ignition, Piercing, Settling, Cutting, Postflow }
 

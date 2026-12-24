@@ -3,7 +3,7 @@ using System.Collections.Concurrent;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-namespace SteelsCAM.Simulator
+namespace SteelsCAM.Simulator.Core
 {
     internal abstract unsafe class SimulationAudioOutput : IDisposable
     {

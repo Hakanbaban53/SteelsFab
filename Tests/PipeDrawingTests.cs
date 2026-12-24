@@ -1,3 +1,5 @@
+using SteelsCAM.Pipe.Editors;
+using SteelsCAM.Pipe.Geometry;
 using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections;

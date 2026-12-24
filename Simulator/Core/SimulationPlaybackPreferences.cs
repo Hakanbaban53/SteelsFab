@@ -5,7 +5,7 @@ using ExceptionHelper = SteelsCAM.Data.CommonHelpers.ExceptionHelper;
 using ProtoBuf;
 using SteelsCAM.Data.Storage;
 
-namespace SteelsCAM.Simulator
+namespace SteelsCAM.Simulator.Core
 {
     [ProtoContract]
     internal sealed class SimulationPlaybackPreferences

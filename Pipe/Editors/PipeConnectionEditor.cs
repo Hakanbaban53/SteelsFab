@@ -1,3 +1,4 @@
+using SteelsCAM.Pipe.Geometry;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -8,10 +9,10 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
-using ConnectionTemplate = SteelsCAM.Pipe.PipeConnection.Template;
-using static SteelsCAM.Pipe.PipeEditorText;
+using ConnectionTemplate = SteelsCAM.Pipe.Geometry.PipeConnection.Template;
+using static SteelsCAM.Pipe.Geometry.PipeEditorText;
 
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Editors
 {
     internal sealed class PipeConnectionEditor : UserControl, IDisposable
     {
@@ -109,7 +110,7 @@ namespace SteelsCAM.Pipe
             }
         }
 
-        private void AddHeading(int column, string title, string unit = null)
+        private void AddHeading(int column, string title, string? unit = null)
         {
             headings[column] = unit == null ? title : $"{title} ({unit})";
             TextBlock label = new()
@@ -332,7 +333,7 @@ namespace SteelsCAM.Pipe
 
         public void Dispose()
         {
-            throw new NotImplementedException();
+            preview.Dispose();
         }
     }
 }

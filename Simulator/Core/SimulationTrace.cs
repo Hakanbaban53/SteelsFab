@@ -7,7 +7,7 @@ using Avalonia;
 using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using Vector = Avalonia.Vector;
 
-namespace SteelsCAM.Simulator
+namespace SteelsCAM.Simulator.Core
 {
     internal static class SimulationTrace
     {

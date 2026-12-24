@@ -16,7 +16,7 @@ using SceneBrush = Avalonia.Media.SolidColorBrush;
 using SceneColor = Avalonia.Media.Color;
 using Vector3 = System.Numerics.Vector3;
 
-namespace SteelsCAM.Simulator
+namespace SteelsCAM.Simulator.Core
 {
     internal sealed partial class SimulationController
     {

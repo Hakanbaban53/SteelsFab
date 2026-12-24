@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Geometry
 {
     internal static class PipeEditorText
     {

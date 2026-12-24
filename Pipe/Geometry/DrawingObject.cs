@@ -1,6 +1,6 @@
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Geometry
 {
-    public class DrawingObject(int shapeID, int ix)
+    internal class DrawingObject(int shapeID, int ix)
     {
         public int shapeType = shapeID;
 

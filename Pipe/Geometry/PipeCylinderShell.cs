@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Geometry
 {
     internal readonly struct PipePreviewBranch(Vector3 origin, Vector3 axis, float length, float radius, float wall, int material, int key)
     {
@@ -28,8 +28,8 @@ namespace SteelsCAM.Pipe
         internal IReadOnlyList<Vector3[]> WireLines => wireLines;
 
         internal PipeCylinderShell(Vector3 start, Vector3 end, float radius, float wall,
-            IReadOnlyList<PipePreviewBranch> branches, bool crossing, Func<Vector3, float> firstStation = null,
-            Func<Vector3, float> lastStation = null)
+            IReadOnlyList<PipePreviewBranch> branches, bool crossing, Func<Vector3, float>? firstStation = null,
+            Func<Vector3, float>? lastStation = null)
         {
             Vector3 axis = Vector3.Normalize(end - start);
             float length = (end - start).Length();

@@ -1,3 +1,4 @@
+using SteelsCAM.Pipe.Geometry;
 using SteelsCAM.CadCam;
 using System;
 using System.Collections.Generic;
@@ -18,9 +19,9 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using SteelsCAM.Appearance;
 using SteelsCAM.Localization;
-using static SteelsCAM.Pipe.PipeEditorText;
+using static SteelsCAM.Pipe.Geometry.PipeEditorText;
 
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Editors
 {
     internal sealed partial class PipeBranchEditor : UserControl
     {

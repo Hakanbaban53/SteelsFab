@@ -1,8 +1,8 @@
 using System.Drawing;
 
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Geometry
 {
-    public abstract class Shape
+    internal abstract class Shape
     {
         protected Color contourColor;
 

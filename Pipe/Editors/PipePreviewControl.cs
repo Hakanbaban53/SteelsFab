@@ -1,3 +1,4 @@
+using SteelsCAM.Pipe.Geometry;
 using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
@@ -16,7 +17,7 @@ using SteelsCAM.Appearance;
 using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using RasterColor = System.Drawing.Color;
 
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Editors
 {
     internal sealed class PipePreviewControl : SceneView
     {

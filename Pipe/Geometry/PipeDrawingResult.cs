@@ -1,8 +1,8 @@
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Geometry
 {
     internal sealed class PipeDrawingResult
     {
-        internal PipeDrawingResult(PipeDevelopment[] drawings, PipePreviewPart[] model, string detail = null)
+        internal PipeDrawingResult(PipeDevelopment[] drawings, PipePreviewPart[] model, string? detail = null)
         {
             Drawings = drawings;
             Model = model;

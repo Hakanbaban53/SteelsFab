@@ -8,7 +8,7 @@ using System.Linq;
 using SteelsCAM.CadCam.CAM.ImportExport;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.Simulator
+namespace SteelsCAM.Simulator.Core
 {
     internal sealed class SimulationDocument
     {

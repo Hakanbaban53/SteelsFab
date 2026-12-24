@@ -1,3 +1,4 @@
+using SteelsCAM.Pipe.Geometry;
 using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.IO;
@@ -5,7 +6,7 @@ using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.VisualTree;
 
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Editors
 {
     internal static class PipeDevelopmentExport
     {

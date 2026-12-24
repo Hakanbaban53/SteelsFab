@@ -3,9 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
-using static SteelsCAM.Pipe.PipeEditorText;
+using static SteelsCAM.Pipe.Geometry.PipeEditorText;
 
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Geometry
 {
     internal static class PipeConnection
     {

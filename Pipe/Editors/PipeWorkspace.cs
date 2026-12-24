@@ -1,3 +1,4 @@
+using SteelsCAM.Pipe.Geometry;
 using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
@@ -7,9 +8,9 @@ using System.IO;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Editors
 {
-    public sealed class PipeWorkspace : ContentControl, INotifyPropertyChanged, IDisposable
+    internal sealed class PipeWorkspace : ContentControl, INotifyPropertyChanged, IDisposable
     {
         public sealed class Page : INotifyPropertyChanged
         {
@@ -24,7 +25,7 @@ namespace SteelsCAM.Pipe
                 }
             }
 
-            public event PropertyChangedEventHandler PropertyChanged;
+            public event PropertyChangedEventHandler? PropertyChanged;
             public string Title { get; }
             public bool HasDraft { get; private set; }
             internal UserControl Editor { get; }
@@ -57,7 +58,7 @@ namespace SteelsCAM.Pipe
         private readonly Page catalogPage;
         private Page selectedPage;
 
-        public PipeWorkspace(string catalogText, Func<string> selectDxfExportPath = null)
+        public PipeWorkspace(string catalogText, Func<string>? selectDxfExportPath = null)
         {
             SelectDxfExportPath = selectDxfExportPath;
             HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Stretch;
@@ -70,7 +71,7 @@ namespace SteelsCAM.Pipe
             SelectedPage = catalogPage;
         }
 
-        public new event PropertyChangedEventHandler PropertyChanged;
+        public new event PropertyChangedEventHandler? PropertyChanged;
         public ReadOnlyObservableCollection<Page> Pages { get; }
         public ReadOnlyObservableCollection<Page> Drawings { get; }
         public string CatalogTitle => catalogPage.Title;
@@ -103,7 +104,7 @@ namespace SteelsCAM.Pipe
             return true;
         }
 
-        internal bool OpenDraft(string path, string title = null)
+        internal bool OpenDraft(string path, string? title = null)
         {
             PipeDraft draft = PipeDraftFile.Load(path);
             UserControl editor = draft.IsConnection

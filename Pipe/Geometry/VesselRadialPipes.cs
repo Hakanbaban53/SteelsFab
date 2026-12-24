@@ -1,6 +1,6 @@
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Geometry
 {
-    public class VesselRadialPipes
+    internal class VesselRadialPipes
     {
         public int indexNo;
 

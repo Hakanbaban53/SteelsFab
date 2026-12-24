@@ -16,9 +16,9 @@ using SteelsCAM.Data;
 using SteelsCAM.Data.Storage;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.Simulator
+namespace SteelsCAM.Simulator.Core
 {
-    public sealed partial class App : Application
+    internal sealed partial class App : Application
     {
         private IClassicDesktopStyleApplicationLifetime desktop;
         private SimulatorArguments startup;

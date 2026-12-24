@@ -1,7 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="using:SteelsCAM.Pipe"
-             x:Class="SteelsCAM.Pipe.PipeDevelopmentPane"
+             xmlns:local="using:SteelsCAM.Pipe.Editors"
+             xmlns:geometry="using:SteelsCAM.Pipe.Geometry"
+             x:Class="SteelsCAM.Pipe.Editors.PipeDevelopmentPane" x:ClassModifier="internal"
              Background="{DynamicResource PipePaneSurface}" Foreground="{DynamicResource PipePaneText}">
   <UserControl.Styles>
     <StyleInclude Source="PipePreviewPaneStyles.axaml" />
@@ -21,7 +22,7 @@
                   Background="{DynamicResource PipePaneInput}" BorderBrush="{DynamicResource PipePaneBorder}"
                   AutomationProperties.AutomationId="DevelopmentPart">
           <ComboBox.ItemTemplate>
-            <DataTemplate x:DataType="local:PipeDevelopment">
+            <DataTemplate x:DataType="geometry:PipeDevelopment">
               <TextBlock Text="{CompiledBinding Name}" />
             </DataTemplate>
           </ComboBox.ItemTemplate>

@@ -1,10 +1,11 @@
+using SteelsCAM.Pipe.Geometry;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
 
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Editors
 {
     internal sealed class PipeDraft
     {

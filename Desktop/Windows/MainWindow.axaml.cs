@@ -1,3 +1,6 @@
+using SteelsCAM.Simulator.Core;
+using SteelsCAM.Pipe.Editors;
+using SteelsCAM.Pipe.Geometry;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.CAD.Canvases;
 using SteelsCAM.CadCam.CAM.Bevel;
@@ -304,7 +307,7 @@ namespace SteelsCAM.Desktop
         private readonly RulerControl hruler;
         private readonly RulerControl vruler;
         private PipeWorkspaceHeader pipeWorkspaceHeader;
-        private Pipe.PipeWorkspace pipeWorkspace;
+        private Pipe.Editors.PipeWorkspace pipeWorkspace;
         private MainWindowRibbon ribbonMain1;
         private UpdateClient updateClient;
         private AvailableUpdate? availableUpdate;
@@ -1773,7 +1776,7 @@ namespace SteelsCAM.Desktop
                 CloseCommandDrawers();
                 if (pipeWorkspace == null)
                 {
-                    pipeWorkspace = new Pipe.PipeWorkspace(FindText("PipeCatalogTitle"))
+                    pipeWorkspace = new Pipe.Editors.PipeWorkspace(FindText("PipeCatalogTitle"))
                     {
                         TransferDevelopment = TransferPipeDevelopment,
                         PresentBranchEditor = ShowPipeBranchEditor

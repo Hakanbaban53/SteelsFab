@@ -1,3 +1,4 @@
+using SteelsCAM.Pipe.Geometry;
 using System;
 using System.Globalization;
 using Avalonia;
@@ -10,9 +11,9 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Styling;
 using SteelsCAM.Appearance;
-using static SteelsCAM.Pipe.PipeEditorText;
+using static SteelsCAM.Pipe.Geometry.PipeEditorText;
 
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Editors
 {
     internal sealed class PipeEditorPanels : Grid
     {

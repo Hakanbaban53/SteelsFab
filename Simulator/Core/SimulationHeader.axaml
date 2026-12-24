@@ -1,4 +1,4 @@
-<UserControl x:Class="SteelsCAM.Simulator.SimulationHeader"
+<UserControl x:Class="SteelsCAM.Simulator.Core.SimulationHeader" x:ClassModifier="internal"
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              FontSize="13" Foreground="{DynamicResource ThemeText}" UseLayoutRounding="True">
   <UserControl.Styles>

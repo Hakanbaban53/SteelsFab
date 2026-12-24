@@ -1,3 +1,4 @@
+using SteelsCAM.Pipe.Geometry;
 using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
@@ -11,7 +12,7 @@ using Avalonia.VisualTree;
 using SteelsCAM.Localization;
 using SteelsCAM.Appearance;
 
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Editors
 {
     internal sealed partial class PipeDevelopmentPane : UserControl
     {
@@ -82,7 +83,7 @@ namespace SteelsCAM.Pipe
 
         internal bool IsOutdated { get; private set; }
 
-        internal void SelectPart(int key, string unavailableName = null)
+        internal void SelectPart(int key, string? unavailableName = null)
         {
             for (int i = 0; i < drawings.Count; i++)
             {
@@ -102,7 +103,7 @@ namespace SteelsCAM.Pipe
             }
         }
 
-        internal void SetDrawings(IReadOnlyList<PipeDevelopment> next, string description = null)
+        internal void SetDrawings(IReadOnlyList<PipeDevelopment> next, string? description = null)
         {
             int previous = View.Drawing?.ModelPartIndex ?? -1;
             drawings = next;

@@ -1,3 +1,4 @@
+using SteelsCAM.Simulator.Core;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.CadCam.Shared.ShapeHelpers;

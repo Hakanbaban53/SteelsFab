@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Threading;
 using SteelsCAM.Data.CommonHelpers;
 
-namespace SteelsCAM.Simulator
+namespace SteelsCAM.Simulator.Core
 {
     internal readonly record struct SimulationAudioCue(PlaybackSound Phase, TimeSpan Start, TimeSpan End,
         bool SustainArc = false, TimeSpan? CutStart = null)

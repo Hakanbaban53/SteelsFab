@@ -1,3 +1,5 @@
+using SteelsCAM.Pipe.Editors;
+using SteelsCAM.Pipe.Geometry;
 using System.IO;
 using SteelsCAM.Pipe;
 using Xunit;

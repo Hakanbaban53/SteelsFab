@@ -2,7 +2,7 @@ using System;
 using Avalonia.Controls;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.Simulator
+namespace SteelsCAM.Simulator.Core
 {
     internal partial class SimulationWindow : Window
     {

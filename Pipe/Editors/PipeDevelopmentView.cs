@@ -1,3 +1,4 @@
+using SteelsCAM.Pipe.Geometry;
 using SteelsCAM.CadCam.Shared.Core;
 using System;
 using Avalonia;
@@ -10,7 +11,7 @@ using Avalonia.Media.TextFormatting;
 using Avalonia.Styling;
 using SteelsCAM.Appearance;
 
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Editors
 {
     internal sealed class PipeDevelopmentView : Control
     {

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Numerics;
 using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 
-namespace SteelsCAM.Simulator
+namespace SteelsCAM.Simulator.Core
 {
     internal static class SimulationSheetMesh
     {

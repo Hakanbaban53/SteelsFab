@@ -1,8 +1,8 @@
 using System.Drawing;
 
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Geometry
 {
-    public class Line : Shape
+    internal class Line : Shape
     {
         protected double startPointX;
 

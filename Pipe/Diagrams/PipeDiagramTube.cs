@@ -1,12 +1,13 @@
+using SteelsCAM.Pipe.Geometry;
 using System;
 using Avalonia;
 using Avalonia.Controls.Shapes;
 using Avalonia.Media;
 using Avalonia.Styling;
 
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Diagrams
 {
-    public sealed class PipeDiagramTube : Path
+    internal sealed class PipeDiagramTube : Path
     {
         public static readonly StyledProperty<Point> ShadingStartProperty =
             AvaloniaProperty.Register<PipeDiagramTube, Point>(nameof(ShadingStart));

@@ -1,3 +1,4 @@
+using SteelsCAM.Simulator.Core;
 using SteelsCAM.CadCam.Shared.Canvases;
 using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.CadCam.Shared.ImportExport;

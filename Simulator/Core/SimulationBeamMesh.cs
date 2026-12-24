@@ -1,7 +1,7 @@
 using System;
 using System.Numerics;
 
-namespace SteelsCAM.Simulator
+namespace SteelsCAM.Simulator.Core
 {
     internal static class SimulationBeamMesh
     {

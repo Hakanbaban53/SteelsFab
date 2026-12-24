@@ -15,7 +15,7 @@ using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using SceneColor = Avalonia.Media.Color;
 using Vector3 = System.Numerics.Vector3;
 
-namespace SteelsCAM.Simulator
+namespace SteelsCAM.Simulator.Core
 {
     internal sealed partial class SimulationController : IDisposable
     {

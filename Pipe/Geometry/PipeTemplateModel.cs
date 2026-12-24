@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Geometry
 {
     internal static class PipeTemplateModel
     {
@@ -141,8 +141,8 @@ namespace SteelsCAM.Pipe
         }
 
         internal static PipePreviewPart[] Assemble(Vector3 start, Vector3 end, float radius, float wall,
-            IReadOnlyList<PipePreviewBranch> branches, PipePreviewPart secondary = null,
-            Func<PipePreviewBranch, Vector3, float> endStation = null)
+            IReadOnlyList<PipePreviewBranch> branches, PipePreviewPart? secondary = null,
+            Func<PipePreviewBranch, Vector3, float>? endStation = null)
         {
             Vector3 axis = Vector3.Normalize(end - start);
             List<PipePreviewPart> model = [CutTube(start, end, radius, wall, 0, branches)];
@@ -180,7 +180,7 @@ namespace SteelsCAM.Pipe
 
         internal static PipePreviewPart Saddle(Vector3 mainOrigin, Vector3 mainAxis, float mainRadius,
             Vector3 branchOrigin, Vector3 branchAxis, float length, float branchRadius, int color, float wall = 0,
-            int selectionKey = -1, IReadOnlyList<PipePreviewBranch> neighbours = null, Func<Vector3, float> endStation = null)
+            int selectionKey = -1, IReadOnlyList<PipePreviewBranch>? neighbours = null, Func<Vector3, float>? endStation = null)
         {
             branchAxis = Vector3.Normalize(branchAxis);
             Vector3 direction = branchAxis - (Vector3.Dot(branchAxis, mainAxis) * mainAxis);
@@ -246,7 +246,7 @@ namespace SteelsCAM.Pipe
         }
 
         private static PipePreviewPart Tube(Vector3 start, Vector3 end, float radius, int color, Vector3? startPlane = null,
-            Vector3? endPlane = null, Func<Vector3, Vector3> attach = null)
+            Vector3? endPlane = null, Func<Vector3, Vector3>? attach = null)
         {
             return new(start, end, radius, radius, 0, color, startPlane: startPlane, endPlane: endPlane, attach: attach);
         }

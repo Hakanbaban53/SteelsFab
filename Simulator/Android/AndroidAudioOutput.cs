@@ -1,3 +1,4 @@
+using SteelsCAM.Simulator.Core;
 using System;
 using System.Threading;
 using Android.Media;

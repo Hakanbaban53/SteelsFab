@@ -1,3 +1,4 @@
+using SteelsCAM.Simulator.Core;
 using System;
 using System.IO;
 using System.Linq;
@@ -19,7 +20,7 @@ using SteelsCAM.Localization;
 namespace SteelsCAM.Simulator.Mobile;
 
 [Application(Icon = "@drawable/steelscam")]
-public sealed class SimulatorApplication(nint javaReference, JniHandleOwnership transfer)
+internal sealed class SimulatorApplication(nint javaReference, JniHandleOwnership transfer)
 	: AvaloniaAndroidApplication<App>(javaReference, transfer)
 {
 	public override void OnCreate()
@@ -43,7 +44,7 @@ public sealed class SimulatorApplication(nint javaReference, JniHandleOwnership 
 [IntentFilter(new[] { Intent.ActionSend }, Categories = new[] { Intent.CategoryDefault }, DataMimeType = "text/*")]
 [IntentFilter(new[] { Intent.ActionSend }, Categories = new[] { Intent.CategoryDefault }, DataMimeType = "video/mpeg")]
 [IntentFilter(new[] { Intent.ActionSend }, Categories = new[] { Intent.CategoryDefault }, DataMimeType = "application/octet-stream")]
-public sealed class SimulatorActivity : AvaloniaMainActivity
+internal sealed class SimulatorActivity : AvaloniaMainActivity
 {
 	private static SimulatorActivity current;
 

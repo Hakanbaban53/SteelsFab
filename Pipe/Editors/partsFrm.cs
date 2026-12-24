@@ -1,3 +1,4 @@
+using SteelsCAM.Pipe.Geometry;
 using System;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -9,11 +10,11 @@ using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using SteelsCAM.Appearance;
-using static SteelsCAM.Pipe.PipeEditorText;
+using static SteelsCAM.Pipe.Geometry.PipeEditorText;
 
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Editors
 {
-    public sealed partial class PipeTemplateCatalog : UserControl
+    internal sealed partial class PipeTemplateCatalog : UserControl
     {
         private readonly PipeCatalogCard[] cards;
         private PipeCatalogCard[] results = [];

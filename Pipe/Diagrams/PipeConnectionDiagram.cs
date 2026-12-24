@@ -1,3 +1,4 @@
+using SteelsCAM.Pipe.Geometry;
 using System;
 using System.Linq;
 using System.Numerics;
@@ -11,9 +12,9 @@ using Avalonia.Platform;
 using Avalonia.Styling;
 using Vector = Avalonia.Vector;
 
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Diagrams
 {
-    public sealed class PipeConnectionDiagram : Canvas, IDisposable
+    internal sealed class PipeConnectionDiagram : Canvas, IDisposable
     {
         private const int DiagramWidth = 380;
         private const int DiagramHeight = 250;
@@ -228,7 +229,7 @@ namespace SteelsCAM.Pipe
 
         public void Dispose()
         {
-            throw new NotImplementedException();
+            ClearArtwork();
         }
     }
 }

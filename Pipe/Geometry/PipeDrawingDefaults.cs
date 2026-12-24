@@ -1,4 +1,4 @@
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Geometry
 {
     internal static class PipeDrawingDefaults
     {

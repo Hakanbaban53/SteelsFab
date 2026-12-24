@@ -1,6 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="SteelsCAM.Pipe.PipeModelPane"
+             x:Class="SteelsCAM.Pipe.Editors.PipeModelPane" x:ClassModifier="internal"
              Background="{DynamicResource PipePaneSurface}" Foreground="{DynamicResource PipePaneText}">
   <UserControl.Styles>
     <StyleInclude Source="PipePreviewPaneStyles.axaml" />

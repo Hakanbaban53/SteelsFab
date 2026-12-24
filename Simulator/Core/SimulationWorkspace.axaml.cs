@@ -7,9 +7,9 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 
-namespace SteelsCAM.Simulator
+namespace SteelsCAM.Simulator.Core
 {
-    public partial class SimulationWorkspace : UserControl
+    internal partial class SimulationWorkspace : UserControl
     {
         private bool? inspectorOpen;
 

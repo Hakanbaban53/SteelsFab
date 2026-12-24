@@ -1,3 +1,4 @@
+using SteelsCAM.Simulator.Core;
 using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.CadCam.Shared.Storage;

@@ -8,7 +8,7 @@ using Avalonia;
 using Avalonia.Media;
 using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 
-namespace SteelsCAM.Simulator
+namespace SteelsCAM.Simulator.Core
 {
     internal sealed partial class SimulationController
     {
@@ -305,7 +305,7 @@ namespace SteelsCAM.Simulator
             return activeContourPrefix.Prefix(blocks);
         }
 
-        private SceneMeshInstance TraceInstance(TraceMesh trace, object dynamicBufferOwner = null)
+        private SceneMeshInstance TraceInstance(TraceMesh trace, object? dynamicBufferOwner = null)
         {
             SceneMaterial material = scenePalette.TraceFor(trace.Operation);
             return new SceneMeshInstance(trace.Mesh, Matrix4x4.Identity, material, material, RetainBuffer: trace.RetainBuffer,

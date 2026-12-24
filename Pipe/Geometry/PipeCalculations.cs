@@ -5,9 +5,9 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Geometry
 {
-    public class PipeCalculations
+    internal class PipeCalculations
     {
         protected double Circumference;
 

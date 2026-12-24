@@ -1,3 +1,4 @@
+using SteelsCAM.Pipe.Editors;
 using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.IO;

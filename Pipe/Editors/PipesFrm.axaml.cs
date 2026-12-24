@@ -1,6 +1,7 @@
+using SteelsCAM.Pipe.Geometry;
 using Avalonia.Controls;
 
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Editors
 {
     internal sealed partial class PipesFrm : Window
     {

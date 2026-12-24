@@ -1,6 +1,6 @@
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Geometry
 {
-    public class ExpertPipes
+    internal class ExpertPipes
     {
         public int pipeno;
 

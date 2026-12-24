@@ -3,7 +3,7 @@ using System.Buffers;
 using System.Collections.Generic;
 using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 
-namespace SteelsCAM.Simulator
+namespace SteelsCAM.Simulator.Core
 {
     internal sealed class SimulationContourMeshPrefix
     {

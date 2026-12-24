@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Geometry
 {
     internal sealed class PipePreviewPart
     {
@@ -25,8 +25,8 @@ namespace SteelsCAM.Pipe
 
         internal PipePreviewPart(Vector3 start, Vector3 end, float startRadius, float endRadius,
             float thickness, int color, bool plate = false, Vector3? startPlane = null, Vector3? endPlane = null,
-            Func<Vector3, Vector3> attach = null, int selectionKey = -1, PipeCylinderShell shell = null,
-            bool sharedJoint = false, Func<Vector3, Vector3> adjustEnd = null)
+            Func<Vector3, Vector3>? attach = null, int selectionKey = -1, PipeCylinderShell? shell = null,
+            bool sharedJoint = false, Func<Vector3, Vector3>? adjustEnd = null)
         {
             MaterialIndex = color;
             cutSurface = shell?.SurfaceQuads;

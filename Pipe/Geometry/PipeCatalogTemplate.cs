@@ -1,7 +1,7 @@
 using System.Globalization;
-using static SteelsCAM.Pipe.PipeEditorText;
+using static SteelsCAM.Pipe.Geometry.PipeEditorText;
 
-namespace SteelsCAM.Pipe
+namespace SteelsCAM.Pipe.Geometry
 {
     internal sealed class PipeCatalogTemplate(string name, string title, bool isConnection,
         int drawing, PipeConnection.Template? connectionTemplate = null)

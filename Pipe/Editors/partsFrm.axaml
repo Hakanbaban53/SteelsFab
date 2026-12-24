@@ -1,6 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="SteelsCAM.Pipe.PipeTemplateCatalog"
+             x:Class="SteelsCAM.Pipe.Editors.PipeTemplateCatalog" x:ClassModifier="internal"
              Background="{DynamicResource PipeCatalogCanvas}">
   <DockPanel>
     <Border DockPanel.Dock="Top" Background="{DynamicResource PipeCatalogSurface}" Padding="16,12,16,8">

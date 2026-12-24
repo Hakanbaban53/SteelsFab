@@ -1,3 +1,4 @@
+using SteelsCAM.Simulator.Core;
 using SteelsCAM.CadCam.CAM.Canvases;
 using SteelsCAM.CadCam.Shared.Core;
 using System;

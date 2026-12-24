@@ -10,9 +10,9 @@ using ExceptionHelper = SteelsCAM.Data.CommonHelpers.ExceptionHelper;
 using SteelsCAM.Localization;
 using System.Collections.Generic;
 
-namespace SteelsCAM.Simulator
+namespace SteelsCAM.Simulator.Core
 {
-    public sealed partial class App
+    internal sealed partial class App
     {
         internal static Func<string, string, Task> ActivityShareHandler { get; set; }
         private static string pendingActivityPath;

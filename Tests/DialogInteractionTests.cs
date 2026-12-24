@@ -1,3 +1,6 @@
+using SteelsCAM.Simulator.Core;
+using SteelsCAM.Pipe.Editors;
+using SteelsCAM.Pipe.Geometry;
 using SteelsCAM.CadCam.CAD.Canvases;
 using SteelsCAM.CadCam.CAD.DrawingDialogs;
 using SteelsCAM.CadCam.CAM.Canvases;
