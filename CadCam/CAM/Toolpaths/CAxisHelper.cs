@@ -242,7 +242,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             {
                                 case CommonEnums.eShape.Curve:
                                     {
-                                        CurveTool? curveTool2 = edge as CurveTool;
+                                        CurveTool curveTool2 = (CurveTool)edge;
                                         List<CurveTool>? list4 = ArcHelper.BreakCurveAtBisectionalAngle(curveTool2);
                                         if (list4 != null)
                                         {
@@ -261,7 +261,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                     }
                                 case CommonEnums.eShape.Arc:
                                     {
-                                        ArcTool? arcTool2 = edge as ArcTool;
+                                        ArcTool arcTool2 = (ArcTool)edge;
                                         IReadOnlyList<ArcTool>? list3 = ArcHelper.BreakArcAtBisectionalAngle(arcTool2);
                                         if (list3 != null)
                                         {
@@ -418,7 +418,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 {
                                     case CommonEnums.eShape.Curve:
                                         {
-                                            CurveTool? curveTool = edge as CurveTool;
+                                            CurveTool curveTool = (CurveTool)edge;
                                             List<CurveTool>? list4 = ArcHelper.BreakCurveAtBisectionalAngle(curveTool);
                                             if (list4 != null)
                                             {
@@ -430,7 +430,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                         }
                                     case CommonEnums.eShape.Arc:
                                         {
-                                            ArcTool? arcTool = edge as ArcTool;
+                                            ArcTool arcTool = (ArcTool)edge;
                                             IReadOnlyList<ArcTool>? list3 = ArcHelper.BreakArcAtBisectionalAngle(arcTool);
                                             if (list3 != null)
                                             {
@@ -1170,8 +1170,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     List<IDrawObject> source = list3[num];
                     IDrawObject? idrawObject_0 = source.FirstOrDefault();
-                    int num2 = list_3.IndexOf(idrawObject_0);
-                    if (num2 < 0)
+                    int num2 = idrawObject_0 == null ? -1 : list_3.IndexOf(idrawObject_0);
+                    if (idrawObject_0 == null || num2 < 0)
                     {
                         break;
                     }
@@ -1222,8 +1222,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     {
                         List<IDrawObject> source2 = list7[num4];
                         IDrawObject? idrawObject_2 = source2.FirstOrDefault();
-                        int num5 = list_3.IndexOf(idrawObject_2);
-                        if (num5 < 0)
+                        int num5 = idrawObject_2 == null ? -1 : list_3.IndexOf(idrawObject_2);
+                        if (idrawObject_2 == null || num5 < 0)
                         {
                             break;
                         }
@@ -1332,8 +1332,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     List<IDrawObject> source = list3[num];
                     IDrawObject? idrawObject_0 = source.FirstOrDefault();
-                    int num2 = list_5.IndexOf(idrawObject_0);
-                    if (num2 < 0)
+                    int num2 = idrawObject_0 == null ? -1 : list_5.IndexOf(idrawObject_0);
+                    if (idrawObject_0 == null || num2 < 0)
                     {
                         break;
                     }
@@ -1384,8 +1384,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     {
                         List<IDrawObject> source2 = list7[num4];
                         IDrawObject? idrawObject_2 = source2.FirstOrDefault();
-                        int num5 = list_5.IndexOf(idrawObject_2);
-                        if (num5 < 0)
+                        int num5 = idrawObject_2 == null ? -1 : list_5.IndexOf(idrawObject_2);
+                        if (idrawObject_2 == null || num5 < 0)
                         {
                             break;
                         }
@@ -1651,7 +1651,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             list_1 = ShapeHelper.ArrangeShapesInContinuousOrder(list_1, (!closeShapeTool_0.IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW, bool0: true);
             if (bool_2)
             {
-                int num = list_1.IndexOf(list_1.FirstOrDefault(drawObject3 => drawObject3.FamilyId == list_0.First().FamilyId));
+                int num = list_1.FindIndex(drawObject3 => drawObject3.FamilyId == list_0.First().FamilyId);
                 if (num >= 0)
                 {
                     List<IDrawObject> list = [.. list_1.Skip(num)];
@@ -1798,7 +1798,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     {
                         continue;
                     }
-                    int num = list_1.IndexOf(list_1.FirstOrDefault(drawObject2 => drawObject2.FamilyId == idrawObject_1.FamilyId));
+                    int num = list_1.FindIndex(drawObject2 => drawObject2.FamilyId == idrawObject_1.FamilyId);
                     if (num < 0)
                     {
                         (list ?? throw new UnreachableException("list has no value.")).Add(ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_1));
@@ -1821,7 +1821,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 else if (list != null && list.Count > 0)
                 {
-                    int num2 = list_1.IndexOf(list_1.FirstOrDefault(drawObject2 => drawObject2.FamilyId == idrawObject_0.FamilyId));
+                    int num2 = list_1.FindIndex(drawObject2 => drawObject2.FamilyId == idrawObject_0.FamilyId);
                     if (num2 != -1)
                     {
                         int nextIndex = ShapeHelper.GetNextIndex(num2, list_1.Count);
@@ -1834,7 +1834,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 if (idrawObject_0 != null && list != null && list.Count > 0)
                 {
-                    int num3 = list_1.IndexOf(list_1.FirstOrDefault(drawObject2 => drawObject2.FamilyId == idrawObject_0.FamilyId));
+                    int num3 = list_1.FindIndex(drawObject2 => drawObject2.FamilyId == idrawObject_0.FamilyId);
                     if (num3 != -1)
                     {
                         int nextIndex2 = ShapeHelper.GetNextIndex(num3, list_1.Count);
@@ -1845,7 +1845,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         }
                     }
                 }
-                int num4 = list_1.IndexOf(list_1.FirstOrDefault(drawObject2 => drawObject2.FamilyId == list_0.First().FamilyId));
+                int num4 = list_1.FindIndex(drawObject2 => drawObject2.FamilyId == list_0.First().FamilyId);
                 if (num4 != -1)
                 {
                     List<IDrawObject> list2 = [.. list_1.Skip(num4)];
@@ -2162,7 +2162,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     list.Add(drawObject);
                     continue;
                 }
-                List<IDrawObject> collection = EllipseHelper.ConvertEllipseToPolyLines(drawObject as EllipseTool);
+                List<IDrawObject> collection = EllipseHelper.ConvertEllipseToPolyLines((EllipseTool)drawObject);
                 list.AddRange(collection);
             }
             return list;

@@ -162,7 +162,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         internal static List<CAMShapeTool>? Smethod1(List<CAMShapeTool> list_0)
         {
-            if (list_0 != null && list_0.Count != 0)
+            if (list_0.Count != 0)
             {
                 List<CAMShapeTool> list = [];
                 List<CAMShapeTool> list2 = [.. list_0.Where(cAMShapeTool2 => cAMShapeTool2.HasHoles)];
@@ -260,7 +260,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return [.. ienumerable0];
             }
-            List<CAMShapeTool>? list = null;
+            List<CAMShapeTool> list;
             ArgumentNullException.ThrowIfNull(configuration0);
             switch (configuration0.CuttingStrategy)
             {
@@ -278,6 +278,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     break;
                 case CommonEnums.CuttingStrategy.Strategy5:
                 default:
+                    list = [.. ienumerable0];
                     break;
             }
             foreach (CAMShapeTool item in list.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Count > 0))
@@ -303,9 +304,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         internal static List<CAMShapeTool> Smethod2(CommonEnums.CuttingStrategy cuttingStrategy_0, CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, List<CAMShapeTool> list_0)
         {
-            if (list_0 != null && list_0.Count >= 2)
+            if (list_0.Count >= 2)
             {
-                List<CAMShapeTool>? result = null;
+                List<CAMShapeTool> result = list_0;
                 switch (cuttingStrategy_0)
                 {
                     case CommonEnums.CuttingStrategy.Strategy1:
@@ -331,9 +332,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         internal static List<CAMShapeTool> Smethod_3(CommonEnums.CuttingStrategy cuttingStrategy_0, CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, List<CAMShapeTool> list_0)
         {
-            if (list_0 != null && list_0.Count >= 2)
+            if (list_0.Count >= 2)
             {
-                List<CAMShapeTool>? result = null;
+                List<CAMShapeTool> result = list_0;
                 switch (cuttingStrategy_0)
                 {
                     case CommonEnums.CuttingStrategy.Strategy1:
@@ -361,9 +362,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         internal static List<CloseShapeTool> Smethod_4(CommonEnums.CuttingStrategy cuttingStrategy_0, CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, List<CloseShapeTool> list_0)
         {
-            if (list_0 != null && list_0.Count >= 2)
+            if (list_0.Count >= 2)
             {
-                List<CloseShapeTool>? result = null;
+                List<CloseShapeTool> result = list_0;
                 switch (cuttingStrategy_0)
                 {
                     case CommonEnums.CuttingStrategy.Strategy1:
@@ -1517,6 +1518,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         cAMShapeTool = cAMShapeTool3;
                     }
                 }
+                if (cAMShapeTool == null)
+                {
+                    throw new UnreachableException("The nearest shape was not found.");
+                }
                 _ = source.Remove(cAMShapeTool);
                 list.Add(cAMShapeTool);
                 cAMShapeTool2 = cAMShapeTool;
@@ -2177,6 +2182,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         closeShapeTool = closeShapeTool3;
                     }
                 }
+                if (closeShapeTool == null)
+                {
+                    throw new UnreachableException("The nearest shape was not found.");
+                }
                 _ = source.Remove(closeShapeTool);
                 list.Add(closeShapeTool);
                 closeShapeTool2 = closeShapeTool;
@@ -2693,7 +2702,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static List<UnitPoint> Smethod41(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, List<UnitPoint> list_0)
         {
-            if (list_0 != null && list_0.Count != 0)
+            if (list_0.Count != 0)
             {
                 list_0 = Smethod43(leadLocationStrategy_0, list_0);
                 return list_0;
@@ -2703,7 +2712,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static List<UnitPoint> Smethod42(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, List<UnitPoint> list_0)
         {
-            if (list_0 != null && list_0.Count != 0)
+            if (list_0.Count != 0)
             {
                 list_0 = Smethod45(leadLocationStrategy_0, list_0);
                 return list_0;
@@ -2889,7 +2898,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                 }
             }
-            if (num < 0.0)
+            if (item == null || item2 == null)
             {
                 return list0;
             }

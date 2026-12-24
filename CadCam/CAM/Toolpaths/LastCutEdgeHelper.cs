@@ -187,7 +187,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         public static List<IDrawObject>? ArrangeShapesAsPerLastCut(IList<IDrawObject> list0, bool bool0 = true)
         {
             System.ArgumentNullException.ThrowIfNull(list0);
-            int num = list0.IndexOf(list0.FirstOrDefault(idrawObject_0 => idrawObject_0.ShapeParam.IsLastCut));
+            IDrawObject? lastCut = list0.FirstOrDefault(idrawObject_0 => idrawObject_0.ShapeParam.IsLastCut);
+            int num = lastCut == null ? -1 : list0.IndexOf(lastCut);
             if (num < 0)
             {
                 return null;
@@ -286,13 +287,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         for (num = 0; num < list_3.Count; num++)
                         {
                             IDrawObject drawObject2 = list_3[num];
-                            if (drawObject2 != null && drawObject2.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint)
+                            if (drawObject2.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint)
                             {
                                 list3.Add(drawObject2);
                                 for (int num2 = num + 1; num2 < list_3.Count; num2++)
                                 {
                                     IDrawObject drawObject3 = list_3[num2];
-                                    if (drawObject3 != null && drawObject3.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint)
+                                    if (drawObject3.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint)
                                     {
                                         if (!ShapeHelper.IsObjectsConnected(drawObject2, drawObject3, bool0: false, bool1: true))
                                         {

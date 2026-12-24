@@ -1,0 +1,45 @@
+using System.Linq;
+using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.CAM.Lead;
+using SteelsCAM.DrawingGeometry;
+using Xunit;
+
+namespace SteelsCAM.Tests
+{
+    public class CuttingOrderTests
+    {
+        [Fact]
+        public void OriginOrderingStartsFromTheNearestSide()
+        {
+            CAMShapeTool[] shapes = [Square(300), Square(0), Square(150)];
+            Configuration configuration = Settings(CommonEnums.CuttingStrategy.Strategy1);
+
+            Assert.Equal([shapes[1], shapes[2], shapes[0]], CuttingOrderHelper.SetShapesInOrder(shapes, configuration));
+        }
+
+        [Fact]
+        public void StrategyThatOrdersNothingKeepsThePartsAsGiven()
+        {
+            CAMShapeTool[] shapes = [Square(300), Square(0), Square(150)];
+            Configuration configuration = Settings(CommonEnums.CuttingStrategy.Strategy5);
+
+            Assert.Equal(shapes, CuttingOrderHelper.SetShapesInOrder(shapes, configuration));
+        }
+
+        private static Configuration Settings(CommonEnums.CuttingStrategy strategy)
+        {
+            Configuration configuration = Configuration.Clone();
+            configuration.CuttingStrategy = strategy;
+            configuration.XAxisDirection = CommonEnums.AxisDirection.Positive;
+            configuration.YAxisDirection = CommonEnums.AxisDirection.Positive;
+            return configuration;
+        }
+
+        private static CAMShapeTool Square(double left)
+        {
+            UnitPoint[] corners = [new(left, 0), new(left + 100, 0), new(left + 100, 100), new(left, 100)];
+            return new CAMShapeTool([.. corners.Select((start, index) =>
+                (IDrawObject)LineTool.GetLine(new LineParameter(start, corners[(index + 1) % corners.Length])))]);
+        }
+    }
+}

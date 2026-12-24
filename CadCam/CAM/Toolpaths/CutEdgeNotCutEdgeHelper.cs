@@ -176,7 +176,7 @@ namespace SteelsCAM.CadCam
 
         internal static List<IDrawObject> Smethod18(List<IDrawObject> list_0)
         {
-            if (list_0 != null && list_0.Count != 0)
+            if (list_0.Count != 0)
             {
                 for (int i = 0; i < list_0.Count; i++)
                 {
@@ -440,12 +440,12 @@ namespace SteelsCAM.CadCam
                 {
                     continue;
                 }
-                int num = list_1.IndexOf(list.FirstOrDefault());
+                int num = list_1.IndexOf(list[0]);
                 if (num < 0)
                 {
                     continue;
                 }
-                int num2 = list_1.IndexOf(list.LastOrDefault());
+                int num2 = list_1.IndexOf(list[^1]);
                 if (num2 < 0)
                 {
                     continue;
@@ -607,7 +607,7 @@ namespace SteelsCAM.CadCam
                     if (list8 != null && list8.Count != 0)
                     {
                         List<List<IDrawObject>> list9 = list3;
-                        _ = (list9?.RemoveAll(list10 => list10 == null || list10.Count == 0));
+                        _ = (list9.RemoveAll(list10 => list10 == null || list10.Count == 0));
                         return new Tuple<List<List<IDrawObject>>, List<List<IDrawObject>>>(list8, list9);
                     }
                     return null;
