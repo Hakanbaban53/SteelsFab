@@ -17,10 +17,10 @@
         <ColumnDefinition Width="*" />
         <ColumnDefinition Width="*" />
       </Grid.ColumnDefinitions>
-      <TextBlock Grid.Row="2" Grid.Column="0" Text="{DynamicResource PipeChunkMargin}" Tag="txtLeft" Classes="property-label" x:Name="tbLeft" PointerPressed="FrameworkElement_MouseDown" />
-      <base:PropertyInputBox x:Name="txtLeft" GotFocus="FrameworkElement_GotFocus" LostFocus="FrameworkElement_LostFocus" Grid.Row="2" Grid.Column="1" TextAlignment="Left" Text="{Binding Path=Left, Mode=TwoWay, UpdateSourceTrigger=Explicit}" AllowNegative="False" DefaultToOne="True" Classes="application-dialog property-value" />
-      <TextBlock Grid.Row="3" Grid.Column="0" Text="{DynamicResource PipeEdgeMargin}" Tag="txtRight" Classes="property-label" x:Name="tbRight" PointerPressed="FrameworkElement_MouseDown" />
-      <base:PropertyInputBox x:Name="txtRight" GotFocus="FrameworkElement_GotFocus" LostFocus="FrameworkElement_LostFocus" Grid.Row="3" Grid.Column="1" TextAlignment="Left" Text="{Binding Path=Right, Mode=TwoWay, UpdateSourceTrigger=Explicit}" AllowNegative="False" DefaultToOne="True" Classes="application-dialog property-value" />
+      <TextBlock Grid.Row="2" Grid.Column="0" Text="{DynamicResource PipeChunkMargin}" Tag="txtLeft" Classes="property-label" x:Name="tbLeft" PointerPressed="FrameworkElementMouseDown" />
+      <base:PropertyInputBox x:Name="txtLeft" GotFocus="FrameworkElementGotFocus" LostFocus="FrameworkElementLostFocus" Grid.Row="2" Grid.Column="1" TextAlignment="Left" Text="{Binding Path=Left, Mode=TwoWay, UpdateSourceTrigger=Explicit}" AllowNegative="False" DefaultToOne="True" Classes="application-dialog property-value" />
+      <TextBlock Grid.Row="3" Grid.Column="0" Text="{DynamicResource PipeEdgeMargin}" Tag="txtRight" Classes="property-label" x:Name="tbRight" PointerPressed="FrameworkElementMouseDown" />
+      <base:PropertyInputBox x:Name="txtRight" GotFocus="FrameworkElementGotFocus" LostFocus="FrameworkElementLostFocus" Grid.Row="3" Grid.Column="1" TextAlignment="Left" Text="{Binding Path=Right, Mode=TwoWay, UpdateSourceTrigger=Explicit}" AllowNegative="False" DefaultToOne="True" Classes="application-dialog property-value" />
     </Grid>
   </Grid>
 </base:PropertyDialogPanel>

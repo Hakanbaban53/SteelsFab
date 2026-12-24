@@ -4383,11 +4383,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return CommonEnums.LeadPointType.AutoCommonCutLeadPoint;
             }
-            if (leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint)
-            {
-                return CommonEnums.LeadPointType.AutoOrderedCommonCutCloseShapeLeadPoint;
-            }
-            return leadPoint_0 is AutoOrderedCommonCutLeadPoint
+            return leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint
+                ? CommonEnums.LeadPointType.AutoOrderedCommonCutCloseShapeLeadPoint
+                : leadPoint_0 is AutoOrderedCommonCutLeadPoint
                 ? CommonEnums.LeadPointType.AutoOrderedCommonCutLeadPoint
                 : leadPoint_0 is CommonCutLeadPoint
                 ? CommonEnums.LeadPointType.CommonCutLeadPoint

@@ -14,8 +14,8 @@
         <ColumnDefinition Width="*" />
         <ColumnDefinition Width="*" />
       </Grid.ColumnDefinitions>
-      <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource Radius}" Tag="txtRadius" Classes="property-label" x:Name="tbRadius" PointerPressed="FrameworkElement_MouseDown" />
-      <base:PropertyInputBox x:Name="txtRadius" GotFocus="FrameworkElement_GotFocus" LostFocus="FrameworkElement_LostFocus" Grid.Row="0" Grid.Column="1" TextAlignment="Left" Classes="application-dialog property-value" Rule="NonZero" Text="{Binding Distance1, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
+      <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource Radius}" Tag="txtRadius" Classes="property-label" x:Name="tbRadius" PointerPressed="FrameworkElementMouseDown" />
+      <base:PropertyInputBox x:Name="txtRadius" GotFocus="FrameworkElementGotFocus" LostFocus="FrameworkElementLostFocus" Grid.Row="0" Grid.Column="1" TextAlignment="Left" Classes="application-dialog property-value" Rule="NonZero" Text="{Binding Distance1, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
     </Grid>
   </Grid>
 </base:PropertyDialogPanel>

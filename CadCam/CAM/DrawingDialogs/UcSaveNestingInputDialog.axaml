@@ -17,8 +17,8 @@
         <ColumnDefinition Width="*" />
         <ColumnDefinition Width="*" />
       </Grid.ColumnDefinitions>
-      <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource SheetName}" Tag="txtSheetName" Classes="property-label" x:Name="tbSheetName" PointerPressed="FrameworkElement_MouseDown" />
-      <base:PropertyInputBox Grid.Row="0" Grid.Column="1" GotFocus="FrameworkElement_GotFocus" LostFocus="FrameworkElement_LostFocus" Classes="application-dialog property-value" x:Name="txtSheetName" Rule="RequiredText" Text="{Binding SheetName, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
+      <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource SheetName}" Tag="txtSheetName" Classes="property-label" x:Name="tbSheetName" PointerPressed="FrameworkElementMouseDown" />
+      <base:PropertyInputBox Grid.Row="0" Grid.Column="1" GotFocus="FrameworkElementGotFocus" LostFocus="FrameworkElementLostFocus" Classes="application-dialog property-value" x:Name="txtSheetName" Rule="RequiredText" Text="{Binding SheetName, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
     </Grid>
   </Grid>
 </base:PropertyDialogPanel>

@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.Base
             DialogHelper.ApplyLocalizedResources(this, GetType().Name.ToLowerInvariant());
         }
 
-        public void FrameworkElement_MouseDown(object sender, PointerPressedEventArgs e)
+        public void FrameworkElementMouseDown(object sender, PointerPressedEventArgs e)
         {
             ArgumentNullException.ThrowIfNull(e);
 
@@ -27,7 +27,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.Base
             }
         }
 
-        public void FrameworkElement_GotFocus(object sender, RoutedEventArgs e)
+        public void FrameworkElementGotFocus(object sender, RoutedEventArgs e)
         {
             if (sender is Control field && FindLabel(field) is { } label)
             {
@@ -36,7 +36,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.Base
             }
         }
 
-        public void FrameworkElement_LostFocus(object sender, RoutedEventArgs e)
+        public void FrameworkElementLostFocus(object sender, RoutedEventArgs e)
         {
             if (sender is Control field)
             {

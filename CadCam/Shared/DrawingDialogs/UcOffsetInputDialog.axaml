@@ -17,10 +17,10 @@
         <ColumnDefinition Width="*" />
         <ColumnDefinition Width="*" />
       </Grid.ColumnDefinitions>
-      <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource KeepOriginalShape}" Tag="chkKeepOriginalShape" Classes="property-label" x:Name="tbKeepOriginalShape" PointerPressed="FrameworkElement_MouseDown" />
-      <CheckBox Grid.Row="0" Grid.Column="1" Margin="5,0" HorizontalAlignment="Left" VerticalAlignment="Center" IsChecked="{Binding Path=KeepOriginalShape}" GotFocus="FrameworkElement_GotFocus" LostFocus="FrameworkElement_LostFocus" x:Name="chkKeepOriginalShape" />
-      <TextBlock Grid.Row="1" Grid.Column="0" Text="{DynamicResource OffsetBy}" Tag="txtOffsetBy" Classes="property-label" x:Name="tbOffsetBy" PointerPressed="FrameworkElement_MouseDown" />
-      <base:PropertyInputBox x:Name="txtOffsetBy" GotFocus="FrameworkElement_GotFocus" LostFocus="FrameworkElement_LostFocus" Grid.Row="1" Grid.Column="1" TextAlignment="Left" Classes="application-dialog property-value" Rule="NonZero" Text="{Binding OffsetBy, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
+      <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource KeepOriginalShape}" Tag="chkKeepOriginalShape" Classes="property-label" x:Name="tbKeepOriginalShape" PointerPressed="FrameworkElementMouseDown" />
+      <CheckBox Grid.Row="0" Grid.Column="1" Margin="5,0" HorizontalAlignment="Left" VerticalAlignment="Center" IsChecked="{Binding Path=KeepOriginalShape}" GotFocus="FrameworkElementGotFocus" LostFocus="FrameworkElementLostFocus" x:Name="chkKeepOriginalShape" />
+      <TextBlock Grid.Row="1" Grid.Column="0" Text="{DynamicResource OffsetBy}" Tag="txtOffsetBy" Classes="property-label" x:Name="tbOffsetBy" PointerPressed="FrameworkElementMouseDown" />
+      <base:PropertyInputBox x:Name="txtOffsetBy" GotFocus="FrameworkElementGotFocus" LostFocus="FrameworkElementLostFocus" Grid.Row="1" Grid.Column="1" TextAlignment="Left" Classes="application-dialog property-value" Rule="NonZero" Text="{Binding OffsetBy, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
     </Grid>
   </Grid>
 </base:PropertyDialogPanel>

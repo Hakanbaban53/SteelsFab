@@ -500,11 +500,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 {
                     return true;
                 }
-                if (leadSettings_2.IsOuterLeadInAsArcSelected != leadSettings_3.IsOuterLeadInAsArcSelected)
-                {
-                    return true;
-                }
-                return leadSettings_2.IsOuterLeadOutAsArcSelected != leadSettings_3.IsOuterLeadOutAsArcSelected
+                return leadSettings_2.IsOuterLeadInAsArcSelected != leadSettings_3.IsOuterLeadInAsArcSelected
+                    ? true
+                    : leadSettings_2.IsOuterLeadOutAsArcSelected != leadSettings_3.IsOuterLeadOutAsArcSelected
                     ? true
                     : leadSettings_2.OuterLeadInAngle != leadSettings_3.OuterLeadInAngle || leadSettings_2.OuterLeadInArcLength != leadSettings_3.OuterLeadInArcLength
                     || leadSettings_2.OuterLeadInArcRadius != leadSettings_3.OuterLeadInArcRadius

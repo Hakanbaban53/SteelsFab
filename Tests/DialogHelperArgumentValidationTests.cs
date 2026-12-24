@@ -30,7 +30,7 @@ namespace SteelsCAM.Tests
         {
             PropertyDialogPanel panel = new();
 
-            _ = Assert.Throws<ArgumentNullException>(() => panel.FrameworkElement_MouseDown(null!, null!));
+            _ = Assert.Throws<ArgumentNullException>(() => panel.FrameworkElementMouseDown(null!, null!));
         }
 
         /// <summary>Requires file filters only when a directory exists and will be enumerated.</summary>

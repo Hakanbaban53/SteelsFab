@@ -14,9 +14,9 @@
         <ColumnDefinition Width="*" />
         <ColumnDefinition Width="*" />
       </Grid.ColumnDefinitions>
-      <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource LeadInLength}" Tag="txtLeadLength" Classes="property-label" x:Name="tbLeadLength" PointerPressed="FrameworkElement_MouseDown" />
+      <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource LeadInLength}" Tag="txtLeadLength" Classes="property-label" x:Name="tbLeadLength" PointerPressed="FrameworkElementMouseDown" />
       <Grid Grid.Row="0" Grid.Column="1" ColumnDefinitions="*,Auto" ColumnSpacing="6">
-        <base:PropertyInputBox x:Name="txtLeadLength" GotFocus="FrameworkElement_GotFocus" LostFocus="FrameworkElement_LostFocus" TextAlignment="Left" Text="{Binding Path=LeadInLength, Mode=TwoWay, UpdateSourceTrigger=Explicit}" AllowNegative="False" DefaultToOne="True" Classes="application-dialog property-value" />
+        <base:PropertyInputBox x:Name="txtLeadLength" GotFocus="FrameworkElementGotFocus" LostFocus="FrameworkElementLostFocus" TextAlignment="Left" Text="{Binding Path=LeadInLength, Mode=TwoWay, UpdateSourceTrigger=Explicit}" AllowNegative="False" DefaultToOne="True" Classes="application-dialog property-value" />
         <TextBlock Grid.Column="1" FontWeight="Bold" VerticalAlignment="Center" Padding="0,0,2,0" x:Name="tbMeasurementUnit" />
       </Grid>
     </Grid>
