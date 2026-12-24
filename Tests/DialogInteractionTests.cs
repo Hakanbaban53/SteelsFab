@@ -1266,6 +1266,31 @@ namespace SteelsCAM.Tests
         }
 
         [Fact]
+        public async Task RedoingAddedPartsWorksWhileAGroupIsInThePartList()
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                CamCanvas canvas = new();
+                canvas.Initialize();
+                canvas.DirectXCanvas = new CamCanvasControl { CurrentCanvas = canvas };
+                CAMShapeTool shape = new([CircleTool.GetCircle(new CircleParameter(new UnitPoint(10, 10), 5))]);
+                SinglePartInfo part = new() { Part = shape, TotalParts = 1 };
+                GroupedPartInfo group = new() { Title = "Group" };
+                canvas.PartsCollection.Add(part);
+                canvas.PartsCollection.Add(group);
+                UndoRedoAddParts command = new([part]);
+
+                Assert.True(command.DoUndo(canvas));
+                Assert.Same(group, Assert.Single(canvas.PartsCollection));
+                Assert.True(command.DoRedo(canvas));
+                Assert.Equal([group, part], canvas.PartsCollection);
+                Assert.False(command.DoRedo(canvas));
+                return true;
+            }, TestContext.Current.CancellationToken);
+        }
+
+        [Fact]
         public void SavesAndReopensAnInchDrawingPlacedTwiceWithRotationAndPartHistory()
         {
             CancellationToken token = TestContext.Current.CancellationToken;

@@ -27,7 +27,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             }
 
             List<SinglePartInfo> entries = [.. parts.Select(part => cam.PartsCollection.OfType<SinglePartInfo>()
-                .SingleOrDefault(current => current.Part.Id == part.Part.Id))];
+                .SingleOrDefault(current => current.RequirePart().Id == part.RequirePart().Id))];
             if (entries.Any(part => part == null || part.NestedParts != 0 || part.DependentParts is { Count: > 0 }))
             {
                 return false;
@@ -45,7 +45,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoRedo(ICanvas canvas)
         {
-            if (canvas is not CamCanvas cam || parts.Any(part => cam.PartsCollection.Any(current => current.Part.Id == part.Part.Id)))
+            if (canvas is not CamCanvas cam || parts.Any(part => cam.PartsCollection.Any(current => current.Part?.Id == part.RequirePart().Id)))
             {
                 return false;
             }
