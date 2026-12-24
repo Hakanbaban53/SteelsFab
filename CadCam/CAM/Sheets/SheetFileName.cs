@@ -5,7 +5,7 @@ namespace SteelsCAM.CadCam
     public class SheetFileName
     {
         [field: CompilerGenerated]
-        public string SheetName
+        public string? SheetName
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

@@ -188,7 +188,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return false;
         }
 
-        public static bool IsPointOnArc(ArcParameter arc, UnitPoint point, double tolerance)
+        public static bool IsPointOnArc(ArcParameter? arc, UnitPoint point, double tolerance)
         {
             ArgumentNullException.ThrowIfNull(arc);
             double double_ = PointHelper.Distance(arc.CenterPoint, point);
@@ -219,7 +219,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return IsAngleOnArc(arcTool.ArcParam, double0, double1);
         }
 
-        public static bool IsPointOnArc(ArcParameter first, UnitPoint iP1)
+        public static bool IsPointOnArc(ArcParameter? first, UnitPoint iP1)
         {
             ArgumentNullException.ThrowIfNull(first);
             double double_ = PointHelper.Distance(first.CenterPoint, iP1);
@@ -235,7 +235,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 : double_2.GreaterOrEqualsInPrecision4(startAngle) && double_2.LessOrEqualsInPrecision4(endAngle);
         }
 
-        public static bool IsPointOnCurve(CurveParameter first, UnitPoint iP1)
+        public static bool IsPointOnCurve(CurveParameter? first, UnitPoint iP1)
         {
             ArgumentNullException.ThrowIfNull(first);
             double double_ = PointHelper.Distance(first.CenterPoint, iP1);
@@ -255,7 +255,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     : (double_2.GreaterOrEqualsInPrecision4(num2) && double_2.LessOrEqualsInPrecision4(360.0)) || (double_2.GreaterOrEqualsInPrecision4(0.0) && double_2.LessOrEqualsInPrecision4(num)));
         }
 
-        public static bool IsPointOnCurve(CurveParameter first, UnitPoint iP1, double tolerance)
+        public static bool IsPointOnCurve(CurveParameter? first, UnitPoint iP1, double tolerance)
         {
             ArgumentNullException.ThrowIfNull(first);
             double double_ = PointHelper.Distance(first.CenterPoint, iP1);
@@ -302,7 +302,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return Math.PI * 2.0 * arcParameter.Radius * Math.Abs(arcParameter.SweepAngle) / 360.0;
         }
 
-        public static double GetCurveLenght(CurveParameter curveParameter)
+        public static double GetCurveLenght(CurveParameter? curveParameter)
         {
             ArgumentNullException.ThrowIfNull(curveParameter);
             return Math.PI * 2.0 * curveParameter.Radius * Math.Abs(curveParameter.SweepAngle) / 360.0;
@@ -356,7 +356,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return ArcTool.GetArc(GetArcParameter(unitPoint0, double0, unitPoint1, unitPoint2));
         }
 
-        public static CurveTool ConvertArcToCurve(ArcTool arcTool0)
+        public static CurveTool ConvertArcToCurve(ArcTool? arcTool0)
         {
             ArgumentNullException.ThrowIfNull(arcTool0);
             CurveTool curveTool = (CurveTool)ShapeFactory.CreateShape(CommonEnums.eShape.Curve, new CurveParameter(arcTool0.ArcParam.CenterPoint, arcTool0.ArcParam.Radius, arcTool0.ArcParam.StartPoint, arcTool0.ArcParam.EndPoint, arcTool0.ArcParam.Direction));
@@ -395,7 +395,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return curveTool;
         }
 
-        public static CircleTool? ConvertArcToCircle(ArcTool arcTool0)
+        public static CircleTool? ConvertArcToCircle(ArcTool? arcTool0)
         {
             ArgumentNullException.ThrowIfNull(arcTool0);
             if (!arcTool0.ArcParam.StartPoint.EqualsInPrecision4(arcTool0.ArcParam.EndPoint) && !(arcTool0.ArcParam.SweepAngle % 360.0).EqualsInPrecision(360.0, 0.1))

@@ -190,7 +190,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private TextBlock AvaloniaWorkspaceLabel(string key, bool muted = false)
         {
-            string Text()
+            string? Text()
             {
                 return key.StartsWith("Settings.", StringComparison.Ordinal)
                 ? SettingsText(key)

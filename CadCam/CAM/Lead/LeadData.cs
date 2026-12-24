@@ -10,7 +10,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         [ProtoMember(1)]
         public LeadPoint LeadPoint { get; set; }
 
-        public IDrawObject OriginalDrawObject => LeadPoint?.OriginalDrawObject;
+        public IDrawObject? OriginalDrawObject => LeadPoint?.OriginalDrawObject;
 
         public BevelCuttingType Type => LeadPoint.Type;
     }

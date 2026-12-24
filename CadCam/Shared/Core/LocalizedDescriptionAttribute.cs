@@ -18,6 +18,6 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public string String1 { get; }
+        public string? String1 { get; }
     }
 }

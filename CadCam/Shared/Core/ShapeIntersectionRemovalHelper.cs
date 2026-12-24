@@ -420,7 +420,7 @@ namespace SteelsCAM.CadCam
             return moving != null && FindBoundaryCollision(shapeParameters, [moving], BoundaryCheck.IntersectionOnly) != null;
         }
 
-        public static ManualNestingCollisionResult ManualNestingCloseShapeIntersectsIncludingBevel(CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, bool bool0, bool bool1)
+        public static ManualNestingCollisionResult ManualNestingCloseShapeIntersectsIncludingBevel(CloseShapeTool? closeShapeTool0, CloseShapeTool? closeShapeTool1, bool bool0, bool bool1)
         {
             ArgumentNullException.ThrowIfNull(closeShapeTool0);
             RectangleF currentLocation = closeShapeTool0.CurrentLocation;

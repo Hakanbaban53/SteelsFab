@@ -4,10 +4,10 @@ namespace SteelsCAM.CadCam.Shared.Commands
 {
     public class MeetLinesParam : ICommandParameter
     {
-        public string StatusBarMessage { get; set; }
+        public string? StatusBarMessage { get; set; }
 
         [field: CompilerGenerated]
-        public LineTool FirstLine
+        public LineTool? FirstLine
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         }
 
         [field: CompilerGenerated]
-        public LineTool SecondLine
+        public LineTool? SecondLine
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

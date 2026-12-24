@@ -44,7 +44,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
         [ProtoMember(11, AsReference = true)]
         private HashSet<IPartInfo> _dependentParts;
 
-        public virtual List<IDrawObject> PreviewParts => null;
+        public virtual List<IDrawObject>? PreviewParts => null;
 
         public virtual bool Exclude
         {

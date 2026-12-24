@@ -5,10 +5,10 @@ namespace SteelsCAM.CadCam.Shared.Commands
     public class CopyParameter : BaseCommandParameter
     {
 
-        public string StatusBarMessage { get; set; }
+        public string? StatusBarMessage { get; set; }
 
         public UnitPoint MousePoint { get; set; }
 
-        public List<IDrawObject> Objects { get; set; }
+        public List<IDrawObject>? Objects { get; set; }
     }
 }

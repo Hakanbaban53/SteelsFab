@@ -1155,7 +1155,7 @@ namespace SteelsCAM.CadCam
             return num;
         }
 
-        public static int CurveCurveIntersectionByConsideringCircles(CurveTool curveTool0, CurveTool curveTool1, ref UnitPoint unitPoint0, ref UnitPoint unitPoint1)
+        public static int CurveCurveIntersectionByConsideringCircles(CurveTool? curveTool0, CurveTool curveTool1, ref UnitPoint unitPoint0, ref UnitPoint unitPoint1)
         {
             double double_ = 0.0;
             double double_2 = 0.0;
@@ -1288,7 +1288,7 @@ namespace SteelsCAM.CadCam
             return num2 + ((ArcHelper.IsPointOnCurve(arc, iP2, tolerance) && LineHelper.IsFloatingPointInLine(line.StartPoint, line.EndPoint, iP2, tolerance)) ? 1 : 0);
         }
 
-        public static int CurveLineIntersection(CurveTool curveTool0, LineTool lineTool0, ref UnitPoint unitPoint0, ref UnitPoint unitPoint1, bool bool0)
+        public static int CurveLineIntersection(CurveTool? curveTool0, LineTool? lineTool0, ref UnitPoint unitPoint0, ref UnitPoint unitPoint1, bool bool0)
         {
             double double_ = 0.0;
             double double_2 = 0.0;

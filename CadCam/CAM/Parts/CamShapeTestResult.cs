@@ -13,7 +13,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public CAMShapeTool CamShape
+        public CAMShapeTool? CamShape
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

@@ -9,7 +9,7 @@ namespace SteelsCAM.CadCam
     public class NestedList<T>
     {
         [ProtoMember(1, AsReference = true)]
-        public List<T> List;
+        public List<T>? List;
 
         public NestedList()
         {

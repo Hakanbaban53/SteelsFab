@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam
             string_1 = string3;
         }
 
-        public string String2 { get; }
-        public string String3 { get; }
+        public string? String2 { get; }
+        public string? String3 { get; }
     }
 }

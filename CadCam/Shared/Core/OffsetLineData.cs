@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam
         private UnitPoint unitPoint_0;
 
         [field: CompilerGenerated]
-        public LineTool Line
+        public LineTool? Line
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

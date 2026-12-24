@@ -25,7 +25,7 @@ namespace SteelsCAM.CadCam.Rendering
             DrawArcByDirection(target, brush, style, width, start, end, radius, sweep, CommonEnums.eArc3PDirection.kCCW);
         }
 
-        public static void DrawArcByDirection(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, UnitPoint start,
+        public static void DrawArcByDirection(CanvasRenderTarget target, IBrush brush, IDashStyle? style, float width, UnitPoint start,
             UnitPoint end, float radius, float sweep, CommonEnums.eArc3PDirection direction)
         {
             ArgumentNullException.ThrowIfNull(target);

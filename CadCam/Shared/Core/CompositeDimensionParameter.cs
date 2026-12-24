@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam
         public UnitPoint MousePoint { get; set; }
 
         [ProtoMember(3)]
-        public string DimensionText { get; set; }
+        public string? DimensionText { get; set; }
 
         [ProtoMember(4)]
         public CommonEnums.DimensionOwnerType DimensionOwnerType { get; set; }

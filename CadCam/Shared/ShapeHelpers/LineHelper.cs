@@ -45,7 +45,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return IsPointInLine(line.StartPoint, line.EndPoint, testPoint, halfLineWidth);
         }
 
-        public static bool IsFloatingPointInLine(LineParameter line, UnitPoint testPoint, double halfLineWidth)
+        public static bool IsFloatingPointInLine(LineParameter? line, UnitPoint testPoint, double halfLineWidth)
         {
             ArgumentNullException.ThrowIfNull(line);
             return IsFloatingPointInLine(line.StartPoint, line.EndPoint, testPoint, halfLineWidth);
@@ -637,7 +637,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return ConversionHelper.RadiansToDegrees(double_);
         }
 
-        public static UnitPoint FindApparentIntersectPoint(LineTool lineTool0, LineTool lineTool1, bool bool0, bool bool1)
+        public static UnitPoint FindApparentIntersectPoint(LineTool lineTool0, LineTool? lineTool1, bool bool0, bool bool1)
         {
             ArgumentNullException.ThrowIfNull(lineTool0);
             ArgumentNullException.ThrowIfNull(lineTool1);

@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public class DrawingItem
     {
         [field: CompilerGenerated]
-        public string GroupId
+        public string? GroupId
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

@@ -166,7 +166,7 @@ namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
         {
         }
 
-        public ArcInputParameter(ArcParameter arcParam)
+        public ArcInputParameter(ArcParameter? arcParam)
         {
             System.ArgumentNullException.ThrowIfNull(arcParam);
             Direction = arcParam.Direction;

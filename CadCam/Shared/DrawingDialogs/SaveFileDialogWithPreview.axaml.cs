@@ -26,7 +26,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private UcDesktopFolderBrowser? fileBrowser;
         private string? stockDirectory;
         private bool isBlankSheet;
-        private string initialDirectory;
+        private string? initialDirectory;
         private string mFilePath;
         private bool accepted;
         private SheetInfo? previewSheet;
@@ -46,7 +46,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             set => txtFileName.Text = value;
         }
 
-        public string InitialDirectory
+        public string? InitialDirectory
         {
             get => initialDirectory;
             set

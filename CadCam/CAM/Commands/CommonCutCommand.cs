@@ -386,7 +386,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
                 unitPoint_1 = new UnitPoint(cAMShapeTool.CurrentLocation.Location);
                 shapesMatrix_0.DrawingFillColor = cAMShapeTool.DrawingFillColor;
-                object data = cAMShapeTool.Data;
+                object? data = cAMShapeTool.Data;
                 cAMShapeTool = Smethod14(cAMShapeTool);
                 if (cAMShapeTool == null)
                 {

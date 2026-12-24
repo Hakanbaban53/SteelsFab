@@ -55,7 +55,7 @@ namespace SteelsCAM.CadCam
         public IDrawObject Object2 { get; set; }
 
         [ProtoMember(14, AsReference = true)]
-        public LineTool ReferencedLine1 { get; set; }
+        public LineTool? ReferencedLine1 { get; set; }
 
         [ProtoMember(15, AsReference = true)]
         public LineTool? ReferencedLine2 { get; set; }

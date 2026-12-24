@@ -221,7 +221,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             List<CloseShapeTool> list = BevelShapeHelper.Smethod14(DrawObjects);
             if (bool_1)
             {
-                List<CloseShapeTool> splittedCloseShapesAccordingToCAxis = CAxisHelper.GetSplittedCloseShapesAccordingToCAxis(DrawObjects, OriginalSideCloseShape, newLeadPointInput_0.BevelType, bool_0, CuttingDirection);
+                List<CloseShapeTool>? splittedCloseShapesAccordingToCAxis = CAxisHelper.GetSplittedCloseShapesAccordingToCAxis(DrawObjects, OriginalSideCloseShape, newLeadPointInput_0.BevelType, bool_0, CuttingDirection);
                 if (splittedCloseShapesAccordingToCAxis == null)
                 {
                     CAxisHelper.SetInvalidCAxisWarningMessageStatus();

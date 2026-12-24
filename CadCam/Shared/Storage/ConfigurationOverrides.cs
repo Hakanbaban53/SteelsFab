@@ -358,7 +358,7 @@ namespace SteelsCAM.CadCam
 
         private sealed class SettingMember(MemberInfo member, int tag)
         {
-            private readonly FieldInfo field = member as FieldInfo;
+            private readonly FieldInfo? field = member as FieldInfo;
             private readonly PropertyInfo property = member as PropertyInfo;
             public int Tag { get; } = tag;
             public string Name => field?.Name ?? property.Name;

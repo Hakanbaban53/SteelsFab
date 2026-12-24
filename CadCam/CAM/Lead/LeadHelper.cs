@@ -2959,7 +2959,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private static List<LeadPoint>? Smethod46(List<TextMarkTool> list_0, NewLeadPointInput newLeadPointInput_0)
+        private static List<LeadPoint>? Smethod46(List<TextMarkTool>? list_0, NewLeadPointInput newLeadPointInput_0)
         {
             if (list_0.IsNullOrEmpty())
             {

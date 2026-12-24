@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class UcGalleryPart : UserControl
     {
         public string FilePath { get; }
-        public string FileName { get; }
+        public string? FileName { get; }
 
         public UcGalleryPart()
         {

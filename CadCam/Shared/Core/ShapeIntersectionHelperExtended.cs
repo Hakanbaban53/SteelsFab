@@ -1500,7 +1500,7 @@ namespace SteelsCAM.CadCam
             return num;
         }
 
-        public static int CircleLineIntersectionExtended(CircleParameter circle, LightLineParameter line, double tolerance, ref UnitPoint iP1, ref UnitPoint iP2, ref UnitPoint ciP1, ref UnitPoint ciP2)
+        public static int CircleLineIntersectionExtended(CircleParameter? circle, LightLineParameter line, double tolerance, ref UnitPoint iP1, ref UnitPoint iP2, ref UnitPoint ciP1, ref UnitPoint ciP2)
         {
             double double_ = 0.0;
             double double_2 = 0.0;

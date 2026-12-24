@@ -18,7 +18,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         public class OffsetLineData
         {
             [field: CompilerGenerated]
-            public LineTool Line
+            public LineTool? Line
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]

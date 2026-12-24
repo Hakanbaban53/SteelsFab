@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam
         public UnitPoint Origin => sheet.OriginPoint;
         public bool CanUndo => CanApply(sheet.UndoRedoBuffer?.GetLastUndoCommand());
         public bool CanRedo => CanApply(sheet.UndoRedoBuffer?.GetLastRedoCommand());
-        internal SheetMargins Margins => sheet.SheetMargins;
+        internal SheetMargins? Margins => sheet.SheetMargins;
         internal IReadOnlyList<EntityObject> Entities { get; private set; }
         private IEnumerable<CAMShapeTool> PlacedParts => (sheet.ActiveLayer?.Objects ?? []).OfType<CAMShapeTool>();
 

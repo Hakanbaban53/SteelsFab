@@ -239,7 +239,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list2;
         }
 
-        public static bool IsPointOnEllipse(EllipseParameter ellipseParam, UnitPoint point, double tolerance = 0.5)
+        public static bool IsPointOnEllipse(EllipseParameter? ellipseParam, UnitPoint point, double tolerance = 0.5)
         {
             ArgumentNullException.ThrowIfNull(ellipseParam);
             double num = LineHelper.LineAngle(ellipseParam.CenterPoint, point);

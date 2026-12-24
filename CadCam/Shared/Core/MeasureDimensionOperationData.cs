@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam
 
         [field: CompilerGenerated]
         [LocalizedDisplayName("Object1")]
-        public IDrawObject Object1
+        public IDrawObject? Object1
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -37,7 +37,7 @@ namespace SteelsCAM.CadCam
 
         [field: CompilerGenerated]
         [LocalizedDisplayName("Object2")]
-        public IDrawObject Object2
+        public IDrawObject? Object2
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

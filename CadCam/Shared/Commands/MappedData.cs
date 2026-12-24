@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
     public class MappedData
     {
         [field: CompilerGenerated]
-        public string ParentCloseShapeId
+        public string? ParentCloseShapeId
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

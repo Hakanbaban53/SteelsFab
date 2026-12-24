@@ -5,7 +5,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
     public class NestingShapeQuantity
     {
         [field: CompilerGenerated]
-        public CAMShapeTool Camshape
+        public CAMShapeTool? Camshape
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         }
 
         [field: CompilerGenerated]
-        public CAMShapeTool[,] ArrObjectsForNesting
+        public CAMShapeTool[,]? ArrObjectsForNesting
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -39,7 +39,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         }
 
         [field: CompilerGenerated]
-        public CAMShapeTool[,] ArrObjectsForNestingCopy
+        public CAMShapeTool[,]? ArrObjectsForNestingCopy
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

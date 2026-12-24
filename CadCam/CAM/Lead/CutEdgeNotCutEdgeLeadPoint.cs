@@ -779,7 +779,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return drawObject ?? idrawObject0;
         }
 
-        protected override CloseShapeTool GetSideCloseShape()
+        protected override CloseShapeTool? GetSideCloseShape()
         {
             return OriginalSideCloseShape;
         }

@@ -100,7 +100,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         [field: CompilerGenerated]
-        private List<Tuple<Grid, Border, UcPartPreview>> SelectedPartsCollection
+        private List<Tuple<Grid, Border, UcPartPreview>>? SelectedPartsCollection
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

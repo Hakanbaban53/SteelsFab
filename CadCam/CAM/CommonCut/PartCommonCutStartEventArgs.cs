@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam
     public class PartCommonCutStartEventArgs : EventArgs
     {
         [field: CompilerGenerated]
-        public CAMShapeTool OriginalCAMShape
+        public CAMShapeTool? OriginalCAMShape
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

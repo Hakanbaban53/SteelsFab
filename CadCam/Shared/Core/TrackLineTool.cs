@@ -151,7 +151,7 @@ namespace SteelsCAM.CadCam
             return trackLineTool2;
         }
 
-        private void DrawTemporaryTracking(CadCanvas cadCanvas, Action<CommonEnums.eDrawingColorType> draw)
+        private void DrawTemporaryTracking(CadCanvas? cadCanvas, Action<CommonEnums.eDrawingColorType> draw)
         {
             SetMouseHover(isTrue: false);
             if (Method6(cadCanvas))

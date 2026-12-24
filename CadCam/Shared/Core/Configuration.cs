@@ -169,16 +169,16 @@ namespace SteelsCAM.CadCam
         private OffsetShapeCadParam mOffsetInputCadParam = new();
 
         [ProtoMember(79, AsReference = true)]
-        private RoundCornerLinesInputValues mRoundCorner;
+        private RoundCornerLinesInputValues? mRoundCorner;
 
         [ProtoMember(80, AsReference = true)]
-        private ChamferInputValues mChamfer;
+        private ChamferInputValues? mChamfer;
 
         [ProtoMember(81, AsReference = true)]
-        private StepLinesInputValues mStepLine;
+        private StepLinesInputValues? mStepLine;
 
         [ProtoMember(82, AsReference = true)]
-        private ScaleInputParam mScaleInput;
+        private ScaleInputParam? mScaleInput;
 
         [ProtoMember(83)]
         private bool? mCADMouseRightClickTipShow;
@@ -217,7 +217,7 @@ namespace SteelsCAM.CadCam
         private bool? mGenerateLeadOppositeToCuttingStrategy = null;
 
         [ProtoMember(114)]
-        private MarkigOptionSettingValue _markigOptionValueSetting;
+        private MarkigOptionSettingValue? _markigOptionValueSetting;
 
         [ProtoMember(115)]
         private double mPipeDiameter = 100.0;

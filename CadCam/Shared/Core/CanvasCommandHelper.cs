@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam
         {
             public CloseShapeTool SideShape { get; set; }
 
-            public CloseShapeTool SideBevelShape { get; set; }
+            public CloseShapeTool? SideBevelShape { get; set; }
 
             public bool CheckBothSideShapes { get; set; }
 

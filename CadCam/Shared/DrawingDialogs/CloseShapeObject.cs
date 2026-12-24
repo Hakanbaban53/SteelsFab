@@ -5,7 +5,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public class CloseShapeObject
     {
         [field: CompilerGenerated]
-        public string Id
+        public string? Id
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

@@ -425,7 +425,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             }
         }
 
-        private void Method8(ref List<IDrawObject> list_1, ref RectangleF rectangleF_0)
+        private void Method8(ref List<IDrawObject>? list_1, ref RectangleF rectangleF_0)
         {
             if (CurrentCanvas.SelectionRectangle != null)
             {
@@ -493,7 +493,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             return null;
         }
 
-        private void Method10(ref List<IDrawObject> list_1, ref RectangleF rectangleF_0)
+        private void Method10(ref List<IDrawObject>? list_1, ref RectangleF rectangleF_0)
         {
             if (CurrentCanvas.SelectionRectangle != null)
             {

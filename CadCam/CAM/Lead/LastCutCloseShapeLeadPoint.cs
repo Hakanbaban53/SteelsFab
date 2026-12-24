@@ -212,7 +212,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         private List<LastCutEdgeLeadPoint>? Method10(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, NewLeadPointInput newLeadPointInput_0, bool bool_0)
         {
             bool isOuterShape = closeShapeTool_1.IsOuterShape;
-            List<CloseShapeTool> splittedCloseShapesAccordingToCAxis = CAxisHelper.GetSplittedCloseShapesAccordingToCAxis(closeShapeTool_1.CloseShapeParam.DrawingObjects.CloneWithSameId(), OriginalSideCloseShape, bevelCuttingType_0, !isOuterShape, CuttingDirection);
+            List<CloseShapeTool>? splittedCloseShapesAccordingToCAxis = CAxisHelper.GetSplittedCloseShapesAccordingToCAxis(closeShapeTool_1.CloseShapeParam.DrawingObjects.CloneWithSameId(), OriginalSideCloseShape, bevelCuttingType_0, !isOuterShape, CuttingDirection);
             if (splittedCloseShapesAccordingToCAxis == null)
             {
                 return null;
@@ -1607,7 +1607,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     list_ = list;
                 }
             }
-            IReadOnlyList<List<List<IDrawObject>>> list2 = LastCutEdgeHelper.ArrangeShapesAsPerMultipleLastCut(list_, multipleLastCutEdgeClickOrder);
+            IReadOnlyList<List<List<IDrawObject>>>? list2 = LastCutEdgeHelper.ArrangeShapesAsPerMultipleLastCut(list_, multipleLastCutEdgeClickOrder);
             if (list2 != null && list2.Count != 0)
             {
                 List<List<IDrawObject>> list3 = list2[0];
@@ -2286,7 +2286,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return Method34(list_, list_2);
         }
 
-        private static List<IDrawObject> Method34(List<List<IDrawObject>> list_0, List<LeadPoint> list_1)
+        private static List<IDrawObject> Method34(List<List<IDrawObject>>? list_0, List<LeadPoint> list_1)
         {
             List<IDrawObject> list_2 = [];
             if (list_0 != null && list_0.Count != 0)
@@ -2345,7 +2345,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return list_2;
         }
 
-        protected override CloseShapeTool GetSideCloseShape()
+        protected override CloseShapeTool? GetSideCloseShape()
         {
             return OriginalSideCloseShape;
         }

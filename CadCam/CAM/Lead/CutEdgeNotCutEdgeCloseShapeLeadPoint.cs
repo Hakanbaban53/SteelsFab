@@ -141,7 +141,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         private List<CutEdgeNotCutEdgeLeadPoint>? Method7(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_1, NewLeadPointInput newLeadPointInput_0, bool bool_0, bool bool_1)
         {
             bool isOuterShape = closeShapeTool_1.IsOuterShape;
-            List<CloseShapeTool> list;
+            List<CloseShapeTool>? list;
             if (bevelCuttingType_0 != BevelCuttingType.Side && ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.CAM)
             {
                 list = CAxisHelper.GetSplittedCloseShapesAccordingToCAxis(closeShapeTool_1.CloseShapeParam.DrawingObjects.CloneWithSameId(), OriginalSideCloseShape, bevelCuttingType_0, !isOuterShape, CuttingDirection, bool3: true);
@@ -241,7 +241,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return false;
         }
 
-        public static bool IsValidLeadPoints(CloseShapeTool closeShapeTool0, ref LeadPoint leadPoint0, bool bool0)
+        public static bool IsValidLeadPoints(CloseShapeTool? closeShapeTool0, ref LeadPoint leadPoint0, bool bool0)
         {
             _ = Configuration.GetConfiguration().DefaultLeadSettings;
             ArgumentNullException.ThrowIfNull(closeShapeTool0);
@@ -555,7 +555,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return list;
         }
 
-        protected override CloseShapeTool GetSideCloseShape()
+        protected override CloseShapeTool? GetSideCloseShape()
         {
             return OriginalSideCloseShape;
         }

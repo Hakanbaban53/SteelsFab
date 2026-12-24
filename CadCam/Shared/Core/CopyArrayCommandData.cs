@@ -16,7 +16,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public List<List<Tuple<string, UnitPoint>>> ShapeOffsetsByGroup
+        public List<List<Tuple<string, UnitPoint>>>? ShapeOffsetsByGroup
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

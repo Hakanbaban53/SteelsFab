@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam
         private UnitPoint unitPoint_1;
 
         [field: CompilerGenerated]
-        public LineTool FirstLine
+        public LineTool? FirstLine
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -19,7 +19,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public LineTool SecondLine
+        public LineTool? SecondLine
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

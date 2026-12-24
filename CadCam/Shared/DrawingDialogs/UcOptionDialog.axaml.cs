@@ -48,7 +48,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private class Class2439 : INotifyPropertyChanged
         {
             [field: CompilerGenerated]
-            public IDrawObject Part
+            public IDrawObject? Part
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -56,7 +56,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
 
             [field: CompilerGenerated]
-            public string Title
+            public string? Title
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -264,7 +264,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public double SheetBottomMargin => ReadNumber(TxtSheetBottomMargin.Text).Value;
 
         [field: CompilerGenerated]
-        private string CurrentLanguage
+        private string? CurrentLanguage
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

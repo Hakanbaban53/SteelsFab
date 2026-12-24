@@ -25,7 +25,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private class Class2374
         {
             [field: CompilerGenerated]
-            public IDrawObject Part
+            public IDrawObject? Part
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
 
             [field: CompilerGenerated]
-            public string Title
+            public string? Title
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -167,7 +167,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         [field: CompilerGenerated]
-        public CamCanvas CamCanvas
+        public CamCanvas? CamCanvas
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

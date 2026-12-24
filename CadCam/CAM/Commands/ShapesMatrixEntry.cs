@@ -69,7 +69,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         }
 
         [field: CompilerGenerated]
-        public List<string> IntesectedEdgesIds
+        public List<string>? IntesectedEdgesIds
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

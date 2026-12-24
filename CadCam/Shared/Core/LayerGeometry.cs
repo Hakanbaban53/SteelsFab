@@ -18,7 +18,7 @@ namespace SteelsCAM.CadCam
         private readonly CanvasOperationPaths paths = new();
         private readonly Dictionary<DxfStroke, GeometryGroup> dxfPaths = [];
 
-        private readonly record struct DxfStroke(DxfColor? Color, OperationMode Operation, bool Filled, DxfLinePattern Pattern, double Scale, IDrawObject Hatch);
+        private readonly record struct DxfStroke(DxfColor? Color, OperationMode Operation, bool Filled, DxfLinePattern? Pattern, double Scale, IDrawObject? Hatch);
         private readonly List<(OperationMode Mode, Geometry Geometry)> filledPoints = [];
 
         public override void Draw()

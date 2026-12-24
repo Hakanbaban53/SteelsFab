@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.ExceptionHandling
     public class CustomException : Exception
     {
         [field: CompilerGenerated]
-        public List<IDrawObject> Shapes
+        public List<IDrawObject>? Shapes
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

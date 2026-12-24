@@ -89,7 +89,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return true;
         }
 
-        public static void RotateParts(CamCanvas wpfcamCanvas0, List<CAMShapeTool> list0, double double0, UnitPoint unitPoint0, bool bool0, bool bool1 = false, bool bool2 = true)
+        public static void RotateParts(CamCanvas? wpfcamCanvas0, List<CAMShapeTool> list0, double double0, UnitPoint unitPoint0, bool bool0, bool bool1 = false, bool bool2 = true)
         {
             if (list0.IsNullOrEmpty())
             {
@@ -195,7 +195,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             wpfcamCanvas0.DataModel.UpdateRTree();
         }
 
-        public static void RotateParts(CamCanvas wpfcamCanvas0, List<CAMShapeTool> list0, double double0, bool bool0, bool bool1 = false)
+        public static void RotateParts(CamCanvas? wpfcamCanvas0, List<CAMShapeTool> list0, double double0, bool bool0, bool bool1 = false)
         {
             if (!list0.IsNullOrEmpty())
             {

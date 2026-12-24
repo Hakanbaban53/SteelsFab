@@ -249,7 +249,7 @@ internal class Class1542
         }
 
         [field: CompilerGenerated]
-        public required CommonCutType CommonCutType_0
+        public required CommonCutType? CommonCutType_0
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

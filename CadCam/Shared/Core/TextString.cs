@@ -13,7 +13,7 @@ namespace SteelsCAM.CadCam
         [LocCategory("EnterText")]
         [LocalizedDisplayName("EnterText")]
         [DefaultValue(3)]
-        public string Text
+        public string? Text
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

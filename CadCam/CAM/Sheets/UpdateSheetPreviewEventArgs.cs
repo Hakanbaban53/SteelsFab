@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam
     public class UpdateSheetPreviewEventArgs : EventArgs
     {
         [field: CompilerGenerated]
-        public SheetInfo SheetInfo
+        public SheetInfo? SheetInfo
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

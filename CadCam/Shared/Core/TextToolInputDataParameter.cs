@@ -61,7 +61,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public string FontStyleValue
+        public string? FontStyleValue
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -92,7 +92,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public string FontFamilyValue
+        public string? FontFamilyValue
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

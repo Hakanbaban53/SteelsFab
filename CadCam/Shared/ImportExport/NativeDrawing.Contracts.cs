@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam
         private string mFamilyId = string.Empty;
 
         [ProtoMember(12, AsReference = true)]
-        private OperationInfo mOperationMode;
+        private OperationInfo? mOperationMode;
 
         [ProtoMember(13, AsReference = true)]
         public List<IDrawObject> mlstParentObjects = [];
@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam
         private string markingGroupId = string.Empty;
 
         [ProtoMember(10, AsReference = true)]
-        private BevelObjects mBevelObjects { get; set; }
+        private BevelObjects? mBevelObjects { get; set; }
 
         [ProtoMember(14)]
         public string LoopId { get; set; }
@@ -123,7 +123,7 @@ namespace SteelsCAM.CadCam
         internal bool DxfUsesInsertLayer { get; set; }
 
         [ProtoMember(35)]
-        internal string DxfEntityLinetype { get; set; }
+        internal string? DxfEntityLinetype { get; set; }
 
         [ProtoMember(36)]
         internal DxfLinePattern? DxfLayerPattern { get; set; }
@@ -135,7 +135,7 @@ namespace SteelsCAM.CadCam
         internal double? DxfLinetypeScale { get; set; }
 
         [ProtoMember(39)]
-        internal string DxfDimensionTextOverride { get; set; }
+        internal string? DxfDimensionTextOverride { get; set; }
 
         [field: OptionalField]
         [ProtoMember(40)]
@@ -365,7 +365,7 @@ namespace SteelsCAM.CadCam
         protected UnitPoint mSecondPoint;
 
         [ProtoMember(15, AsReference = true)]
-        private List<LineParameter> _LineParameters { get; set; }
+        private List<LineParameter>? _LineParameters { get; set; }
     }
 
     [ProtoContract(SkipConstructor = true)]

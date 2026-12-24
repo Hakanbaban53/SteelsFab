@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam
     public class NestingShape
     {
         [ProtoMember(1)]
-        private string _shapeName;
+        private string? _shapeName;
 
         [ProtoMember(2)]
         public string ShapeFilePath { get; set; }

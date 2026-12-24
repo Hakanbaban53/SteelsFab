@@ -10,7 +10,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcStandardPartInfo : UserControl
     {
-        public string FileName { get; set; }
+        public string? FileName { get; set; }
 
         public string FilePath { get; set; }
 

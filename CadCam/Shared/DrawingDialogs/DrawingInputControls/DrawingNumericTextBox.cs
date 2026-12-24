@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
         public double MinValue { get; set; } = double.NaN;
         public double MaxValue { get; set; } = double.NaN;
         public NumericTextBoxType TextBoxType { get; set; }
-        private string previousText;
+        private string? previousText;
 
         public DrawingNumericTextBox()
         {

@@ -301,7 +301,7 @@ namespace SteelsCAM.CadCam
             };
         }
 
-        public static ResolveIntersectionStatus IsIntersectsWithLine(LineTool lineTool0, IDrawObject idrawObject0, ref UnitPoint unitPoint0, ref UnitPoint unitPoint1, double double0)
+        public static ResolveIntersectionStatus IsIntersectsWithLine(LineTool? lineTool0, IDrawObject idrawObject0, ref UnitPoint unitPoint0, ref UnitPoint unitPoint1, double double0)
         {
             ArgumentNullException.ThrowIfNull(idrawObject0);
             if (idrawObject0.ObjectType == CommonEnums.eShape.Arc)
@@ -386,7 +386,7 @@ namespace SteelsCAM.CadCam
             return ResolveIntersectionStatus.NonIntersecting;
         }
 
-        public static ResolveIntersectionStatus IsIntersectsWithCurve(CurveTool curveTool0, IDrawObject idrawObject0, ref UnitPoint unitPoint0, ref UnitPoint unitPoint1, double double0)
+        public static ResolveIntersectionStatus IsIntersectsWithCurve(CurveTool? curveTool0, IDrawObject idrawObject0, ref UnitPoint unitPoint0, ref UnitPoint unitPoint1, double double0)
         {
             ArgumentNullException.ThrowIfNull(idrawObject0);
             if (idrawObject0.ObjectType == CommonEnums.eShape.Curve)

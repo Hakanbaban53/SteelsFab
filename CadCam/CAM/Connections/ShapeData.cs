@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
         public IDrawObject EffectiveObject2 { get; set; }
 
         [ProtoMember(4)]
-        public string CamShapeId { get; set; }
+        public string? CamShapeId { get; set; }
 
         [ProtoMember(5, AsReference = true)]
         public IRevertConnectionType RevertConnectionType { get; set; }

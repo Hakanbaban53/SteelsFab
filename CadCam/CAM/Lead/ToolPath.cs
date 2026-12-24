@@ -386,7 +386,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             UpdateToolPathDrawing();
         }
 
-        public void MoveLeadPoint(CAMShapeTool camshapeTool0, UnitPoint unitPoint0)
+        public void MoveLeadPoint(CAMShapeTool? camshapeTool0, UnitPoint unitPoint0)
         {
             ArgumentNullException.ThrowIfNull(camshapeTool0);
             CloseShapeTool outerShape = camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer();

@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public string StrCirlceDiameters
+        public string? StrCirlceDiameters
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

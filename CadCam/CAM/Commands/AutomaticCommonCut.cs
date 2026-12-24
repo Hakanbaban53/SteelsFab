@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         }
 
         [field: CompilerGenerated]
-        public CAMShapeTool ShapeToCommonCut
+        public CAMShapeTool? ShapeToCommonCut
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -29,7 +29,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         }
 
         [field: CompilerGenerated]
-        public CAMShapeTool CommonCutShape
+        public CAMShapeTool? CommonCutShape
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

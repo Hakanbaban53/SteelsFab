@@ -73,7 +73,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static readonly Random random_0 = new();
 
-        public static void CheckForCloseShape(ref CadCanvas wpfcadCanvas0, double double1)
+        public static void CheckForCloseShape(ref CadCanvas? wpfcadCanvas0, double double1)
         {
             List<IShapeParameter> list_ = [];
             ArgumentNullException.ThrowIfNull(wpfcadCanvas0);
@@ -9164,7 +9164,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return null;
         }
 
-        internal static List<CloseShapeTool>? Smethod75(CAMShapeTool camshapeTool_0, List<CloseShapeTool> list_0, BevelCuttingType bevelCuttingType_0)
+        internal static List<CloseShapeTool>? Smethod75(CAMShapeTool camshapeTool_0, List<CloseShapeTool>? list_0, BevelCuttingType bevelCuttingType_0)
         {
             if (camshapeTool_0 != null && list_0 != null)
             {

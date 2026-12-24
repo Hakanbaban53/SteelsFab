@@ -16,7 +16,7 @@ namespace SteelsCAM.CadCam
         }
 
         [ProtoMember(2)]
-        public string Code { get; set; }
+        public string? Code { get; set; }
 
         [ProtoMember(3)]
         public int MaterialId { get; set; }
@@ -58,7 +58,7 @@ namespace SteelsCAM.CadCam
         public int MachineId { get; set; }
 
         [ProtoMember(16)]
-        public string MachineName { get; set; }
+        public string? MachineName { get; set; }
 
         public string Dimension => Width + "X" + Height;
 

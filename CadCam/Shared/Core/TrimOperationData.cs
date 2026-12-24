@@ -9,7 +9,7 @@ namespace SteelsCAM.CadCam
         private UnitPoint unitPoint_0;
 
         [field: CompilerGenerated]
-        public LineTool ReferenceShape
+        public LineTool? ReferenceShape
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

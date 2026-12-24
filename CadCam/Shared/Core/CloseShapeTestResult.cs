@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public List<List<IShapeParameter>> SelftIntersectingObjects
+        public List<List<IShapeParameter>>? SelftIntersectingObjects
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
