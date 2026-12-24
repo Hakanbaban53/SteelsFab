@@ -20,8 +20,8 @@ namespace SteelsCAM.Simulator.Core
 {
     internal sealed partial class App : Application
     {
-        private IClassicDesktopStyleApplicationLifetime desktop;
-        private SimulatorArguments startup;
+        private IClassicDesktopStyleApplicationLifetime desktop = null!;
+        private SimulatorArguments startup = null!;
 
         [STAThread]
         public static int Main(string[] args)
@@ -43,7 +43,7 @@ namespace SteelsCAM.Simulator.Core
                 }
                 return builder.StartWithClassicDesktopLifetime(args, ShutdownMode.OnExplicitShutdown);
             }
-            catch (Exception exception)
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
                 ExceptionHelper.LogError(exception);
                 return 1;
@@ -97,7 +97,7 @@ namespace SteelsCAM.Simulator.Core
                     ShowFilePicker();
                     return;
                 }
-                string path = arguments.JobPath;
+                string? path = arguments.JobPath;
                 if (!File.Exists(path) || (arguments.IsTemporaryJob && !ApplicationExtensions.IsTemporarySimulationJob(path)))
                 {
                     _ = DialogHelper.ShowMessage(null, LocalizedText.Get("Simulation.InvalidArguments"));
@@ -110,7 +110,7 @@ namespace SteelsCAM.Simulator.Core
                 desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
                 window.Show();
             }
-            catch (Exception exception)
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
                 ExceptionHelper.LogError(exception);
                 _ = DialogHelper.ShowMessage(null, LocalizedText.Get("Simulation.CannotOpenJob") + Environment.NewLine + exception.Message);
@@ -118,9 +118,9 @@ namespace SteelsCAM.Simulator.Core
             }
             finally
             {
-                if (arguments.IsTemporaryJob)
+                if (arguments is { IsTemporaryJob: true, JobPath: { } job })
                 {
-                    ApplicationExtensions.DeleteTemporarySimulationJob(arguments.JobPath);
+                    ApplicationExtensions.DeleteTemporarySimulationJob(job);
                 }
             }
         }
@@ -135,7 +135,7 @@ namespace SteelsCAM.Simulator.Core
             };
             picker.Closed += (_, _) =>
             {
-                string path = picker.SelectedFiles.Count == 0 ? null : picker.SelectedFiles[0];
+                string? path = picker.SelectedFiles.Count == 0 ? null : picker.SelectedFiles[0];
                 picker.Dispose();
                 if (path == null)
                 {

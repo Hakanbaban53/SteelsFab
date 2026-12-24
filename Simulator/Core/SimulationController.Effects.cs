@@ -13,7 +13,7 @@ namespace SteelsCAM.Simulator.Core
         private readonly LinesVisual3DEx processCore = new() { Color = SceneColor.FromRgb(255, 243, 221), Thickness = 1.6 };
         private readonly LinesVisual3DEx cutExitCore = new() { Color = SceneColor.FromRgb(255, 205, 114), Thickness = 2.1, IsVisible = false };
         private readonly LinesVisual3DEx cutExitSparks = new() { Color = SceneColor.FromRgb(237, 111, 36), Thickness = 1.1, IsDynamic = true, IsVisible = false };
-        private Vector3[] contactGlow;
+        private Vector3[] contactGlow = [];
         private Vector3 cutExitDirection;
         private long lastSparkFrame = -1;
         private Point? previousSparkPosition;
@@ -140,7 +140,7 @@ namespace SteelsCAM.Simulator.Core
                 return;
             }
 
-            Vector3 contact = new((float)exit.Value.X, (float)exit.Value.Y, (float)-SheetTopZ);
+            Vector3 contact = new((float)exit!.Value.X, (float)exit.Value.Y, (float)-SheetTopZ);
             cutExitCore.Offset = cutExitSparks.Offset = contact + (direction * (float)(.25 * UnitScale));
             if (direction != cutExitDirection)
             {

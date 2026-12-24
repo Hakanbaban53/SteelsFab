@@ -213,17 +213,18 @@ namespace SteelsCAM.Simulator.Core
                 }
 
                 started = true;
-                new Thread(Play) { IsBackground = true, Name = "Simulation audio" }.Start();
+                CancellationToken token = stop.Token;
+                new Thread(() => Play(token)) { IsBackground = true, Name = "Simulation audio" }.Start();
             }
         }
 
-        private void Play()
+        private void Play(CancellationToken token)
         {
             try
             {
                 using SimulationAudioOutput output = SimulationAudioOutput.Open();
                 short[] buffer = new short[SimulationAudioOutput.BlockSize];
-                while (!stop.IsCancellationRequested)
+                while (!token.IsCancellationRequested)
                 {
                     lock (gate)
                     {
@@ -237,14 +238,14 @@ namespace SteelsCAM.Simulator.Core
                             Array.Clear(buffer);
                         }
                     }
-                    output.Write(buffer, stop.Token);
+                    output.Write(buffer, token);
                 }
             }
             catch (Exception error) when (error is InvalidOperationException or DllNotFoundException or EntryPointNotFoundException)
             {
                 ExceptionHelper.LogError(error);
             }
-            catch (OperationCanceledException) when (stop.IsCancellationRequested)
+            catch (OperationCanceledException) when (token.IsCancellationRequested)
             {
             }
         }
@@ -253,8 +254,14 @@ namespace SteelsCAM.Simulator.Core
         {
             lock (gate)
             {
+                if (closed)
+                {
+                    return;
+                }
+
                 closed = true;
                 stop.Cancel();
+                stop.Dispose();
             }
         }
     }

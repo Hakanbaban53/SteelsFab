@@ -70,8 +70,8 @@ namespace SteelsCAM.Simulator.Core
     internal sealed class SimulationTimeline
     {
         internal List<TimelineStep> Steps { get; } = [];
-        internal TimeSpan[] ContourEntryTimes { get; private set; }
-        internal TimelineStep[][] MotionSteps { get; private set; }
+        internal TimeSpan[] ContourEntryTimes { get; private init; } = [];
+        internal TimelineStep?[][] MotionSteps { get; private init; } = [];
         internal TimeSpan Duration { get; private set; }
 
         internal static SimulationTimeline Build(IReadOnlyList<PlaybackContour> contours, UnitPoint homePosition,
@@ -80,7 +80,7 @@ namespace SteelsCAM.Simulator.Core
             SimulationTimeline result = new()
             {
                 ContourEntryTimes = new TimeSpan[contours.Count],
-                MotionSteps = new TimelineStep[contours.Count][]
+                MotionSteps = new TimelineStep?[contours.Count][]
             };
             if (contours.Count == 0)
             {
@@ -93,7 +93,7 @@ namespace SteelsCAM.Simulator.Core
             double feed = parameters.Speed;
             double cutDepth = parameters.CutDepth;
             double travelDepth = parameters.TravelDepth;
-            TimelineStep lastMotion = null;
+            TimelineStep? lastMotion = null;
             for (int contour = 0; contour <= contours.Count; contour++)
             {
                 bool home = contour == contours.Count;
@@ -106,7 +106,7 @@ namespace SteelsCAM.Simulator.Core
 
                 if (!useProgramTravel)
                 {
-                    TimelineStep lift = result.AddStep(contour, -1, line, cursor, cursor, cutDepth, travelDepth, parameters.Lift);
+                    TimelineStep? lift = result.AddStep(contour, -1, line, cursor, cursor, cutDepth, travelDepth, parameters.Lift);
                     if (lift != null && lastMotion != null)
                     {
                         lift.TiltFrom = lastMotion.TiltTo;
@@ -142,7 +142,7 @@ namespace SteelsCAM.Simulator.Core
                     AddProcess(PlaybackSound.Settling, TimeSpan.FromMilliseconds(laser ? 95 : 155));
                 }
 
-                result.MotionSteps[contour] = new TimelineStep[motions.Length];
+                result.MotionSteps[contour] = new TimelineStep?[motions.Length];
                 cursor = start;
                 double previousAzimuth = 0;
                 double azimuth = 0;
@@ -184,7 +184,7 @@ namespace SteelsCAM.Simulator.Core
                     cursor = motion.To;
                     double depth = motion.IsRapid ? travelDepth : cutDepth;
                     TimelineStep step = result.AddStep(contour, segment, line, motion.From, cursor, depth, depth, duration,
-                        motion.IsRapid ? PlaybackSound.Traverse : motion.IsCutting ? PlaybackSound.Cutting : PlaybackSound.Silent);
+                        motion.IsRapid ? PlaybackSound.Traverse : motion.IsCutting ? PlaybackSound.Cutting : PlaybackSound.Silent)!;
                     step.TiltFrom = step.TiltTo = tilt;
                     step.AzimuthFrom = motion.IsLine || tilt == 0 ? azimuth : previousAzimuth;
                     step.AzimuthTo = azimuth;
@@ -204,7 +204,7 @@ namespace SteelsCAM.Simulator.Core
                 if (cutting)
                 {
                     TimelineStep postflow = result.AddStep(contour, -1, line, cursor, cursor, cutDepth, cutDepth,
-                        TimeSpan.FromMilliseconds(laser ? 180 : 360), PlaybackSound.Postflow);
+                        TimeSpan.FromMilliseconds(laser ? 180 : 360), PlaybackSound.Postflow)!;
                     if (lastMotion != null)
                     {
                         postflow.TiltFrom = postflow.TiltTo = lastMotion.TiltTo;
@@ -249,7 +249,7 @@ namespace SteelsCAM.Simulator.Core
                 : TimeSpan.FromMinutes(minutes);
         }
 
-        private TimelineStep AddStep(int contour, int segment, int line, UnitPoint from, UnitPoint to,
+        private TimelineStep? AddStep(int contour, int segment, int line, UnitPoint from, UnitPoint to,
             double fromDepth, double toDepth, TimeSpan duration, PlaybackSound phase = PlaybackSound.Silent)
         {
             if (duration <= TimeSpan.Zero)

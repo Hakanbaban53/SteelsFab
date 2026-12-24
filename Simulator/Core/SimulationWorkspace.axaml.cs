@@ -1,3 +1,4 @@
+using SteelsCAM.Data;
 using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Globalization;
@@ -24,12 +25,12 @@ namespace SteelsCAM.Simulator.Core
         }
 
         internal bool IsCompact { get; private set; }
-        internal SimulationController Controller { get; private set; }
-        internal SimulationDocument Document { get; private set; }
-        internal event Action<bool> LayoutModeChanged;
+        internal SimulationController? Controller { get; set; }
+        internal SimulationDocument? Document { get; private set; }
+        internal event Action<bool>? LayoutModeChanged;
         private Func<string, string, Task>? shareDocument;
 
-        internal void SetShareHandler(Func<string, string, Task> handler)
+        internal void SetShareHandler(Func<string, string, Task>? handler)
         {
             shareDocument = handler;
             Header.ShareJob.IsVisible = handler != null && Document != null;
@@ -71,7 +72,7 @@ namespace SteelsCAM.Simulator.Core
             {
                 await shareDocument(Document.Name, Document.Contents).ConfigureAwait(true);
             }
-            catch (Exception error)
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
                 Header.JobError.Text = error.Message;
                 Header.JobError.IsVisible = true;

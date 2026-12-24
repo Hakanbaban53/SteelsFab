@@ -14,7 +14,7 @@ namespace SteelsCAM.Simulator.Core
 
         internal SimulationWindow(SimulationDocument document) : this()
         {
-            SimulationController simulation = new(Workspace, document);
+            SimulationController simulation = Workspace.Controller = new(Workspace, document);
             Opened += StartSimulation;
             Closed += (_, _) => simulation.Dispose();
             KeyDown += simulation.HandleKeyDown;

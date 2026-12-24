@@ -5,23 +5,36 @@ using System.Threading;
 
 namespace SteelsCAM.Simulator.Core
 {
-    internal abstract unsafe class SimulationAudioOutput : IDisposable
+    internal abstract unsafe partial class SimulationAudioOutput : IDisposable
     {
         internal const int BlockSize = SimulationSoundBank.SampleRate / 100;
         private const int BlockBytes = BlockSize * sizeof(short);
-        internal static Func<SimulationAudioOutput> AndroidOutputFactory { private get; set; }
+        internal static Func<SimulationAudioOutput>? AndroidOutputFactory { private get; set; }
 
         internal static SimulationAudioOutput Open()
         {
-            return OperatingSystem.IsWindows()
-                ? new WindowsOutput()
-                : OperatingSystem.IsMacOS()
-                ? new MacOutput()
-                : OperatingSystem.IsAndroid() && AndroidOutputFactory is { } open
-                ? open()
-                : OperatingSystem.IsLinux()
-                ? (SimulationAudioOutput)new PulseOutput()
-                : throw new InvalidOperationException("Simulation audio is unavailable on this platform.");
+            if (OperatingSystem.IsWindows())
+            {
+                return new WindowsOutput();
+            }
+
+            if (OperatingSystem.IsMacOS())
+            {
+                return new MacOutput();
+            }
+
+            if (OperatingSystem.IsAndroid() && AndroidOutputFactory is { } open)
+            {
+                return open();
+            }
+
+            if (OperatingSystem.IsLinux())
+            {
+                return new PulseOutput();
+            }
+
+            const string unavailable = "Simulation audio is unavailable on this platform.";
+            throw new InvalidOperationException(unavailable);
         }
 
         internal abstract void Write(ReadOnlySpan<short> samples, CancellationToken stop);
@@ -41,7 +54,7 @@ namespace SteelsCAM.Simulator.Core
             _ = ready.WaitOne(25);
         }
 
-        private sealed class WindowsOutput : SimulationAudioOutput
+        private sealed partial class WindowsOutput : SimulationAudioOutput
         {
             private const uint Done = 1;
             private const uint Prepared = 2;
@@ -96,6 +109,18 @@ namespace SteelsCAM.Simulator.Core
 
             public override void Dispose()
             {
+                Release();
+                ready.Dispose();
+                GC.SuppressFinalize(this);
+            }
+
+            ~WindowsOutput()
+            {
+                Release();
+            }
+
+            private void Release()
+            {
                 if (device != 0)
                 {
                     _ = waveOutReset(device);
@@ -122,8 +147,6 @@ namespace SteelsCAM.Simulator.Core
                 {
                     _ = waveOutClose(device);
                 }
-
-                ready.Dispose();
             }
 
             [StructLayout(LayoutKind.Sequential, Pack = 2)]
@@ -144,15 +167,27 @@ namespace SteelsCAM.Simulator.Core
                 public nint Next, Reserved;
             }
 
-            [DllImport("winmm.dll")] private static extern int waveOutOpen(out nint device, uint id, in WaveFormat format, nint callback, nint instance, uint flags);
-            [DllImport("winmm.dll")] private static extern int waveOutPrepareHeader(nint device, Header* header, uint size);
-            [DllImport("winmm.dll")] private static extern int waveOutUnprepareHeader(nint device, Header* header, uint size);
-            [DllImport("winmm.dll")] private static extern int waveOutWrite(nint device, Header* header, uint size);
-            [DllImport("winmm.dll")] private static extern int waveOutReset(nint device);
-            [DllImport("winmm.dll")] private static extern int waveOutClose(nint device);
+            [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+            [LibraryImport("winmm.dll")]
+            private static partial int waveOutOpen(out nint device, uint id, in WaveFormat format, nint callback, nint instance, uint flags);
+            [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+            [LibraryImport("winmm.dll")]
+            private static partial int waveOutPrepareHeader(nint device, Header* header, uint size);
+            [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+            [LibraryImport("winmm.dll")]
+            private static partial int waveOutUnprepareHeader(nint device, Header* header, uint size);
+            [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+            [LibraryImport("winmm.dll")]
+            private static partial int waveOutWrite(nint device, Header* header, uint size);
+            [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+            [LibraryImport("winmm.dll")]
+            private static partial int waveOutReset(nint device);
+            [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+            [LibraryImport("winmm.dll")]
+            private static partial int waveOutClose(nint device);
         }
 
-        private sealed class PulseOutput : SimulationAudioOutput
+        private sealed partial class PulseOutput : SimulationAudioOutput
         {
             private const string Library = "libpulse-simple.so.0";
             private readonly nint stream;
@@ -199,15 +234,20 @@ namespace SteelsCAM.Simulator.Core
                 public uint Maximum, Length, Prebuffer, Minimum, FragmentSize;
             }
 
-            [DllImport(Library, CharSet = CharSet.Unicode)]
-            private static extern nint pa_simple_new(nint server, string client, int direction, nint device, string stream,
+            [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
+            [LibraryImport(Library, StringMarshalling = StringMarshalling.Utf8)]
+            private static partial nint pa_simple_new(nint server, string client, int direction, nint device, string stream,
                 in SampleSpec format, nint channelMap, in BufferAttributes attributes, out int error);
 
-            [DllImport(Library)] private static extern int pa_simple_write(nint stream, short* data, nuint bytes, out int error);
-            [DllImport(Library)] private static extern void pa_simple_free(nint stream);
+            [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
+            [LibraryImport(Library)]
+            private static partial int pa_simple_write(nint stream, short* data, nuint bytes, out int error);
+            [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
+            [LibraryImport(Library)]
+            private static partial void pa_simple_free(nint stream);
         }
 
-        private sealed class MacOutput : SimulationAudioOutput
+        private sealed partial class MacOutput : SimulationAudioOutput
         {
             private const string Library = "/System/Library/Frameworks/AudioToolbox.framework/AudioToolbox";
             private readonly ConcurrentQueue<nint> buffers = new();
@@ -298,14 +338,18 @@ namespace SteelsCAM.Simulator.Core
                 public uint Size;
             }
 
-            [DllImport(Library)]
-            private static extern int AudioQueueNewOutput(in StreamFormat format, OutputCallback callback, nint user,
+            [LibraryImport(Library)]
+            private static partial int AudioQueueNewOutput(in StreamFormat format, OutputCallback callback, nint user,
                 nint runLoop, nint mode, uint flags, out nint queue);
 
-            [DllImport(Library)] private static extern int AudioQueueAllocateBuffer(nint queue, uint bytes, out nint buffer);
-            [DllImport(Library)] private static extern int AudioQueueEnqueueBuffer(nint queue, nint buffer, uint count, nint packets);
-            [DllImport(Library)] private static extern int AudioQueueStart(nint queue, nint time);
-            [DllImport(Library)] private static extern int AudioQueueDispose(nint queue, [MarshalAs(UnmanagedType.I1)] bool immediate);
+            [LibraryImport(Library)]
+            private static partial int AudioQueueAllocateBuffer(nint queue, uint bytes, out nint buffer);
+            [LibraryImport(Library)]
+            private static partial int AudioQueueEnqueueBuffer(nint queue, nint buffer, uint count, nint packets);
+            [LibraryImport(Library)]
+            private static partial int AudioQueueStart(nint queue, nint time);
+            [LibraryImport(Library)]
+            private static partial int AudioQueueDispose(nint queue, [MarshalAs(UnmanagedType.I1)] bool immediate);
         }
     }
 }

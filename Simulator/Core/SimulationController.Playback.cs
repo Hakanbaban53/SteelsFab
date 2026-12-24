@@ -21,16 +21,16 @@ namespace SteelsCAM.Simulator.Core
 
         private int PlaybackLine { get; set; }
         private PlaybackSound CurrentProcess { get; set; }
-        private UnitPoint[][][] tracePoints;
-        private StreamGeometry[][] torchPaths;
+        private UnitPoint[][][] tracePoints = [];
+        private StreamGeometry[][] torchPaths = [];
         private ArrayBufferWriter<SceneMeshInstance> completedMeshes = new();
         private readonly List<int> completedMeshEnds = [0];
         private ReadOnlyMemory<SceneMeshInstance> contourMeshes;
         private bool contourMeshesChanged;
-        private TraceMesh[][][] traceBlocks;
-        private SceneMesh[] piercings;
+        private TraceMesh[][][] traceBlocks = [];
+        private SceneMesh[] piercings = [];
         private SimulationContourMeshPrefix activeContourPrefix = new();
-        private TimelineStep contourStep;
+        private TimelineStep? contourStep;
         private TraceMesh[] contourTail = [];
         private readonly List<SceneMesh> activeMotionBlocks = [];
         private int activeMotionBlockCount;
@@ -42,14 +42,14 @@ namespace SteelsCAM.Simulator.Core
 
         private void SynchronizeAudio()
         {
-            audioMixer.SetPlaying(playbackState == PlaybackState.Playing && playbackControls.btnMute.IsChecked != true);
+            audioMixer.SetPlaying(playbackState == PlaybackState.Playing && PlaybackControls.btnMute.IsChecked != true);
         }
 
         private void SetPlaybackState(PlaybackState state)
         {
             playbackState = state;
-            playbackControls.btnPlayPause.Classes.Set("playing", state == PlaybackState.Playing);
-            playbackControls.btnPlayPause.Content = workspace.Resources[state switch
+            PlaybackControls.btnPlayPause.Classes.Set("playing", state == PlaybackState.Playing);
+            PlaybackControls.btnPlayPause.Content = workspace.Resources[state switch
             {
                 PlaybackState.Playing => "Pause",
                 PlaybackState.Paused => "Resume",
@@ -155,12 +155,12 @@ namespace SteelsCAM.Simulator.Core
             torchPosition = new Point(point.X, point.Y);
             if (previous.X != torchPosition.X)
             {
-                class59_0.SetTorchX(torchPosition.X);
+                torchRig.SetTorchX(torchPosition.X);
             }
 
             if (previous.Y != torchPosition.Y)
             {
-                class59_0.SetTorchY(torchPosition.Y);
+                torchRig.SetTorchY(torchPosition.Y);
             }
         }
 
@@ -172,7 +172,7 @@ namespace SteelsCAM.Simulator.Core
             }
 
             torchDepth = depth;
-            class59_0.SetTorchDepth(depth);
+            torchRig.SetTorchDepth(depth);
         }
 
         private UnitPoint HomePosition => document.Home;
@@ -326,15 +326,15 @@ namespace SteelsCAM.Simulator.Core
             lights.Clear();
             strokes.Clear();
             viewPort.AmbientLight = SimulationTorch.Model.Ambient;
-            if (class59_0 != null)
+            if (torchRig != null)
             {
-                (double X, double Y, double Z) = class59_0.TorchOffset;
+                (double X, double Y, double Z) = torchRig.TorchOffset;
                 Avalonia.Vector offset = SimulationTorch.BodyOffsetAtContact(Z - SheetTopZ, TorchScale, TorchZAxisRotationAngle, Torch1RotationAngle);
                 Vector3 position = new((float)(X + offset.X), (float)(Y + offset.Y), (float)Z);
                 SimulationTorch.Model.AddToScene(meshes, lights, position,
                     TorchScale, TorchZAxisRotationAngle, Torch1RotationAngle, HasVisibleBeam, SheetTopZ, TorchBeamDiameter);
             }
-            if (class59_0?.SheetMesh is { } sheet)
+            if (torchRig?.SheetMesh is { } sheet)
             {
                 meshes.Add(new SceneMeshInstance(sheet, Matrix4x4.Identity, scenePalette.Sheet, null));
             }
@@ -347,7 +347,7 @@ namespace SteelsCAM.Simulator.Core
                 PlannedTrace.AddStroke(strokes);
                 sheetOutline.AddStroke(strokes);
             }
-            simulationViewport.PlannedTraceLegend.IsVisible = showSheetDrawing && PlannedTrace.IsVisible;
+            ViewportView.PlannedTraceLegend.IsVisible = showSheetDrawing && PlannedTrace.IsVisible;
             processSparks.AddStroke(strokes);
             processCore.AddStroke(strokes);
             cutExitCore.AddStroke(strokes);

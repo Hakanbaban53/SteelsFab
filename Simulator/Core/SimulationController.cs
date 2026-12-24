@@ -3,6 +3,7 @@ using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System;
+using System.Globalization;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -29,7 +30,7 @@ namespace SteelsCAM.Simulator.Core
 
         private enum PlaybackState { Ready, Playing, Paused }
 
-        private Class59 class59_0;
+        private TorchRig torchRig = null!;
 
         private double double_12;
 
@@ -91,7 +92,7 @@ namespace SteelsCAM.Simulator.Core
                 }
 
                 torchAzimuth = value;
-                inspector.txtZRotation.Text = value.ToString();
+                Inspector.txtZRotation.Text = value.ToString(CultureInfo.CurrentCulture);
             }
         }
 
@@ -106,27 +107,27 @@ namespace SteelsCAM.Simulator.Core
                 }
 
                 torchTilt = value;
-                inspector.txtXRotation.Text = value.ToString();
+                Inspector.txtXRotation.Text = value.ToString(CultureInfo.CurrentCulture);
             }
         }
 
         private void ViewportCameraChanged(object? sender, EventArgs e)
         {
-            class59_0?.method_9(viewPort.Pose);
+            torchRig?.CaptureCameraOffset(viewPort.Pose);
             RequestSceneFrame();
         }
 
-        private void method_4()
+        private void FitToSheet()
         {
             viewPort.ZoomExtents();
-            bool flag = method_5();
+            bool flag = SheetExceedsViewport();
             double num = 0.05;
             if (!flag)
             {
                 for (int attempt = 0; attempt < 48 && !flag; attempt++)
                 {
                     viewPort.Zoom(0.0 - num);
-                    if (flag = method_5())
+                    if (flag = SheetExceedsViewport())
                     {
                         viewPort.Zoom(num);
                     }
@@ -136,14 +137,14 @@ namespace SteelsCAM.Simulator.Core
             for (int attempt = 0; attempt < 48 && flag; attempt++)
             {
                 viewPort.Zoom(num);
-                if (!(flag = method_5()))
+                if (!(flag = SheetExceedsViewport()))
                 {
                     viewPort.Zoom(0.0 - num);
                 }
             }
         }
 
-        private bool method_5()
+        private bool SheetExceedsViewport()
         {
             Rect rect = Get2DBoundingBox();
             Rect rect2 = new(viewPort.ViewSize);
@@ -171,7 +172,7 @@ namespace SteelsCAM.Simulator.Core
         private Rect Get2DBoundingBox()
         {
             ViewportProjection projection = viewPort.Pose.Projection(viewPort.ViewSize);
-            if (!projection.IsValid || class59_0?.SheetMesh is not { } sheet)
+            if (!projection.IsValid || torchRig?.SheetMesh is not { } sheet)
             {
                 return default;
             }
@@ -224,10 +225,10 @@ namespace SteelsCAM.Simulator.Core
         private bool IsSceneVisible => !sceneClosed && workspace.IsEffectivelyVisible
             && TopLevel.GetTopLevel(workspace) is { } topLevel && topLevel is not Window { WindowState: WindowState.Minimized };
 
-        private void method_6(double double_31, double double_32, EssiHeaderDetail? essiHeaderDetail_1)
+        private void CreateTorchRig(double double_31, double double_32, EssiHeaderDetail? essiHeaderDetail_1)
         {
             double_12 = essiHeaderDetail_1?.MaterialThickness ?? (10.0 * UnitScale);
-            class59_0 = new Class59(viewPort, double_31, double_32, double_12, unitPoint_0, configuration_0);
+            torchRig = new TorchRig(viewPort, double_31, double_32, double_12, unitPoint_0, configuration_0);
         }
 
         private readonly SceneSurface viewPort = new();
@@ -302,18 +303,18 @@ namespace SteelsCAM.Simulator.Core
             }
 
             double_26 = double_25;
-            method_76(configuration_0);
+            UpdateDefaultKerf(configuration_0);
             if (MachineCodePreview.DataContext is SimulationMachineCodePreviewViewModel preview)
             {
                 preview.Load(document.Name, document.Lines);
             }
 
             MachineCodePreview.CurrentLineIndex = 0;
-            method_6(rectangleF_0.Width, rectangleF_0.Height, essiHeaderDetail_0);
+            CreateTorchRig(rectangleF_0.Width, rectangleF_0.Height, essiHeaderDetail_0);
             torchPosition = new Point(0, rectangleF_0.Height);
         }
 
-        private void method_63()
+        private void InitializeSmoothness()
         {
             Dictionary<double, string> dictionary = new()
             {
@@ -324,13 +325,13 @@ namespace SteelsCAM.Simulator.Core
                 { 3.5, "25%" },
                 { 5.0, "10%" }
             };
-            inspector.cmbSmoothnessFactor.ItemsSource = dictionary.Select(option =>
+            Inspector.cmbSmoothnessFactor.ItemsSource = dictionary.Select(option =>
                 new ComboBoxItem { Content = option.Value, Tag = option.Key }).ToArray();
-            inspector.cmbSmoothnessFactor.SelectedIndex = 1;
+            Inspector.cmbSmoothnessFactor.SelectedIndex = 1;
             double_20 = 1.0;
         }
 
-        private void btnPlayPause_Click()
+        private void TogglePlayPause()
         {
             if (timeline.Count == 0 || changingProgressWithPointer)
             {
@@ -351,7 +352,7 @@ namespace SteelsCAM.Simulator.Core
             }
         }
 
-        private void btnStop_Click()
+        private void StopPlayback()
         {
             if (tracePoints != null)
             {
@@ -369,19 +370,19 @@ namespace SteelsCAM.Simulator.Core
             UpdatePlaybackPosition();
         }
 
-        private void btnFitToScreen_Click()
+        private void FitToScreen()
         {
-            method_75();
+            RefitScene();
         }
 
         private void InitializeScene()
         {
-            if (class59_0 == null)
+            if (torchRig == null)
             {
                 return;
             }
-            method_80();
-            class59_0.method_0(() =>
+            LoadMaterialSettings();
+            torchRig.Initialize(() =>
             {
                 UpdateSceneMeshes();
                 viewPort.ZoomExtents();
@@ -393,63 +394,63 @@ namespace SteelsCAM.Simulator.Core
             Vector3 upperRight = new(lowerRight.X, (float)bounds.Bottom, lowerLeft.Z);
             Vector3 upperLeft = new(lowerLeft.X, upperRight.Y, lowerLeft.Z);
             sheetOutline.Points = [lowerLeft, lowerRight, lowerRight, upperRight, upperRight, upperLeft, upperLeft, lowerLeft];
-            class59_0.Double_1 = double_14;
-            class59_0.Double_2 = double_13;
+            torchRig.CutHeight = double_14;
+            torchRig.TravelHeight = double_13;
             Configuration configuration = configuration_0;
-            playbackControls.btnMute.IsChecked = preferences.IsMute;
+            PlaybackControls.btnMute.IsChecked = preferences.IsMute;
             UpdateAudioVolume();
             if (essiHeaderDetail_0 != null)
             {
-                simulationHeader.txtMetarialType.Text = string.IsNullOrWhiteSpace(essiHeaderDetail_0.MaterialName) ? "—" : essiHeaderDetail_0.MaterialName;
-                simulationHeader.txtAmperage.Text = string.IsNullOrWhiteSpace(essiHeaderDetail_0.MaterialType) ? "—" : essiHeaderDetail_0.MaterialType;
+                HeaderView.txtMetarialType.Text = string.IsNullOrWhiteSpace(essiHeaderDetail_0.MaterialName) ? "—" : essiHeaderDetail_0.MaterialName;
+                HeaderView.txtAmperage.Text = string.IsNullOrWhiteSpace(essiHeaderDetail_0.MaterialType) ? "—" : essiHeaderDetail_0.MaterialType;
                 if (essiHeaderDetail_0.SheetWidth.HasValue && essiHeaderDetail_0.SheetHeight.HasValue)
                 {
                     double width = essiHeaderDetail_0.SheetWidth.Value;
                     double height = essiHeaderDetail_0.SheetHeight.Value;
-                    simulationHeader.txtSheetSize.Text = $"{width:0.##} × {height:0.##} {configuration.SimulationMeasurementUnit}";
-                    ToolTip.SetTip(simulationHeader.txtSheetSize, $"{FormatAlternateUnit(width)} × {FormatAlternateUnit(height, includeUnit: true)}");
+                    HeaderView.txtSheetSize.Text = $"{width:0.##} × {height:0.##} {configuration.SimulationMeasurementUnit}";
+                    ToolTip.SetTip(HeaderView.txtSheetSize, $"{FormatAlternateUnit(width)} × {FormatAlternateUnit(height, includeUnit: true)}");
                 }
                 double num = essiHeaderDetail_0.MaterialThickness.GetValueOrDefault();
                 if (essiHeaderDetail_0.MaterialThickness.HasValue)
                 {
-                    simulationHeader.txtSheetThicness.Text = $"{num:0.###} {configuration.SimulationMeasurementUnit}";
-                    ToolTip.SetTip(simulationHeader.txtSheetThicness, FormatAlternateUnit(num, includeUnit: true));
+                    HeaderView.txtSheetThicness.Text = $"{num:0.###} {configuration.SimulationMeasurementUnit}";
+                    ToolTip.SetTip(HeaderView.txtSheetThicness, FormatAlternateUnit(num, includeUnit: true));
                 }
                 unitPoint_0 = essiHeaderDetail_0.OriginPoint;
             }
             InitializeProcessEffects();
-            simulationHeader.SheetMetadata.IsVisible = essiHeaderDetail_0?.SheetWidth.HasValue == true && essiHeaderDetail_0.SheetHeight.HasValue;
-            simulationHeader.ThicknessMetadata.IsVisible = essiHeaderDetail_0?.MaterialThickness.HasValue == true;
-            simulationHeader.MaterialMetadata.IsVisible = !string.IsNullOrWhiteSpace(essiHeaderDetail_0?.MaterialName);
-            simulationHeader.CurrentMetadata.IsVisible = !string.IsNullOrWhiteSpace(essiHeaderDetail_0?.MaterialType);
-            simulationHeader.HeaderMetadata.IsVisible = simulationHeader.HeaderMetadata.Children.Any(item => item.IsVisible);
+            HeaderView.SheetMetadata.IsVisible = essiHeaderDetail_0?.SheetWidth.HasValue == true && essiHeaderDetail_0.SheetHeight.HasValue;
+            HeaderView.ThicknessMetadata.IsVisible = essiHeaderDetail_0?.MaterialThickness.HasValue == true;
+            HeaderView.MaterialMetadata.IsVisible = !string.IsNullOrWhiteSpace(essiHeaderDetail_0?.MaterialName);
+            HeaderView.CurrentMetadata.IsVisible = !string.IsNullOrWhiteSpace(essiHeaderDetail_0?.MaterialType);
+            HeaderView.HeaderMetadata.IsVisible = HeaderView.HeaderMetadata.Children.Any(item => item.IsVisible);
             viewPort.SizeChanged += (_, _) =>
             {
-                method_75();
+                RefitScene();
                 RequestSceneFrame();
             };
-            method_72(configuration);
-            method_63();
-            class59_0.method_6(class59_0.method_7());
+            InitializeKerfOptions(configuration);
+            InitializeSmoothness();
+            torchRig.SetHome(torchRig.StartPosition());
             InitializeWorkspace();
         }
 
-        private void method_72(Configuration configuration_1)
+        private void InitializeKerfOptions(Configuration configuration_1)
         {
-            List<string> options = [workspace.Resources["Real"].ToString()];
+            List<string> options = [workspace.Resources["Real"]!.ToString()!];
             CommonEnums.EMeasurementUnit measurementUnit = configuration_1.SimulationMeasurementUnit;
             for (int i = 1; i < 6; i++)
             {
-                options.Add(ShapeHelper.GetConvertedSimulationKerf(i, measurementUnit).ToString());
+                options.Add(ShapeHelper.GetConvertedSimulationKerf(i, measurementUnit).ToString(CultureInfo.CurrentCulture));
             }
-            inspector.cmbSimulationKurf.ItemsSource = options;
-            inspector.cmbSimulationKurf.SelectedIndex = 0;
-            method_73(configuration_1);
+            Inspector.cmbSimulationKurf.ItemsSource = options;
+            Inspector.cmbSimulationKurf.SelectedIndex = 0;
+            SelectKerfOption(configuration_1);
         }
 
-        private void method_73(Configuration configuration_1)
+        private void SelectKerfOption(Configuration configuration_1)
         {
-            ComboBox cmbSimulationKurf = inspector.cmbSimulationKurf;
+            ComboBox cmbSimulationKurf = Inspector.cmbSimulationKurf;
             if (configuration_1.SimulationKerf < 0.0)
             {
                 cmbSimulationKurf.SelectedIndex = configuration_1.IsLaserMachine ? 3 : 0;
@@ -461,7 +462,7 @@ namespace SteelsCAM.Simulator.Core
             }
             foreach (string item in cmbSimulationKurf.Items.Cast<string>())
             {
-                if (item == configuration_1.SimulationKerf.ToString())
+                if (item == configuration_1.SimulationKerf.ToString(CultureInfo.CurrentCulture))
                 {
                     cmbSimulationKurf.SelectedItem = item;
                     break;
@@ -469,15 +470,15 @@ namespace SteelsCAM.Simulator.Core
             }
         }
 
-        private void method_75()
+        private void RefitScene()
         {
-            if (class59_0 != null && viewPort.ViewSize.Width > 30 && viewPort.ViewSize.Height > 30)
+            if (torchRig != null && viewPort.ViewSize.Width > 30 && viewPort.ViewSize.Height > 30)
             {
-                method_4();
+                FitToSheet();
             }
         }
 
-        private static void method_76(Configuration configuration_1)
+        private static void UpdateDefaultKerf(Configuration configuration_1)
         {
             if (configuration_1.IsLaserMachine && configuration_1.SimulationKerf < 0.0)
             {
@@ -495,22 +496,22 @@ namespace SteelsCAM.Simulator.Core
                 Button or Avalonia.Controls.Primitives.SelectingItemsControl or ListBoxItem or
                 DataGrid or DataGridCell or DataGridRow or TextBox or Slider))
             {
-                btnPlayPause_Click();
+                TogglePlayPause();
                 e.Handled = true;
             }
         }
 
-        private void btnMute_Unchecked()
+        private void ApplyMute()
         {
             SynchronizeAudio();
-            preferences.IsMute = playbackControls.btnMute.IsChecked == true;
+            preferences.IsMute = PlaybackControls.btnMute.IsChecked == true;
             preferences.Save(configuration_0.IsMute);
         }
 
-        private static double smethod_24(string string_1)
+        private static double DefaultPierceSeconds(string string_1)
         {
             double result = 0.0;
-            switch (string_1.Trim().ToUpper(System.Globalization.CultureInfo.CurrentCulture))
+            switch (string_1.Trim().ToUpper(CultureInfo.CurrentCulture))
             {
                 case "PLASMA":
                 case "PLASMA 400AMP":
@@ -525,11 +526,13 @@ namespace SteelsCAM.Simulator.Core
                 case "FIB3000":
                     result = 0.1;
                     break;
+                default:
+                    break;
             }
             return result;
         }
 
-        private void method_80()
+        private void LoadMaterialSettings()
         {
             Configuration configuration = configuration_0;
             double unitScale = configuration.SimulationMeasurementUnit == CommonEnums.EMeasurementUnit.INCH ? 1.0 / 25.4 : 1.0;
@@ -551,7 +554,7 @@ namespace SteelsCAM.Simulator.Core
             if (dataSet3 != null && dataSet3.Tables.Count != 0)
             {
                 DataSet dataSet4 = MachineMaster.FetchByMachineID(configuration.MachineId);
-                string string_ = dataSet4.Tables[0].Rows[0]["MachineType"].ToString();
+                string string_ = dataSet4.Tables[0].Rows[0]["MachineType"].ToString()!;
                 DataRow dataRow = dataSet3.Tables[0].Rows[0];
                 double cuttingSpeed = dataRow["CuttingSpeed"].ToString().ConvertToDoubleSafe();
                 if (cuttingSpeed > 0)
@@ -560,7 +563,7 @@ namespace SteelsCAM.Simulator.Core
                 }
 
                 double piercingSeconds = dataRow["PeircingTime"].ToString().ConvertToDoubleSafe();
-                double_17 = piercingSeconds > 0 ? piercingSeconds : smethod_24(string_);
+                double_17 = piercingSeconds > 0 ? piercingSeconds : DefaultPierceSeconds(string_);
                 double num2 = dataRow["Thickness"].ToString().ConvertToDoubleSafe();
                 double_13 = dataRow["TorchPiercingHeight"].ToString().ConvertToDoubleSafe();
                 double_14 = dataRow["TorchCuttingHeight"].ToString().ConvertToDoubleSafe();
@@ -569,18 +572,18 @@ namespace SteelsCAM.Simulator.Core
                 {
                     double_14 = num3 + (num2 / 2.0);
                 }
-                class59_0.Double_1 = double_14;
-                class59_0.Double_2 = double_13;
+                torchRig.CutHeight = double_14;
+                torchRig.TravelHeight = double_13;
                 ConfigurePreviewCuttingSpeed();
-                method_76(configuration);
+                UpdateDefaultKerf(configuration);
             }
         }
 
         private void ConfigurePreviewCuttingSpeed()
         {
             previewCuttingSpeed = double_16;
-            inspector.txtCurrentCuttingSpeed.Text = previewCuttingSpeed.ToString();
-            inspector.lblUnit.Content = workspace.Resources[configuration_0.SimulationMeasurementUnit == CommonEnums.EMeasurementUnit.MM
+            Inspector.txtCurrentCuttingSpeed.Text = previewCuttingSpeed.ToString(CultureInfo.CurrentCulture);
+            Inspector.lblUnit.Content = workspace.Resources[configuration_0.SimulationMeasurementUnit == CommonEnums.EMeasurementUnit.MM
                 ? "SimMillimetresPerMinute" : "SimInchesPerMinute"];
         }
 
@@ -592,19 +595,19 @@ namespace SteelsCAM.Simulator.Core
             }
             else
             {
-                inspector.txtCurrentCuttingSpeed.Text = previewCuttingSpeed.ToString();
+                Inspector.txtCurrentCuttingSpeed.Text = previewCuttingSpeed.ToString(CultureInfo.CurrentCulture);
             }
         }
 
         private void ApplyPreviewCuttingSpeed()
         {
-            if (double.TryParse(inspector.txtCurrentCuttingSpeed.Text, out double speed) && !double.IsInfinity(speed)
+            if (double.TryParse(Inspector.txtCurrentCuttingSpeed.Text, out double speed) && !double.IsInfinity(speed)
                 && speed >= double_16 && speed != previewCuttingSpeed)
             {
                 previewCuttingSpeed = speed;
                 UpdatePlaybackSpeed();
             }
-            inspector.txtCurrentCuttingSpeed.Text = previewCuttingSpeed.ToString();
+            Inspector.txtCurrentCuttingSpeed.Text = previewCuttingSpeed.ToString(CultureInfo.CurrentCulture);
         }
 
         private void UpdatePlaybackSpeed()
@@ -614,25 +617,25 @@ namespace SteelsCAM.Simulator.Core
 
         private void UpdateAudioVolume()
         {
-            audioMixer.Volume = inspector.sliderVolume.Value / 100.0;
+            audioMixer.Volume = Inspector.sliderVolume.Value / 100.0;
         }
 
-        private void btnChangeTorchRotation_Click()
+        private void ApplyTorchRotation()
         {
-            string xRotation = inspector.txtXRotation.Text;
-            string zRotation = inspector.txtZRotation.Text;
-            torchTilt = double.Parse(string.IsNullOrWhiteSpace(xRotation) ? "0" : xRotation);
-            torchAzimuth = double.Parse(string.IsNullOrWhiteSpace(zRotation) ? "0" : zRotation);
+            string? xRotation = Inspector.txtXRotation.Text;
+            string? zRotation = Inspector.txtZRotation.Text;
+            torchTilt = double.Parse(string.IsNullOrWhiteSpace(xRotation) ? "0" : xRotation, CultureInfo.CurrentCulture);
+            torchAzimuth = double.Parse(string.IsNullOrWhiteSpace(zRotation) ? "0" : zRotation, CultureInfo.CurrentCulture);
             DrawProcessEffects(new UnitPoint(torchPosition.X, torchPosition.Y), CurrentPlaybackTime);
             RequestSceneFrame();
         }
 
-        private void btnApplyKerf_Click()
+        private void ApplyKerf()
         {
             double simulationKerf = configuration_0.SimulationKerf;
             bool simulationKerfIsReal = configuration_0.SimulationKerfIsReal;
             bool flag = false;
-            if (inspector.cmbSmoothnessFactor.SelectedItem is ComboBoxItem { Tag: double num })
+            if (Inspector.cmbSmoothnessFactor.SelectedItem is ComboBoxItem { Tag: double num })
             {
                 if (num != double_20)
                 {
@@ -642,7 +645,7 @@ namespace SteelsCAM.Simulator.Core
             }
 
             double num2 = configuration_0.SimulationCuttingOffset;
-            if (inspector.cmbSimulationKurf.SelectedItem is not string kerfOption)
+            if (Inspector.cmbSimulationKurf.SelectedItem is not string kerfOption)
             {
                 return;
             }
@@ -656,13 +659,13 @@ namespace SteelsCAM.Simulator.Core
                     num2 = UnitScale;
                 }
                 double_25 = num2;
-                btnStop_Click();
+                StopPlayback();
                 double_26 = num2;
-                method_76(configuration_0);
+                UpdateDefaultKerf(configuration_0);
                 BuildPlaybackGeometry();
                 RebuildPlannedTrace();
                 BuildTimeline();
-                playbackControls.PlaybackProgress.Maximum = Math.Max(1, jobDuration.TotalSeconds);
+                PlaybackControls.PlaybackProgress.Maximum = Math.Max(1, jobDuration.TotalSeconds);
                 UpdatePlaybackPosition();
             }
         }

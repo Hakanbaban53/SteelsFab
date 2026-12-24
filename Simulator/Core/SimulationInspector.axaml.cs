@@ -18,9 +18,9 @@ namespace SteelsCAM.Simulator.Core
             txtCurrentCuttingSpeed.AddHandler(TextInputEvent, CuttingSpeed_TextInput, RoutingStrategies.Tunnel);
         }
 
-        internal event Action<SimulationContour> ContourRequested;
+        internal event Action<SimulationContour>? ContourRequested;
 
-        private void CommandView_Checked(object sender, RoutedEventArgs e)
+        private void CommandView_Checked(object? sender, RoutedEventArgs e)
         {
             bool showLines = RawCommandView.IsChecked == true;
             ContourList.IsVisible = !showLines;
@@ -35,7 +35,7 @@ namespace SteelsCAM.Simulator.Core
             }
         }
 
-        private void ContourItem_Click(object sender, PointerReleasedEventArgs e)
+        private void ContourItem_Click(object? sender, PointerReleasedEventArgs e)
         {
             if (e.InitialPressMouseButton == MouseButton.Left && e.Source is Control source &&
                 (source as ListBoxItem ?? source.FindAncestorOfType<ListBoxItem>())?.Content is SimulationContour contour)
@@ -44,7 +44,7 @@ namespace SteelsCAM.Simulator.Core
             }
         }
 
-        private void ContourList_KeyDown(object sender, KeyEventArgs e)
+        private void ContourList_KeyDown(object? sender, KeyEventArgs e)
         {
             if (e.Key == Key.Enter && ContourList.SelectedItem is SimulationContour contour)
             {
@@ -53,7 +53,7 @@ namespace SteelsCAM.Simulator.Core
             }
         }
 
-        private void CuttingSpeed_TextInput(object sender, TextInputEventArgs e)
+        private void CuttingSpeed_TextInput(object? sender, TextInputEventArgs e)
         {
             if (string.IsNullOrEmpty(e.Text))
             {
@@ -73,9 +73,9 @@ namespace SteelsCAM.Simulator.Core
 
     internal sealed class SimulationContour
     {
-        public string Number { get; init; }
-        public string Title { get; init; }
-        public string Lines { get; init; }
+        public required string Number { get; init; }
+        public required string Title { get; init; }
+        public required string Lines { get; init; }
         public int Index { get; init; }
     }
 }

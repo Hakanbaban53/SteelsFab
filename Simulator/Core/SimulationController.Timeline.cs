@@ -10,20 +10,20 @@ namespace SteelsCAM.Simulator.Core
     internal sealed partial class SimulationController
     {
         private readonly List<TimelineStep> timeline = [];
-        private TimeSpan[] contourEntryTimes;
-        private TimelineStep[][] motionSteps;
+        private TimeSpan[] contourEntryTimes = [];
+        private TimelineStep?[][] motionSteps = [];
         private TimeSpan jobDuration;
-        private TimelineStep renderedStep;
-        private SceneMesh activeTrace;
+        private TimelineStep? renderedStep;
+        private SceneMesh? activeTrace;
         private CommonEnums.EOperationMode? activeTraceOperation;
-        private StreamGeometry activePath;
+        private StreamGeometry? activePath;
 
         private TimeSpan CurrentPlaybackTime => workspaceCompleted ? jobDuration : playbackClock.Position;
 
         private void BuildTimeline()
         {
             PlaybackParameters parameters = new(double_16, double_18, double_19, configuration_0.IsLaserMachine,
-                double_17, class59_0.Double_1, class59_0.Double_2, class59_0.Duration_0, class59_0.Duration_1);
+                double_17, torchRig.CutHeight, torchRig.TravelHeight, torchRig.LiftDuration, torchRig.LowerDuration);
             SimulationTimeline schedule = document.BuildTimeline(parameters);
             timeline.Clear();
             timeline.AddRange(schedule.Steps);
@@ -49,7 +49,7 @@ namespace SteelsCAM.Simulator.Core
 
             TimelineStep step = StepAt(time);
             double fraction = step.ProgressAt(time);
-            TimelineStep previous = renderedStep;
+            TimelineStep? previous = renderedStep;
             if (step != previous)
             {
                 renderedStep = step;
@@ -112,7 +112,7 @@ namespace SteelsCAM.Simulator.Core
             Torch1RotationAngle = 0;
             TorchZAxisRotationAngle = 0;
             SetTorchPosition(HomePosition);
-            SetTorchDepth(class59_0.Double_1);
+            SetTorchDepth(torchRig.CutHeight);
             RequestSceneFrame();
         }
     }

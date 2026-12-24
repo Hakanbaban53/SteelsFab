@@ -20,18 +20,18 @@ namespace SteelsCAM.Simulator.Core
 {
     internal sealed partial class SimulationController
     {
-        private SimulationContour[] contoursByIndex;
+        private SimulationContour[]? contoursByIndex;
         private readonly DispatcherTimer workspaceTimer = new(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(100) };
         private readonly Dictionary<int, (int Contour, int Segment)> movementByLine = [];
         private readonly List<int> seekableLines = [];
-        private List<MachineCode> workspaceCommands;
+        private List<MachineCode> workspaceCommands = [];
         private int displayedLine = -1;
-        private SimulationContour activeContour;
+        private SimulationContour? activeContour;
         private static readonly Vector3[] emptyTrace = [];
         private readonly LinesVisual3DEx PlannedTravel = new() { Thickness = 1.25, RetainBuffer = true, IsVisible = false };
         private readonly LinesVisual3DEx PlannedTrace = new() { Thickness = 1.85, RetainBuffer = true, IsVisible = false };
         private readonly LinesVisual3DEx sheetOutline = new() { Thickness = 1.5 };
-        private string playbackStatusKey;
+        private string? playbackStatusKey;
         private bool workspaceCompleted;
         private bool updatingPlaybackProgress;
         private bool changingProgressWithPointer;
@@ -40,15 +40,15 @@ namespace SteelsCAM.Simulator.Core
         private double positionBeforeScrubbing;
         private Vector3 orbitDirection;
         private Vector3 orbitUp;
-        private SimulationPlaybackControls playbackControls => workspace.PlaybackControls;
-        private SimulationInspector inspector => workspace.Inspector;
-        private SimulationViewport simulationViewport => workspace.Viewport;
-        private SimulationHeader simulationHeader => workspace.Header;
-        private UcSimulationMachineCodePreview MachineCodePreview => inspector.machineCodePreview;
+        private SimulationPlaybackControls PlaybackControls => workspace.PlaybackControls;
+        private SimulationInspector Inspector => workspace.Inspector;
+        private SimulationViewport ViewportView => workspace.Viewport;
+        private SimulationHeader HeaderView => workspace.Header;
+        private UcSimulationMachineCodePreview MachineCodePreview => Inspector.machineCodePreview;
 
         private double PlaybackSpeed => double_16 > 0 ? PlaybackMultiplier * Math.Max(1, previewCuttingSpeed / double_16) : PlaybackMultiplier;
 
-        private double PlaybackMultiplier => playbackControls.PlaybackRate.SelectedIndex switch
+        private double PlaybackMultiplier => PlaybackControls.PlaybackRate.SelectedIndex switch
         {
             0 => 0.5,
             2 => 2.0,
@@ -58,12 +58,12 @@ namespace SteelsCAM.Simulator.Core
 
         private void InitializePlaybackControls()
         {
-            playbackControls.btnPlayPause.Click += (_, _) => btnPlayPause_Click();
-            playbackControls.btnStop.Click += (_, _) => btnStop_Click();
-            playbackControls.btnMute.IsCheckedChanged += (_, _) => btnMute_Unchecked();
-            playbackControls.chkAutoViewMode.IsCheckedChanged += (_, _) => class59_0?.method_12(playbackControls.chkAutoViewMode.IsChecked == true);
-            playbackControls.PlaybackRate.SelectionChanged += (_, _) => PlaybackRate_Changed();
-            Slider progress = playbackControls.PlaybackProgress;
+            PlaybackControls.btnPlayPause.Click += (_, _) => TogglePlayPause();
+            PlaybackControls.btnStop.Click += (_, _) => StopPlayback();
+            PlaybackControls.btnMute.IsCheckedChanged += (_, _) => ApplyMute();
+            PlaybackControls.chkAutoViewMode.IsCheckedChanged += (_, _) => torchRig?.SetFollowTorch(PlaybackControls.chkAutoViewMode.IsChecked == true);
+            PlaybackControls.PlaybackRate.SelectionChanged += (_, _) => PlaybackRate_Changed();
+            Slider progress = PlaybackControls.PlaybackProgress;
             progress.ValueChanged += (_, e) => Progress_ValueChanged(e.NewValue);
             progress.AddHandler(AvaloniaThumb.DragStartedEvent, (_, _) => Progress_DragStarted(), handledEventsToo: true);
             progress.AddHandler(Avalonia.Input.InputElement.PointerReleasedEvent, (_, _) => progressThumbReleased = true,
@@ -73,35 +73,35 @@ namespace SteelsCAM.Simulator.Core
 
         private void InitializeSimulationViewport()
         {
-            simulationViewport.SetSceneSurface(viewPort);
+            ViewportView.SetSceneSurface(viewPort);
             workspace.LayoutModeChanged += compact =>
             {
                 viewPort.ShowViewCube = !compact && !viewPort.Orthographic;
                 RequestSceneFrame();
             };
-            simulationViewport.TopView.IsCheckedChanged += (_, _) =>
+            ViewportView.TopView.IsCheckedChanged += (_, _) =>
             {
-                if (simulationViewport.TopView.IsChecked == true)
+                if (ViewportView.TopView.IsChecked == true)
                 {
                     Projection_Checked(top: true);
                 }
             };
-            simulationViewport.OrbitView.IsCheckedChanged += (_, _) =>
+            ViewportView.OrbitView.IsCheckedChanged += (_, _) =>
             {
-                if (simulationViewport.OrbitView.IsChecked == true)
+                if (ViewportView.OrbitView.IsChecked == true)
                 {
                     Projection_Checked(top: false);
                 }
             };
-            simulationViewport.btnFitToScreen.Click += (_, _) => btnFitToScreen_Click();
+            ViewportView.btnFitToScreen.Click += (_, _) => FitToScreen();
         }
 
         private void InitializeInspector()
         {
             DialogHelper.ApplyLocalizedResources(MachineCodePreview, "ucsimulationmachinecodepreview");
-            inspector.ContourRequested += SeekToContour;
+            Inspector.ContourRequested += SeekToContour;
             MachineCodePreview.LineRequested += line => SeekToLine(line, resume: playbackState == PlaybackState.Playing);
-            inspector.txtCurrentCuttingSpeed.KeyDown += (_, e) =>
+            Inspector.txtCurrentCuttingSpeed.KeyDown += (_, e) =>
             {
                 if (e.Key is Avalonia.Input.Key.Enter or Avalonia.Input.Key.Escape)
                 {
@@ -109,19 +109,19 @@ namespace SteelsCAM.Simulator.Core
                     e.Handled = true;
                 }
             };
-            inspector.txtCurrentCuttingSpeed.LostFocus += (_, _) => ApplyPreviewCuttingSpeed();
-            inspector.sliderVolume.ValueChanged += (_, _) => UpdateAudioVolume();
-            inspector.btnApplyKerf.Click += (_, _) => btnApplyKerf_Click();
-            inspector.btnChangeTorchRotation.Click += (_, _) => btnChangeTorchRotation_Click();
+            Inspector.txtCurrentCuttingSpeed.LostFocus += (_, _) => ApplyPreviewCuttingSpeed();
+            Inspector.sliderVolume.ValueChanged += (_, _) => UpdateAudioVolume();
+            Inspector.btnApplyKerf.Click += (_, _) => ApplyKerf();
+            Inspector.btnChangeTorchRotation.Click += (_, _) => ApplyTorchRotation();
         }
 
         private void InitializeWorkspace()
         {
-            simulationHeader.JobFileName.Text = Path.GetFileName(document.Name);
-            ToolTip.SetTip(simulationHeader.JobFileName, document.Name);
+            HeaderView.JobFileName.Text = Path.GetFileName(document.Name);
+            ToolTip.SetTip(HeaderView.JobFileName, document.Name);
             orbitDirection = viewPort.Pose.Look;
             orbitUp = viewPort.Pose.Up;
-            workspaceCommands = ((SimulationMachineCodePreviewViewModel)MachineCodePreview.DataContext).MachineCodes;
+            workspaceCommands = ((SimulationMachineCodePreviewViewModel)MachineCodePreview.DataContext!).MachineCodes;
             BuildPlaybackGeometry();
             BuildTimeline();
             RebuildPlannedTrace();
@@ -129,13 +129,13 @@ namespace SteelsCAM.Simulator.Core
             {
                 ConfigureCommandViews();
             }
-            playbackControls.btnPlayPause.IsEnabled = playbackControls.btnStop.IsEnabled = document.Motions.Length > 0;
+            PlaybackControls.btnPlayPause.IsEnabled = PlaybackControls.btnStop.IsEnabled = document.Motions.Length > 0;
             UpdatePlaybackPosition();
             workspaceTimer.Tick += (_, _) => UpdatePlaybackPosition();
             workspaceTimer.Start();
 
-            // The viewport receives its final size after the inspector has been arranged.
-            Dispatcher.UIThread.Post(method_75, DispatcherPriority.Loaded);
+            // The viewport receives its final size after the Inspector has been arranged.
+            Dispatcher.UIThread.Post(RefitScene, DispatcherPriority.Loaded);
         }
 
         private void RebuildPlannedTrace()
@@ -216,7 +216,7 @@ namespace SteelsCAM.Simulator.Core
         {
             bool metric = configuration_0.SimulationMeasurementUnit == CommonEnums.EMeasurementUnit.MM;
             double converted = metric ? ConfigMeasurementUnitConverter.MmToInch(value) : ConfigMeasurementUnitConverter.InchToMm(value);
-            return converted.ToString("0.###") + (includeUnit ? (metric ? " INCH" : " MM") : "");
+            return converted.ToString("0.###", CultureInfo.CurrentCulture) + (includeUnit ? (metric ? " INCH" : " MM") : "");
         }
 
         private void ConfigureCommandViews()
@@ -258,11 +258,11 @@ namespace SteelsCAM.Simulator.Core
                 contoursByIndex[index] = contour;
             }
 
-            inspector.ContourList.ItemsSource = contours;
+            Inspector.ContourList.ItemsSource = contours;
             seekableLines.AddRange(movementByLine.Keys.OrderBy(line => line));
-            playbackControls.PlaybackProgress.Maximum = Math.Max(1, jobDuration.TotalSeconds);
-            playbackControls.PlaybackProgress.IsEnabled = jobDuration > TimeSpan.Zero;
-            inspector.CommandCount.Text = string.Format(CultureInfo.CurrentCulture,
+            PlaybackControls.PlaybackProgress.Maximum = Math.Max(1, jobDuration.TotalSeconds);
+            PlaybackControls.PlaybackProgress.IsEnabled = jobDuration > TimeSpan.Zero;
+            Inspector.CommandCount.Text = string.Format(CultureInfo.CurrentCulture,
                 LocalizedText.GetRequired("Wpf.standalonesimulation.SimLineCount"), workspaceCommands.Count);
         }
 
@@ -284,8 +284,8 @@ namespace SteelsCAM.Simulator.Core
             viewPort.CoordinateSystemLabelForeground = ToColor(dark ? 0xEDF4FF : 0x162839);
             PlannedTrace.Color = ToColor(dark ? 0xF2B879 : 0x8B4E25);
             PlannedTravel.Color = ToColor(dark ? 0x8BBFE3 : 0x376B92);
-            simulationViewport.PlannedTraceSwatch.Fill = new SceneBrush(PlannedTrace.Color);
-            simulationViewport.PlannedTravelSwatch.Stroke = new SceneBrush(PlannedTravel.Color);
+            ViewportView.PlannedTraceSwatch.Fill = new SceneBrush(PlannedTrace.Color);
+            ViewportView.PlannedTravelSwatch.Stroke = new SceneBrush(PlannedTravel.Color);
 
             void SetBrush(string key, int rgb)
             {
@@ -314,7 +314,7 @@ namespace SteelsCAM.Simulator.Core
                 : playbackState == PlaybackState.Ready ? 0 : PlaybackLine;
             TimeSpan time = CurrentPlaybackTime;
             updatingPlaybackProgress = true;
-            playbackControls.PlaybackProgress.Value = time.TotalSeconds;
+            PlaybackControls.PlaybackProgress.Value = time.TotalSeconds;
             updatingPlaybackProgress = false;
             UpdateTimeLabel(time);
             UpdatePlaybackInspector(current);
@@ -322,7 +322,7 @@ namespace SteelsCAM.Simulator.Core
 
         private void UpdateTimeLabel(TimeSpan time)
         {
-            playbackControls.PlaybackPosition.Text = $"{FormatTime(time)} / {FormatTime(jobDuration)}";
+            PlaybackControls.PlaybackPosition.Text = $"{FormatTime(time)} / {FormatTime(jobDuration)}";
 
             static string FormatTime(TimeSpan value)
             {
@@ -344,7 +344,7 @@ namespace SteelsCAM.Simulator.Core
                 x = unitPoint_0.X;
                 y = unitPoint_0.Y;
             }
-            simulationViewport.TorchPosition.Text = $"X {x:0.##} · Y {y:0.##}";
+            ViewportView.TorchPosition.Text = $"X {x:0.##} · Y {y:0.##}";
             string status = workspaceCompleted ? "SimComplete" : playbackState switch
             {
                 PlaybackState.Playing => "SimPlaying",
@@ -355,7 +355,7 @@ namespace SteelsCAM.Simulator.Core
             if (playbackStatusKey != status)
             {
                 playbackStatusKey = status;
-                playbackControls.PlaybackStatus.Text = LocalizedText.GetRequired("Wpf.standalonesimulation." + status);
+                PlaybackControls.PlaybackStatus.Text = LocalizedText.GetRequired("Wpf.standalonesimulation." + status);
             }
             bool showPlan = current == 0 && !changingProgressWithPointer && playbackState == PlaybackState.Ready
                 && PlannedTrace.Points.Count > 0;
@@ -375,7 +375,7 @@ namespace SteelsCAM.Simulator.Core
             }
         }
 
-        private void SetActiveContour(SimulationContour contour)
+        private void SetActiveContour(SimulationContour? contour)
         {
             if (activeContour == contour)
             {
@@ -383,10 +383,10 @@ namespace SteelsCAM.Simulator.Core
             }
 
             activeContour = contour;
-            inspector.ContourList.SelectedItem = contour;
-            if (contour != null && inspector.ContourList.IsEffectivelyVisible)
+            Inspector.ContourList.SelectedItem = contour;
+            if (contour != null && Inspector.ContourList.IsEffectivelyVisible)
             {
-                inspector.ContourList.ScrollIntoView(contour);
+                Inspector.ContourList.ScrollIntoView(contour);
             }
         }
 
@@ -414,7 +414,7 @@ namespace SteelsCAM.Simulator.Core
             }
 
             changingProgressWithPointer = false;
-            SeekToTime(PlaybackTime(progressThumbReleased ? playbackControls.PlaybackProgress.Value : positionBeforeScrubbing), resumeAfterScrubbing);
+            SeekToTime(PlaybackTime(progressThumbReleased ? PlaybackControls.PlaybackProgress.Value : positionBeforeScrubbing), resumeAfterScrubbing);
         }
 
         private void Progress_ValueChanged(double value)
@@ -444,7 +444,7 @@ namespace SteelsCAM.Simulator.Core
 
             if (requestedLine <= 0)
             {
-                btnStop_Click();
+                StopPlayback();
                 return;
             }
             if (requestedLine > seekableLines[^1])
@@ -460,13 +460,13 @@ namespace SteelsCAM.Simulator.Core
 
             int line = seekableLines[index];
             (int contour, int segment) = movementByLine[line];
-            TimelineStep step = motionSteps[contour][segment];
+            TimelineStep step = motionSteps[contour][segment]!;
             SeekToTime(step.Start, resume);
         }
 
         private void Projection_Checked(bool top)
         {
-            if (class59_0 == null)
+            if (torchRig == null)
             {
                 return;
             }
@@ -476,7 +476,7 @@ namespace SteelsCAM.Simulator.Core
             ViewportCamera camera = viewPort.Pose;
             Vector3 direction = top ? new Vector3(0, 0, -camera.Look.Length()) : orbitDirection;
             viewPort.Pose = camera with { Up = top ? Vector3.UnitY : orbitUp, Look = direction, Position = camera.Target - direction };
-            method_75();
+            RefitScene();
         }
 
         private void PlaybackRate_Changed()

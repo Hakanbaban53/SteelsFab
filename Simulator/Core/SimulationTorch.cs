@@ -33,12 +33,12 @@ namespace SteelsCAM.Simulator.Core
         {
             using Stream resource = typeof(SimulationTorch).Assembly.GetManifestResourceStream("SteelsCAM.Simulator.SimulationTorch.xml")
                 ?? throw new InvalidOperationException("SimulationTorch.xml");
-            XElement? model = XDocument.Load(resource).Root;
-            XElement? world = model.Element("World");
-            XElement? body = model.Element("Body");
-            XElement? headElement = model.Element("Head");
-            XElement? mountElement = body.Element("Mount");
-            float[] matrix = [.. Values(mountElement.Attribute("transform").Value).Select(Number)];
+            XElement model = XDocument.Load(resource).Root!;
+            XElement world = model.Element("World")!;
+            XElement body = model.Element("Body")!;
+            XElement headElement = model.Element("Head")!;
+            XElement mountElement = body.Element("Mount")!;
+            float[] matrix = [.. Values(mountElement.Attribute("transform")!.Value).Select(Number)];
             Matrix4x4 mountTransform = new(matrix[0], matrix[1], matrix[2], matrix[3],
                 matrix[4], matrix[5], matrix[6], matrix[7], matrix[8], matrix[9], matrix[10], matrix[11],
                 matrix[12], matrix[13], matrix[14], matrix[15]);
@@ -141,23 +141,23 @@ namespace SteelsCAM.Simulator.Core
         {
             return [.. group.Elements("Mesh").Select(part =>
             {
-                SceneMesh mesh = new([.. Values(part.Attribute("positions").Value).Select(Vector)],
-                    [.. Values(part.Attribute("normals").Value).Select(Vector)],
-                    [.. Values(part.Attribute("indices").Value).Select(value => int.Parse(value, CultureInfo.InvariantCulture))]);
+                SceneMesh mesh = new([.. Values(part.Attribute("positions")!.Value).Select(Vector)],
+                    [.. Values(part.Attribute("normals")!.Value).Select(Vector)],
+                    [.. Values(part.Attribute("indices")!.Value).Select(value => int.Parse(value, CultureInfo.InvariantCulture))]);
                 SceneMaterial material = new(ReadColor(part, "diffuse"), default, ReadColor(part, "specular"),
-                    Number(part.Attribute("shininess").Value));
+                    Number(part.Attribute("shininess")!.Value));
                 return new SceneMeshInstance(mesh, transform, material, null);
             })];
         }
 
         private static SceneLight[] ReadLights(XElement group)
         {
-            return [.. group.Elements("Light").Where(light => light.Attribute("direction") != null).Select(light => new SceneLight(Vector3.Normalize(-Vector(light.Attribute("direction").Value)), ReadColor(light, "color")))];
+            return [.. group.Elements("Light").Where(light => light.Attribute("direction") != null).Select(light => new SceneLight(Vector3.Normalize(-Vector(light.Attribute("direction")!.Value)), ReadColor(light, "color")))];
         }
 
         private static Vector3 ReadColor(XElement element, string attribute)
         {
-            return SceneMaterial.LinearRgb(Color.Parse(element.Attribute(attribute).Value));
+            return SceneMaterial.LinearRgb(Color.Parse(element.Attribute(attribute)!.Value));
         }
 
         private static string[] Values(string value)
