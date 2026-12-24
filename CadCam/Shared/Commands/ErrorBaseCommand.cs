@@ -1121,10 +1121,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 IsCancellationRequested(ErrorDisplayTaskContext);
                 ErrorDisplayTaskContext.ReportProgress((double_0 + 1.0) * 100.0 / double_1, string_0, string_1);
                 IReadOnlyList<IntersectionErrorTool> list2 = ErrorToolFactory.CreateIntersectionErrorToolsV7(item.Value);
-                if (list2 != null)
-                {
-                    list.AddRange(list2);
-                }
+                list.AddRange(list2);
                 double_0++;
             }
             dictionary_1 = null;

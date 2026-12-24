@@ -318,7 +318,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 BevelCuttingType.Bottom => originalBevels.All(bevel => bevel is { BottomAngle: not 0.0, BottomHeight: not 0.0 })
                     && HasAtMostOnePositiveValue(bevels.Select(bevel => bevel.BottomAngle))
                     && HasAtMostOnePositiveValue(bevels.Select(bevel => bevel.BottomHeight)),
-                _ => false
+                BevelCuttingType.Side or _ => false
             };
         }
 

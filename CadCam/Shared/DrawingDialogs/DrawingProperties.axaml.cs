@@ -437,9 +437,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 CurrentControl = GetInputControl(value, list, value.MatchedObjectParameter);
                 if (CurrentControl != null)
                 {
-                    if (CurrentControl is UcDimensionInputControl)
+                    if (CurrentControl is UcDimensionInputControl ucDimensionInputControl)
                     {
-                        UcDimensionInputControl ucDimensionInputControl = (UcDimensionInputControl)CurrentControl;
                         ucDimensionInputControl.OnFirstPointButton += Method9;
                         ucDimensionInputControl.OnSecondPointButton += Method10;
                         ucDimensionInputControl.OnThirdPointButton += Method11;

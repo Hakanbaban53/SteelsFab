@@ -179,10 +179,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             foreach (StockUsedSheetInfo item in latestStockUsedSheetInfos)
             {
                 List<UsedPortionTool> list2 = StockHelper.CreateUsedPortionTools(item);
-                if (list2 == null)
-                {
-                    return;
-                }
                 RectangleF remainingSheetBoundingBox = item.RemainingSheetBoundingBox;
                 CAMShapeTool? cAMShapeTool = RemnantHelper.Smethod36(remainingSheetBoundingBox, configuration.BackgroundColor);
                 if (cAMShapeTool == null)
@@ -278,10 +274,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return;
             }
             List<UsedPortionTool> list6 = StockHelper.CreateUsedPortionTools(stockUsedSheetInfo);
-            if (list6 == null)
-            {
-                return;
-            }
             using SKPath geometry2 = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool2));
             foreach (CloseShapeTool item5 in list5)
             {
@@ -399,7 +391,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(item.BoundingBox.Left, item.BoundingBox.Top), item.BoundingBox.Width, item.BoundingBox.Height));
                 CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromDrawObject(rectangle);
-                if (closeShapeTool != null && CanvasCommandHelper.CheckIntersection(closeShapeTool, null, closeShapeTool_0, null, bool1: false, bool2: false, bool3: false, bool4: false) != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
+                if (CanvasCommandHelper.CheckIntersection(closeShapeTool, null, closeShapeTool_0, null, bool1: false, bool2: false, bool3: false, bool4: false) != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                 {
                     list.Add(item);
                 }

@@ -1,4 +1,5 @@
 using System;
+using System.Text;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -15,7 +16,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 {
     public class GenerateLXDCommand : GenerateFileBaseCommand
     {
-        private const string DefaultBevelFormat = " C{0} D{1}";
+        private static readonly CompositeFormat DefaultBevelFormat = CompositeFormat.Parse(" C{0} D{1}");
 
         private static readonly Matrix ExportRotation = Matrix.CreateRotation(Math.PI / 2);
 

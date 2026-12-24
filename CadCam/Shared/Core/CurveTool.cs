@@ -458,7 +458,7 @@ namespace SteelsCAM.CadCam
             }
             if (string.IsNullOrEmpty(text) && hasBevelLead && bevelCutting == BevelCuttingType.Side)
             {
-                text = string.Format(CultureInfo.CurrentCulture, ExportGCodeCommand.mDefaultBevelString, "+0", "+0");
+                text = string.Format(CultureInfo.CurrentCulture, ExportGCodeCommand.DefaultBevelFormat, "+0", "+0");
             }
             string text2 = (CurveParam.Direction == CommonEnums.eArc3PDirection.kCCW) ? "G03 X" : "G02 X";
             UnitPoint unitPoint = CurveParam.CenterPoint.Subtract(CurveParam.StartPoint);

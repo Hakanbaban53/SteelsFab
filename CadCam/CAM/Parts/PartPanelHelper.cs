@@ -170,14 +170,15 @@ namespace SteelsCAM.CadCam
 
         public static bool IsValidShapesGrouping(IEnumerable<CAMShapeTool> ienumerable0, CamCanvas wpfcamCanvas0)
         {
-            IEnumerable<CAMShapeTool> enumerable = ienumerable0.Distinct(new CAMShapeToolDataComparer());
+            List<CAMShapeTool> shapes = [.. ienumerable0];
+            IEnumerable<CAMShapeTool> enumerable = shapes.Distinct(new CAMShapeToolDataComparer());
             foreach (CAMShapeTool item in enumerable)
             {
                 string? string_0 = Convert.ToString(item.Data, System.Globalization.CultureInfo.CurrentCulture);
                 IPartInfo? partInfoFromData = GetPartInfoFromData(string_0, wpfcamCanvas0);
                 if (partInfoFromData != null)
                 {
-                    if (partInfoFromData.RemainingParts < ienumerable0.Count(camshapeTool_0 =>
+                    if (partInfoFromData.RemainingParts < shapes.Count(camshapeTool_0 =>
                         Convert.ToString(camshapeTool_0.Data, System.Globalization.CultureInfo.CurrentCulture) == string_0))
                     {
                         return false;

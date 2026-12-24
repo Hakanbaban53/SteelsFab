@@ -78,7 +78,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 ApplyMode.SamePositionParts => rbtnApplyForSamePositionParts,
                 ApplyMode.AllIdenticalParts => rbtnApplyForAllIdenticalParts,
-                _ => rbtnApplyForThisPartOnly
+                ApplyMode.Cancel or ApplyMode.OnlyCurrentPart or _ => rbtnApplyForThisPartOnly
             };
         }
 

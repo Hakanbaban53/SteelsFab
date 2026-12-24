@@ -20,6 +20,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
     public class ExportGCodeCommand : GenerateFileBaseCommand
     {
         public const string mDefaultBevelString = " C{0} D{1}";
+        internal static readonly CompositeFormat DefaultBevelFormat = CompositeFormat.Parse(mDefaultBevelString);
 
         internal bool IsXyPreview { get; init; }
         internal bool CurrentSheetOnly { get; init; }
@@ -394,7 +395,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             double tilt = BevelDAngleRange.ValidateDAngle(side == BevelCuttingType.Top ? bevel.TopAngle : bevel.BottomAngle);
             return tilt == 0
                 ? ""
-                : string.Format(CultureInfo.InvariantCulture, mDefaultBevelString,
+                : string.Format(CultureInfo.InvariantCulture, DefaultBevelFormat,
                 azimuth.ToString("+0.##########;-0.##########;+0", CultureInfo.InvariantCulture),
                 tilt.ToString("+0.##########;-0.##########;+0", CultureInfo.InvariantCulture));
         }

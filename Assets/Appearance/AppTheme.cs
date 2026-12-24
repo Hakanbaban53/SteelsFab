@@ -124,7 +124,7 @@ namespace SteelsCAM.CadCam
             {
                 AppThemeMode.Light => ThemeVariant.Light,
                 AppThemeMode.Dark => ThemeVariant.Dark,
-                _ => ThemeVariant.Default
+                AppThemeMode.System or _ => ThemeVariant.Default
             };
         }
 

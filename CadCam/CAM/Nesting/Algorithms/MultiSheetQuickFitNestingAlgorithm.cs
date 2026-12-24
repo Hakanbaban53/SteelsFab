@@ -866,6 +866,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
 
         private static void Smethod1(IEnumerable<CAMShapeTool> ienumerable_0, NestingShapeGroup nestingShapeGroup_0)
         {
+            IReadOnlyCollection<CAMShapeTool> parts = ienumerable_0 as IReadOnlyCollection<CAMShapeTool> ?? [.. ienumerable_0];
             int num = -1;
             using (List<CAMShapeTool>.Enumerator enumerator = nestingShapeGroup_0.Shapes.ToList().GetEnumerator())
             {
@@ -874,7 +875,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                     Func<CAMShapeTool, bool>? func = null;
                     CAMShapeTool camshapeTool_0 = enumerator.Current;
                     func = cAMShapeTool => cAMShapeTool.Id == camshapeTool_0.Id;
-                    int num2 = ienumerable_0.Count(func);
+                    int num2 = parts.Count(func);
                     if (num == -1 || num > num2)
                     {
                         num = num2;
@@ -886,6 +887,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
 
         private static void Smethod2(IEnumerable<CAMShapeTool> ienumerable_0, NestingShapeGroup nestingShapeGroup_0)
         {
+            IReadOnlyCollection<CAMShapeTool> parts = ienumerable_0 as IReadOnlyCollection<CAMShapeTool> ?? [.. ienumerable_0];
             int num = -1;
             using (List<CAMShapeTool>.Enumerator enumerator = nestingShapeGroup_0.Shapes.Distinct(new CAMShapeIDComparer()).ToList().GetEnumerator())
             {
@@ -898,7 +900,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                     func = cAMShapeTool => cAMShapeTool.Data.ToString().Equals(camshapeTool_0.Data.ToString(), StringComparison.OrdinalIgnoreCase);
                     int num2 = Enumerable.Count(shapes, func);
                     func2 = cAMShapeTool => cAMShapeTool.Data.ToString().Equals(camshapeTool_0.Data.ToString(), StringComparison.OrdinalIgnoreCase);
-                    int num3 = ienumerable_0.Count(func2);
+                    int num3 = parts.Count(func2);
                     int num4 = num3 / num2;
                     if (num == -1 || num > num4)
                     {
