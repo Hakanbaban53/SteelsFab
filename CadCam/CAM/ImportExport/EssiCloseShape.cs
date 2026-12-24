@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam.CAM.ImportExport
         internal List<IDrawObject> DrawingShapes { get; } = [];
         internal List<IDrawObject> LeadDrawingShapes { get; } = [];
         internal required LeadPoint LeadInOutPoint { get; set; }
-        internal CommonEnums.eOperationMode OperationMode { get; set; } = CommonEnums.eOperationMode.Cutting;
+        internal CommonEnums.EOperationMode OperationMode { get; set; } = CommonEnums.EOperationMode.Cutting;
         internal bool IsLeadInPresent { get; set; }
         internal bool IsLeadOutPresent { get; set; }
         internal required string CamShapeId { get; init; }
@@ -23,7 +23,7 @@ namespace SteelsCAM.CadCam.CAM.ImportExport
 
         internal List<CloseShapeTool> GetMarkingShapes()
         {
-            if (OperationMode == CommonEnums.eOperationMode.Marking)
+            if (OperationMode == CommonEnums.EOperationMode.Marking)
             {
                 List<CloseShapeTool> markingShapes = MarkingHelper.GetMarkingShapes(DrawingShapes);
                 if (markingShapes.Count == 0)
@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam.CAM.ImportExport
 
         internal List<CloseShapeTool> GetOpenShapes()
         {
-            if (OperationMode == CommonEnums.eOperationMode.OpenShape)
+            if (OperationMode == CommonEnums.EOperationMode.OpenShape)
             {
                 List<CloseShapeTool> openShapes = OpenShapeHelper.GetOpenShapes(DrawingShapes);
                 if (openShapes.Count == 0)
@@ -59,7 +59,7 @@ namespace SteelsCAM.CadCam.CAM.ImportExport
 
         internal CloseShapeTool? GetCloseShape()
         {
-            if (OperationMode == CommonEnums.eOperationMode.Marking)
+            if (OperationMode == CommonEnums.EOperationMode.Marking)
             {
                 return MarkingHelper.GetConnectedShapes(DrawingShapes, CommonConstants.CheckCloseShapeTolerance).Last();
             }
@@ -76,7 +76,7 @@ namespace SteelsCAM.CadCam.CAM.ImportExport
 
         internal void CheckForCloseShape()
         {
-            if (OperationMode == CommonEnums.eOperationMode.Marking)
+            if (OperationMode == CommonEnums.EOperationMode.Marking)
             {
                 return;
             }
@@ -104,18 +104,18 @@ namespace SteelsCAM.CadCam.CAM.ImportExport
             }
             DrawingShapes.ForEach(idrawObject_0 =>
             {
-                if (idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.CommoncutIgnore)
+                if (idrawObject_0.OperationMode.Mode != CommonEnums.EOperationMode.CommoncutIgnore)
                 {
-                    idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.OpenShape;
+                    idrawObject_0.OperationMode.Mode = CommonEnums.EOperationMode.OpenShape;
                 }
             });
-            OperationMode = CommonEnums.eOperationMode.OpenShape;
+            OperationMode = CommonEnums.EOperationMode.OpenShape;
             LeadDrawingShapes.Clear();
         }
 
         internal bool IsInnerShape()
         {
-            return LeadInOutPoint is InnerCloseShapeLeadPoint || LeadInOutPoint.CuttingDirection == CommonEnums.eRotationDirection.CCW;
+            return LeadInOutPoint is InnerCloseShapeLeadPoint || LeadInOutPoint.CuttingDirection == CommonEnums.ERotationDirection.CCW;
         }
 
     }

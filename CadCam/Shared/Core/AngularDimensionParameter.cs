@@ -710,7 +710,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
             CurveParameter curveParameter = new(intersectionPoint, dimensionCurveRadius, tuple.Item1.Angle, tuple.Item2.Angle)
             {
-                Direction = CommonEnums.eArc3PDirection.kCCW
+                Direction = CommonEnums.EArc3PDirection.kCCW
             };
             CurveParameter curveParameter2 = curveParameter;
             _ArcCenterPoint = curveParameter2.ArcCenter;

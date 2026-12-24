@@ -437,7 +437,7 @@ namespace SteelsCAM.Simulator
         private void method_72(Configuration configuration_1)
         {
             List<string> options = [workspace.Resources["Real"].ToString()];
-            CommonEnums.eMeasurementUnit measurementUnit = configuration_1.SimulationMeasurementUnit;
+            CommonEnums.EMeasurementUnit measurementUnit = configuration_1.SimulationMeasurementUnit;
             for (int i = 1; i < 6; i++)
             {
                 options.Add(ShapeHelper.GetConvertedSimulationKerf(i, measurementUnit).ToString());
@@ -532,7 +532,7 @@ namespace SteelsCAM.Simulator
         private void method_80()
         {
             Configuration configuration = configuration_0;
-            double unitScale = configuration.SimulationMeasurementUnit == CommonEnums.eMeasurementUnit.INCH ? 1.0 / 25.4 : 1.0;
+            double unitScale = configuration.SimulationMeasurementUnit == CommonEnums.EMeasurementUnit.INCH ? 1.0 / 25.4 : 1.0;
             double_16 = 3000.0 * unitScale;
             double_18 = 15000.0 * unitScale;
             double_19 = 6350.0 * unitScale;
@@ -580,7 +580,7 @@ namespace SteelsCAM.Simulator
         {
             previewCuttingSpeed = double_16;
             inspector.txtCurrentCuttingSpeed.Text = previewCuttingSpeed.ToString();
-            inspector.lblUnit.Content = workspace.Resources[configuration_0.SimulationMeasurementUnit == CommonEnums.eMeasurementUnit.MM
+            inspector.lblUnit.Content = workspace.Resources[configuration_0.SimulationMeasurementUnit == CommonEnums.EMeasurementUnit.MM
                 ? "SimMillimetresPerMinute" : "SimInchesPerMinute"];
         }
 
@@ -700,15 +700,15 @@ namespace SteelsCAM.Simulator
             return dark ? SceneColor.FromRgb(149, 177, 208) : SceneColor.FromRgb(61, 83, 111);
         }
 
-        internal SceneMaterial TraceFor(CommonEnums.eOperationMode? operation)
+        internal SceneMaterial TraceFor(CommonEnums.EOperationMode? operation)
         {
             return operation switch
             {
                 null => piercing,
-                CommonEnums.eOperationMode.Marking => marking,
-                CommonEnums.eOperationMode.OpenShape => openShape,
-                CommonEnums.eOperationMode.Cutting or CommonEnums.eOperationMode.Loop or CommonEnums.eOperationMode.MicroJoint
-                    or CommonEnums.eOperationMode.CommonCutConsider or CommonEnums.eOperationMode.CommoncutIgnore => cut,
+                CommonEnums.EOperationMode.Marking => marking,
+                CommonEnums.EOperationMode.OpenShape => openShape,
+                CommonEnums.EOperationMode.Cutting or CommonEnums.EOperationMode.Loop or CommonEnums.EOperationMode.MicroJoint
+                    or CommonEnums.EOperationMode.CommonCutConsider or CommonEnums.EOperationMode.CommoncutIgnore => cut,
                 _ => cut
             };
         }

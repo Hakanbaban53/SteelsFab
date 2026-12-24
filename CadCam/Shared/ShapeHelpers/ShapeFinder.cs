@@ -265,13 +265,13 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             {
                 return -1;
             }
-            if (bool_0 && drawObject.OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+            if (bool_0 && drawObject.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
             {
                 bool flag2 = false;
                 int num2 = num;
                 int count = drawingObjects.Count;
                 num = ShapeHelper.GetNextIndex(num, count);
-                while (drawingObjects[num].OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+                while (drawingObjects[num].OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                 {
                     num = ShapeHelper.GetNextIndex(num, count);
                     if (num == num2)
@@ -529,7 +529,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             {
                 switch (idrawObject_0)
                 {
-                    case ImageTool image when image.ObjectType == CommonEnums.eShape.Image:
+                    case ImageTool image when image.ObjectType == CommonEnums.EShape.Image:
                         {
                             RectangleTool displayBoundingRectangle = image.ImageParameter.DisplayBoundingRectangle;
                             if (displayBoundingRectangle != null)
@@ -538,19 +538,19 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                             }
                             break;
                         }
-                    case CircleTool circle when circle.ObjectType == CommonEnums.eShape.Circle:
+                    case CircleTool circle when circle.ObjectType == CommonEnums.EShape.Circle:
                         if (!(result = CircleHelper.IsPointInsideCircle(circle.CircleParam, unitPoint_0)))
                         {
                             result = idrawObject_0.PointInObject(icanvas_0, unitPoint_0);
                         }
                         break;
-                    case RectangleTool rectangle when rectangle.ObjectType == CommonEnums.eShape.Rectangle:
+                    case RectangleTool rectangle when rectangle.ObjectType == CommonEnums.EShape.Rectangle:
                         if (!(result = RectangleHelper.IsPointInsideRectangleQuick(rectangle, unitPoint_0)))
                         {
                             result = idrawObject_0.PointInObject(icanvas_0, unitPoint_0);
                         }
                         break;
-                    case EllipseTool ellipse when ellipse.ObjectType == CommonEnums.eShape.Ellipse:
+                    case EllipseTool ellipse when ellipse.ObjectType == CommonEnums.EShape.Ellipse:
                         if (!(result = EllipseHelper.IsPointInSideEllipse(ellipse.EllipseParam, unitPoint_0)))
                         {
                             result = idrawObject_0.PointInObject(icanvas_0, unitPoint_0);
@@ -559,7 +559,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                     default:
                         result = idrawObject_0.PointInObject(icanvas_0, unitPoint_0);
                         break;
-                    case { ObjectType: CommonEnums.eShape.Polygon }:
+                    case { ObjectType: CommonEnums.EShape.Polygon }:
                         {
                             UnitPoint[] polylinePoints = idrawObject_0.GetPolylinePoints(isAllPoints: true);
                             List<UnitPoint> list = [.. polylinePoints.Take(polylinePoints.Length).Distinct()];
@@ -576,7 +576,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             {
                 switch (idrawObject_0)
                 {
-                    case Arc3Tool arc3 when arc3.ObjectType == CommonEnums.eShape.Arc3:
+                    case Arc3Tool arc3 when arc3.ObjectType == CommonEnums.EShape.Arc3:
                         {
                             Arc3Parameter arc3Param = arc3.Arc3Param;
                             if (!(result = ArcHelper.IsPointInsideArcSegment(arc3Param.CenterPoint, arc3Param.Radius, arc3Param.StartAngle, arc3Param.EndAngle, unitPoint_0)))
@@ -585,14 +585,14 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                             }
                             break;
                         }
-                    case { ObjectType: CommonEnums.eShape.Line }:
+                    case { ObjectType: CommonEnums.EShape.Line }:
                         if (!idrawObject_0.IsGuideObject())
                         {
                             result = idrawObject_0.PointInObject(icanvas_0, unitPoint_0);
                         }
                         break;
-                    case { ObjectType: CommonEnums.eShape.Arc }:
-                    case { ObjectType: CommonEnums.eShape.Arc2 }:
+                    case { ObjectType: CommonEnums.EShape.Arc }:
+                    case { ObjectType: CommonEnums.EShape.Arc2 }:
                         {
                             ArcParameter arcParam = ((ArcTool)idrawObject_0).ArcParam;
                             if (!(result = ArcHelper.IsPointInsideArcSegment(arcParam.CenterPoint, arcParam.Radius, arcParam.StartAngle, arcParam.EndAngle, unitPoint_0)))
@@ -604,7 +604,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                     default:
                         result = idrawObject_0.PointInObject(icanvas_0, unitPoint_0);
                         break;
-                    case { ObjectType: CommonEnums.eShape.JoinTool }:
+                    case { ObjectType: CommonEnums.EShape.JoinTool }:
                         {
                             JointToolParameter? jointToolParameter = idrawObject_0.ShapeParam as JointToolParameter;
                             for (int i = 0; i < (jointToolParameter ?? throw new UnreachableException("jointToolParameter has no value.")).DrawingObjects.Count; i++)
@@ -617,7 +617,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                             }
                             break;
                         }
-                    case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
+                    case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
                         if (!(result = CircleHelper.IsPointInsideCircle(curve.CurveParam.CenterPoint, curve.CurveParam.Radius, unitPoint_0)))
                         {
                             result = idrawObject_0.PointInObject(icanvas_0, unitPoint_0);

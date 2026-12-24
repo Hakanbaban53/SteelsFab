@@ -818,7 +818,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                     lineTool2.RotateShape(180.0, lineTool2.GetCenterPoint());
                 }
                 double radius = 5.0;
-                CommonEnums.eArc3PDirection eArc3PDirection = bool0 ? ((!bool1) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW) : (bool1 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+                CommonEnums.EArc3PDirection eArc3PDirection = bool0 ? ((!bool1) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW) : (bool1 ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
                 CurveParameter curveParameter = new(unitPoint0, radius, lineTool.LineParam.Angle, lineTool2.LineParam.Angle)
                 {
                     Direction = eArc3PDirection

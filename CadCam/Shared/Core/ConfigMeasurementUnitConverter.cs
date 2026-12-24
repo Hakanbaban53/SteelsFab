@@ -10,7 +10,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         internal const double InchesPerMillimeter = 0.03937;
 
         [ProtoMember(1)]
-        public CommonEnums.eMeasurementUnit CurrentMeasurementUnit;
+        public CommonEnums.EMeasurementUnit CurrentMeasurementUnit;
 
         public static double InchToMm(double double0)
         {
@@ -36,8 +36,8 @@ namespace SteelsCAM.CadCam.Shared.Core
         {
             return CurrentMeasurementUnit switch
             {
-                CommonEnums.eMeasurementUnit.MM => InchToMm(double0),
-                CommonEnums.eMeasurementUnit.INCH => MmToInch(double0),
+                CommonEnums.EMeasurementUnit.MM => InchToMm(double0),
+                CommonEnums.EMeasurementUnit.INCH => MmToInch(double0),
                 _ => double0,
             };
         }
@@ -46,8 +46,8 @@ namespace SteelsCAM.CadCam.Shared.Core
         {
             return CurrentMeasurementUnit switch
             {
-                CommonEnums.eMeasurementUnit.MM => InchToMm(double0, int0),
-                CommonEnums.eMeasurementUnit.INCH => MmToInch(double0, int1),
+                CommonEnums.EMeasurementUnit.MM => InchToMm(double0, int0),
+                CommonEnums.EMeasurementUnit.INCH => MmToInch(double0, int1),
                 _ => double0,
             };
         }

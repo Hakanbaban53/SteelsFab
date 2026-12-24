@@ -131,7 +131,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                     }
                 }
             }
-            IEnumerable<IDrawObject> source = Smethod2(icanvas_0.DataModel.GetSelectedObjects(CommonEnums.eShape.Dimension, CommonEnums.eShape.Image));
+            IEnumerable<IDrawObject> source = Smethod2(icanvas_0.DataModel.GetSelectedObjects(CommonEnums.EShape.Dimension, CommonEnums.EShape.Image));
             List<ErrorTool> list_0 = Method2([.. source]);
             CommonCanvas.Dispatcher.EnsureUIThread(() =>
             {
@@ -173,7 +173,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         private static List<ErrorTool> Method3(IEnumerable<IDrawObject> ienumerable_0, double double_4)
         {
             List<IDrawObject> list = [.. ienumerable_0];
-            _ = list.RemoveAll(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Insert or CommonEnums.eShape.Dimension or CommonEnums.eShape.ErrorTool);
+            _ = list.RemoveAll(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.EShape.MText or CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension or CommonEnums.EShape.ErrorTool);
             List<CloseShapeTool> closedShapes = CloseShapeTool.GetClosedShapes(list, double_4);
             List<CloseShapeTool> list2 = Method4(closedShapes);
             List<ErrorTool> list3 = [];
@@ -207,7 +207,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
         private static IEnumerable<IDrawObject> Smethod2(IEnumerable<IDrawObject> ienumerable_0)
         {
-            return ienumerable_0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting && idrawObject_0.ObjectType != CommonEnums.eShape.ErrorTool && idrawObject_0.ObjectType != CommonEnums.eShape.Dimension && idrawObject_0.ObjectType != CommonEnums.eShape.MText && idrawObject_0.ObjectType != CommonEnums.eShape.Text && idrawObject_0.ObjectType != CommonEnums.eShape.Insert && idrawObject_0.ObjectType != CommonEnums.eShape.Remnant);
+            return ienumerable_0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.Cutting && idrawObject_0.ObjectType != CommonEnums.EShape.ErrorTool && idrawObject_0.ObjectType != CommonEnums.EShape.Dimension && idrawObject_0.ObjectType != CommonEnums.EShape.MText && idrawObject_0.ObjectType != CommonEnums.EShape.Text && idrawObject_0.ObjectType != CommonEnums.EShape.Insert && idrawObject_0.ObjectType != CommonEnums.EShape.Remnant);
         }
 
         private List<ErrorTool> Method5(IEnumerable<IDrawObject> ienumerable_0, double double_4)
@@ -556,7 +556,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 List<IDrawObject> list_2 = [];
                 list4.ForEach(p =>
                 {
-                    IDrawObject item2 = ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(p, ErrorToolDimension.GetToolLength()));
+                    IDrawObject item2 = ShapeFactory.CreateShape(CommonEnums.EShape.Circle, new CircleParameter(p, ErrorToolDimension.GetToolLength()));
                     CAMShapeTool? cAMShapeTool2 = Smethod18(ErrorToolType.NotConnectedPoint, [item2]);
                     if (cAMShapeTool2 != null)
                     {
@@ -625,7 +625,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                         if (ShapeHelper.IsPointOnGeometry(idrawObject_1, unitPoint6, double_5))
                         {
                             flag = false;
-                            IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.PolygonUsingInputDialog, new PolygonParameter(unitPoint6, ErrorToolDimension.GetToolLength(), 3));
+                            IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.PolygonUsingInputDialog, new PolygonParameter(unitPoint6, ErrorToolDimension.GetToolLength(), 3));
                             Smethod12((PolygonTool)drawObject);
                             CloseShapeTool closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromDrawObject(drawObject);
                             if (CAMShapeTool.CreateCAMShape(closeShapeTool_) is { } cAMShapeTool)
@@ -644,7 +644,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                         if (!polylinePoints.First().EqualsInPrecision(unitPoint, 1.0) && !polylinePoints.Last().EqualsInPrecision(unitPoint, 1.0) && polylinePoints.Any(unitPoint_0 => ShapeHelper.IsPointOnGeometry(idrawObject_0, unitPoint_0, double_5)))
                         {
                             flag = false;
-                            IDrawObject drawObject2 = ShapeFactory.CreateShape(CommonEnums.eShape.PolygonUsingInputDialog, new PolygonParameter(unitPoint, ErrorToolDimension.GetToolLength(), 3));
+                            IDrawObject drawObject2 = ShapeFactory.CreateShape(CommonEnums.EShape.PolygonUsingInputDialog, new PolygonParameter(unitPoint, ErrorToolDimension.GetToolLength(), 3));
                             Smethod12((PolygonTool)drawObject2);
                             CloseShapeTool closeShapeTool_2 = CloseShapeTool.CreateCloseShapeFromDrawObject(drawObject2);
                             if (CAMShapeTool.CreateCAMShape(closeShapeTool_2) is { } cAMShapeTool2)
@@ -675,8 +675,8 @@ namespace SteelsCAM.CadCam.Shared.Commands
             UnitPoint p4 = unitPoint_1 + new UnitPoint(toolLength, 0.0 - toolLength);
             List<IDrawObject> list =
             [
-                ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p, p2)),
-                ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p3, p4)),
+                ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p, p2)),
+                ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p3, p4)),
             ];
             return list;
         }
@@ -874,7 +874,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             {
                 return UnitPoint.Empty;
             }
-            if (idrawObject_0.ObjectType != CommonEnums.eShape.Circle && idrawObject_1.ObjectType != CommonEnums.eShape.Circle)
+            if (idrawObject_0.ObjectType != CommonEnums.EShape.Circle && idrawObject_1.ObjectType != CommonEnums.EShape.Circle)
             {
                 double double_5 = 0.0;
                 double double_6 = 0.0;
@@ -1047,7 +1047,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 }
                 list.Add(list2);
             }
-            _ = list.RemoveAll(list3 => list3.Count == 1 && list3[0] is { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line } && line.Length - double_4 <= 0.0);
+            _ = list.RemoveAll(list3 => list3.Count == 1 && list3[0] is { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter line } && line.Length - double_4 <= 0.0);
             return list;
         }
 
@@ -1055,10 +1055,10 @@ namespace SteelsCAM.CadCam.Shared.Commands
         {
             try
             {
-                List<ContourErrorTool> list = [.. icanvas_0.DataModel.BackgroundLayer.Objects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.ErrorTool).OfType<ContourErrorTool>()];
-                List<ErrorTool> list_ = [.. icanvas_0.DataModel.BackgroundLayer.Objects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.ErrorTool).OfType<ErrorTool>()];
+                List<ContourErrorTool> list = [.. icanvas_0.DataModel.BackgroundLayer.Objects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.ErrorTool).OfType<ContourErrorTool>()];
+                List<ErrorTool> list_ = [.. icanvas_0.DataModel.BackgroundLayer.Objects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.ErrorTool).OfType<ErrorTool>()];
                 List<ErrorTool> list2 = [.. list_.Where(errorTool => errorTool.ErrorType == ErrorToolType.Overlapping)];
-                List<IDrawObject> list3 = [.. from idrawObject_0 in icanvas_0.DataModel.GetSelectedObjects(CommonEnums.eShape.Dimension, CommonEnums.eShape.Image).ToList().GetFilterCloseShapeIDrawObjects()
+                List<IDrawObject> list3 = [.. from idrawObject_0 in icanvas_0.DataModel.GetSelectedObjects(CommonEnums.EShape.Dimension, CommonEnums.EShape.Image).ToList().GetFilterCloseShapeIDrawObjects()
                                            where Utils.CalculatePerimeter(idrawObject_0) <= 0.0
                                            select idrawObject_0];
                 list3.ForEach(icanvas_0.DataModel.DeleteObject);
@@ -1101,15 +1101,15 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 for (int num = 0; num < list_2.Count; num++)
                 {
                     IDrawObject drawObject2 = list_2[num];
-                    if (drawObject2.ObjectType == CommonEnums.eShape.Curve)
+                    if (drawObject2.ObjectType == CommonEnums.EShape.Curve)
                     {
                         CurveParameter curveParameter = (CurveParameter)drawObject2.ShapeParam;
-                        if (curveParameter.Direction == CommonEnums.eArc3PDirection.kCW)
+                        if (curveParameter.Direction == CommonEnums.EArc3PDirection.kCW)
                         {
                             curveParameter.ChangeParameterOrder();
                         }
                         list_2.RemoveAt(num);
-                        IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(curveParameter.CenterPoint, curveParameter.Radius, curveParameter.StartAngle, curveParameter.EndAngle));
+                        IDrawObject item = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(curveParameter.CenterPoint, curveParameter.Radius, curveParameter.StartAngle, curveParameter.EndAngle));
                         list_2.Insert(num, item);
                     }
                 }
@@ -1380,7 +1380,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
         public static List<IDrawObject>? CorrectObjectsForCloseshape(IList<IDrawObject> list0, double double4)
         {
-            List<IDrawObject> collection = [.. list0.Where(drawObject4 => drawObject4.OperationMode.Mode is CommonEnums.eOperationMode.Marking or CommonEnums.eOperationMode.OpenShape)];
+            List<IDrawObject> collection = [.. list0.Where(drawObject4 => drawObject4.OperationMode.Mode is CommonEnums.EOperationMode.Marking or CommonEnums.EOperationMode.OpenShape)];
             List<IDrawObject> list = [.. from idrawObject_2 in list0.GetFilterCloseShapeIDrawObjects()
                                       where Utils.CalculatePerimeter(idrawObject_2) <= 0.0
                                       select idrawObject_2];
@@ -1660,7 +1660,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 List<IDrawObject> list_1 = [];
                 list4.ForEach(p =>
                 {
-                    IDrawObject item2 = ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(p, ErrorToolDimension.GetToolLength()));
+                    IDrawObject item2 = ShapeFactory.CreateShape(CommonEnums.EShape.Circle, new CircleParameter(p, ErrorToolDimension.GetToolLength()));
                     CAMShapeTool? cAMShapeTool = Smethod18(ErrorToolType.NotConnectedPoint, [item2]);
                     if (cAMShapeTool != null)
                     {

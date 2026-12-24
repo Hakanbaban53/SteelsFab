@@ -70,7 +70,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             return false;
         }
 
-        public static bool IsPointInCurve(UnitPoint unitPoint0, double double0, double double1, double double2, UnitPoint unitPoint1, double double3, CommonEnums.eArc3PDirection eArc3PDirection0)
+        public static bool IsPointInCurve(UnitPoint unitPoint0, double double0, double double1, double double2, UnitPoint unitPoint1, double double3, CommonEnums.EArc3PDirection eArc3PDirection0)
         {
             if (CircleHelper.IsPointInCircle(unitPoint0, double0, unitPoint1, double3))
             {
@@ -88,13 +88,13 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                 {
                     switch (eArc3PDirection0)
                     {
-                        case CommonEnums.eArc3PDirection.kCW:
+                        case CommonEnums.EArc3PDirection.kCW:
                             if (num <= double1 && num >= double2)
                             {
                                 result = true;
                             }
                             break;
-                        case CommonEnums.eArc3PDirection.kCCW:
+                        case CommonEnums.EArc3PDirection.kCCW:
                             if ((num >= double1 && num <= 360.0) || (num >= 0.0 && num <= double2))
                             {
                                 result = true;
@@ -108,13 +108,13 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                 {
                     switch (eArc3PDirection0)
                     {
-                        case CommonEnums.eArc3PDirection.kCW:
+                        case CommonEnums.EArc3PDirection.kCW:
                             if ((num >= double2 && num <= 360.0) || (num >= 0.0 && num <= double1))
                             {
                                 result = true;
                             }
                             break;
-                        case CommonEnums.eArc3PDirection.kCCW:
+                        case CommonEnums.EArc3PDirection.kCCW:
                             if (num >= double1 && num <= double2)
                             {
                                 result = true;
@@ -129,7 +129,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             return false;
         }
 
-        public static bool IsPointInCurve(ref double double0, ref double double1, ref double double2, ref double double3, ref double double4, ref UnitPoint unitPoint0, double double5, CommonEnums.eArc3PDirection eArc3PDirection0)
+        public static bool IsPointInCurve(ref double double0, ref double double1, ref double double2, ref double double3, ref double double4, ref UnitPoint unitPoint0, double double5, CommonEnums.EArc3PDirection eArc3PDirection0)
         {
             if (CircleHelper.IsPointInCircle(ref double0, ref double1, ref double2, ref unitPoint0, double5))
             {
@@ -149,13 +149,13 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                 {
                     switch (eArc3PDirection0)
                     {
-                        case CommonEnums.eArc3PDirection.kCW:
+                        case CommonEnums.EArc3PDirection.kCW:
                             if (num <= double3 && num >= double4)
                             {
                                 result = true;
                             }
                             break;
-                        case CommonEnums.eArc3PDirection.kCCW:
+                        case CommonEnums.EArc3PDirection.kCCW:
                             if ((num >= double3 && num <= 360.0) || (num >= 0.0 && num <= double4))
                             {
                                 result = true;
@@ -169,13 +169,13 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                 {
                     switch (eArc3PDirection0)
                     {
-                        case CommonEnums.eArc3PDirection.kCW:
+                        case CommonEnums.EArc3PDirection.kCW:
                             if ((num >= double4 && num <= 360.0) || (num >= 0.0 && num <= double3))
                             {
                                 result = true;
                             }
                             break;
-                        case CommonEnums.eArc3PDirection.kCCW:
+                        case CommonEnums.EArc3PDirection.kCCW:
                             if (num >= double3 && num <= double4)
                             {
                                 result = true;
@@ -248,11 +248,11 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             double double_2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(first.CenterPoint, iP1, 0.0));
             double num = first.StartAngle % 360.0;
             double num2 = first.EndAngle % 360.0;
-            return first.Direction == CommonEnums.eArc3PDirection.kCCW
+            return first.Direction == CommonEnums.EArc3PDirection.kCCW
                 ? num > num2
                     ? (double_2.GreaterOrEqualsInPrecision4(num) && double_2.LessOrEqualsInPrecision4(360.0)) || (double_2.GreaterOrEqualsInPrecision4(0.0) && double_2.LessOrEqualsInPrecision4(num2))
                     : double_2.GreaterOrEqualsInPrecision4(num) && double_2.LessOrEqualsInPrecision4(num2)
-                : first.Direction == CommonEnums.eArc3PDirection.kCW && (num > num2
+                : first.Direction == CommonEnums.EArc3PDirection.kCW && (num > num2
                     ? double_2.LessOrEqualsInPrecision4(num) && double_2.GreaterOrEqualsInPrecision4(num2)
                     : (double_2.GreaterOrEqualsInPrecision4(num2) && double_2.LessOrEqualsInPrecision4(360.0)) || (double_2.GreaterOrEqualsInPrecision4(0.0) && double_2.LessOrEqualsInPrecision4(num)));
         }
@@ -269,11 +269,11 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             double double_2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(first.CenterPoint, iP1, 0.0));
             double num = first.StartAngle % 360.0;
             double num2 = first.EndAngle % 360.0;
-            return first.Direction == CommonEnums.eArc3PDirection.kCCW
+            return first.Direction == CommonEnums.EArc3PDirection.kCCW
                 ? num > num2
                     ? (double_2.GreaterOrEqualsInPrecision(num, tolerance) && double_2.LessOrEqualsInPrecision(360.0, tolerance)) || (double_2.GreaterOrEqualsInPrecision(0.0, tolerance) && double_2.LessOrEqualsInPrecision(num2, tolerance))
                     : double_2.GreaterOrEqualsInPrecision(num, tolerance) && double_2.LessOrEqualsInPrecision(num2, tolerance)
-                : first.Direction == CommonEnums.eArc3PDirection.kCW && (num > num2
+                : first.Direction == CommonEnums.EArc3PDirection.kCW && (num > num2
                     ? double_2.LessOrEqualsInPrecision(num, tolerance) && double_2.GreaterOrEqualsInPrecision(num2, tolerance)
                     : (double_2.GreaterOrEqualsInPrecision(num2, tolerance) && double_2.LessOrEqualsInPrecision(360.0, tolerance)) || (double_2.GreaterOrEqualsInPrecision(0.0, tolerance) && double_2.LessOrEqualsInPrecision(num, tolerance)));
         }
@@ -289,11 +289,11 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             double double_2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(first.CenterPoint, iP1, 0.0));
             double num = first.StartAngle % 360.0;
             double num2 = first.EndAngle % 360.0;
-            return first.Direction == CommonEnums.eArc3PDirection.kCCW
+            return first.Direction == CommonEnums.EArc3PDirection.kCCW
                 ? num > num2
                     ? (double_2.GreaterOrEqualsInPrecision4(num) && double_2.LessOrEqualsInPrecision4(360.0)) || (double_2.GreaterOrEqualsInPrecision4(0.0) && double_2.LessOrEqualsInPrecision4(num2))
                     : double_2.GreaterOrEqualsInPrecision4(num) && double_2.LessOrEqualsInPrecision4(num2)
-                : first.Direction == CommonEnums.eArc3PDirection.kCW && (num > num2
+                : first.Direction == CommonEnums.EArc3PDirection.kCW && (num > num2
                     ? double_2.LessOrEqualsInPrecision4(num) && double_2.GreaterOrEqualsInPrecision4(num2)
                     : (double_2.GreaterOrEqualsInPrecision4(num2) && double_2.LessOrEqualsInPrecision4(360.0)) || (double_2.GreaterOrEqualsInPrecision4(0.0) && double_2.LessOrEqualsInPrecision4(num)));
         }
@@ -361,7 +361,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
         public static CurveTool ConvertArcToCurve(ArcTool? arcTool0)
         {
             ArgumentNullException.ThrowIfNull(arcTool0);
-            CurveTool curveTool = (CurveTool)ShapeFactory.CreateShape(CommonEnums.eShape.Curve, new CurveParameter(arcTool0.ArcParam.CenterPoint, arcTool0.ArcParam.Radius, arcTool0.ArcParam.StartPoint, arcTool0.ArcParam.EndPoint, arcTool0.ArcParam.Direction));
+            CurveTool curveTool = (CurveTool)ShapeFactory.CreateShape(CommonEnums.EShape.Curve, new CurveParameter(arcTool0.ArcParam.CenterPoint, arcTool0.ArcParam.Radius, arcTool0.ArcParam.StartPoint, arcTool0.ArcParam.EndPoint, arcTool0.ArcParam.Direction));
             ShapeHelper.AssignExistingFamilyId(arcTool0, curveTool);
             curveTool.SetProperties(arcTool0);
             curveTool.CurveParam.SpExtendedDistance = arcTool0.ArcParam.SpExtendedDistance;
@@ -404,7 +404,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             {
                 return null;
             }
-            CircleTool circleTool = (CircleTool)ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(arcTool0.ArcParam.CenterPoint, arcTool0.ArcParam.Radius));
+            CircleTool circleTool = (CircleTool)ShapeFactory.CreateShape(CommonEnums.EShape.Circle, new CircleParameter(arcTool0.ArcParam.CenterPoint, arcTool0.ArcParam.Radius));
             ShapeHelper.AssignExistingFamilyId(arcTool0, circleTool);
             circleTool.SetProperties(arcTool0);
             circleTool.BevelObjects = arcTool0.BevelObjects;
@@ -426,11 +426,11 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
         {
             ArgumentNullException.ThrowIfNull(curveTool0);
             CurveParameter curveParameter = (CurveParameter)curveTool0.ShapeParam;
-            if (curveParameter.Direction == CommonEnums.eArc3PDirection.kCW)
+            if (curveParameter.Direction == CommonEnums.EArc3PDirection.kCW)
             {
                 curveParameter.ChangeParameterOrder();
             }
-            ArcTool arcTool = (ArcTool)ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(curveParameter.CenterPoint, curveParameter.Radius, curveParameter.StartPoint, curveParameter.EndPoint, curveParameter.Direction)
+            ArcTool arcTool = (ArcTool)ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(curveParameter.CenterPoint, curveParameter.Radius, curveParameter.StartPoint, curveParameter.EndPoint, curveParameter.Direction)
             {
                 IsGenerated = curveParameter.IsGenerated,
                 IsConvertedToNormal = curveParameter.IsConvertedToNormal,
@@ -493,7 +493,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             ArgumentNullException.ThrowIfNull(curveTool0);
             CurveParameter curve = curveTool0.CurveParam;
             return SampleCurve(curve.CenterPoint, curve.Radius, curve.StartPoint, curve.EndPoint,
-                curve.StartAngle, curve.EndAngle, curve.SweepAngle, curve.Direction == CommonEnums.eArc3PDirection.kCW, int0);
+                curve.StartAngle, curve.EndAngle, curve.SweepAngle, curve.Direction == CommonEnums.EArc3PDirection.kCW, int0);
         }
 
         [return: NotNullIfNotNull(nameof(arcTool0))]
@@ -621,7 +621,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             return GetCenterPointFrom3Points(first, second, third, CommonConstants.MMScan);
         }
 
-        internal static Arc3Parameter ConvertArcParamToArc3Param(CommonEnums.eArc3Type type, ArcParameter param)
+        internal static Arc3Parameter ConvertArcParamToArc3Param(CommonEnums.EArc3Type type, ArcParameter param)
         {
             Arc3Parameter arc3Parameter = new(type, param.StartPoint, param.ArcCenter, param.EndPoint)
             {

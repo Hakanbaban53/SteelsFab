@@ -23,7 +23,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
         public UcMarkingOptionWindow()
         {
             Configuration configuration = Configuration.GetConfiguration();
-            IsTurkishLayout = configuration.CurrentLanguage == CommonEnums.eLanguare.Turkey;
+            IsTurkishLayout = configuration.CurrentLanguage == CommonEnums.ELanguare.Turkey;
             CurrentUnitType = configuration.MeasurementUnit.ToString();
             MarkingOptionsValue = new MarkingOptionValueModel(configuration.MarkigOptionValueSetting);
             InitializeComponent();

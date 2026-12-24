@@ -1485,7 +1485,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 _ = class2230_0.Method_1(bool_0: true);
                 PartInfo partInfo = nestingReportSheet_0.Parts[i];
                 string text3 = nestingReportSheet_0.Parts[i].Width.ToString(".##", CultureInfo.CurrentCulture) + "X" + nestingReportSheet_0.Parts[i].Height.ToString(".##", CultureInfo.CurrentCulture);
-                if (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM)
+                if (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.MM)
                 {
                     text3 = nestingReportSheet_0.Parts[i].Width.Round() + "X" + nestingReportSheet_0.Parts[i].Height.Round();
                 }
@@ -2221,7 +2221,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                         partSummary.Picture = content.ShapesImgFilePaths[int_0];
                         partSummary.PartName = partInfo.Name;
                         string text3 = partInfo.Width.ToString(".###", CultureInfo.CurrentCulture) + "X" + partInfo.Height.ToString(".###", CultureInfo.CurrentCulture);
-                        if (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM)
+                        if (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.MM)
                         {
                             text3 = partInfo.Width.Round() + "X" + partInfo.Height.Round();
                         }

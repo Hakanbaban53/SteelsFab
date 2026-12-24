@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.Shared.Core
     {
         public PolygonParameter PolygonParam => (PolygonParameter)ShapeParam;
 
-        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Polygon;
+        public override CommonEnums.EShape ObjectType => CommonEnums.EShape.Polygon;
 
         public override int MaxDrawingPoints => PolygonParam.Sides;
 
@@ -42,16 +42,16 @@ namespace SteelsCAM.CadCam.Shared.Core
             return GetPolygon(PolygonParam);
         }
 
-        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        public override CommonEnums.EDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            return PointToDraw != 0 ? CommonEnums.eDrawObjectMouseDown.DoneRepeatNew : CommonEnums.eDrawObjectMouseDown.Continue;
+            return PointToDraw != 0 ? CommonEnums.EDrawObjectMouseDown.DoneRepeatNew : CommonEnums.EDrawObjectMouseDown.Continue;
         }
 
-        public override CommonEnums.eDrawObjectMouseDown OnMouseDown(ICanvas canvas, UnitPoint point)
+        public override CommonEnums.EDrawObjectMouseDown OnMouseDown(ICanvas canvas, UnitPoint point)
         {
-            CommonEnums.eDrawObjectMouseDown result = base.OnMouseDown(canvas, point);
+            CommonEnums.EDrawObjectMouseDown result = base.OnMouseDown(canvas, point);
             ArgumentNullException.ThrowIfNull(canvas);
-            if (canvas.CommandType == CommonEnums.eCommandType.Draw)
+            if (canvas.CommandType == CommonEnums.ECommandType.Draw)
             {
                 PolygonParam.Radius = PointHelper.Distance(PolygonParam.CenterPoint, point);
                 Method0(point);
@@ -246,10 +246,10 @@ namespace SteelsCAM.CadCam.Shared.Core
         public override IDrawObject? Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
         {
             PolygonParameter polygonParameter = OffsetHelper.OffsetPolygon(PolygonParam, offsetBy, isInsideOffset);
-            return !(polygonParameter.Radius <= 0.0) ? ShapeFactory.CreateShape(CommonEnums.eShape.Polygon, polygonParameter) : null;
+            return !(polygonParameter.Radius <= 0.0) ? ShapeFactory.CreateShape(CommonEnums.EShape.Polygon, polygonParameter) : null;
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
         {
             return GetPolyLine().GetNearestPointOnShape(referencePoint, type);
         }

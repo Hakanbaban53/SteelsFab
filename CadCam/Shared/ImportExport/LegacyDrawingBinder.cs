@@ -1,5 +1,4 @@
 ﻿using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.UndoRedo;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -193,6 +192,9 @@ namespace SteelsCAM.CadCam.Shared.ImportExport
         [GeneratedRegex(@"SteelsCAM(\.\w+)+(`\d+)?")]
         private static partial Regex TypeName();
 
+        [GeneratedRegex(@"CommonEnums\+e(?=[A-Z])")]
+        private static partial Regex LegacyEnumName();
+
         public override Type BindToType(string assemblyName, string typeName)
         {
             if (new AssemblyName(assemblyName).Name is "System.Drawing" or "System.Drawing.Common")
@@ -215,6 +217,8 @@ namespace SteelsCAM.CadCam.Shared.ImportExport
             // Generic arguments and arrays carry further type names inside this one.
             string updated = TypeName().Replace(typeName, match =>
                 RenamedTypes.TryGetValue(match.Value, out Type? current) ? current.FullName! : match.Value);
+            // Enumerations nested in CommonEnums used to start with a lower case "e".
+            updated = LegacyEnumName().Replace(updated, "CommonEnums+E");
 
             return updated == typeName ? null! : Type.GetType($"{updated}, {assemblyName}", throwOnError: false)!;
         }

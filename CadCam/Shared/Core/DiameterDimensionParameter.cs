@@ -80,7 +80,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
             DimensionOwnerDetail? dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
             return dimensionOwnerDetail != null && !dimensionOwnerDetail.Points.IsNullOrEmpty()
-                ? dimensionOwnerDetail.OwnerObject?.ObjectType is not (CommonEnums.eShape.CAMShape or CommonEnums.eShape.JoinTool)
+                ? dimensionOwnerDetail.OwnerObject?.ObjectType is not (CommonEnums.EShape.CAMShape or CommonEnums.EShape.JoinTool)
                     ? GetDiameterDimensionObjects(dimensionOwnerDetail.Points.First(), dimensionOwnerDetail.OwnerObject)
                     : GetDiameterDimensionObjects(dimensionOwnerDetail.Points.First(), _TargetChildObject)
                 : [];
@@ -120,7 +120,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 dimensionOwnerDetail.Points[0] = unitPoint;
                 MousePoint += offset;
                 Step3point += offset;
-                if (dimensionOwnerDetail.OwnerObject?.ObjectType is not (CommonEnums.eShape.CAMShape or CommonEnums.eShape.JoinTool))
+                if (dimensionOwnerDetail.OwnerObject?.ObjectType is not (CommonEnums.EShape.CAMShape or CommonEnums.EShape.JoinTool))
                 {
                     DimensionObjects = GetDiameterDimensionObjects(unitPoint, dimensionOwnerDetail.OwnerObject);
                     return;
@@ -153,7 +153,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 }
                 MousePoint += offset;
                 Step3point += offset;
-                if (dimensionOwnerDetail2.OwnerObject?.ObjectType is not (CommonEnums.eShape.CAMShape or CommonEnums.eShape.JoinTool))
+                if (dimensionOwnerDetail2.OwnerObject?.ObjectType is not (CommonEnums.EShape.CAMShape or CommonEnums.EShape.JoinTool))
                 {
                     DimensionObjects = GetDiameterDimensionObjects(unitPoint, dimensionOwnerDetail2.OwnerObject);
                     return;
@@ -181,7 +181,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 dimensionOwnerDetail.Points[0] = unitPoint_;
                 MousePoint = PointHelper.GetRotatedPoint(MousePoint, referencePoint, degree);
                 Step3point = PointHelper.GetRotatedPoint(Step3point, referencePoint, degree);
-                if (dimensionOwnerDetail.OwnerObject?.ObjectType is not (CommonEnums.eShape.CAMShape or CommonEnums.eShape.JoinTool))
+                if (dimensionOwnerDetail.OwnerObject?.ObjectType is not (CommonEnums.EShape.CAMShape or CommonEnums.EShape.JoinTool))
                 {
                     DimensionObjects = GetDiameterDimensionObjects(unitPoint_, dimensionOwnerDetail.OwnerObject);
                     return;
@@ -214,7 +214,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 }
                 MousePoint = PointHelper.GetRotatedPoint(MousePoint, referencePoint, degree);
                 Step3point = PointHelper.GetRotatedPoint(Step3point, referencePoint, degree);
-                if (dimensionOwnerDetail2.OwnerObject?.ObjectType is not (CommonEnums.eShape.CAMShape or CommonEnums.eShape.JoinTool))
+                if (dimensionOwnerDetail2.OwnerObject?.ObjectType is not (CommonEnums.EShape.CAMShape or CommonEnums.EShape.JoinTool))
                 {
                     DimensionObjects = GetDiameterDimensionObjects(unitPoint_, dimensionOwnerDetail2.OwnerObject);
                     return;
@@ -257,15 +257,15 @@ namespace SteelsCAM.CadCam.Shared.Core
             list.Add(polyLine);
             IDrawObject arrow = GetArrow(unitPoint, MousePoint);
             list.Add(arrow);
-            if (targetObject.ObjectType != CommonEnums.eShape.Circle)
+            if (targetObject.ObjectType != CommonEnums.EShape.Circle)
             {
                 bool flag = true;
                 double num4 = 0.0;
                 double num5 = 0.0;
-                CommonEnums.eArc3PDirection eArc3PDirection = CommonEnums.eArc3PDirection.kCW;
+                CommonEnums.EArc3PDirection eArc3PDirection = CommonEnums.EArc3PDirection.kCW;
                 switch (targetObject.ObjectType)
                 {
-                    case CommonEnums.eShape.Curve:
+                    case CommonEnums.EShape.Curve:
                         {
                             CurveParameter curveParameter = (CurveParameter)targetObject.ShapeParam;
                             num4 = curveParameter.StartAngle;
@@ -274,7 +274,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                             flag = ArcHelper.IsPointOnCurve(curveParameter, unitPoint);
                             break;
                         }
-                    case CommonEnums.eShape.Arc3:
+                    case CommonEnums.EShape.Arc3:
                         {
                             ArcParameter arcParameter2 = ((Arc3Parameter)targetObject.ShapeParam).GetArcParameter();
                             num4 = arcParameter2.StartAngle;
@@ -283,8 +283,8 @@ namespace SteelsCAM.CadCam.Shared.Core
                             flag = ArcHelper.IsPointOnArc(arcParameter2, unitPoint);
                             break;
                         }
-                    case CommonEnums.eShape.Arc:
-                    case CommonEnums.eShape.Arc2:
+                    case CommonEnums.EShape.Arc:
+                    case CommonEnums.EShape.Arc2:
                         {
                             ArcParameter arcParameter = (ArcParameter)targetObject.ShapeParam;
                             num4 = arcParameter.StartAngle;
@@ -293,24 +293,24 @@ namespace SteelsCAM.CadCam.Shared.Core
                             flag = ArcHelper.IsPointOnArc(arcParameter, unitPoint);
                             break;
                         }
-                    case CommonEnums.eShape.Line or CommonEnums.eShape.Circle or CommonEnums.eShape.Rectangle or
-                        CommonEnums.eShape.Ellipse or CommonEnums.eShape.PolyLine or CommonEnums.eShape.Polygon or
-                        CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or
-                        CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CAMShape or
-                        CommonEnums.eShape.CuttingTool or CommonEnums.eShape.BezierCurve or
-                        CommonEnums.eShape.PolyBezierCurve or CommonEnums.eShape.Remnant or
-                        CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or CommonEnums.eShape.Spline or
-                        CommonEnums.eShape.MText or CommonEnums.eShape.RectangleUsingHeightWidth or
-                        CommonEnums.eShape.RectangleUsingStartPointEndPoint or
-                        CommonEnums.eShape.LineUsingInputDialog or CommonEnums.eShape.CircleUsingInputDialog or
-                        CommonEnums.eShape.PolygonUsingInputDialog or CommonEnums.eShape.EllipseUsingInputDialog or
-                        CommonEnums.eShape.ErrorTool or CommonEnums.eShape.Point or CommonEnums.eShape.Oval or
-                        CommonEnums.eShape.RadiusSlot or CommonEnums.eShape.CommonCutGuide or
-                        CommonEnums.eShape.CommonCutLeadGuide or CommonEnums.eShape.CommonCutLeadDirectionGuide or
-                        CommonEnums.eShape.JoinTool or CommonEnums.eShape.Square or
-                        CommonEnums.eShape.EquilateralTriangle or CommonEnums.eShape.Triangle or
-                        CommonEnums.eShape.IrregularShape or CommonEnums.eShape.Image or
-                        CommonEnums.eShape.TextMark:
+                    case CommonEnums.EShape.Line or CommonEnums.EShape.Circle or CommonEnums.EShape.Rectangle or
+                        CommonEnums.EShape.Ellipse or CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or
+                        CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or
+                        CommonEnums.EShape.LeadInLeadOut or CommonEnums.EShape.CAMShape or
+                        CommonEnums.EShape.CuttingTool or CommonEnums.EShape.BezierCurve or
+                        CommonEnums.EShape.PolyBezierCurve or CommonEnums.EShape.Remnant or
+                        CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or CommonEnums.EShape.Spline or
+                        CommonEnums.EShape.MText or CommonEnums.EShape.RectangleUsingHeightWidth or
+                        CommonEnums.EShape.RectangleUsingStartPointEndPoint or
+                        CommonEnums.EShape.LineUsingInputDialog or CommonEnums.EShape.CircleUsingInputDialog or
+                        CommonEnums.EShape.PolygonUsingInputDialog or CommonEnums.EShape.EllipseUsingInputDialog or
+                        CommonEnums.EShape.ErrorTool or CommonEnums.EShape.Point or CommonEnums.EShape.Oval or
+                        CommonEnums.EShape.RadiusSlot or CommonEnums.EShape.CommonCutGuide or
+                        CommonEnums.EShape.CommonCutLeadGuide or CommonEnums.EShape.CommonCutLeadDirectionGuide or
+                        CommonEnums.EShape.JoinTool or CommonEnums.EShape.Square or
+                        CommonEnums.EShape.EquilateralTriangle or CommonEnums.EShape.Triangle or
+                        CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or
+                        CommonEnums.EShape.TextMark:
                     default:
                         break;
                 }
@@ -321,7 +321,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                     {
                         CurveParameter curveParameter2 = new(centerPoint, num, num4, num5)
                         {
-                            Direction = (eArc3PDirection != CommonEnums.eArc3PDirection.kCCW) ? eArc3PDirection : CommonEnums.eArc3PDirection.kCW
+                            Direction = (eArc3PDirection != CommonEnums.EArc3PDirection.kCCW) ? eArc3PDirection : CommonEnums.EArc3PDirection.kCW
                         };
                         CurveTool curve = CurveTool.GetCurve(curveParameter2);
                         list.Add(curve);

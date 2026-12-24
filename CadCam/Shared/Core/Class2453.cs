@@ -5,7 +5,7 @@ using SteelsCAM.CadCam.CAM.ImportExport;
 
 internal class Class2453
 {
-    public static Interface0 Smethod_0(string string_0)
+    public static IInterface0 Smethod_0(string string_0)
     {
         return Path.GetExtension(string_0).ToUpperInvariant() switch
         {
@@ -16,9 +16,9 @@ internal class Class2453
         };
     }
 
-    public static Interface0 Smethod1(string string_0, CancellationToken cancellationToken_0)
+    public static IInterface0 Smethod1(string string_0, CancellationToken cancellationToken_0)
     {
-        Interface0 @interface = Smethod_0(string_0);
+        IInterface0 @interface = Smethod_0(string_0);
         @interface.CancellationToken_0 = cancellationToken_0;
         return @interface;
     }

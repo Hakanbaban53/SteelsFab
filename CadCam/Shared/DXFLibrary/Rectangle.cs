@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         }
 
         public Rectangle(string string3)
-            : base(CommonEnums.eDXFSections.RECTANGLE.ToString(), string3)
+            : base(CommonEnums.EDXFSections.RECTANGLE.ToString(), string3)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             _ = AddChild(new SeqEnd(string3));

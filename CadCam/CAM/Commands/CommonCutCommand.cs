@@ -509,46 +509,43 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     return;
                 }
-                if (cAMShapeTool3 != null)
+                int num = 1;
+                List<object?> list = [];
+                int num2 = count;
+                string? item = cAMShapeTool2.Data as string;
+                if (cAMShapeTool2.CAMShapeParam.CommonCutObjects.Count > 0)
                 {
-                    int num = 1;
-                    List<object?> list = [];
-                    int num2 = count;
-                    string? item = cAMShapeTool2.Data as string;
-                    if (cAMShapeTool2.CAMShapeParam.CommonCutObjects.Count > 0)
+                    CommonCutPartInfo? commonCutPartInfo = PartPanelHelper.GetPartInfoFromData(cAMShapeTool2.Data as string, wPFCamCanvas) as CommonCutPartInfo;
+                    num = (commonCutPartInfo ?? throw new UnreachableException("commonCutPartInfo has no value.")).RequireParentParts().Values.ElementAt(0);
+                    item = commonCutPartInfo.RequireParentParts().Keys.Last().Data;
+                }
+                for (int num3 = 0; num3 < num2 * num; num3++)
+                {
+                    list.Add(item);
+                }
+                CommonCutPartInfo commonCutPartInfo2 = PartPanelHelper.CreateCommonCutPart(cAMShapeTool3, list, [.. Matrix.CommonCutTypes], wPFCamCanvas);
+                bool flag = false;
+                if (!unitPoint_1.IsEmpty)
+                {
+                    wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+                    CAMShapeTool cAMShapeTool4 = (CAMShapeTool)cAMShapeTool.Clone();
+                    cAMShapeTool4.UpdateMeasurementsAndLocation();
+                    wPFCamCanvas.DataModel.AddObject(wPFCamCanvas.DataModel.ActiveLayer, cAMShapeTool4);
+                    commonCutPartInfo2.UpdateNestedPartQuantity(1, wPFCamCanvas.CurrentSheetReplicateCount);
+                    wPFCamCanvas.DataModel.RemoveSelectedObjects();
+                    wPFCamCanvas.DataModel.ActiveDrawingObjects.ForEach(idrawObject_0 =>
                     {
-                        CommonCutPartInfo? commonCutPartInfo = PartPanelHelper.GetPartInfoFromData(cAMShapeTool2.Data as string, wPFCamCanvas) as CommonCutPartInfo;
-                        num = (commonCutPartInfo ?? throw new UnreachableException("commonCutPartInfo has no value.")).RequireParentParts().Values.ElementAt(0);
-                        item = commonCutPartInfo.RequireParentParts().Keys.Last().Data;
-                    }
-                    for (int num3 = 0; num3 < num2 * num; num3++)
-                    {
-                        list.Add(item);
-                    }
-                    CommonCutPartInfo commonCutPartInfo2 = PartPanelHelper.CreateCommonCutPart(cAMShapeTool3, list, [.. Matrix.CommonCutTypes], wPFCamCanvas);
-                    bool flag = false;
-                    if (!unitPoint_1.IsEmpty)
-                    {
-                        wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                        CAMShapeTool cAMShapeTool4 = (CAMShapeTool)cAMShapeTool.Clone();
-                        cAMShapeTool4.UpdateMeasurementsAndLocation();
-                        wPFCamCanvas.DataModel.AddObject(wPFCamCanvas.DataModel.ActiveLayer, cAMShapeTool4);
-                        commonCutPartInfo2.UpdateNestedPartQuantity(1, wPFCamCanvas.CurrentSheetReplicateCount);
-                        wPFCamCanvas.DataModel.RemoveSelectedObjects();
-                        wPFCamCanvas.DataModel.ActiveDrawingObjects.ForEach(idrawObject_0 =>
-                        {
-                            idrawObject_0.IsSelected = false;
-                        });
-                        wPFCamCanvas.PartsCollection.Add(commonCutPartInfo2);
-                        LeadHelper.SetAutoCommonCutCuttingOrder(ref cAMShapeTool4, wPFCamCanvas);
-                        wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-                        flag = true;
-                        (autoCommonCutPartCutOrderPostEventHandler_0 ?? throw new UnreachableException("autoCommonCutPartCutOrderPostEventHandler_0 has no value."))();
-                    }
-                    if (!flag)
-                    {
-                        wPFCamCanvas.PartsCollection.Add(commonCutPartInfo2);
-                    }
+                        idrawObject_0.IsSelected = false;
+                    });
+                    wPFCamCanvas.PartsCollection.Add(commonCutPartInfo2);
+                    LeadHelper.SetAutoCommonCutCuttingOrder(ref cAMShapeTool4, wPFCamCanvas);
+                    wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+                    flag = true;
+                    (autoCommonCutPartCutOrderPostEventHandler_0 ?? throw new UnreachableException("autoCommonCutPartCutOrderPostEventHandler_0 has no value."))();
+                }
+                if (!flag)
+                {
+                    wPFCamCanvas.PartsCollection.Add(commonCutPartInfo2);
                 }
             }
             CurrentCanvas.SetCommand(new NoneCommand());
@@ -628,7 +625,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             _ = modifiedShape.CenterOfGravityPoint;
             List<CommonCutType> list = [];
             Configuration configurationSettings = CurrentCanvas.ConfigurationSettings;
-            List<IDrawObject> list2 = [.. modifiedShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Line)];
+            List<IDrawObject> list2 = [.. modifiedShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line)];
             IDrawObject item = list2[int_5];
             list2 = [.. list2.OrderByDescending(idrawObject_0 => ((LineParameter)idrawObject_0.ShapeParam).Length)];
             int int_0 = list2.IndexOf(item);
@@ -1369,7 +1366,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             if (shapesMatrix_1.OuterCloseshape != null && (shapesMatrix_1.ShapesMatrixEntries.Count <= 1 || shapesMatrix_1.CommonCutObjects.Count != 0))
             {
                 List<IDrawObject> drawingObjects = shapesMatrix_1.OuterCloseshape.CloseShapeParam.DrawingObjects;
-                shapesMatrix_1.OuterCloseshape.CloseShapeParam.DrawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(drawingObjects, CommonEnums.eArc3PDirection.kCW);
+                shapesMatrix_1.OuterCloseshape.CloseShapeParam.DrawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(drawingObjects, CommonEnums.EArc3PDirection.kCW);
                 shapesMatrix_1.OuterCloseshape.CloseShapeParam.DrawingObjects = ShapeHelper.ConvertCurveToArc(shapesMatrix_1.OuterCloseshape.CloseShapeParam.DrawingObjects);
                 List<CloseShapeTool> list = [shapesMatrix_1.OuterCloseshape];
                 List<CloseShapeTool> list2 = list;
@@ -1425,14 +1422,14 @@ namespace SteelsCAM.CadCam.CAM.Commands
             CAMShapeTool cAMShapeTool = (camshapeTool_1.CAMShapeParam.CommonCutObjects == null || camshapeTool_1.CAMShapeParam.CommonCutObjects.Count <= 0) ? ShapeHelperExtended.OffsetCamShapeSharpCorner(camshapeTool_1, configuration.CuttingOffset / 2.0, bool0: false, out bool flag) : camshapeTool_1;
             if (cAMShapeTool != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
             {
-                cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCCW);
+                cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCCW);
                 List<IDrawObject> drawingObjects = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
                 for (int i = 0; i < drawingObjects.Count; i++)
                 {
                     int index = (i + 1) % drawingObjects.Count;
                     IDrawObject drawObject = drawingObjects[i];
                     IDrawObject drawObject2 = drawingObjects[index];
-                    if (drawObject.ObjectType == CommonEnums.eShape.Line && drawObject2.ObjectType == CommonEnums.eShape.Line)
+                    if (drawObject.ObjectType == CommonEnums.EShape.Line && drawObject2.ObjectType == CommonEnums.EShape.Line)
                     {
                         LineTool? lineTool = drawObject as LineTool;
                         LineTool lineTool2 = (LineTool)drawObject2;
@@ -2135,7 +2132,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             };
         }
 
-        private static void Smethod25(double double_6, IEnumerable<IDrawObject> ienumerable_0, CommonEnums.eFlipType eFlipType_0)
+        private static void Smethod25(double double_6, IEnumerable<IDrawObject> ienumerable_0, CommonEnums.EFlipType eFlipType_0)
         {
             foreach (IDrawObject item in ienumerable_0)
             {
@@ -2145,7 +2142,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     UnitPoint[] array = new UnitPoint[points.Length];
                     for (int i = 0; i < points.Length; i++)
                     {
-                        UnitPoint unitPoint = (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(points[i].X, double_6) : new UnitPoint(double_6, points[i].Y);
+                        UnitPoint unitPoint = (eFlipType_0 != CommonEnums.EFlipType.XFlip) ? new UnitPoint(points[i].X, double_6) : new UnitPoint(double_6, points[i].Y);
                         ref UnitPoint reference = ref array[points.Length - i - 1];
                         reference = PointHelper.GetRotatedPoint(points[i], unitPoint, 180.0);
                     }
@@ -2157,7 +2154,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     UnitPoint[] array2 = new UnitPoint[points2.Length];
                     for (int j = 0; j < points2.Length; j++)
                     {
-                        UnitPoint unitPoint2 = (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(points2[j].X, double_6) : new UnitPoint(double_6, points2[j].Y);
+                        UnitPoint unitPoint2 = (eFlipType_0 != CommonEnums.EFlipType.XFlip) ? new UnitPoint(points2[j].X, double_6) : new UnitPoint(double_6, points2[j].Y);
                         ref UnitPoint reference2 = ref array2[j];
                         reference2 = PointHelper.GetRotatedPoint(points2[j], unitPoint2, 180.0);
                     }
@@ -2172,13 +2169,13 @@ namespace SteelsCAM.CadCam.CAM.Commands
             if (lineTool_1.LineParam.StartPoint.XWhole.EqualsInPrecision4(lineTool_1.LineParam.EndPoint.XWhole))
             {
                 xWhole = LineHelper.LineMidpoint(lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint).XWhole;
-                Smethod25(xWhole, list_0, CommonEnums.eFlipType.XFlip);
+                Smethod25(xWhole, list_0, CommonEnums.EFlipType.XFlip);
                 return;
             }
             if (lineTool_1.LineParam.StartPoint.YWhole.EqualsInPrecision4(lineTool_1.LineParam.EndPoint.YWhole))
             {
                 xWhole = LineHelper.LineMidpoint(lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint).YWhole;
-                Smethod25(xWhole, list_0, CommonEnums.eFlipType.YFlip);
+                Smethod25(xWhole, list_0, CommonEnums.EFlipType.YFlip);
                 return;
             }
             double double_0 = LineHelper.LineAngle(lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint);
@@ -2189,7 +2186,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 idrawObject_0.RotateShape(0.0 - double_0, unitPoint_0);
             });
             xWhole = LineHelper.LineMidpoint(lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint).YWhole;
-            Smethod25(xWhole, list_0, CommonEnums.eFlipType.YFlip);
+            Smethod25(xWhole, list_0, CommonEnums.EFlipType.YFlip);
             list_0.ForEach(idrawObject_0 =>
             {
                 idrawObject_0.RotateShape(double_0, unitPoint_0);

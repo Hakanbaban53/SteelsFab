@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam.CAM.Remnants
         private VectorTextParam.VectorType _vectorTextType;
 
         [ProtoMember(7)]
-        private CommonEnums.eMeasurementUnit _units;
+        private CommonEnums.EMeasurementUnit _units;
 
         public string? Text
         {
@@ -60,7 +60,7 @@ namespace SteelsCAM.CadCam.CAM.Remnants
             get => _vectorTextType; set => _vectorTextType = value;
         }
 
-        public CommonEnums.eMeasurementUnit Units
+        public CommonEnums.EMeasurementUnit Units
         {
             get => _units; set => _units = value;
         }

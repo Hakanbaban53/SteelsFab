@@ -67,7 +67,7 @@ namespace SteelsCAM.CadCam.CAM.Connections
             }
         }
 
-        public void Mirror(double axisForFlip, CommonEnums.eFlipType flipType)
+        public void Mirror(double axisForFlip, CommonEnums.EFlipType flipType)
         {
             if (!ParticipantCamShapes.IsNullOrEmpty())
             {

@@ -108,8 +108,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             BottomLeadPointsObjectsCollection = [];
             IsLiloPointOnShapeDifferent = false;
             IsOuterLead = !bool0;
-            OperationMode = CommonEnums.eOperationMode.Cutting;
-            CuttingDirection = bool0 ? CommonEnums.eRotationDirection.CCW : CommonEnums.eRotationDirection.CW;
+            OperationMode = CommonEnums.EOperationMode.Cutting;
+            CuttingDirection = bool0 ? CommonEnums.ERotationDirection.CCW : CommonEnums.ERotationDirection.CW;
         }
 
         public LastCutCloseShapeLeadPoint(NewLeadPointInput newLeadPointInput0, bool bool0)
@@ -172,7 +172,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             IDrawObject? drawObject = list.FirstOrDefault(idrawObject_0 => idrawObject_0.ShapeParam.IsLastCut);
             if (drawObject != null)
             {
-                drawObject.OperationMode.Mode = CommonEnums.eOperationMode.OpenShape;
+                drawObject.OperationMode.Mode = CommonEnums.EOperationMode.OpenShape;
             }
             List<CloseShapeTool>? list2 = Method23(list, bevelCuttingType_0, !isOuterShape, CuttingDirection);
             if (list2 == null)
@@ -281,7 +281,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             IDrawObject? drawObject = list.FirstOrDefault(idrawObject_0 => idrawObject_0.ShapeParam.IsLastCut);
             if (drawObject != null)
             {
-                drawObject.OperationMode.Mode = CommonEnums.eOperationMode.OpenShape;
+                drawObject.OperationMode.Mode = CommonEnums.EOperationMode.OpenShape;
             }
             List<IDrawObject>? list2 = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(list, CuttingDirection, bool_1);
             if (list2 == null)
@@ -324,7 +324,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             foreach (CloseShapeTool item3 in list3)
             {
                 Method31(bevelCuttingType_0, item3);
-                if (item3.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint)
+                if (item3.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint)
                 {
                     NewLeadPointInput newLeadPointInput = new(item3, newLeadPointInput_0.TargetCamShape, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
                     {
@@ -354,7 +354,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             foreach (CloseShapeTool item2 in list_0)
             {
                 Method31(bevelCuttingType_0, item2);
-                if (item2.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint)
+                if (item2.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint)
                 {
                     NewLeadPointInput newLeadPointInput = new(item2, newLeadPointInput_0.TargetCamShape, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
                     {
@@ -400,7 +400,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 flag2 = true;
             }
-            CommonEnums.eArc3PDirection eArc3PDirection_ = bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
+            CommonEnums.EArc3PDirection eArc3PDirection_ = bool_0 ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
             Method29(BevelCuttingType.Side, closeShapeTool, eArc3PDirection_);
             Method29(BevelCuttingType.Top, topBevelCloseShape, eArc3PDirection_, flag2);
             Method29(BevelCuttingType.Bottom, bottomBevelCloseShape, eArc3PDirection_, flag2);
@@ -419,7 +419,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 List<IDrawObject> list4 = MergeBevelToSideWhileSideIsZero(closeShapeTool2);
                 if (list4 != null && list4.Count > 0)
                 {
-                    if (list4.Any(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Arc))
+                    if (list4.Any(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Arc))
                     {
                         list4 = ShapeHelper.ConvertShapesToLinesAndCurves(list4);
                     }
@@ -1152,7 +1152,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             foreach (CloseShapeTool item2 in list2)
             {
                 Method31(bevelCuttingType_0, item2);
-                if (item2.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint)
+                if (item2.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint)
                 {
                     NewLeadPointInput newLeadPointInput = new(item2, newLeadPointInput_0.TargetCamShape, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
                     {
@@ -1417,7 +1417,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (idrawObject_0 != null && idrawObject_1 != null)
             {
                 UnitPoint result = UnitPoint.Empty;
-                if (idrawObject_0.ObjectType == CommonEnums.eShape.Line && idrawObject_1.ObjectType == CommonEnums.eShape.Line)
+                if (idrawObject_0.ObjectType == CommonEnums.EShape.Line && idrawObject_1.ObjectType == CommonEnums.EShape.Line)
                 {
                     if (idrawObject_0 is not LineTool lineTool_ || idrawObject_1 is not LineTool lineTool_2)
                     {
@@ -1430,7 +1430,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                     result = unitPoint;
                 }
-                else if (idrawObject_0.ObjectType == CommonEnums.eShape.Line && idrawObject_1.ObjectType == CommonEnums.eShape.Curve)
+                else if (idrawObject_0.ObjectType == CommonEnums.EShape.Line && idrawObject_1.ObjectType == CommonEnums.EShape.Curve)
                 {
                     if (idrawObject_0 is not LineTool lineTool_3)
                     {
@@ -1445,7 +1445,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                     result = unitPoint_;
                 }
-                else if (idrawObject_0.ObjectType == CommonEnums.eShape.Curve && idrawObject_1.ObjectType == CommonEnums.eShape.Line)
+                else if (idrawObject_0.ObjectType == CommonEnums.EShape.Curve && idrawObject_1.ObjectType == CommonEnums.EShape.Line)
                 {
                     CurveTool curveTool_2 = (CurveTool)idrawObject_0;
                     if (idrawObject_1 is not LineTool lineTool_4)
@@ -1460,7 +1460,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                     result = unitPoint_3;
                 }
-                else if (idrawObject_0.ObjectType == CommonEnums.eShape.Curve && idrawObject_1.ObjectType == CommonEnums.eShape.Curve)
+                else if (idrawObject_0.ObjectType == CommonEnums.EShape.Curve && idrawObject_1.ObjectType == CommonEnums.EShape.Curve)
                 {
                     CurveTool curveTool = (CurveTool)idrawObject_0;
                     CurveTool curveTool2 = (CurveTool)idrawObject_1;
@@ -1740,7 +1740,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return null;
         }
 
-        private List<CloseShapeTool>? Method23(List<IDrawObject> list_0, BevelCuttingType bevelCuttingType_0, bool bool_0, CommonEnums.eRotationDirection eRotationDirection_0)
+        private List<CloseShapeTool>? Method23(List<IDrawObject> list_0, BevelCuttingType bevelCuttingType_0, bool bool_0, CommonEnums.ERotationDirection eRotationDirection_0)
         {
             bool bool_1 = false;
             List<IDrawObject> list_1 = CAxisHelper.CalculateCAxis(list_0.CloneWithSameId(), bevelCuttingType_0, !bool_0, eRotationDirection_0, ref bool_1);
@@ -1776,7 +1776,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 List<IDrawObject> list4 = [];
                 foreach (IDrawObject item4 in list_0)
                 {
-                    if (item4.OperationMode.Mode != CommonEnums.eOperationMode.OpenShape)
+                    if (item4.OperationMode.Mode != CommonEnums.EOperationMode.OpenShape)
                     {
                         list4.Add(item4);
                     }
@@ -1791,7 +1791,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     list3.Add([.. list4]);
                     list4.Clear();
                 }
-                IDrawObject? openShape = list_0.FirstOrDefault(drawObject2 => drawObject2.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape);
+                IDrawObject? openShape = list_0.FirstOrDefault(drawObject2 => drawObject2.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape);
                 IDrawObject? idrawObject_0 = openShape is null ? null : ShapeHelper.Smethod64(openShape, list_0);
                 if (openShape is not null && idrawObject_0 != null)
                 {
@@ -1835,11 +1835,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 for (int i = 0; i < list_0.Count; i++)
                 {
                     CloseShapeTool closeShapeTool = list_0[i];
-                    if (closeShapeTool.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint || !MicroJointHelper.HasMicroJoint(closeShapeTool))
+                    if (closeShapeTool.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint || !MicroJointHelper.HasMicroJoint(closeShapeTool))
                     {
                         continue;
                     }
-                    List<IDrawObject> list_1 = [.. closeShapeTool.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint)];
+                    List<IDrawObject> list_1 = [.. closeShapeTool.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint)];
                     List<CloseShapeTool>? list = MicroJointHelper.Smethod12(closeShapeTool);
                     if (list != null && list.Count != 0)
                     {
@@ -1862,7 +1862,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 for (int num3 = 0; num3 < list.Count; num3++)
                                 {
                                     CloseShapeTool closeShapeTool2 = list[num3];
-                                    if (closeShapeTool2.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint)
+                                    if (closeShapeTool2.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint)
                                     {
                                         continue;
                                     }
@@ -1878,7 +1878,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                         CloseShapeTool closeShapeTool3 = CloseShapeTool.CreateCloseShapeFromShapes(list2)
                                             ?? throw new LeadPointFailedException();
                                         closeShapeTool3.IsOuterShape = closeShapeTool.IsOuterShape;
-                                        closeShapeTool3.OperationMode.Mode = CommonEnums.eOperationMode.MicroJoint;
+                                        closeShapeTool3.OperationMode.Mode = CommonEnums.EOperationMode.MicroJoint;
                                         int num4 = num3 + 1;
                                         if (num4 >= list.Count)
                                         {
@@ -1913,7 +1913,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                     else if (list_1.Count == closeShapeTool.CloseShapeParam.DrawingObjects.Count)
                     {
-                        closeShapeTool.OperationMode.Mode = CommonEnums.eOperationMode.MicroJoint;
+                        closeShapeTool.OperationMode.Mode = CommonEnums.EOperationMode.MicroJoint;
                     }
                 }
                 return list_0;
@@ -2008,7 +2008,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             MMultipleLastCutEdgeClickOrder = multipleLastCutEdgeClickOrder0;
         }
 
-        private void Method29(BevelCuttingType bevelCuttingType_0, CloseShapeTool? closeShapeTool_0, CommonEnums.eArc3PDirection eArc3PDirection_0, bool bool_0 = false)
+        private void Method29(BevelCuttingType bevelCuttingType_0, CloseShapeTool? closeShapeTool_0, CommonEnums.EArc3PDirection eArc3PDirection_0, bool bool_0 = false)
         {
             if (closeShapeTool_0 != null)
             {
@@ -2101,7 +2101,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return lastCutCloseShapeLeadPoint_0;
         }
 
-        public override IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetLeadPointIDrawObjs()
+        public override IEnumerable<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> GetLeadPointIDrawObjs()
         {
             LeadPoint? leadPoint = null;
             foreach (LastCutEdgeLeadPoint lastCutEdgeLeadPoint in LastCutEdgeLeadPoints)
@@ -2109,9 +2109,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (leadPoint != null)
                 {
                     LineTool line = LineTool.GetLine(new LineParameter(leadPoint.LeadOutPoint, lastCutEdgeLeadPoint.LeadInPoint));
-                    yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(line, CommonEnums.eDrawingColorType.ToolPathColor);
+                    yield return new Tuple<IDrawObject, CommonEnums.EDrawingColorType>(line, CommonEnums.EDrawingColorType.ToolPathColor);
                 }
-                foreach (Tuple<IDrawObject, CommonEnums.eDrawingColorType> leadPointIDrawObj in lastCutEdgeLeadPoint.GetLeadPointIDrawObjs())
+                foreach (Tuple<IDrawObject, CommonEnums.EDrawingColorType> leadPointIDrawObj in lastCutEdgeLeadPoint.GetLeadPointIDrawObjs())
                 {
                     yield return leadPointIDrawObj;
                 }
@@ -2159,7 +2159,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return base.Rotate(degree, refPoint);
         }
 
-        public override bool Mirror(double axisForFlip, CommonEnums.eFlipType flipType)
+        public override bool Mirror(double axisForFlip, CommonEnums.EFlipType flipType)
         {
             LiPointOnShape = GetMirroredPoint(LiPointOnShape, axisForFlip, flipType);
             LoPointOnShape = GetMirroredPoint(LoPointOnShape, axisForFlip, flipType);
@@ -2324,7 +2324,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     List<IDrawObject> list2 = list[num3];
                     if (list2 != null && list2.Count != 0)
                     {
-                        IDrawObject? drawObject = list2.FirstOrDefault(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting);
+                        IDrawObject? drawObject = list2.FirstOrDefault(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.Cutting);
                         drawObject ??= list2.FirstOrDefault();
                         LeadPoint? leadPoint = LeadHelper.Smethod102(drawObject, list_1);
                         if (leadPoint != null)

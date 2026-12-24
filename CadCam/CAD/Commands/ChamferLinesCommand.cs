@@ -214,7 +214,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 {
                     lineParameter2.EndPoint = HitUtil.LineEndpointFloating(lineParameter2.StartPoint, ConversionHelper.DegressToRadians(double_4), num4, bool0: false);
                 }
-                CommandLinesParam.NewLine = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter((!flag) ? lineParameter.EndPoint : lineParameter.StartPoint, (!flag2) ? lineParameter2.StartPoint : lineParameter2.EndPoint));
+                CommandLinesParam.NewLine = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter((!flag) ? lineParameter.EndPoint : lineParameter.StartPoint, (!flag2) ? lineParameter2.StartPoint : lineParameter2.EndPoint));
                 return true;
             }
             await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("DISTANCE_IS_TOO_LARGE_FOR_SELECTED_SHAPES"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Error).ConfigureAwait(true);

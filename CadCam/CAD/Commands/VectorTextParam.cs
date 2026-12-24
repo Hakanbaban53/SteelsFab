@@ -49,7 +49,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
         [ReadOnly(true)]
         [Attribute0(6)]
         [LocalizedDisplayName("UNITS")]
-        public CommonEnums.eMeasurementUnit Units { get; set; }
+        public CommonEnums.EMeasurementUnit Units { get; set; }
 
         [Browsable(false)]
         public bool IsContinuousDrawing => VectorTextType == VectorType.Continue;

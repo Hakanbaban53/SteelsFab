@@ -30,21 +30,5 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             get; [CompilerGenerated]
             set;
         }
-
-        [field: CompilerGenerated]
-        public CAMShapeTool[,]? ArrObjectsForNesting
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
-        [field: CompilerGenerated]
-        public CAMShapeTool[,]? ArrObjectsForNestingCopy
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
     }
 }

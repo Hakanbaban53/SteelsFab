@@ -19,7 +19,7 @@ namespace SteelsCAM.CadCam.Shared.Core
     {
         public EllipseParameter EllipseParam => (EllipseParameter)ShapeParam;
 
-        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Ellipse;
+        public override CommonEnums.EShape ObjectType => CommonEnums.EShape.Ellipse;
 
         public override int MaxDrawingPoints => 4;
 
@@ -42,11 +42,11 @@ namespace SteelsCAM.CadCam.Shared.Core
             return GetEllipse(EllipseParam);
         }
 
-        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        public override CommonEnums.EDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
             return PointToDraw is not 1 and not 2
-                ? CommonEnums.eDrawObjectMouseDown.DoneRepeatNew
-                : CommonEnums.eDrawObjectMouseDown.Continue;
+                ? CommonEnums.EDrawObjectMouseDown.DoneRepeatNew
+                : CommonEnums.EDrawObjectMouseDown.Continue;
         }
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle? strokeStyle, float strokeWidth)
@@ -56,7 +56,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             {
                 UnitPoint startPoint = EllipseParam.StartPoint;
                 UnitPoint endPoint = EllipseParam.EndPoint;
-                Display.DrawEllipticalArc(target, lineBrush, strokeStyle, strokeWidth, centerPoint, startPoint, endPoint, (float)EllipseParam.XRadius, (float)EllipseParam.YRadius, (float)EllipseParam.Angle, (float)EllipseParam.SweepAngleR, CommonEnums.eArc3PDirection.kCCW);
+                Display.DrawEllipticalArc(target, lineBrush, strokeStyle, strokeWidth, centerPoint, startPoint, endPoint, (float)EllipseParam.XRadius, (float)EllipseParam.YRadius, (float)EllipseParam.Angle, (float)EllipseParam.SweepAngleR, CommonEnums.EArc3PDirection.kCCW);
             }
             else
             {
@@ -212,11 +212,11 @@ namespace SteelsCAM.CadCam.Shared.Core
         {
             EllipseParameter ellipseParameter = OffsetHelper.OffsetEllipse(EllipseParam, offsetBy, isInsideOffset);
             return !(ellipseParameter.XRadius <= 0.0) && ellipseParameter.YRadius > 0.0
-                ? ShapeFactory.CreateShape(CommonEnums.eShape.Ellipse, ellipseParameter)
+                ? ShapeFactory.CreateShape(CommonEnums.EShape.Ellipse, ellipseParameter)
                 : null;
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
         {
             UnitPoint[] points = EllipseParam.Points;
             double num = PointHelper.Distance(referencePoint, points[1]);

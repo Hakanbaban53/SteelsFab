@@ -86,7 +86,7 @@ namespace SteelsCAM.CadCam.CAM.Connections
             }
         }
 
-        public void Mirror(double axisForFlip, CommonEnums.eFlipType flipType)
+        public void Mirror(double axisForFlip, CommonEnums.EFlipType flipType)
         {
             MirrorHelper.MirrorDrawingObject(axisForFlip, flipType, ConnectionLine1);
             MirrorHelper.MirrorDrawingObject(axisForFlip, flipType, ConnectionLine2);

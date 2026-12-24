@@ -39,11 +39,11 @@ namespace SteelsCAM.CadCam.Shared.Commands
             {
                 return;
             }
-            List<CommonEnums.eOperationMode> list2 = [];
+            List<CommonEnums.EOperationMode> list2 = [];
             foreach (IDrawObject item in list)
             {
                 list2.Add(item.OperationMode.Mode);
-                item.SetOperationMode((item.OperationMode.Mode != CommonEnums.eOperationMode.Marking) ? CommonEnums.eOperationMode.Marking : CommonEnums.eOperationMode.Cutting);
+                item.SetOperationMode((item.OperationMode.Mode != CommonEnums.EOperationMode.Marking) ? CommonEnums.EOperationMode.Marking : CommonEnums.EOperationMode.Cutting);
             }
             CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoOperationMode(list, list2));
             CurrentCanvas.DataModel.DeselectedAllShapes();

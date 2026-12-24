@@ -18,7 +18,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "ucrectangleinputcontrol");
             DataContext = this;
-            ShapeType = CommonEnums.eShape.Rectangle;
+            ShapeType = CommonEnums.EShape.Rectangle;
         }
 
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)

@@ -17,10 +17,16 @@ namespace SteelsCAM.Tests
 
             string[] lost = [.. names.Where(name =>
                 (LegacyDrawingBinder.Instance.BindToType(assembly, name) ?? Type.GetType($"{name}, {assembly}"))?.Name
-                    != name[(name.LastIndexOfAny(['.', '+']) + 1)..])];
+                    != Current(name))];
 
             Assert.NotEmpty(names);
             Assert.Empty(lost);
+        }
+
+        private static string Current(string name)
+        {
+            string simple = name[(name.LastIndexOfAny(['.', '+']) + 1)..];
+            return name.Contains("CommonEnums+e", StringComparison.Ordinal) ? "E" + simple[1..] : simple;
         }
     }
 }

@@ -9,10 +9,10 @@ namespace SteelsCAM.CadCam.Shared.Core
 {
     internal partial class StandardPartLibHelper
     {
-        internal readonly struct PartContour(CommonEnums.eShape kind, UnitPoint[] points,
+        internal readonly struct PartContour(CommonEnums.EShape kind, UnitPoint[] points,
             double radius = 0, double startAngle = 0, double endAngle = 0)
         {
-            internal CommonEnums.eShape Kind { get; } = kind;
+            internal CommonEnums.EShape Kind { get; } = kind;
             internal UnitPoint[] Points { get; } = points;
             internal double Radius { get; } = radius;
             internal double StartAngle { get; } = startAngle;
@@ -54,7 +54,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                         UnitPoint corner = Point("x", "y");
                         double width = Value("width");
                         double height = Value("height");
-                        contours.Add(new PartContour(CommonEnums.eShape.Rectangle, [corner, corner + new UnitPoint(width, 0),
+                        contours.Add(new PartContour(CommonEnums.EShape.Rectangle, [corner, corner + new UnitPoint(width, 0),
                             corner + new UnitPoint(width, height), corner + new UnitPoint(0, height)]));
                         break;
                     case "POLYLINE":
@@ -100,19 +100,19 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         private static PartContour Line(UnitPoint start, UnitPoint end)
         {
-            return new(CommonEnums.eShape.Line, [start, end]);
+            return new(CommonEnums.EShape.Line, [start, end]);
         }
 
         private static PartContour Arc(UnitPoint center, double radius, double start, double end)
         {
-            return new(CommonEnums.eShape.Arc, [center], radius, start, end);
+            return new(CommonEnums.EShape.Arc, [center], radius, start, end);
         }
 
         private static void AddCircle(List<PartContour> contours, UnitPoint center, double radius)
         {
             if (!radius.EqualsInPrecision4(0))
             {
-                contours.Add(new PartContour(CommonEnums.eShape.Circle, [center], radius));
+                contours.Add(new PartContour(CommonEnums.EShape.Circle, [center], radius));
             }
         }
 
@@ -131,7 +131,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 points.Add(position);
             }
             points.Add(points[0]);
-            return new PartContour(CommonEnums.eShape.PolyLine, [.. points]);
+            return new PartContour(CommonEnums.EShape.PolyLine, [.. points]);
         }
 
         private static void AddOrbit(List<PartContour> contours, UnitPoint center, double orbit, double radius, int count)
@@ -252,12 +252,12 @@ namespace SteelsCAM.CadCam.Shared.Core
             double offset = Math.Sqrt(Math.Pow(radius, 2) - Math.Pow(halfChord, 2));
             UnitPoint midpoint = LineHelper.LineMidpoint(start, end);
             UnitPoint candidate = Endpoint(Endpoint(midpoint, angle + 90, offset), angle + 90, radius);
-            if (HitUtil.GetDirection([start, candidate, end]) != CommonEnums.eRotationDirection.CCW)
+            if (HitUtil.GetDirection([start, candidate, end]) != CommonEnums.ERotationDirection.CCW)
             {
                 candidate = Endpoint(Endpoint(midpoint, angle - 90, offset), angle - 90, radius);
             }
 
-            contours.Add(new PartContour(CommonEnums.eShape.Arc3, [start, candidate, end]));
+            contours.Add(new PartContour(CommonEnums.EShape.Arc3, [start, candidate, end]));
         }
 
         private static void AddEdges(List<PartContour> contours, UnitPoint[] vertices)

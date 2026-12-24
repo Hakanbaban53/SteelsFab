@@ -2,7 +2,7 @@ using SteelsCAM.CadCam.Shared.Core;
 using System.Collections.Generic;
 using System.Threading;
 
-internal interface Interface0
+internal interface IInterface0
 {
     CancellationToken CancellationToken_0 { get; set; }
 

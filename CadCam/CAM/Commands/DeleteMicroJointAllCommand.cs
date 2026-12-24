@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         {
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
             wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            List<IDrawObject> list = [.. wPFCamCanvas.DataModel.SelectedObjects.Where(idrawObject_0 => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension)];
+            List<IDrawObject> list = [.. wPFCamCanvas.DataModel.SelectedObjects.Where(idrawObject_0 => idrawObject_0.ObjectType != CommonEnums.EShape.Dimension)];
             foreach (CAMShapeTool item in list.Cast<CAMShapeTool>())
             {
                 bool flag = Method_1(wPFCamCanvas, item, item.CAMShapeParam.RequireClosedShapeOuterLayer());
@@ -86,7 +86,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         break;
                     }
                     drawObject = list[nextIndex];
-                    while (drawObject.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint)
+                    while (drawObject.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint)
                     {
                         nextIndex = ShapeHelper.GetNextIndex(nextIndex, list.Count);
                         if (nextIndex == num2)
@@ -144,7 +144,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 foreach (IDrawObject item in list2)
                 {
                     int int_ = list.IndexOf(item);
-                    if (list.Count >= 3 || !list.All(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Arc) || LeadHelper.HasMicroJoint(item))
+                    if (list.Count >= 3 || !list.All(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Arc) || LeadHelper.HasMicroJoint(item))
                     {
                         list = MicroJointHelper.DeleteMicroJoints(list, closeShapeTool_0.IsOuterShape, int_);
                         flag2 = true;
@@ -152,7 +152,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                     break;
                 }
-                if (list.Count == 1 && list.First().ObjectType == CommonEnums.eShape.Arc)
+                if (list.Count == 1 && list.First().ObjectType == CommonEnums.EShape.Arc)
                 {
                     CircleTool? circleTool = ArcHelper.ConvertArcToCircle(list.First() as ArcTool);
                     if (circleTool != null)
@@ -164,7 +164,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
                 if (flag = MicroJointHelper.HasMicroJoint(list))
                 {
-                    List<IDrawObject> source = [.. list.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint)];
+                    List<IDrawObject> source = [.. list.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint)];
                     if (!source.Any(idrawObject_0 => !MicroJointHelper.IsMicroJointUsedForBevel(idrawObject_0)))
                     {
                         flag = false;

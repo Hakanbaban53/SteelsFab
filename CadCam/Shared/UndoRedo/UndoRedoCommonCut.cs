@@ -50,11 +50,11 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
                     });
                     _commonObjectsConsider.ToList().ForEach(idrawObject_0 =>
                     {
-                        idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.Cutting;
+                        idrawObject_0.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
                     });
                     _commonObjectsIgnore.ToList().ForEach(idrawObject_0 =>
                     {
-                        idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.Cutting;
+                        idrawObject_0.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
                     });
                 }
                 return true;
@@ -79,11 +79,11 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
                     });
                     _commonObjectsConsider.ToList().ForEach(idrawObject_0 =>
                     {
-                        idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.CommonCutConsider;
+                        idrawObject_0.OperationMode.Mode = CommonEnums.EOperationMode.CommonCutConsider;
                     });
                     _commonObjectsIgnore.ToList().ForEach(idrawObject_0 =>
                     {
-                        idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.CommoncutIgnore;
+                        idrawObject_0.OperationMode.Mode = CommonEnums.EOperationMode.CommoncutIgnore;
                     });
                 }
                 return true;

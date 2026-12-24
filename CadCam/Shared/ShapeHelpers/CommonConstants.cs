@@ -134,11 +134,11 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 
         public static bool IsRulerVisibleOnStartup { get; private set; } = Configuration.GetConfiguration().IsRulerVisible;
 
-        public static CommonEnums.eMeasurementUnit CurrentMeasurementUnit { get; internal set; } = CommonEnums.eMeasurementUnit.MM;
+        public static CommonEnums.EMeasurementUnit CurrentMeasurementUnit { get; internal set; } = CommonEnums.EMeasurementUnit.MM;
 
         public static double MMScan { get; internal set; } = 1.0;
 
-        public static readonly int DefaultCommonCutGroupId = CAMShapeTool.DefaultCommonCutGroupId;
+        public const int DefaultCommonCutGroupId = CAMShapeTool.DefaultCommonCutGroupId;
 
         public static double InsideTestDistance { get; internal set; } = Smethod0();
 
@@ -148,9 +148,9 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 
         public static readonly double MaximumSheetHeight = GetMaximumSheetHeight();
 
-        public static readonly double DefaultSheetLength = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 3000.0 : 118.11000000000001;
+        public static readonly double DefaultSheetLength = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 3000.0 : 118.11000000000001;
 
-        public static readonly double DefaultSheetHeight = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 1500.0 : 59.05500000000001;
+        public static readonly double DefaultSheetHeight = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 1500.0 : 59.05500000000001;
 
         public static double ArrangeTolerance { get; internal set; } = 0.5;
 
@@ -164,15 +164,15 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 
         public static double CamCorrectCountourTolerance { get; internal set; } = 0.1;
 
-        public static readonly double ConnectionTolerance = 0.0001;
+        public const double ConnectionTolerance = 0.0001;
 
         public static double EssiPrecision { get; internal set; } = 0.015 * MMScan;
 
-        public static readonly double EssiPrecisionMM = 0.01;
+        public const double EssiPrecisionMM = 0.01;
 
-        public static readonly double EssiPrecisionInch = 0.001;
+        public const double EssiPrecisionInch = 0.001;
 
-        public static readonly double ExtensionObjectHitwidth = 5.0;
+        public const double ExtensionObjectHitwidth = 5.0;
 
         public static double IntersectionTestTolerance { get; internal set; } = 0.01;
 
@@ -184,35 +184,35 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 
         public static double DigitOneTolerance { get; internal set; } = 1.0;
 
-        public static readonly string GuideObject = "ReferenceObject";
+        public const string GuideObject = "ReferenceObject";
 
-        public static readonly string ReferenceLineId = "RefLine1";
+        public const string ReferenceLineId = "RefLine1";
 
-        public static readonly double IntersectionRemovalVerticalDistance = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394;
+        public static readonly double IntersectionRemovalVerticalDistance = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 0.03 : 0.0394;
 
         private static double Smethod0()
         {
-            return Configuration.GetConfiguration().MeasurementUnit != CommonEnums.eMeasurementUnit.MM ? 0.03937 : 0.1;
+            return Configuration.GetConfiguration().MeasurementUnit != CommonEnums.EMeasurementUnit.MM ? 0.03937 : 0.1;
         }
 
         private static double Smethod1()
         {
-            return Configuration.GetConfiguration().MeasurementUnit != CommonEnums.eMeasurementUnit.MM ? 0.019685 : 0.5;
+            return Configuration.GetConfiguration().MeasurementUnit != CommonEnums.EMeasurementUnit.MM ? 0.019685 : 0.5;
         }
 
         public static double GetMaximumSheetLength()
         {
-            return Configuration.GetConfiguration().MeasurementUnit != CommonEnums.eMeasurementUnit.MM ? 984.25 : 25000.0;
+            return Configuration.GetConfiguration().MeasurementUnit != CommonEnums.EMeasurementUnit.MM ? 984.25 : 25000.0;
         }
 
         public static double GetMaximumSheetHeight()
         {
-            return Configuration.GetConfiguration().MeasurementUnit != CommonEnums.eMeasurementUnit.MM ? 984.25 : 25000.0;
+            return Configuration.GetConfiguration().MeasurementUnit != CommonEnums.EMeasurementUnit.MM ? 984.25 : 25000.0;
         }
 
-        public static void SetMMScan(CommonEnums.eMeasurementUnit eMeasurementUnit0)
+        public static void SetMMScan(CommonEnums.EMeasurementUnit eMeasurementUnit0)
         {
-            MMScan = (eMeasurementUnit0 == CommonEnums.eMeasurementUnit.MM) ? 1.0 : 0.03937;
+            MMScan = (eMeasurementUnit0 == CommonEnums.EMeasurementUnit.MM) ? 1.0 : 0.03937;
         }
 
         public static void Initialize()
@@ -220,9 +220,9 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             IsRulerVisibleOnStartup = Configuration.GetConfiguration().IsRulerVisible;
         }
 
-        public static void Update(CommonEnums.eMeasurementUnit eMeasurementUnit0)
+        public static void Update(CommonEnums.EMeasurementUnit eMeasurementUnit0)
         {
-            if (eMeasurementUnit0 == CommonEnums.eMeasurementUnit.INCH)
+            if (eMeasurementUnit0 == CommonEnums.EMeasurementUnit.INCH)
             {
                 Smethod2();
             }
@@ -234,7 +234,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 
         private static void Smethod2()
         {
-            CurrentMeasurementUnit = CommonEnums.eMeasurementUnit.INCH;
+            CurrentMeasurementUnit = CommonEnums.EMeasurementUnit.INCH;
             MMScan = 0.03937;
             InsideTestDistance = 0.03937;
             InsideTestDistancePointFive = 0.019685;
@@ -254,7 +254,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 
         private static void Smethod3()
         {
-            CurrentMeasurementUnit = CommonEnums.eMeasurementUnit.MM;
+            CurrentMeasurementUnit = CommonEnums.EMeasurementUnit.MM;
             MMScan = 1.0;
             InsideTestDistance = 0.1;
             InsideTestDistancePointFive = 0.5;

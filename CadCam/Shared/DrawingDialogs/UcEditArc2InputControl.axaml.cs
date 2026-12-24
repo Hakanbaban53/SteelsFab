@@ -227,7 +227,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
                         UnitPoint unitPoint = HitUtil.LineEndpointFloating(unitPoint_2, ConversionHelper.DegressToRadians(num + 90.0), Radius.Value, bool0: false);
                         UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(unitPoint_3, ConversionHelper.DegressToRadians(num - 90.0), Radius.Value, bool0: false);
                         List<UnitPoint> list = [arc3Parameter.P1, unitPoint, arc3Parameter.P3, arc3Parameter.P1];
-                        CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(list);
+                        CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(list);
                         if (direction == arc3Parameter.Direction)
                         {
                             mousePoint = unitPoint;

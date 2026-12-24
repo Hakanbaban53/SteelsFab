@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.Shared.Core
     {
         public CircleParameter CircleParam => (CircleParameter)ShapeParam;
 
-        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Circle;
+        public override CommonEnums.EShape ObjectType => CommonEnums.EShape.Circle;
 
         public override int MaxDrawingPoints => 2;
 
@@ -42,9 +42,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             return GetCircle(CircleParam);
         }
 
-        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        public override CommonEnums.EDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            return PointToDraw != 0 ? CommonEnums.eDrawObjectMouseDown.DoneRepeatNew : CommonEnums.eDrawObjectMouseDown.Continue;
+            return PointToDraw != 0 ? CommonEnums.EDrawObjectMouseDown.DoneRepeatNew : CommonEnums.EDrawObjectMouseDown.Continue;
         }
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle? strokeStyle, float strokeWidth)
@@ -224,10 +224,10 @@ namespace SteelsCAM.CadCam.Shared.Core
         public override IDrawObject? Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
         {
             CircleParameter circleParameter = OffsetHelper.OffsetCircle(CircleParam, offsetBy, isInsideOffset);
-            return !(circleParameter.Radius > 0.0) ? null : ShapeFactory.CreateShape(CommonEnums.eShape.Circle, circleParameter);
+            return !(circleParameter.Radius > 0.0) ? null : ShapeFactory.CreateShape(CommonEnums.EShape.Circle, circleParameter);
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
         {
             return CircleHelper.NearestPointOnCircle(CircleParam.CenterPoint, CircleParam.Radius, referencePoint, 0.0);
         }
@@ -363,7 +363,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public override void GetLXDEntity(List<LXDEntity> list, UnitPoint pointOnShape)
         {
-            LXDEntity lXDEntity = new(CommonEnums.eShape.Circle);
+            LXDEntity lXDEntity = new(CommonEnums.EShape.Circle);
             double num = LineHelper.LineAngleR(CircleParam.CenterPoint, pointOnShape, 0.0);
             double double_ = 0.414213562373095;
             lXDEntity.AddCordinate(pointOnShape, double_);

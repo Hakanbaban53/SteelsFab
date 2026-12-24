@@ -43,8 +43,8 @@ namespace SteelsCAM.CadCam.CAD.Commands
         private static bool CanMachine(IDrawObject shape)
         {
             return !shape.IsDxfHatch && shape is not GuideTool && shape.ObjectType is not
-            (CommonEnums.eShape.Text or CommonEnums.eShape.MText or CommonEnums.eShape.Dimension or
-             CommonEnums.eShape.Image or CommonEnums.eShape.ErrorTool or CommonEnums.eShape.Remnant);
+            (CommonEnums.EShape.Text or CommonEnums.EShape.MText or CommonEnums.EShape.Dimension or
+             CommonEnums.EShape.Image or CommonEnums.EShape.ErrorTool or CommonEnums.EShape.Remnant);
         }
 
         private static bool IsMarkableText(IDrawObject shape)

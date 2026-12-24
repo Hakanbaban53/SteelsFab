@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             else
             {
-                GuideTool.RemoveGuideFromCanvas(wpfcommonCanvas0, CommonEnums.eShape.CommonCutGuide);
+                GuideTool.RemoveGuideFromCanvas(wpfcommonCanvas0, CommonEnums.EShape.CommonCutGuide);
             }
         }
 
@@ -54,7 +54,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
             SetArrowCursor(wpfcommonCanvas0);
             bool onArrow = IsMousePointInArrowRange(currentArrow, unitPoint0);
-            if (onArrow && GuideTool.IsExistOnCanvas(wpfcommonCanvas0, CommonEnums.eShape.CommonCutGuide))
+            if (onArrow && GuideTool.IsExistOnCanvas(wpfcommonCanvas0, CommonEnums.EShape.CommonCutGuide))
             {
                 SetHandCursor(wpfcommonCanvas0);
             }
@@ -128,7 +128,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             selection.SelectedLine = null;
             selection.DestinationCamShape = null;
             selection.DestinationLine = null;
-            GuideTool.RemoveGuideFromCanvas(canvas, CommonEnums.eShape.CommonCutGuide);
+            GuideTool.RemoveGuideFromCanvas(canvas, CommonEnums.EShape.CommonCutGuide);
         }
 
         private static void UpdatePreview(CommonCanvas canvas, CommonCutCombination selection, CAMShapeTool part, UnitPoint point, bool onArrow)
@@ -174,7 +174,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private static void PublishArrow(CommonCanvas canvas, GuideTool guide)
         {
-            GuideTool.RemoveGuideFromCanvas(canvas, CommonEnums.eShape.CommonCutGuide);
+            GuideTool.RemoveGuideFromCanvas(canvas, CommonEnums.EShape.CommonCutGuide);
             canvas.DataModel.TemporaryLayer.AddGuideObject(guide);
             canvas.DoInvalidate();
         }
@@ -228,8 +228,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
             if (camshapeTool_0.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId
                 && camshapeTool_0.CommoncutGroupId == target.CommoncutGroupId)
             {
-                if (lineTool_0.OperationMode.Mode != CommonEnums.eOperationMode.Cutting
-                    && destination.OperationMode.Mode != CommonEnums.eOperationMode.Cutting)
+                if (lineTool_0.OperationMode.Mode != CommonEnums.EOperationMode.Cutting
+                    && destination.OperationMode.Mode != CommonEnums.EOperationMode.Cutting)
                 {
                     return false;
                 }
@@ -304,20 +304,20 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     int count = 0;
                     switch (edge)
                     {
-                        case LineTool { ObjectType: CommonEnums.eShape.Line } line:
+                        case LineTool { ObjectType: CommonEnums.EShape.Line } line:
                             count = IntersectionHelper.LineLineIntersection(ray.LineParam, line.LineParam,
                                 CommonConstants.IntersectionTestTolerance, ref first) == 1 ? 1 : 0;
                             break;
-                        case CurveTool { ObjectType: CommonEnums.eShape.Curve } curve:
+                        case CurveTool { ObjectType: CommonEnums.EShape.Curve } curve:
                             count = IntersectionHelper.CurveLineIntersection(curve.CurveParam, ray.LineParam,
                                 CommonConstants.IntersectionTestTolerance, ref first, ref second);
                             break;
-                        case ArcTool { ObjectType: CommonEnums.eShape.Arc } arc:
+                        case ArcTool { ObjectType: CommonEnums.EShape.Arc } arc:
                             CurveTool arcAsCurve = ArcHelper.ConvertArcToCurve(arc);
                             count = IntersectionHelper.CurveLineIntersection(arcAsCurve.CurveParam, ray.LineParam,
                                 CommonConstants.IntersectionTestTolerance, ref first, ref second);
                             break;
-                        case CircleTool { ObjectType: CommonEnums.eShape.Circle } circle:
+                        case CircleTool { ObjectType: CommonEnums.EShape.Circle } circle:
                             UnitPoint firstExtension = UnitPoint.Empty;
                             UnitPoint secondExtension = UnitPoint.Empty;
                             count = IntersectionHelper.CircleLineIntersection(circle.CircleParam, ray.LineParam,

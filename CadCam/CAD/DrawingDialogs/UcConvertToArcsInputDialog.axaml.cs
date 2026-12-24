@@ -73,7 +73,7 @@ namespace SteelsCAM.CadCam.CAD.DrawingDialogs
                 propertyName = tbTotalVector.Text;
                 text = DialogHelper.FindLocalizedResource(this, "TotalVectorDesc");
             }
-            if (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.INCH)
+            if (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.INCH)
             {
                 text = text?.Replace("0.5mm", "0.02 INCH", System.StringComparison.Ordinal);
             }

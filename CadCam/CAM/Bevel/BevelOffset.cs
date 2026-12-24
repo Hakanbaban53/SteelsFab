@@ -121,7 +121,7 @@ namespace SteelsCAM.CadCam.CAM.Bevel
                     closeShapeTool5.ForceUpdate();
                     Smethod7(closeShapeTool_0, closeShapeTool5, BevelCuttingType.Bottom);
                 }
-                if (ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.CAM)
+                if (ApplicationInfo.ApplicationMode == CommonEnums.EApplicationMode.CAM)
                 {
                     Smethod10(closeShapeTool_0);
                 }
@@ -573,7 +573,7 @@ namespace SteelsCAM.CadCam.CAM.Bevel
             for (int i = 0; i < closeShapeTool_1.CloseShapeParam.DrawingObjects.Count; i++)
             {
                 IDrawObject drawObject = closeShapeTool_1.CloseShapeParam.DrawingObjects[i];
-                if (drawObject.ObjectType == CommonEnums.eShape.Curve)
+                if (drawObject.ObjectType == CommonEnums.EShape.Curve)
                 {
                     closeShapeTool_1.CloseShapeParam.DrawingObjects[i] = ArcHelper.ConvertCurveToArc((CurveTool)drawObject);
                 }
@@ -634,7 +634,7 @@ namespace SteelsCAM.CadCam.CAM.Bevel
 
         private static void Smethod13(CloseShapeTool closeShapeTool_0)
         {
-            CommonEnums.eArc3PDirection eArc3PDirection_ = (!closeShapeTool_0.IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
+            CommonEnums.EArc3PDirection eArc3PDirection_ = (!closeShapeTool_0.IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
             List<IDrawObject> list = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, eArc3PDirection_, bool0: true);
             if (list != null)
             {
@@ -826,11 +826,11 @@ namespace SteelsCAM.CadCam.CAM.Bevel
                     IDrawObject? drawObject = item.Offset(double_0, bool_3, closeShapeTool_0);
                     if (drawObject == null)
                     {
-                        if (item.ObjectType == CommonEnums.eShape.Curve)
+                        if (item.ObjectType == CommonEnums.EShape.Curve)
                         {
                             drawObject = LineTool.GetLine(new LineParameter(((CurveTool)item).CurveParam.StartPoint, ((CurveTool)item).CurveParam.EndPoint));
                         }
-                        else if (item.ObjectType == CommonEnums.eShape.Arc)
+                        else if (item.ObjectType == CommonEnums.EShape.Arc)
                         {
                             drawObject = LineTool.GetLine(new LineParameter(((ArcTool)item).ArcParam.StartPoint, ((ArcTool)item).ArcParam.EndPoint));
                         }

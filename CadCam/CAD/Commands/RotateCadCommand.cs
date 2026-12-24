@@ -169,7 +169,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private void Method_1()
         {
-            List<IDrawObject> list = [.. CurrentCanvas.DataModel.GetSelectedObjects(CommonEnums.eShape.Dimension)];
+            List<IDrawObject> list = [.. CurrentCanvas.DataModel.GetSelectedObjects(CommonEnums.EShape.Dimension)];
             if (list.IsNullOrEmpty())
             {
                 return;

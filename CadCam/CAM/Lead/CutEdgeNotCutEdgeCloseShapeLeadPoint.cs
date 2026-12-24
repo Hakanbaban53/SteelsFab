@@ -51,8 +51,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CutEdgeNotCutEdgeLeadPoints = [];
             IsOuterLead = !bool0;
             IsLiloPointOnShapeDifferent = false;
-            OperationMode = CommonEnums.eOperationMode.Cutting;
-            CuttingDirection = bool0 ? CommonEnums.eRotationDirection.CCW : CommonEnums.eRotationDirection.CW;
+            OperationMode = CommonEnums.EOperationMode.Cutting;
+            CuttingDirection = bool0 ? CommonEnums.ERotationDirection.CCW : CommonEnums.ERotationDirection.CW;
         }
 
         public CutEdgeNotCutEdgeCloseShapeLeadPoint(NewLeadPointInput newLeadPointInput0, bool bool0)
@@ -81,9 +81,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CloseShapeTool? closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(newLeadPointInput_0.RequireTargetCloseShape(), bool0: true);
             bool bool_1 = MicroJointHelper.HasMicroJoint(closeShapeTool);
             bool flag = CommonCutHelper.HasCommonCut(closeShapeTool);
-            CommonEnums.eArc3PDirection eArc3PDirection_ = bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
+            CommonEnums.EArc3PDirection eArc3PDirection_ = bool_0 ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
             Method9(closeShapeTool, eArc3PDirection_);
-            DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW, bool0: true);
+            DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, bool_0 ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
             CloseShapeTool closeShapeTool2 = newLeadPointInput_0.RequireTargetCloseShape();
             if (closeShapeTool2.IsOuterShape)
             {
@@ -110,7 +110,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         CloseShapeTool closeShapeTool4 = list2[num];
                         if (closeShapeTool4 != null && Method6(closeShapeTool4, newLeadPointInput_0))
                         {
-                            List<CutEdgeNotCutEdgeLeadPoint>? list3 = ApplicationInfo.ApplicationMode != CommonEnums.eApplicationMode.PipeCam
+                            List<CutEdgeNotCutEdgeLeadPoint>? list3 = ApplicationInfo.ApplicationMode != CommonEnums.EApplicationMode.PipeCam
                                 ? Method7(BevelCuttingType.Side, closeShapeTool4, newLeadPointInput_0, bool_1, flag)
                                 : (!BevelShapeHelper.HasBevelParameters(closeShapeTool4)) ? Method7(BevelCuttingType.Side, closeShapeTool4, newLeadPointInput_0, bool_1, flag) : Method7(BevelCuttingType.Top, closeShapeTool4, newLeadPointInput_0, bool_1, flag);
                             if (list3 == null)
@@ -147,7 +147,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             bool isOuterShape = closeShapeTool_1.IsOuterShape;
             List<CloseShapeTool>? list;
-            if (bevelCuttingType_0 != BevelCuttingType.Side && ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.CAM)
+            if (bevelCuttingType_0 != BevelCuttingType.Side && ApplicationInfo.ApplicationMode == CommonEnums.EApplicationMode.CAM)
             {
                 list = CAxisHelper.GetSplittedCloseShapesAccordingToCAxis(closeShapeTool_1.CloseShapeParam.DrawingObjects.CloneWithSameId(), OriginalSideCloseShape, bevelCuttingType_0, !isOuterShape, CuttingDirection, bool3: true);
                 if (list == null)
@@ -296,7 +296,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return flag5 && !LeadValidationHelper.CheckLeadPointCloseShapeIntersection(leadPoint0, (CloseShapeTool)closeShapeTool0.Clone());
         }
 
-        private static void Method9(CloseShapeTool? closeShapeTool_0, CommonEnums.eArc3PDirection eArc3PDirection_0)
+        private static void Method9(CloseShapeTool? closeShapeTool_0, CommonEnums.EArc3PDirection eArc3PDirection_0)
         {
             if (closeShapeTool_0 != null)
             {
@@ -325,7 +325,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return cutEdgeNotCutEdgeCloseShapeLeadPoint_0;
         }
 
-        public override IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetLeadPointIDrawObjs()
+        public override IEnumerable<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> GetLeadPointIDrawObjs()
         {
             LeadPoint? leadPoint = null;
             foreach (CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint in CutEdgeNotCutEdgeLeadPoints)
@@ -333,9 +333,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (leadPoint != null)
                 {
                     LineTool line = LineTool.GetLine(new LineParameter(leadPoint.LeadOutPoint, cutEdgeNotCutEdgeLeadPoint.LeadInPoint));
-                    yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(line, CommonEnums.eDrawingColorType.ToolPathColor);
+                    yield return new Tuple<IDrawObject, CommonEnums.EDrawingColorType>(line, CommonEnums.EDrawingColorType.ToolPathColor);
                 }
-                foreach (Tuple<IDrawObject, CommonEnums.eDrawingColorType> leadPointIDrawObj in cutEdgeNotCutEdgeLeadPoint.GetLeadPointIDrawObjs())
+                foreach (Tuple<IDrawObject, CommonEnums.EDrawingColorType> leadPointIDrawObj in cutEdgeNotCutEdgeLeadPoint.GetLeadPointIDrawObjs())
                 {
                     yield return leadPointIDrawObj;
                 }
@@ -484,7 +484,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             List<IDrawObject> list = OriginalSideCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
             if (list != null && list.Count != 0)
             {
-                CommonEnums.eArc3PDirection eArc3PDirection_ = (!OriginalSideCloseShape.IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
+                CommonEnums.EArc3PDirection eArc3PDirection_ = (!OriginalSideCloseShape.IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
                 list = ShapeHelper.ArrangeShapesInContinuousOrder(list, eArc3PDirection_, bool0: true);
                 list = CutEdgeNotCutEdgeHelper.Smethod18([.. list]);
                 Tuple<List<List<IDrawObject>>, List<List<IDrawObject>>>? tuple = CutEdgeNotCutEdgeHelper.Smethod19(list, MicroJointHelper.HasMicroJoint(list));

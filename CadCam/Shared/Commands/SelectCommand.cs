@@ -163,7 +163,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 {
                     IDrawObject drawObject = CurrentCanvas.DataModel.SelectedObjects.First();
                     string_ = string.Empty;
-                    empty = (drawObject.ObjectType != CommonEnums.eShape.PolyLine) ? drawObject.GetInfoAsString() : ((PolyLineTool)drawObject).GetPointInfoAsString();
+                    empty = (drawObject.ObjectType != CommonEnums.EShape.PolyLine) ? drawObject.GetInfoAsString() : ((PolyLineTool)drawObject).GetPointInfoAsString();
                 }
             }
             CurrentCanvas.SetStatusBarMessage(string_, empty);
@@ -189,7 +189,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             {
                 if (CurrentCanvas is CadCanvas && CurrentCanvas.MCommandHelper.HandleMouseDown(MousePoint, ref flag) && CurrentCanvas.InputModifiers != KeyModifiers.Control)
                 {
-                    if (CurrentCanvas.DataModel.ObjectToEdit is { ObjectType: not CommonEnums.eShape.Dimension } drawingObject)
+                    if (CurrentCanvas.DataModel.ObjectToEdit is { ObjectType: not CommonEnums.EShape.Dimension } drawingObject)
                     {
                         if (CurrentCanvas.SetDrawingInputControl != null && CurrentCanvas.GetDrawingInputControl != null)
                         {
@@ -254,7 +254,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                     }
                     else
                     {
-                        CurrentCanvas.SetCommand(new MoveCommand(CommonEnums.eCommandType.Move));
+                        CurrentCanvas.SetCommand(new MoveCommand(CommonEnums.ECommandType.Move));
                     }
                 }
                 CurrentCanvas.SelectionRectangle = null;
@@ -615,7 +615,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
         private static bool Method17(IDrawObject idrawObject_0)
         {
-            return idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Loop && (!LeadHelper.HasMicroJoint(idrawObject_0) || LeadHelper.IsBevelMicroJoint(idrawObject_0));
+            return idrawObject_0.OperationMode.Mode != CommonEnums.EOperationMode.Loop && (!LeadHelper.HasMicroJoint(idrawObject_0) || LeadHelper.IsBevelMicroJoint(idrawObject_0));
         }
 
         private void Method18()

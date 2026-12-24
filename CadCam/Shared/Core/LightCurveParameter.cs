@@ -5,7 +5,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    internal class LightCurveParameter(double cx, double cy, double radius, double x1, double y1, double x2, double y2, double startAngle, double endAngle, CommonEnums.eArc3PDirection direction) : IShapeParameter
+    internal class LightCurveParameter(double cx, double cy, double radius, double x1, double y1, double x2, double y2, double startAngle, double endAngle, CommonEnums.EArc3PDirection direction) : IShapeParameter
     {
         [ProtoMember(1)]
         public double Radius = radius;
@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         public double EndAngle = endAngle;
 
         [ProtoMember(4)]
-        public CommonEnums.eArc3PDirection Direction = direction;
+        public CommonEnums.EArc3PDirection Direction = direction;
 
         [ProtoMember(5)]
         public double X1 = x1;
@@ -48,7 +48,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public static bool FitInside => true;
 
-        private LightCurveParameter(UnitPoint centerPoint, double radius, UnitPoint startPoint, UnitPoint endPoint, double startAngle, double endAngle, CommonEnums.eArc3PDirection direction)
+        private LightCurveParameter(UnitPoint centerPoint, double radius, UnitPoint startPoint, UnitPoint endPoint, double startAngle, double endAngle, CommonEnums.EArc3PDirection direction)
             : this(centerPoint.XWhole, centerPoint.YWhole, radius, startPoint.XWhole, startPoint.YWhole, endPoint.XWhole, endPoint.YWhole, startAngle, endAngle, direction)
         {
         }

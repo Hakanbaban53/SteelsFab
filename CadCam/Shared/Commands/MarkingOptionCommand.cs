@@ -9,7 +9,7 @@ using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    internal class MarkingOptionCommand(CommonEnums.eApplicationMode eApplicationMode1) : BaseCommand
+    internal class MarkingOptionCommand(CommonEnums.EApplicationMode eApplicationMode1) : BaseCommand
     {
         [field: CompilerGenerated]
         public bool IsCAD
@@ -17,10 +17,10 @@ namespace SteelsCAM.CadCam.Shared.Commands
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        } = eApplicationMode1 == CommonEnums.eApplicationMode.CAD;
+        } = eApplicationMode1 == CommonEnums.EApplicationMode.CAD;
 
         [field: CompilerGenerated]
-        public CommonEnums.eApplicationMode ApplicationMode
+        public CommonEnums.EApplicationMode ApplicationMode
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

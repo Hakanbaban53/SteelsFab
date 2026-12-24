@@ -29,7 +29,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
     {
         private string? importedDxfSize;
 
-        public enum eFileType
+        public enum EFileType
         {
             DXF = 1,
             ESSI
@@ -109,7 +109,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         }
 
         [field: CompilerGenerated]
-        public eFileType SupportedFileTypes
+        public EFileType SupportedFileTypes
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -182,7 +182,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
         public OpenFileCommand()
         {
-            SupportedFileTypes = eFileType.DXF;
+            SupportedFileTypes = EFileType.DXF;
         }
 
         public OpenFileCommand(CommonEnums.FileExtension[] fileExtension1)
@@ -199,14 +199,14 @@ namespace SteelsCAM.CadCam.Shared.Commands
             }
             if (CurrentCanvas is CadCanvas)
             {
-                SupportedFileTypes = eFileType.DXF | eFileType.ESSI;
+                SupportedFileTypes = EFileType.DXF | EFileType.ESSI;
                 CurrentOperationStatus = CommandEnums.CommandStatus.ImportDXFStart;
                 _ = ExecuteCadAsync();
                 return;
             }
             if (CurrentCanvas is CamCanvas)
             {
-                SupportedFileTypes = eFileType.ESSI;
+                SupportedFileTypes = EFileType.ESSI;
                 Method7();
             }
         }
@@ -291,7 +291,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             }
             else
             {
-                Interface0 importer = Class2453.Smethod_0(file);
+                IInterface0 importer = Class2453.Smethod_0(file);
                 DXFImportExportExtended? dxf = importer as DXFImportExportExtended;
                 try
                 {
@@ -325,7 +325,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             list_0 = drawing;
             BoundingRectangle = bounds;
             importedDxfSize = drawingSize;
-            SupportedFileTypes = eFileType.DXF | eFileType.ESSI;
+            SupportedFileTypes = EFileType.DXF | EFileType.ESSI;
             CaptureSnapPoint = true;
             CurrentOperationStatus = CommandEnums.CommandStatus.ImportDXFMove;
             CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
@@ -478,8 +478,8 @@ namespace SteelsCAM.CadCam.Shared.Commands
                     UnitPoint unitPoint_0 = default;
                     ref UnitPoint reference = ref unitPoint_0;
                     reference = new UnitPoint(MousePoint.XWhole - boundingRectangle.X, MousePoint.YWhole - boundingRectangle.Y);
-                    List<IDrawObject> list2 = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension)];
-                    List<IDrawObject> list3 = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Dimension)];
+                    List<IDrawObject> list2 = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType != CommonEnums.EShape.Dimension)];
+                    List<IDrawObject> list3 = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Dimension)];
                     list2.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(unitPoint_0);

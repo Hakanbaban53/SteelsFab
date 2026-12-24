@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
         private readonly List<Action> refreshLeadEditors = [];
         public event EventHandler? WorkspaceLanguageChanged;
 
-        private static bool SettingsInTurkish => Configuration.GetConfiguration().CurrentLanguage == CommonEnums.eLanguare.Turkey;
+        private static bool SettingsInTurkish => Configuration.GetConfiguration().CurrentLanguage == CommonEnums.ELanguare.Turkey;
         private static string? SettingsText(string key)
         {
             return Localization.LocalizedText.Get(key,
@@ -95,7 +95,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
             }
             SetSettingsStatus(SettingsText("Settings.ChangesSaveAutomatically"));
             UpdateWorkspaceResetHint();
-            if (CurrentApplicationMode is CommonEnums.eApplicationMode.CAM or CommonEnums.eApplicationMode.PipeCam)
+            if (CurrentApplicationMode is CommonEnums.EApplicationMode.CAM or CommonEnums.EApplicationMode.PipeCam)
             {
                 if (!TrySaveSetting(() => cuttingPreferenceSession = new Configuration.PreferenceSession(CurrentApplicationMode)))
                 {
@@ -400,13 +400,13 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
             Choice(CmbRulerStyle, () => CmbRulerStyle.SelectedIndex == 0 ? CommonEnums.RulerStyle.Thin : CommonEnums.RulerStyle.Thick,
                 value => CmbRulerStyle.SelectedIndex = value == CommonEnums.RulerStyle.Thin ? 0 : 1,
                 s => s.RulerStyle, (s, v) => s.RulerStyle = v);
-            Choice(CmbLanguage, () => Enum.TryParse(CmbLanguage.SelectedValue as string, out CommonEnums.eLanguare language)
+            Choice(CmbLanguage, () => Enum.TryParse(CmbLanguage.SelectedValue as string, out CommonEnums.ELanguare language)
                     ? language : Configuration.GetConfiguration().CurrentLanguage,
                 value => CmbLanguage.SelectedValue = value.ToString(), s => s.CurrentLanguage, (s, v) => s.CurrentLanguage = v,
                 onCommitted: ApplyWorkspaceLanguage);
-            Choice(CmbMeasurementUnit, () => (CommonEnums.eMeasurementUnit)CmbMeasurementUnit.SelectedIndex,
+            Choice(CmbMeasurementUnit, () => (CommonEnums.EMeasurementUnit)CmbMeasurementUnit.SelectedIndex,
                 value => CmbMeasurementUnit.SelectedIndex = (int)value, s => s.MeasurementUnit, null,
-                () => CommonEnums.eMeasurementUnit.MM, unit =>
+                () => CommonEnums.EMeasurementUnit.MM, unit =>
                 {
                     if (!(preferenceSession ?? throw new UnreachableException("preferenceSession has no value.")).CommitUnit(unit))
                     {
@@ -742,7 +742,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
         private Dictionary<string, double> LeadFormulaDefaults()
         {
             LeadValues formula = LeadSettings.ReadLeadFormulaValues() ?? new LeadValues();
-            int digits = Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM ? 1 : 3;
+            int digits = Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.MM ? 1 : 3;
             return new Dictionary<string, double>
             {
                 ["OuterLeadInLineAngle"] = Math.Round(formula.OuterLeadInAngle, digits),

@@ -18,7 +18,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "uclineinputcontrol");
             DataContext = this;
-            ShapeType = CommonEnums.eShape.Line;
+            ShapeType = CommonEnums.EShape.Line;
         }
 
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)

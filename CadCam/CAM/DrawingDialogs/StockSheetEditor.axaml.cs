@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             Title = DialogHelper.FindLocalizedResource(this, creating ? "CreateStockSheet" : "EditStockSheet") ?? string.Empty;
             Method_1();
-            if (stockSheetInfo_1.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH)
+            if (stockSheetInfo_1.MeasurementUnit == CommonEnums.EMeasurementUnit.INCH)
             {
                 lblUnitPrice.Content = Resources["UnitPriceLbs"];
             }

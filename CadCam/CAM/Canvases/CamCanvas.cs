@@ -392,7 +392,7 @@ namespace SteelsCAM.CadCam.CAM.Canvases
             Height = double_2;
             Width = double_1;
             SetSizeOfCanvas(new SizeF(double_1, double_2));
-            SetCommand(CommonEnums.eCommandType.Select);
+            SetCommand(CommonEnums.ECommandType.Select);
             Configuration configuration = Configuration.GetConfiguration();
             AllowDrop = true;
             PartsCollection = [];
@@ -832,7 +832,7 @@ namespace SteelsCAM.CadCam.CAM.Canvases
             DataModel.ClearAllRTree();
             DeleteAllRemnant();
             DeleteAllTextMarkShapes();
-            SetCommand(CommonEnums.eCommandType.Select);
+            SetCommand(CommonEnums.ECommandType.Select);
         }
 
         public void ClearAllExceptInformerLayer()
@@ -842,7 +842,7 @@ namespace SteelsCAM.CadCam.CAM.Canvases
             DataModel.UndoRedoBuffer.Clear();
             DeleteAllRemnant();
             DeleteAllTextMarkShapes();
-            SetCommand(CommonEnums.eCommandType.Select);
+            SetCommand(CommonEnums.ECommandType.Select);
         }
 
         public void ClearObjectsWithoutSelection()
@@ -891,12 +891,12 @@ namespace SteelsCAM.CadCam.CAM.Canvases
             }
             else if (CurrentCommand is MoveCommand moveCommand)
             {
-                CommonEnums.eCommandType command = moveCommand.ParentCommandType;
-                if (command == CommonEnums.eCommandType.Copy)
+                CommonEnums.ECommandType command = moveCommand.ParentCommandType;
+                if (command == CommonEnums.ECommandType.Copy)
                 {
                     Method57(double_7);
                 }
-                else if (command is CommonEnums.eCommandType.Move or CommonEnums.eCommandType.GroupObjects or CommonEnums.eCommandType.ConnectObjects)
+                else if (command is CommonEnums.ECommandType.Move or CommonEnums.ECommandType.GroupObjects or CommonEnums.ECommandType.ConnectObjects)
                 {
                     Method58(double_7);
                 }
@@ -1042,9 +1042,9 @@ namespace SteelsCAM.CadCam.CAM.Canvases
             else if (CurrentCommand is MoveCommand moveCommand)
             {
                 moveCommand.RotationAngle += num;
-                CommonEnums.eCommandType command = moveCommand.ParentCommandType;
-                if (command is CommonEnums.eCommandType.Copy or CommonEnums.eCommandType.Move or
-                    CommonEnums.eCommandType.GroupObjects or CommonEnums.eCommandType.ConnectObjects)
+                CommonEnums.ECommandType command = moveCommand.ParentCommandType;
+                if (command is CommonEnums.ECommandType.Copy or CommonEnums.ECommandType.Move or
+                    CommonEnums.ECommandType.GroupObjects or CommonEnums.ECommandType.ConnectObjects)
                 {
                     MCommandHelper.CopyOfCAMShapes.ForEach(camshapeTool_0 =>
                     {
@@ -1054,7 +1054,7 @@ namespace SteelsCAM.CadCam.CAM.Canvases
                     {
                         CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, unitPoint_1);
                     });
-                    if (command == CommonEnums.eCommandType.Copy)
+                    if (command == CommonEnums.ECommandType.Copy)
                     {
                         Method62(num);
                     }

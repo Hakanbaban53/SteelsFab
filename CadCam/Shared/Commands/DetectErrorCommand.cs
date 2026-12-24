@@ -125,7 +125,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
         private static IEnumerable<IDrawObject> ContourMembers(IDrawObject shape)
         {
-            return !shape.IsProductionGeometry || shape.OperationMode.Mode != CommonEnums.eOperationMode.Cutting
+            return !shape.IsProductionGeometry || shape.OperationMode.Mode != CommonEnums.EOperationMode.Cutting
                 ? []
                 : shape switch
                 {

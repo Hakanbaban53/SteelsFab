@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         private static readonly int[] SupportedGroupCodes = [999, 10, 20, 30, 70];
 
         internal Header()
-            : base(CommonEnums.eDXFSections.HEADER.ToString())
+            : base(CommonEnums.EDXFSections.HEADER.ToString())
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             IsVariable = true;
@@ -39,7 +39,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             while (true)
             {
                 ArgumentNullException.ThrowIfNull(reader0);
-                if (reader0.IsElementNumberOnCurrentLine(CommonEnums.eDXFSections.VARIABLE))
+                if (reader0.IsElementNumberOnCurrentLine(CommonEnums.EDXFSections.VARIABLE))
                 {
                     Variable? variable = null;
                     reader0.IncreaseCurrentLineNumberBy1();

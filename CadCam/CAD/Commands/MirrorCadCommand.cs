@@ -23,10 +23,10 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private bool confirming;
 
-        private readonly CommonEnums.eFlipType eFlipType_0;
+        private readonly CommonEnums.EFlipType eFlipType_0;
 
 
-        public MirrorCadCommand(CommonEnums.eFlipType eFlipType1)
+        public MirrorCadCommand(CommonEnums.EFlipType eFlipType1)
         {
             eFlipType_0 = eFlipType1;
             CaptureSnapPoint = true;
@@ -128,7 +128,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private void Method0()
         {
-            List<IDrawObject> list = [.. CurrentCanvas.DataModel.GetSelectedObjects(CommonEnums.eShape.Image, CommonEnums.eShape.Dimension)];
+            List<IDrawObject> list = [.. CurrentCanvas.DataModel.GetSelectedObjects(CommonEnums.EShape.Image, CommonEnums.EShape.Dimension)];
             if (list.IsNullOrEmpty())
             {
                 return;

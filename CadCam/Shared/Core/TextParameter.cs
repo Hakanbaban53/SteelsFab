@@ -540,7 +540,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             foreach (List<Avalonia.Point> contour in TextHelper.FlattenOutline(outline, transform))
             {
                 UnitPoint[] points = [.. contour.Select(point => new UnitPoint(point.X, -point.Y))];
-                IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(points));
+                IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, new PolyLineParameter(points));
                 if (Angle != 0.0)
                 {
                     drawObject.RotateShape(Angle, firstPoint);

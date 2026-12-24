@@ -37,9 +37,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
         public void ManualCommonCutCuttingOrder(UnitPoint unitPoint1)
         {
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
-            if (wPFCamCanvas.CurrentShape != CommonEnums.eShape.LeadInLeadOut)
+            if (wPFCamCanvas.CurrentShape != CommonEnums.EShape.LeadInLeadOut)
             {
-                wPFCamCanvas.CurrentShape = CommonEnums.eShape.LeadInLeadOut;
+                wPFCamCanvas.CurrentShape = CommonEnums.EShape.LeadInLeadOut;
             }
             ShapeFinder.Class2133? @class = ShapeFinder.Smethod1(unitPoint1, wPFCamCanvas, (camshapeTool_0, idrawObject_0) => camshapeTool_0.CAMShapeParam.CommonCutObjects != null && camshapeTool_0.CAMShapeParam.CommonCutObjects.Count != 0);
             if (@class != null)

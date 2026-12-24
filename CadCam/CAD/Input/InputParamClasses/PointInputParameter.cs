@@ -43,7 +43,7 @@ namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
             System.ArgumentNullException.ThrowIfNull(shapesToUpdate);
             foreach (IDrawObject item in shapesToUpdate)
             {
-                if (item.ObjectType == CommonEnums.eShape.Point && item.ShapeParam is PointParameter pointParameter)
+                if (item.ObjectType == CommonEnums.EShape.Point && item.ShapeParam is PointParameter pointParameter)
                 {
                     if (ParameterHelper.IsValidValue(X))
                     {

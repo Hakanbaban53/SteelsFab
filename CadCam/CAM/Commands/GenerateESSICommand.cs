@@ -316,10 +316,10 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 unitPoint = new UnitPoint(double_, double_2);
                 _ = stringBuilder.AppendLine(Smethod0(leadPoint.LeadInPoint, ref unitPoint, ref double_, ref double_2));
                 _ = stringBuilder.AppendLine("6");
-                _ = leadPoint.OperationMode == CommonEnums.eOperationMode.Marking ? stringBuilder.AppendLine("9") : stringBuilder.AppendLine("7");
-                if (leadPoint.CuttingDirection == CommonEnums.eRotationDirection.CCW)
+                _ = leadPoint.OperationMode == CommonEnums.EOperationMode.Marking ? stringBuilder.AppendLine("9") : stringBuilder.AppendLine("7");
+                if (leadPoint.CuttingDirection == CommonEnums.ERotationDirection.CCW)
                 {
-                    if (leadPoint.IsLeadInAsArcSelected && leadPoint.OperationMode != CommonEnums.eOperationMode.Marking)
+                    if (leadPoint.IsLeadInAsArcSelected && leadPoint.OperationMode != CommonEnums.EOperationMode.Marking)
                     {
                         UnitPoint unitPoint_2 = leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LiPointOnShape : leadPoint.LiloPointOnShape;
                         UnitPoint unitPoint_3 = new()
@@ -337,7 +337,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 else
                 {
                     UnitPoint unitPoint_4 = leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LiPointOnShape : leadPoint.LiloPointOnShape;
-                    if (leadPoint.IsLeadInAsArcSelected && leadPoint.OperationMode != CommonEnums.eOperationMode.Marking)
+                    if (leadPoint.IsLeadInAsArcSelected && leadPoint.OperationMode != CommonEnums.EOperationMode.Marking)
                     {
                         UnitPoint unitPoint_5 = new()
                         {
@@ -357,7 +357,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     IDrawObject drawObject = drawingObjects[k];
                     switch (drawObject)
                     {
-                        case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
+                        case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
                             {
                                 CurveTool curveTool = curve;
                                 double num = Math.Abs(curveTool.CurveParam.SweepAngle);
@@ -373,11 +373,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                         X = unitPoint.XWhole,
                                         Y = unitPoint.YWhole
                                     };
-                                    _ = stringBuilder.AppendLine(Smethod0(curveTool.CurveParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod1(curveTool.CurveParam.CenterPoint, ref unitPoint_9) + ((curveTool.CurveParam.Direction == CommonEnums.eArc3PDirection.kCW) ? "-" : "+"));
+                                    _ = stringBuilder.AppendLine(Smethod0(curveTool.CurveParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod1(curveTool.CurveParam.CenterPoint, ref unitPoint_9) + ((curveTool.CurveParam.Direction == CommonEnums.EArc3PDirection.kCW) ? "-" : "+"));
                                 }
                                 continue;
                             }
-                        case CircleTool circle when circle.ObjectType == CommonEnums.eShape.Circle:
+                        case CircleTool circle when circle.ObjectType == CommonEnums.EShape.Circle:
                             {
                                 CircleTool circleTool = circle;
                                 UnitPoint unitPoint_7 = leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LiPointOnShape : leadPoint.LiloPointOnShape;
@@ -387,11 +387,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                     X = unitPoint.XWhole,
                                     Y = unitPoint.YWhole
                                 };
-                                _ = stringBuilder.AppendLine(Smethod1(unitPoint_, ref unitPoint_) + Smethod1(circleTool.CircleParam.CenterPoint, ref unitPoint) + ((leadPoint.CuttingDirection == CommonEnums.eRotationDirection.CW) ? "-" : "+"));
+                                _ = stringBuilder.AppendLine(Smethod1(unitPoint_, ref unitPoint_) + Smethod1(circleTool.CircleParam.CenterPoint, ref unitPoint) + ((leadPoint.CuttingDirection == CommonEnums.ERotationDirection.CW) ? "-" : "+"));
                                 unitPoint = Smethod2(unitPoint_8);
                                 continue;
                             }
-                        case ArcTool arc when arc.ObjectType == CommonEnums.eShape.Arc:
+                        case ArcTool arc when arc.ObjectType == CommonEnums.EShape.Arc:
                             {
                                 ArcTool arcTool = arc;
                                 if (!Smethod3(arcTool.ArcParam.StartPoint, unitPoint))
@@ -403,7 +403,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                     X = unitPoint.XWhole,
                                     Y = unitPoint.YWhole
                                 };
-                                _ = stringBuilder.AppendLine(Smethod0(arcTool.ArcParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod1(arcTool.ArcParam.CenterPoint, ref unitPoint_6) + ((arcTool.ArcParam.Direction == CommonEnums.eArc3PDirection.kCW) ? "-" : "+"));
+                                _ = stringBuilder.AppendLine(Smethod0(arcTool.ArcParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod1(arcTool.ArcParam.CenterPoint, ref unitPoint_6) + ((arcTool.ArcParam.Direction == CommonEnums.EArc3PDirection.kCW) ? "-" : "+"));
                                 continue;
                             }
                         default:
@@ -422,14 +422,14 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         _ = stringBuilder.AppendLine(Smethod0(polylinePoints2[^1], ref unitPoint, ref double_, ref double_2));
                     }
                 }
-                if (leadPoint.OperationMode == CommonEnums.eOperationMode.Marking)
+                if (leadPoint.OperationMode == CommonEnums.EOperationMode.Marking)
                 {
                     _ = stringBuilder.AppendLine("10");
                     continue;
                 }
-                if (leadPoint.CuttingDirection == CommonEnums.eRotationDirection.CCW)
+                if (leadPoint.CuttingDirection == CommonEnums.ERotationDirection.CCW)
                 {
-                    if (leadPoint.IsLeadOutAsArcSelected && leadPoint.OperationMode != CommonEnums.eOperationMode.Marking)
+                    if (leadPoint.IsLeadOutAsArcSelected && leadPoint.OperationMode != CommonEnums.EOperationMode.Marking)
                     {
                         UnitPoint unitPoint_10 = leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LoPointOnShape : leadPoint.LiloPointOnShape;
                         if (leadPoint.LeadOutRadius > 0.0 && leadPoint.LeadOutLength > 0.0)
@@ -451,7 +451,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         _ = stringBuilder.AppendLine(Smethod0(leadPoint.LeadOutPoint, ref unitPoint, ref double_, ref double_2));
                     }
                 }
-                else if (leadPoint.IsLeadOutAsArcSelected && leadPoint.OperationMode != CommonEnums.eOperationMode.Marking)
+                else if (leadPoint.IsLeadOutAsArcSelected && leadPoint.OperationMode != CommonEnums.EOperationMode.Marking)
                 {
                     UnitPoint unitPoint_12 = leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LoPointOnShape : leadPoint.LiloPointOnShape;
                     if (leadPoint.LeadOutRadius > 0.0 && leadPoint.LeadOutLength > 0.0)
@@ -716,7 +716,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadInPoint, ref unitPoint, ref double_, ref double_2));
                         _ = stringBuilder2.AppendLine("6");
                         Method9(stringBuilder, stringBuilder_2, stringBuilder2, stringBuilder_);
-                        _ = leadPoint2.OperationMode == CommonEnums.eOperationMode.Marking ? stringBuilder.AppendLine("9") : stringBuilder.AppendLine("7");
+                        _ = leadPoint2.OperationMode == CommonEnums.EOperationMode.Marking ? stringBuilder.AppendLine("9") : stringBuilder.AppendLine("7");
                         if (configuration.BevelSetting.HeightControl)
                         {
                             _ = stringBuilder.AppendLine("77");
@@ -760,9 +760,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         IDrawObject? drawObject2 = null;
                         BevelCuttingType bevelCuttingType_2 = BevelCuttingType.Side;
                         double double_7 = 0.0;
-                        if (leadPoint2.CuttingDirection == CommonEnums.eRotationDirection.CCW)
+                        if (leadPoint2.CuttingDirection == CommonEnums.ERotationDirection.CCW)
                         {
-                            if (leadPoint2.IsLeadInAsArcSelected && leadPoint2.OperationMode != CommonEnums.eOperationMode.Marking)
+                            if (leadPoint2.IsLeadInAsArcSelected && leadPoint2.OperationMode != CommonEnums.EOperationMode.Marking)
                             {
                                 if (Method14(leadPoint2.LeadInObject))
                                 {
@@ -781,7 +781,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                 _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadInPoint, ref unitPoint, ref double_, ref double_2) + empty2);
                             }
                         }
-                        else if (leadPoint2.IsLeadInAsArcSelected && leadPoint2.OperationMode != CommonEnums.eOperationMode.Marking)
+                        else if (leadPoint2.IsLeadInAsArcSelected && leadPoint2.OperationMode != CommonEnums.EOperationMode.Marking)
                         {
                             if (Method14(leadPoint2.LeadInObject))
                             {
@@ -818,20 +818,20 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                 drawObject2 = list_[k - 1];
                                 bevelCuttingType_2 = BevelCuttingType.Side;
                                 double_7 = 0.0;
-                                if (flag && drawObject2.OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+                                if (flag && drawObject2.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                                 {
-                                    if (drawObject3.OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+                                    if (drawObject3.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                                     {
-                                        if (k + 1 < list_.Count && drawObject2.ObjectType == CommonEnums.eShape.Line)
+                                        if (k + 1 < list_.Count && drawObject2.ObjectType == CommonEnums.EShape.Line)
                                         {
-                                            if (drawObject3.ObjectType != CommonEnums.eShape.Line)
+                                            if (drawObject3.ObjectType != CommonEnums.EShape.Line)
                                             {
                                                 value6 = "78";
                                             }
                                             else
                                             {
                                                 IDrawObject drawObject4 = list_[k + 1];
-                                                if (drawObject4.OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+                                                if (drawObject4.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                                                 {
                                                     LineParameter lineParameter = (LineParameter)drawObject2.ShapeParam;
                                                     LineParameter lineParameter2 = (LineParameter)drawObject3.ShapeParam;
@@ -849,7 +849,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                         value6 = "77";
                                     }
                                 }
-                                if (drawObject2 != null && drawObject2.ObjectType == CommonEnums.eShape.Line)
+                                if (drawObject2 != null && drawObject2.ObjectType == CommonEnums.EShape.Line)
                                 {
                                     flag4 = true;
                                 }
@@ -878,7 +878,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             }
                             switch (drawObject3)
                             {
-                                case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
+                                case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
                                     {
                                         CurveTool curveTool = curve;
                                         if (!Smethod7(curveTool.CurveParam.StartPoint, unitPoint))
@@ -918,10 +918,10 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                             Y = unitPoint.YWhole
                                         };
                                         empty2 = FormatEdgeBevel(curveTool, double_8, bevelCuttingType);
-                                        _ = stringBuilder_2.AppendLine(Smethod6(curveTool.CurveParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(curveTool.CurveParam.CenterPoint, ref unitPoint_7) + ((curveTool.CurveParam.Direction == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
+                                        _ = stringBuilder_2.AppendLine(Smethod6(curveTool.CurveParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(curveTool.CurveParam.CenterPoint, ref unitPoint_7) + ((curveTool.CurveParam.Direction == CommonEnums.EArc3PDirection.kCW) ? "-" : "+") + empty2);
                                         continue;
                                     }
-                                case CircleTool circle when circle.ObjectType == CommonEnums.eShape.Circle:
+                                case CircleTool circle when circle.ObjectType == CommonEnums.EShape.Circle:
                                     {
                                         CircleTool circleTool = circle;
                                         UnitPoint unitPoint_6 = leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LiPointOnShape : leadPoint2.LiloPointOnShape;
@@ -936,11 +936,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                             Y = unitPoint.YWhole
                                         };
                                         empty2 = FormatEdgeBevel(circleTool, double_5, bevelCuttingType);
-                                        _ = stringBuilder_2.AppendLine(Smethod5(unitPoint_, ref unitPoint_) + Smethod5(circleTool.CircleParam.CenterPoint, ref unitPoint) + ((leadPoint2.CuttingDirection == CommonEnums.eRotationDirection.CW) ? "-" : "+") + empty2);
+                                        _ = stringBuilder_2.AppendLine(Smethod5(unitPoint_, ref unitPoint_) + Smethod5(circleTool.CircleParam.CenterPoint, ref unitPoint) + ((leadPoint2.CuttingDirection == CommonEnums.ERotationDirection.CW) ? "-" : "+") + empty2);
                                         unitPoint = unitPoint2;
                                         continue;
                                     }
-                                case ArcTool arc when arc.ObjectType == CommonEnums.eShape.Arc:
+                                case ArcTool arc when arc.ObjectType == CommonEnums.EShape.Arc:
                                     {
                                         ArcTool arcTool = arc;
                                         if (!Smethod7(arcTool.ArcParam.StartPoint, unitPoint))
@@ -980,7 +980,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                             Y = unitPoint.YWhole
                                         };
                                         empty2 = FormatEdgeBevel(arcTool, double_8, bevelCuttingType);
-                                        _ = stringBuilder_2.AppendLine(Smethod6(arcTool.ArcParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(arcTool.ArcParam.CenterPoint, ref unitPoint_5) + ((arcTool.ArcParam.Direction == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
+                                        _ = stringBuilder_2.AppendLine(Smethod6(arcTool.ArcParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(arcTool.ArcParam.CenterPoint, ref unitPoint_5) + ((arcTool.ArcParam.Direction == CommonEnums.EArc3PDirection.kCW) ? "-" : "+") + empty2);
                                         continue;
                                     }
                                 default:
@@ -1037,7 +1037,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                 _ = stringBuilder_2.AppendLine(Smethod6(polylinePoints2[^1], ref unitPoint, ref double_, ref double_2) + empty2);
                             }
                         }
-                        if (leadPoint2.OperationMode == CommonEnums.eOperationMode.Marking)
+                        if (leadPoint2.OperationMode == CommonEnums.EOperationMode.Marking)
                         {
                             _ = stringBuilder2.AppendLine("10");
                         }
@@ -1046,9 +1046,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             if (leadPoint2 is not MarkingShapeLeadPoint and not OpenShapeLeadPoint)
                             {
                                 UnitPoint unitPoint_8 = leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LoPointOnShape : leadPoint2.LiloPointOnShape;
-                                if (leadPoint2.CuttingDirection == CommonEnums.eRotationDirection.CCW)
+                                if (leadPoint2.CuttingDirection == CommonEnums.ERotationDirection.CCW)
                                 {
-                                    if (leadPoint2.IsLeadOutAsArcSelected && leadPoint2.OperationMode != CommonEnums.eOperationMode.Marking)
+                                    if (leadPoint2.IsLeadOutAsArcSelected && leadPoint2.OperationMode != CommonEnums.EOperationMode.Marking)
                                     {
                                         if (leadPoint2.LeadOutRadius > 0.0 && leadPoint2.LeadOutLength > 0.0)
                                         {
@@ -1072,7 +1072,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                         _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref unitPoint, ref double_, ref double_2) + empty2);
                                     }
                                 }
-                                else if (leadPoint2.IsLeadOutAsArcSelected && leadPoint2.OperationMode != CommonEnums.eOperationMode.Marking)
+                                else if (leadPoint2.IsLeadOutAsArcSelected && leadPoint2.OperationMode != CommonEnums.EOperationMode.Marking)
                                 {
                                     if (leadPoint2.LeadOutRadius > 0.0 && leadPoint2.LeadOutLength > 0.0)
                                     {
@@ -1140,7 +1140,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         }
                         _ = stringBuilder2.AppendLine("6");
                         Method9(stringBuilder, stringBuilder_2, stringBuilder2, stringBuilder_);
-                        _ = leadPoint2.OperationMode == CommonEnums.eOperationMode.Marking ? stringBuilder.AppendLine("9") : stringBuilder.AppendLine("7");
+                        _ = leadPoint2.OperationMode == CommonEnums.EOperationMode.Marking ? stringBuilder.AppendLine("9") : stringBuilder.AppendLine("7");
                         if (configuration.BevelSetting.HeightControl)
                         {
                             _ = stringBuilder.AppendLine("77");
@@ -1153,9 +1153,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         double_5 = leadInAxes.CAxisStartAngle;
                         double double_9 = leadInAxes.CAxisEndAngle;
                         string empty3;
-                        if (leadPoint2.CuttingDirection == CommonEnums.eRotationDirection.CCW)
+                        if (leadPoint2.CuttingDirection == CommonEnums.ERotationDirection.CCW)
                         {
-                            if (leadPoint2.IsLeadInAsArcSelected && leadPoint2.OperationMode != CommonEnums.eOperationMode.Marking)
+                            if (leadPoint2.IsLeadInAsArcSelected && leadPoint2.OperationMode != CommonEnums.EOperationMode.Marking)
                             {
                                 if (Method14(leadPoint2.LeadInObject))
                                 {
@@ -1178,7 +1178,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                 _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadInPoint, ref unitPoint, ref double_, ref double_2) + empty2);
                             }
                         }
-                        else if (leadPoint2.IsLeadInAsArcSelected && leadPoint2.OperationMode != CommonEnums.eOperationMode.Marking)
+                        else if (leadPoint2.IsLeadInAsArcSelected && leadPoint2.OperationMode != CommonEnums.EOperationMode.Marking)
                         {
                             if (Method14(leadPoint2.LeadInObject))
                             {
@@ -1222,20 +1222,20 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             if (m > 0)
                             {
                                 drawObject5 = drawObjects[m - 1];
-                                if (flag && drawObject5.OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+                                if (flag && drawObject5.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                                 {
-                                    if (drawObject6.OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+                                    if (drawObject6.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                                     {
-                                        if (m + 1 < drawObjects.Count && drawObject5.ObjectType == CommonEnums.eShape.Line)
+                                        if (m + 1 < drawObjects.Count && drawObject5.ObjectType == CommonEnums.EShape.Line)
                                         {
-                                            if (drawObject6.ObjectType != CommonEnums.eShape.Line)
+                                            if (drawObject6.ObjectType != CommonEnums.EShape.Line)
                                             {
                                                 value8 = "78";
                                             }
                                             else
                                             {
                                                 IDrawObject drawObject7 = drawObjects[m + 1];
-                                                if (drawObject7.OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+                                                if (drawObject7.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                                                 {
                                                     LineParameter lineParameter4 = (LineParameter)drawObject5.ShapeParam;
                                                     LineParameter lineParameter5 = (LineParameter)drawObject6.ShapeParam;
@@ -1253,7 +1253,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                         value8 = "77";
                                     }
                                 }
-                                if (drawObject5 != null && drawObject5.ObjectType == CommonEnums.eShape.Line)
+                                if (drawObject5 != null && drawObject5.ObjectType == CommonEnums.EShape.Line)
                                 {
                                     flag6 = true;
                                 }
@@ -1282,7 +1282,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             }
                             switch (drawObject6)
                             {
-                                case CurveTool curve2 when curve2.ObjectType == CommonEnums.eShape.Curve:
+                                case CurveTool curve2 when curve2.ObjectType == CommonEnums.EShape.Curve:
                                     {
                                         CurveTool curveTool2 = curve2;
                                         if (!Smethod7(curveTool2.CurveParam.StartPoint, unitPoint))
@@ -1370,7 +1370,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                         {
                                             _ = stringBuilder_2.AppendLine(value4);
                                         }
-                                        _ = stringBuilder_2.AppendLine(Smethod6(curveTool2.CurveParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(curveTool2.CurveParam.CenterPoint, ref unitPoint_15) + ((curveTool2.CurveParam.Direction == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
+                                        _ = stringBuilder_2.AppendLine(Smethod6(curveTool2.CurveParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(curveTool2.CurveParam.CenterPoint, ref unitPoint_15) + ((curveTool2.CurveParam.Direction == CommonEnums.EArc3PDirection.kCW) ? "-" : "+") + empty2);
                                         if (flag5)
                                         {
                                             flag5 = false;
@@ -1378,7 +1378,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                         }
                                         continue;
                                     }
-                                case CircleTool circle2 when circle2.ObjectType == CommonEnums.eShape.Circle:
+                                case CircleTool circle2 when circle2.ObjectType == CommonEnums.EShape.Circle:
                                     {
                                         CircleTool circleTool2 = circle2;
                                         unitPoint_11 = leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LiPointOnShape : leadPoint2.LiloPointOnShape;
@@ -1394,11 +1394,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                         empty3 = FormatStationaryTransition(circleTool2, double_5);
                                         empty2 = FormatEdgeTransition(circleTool2, double_9);
                                         Smethod8(ref stringBuilder_2, empty3);
-                                        _ = stringBuilder_2.AppendLine(Smethod5(unitPoint_, ref unitPoint_) + Smethod5(circleTool2.CircleParam.CenterPoint, ref unitPoint) + ((leadPoint2.CuttingDirection == CommonEnums.eRotationDirection.CW) ? "-" : "+") + empty2);
+                                        _ = stringBuilder_2.AppendLine(Smethod5(unitPoint_, ref unitPoint_) + Smethod5(circleTool2.CircleParam.CenterPoint, ref unitPoint) + ((leadPoint2.CuttingDirection == CommonEnums.ERotationDirection.CW) ? "-" : "+") + empty2);
                                         unitPoint = unitPoint3;
                                         continue;
                                     }
-                                case ArcTool arc2 when arc2.ObjectType == CommonEnums.eShape.Arc:
+                                case ArcTool arc2 when arc2.ObjectType == CommonEnums.EShape.Arc:
                                     {
                                         ArcTool arcTool2 = arc2;
                                         if (!Smethod7(arcTool2.ArcParam.StartPoint, unitPoint))
@@ -1486,7 +1486,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                         {
                                             _ = stringBuilder_2.AppendLine(value4);
                                         }
-                                        _ = stringBuilder_2.AppendLine(Smethod6(arcTool2.ArcParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(arcTool2.ArcParam.CenterPoint, ref unitPoint_14) + ((arcTool2.ArcParam.Direction == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
+                                        _ = stringBuilder_2.AppendLine(Smethod6(arcTool2.ArcParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(arcTool2.ArcParam.CenterPoint, ref unitPoint_14) + ((arcTool2.ArcParam.Direction == CommonEnums.EArc3PDirection.kCW) ? "-" : "+") + empty2);
                                         if (flag5)
                                         {
                                             flag5 = false;
@@ -1616,7 +1616,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                 _ = stringBuilder_2.AppendLine(value5);
                             }
                         }
-                        if (leadPoint2.OperationMode == CommonEnums.eOperationMode.Marking)
+                        if (leadPoint2.OperationMode == CommonEnums.EOperationMode.Marking)
                         {
                             _ = stringBuilder2.AppendLine("10");
                         }
@@ -1626,9 +1626,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             IBevel leadOutAxes = EssiHelper.RequireBevel(leadPoint2.LeadOutObject);
                             double_5 = leadOutAxes.CAxisStartAngle;
                             double_9 = leadOutAxes.CAxisEndAngle;
-                            if (leadPoint2.CuttingDirection == CommonEnums.eRotationDirection.CCW)
+                            if (leadPoint2.CuttingDirection == CommonEnums.ERotationDirection.CCW)
                             {
-                                if (leadPoint2.IsLeadOutAsArcSelected && leadPoint2.OperationMode != CommonEnums.eOperationMode.Marking)
+                                if (leadPoint2.IsLeadOutAsArcSelected && leadPoint2.OperationMode != CommonEnums.EOperationMode.Marking)
                                 {
                                     if (leadPoint2.LeadOutRadius > 0.0 && leadPoint2.LeadOutLength > 0.0)
                                     {
@@ -1656,7 +1656,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                     _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref unitPoint, ref double_, ref double_2) + empty2);
                                 }
                             }
-                            else if (leadPoint2.IsLeadOutAsArcSelected && leadPoint2.OperationMode != CommonEnums.eOperationMode.Marking)
+                            else if (leadPoint2.IsLeadOutAsArcSelected && leadPoint2.OperationMode != CommonEnums.EOperationMode.Marking)
                             {
                                 if (leadPoint2.LeadOutRadius > 0.0 && leadPoint2.LeadOutLength > 0.0)
                                 {
@@ -1716,7 +1716,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                     _ = stringBuilder2.AppendLine("6");
                     Method9(stringBuilder, stringBuilder_2, stringBuilder2, stringBuilder_);
-                    _ = leadPoint2.OperationMode == CommonEnums.eOperationMode.Marking ? stringBuilder.AppendLine("9") : stringBuilder.AppendLine("7");
+                    _ = leadPoint2.OperationMode == CommonEnums.EOperationMode.Marking ? stringBuilder.AppendLine("9") : stringBuilder.AppendLine("7");
                     if (configuration.BevelSetting.HeightControl)
                     {
                         _ = stringBuilder.AppendLine("77");
@@ -1729,9 +1729,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     double_5 = leadInAxes.CAxisStartAngle;
                     double double_10 = leadInAxes.CAxisEndAngle;
                     string empty4;
-                    if (leadPoint2.CuttingDirection == CommonEnums.eRotationDirection.CCW)
+                    if (leadPoint2.CuttingDirection == CommonEnums.ERotationDirection.CCW)
                     {
-                        if (leadPoint2.IsLeadInAsArcSelected && leadPoint2.OperationMode != CommonEnums.eOperationMode.Marking)
+                        if (leadPoint2.IsLeadInAsArcSelected && leadPoint2.OperationMode != CommonEnums.EOperationMode.Marking)
                         {
                             if (Method14(leadPoint2.LeadInObject))
                             {
@@ -1754,7 +1754,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadInPoint, ref unitPoint, ref double_, ref double_2) + empty2);
                         }
                     }
-                    else if (leadPoint2.IsLeadInAsArcSelected && leadPoint2.OperationMode != CommonEnums.eOperationMode.Marking)
+                    else if (leadPoint2.IsLeadInAsArcSelected && leadPoint2.OperationMode != CommonEnums.EOperationMode.Marking)
                     {
                         if (Method14(leadPoint2.LeadInObject))
                         {
@@ -1797,20 +1797,20 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         if (num8 > 0)
                         {
                             drawObject8 = drawObjects2[num8 - 1];
-                            if (flag && drawObject8.OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+                            if (flag && drawObject8.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                             {
-                                if (drawObject9.OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+                                if (drawObject9.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                                 {
-                                    if (num8 + 1 < drawObjects2.Count && drawObject8.ObjectType == CommonEnums.eShape.Line)
+                                    if (num8 + 1 < drawObjects2.Count && drawObject8.ObjectType == CommonEnums.EShape.Line)
                                     {
-                                        if (drawObject9.ObjectType != CommonEnums.eShape.Line)
+                                        if (drawObject9.ObjectType != CommonEnums.EShape.Line)
                                         {
                                             value10 = "78";
                                         }
                                         else
                                         {
                                             IDrawObject drawObject10 = drawObjects2[num8 + 1];
-                                            if (drawObject10.OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+                                            if (drawObject10.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                                             {
                                                 LineParameter lineParameter7 = (LineParameter)drawObject8.ShapeParam;
                                                 LineParameter lineParameter8 = (LineParameter)drawObject9.ShapeParam;
@@ -1831,7 +1831,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         }
                         switch (drawObject9)
                         {
-                            case CurveTool curve3 when curve3.ObjectType == CommonEnums.eShape.Curve:
+                            case CurveTool curve3 when curve3.ObjectType == CommonEnums.EShape.Curve:
                                 {
                                     CurveTool curveTool3 = curve3;
                                     if (!Smethod7(curveTool3.CurveParam.StartPoint, unitPoint))
@@ -1879,14 +1879,14 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                     {
                                         _ = stringBuilder_2.AppendLine(value4);
                                     }
-                                    _ = stringBuilder_2.AppendLine(Smethod6(curveTool3.CurveParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(curveTool3.CurveParam.CenterPoint, ref unitPoint_23) + ((curveTool3.CurveParam.Direction == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
+                                    _ = stringBuilder_2.AppendLine(Smethod6(curveTool3.CurveParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(curveTool3.CurveParam.CenterPoint, ref unitPoint_23) + ((curveTool3.CurveParam.Direction == CommonEnums.EArc3PDirection.kCW) ? "-" : "+") + empty2);
                                     if (flag7)
                                     {
                                         _ = stringBuilder_2.AppendLine(value5);
                                     }
                                     continue;
                                 }
-                            case CircleTool circle3 when circle3.ObjectType == CommonEnums.eShape.Circle:
+                            case CircleTool circle3 when circle3.ObjectType == CommonEnums.EShape.Circle:
                                 {
                                     CircleTool circleTool3 = circle3;
                                     unitPoint_19 = leadPoint2.IsLiloPointOnShapeDifferent ? leadPoint2.LiPointOnShape : leadPoint2.LiloPointOnShape;
@@ -1902,11 +1902,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                     empty4 = FormatStationaryBevel(circleTool3, double_5, bevelCuttingType);
                                     empty2 = FormatEdgeBevel(circleTool3, double_10, bevelCuttingType);
                                     Smethod8(ref stringBuilder_2, empty4);
-                                    _ = stringBuilder_2.AppendLine(Smethod5(unitPoint_, ref unitPoint_) + Smethod5(circleTool3.CircleParam.CenterPoint, ref unitPoint) + ((leadPoint2.CuttingDirection == CommonEnums.eRotationDirection.CW) ? "-" : "+") + empty2);
+                                    _ = stringBuilder_2.AppendLine(Smethod5(unitPoint_, ref unitPoint_) + Smethod5(circleTool3.CircleParam.CenterPoint, ref unitPoint) + ((leadPoint2.CuttingDirection == CommonEnums.ERotationDirection.CW) ? "-" : "+") + empty2);
                                     unitPoint = unitPoint4;
                                     continue;
                                 }
-                            case ArcTool arc3 when arc3.ObjectType == CommonEnums.eShape.Arc:
+                            case ArcTool arc3 when arc3.ObjectType == CommonEnums.EShape.Arc:
                                 {
                                     ArcTool arcTool3 = arc3;
                                     if (!Smethod7(arcTool3.ArcParam.StartPoint, unitPoint))
@@ -1954,7 +1954,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                     {
                                         _ = stringBuilder_2.AppendLine(value4);
                                     }
-                                    _ = stringBuilder_2.AppendLine(Smethod6(arcTool3.ArcParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(arcTool3.ArcParam.CenterPoint, ref unitPoint_22) + ((arcTool3.ArcParam.Direction == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
+                                    _ = stringBuilder_2.AppendLine(Smethod6(arcTool3.ArcParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(arcTool3.ArcParam.CenterPoint, ref unitPoint_22) + ((arcTool3.ArcParam.Direction == CommonEnums.EArc3PDirection.kCW) ? "-" : "+") + empty2);
                                     if (flag7)
                                     {
                                         _ = stringBuilder_2.AppendLine(value5);
@@ -2022,7 +2022,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             }
                         }
                     }
-                    if (leadPoint2.OperationMode == CommonEnums.eOperationMode.Marking)
+                    if (leadPoint2.OperationMode == CommonEnums.EOperationMode.Marking)
                     {
                         _ = stringBuilder2.AppendLine("10");
                     }
@@ -2032,9 +2032,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         IBevel leadOutAxes = EssiHelper.RequireBevel(leadPoint2.LeadOutObject);
                         double_5 = leadOutAxes.CAxisStartAngle;
                         double_10 = leadOutAxes.CAxisEndAngle;
-                        if (leadPoint2.CuttingDirection == CommonEnums.eRotationDirection.CCW)
+                        if (leadPoint2.CuttingDirection == CommonEnums.ERotationDirection.CCW)
                         {
-                            if (leadPoint2.IsLeadOutAsArcSelected && leadPoint2.OperationMode != CommonEnums.eOperationMode.Marking)
+                            if (leadPoint2.IsLeadOutAsArcSelected && leadPoint2.OperationMode != CommonEnums.EOperationMode.Marking)
                             {
                                 if (leadPoint2.LeadOutRadius > 0.0 && leadPoint2.LeadOutLength > 0.0)
                                 {
@@ -2062,7 +2062,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                 _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref unitPoint, ref double_, ref double_2) + empty2);
                             }
                         }
-                        else if (leadPoint2.IsLeadOutAsArcSelected && leadPoint2.OperationMode != CommonEnums.eOperationMode.Marking)
+                        else if (leadPoint2.IsLeadOutAsArcSelected && leadPoint2.OperationMode != CommonEnums.EOperationMode.Marking)
                         {
                             if (leadPoint2.LeadOutRadius > 0.0 && leadPoint2.LeadOutLength > 0.0)
                             {
@@ -2197,13 +2197,13 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadInPoint, ref unitPoint, ref double_, ref double_2));
                 _ = stringBuilder4.AppendLine("6");
                 Method9(stringBuilder2, stringBuilder3, stringBuilder4, stringBuilder);
-                _ = leadPoint.OperationMode == CommonEnums.eOperationMode.Marking
+                _ = leadPoint.OperationMode == CommonEnums.EOperationMode.Marking
                     ? stringBuilder2.AppendLine("9")
                     : stringBuilder2.AppendLine("7");
                 UnitPoint unitPoint_2 = leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LiPointOnShape : leadPoint.LiloPointOnShape;
-                if (leadPoint.CuttingDirection == CommonEnums.eRotationDirection.CCW)
+                if (leadPoint.CuttingDirection == CommonEnums.ERotationDirection.CCW)
                 {
-                    if (leadPoint.IsLeadInAsArcSelected && leadPoint.OperationMode != CommonEnums.eOperationMode.Marking)
+                    if (leadPoint.IsLeadInAsArcSelected && leadPoint.OperationMode != CommonEnums.EOperationMode.Marking)
                     {
                         if (Method14(leadPoint.LeadInObject))
                         {
@@ -2220,7 +2220,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadInPoint, ref unitPoint, ref double_, ref double_2) + empty2);
                     }
                 }
-                else if (leadPoint.IsLeadInAsArcSelected && leadPoint.OperationMode != CommonEnums.eOperationMode.Marking)
+                else if (leadPoint.IsLeadInAsArcSelected && leadPoint.OperationMode != CommonEnums.EOperationMode.Marking)
                 {
                     if (Method14(leadPoint.LeadInObject))
                     {
@@ -2247,7 +2247,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                     switch (drawObject)
                     {
-                        case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
+                        case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
                             {
                                 CurveTool curveTool = curve;
                                 if (!Smethod7(curveTool.CurveParam.StartPoint, unitPoint))
@@ -2259,10 +2259,10 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                     X = unitPoint.XWhole,
                                     Y = unitPoint.YWhole
                                 };
-                                _ = stringBuilder3.AppendLine(Smethod6(curveTool.CurveParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(curveTool.CurveParam.CenterPoint, ref unitPoint_7) + ((curveTool.CurveParam.Direction == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
+                                _ = stringBuilder3.AppendLine(Smethod6(curveTool.CurveParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(curveTool.CurveParam.CenterPoint, ref unitPoint_7) + ((curveTool.CurveParam.Direction == CommonEnums.EArc3PDirection.kCW) ? "-" : "+") + empty2);
                                 continue;
                             }
-                        case CircleTool circle when circle.ObjectType == CommonEnums.eShape.Circle:
+                        case CircleTool circle when circle.ObjectType == CommonEnums.EShape.Circle:
                             {
                                 CircleTool circleTool = circle;
                                 UnitPoint unitPoint_6 = leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LiPointOnShape : leadPoint.LiloPointOnShape;
@@ -2275,11 +2275,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                     X = unitPoint.XWhole,
                                     Y = unitPoint.YWhole
                                 };
-                                _ = stringBuilder3.AppendLine(Smethod5(unitPoint_, ref unitPoint_) + Smethod5(circleTool.CircleParam.CenterPoint, ref unitPoint) + ((leadPoint.CuttingDirection == CommonEnums.eRotationDirection.CW) ? "-" : "+") + empty2);
+                                _ = stringBuilder3.AppendLine(Smethod5(unitPoint_, ref unitPoint_) + Smethod5(circleTool.CircleParam.CenterPoint, ref unitPoint) + ((leadPoint.CuttingDirection == CommonEnums.ERotationDirection.CW) ? "-" : "+") + empty2);
                                 unitPoint = unitPoint2;
                                 continue;
                             }
-                        case ArcTool arc when arc.ObjectType == CommonEnums.eShape.Arc:
+                        case ArcTool arc when arc.ObjectType == CommonEnums.EShape.Arc:
                             {
                                 ArcTool arcTool = arc;
                                 if (!Smethod7(arcTool.ArcParam.StartPoint, unitPoint))
@@ -2291,7 +2291,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                     X = unitPoint.XWhole,
                                     Y = unitPoint.YWhole
                                 };
-                                _ = stringBuilder3.AppendLine(Smethod6(arcTool.ArcParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(arcTool.ArcParam.CenterPoint, ref unitPoint_5) + ((arcTool.ArcParam.Direction == CommonEnums.eArc3PDirection.kCW) ? "-" : "+") + empty2);
+                                _ = stringBuilder3.AppendLine(Smethod6(arcTool.ArcParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(arcTool.ArcParam.CenterPoint, ref unitPoint_5) + ((arcTool.ArcParam.Direction == CommonEnums.EArc3PDirection.kCW) ? "-" : "+") + empty2);
                                 continue;
                             }
                         default:
@@ -2310,7 +2310,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         _ = stringBuilder3.AppendLine(Smethod6(polylinePoints2[^1], ref unitPoint, ref double_, ref double_2) + empty2);
                     }
                 }
-                if (leadPoint.OperationMode == CommonEnums.eOperationMode.Marking)
+                if (leadPoint.OperationMode == CommonEnums.EOperationMode.Marking)
                 {
                     _ = stringBuilder4.AppendLine("10");
                 }
@@ -2319,9 +2319,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     if (leadPoint is not MarkingShapeLeadPoint and not OpenShapeLeadPoint)
                     {
                         UnitPoint unitPoint_8 = leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LoPointOnShape : leadPoint.LiloPointOnShape;
-                        if (leadPoint.CuttingDirection == CommonEnums.eRotationDirection.CCW)
+                        if (leadPoint.CuttingDirection == CommonEnums.ERotationDirection.CCW)
                         {
-                            if (leadPoint.IsLeadOutAsArcSelected && leadPoint.OperationMode != CommonEnums.eOperationMode.Marking)
+                            if (leadPoint.IsLeadOutAsArcSelected && leadPoint.OperationMode != CommonEnums.EOperationMode.Marking)
                             {
                                 if (leadPoint.LeadOutRadius > 0.0 && leadPoint.LeadOutLength > 0.0)
                                 {
@@ -2342,7 +2342,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                 _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadOutPoint, ref unitPoint, ref double_, ref double_2) + empty2);
                             }
                         }
-                        else if (leadPoint.IsLeadOutAsArcSelected && leadPoint.OperationMode != CommonEnums.eOperationMode.Marking)
+                        else if (leadPoint.IsLeadOutAsArcSelected && leadPoint.OperationMode != CommonEnums.EOperationMode.Marking)
                         {
                             if (leadPoint.LeadOutRadius > 0.0 && leadPoint.LeadOutLength > 0.0)
                             {

@@ -227,10 +227,10 @@ namespace SteelsCAM.CadCam.Shared.Core
             LineParameter shapeParam2 = new(arcParameter.StartPoint, arcParameter2.EndPoint);
             List<IDrawObject> list =
             [
-                ShapeFactory.CreateShape(CommonEnums.eShape.Line, shapeParam2),
-                ShapeFactory.CreateShape(CommonEnums.eShape.Arc, arcParameter),
-                ShapeFactory.CreateShape(CommonEnums.eShape.Line, shapeParam),
-                ShapeFactory.CreateShape(CommonEnums.eShape.Arc, arcParameter2),
+                ShapeFactory.CreateShape(CommonEnums.EShape.Line, shapeParam2),
+                ShapeFactory.CreateShape(CommonEnums.EShape.Arc, arcParameter),
+                ShapeFactory.CreateShape(CommonEnums.EShape.Line, shapeParam),
+                ShapeFactory.CreateShape(CommonEnums.EShape.Arc, arcParameter2),
             ];
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list);
             UnitPoint refPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle);

@@ -8,7 +8,7 @@ using System.Linq;
 using NetTopologySuite.Index.Strtree;
 using NtsEnvelope = NetTopologySuite.Geometries.Envelope;
 using Region = NetTopologySuite.Geometries.Geometry;
-using Operation = SteelsCAM.CadCam.Shared.Core.CommonEnums.eOperationMode;
+using Operation = SteelsCAM.CadCam.Shared.Core.CommonEnums.EOperationMode;
 using SteelsCAM.CadCam.CAD.Commands;
 
 namespace SteelsCAM.CadCam.CAM.Parts

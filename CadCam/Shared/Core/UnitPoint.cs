@@ -14,10 +14,22 @@ namespace SteelsCAM.CadCam.Shared.Core
     internal partial struct UnitPoint : IEquatable<UnitPoint>
     {
         [NonSerialized]
-        public static readonly UnitPoint Empty;
+        private static readonly object IsEmptyLocker = new();
 
         [NonSerialized]
-        public static readonly UnitPoint Null;
+        private static readonly object IsNaNLocker = new();
+
+        [NonSerialized]
+        private static readonly object IsNullLocker = new();
+
+        [NonSerialized]
+        private static readonly object IsZeroLocker = new();
+
+        [NonSerialized]
+        public static readonly UnitPoint Empty = CreateEmpty();
+
+        [NonSerialized]
+        public static readonly UnitPoint Null = CreateNull();
 
         [ProtoMember(1)]
         private double mdblX;
@@ -26,25 +38,13 @@ namespace SteelsCAM.CadCam.Shared.Core
         private double mdblY;
 
         [NonSerialized]
-        private static readonly object IsEmptyLocker;
-
-        [NonSerialized]
         private bool? localisEmpty;
-
-        [NonSerialized]
-        private static readonly object IsNaNLocker;
 
         [NonSerialized]
         private bool? localisNaN;
 
         [NonSerialized]
-        private static readonly object IsNullLocker;
-
-        [NonSerialized]
         private bool? localisNull;
-
-        [NonSerialized]
-        private static readonly object IsZeroLocker;
 
         [NonSerialized]
         private bool? localisZero;
@@ -259,18 +259,18 @@ namespace SteelsCAM.CadCam.Shared.Core
             return unitPoint_0;
         }
 
-        static UnitPoint()
+        private static UnitPoint CreateEmpty()
         {
-            IsEmptyLocker = new object();
-            IsNaNLocker = new object();
-            IsNullLocker = new object();
-            IsZeroLocker = new object();
             UnitPoint empty = new(double.NaN, double.NaN);
             empty.Method_5();
-            Empty = empty;
+            return empty;
+        }
+
+        private static UnitPoint CreateNull()
+        {
             UnitPoint missing = new(double.PositiveInfinity, double.PositiveInfinity);
             missing.Method_6();
-            Null = missing;
+            return missing;
         }
 
         public UnitPoint(double double0, double double1)

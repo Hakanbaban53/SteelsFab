@@ -776,9 +776,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
             return required.All(entry => PartPanelHelper.GetPartInfoFromData(entry.Key, canvas) is { } part && part.RemainingParts >= entry.Value);
         }
 
-        private static CommonEnums.eShape[] Method_12()
+        private static CommonEnums.EShape[] Method_12()
         {
-            List<CommonEnums.eShape> list = [CommonEnums.eShape.Dimension, CommonEnums.eShape.Image];
+            List<CommonEnums.EShape> list = [CommonEnums.EShape.Dimension, CommonEnums.EShape.Image];
             return [.. list];
         }
 

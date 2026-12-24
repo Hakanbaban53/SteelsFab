@@ -177,7 +177,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
 
             CanvasContour? contour;
-            if (idrawObject_0.ObjectType == CommonEnums.eShape.Line && idrawObject_0 is LineTool line)
+            if (idrawObject_0.ObjectType == CommonEnums.EShape.Line && idrawObject_0 is LineTool line)
             {
                 if (line.LineParam.Length.EqualsInPrecision4(0.0) || double.IsNaN(line.LineParam.Length))
                 {
@@ -193,48 +193,48 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 CurveTool? curve = idrawObject_0.ObjectType switch
                 {
-                    CommonEnums.eShape.Arc => ArcHelper.ConvertArcToCurve((ArcTool)idrawObject_0),
-                    CommonEnums.eShape.Curve => (CurveTool)idrawObject_0,
-                    CommonEnums.eShape.Line
-                        or CommonEnums.eShape.Circle
-                        or CommonEnums.eShape.Rectangle
-                        or CommonEnums.eShape.Ellipse
-                        or CommonEnums.eShape.PolyLine
-                        or CommonEnums.eShape.Polygon
-                        or CommonEnums.eShape.Text
-                        or CommonEnums.eShape.ClosedShape
-                        or CommonEnums.eShape.LeadInLeadOut
-                        or CommonEnums.eShape.CAMShape
-                        or CommonEnums.eShape.CuttingTool
-                        or CommonEnums.eShape.Arc2
-                        or CommonEnums.eShape.Arc3
-                        or CommonEnums.eShape.BezierCurve
-                        or CommonEnums.eShape.PolyBezierCurve
-                        or CommonEnums.eShape.Remnant
-                        or CommonEnums.eShape.Dimension
-                        or CommonEnums.eShape.Insert
-                        or CommonEnums.eShape.Spline
-                        or CommonEnums.eShape.MText
-                        or CommonEnums.eShape.RectangleUsingHeightWidth
-                        or CommonEnums.eShape.RectangleUsingStartPointEndPoint
-                        or CommonEnums.eShape.LineUsingInputDialog
-                        or CommonEnums.eShape.CircleUsingInputDialog
-                        or CommonEnums.eShape.PolygonUsingInputDialog
-                        or CommonEnums.eShape.EllipseUsingInputDialog
-                        or CommonEnums.eShape.ErrorTool
-                        or CommonEnums.eShape.Point
-                        or CommonEnums.eShape.Oval
-                        or CommonEnums.eShape.RadiusSlot
-                        or CommonEnums.eShape.CommonCutGuide
-                        or CommonEnums.eShape.CommonCutLeadGuide
-                        or CommonEnums.eShape.CommonCutLeadDirectionGuide
-                        or CommonEnums.eShape.JoinTool
-                        or CommonEnums.eShape.Square
-                        or CommonEnums.eShape.EquilateralTriangle
-                        or CommonEnums.eShape.Triangle
-                        or CommonEnums.eShape.IrregularShape
-                        or CommonEnums.eShape.Image
-                        or CommonEnums.eShape.TextMark => null,
+                    CommonEnums.EShape.Arc => ArcHelper.ConvertArcToCurve((ArcTool)idrawObject_0),
+                    CommonEnums.EShape.Curve => (CurveTool)idrawObject_0,
+                    CommonEnums.EShape.Line
+                        or CommonEnums.EShape.Circle
+                        or CommonEnums.EShape.Rectangle
+                        or CommonEnums.EShape.Ellipse
+                        or CommonEnums.EShape.PolyLine
+                        or CommonEnums.EShape.Polygon
+                        or CommonEnums.EShape.Text
+                        or CommonEnums.EShape.ClosedShape
+                        or CommonEnums.EShape.LeadInLeadOut
+                        or CommonEnums.EShape.CAMShape
+                        or CommonEnums.EShape.CuttingTool
+                        or CommonEnums.EShape.Arc2
+                        or CommonEnums.EShape.Arc3
+                        or CommonEnums.EShape.BezierCurve
+                        or CommonEnums.EShape.PolyBezierCurve
+                        or CommonEnums.EShape.Remnant
+                        or CommonEnums.EShape.Dimension
+                        or CommonEnums.EShape.Insert
+                        or CommonEnums.EShape.Spline
+                        or CommonEnums.EShape.MText
+                        or CommonEnums.EShape.RectangleUsingHeightWidth
+                        or CommonEnums.EShape.RectangleUsingStartPointEndPoint
+                        or CommonEnums.EShape.LineUsingInputDialog
+                        or CommonEnums.EShape.CircleUsingInputDialog
+                        or CommonEnums.EShape.PolygonUsingInputDialog
+                        or CommonEnums.EShape.EllipseUsingInputDialog
+                        or CommonEnums.EShape.ErrorTool
+                        or CommonEnums.EShape.Point
+                        or CommonEnums.EShape.Oval
+                        or CommonEnums.EShape.RadiusSlot
+                        or CommonEnums.EShape.CommonCutGuide
+                        or CommonEnums.EShape.CommonCutLeadGuide
+                        or CommonEnums.EShape.CommonCutLeadDirectionGuide
+                        or CommonEnums.EShape.JoinTool
+                        or CommonEnums.EShape.Square
+                        or CommonEnums.EShape.EquilateralTriangle
+                        or CommonEnums.EShape.Triangle
+                        or CommonEnums.EShape.IrregularShape
+                        or CommonEnums.EShape.Image
+                        or CommonEnums.EShape.TextMark => null,
                     _ => null
                 };
                 if (curve == null)
@@ -272,11 +272,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
                 {
                     double radius = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter = new(leadPoint0.LeadInArcCenterPoint, radius, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter = new(leadPoint0.LeadInArcCenterPoint, radius, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.EArc3PDirection.kCCW);
                     double radius2 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter2 = new(leadPoint0.LeadOutArcCenterPoint, radius2, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter);
-                    IDrawObject item2 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter2);
+                    CurveParameter curveParameter2 = new(leadPoint0.LeadOutArcCenterPoint, radius2, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject item = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter);
+                    IDrawObject item2 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter2);
                     List<IDrawObject> list = [item, item2];
                     RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle))
@@ -287,10 +287,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (isLeadInAsArcSelected2 && !isLeadOutAsArcSelected2)
                 {
                     double radius3 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter3 = new(leadPoint0.LeadInArcCenterPoint, radius3, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter3 = new(leadPoint0.LeadInArcCenterPoint, radius3, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.EArc3PDirection.kCCW);
                     LineParameter lineParameter = new(leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint);
-                    IDrawObject item3 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter3);
-                    IDrawObject item4 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter);
+                    IDrawObject item3 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter3);
+                    IDrawObject item4 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
                     List<IDrawObject> list2 = [item3, item4];
                     RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(list2);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle2))
@@ -302,9 +302,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter2 = new(leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape);
                     double radius4 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter4 = new(leadPoint0.LeadOutArcCenterPoint, radius4, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject item5 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter2);
-                    IDrawObject item6 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter4);
+                    CurveParameter curveParameter4 = new(leadPoint0.LeadOutArcCenterPoint, radius4, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject item5 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter2);
+                    IDrawObject item6 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter4);
                     List<IDrawObject> list3 = [item5, item6];
                     RectangleF boundingRectangle3 = RectangleHelper.GetBoundingRectangle(list3);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle3))
@@ -316,8 +316,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter3 = new(leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape);
                     LineParameter lineParameter4 = new(leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint);
-                    IDrawObject item7 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter3);
-                    IDrawObject item8 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter4);
+                    IDrawObject item7 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter3);
+                    IDrawObject item8 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter4);
                     List<IDrawObject> list4 = [item7, item8];
                     RectangleF boundingRectangle4 = RectangleHelper.GetBoundingRectangle(list4);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle4))
@@ -347,11 +347,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
                     {
                         double radius5 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter5 = new(leadPoint0.LeadInArcCenterPoint, radius5, leadPoint0.LeadInPoint, unitPoint, CommonEnums.eArc3PDirection.kCCW);
+                        CurveParameter curveParameter5 = new(leadPoint0.LeadInArcCenterPoint, radius5, leadPoint0.LeadInPoint, unitPoint, CommonEnums.EArc3PDirection.kCCW);
                         double radius6 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter6 = new(leadPoint0.LeadOutArcCenterPoint, radius6, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                        IDrawObject item9 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter5);
-                        IDrawObject item10 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter6);
+                        CurveParameter curveParameter6 = new(leadPoint0.LeadOutArcCenterPoint, radius6, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                        IDrawObject item9 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter5);
+                        IDrawObject item10 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter6);
                         List<IDrawObject> list5 = [item9, item10];
                         RectangleF boundingRectangle5 = RectangleHelper.GetBoundingRectangle(list5);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle5))
@@ -362,10 +362,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     else if (isLeadInAsArcSelected2 && !isLeadOutAsArcSelected2)
                     {
                         double radius7 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter7 = new(leadPoint0.LeadInArcCenterPoint, radius7, leadPoint0.LeadInPoint, unitPoint, CommonEnums.eArc3PDirection.kCCW);
+                        CurveParameter curveParameter7 = new(leadPoint0.LeadInArcCenterPoint, radius7, leadPoint0.LeadInPoint, unitPoint, CommonEnums.EArc3PDirection.kCCW);
                         LineParameter lineParameter5 = new(unitPoint2, leadPoint0.LeadOutPoint);
-                        IDrawObject item11 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter7);
-                        IDrawObject item12 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter5);
+                        IDrawObject item11 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter7);
+                        IDrawObject item12 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter5);
                         List<IDrawObject> list6 = [item11, item12];
                         RectangleF boundingRectangle6 = RectangleHelper.GetBoundingRectangle(list6);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle6))
@@ -377,9 +377,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter6 = new(leadPoint0.LeadInPoint, unitPoint);
                         double radius8 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter8 = new(leadPoint0.LeadOutArcCenterPoint, radius8, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                        IDrawObject item13 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter6);
-                        IDrawObject item14 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter8);
+                        CurveParameter curveParameter8 = new(leadPoint0.LeadOutArcCenterPoint, radius8, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                        IDrawObject item13 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter6);
+                        IDrawObject item14 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter8);
                         List<IDrawObject> list7 = [item13, item14];
                         RectangleF boundingRectangle7 = RectangleHelper.GetBoundingRectangle(list7);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle7))
@@ -391,8 +391,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter7 = new(leadPoint0.LeadInPoint, unitPoint);
                         LineParameter lineParameter8 = new(unitPoint2, leadPoint0.LeadOutPoint);
-                        IDrawObject item15 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter7);
-                        IDrawObject item16 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter8);
+                        IDrawObject item15 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter7);
+                        IDrawObject item16 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter8);
                         List<IDrawObject> list8 = [item15, item16];
                         RectangleF boundingRectangle8 = RectangleHelper.GetBoundingRectangle(list8);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle8))
@@ -405,11 +405,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                 {
                     double radius9 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter9 = new(leadPoint0.LeadInArcCenterPoint, radius9, leadPoint0.LeadInPoint, unitPoint, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter9 = new(leadPoint0.LeadInArcCenterPoint, radius9, leadPoint0.LeadInPoint, unitPoint, CommonEnums.EArc3PDirection.kCCW);
                     double radius10 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter10 = new(leadPoint0.LeadOutArcCenterPoint, radius10, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject item17 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter9);
-                    IDrawObject item18 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter10);
+                    CurveParameter curveParameter10 = new(leadPoint0.LeadOutArcCenterPoint, radius10, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject item17 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter9);
+                    IDrawObject item18 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter10);
                     List<IDrawObject> list9 = [item17, item18];
                     RectangleF boundingRectangle9 = RectangleHelper.GetBoundingRectangle(list9);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle9))
@@ -420,10 +420,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                 {
                     double radius11 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter11 = new(leadPoint0.LeadInArcCenterPoint, radius11, leadPoint0.LeadInPoint, unitPoint, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter11 = new(leadPoint0.LeadInArcCenterPoint, radius11, leadPoint0.LeadInPoint, unitPoint, CommonEnums.EArc3PDirection.kCCW);
                     LineParameter lineParameter9 = new(unitPoint2, leadPoint0.LeadOutPoint);
-                    IDrawObject item19 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter11);
-                    IDrawObject item20 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter9);
+                    IDrawObject item19 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter11);
+                    IDrawObject item20 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter9);
                     List<IDrawObject> list10 = [item19, item20];
                     RectangleF boundingRectangle10 = RectangleHelper.GetBoundingRectangle(list10);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle10))
@@ -435,9 +435,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter10 = new(leadPoint0.LeadInPoint, unitPoint);
                     double radius12 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter12 = new(leadPoint0.LeadOutArcCenterPoint, radius12, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject item21 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter10);
-                    IDrawObject item22 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter12);
+                    CurveParameter curveParameter12 = new(leadPoint0.LeadOutArcCenterPoint, radius12, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject item21 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter10);
+                    IDrawObject item22 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter12);
                     List<IDrawObject> list11 = [item21, item22];
                     RectangleF boundingRectangle11 = RectangleHelper.GetBoundingRectangle(list11);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle11))
@@ -449,8 +449,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter11 = new(leadPoint0.LeadInPoint, unitPoint);
                     LineParameter lineParameter12 = new(unitPoint2, leadPoint0.LeadOutPoint);
-                    IDrawObject item23 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter11);
-                    IDrawObject item24 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter12);
+                    IDrawObject item23 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter11);
+                    IDrawObject item24 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter12);
                     List<IDrawObject> list12 = [item23, item24];
                     RectangleF boundingRectangle12 = RectangleHelper.GetBoundingRectangle(list12);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle12))
@@ -468,11 +468,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
                     {
                         double radius13 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter13 = new(leadPoint0.LeadInArcCenterPoint, radius13, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.eArc3PDirection.kCCW);
+                        CurveParameter curveParameter13 = new(leadPoint0.LeadInArcCenterPoint, radius13, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.EArc3PDirection.kCCW);
                         double radius14 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter14 = new(leadPoint0.LeadOutArcCenterPoint, radius14, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                        IDrawObject item25 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter13);
-                        IDrawObject item26 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter14);
+                        CurveParameter curveParameter14 = new(leadPoint0.LeadOutArcCenterPoint, radius14, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                        IDrawObject item25 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter13);
+                        IDrawObject item26 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter14);
                         List<IDrawObject> list13 = [item25, item26];
                         RectangleF boundingRectangle13 = RectangleHelper.GetBoundingRectangle(list13);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle13))
@@ -483,10 +483,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     else if (isLeadInAsArcSelected2 && !isLeadOutAsArcSelected2)
                     {
                         double radius15 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter15 = new(leadPoint0.LeadInArcCenterPoint, radius15, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.eArc3PDirection.kCCW);
+                        CurveParameter curveParameter15 = new(leadPoint0.LeadInArcCenterPoint, radius15, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.EArc3PDirection.kCCW);
                         LineParameter lineParameter13 = new(unitPoint4, leadPoint0.LeadOutPoint);
-                        IDrawObject item27 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter15);
-                        IDrawObject item28 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter13);
+                        IDrawObject item27 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter15);
+                        IDrawObject item28 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter13);
                         List<IDrawObject> list14 = [item27, item28];
                         RectangleF boundingRectangle14 = RectangleHelper.GetBoundingRectangle(list14);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle14))
@@ -498,9 +498,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter14 = new(leadPoint0.LeadInPoint, unitPoint3);
                         double radius16 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter16 = new(leadPoint0.LeadOutArcCenterPoint, radius16, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                        IDrawObject item29 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter14);
-                        IDrawObject item30 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter16);
+                        CurveParameter curveParameter16 = new(leadPoint0.LeadOutArcCenterPoint, radius16, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                        IDrawObject item29 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter14);
+                        IDrawObject item30 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter16);
                         List<IDrawObject> list15 = [item29, item30];
                         RectangleF boundingRectangle15 = RectangleHelper.GetBoundingRectangle(list15);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle15))
@@ -512,8 +512,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter15 = new(leadPoint0.LeadInPoint, unitPoint3);
                         LineParameter lineParameter16 = new(unitPoint4, leadPoint0.LeadOutPoint);
-                        IDrawObject item31 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter15);
-                        IDrawObject item32 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter16);
+                        IDrawObject item31 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter15);
+                        IDrawObject item32 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter16);
                         List<IDrawObject> list16 = [item31, item32];
                         RectangleF boundingRectangle16 = RectangleHelper.GetBoundingRectangle(list16);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle16))
@@ -526,11 +526,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                 {
                     double radius17 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter17 = new(leadPoint0.LeadInArcCenterPoint, radius17, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter17 = new(leadPoint0.LeadInArcCenterPoint, radius17, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.EArc3PDirection.kCCW);
                     double radius18 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter18 = new(leadPoint0.LeadOutArcCenterPoint, radius18, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject item33 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter17);
-                    IDrawObject item34 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter18);
+                    CurveParameter curveParameter18 = new(leadPoint0.LeadOutArcCenterPoint, radius18, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject item33 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter17);
+                    IDrawObject item34 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter18);
                     List<IDrawObject> list17 = [item33, item34];
                     RectangleF boundingRectangle17 = RectangleHelper.GetBoundingRectangle(list17);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle17))
@@ -541,10 +541,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                 {
                     double radius19 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter19 = new(leadPoint0.LeadInArcCenterPoint, radius19, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter19 = new(leadPoint0.LeadInArcCenterPoint, radius19, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.EArc3PDirection.kCCW);
                     LineParameter lineParameter17 = new(unitPoint4, leadPoint0.LeadOutPoint);
-                    IDrawObject item35 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter19);
-                    IDrawObject item36 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter17);
+                    IDrawObject item35 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter19);
+                    IDrawObject item36 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter17);
                     List<IDrawObject> list18 = [item35, item36];
                     RectangleF boundingRectangle18 = RectangleHelper.GetBoundingRectangle(list18);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle18))
@@ -556,9 +556,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter18 = new(leadPoint0.LeadInPoint, unitPoint3);
                     double radius20 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter20 = new(leadPoint0.LeadOutArcCenterPoint, radius20, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject item37 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter18);
-                    IDrawObject item38 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter20);
+                    CurveParameter curveParameter20 = new(leadPoint0.LeadOutArcCenterPoint, radius20, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject item37 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter18);
+                    IDrawObject item38 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter20);
                     List<IDrawObject> list19 = [item37, item38];
                     RectangleF boundingRectangle19 = RectangleHelper.GetBoundingRectangle(list19);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle19))
@@ -570,8 +570,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter19 = new(leadPoint0.LeadInPoint, unitPoint3);
                     LineParameter lineParameter20 = new(unitPoint4, leadPoint0.LeadOutPoint);
-                    IDrawObject item39 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter19);
-                    IDrawObject item40 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter20);
+                    IDrawObject item39 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter19);
+                    IDrawObject item40 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter20);
                     List<IDrawObject> list20 = [item39, item40];
                     RectangleF boundingRectangle20 = RectangleHelper.GetBoundingRectangle(list20);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle20))
@@ -589,11 +589,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
                     {
                         double radius21 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter21 = new(leadPoint0.LeadInArcCenterPoint, radius21, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.eArc3PDirection.kCCW);
+                        CurveParameter curveParameter21 = new(leadPoint0.LeadInArcCenterPoint, radius21, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.EArc3PDirection.kCCW);
                         double radius22 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter22 = new(leadPoint0.LeadOutArcCenterPoint, radius22, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                        IDrawObject item41 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter21);
-                        IDrawObject item42 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter22);
+                        CurveParameter curveParameter22 = new(leadPoint0.LeadOutArcCenterPoint, radius22, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                        IDrawObject item41 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter21);
+                        IDrawObject item42 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter22);
                         List<IDrawObject> list21 = [item41, item42];
                         RectangleF boundingRectangle21 = RectangleHelper.GetBoundingRectangle(list21);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle21))
@@ -604,10 +604,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     else if (isLeadInAsArcSelected2 && !isLeadOutAsArcSelected2)
                     {
                         double radius23 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter23 = new(leadPoint0.LeadInArcCenterPoint, radius23, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.eArc3PDirection.kCCW);
+                        CurveParameter curveParameter23 = new(leadPoint0.LeadInArcCenterPoint, radius23, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.EArc3PDirection.kCCW);
                         LineParameter lineParameter21 = new(unitPoint6, leadPoint0.LeadOutPoint);
-                        IDrawObject item43 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter23);
-                        IDrawObject item44 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter21);
+                        IDrawObject item43 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter23);
+                        IDrawObject item44 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter21);
                         List<IDrawObject> list22 = [item43, item44];
                         RectangleF boundingRectangle22 = RectangleHelper.GetBoundingRectangle(list22);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle22))
@@ -619,9 +619,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter22 = new(leadPoint0.LeadInPoint, unitPoint5);
                         double radius24 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter24 = new(leadPoint0.LeadOutArcCenterPoint, radius24, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                        IDrawObject item45 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter22);
-                        IDrawObject item46 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter24);
+                        CurveParameter curveParameter24 = new(leadPoint0.LeadOutArcCenterPoint, radius24, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                        IDrawObject item45 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter22);
+                        IDrawObject item46 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter24);
                         List<IDrawObject> list23 = [item45, item46];
                         RectangleF boundingRectangle23 = RectangleHelper.GetBoundingRectangle(list23);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle23))
@@ -633,8 +633,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter23 = new(leadPoint0.LeadInPoint, unitPoint5);
                         LineParameter lineParameter24 = new(unitPoint6, leadPoint0.LeadOutPoint);
-                        IDrawObject item47 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter23);
-                        IDrawObject item48 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter24);
+                        IDrawObject item47 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter23);
+                        IDrawObject item48 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter24);
                         List<IDrawObject> list24 = [item47, item48];
                         RectangleF boundingRectangle24 = RectangleHelper.GetBoundingRectangle(list24);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle24))
@@ -647,11 +647,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                 {
                     double radius25 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter25 = new(leadPoint0.LeadInArcCenterPoint, radius25, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter25 = new(leadPoint0.LeadInArcCenterPoint, radius25, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.EArc3PDirection.kCCW);
                     double radius26 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter26 = new(leadPoint0.LeadOutArcCenterPoint, radius26, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject item49 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter25);
-                    IDrawObject item50 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter26);
+                    CurveParameter curveParameter26 = new(leadPoint0.LeadOutArcCenterPoint, radius26, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject item49 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter25);
+                    IDrawObject item50 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter26);
                     List<IDrawObject> list25 = [item49, item50];
                     RectangleF boundingRectangle25 = RectangleHelper.GetBoundingRectangle(list25);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle25))
@@ -662,10 +662,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                 {
                     double radius27 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter27 = new(leadPoint0.LeadInArcCenterPoint, radius27, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter27 = new(leadPoint0.LeadInArcCenterPoint, radius27, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.EArc3PDirection.kCCW);
                     LineParameter lineParameter25 = new(unitPoint6, leadPoint0.LeadOutPoint);
-                    IDrawObject item51 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter27);
-                    IDrawObject item52 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter25);
+                    IDrawObject item51 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter27);
+                    IDrawObject item52 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter25);
                     List<IDrawObject> list26 = [item51, item52];
                     RectangleF boundingRectangle26 = RectangleHelper.GetBoundingRectangle(list26);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle26))
@@ -677,9 +677,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter26 = new(leadPoint0.LeadInPoint, unitPoint5);
                     double radius28 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter28 = new(leadPoint0.LeadOutArcCenterPoint, radius28, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject item53 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter26);
-                    IDrawObject item54 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter28);
+                    CurveParameter curveParameter28 = new(leadPoint0.LeadOutArcCenterPoint, radius28, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject item53 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter26);
+                    IDrawObject item54 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter28);
                     List<IDrawObject> list27 = [item53, item54];
                     RectangleF boundingRectangle27 = RectangleHelper.GetBoundingRectangle(list27);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle27))
@@ -691,8 +691,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter27 = new(leadPoint0.LeadInPoint, unitPoint5);
                     LineParameter lineParameter28 = new(unitPoint6, leadPoint0.LeadOutPoint);
-                    IDrawObject item55 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter27);
-                    IDrawObject item56 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter28);
+                    IDrawObject item55 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter27);
+                    IDrawObject item56 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter28);
                     List<IDrawObject> list28 = [item55, item56];
                     RectangleF boundingRectangle28 = RectangleHelper.GetBoundingRectangle(list28);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle28))
@@ -710,11 +710,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
                     {
                         double radius29 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter29 = new(leadPoint0.LeadInArcCenterPoint, radius29, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.eArc3PDirection.kCCW);
+                        CurveParameter curveParameter29 = new(leadPoint0.LeadInArcCenterPoint, radius29, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.EArc3PDirection.kCCW);
                         double radius30 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter30 = new(leadPoint0.LeadOutArcCenterPoint, radius30, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                        IDrawObject item57 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter29);
-                        IDrawObject item58 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter30);
+                        CurveParameter curveParameter30 = new(leadPoint0.LeadOutArcCenterPoint, radius30, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                        IDrawObject item57 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter29);
+                        IDrawObject item58 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter30);
                         List<IDrawObject> list29 = [item57, item58];
                         RectangleF boundingRectangle29 = RectangleHelper.GetBoundingRectangle(list29);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle29))
@@ -725,10 +725,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     else if (isLeadInAsArcSelected2 && !isLeadOutAsArcSelected2)
                     {
                         double radius31 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter31 = new(leadPoint0.LeadInArcCenterPoint, radius31, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.eArc3PDirection.kCCW);
+                        CurveParameter curveParameter31 = new(leadPoint0.LeadInArcCenterPoint, radius31, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.EArc3PDirection.kCCW);
                         LineParameter lineParameter29 = new(unitPoint8, leadPoint0.LeadOutPoint);
-                        IDrawObject item59 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter31);
-                        IDrawObject item60 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter29);
+                        IDrawObject item59 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter31);
+                        IDrawObject item60 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter29);
                         List<IDrawObject> list30 = [item59, item60];
                         RectangleF boundingRectangle30 = RectangleHelper.GetBoundingRectangle(list30);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle30))
@@ -740,9 +740,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter30 = new(leadPoint0.LeadInPoint, unitPoint7);
                         double radius32 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter32 = new(leadPoint0.LeadOutArcCenterPoint, radius32, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                        IDrawObject item61 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter30);
-                        IDrawObject item62 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter32);
+                        CurveParameter curveParameter32 = new(leadPoint0.LeadOutArcCenterPoint, radius32, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                        IDrawObject item61 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter30);
+                        IDrawObject item62 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter32);
                         List<IDrawObject> list31 = [item61, item62];
                         RectangleF boundingRectangle31 = RectangleHelper.GetBoundingRectangle(list31);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle31))
@@ -754,8 +754,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter31 = new(leadPoint0.LeadInPoint, unitPoint7);
                         LineParameter lineParameter32 = new(unitPoint8, leadPoint0.LeadOutPoint);
-                        IDrawObject item63 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter31);
-                        IDrawObject item64 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter32);
+                        IDrawObject item63 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter31);
+                        IDrawObject item64 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter32);
                         List<IDrawObject> list32 = [item63, item64];
                         RectangleF boundingRectangle32 = RectangleHelper.GetBoundingRectangle(list32);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle32))
@@ -768,11 +768,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                 {
                     double radius33 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter33 = new(leadPoint0.LeadInArcCenterPoint, radius33, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter33 = new(leadPoint0.LeadInArcCenterPoint, radius33, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.EArc3PDirection.kCCW);
                     double radius34 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter34 = new(leadPoint0.LeadOutArcCenterPoint, radius34, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject item65 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter33);
-                    IDrawObject item66 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter34);
+                    CurveParameter curveParameter34 = new(leadPoint0.LeadOutArcCenterPoint, radius34, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject item65 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter33);
+                    IDrawObject item66 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter34);
                     List<IDrawObject> list33 = [item65, item66];
                     RectangleF boundingRectangle33 = RectangleHelper.GetBoundingRectangle(list33);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle33))
@@ -783,10 +783,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                 {
                     double radius35 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter35 = new(leadPoint0.LeadInArcCenterPoint, radius35, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter35 = new(leadPoint0.LeadInArcCenterPoint, radius35, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.EArc3PDirection.kCCW);
                     LineParameter lineParameter33 = new(unitPoint8, leadPoint0.LeadOutPoint);
-                    IDrawObject item67 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter35);
-                    IDrawObject item68 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter33);
+                    IDrawObject item67 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter35);
+                    IDrawObject item68 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter33);
                     List<IDrawObject> list34 = [item67, item68];
                     RectangleF boundingRectangle34 = RectangleHelper.GetBoundingRectangle(list34);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle34))
@@ -798,9 +798,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter34 = new(leadPoint0.LeadInPoint, unitPoint7);
                     double radius36 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter36 = new(leadPoint0.LeadOutArcCenterPoint, radius36, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject item69 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter34);
-                    IDrawObject item70 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter36);
+                    CurveParameter curveParameter36 = new(leadPoint0.LeadOutArcCenterPoint, radius36, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject item69 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter34);
+                    IDrawObject item70 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter36);
                     List<IDrawObject> list35 = [item69, item70];
                     RectangleF boundingRectangle35 = RectangleHelper.GetBoundingRectangle(list35);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle35))
@@ -812,8 +812,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter35 = new(leadPoint0.LeadInPoint, unitPoint7);
                     LineParameter lineParameter36 = new(unitPoint8, leadPoint0.LeadOutPoint);
-                    IDrawObject item71 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter35);
-                    IDrawObject item72 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter36);
+                    IDrawObject item71 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter35);
+                    IDrawObject item72 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter36);
                     List<IDrawObject> list36 = [item71, item72];
                     RectangleF boundingRectangle36 = RectangleHelper.GetBoundingRectangle(list36);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle36))
@@ -831,11 +831,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
                     {
                         double radius37 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter37 = new(leadPoint0.LeadInArcCenterPoint, radius37, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.eArc3PDirection.kCCW);
+                        CurveParameter curveParameter37 = new(leadPoint0.LeadInArcCenterPoint, radius37, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.EArc3PDirection.kCCW);
                         double radius38 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter38 = new(leadPoint0.LeadOutArcCenterPoint, radius38, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                        IDrawObject item73 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter37);
-                        IDrawObject item74 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter38);
+                        CurveParameter curveParameter38 = new(leadPoint0.LeadOutArcCenterPoint, radius38, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                        IDrawObject item73 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter37);
+                        IDrawObject item74 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter38);
                         List<IDrawObject> list37 = [item73, item74];
                         RectangleF boundingRectangle37 = RectangleHelper.GetBoundingRectangle(list37);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle37))
@@ -846,10 +846,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     else if (isLeadInAsArcSelected2 && !isLeadOutAsArcSelected2)
                     {
                         double radius39 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter39 = new(leadPoint0.LeadInArcCenterPoint, radius39, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.eArc3PDirection.kCCW);
+                        CurveParameter curveParameter39 = new(leadPoint0.LeadInArcCenterPoint, radius39, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.EArc3PDirection.kCCW);
                         LineParameter lineParameter37 = new(unitPoint10, leadPoint0.LeadOutPoint);
-                        IDrawObject item75 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter39);
-                        IDrawObject item76 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter37);
+                        IDrawObject item75 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter39);
+                        IDrawObject item76 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter37);
                         List<IDrawObject> list38 = [item75, item76];
                         RectangleF boundingRectangle38 = RectangleHelper.GetBoundingRectangle(list38);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle38))
@@ -861,9 +861,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter38 = new(leadPoint0.LeadInPoint, unitPoint9);
                         double radius40 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter40 = new(leadPoint0.LeadOutArcCenterPoint, radius40, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                        IDrawObject item77 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter38);
-                        IDrawObject item78 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter40);
+                        CurveParameter curveParameter40 = new(leadPoint0.LeadOutArcCenterPoint, radius40, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                        IDrawObject item77 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter38);
+                        IDrawObject item78 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter40);
                         List<IDrawObject> list39 = [item77, item78];
                         RectangleF boundingRectangle39 = RectangleHelper.GetBoundingRectangle(list39);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle39))
@@ -875,8 +875,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter39 = new(leadPoint0.LeadInPoint, unitPoint9);
                         LineParameter lineParameter40 = new(unitPoint10, leadPoint0.LeadOutPoint);
-                        IDrawObject item79 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter39);
-                        IDrawObject item80 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter40);
+                        IDrawObject item79 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter39);
+                        IDrawObject item80 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter40);
                         List<IDrawObject> list40 = [item79, item80];
                         RectangleF boundingRectangle40 = RectangleHelper.GetBoundingRectangle(list40);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle40))
@@ -889,11 +889,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                 {
                     double radius41 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter41 = new(leadPoint0.LeadInArcCenterPoint, radius41, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter41 = new(leadPoint0.LeadInArcCenterPoint, radius41, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.EArc3PDirection.kCCW);
                     double radius42 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter42 = new(leadPoint0.LeadOutArcCenterPoint, radius42, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject item81 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter41);
-                    IDrawObject item82 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter42);
+                    CurveParameter curveParameter42 = new(leadPoint0.LeadOutArcCenterPoint, radius42, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject item81 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter41);
+                    IDrawObject item82 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter42);
                     List<IDrawObject> list41 = [item81, item82];
                     RectangleF boundingRectangle41 = RectangleHelper.GetBoundingRectangle(list41);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle41))
@@ -904,10 +904,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                 {
                     double radius43 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter43 = new(leadPoint0.LeadInArcCenterPoint, radius43, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter43 = new(leadPoint0.LeadInArcCenterPoint, radius43, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.EArc3PDirection.kCCW);
                     LineParameter lineParameter41 = new(unitPoint10, leadPoint0.LeadOutPoint);
-                    IDrawObject item83 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter43);
-                    IDrawObject item84 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter41);
+                    IDrawObject item83 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter43);
+                    IDrawObject item84 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter41);
                     List<IDrawObject> list42 = [item83, item84];
                     RectangleF boundingRectangle42 = RectangleHelper.GetBoundingRectangle(list42);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle42))
@@ -919,9 +919,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter42 = new(leadPoint0.LeadInPoint, unitPoint9);
                     double radius44 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter44 = new(leadPoint0.LeadOutArcCenterPoint, radius44, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject item85 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter42);
-                    IDrawObject item86 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter44);
+                    CurveParameter curveParameter44 = new(leadPoint0.LeadOutArcCenterPoint, radius44, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject item85 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter42);
+                    IDrawObject item86 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter44);
                     List<IDrawObject> list43 = [item85, item86];
                     RectangleF boundingRectangle43 = RectangleHelper.GetBoundingRectangle(list43);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle43))
@@ -933,8 +933,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter43 = new(leadPoint0.LeadInPoint, unitPoint9);
                     LineParameter lineParameter44 = new(unitPoint10, leadPoint0.LeadOutPoint);
-                    IDrawObject item87 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter43);
-                    IDrawObject item88 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter44);
+                    IDrawObject item87 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter43);
+                    IDrawObject item88 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter44);
                     List<IDrawObject> list44 = [item87, item88];
                     RectangleF boundingRectangle44 = RectangleHelper.GetBoundingRectangle(list44);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle44))
@@ -946,11 +946,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
             {
                 double radius45 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                CurveParameter curveParameter45 = new(leadPoint0.LeadInArcCenterPoint, radius45, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.eArc3PDirection.kCCW);
+                CurveParameter curveParameter45 = new(leadPoint0.LeadInArcCenterPoint, radius45, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.EArc3PDirection.kCCW);
                 double radius46 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                CurveParameter curveParameter46 = new(leadPoint0.LeadOutArcCenterPoint, radius46, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                IDrawObject item89 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter45);
-                IDrawObject item90 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter46);
+                CurveParameter curveParameter46 = new(leadPoint0.LeadOutArcCenterPoint, radius46, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                IDrawObject item89 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter45);
+                IDrawObject item90 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter46);
                 List<IDrawObject> list45 = [item89, item90];
                 RectangleF boundingRectangle45 = RectangleHelper.GetBoundingRectangle(list45);
                 if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle45))
@@ -961,10 +961,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
             {
                 double radius47 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                CurveParameter curveParameter47 = new(leadPoint0.LeadInArcCenterPoint, radius47, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.eArc3PDirection.kCCW);
+                CurveParameter curveParameter47 = new(leadPoint0.LeadInArcCenterPoint, radius47, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.EArc3PDirection.kCCW);
                 LineParameter lineParameter45 = new(leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint);
-                IDrawObject item91 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter47);
-                IDrawObject item92 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter45);
+                IDrawObject item91 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter47);
+                IDrawObject item92 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter45);
                 List<IDrawObject> list46 = [item91, item92];
                 RectangleF boundingRectangle46 = RectangleHelper.GetBoundingRectangle(list46);
                 if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle46))
@@ -976,9 +976,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 LineParameter lineParameter46 = new(leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape);
                 double radius48 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                CurveParameter curveParameter48 = new(leadPoint0.LeadOutArcCenterPoint, radius48, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                IDrawObject item93 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter46);
-                IDrawObject item94 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter48);
+                CurveParameter curveParameter48 = new(leadPoint0.LeadOutArcCenterPoint, radius48, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                IDrawObject item93 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter46);
+                IDrawObject item94 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter48);
                 List<IDrawObject> list47 = [item93, item94];
                 RectangleF boundingRectangle47 = RectangleHelper.GetBoundingRectangle(list47);
                 if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle47))
@@ -990,8 +990,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 LineParameter lineParameter47 = new(leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape);
                 LineParameter lineParameter48 = new(leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint);
-                IDrawObject item95 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter47);
-                IDrawObject item96 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter48);
+                IDrawObject item95 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter47);
+                IDrawObject item96 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter48);
                 List<IDrawObject> list48 = [item95, item96];
                 RectangleF boundingRectangle48 = RectangleHelper.GetBoundingRectangle(list48);
                 if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle48))
@@ -1010,17 +1010,17 @@ namespace SteelsCAM.CadCam.CAM.Lead
             bool isLeadOutAsArcSelected = leadPoint0.IsLeadOutAsArcSelected;
             bool isLeadInAsArcSelected2 = leadPoint0.IsLeadInAsArcSelected;
             bool isLeadOutAsArcSelected2 = leadPoint0.IsLeadOutAsArcSelected;
-            CommonEnums.eRotationDirection manualCuttingDirection = leadPoint0.LeadCuttingDirection.ManualCuttingDirection;
+            CommonEnums.ERotationDirection manualCuttingDirection = leadPoint0.LeadCuttingDirection.ManualCuttingDirection;
             if (leadPoint0 is OuterCloseShapeLeadPoint)
             {
                 if (isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
                 {
                     double radius = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter = new(leadPoint0.LeadInArcCenterPoint, radius, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+                    CurveParameter curveParameter = new(leadPoint0.LeadInArcCenterPoint, radius, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
                     double radius2 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter2 = new(leadPoint0.LeadOutArcCenterPoint, radius2, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
-                    IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter);
-                    IDrawObject item2 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter2);
+                    CurveParameter curveParameter2 = new(leadPoint0.LeadOutArcCenterPoint, radius2, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
+                    IDrawObject item = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter);
+                    IDrawObject item2 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter2);
                     List<IDrawObject> list = [item, item2];
                     RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle))
@@ -1031,10 +1031,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (isLeadInAsArcSelected2 && !isLeadOutAsArcSelected2)
                 {
                     double radius3 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter3 = new(leadPoint0.LeadInArcCenterPoint, radius3, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+                    CurveParameter curveParameter3 = new(leadPoint0.LeadInArcCenterPoint, radius3, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
                     LineParameter lineParameter = new(leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint);
-                    IDrawObject item3 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter3);
-                    IDrawObject item4 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter);
+                    IDrawObject item3 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter3);
+                    IDrawObject item4 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
                     List<IDrawObject> list2 = [item3, item4];
                     RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(list2);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle2))
@@ -1046,9 +1046,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter2 = new(leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape);
                     double radius4 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter4 = new(leadPoint0.LeadOutArcCenterPoint, radius4, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
-                    IDrawObject item5 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter2);
-                    IDrawObject item6 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter4);
+                    CurveParameter curveParameter4 = new(leadPoint0.LeadOutArcCenterPoint, radius4, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
+                    IDrawObject item5 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter2);
+                    IDrawObject item6 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter4);
                     List<IDrawObject> list3 = [item5, item6];
                     RectangleF boundingRectangle3 = RectangleHelper.GetBoundingRectangle(list3);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle3))
@@ -1060,8 +1060,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter3 = new(leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape);
                     LineParameter lineParameter4 = new(leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint);
-                    IDrawObject item7 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter3);
-                    IDrawObject item8 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter4);
+                    IDrawObject item7 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter3);
+                    IDrawObject item8 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter4);
                     List<IDrawObject> list4 = [item7, item8];
                     RectangleF boundingRectangle4 = RectangleHelper.GetBoundingRectangle(list4);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle4))
@@ -1091,11 +1091,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
                     {
                         double radius5 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter5 = new(leadPoint0.LeadInArcCenterPoint, radius5, leadPoint0.LeadInPoint, unitPoint, CommonEnums.eArc3PDirection.kCCW);
+                        CurveParameter curveParameter5 = new(leadPoint0.LeadInArcCenterPoint, radius5, leadPoint0.LeadInPoint, unitPoint, CommonEnums.EArc3PDirection.kCCW);
                         double radius6 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter6 = new(leadPoint0.LeadOutArcCenterPoint, radius6, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                        IDrawObject item9 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter5);
-                        IDrawObject item10 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter6);
+                        CurveParameter curveParameter6 = new(leadPoint0.LeadOutArcCenterPoint, radius6, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                        IDrawObject item9 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter5);
+                        IDrawObject item10 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter6);
                         List<IDrawObject> list5 = [item9, item10];
                         RectangleF boundingRectangle5 = RectangleHelper.GetBoundingRectangle(list5);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle5))
@@ -1106,10 +1106,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     else if (isLeadInAsArcSelected2 && !isLeadOutAsArcSelected2)
                     {
                         double radius7 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter7 = new(leadPoint0.LeadInArcCenterPoint, radius7, leadPoint0.LeadInPoint, unitPoint, CommonEnums.eArc3PDirection.kCCW);
+                        CurveParameter curveParameter7 = new(leadPoint0.LeadInArcCenterPoint, radius7, leadPoint0.LeadInPoint, unitPoint, CommonEnums.EArc3PDirection.kCCW);
                         LineParameter lineParameter5 = new(unitPoint2, leadPoint0.LeadOutPoint);
-                        IDrawObject item11 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter7);
-                        IDrawObject item12 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter5);
+                        IDrawObject item11 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter7);
+                        IDrawObject item12 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter5);
                         List<IDrawObject> list6 = [item11, item12];
                         RectangleF boundingRectangle6 = RectangleHelper.GetBoundingRectangle(list6);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle6))
@@ -1121,9 +1121,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter6 = new(leadPoint0.LeadInPoint, unitPoint);
                         double radius8 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter8 = new(leadPoint0.LeadOutArcCenterPoint, radius8, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                        IDrawObject item13 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter6);
-                        IDrawObject item14 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter8);
+                        CurveParameter curveParameter8 = new(leadPoint0.LeadOutArcCenterPoint, radius8, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                        IDrawObject item13 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter6);
+                        IDrawObject item14 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter8);
                         List<IDrawObject> list7 = [item13, item14];
                         RectangleF boundingRectangle7 = RectangleHelper.GetBoundingRectangle(list7);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle7))
@@ -1135,8 +1135,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter7 = new(leadPoint0.LeadInPoint, unitPoint);
                         LineParameter lineParameter8 = new(unitPoint2, leadPoint0.LeadOutPoint);
-                        IDrawObject item15 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter7);
-                        IDrawObject item16 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter8);
+                        IDrawObject item15 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter7);
+                        IDrawObject item16 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter8);
                         List<IDrawObject> list8 = [item15, item16];
                         RectangleF boundingRectangle8 = RectangleHelper.GetBoundingRectangle(list8);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle8))
@@ -1149,11 +1149,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                 {
                     double radius9 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter9 = new(leadPoint0.LeadInArcCenterPoint, radius9, leadPoint0.LeadInPoint, unitPoint, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter9 = new(leadPoint0.LeadInArcCenterPoint, radius9, leadPoint0.LeadInPoint, unitPoint, CommonEnums.EArc3PDirection.kCCW);
                     double radius10 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter10 = new(leadPoint0.LeadOutArcCenterPoint, radius10, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject item17 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter9);
-                    IDrawObject item18 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter10);
+                    CurveParameter curveParameter10 = new(leadPoint0.LeadOutArcCenterPoint, radius10, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject item17 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter9);
+                    IDrawObject item18 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter10);
                     List<IDrawObject> list9 = [item17, item18];
                     RectangleF boundingRectangle9 = RectangleHelper.GetBoundingRectangle(list9);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle9))
@@ -1164,10 +1164,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                 {
                     double radius11 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter11 = new(leadPoint0.LeadInArcCenterPoint, radius11, leadPoint0.LeadInPoint, unitPoint, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter11 = new(leadPoint0.LeadInArcCenterPoint, radius11, leadPoint0.LeadInPoint, unitPoint, CommonEnums.EArc3PDirection.kCCW);
                     LineParameter lineParameter9 = new(unitPoint2, leadPoint0.LeadOutPoint);
-                    IDrawObject item19 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter11);
-                    IDrawObject item20 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter9);
+                    IDrawObject item19 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter11);
+                    IDrawObject item20 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter9);
                     List<IDrawObject> list10 = [item19, item20];
                     RectangleF boundingRectangle10 = RectangleHelper.GetBoundingRectangle(list10);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle10))
@@ -1179,9 +1179,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter10 = new(leadPoint0.LeadInPoint, unitPoint);
                     double radius12 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter12 = new(leadPoint0.LeadOutArcCenterPoint, radius12, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject item21 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter10);
-                    IDrawObject item22 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter12);
+                    CurveParameter curveParameter12 = new(leadPoint0.LeadOutArcCenterPoint, radius12, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject item21 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter10);
+                    IDrawObject item22 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter12);
                     List<IDrawObject> list11 = [item21, item22];
                     RectangleF boundingRectangle11 = RectangleHelper.GetBoundingRectangle(list11);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle11))
@@ -1193,8 +1193,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter11 = new(leadPoint0.LeadInPoint, unitPoint);
                     LineParameter lineParameter12 = new(unitPoint2, leadPoint0.LeadOutPoint);
-                    IDrawObject item23 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter11);
-                    IDrawObject item24 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter12);
+                    IDrawObject item23 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter11);
+                    IDrawObject item24 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter12);
                     List<IDrawObject> list12 = [item23, item24];
                     RectangleF boundingRectangle12 = RectangleHelper.GetBoundingRectangle(list12);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle12))
@@ -1212,11 +1212,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
                     {
                         double radius13 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter13 = new(leadPoint0.LeadInArcCenterPoint, radius13, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.eArc3PDirection.kCCW);
+                        CurveParameter curveParameter13 = new(leadPoint0.LeadInArcCenterPoint, radius13, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.EArc3PDirection.kCCW);
                         double radius14 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter14 = new(leadPoint0.LeadOutArcCenterPoint, radius14, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                        IDrawObject item25 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter13);
-                        IDrawObject item26 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter14);
+                        CurveParameter curveParameter14 = new(leadPoint0.LeadOutArcCenterPoint, radius14, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                        IDrawObject item25 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter13);
+                        IDrawObject item26 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter14);
                         List<IDrawObject> list13 = [item25, item26];
                         RectangleF boundingRectangle13 = RectangleHelper.GetBoundingRectangle(list13);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle13))
@@ -1227,10 +1227,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     else if (isLeadInAsArcSelected2 && !isLeadOutAsArcSelected2)
                     {
                         double radius15 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter15 = new(leadPoint0.LeadInArcCenterPoint, radius15, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.eArc3PDirection.kCCW);
+                        CurveParameter curveParameter15 = new(leadPoint0.LeadInArcCenterPoint, radius15, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.EArc3PDirection.kCCW);
                         LineParameter lineParameter13 = new(unitPoint4, leadPoint0.LeadOutPoint);
-                        IDrawObject item27 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter15);
-                        IDrawObject item28 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter13);
+                        IDrawObject item27 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter15);
+                        IDrawObject item28 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter13);
                         List<IDrawObject> list14 = [item27, item28];
                         RectangleF boundingRectangle14 = RectangleHelper.GetBoundingRectangle(list14);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle14))
@@ -1242,9 +1242,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter14 = new(leadPoint0.LeadInPoint, unitPoint3);
                         double radius16 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter16 = new(leadPoint0.LeadOutArcCenterPoint, radius16, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                        IDrawObject item29 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter14);
-                        IDrawObject item30 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter16);
+                        CurveParameter curveParameter16 = new(leadPoint0.LeadOutArcCenterPoint, radius16, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                        IDrawObject item29 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter14);
+                        IDrawObject item30 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter16);
                         List<IDrawObject> list15 = [item29, item30];
                         RectangleF boundingRectangle15 = RectangleHelper.GetBoundingRectangle(list15);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle15))
@@ -1256,8 +1256,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter15 = new(leadPoint0.LeadInPoint, unitPoint3);
                         LineParameter lineParameter16 = new(unitPoint4, leadPoint0.LeadOutPoint);
-                        IDrawObject item31 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter15);
-                        IDrawObject item32 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter16);
+                        IDrawObject item31 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter15);
+                        IDrawObject item32 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter16);
                         List<IDrawObject> list16 = [item31, item32];
                         RectangleF boundingRectangle16 = RectangleHelper.GetBoundingRectangle(list16);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle16))
@@ -1270,11 +1270,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                 {
                     double radius17 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter17 = new(leadPoint0.LeadInArcCenterPoint, radius17, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter17 = new(leadPoint0.LeadInArcCenterPoint, radius17, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.EArc3PDirection.kCCW);
                     double radius18 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter18 = new(leadPoint0.LeadOutArcCenterPoint, radius18, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject item33 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter17);
-                    IDrawObject item34 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter18);
+                    CurveParameter curveParameter18 = new(leadPoint0.LeadOutArcCenterPoint, radius18, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject item33 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter17);
+                    IDrawObject item34 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter18);
                     List<IDrawObject> list17 = [item33, item34];
                     RectangleF boundingRectangle17 = RectangleHelper.GetBoundingRectangle(list17);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle17))
@@ -1285,10 +1285,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                 {
                     double radius19 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter19 = new(leadPoint0.LeadInArcCenterPoint, radius19, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter19 = new(leadPoint0.LeadInArcCenterPoint, radius19, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.EArc3PDirection.kCCW);
                     LineParameter lineParameter17 = new(unitPoint4, leadPoint0.LeadOutPoint);
-                    IDrawObject item35 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter19);
-                    IDrawObject item36 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter17);
+                    IDrawObject item35 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter19);
+                    IDrawObject item36 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter17);
                     List<IDrawObject> list18 = [item35, item36];
                     RectangleF boundingRectangle18 = RectangleHelper.GetBoundingRectangle(list18);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle18))
@@ -1300,9 +1300,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter18 = new(leadPoint0.LeadInPoint, unitPoint3);
                     double radius20 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter20 = new(leadPoint0.LeadOutArcCenterPoint, radius20, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject item37 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter18);
-                    IDrawObject item38 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter20);
+                    CurveParameter curveParameter20 = new(leadPoint0.LeadOutArcCenterPoint, radius20, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject item37 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter18);
+                    IDrawObject item38 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter20);
                     List<IDrawObject> list19 = [item37, item38];
                     RectangleF boundingRectangle19 = RectangleHelper.GetBoundingRectangle(list19);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle19))
@@ -1314,8 +1314,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter19 = new(leadPoint0.LeadInPoint, unitPoint3);
                     LineParameter lineParameter20 = new(unitPoint4, leadPoint0.LeadOutPoint);
-                    IDrawObject item39 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter19);
-                    IDrawObject item40 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter20);
+                    IDrawObject item39 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter19);
+                    IDrawObject item40 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter20);
                     List<IDrawObject> list20 = [item39, item40];
                     RectangleF boundingRectangle20 = RectangleHelper.GetBoundingRectangle(list20);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle20))
@@ -1333,11 +1333,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
                     {
                         double radius21 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter21 = new(leadPoint0.LeadInArcCenterPoint, radius21, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.eArc3PDirection.kCCW);
+                        CurveParameter curveParameter21 = new(leadPoint0.LeadInArcCenterPoint, radius21, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.EArc3PDirection.kCCW);
                         double radius22 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter22 = new(leadPoint0.LeadOutArcCenterPoint, radius22, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                        IDrawObject item41 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter21);
-                        IDrawObject item42 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter22);
+                        CurveParameter curveParameter22 = new(leadPoint0.LeadOutArcCenterPoint, radius22, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                        IDrawObject item41 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter21);
+                        IDrawObject item42 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter22);
                         List<IDrawObject> list21 = [item41, item42];
                         RectangleF boundingRectangle21 = RectangleHelper.GetBoundingRectangle(list21);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle21))
@@ -1348,10 +1348,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     else if (isLeadInAsArcSelected2 && !isLeadOutAsArcSelected2)
                     {
                         double radius23 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter23 = new(leadPoint0.LeadInArcCenterPoint, radius23, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.eArc3PDirection.kCCW);
+                        CurveParameter curveParameter23 = new(leadPoint0.LeadInArcCenterPoint, radius23, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.EArc3PDirection.kCCW);
                         LineParameter lineParameter21 = new(unitPoint6, leadPoint0.LeadOutPoint);
-                        IDrawObject item43 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter23);
-                        IDrawObject item44 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter21);
+                        IDrawObject item43 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter23);
+                        IDrawObject item44 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter21);
                         List<IDrawObject> list22 = [item43, item44];
                         RectangleF boundingRectangle22 = RectangleHelper.GetBoundingRectangle(list22);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle22))
@@ -1363,9 +1363,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter22 = new(leadPoint0.LeadInPoint, unitPoint5);
                         double radius24 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter24 = new(leadPoint0.LeadOutArcCenterPoint, radius24, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                        IDrawObject item45 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter22);
-                        IDrawObject item46 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter24);
+                        CurveParameter curveParameter24 = new(leadPoint0.LeadOutArcCenterPoint, radius24, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                        IDrawObject item45 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter22);
+                        IDrawObject item46 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter24);
                         List<IDrawObject> list23 = [item45, item46];
                         RectangleF boundingRectangle23 = RectangleHelper.GetBoundingRectangle(list23);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle23))
@@ -1377,8 +1377,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter23 = new(leadPoint0.LeadInPoint, unitPoint5);
                         LineParameter lineParameter24 = new(unitPoint6, leadPoint0.LeadOutPoint);
-                        IDrawObject item47 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter23);
-                        IDrawObject item48 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter24);
+                        IDrawObject item47 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter23);
+                        IDrawObject item48 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter24);
                         List<IDrawObject> list24 = [item47, item48];
                         RectangleF boundingRectangle24 = RectangleHelper.GetBoundingRectangle(list24);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle24))
@@ -1391,11 +1391,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                 {
                     double radius25 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter25 = new(leadPoint0.LeadInArcCenterPoint, radius25, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter25 = new(leadPoint0.LeadInArcCenterPoint, radius25, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.EArc3PDirection.kCCW);
                     double radius26 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter26 = new(leadPoint0.LeadOutArcCenterPoint, radius26, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject item49 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter25);
-                    IDrawObject item50 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter26);
+                    CurveParameter curveParameter26 = new(leadPoint0.LeadOutArcCenterPoint, radius26, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject item49 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter25);
+                    IDrawObject item50 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter26);
                     List<IDrawObject> list25 = [item49, item50];
                     RectangleF boundingRectangle25 = RectangleHelper.GetBoundingRectangle(list25);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle25))
@@ -1406,10 +1406,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                 {
                     double radius27 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter27 = new(leadPoint0.LeadInArcCenterPoint, radius27, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter27 = new(leadPoint0.LeadInArcCenterPoint, radius27, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.EArc3PDirection.kCCW);
                     LineParameter lineParameter25 = new(unitPoint6, leadPoint0.LeadOutPoint);
-                    IDrawObject item51 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter27);
-                    IDrawObject item52 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter25);
+                    IDrawObject item51 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter27);
+                    IDrawObject item52 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter25);
                     List<IDrawObject> list26 = [item51, item52];
                     RectangleF boundingRectangle26 = RectangleHelper.GetBoundingRectangle(list26);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle26))
@@ -1421,9 +1421,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter26 = new(leadPoint0.LeadInPoint, unitPoint5);
                     double radius28 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter28 = new(leadPoint0.LeadOutArcCenterPoint, radius28, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject item53 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter26);
-                    IDrawObject item54 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter28);
+                    CurveParameter curveParameter28 = new(leadPoint0.LeadOutArcCenterPoint, radius28, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject item53 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter26);
+                    IDrawObject item54 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter28);
                     List<IDrawObject> list27 = [item53, item54];
                     RectangleF boundingRectangle27 = RectangleHelper.GetBoundingRectangle(list27);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle27))
@@ -1435,8 +1435,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter27 = new(leadPoint0.LeadInPoint, unitPoint5);
                     LineParameter lineParameter28 = new(unitPoint6, leadPoint0.LeadOutPoint);
-                    IDrawObject item55 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter27);
-                    IDrawObject item56 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter28);
+                    IDrawObject item55 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter27);
+                    IDrawObject item56 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter28);
                     List<IDrawObject> list28 = [item55, item56];
                     RectangleF boundingRectangle28 = RectangleHelper.GetBoundingRectangle(list28);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle28))
@@ -1454,11 +1454,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
                     {
                         double radius29 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter29 = new(leadPoint0.LeadInArcCenterPoint, radius29, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.eArc3PDirection.kCCW);
+                        CurveParameter curveParameter29 = new(leadPoint0.LeadInArcCenterPoint, radius29, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.EArc3PDirection.kCCW);
                         double radius30 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter30 = new(leadPoint0.LeadOutArcCenterPoint, radius30, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                        IDrawObject item57 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter29);
-                        IDrawObject item58 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter30);
+                        CurveParameter curveParameter30 = new(leadPoint0.LeadOutArcCenterPoint, radius30, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                        IDrawObject item57 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter29);
+                        IDrawObject item58 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter30);
                         List<IDrawObject> list29 = [item57, item58];
                         RectangleF boundingRectangle29 = RectangleHelper.GetBoundingRectangle(list29);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle29))
@@ -1469,10 +1469,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     else if (isLeadInAsArcSelected2 && !isLeadOutAsArcSelected2)
                     {
                         double radius31 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter31 = new(leadPoint0.LeadInArcCenterPoint, radius31, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.eArc3PDirection.kCCW);
+                        CurveParameter curveParameter31 = new(leadPoint0.LeadInArcCenterPoint, radius31, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.EArc3PDirection.kCCW);
                         LineParameter lineParameter29 = new(unitPoint8, leadPoint0.LeadOutPoint);
-                        IDrawObject item59 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter31);
-                        IDrawObject item60 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter29);
+                        IDrawObject item59 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter31);
+                        IDrawObject item60 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter29);
                         List<IDrawObject> list30 = [item59, item60];
                         RectangleF boundingRectangle30 = RectangleHelper.GetBoundingRectangle(list30);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle30))
@@ -1484,9 +1484,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter30 = new(leadPoint0.LeadInPoint, unitPoint7);
                         double radius32 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter32 = new(leadPoint0.LeadOutArcCenterPoint, radius32, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                        IDrawObject item61 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter30);
-                        IDrawObject item62 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter32);
+                        CurveParameter curveParameter32 = new(leadPoint0.LeadOutArcCenterPoint, radius32, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                        IDrawObject item61 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter30);
+                        IDrawObject item62 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter32);
                         List<IDrawObject> list31 = [item61, item62];
                         RectangleF boundingRectangle31 = RectangleHelper.GetBoundingRectangle(list31);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle31))
@@ -1498,8 +1498,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter31 = new(leadPoint0.LeadInPoint, unitPoint7);
                         LineParameter lineParameter32 = new(unitPoint8, leadPoint0.LeadOutPoint);
-                        IDrawObject item63 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter31);
-                        IDrawObject item64 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter32);
+                        IDrawObject item63 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter31);
+                        IDrawObject item64 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter32);
                         List<IDrawObject> list32 = [item63, item64];
                         RectangleF boundingRectangle32 = RectangleHelper.GetBoundingRectangle(list32);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle32))
@@ -1512,11 +1512,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                 {
                     double radius33 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter33 = new(leadPoint0.LeadInArcCenterPoint, radius33, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter33 = new(leadPoint0.LeadInArcCenterPoint, radius33, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.EArc3PDirection.kCCW);
                     double radius34 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter34 = new(leadPoint0.LeadOutArcCenterPoint, radius34, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject item65 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter33);
-                    IDrawObject item66 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter34);
+                    CurveParameter curveParameter34 = new(leadPoint0.LeadOutArcCenterPoint, radius34, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject item65 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter33);
+                    IDrawObject item66 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter34);
                     List<IDrawObject> list33 = [item65, item66];
                     RectangleF boundingRectangle33 = RectangleHelper.GetBoundingRectangle(list33);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle33))
@@ -1527,10 +1527,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                 {
                     double radius35 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter35 = new(leadPoint0.LeadInArcCenterPoint, radius35, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter35 = new(leadPoint0.LeadInArcCenterPoint, radius35, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.EArc3PDirection.kCCW);
                     LineParameter lineParameter33 = new(unitPoint8, leadPoint0.LeadOutPoint);
-                    IDrawObject item67 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter35);
-                    IDrawObject item68 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter33);
+                    IDrawObject item67 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter35);
+                    IDrawObject item68 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter33);
                     List<IDrawObject> list34 = [item67, item68];
                     RectangleF boundingRectangle34 = RectangleHelper.GetBoundingRectangle(list34);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle34))
@@ -1542,9 +1542,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter34 = new(leadPoint0.LeadInPoint, unitPoint7);
                     double radius36 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter36 = new(leadPoint0.LeadOutArcCenterPoint, radius36, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject item69 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter34);
-                    IDrawObject item70 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter36);
+                    CurveParameter curveParameter36 = new(leadPoint0.LeadOutArcCenterPoint, radius36, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject item69 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter34);
+                    IDrawObject item70 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter36);
                     List<IDrawObject> list35 = [item69, item70];
                     RectangleF boundingRectangle35 = RectangleHelper.GetBoundingRectangle(list35);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle35))
@@ -1556,8 +1556,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter35 = new(leadPoint0.LeadInPoint, unitPoint7);
                     LineParameter lineParameter36 = new(unitPoint8, leadPoint0.LeadOutPoint);
-                    IDrawObject item71 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter35);
-                    IDrawObject item72 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter36);
+                    IDrawObject item71 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter35);
+                    IDrawObject item72 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter36);
                     List<IDrawObject> list36 = [item71, item72];
                     RectangleF boundingRectangle36 = RectangleHelper.GetBoundingRectangle(list36);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle36))
@@ -1575,11 +1575,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
                     {
                         double radius37 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter37 = new(leadPoint0.LeadInArcCenterPoint, radius37, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.eArc3PDirection.kCCW);
+                        CurveParameter curveParameter37 = new(leadPoint0.LeadInArcCenterPoint, radius37, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.EArc3PDirection.kCCW);
                         double radius38 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter38 = new(leadPoint0.LeadOutArcCenterPoint, radius38, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                        IDrawObject item73 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter37);
-                        IDrawObject item74 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter38);
+                        CurveParameter curveParameter38 = new(leadPoint0.LeadOutArcCenterPoint, radius38, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                        IDrawObject item73 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter37);
+                        IDrawObject item74 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter38);
                         List<IDrawObject> list37 = [item73, item74];
                         RectangleF boundingRectangle37 = RectangleHelper.GetBoundingRectangle(list37);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle37))
@@ -1590,10 +1590,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     else if (isLeadInAsArcSelected2 && !isLeadOutAsArcSelected2)
                     {
                         double radius39 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter39 = new(leadPoint0.LeadInArcCenterPoint, radius39, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.eArc3PDirection.kCCW);
+                        CurveParameter curveParameter39 = new(leadPoint0.LeadInArcCenterPoint, radius39, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.EArc3PDirection.kCCW);
                         LineParameter lineParameter37 = new(unitPoint10, leadPoint0.LeadOutPoint);
-                        IDrawObject item75 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter39);
-                        IDrawObject item76 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter37);
+                        IDrawObject item75 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter39);
+                        IDrawObject item76 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter37);
                         List<IDrawObject> list38 = [item75, item76];
                         RectangleF boundingRectangle38 = RectangleHelper.GetBoundingRectangle(list38);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle38))
@@ -1605,9 +1605,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter38 = new(leadPoint0.LeadInPoint, unitPoint9);
                         double radius40 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter40 = new(leadPoint0.LeadOutArcCenterPoint, radius40, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                        IDrawObject item77 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter38);
-                        IDrawObject item78 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter40);
+                        CurveParameter curveParameter40 = new(leadPoint0.LeadOutArcCenterPoint, radius40, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                        IDrawObject item77 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter38);
+                        IDrawObject item78 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter40);
                         List<IDrawObject> list39 = [item77, item78];
                         RectangleF boundingRectangle39 = RectangleHelper.GetBoundingRectangle(list39);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle39))
@@ -1619,8 +1619,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter39 = new(leadPoint0.LeadInPoint, unitPoint9);
                         LineParameter lineParameter40 = new(unitPoint10, leadPoint0.LeadOutPoint);
-                        IDrawObject item79 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter39);
-                        IDrawObject item80 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter40);
+                        IDrawObject item79 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter39);
+                        IDrawObject item80 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter40);
                         List<IDrawObject> list40 = [item79, item80];
                         RectangleF boundingRectangle40 = RectangleHelper.GetBoundingRectangle(list40);
                         if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle40))
@@ -1633,11 +1633,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                 {
                     double radius41 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter41 = new(leadPoint0.LeadInArcCenterPoint, radius41, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter41 = new(leadPoint0.LeadInArcCenterPoint, radius41, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.EArc3PDirection.kCCW);
                     double radius42 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter42 = new(leadPoint0.LeadOutArcCenterPoint, radius42, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject item81 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter41);
-                    IDrawObject item82 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter42);
+                    CurveParameter curveParameter42 = new(leadPoint0.LeadOutArcCenterPoint, radius42, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject item81 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter41);
+                    IDrawObject item82 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter42);
                     List<IDrawObject> list41 = [item81, item82];
                     RectangleF boundingRectangle41 = RectangleHelper.GetBoundingRectangle(list41);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle41))
@@ -1648,10 +1648,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                 {
                     double radius43 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter43 = new(leadPoint0.LeadInArcCenterPoint, radius43, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter43 = new(leadPoint0.LeadInArcCenterPoint, radius43, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.EArc3PDirection.kCCW);
                     LineParameter lineParameter41 = new(unitPoint10, leadPoint0.LeadOutPoint);
-                    IDrawObject item83 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter43);
-                    IDrawObject item84 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter41);
+                    IDrawObject item83 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter43);
+                    IDrawObject item84 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter41);
                     List<IDrawObject> list42 = [item83, item84];
                     RectangleF boundingRectangle42 = RectangleHelper.GetBoundingRectangle(list42);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle42))
@@ -1663,9 +1663,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter42 = new(leadPoint0.LeadInPoint, unitPoint9);
                     double radius44 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter44 = new(leadPoint0.LeadOutArcCenterPoint, radius44, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject item85 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter42);
-                    IDrawObject item86 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter44);
+                    CurveParameter curveParameter44 = new(leadPoint0.LeadOutArcCenterPoint, radius44, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject item85 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter42);
+                    IDrawObject item86 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter44);
                     List<IDrawObject> list43 = [item85, item86];
                     RectangleF boundingRectangle43 = RectangleHelper.GetBoundingRectangle(list43);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle43))
@@ -1677,8 +1677,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter43 = new(leadPoint0.LeadInPoint, unitPoint9);
                     LineParameter lineParameter44 = new(unitPoint10, leadPoint0.LeadOutPoint);
-                    IDrawObject item87 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter43);
-                    IDrawObject item88 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter44);
+                    IDrawObject item87 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter43);
+                    IDrawObject item88 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter44);
                     List<IDrawObject> list44 = [item87, item88];
                     RectangleF boundingRectangle44 = RectangleHelper.GetBoundingRectangle(list44);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle44))
@@ -1690,11 +1690,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
             {
                 double radius45 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                CurveParameter curveParameter45 = new(leadPoint0.LeadInArcCenterPoint, radius45, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.eArc3PDirection.kCCW);
+                CurveParameter curveParameter45 = new(leadPoint0.LeadInArcCenterPoint, radius45, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.EArc3PDirection.kCCW);
                 double radius46 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                CurveParameter curveParameter46 = new(leadPoint0.LeadOutArcCenterPoint, radius46, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                IDrawObject item89 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter45);
-                IDrawObject item90 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter46);
+                CurveParameter curveParameter46 = new(leadPoint0.LeadOutArcCenterPoint, radius46, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                IDrawObject item89 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter45);
+                IDrawObject item90 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter46);
                 List<IDrawObject> list45 = [item89, item90];
                 RectangleF boundingRectangle45 = RectangleHelper.GetBoundingRectangle(list45);
                 if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle45))
@@ -1705,10 +1705,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
             {
                 double radius47 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                CurveParameter curveParameter47 = new(leadPoint0.LeadInArcCenterPoint, radius47, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, (leadPoint0.LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+                CurveParameter curveParameter47 = new(leadPoint0.LeadInArcCenterPoint, radius47, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, (leadPoint0.LeadCuttingDirection.ManualCuttingDirection != CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
                 LineParameter lineParameter45 = new(leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint);
-                IDrawObject item91 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter47);
-                IDrawObject item92 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter45);
+                IDrawObject item91 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter47);
+                IDrawObject item92 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter45);
                 List<IDrawObject> list46 = [item91, item92];
                 RectangleF boundingRectangle46 = RectangleHelper.GetBoundingRectangle(list46);
                 if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle46))
@@ -1720,9 +1720,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 LineParameter lineParameter46 = new(leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape);
                 double radius48 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                CurveParameter curveParameter48 = new(leadPoint0.LeadOutArcCenterPoint, radius48, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, (leadPoint0.LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
-                IDrawObject item93 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter46);
-                IDrawObject item94 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter48);
+                CurveParameter curveParameter48 = new(leadPoint0.LeadOutArcCenterPoint, radius48, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, (leadPoint0.LeadCuttingDirection.ManualCuttingDirection != CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
+                IDrawObject item93 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter46);
+                IDrawObject item94 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter48);
                 List<IDrawObject> list47 = [item93, item94];
                 RectangleF boundingRectangle47 = RectangleHelper.GetBoundingRectangle(list47);
                 if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle47))
@@ -1734,8 +1734,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 LineParameter lineParameter47 = new(leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape);
                 LineParameter lineParameter48 = new(leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint);
-                IDrawObject item95 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter47);
-                IDrawObject item96 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter48);
+                IDrawObject item95 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter47);
+                IDrawObject item96 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter48);
                 List<IDrawObject> list48 = [item95, item96];
                 RectangleF boundingRectangle48 = RectangleHelper.GetBoundingRectangle(list48);
                 if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle48))
@@ -1760,11 +1760,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                 {
                     double radius = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter = new(leadPoint0.LeadInArcCenterPoint, radius, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter = new(leadPoint0.LeadInArcCenterPoint, radius, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.EArc3PDirection.kCCW);
                     double radius2 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter2 = new(leadPoint0.LeadOutArcCenterPoint, radius2, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject idrawObject_ = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter);
-                    IDrawObject idrawObject_2 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter2);
+                    CurveParameter curveParameter2 = new(leadPoint0.LeadOutArcCenterPoint, radius2, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject idrawObject_ = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter);
+                    IDrawObject idrawObject_2 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter2);
                     RectangleF rectangleF_ = Smethod3(idrawObject_, idrawObject_2);
                     foreach (CAMShapeTool item in nestedShapes)
                     {
@@ -1800,10 +1800,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                 {
                     double radius3 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter3 = new(leadPoint0.LeadInArcCenterPoint, radius3, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter3 = new(leadPoint0.LeadInArcCenterPoint, radius3, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.EArc3PDirection.kCCW);
                     LineParameter lineParameter = new(leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint);
-                    IDrawObject idrawObject_3 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter3);
-                    IDrawObject idrawObject_4 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter);
+                    IDrawObject idrawObject_3 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter3);
+                    IDrawObject idrawObject_4 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
                     RectangleF rectangleF_2 = Smethod3(idrawObject_3, idrawObject_4);
                     foreach (CAMShapeTool item2 in nestedShapes)
                     {
@@ -1840,9 +1840,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter2 = new(leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape);
                     double radius4 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter4 = new(leadPoint0.LeadOutArcCenterPoint, radius4, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject idrawObject_5 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter2);
-                    IDrawObject idrawObject_6 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter4);
+                    CurveParameter curveParameter4 = new(leadPoint0.LeadOutArcCenterPoint, radius4, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject idrawObject_5 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter2);
+                    IDrawObject idrawObject_6 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter4);
                     RectangleF rectangleF_3 = Smethod3(idrawObject_5, idrawObject_6);
                     foreach (CAMShapeTool item3 in nestedShapes)
                     {
@@ -1879,8 +1879,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter3 = new(leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape);
                     LineParameter lineParameter4 = new(leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint);
-                    IDrawObject idrawObject_7 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter3);
-                    IDrawObject idrawObject_8 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter4);
+                    IDrawObject idrawObject_7 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter3);
+                    IDrawObject idrawObject_8 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter4);
                     RectangleF rectangleF_4 = Smethod3(idrawObject_7, idrawObject_8);
                     foreach (CAMShapeTool item4 in nestedShapes)
                     {
@@ -1931,9 +1931,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                         {
                             double radius5 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                            CurveParameter ishapeParameter_ = new(leadPoint0.LeadInArcCenterPoint, radius5, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_ = new(leadPoint0.LeadInArcCenterPoint, radius5, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.EArc3PDirection.kCCW);
                             double radius6 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                            CurveParameter ishapeParameter_2 = new(leadPoint0.LeadOutArcCenterPoint, radius6, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_2 = new(leadPoint0.LeadOutArcCenterPoint, radius6, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                             if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_, ishapeParameter_, ishapeParameter_2))
                             {
                                 return true;
@@ -1942,7 +1942,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                         {
                             double radius7 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                            CurveParameter ishapeParameter_3 = new(leadPoint0.LeadInArcCenterPoint, radius7, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_3 = new(leadPoint0.LeadInArcCenterPoint, radius7, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.EArc3PDirection.kCCW);
                             LineParameter ishapeParameter_4 = new(leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint);
                             if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_, ishapeParameter_3, ishapeParameter_4))
                             {
@@ -1953,7 +1953,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         {
                             LineParameter ishapeParameter_5 = new(leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape);
                             double radius8 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                            CurveParameter ishapeParameter_6 = new(leadPoint0.LeadOutArcCenterPoint, radius8, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_6 = new(leadPoint0.LeadOutArcCenterPoint, radius8, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                             if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_, ishapeParameter_5, ishapeParameter_6))
                             {
                                 return true;
@@ -1979,11 +1979,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                 {
                     double radius9 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter5 = new(leadPoint0.LeadInArcCenterPoint, radius9, leadPoint0.LeadInPoint, unitPoint, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter5 = new(leadPoint0.LeadInArcCenterPoint, radius9, leadPoint0.LeadInPoint, unitPoint, CommonEnums.EArc3PDirection.kCCW);
                     double radius10 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter6 = new(leadPoint0.LeadOutArcCenterPoint, radius10, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject idrawObject_9 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter5);
-                    IDrawObject idrawObject_10 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter6);
+                    CurveParameter curveParameter6 = new(leadPoint0.LeadOutArcCenterPoint, radius10, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject idrawObject_9 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter5);
+                    IDrawObject idrawObject_10 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter6);
                     RectangleF rectangleF_5 = Smethod3(idrawObject_9, idrawObject_10);
                     foreach (CAMShapeTool item6 in nestedShapes)
                     {
@@ -2019,10 +2019,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                 {
                     double radius11 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter7 = new(leadPoint0.LeadInArcCenterPoint, radius11, leadPoint0.LeadInPoint, unitPoint, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter7 = new(leadPoint0.LeadInArcCenterPoint, radius11, leadPoint0.LeadInPoint, unitPoint, CommonEnums.EArc3PDirection.kCCW);
                     LineParameter lineParameter5 = new(unitPoint2, leadPoint0.LeadOutPoint);
-                    IDrawObject idrawObject_11 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter7);
-                    IDrawObject idrawObject_12 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter5);
+                    IDrawObject idrawObject_11 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter7);
+                    IDrawObject idrawObject_12 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter5);
                     RectangleF rectangleF_6 = Smethod3(idrawObject_11, idrawObject_12);
                     foreach (CAMShapeTool item7 in nestedShapes)
                     {
@@ -2059,9 +2059,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter6 = new(leadPoint0.LeadInPoint, unitPoint);
                     double radius12 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter8 = new(leadPoint0.LeadOutArcCenterPoint, radius12, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject idrawObject_13 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter6);
-                    IDrawObject idrawObject_14 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter8);
+                    CurveParameter curveParameter8 = new(leadPoint0.LeadOutArcCenterPoint, radius12, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject idrawObject_13 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter6);
+                    IDrawObject idrawObject_14 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter8);
                     RectangleF rectangleF_7 = Smethod3(idrawObject_13, idrawObject_14);
                     foreach (CAMShapeTool item8 in nestedShapes)
                     {
@@ -2098,8 +2098,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter7 = new(leadPoint0.LeadInPoint, unitPoint);
                     LineParameter lineParameter8 = new(unitPoint2, leadPoint0.LeadOutPoint);
-                    IDrawObject idrawObject_15 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter7);
-                    IDrawObject idrawObject_16 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter8);
+                    IDrawObject idrawObject_15 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter7);
+                    IDrawObject idrawObject_16 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter8);
                     RectangleF rectangleF_8 = Smethod3(idrawObject_15, idrawObject_16);
                     foreach (CAMShapeTool item9 in nestedShapes)
                     {
@@ -2150,9 +2150,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                         {
                             double radius13 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                            CurveParameter ishapeParameter_9 = new(leadPoint0.LeadInArcCenterPoint, radius13, leadPoint0.LeadInPoint, unitPoint, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_9 = new(leadPoint0.LeadInArcCenterPoint, radius13, leadPoint0.LeadInPoint, unitPoint, CommonEnums.EArc3PDirection.kCCW);
                             double radius14 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                            CurveParameter ishapeParameter_10 = new(leadPoint0.LeadOutArcCenterPoint, radius14, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_10 = new(leadPoint0.LeadOutArcCenterPoint, radius14, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                             if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_2, ishapeParameter_9, ishapeParameter_10))
                             {
                                 return true;
@@ -2161,7 +2161,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                         {
                             double radius15 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                            CurveParameter ishapeParameter_11 = new(leadPoint0.LeadInArcCenterPoint, radius15, leadPoint0.LeadInPoint, unitPoint, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_11 = new(leadPoint0.LeadInArcCenterPoint, radius15, leadPoint0.LeadInPoint, unitPoint, CommonEnums.EArc3PDirection.kCCW);
                             LineParameter ishapeParameter_12 = new(unitPoint2, leadPoint0.LeadOutPoint);
                             if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_2, ishapeParameter_11, ishapeParameter_12))
                             {
@@ -2172,7 +2172,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         {
                             LineParameter ishapeParameter_13 = new(leadPoint0.LeadInPoint, unitPoint);
                             double radius16 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                            CurveParameter ishapeParameter_14 = new(leadPoint0.LeadOutArcCenterPoint, radius16, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_14 = new(leadPoint0.LeadOutArcCenterPoint, radius16, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                             if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_2, ishapeParameter_13, ishapeParameter_14))
                             {
                                 return true;
@@ -2198,11 +2198,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                 {
                     double radius17 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter9 = new(leadPoint0.LeadInArcCenterPoint, radius17, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter9 = new(leadPoint0.LeadInArcCenterPoint, radius17, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.EArc3PDirection.kCCW);
                     double radius18 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter10 = new(leadPoint0.LeadOutArcCenterPoint, radius18, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject idrawObject_17 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter9);
-                    IDrawObject idrawObject_18 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter10);
+                    CurveParameter curveParameter10 = new(leadPoint0.LeadOutArcCenterPoint, radius18, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject idrawObject_17 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter9);
+                    IDrawObject idrawObject_18 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter10);
                     RectangleF rectangleF_9 = Smethod3(idrawObject_17, idrawObject_18);
                     foreach (CAMShapeTool item11 in nestedShapes)
                     {
@@ -2238,10 +2238,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                 {
                     double radius19 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter11 = new(leadPoint0.LeadInArcCenterPoint, radius19, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter11 = new(leadPoint0.LeadInArcCenterPoint, radius19, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.EArc3PDirection.kCCW);
                     LineParameter lineParameter9 = new(unitPoint4, leadPoint0.LeadOutPoint);
-                    IDrawObject idrawObject_19 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter11);
-                    IDrawObject idrawObject_20 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter9);
+                    IDrawObject idrawObject_19 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter11);
+                    IDrawObject idrawObject_20 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter9);
                     RectangleF rectangleF_10 = Smethod3(idrawObject_19, idrawObject_20);
                     foreach (CAMShapeTool item12 in nestedShapes)
                     {
@@ -2278,9 +2278,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter10 = new(leadPoint0.LeadInPoint, unitPoint3);
                     double radius20 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter12 = new(leadPoint0.LeadOutArcCenterPoint, radius20, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject idrawObject_21 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter10);
-                    IDrawObject idrawObject_22 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter12);
+                    CurveParameter curveParameter12 = new(leadPoint0.LeadOutArcCenterPoint, radius20, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject idrawObject_21 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter10);
+                    IDrawObject idrawObject_22 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter12);
                     RectangleF rectangleF_11 = Smethod3(idrawObject_21, idrawObject_22);
                     foreach (CAMShapeTool item13 in nestedShapes)
                     {
@@ -2317,8 +2317,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter11 = new(leadPoint0.LeadInPoint, unitPoint3);
                     LineParameter lineParameter12 = new(unitPoint4, leadPoint0.LeadOutPoint);
-                    IDrawObject idrawObject_23 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter11);
-                    IDrawObject idrawObject_24 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter12);
+                    IDrawObject idrawObject_23 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter11);
+                    IDrawObject idrawObject_24 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter12);
                     RectangleF rectangleF_12 = Smethod3(idrawObject_23, idrawObject_24);
                     foreach (CAMShapeTool item14 in nestedShapes)
                     {
@@ -2369,9 +2369,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                         {
                             double radius21 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                            CurveParameter ishapeParameter_17 = new(leadPoint0.LeadInArcCenterPoint, radius21, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_17 = new(leadPoint0.LeadInArcCenterPoint, radius21, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.EArc3PDirection.kCCW);
                             double radius22 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                            CurveParameter ishapeParameter_18 = new(leadPoint0.LeadOutArcCenterPoint, radius22, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_18 = new(leadPoint0.LeadOutArcCenterPoint, radius22, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                             if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_3, ishapeParameter_17, ishapeParameter_18))
                             {
                                 return true;
@@ -2380,7 +2380,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                         {
                             double radius23 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                            CurveParameter ishapeParameter_19 = new(leadPoint0.LeadInArcCenterPoint, radius23, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_19 = new(leadPoint0.LeadInArcCenterPoint, radius23, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.EArc3PDirection.kCCW);
                             LineParameter ishapeParameter_20 = new(unitPoint4, leadPoint0.LeadOutPoint);
                             if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_3, ishapeParameter_19, ishapeParameter_20))
                             {
@@ -2391,7 +2391,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         {
                             LineParameter ishapeParameter_21 = new(leadPoint0.LeadInPoint, unitPoint3);
                             double radius24 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                            CurveParameter ishapeParameter_22 = new(leadPoint0.LeadOutArcCenterPoint, radius24, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_22 = new(leadPoint0.LeadOutArcCenterPoint, radius24, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                             if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_3, ishapeParameter_21, ishapeParameter_22))
                             {
                                 return true;
@@ -2418,11 +2418,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                 {
                     double radius25 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter13 = new(leadPoint0.LeadInArcCenterPoint, radius25, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter13 = new(leadPoint0.LeadInArcCenterPoint, radius25, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.EArc3PDirection.kCCW);
                     double radius26 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter14 = new(leadPoint0.LeadOutArcCenterPoint, radius26, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject idrawObject_25 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter13);
-                    IDrawObject idrawObject_26 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter14);
+                    CurveParameter curveParameter14 = new(leadPoint0.LeadOutArcCenterPoint, radius26, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject idrawObject_25 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter13);
+                    IDrawObject idrawObject_26 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter14);
                     RectangleF rectangleF_13 = Smethod3(idrawObject_25, idrawObject_26);
                     foreach (CAMShapeTool item16 in nestedShapes)
                     {
@@ -2458,10 +2458,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                 {
                     double radius27 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter15 = new(leadPoint0.LeadInArcCenterPoint, radius27, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter15 = new(leadPoint0.LeadInArcCenterPoint, radius27, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.EArc3PDirection.kCCW);
                     LineParameter lineParameter13 = new(unitPoint6, leadPoint0.LeadOutPoint);
-                    IDrawObject idrawObject_27 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter15);
-                    IDrawObject idrawObject_28 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter13);
+                    IDrawObject idrawObject_27 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter15);
+                    IDrawObject idrawObject_28 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter13);
                     RectangleF rectangleF_14 = Smethod3(idrawObject_27, idrawObject_28);
                     foreach (CAMShapeTool item17 in nestedShapes)
                     {
@@ -2498,9 +2498,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter14 = new(leadPoint0.LeadInPoint, unitPoint5);
                     double radius28 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter16 = new(leadPoint0.LeadOutArcCenterPoint, radius28, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                    IDrawObject idrawObject_29 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter14);
-                    IDrawObject idrawObject_30 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter16);
+                    CurveParameter curveParameter16 = new(leadPoint0.LeadOutArcCenterPoint, radius28, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                    IDrawObject idrawObject_29 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter14);
+                    IDrawObject idrawObject_30 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter16);
                     RectangleF rectangleF_15 = Smethod3(idrawObject_29, idrawObject_30);
                     foreach (CAMShapeTool item18 in nestedShapes)
                     {
@@ -2537,8 +2537,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter15 = new(leadPoint0.LeadInPoint, unitPoint5);
                     LineParameter lineParameter16 = new(unitPoint6, leadPoint0.LeadOutPoint);
-                    IDrawObject idrawObject_31 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter15);
-                    IDrawObject idrawObject_32 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter16);
+                    IDrawObject idrawObject_31 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter15);
+                    IDrawObject idrawObject_32 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter16);
                     RectangleF rectangleF_16 = Smethod3(idrawObject_31, idrawObject_32);
                     foreach (CAMShapeTool item19 in nestedShapes)
                     {
@@ -2589,9 +2589,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                         {
                             double radius29 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                            CurveParameter ishapeParameter_25 = new(leadPoint0.LeadInArcCenterPoint, radius29, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_25 = new(leadPoint0.LeadInArcCenterPoint, radius29, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.EArc3PDirection.kCCW);
                             double radius30 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                            CurveParameter ishapeParameter_26 = new(leadPoint0.LeadOutArcCenterPoint, radius30, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_26 = new(leadPoint0.LeadOutArcCenterPoint, radius30, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                             if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_4, ishapeParameter_25, ishapeParameter_26))
                             {
                                 return true;
@@ -2600,7 +2600,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                         {
                             double radius31 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                            CurveParameter ishapeParameter_27 = new(leadPoint0.LeadInArcCenterPoint, radius31, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_27 = new(leadPoint0.LeadInArcCenterPoint, radius31, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.EArc3PDirection.kCCW);
                             LineParameter ishapeParameter_28 = new(unitPoint6, leadPoint0.LeadOutPoint);
                             if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_4, ishapeParameter_27, ishapeParameter_28))
                             {
@@ -2611,7 +2611,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         {
                             LineParameter ishapeParameter_29 = new(leadPoint0.LeadInPoint, unitPoint5);
                             double radius32 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                            CurveParameter ishapeParameter_30 = new(leadPoint0.LeadOutArcCenterPoint, radius32, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_30 = new(leadPoint0.LeadOutArcCenterPoint, radius32, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                             if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_4, ishapeParameter_29, ishapeParameter_30))
                             {
                                 return true;
@@ -2640,11 +2640,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                     {
                         double radius33 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter17 = new(leadPoint0.LeadInArcCenterPoint, radius33, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.eArc3PDirection.kCCW);
+                        CurveParameter curveParameter17 = new(leadPoint0.LeadInArcCenterPoint, radius33, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.EArc3PDirection.kCCW);
                         double radius34 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter18 = new(leadPoint0.LeadOutArcCenterPoint, radius34, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                        IDrawObject idrawObject_33 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter17);
-                        IDrawObject idrawObject_34 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter18);
+                        CurveParameter curveParameter18 = new(leadPoint0.LeadOutArcCenterPoint, radius34, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                        IDrawObject idrawObject_33 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter17);
+                        IDrawObject idrawObject_34 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter18);
                         RectangleF rectangleF_17 = Smethod3(idrawObject_33, idrawObject_34);
                         foreach (CAMShapeTool item21 in nestedShapes)
                         {
@@ -2680,10 +2680,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                     {
                         double radius35 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter19 = new(leadPoint0.LeadInArcCenterPoint, radius35, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.eArc3PDirection.kCCW);
+                        CurveParameter curveParameter19 = new(leadPoint0.LeadInArcCenterPoint, radius35, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.EArc3PDirection.kCCW);
                         LineParameter lineParameter17 = new(unitPoint8, leadPoint0.LeadOutPoint);
-                        IDrawObject idrawObject_35 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter19);
-                        IDrawObject idrawObject_36 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter17);
+                        IDrawObject idrawObject_35 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter19);
+                        IDrawObject idrawObject_36 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter17);
                         RectangleF rectangleF_18 = Smethod3(idrawObject_35, idrawObject_36);
                         foreach (CAMShapeTool item22 in nestedShapes)
                         {
@@ -2720,9 +2720,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter18 = new(leadPoint0.LeadInPoint, unitPoint7);
                         double radius36 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter20 = new(leadPoint0.LeadOutArcCenterPoint, radius36, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                        IDrawObject idrawObject_37 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter18);
-                        IDrawObject idrawObject_38 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter20);
+                        CurveParameter curveParameter20 = new(leadPoint0.LeadOutArcCenterPoint, radius36, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                        IDrawObject idrawObject_37 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter18);
+                        IDrawObject idrawObject_38 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter20);
                         RectangleF rectangleF_19 = Smethod3(idrawObject_37, idrawObject_38);
                         foreach (CAMShapeTool item23 in nestedShapes)
                         {
@@ -2759,8 +2759,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter19 = new(leadPoint0.LeadInPoint, unitPoint7);
                         LineParameter lineParameter20 = new(unitPoint8, leadPoint0.LeadOutPoint);
-                        IDrawObject idrawObject_39 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter19);
-                        IDrawObject idrawObject_40 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter20);
+                        IDrawObject idrawObject_39 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter19);
+                        IDrawObject idrawObject_40 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter20);
                         RectangleF rectangleF_20 = Smethod3(idrawObject_39, idrawObject_40);
                         foreach (CAMShapeTool item24 in nestedShapes)
                         {
@@ -2811,9 +2811,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                             {
                                 double radius37 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                                CurveParameter ishapeParameter_33 = new(leadPoint0.LeadInArcCenterPoint, radius37, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.eArc3PDirection.kCCW);
+                                CurveParameter ishapeParameter_33 = new(leadPoint0.LeadInArcCenterPoint, radius37, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.EArc3PDirection.kCCW);
                                 double radius38 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                                CurveParameter ishapeParameter_34 = new(leadPoint0.LeadOutArcCenterPoint, radius38, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                                CurveParameter ishapeParameter_34 = new(leadPoint0.LeadOutArcCenterPoint, radius38, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                                 if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_5, ishapeParameter_33, ishapeParameter_34))
                                 {
                                     return true;
@@ -2822,7 +2822,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                             {
                                 double radius39 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                                CurveParameter ishapeParameter_35 = new(leadPoint0.LeadInArcCenterPoint, radius39, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.eArc3PDirection.kCCW);
+                                CurveParameter ishapeParameter_35 = new(leadPoint0.LeadInArcCenterPoint, radius39, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.EArc3PDirection.kCCW);
                                 LineParameter ishapeParameter_36 = new(unitPoint8, leadPoint0.LeadOutPoint);
                                 if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_5, ishapeParameter_35, ishapeParameter_36))
                                 {
@@ -2833,7 +2833,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             {
                                 LineParameter ishapeParameter_37 = new(leadPoint0.LeadInPoint, unitPoint7);
                                 double radius40 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                                CurveParameter ishapeParameter_38 = new(leadPoint0.LeadOutArcCenterPoint, radius40, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                                CurveParameter ishapeParameter_38 = new(leadPoint0.LeadOutArcCenterPoint, radius40, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                                 if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_5, ishapeParameter_37, ishapeParameter_38))
                                 {
                                     return true;
@@ -2863,11 +2863,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                     {
                         double radius41 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter21 = new(leadPoint0.LeadInArcCenterPoint, radius41, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.eArc3PDirection.kCCW);
+                        CurveParameter curveParameter21 = new(leadPoint0.LeadInArcCenterPoint, radius41, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.EArc3PDirection.kCCW);
                         double radius42 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter22 = new(leadPoint0.LeadOutArcCenterPoint, radius42, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                        IDrawObject idrawObject_41 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter21);
-                        IDrawObject idrawObject_42 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter22);
+                        CurveParameter curveParameter22 = new(leadPoint0.LeadOutArcCenterPoint, radius42, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                        IDrawObject idrawObject_41 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter21);
+                        IDrawObject idrawObject_42 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter22);
                         RectangleF rectangleF_21 = Smethod3(idrawObject_41, idrawObject_42);
                         foreach (CAMShapeTool item26 in nestedShapes)
                         {
@@ -2903,10 +2903,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                     {
                         double radius43 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter23 = new(leadPoint0.LeadInArcCenterPoint, radius43, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.eArc3PDirection.kCCW);
+                        CurveParameter curveParameter23 = new(leadPoint0.LeadInArcCenterPoint, radius43, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.EArc3PDirection.kCCW);
                         LineParameter lineParameter21 = new(unitPoint10, leadPoint0.LeadOutPoint);
-                        IDrawObject idrawObject_43 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter23);
-                        IDrawObject idrawObject_44 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter21);
+                        IDrawObject idrawObject_43 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter23);
+                        IDrawObject idrawObject_44 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter21);
                         RectangleF rectangleF_22 = Smethod3(idrawObject_43, idrawObject_44);
                         foreach (CAMShapeTool item27 in nestedShapes)
                         {
@@ -2943,9 +2943,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter22 = new(leadPoint0.LeadInPoint, unitPoint9);
                         double radius44 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter24 = new(leadPoint0.LeadOutArcCenterPoint, radius44, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
-                        IDrawObject idrawObject_45 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter22);
-                        IDrawObject idrawObject_46 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter24);
+                        CurveParameter curveParameter24 = new(leadPoint0.LeadOutArcCenterPoint, radius44, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
+                        IDrawObject idrawObject_45 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter22);
+                        IDrawObject idrawObject_46 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter24);
                         RectangleF rectangleF_23 = Smethod3(idrawObject_45, idrawObject_46);
                         foreach (CAMShapeTool item28 in nestedShapes)
                         {
@@ -2982,8 +2982,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter23 = new(leadPoint0.LeadInPoint, unitPoint9);
                         LineParameter lineParameter24 = new(unitPoint10, leadPoint0.LeadOutPoint);
-                        IDrawObject idrawObject_47 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter23);
-                        IDrawObject idrawObject_48 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter24);
+                        IDrawObject idrawObject_47 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter23);
+                        IDrawObject idrawObject_48 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter24);
                         RectangleF rectangleF_24 = Smethod3(idrawObject_47, idrawObject_48);
                         foreach (CAMShapeTool item29 in nestedShapes)
                         {
@@ -3034,9 +3034,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                             {
                                 double radius45 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                                CurveParameter ishapeParameter_41 = new(leadPoint0.LeadInArcCenterPoint, radius45, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.eArc3PDirection.kCCW);
+                                CurveParameter ishapeParameter_41 = new(leadPoint0.LeadInArcCenterPoint, radius45, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.EArc3PDirection.kCCW);
                                 double radius46 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                                CurveParameter ishapeParameter_42 = new(leadPoint0.LeadOutArcCenterPoint, radius46, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                                CurveParameter ishapeParameter_42 = new(leadPoint0.LeadOutArcCenterPoint, radius46, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                                 if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_6, ishapeParameter_41, ishapeParameter_42))
                                 {
                                     return true;
@@ -3045,7 +3045,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                             {
                                 double radius47 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                                CurveParameter ishapeParameter_43 = new(leadPoint0.LeadInArcCenterPoint, radius47, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.eArc3PDirection.kCCW);
+                                CurveParameter ishapeParameter_43 = new(leadPoint0.LeadInArcCenterPoint, radius47, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.EArc3PDirection.kCCW);
                                 LineParameter ishapeParameter_44 = new(unitPoint10, leadPoint0.LeadOutPoint);
                                 if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_6, ishapeParameter_43, ishapeParameter_44))
                                 {
@@ -3056,7 +3056,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             {
                                 LineParameter ishapeParameter_45 = new(leadPoint0.LeadInPoint, unitPoint9);
                                 double radius48 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                                CurveParameter ishapeParameter_46 = new(leadPoint0.LeadOutArcCenterPoint, radius48, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                                CurveParameter ishapeParameter_46 = new(leadPoint0.LeadOutArcCenterPoint, radius48, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                                 if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_6, ishapeParameter_45, ishapeParameter_46))
                                 {
                                     return true;
@@ -3087,9 +3087,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
                 {
                     double radius49 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter ishapeParameter_49 = new(leadPoint0.LeadInArcCenterPoint, radius49, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter ishapeParameter_49 = new(leadPoint0.LeadInArcCenterPoint, radius49, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.EArc3PDirection.kCCW);
                     double radius50 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter ishapeParameter_50 = new(leadPoint0.LeadOutArcCenterPoint, radius50, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter ishapeParameter_50 = new(leadPoint0.LeadOutArcCenterPoint, radius50, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                     foreach (CAMShapeTool item31 in list7)
                     {
                         if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(item31.CAMShapeParam.RequireClosedShapeOuterLayer(), ishapeParameter_49, ishapeParameter_50))
@@ -3101,7 +3101,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (isLeadInAsArcSelected2 && !isLeadOutAsArcSelected2)
                 {
                     double radius51 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter ishapeParameter_51 = new(leadPoint0.LeadInArcCenterPoint, radius51, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter ishapeParameter_51 = new(leadPoint0.LeadInArcCenterPoint, radius51, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.EArc3PDirection.kCCW);
                     LineParameter ishapeParameter_52 = new(leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint);
                     foreach (CAMShapeTool item32 in list7)
                     {
@@ -3115,7 +3115,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter ishapeParameter_53 = new(leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape);
                     double radius52 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter ishapeParameter_54 = new(leadPoint0.LeadOutArcCenterPoint, radius52, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter ishapeParameter_54 = new(leadPoint0.LeadOutArcCenterPoint, radius52, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                     foreach (CAMShapeTool item33 in list7)
                     {
                         if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(item33.CAMShapeParam.RequireClosedShapeOuterLayer(), ishapeParameter_53, ishapeParameter_54))
@@ -3149,17 +3149,17 @@ namespace SteelsCAM.CadCam.CAM.Lead
             bool isLeadOutAsArcSelected = leadPoint0.IsLeadOutAsArcSelected;
             bool isLeadInAsArcSelected2 = leadPoint0.IsLeadInAsArcSelected;
             bool isLeadOutAsArcSelected2 = leadPoint0.IsLeadOutAsArcSelected;
-            CommonEnums.eRotationDirection manualCuttingDirection = leadPoint0.LeadCuttingDirection.ManualCuttingDirection;
+            CommonEnums.ERotationDirection manualCuttingDirection = leadPoint0.LeadCuttingDirection.ManualCuttingDirection;
             if (leadPoint0 is OuterCloseShapeLeadPoint)
             {
                 if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                 {
                     double radius = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter = new(leadPoint0.LeadInArcCenterPoint, radius, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+                    CurveParameter curveParameter = new(leadPoint0.LeadInArcCenterPoint, radius, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
                     double radius2 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter2 = new(leadPoint0.LeadOutArcCenterPoint, radius2, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
-                    IDrawObject idrawObject_ = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter);
-                    IDrawObject idrawObject_2 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter2);
+                    CurveParameter curveParameter2 = new(leadPoint0.LeadOutArcCenterPoint, radius2, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
+                    IDrawObject idrawObject_ = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter);
+                    IDrawObject idrawObject_2 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter2);
                     RectangleF rectangleF_ = Smethod3(idrawObject_, idrawObject_2);
                     foreach (CAMShapeTool item in nestedShapes)
                     {
@@ -3195,10 +3195,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                 {
                     double radius3 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter3 = new(leadPoint0.LeadInArcCenterPoint, radius3, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+                    CurveParameter curveParameter3 = new(leadPoint0.LeadInArcCenterPoint, radius3, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
                     LineParameter lineParameter = new(leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint);
-                    IDrawObject idrawObject_3 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter3);
-                    IDrawObject idrawObject_4 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter);
+                    IDrawObject idrawObject_3 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter3);
+                    IDrawObject idrawObject_4 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
                     RectangleF rectangleF_2 = Smethod3(idrawObject_3, idrawObject_4);
                     foreach (CAMShapeTool item2 in nestedShapes)
                     {
@@ -3235,9 +3235,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter2 = new(leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape);
                     double radius4 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter4 = new(leadPoint0.LeadOutArcCenterPoint, radius4, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
-                    IDrawObject idrawObject_5 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter2);
-                    IDrawObject idrawObject_6 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter4);
+                    CurveParameter curveParameter4 = new(leadPoint0.LeadOutArcCenterPoint, radius4, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
+                    IDrawObject idrawObject_5 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter2);
+                    IDrawObject idrawObject_6 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter4);
                     RectangleF rectangleF_3 = Smethod3(idrawObject_5, idrawObject_6);
                     foreach (CAMShapeTool item3 in nestedShapes)
                     {
@@ -3274,8 +3274,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter3 = new(leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape);
                     LineParameter lineParameter4 = new(leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint);
-                    IDrawObject idrawObject_7 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter3);
-                    IDrawObject idrawObject_8 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter4);
+                    IDrawObject idrawObject_7 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter3);
+                    IDrawObject idrawObject_8 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter4);
                     RectangleF rectangleF_4 = Smethod3(idrawObject_7, idrawObject_8);
                     foreach (CAMShapeTool item4 in nestedShapes)
                     {
@@ -3326,9 +3326,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                         {
                             double radius5 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                            CurveParameter ishapeParameter_ = new(leadPoint0.LeadInArcCenterPoint, radius5, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_ = new(leadPoint0.LeadInArcCenterPoint, radius5, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.EArc3PDirection.kCCW);
                             double radius6 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                            CurveParameter ishapeParameter_2 = new(leadPoint0.LeadOutArcCenterPoint, radius6, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_2 = new(leadPoint0.LeadOutArcCenterPoint, radius6, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                             if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_, ishapeParameter_, ishapeParameter_2))
                             {
                                 return true;
@@ -3337,7 +3337,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                         {
                             double radius7 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                            CurveParameter ishapeParameter_3 = new(leadPoint0.LeadInArcCenterPoint, radius7, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_3 = new(leadPoint0.LeadInArcCenterPoint, radius7, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, CommonEnums.EArc3PDirection.kCCW);
                             LineParameter ishapeParameter_4 = new(leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint);
                             if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_, ishapeParameter_3, ishapeParameter_4))
                             {
@@ -3348,7 +3348,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         {
                             LineParameter ishapeParameter_5 = new(leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape);
                             double radius8 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                            CurveParameter ishapeParameter_6 = new(leadPoint0.LeadOutArcCenterPoint, radius8, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_6 = new(leadPoint0.LeadOutArcCenterPoint, radius8, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                             if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_, ishapeParameter_5, ishapeParameter_6))
                             {
                                 return true;
@@ -3374,11 +3374,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                 {
                     double radius9 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter5 = new(leadPoint0.LeadInArcCenterPoint, radius9, leadPoint0.LeadInPoint, unitPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+                    CurveParameter curveParameter5 = new(leadPoint0.LeadInArcCenterPoint, radius9, leadPoint0.LeadInPoint, unitPoint, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
                     double radius10 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter6 = new(leadPoint0.LeadOutArcCenterPoint, radius10, unitPoint2, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
-                    IDrawObject idrawObject_9 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter5);
-                    IDrawObject idrawObject_10 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter6);
+                    CurveParameter curveParameter6 = new(leadPoint0.LeadOutArcCenterPoint, radius10, unitPoint2, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
+                    IDrawObject idrawObject_9 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter5);
+                    IDrawObject idrawObject_10 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter6);
                     RectangleF rectangleF_5 = Smethod3(idrawObject_9, idrawObject_10);
                     foreach (CAMShapeTool item6 in nestedShapes)
                     {
@@ -3414,10 +3414,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                 {
                     double radius11 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter7 = new(leadPoint0.LeadInArcCenterPoint, radius11, leadPoint0.LeadInPoint, unitPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+                    CurveParameter curveParameter7 = new(leadPoint0.LeadInArcCenterPoint, radius11, leadPoint0.LeadInPoint, unitPoint, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
                     LineParameter lineParameter5 = new(unitPoint2, leadPoint0.LeadOutPoint);
-                    IDrawObject idrawObject_11 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter7);
-                    IDrawObject idrawObject_12 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter5);
+                    IDrawObject idrawObject_11 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter7);
+                    IDrawObject idrawObject_12 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter5);
                     RectangleF rectangleF_6 = Smethod3(idrawObject_11, idrawObject_12);
                     foreach (CAMShapeTool item7 in nestedShapes)
                     {
@@ -3454,9 +3454,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter6 = new(leadPoint0.LeadInPoint, unitPoint);
                     double radius12 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter8 = new(leadPoint0.LeadOutArcCenterPoint, radius12, unitPoint2, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
-                    IDrawObject idrawObject_13 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter6);
-                    IDrawObject idrawObject_14 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter8);
+                    CurveParameter curveParameter8 = new(leadPoint0.LeadOutArcCenterPoint, radius12, unitPoint2, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
+                    IDrawObject idrawObject_13 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter6);
+                    IDrawObject idrawObject_14 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter8);
                     RectangleF rectangleF_7 = Smethod3(idrawObject_13, idrawObject_14);
                     foreach (CAMShapeTool item8 in nestedShapes)
                     {
@@ -3493,8 +3493,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter7 = new(leadPoint0.LeadInPoint, unitPoint);
                     LineParameter lineParameter8 = new(unitPoint2, leadPoint0.LeadOutPoint);
-                    IDrawObject idrawObject_15 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter7);
-                    IDrawObject idrawObject_16 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter8);
+                    IDrawObject idrawObject_15 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter7);
+                    IDrawObject idrawObject_16 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter8);
                     RectangleF rectangleF_8 = Smethod3(idrawObject_15, idrawObject_16);
                     foreach (CAMShapeTool item9 in nestedShapes)
                     {
@@ -3545,9 +3545,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                         {
                             double radius13 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                            CurveParameter ishapeParameter_9 = new(leadPoint0.LeadInArcCenterPoint, radius13, leadPoint0.LeadInPoint, unitPoint, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_9 = new(leadPoint0.LeadInArcCenterPoint, radius13, leadPoint0.LeadInPoint, unitPoint, CommonEnums.EArc3PDirection.kCCW);
                             double radius14 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                            CurveParameter ishapeParameter_10 = new(leadPoint0.LeadOutArcCenterPoint, radius14, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_10 = new(leadPoint0.LeadOutArcCenterPoint, radius14, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                             if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_2, ishapeParameter_9, ishapeParameter_10))
                             {
                                 return true;
@@ -3556,7 +3556,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                         {
                             double radius15 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                            CurveParameter ishapeParameter_11 = new(leadPoint0.LeadInArcCenterPoint, radius15, leadPoint0.LeadInPoint, unitPoint, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_11 = new(leadPoint0.LeadInArcCenterPoint, radius15, leadPoint0.LeadInPoint, unitPoint, CommonEnums.EArc3PDirection.kCCW);
                             LineParameter ishapeParameter_12 = new(unitPoint2, leadPoint0.LeadOutPoint);
                             if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_2, ishapeParameter_11, ishapeParameter_12))
                             {
@@ -3567,7 +3567,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         {
                             LineParameter ishapeParameter_13 = new(leadPoint0.LeadInPoint, unitPoint);
                             double radius16 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                            CurveParameter ishapeParameter_14 = new(leadPoint0.LeadOutArcCenterPoint, radius16, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_14 = new(leadPoint0.LeadOutArcCenterPoint, radius16, unitPoint2, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                             if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_2, ishapeParameter_13, ishapeParameter_14))
                             {
                                 return true;
@@ -3593,11 +3593,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                 {
                     double radius17 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter9 = new(leadPoint0.LeadInArcCenterPoint, radius17, leadPoint0.LeadInPoint, unitPoint3, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+                    CurveParameter curveParameter9 = new(leadPoint0.LeadInArcCenterPoint, radius17, leadPoint0.LeadInPoint, unitPoint3, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
                     double radius18 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter10 = new(leadPoint0.LeadOutArcCenterPoint, radius18, unitPoint4, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
-                    IDrawObject idrawObject_17 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter9);
-                    IDrawObject idrawObject_18 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter10);
+                    CurveParameter curveParameter10 = new(leadPoint0.LeadOutArcCenterPoint, radius18, unitPoint4, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
+                    IDrawObject idrawObject_17 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter9);
+                    IDrawObject idrawObject_18 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter10);
                     RectangleF rectangleF_9 = Smethod3(idrawObject_17, idrawObject_18);
                     foreach (CAMShapeTool item11 in nestedShapes)
                     {
@@ -3633,10 +3633,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                 {
                     double radius19 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter11 = new(leadPoint0.LeadInArcCenterPoint, radius19, leadPoint0.LeadInPoint, unitPoint3, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+                    CurveParameter curveParameter11 = new(leadPoint0.LeadInArcCenterPoint, radius19, leadPoint0.LeadInPoint, unitPoint3, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
                     LineParameter lineParameter9 = new(unitPoint4, leadPoint0.LeadOutPoint);
-                    IDrawObject idrawObject_19 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter11);
-                    IDrawObject idrawObject_20 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter9);
+                    IDrawObject idrawObject_19 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter11);
+                    IDrawObject idrawObject_20 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter9);
                     RectangleF rectangleF_10 = Smethod3(idrawObject_19, idrawObject_20);
                     foreach (CAMShapeTool item12 in nestedShapes)
                     {
@@ -3673,9 +3673,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter10 = new(leadPoint0.LeadInPoint, unitPoint3);
                     double radius20 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter12 = new(leadPoint0.LeadOutArcCenterPoint, radius20, unitPoint4, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
-                    IDrawObject idrawObject_21 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter10);
-                    IDrawObject idrawObject_22 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter12);
+                    CurveParameter curveParameter12 = new(leadPoint0.LeadOutArcCenterPoint, radius20, unitPoint4, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
+                    IDrawObject idrawObject_21 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter10);
+                    IDrawObject idrawObject_22 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter12);
                     RectangleF rectangleF_11 = Smethod3(idrawObject_21, idrawObject_22);
                     foreach (CAMShapeTool item13 in nestedShapes)
                     {
@@ -3712,8 +3712,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter11 = new(leadPoint0.LeadInPoint, unitPoint3);
                     LineParameter lineParameter12 = new(unitPoint4, leadPoint0.LeadOutPoint);
-                    IDrawObject idrawObject_23 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter11);
-                    IDrawObject idrawObject_24 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter12);
+                    IDrawObject idrawObject_23 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter11);
+                    IDrawObject idrawObject_24 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter12);
                     RectangleF rectangleF_12 = Smethod3(idrawObject_23, idrawObject_24);
                     foreach (CAMShapeTool item14 in nestedShapes)
                     {
@@ -3764,9 +3764,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                         {
                             double radius21 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                            CurveParameter ishapeParameter_17 = new(leadPoint0.LeadInArcCenterPoint, radius21, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_17 = new(leadPoint0.LeadInArcCenterPoint, radius21, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.EArc3PDirection.kCCW);
                             double radius22 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                            CurveParameter ishapeParameter_18 = new(leadPoint0.LeadOutArcCenterPoint, radius22, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_18 = new(leadPoint0.LeadOutArcCenterPoint, radius22, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                             if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_3, ishapeParameter_17, ishapeParameter_18))
                             {
                                 return true;
@@ -3775,7 +3775,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                         {
                             double radius23 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                            CurveParameter ishapeParameter_19 = new(leadPoint0.LeadInArcCenterPoint, radius23, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_19 = new(leadPoint0.LeadInArcCenterPoint, radius23, leadPoint0.LeadInPoint, unitPoint3, CommonEnums.EArc3PDirection.kCCW);
                             LineParameter ishapeParameter_20 = new(unitPoint4, leadPoint0.LeadOutPoint);
                             if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_3, ishapeParameter_19, ishapeParameter_20))
                             {
@@ -3786,7 +3786,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         {
                             LineParameter ishapeParameter_21 = new(leadPoint0.LeadInPoint, unitPoint3);
                             double radius24 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                            CurveParameter ishapeParameter_22 = new(leadPoint0.LeadOutArcCenterPoint, radius24, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_22 = new(leadPoint0.LeadOutArcCenterPoint, radius24, unitPoint4, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                             if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_3, ishapeParameter_21, ishapeParameter_22))
                             {
                                 return true;
@@ -3813,11 +3813,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                 {
                     double radius25 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter13 = new(leadPoint0.LeadInArcCenterPoint, radius25, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.eArc3PDirection.kCCW);
+                    CurveParameter curveParameter13 = new(leadPoint0.LeadInArcCenterPoint, radius25, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.EArc3PDirection.kCCW);
                     double radius26 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter14 = new(leadPoint0.LeadOutArcCenterPoint, radius26, unitPoint6, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
-                    IDrawObject idrawObject_25 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter13);
-                    IDrawObject idrawObject_26 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter14);
+                    CurveParameter curveParameter14 = new(leadPoint0.LeadOutArcCenterPoint, radius26, unitPoint6, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
+                    IDrawObject idrawObject_25 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter13);
+                    IDrawObject idrawObject_26 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter14);
                     RectangleF rectangleF_13 = Smethod3(idrawObject_25, idrawObject_26);
                     foreach (CAMShapeTool item16 in nestedShapes)
                     {
@@ -3853,10 +3853,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                 {
                     double radius27 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter curveParameter15 = new(leadPoint0.LeadInArcCenterPoint, radius27, leadPoint0.LeadInPoint, unitPoint5, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+                    CurveParameter curveParameter15 = new(leadPoint0.LeadInArcCenterPoint, radius27, leadPoint0.LeadInPoint, unitPoint5, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
                     LineParameter lineParameter13 = new(unitPoint6, leadPoint0.LeadOutPoint);
-                    IDrawObject idrawObject_27 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter15);
-                    IDrawObject idrawObject_28 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter13);
+                    IDrawObject idrawObject_27 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter15);
+                    IDrawObject idrawObject_28 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter13);
                     RectangleF rectangleF_14 = Smethod3(idrawObject_27, idrawObject_28);
                     foreach (CAMShapeTool item17 in nestedShapes)
                     {
@@ -3893,9 +3893,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter14 = new(leadPoint0.LeadInPoint, unitPoint5);
                     double radius28 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter curveParameter16 = new(leadPoint0.LeadOutArcCenterPoint, radius28, unitPoint6, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
-                    IDrawObject idrawObject_29 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter14);
-                    IDrawObject idrawObject_30 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter16);
+                    CurveParameter curveParameter16 = new(leadPoint0.LeadOutArcCenterPoint, radius28, unitPoint6, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
+                    IDrawObject idrawObject_29 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter14);
+                    IDrawObject idrawObject_30 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter16);
                     RectangleF rectangleF_15 = Smethod3(idrawObject_29, idrawObject_30);
                     foreach (CAMShapeTool item18 in nestedShapes)
                     {
@@ -3932,8 +3932,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter lineParameter15 = new(leadPoint0.LeadInPoint, unitPoint5);
                     LineParameter lineParameter16 = new(unitPoint6, leadPoint0.LeadOutPoint);
-                    IDrawObject idrawObject_31 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter15);
-                    IDrawObject idrawObject_32 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter16);
+                    IDrawObject idrawObject_31 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter15);
+                    IDrawObject idrawObject_32 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter16);
                     RectangleF rectangleF_16 = Smethod3(idrawObject_31, idrawObject_32);
                     foreach (CAMShapeTool item19 in nestedShapes)
                     {
@@ -3984,9 +3984,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                         {
                             double radius29 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                            CurveParameter ishapeParameter_25 = new(leadPoint0.LeadInArcCenterPoint, radius29, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_25 = new(leadPoint0.LeadInArcCenterPoint, radius29, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.EArc3PDirection.kCCW);
                             double radius30 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                            CurveParameter ishapeParameter_26 = new(leadPoint0.LeadOutArcCenterPoint, radius30, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_26 = new(leadPoint0.LeadOutArcCenterPoint, radius30, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                             if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_4, ishapeParameter_25, ishapeParameter_26))
                             {
                                 return true;
@@ -3995,7 +3995,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                         {
                             double radius31 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                            CurveParameter ishapeParameter_27 = new(leadPoint0.LeadInArcCenterPoint, radius31, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_27 = new(leadPoint0.LeadInArcCenterPoint, radius31, leadPoint0.LeadInPoint, unitPoint5, CommonEnums.EArc3PDirection.kCCW);
                             LineParameter ishapeParameter_28 = new(unitPoint6, leadPoint0.LeadOutPoint);
                             if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_4, ishapeParameter_27, ishapeParameter_28))
                             {
@@ -4006,7 +4006,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         {
                             LineParameter ishapeParameter_29 = new(leadPoint0.LeadInPoint, unitPoint5);
                             double radius32 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                            CurveParameter ishapeParameter_30 = new(leadPoint0.LeadOutArcCenterPoint, radius32, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                            CurveParameter ishapeParameter_30 = new(leadPoint0.LeadOutArcCenterPoint, radius32, unitPoint6, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                             if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_4, ishapeParameter_29, ishapeParameter_30))
                             {
                                 return true;
@@ -4035,11 +4035,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                     {
                         double radius33 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter17 = new(leadPoint0.LeadInArcCenterPoint, radius33, leadPoint0.LeadInPoint, unitPoint7, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+                        CurveParameter curveParameter17 = new(leadPoint0.LeadInArcCenterPoint, radius33, leadPoint0.LeadInPoint, unitPoint7, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
                         double radius34 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter18 = new(leadPoint0.LeadOutArcCenterPoint, radius34, unitPoint8, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
-                        IDrawObject idrawObject_33 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter17);
-                        IDrawObject idrawObject_34 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter18);
+                        CurveParameter curveParameter18 = new(leadPoint0.LeadOutArcCenterPoint, radius34, unitPoint8, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
+                        IDrawObject idrawObject_33 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter17);
+                        IDrawObject idrawObject_34 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter18);
                         RectangleF rectangleF_17 = Smethod3(idrawObject_33, idrawObject_34);
                         foreach (CAMShapeTool item21 in nestedShapes)
                         {
@@ -4075,10 +4075,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                     {
                         double radius35 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter19 = new(leadPoint0.LeadInArcCenterPoint, radius35, leadPoint0.LeadInPoint, unitPoint7, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+                        CurveParameter curveParameter19 = new(leadPoint0.LeadInArcCenterPoint, radius35, leadPoint0.LeadInPoint, unitPoint7, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
                         LineParameter lineParameter17 = new(unitPoint8, leadPoint0.LeadOutPoint);
-                        IDrawObject idrawObject_35 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter19);
-                        IDrawObject idrawObject_36 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter17);
+                        IDrawObject idrawObject_35 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter19);
+                        IDrawObject idrawObject_36 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter17);
                         RectangleF rectangleF_18 = Smethod3(idrawObject_35, idrawObject_36);
                         foreach (CAMShapeTool item22 in nestedShapes)
                         {
@@ -4115,9 +4115,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter18 = new(leadPoint0.LeadInPoint, unitPoint7);
                         double radius36 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter20 = new(leadPoint0.LeadOutArcCenterPoint, radius36, unitPoint8, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
-                        IDrawObject idrawObject_37 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter18);
-                        IDrawObject idrawObject_38 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter20);
+                        CurveParameter curveParameter20 = new(leadPoint0.LeadOutArcCenterPoint, radius36, unitPoint8, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
+                        IDrawObject idrawObject_37 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter18);
+                        IDrawObject idrawObject_38 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter20);
                         RectangleF rectangleF_19 = Smethod3(idrawObject_37, idrawObject_38);
                         foreach (CAMShapeTool item23 in nestedShapes)
                         {
@@ -4154,8 +4154,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter19 = new(leadPoint0.LeadInPoint, unitPoint7);
                         LineParameter lineParameter20 = new(unitPoint8, leadPoint0.LeadOutPoint);
-                        IDrawObject idrawObject_39 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter19);
-                        IDrawObject idrawObject_40 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter20);
+                        IDrawObject idrawObject_39 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter19);
+                        IDrawObject idrawObject_40 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter20);
                         RectangleF rectangleF_20 = Smethod3(idrawObject_39, idrawObject_40);
                         foreach (CAMShapeTool item24 in nestedShapes)
                         {
@@ -4206,9 +4206,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                             {
                                 double radius37 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                                CurveParameter ishapeParameter_33 = new(leadPoint0.LeadInArcCenterPoint, radius37, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.eArc3PDirection.kCCW);
+                                CurveParameter ishapeParameter_33 = new(leadPoint0.LeadInArcCenterPoint, radius37, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.EArc3PDirection.kCCW);
                                 double radius38 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                                CurveParameter ishapeParameter_34 = new(leadPoint0.LeadOutArcCenterPoint, radius38, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                                CurveParameter ishapeParameter_34 = new(leadPoint0.LeadOutArcCenterPoint, radius38, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                                 if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_5, ishapeParameter_33, ishapeParameter_34))
                                 {
                                     return true;
@@ -4217,7 +4217,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                             {
                                 double radius39 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                                CurveParameter ishapeParameter_35 = new(leadPoint0.LeadInArcCenterPoint, radius39, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.eArc3PDirection.kCCW);
+                                CurveParameter ishapeParameter_35 = new(leadPoint0.LeadInArcCenterPoint, radius39, leadPoint0.LeadInPoint, unitPoint7, CommonEnums.EArc3PDirection.kCCW);
                                 LineParameter ishapeParameter_36 = new(unitPoint8, leadPoint0.LeadOutPoint);
                                 if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_5, ishapeParameter_35, ishapeParameter_36))
                                 {
@@ -4228,7 +4228,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             {
                                 LineParameter ishapeParameter_37 = new(leadPoint0.LeadInPoint, unitPoint7);
                                 double radius40 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                                CurveParameter ishapeParameter_38 = new(leadPoint0.LeadOutArcCenterPoint, radius40, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                                CurveParameter ishapeParameter_38 = new(leadPoint0.LeadOutArcCenterPoint, radius40, unitPoint8, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                                 if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_5, ishapeParameter_37, ishapeParameter_38))
                                 {
                                     return true;
@@ -4258,11 +4258,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                     {
                         double radius41 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter21 = new(leadPoint0.LeadInArcCenterPoint, radius41, leadPoint0.LeadInPoint, unitPoint9, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+                        CurveParameter curveParameter21 = new(leadPoint0.LeadInArcCenterPoint, radius41, leadPoint0.LeadInPoint, unitPoint9, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
                         double radius42 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter22 = new(leadPoint0.LeadOutArcCenterPoint, radius42, unitPoint10, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
-                        IDrawObject idrawObject_41 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter21);
-                        IDrawObject idrawObject_42 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter22);
+                        CurveParameter curveParameter22 = new(leadPoint0.LeadOutArcCenterPoint, radius42, unitPoint10, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
+                        IDrawObject idrawObject_41 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter21);
+                        IDrawObject idrawObject_42 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter22);
                         RectangleF rectangleF_21 = Smethod3(idrawObject_41, idrawObject_42);
                         foreach (CAMShapeTool item26 in nestedShapes)
                         {
@@ -4298,10 +4298,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                     {
                         double radius43 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                        CurveParameter curveParameter23 = new(leadPoint0.LeadInArcCenterPoint, radius43, leadPoint0.LeadInPoint, unitPoint9, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+                        CurveParameter curveParameter23 = new(leadPoint0.LeadInArcCenterPoint, radius43, leadPoint0.LeadInPoint, unitPoint9, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
                         LineParameter lineParameter21 = new(unitPoint10, leadPoint0.LeadOutPoint);
-                        IDrawObject idrawObject_43 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter23);
-                        IDrawObject idrawObject_44 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter21);
+                        IDrawObject idrawObject_43 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter23);
+                        IDrawObject idrawObject_44 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter21);
                         RectangleF rectangleF_22 = Smethod3(idrawObject_43, idrawObject_44);
                         foreach (CAMShapeTool item27 in nestedShapes)
                         {
@@ -4338,9 +4338,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter22 = new(leadPoint0.LeadInPoint, unitPoint9);
                         double radius44 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                        CurveParameter curveParameter24 = new(leadPoint0.LeadOutArcCenterPoint, radius44, unitPoint10, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
-                        IDrawObject idrawObject_45 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter22);
-                        IDrawObject idrawObject_46 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter24);
+                        CurveParameter curveParameter24 = new(leadPoint0.LeadOutArcCenterPoint, radius44, unitPoint10, leadPoint0.LeadOutPoint, (manualCuttingDirection == CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
+                        IDrawObject idrawObject_45 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter22);
+                        IDrawObject idrawObject_46 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter24);
                         RectangleF rectangleF_23 = Smethod3(idrawObject_45, idrawObject_46);
                         foreach (CAMShapeTool item28 in nestedShapes)
                         {
@@ -4377,8 +4377,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter23 = new(leadPoint0.LeadInPoint, unitPoint9);
                         LineParameter lineParameter24 = new(unitPoint10, leadPoint0.LeadOutPoint);
-                        IDrawObject idrawObject_47 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter23);
-                        IDrawObject idrawObject_48 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter24);
+                        IDrawObject idrawObject_47 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter23);
+                        IDrawObject idrawObject_48 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter24);
                         RectangleF rectangleF_24 = Smethod3(idrawObject_47, idrawObject_48);
                         foreach (CAMShapeTool item29 in nestedShapes)
                         {
@@ -4429,9 +4429,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             if (isLeadInAsArcSelected && isLeadOutAsArcSelected)
                             {
                                 double radius45 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                                CurveParameter ishapeParameter_41 = new(leadPoint0.LeadInArcCenterPoint, radius45, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.eArc3PDirection.kCCW);
+                                CurveParameter ishapeParameter_41 = new(leadPoint0.LeadInArcCenterPoint, radius45, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.EArc3PDirection.kCCW);
                                 double radius46 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                                CurveParameter ishapeParameter_42 = new(leadPoint0.LeadOutArcCenterPoint, radius46, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                                CurveParameter ishapeParameter_42 = new(leadPoint0.LeadOutArcCenterPoint, radius46, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                                 if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_6, ishapeParameter_41, ishapeParameter_42))
                                 {
                                     return true;
@@ -4440,7 +4440,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             else if (isLeadInAsArcSelected && !isLeadOutAsArcSelected)
                             {
                                 double radius47 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                                CurveParameter ishapeParameter_43 = new(leadPoint0.LeadInArcCenterPoint, radius47, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.eArc3PDirection.kCCW);
+                                CurveParameter ishapeParameter_43 = new(leadPoint0.LeadInArcCenterPoint, radius47, leadPoint0.LeadInPoint, unitPoint9, CommonEnums.EArc3PDirection.kCCW);
                                 LineParameter ishapeParameter_44 = new(unitPoint10, leadPoint0.LeadOutPoint);
                                 if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_6, ishapeParameter_43, ishapeParameter_44))
                                 {
@@ -4451,7 +4451,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             {
                                 LineParameter ishapeParameter_45 = new(leadPoint0.LeadInPoint, unitPoint9);
                                 double radius48 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                                CurveParameter ishapeParameter_46 = new(leadPoint0.LeadOutArcCenterPoint, radius48, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.eArc3PDirection.kCCW);
+                                CurveParameter ishapeParameter_46 = new(leadPoint0.LeadOutArcCenterPoint, radius48, unitPoint10, leadPoint0.LeadOutPoint, CommonEnums.EArc3PDirection.kCCW);
                                 if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(closeShapeTool_6, ishapeParameter_45, ishapeParameter_46))
                                 {
                                     return true;
@@ -4482,9 +4482,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (isLeadInAsArcSelected2 && isLeadOutAsArcSelected2)
                 {
                     double radius49 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter ishapeParameter_49 = new(leadPoint0.LeadInArcCenterPoint, radius49, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, (manualCuttingDirection != CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+                    CurveParameter ishapeParameter_49 = new(leadPoint0.LeadInArcCenterPoint, radius49, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, (manualCuttingDirection != CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
                     double radius50 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter ishapeParameter_50 = new(leadPoint0.LeadOutArcCenterPoint, radius50, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, (manualCuttingDirection != CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+                    CurveParameter ishapeParameter_50 = new(leadPoint0.LeadOutArcCenterPoint, radius50, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, (manualCuttingDirection != CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
                     foreach (CAMShapeTool item31 in list7)
                     {
                         if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(item31.CAMShapeParam.RequireClosedShapeOuterLayer(), ishapeParameter_49, ishapeParameter_50))
@@ -4496,7 +4496,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (isLeadInAsArcSelected2 && !isLeadOutAsArcSelected2)
                 {
                     double radius51 = PointHelper.Distance(leadPoint0.LeadInArcCenterPoint, leadPoint0.LeadInPoint);
-                    CurveParameter ishapeParameter_51 = new(leadPoint0.LeadInArcCenterPoint, radius51, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, (manualCuttingDirection != CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+                    CurveParameter ishapeParameter_51 = new(leadPoint0.LeadInArcCenterPoint, radius51, leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape, (manualCuttingDirection != CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
                     LineParameter ishapeParameter_52 = new(leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint);
                     foreach (CAMShapeTool item32 in list7)
                     {
@@ -4510,7 +4510,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     LineParameter ishapeParameter_53 = new(leadPoint0.LeadInPoint, leadPoint0.LiloPointOnShape);
                     double radius52 = PointHelper.Distance(leadPoint0.LeadOutArcCenterPoint, leadPoint0.LeadOutPoint);
-                    CurveParameter ishapeParameter_54 = new(leadPoint0.LeadOutArcCenterPoint, radius52, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, (manualCuttingDirection != CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
+                    CurveParameter ishapeParameter_54 = new(leadPoint0.LeadOutArcCenterPoint, radius52, leadPoint0.LiloPointOnShape, leadPoint0.LeadOutPoint, (manualCuttingDirection != CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
                     foreach (CAMShapeTool item33 in list7)
                     {
                         if (ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(item33.CAMShapeParam.RequireClosedShapeOuterLayer(), ishapeParameter_53, ishapeParameter_54))

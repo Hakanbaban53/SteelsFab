@@ -18,7 +18,7 @@ namespace SteelsCAM.CadCam.Shared.Core
     internal static class MirrorHelper
     {
 
-        public static void MirrorWholeSheet(CommonEnums.eFlipType eFlipType0, RectangleF rectangleF0, IReadOnlyList<UsedPortionTool> list0, List<CAMShapeTool> list1, CamCanvas wpfcamCanvas0)
+        public static void MirrorWholeSheet(CommonEnums.EFlipType eFlipType0, RectangleF rectangleF0, IReadOnlyList<UsedPortionTool> list0, List<CAMShapeTool> list1, CamCanvas wpfcamCanvas0)
         {
             double double_0 = GetAxisForFlip(eFlipType0, rectangleF0);
             string fileName = SheetHelper.GetFileName();
@@ -116,7 +116,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             wpfcamCanvas0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoWholeSheet(fileName));
         }
 
-        public static void MirrorCamShape(double double0, CommonEnums.eFlipType eFlipType0, CAMShapeTool? camshapeTool0)
+        public static void MirrorCamShape(double double0, CommonEnums.EFlipType eFlipType0, CAMShapeTool? camshapeTool0)
         {
             if (camshapeTool0 == null)
             {
@@ -162,7 +162,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             camshapeTool0.UpdateMeasurementsAndLocation();
         }
 
-        public static void MirrorRemnantMarkText(double double0, CommonEnums.eFlipType eFlipType0, IReadOnlyList<TextMarkTool> list0)
+        public static void MirrorRemnantMarkText(double double0, CommonEnums.EFlipType eFlipType0, IReadOnlyList<TextMarkTool> list0)
         {
             if (list0.IsNullOrEmpty())
             {
@@ -170,7 +170,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
             foreach (TextMarkTool item in list0)
             {
-                if (eFlipType0 == CommonEnums.eFlipType.YFlip)
+                if (eFlipType0 == CommonEnums.EFlipType.YFlip)
                 {
                     RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(item.TextMarkToolParam.TextMarkCloseShapes.Cast<IDrawObject>().ToList());
                     UnitPoint unitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle);
@@ -203,7 +203,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
         }
 
-        public static void MirrorCamShapeV2(double double0, CommonEnums.eFlipType eFlipType0, CAMShapeTool? camshapeTool0)
+        public static void MirrorCamShapeV2(double double0, CommonEnums.EFlipType eFlipType0, CAMShapeTool? camshapeTool0)
         {
             if (camshapeTool0 == null)
             {
@@ -251,7 +251,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             camshapeTool0.UpdateMeasurementsAndLocation();
         }
 
-        private static void Smethod0(CAMShapeTool camshapeTool_0, double double_0, CommonEnums.eFlipType eFlipType_0)
+        private static void Smethod0(CAMShapeTool camshapeTool_0, double double_0, CommonEnums.EFlipType eFlipType_0)
         {
             try
             {
@@ -289,7 +289,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                     UnitPoint offSet = unitPoint2 - unitPoint;
                     foreach (CloseShapeTool item3 in list.Cast<CloseShapeTool>().ToList())
                     {
-                        if (eFlipType_0 != CommonEnums.eFlipType.XFlip)
+                        if (eFlipType_0 != CommonEnums.EFlipType.XFlip)
                         {
                             MirrorCloseShapeForHorizontal(item3, unitPoint);
                         }
@@ -304,7 +304,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
         }
 
-        public static void MirrorCloseShape(double double0, CloseShapeTool closeShapeTool0, CommonEnums.eFlipType eFlipType0)
+        public static void MirrorCloseShape(double double0, CloseShapeTool closeShapeTool0, CommonEnums.EFlipType eFlipType0)
         {
             ArgumentNullException.ThrowIfNull(closeShapeTool0);
             MirrorDrawingObjects(double0, closeShapeTool0.CloseShapeParam.DrawingObjects, eFlipType0);
@@ -318,13 +318,13 @@ namespace SteelsCAM.CadCam.Shared.Core
             closeShapeTool0.ForceUpdate();
         }
 
-        public static void MirrorDrawingObjects(IReadOnlyList<IDrawObject> list0, CommonEnums.eFlipType eFlipType0, RectangleF rectangleF0)
+        public static void MirrorDrawingObjects(IReadOnlyList<IDrawObject> list0, CommonEnums.EFlipType eFlipType0, RectangleF rectangleF0)
         {
             double axisForFlip = GetAxisForFlip(eFlipType0, rectangleF0);
             MirrorDrawingObjects(axisForFlip, list0, eFlipType0);
         }
 
-        public static void MirrorDrawingObjects(double double0, IReadOnlyList<IDrawObject> list0, CommonEnums.eFlipType eFlipType0)
+        public static void MirrorDrawingObjects(double double0, IReadOnlyList<IDrawObject> list0, CommonEnums.EFlipType eFlipType0)
         {
             ArgumentNullException.ThrowIfNull(list0);
             foreach (IDrawObject item in list0)
@@ -338,7 +338,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             CanvasCommandHelper.HandleFlipForCADV2(list0, unitPoint0);
         }
 
-        public static void MirrorDrawingObject(double double0, CommonEnums.eFlipType eFlipType0, IDrawObject? idrawObject0)
+        public static void MirrorDrawingObject(double double0, CommonEnums.EFlipType eFlipType0, IDrawObject? idrawObject0)
         {
             if (idrawObject0 == null)
             {
@@ -375,7 +375,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 }
                 for (int k = 0; k < array.Length; k++)
                 {
-                    UnitPoint unitPoint = (eFlipType0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(array[k].XWhole, double0) : new UnitPoint(double0, array[k].YWhole);
+                    UnitPoint unitPoint = (eFlipType0 != CommonEnums.EFlipType.XFlip) ? new UnitPoint(array[k].XWhole, double0) : new UnitPoint(double0, array[k].YWhole);
                     ref UnitPoint reference = ref array2[array.Length - k - 1];
                     reference = PointHelper.GetRotatedPoint(array[k], unitPoint, 180.0);
                 }
@@ -387,7 +387,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 UnitPoint[] array3 = new UnitPoint[points.Length];
                 for (int l = 0; l < points.Length; l++)
                 {
-                    UnitPoint unitPoint2 = (eFlipType0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(points[l].XWhole, double0) : new UnitPoint(double0, points[l].YWhole);
+                    UnitPoint unitPoint2 = (eFlipType0 != CommonEnums.EFlipType.XFlip) ? new UnitPoint(points[l].XWhole, double0) : new UnitPoint(double0, points[l].YWhole);
                     ref UnitPoint reference2 = ref array3[l];
                     reference2 = PointHelper.GetRotatedPoint(points[l], unitPoint2, 180.0);
                 }
@@ -395,34 +395,34 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
         }
 
-        public static List<UnitPoint> MirrorPoints(IReadOnlyList<UnitPoint> list0, CommonEnums.eFlipType eFlipType0, RectangleF rectangleF0)
+        public static List<UnitPoint> MirrorPoints(IReadOnlyList<UnitPoint> list0, CommonEnums.EFlipType eFlipType0, RectangleF rectangleF0)
         {
             double axisForFlip = GetAxisForFlip(eFlipType0, rectangleF0);
             ArgumentNullException.ThrowIfNull(list0);
             UnitPoint[] array = new UnitPoint[list0.Count];
             for (int i = 0; i < list0.Count; i++)
             {
-                UnitPoint unitPoint_ = (eFlipType0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(list0[i].XWhole, axisForFlip) : new UnitPoint(axisForFlip, list0[i].YWhole);
+                UnitPoint unitPoint_ = (eFlipType0 != CommonEnums.EFlipType.XFlip) ? new UnitPoint(list0[i].XWhole, axisForFlip) : new UnitPoint(axisForFlip, list0[i].YWhole);
                 ref UnitPoint reference = ref array[i];
                 reference = PointHelper.GetRotatedPoint(list0[i], unitPoint_, 180.0);
             }
             return [.. array];
         }
 
-        public static UnitPoint MirrorPoint(UnitPoint unitPoint0, CommonEnums.eFlipType eFlipType0, double double0)
+        public static UnitPoint MirrorPoint(UnitPoint unitPoint0, CommonEnums.EFlipType eFlipType0, double double0)
         {
-            return PointHelper.GetRotatedPoint(unitPoint1: (eFlipType0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(unitPoint0.XWhole, double0) : new UnitPoint(double0, unitPoint0.YWhole), unitPoint0: unitPoint0, double0: 180.0);
+            return PointHelper.GetRotatedPoint(unitPoint1: (eFlipType0 != CommonEnums.EFlipType.XFlip) ? new UnitPoint(unitPoint0.XWhole, double0) : new UnitPoint(double0, unitPoint0.YWhole), unitPoint0: unitPoint0, double0: 180.0);
         }
 
-        public static double GetAxisForFlip(CommonEnums.eFlipType eFlipType0, RectangleF rectangleF0)
+        public static double GetAxisForFlip(CommonEnums.EFlipType eFlipType0, RectangleF rectangleF0)
         {
             PointF location = rectangleF0.Location;
-            return eFlipType0 == CommonEnums.eFlipType.XFlip
+            return eFlipType0 == CommonEnums.EFlipType.XFlip
                 ? LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X + rectangleF0.Width, location.Y)).X
                 : LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X, location.Y + rectangleF0.Height)).Y;
         }
 
-        public static Tuple<bool, Dictionary<int, LeadPoint>> GetMirroredLeadPoints(CommonEnums.eFlipType eFlipType0, CAMShapeTool camshapeTool0, List<CAMShapeTool> list0, CamCanvas wpfcamCanvas0, double double0 = -1.0, bool bool0 = true)
+        public static Tuple<bool, Dictionary<int, LeadPoint>> GetMirroredLeadPoints(CommonEnums.EFlipType eFlipType0, CAMShapeTool camshapeTool0, List<CAMShapeTool> list0, CamCanvas wpfcamCanvas0, double double0 = -1.0, bool bool0 = true)
         {
             Dictionary<int, LeadPoint> dictionary = [];
             Tuple<bool, Dictionary<int, LeadPoint>> result = Tuple.Create(item1: false, new Dictionary<int, LeadPoint>());
@@ -787,9 +787,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             return Tuple.Create(item1: true, dictionary);
         }
 
-        public static UnitPoint GetMirroredPoint(UnitPoint unitPoint0, double double0, CommonEnums.eFlipType eFlipType0)
+        public static UnitPoint GetMirroredPoint(UnitPoint unitPoint0, double double0, CommonEnums.EFlipType eFlipType0)
         {
-            return PointHelper.GetRotatedPoint(unitPoint1: (eFlipType0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(unitPoint0.XWhole, double0) : new UnitPoint(double0, unitPoint0.YWhole), unitPoint0: unitPoint0, double0: 180.0);
+            return PointHelper.GetRotatedPoint(unitPoint1: (eFlipType0 != CommonEnums.EFlipType.XFlip) ? new UnitPoint(unitPoint0.XWhole, double0) : new UnitPoint(double0, unitPoint0.YWhole), unitPoint0: unitPoint0, double0: 180.0);
         }
 
     }

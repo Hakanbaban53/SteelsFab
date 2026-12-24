@@ -24,7 +24,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
             public string Code { get; } = code;
             public string Culture { get; } = culture;
             public string Name { get; } = name;
-            public string Flag { get; } = "CurrencyFlags/" + code.ToLowerInvariant();
+            public string Flag { get; } = "CurrencyFlags/" + string.Concat(code.Select(char.ToLowerInvariant));
             public string Symbol { get; } = new RegionInfo(culture).CurrencySymbol;
         }
 

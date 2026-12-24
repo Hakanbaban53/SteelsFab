@@ -81,10 +81,10 @@ namespace SteelsCAM.CadCam.CAD.Commands
             {
                 list.Add(LineTool.GetLine(new LineParameter(p, first)));
                 List<IDrawObject> list_ = [.. list.Cast<IDrawObject>()];
-                CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(list_);
-                if (direction == CommonEnums.eArc3PDirection.kCCW)
+                CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(list_);
+                if (direction == CommonEnums.EArc3PDirection.kCCW)
                 {
-                    list_ = ShapeHelper.ArrangeShapesInContinuousOrder(list_, CommonEnums.eArc3PDirection.kCW);
+                    list_ = ShapeHelper.ArrangeShapesInContinuousOrder(list_, CommonEnums.EArc3PDirection.kCW);
                     list = [.. list_.Cast<LineTool>()];
                 }
             }

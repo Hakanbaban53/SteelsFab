@@ -8,11 +8,11 @@ namespace SteelsCAM.CadCam.Shared.Core
     {
         public static List<CloseShapeTool> GetOpenShapes(List<IDrawObject> list0)
         {
-            list0 = [.. list0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape)];
+            list0 = [.. list0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)];
             List<CloseShapeTool> connectedShapes = MarkingHelper.GetConnectedShapes(list0, CommonConstants.CheckCloseShapeTolerance);
             connectedShapes.ForEach(closeShapeTool_0 =>
             {
-                closeShapeTool_0.OperationMode.Mode = CommonEnums.eOperationMode.OpenShape;
+                closeShapeTool_0.OperationMode.Mode = CommonEnums.EOperationMode.OpenShape;
             });
             return connectedShapes;
         }
@@ -26,7 +26,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
             connectedShapes.ForEach(closeShapeTool_0 =>
             {
-                closeShapeTool_0.OperationMode.Mode = CommonEnums.eOperationMode.OpenShape;
+                closeShapeTool_0.OperationMode.Mode = CommonEnums.EOperationMode.OpenShape;
             });
             return connectedShapes;
         }
@@ -77,7 +77,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         private static bool Smethod0(IDrawObject idrawObject_0)
         {
-            return idrawObject_0.ObjectTypePresentingFor == CommonEnums.eShape.Point && idrawObject_0.ObjectType == CommonEnums.eShape.Circle;
+            return idrawObject_0.ObjectTypePresentingFor == CommonEnums.EShape.Point && idrawObject_0.ObjectType == CommonEnums.EShape.Circle;
         }
 
     }

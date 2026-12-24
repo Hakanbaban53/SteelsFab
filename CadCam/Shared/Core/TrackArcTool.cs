@@ -32,7 +32,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             void Draw()
             {
                 Display.DrawTrackingPath(target, CanvasContour.DescribeArc(ArcParam).CreateGeometry(),
-                    CommonEnums.eDrawingColorType.TrackLineColor);
+                    CommonEnums.EDrawingColorType.TrackLineColor);
             }
 
             DrawTracking(cadCanvas, Draw);
@@ -173,7 +173,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             double angle = LineHelper.LineAngle(ArcParam.CenterPoint, wpfcadCanvas_0.MousePoint) % 360.0;
             ArcParameter arcParameter = new(ArcParam.CenterPoint, ArcParam.Radius, ReferenceStartAngle % 360.0, ReferenceEndAngle % 360.0)
             {
-                Direction = CommonEnums.eArc3PDirection.kCCW
+                Direction = CommonEnums.EArc3PDirection.kCCW
             };
             ArcParameter arc = arcParameter;
             if (!ArcHelper.IsAngleOnArc(arc, angle, 1.0))

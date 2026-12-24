@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.CAM.Toolpaths
 
         internal static bool Smethod_0(IDrawObject idrawObject_0)
         {
-            return idrawObject_0 != null && idrawObject_0.ObjectType is CommonEnums.eShape.Line or CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or CommonEnums.eShape.Curve or CommonEnums.eShape.Circle && idrawObject_0.OperationMode.Mode is CommonEnums.eOperationMode.Cutting or CommonEnums.eOperationMode.CommonCutConsider or CommonEnums.eOperationMode.CommoncutIgnore && !idrawObject_0.ShapeParam.IsGenerated;
+            return idrawObject_0 != null && idrawObject_0.ObjectType is CommonEnums.EShape.Line or CommonEnums.EShape.Arc or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or CommonEnums.EShape.Curve or CommonEnums.EShape.Circle && idrawObject_0.OperationMode.Mode is CommonEnums.EOperationMode.Cutting or CommonEnums.EOperationMode.CommonCutConsider or CommonEnums.EOperationMode.CommoncutIgnore && !idrawObject_0.ShapeParam.IsGenerated;
         }
 
         internal static bool Smethod1(CloseShapeTool? closeShapeTool_0)
@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam.CAM.Toolpaths
             {
                 return false;
             }
-            List<IDrawObject> list = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode is CommonEnums.eOperationMode.Cutting or CommonEnums.eOperationMode.CommonCutConsider or CommonEnums.eOperationMode.CommoncutIgnore)];
+            List<IDrawObject> list = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode is CommonEnums.EOperationMode.Cutting or CommonEnums.EOperationMode.CommonCutConsider or CommonEnums.EOperationMode.CommoncutIgnore)];
             if (list != null && list.Count != 0)
             {
                 _ = list.RemoveAll(idrawObject_0 => idrawObject_0.ShapeParam.IsGenerated);
@@ -191,7 +191,7 @@ namespace SteelsCAM.CadCam.CAM.Toolpaths
                     }
                     if (drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.Mode != CommonEnums.CutEdgeNotCutEdgeMode.None)
                     {
-                        if (drawObject.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore)
+                        if (drawObject.OperationMode.Mode == CommonEnums.EOperationMode.CommoncutIgnore)
                         {
                             drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: true, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
                         }
@@ -216,7 +216,7 @@ namespace SteelsCAM.CadCam.CAM.Toolpaths
                 List<List<IDrawObject>> list_1 = [];
                 if (bool_0)
                 {
-                    list2 = [.. list_0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint)];
+                    list2 = [.. list_0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint)];
                     if (list2 != null && list2.Count > 0)
                     {
                         List<List<IDrawObject>>? list_2 = [];
@@ -353,7 +353,7 @@ namespace SteelsCAM.CadCam.CAM.Toolpaths
                     }
                     if (flag3)
                     {
-                        List<IDrawObject> list3 = [.. list2.Where(drawObject2 => !drawObject2.ShapeParam.IsGenerated && drawObject2.OperationMode.Mode != CommonEnums.eOperationMode.Loop)];
+                        List<IDrawObject> list3 = [.. list2.Where(drawObject2 => !drawObject2.ShapeParam.IsGenerated && drawObject2.OperationMode.Mode != CommonEnums.EOperationMode.Loop)];
                         for (int num = 0; num < list3.Count; num++)
                         {
                             Smethod26(bool_0: true, cutEdgeNotCutEdgeMode_1, list3[num]);
@@ -362,7 +362,7 @@ namespace SteelsCAM.CadCam.CAM.Toolpaths
                     else if (cutEdgeNotCutEdgeMode_1 == CommonEnums.CutEdgeNotCutEdgeMode.None)
                     {
                         List<IDrawObject> list4 = [.. list2.Where(drawObject2 => drawObject2.ShapeParam.CutEdgeNotCutEdgeInfo.Mode is CommonEnums.CutEdgeNotCutEdgeMode.CutEdge or CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge)];
-                        if (list4 != null && list4.Count > 0 && !list4.Exists(drawObject2 => drawObject2.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint))
+                        if (list4 != null && list4.Count > 0 && !list4.Exists(drawObject2 => drawObject2.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint))
                         {
                             list4.ForEach(drawObject2 =>
                             {
@@ -384,7 +384,7 @@ namespace SteelsCAM.CadCam.CAM.Toolpaths
         {
             if (list_0 != null && list_0.Count != 0)
             {
-                List<IDrawObject> list = [.. list_0.Where(idrawObject_0 => !idrawObject_0.ShapeParam.IsGenerated && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Loop)];
+                List<IDrawObject> list = [.. list_0.Where(idrawObject_0 => !idrawObject_0.ShapeParam.IsGenerated && idrawObject_0.OperationMode.Mode != CommonEnums.EOperationMode.Loop)];
                 if (list != null && list.Count > 0)
                 {
                     for (int num = 0; num < list.Count; num++)
@@ -470,7 +470,7 @@ namespace SteelsCAM.CadCam.CAM.Toolpaths
         {
             if (idrawObject_0 != null)
             {
-                if (idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint)
+                if (idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint)
                 {
                     idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: true, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
                 }
@@ -495,7 +495,7 @@ namespace SteelsCAM.CadCam.CAM.Toolpaths
                 if (flag2 && flag3)
                 {
                     bool flag4 = false;
-                    List<IDrawObject> list5 = [.. list_0.Where(drawObject8 => drawObject8.OperationMode.Mode is CommonEnums.eOperationMode.CommonCutConsider or CommonEnums.eOperationMode.CommoncutIgnore)];
+                    List<IDrawObject> list5 = [.. list_0.Where(drawObject8 => drawObject8.OperationMode.Mode is CommonEnums.EOperationMode.CommonCutConsider or CommonEnums.EOperationMode.CommoncutIgnore)];
                     if (list5 != null && list5.Count > 0)
                     {
                         for (int num = 0; num < list5.Count; num++)
@@ -503,12 +503,12 @@ namespace SteelsCAM.CadCam.CAM.Toolpaths
                             IDrawObject drawObject = list5[num];
                             if (drawObject != null)
                             {
-                                if (drawObject.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore && drawObject.OperationMode.PreviousMode == CommonEnums.eOperationMode.CommonCutConsider && drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.CutEdge)
+                                if (drawObject.OperationMode.Mode == CommonEnums.EOperationMode.CommoncutIgnore && drawObject.OperationMode.PreviousMode == CommonEnums.EOperationMode.CommonCutConsider && drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.CutEdge)
                                 {
                                     flag4 = true;
                                     drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: true, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
                                 }
-                                else if (drawObject.OperationMode.Mode == CommonEnums.eOperationMode.CommonCutConsider && drawObject.OperationMode.PreviousMode == CommonEnums.eOperationMode.CommoncutIgnore && drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.IsAppliedAutomatically && drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge)
+                                else if (drawObject.OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider && drawObject.OperationMode.PreviousMode == CommonEnums.EOperationMode.CommoncutIgnore && drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.IsAppliedAutomatically && drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge)
                                 {
                                     flag4 = true;
                                     drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: true, CommonEnums.CutEdgeNotCutEdgeMode.CutEdge);

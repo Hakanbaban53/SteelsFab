@@ -27,7 +27,7 @@ namespace SteelsCAM.Desktop
 
         private async void ExportGCode_Click(object sender, RoutedEventArgs e)
         {
-            if (IsPipeWorkspaceSelected || CurrentAppMode == CommonEnums.eApplicationMode.CAD || IsCamBusy)
+            if (IsPipeWorkspaceSelected || CurrentAppMode == CommonEnums.EApplicationMode.CAD || IsCamBusy)
             {
                 return;
             }
@@ -84,7 +84,7 @@ namespace SteelsCAM.Desktop
                     return;
                 }
 
-                method_316(CommonEnums.eApplicationMode.CAD);
+                method_316(CommonEnums.EApplicationMode.CAD);
                 method_161();
                 cadCanvas.DataModel.DeleteAllObject();
                 cadCanvas.DataModel.UndoRedoBuffer.Clear();
@@ -122,7 +122,7 @@ namespace SteelsCAM.Desktop
                     throw new InvalidDataException(LocalizedText.Get("Workspace.InvalidTransfer"));
                 }
 
-                method_316(CommonEnums.eApplicationMode.CAD);
+                method_316(CommonEnums.EApplicationMode.CAD);
                 method_161();
                 cadFileBeforeCorrection = cadCanvas.FileName;
                 cadDirtyBeforeCorrection = cadCanvas.IsDirty;
@@ -169,7 +169,7 @@ namespace SteelsCAM.Desktop
                 SetCorrectionActions(false);
                 addPart_0 = null;
                 parts.ContinueAfterCorrection();
-                method_316(CommonEnums.eApplicationMode.CAM);
+                method_316(CommonEnums.EApplicationMode.CAM);
                 if (parts.JobSettings != null)
                 {
                     await ShowAddPart(parts).ConfigureAwait(true);
@@ -246,7 +246,7 @@ namespace SteelsCAM.Desktop
 
         private async void SendDrawingToCam_Click(object sender, RoutedEventArgs e)
         {
-            if (IsPipeWorkspaceSelected || CurrentAppMode != CommonEnums.eApplicationMode.CAD || transferringParts ||
+            if (IsPipeWorkspaceSelected || CurrentAppMode != CommonEnums.EApplicationMode.CAD || transferringParts ||
                 cadBeforeCorrection != null || cadCanvas.CurrentCommand is not (null or NoneCommand or SelectCommand))
             {
                 return;
@@ -255,7 +255,7 @@ namespace SteelsCAM.Desktop
             List<IDrawObject> source = [.. cadCanvas.DataModel.SelectedCount > 0
                 ? cadCanvas.DataModel.SelectedObjects : cadCanvas.DataModel.ActiveDrawingObjects];
             List<IDrawObject> geometry = [.. source.Where(shape => shape is not GuideTool && shape.ObjectType is not
-                (CommonEnums.eShape.Dimension or CommonEnums.eShape.Image or CommonEnums.eShape.ErrorTool))];
+                (CommonEnums.EShape.Dimension or CommonEnums.EShape.Image or CommonEnums.EShape.ErrorTool))];
             if (AddPart.DescribeSuggestedProductionRoles(geometry) is { } message &&
                 DialogHelper.ShowMessage(OwnerWindow, message, LocalizedText.Get("Workspace.ProductionRole"),
                     CommonEnums.MessageBoxButtons.YesNo, MessageBoxIconKind.Question) != CommonEnums.MessageBoxResult.Yes)
@@ -336,7 +336,7 @@ namespace SteelsCAM.Desktop
                     parts.Dispose();
                     return;
                 }
-                method_316(CommonEnums.eApplicationMode.CAM);
+                method_316(CommonEnums.EApplicationMode.CAM);
                 camWorkspacePanel.ShowParts();
                 accepted = await PresentExistingCamParts(parts).ConfigureAwait(true);
             }
@@ -370,7 +370,7 @@ namespace SteelsCAM.Desktop
 
         private void CopyCamPartToCad(SinglePartInfo part)
         {
-            if (IsPipeWorkspaceSelected || CurrentAppMode != CommonEnums.eApplicationMode.CAM ||
+            if (IsPipeWorkspaceSelected || CurrentAppMode != CommonEnums.EApplicationMode.CAM ||
                 IsCamBusy || part.RealPart is not CAMShapeTool original)
             {
                 return;
@@ -386,7 +386,7 @@ namespace SteelsCAM.Desktop
                 return;
             }
 
-            method_316(CommonEnums.eApplicationMode.CAD);
+            method_316(CommonEnums.EApplicationMode.CAD);
             method_161();
             cadCanvas.DataModel.DeselectedAllShapes();
             cadCanvas.DataModel.AddObjects(cadCanvas.DataModel.ActiveLayer, geometry);
@@ -463,7 +463,7 @@ namespace SteelsCAM.Desktop
                 }
 
                 string path = await PreviewImportedFile(this, file, name, extensions, "ImportedDrawings").ConfigureAwait(true);
-                if (path == null || IsPipeWorkspaceSelected || CurrentAppMode != CommonEnums.eApplicationMode.CAD)
+                if (path == null || IsPipeWorkspaceSelected || CurrentAppMode != CommonEnums.EApplicationMode.CAD)
                 {
                     return;
                 }
@@ -471,7 +471,7 @@ namespace SteelsCAM.Desktop
                 if (Path.GetExtension(path).Equals(".cca", StringComparison.OrdinalIgnoreCase))
                 {
                     if (await cadCanvas.ReadCcaAsync(path, async () => await ConfirmCadReplacement().ConfigureAwait(true) &&
-                        this.IsAttachedToVisualTree() && !IsPipeWorkspaceSelected && CurrentAppMode == CommonEnums.eApplicationMode.CAD).ConfigureAwait(true))
+                        this.IsAttachedToVisualTree() && !IsPipeWorkspaceSelected && CurrentAppMode == CommonEnums.EApplicationMode.CAD).ConfigureAwait(true))
                     {
                         cadCanvasDx.FitToWindow(cadCanvas.DataModel.ActiveDrawingObjects);
                         method_17();
@@ -520,7 +520,7 @@ namespace SteelsCAM.Desktop
             List<IDrawObject> selection = null;
             if (saveAs && cadCanvas.DataModel.SelectedCount > 0)
             {
-                selection = [.. cadCanvas.DataModel.SelectedObjects.Where(shape => shape.ObjectType != CommonEnums.eShape.Image)];
+                selection = [.. cadCanvas.DataModel.SelectedObjects.Where(shape => shape.ObjectType != CommonEnums.EShape.Image)];
                 if (selection.Count == 0)
                 {
                     return;

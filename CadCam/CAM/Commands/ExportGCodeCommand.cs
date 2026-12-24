@@ -66,7 +66,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             try
             {
                 Configuration settings = canvas.ConfigurationSettings;
-                bool inches = settings.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH;
+                bool inches = settings.MeasurementUnit == CommonEnums.EMeasurementUnit.INCH;
                 double feed = IsXyPreview ? MaterialThicknessDataProvider.GetCuttingSpeed(settings.MaterialThicknessId) : 0;
                 if (CurrentSheetOnly)
                 {
@@ -216,10 +216,10 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     throw Unsupported(lead.GetType().Name);
                 }
 
-                bool marking = lead.OperationMode == CommonEnums.eOperationMode.Marking;
+                bool marking = lead.OperationMode == CommonEnums.EOperationMode.Marking;
                 if (lead is MicroJointLeadPoint or CommonCutLeadPoint or GroupedCommonCutLeadPoint ||
-                    lead.DrawObjects.Any(shape => shape.OperationMode.Mode is CommonEnums.eOperationMode.MicroJoint
-                        or CommonEnums.eOperationMode.CommoncutIgnore or CommonEnums.eOperationMode.CommonCutConsider))
+                    lead.DrawObjects.Any(shape => shape.OperationMode.Mode is CommonEnums.EOperationMode.MicroJoint
+                        or CommonEnums.EOperationMode.CommoncutIgnore or CommonEnums.EOperationMode.CommonCutConsider))
                 {
                     throw Unsupported(lead.GetType().Name);
                 }
@@ -268,7 +268,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             _ = GCodeProgram.Read(program, ajan: !preview);
             return program;
 
-            void ShapeMove(IDrawObject shape, CommonEnums.eRotationDirection direction, BevelCuttingType side, bool resetBevel)
+            void ShapeMove(IDrawObject shape, CommonEnums.ERotationDirection direction, BevelCuttingType side, bool resetBevel)
             {
                 string bevel = Bevel(shape, side, resetBevel, endAngle: true);
                 switch (shape)
@@ -280,7 +280,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     case CurveTool curve:
                         RequireConnected(curve.CurveParam.StartPoint);
                         Arc(curve.CurveParam.EndPoint, curve.CurveParam.CenterPoint,
-                            curve.CurveParam.Direction == CommonEnums.eArc3PDirection.kCCW, bevel);
+                            curve.CurveParam.Direction == CommonEnums.EArc3PDirection.kCCW, bevel);
                         break;
                     case ArcTool arc:
                         RequireConnected(arc.ArcParam.StartPoint);
@@ -294,7 +294,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         }
 
                         UnitPoint start = cursor;
-                        bool ccw = direction == CommonEnums.eRotationDirection.CCW;
+                        bool ccw = direction == CommonEnums.ERotationDirection.CCW;
                         Arc((center * 2) - start, center, ccw, bevel);
                         Arc(start, center, ccw, bevel);
                         break;
@@ -323,7 +323,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
                 else if (shape is CurveTool curve)
                 {
-                    Arc(end, curve.CurveParam.CenterPoint, curve.CurveParam.Direction == CommonEnums.eArc3PDirection.kCCW, bevel);
+                    Arc(end, curve.CurveParam.CenterPoint, curve.CurveParam.Direction == CommonEnums.EArc3PDirection.kCCW, bevel);
                 }
                 else
                 {

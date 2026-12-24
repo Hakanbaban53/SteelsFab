@@ -36,7 +36,7 @@ namespace SteelsCAM.Tests
                 ApplicationSettingsFixture settings = new()
                 {
                     Width = 120,
-                    Units = CommonEnums.eMeasurementUnit.INCH,
+                    Units = CommonEnums.EMeasurementUnit.INCH,
                     MaterialId = 42,
                     Bevel = new BevelSetting { WorkDistance = .25 },
                     IsMute = true,
@@ -56,7 +56,7 @@ namespace SteelsCAM.Tests
                 Configuration profile = ConfigurationOverrides.Load(path, Configuration.CreateApplicationDefaults);
 
                 Assert.Equal(120, profile.SimulationSheet.Width);
-                Assert.Equal(CommonEnums.eMeasurementUnit.INCH, profile.SimulationMeasurementUnit);
+                Assert.Equal(CommonEnums.EMeasurementUnit.INCH, profile.SimulationMeasurementUnit);
                 Assert.Equal(.03937, profile.SimulationUnitScale);
                 Assert.Equal(42, profile.MaterialId);
                 Assert.Equal(.25, profile.BevelSetting.WorkDistance);
@@ -73,7 +73,7 @@ namespace SteelsCAM.Tests
         {
             [ProtoMember(28)] public double Width { get; set; }
             [ProtoMember(43)] public int MaterialId { get; set; }
-            [ProtoMember(58)] public CommonEnums.eMeasurementUnit Units { get; set; }
+            [ProtoMember(58)] public CommonEnums.EMeasurementUnit Units { get; set; }
             [ProtoMember(74, AsReference = true)] public BevelSetting? Bevel { get; set; }
             [ProtoMember(104)] public bool IsMute { get; set; }
             [ProtoMember(101)] public string? UnrelatedSetting { get; set; }
@@ -398,7 +398,7 @@ namespace SteelsCAM.Tests
         {
             UnitPoint start = new(1.9, 0);
             EssiSimulationMove move = new(start, start, new UnitPoint(0, 0), counterClockwise, default, 9);
-            DrawingMotion arc = new(move, 0, .5, new UnitPoint(18, -37), CommonEnums.eOperationMode.OpenShape);
+            DrawingMotion arc = new(move, 0, .5, new UnitPoint(18, -37), CommonEnums.EOperationMode.OpenShape);
 
             UnitPoint[] points = arc.Sample(1);
 

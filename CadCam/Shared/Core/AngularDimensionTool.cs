@@ -146,12 +146,12 @@ namespace SteelsCAM.CadCam.Shared.Core
                 IDrawObject? targetChildObject = null;
                 IDrawObject? targetChildObject2 = null;
                 IDrawObject? drawingObjectToMeasure = ShapeHelper.GetDrawingObjectToMeasure(AngularDimensionParameter.Step1point, objectList);
-                if (drawingObjectToMeasure != null && drawingObjectToMeasure.ObjectType != CommonEnums.eShape.Line)
+                if (drawingObjectToMeasure != null && drawingObjectToMeasure.ObjectType != CommonEnums.EShape.Line)
                 {
                     targetChildObject = ShapeHelper.GetChildDrawingObject(AngularDimensionParameter.Step1point, drawingObjectToMeasure);
                 }
                 IDrawObject? drawingObjectToMeasure2 = ShapeHelper.GetDrawingObjectToMeasure(AngularDimensionParameter.Step2point, objectList);
-                if (drawingObjectToMeasure2 != null && drawingObjectToMeasure2.ObjectType != CommonEnums.eShape.Line)
+                if (drawingObjectToMeasure2 != null && drawingObjectToMeasure2.ObjectType != CommonEnums.EShape.Line)
                 {
                     targetChildObject2 = ShapeHelper.GetChildDrawingObject(AngularDimensionParameter.Step2point, drawingObjectToMeasure2);
                 }

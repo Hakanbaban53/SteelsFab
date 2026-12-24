@@ -347,7 +347,7 @@ namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
             ArgumentNullException.ThrowIfNull(shapesToUpdate);
             foreach (IDrawObject item in shapesToUpdate)
             {
-                if (item.ObjectType == CommonEnums.eShape.Rectangle)
+                if (item.ObjectType == CommonEnums.EShape.Rectangle)
                 {
                     RectangleParameter rectangleParameter = (RectangleParameter)item.ShapeParam;
                     double double_ = ParameterHelper.IsValidValue(Xs) ? Xs : rectangleParameter.StartPoint.XWhole;

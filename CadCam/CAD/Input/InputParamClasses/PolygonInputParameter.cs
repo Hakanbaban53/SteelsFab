@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
             ArgumentNullException.ThrowIfNull(shapesToUpdate);
             foreach (IDrawObject item in shapesToUpdate)
             {
-                if (item.ObjectType == CommonEnums.eShape.Polygon)
+                if (item.ObjectType == CommonEnums.EShape.Polygon)
                 {
                     PolygonParameter polygonParameter = (PolygonParameter)item.ShapeParam;
                     double double_ = ParameterHelper.IsValidValue(Xs) ? Xs : polygonParameter.CenterPoint.XWhole;

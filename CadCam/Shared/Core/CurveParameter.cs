@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         private double mEndAngle;
 
         [ProtoMember(7)]
-        private CommonEnums.eArc3PDirection mDirection;
+        private CommonEnums.EArc3PDirection mDirection;
 
         [ProtoMember(8)]
         private UnitPoint m_p1 = UnitPoint.Empty;
@@ -91,7 +91,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         }
 
         [Browsable(false)]
-        public CommonEnums.eArc3PDirection Direction
+        public CommonEnums.EArc3PDirection Direction
         {
             get => mDirection;
             set
@@ -104,7 +104,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         [Browsable(false)]
         public override UnitPoint[] Points
         {
-            get => Direction != CommonEnums.eArc3PDirection.kCW
+            get => Direction != CommonEnums.EArc3PDirection.kCW
                     ? [StartPoint, CenterPoint, EndPoint]
                     : [EndPoint, CenterPoint, StartPoint];
             set
@@ -167,7 +167,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             EndAngle = endAngle;
         }
 
-        public CurveParameter(UnitPoint centerPoint, double radius, UnitPoint startPoint, UnitPoint endPoint, CommonEnums.eArc3PDirection dir)
+        public CurveParameter(UnitPoint centerPoint, double radius, UnitPoint startPoint, UnitPoint endPoint, CommonEnums.EArc3PDirection dir)
         {
             CenterPoint = centerPoint;
             Radius = radius;
@@ -195,7 +195,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             UpdateArcFrom3Points();
         }
 
-        private CurveParameter(UnitPoint centerPoint, double radius, UnitPoint startPoint, UnitPoint endPoint, double startAngle, double endAngle, CommonEnums.eArc3PDirection direction, bool isGenerated)
+        private CurveParameter(UnitPoint centerPoint, double radius, UnitPoint startPoint, UnitPoint endPoint, double startAngle, double endAngle, CommonEnums.EArc3PDirection direction, bool isGenerated)
         {
             mCenterPoint = centerPoint;
             mRadius = radius;
@@ -207,7 +207,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             IsGenerated = isGenerated;
         }
 
-        private CurveParameter(UnitPoint centerPoint, double radius, double startAngle, double endAngle, CommonEnums.eArc3PDirection direction)
+        private CurveParameter(UnitPoint centerPoint, double radius, double startAngle, double endAngle, CommonEnums.EArc3PDirection direction)
         {
             mCenterPoint = centerPoint;
             mRadius = radius;
@@ -281,7 +281,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public void SwapDirection()
         {
-            Direction = (Direction != CommonEnums.eArc3PDirection.kCCW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
+            Direction = (Direction != CommonEnums.EArc3PDirection.kCCW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
         }
 
         public override void AddOffset(UnitPoint offset)
@@ -301,22 +301,22 @@ namespace SteelsCAM.CadCam.Shared.Core
         public override void ChangeParameterOrder()
         {
             (EndPoint, StartPoint) = (StartPoint, EndPoint);
-            Direction = (Direction != CommonEnums.eArc3PDirection.kCCW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
+            Direction = (Direction != CommonEnums.EArc3PDirection.kCCW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
             (EpExtendedDistance, SpExtendedDistance) = (SpExtendedDistance, EpExtendedDistance);
         }
 
-        public static double GetSweep(double start, double end, CommonEnums.eArc3PDirection direction)
+        public static double GetSweep(double start, double end, CommonEnums.EArc3PDirection direction)
         {
             double num = 360.0;
             if (start == end)
             {
                 return num % 360.0;
             }
-            if (direction == CommonEnums.eArc3PDirection.kCCW)
+            if (direction == CommonEnums.EArc3PDirection.kCCW)
             {
                 num = (!(end >= start)) ? (360.0 - (start - end)) : (end - start);
             }
-            if (direction == CommonEnums.eArc3PDirection.kCW)
+            if (direction == CommonEnums.EArc3PDirection.kCW)
             {
                 num = (!(end >= start)) ? (0.0 - (start - end)) : (0.0 - (360.0 - (end - start)));
             }
@@ -343,23 +343,23 @@ namespace SteelsCAM.CadCam.Shared.Core
             return new CurveParameter(curve);
         }
 
-        public static CurveParameter NewCurve(UnitPoint centerPoint, double radius, double startAngle, double endAngle, CommonEnums.eArc3PDirection direction)
+        public static CurveParameter NewCurve(UnitPoint centerPoint, double radius, double startAngle, double endAngle, CommonEnums.EArc3PDirection direction)
         {
             return new CurveParameter(centerPoint, radius, startAngle, endAngle, direction);
         }
 
-        public static CurveParameter GetCurveParameter(UnitPoint centerPoint, double radius, double startAngle, double endAngle, CommonEnums.eArc3PDirection direction)
+        public static CurveParameter GetCurveParameter(UnitPoint centerPoint, double radius, double startAngle, double endAngle, CommonEnums.EArc3PDirection direction)
         {
             return NewCurve(centerPoint, radius, startAngle, endAngle, direction);
         }
 
-        public static ArcParameter GetArcParameter(UnitPoint C1, double R1, double startAngle, double endAngle, CommonEnums.eArc3PDirection direction)
+        public static ArcParameter GetArcParameter(UnitPoint C1, double R1, double startAngle, double endAngle, CommonEnums.EArc3PDirection direction)
         {
-            if (direction == CommonEnums.eArc3PDirection.kCW)
+            if (direction == CommonEnums.EArc3PDirection.kCW)
             {
                 CurveParameter curveParameter = new(C1, R1, startAngle, endAngle)
                 {
-                    Direction = CommonEnums.eArc3PDirection.kCW
+                    Direction = CommonEnums.EArc3PDirection.kCW
                 };
                 curveParameter.ChangeParameterOrder();
                 return new ArcParameter(C1, R1, curveParameter.StartAngle, curveParameter.EndAngle);
@@ -386,18 +386,18 @@ namespace SteelsCAM.CadCam.Shared.Core
             double num = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(m_p1, m_p3, 0.0));
             double num2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(m_p1, m_p2, 0.0));
             double num3 = num - num2;
-            CommonEnums.eArc3PDirection direction = CommonEnums.eArc3PDirection.kCCW;
+            CommonEnums.EArc3PDirection direction = CommonEnums.EArc3PDirection.kCCW;
             if (num3 is < 0.0 or > 180.0)
             {
-                direction = CommonEnums.eArc3PDirection.kCW;
+                direction = CommonEnums.EArc3PDirection.kCW;
             }
             if (num == 0.0)
             {
-                direction = (num3 < -180.0) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
+                direction = (num3 < -180.0) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
             }
             if (num == 90.0 && num3 < -180.0)
             {
-                direction = CommonEnums.eArc3PDirection.kCCW;
+                direction = CommonEnums.EArc3PDirection.kCCW;
             }
             Direction = direction;
         }

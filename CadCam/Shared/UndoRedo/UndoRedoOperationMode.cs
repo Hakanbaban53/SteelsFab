@@ -9,16 +9,16 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    internal class UndoRedoOperationMode(List<IDrawObject> list0, List<CommonEnums.eOperationMode> list1) : IUndoRedoBase
+    internal class UndoRedoOperationMode(List<IDrawObject> list0, List<CommonEnums.EOperationMode> list1) : IUndoRedoBase
     {
         [ProtoMember(1, AsReference = true)]
         private readonly List<IDrawObject> _DrawingObjects = list0;
 
         [ProtoMember(2)]
-        private readonly List<CommonEnums.eOperationMode> _OldOperationModes = list1;
+        private readonly List<CommonEnums.EOperationMode> _OldOperationModes = list1;
 
         [ProtoMember(3)]
-        private List<CommonEnums.eOperationMode>? _NewOperationModes;
+        private List<CommonEnums.EOperationMode>? _NewOperationModes;
 
         [ProtoMember(4)]
         private readonly List<ProductionRole>? oldProductionRoles;

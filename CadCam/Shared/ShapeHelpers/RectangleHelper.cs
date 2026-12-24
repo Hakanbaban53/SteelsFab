@@ -80,7 +80,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             ArgumentNullException.ThrowIfNull(list0);
             if (list0.Count > 0)
             {
-                List<IDrawObject> list = [.. list0.Where(idrawObject_0 => idrawObject_0.ObjectType is not CommonEnums.eShape.MText and not CommonEnums.eShape.Insert and not CommonEnums.eShape.Text and not CommonEnums.eShape.Dimension)];
+                List<IDrawObject> list = [.. list0.Where(idrawObject_0 => idrawObject_0.ObjectType is not CommonEnums.EShape.MText and not CommonEnums.EShape.Insert and not CommonEnums.EShape.Text and not CommonEnums.EShape.Dimension)];
                 if (list.Count == 0)
                 {
                     list = list0;
@@ -169,7 +169,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             ArgumentNullException.ThrowIfNull(list0);
             if (list0.Count > 0)
             {
-                List<IDrawObject> list = [.. list0.Where(idrawObject_0 => idrawObject_0.ObjectType is not CommonEnums.eShape.MText and not CommonEnums.eShape.Insert and not CommonEnums.eShape.Text and not CommonEnums.eShape.Dimension)];
+                List<IDrawObject> list = [.. list0.Where(idrawObject_0 => idrawObject_0.ObjectType is not CommonEnums.EShape.MText and not CommonEnums.EShape.Insert and not CommonEnums.EShape.Text and not CommonEnums.EShape.Dimension)];
                 if (list.Count == 0)
                 {
                     list = list0;

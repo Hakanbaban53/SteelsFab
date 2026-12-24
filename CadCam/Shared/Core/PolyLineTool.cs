@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.Shared.Core
     {
         public PolyLineParameter PolyLineParam => (PolyLineParameter)ShapeParam;
 
-        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.PolyLine;
+        public override CommonEnums.EShape ObjectType => CommonEnums.EShape.PolyLine;
 
         public override int MaxDrawingPoints => -1;
 
@@ -72,9 +72,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             return GetPolyLine(PolyLineParam);
         }
 
-        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        public override CommonEnums.EDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            return CommonEnums.eDrawObjectMouseDown.Continue;
+            return CommonEnums.EDrawObjectMouseDown.Continue;
         }
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle? strokeStyle, float strokeWidth)
@@ -258,7 +258,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
             list2.Add(list[num].EndPoint);
             PolyLineParameter shapeParam = new([.. list2]);
-            return ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, shapeParam);
+            return ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, shapeParam);
         }
 
         public override double Area()
@@ -328,14 +328,14 @@ namespace SteelsCAM.CadCam.Shared.Core
             UnitPoint[] array = points;
             foreach (UnitPoint unitPoint_ in array)
             {
-                LXDEntity lXDEntity = new(CommonEnums.eShape.Point);
+                LXDEntity lXDEntity = new(CommonEnums.EShape.Point);
                 lXDEntity.AddCordinate(unitPoint_);
                 ArgumentNullException.ThrowIfNull(list);
                 list.Add(lXDEntity);
             }
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
         {
             List<UnitPoint> list = [];
             for (int i = 0; i < PolyLineParam.PolylinePoints.Count - 1; i++)
@@ -370,7 +370,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
             for (int i = 1; i < unitPoint0.Length; i++)
             {
-                list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint0[i - 1], unitPoint0[i])));
+                list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint0[i - 1], unitPoint0[i])));
             }
             return list;
         }
@@ -382,7 +382,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             UnitPoint unitPoint = unitPoint0.First();
             if (bool0 && !p.IsEqual(unitPoint))
             {
-                lines.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p, unitPoint)));
+                lines.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p, unitPoint)));
             }
             return lines;
         }

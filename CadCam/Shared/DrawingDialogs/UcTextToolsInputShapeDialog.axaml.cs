@@ -66,7 +66,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
         {
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "uctexttoolsinputdialog");
-            ShapeType = CommonEnums.eShape.Text;
+            ShapeType = CommonEnums.EShape.Text;
             ListFonts = [];
             TextToolInputData = (TextToolInputDataParameter)baseInputParameterV20;
             if (string.IsNullOrEmpty(TextToolInputData.Text))

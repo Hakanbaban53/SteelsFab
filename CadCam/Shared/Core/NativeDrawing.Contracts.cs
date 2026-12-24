@@ -60,7 +60,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         public List<IDrawObject> mlstParentObjects = [];
 
         [ProtoMember(22)]
-        private CommonEnums.eShape _objectTypePresentingFor;
+        private CommonEnums.EShape _objectTypePresentingFor;
 
         [ProtoMember(24)]
         private string markingGroupId = string.Empty;
@@ -268,7 +268,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         protected UnitPoint mEndPoint = new(0.0, 0.0);
 
         [ProtoMember(5)]
-        private CommonEnums.eArc3PDirection mDirection = CommonEnums.eArc3PDirection.kCCW;
+        private CommonEnums.EArc3PDirection mDirection = CommonEnums.EArc3PDirection.kCCW;
 
         [ProtoMember(6)]
         private UnitPoint m_p1 = UnitPoint.Empty;
@@ -295,7 +295,7 @@ namespace SteelsCAM.CadCam.Shared.Core
     internal partial class Arc3Parameter : IShapeParameter
     {
         [ProtoMember(1)]
-        private readonly CommonEnums.eArc3Type mType;
+        private readonly CommonEnums.EArc3Type mType;
 
         [ProtoMember(2)]
         private UnitPoint mP1 = UnitPoint.Empty;
@@ -319,7 +319,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         private double mEndAngle;
 
         [ProtoMember(9)]
-        private CommonEnums.eArc3PDirection m_direction = CommonEnums.eArc3PDirection.kCCW;
+        private CommonEnums.EArc3PDirection m_direction = CommonEnums.EArc3PDirection.kCCW;
     }
 
     [ProtoContract(SkipConstructor = true)]

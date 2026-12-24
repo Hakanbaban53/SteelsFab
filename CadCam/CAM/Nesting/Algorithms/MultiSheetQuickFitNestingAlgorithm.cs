@@ -714,7 +714,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                             RectangleF boundingBox = shape.BoundingBox;
                             NestingHelper.MoveShapeToAbosoluteLocation(shape, rectangleF3.Left, rectangleF3.Bottom + (double_6 * 2.0));
                             List<CAMShapeTool> source = list_4;
-                            if (source.Any(camshapeTool_0 => ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), shape.CAMShapeParam.RequireClosedShapeOuterLayer()).IntersectionResult != CommonEnums.eIntersectionResult.NotIntersect))
+                            if (source.Any(camshapeTool_0 => ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), shape.CAMShapeParam.RequireClosedShapeOuterLayer()).IntersectionResult != CommonEnums.EIntersectionResult.NotIntersect))
                             {
                                 NestingHelper.MoveShapeToAbosoluteLocation(shape, boundingBox.Left, boundingBox.Top);
                             }
@@ -1061,11 +1061,11 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                     if (closeShapeTool0.Area() >= camshapeTool0.Area())
                     {
                         ShapeIntersectionResult shapeIntersectionResult = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionInHolesQuicklyExtended(closeShapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer());
-                        if (shapeIntersectionResult.IntersectionResult == CommonEnums.eIntersectionResult.IsInSide && flag)
+                        if (shapeIntersectionResult.IntersectionResult == CommonEnums.EIntersectionResult.IsInSide && flag)
                         {
                             break;
                         }
-                        while (shapeIntersectionResult.IntersectionResult != CommonEnums.eIntersectionResult.IsInSide)
+                        while (shapeIntersectionResult.IntersectionResult != CommonEnums.EIntersectionResult.IsInSide)
                         {
                             Method3();
                             double verticalDistance = shapeIntersectionResult.VerticalDistance;
@@ -1097,11 +1097,11 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                                 continue;
                             }
                             ShapeIntersectionResult shapeIntersectionResult2 = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer(), camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer());
-                            if (shapeIntersectionResult2.IntersectionResult == CommonEnums.eIntersectionResult.NotIntersect)
+                            if (shapeIntersectionResult2.IntersectionResult == CommonEnums.EIntersectionResult.NotIntersect)
                             {
                                 continue;
                             }
-                            while (shapeIntersectionResult2.IntersectionResult != CommonEnums.eIntersectionResult.NotIntersect)
+                            while (shapeIntersectionResult2.IntersectionResult != CommonEnums.EIntersectionResult.NotIntersect)
                             {
                                 Method3();
                                 NestingHelper.MoveShapeToResolveIntersection(camshapeTool0, shapeIntersectionResult2.VerticalDistance, double_9);
@@ -1178,13 +1178,13 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                     if (cAMShapeTool.CurrentLocation.IntersectsWith(camshapeTool_0.CurrentLocation))
                     {
                         ShapeIntersectionResult shapeIntersectionResult = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer(), camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer());
-                        if (shapeIntersectionResult.IntersectionResult != CommonEnums.eIntersectionResult.NotIntersect)
+                        if (shapeIntersectionResult.IntersectionResult != CommonEnums.EIntersectionResult.NotIntersect)
                         {
                             shapeIntersectionResult = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer(), camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer());
-                            while (shapeIntersectionResult.IntersectionResult != CommonEnums.eIntersectionResult.NotIntersect)
+                            while (shapeIntersectionResult.IntersectionResult != CommonEnums.EIntersectionResult.NotIntersect)
                             {
                                 Method3();
-                                if (shapeIntersectionResult.IntersectionResult == CommonEnums.eIntersectionResult.IsInSide)
+                                if (shapeIntersectionResult.IntersectionResult == CommonEnums.EIntersectionResult.IsInSide)
                                 {
                                     shapeIntersectionResult.VerticalDistance = camshapeTool_0.CurrentLocation.Height - (double_6 * 2.0);
                                 }
@@ -1240,7 +1240,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
             double num = cAMShapeTool.BoundingBox.Left;
             double num2 = Method34(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer());
             _ = Configuration.GetConfiguration().MeasurementUnit;
-            double num3 = 2.0 * ((Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394);
+            double num3 = 2.0 * ((Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 0.03 : 0.0394);
             while (num2 > num3)
             {
                 ArgumentNullException.ThrowIfNull(ilist0);
@@ -1252,11 +1252,11 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                         continue;
                     }
                     ShapeIntersectionResult shapeIntersectionResult = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer(), cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer());
-                    if (shapeIntersectionResult.IntersectionResult != CommonEnums.eIntersectionResult.NotIntersect)
+                    if (shapeIntersectionResult.IntersectionResult != CommonEnums.EIntersectionResult.NotIntersect)
                     {
-                        while (shapeIntersectionResult.IntersectionResult != CommonEnums.eIntersectionResult.NotIntersect)
+                        while (shapeIntersectionResult.IntersectionResult != CommonEnums.EIntersectionResult.NotIntersect)
                         {
-                            if (shapeIntersectionResult.IntersectionResult == CommonEnums.eIntersectionResult.IsInSide)
+                            if (shapeIntersectionResult.IntersectionResult == CommonEnums.EIntersectionResult.IsInSide)
                             {
                                 shapeIntersectionResult.VerticalDistance = cAMShapeTool.CurrentLocation.Height - (double_6 * 2.0);
                             }
@@ -1302,7 +1302,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
         private UnitPoint Method19(IList<CAMShapeTool> ilist_0, CAMShapeTool camshapeTool_0)
         {
             CAMShapeTool camshapeTool_1 = (CAMShapeTool)camshapeTool_0.Clone();
-            double num = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394;
+            double num = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 0.03 : 0.0394;
             double num2 = double_6 * 2.0;
             RectangleF boundingRectangleCached = RectangleHelper.GetBoundingRectangleCached(ilist_0.ToList());
             boundingRectangleCached.Inflate(num2 * 2.0, num2 * 2.0);
@@ -1780,7 +1780,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                             Method3();
                             CAMShapeTool cAMShapeTool3 = list_11[k];
                             ShapeIntersectionResult shapeIntersectionResult = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(cAMShapeTool3.CAMShapeParam.RequireClosedShapeOuterLayer(), closeShapeTool);
-                            if (shapeIntersectionResult.IntersectionResult != CommonEnums.eIntersectionResult.NotIntersect)
+                            if (shapeIntersectionResult.IntersectionResult != CommonEnums.EIntersectionResult.NotIntersect)
                             {
                                 flag = false;
                                 break;
@@ -3081,14 +3081,14 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                     continue;
                 }
                 ShapeIntersectionResult shapeIntersectionResult = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer(), camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer());
-                if (shapeIntersectionResult.IntersectionResult == CommonEnums.eIntersectionResult.NotIntersect)
+                if (shapeIntersectionResult.IntersectionResult == CommonEnums.EIntersectionResult.NotIntersect)
                 {
                     continue;
                 }
-                while (shapeIntersectionResult.IntersectionResult != CommonEnums.eIntersectionResult.NotIntersect)
+                while (shapeIntersectionResult.IntersectionResult != CommonEnums.EIntersectionResult.NotIntersect)
                 {
                     Method3();
-                    if (shapeIntersectionResult.IntersectionResult == CommonEnums.eIntersectionResult.IsInSide)
+                    if (shapeIntersectionResult.IntersectionResult == CommonEnums.EIntersectionResult.IsInSide)
                     {
                         shapeIntersectionResult.VerticalDistance = camshapeTool_0.CurrentLocation.Height - (double_6 * 2.0);
                     }
@@ -3129,11 +3129,11 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                     if (cAMShapeTool.CurrentLocation.IntersectsWith(camshapeTool_0.CurrentLocation))
                     {
                         ShapeIntersectionResult shapeIntersectionResult = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer(), camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer());
-                        if (shapeIntersectionResult.IntersectionResult != CommonEnums.eIntersectionResult.NotIntersect)
+                        if (shapeIntersectionResult.IntersectionResult != CommonEnums.EIntersectionResult.NotIntersect)
                         {
-                            while (shapeIntersectionResult.IntersectionResult != CommonEnums.eIntersectionResult.NotIntersect)
+                            while (shapeIntersectionResult.IntersectionResult != CommonEnums.EIntersectionResult.NotIntersect)
                             {
-                                if (shapeIntersectionResult.IntersectionResult == CommonEnums.eIntersectionResult.IsInSide)
+                                if (shapeIntersectionResult.IntersectionResult == CommonEnums.EIntersectionResult.IsInSide)
                                 {
                                     shapeIntersectionResult.VerticalDistance = camshapeTool_0.CurrentLocation.Height - (double_6 * 2.0);
                                 }

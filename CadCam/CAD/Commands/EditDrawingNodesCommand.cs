@@ -24,7 +24,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             public required IDrawObject DrawingObject { get; init; }
             public required IShapeParameter OriginalParameter { get; init; }
             public required CommonEnums.DrawingObjectPointType PointType { get; init; }
-            public CommonEnums.eShape ShapeType => DrawingObject.ObjectType;
+            public CommonEnums.EShape ShapeType => DrawingObject.ObjectType;
         }
 
         private NodeEdit? singleEdit;
@@ -116,7 +116,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 return;
             }
 
-            if (drawing.ObjectType == CommonEnums.eShape.JoinTool)
+            if (drawing.ObjectType == CommonEnums.EShape.JoinTool)
             {
                 if (drawing.ShapeParam is not JointToolParameter joint || FindJoinedEdit(joint.DrawingObjects) is not { } selected)
                 {
@@ -130,7 +130,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             }
 
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
-            setInputControl(drawing.ObjectType, CommonEnums.eCommandType.EditNode, CurrentCommandStatusExtended);
+            setInputControl(drawing.ObjectType, CommonEnums.ECommandType.EditNode, CurrentCommandStatusExtended);
             if (getInputControl() is { } control)
             {
                 inputControl = control;
@@ -153,22 +153,22 @@ namespace SteelsCAM.CadCam.CAD.Commands
         {
             switch (node.DrawingObject)
             {
-                case { ObjectType: CommonEnums.eShape.Point }:
+                case { ObjectType: CommonEnums.EShape.Point }:
                     CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                     break;
-                case { ObjectType: CommonEnums.eShape.Spline }:
+                case { ObjectType: CommonEnums.EShape.Spline }:
                     CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
                     control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, node.OriginalPoint, node.DrawingObject);
                     CreateGuideLine(node.OriginalPoint);
                     break;
-                case { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line }:
+                case { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter line }:
                     {
                         CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
                         control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, (node.PointIndex == 0) ? line.EndPoint : line.StartPoint, node.DrawingObject);
                         CreateGuideLine(node.DrawingObject.ShapeParam.Points[node.PointIndex]);
                         break;
                     }
-                case { ObjectType: CommonEnums.eShape.Circle, ShapeParam: CircleParameter circle }:
+                case { ObjectType: CommonEnums.EShape.Circle, ShapeParam: CircleParameter circle }:
                     {
                         UnitPoint centerPoint = circle.CenterPoint;
                         CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
@@ -176,7 +176,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                         CreateGuideLine(centerPoint);
                         break;
                     }
-                case { ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter arc }:
+                case { ObjectType: CommonEnums.EShape.Arc, ShapeParam: ArcParameter arc }:
                     {
                         UnitPoint centerPoint = arc.CenterPoint;
                         switch (node.PointIndex)
@@ -197,7 +197,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                         CreateGuideLine(centerPoint);
                         break;
                     }
-                case { ObjectType: CommonEnums.eShape.Rectangle, ShapeParam: RectangleParameter rectangle }:
+                case { ObjectType: CommonEnums.EShape.Rectangle, ShapeParam: RectangleParameter rectangle }:
                     {
                         UnitPoint mousePoint = UnitPoint.Empty;
                         switch (node.PointIndex)
@@ -222,19 +222,19 @@ namespace SteelsCAM.CadCam.CAD.Commands
                         control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, mousePoint, node.DrawingObject);
                         break;
                     }
-                case { ObjectType: CommonEnums.eShape.Ellipse, ShapeParam: EllipseParameter ellipse }:
+                case { ObjectType: CommonEnums.EShape.Ellipse, ShapeParam: EllipseParameter ellipse }:
                     {
                         UnitPoint centerPoint = ellipse.CenterPoint;
                         CurrentCommandStatusExtended = node.PointIndex == 2 ? CommandEnums.CommandStatusExtended.Step3 : CommandEnums.CommandStatusExtended.Step2;
                         control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, node.DrawingObject);
                         break;
                     }
-                case { ObjectType: CommonEnums.eShape.PolyLine }:
+                case { ObjectType: CommonEnums.EShape.PolyLine }:
                     CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
                     control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, node.OriginalPoint, node.DrawingObject);
                     CreateGuideLine(node.OriginalPoint);
                     break;
-                case { ObjectType: CommonEnums.eShape.Polygon, ShapeParam: PolygonParameter polygon }:
+                case { ObjectType: CommonEnums.EShape.Polygon, ShapeParam: PolygonParameter polygon }:
                     {
                         UnitPoint centerPoint = polygon.CenterPoint;
                         CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
@@ -242,7 +242,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                         CreateGuideLine(centerPoint);
                         break;
                     }
-                case { ObjectType: CommonEnums.eShape.Arc3, ShapeParam: Arc3Parameter arc3 }:
+                case { ObjectType: CommonEnums.EShape.Arc3, ShapeParam: Arc3Parameter arc3 }:
                     {
                         UnitPoint centerPoint = arc3.CenterPoint;
                         if (arc3.IsArc2())
@@ -297,22 +297,22 @@ namespace SteelsCAM.CadCam.CAD.Commands
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
             switch (node.DrawingObject)
             {
-                case { ObjectType: CommonEnums.eShape.Spline }:
+                case { ObjectType: CommonEnums.EShape.Spline }:
                     control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, node.OriginalPoint, node.DrawingObject);
                     CreateGuideLine(node.OriginalPoint);
                     break;
-                case { ObjectType: CommonEnums.eShape.Line }:
+                case { ObjectType: CommonEnums.EShape.Line }:
                     control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, node.OriginalPoint, node.DrawingObject);
                     CreateGuideLine(node.OriginalPoint);
                     break;
-                case { ObjectType: CommonEnums.eShape.Circle, ShapeParam: CircleParameter circle }:
+                case { ObjectType: CommonEnums.EShape.Circle, ShapeParam: CircleParameter circle }:
                     {
                         UnitPoint centerPoint = circle.CenterPoint;
                         control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, node.DrawingObject);
                         CreateGuideLine(centerPoint);
                         break;
                     }
-                case { ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter arc }:
+                case { ObjectType: CommonEnums.EShape.Arc, ShapeParam: ArcParameter arc }:
                     {
                         UnitPoint centerPoint = arc.CenterPoint;
                         switch (node.PointIndex)
@@ -331,27 +331,27 @@ namespace SteelsCAM.CadCam.CAD.Commands
                         }
                         break;
                     }
-                case { ObjectType: CommonEnums.eShape.Rectangle }:
+                case { ObjectType: CommonEnums.EShape.Rectangle }:
                     control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, node.OriginalPoint, node.DrawingObject);
                     break;
-                case { ObjectType: CommonEnums.eShape.Ellipse, ShapeParam: EllipseParameter ellipse }:
+                case { ObjectType: CommonEnums.EShape.Ellipse, ShapeParam: EllipseParameter ellipse }:
                     {
                         UnitPoint centerPoint = ellipse.CenterPoint;
                         control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, node.DrawingObject);
                         break;
                     }
-                case { ObjectType: CommonEnums.eShape.PolyLine }:
+                case { ObjectType: CommonEnums.EShape.PolyLine }:
                     control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, node.OriginalPoint, node.DrawingObject);
                     CreateGuideLine(node.OriginalPoint);
                     break;
-                case { ObjectType: CommonEnums.eShape.Polygon, ShapeParam: PolygonParameter polygon }:
+                case { ObjectType: CommonEnums.EShape.Polygon, ShapeParam: PolygonParameter polygon }:
                     {
                         UnitPoint centerPoint = polygon.CenterPoint;
                         control.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, node.DrawingObject);
                         CreateGuideLine(centerPoint);
                         break;
                     }
-                case { ObjectType: CommonEnums.eShape.Arc3, ShapeParam: Arc3Parameter arc3 }:
+                case { ObjectType: CommonEnums.EShape.Arc3, ShapeParam: Arc3Parameter arc3 }:
                     {
                         UnitPoint centerPoint = arc3.CenterPoint;
                         if (arc3.IsArc2())
@@ -506,7 +506,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
         {
             IDrawObject drawing = node.DrawingObject;
             if (node.PointType != CommonEnums.DrawingObjectPointType.MidPoint
-                && drawing is { ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter arc })
+                && drawing is { ObjectType: CommonEnums.EShape.Arc, ShapeParam: ArcParameter arc })
             {
                 drawing.ShapeParam = GetUpdatedArcParameter(node.PointType, point, arc);
             }
@@ -630,9 +630,9 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 : CommonEnums.DrawingObjectPointType.MidPoint;
         }
 
-        private static bool IsArc(CommonEnums.eShape shape)
+        private static bool IsArc(CommonEnums.EShape shape)
         {
-            return shape is CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3;
+            return shape is CommonEnums.EShape.Arc or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3;
         }
 
         private static ArcParameter GetUpdatedArcParameter(CommonEnums.DrawingObjectPointType pointToUpdate, UnitPoint newPoint, ArcParameter arcParameter)
@@ -654,7 +654,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 default:
                     break;
             }
-            Arc3Parameter arc = new(CommonEnums.eArc3Type.kArc3P132, start, newPoint, end)
+            Arc3Parameter arc = new(CommonEnums.EArc3Type.kArc3P132, start, newPoint, end)
             {
                 Direction = arcParameter.Direction
             };

@@ -19,7 +19,7 @@ namespace SteelsCAM.CadCam.Shared.Core
     {
         public Arc3Parameter Arc3Param => (Arc3Parameter)ShapeParam;
 
-        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Arc3;
+        public override CommonEnums.EShape ObjectType => CommonEnums.EShape.Arc3;
 
         public override int MaxDrawingPoints => 4;
 
@@ -40,9 +40,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             return GetArc(Arc3Param);
         }
 
-        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        public override CommonEnums.EDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            return PointToDraw < 3 ? CommonEnums.eDrawObjectMouseDown.Continue : CommonEnums.eDrawObjectMouseDown.DoneRepeatNew;
+            return PointToDraw < 3 ? CommonEnums.EDrawObjectMouseDown.Continue : CommonEnums.EDrawObjectMouseDown.DoneRepeatNew;
         }
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle? strokeStyle, float strokeWidth)
@@ -216,7 +216,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             list.Add(item);
             if (num <= 1.0)
             {
-                if (Arc3Param.Direction == CommonEnums.eArc3PDirection.kCW)
+                if (Arc3Param.Direction == CommonEnums.EArc3PDirection.kCW)
                 {
                     list.Reverse();
                 }
@@ -238,7 +238,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
             list2.Insert(0, list.First());
             list2.Add(list.Last());
-            if (Arc3Param.Direction == CommonEnums.eArc3PDirection.kCW)
+            if (Arc3Param.Direction == CommonEnums.EArc3PDirection.kCW)
             {
                 list2.Reverse();
             }
@@ -303,7 +303,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
             list2.Insert(0, list.First());
             list2.Add(list.Last());
-            if (Arc3Param.Direction == CommonEnums.eArc3PDirection.kCW)
+            if (Arc3Param.Direction == CommonEnums.EArc3PDirection.kCW)
             {
                 list2.Reverse();
             }
@@ -335,12 +335,12 @@ namespace SteelsCAM.CadCam.Shared.Core
                     arc3Parameter = new Arc3Parameter(Arc3Param.Arc3Type, arcParameter.StartPoint, arcParameter.ArcCenter, arcParameter.EndPoint);
                 }
             }
-            return !(arc3Parameter.Radius < 1.0) ? ShapeFactory.CreateShape(CommonEnums.eShape.Arc3, arc3Parameter) : null;
+            return !(arc3Parameter.Radius < 1.0) ? ShapeFactory.CreateShape(CommonEnums.EShape.Arc3, arc3Parameter) : null;
         }
 
         internal override Entity GetDXFEntity()
         {
-            return Arc3Param.Direction == CommonEnums.eArc3PDirection.kCCW
+            return Arc3Param.Direction == CommonEnums.EArc3PDirection.kCCW
                 ? new DXFLibrary.Arc(Arc3Param.CenterPoint.XWhole, Arc3Param.CenterPoint.YWhole, Arc3Param.Radius, Arc3Param.StartAngle, Arc3Param.EndAngle, "0", OperationMode.ToColorCode())
                 : new DXFLibrary.Arc(Arc3Param.CenterPoint.XWhole, Arc3Param.CenterPoint.YWhole, Arc3Param.Radius, Arc3Param.EndAngle, Arc3Param.StartAngle, "0", OperationMode.ToColorCode());
         }
@@ -351,7 +351,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             sr.WriteGcodeLine("G03 X" + Convert.ToDouble(Arc3Param.P3.X) + " Y" + Convert.ToSingle(Arc3Param.P3.Y) + " I" + Convert.ToSingle(Arc3Param.CenterPoint.X) + " J" + Convert.ToSingle(Arc3Param.CenterPoint.Y));
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
         {
             double angle = (Arc3Param.StartAngle + Arc3Param.EndAngle) / 2.0;
             return Arc3Param.AnglePoint(angle);
@@ -365,7 +365,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public override EntityObject GetNetDXFEntity()
         {
-            if (Arc3Param.Direction != CommonEnums.eArc3PDirection.kCW)
+            if (Arc3Param.Direction != CommonEnums.EArc3PDirection.kCW)
             {
                 netDxf.Entities.Arc arc = new(new Vector2(Arc3Param.CenterPoint.XWhole, Arc3Param.CenterPoint.YWhole), Arc3Param.Radius, Arc3Param.StartAngle, Arc3Param.EndAngle)
                 {

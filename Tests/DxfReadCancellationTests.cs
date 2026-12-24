@@ -86,7 +86,7 @@ namespace SteelsCAM.Tests
             {
                 string path = Path.Combine(temporary.FullName, "unitless.dxf");
                 File.WriteAllText(path, "0\nSECTION\n2\nENTITIES\n0\nLINE\n8\nPlates\n10\n0\n20\n0\n11\n5\n21\n5\n0\nENDSEC\n0\nEOF\n");
-                DXFImportExportExtended importer = new(CommonEnums.eMeasurementUnit.MM) { CancellationToken_0 = cancellation.Token };
+                DXFImportExportExtended importer = new(CommonEnums.EMeasurementUnit.MM) { CancellationToken_0 = cancellation.Token };
 
                 List<IDrawObject> result = importer.Open(path, reportInvalidFormat: false, (bounds, units) =>
                 {

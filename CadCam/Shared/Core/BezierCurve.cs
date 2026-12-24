@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public override bool IsCloseShape => false;
 
-        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.BezierCurve;
+        public override CommonEnums.EShape ObjectType => CommonEnums.EShape.BezierCurve;
 
         public override int MaxDrawingPoints => 5;
 
@@ -47,9 +47,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             return GetBezierCurve(BezierCurveParam);
         }
 
-        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        public override CommonEnums.EDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            return PointToDraw < 4 ? CommonEnums.eDrawObjectMouseDown.Continue : CommonEnums.eDrawObjectMouseDown.Done;
+            return PointToDraw < 4 ? CommonEnums.EDrawObjectMouseDown.Continue : CommonEnums.EDrawObjectMouseDown.Done;
         }
 
         public override string GetInfoAsString()
@@ -128,7 +128,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             return isAllPoints ? BezierCurveParam.Points : GeometryMath.SampleBezier(BezierCurveParam.Points);
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
         {
             UnitPoint[] points = GetPolylinePoints(isAllPoints: false);
             if (points.Length == 0)

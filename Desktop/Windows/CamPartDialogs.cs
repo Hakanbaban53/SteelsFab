@@ -61,7 +61,7 @@ namespace SteelsCAM.Desktop
             }
             if (prepare != null)
             {
-                method_316(CommonEnums.eApplicationMode.CAM);
+                method_316(CommonEnums.EApplicationMode.CAM);
             }
 
             await ShowAddPart(parts).ConfigureAwait(true);
@@ -102,7 +102,7 @@ namespace SteelsCAM.Desktop
 
             try
             {
-                Configuration.CommitJobSettings(CommonEnums.eApplicationMode.CAM, parts.JobSettings);
+                Configuration.CommitJobSettings(CommonEnums.EApplicationMode.CAM, parts.JobSettings);
             }
             catch (Exception error) when (Configuration.IsSettingsStorageException(error) || error is ArgumentException)
             {
@@ -118,7 +118,7 @@ namespace SteelsCAM.Desktop
             CommonCutLeadPatternSelectionHelper.ClearCommonCutPattern();
             camCanvas.IsAddPart = false;
             camCanvas.ResetJobDrawing();
-            camCanvas.ObjConfiguration = Configuration.GetConfigurationByApplicationMode(CommonEnums.eApplicationMode.CAM);
+            camCanvas.ObjConfiguration = Configuration.GetConfigurationByApplicationMode(CommonEnums.EApplicationMode.CAM);
             StockManager.SelectedSheetInfo = parts.JobStock;
             method_100();
             FileManager.DeleteFiles(ApplicationPaths.MultiSheetDirectory);
@@ -133,7 +133,7 @@ namespace SteelsCAM.Desktop
             method_11();
             UpdateDocumentTitle();
             topTools.txtMicroJointLenght.Text = Math.Round(camCanvas.ConfigurationSettings.MicroJointLength,
-                camCanvas.ConfigurationSettings.MeasurementUnit == CommonEnums.eMeasurementUnit.MM ? 2 : 3).ToString();
+                camCanvas.ConfigurationSettings.MeasurementUnit == CommonEnums.EMeasurementUnit.MM ? 2 : 3).ToString();
             return true;
         }
 
@@ -161,7 +161,7 @@ namespace SteelsCAM.Desktop
 
             if (OwnerWindow != null)
             {
-                return SaveCamWorkspace(CommonEnums.eApplicationMode.CAM, closing: true);
+                return SaveCamWorkspace(CommonEnums.EApplicationMode.CAM, closing: true);
             }
 
             string name = Path.GetFileNameWithoutExtension(camCanvas.FileName);
@@ -197,7 +197,7 @@ namespace SteelsCAM.Desktop
                 return;
             }
 
-            CommonEnums.eApplicationMode mode = CurrentAppMode;
+            CommonEnums.EApplicationMode mode = CurrentAppMode;
             IInputElement previousFocus = topLevel.FocusManager?.GetFocusedElement();
             string title = CommonFunction.GetUIMessage("OPEN_NESTING_CAPTION");
             CommonEnums.FileExtension[] extensions =

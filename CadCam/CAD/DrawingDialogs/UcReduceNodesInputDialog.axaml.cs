@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.CAD.DrawingDialogs
 
         private void ReduceNodes_Loaded(object sender, RoutedEventArgs e)
         {
-            usesInches = Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.INCH;
+            usesInches = Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.INCH;
             tbMeasurementUnit.Text = usesInches ? "in" : "mm";
             SetPropertyNameAndDescription(nameof(tbTolerance));
             FocusControl(txtTolerance);

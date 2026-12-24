@@ -183,7 +183,7 @@ namespace SteelsCAM.Tests
             UnitPoint point = default;
 
             _ = Assert.Throws<ArgumentNullException>(() =>
-                helper.HandleMouseDownForMoveCAMShapesExtended(null!, ref point, CommonEnums.eCommandType.Move));
+                helper.HandleMouseDownForMoveCAMShapesExtended(null!, ref point, CommonEnums.ECommandType.Move));
         }
 
         /// <summary>Rejects missing configuration before preparing an inner lead.</summary>
@@ -275,7 +275,7 @@ namespace SteelsCAM.Tests
         public void GetSplittedTransitCloseShapesPreservesNullListBehavior()
         {
             Assert.Null(CAxisHelper.GetSplittedTransitCloseShapesAccordingToCAxis(
-                null, null!, CommonEnums.eRotationDirection.CW, false, false));
+                null, null!, CommonEnums.ERotationDirection.CW, false, false));
         }
 
         /// <summary>Rejects a missing canvas before applying sheet margin positioning.</summary>
@@ -425,7 +425,7 @@ namespace SteelsCAM.Tests
             bool isReversed = false;
 
             _ = Assert.Throws<ArgumentNullException>(() =>
-                CAxisHelper.CalculateCAxis(null!, BevelCuttingType.Side, false, CommonEnums.eRotationDirection.CW, ref isReversed));
+                CAxisHelper.CalculateCAxis(null!, BevelCuttingType.Side, false, CommonEnums.ERotationDirection.CW, ref isReversed));
             _ = Assert.Throws<ArgumentNullException>(() =>
                 CAxisHelper.CalculateCAxisForEdges(null!, BevelCuttingType.Side, false, ref isReversed));
 
@@ -446,9 +446,9 @@ namespace SteelsCAM.Tests
         public void CAxisSplitValidatesShapeOnlyWhenProcessingEdges()
         {
             Assert.Null(CAxisHelper.GetSplittedCloseShapesAccordingToCAxis(
-                [], null!, BevelCuttingType.Side, false, CommonEnums.eRotationDirection.CW));
+                [], null!, BevelCuttingType.Side, false, CommonEnums.ERotationDirection.CW));
             _ = Assert.Throws<ArgumentNullException>(() => CAxisHelper.GetSplittedCloseShapesAccordingToCAxis(
-                [null!], null!, BevelCuttingType.Side, false, CommonEnums.eRotationDirection.CW));
+                [null!], null!, BevelCuttingType.Side, false, CommonEnums.ERotationDirection.CW));
         }
 
         /// <summary>Preserves the empty click-order no-op while validating objects for active orders.</summary>
@@ -519,7 +519,7 @@ namespace SteelsCAM.Tests
                 toolPath.RotateLeadPoints(null!, null!, 0, default, false));
             Assert.Equal("wpfcamCanvas0", rotateError.ParamName);
             _ = Assert.Throws<ArgumentNullException>(() =>
-                toolPath.MirrorLeadPoints(null!, CommonEnums.eFlipType.XFlip, null!));
+                toolPath.MirrorLeadPoints(null!, CommonEnums.EFlipType.XFlip, null!));
         }
     }
 }

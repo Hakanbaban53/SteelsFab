@@ -433,7 +433,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                     if (!drawObject.ShapeParam.IsGenerated)
                     {
                         CompareShapeDataBase compareShapeDataBase;
-                        if (drawObject.ObjectType == CommonEnums.eShape.Line)
+                        if (drawObject.ObjectType == CommonEnums.EShape.Line)
                         {
                             LineParameter lineParameter = (LineParameter)drawObject.ShapeParam;
                             double double_ = LineHelper.LineAngle(closeShapeTool_0.CenterOfGravityPoint, lineParameter.Points[0]);
@@ -441,7 +441,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                             list_0.Add(compareLineData);
                             compareShapeDataBase = compareLineData;
                         }
-                        else if (drawObject.ObjectType == CommonEnums.eShape.Arc)
+                        else if (drawObject.ObjectType == CommonEnums.EShape.Arc)
                         {
                             ArcTool arcTool = (ArcTool)drawObject;
                             double double_2 = LineHelper.LineAngle(closeShapeTool_0.CenterOfGravityPoint, arcTool.ArcParam.Points[0]);
@@ -449,14 +449,14 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                             list_1.Add(compareCurveData);
                             compareShapeDataBase = compareCurveData;
                         }
-                        else if (drawObject.ObjectType == CommonEnums.eShape.Curve)
+                        else if (drawObject.ObjectType == CommonEnums.EShape.Curve)
                         {
                             CurveTool curveTool = (CurveTool)drawObject;
                             CompareCurveData compareCurveData2 = new(drawObject, num, curveTool.CurveParam.Radius, ArcHelper.GetCurveLenght(curveTool.CurveParam), curveTool.CurveParam.StartAngle);
                             list_1.Add(compareCurveData2);
                             compareShapeDataBase = compareCurveData2;
                         }
-                        else if (drawObject.ObjectType == CommonEnums.eShape.Circle)
+                        else if (drawObject.ObjectType == CommonEnums.EShape.Circle)
                         {
                             CompareCircleData compareCircleData = new(drawObject, num, ((CircleParameter)drawObject.ShapeParam).Radius);
                             list_2.Add(compareCircleData);
@@ -464,7 +464,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                         }
                         else
                         {
-                            if (drawObject.ObjectType != CommonEnums.eShape.Ellipse)
+                            if (drawObject.ObjectType != CommonEnums.EShape.Ellipse)
                             {
                                 break;
                             }

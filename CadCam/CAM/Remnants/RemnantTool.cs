@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam.CAM.Remnants
 
         public override bool IsCloseShape => false;
 
-        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Remnant;
+        public override CommonEnums.EShape ObjectType => CommonEnums.EShape.Remnant;
 
         public override int MaxDrawingPoints => -1;
 
@@ -56,7 +56,7 @@ namespace SteelsCAM.CadCam.CAM.Remnants
             return remnantTool;
         }
 
-        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        public override CommonEnums.EDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
             return RemnantParam.Remnant.GetMouseDownDrawingStatus();
         }
@@ -139,7 +139,7 @@ namespace SteelsCAM.CadCam.CAM.Remnants
             return GetPolylinePoints(isAllPoints: false);
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
         {
             return RemnantParam.Remnant.GetNearestPointOnShape(referencePoint, type);
         }
@@ -150,15 +150,15 @@ namespace SteelsCAM.CadCam.CAM.Remnants
             {
                 IsSelected = false;
                 RemnantParam.Remnant.PolyLineParam.PolylinePoints.RemoveAt(RemnantParam.Remnant.PolyLineParam.PolylinePoints.Count - 1);
-                CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(RemnantParam.Remnant.PolyLineParam.PolylinePoints);
-                if (direction == CommonEnums.eArc3PDirection.kCCW)
+                CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(RemnantParam.Remnant.PolyLineParam.PolylinePoints);
+                if (direction == CommonEnums.EArc3PDirection.kCCW)
                 {
                     RemnantParam.Remnant.PolyLineParam.PolylinePoints.Reverse();
                 }
             }
         }
 
-        public override CommonEnums.eDrawObjectMouseDown OnMouseDown(ICanvas canvas, UnitPoint point)
+        public override CommonEnums.EDrawObjectMouseDown OnMouseDown(ICanvas canvas, UnitPoint point)
         {
             ArgumentNullException.ThrowIfNull(canvas);
             CamCanvas wPFCamCanvas = (CamCanvas)canvas;

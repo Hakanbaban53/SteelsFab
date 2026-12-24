@@ -103,7 +103,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         list5.Insert(0, list4[num3]);
                     }
                     num3 = ShapeHelper.GetPreviousIndex(num, list4.Count);
-                    if (list4[num3].OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint)
+                    if (list4[num3].OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint)
                     {
                         flag = false;
                     }
@@ -119,7 +119,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         list5.Add(list4[num3]);
                     }
                     num3 = ShapeHelper.GetNextIndex(num, list4.Count);
-                    if (list4[num3].OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint)
+                    if (list4[num3].OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint)
                     {
                         flag = false;
                     }
@@ -130,7 +130,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     if (nextIndex != -1)
                     {
                         IDrawObject drawObject2 = list4[nextIndex];
-                        if (drawObject2.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint)
+                        if (drawObject2.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint)
                         {
                             list5.Add(drawObject2);
                         }

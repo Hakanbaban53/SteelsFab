@@ -24,15 +24,15 @@ namespace SteelsCAM.CadCam.Shared.Rendering
         public static void DrawArc(CanvasRenderTarget target, IBrush brush, IDashStyle? style, float width, UnitPoint start, UnitPoint end,
             float radius, float sweep)
         {
-            DrawArcByDirection(target, brush, style, width, start, end, radius, sweep, CommonEnums.eArc3PDirection.kCCW);
+            DrawArcByDirection(target, brush, style, width, start, end, radius, sweep, CommonEnums.EArc3PDirection.kCCW);
         }
 
         public static void DrawArcByDirection(CanvasRenderTarget target, IBrush brush, IDashStyle? style, float width, UnitPoint start,
-            UnitPoint end, float radius, float sweep, CommonEnums.eArc3PDirection direction)
+            UnitPoint end, float radius, float sweep, CommonEnums.EArc3PDirection direction)
         {
             ArgumentNullException.ThrowIfNull(target);
             CanvasContour contour = new(ToContourPoint(end),
-                [new Segment(ToContourPoint(start), radius, Math.Abs(sweep) > 180, direction == CommonEnums.eArc3PDirection.kCCW)]);
+                [new Segment(ToContourPoint(start), radius, Math.Abs(sweep) > 180, direction == CommonEnums.EArc3PDirection.kCCW)]);
             DrawStroke(target, brush, style, width, contour.CreateGeometry());
         }
 
@@ -52,12 +52,12 @@ namespace SteelsCAM.CadCam.Shared.Rendering
         }
 
         public static void DrawEllipticalArc(CanvasRenderTarget target, IBrush brush, IDashStyle? style, float width, UnitPoint center,
-            UnitPoint start, UnitPoint end, float radiusX, float radiusY, float angle, float sweepRadians, CommonEnums.eArc3PDirection direction)
+            UnitPoint start, UnitPoint end, float radiusX, float radiusY, float angle, float sweepRadians, CommonEnums.EArc3PDirection direction)
         {
             ArgumentNullException.ThrowIfNull(target);
             CanvasContour contour = new(ToContourPoint(end),
                 [new Segment(ToContourPoint(start), radiusX, Math.Abs(sweepRadians * (180 / Math.PI)) > 180,
-                    direction == CommonEnums.eArc3PDirection.kCCW, radiusY)],
+                    direction == CommonEnums.EArc3PDirection.kCCW, radiusY)],
                 transform: EllipseRotation(ToContourPoint(center), angle));
             DrawStroke(target, brush, style, width, contour.CreateGeometry());
         }
@@ -83,14 +83,14 @@ namespace SteelsCAM.CadCam.Shared.Rendering
                 context => context.DrawGeometry(null, pen, geometry), EdgeMode.Antialias);
         }
 
-        internal static void DrawTrackingPath(CanvasRenderTarget target, Geometry? geometry, CommonEnums.eDrawingColorType colorType)
+        internal static void DrawTrackingPath(CanvasRenderTarget target, Geometry? geometry, CommonEnums.EDrawingColorType colorType)
         {
             if (geometry == null)
             {
                 return;
             }
             DisplayColors colors = target.DisplayBrush.DisplayColor;
-            bool crossHair = colorType == CommonEnums.eDrawingColorType.CrossHairLinesColor;
+            bool crossHair = colorType == CommonEnums.EDrawingColorType.CrossHairLinesColor;
             IBrush brush = colors.GetBrush(crossHair ? colors.CrossHairLinesColor : colors.TrackLineColor);
             DrawStroke(target, brush, crossHair ? null : DashStyle.Dash, target.StrokeWidth, geometry);
         }

@@ -137,7 +137,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 return;
             }
-            CommonEnums.eRotationDirection manualCuttingDirection = selectedLeadPoint_0.OriginalLeadPoint.LeadCuttingDirection.ManualCuttingDirection;
+            CommonEnums.ERotationDirection manualCuttingDirection = selectedLeadPoint_0.OriginalLeadPoint.LeadCuttingDirection.ManualCuttingDirection;
             Configuration configurationSettings = wpfcamCanvas_0.ConfigurationSettings;
             ToolPath toolPath = wpfcamCanvas_0.ToolPath;
             double num = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
@@ -206,7 +206,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     return;
                 }
-                CommonEnums.eRotationDirection manualCuttingDirection = selectedLeadPoint_0.OriginalLeadPoint.LeadCuttingDirection.ManualCuttingDirection;
+                CommonEnums.ERotationDirection manualCuttingDirection = selectedLeadPoint_0.OriginalLeadPoint.LeadCuttingDirection.ManualCuttingDirection;
                 Configuration configurationSettings = wpfcamCanvas_0.ConfigurationSettings;
                 ToolPath toolPath = toolPath_0 ?? wpfcamCanvas_0.ToolPath;
                 double num = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
@@ -469,7 +469,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             list = (!flag2) ? childLeadPoint.DrawObjects.CloneWithSameId() : childLeadPoint.OriginalDrawObject is CloseShapeTool originalCloseShape
                 ? originalCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId()
                 : throw new LeadPointFailedException();
-            if (childLeadPoint.DrawObjects.Any(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Arc))
+            if (childLeadPoint.DrawObjects.Any(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Arc))
             {
                 list = ShapeHelper.ConvertArcToCurve(list);
             }
@@ -516,13 +516,13 @@ namespace SteelsCAM.CadCam.CAM.Commands
             int childLeadPointIndex = selectedLeadPoint_0.ChildLeadPointIndex;
             AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint = selectedLeadPoint_0.ChildLeadPoint as AutoOrderedCommonCutLeadPoint ?? throw new LeadPointFailedException();
             CloseShapeTool closeShapeTool = autoOrderedCommonCutLeadPoint.RequireOriginalDrawObject().CloneDrawingObjectWithSameId() as CloseShapeTool ?? throw new LeadPointFailedException();
-            closeShapeTool.OperationMode = autoOrderedCommonCutLeadPoint.RequireOriginalDrawObject().OperationMode.Mode == CommonEnums.eOperationMode.CommonCutConsider
+            closeShapeTool.OperationMode = autoOrderedCommonCutLeadPoint.RequireOriginalDrawObject().OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider
                 ? new OperationInfo(autoOrderedCommonCutLeadPoint.RequireOriginalDrawObject().OperationMode.Mode)
                 : new OperationInfo(autoOrderedCommonCutLeadPoint.OperationMode);
             List<CAMShapeTool> currentCamShapes = wpfcamCanvas_0.GetCurrentCamShapes();
             List<CAMShapeTool> source = [.. currentCamShapes.Where(camshapeTool_0 => camshapeTool_0.CommoncutGroupId == updateLeadPointInput_0.RequireTargetCamShape().CommoncutGroupId)];
             List<CloseShapeTool> source2 = [.. source.Select(camshapeTool_0 => camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer())];
-            List<IDrawObject> list_ = [.. source2.SelectMany(closeShapeTool_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint).ToList())];
+            List<IDrawObject> list_ = [.. source2.SelectMany(closeShapeTool_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint).ToList())];
             NewLeadPointInput newLeadPointInput = new(closeShapeTool, updateLeadPointInput_0.TargetCamShape, updateLeadPointInput_0.NestedShapesOrEmpty, updateLeadPointInput_0.Validity, updateLeadPointInput_0.WarnIntersectionAction, updateLeadPointInput_0.Configuration)
             {
                 LeadObjectCuttingDirection = autoOrderedCommonCutLeadPoint.LeadCuttingDirection,

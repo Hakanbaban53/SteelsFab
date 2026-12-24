@@ -423,7 +423,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
         private SheetTextBox TxtCuttingOffset => leadInOutSettings.txtCuttingOffset;
         private NumericUpDown UdLeadThickness => leadInOutSettings.udLeadThickness;
         private bool initialized;
-        private CommonEnums.eApplicationMode CurrentApplicationMode { get; set; }
+        private CommonEnums.EApplicationMode CurrentApplicationMode { get; set; }
         private RadioButton RbtnOuterStrategy1 => outerCuttingStrategySettings.rbtnOuterStrategy1;
         private RadioButton RbtnOuterStrategy2 => outerCuttingStrategySettings.rbtnOuterStrategy2;
         private RadioButton RbtnOuterStrategy3 => outerCuttingStrategySettings.rbtnOuterStrategy3;
@@ -796,7 +796,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
             CmbSimulationKurf.Items.Clear();
             ComboBoxItem comboBoxItem = new() { Content = OptionText("Real") };
             _ = CmbSimulationKurf.Items.Add(comboBoxItem);
-            CommonEnums.eMeasurementUnit eMeasurementUnit_ = Enum.Parse<CommonEnums.eMeasurementUnit>((CmbMeasurementUnit.SelectedItem ?? throw new UnreachableException("SelectedItem has no value.")).ToString() ?? string.Empty);
+            CommonEnums.EMeasurementUnit eMeasurementUnit_ = Enum.Parse<CommonEnums.EMeasurementUnit>((CmbMeasurementUnit.SelectedItem ?? throw new UnreachableException("SelectedItem has no value.")).ToString() ?? string.Empty);
             for (int i = 1; i < 6; i++)
             {
                 ComboBoxItem comboBoxItem2 = new()
@@ -1033,7 +1033,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
             configuration.IsFillPartsWithColor = ChkIsFillPartsDisplay.IsChecked ?? false;
             configuration.IsNewTorch = ChkNewTorchType.IsChecked == true;
             configuration.EssiCodeXYTolerance = (TxtEssiTolerance.Text ?? throw new UnreachableException("Text has no value.")).Trim().ConvertToDoubleSafe().RoundToSmallPrecision();
-            CommonEnums.eLanguare eLanguare = Enum.Parse<CommonEnums.eLanguare>((CmbLanguage.SelectedValue ?? throw new UnreachableException("SelectedValue has no value.")).ToString() ?? string.Empty);
+            CommonEnums.ELanguare eLanguare = Enum.Parse<CommonEnums.ELanguare>((CmbLanguage.SelectedValue ?? throw new UnreachableException("SelectedValue has no value.")).ToString() ?? string.Empty);
             if (eLanguare != configuration.CurrentLanguage)
             {
                 configuration.CurrentLanguage = eLanguare;
@@ -1074,7 +1074,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
             double num2 = (TxtDAIBValue.Text ?? throw new UnreachableException("Text has no value.")).Trim().ConvertToDoubleSafe();
             configuration.DAngleIncreaseByValue = (num2 <= 0.0) ? configuration.DAngleIncreaseByValue : num2;
             configuration.MergeLinesHavingSameDAngle = ChkMergeLinesHavingSameDangle.IsChecked ?? false;
-            CommonEnums.eMeasurementUnit eMeasurementUnit = Enum.Parse<CommonEnums.eMeasurementUnit>((CmbMeasurementUnit.SelectedItem ?? throw new UnreachableException("SelectedItem has no value.")).ToString() ?? string.Empty);
+            CommonEnums.EMeasurementUnit eMeasurementUnit = Enum.Parse<CommonEnums.EMeasurementUnit>((CmbMeasurementUnit.SelectedItem ?? throw new UnreachableException("SelectedItem has no value.")).ToString() ?? string.Empty);
             if (eMeasurementUnit != configuration.MeasurementUnit)
             {
                 configuration.SetDraftMeasurementUnit(eMeasurementUnit);
@@ -1384,7 +1384,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
             TxtDAxisMaxvalue.Text = configuration_0.PipeMaxDAxis.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture);
             TxtSegmentLength.Text = configuration_0.PipeSegmentLength.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture);
             ChkZeroLeadInOut.IsChecked = configuration_0.PipeZeroLeadInOut;
-            if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam))
+            if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.EApplicationMode.PipeCam))
             {
                 GrdPipeFields.IsVisible = true;
                 ChkZeroLeadInOut.IsVisible = true;
@@ -1406,7 +1406,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
         private Task<bool> ValidateLeadSpacing()
         {
             if (!tabLeadInLeadOut.IsVisible || ChkManualLeadInput.IsChecked != true
-                || (ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.PipeCam && !ChkManualLeadInput.IsEnabled))
+                || (ApplicationInfo.ApplicationMode == CommonEnums.EApplicationMode.PipeCam && !ChkManualLeadInput.IsEnabled))
             {
                 return Task.FromResult(true);
             }
@@ -2009,7 +2009,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 
         private void Method25()
         {
-            string[] names = Enum.GetNames<CommonEnums.eMeasurementUnit>();
+            string[] names = Enum.GetNames<CommonEnums.EMeasurementUnit>();
             foreach (string newItem in names)
             {
                 _ = CmbMeasurementUnit.Items.Add(newItem);
@@ -2022,15 +2022,15 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
             _ = configuration.CurrentLanguage;
             Dictionary<string, string> dictionary = new()
             {
-                { CommonEnums.eLanguare.English.ToString(), OptionText("English") },
-                { CommonEnums.eLanguare.Russian.ToString(), OptionText("Russian") },
-                { CommonEnums.eLanguare.Turkey.ToString(), OptionText("Turkey") },
-                { CommonEnums.eLanguare.Polish.ToString(), OptionText("Polish") },
-                { CommonEnums.eLanguare.Hungarian.ToString(), OptionText("Hungarian") },
-                { CommonEnums.eLanguare.Spanish.ToString(), OptionText("Spanish") },
-                { CommonEnums.eLanguare.Portugese.ToString(), OptionText("Portugese") },
-                { CommonEnums.eLanguare.Arabic.ToString(), OptionText("Arabic") },
-                { CommonEnums.eLanguare.German.ToString(), OptionText("German") }
+                { CommonEnums.ELanguare.English.ToString(), OptionText("English") },
+                { CommonEnums.ELanguare.Russian.ToString(), OptionText("Russian") },
+                { CommonEnums.ELanguare.Turkey.ToString(), OptionText("Turkey") },
+                { CommonEnums.ELanguare.Polish.ToString(), OptionText("Polish") },
+                { CommonEnums.ELanguare.Hungarian.ToString(), OptionText("Hungarian") },
+                { CommonEnums.ELanguare.Spanish.ToString(), OptionText("Spanish") },
+                { CommonEnums.ELanguare.Portugese.ToString(), OptionText("Portugese") },
+                { CommonEnums.ELanguare.Arabic.ToString(), OptionText("Arabic") },
+                { CommonEnums.ELanguare.German.ToString(), OptionText("German") }
             };
             CmbLanguage.ItemsSource = dictionary;
         }

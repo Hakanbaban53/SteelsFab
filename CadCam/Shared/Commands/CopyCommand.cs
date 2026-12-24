@@ -13,7 +13,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         {
             if (CanExecute())
             {
-                CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
+                CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.ECommandType.Copy);
                 CurrentOperationStatus = CommandEnums.CommandStatus.CopyMove;
                 CurrentCanvas.DoInvalidate();
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
@@ -32,7 +32,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 }
                 else if (status == CommandEnums.CommandStatus.CopyEnd)
                 {
-                    CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
+                    CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.ECommandType.Copy);
                     CurrentCanvas.CurrentCommand = new NoneCommand();
                 }
 
@@ -48,14 +48,14 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 switch (commandSenderType)
                 {
                     case CommandEnums.CommandSenderType.MouseDown:
-                        CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
+                        CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.ECommandType.Copy);
                         CurrentOperationStatus = CommandEnums.CommandStatus.CopyMove;
                         break;
                     case CommandEnums.CommandSenderType.MouseMove:
                         _ = CurrentCanvas.MCommandHelper.HandleMouseMoveForMove(CommandParam.MousePoint);
                         break;
                     case CommandEnums.CommandSenderType.MouseUp:
-                        CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
+                        CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.ECommandType.Copy);
                         CurrentCanvas.CurrentCommand = new NoneCommand();
                         break;
                     case CommandEnums.CommandSenderType.None:
@@ -75,14 +75,14 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 switch (commandSenderType)
                 {
                     case CommandEnums.CommandSenderType.MouseDown:
-                        CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
+                        CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.ECommandType.Copy);
                         CurrentOperationStatus = CommandEnums.CommandStatus.CopyMove;
                         break;
                     case CommandEnums.CommandSenderType.MouseMove:
                         _ = CurrentCanvas.MCommandHelper.HandleMouseMoveForMove(CommandParam.MousePoint);
                         break;
                     case CommandEnums.CommandSenderType.MouseUp:
-                        CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
+                        CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.ECommandType.Copy);
                         CurrentCanvas.CurrentCommand = new NoneCommand();
                         break;
                     case CommandEnums.CommandSenderType.None:

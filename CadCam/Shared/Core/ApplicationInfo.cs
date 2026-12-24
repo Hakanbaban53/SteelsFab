@@ -2,26 +2,26 @@ namespace SteelsCAM.CadCam.Shared.Core
 {
     internal static class ApplicationInfo
     {
-        public static CommonEnums.eApplicationMode ApplicationMode { get; set; }
+        public static CommonEnums.EApplicationMode ApplicationMode { get; set; }
 
         static ApplicationInfo()
         {
-            ApplicationMode = CommonEnums.eApplicationMode.CAD;
+            ApplicationMode = CommonEnums.EApplicationMode.CAD;
         }
 
         public static bool IsCam()
         {
-            return ApplicationMode == CommonEnums.eApplicationMode.CAM;
+            return ApplicationMode == CommonEnums.EApplicationMode.CAM;
         }
 
         public static bool IsCad()
         {
-            return ApplicationMode == CommonEnums.eApplicationMode.CAD;
+            return ApplicationMode == CommonEnums.EApplicationMode.CAD;
         }
 
         public static bool IsPipeCAM()
         {
-            return ApplicationMode == CommonEnums.eApplicationMode.PipeCam;
+            return ApplicationMode == CommonEnums.EApplicationMode.PipeCam;
         }
     }
 }

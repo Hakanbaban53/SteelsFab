@@ -32,10 +32,10 @@ namespace SteelsCAM.CadCam.Shared.Core
             ArgumentNullException.ThrowIfNull(configMeasurementUnitConverter0);
             MarkigOptionSettingValue markigOptionSettingValue = new()
             {
-                MarkDrillingPoint = (configMeasurementUnitConverter0.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 30.0 : configMeasurementUnitConverter0.GetConvertedValue(30.0),
-                PierceDrillingPoint = (configMeasurementUnitConverter0.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter0.GetConvertedValue(20.0),
-                MarkCirclePoint = (configMeasurementUnitConverter0.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter0.GetConvertedValue(20.0),
-                MarkCenterCross = (configMeasurementUnitConverter0.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter0.GetConvertedValue(20.0)
+                MarkDrillingPoint = (configMeasurementUnitConverter0.CurrentMeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 30.0 : configMeasurementUnitConverter0.GetConvertedValue(30.0),
+                PierceDrillingPoint = (configMeasurementUnitConverter0.CurrentMeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter0.GetConvertedValue(20.0),
+                MarkCirclePoint = (configMeasurementUnitConverter0.CurrentMeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter0.GetConvertedValue(20.0),
+                MarkCenterCross = (configMeasurementUnitConverter0.CurrentMeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter0.GetConvertedValue(20.0)
             };
             return markigOptionSettingValue;
         }

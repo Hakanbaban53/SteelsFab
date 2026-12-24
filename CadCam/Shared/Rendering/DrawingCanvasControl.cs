@@ -23,7 +23,7 @@ namespace SteelsCAM.CadCam.Shared.Rendering
     {
         public delegate void delegateOnMeasurementChange();
 
-        public delegate void delOnMouseMoveHanldle(object? sender, EventArgs e);
+        public delegate void CanvasMouseMoveEventHandler(object? sender, EventArgs e);
 
         protected bool _IsBitmapRefreshRequired;
 
@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam.Shared.Rendering
 
         private delegateOnMeasurementChange? delegateOnMeasurementChange_0;
 
-        private delOnMouseMoveHanldle? delOnMouseMoveHanldle_0;
+        private CanvasMouseMoveEventHandler? delOnMouseMoveHanldle_0;
 
         internal Action? OpenContextMenu { get; set; }
 
@@ -135,28 +135,28 @@ namespace SteelsCAM.CadCam.Shared.Rendering
 
         public event EventHandler? ViewportPanned;
 
-        public event delOnMouseMoveHanldle CustomMouseMove
+        public event CanvasMouseMoveEventHandler CustomMouseMove
         {
             add
             {
-                delOnMouseMoveHanldle? delOnMouseMoveHanldle2 = delOnMouseMoveHanldle_0;
-                delOnMouseMoveHanldle? delOnMouseMoveHanldle3;
+                CanvasMouseMoveEventHandler? delOnMouseMoveHanldle2 = delOnMouseMoveHanldle_0;
+                CanvasMouseMoveEventHandler? delOnMouseMoveHanldle3;
                 do
                 {
                     delOnMouseMoveHanldle3 = delOnMouseMoveHanldle2;
-                    delOnMouseMoveHanldle value2 = (delOnMouseMoveHanldle)Delegate.Combine(delOnMouseMoveHanldle3, value);
+                    CanvasMouseMoveEventHandler value2 = (CanvasMouseMoveEventHandler)Delegate.Combine(delOnMouseMoveHanldle3, value);
                     delOnMouseMoveHanldle2 = Interlocked.CompareExchange(ref delOnMouseMoveHanldle_0, value2, delOnMouseMoveHanldle3);
                 }
                 while ((object?)delOnMouseMoveHanldle2 != delOnMouseMoveHanldle3);
             }
             remove
             {
-                delOnMouseMoveHanldle? delOnMouseMoveHanldle2 = delOnMouseMoveHanldle_0;
-                delOnMouseMoveHanldle? delOnMouseMoveHanldle3;
+                CanvasMouseMoveEventHandler? delOnMouseMoveHanldle2 = delOnMouseMoveHanldle_0;
+                CanvasMouseMoveEventHandler? delOnMouseMoveHanldle3;
                 do
                 {
                     delOnMouseMoveHanldle3 = delOnMouseMoveHanldle2;
-                    delOnMouseMoveHanldle? value2 = (delOnMouseMoveHanldle?)Delegate.Remove(delOnMouseMoveHanldle3, value);
+                    CanvasMouseMoveEventHandler? value2 = (CanvasMouseMoveEventHandler?)Delegate.Remove(delOnMouseMoveHanldle3, value);
                     delOnMouseMoveHanldle2 = Interlocked.CompareExchange(ref delOnMouseMoveHanldle_0, value2, delOnMouseMoveHanldle3);
                 }
                 while ((object?)delOnMouseMoveHanldle2 != delOnMouseMoveHanldle3);

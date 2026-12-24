@@ -43,19 +43,19 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public LastCutEdgeLeadPoint()
         {
-            CuttingDirection = CommonEnums.eRotationDirection.CW;
+            CuttingDirection = CommonEnums.ERotationDirection.CW;
         }
 
         public LastCutEdgeLeadPoint(LastCutEdgeLeadPoint lastCutEdgeLeadPoint0)
             : base(lastCutEdgeLeadPoint0)
         {
-            CuttingDirection = CommonEnums.eRotationDirection.CW;
+            CuttingDirection = CommonEnums.ERotationDirection.CW;
         }
 
         public LastCutEdgeLeadPoint(LastCutEdgeLeadPoint lastCutEdgeLeadPoint0, bool bool0)
             : base(lastCutEdgeLeadPoint0, bool0)
         {
-            CuttingDirection = CommonEnums.eRotationDirection.CW;
+            CuttingDirection = CommonEnums.ERotationDirection.CW;
         }
 
         public LastCutEdgeLeadPoint(NewLeadPointInput newLeadPointInput0, IDrawObject idrawObject0, bool bool0 = false)
@@ -68,9 +68,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             OriginalDrawObject = idrawObject0;
             OriginalSideCloseShape = newLeadPointInput0.OriginalSideCloseShape;
             Type = newLeadPointInput0.BevelType;
-            CuttingDirection = (!isInnerCloseShape) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
+            CuttingDirection = (!isInnerCloseShape) ? CommonEnums.ERotationDirection.CW : CommonEnums.ERotationDirection.CCW;
             LeadCuttingDirection.SetDirection(CuttingDirection);
-            OperationMode = CommonEnums.eOperationMode.Cutting;
+            OperationMode = CommonEnums.EOperationMode.Cutting;
             targetCloseShape = newLeadPointInput0.TargetShape as CloseShapeTool ?? throw new UnreachableException("targetCloseShape has no value.");
             isInnerCloseShape = !targetCloseShape.IsOuterShape;
             DrawObjects = targetCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
@@ -94,8 +94,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             OriginalDrawObject = idrawObject0;
             OriginalSideCloseShape = newLeadPointInput0.OriginalSideCloseShape;
             Type = newLeadPointInput0.BevelType;
-            CuttingDirection = (!isInnerCloseShape) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
-            OperationMode = CommonEnums.eOperationMode.Cutting;
+            CuttingDirection = (!isInnerCloseShape) ? CommonEnums.ERotationDirection.CW : CommonEnums.ERotationDirection.CCW;
+            OperationMode = CommonEnums.EOperationMode.Cutting;
             targetCloseShape = newLeadPointInput0.TargetShape as CloseShapeTool ?? throw new UnreachableException("targetCloseShape has no value.");
             isInnerCloseShape = !targetCloseShape.IsOuterShape;
             DrawObjects = targetCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
@@ -105,7 +105,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 CopyValuesFromLeadPoint(leadPoint0);
             }
             SetManualCuttingDirectionSettings(newLeadPointInput0);
-            LeadCuttingDirection.SetDirection((LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CW) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW);
+            LeadCuttingDirection.SetDirection((LeadCuttingDirection.ManualCuttingDirection != CommonEnums.ERotationDirection.CW) ? CommonEnums.ERotationDirection.CW : CommonEnums.ERotationDirection.CCW);
             if (!Method6(newLeadPointInput0, this))
             {
                 throw new LeadPointFailedException();
@@ -166,13 +166,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
             leadPoint_0.DrawObjects = drawObjects2;
             Configuration configuration = Configuration.GetConfiguration();
             IDrawObject drawObject = leadPoint_0.DrawObjects.First();
-            while (drawObject.OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+            while (drawObject.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
             {
                 _ = leadPoint_0.DrawObjects.Remove(drawObject);
                 drawObject = leadPoint_0.DrawObjects.First();
             }
             IDrawObject drawObject2 = leadPoint_0.DrawObjects.Last();
-            while (drawObject2.OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+            while (drawObject2.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
             {
                 _ = leadPoint_0.DrawObjects.Remove(drawObject2);
                 drawObject2 = leadPoint_0.DrawObjects.Last();
@@ -200,13 +200,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             Configuration configuration = Configuration.GetConfiguration();
             IDrawObject drawObject = list_.First();
-            while (drawObject.OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+            while (drawObject.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
             {
                 _ = leadPoint_0.DrawObjects.Remove(drawObject);
                 drawObject = list_.First();
             }
             IDrawObject drawObject2 = list_.Last();
-            while (drawObject2.OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+            while (drawObject2.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
             {
                 _ = list_.Remove(drawObject2);
                 drawObject2 = list_.Last();
@@ -829,14 +829,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     double_3 = BevelShapeHelper.Smethod10(originalSideObject, leadPoint_0.Type);
                 }
-                if (originalSideObject.ObjectType == CommonEnums.eShape.Curve)
+                if (originalSideObject.ObjectType == CommonEnums.EShape.Curve)
                 {
                     if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, (CurveTool)originalSideObject, double_3))
                     {
                         num2 = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
                     }
                 }
-                else if (originalSideObject.ObjectType == CommonEnums.eShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject as ArcTool, double_3))
+                else if (originalSideObject.ObjectType == CommonEnums.EShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject as ArcTool, double_3))
                 {
                     num2 = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
                 }
@@ -903,14 +903,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     double_7 = BevelShapeHelper.Smethod10(originalSideObject2, leadPoint_0.Type);
                 }
-                if (originalSideObject2.ObjectType == CommonEnums.eShape.Curve)
+                if (originalSideObject2.ObjectType == CommonEnums.EShape.Curve)
                 {
                     if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, (CurveTool)originalSideObject2, double_7))
                     {
                         num2 = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
                     }
                 }
-                else if (originalSideObject2.ObjectType == CommonEnums.eShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject2 as ArcTool, double_7))
+                else if (originalSideObject2.ObjectType == CommonEnums.EShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject2 as ArcTool, double_7))
                 {
                     num2 = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
                 }
@@ -996,14 +996,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     double_11 = BevelShapeHelper.Smethod10(originalSideObject, leadPoint_0.Type);
                 }
-                if (originalSideObject.ObjectType == CommonEnums.eShape.Curve)
+                if (originalSideObject.ObjectType == CommonEnums.EShape.Curve)
                 {
                     if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, (CurveTool)originalSideObject, double_11))
                     {
                         num2 = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
                     }
                 }
-                else if (originalSideObject.ObjectType == CommonEnums.eShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject as ArcTool, double_11))
+                else if (originalSideObject.ObjectType == CommonEnums.EShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject as ArcTool, double_11))
                 {
                     num2 = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
                 }
@@ -1073,21 +1073,21 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     double_15 = BevelShapeHelper.Smethod10(originalSideObject2, leadPoint_0.Type);
                 }
-                if (originalSideObject2.ObjectType == CommonEnums.eShape.Curve)
+                if (originalSideObject2.ObjectType == CommonEnums.EShape.Curve)
                 {
                     if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, (CurveTool)originalSideObject2, double_15))
                     {
                         num2 = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
                     }
                 }
-                else if (originalSideObject2.ObjectType == CommonEnums.eShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject2 as ArcTool, double_15))
+                else if (originalSideObject2.ObjectType == CommonEnums.EShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject2 as ArcTool, double_15))
                 {
                     num2 = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
                 }
                 double num7 = double_ / (Math.PI * 2.0 * double_2) * 360.0;
                 UnitPoint unitPoint4 = HitUtil.LineEndpoint(leadPoint_0.LiPointOnShape, ConversionHelper.DegressToRadians(num2), double_2, bool0: false);
                 double num8 = num2 - num7 + 180.0;
-                if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CCW)
+                if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CCW)
                 {
                     num8 = num2 + num7 - 180.0;
                 }
@@ -1171,14 +1171,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         double_6 = BevelShapeHelper.Smethod10(originalSideObject, leadPoint_0.Type);
                     }
-                    if (originalSideObject.ObjectType == CommonEnums.eShape.Curve)
+                    if (originalSideObject.ObjectType == CommonEnums.EShape.Curve)
                     {
                         if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, (CurveTool)originalSideObject, double_6))
                         {
                             num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
                         }
                     }
-                    else if (originalSideObject.ObjectType == CommonEnums.eShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject as ArcTool, double_6))
+                    else if (originalSideObject.ObjectType == CommonEnums.EShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject as ArcTool, double_6))
                     {
                         num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
                     }
@@ -1243,14 +1243,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     double_10 = BevelShapeHelper.Smethod10(originalSideObject2, leadPoint_0.Type);
                 }
-                if (originalSideObject2.ObjectType == CommonEnums.eShape.Curve)
+                if (originalSideObject2.ObjectType == CommonEnums.EShape.Curve)
                 {
                     if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, (CurveTool)originalSideObject2, double_10))
                     {
                         num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
                     }
                 }
-                else if (originalSideObject2.ObjectType == CommonEnums.eShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject2 as ArcTool, double_10))
+                else if (originalSideObject2.ObjectType == CommonEnums.EShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject2 as ArcTool, double_10))
                 {
                     num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
                 }
@@ -1346,14 +1346,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         double_11 = BevelShapeHelper.Smethod10(originalSideObject, leadPoint_0.Type);
                     }
-                    if (originalSideObject.ObjectType == CommonEnums.eShape.Curve)
+                    if (originalSideObject.ObjectType == CommonEnums.EShape.Curve)
                     {
                         if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, (CurveTool)originalSideObject, double_11))
                         {
                             num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
                         }
                     }
-                    else if (originalSideObject.ObjectType == CommonEnums.eShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject as ArcTool, double_11))
+                    else if (originalSideObject.ObjectType == CommonEnums.EShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject as ArcTool, double_11))
                     {
                         num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
                     }
@@ -1421,21 +1421,21 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     double_15 = BevelShapeHelper.Smethod10(originalSideObject2, leadPoint_0.Type);
                 }
-                if (originalSideObject2.ObjectType == CommonEnums.eShape.Curve)
+                if (originalSideObject2.ObjectType == CommonEnums.EShape.Curve)
                 {
                     if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, (CurveTool)originalSideObject2, double_15))
                     {
                         num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
                     }
                 }
-                else if (originalSideObject2.ObjectType == CommonEnums.eShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject2 as ArcTool, double_15))
+                else if (originalSideObject2.ObjectType == CommonEnums.EShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject2 as ArcTool, double_15))
                 {
                     num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
                 }
                 double num6 = double_ / (Math.PI * 2.0 * double_2) * 360.0;
                 UnitPoint unitPoint4 = HitUtil.LineEndpoint(leadPoint_0.LoPointOnShape, ConversionHelper.DegressToRadians(num2), double_2, bool0: false);
                 double num7 = num2 + num6 + 180.0;
-                if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CCW)
+                if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CCW)
                 {
                     num7 = num2 - num6 - 180.0;
                 }
@@ -1474,14 +1474,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 double_ = BevelShapeHelper.Smethod10(originalSideObject, leadPoint_0.Type);
             }
-            if (originalSideObject.ObjectType == CommonEnums.eShape.Curve)
+            if (originalSideObject.ObjectType == CommonEnums.EShape.Curve)
             {
                 if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, (CurveTool)originalSideObject, double_))
                 {
                     num2 = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
                 }
             }
-            else if (originalSideObject.ObjectType == CommonEnums.eShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject as ArcTool, double_))
+            else if (originalSideObject.ObjectType == CommonEnums.EShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject as ArcTool, double_))
             {
                 num2 = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
             }
@@ -1517,14 +1517,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 double_ = BevelShapeHelper.Smethod10(originalSideObject, leadPoint_0.Type);
             }
-            if (originalSideObject.ObjectType == CommonEnums.eShape.Curve)
+            if (originalSideObject.ObjectType == CommonEnums.EShape.Curve)
             {
                 if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, (CurveTool)originalSideObject, double_))
                 {
                     num2 = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
                 }
             }
-            else if (originalSideObject.ObjectType == CommonEnums.eShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject as ArcTool, double_))
+            else if (originalSideObject.ObjectType == CommonEnums.EShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject as ArcTool, double_))
             {
                 num2 = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
             }
@@ -1562,14 +1562,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 double_ = BevelShapeHelper.Smethod10(originalSideObject, leadPoint_0.Type);
             }
-            if (originalSideObject.ObjectType == CommonEnums.eShape.Curve)
+            if (originalSideObject.ObjectType == CommonEnums.EShape.Curve)
             {
                 if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, (CurveTool)originalSideObject, double_))
                 {
                     num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
                 }
             }
-            else if (originalSideObject.ObjectType == CommonEnums.eShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject as ArcTool, double_))
+            else if (originalSideObject.ObjectType == CommonEnums.EShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject as ArcTool, double_))
             {
                 num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
             }
@@ -1611,19 +1611,19 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 double_ = BevelShapeHelper.Smethod10(originalSideObject, leadPoint_0.Type);
             }
-            if (originalSideObject.ObjectType == CommonEnums.eShape.Curve)
+            if (originalSideObject.ObjectType == CommonEnums.EShape.Curve)
             {
                 if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, (CurveTool)originalSideObject, double_))
                 {
                     num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
                 }
             }
-            else if (originalSideObject.ObjectType == CommonEnums.eShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject as ArcTool, double_))
+            else if (originalSideObject.ObjectType == CommonEnums.EShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject as ArcTool, double_))
             {
                 num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
             }
             double double_2 = num2 - 45.0;
-            if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CCW)
+            if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CCW)
             {
                 double_2 = num2 + 45.0;
             }
@@ -1820,27 +1820,27 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double num2;
             LineTool? lineTool = null;
             LineTool? lineTool_ = null;
-            if (idrawObject_0.ObjectType == CommonEnums.eShape.Line)
+            if (idrawObject_0.ObjectType == CommonEnums.EShape.Line)
             {
                 lineTool = idrawObject_0 as LineTool;
             }
-            else if (idrawObject_0.ObjectType == CommonEnums.eShape.Curve)
+            else if (idrawObject_0.ObjectType == CommonEnums.EShape.Curve)
             {
                 lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)idrawObject_0, bool0: true);
             }
             if (drawObject != null)
             {
-                if (drawObject.ObjectType == CommonEnums.eShape.Line)
+                if (drawObject.ObjectType == CommonEnums.EShape.Line)
                 {
                     lineTool_ = drawObject as LineTool;
                 }
-                else if (drawObject.ObjectType == CommonEnums.eShape.Curve)
+                else if (drawObject.ObjectType == CommonEnums.EShape.Curve)
                 {
                     lineTool_ = ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)drawObject, bool0: false);
                 }
             }
             num2 = LineHelper.GetAngleBetweenLines(lineTool, lineTool_);
-            double num3 = leadPoint_0.LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CCW
+            double num3 = leadPoint_0.LeadCuttingDirection.ManualCuttingDirection != CommonEnums.ERotationDirection.CCW
                 ? (num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? ((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle + 90.0) : ((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle + (num2 / 2.0))
                 : (num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? ((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle - 90.0) : ((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle - (num2 / 2.0));
             leadPoint_0.IsLeadInAsArcSelected = false;
@@ -1869,11 +1869,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve(curveTool_0, bool0: true);
             if (drawObject != null)
             {
-                if (drawObject.ObjectType == CommonEnums.eShape.Line)
+                if (drawObject.ObjectType == CommonEnums.EShape.Line)
                 {
                     lineTool_ = drawObject as LineTool;
                 }
-                else if (drawObject.ObjectType == CommonEnums.eShape.Curve)
+                else if (drawObject.ObjectType == CommonEnums.EShape.Curve)
                 {
                     lineTool_ = ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)drawObject, bool0: false);
                 }
@@ -1928,21 +1928,21 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double num;
             LineTool? lineTool_ = null;
             LineTool? lineTool = null;
-            if (idrawObject_0.ObjectType == CommonEnums.eShape.Line)
+            if (idrawObject_0.ObjectType == CommonEnums.EShape.Line)
             {
                 lineTool_ = idrawObject_0 as LineTool;
             }
-            else if (idrawObject_0.ObjectType == CommonEnums.eShape.Curve)
+            else if (idrawObject_0.ObjectType == CommonEnums.EShape.Curve)
             {
                 lineTool_ = ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)idrawObject_0, bool0: false);
             }
             if (drawObject != null)
             {
-                if (drawObject.ObjectType == CommonEnums.eShape.Line)
+                if (drawObject.ObjectType == CommonEnums.EShape.Line)
                 {
                     lineTool = drawObject as LineTool;
                 }
-                else if (drawObject.ObjectType == CommonEnums.eShape.Curve)
+                else if (drawObject.ObjectType == CommonEnums.EShape.Curve)
                 {
                     lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)drawObject, bool0: true);
                 }
@@ -1975,11 +1975,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve(curveTool_0, bool0: false);
             if (drawObject != null)
             {
-                if (drawObject.ObjectType == CommonEnums.eShape.Line)
+                if (drawObject.ObjectType == CommonEnums.EShape.Line)
                 {
                     lineTool2 = drawObject as LineTool;
                 }
-                else if (drawObject.ObjectType == CommonEnums.eShape.Curve)
+                else if (drawObject.ObjectType == CommonEnums.EShape.Curve)
                 {
                     lineTool2 = ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)drawObject, bool0: true);
                 }
@@ -1991,7 +1991,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             leadPoint_0.LoPointOnShape = endPoint;
             if (double_ != 0.0 && double_2 != 0.0)
             {
-                if (curveTool_0.CurveParam.Direction == CommonEnums.eArc3PDirection.kCW)
+                if (curveTool_0.CurveParam.Direction == CommonEnums.EArc3PDirection.kCW)
                 {
                     num2 += 180.0;
                 }
@@ -2048,7 +2048,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double leadInRadius = 3.0 * num;
             leadInLength = (leadInRadius * 2.0 * 3.14 / 5.0) + MExtraOffsetDistance;
             double double_ = shapeAngle + 90.0;
-            if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CW)
+            if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW)
             {
                 double_ = shapeAngle - 90.0;
             }
@@ -2073,14 +2073,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 double_ = BevelShapeHelper.Smethod10(originalSideObject, leadPoint_0.Type);
             }
-            if (originalSideObject.ObjectType == CommonEnums.eShape.Curve)
+            if (originalSideObject.ObjectType == CommonEnums.EShape.Curve)
             {
                 if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, (CurveTool)originalSideObject, double_))
                 {
                     num2 = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
                 }
             }
-            else if (originalSideObject.ObjectType == CommonEnums.eShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject as ArcTool, double_))
+            else if (originalSideObject.ObjectType == CommonEnums.EShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject as ArcTool, double_))
             {
                 num2 = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
             }
@@ -2148,14 +2148,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 double_3 = BevelShapeHelper.Smethod10(originalSideObject, leadPoint_0.Type);
             }
-            if (originalSideObject.ObjectType == CommonEnums.eShape.Curve)
+            if (originalSideObject.ObjectType == CommonEnums.EShape.Curve)
             {
                 if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, (CurveTool)originalSideObject, double_3))
                 {
                     num = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
                 }
             }
-            else if (originalSideObject.ObjectType == CommonEnums.eShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject as ArcTool, double_3))
+            else if (originalSideObject.ObjectType == CommonEnums.EShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject as ArcTool, double_3))
             {
                 num = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
             }

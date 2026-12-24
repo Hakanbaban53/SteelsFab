@@ -74,7 +74,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return true;
         }
 
-        public override bool Mirror(double axisForFlip, CommonEnums.eFlipType flipType)
+        public override bool Mirror(double axisForFlip, CommonEnums.EFlipType flipType)
         {
             if (!LiloPointOnShape.IsEmpty)
             {

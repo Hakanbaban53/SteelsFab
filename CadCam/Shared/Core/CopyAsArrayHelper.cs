@@ -590,9 +590,9 @@ namespace SteelsCAM.CadCam.Shared.Core
                 {
                     CloseShapeTool closeShapeTool_2 = list_0[j];
                     ShapeIntersectionResult shapeIntersectionResult = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(closeShapeTool_2, closeShapeTool_);
-                    if (shapeIntersectionResult.IntersectionResult != CommonEnums.eIntersectionResult.NotIntersect)
+                    if (shapeIntersectionResult.IntersectionResult != CommonEnums.EIntersectionResult.NotIntersect)
                     {
-                        while (shapeIntersectionResult.IntersectionResult != CommonEnums.eIntersectionResult.NotIntersect)
+                        while (shapeIntersectionResult.IntersectionResult != CommonEnums.EIntersectionResult.NotIntersect)
                         {
                             Smethod6(list_1, shapeIntersectionResult.VerticalDistance, double_0);
                             num += (shapeIntersectionResult.VerticalDistance < double_0) ? double_0 : shapeIntersectionResult.VerticalDistance;

@@ -15,9 +15,9 @@ namespace SteelsCAM.CadCam.Shared.Core
     [ProtoContract]
     internal sealed partial class Configuration
     {
-        internal CommonEnums.eMeasurementUnit SimulationMeasurementUnit => mMeasurementUnit;
+        internal CommonEnums.EMeasurementUnit SimulationMeasurementUnit => mMeasurementUnit;
         internal double SimulationCuttingOffset => mCuttingOffset;
-        internal double SimulationUnitScale => mMeasurementUnit == CommonEnums.eMeasurementUnit.MM
+        internal double SimulationUnitScale => mMeasurementUnit == CommonEnums.EMeasurementUnit.MM
             ? 1 : ConfigMeasurementUnitConverter.InchesPerMillimeter;
         internal RectangleF SimulationSheet => new(0, 0,
             SimulationSheetDimension(mSheetWidth, CAM.Sheets.SheetInfo.DefaultWidth),
@@ -52,7 +52,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         private void ActivateMaterialCatalog()
         {
-            if (mMeasurementUnit == CommonEnums.eMeasurementUnit.INCH)
+            if (mMeasurementUnit == CommonEnums.EMeasurementUnit.INCH)
             {
                 MaterialDataProvider.SetDbForInch();
             }
@@ -94,7 +94,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         private int mMaterialThicknessId = 51;
 
         [ProtoMember(58)]
-        private CommonEnums.eMeasurementUnit mMeasurementUnit;
+        private CommonEnums.EMeasurementUnit mMeasurementUnit;
 
         [ProtoMember(74, AsReference = true)]
         private BevelSetting mBevelSetting = BevelSetting.DefaultSetting();

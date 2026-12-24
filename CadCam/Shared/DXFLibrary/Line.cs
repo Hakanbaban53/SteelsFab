@@ -57,7 +57,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         }
 
         public Line(string string3, double double4, double double5, double double6, double double7, short short1, string? string4 = "")
-            : base(CommonEnums.eDXFSections.LINE.ToString(), string3)
+            : base(CommonEnums.EDXFSections.LINE.ToString(), string3)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             AddReplace(10, double4);

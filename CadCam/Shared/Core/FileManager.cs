@@ -237,7 +237,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 return null;
             }
 
-            using SaveFileDialogWithPreview dialog = new(CommonEnums.eApplicationMode.CAD, types)
+            using SaveFileDialogWithPreview dialog = new(CommonEnums.EApplicationMode.CAD, types)
             {
                 SelectPathOnly = true,
                 InitialDirectory = initialDirectory,

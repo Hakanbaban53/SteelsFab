@@ -289,7 +289,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 return;
             }
             List<IDrawObject> edges = contour.CloseShapeParam.DrawingObjects;
-            List<IDrawObject> ordered = ShapeHelper.ArrangeShapesInContinuousOrder(edges, CommonEnums.eArc3PDirection.kCW, bool0: true);
+            List<IDrawObject> ordered = ShapeHelper.ArrangeShapesInContinuousOrder(edges, CommonEnums.EArc3PDirection.kCW, bool0: true);
             edges.Clear();
             edges.AddRange(ordered);
         }
@@ -505,7 +505,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
             foreach (IDrawObject edge in loop)
             {
-                edge.OperationMode.Mode = CommonEnums.eOperationMode.Loop;
+                edge.OperationMode.Mode = CommonEnums.EOperationMode.Loop;
                 edge.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(first.ShapeParam.Bevel);
             }
             CopyBevel(first, loop[0]);
@@ -746,20 +746,20 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 foreach (IDrawObject item2 in list_)
                 {
-                    item2.OperationMode.Mode = CommonEnums.eOperationMode.Loop;
+                    item2.OperationMode.Mode = CommonEnums.EOperationMode.Loop;
                     list.Add(item2);
                 }
             }
             else
             {
                 LineTool line3 = LineTool.GetLine(new LineParameter(unitPoint_0, unitPoint_2));
-                line3.OperationMode.Mode = CommonEnums.eOperationMode.Loop;
+                line3.OperationMode.Mode = CommonEnums.EOperationMode.Loop;
                 list.Add(line3);
                 LineTool line4 = LineTool.GetLine(new LineParameter(unitPoint_2, unitPoint_1));
-                line4.OperationMode.Mode = CommonEnums.eOperationMode.Loop;
+                line4.OperationMode.Mode = CommonEnums.EOperationMode.Loop;
                 list.Add(line4);
                 LineTool line5 = LineTool.GetLine(new LineParameter(unitPoint_1, unitPoint_0));
-                line5.OperationMode.Mode = CommonEnums.eOperationMode.Loop;
+                line5.OperationMode.Mode = CommonEnums.EOperationMode.Loop;
                 list.Add(line5);
             }
             return list;
@@ -1101,12 +1101,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 double value = PointHelper.Distance(unitPoint_, unitPoint);
                 value = Math.Round(value, 6);
-                CurveParameter curveParameter = new(unitPoint_, value, unitPoint, endPoint, CommonEnums.eArc3PDirection.kCW)
+                CurveParameter curveParameter = new(unitPoint_, value, unitPoint, endPoint, CommonEnums.EArc3PDirection.kCW)
                 {
                     IsGenerated = true
                 };
                 CurveParameter shapeParam = curveParameter;
-                CurveTool item = (CurveTool)ShapeFactory.CreateShape(CommonEnums.eShape.Curve, shapeParam);
+                CurveTool item = (CurveTool)ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam);
                 list.Add(idrawObject_0);
                 list.Add(item);
                 list.Add(idrawObject_1);
@@ -1116,14 +1116,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         private static IDrawObject? Smethod16(BevelCuttingType type, IDrawObject incoming, IDrawObject outgoing,
-            OffsetShape offset, CommonEnums.eArc3PDirection direction, CloseShapeTool? reference)
+            OffsetShape offset, CommonEnums.EArc3PDirection direction, CloseShapeTool? reference)
         {
             IReadOnlyList<IDrawObject>? meeting = ConnectCloseShapeV2(type, incoming, outgoing, offset, direction, reference);
             return meeting is { Count: > 2 } ? meeting[1] : null;
         }
 
         public static IReadOnlyList<IDrawObject>? ConnectCloseShapeV2(BevelCuttingType bevelCuttingType0, IDrawObject idrawObject0,
-            IDrawObject idrawObject1, OffsetShape offsetShape0, CommonEnums.eArc3PDirection eArc3PDirection0, CloseShapeTool? closeShapeTool0)
+            IDrawObject idrawObject1, OffsetShape offsetShape0, CommonEnums.EArc3PDirection eArc3PDirection0, CloseShapeTool? closeShapeTool0)
         {
             ArgumentNullException.ThrowIfNull(idrawObject0);
             ArgumentNullException.ThrowIfNull(idrawObject1);
@@ -1208,9 +1208,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             };
             (UnitPoint Start, UnitPoint End)? ends = idrawObject_0 switch
             {
-                CurveTool { ObjectType: CommonEnums.eShape.Curve } curve => (curve.CurveParam.StartPoint, curve.CurveParam.EndPoint),
-                LineTool { ObjectType: CommonEnums.eShape.Line } line => (line.LineParam.StartPoint, line.LineParam.EndPoint),
-                ArcTool { ObjectType: CommonEnums.eShape.Arc } arc => (arc.ArcParam.StartPoint, arc.ArcParam.EndPoint),
+                CurveTool { ObjectType: CommonEnums.EShape.Curve } curve => (curve.CurveParam.StartPoint, curve.CurveParam.EndPoint),
+                LineTool { ObjectType: CommonEnums.EShape.Line } line => (line.LineParam.StartPoint, line.LineParam.EndPoint),
+                ArcTool { ObjectType: CommonEnums.EShape.Arc } arc => (arc.ArcParam.StartPoint, arc.ArcParam.EndPoint),
                 _ => null
             };
             if (ends is not { } other)
@@ -1331,7 +1331,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return true;
             }
-            List<IDrawObject> list_1 = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Line)];
+            List<IDrawObject> list_1 = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line)];
             for (int num = 0; num < list_0.Count; num++)
             {
                 Class1527 class4 = list_0[num];
@@ -1369,7 +1369,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 foreach (IDrawObject drawingObject in closeShapeTool_0.CloseShapeParam.DrawingObjects)
                 {
-                    if (drawingObject.ObjectType != CommonEnums.eShape.Line)
+                    if (drawingObject.ObjectType != CommonEnums.EShape.Line)
                     {
                         continue;
                     }
@@ -1441,7 +1441,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static bool Smethod32(IDrawObject idrawObject_0)
         {
-            return idrawObject_0.OperationMode.Mode is CommonEnums.eOperationMode.Cutting or CommonEnums.eOperationMode.CommonCutConsider;
+            return idrawObject_0.OperationMode.Mode is CommonEnums.EOperationMode.Cutting or CommonEnums.EOperationMode.CommonCutConsider;
         }
 
         public static List<List<IDrawObject>> GetLoops(CloseShapeTool closeShapeTool0)
@@ -1456,7 +1456,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             ArgumentNullException.ThrowIfNull(list0);
             foreach (IDrawObject item in list0)
             {
-                if (item.OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+                if (item.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                 {
                     list2.Add(item);
                 }
@@ -1476,7 +1476,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static List<IDrawObject> GetLoop(IReadOnlyList<IDrawObject> list0, string? string0)
         {
-            return [.. list0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Loop && idrawObject_0.LoopId == string0)];
+            return [.. list0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.Loop && idrawObject_0.LoopId == string0)];
         }
 
         public static List<List<IDrawObject>>? GetConnectedLoops(IReadOnlyList<List<IDrawObject>>? list0, IDrawObject idrawObject0)
@@ -1613,7 +1613,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return false;
             }
-            List<CAMShapeTool> list_ = [.. wpfcamCanvas0.DataModel.SelectedObjects.Where(idrawObject_0 => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension).OfType<CAMShapeTool>()];
+            List<CAMShapeTool> list_ = [.. wpfcamCanvas0.DataModel.SelectedObjects.Where(idrawObject_0 => idrawObject_0.ObjectType != CommonEnums.EShape.Dimension).OfType<CAMShapeTool>()];
             return IsToolPathExist(list_, wpfcamCanvas0.ToolPath);
         }
 
@@ -1662,7 +1662,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static bool HasLoops(IReadOnlyList<IDrawObject> list0)
         {
-            return list0.OfType<LineTool>().Any(lineTool_0 => lineTool_0.OperationMode.Mode == CommonEnums.eOperationMode.Loop);
+            return list0.OfType<LineTool>().Any(lineTool_0 => lineTool_0.OperationMode.Mode == CommonEnums.EOperationMode.Loop);
         }
 
         public static bool CanDeleteLoopsFromCloseShape(CloseShapeTool? closeShapeTool0)
@@ -2246,7 +2246,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 double startAngle = arcTool.ArcParam.StartAngle;
                 double endAngle = arcTool.ArcParam.EndAngle;
-                CommonEnums.eArc3PDirection direction = arcTool.ArcParam.Direction;
+                CommonEnums.EArc3PDirection direction = arcTool.ArcParam.Direction;
                 arcTool.ArcParam.CenterPoint = unitPoint;
                 arcTool.ArcParam.Radius = num7;
                 arcTool.ArcParam.StartAngle = startAngle;
@@ -2284,12 +2284,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     middleLoopObject2.ShapeParam = middleLoopObject.ShapeParam.CloneParameter();
                 }
-                else if (middleLoopObject.ObjectType == CommonEnums.eShape.Arc && middleLoopObject2.ObjectType == CommonEnums.eShape.Curve)
+                else if (middleLoopObject.ObjectType == CommonEnums.EShape.Arc && middleLoopObject2.ObjectType == CommonEnums.EShape.Curve)
                 {
                     CurveTool curveTool = ArcHelper.ConvertArcToCurve((ArcTool)middleLoopObject);
                     middleLoopObject2.ShapeParam = curveTool.ShapeParam.CloneParameter();
                 }
-                else if (middleLoopObject.ObjectType == CommonEnums.eShape.Curve && middleLoopObject2.ObjectType == CommonEnums.eShape.Arc)
+                else if (middleLoopObject.ObjectType == CommonEnums.EShape.Curve && middleLoopObject2.ObjectType == CommonEnums.EShape.Arc)
                 {
                     ArcTool arcTool = ArcHelper.ConvertCurveToArc((CurveTool)middleLoopObject);
                     middleLoopObject2.ShapeParam = arcTool.ShapeParam.CloneParameter();
@@ -2486,7 +2486,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     continue;
                 }
                 foreach (IDrawObject item2 in from idrawObject_0 in item.ToList()
-                                              where idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Loop
+                                              where idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.Loop
                                               select idrawObject_0)
                 {
                     _ = item.Remove(item2);

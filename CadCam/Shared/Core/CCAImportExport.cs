@@ -10,7 +10,7 @@ using SteelsCAM.Data.Storage;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    internal class CCAImportExport : Interface0
+    internal class CCAImportExport : IInterface0
     {
         [field: CompilerGenerated]
         public CancellationToken CancellationToken_0

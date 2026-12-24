@@ -18,7 +18,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         public static bool IsValidObjectToGenerateMicroJoint(IDrawObject idrawObject0)
         {
             ArgumentNullException.ThrowIfNull(idrawObject0);
-            return idrawObject0.OperationMode.Mode is CommonEnums.eOperationMode.Cutting or CommonEnums.eOperationMode.CommonCutConsider or CommonEnums.eOperationMode.CommoncutIgnore;
+            return idrawObject0.OperationMode.Mode is CommonEnums.EOperationMode.Cutting or CommonEnums.EOperationMode.CommonCutConsider or CommonEnums.EOperationMode.CommoncutIgnore;
         }
 
         public static bool IsPointsConnected(UnitPoint unitPoint0, UnitPoint unitPoint1)
@@ -67,23 +67,23 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 switch (flag)
                 {
                     case false:
-                        drawObject.OperationMode.Mode = CommonEnums.eOperationMode.Cutting;
+                        drawObject.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
                         break;
                     case true:
-                        if (drawObject2.ObjectType == CommonEnums.eShape.Line)
+                        if (drawObject2.ObjectType == CommonEnums.EShape.Line)
                         {
                             LineTool lineTool_ = drawObject2 as LineTool ?? throw new UnreachableException("drawObject2 has no value.");
                             LineTool lineTool_2 = drawObject as LineTool ?? throw new UnreachableException("drawObject has no value.");
                             list = Smethod0(lineTool_, lineTool_2);
                         }
-                        else if (drawObject2.ObjectType == CommonEnums.eShape.Arc)
+                        else if (drawObject2.ObjectType == CommonEnums.EShape.Arc)
                         {
                             ArcTool arcTool = (ArcTool)drawObject2;
                             ArcTool arcTool_ = drawObject as ArcTool ?? throw new UnreachableException("drawObject has no value.");
                             list = Smethod1(arcTool, arcTool_);
                             if (arcTool.ArcParam.StartAngle.EqualsInPrecision(arcTool.ArcParam.EndAngle, 0.1))
                             {
-                                IDrawObject drawObject3 = ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius));
+                                IDrawObject drawObject3 = ShapeFactory.CreateShape(CommonEnums.EShape.Circle, new CircleParameter(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius));
                                 drawObject3.ShapeParam.CutEdgeNotCutEdgeInfo = arcTool.ShapeParam.CutEdgeNotCutEdgeInfo.Clone();
                                 list0[int_2] = drawObject3;
                             }
@@ -178,7 +178,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                     else
                     {
-                        arcTool_1.OperationMode.Mode = CommonEnums.eOperationMode.Cutting;
+                        arcTool_1.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
                     }
                 }
                 else if (IsPointsConnected(arcTool_0.ArcParam.StartPoint, arcTool_1.ArcParam.EndPoint))
@@ -190,7 +190,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                     else
                     {
-                        arcTool_1.OperationMode.Mode = CommonEnums.eOperationMode.Cutting;
+                        arcTool_1.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
                     }
                 }
                 else if (IsPointsConnected(arcTool_0.ArcParam.StartPoint, arcTool_1.ArcParam.StartPoint))
@@ -201,7 +201,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         double radius = arcTool_1.ArcParam.Radius;
                         UnitPoint startPoint = arcTool_1.ArcParam.StartPoint;
                         UnitPoint endPoint = arcTool_1.ArcParam.EndPoint;
-                        CommonEnums.eArc3PDirection dir = arcTool_1.ArcParam.Direction = arcTool_0.ArcParam.Direction;
+                        CommonEnums.EArc3PDirection dir = arcTool_1.ArcParam.Direction = arcTool_0.ArcParam.Direction;
                         ArcParameter arcParameter = new(centerPoint, radius, startPoint, endPoint, dir, arcTool_1.ArcParam.IsGenerated)
                         {
                             IsLastCut = arcTool_1.ArcParam.IsLastCut,
@@ -213,7 +213,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                     else
                     {
-                        arcTool_1.OperationMode.Mode = CommonEnums.eOperationMode.Cutting;
+                        arcTool_1.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
                     }
                 }
                 else if (IsPointsConnected(arcTool_0.ArcParam.EndPoint, arcTool_1.ArcParam.EndPoint))
@@ -224,7 +224,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         double radius2 = arcTool_1.ArcParam.Radius;
                         UnitPoint startPoint2 = arcTool_1.ArcParam.StartPoint;
                         UnitPoint endPoint2 = arcTool_1.ArcParam.EndPoint;
-                        CommonEnums.eArc3PDirection dir2 = arcTool_1.ArcParam.Direction = arcTool_0.ArcParam.Direction;
+                        CommonEnums.EArc3PDirection dir2 = arcTool_1.ArcParam.Direction = arcTool_0.ArcParam.Direction;
                         ArcParameter arcParameter2 = new(centerPoint2, radius2, startPoint2, endPoint2, dir2, arcTool_1.ArcParam.IsGenerated)
                         {
                             IsLastCut = arcTool_1.ArcParam.IsLastCut,
@@ -236,13 +236,13 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     }
                     else
                     {
-                        arcTool_1.OperationMode.Mode = CommonEnums.eOperationMode.Cutting;
+                        arcTool_1.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
                     }
                 }
             }
             else
             {
-                arcTool_1.OperationMode.Mode = CommonEnums.eOperationMode.Cutting;
+                arcTool_1.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
             }
             return list;
         }
@@ -384,7 +384,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 List<List<IDrawObject>> list_0 = [];
                 List<IDrawObject> list_1 = closeShapeTool_0.CloseShapeParam.DrawingObjects.CloneWithSameId();
-                CommonEnums.eArc3PDirection eArc3PDirection_ = (!closeShapeTool_0.IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
+                CommonEnums.EArc3PDirection eArc3PDirection_ = (!closeShapeTool_0.IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
                 list_1 = ShapeHelper.ArrangeShapesInContinuousOrder(list_1, eArc3PDirection_, bool0: true);
                 List<List<IDrawObject>> list = Smethod15(list_1, bool_0);
                 if (list != null && list.Count != 0)
@@ -406,7 +406,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         List<LeadPoint> list3 = [];
                         foreach (CloseShapeTool item4 in list2.ToList())
                         {
-                            if (item4.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint)
+                            if (item4.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint)
                             {
                                 list_0.Add([.. item4.CloseShapeParam.DrawingObjects]);
                                 continue;
@@ -486,7 +486,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 return null;
             }
             LineTool line = LineTool.GetLine(new LineParameter(ShapeHelper.GetEndPoint(idrawObject_0), ShapeHelper.GetStartPoint(idrawObject_1)));
-            line.OperationMode.Mode = CommonEnums.eOperationMode.MicroJoint;
+            line.OperationMode.Mode = CommonEnums.EOperationMode.MicroJoint;
             return line;
         }
 
@@ -535,7 +535,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         public static bool IsMicroJointUsedForBevel(IDrawObject idrawObject0)
         {
-            if (idrawObject0 != null && idrawObject0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint)
+            if (idrawObject0 != null && idrawObject0.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint)
             {
                 if (idrawObject0.ShapeParam.Bevel == null)
                 {
@@ -706,11 +706,11 @@ namespace SteelsCAM.CadCam.CAM.Commands
         {
             if (list_0.Count != 0)
             {
-                while (list_0.Count > 0 && list_0[0].OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+                while (list_0.Count > 0 && list_0[0].OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                 {
                     list_0.RemoveAt(0);
                 }
-                while (list_0.Count > 0 && list_0.Last().OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+                while (list_0.Count > 0 && list_0.Last().OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                 {
                     list_0.RemoveAt(list_0.Count - 1);
                 }

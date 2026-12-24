@@ -60,7 +60,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             internal double Perimeter { get; set; }
             internal string? UserData { get; set; } = string.Empty;
             internal string? UserData2 { get; set; } = string.Empty;
-            internal CommonEnums.eMeasurementUnit MeasurementUnit { get; set; }
+            internal CommonEnums.EMeasurementUnit MeasurementUnit { get; set; }
         }
 
         internal sealed class NestedSheetSummary
@@ -669,7 +669,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             _ = table11.AddColumn("40mm");
             Row row14 = table11.AddRow();
             row14.Height = num2;
-            Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} ({1}) {2}", Smethod14("CUTTING_PATH_LENGTH"), Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.INCH ? "inch" : "mm", "="), row14.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+            Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} ({1}) {2}", Smethod14("CUTTING_PATH_LENGTH"), Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.INCH ? "inch" : "mm", "="), row14.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
             Smethod22(nestingReportSheet_0.CuttingLength.ToString("0.00", CultureInfo.CurrentCulture), row14.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
             Table table12 = textFrame3.AddTable();
             table12.Rows.HeightRule = RowHeightRule.Exactly;
@@ -686,7 +686,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             _ = table13.AddColumn("40mm");
             Row row16 = table13.AddRow();
             row16.Height = num2;
-            Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} ({1}) {2}", Smethod14("MARKING_PATH_LENGTH"), Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.INCH ? "inch" : "mm", "="), row16.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+            Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} ({1}) {2}", Smethod14("MARKING_PATH_LENGTH"), Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.INCH ? "inch" : "mm", "="), row16.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
             Smethod22(nestingReportSheet_0.MarkingCuttingLength.ToString("0.00", CultureInfo.CurrentCulture), row16.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
             if (pdfExportSettings_0.ShowExtraCutting)
             {
@@ -763,7 +763,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 }
                 row19.Cells[2].Borders.Left.Color = Colors.White;
                 string text3 = nestingReportSheet_0.Parts[i].Width.ToString(".##", CultureInfo.CurrentCulture) + "X" + nestingReportSheet_0.Parts[i].Height.ToString(".##", CultureInfo.CurrentCulture);
-                if (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM)
+                if (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.MM)
                 {
                     text3 = nestingReportSheet_0.Parts[i].Width.Round() + "X" + nestingReportSheet_0.Parts[i].Height.Round();
                 }
@@ -1285,7 +1285,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                         partSummary.Picture = content.ShapesImgFilePaths[int_0];
                         partSummary.PartName = partInfo.Name;
                         string text2 = partInfo.Width.ToString(".###", CultureInfo.CurrentCulture) + "X" + partInfo.Height.ToString(".###", CultureInfo.CurrentCulture);
-                        if (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM)
+                        if (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.MM)
                         {
                             text2 = partInfo.Width.Round() + "X" + partInfo.Height.Round();
                         }

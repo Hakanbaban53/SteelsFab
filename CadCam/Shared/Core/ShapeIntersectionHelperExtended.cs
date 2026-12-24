@@ -2805,23 +2805,23 @@ namespace SteelsCAM.CadCam.Shared.Core
             double num = curve.StartAngle % 360.0;
             double num2 = curve.EndAngle % 360.0;
             angleToTest %= 360.0;
-            return curve.Direction == CommonEnums.eArc3PDirection.kCCW
+            return curve.Direction == CommonEnums.EArc3PDirection.kCCW
                 ? num > num2
                     ? (angleToTest.GreaterOrEqualsInPrecision(num, tolerance) && angleToTest.LessOrEqualsInPrecision(360.0, tolerance)) || (angleToTest.GreaterOrEqualsInPrecision(0.0, tolerance) && angleToTest.LessOrEqualsInPrecision(num2, tolerance))
                     : angleToTest.GreaterOrEqualsInPrecision(num, tolerance) && angleToTest.LessOrEqualsInPrecision(num2, tolerance)
-                : curve.Direction == CommonEnums.eArc3PDirection.kCW && (num > num2
+                : curve.Direction == CommonEnums.EArc3PDirection.kCW && (num > num2
                     ? angleToTest.LessOrEqualsInPrecision(num, tolerance) && angleToTest.GreaterOrEqualsInPrecision(num2, tolerance)
                     : (angleToTest.GreaterOrEqualsInPrecision(num2, tolerance) && angleToTest.LessOrEqualsInPrecision(360.0, tolerance)) || (angleToTest.GreaterOrEqualsInPrecision(0.0, tolerance) && angleToTest.LessOrEqualsInPrecision(num, tolerance)));
         }
 
-        public static bool IsAngleOnCurve(double double0, double double1, CommonEnums.eArc3PDirection eArc3PDirection0, double double2, double double3)
+        public static bool IsAngleOnCurve(double double0, double double1, CommonEnums.EArc3PDirection eArc3PDirection0, double double2, double double3)
         {
             double num = double0 % 360.0;
             double num2 = double1 % 360.0;
             double2 %= 360.0;
             switch (eArc3PDirection0)
             {
-                case CommonEnums.eArc3PDirection.kCCW:
+                case CommonEnums.EArc3PDirection.kCCW:
                     if (num > num2)
                     {
                         return (double2.GreaterOrEqualsInPrecision(num, double3) && double2.LessOrEqualsInPrecision(360.0, double3)) || (double2.GreaterOrEqualsInPrecision(0.0, double3) && double2.LessOrEqualsInPrecision(num2, double3));
@@ -2831,7 +2831,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                         return double2.LessOrEqualsInPrecision(num2, double3);
                     }
                     return false;
-                case CommonEnums.eArc3PDirection.kCW:
+                case CommonEnums.EArc3PDirection.kCW:
                     if (num > num2)
                     {
                         return double2.LessOrEqualsInPrecision(num, double3) && double2.GreaterOrEqualsInPrecision(num2, double3);

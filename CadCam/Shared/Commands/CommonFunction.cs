@@ -34,19 +34,19 @@ namespace SteelsCAM.CadCam.Shared.Commands
             return resourceManager_0.GetString(string0, GetInterfaceCulture(Configuration.GetConfiguration().CurrentLanguage));
         }
 
-        internal static CultureInfo GetInterfaceCulture(CommonEnums.eLanguare language)
+        internal static CultureInfo GetInterfaceCulture(CommonEnums.ELanguare language)
         {
             return CultureInfo.GetCultureInfo(language switch
             {
-                CommonEnums.eLanguare.Turkey => "tr-TR",
-                CommonEnums.eLanguare.Russian => "ru-RU",
-                CommonEnums.eLanguare.Hungarian => "hu-HU",
-                CommonEnums.eLanguare.Polish => "pl-PL",
-                CommonEnums.eLanguare.Arabic => "ar-AE",
-                CommonEnums.eLanguare.Portugese => "pt-PT",
-                CommonEnums.eLanguare.Spanish => "es-ES",
-                CommonEnums.eLanguare.German => "de-DE",
-                CommonEnums.eLanguare.English => "en-US",
+                CommonEnums.ELanguare.Turkey => "tr-TR",
+                CommonEnums.ELanguare.Russian => "ru-RU",
+                CommonEnums.ELanguare.Hungarian => "hu-HU",
+                CommonEnums.ELanguare.Polish => "pl-PL",
+                CommonEnums.ELanguare.Arabic => "ar-AE",
+                CommonEnums.ELanguare.Portugese => "pt-PT",
+                CommonEnums.ELanguare.Spanish => "es-ES",
+                CommonEnums.ELanguare.German => "de-DE",
+                CommonEnums.ELanguare.English => "en-US",
                 _ => "en-US"
             });
         }

@@ -130,7 +130,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
             page.Children.Add(WorkspaceColumns(
                 WorkspaceCard(AvaloniaWorkspaceLabel("Settings.CutWidth"), simulation),
                 WorkspaceCard(AvaloniaWorkspaceLabel("Settings.ESSIOutput"), essi)));
-            if (CurrentApplicationMode == CommonEnums.eApplicationMode.PipeCam &&
+            if (CurrentApplicationMode == CommonEnums.EApplicationMode.PipeCam &&
                 new Control[] { simulationSettings.lblCAxis, simulationSettings.lblDAxisMinValue,
                     simulationSettings.lblDAxisMaxValue, simulationSettings.lblSegmentLength, simulationSettings.lblDAIBValue,
                     ChkMergeLinesHavingSameDangle }.Any(field => field.IsVisible))

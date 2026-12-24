@@ -18,15 +18,15 @@ namespace SteelsCAM.Desktop
         private UcGalleryPart selectedPanel;
 
         public bool IsPerformOperation { get; private set; }
-        public CommonEnums.eMyGalleryMode MyGalleryMode { get; }
+        public CommonEnums.EMyGalleryMode MyGalleryMode { get; }
         public string MyGalleryFileName { get; private set; }
         public List<string> SelectedShapesFileNames { get; } = [];
 
-        public MyGallery() : this(CommonEnums.eMyGalleryMode.OPEN)
+        public MyGallery() : this(CommonEnums.EMyGalleryMode.OPEN)
         {
         }
 
-        public MyGallery(CommonEnums.eMyGalleryMode mode)
+        public MyGallery(CommonEnums.EMyGalleryMode mode)
         {
             InitializeComponent();
             DialogHelper.ApplyDialogResources(this, "mygallery");
@@ -39,9 +39,9 @@ namespace SteelsCAM.Desktop
 
         private void method_1()
         {
-            pnlEdit.IsVisible = MyGalleryMode == CommonEnums.eMyGalleryMode.OPEN;
-            pnlSave.IsVisible = MyGalleryMode == CommonEnums.eMyGalleryMode.SAVE;
-            pnlSelect.IsVisible = MyGalleryMode == CommonEnums.eMyGalleryMode.OpenFromCAM;
+            pnlEdit.IsVisible = MyGalleryMode == CommonEnums.EMyGalleryMode.OPEN;
+            pnlSave.IsVisible = MyGalleryMode == CommonEnums.EMyGalleryMode.SAVE;
+            pnlSelect.IsVisible = MyGalleryMode == CommonEnums.EMyGalleryMode.OpenFromCAM;
         }
 
         private void Window_Opened(object sender, EventArgs e)
@@ -85,13 +85,13 @@ namespace SteelsCAM.Desktop
                 return;
             }
 
-            if (e.ClickCount == 2 && MyGalleryMode != CommonEnums.eMyGalleryMode.SAVE)
+            if (e.ClickCount == 2 && MyGalleryMode != CommonEnums.EMyGalleryMode.SAVE)
             {
                 method_4(panel);
                 return;
             }
 
-            if (MyGalleryMode == CommonEnums.eMyGalleryMode.OpenFromCAM)
+            if (MyGalleryMode == CommonEnums.EMyGalleryMode.OpenFromCAM)
             {
                 bool selected = !SelectedShapesFileNames.Remove(panel.FilePath);
                 if (selected)
@@ -107,7 +107,7 @@ namespace SteelsCAM.Desktop
             selectedPanel = panel;
             panel.SetSelected(true);
             MyGalleryFileName = panel.FilePath;
-            if (MyGalleryMode == CommonEnums.eMyGalleryMode.SAVE)
+            if (MyGalleryMode == CommonEnums.EMyGalleryMode.SAVE)
             {
                 txtFileName.Text = Path.GetFileNameWithoutExtension(panel.FileName);
             }
@@ -116,7 +116,7 @@ namespace SteelsCAM.Desktop
         private void method_4(UcGalleryPart panel)
         {
             MyGalleryFileName = panel.FilePath;
-            if (MyGalleryMode == CommonEnums.eMyGalleryMode.OpenFromCAM && !SelectedShapesFileNames.Contains(panel.FilePath))
+            if (MyGalleryMode == CommonEnums.EMyGalleryMode.OpenFromCAM && !SelectedShapesFileNames.Contains(panel.FilePath))
             {
                 SelectedShapesFileNames.Add(panel.FilePath);
             }
@@ -127,7 +127,7 @@ namespace SteelsCAM.Desktop
 
         private void btnSelect_Click(object sender, RoutedEventArgs e)
         {
-            bool hasSelection = MyGalleryMode == CommonEnums.eMyGalleryMode.OpenFromCAM
+            bool hasSelection = MyGalleryMode == CommonEnums.EMyGalleryMode.OpenFromCAM
                 ? SelectedShapesFileNames.Count > 0
                 : selectedPanel != null;
             if (hasSelection)

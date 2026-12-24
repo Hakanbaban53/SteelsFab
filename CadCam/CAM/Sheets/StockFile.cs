@@ -131,7 +131,7 @@ namespace SteelsCAM.CadCam.CAM.Sheets
             sheet.Date = Date;
             if (MeasurementUnit != null)
             {
-                sheet.MeasurementUnit = Enum.Parse<CommonEnums.eMeasurementUnit>(MeasurementUnit);
+                sheet.MeasurementUnit = Enum.Parse<CommonEnums.EMeasurementUnit>(MeasurementUnit);
             }
 
             return sheet;
@@ -230,20 +230,17 @@ namespace SteelsCAM.CadCam.CAM.Sheets
     /// <summary>A stored point. The rounded and full values share storage, so the later element wins.</summary>
     public sealed class StockFilePoint
     {
-        private double x;
-        private double y;
-
         /// <summary>Rounded X.</summary>
-        public double X { get => Math.Round(x, 6); set => x = value; }
+        public double X { get => Math.Round(XWhole, 6); set => XWhole = value; }
 
         /// <summary>Rounded Y.</summary>
-        public double Y { get => Math.Round(y, 6); set => y = value; }
+        public double Y { get => Math.Round(YWhole, 6); set => YWhole = value; }
 
         /// <summary>Full X.</summary>
-        public double XWhole { get => x; set => x = value; }
+        public double XWhole { get; set; }
 
         /// <summary>Full Y.</summary>
-        public double YWhole { get => y; set => y = value; }
+        public double YWhole { get; set; }
 
         internal static StockFilePoint From(UnitPoint point)
         {
@@ -390,7 +387,7 @@ namespace SteelsCAM.CadCam.CAM.Sheets
 
             if (Units != null)
             {
-                input.Units = Enum.Parse<CommonEnums.eMeasurementUnit>(Units);
+                input.Units = Enum.Parse<CommonEnums.EMeasurementUnit>(Units);
             }
 
             return input;

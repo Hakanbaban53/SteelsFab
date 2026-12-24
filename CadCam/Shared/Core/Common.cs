@@ -1013,13 +1013,12 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public const string FOLDERCONTAINSINVALIDCHARACTERS = "FOLDER_CONTAINS_INVALID_CHARACTERS";
 
-        public static readonly bool AllowParallelOffset = true;
 
         private static readonly Dictionary<string, string> dictionary_0 = [];
 
         public static readonly Version DXFExportFirstpointVersion = new("6.0.51.1675");
 
-        public static readonly double TWOPI = Math.PI * 2.0;
+        public const double TWOPI = Math.PI * 2.0;
 
         internal static ReadOnlySpan<double> DTORXArray =>
         [

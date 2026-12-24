@@ -26,7 +26,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 
         public void SetLanguangeDictionary()
         {
-            foreach (KeyValuePair<string, string> label in LocalizedText.GetSection("Wpf." + (ResourceName ?? throw new UnreachableException("ResourceName has no value.")).ToLowerInvariant(), CultureInfo.CurrentUICulture))
+            foreach (KeyValuePair<string, string> label in LocalizedText.GetSection("Wpf." + string.Concat((ResourceName ?? throw new UnreachableException("ResourceName has no value.")).Select(char.ToLowerInvariant)), CultureInfo.CurrentUICulture))
             {
                 Resources[label.Key] = label.Value;
             }

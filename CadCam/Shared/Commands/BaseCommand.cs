@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         private UnitPoint unitPoint_0;
 
         [field: CompilerGenerated]
-        private LineTool? _GuideLine
+        private LineTool? GuideLineState
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -83,7 +83,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
         protected LineTool? GuideLine
         {
-            get => _GuideLine; private set => _GuideLine = value;
+            get => GuideLineState; private set => GuideLineState = value;
         }
 
         public virtual bool CanExecute()

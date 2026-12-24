@@ -156,7 +156,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
                     }
                     list3.ForEach(idrawObject_0 =>
                     {
-                        idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+                        idrawObject_0.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                     });
                     list2 = MarkingHelper.GetMarkingShapes(list3);
                     if (!list2.IsNullOrEmpty())

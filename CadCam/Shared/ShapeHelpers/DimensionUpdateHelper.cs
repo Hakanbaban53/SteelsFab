@@ -78,7 +78,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
         }
 
         [field: CompilerGenerated]
-        public static CommonEnums.eFlipType FlipType
+        public static CommonEnums.EFlipType FlipType
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -101,7 +101,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                 return;
             }
             ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
-            List<DimensionTool> list = [.. wpfcommonCanvas0.DataModel.InactiveLayer.Objects.Where(drawObject => drawObject.ObjectType == CommonEnums.eShape.Dimension).Cast<DimensionTool>()];
+            List<DimensionTool> list = [.. wpfcommonCanvas0.DataModel.InactiveLayer.Objects.Where(drawObject => drawObject.ObjectType == CommonEnums.EShape.Dimension).Cast<DimensionTool>()];
             if (list == null || list.Count == 0)
             {
                 return;
@@ -186,7 +186,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                 return;
             }
             ArgumentNullException.ThrowIfNull(dataModel0);
-            List<DimensionTool> list = [.. dataModel0.InactiveLayer.Objects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Dimension).Cast<DimensionTool>()];
+            List<DimensionTool> list = [.. dataModel0.InactiveLayer.Objects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Dimension).Cast<DimensionTool>()];
             if (list == null || list.Count == 0)
             {
                 return;
@@ -251,7 +251,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
         public static bool IsAnyDimensionExistOnCanvas(ICanvasLayer icanvasLayer0)
         {
             ArgumentNullException.ThrowIfNull(icanvasLayer0);
-            return icanvasLayer0.Objects.Any(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Dimension);
+            return icanvasLayer0.Objects.Any(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Dimension);
         }
 
     }

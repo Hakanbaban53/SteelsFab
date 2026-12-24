@@ -3,10 +3,10 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    internal class UndoRedoCommand(CommonEnums.eCommandType eCommandType1) : BaseCommand
+    internal class UndoRedoCommand(CommonEnums.ECommandType eCommandType1) : BaseCommand
     {
         [field: CompilerGenerated]
-        public CommonEnums.eCommandType ParentCommandType
+        public CommonEnums.ECommandType ParentCommandType
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -19,14 +19,14 @@ namespace SteelsCAM.CadCam.Shared.Commands
             {
                 return;
             }
-            CommonEnums.eCommandType command = ParentCommandType;
-            if (command == CommonEnums.eCommandType.Undo && CurrentCanvas.DataModel.CanUndo())
+            CommonEnums.ECommandType command = ParentCommandType;
+            if (command == CommonEnums.ECommandType.Undo && CurrentCanvas.DataModel.CanUndo())
             {
                 _ = CurrentCanvas.DataModel.DoUndo(CurrentCanvas);
                 CurrentCanvas.DataModel.ActiveLayer.IsDirty = true;
                 CurrentCanvas.DoInvalidate();
             }
-            else if (command == CommonEnums.eCommandType.Redo && CurrentCanvas.DataModel.CanRedo())
+            else if (command == CommonEnums.ECommandType.Redo && CurrentCanvas.DataModel.CanRedo())
             {
                 _ = CurrentCanvas.DataModel.DoRedo(CurrentCanvas);
                 CurrentCanvas.DataModel.ActiveLayer.IsDirty = true;

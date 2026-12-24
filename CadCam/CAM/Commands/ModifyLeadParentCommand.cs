@@ -131,7 +131,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             if (ShapeFinder.Smethod1(point, canvas) != null)
             {
                 LeadHelper.InitializeLeadValidationParameters(canvas);
-                canvas.SetDrawingShape(CommonEnums.eShape.LeadInLeadOut);
+                canvas.SetDrawingShape(CommonEnums.EShape.LeadInLeadOut);
                 MoveLeadCommand move = new(OperationMode) { CurrentCanvas = canvas };
                 await move.MoveAt(point).ConfigureAwait(true);
             }

@@ -300,7 +300,7 @@ namespace SteelsCAM.Tests
         {
             UnitPoint start = new(5, 0);
             UnitPoint end = new(0, 5);
-            ArcTool arc = ArcTool.GetArc(new ArcParameter(new UnitPoint(0, 0), 5, start, end, CommonEnums.eArc3PDirection.kCW));
+            ArcTool arc = ArcTool.GetArc(new ArcParameter(new UnitPoint(0, 0), 5, start, end, CommonEnums.EArc3PDirection.kCW));
 
             Assert.Equal(start, ShapeHelper.GetStartPoint(arc));
             Assert.Equal(end, ShapeHelper.GetEndPoint(arc));
@@ -433,9 +433,9 @@ namespace SteelsCAM.Tests
         }
 
         [Theory]
-        [InlineData(false, CommonEnums.eArc3PDirection.kCCW)]
-        [InlineData(true, CommonEnums.eArc3PDirection.kCW)]
-        internal void ContourDirectionSkipsEmptySegments(bool clockwise, CommonEnums.eArc3PDirection direction)
+        [InlineData(false, CommonEnums.EArc3PDirection.kCCW)]
+        [InlineData(true, CommonEnums.EArc3PDirection.kCW)]
+        internal void ContourDirectionSkipsEmptySegments(bool clockwise, CommonEnums.EArc3PDirection direction)
         {
             UnitPoint first = new(0, 0);
             UnitPoint second = clockwise ? new UnitPoint(0, 10) : new UnitPoint(15, 0);
@@ -452,7 +452,7 @@ namespace SteelsCAM.Tests
             Assert.Empty(guide.GetPolylinePoints(isAllPoints: true));
             Assert.Equal(new[] { first, second, third, first }, ShapeHelper.GetShapePoints(contour));
             Assert.Equal(direction, ShapeHelper.GetDirection(contour));
-            Assert.Equal(CommonEnums.eArc3PDirection.kCCW, ShapeHelper.GetDirection(new[] { guide }));
+            Assert.Equal(CommonEnums.EArc3PDirection.kCCW, ShapeHelper.GetDirection(new[] { guide }));
             Assert.Equal(0.0, CloseShapeTool.GetClosedShape(new CloseShapeParameter()).GetNetArea());
         }
 
@@ -503,8 +503,8 @@ namespace SteelsCAM.Tests
                 ShapeParam = new CAMShapeParameter { ClosedShapeOuterLayer = outline }
             };
             IDrawObject edge = part.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects[1];
-            CommonEnums.eOperationMode originalMode = edge.OperationMode.Mode;
-            edge.OperationMode.Mode = CommonEnums.eOperationMode.MicroJoint;
+            CommonEnums.EOperationMode originalMode = edge.OperationMode.Mode;
+            edge.OperationMode.Mode = CommonEnums.EOperationMode.MicroJoint;
 
             CamGeometry geometry = new(part, retainFigures: true);
             geometry.CreateCamGeometry();
@@ -603,8 +603,8 @@ namespace SteelsCAM.Tests
             UnitPoint transitionEnd = new(-1, 10);
             List<IDrawObject> edges =
             [
-                ArcTool.GetArc(new ArcParameter(arcCenter, 4, arcStart, join, CommonEnums.eArc3PDirection.kCCW)),
-                ArcTool.GetArc(new ArcParameter(new UnitPoint(-1, 9), 1, join, transitionEnd, CommonEnums.eArc3PDirection.kCCW, isGenerated: true)),
+                ArcTool.GetArc(new ArcParameter(arcCenter, 4, arcStart, join, CommonEnums.EArc3PDirection.kCCW)),
+                ArcTool.GetArc(new ArcParameter(new UnitPoint(-1, 9), 1, join, transitionEnd, CommonEnums.EArc3PDirection.kCCW, isGenerated: true)),
                 LineTool.GetLine(new LineParameter(transitionEnd, new UnitPoint(10, 10))),
                 LineTool.GetLine(new LineParameter(new UnitPoint(10, 10), new UnitPoint(10, 0))),
                 LineTool.GetLine(new LineParameter(new UnitPoint(10, 0), arcStart))
@@ -618,7 +618,7 @@ namespace SteelsCAM.Tests
                     {
                         ArcParameter parameter = original.ArcParam;
                         edges[i] = ArcTool.GetArc(new ArcParameter(parameter.CenterPoint, parameter.Radius, parameter.EndPoint,
-                            parameter.StartPoint, CommonEnums.eArc3PDirection.kCW, parameter.IsGenerated));
+                            parameter.StartPoint, CommonEnums.EArc3PDirection.kCW, parameter.IsGenerated));
                     }
                     else
                     {
@@ -730,8 +730,8 @@ namespace SteelsCAM.Tests
             IDrawObject Transition(UnitPoint first, UnitPoint last)
             {
                 return useArc
-                    ? ArcTool.GetArc(new ArcParameter(center, 1, first, last, CommonEnums.eArc3PDirection.kCW, isGenerated: true))
-                    : CurveTool.GetCurve(new CurveParameter(center, 1, first, last, CommonEnums.eArc3PDirection.kCW) { IsGenerated = true });
+                    ? ArcTool.GetArc(new ArcParameter(center, 1, first, last, CommonEnums.EArc3PDirection.kCW, isGenerated: true))
+                    : CurveTool.GetCurve(new CurveParameter(center, 1, first, last, CommonEnums.EArc3PDirection.kCW) { IsGenerated = true });
             }
         }
 
@@ -818,7 +818,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(new UnitPoint(0, 0), error.Minimum());
             Assert.Equal(new UnitPoint(20, 10), error.Maximum());
             Assert.Equal(new UnitPoint(10, 5), error.GetCenterPoint());
-            Assert.Equal(new UnitPoint(0, 0), error.GetNearestPointOnShape(new UnitPoint(-1, -1), CommonEnums.eNearestPointType.NearestMidPoint));
+            Assert.Equal(new UnitPoint(0, 0), error.GetNearestPointOnShape(new UnitPoint(-1, -1), CommonEnums.ENearestPointType.NearestMidPoint));
             Assert.Equal(string.Empty, error.GetInfoAsString());
         }
 
@@ -887,7 +887,7 @@ namespace SteelsCAM.Tests
         {
             SplineTool spline = SplineTool.GetSpline(new SplineParameter([],
                 [], 3, 1e-10, 1e-10, []));
-            Assert.Equal(UnitPoint.Empty, spline.GetNearestPointOnShape(new UnitPoint(10, 10), CommonEnums.eNearestPointType.NearestMidPoint));
+            Assert.Equal(UnitPoint.Empty, spline.GetNearestPointOnShape(new UnitPoint(10, 10), CommonEnums.ENearestPointType.NearestMidPoint));
 
             LineToolExtended line = LineToolExtended.GetLine(new LineExtendedParameter(new UnitPoint(4, 9), new UnitPoint(-2, 3)));
             Assert.Equal(new UnitPoint(-2, 3), line.Minimum());
@@ -957,11 +957,11 @@ namespace SteelsCAM.Tests
         {
             DimensionTool dimension = new();
             Assert.Equal(3, dimension.MaxDrawingPoints);
-            Assert.Equal(CommonEnums.eDrawObjectMouseDown.Done, dimension.GetMouseDownDrawingStatus());
+            Assert.Equal(CommonEnums.EDrawObjectMouseDown.Done, dimension.GetMouseDownDrawingStatus());
 
             CompositeDimensionTool composite = new();
             Assert.Equal(1, composite.MaxDrawingPoints);
-            Assert.Equal(CommonEnums.eDrawObjectMouseDown.Done, composite.GetMouseDownDrawingStatus());
+            Assert.Equal(CommonEnums.EDrawObjectMouseDown.Done, composite.GetMouseDownDrawingStatus());
         }
 
         [Fact]
@@ -985,7 +985,7 @@ namespace SteelsCAM.Tests
             LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(10, 0)));
             JoinTool joined = JoinTool.GetJoinTool(new JointToolParameter { DrawingObjects = [line] });
             _ = Assert.Single(joined.GetEndPointsInfo());
-            Assert.Equal(new UnitPoint(5, 0), joined.GetNearestPointOnShape(new UnitPoint(5, 4), CommonEnums.eNearestPointType.NearestMidPoint));
+            Assert.Equal(new UnitPoint(5, 0), joined.GetNearestPointOnShape(new UnitPoint(5, 4), CommonEnums.ENearestPointType.NearestMidPoint));
 
             CloseShapeTool closed = CloseShapeTool.GetClosedShape(new CloseShapeParameter(line));
             _ = Assert.Single(closed.GetEndPointsInfo());
@@ -1019,11 +1019,11 @@ namespace SteelsCAM.Tests
                 CommonCutLeadGuideArrowDirections.MidPointToEndPoint));
 
             Assert.Equal(-1, guide.MaxDrawingPoints);
-            Assert.Equal(CommonEnums.eDrawObjectMouseDown.Done, guide.GetMouseDownDrawingStatus());
+            Assert.Equal(CommonEnums.EDrawObjectMouseDown.Done, guide.GetMouseDownDrawingStatus());
             Assert.NotEmpty(guide.GetPolylinePoints(isAllPoints: false));
             Assert.NotEmpty(guide.GetEndPointsInfo());
             Assert.Equal(guide.GetInfoAsString(), guide.Clone().GetInfoAsString());
-            Assert.False(guide.GetNearestPointOnShape(new UnitPoint(50, 5), CommonEnums.eNearestPointType.NearestMidPoint).IsEmpty);
+            Assert.False(guide.GetNearestPointOnShape(new UnitPoint(50, 5), CommonEnums.ENearestPointType.NearestMidPoint).IsEmpty);
             Assert.NotNull(guide.GetEnvelope());
         }
 
@@ -1171,11 +1171,11 @@ namespace SteelsCAM.Tests
             RemnantTextInputParam input = new() { Text = "MARK", TextWidth = 12.5 };
             TextMarkTool mark = TextMarkTool.GetTextmarkShape(new TextMarkParameters([closeShape], input, new UnitPoint(0, 0)));
 
-            Assert.Equal(CommonEnums.eDrawObjectMouseDown.Done, mark.GetMouseDownDrawingStatus());
+            Assert.Equal(CommonEnums.EDrawObjectMouseDown.Done, mark.GetMouseDownDrawingStatus());
             _ = Assert.Single(mark.GetEndPointsInfo());
             Assert.NotEmpty(mark.GetPolylinePoints(isAllPoints: false));
             Assert.Equal("MARK", mark.GetInfoAsString());
-            Assert.False(mark.GetNearestPointOnShape(new UnitPoint(5, 2), CommonEnums.eNearestPointType.NearestMidPoint).IsEmpty);
+            Assert.False(mark.GetNearestPointOnShape(new UnitPoint(5, 2), CommonEnums.ENearestPointType.NearestMidPoint).IsEmpty);
             Assert.NotNull(mark.GetEnvelope());
 
             TextMarkTool clone = Assert.IsType<TextMarkTool>(mark.Clone());
@@ -1190,7 +1190,7 @@ namespace SteelsCAM.Tests
             CloseShapeTool closeShape = CloseShapeTool.GetClosedShape(new CloseShapeParameter(line));
             CAMShapeTool camShape = CAMShapeTool.CreateDirectCAMShape(closeShape);
             Assert.False(camShape.GetCenterPoint().IsEmpty);
-            Assert.Equal(CommonEnums.eDrawObjectMouseDown.Done, camShape.GetMouseDownDrawingStatus());
+            Assert.Equal(CommonEnums.EDrawObjectMouseDown.Done, camShape.GetMouseDownDrawingStatus());
         }
 
         [Fact]
@@ -1264,7 +1264,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(new UnitPoint(30, 40), insert.Maximum());
             Assert.Equal(new UnitPoint(12.5, 27.5), insert.GetCenterPoint());
             Assert.Equal(2, insert.GetEndPointsInfo().Count);
-            Assert.Equal(new UnitPoint(20, 30), insert.GetNearestPointOnShape(new UnitPoint(29, 41), CommonEnums.eNearestPointType.NearestMidPoint));
+            Assert.Equal(new UnitPoint(20, 30), insert.GetNearestPointOnShape(new UnitPoint(29, 41), CommonEnums.ENearestPointType.NearestMidPoint));
             Assert.NotEmpty(insert.GetPolylinePoints(isAllPoints: true));
         }
 
@@ -1295,7 +1295,7 @@ namespace SteelsCAM.Tests
             }
 
             LineTool mark = Line(31, 31, 52, 31);
-            mark.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+            mark.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
             CircleTool hole = CircleTool.GetCircle(new CircleParameter(new UnitPoint(15, 15), 5));
             List<IDrawObject> source =
             [
@@ -1332,13 +1332,13 @@ namespace SteelsCAM.Tests
         public void CamTransferRetainsMarkingInsideNestedInserts()
         {
             LineTool mark = LineTool.GetLine(new LineParameter(new UnitPoint(10, 10), new UnitPoint(20, 10)));
-            mark.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+            mark.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
             InsertTool inner = InsertTool.GetInsert(new InsertParameter(0, 0, [mark], moveObjects: false));
             InsertTool outer = InsertTool.GetInsert(new InsertParameter(0, 0, [inner], moveObjects: false));
             List<IDrawObject> shapes = [outer];
 
             LineTool expanded = Assert.IsType<LineTool>(Assert.Single(shapes.ExpandInsertsForTransfer()));
-            Assert.Equal(CommonEnums.eOperationMode.Marking, expanded.OperationMode.Mode);
+            Assert.Equal(CommonEnums.EOperationMode.Marking, expanded.OperationMode.Mode);
             Assert.Equal(mark.LineParam.StartPoint, expanded.LineParam.StartPoint);
             Assert.Equal(mark.LineParam.EndPoint, expanded.LineParam.EndPoint);
         }
@@ -1415,7 +1415,7 @@ namespace SteelsCAM.Tests
             Assert.False(CommonCutHelper.HasCommonCut(contour));
             Assert.False(LastCutEdgeHelper.IsLastCutApplied(contour));
 
-            edge.OperationMode.Mode = CommonEnums.eOperationMode.CommonCutConsider;
+            edge.OperationMode.Mode = CommonEnums.EOperationMode.CommonCutConsider;
             edge.ShapeParam.IsLastCut = true;
             Assert.True(CommonCutHelper.HasCommonCut(contour));
             Assert.True(LastCutEdgeHelper.IsLastCutApplied(contour));
@@ -1473,12 +1473,12 @@ namespace SteelsCAM.Tests
         public void WrappingASingleDrawingObjectPreservesItsIdentityAndMode()
         {
             IDrawObject edge = LineTool.GetLine(new LineParameter(new UnitPoint(1, 1), new UnitPoint(3, 1)));
-            edge.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+            edge.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
 
             CloseShapeTool contour = CloseShapeTool.CreateCloseShapeFromDrawObject(edge);
 
             Assert.Same(edge, Assert.Single(contour.CloseShapeParam.DrawingObjects));
-            Assert.Equal(CommonEnums.eOperationMode.Marking, contour.OperationMode.Mode);
+            Assert.Equal(CommonEnums.EOperationMode.Marking, contour.OperationMode.Mode);
             _ = Assert.Throws<ArgumentNullException>(() => CloseShapeTool.CreateCloseShapeFromDrawObject(null!));
         }
 
@@ -1497,7 +1497,7 @@ namespace SteelsCAM.Tests
         {
             UnitPoint start = new(0, 0);
             LineTool edge = LineTool.GetLine(new LineParameter(start, new UnitPoint(10, 0)));
-            edge.OperationMode.Mode = CommonEnums.eOperationMode.Loop;
+            edge.OperationMode.Mode = CommonEnums.EOperationMode.Loop;
             LoopDetails loop = new() { MeetPoint = start, Loop = [edge] };
 
             Assert.Same(loop, LeadHelper.FindLoopBasedOnLoopObject(edge, [loop]));
@@ -1604,10 +1604,10 @@ namespace SteelsCAM.Tests
         }
 
         [Theory]
-        [InlineData(6, CommonEnums.eIntersectionResult.IsInSide)]
-        [InlineData(28, CommonEnums.eIntersectionResult.IsIntersect)]
-        [InlineData(34, CommonEnums.eIntersectionResult.NotIntersect)]
-        internal void QuickContourChecksDistinguishContainmentAndCrossing(double x, CommonEnums.eIntersectionResult expected)
+        [InlineData(6, CommonEnums.EIntersectionResult.IsInSide)]
+        [InlineData(28, CommonEnums.EIntersectionResult.IsIntersect)]
+        [InlineData(34, CommonEnums.EIntersectionResult.NotIntersect)]
+        internal void QuickContourChecksDistinguishContainmentAndCrossing(double x, CommonEnums.EIntersectionResult expected)
         {
             CloseShapeTool fixedContour = CollisionRectangle(0, 0, 30, 20);
             CloseShapeTool movingContour = CollisionRectangle(x, 5, 4, 4);
@@ -1650,9 +1650,9 @@ namespace SteelsCAM.Tests
             movingContour.MoveShape(new UnitPoint(-16, 0));
             movingContour.DistanceOffset = new UnitPoint(10, 0);
 
-            Assert.Equal(CommonEnums.eIntersectionResult.NotIntersect,
+            Assert.Equal(CommonEnums.EIntersectionResult.NotIntersect,
                 ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(fixedContour, movingContour).IntersectionResult);
-            Assert.Equal(CommonEnums.eIntersectionResult.IsInSide,
+            Assert.Equal(CommonEnums.EIntersectionResult.IsInSide,
                 ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionInHolesQuicklyExtended(fixedContour, movingContour).IntersectionResult);
             Assert.Equal(new UnitPoint(20, 0), Assert.IsType<CircleParameter>(movingContour.CloseShapeParam.DrawingObjects[0].ShapeParam).CenterPoint);
         }
@@ -1723,9 +1723,9 @@ namespace SteelsCAM.Tests
                 LineTool.GetLine(new LineParameter(new UnitPoint(-5, 0), new UnitPoint(5, 0)))]);
             CloseShapeTool rectangle = CollisionRectangle(-1, 4, 2, 3);
 
-            Assert.Equal(CommonEnums.eIntersectionResult.IsIntersect,
+            Assert.Equal(CommonEnums.EIntersectionResult.IsIntersect,
                 ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(cap, rectangle).IntersectionResult);
-            Assert.Equal(CommonEnums.eIntersectionResult.IsIntersect,
+            Assert.Equal(CommonEnums.EIntersectionResult.IsIntersect,
                 ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(rectangle, cap).IntersectionResult);
         }
 
@@ -2010,12 +2010,12 @@ namespace SteelsCAM.Tests
         }
 
         [Theory]
-        [InlineData(CommonEnums.eRotationDirection.CW, CommonEnums.eRotationDirection.CW, CommonEnums.eArc3PDirection.kCCW)]
-        [InlineData(CommonEnums.eRotationDirection.CW, CommonEnums.eRotationDirection.CCW, CommonEnums.eArc3PDirection.kCW)]
-        [InlineData(CommonEnums.eRotationDirection.CCW, CommonEnums.eRotationDirection.CW, CommonEnums.eArc3PDirection.kCW)]
-        [InlineData(CommonEnums.eRotationDirection.CCW, CommonEnums.eRotationDirection.CCW, CommonEnums.eArc3PDirection.kCCW)]
-        internal void LeadPreviewUsesStoredEndpointsUntilGeometryIsGenerated(CommonEnums.eRotationDirection cutting,
-            CommonEnums.eRotationDirection manual, CommonEnums.eArc3PDirection direction)
+        [InlineData(CommonEnums.ERotationDirection.CW, CommonEnums.ERotationDirection.CW, CommonEnums.EArc3PDirection.kCCW)]
+        [InlineData(CommonEnums.ERotationDirection.CW, CommonEnums.ERotationDirection.CCW, CommonEnums.EArc3PDirection.kCW)]
+        [InlineData(CommonEnums.ERotationDirection.CCW, CommonEnums.ERotationDirection.CW, CommonEnums.EArc3PDirection.kCW)]
+        [InlineData(CommonEnums.ERotationDirection.CCW, CommonEnums.ERotationDirection.CCW, CommonEnums.EArc3PDirection.kCCW)]
+        internal void LeadPreviewUsesStoredEndpointsUntilGeometryIsGenerated(CommonEnums.ERotationDirection cutting,
+            CommonEnums.ERotationDirection manual, CommonEnums.EArc3PDirection direction)
         {
             OuterCloseShapeLeadPoint lead = new()
             {
@@ -2050,7 +2050,7 @@ namespace SteelsCAM.Tests
                 edge => Assert.Equal(direction, Assert.IsType<ArcTool>(edge.Item1).ArcParam.Direction),
                 edge => Assert.Equal(direction, Assert.IsType<ArcTool>(edge.Item1).ArcParam.Direction));
             Assert.Equal(5, lead.MeasureLeadArcRadius(leadOut: true));
-            Assert.Equal(Math.PI * 5 * (direction == CommonEnums.eArc3PDirection.kCCW ? 0.5 : 1.5),
+            Assert.Equal(Math.PI * 5 * (direction == CommonEnums.EArc3PDirection.kCCW ? 0.5 : 1.5),
                 lead.MeasureLeadLength(leadOut: false), precision: 8);
             lead.LeadOutLength = 0;
             _ = Assert.Single(lead.GetLastCutEdgeLeadPointIDrawObjs());
@@ -2070,10 +2070,10 @@ namespace SteelsCAM.Tests
 
             Assert.NotNull(loop);
             Assert.Equal(3, loop.Count);
-            Assert.All(loop, edge => Assert.Equal(CommonEnums.eOperationMode.Loop, edge.OperationMode.Mode));
+            Assert.All(loop, edge => Assert.Equal(CommonEnums.EOperationMode.Loop, edge.OperationMode.Mode));
             Assert.Equal(junction, ShapeHelper.GetStartPoint(loop[0]));
             Assert.Equal(junction, ShapeHelper.GetEndPoint(loop[^1]));
-            Assert.Equal(CommonEnums.eOperationMode.Cutting, incoming.OperationMode.Mode);
+            Assert.Equal(CommonEnums.EOperationMode.Cutting, incoming.OperationMode.Mode);
             Assert.Null(LoopHelper.CreateCornerLoop(incoming, unsupported, settings));
         }
 
@@ -2222,11 +2222,11 @@ namespace SteelsCAM.Tests
 
         /// <summary>Checks the fixed endpoint and edited length of a copied lead on a different contour.</summary>
         [Theory]
-        [InlineData(true, CommonEnums.eShape.Line)]
-        [InlineData(false, CommonEnums.eShape.Line)]
-        [InlineData(true, CommonEnums.eShape.Arc)]
-        [InlineData(false, CommonEnums.eShape.Arc)]
-        internal async Task CopyingALeadPreservesTheTargetConnectionAndShapeId(bool leadIn, CommonEnums.eShape shape)
+        [InlineData(true, CommonEnums.EShape.Line)]
+        [InlineData(false, CommonEnums.EShape.Line)]
+        [InlineData(true, CommonEnums.EShape.Arc)]
+        [InlineData(false, CommonEnums.EShape.Arc)]
+        internal async Task CopyingALeadPreservesTheTargetConnectionAndShapeId(bool leadIn, CommonEnums.EShape shape)
         {
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
             _ = await session.Dispatch(() =>
@@ -2236,7 +2236,7 @@ namespace SteelsCAM.Tests
                 IDrawObject originalGeometry;
                 IDrawObject editedGeometry;
                 IDrawObject targetGeometry;
-                if (shape == CommonEnums.eShape.Line)
+                if (shape == CommonEnums.EShape.Line)
                 {
                     originalGeometry = LineTool.GetLine(new LineParameter(new UnitPoint(0, 4), originalLocation));
                     editedGeometry = LineTool.GetLine(new LineParameter(new UnitPoint(3, 0), originalLocation));

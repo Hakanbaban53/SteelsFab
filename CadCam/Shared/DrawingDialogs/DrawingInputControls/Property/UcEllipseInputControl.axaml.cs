@@ -18,7 +18,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "ucellipseinputcontrol");
             DataContext = this;
-            ShapeType = CommonEnums.eShape.Ellipse;
+            ShapeType = CommonEnums.EShape.Ellipse;
         }
 
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)

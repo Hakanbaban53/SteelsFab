@@ -322,7 +322,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public abstract List<IDrawObject> GetHitObjectsWithOverlap(ICanvas canvas, UnitPoint point);
 
-        public abstract IEnumerable<IDrawObject> GetSelectedObjects(params CommonEnums.eShape[] objectTypesToExclude);
+        public abstract IEnumerable<IDrawObject> GetSelectedObjects(params CommonEnums.EShape[] objectTypesToExclude);
 
         public abstract bool CanUndo();
 
@@ -336,7 +336,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public abstract void SetUndoRedoRotatedShapes(IEnumerable<string> lstShapeIds, double degree, UnitPoint referencePoint);
 
-        public abstract void SetUndoRedoMirrorShapes(IEnumerable<string> lstShapeIds, CommonEnums.eFlipType flipType);
+        public abstract void SetUndoRedoMirrorShapes(IEnumerable<string> lstShapeIds, CommonEnums.EFlipType flipType);
 
         public abstract void SetUndoRedoConnectPart(CAMShapeTool shape1, CAMShapeTool shape2, CAMShapeTool newConnectedShape, Dictionary<string, UndoRedoPartConnectionData> dicShapeWithCommonCutGroupId);
 

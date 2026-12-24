@@ -35,7 +35,7 @@ namespace SteelsCAM.Tests
                 typeof(MainWorkspace).GetField("startupDrawingTipHandled", Hidden)!.SetValue(workspace, true);
                 window.Show();
                 CamCanvas canvas = (CamCanvas)typeof(MainWorkspace).GetField("camCanvas", Hidden)!.GetValue(workspace)!;
-                canvas.ObjConfiguration = Configuration.GetConfigurationByApplicationMode(CommonEnums.eApplicationMode.CAM);
+                canvas.ObjConfiguration = Configuration.GetConfigurationByApplicationMode(CommonEnums.EApplicationMode.CAM);
                 canvas.ConfigurationSettings.SheetWidth = 500;
                 canvas.ConfigurationSettings.SheetHeight = 300;
 

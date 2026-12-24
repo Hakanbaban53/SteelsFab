@@ -112,9 +112,9 @@ namespace SteelsCAM.Desktop
 
         private UcDrawingInputControlBase? ucDrawingInputControlBase_0;
 
-        private CommonEnums.eLanguare eLanguare_0 = Configuration.GetConfiguration().CurrentLanguage;
+        private CommonEnums.ELanguare eLanguare_0 = Configuration.GetConfiguration().CurrentLanguage;
 
-        private CommonEnums.eMeasurementUnit eMeasurementUnit_0 = Configuration.GetConfiguration().MeasurementUnit;
+        private CommonEnums.EMeasurementUnit eMeasurementUnit_0 = Configuration.GetConfiguration().MeasurementUnit;
 
         private string string_0;
 
@@ -128,8 +128,8 @@ namespace SteelsCAM.Desktop
 
         public static readonly StyledProperty<string> BottomSheetMarginProperty = AvaloniaProperty.Register<MainWorkspace, string>(nameof(BottomSheetMargin), "0");
 
-        internal static readonly StyledProperty<CommonEnums.eApplicationMode> CurrentAppModeProperty =
-            AvaloniaProperty.Register<MainWorkspace, CommonEnums.eApplicationMode>(nameof(CurrentAppMode));
+        internal static readonly StyledProperty<CommonEnums.EApplicationMode> CurrentAppModeProperty =
+            AvaloniaProperty.Register<MainWorkspace, CommonEnums.EApplicationMode>(nameof(CurrentAppMode));
 
         private bool startupDrawingTipHandled;
         [CompilerGenerated]
@@ -169,9 +169,9 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        public static string CamPanelUnit => CommonConstants.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.INCH ? "in" : "mm";
+        public static string CamPanelUnit => CommonConstants.CurrentMeasurementUnit == CommonEnums.EMeasurementUnit.INCH ? "in" : "mm";
 
-        public bool IsPipeCamPanel => CurrentAppMode == CommonEnums.eApplicationMode.PipeCam;
+        public bool IsPipeCamPanel => CurrentAppMode == CommonEnums.EApplicationMode.PipeCam;
 
         public string DistanceBwShapes
         {
@@ -204,12 +204,12 @@ namespace SteelsCAM.Desktop
             get => GetValue(BottomSheetMarginProperty).ToString(); set => _ = SetValue(BottomSheetMarginProperty, value);
         }
 
-        internal CommonEnums.eApplicationMode CurrentAppMode
+        internal CommonEnums.EApplicationMode CurrentAppMode
         {
             get => GetValue(CurrentAppModeProperty); set => _ = SetValue(CurrentAppModeProperty, value);
         }
 
-        private ICommand CurrentCommand => CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvas.CurrentCommand : camCanvas.CurrentCommand;
+        private ICommand CurrentCommand => CurrentAppMode == CommonEnums.EApplicationMode.CAD ? cadCanvas.CurrentCommand : camCanvas.CurrentCommand;
 
         internal UcSheetInfo SelectedPanel
         {
@@ -234,7 +234,7 @@ namespace SteelsCAM.Desktop
         private void method_1(ICommand icommand_0)
         {
             method_3();
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
             {
                 cadCanvas.DataModel.ClearTemporaryLayer();
                 cadCanvas.SetCommand(icommand_0);
@@ -247,10 +247,10 @@ namespace SteelsCAM.Desktop
             UpdateCommandCancellation();
         }
 
-        private void method_2(ICommand icommand_0, CommonEnums.eShape eShape_0)
+        private void method_2(ICommand icommand_0, CommonEnums.EShape eShape_0)
         {
             method_3();
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
             {
                 cadCanvas.DataModel.ClearTemporaryLayer();
                 cadCanvas.SetDrawingShape(eShape_0);
@@ -268,7 +268,7 @@ namespace SteelsCAM.Desktop
         private void method_3()
         {
             sideTools.ClearSelection();
-            topTools.ClearSelection(CurrentAppMode == CommonEnums.eApplicationMode.CAD);
+            topTools.ClearSelection(CurrentAppMode == CommonEnums.EApplicationMode.CAD);
             CloseCommandDrawers();
             UpdateCommandCancellation();
         }
@@ -370,7 +370,7 @@ namespace SteelsCAM.Desktop
             InitializeResponsiveCommands();
             InitializeRibbon();
             list_0 = [];
-            cadCanvas.ObjConfiguration = Configuration.GetConfigurationByApplicationMode(CommonEnums.eApplicationMode.CAD);
+            cadCanvas.ObjConfiguration = Configuration.GetConfigurationByApplicationMode(CommonEnums.EApplicationMode.CAD);
             AppTheme.Changed += OnAppThemeChanged;
             method_24();
             method_27();
@@ -496,7 +496,7 @@ namespace SteelsCAM.Desktop
         private void method_6()
         {
             UpdateBottomZoom();
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
             {
                 RefreshCadRulers();
                 return;
@@ -538,7 +538,7 @@ namespace SteelsCAM.Desktop
         {
             return IsVisible &&
             (Path.GetExtension(path).Equals(".NEST", StringComparison.OrdinalIgnoreCase)
-                ? startupNestingPath == path && CurrentAppMode == CommonEnums.eApplicationMode.CAM
+                ? startupNestingPath == path && CurrentAppMode == CommonEnums.EApplicationMode.CAM
                     && CamSheetsCount == 1 && camCanvas.MultiSheetFileNames.Count == 1
                     && SelectedPanel?.Name == camCanvas.CurrentSheetName
                 : cadCanvas.FileName == path && cadCanvas.DataModel.ActiveDrawingObjects.Count > 0);
@@ -618,7 +618,7 @@ namespace SteelsCAM.Desktop
                         UcSheetInfo unusedStartupSheet = CamSheetsCount == 1 && !camWorkspaceChanged &&
                             !camCanvas.DataModel.UndoRedoBuffer.Dirty && camCanvas.PartsCollection.Count == 0 &&
                             camCanvas.DataModel.DrawingObjects.Count == 0 ? initialSelection : null;
-                        method_316(CommonEnums.eApplicationMode.CAM);
+                        method_316(CommonEnums.EApplicationMode.CAM);
                         await OpenNestingSheets([sheet], camCanvas.ConfigurationSettings.MaterialThicknessId, [], unusedStartupSheet).ConfigureAwait(true);
                         if (SelectedPanel != initialSelection)
                         {
@@ -671,7 +671,7 @@ namespace SteelsCAM.Desktop
 
         private void method_13(object? sender, EventArgs e)
         {
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
             {
                 Dispatcher.UIThread.Post(() =>
                 {
@@ -696,9 +696,9 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void method_14(double double_5, double double_6, CommonEnums.eMeasurementUnit eMeasurementUnit_1)
+        private void method_14(double double_5, double double_6, CommonEnums.EMeasurementUnit eMeasurementUnit_1)
         {
-            drawingStatusBar.SetCoordinates(double_5.ToString("0.###", CultureInfo.CurrentUICulture), double_6.ToString("0.###", CultureInfo.CurrentUICulture), eMeasurementUnit_1 == CommonEnums.eMeasurementUnit.INCH ? "in" : "mm");
+            drawingStatusBar.SetCoordinates(double_5.ToString("0.###", CultureInfo.CurrentUICulture), double_6.ToString("0.###", CultureInfo.CurrentUICulture), eMeasurementUnit_1 == CommonEnums.EMeasurementUnit.INCH ? "in" : "mm");
         }
 
         private void RefreshCadRulers()
@@ -713,7 +713,7 @@ namespace SteelsCAM.Desktop
 
         private void method_17()
         {
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
             {
                 if (cadCanvasDx.CanvasD2D.CanvasRenderTarget != null)
                 {
@@ -737,7 +737,7 @@ namespace SteelsCAM.Desktop
         {
             ZoomWindowCommand icommand_ = new();
             method_1(icommand_);
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
             {
                 cadCanvas.EnableMouseMove();
             }
@@ -767,7 +767,7 @@ namespace SteelsCAM.Desktop
             if (e.Key == DrawingKey.Escape)
             {
                 DismissDrawingOverlays();
-                e.Handled = CurrentAppMode == CommonEnums.eApplicationMode.CAD
+                e.Handled = CurrentAppMode == CommonEnums.EApplicationMode.CAD
                     ? cadCanvas.HandleDrawingKeyDown(DrawingKey.Escape, DrawingModifiers.None)
                     : camCanvas.HandleDrawingKeyDown(DrawingKey.Escape, DrawingModifiers.None);
                 UpdateCommandCancellation();
@@ -777,7 +777,7 @@ namespace SteelsCAM.Desktop
             bool drawingHasFocus = DrawingHasFocus(e.Source);
             if (drawingHasFocus)
             {
-                (CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvasDx.CanvasD2D : camCanvasDx.CanvasD2D)
+                (CurrentAppMode == CommonEnums.EApplicationMode.CAD ? cadCanvasDx.CanvasD2D : camCanvasDx.CanvasD2D)
                     .InputModifiers = e.KeyModifiers;
             }
 
@@ -813,7 +813,7 @@ namespace SteelsCAM.Desktop
             }
             else if (e.Key == DrawingKey.Z)
             {
-                if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+                if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
                 {
                     if (cadCanvas.CurrentCommand is ZoomCommand)
                     {
@@ -877,14 +877,14 @@ namespace SteelsCAM.Desktop
             {
                 e.Handled = false;
             }
-            if (!e.Handled && drawingHasFocus && CurrentAppMode == CommonEnums.eApplicationMode.CAD
+            if (!e.Handled && drawingHasFocus && CurrentAppMode == CommonEnums.EApplicationMode.CAD
                 && ucDrawingInputControlBase_0 != null && LeaveToDrawingEditor(e.Key))
             {
                 return;
             }
             if (!e.Handled && drawingHasFocus)
             {
-                if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+                if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
                 {
                     e.Handled = cadCanvas.HandleDrawingKeyDown(e.Key, e.KeyModifiers);
                     if (e.Key == DrawingKey.Escape || e.Key == DrawingKey.Delete || (e.Key == DrawingKey.A && e.KeyModifiers == DrawingModifiers.Control))
@@ -948,9 +948,9 @@ namespace SteelsCAM.Desktop
 
             if (DrawingHasFocus(e.Source))
             {
-                (CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvasDx.CanvasD2D : camCanvasDx.CanvasD2D)
+                (CurrentAppMode == CommonEnums.EApplicationMode.CAD ? cadCanvasDx.CanvasD2D : camCanvasDx.CanvasD2D)
                     .InputModifiers = e.KeyModifiers;
-                (CurrentAppMode == CommonEnums.eApplicationMode.CAD ? (CommonCanvas)cadCanvas : camCanvas)
+                (CurrentAppMode == CommonEnums.EApplicationMode.CAD ? (CommonCanvas)cadCanvas : camCanvas)
                     .HandleDrawingKeyUp(e.Key);
                 UpdateInteractionModes();
             }
@@ -1027,63 +1027,63 @@ namespace SteelsCAM.Desktop
 
         private void btnLine_Click(object sender, RoutedEventArgs e)
         {
-            method_32(CommonEnums.eShape.Line, topTools.btnLine);
+            method_32(CommonEnums.EShape.Line, topTools.btnLine);
         }
 
         private void btnRectangle_Click(object sender, RoutedEventArgs e)
         {
-            method_32(CommonEnums.eShape.Rectangle, topTools.btnRectangle);
+            method_32(CommonEnums.EShape.Rectangle, topTools.btnRectangle);
         }
 
         private void btnCircle_Click(object sender, RoutedEventArgs e)
         {
-            method_32(CommonEnums.eShape.Circle, topTools.btnCircle);
+            method_32(CommonEnums.EShape.Circle, topTools.btnCircle);
         }
 
         private void btnArc_Click(object sender, RoutedEventArgs e)
         {
-            method_32(CommonEnums.eShape.Arc, topTools.btnArc);
+            method_32(CommonEnums.EShape.Arc, topTools.btnArc);
         }
 
         private void btnArc2_Click(object sender, RoutedEventArgs e)
         {
-            method_32(CommonEnums.eShape.Arc2, topTools.btnArc2);
+            method_32(CommonEnums.EShape.Arc2, topTools.btnArc2);
         }
 
         private void btnArc3_Click(object sender, RoutedEventArgs e)
         {
-            method_32(CommonEnums.eShape.Arc3, topTools.btnArc3);
+            method_32(CommonEnums.EShape.Arc3, topTools.btnArc3);
         }
 
         private void btnPolygon_Click(object sender, RoutedEventArgs e)
         {
-            method_32(CommonEnums.eShape.Polygon, topTools.btnPolygon);
+            method_32(CommonEnums.EShape.Polygon, topTools.btnPolygon);
         }
 
         private void btnPoint_Click(object sender, RoutedEventArgs e)
         {
-            method_32(CommonEnums.eShape.Point, topTools.btnPoint);
+            method_32(CommonEnums.EShape.Point, topTools.btnPoint);
         }
 
         private void btnEllipse_Click(object sender, RoutedEventArgs e)
         {
-            method_32(CommonEnums.eShape.Ellipse, topTools.btnEllipse);
+            method_32(CommonEnums.EShape.Ellipse, topTools.btnEllipse);
         }
 
         private void btnOval_Click(object sender, RoutedEventArgs e)
         {
-            method_32(CommonEnums.eShape.Oval, topTools.btnOval);
+            method_32(CommonEnums.EShape.Oval, topTools.btnOval);
         }
 
         private void btnRadiusSlot_Click(object sender, RoutedEventArgs e)
         {
-            method_32(CommonEnums.eShape.RadiusSlot, topTools.btnRadiusSlot);
+            method_32(CommonEnums.EShape.RadiusSlot, topTools.btnRadiusSlot);
         }
 
-        private void method_32(CommonEnums.eShape eShape_0, CommandToolButton button)
+        private void method_32(CommonEnums.EShape eShape_0, CommandToolButton button)
         {
             method_311(button);
-            method_280(eShape_0, CommonEnums.eCommandType.Draw);
+            method_280(eShape_0, CommonEnums.ECommandType.Draw);
             method_2(new DrawCommand(ucDrawingInputControlBase_0), eShape_0);
             cadCanvas.SetCurrentCommandPostfixResourceKey(button.HeaderResourceKey);
         }
@@ -1098,16 +1098,16 @@ namespace SteelsCAM.Desktop
         private void qabtnCopyShape_Click(object sender, RoutedEventArgs e)
         {
             method_311(sideTools.qabtnCopyShape);
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
             {
-                method_279(CommonEnums.eCommandType.Copy);
-                method_1(new MoveCommand(CommonEnums.eCommandType.Copy, ucDrawingInputControlBase_0));
+                method_279(CommonEnums.ECommandType.Copy);
+                method_1(new MoveCommand(CommonEnums.ECommandType.Copy, ucDrawingInputControlBase_0));
                 cadCanvas.EnableMouseMove();
                 cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnCopyShape.HeaderResourceKey);
             }
             else
             {
-                MoveCommand moveCommand = new(CommonEnums.eCommandType.Copy);
+                MoveCommand moveCommand = new(CommonEnums.ECommandType.Copy);
                 moveCommand.OnManualNestingPartCopied += method_87;
                 method_1(moveCommand);
             }
@@ -1119,7 +1119,7 @@ namespace SteelsCAM.Desktop
             method_1(new DeleteCommand(camCanvas_OnManualNestingPartRemoved));
             CurrentCommand.Execute();
             method_161();
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
             {
                 cadCanvas.EnableMouseMove();
                 cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnDeleteShape.HeaderResourceKey);
@@ -1155,7 +1155,7 @@ namespace SteelsCAM.Desktop
         private void btnTrimExtended_Click(object sender, RoutedEventArgs e)
         {
             method_1(new TrimExtendCommand());
-            camCanvas.SetCurrentOperationStatus(CommonEnums.eOperationStatus.TrimExtendStarted);
+            camCanvas.SetCurrentOperationStatus(CommonEnums.EOperationStatus.TrimExtendStarted);
         }
 
         private void btnTrim_Click(object sender, RoutedEventArgs e)
@@ -1241,7 +1241,7 @@ namespace SteelsCAM.Desktop
             method_281();
             method_1(command);
             CurrentCommand.Execute();
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
             {
                 cadCanvas.EnableMouseMove();
                 cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnRotateWithAngleCAD.HeaderResourceKey);
@@ -1297,7 +1297,7 @@ namespace SteelsCAM.Desktop
             RectangleF bounds = focusedContourIssue.GetRectangle();
             cadCanvasDx.FitToWindow(bounds);
             cadCanvas.DoInvalidate();
-            string unit = cadCanvas.ConfigurationSettings.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH ? "in" : "mm";
+            string unit = cadCanvas.ConfigurationSettings.MeasurementUnit == CommonEnums.EMeasurementUnit.INCH ? "in" : "mm";
             string issue = focusedContourIssue switch
             {
                 ConnectionErrorTool { ConnectionErrorParameter.GapDistance: double gap } =>
@@ -1582,7 +1582,7 @@ namespace SteelsCAM.Desktop
         {
             method_311(sideTools.qabtnSmartDimension);
             method_1(new SmartDimensionCommand());
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
             {
                 cadCanvas.EnableMouseMove();
                 cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnSmartDimension.HeaderResourceKey);
@@ -1593,7 +1593,7 @@ namespace SteelsCAM.Desktop
         {
             method_311(sideTools.qabtnSmartDimension);
             method_1(new LinearDimensionCommand());
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
             {
                 cadCanvas.EnableMouseMove();
                 cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnSmartDimension.HeaderResourceKey);
@@ -1644,16 +1644,16 @@ namespace SteelsCAM.Desktop
         private void qabtnMoveShape_Click(object sender, RoutedEventArgs e)
         {
             method_311(sideTools.qabtnMoveShape);
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
             {
-                method_279(CommonEnums.eCommandType.Move);
-                method_1(new MoveCommand(CommonEnums.eCommandType.Move, ucDrawingInputControlBase_0));
+                method_279(CommonEnums.ECommandType.Move);
+                method_1(new MoveCommand(CommonEnums.ECommandType.Move, ucDrawingInputControlBase_0));
                 cadCanvas.EnableMouseMove();
                 cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnMoveShape.HeaderResourceKey);
             }
             else
             {
-                method_1(new MoveCommand(CommonEnums.eCommandType.Move));
+                method_1(new MoveCommand(CommonEnums.ECommandType.Move));
             }
         }
 
@@ -1795,7 +1795,7 @@ namespace SteelsCAM.Desktop
             {
                 return;
             }
-            CommonEnums.eApplicationMode mode = selectedIndex == 0 ? CommonEnums.eApplicationMode.CAD : CommonEnums.eApplicationMode.CAM;
+            CommonEnums.EApplicationMode mode = selectedIndex == 0 ? CommonEnums.EApplicationMode.CAD : CommonEnums.EApplicationMode.CAM;
             bool modeChanged = mode != CurrentAppMode;
             bool returningFromPipe = workspace.PipeWorkspacePanel.IsVisible;
             workspace.PipeWorkspacePanel.IsVisible = false;
@@ -1804,7 +1804,7 @@ namespace SteelsCAM.Desktop
                 workspace.DrawingWorkspace.IsVisible = true;
                 return;
             }
-            bool switchingToCam = modeChanged && mode == CommonEnums.eApplicationMode.CAM;
+            bool switchingToCam = modeChanged && mode == CommonEnums.EApplicationMode.CAM;
             ApplicationInfo.ApplicationMode = mode;
             bool resizeWasDisabled = DrawingCanvasSurface.DisableResize;
             if (switchingToCam)
@@ -1852,7 +1852,7 @@ namespace SteelsCAM.Desktop
                 case 0:
                     {
                         cadCanvas.SetStatusBarMessage(cadCanvas.GetStatusBarMessage("IDLE_MODE"));
-                        CurrentAppMode = CommonEnums.eApplicationMode.CAD;
+                        CurrentAppMode = CommonEnums.EApplicationMode.CAD;
                         drawingSurface.SetMode(cam: false);
                         UpdateBottomZoom();
                         RefreshCadRulers();
@@ -1866,7 +1866,7 @@ namespace SteelsCAM.Desktop
                 case 1:
                     {
                         camCanvas.SetStatusBarMessage(camCanvas.GetStatusBarMessage("IDLE_MODE"));
-                        CurrentAppMode = CommonEnums.eApplicationMode.CAM;
+                        CurrentAppMode = CommonEnums.EApplicationMode.CAM;
                         drawingSurface.SetMode(cam: true);
                         UpdateBottomZoom();
                         if (camCanvas.DataModel.DrawingObjects.Count > 0)
@@ -1899,7 +1899,7 @@ namespace SteelsCAM.Desktop
         {
             method_3();
             CloseCommandDrawers();
-            bool pipeCam = ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.PipeCam;
+            bool pipeCam = ApplicationInfo.ApplicationMode == CommonEnums.EApplicationMode.PipeCam;
             sideTools.SetMode(isCam, pipeCam);
             sideTools.TouchShapeProperties.IsVisible = !isCam && cadCanvas.PresentProperties != null;
             topTools.SetMode(isCam);
@@ -2197,7 +2197,7 @@ namespace SteelsCAM.Desktop
                 item.IsSelected = true;
                 wpfcamCanvas_0.DataModel.AddObjectToSelectedList(item);
             }
-            MoveCommand moveCommand = new(CommonEnums.eCommandType.GroupObjects);
+            MoveCommand moveCommand = new(CommonEnums.ECommandType.GroupObjects);
             moveCommand.OnGroupingCompleted += (sender, e) =>
             {
                 if (sender != null)
@@ -2220,7 +2220,7 @@ namespace SteelsCAM.Desktop
                 }
             };
             method_1(moveCommand);
-            _ = wpfcamCanvas_0.MCommandHelper.HandleMouseDownForMoveCAMShapesExtended([.. list_3.Cast<IDrawObject>()], ref unitPoint_, CommonEnums.eCommandType.GroupObjects, groupedPartInfo_0);
+            _ = wpfcamCanvas_0.MCommandHelper.HandleMouseDownForMoveCAMShapesExtended([.. list_3.Cast<IDrawObject>()], ref unitPoint_, CommonEnums.ECommandType.GroupObjects, groupedPartInfo_0);
         }
 
         private void method_46(ConnectedPartInfo connectedPartInfo_0, CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0 = null)
@@ -2258,7 +2258,7 @@ namespace SteelsCAM.Desktop
             cAMShapeTool.UpdateMeasurementsAndLocation();
             cAMShapeTool.IsSelected = true;
             wpfcamCanvas_0.DataModel.AddObjectToSelectedList(cAMShapeTool);
-            MoveCommand moveCommand = new(CommonEnums.eCommandType.ConnectObjects);
+            MoveCommand moveCommand = new(CommonEnums.ECommandType.ConnectObjects);
             moveCommand.OnConnectedShapeFittingCompleted += (sender, e) =>
             {
                 if (sender != null)
@@ -2279,7 +2279,7 @@ namespace SteelsCAM.Desktop
             };
             method_1(moveCommand);
             UnitPoint unitPoint_ = new(configuration.SheetLeftMargin, configuration.SheetBottomMargin);
-            _ = wpfcamCanvas_0.MCommandHelper.HandleMouseDownForMoveCAMShapesExtended([cAMShapeTool], ref unitPoint_, CommonEnums.eCommandType.ConnectObjects, connectedPartInfo_0);
+            _ = wpfcamCanvas_0.MCommandHelper.HandleMouseDownForMoveCAMShapesExtended([cAMShapeTool], ref unitPoint_, CommonEnums.ECommandType.ConnectObjects, connectedPartInfo_0);
         }
 
         private void method_47(CommonCutPartInfo commonCutPartInfo_0, CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0 = null)
@@ -2317,7 +2317,7 @@ namespace SteelsCAM.Desktop
             cAMShapeTool.UpdateMeasurementsAndLocation();
             cAMShapeTool.IsSelected = true;
             wpfcamCanvas_0.DataModel.AddObjectToSelectedList(cAMShapeTool);
-            MoveCommand moveCommand = new(CommonEnums.eCommandType.ConnectObjects);
+            MoveCommand moveCommand = new(CommonEnums.ECommandType.ConnectObjects);
             moveCommand.OnConnectedShapeFittingCompleted += (sender, e) =>
             {
                 if (sender != null)
@@ -2338,7 +2338,7 @@ namespace SteelsCAM.Desktop
             };
             method_1(moveCommand);
             UnitPoint unitPoint_ = new(configuration.SheetLeftMargin, configuration.SheetBottomMargin);
-            _ = wpfcamCanvas_0.MCommandHelper.HandleMouseDownForMoveCAMShapesExtended([cAMShapeTool], ref unitPoint_, CommonEnums.eCommandType.ConnectObjects, commonCutPartInfo_0);
+            _ = wpfcamCanvas_0.MCommandHelper.HandleMouseDownForMoveCAMShapesExtended([cAMShapeTool], ref unitPoint_, CommonEnums.ECommandType.ConnectObjects, commonCutPartInfo_0);
         }
 
         private void method_48(IPartInfo ipartInfo_0, bool bool_6 = false)
@@ -2441,13 +2441,13 @@ namespace SteelsCAM.Desktop
 
         private async void btnNewJob_Click(object sender, RoutedEventArgs e)
         {
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAM)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAM)
             {
                 _ = await StartNewCamJob().ConfigureAwait(true);
             }
             else
             {
-                if (CurrentAppMode != CommonEnums.eApplicationMode.PipeCam)
+                if (CurrentAppMode != CommonEnums.EApplicationMode.PipeCam)
                 {
                     return;
                 }
@@ -2588,10 +2588,10 @@ namespace SteelsCAM.Desktop
                     case CommonEnums.NestingAlgorithm.QuickFitAutoNesting:
                         if (addPart.LstCAMShapes != null && addPart.LstCAMShapes.Count > 0)
                         {
-                            if (ucPipeOptionDialog_0 != null && ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.PipeCam)
+                            if (ucPipeOptionDialog_0 != null && ApplicationInfo.ApplicationMode == CommonEnums.EApplicationMode.PipeCam)
                             {
                                 ucPipeOptionDialog_0 = null;
-                                camCanvas.ObjConfiguration = Configuration.GetConfigurationByApplicationMode(CommonEnums.eApplicationMode.PipeCam);
+                                camCanvas.ObjConfiguration = Configuration.GetConfigurationByApplicationMode(CommonEnums.EApplicationMode.PipeCam);
                                 method_100();
                             }
                             _ = camCanvas.IsAddPart;
@@ -3116,7 +3116,7 @@ namespace SteelsCAM.Desktop
 
         private async void AddCamSheet()
         {
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
             {
                 return;
             }
@@ -3192,12 +3192,12 @@ namespace SteelsCAM.Desktop
 
         private async Task DeleteSelectedCamSheets()
         {
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD || IsCamBusy || SelectedPanel is not { } selectedSheet)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD || IsCamBusy || SelectedPanel is not { } selectedSheet)
             {
                 return;
             }
 
-            CommonEnums.eApplicationMode mode = CurrentAppMode;
+            CommonEnums.EApplicationMode mode = CurrentAppMode;
             UcSheetInfo[] otherSheets = bool_0 ? [.. list_0.Where(sheet => sheet != selectedSheet).Distinct()] : [];
             int count = otherSheets.Length + 1;
             bool multiple = count > 1;
@@ -3481,7 +3481,7 @@ namespace SteelsCAM.Desktop
                 camCanvas.DataModel.DeleteObject(ManualNesting.CurrentShape);
             }
             camCanvas.DataModel.ClearAllRTree();
-            camCanvas.SetCommand(CommonEnums.eCommandType.Select);
+            camCanvas.SetCommand(CommonEnums.ECommandType.Select);
             _ = SheetHelper.SaveSheet(camCanvas, SelectedPanel.Name);
             SelectedPanel.SetStaticSheetImage();
         }
@@ -3560,7 +3560,7 @@ namespace SteelsCAM.Desktop
             else if (camCanvas.CrossSheetCommandHelper.OriginSheetName == ucSheetInfo_1.Name)
             {
                 camCanvas.CrossSheetCommandHelper = null;
-                camCanvas.SetCommand(CommonEnums.eCommandType.Select);
+                camCanvas.SetCommand(CommonEnums.ECommandType.Select);
             }
             camCanvas.DataModel.RemoveSelectedObjects();
             _ = SheetHelper.SaveSheet(camCanvas, SelectedPanel.Name);
@@ -3727,7 +3727,7 @@ namespace SteelsCAM.Desktop
             method_2(new ManualToolPathCommand
             {
                 CurrentOperationStatus = CommandEnums.CommandStatus.ManualCuttingOrder
-            }, CommonEnums.eShape.LeadInLeadOut);
+            }, CommonEnums.EShape.LeadInLeadOut);
             bool_1 = true;
             method_134(bool_6: true);
             LeadHelper.InitializeLeadValidationParameters(camCanvas);
@@ -3738,7 +3738,7 @@ namespace SteelsCAM.Desktop
             method_2(new ManuallyAutoToolPathForPartCommand
             {
                 CurrentOperationStatus = CommandEnums.CommandStatus.ManuallyAutotoolpathForPart
-            }, CommonEnums.eShape.LeadInLeadOut);
+            }, CommonEnums.EShape.LeadInLeadOut);
             bool_1 = true;
             method_134(bool_6: true);
             LeadHelper.InitializeLeadValidationParameters(camCanvas);
@@ -3746,7 +3746,7 @@ namespace SteelsCAM.Desktop
 
         private void btnManualCommonCutPartCutOrer_Click(object sender, RoutedEventArgs e)
         {
-            method_2(new ManualCommonCutCuttingOrderCommand(), CommonEnums.eShape.LeadInLeadOut);
+            method_2(new ManualCommonCutCuttingOrderCommand(), CommonEnums.EShape.LeadInLeadOut);
             bool_1 = true;
             method_134(bool_6: true);
         }
@@ -3843,14 +3843,14 @@ namespace SteelsCAM.Desktop
 
         private void btnRepeatOnIdenicalParts_Click(object sender, RoutedEventArgs e)
         {
-            method_2(new RepeatLeadOnIdenticalPartsCommand(), CommonEnums.eShape.LeadInLeadOut);
+            method_2(new RepeatLeadOnIdenticalPartsCommand(), CommonEnums.EShape.LeadInLeadOut);
             LeadHelper.InitializeLeadValidationParameters(camCanvas);
         }
 
         private void btnMoveLead_Click(object sender, RoutedEventArgs e)
         {
-            camCanvas.SetCurrentOperationStatus(CommonEnums.eOperationStatus.MoveLeadInLeadOut);
-            method_2(new MoveLeadCommand(), CommonEnums.eShape.LeadInLeadOut);
+            camCanvas.SetCurrentOperationStatus(CommonEnums.EOperationStatus.MoveLeadInLeadOut);
+            method_2(new MoveLeadCommand(), CommonEnums.EShape.LeadInLeadOut);
             LeadHelper.InitializeLeadValidationParameters(camCanvas);
         }
 
@@ -3895,7 +3895,7 @@ namespace SteelsCAM.Desktop
                 CurrentOperationStatus = CommandEnums.CommandStatus.DeleteLeadsAndAutoGenerate
             };
             DeleteLeadInLeadOutCommand icommand_ = deleteLeadInLeadOutCommand;
-            method_2(icommand_, CommonEnums.eShape.LeadInLeadOut);
+            method_2(icommand_, CommonEnums.EShape.LeadInLeadOut);
         }
 
 
@@ -3937,14 +3937,14 @@ namespace SteelsCAM.Desktop
         private void qabtnVMirrorCad_Click(object sender, RoutedEventArgs e)
         {
             method_311(sideTools.qabtnVMirrorCad);
-            method_1(new MirrorCadCommand(CommonEnums.eFlipType.YFlip));
+            method_1(new MirrorCadCommand(CommonEnums.EFlipType.YFlip));
             CurrentCommand.Execute();
             cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnVMirrorCad.HeaderResourceKey);
         }
 
         private void qabtnVMirror_Click(object sender, RoutedEventArgs e)
         {
-            MirrorCommand mirrorCommand = new(CommonEnums.eFlipType.XFlip)
+            MirrorCommand mirrorCommand = new(CommonEnums.EFlipType.XFlip)
             {
                 CurrentCanvas = camCanvas
             };
@@ -3953,14 +3953,14 @@ namespace SteelsCAM.Desktop
 
         private void qabtnHMirror_Click(object sender, RoutedEventArgs e)
         {
-            if (CurrentAppMode is not CommonEnums.eApplicationMode.CAM and not CommonEnums.eApplicationMode.PipeCam)
+            if (CurrentAppMode is not CommonEnums.EApplicationMode.CAM and not CommonEnums.EApplicationMode.PipeCam)
             {
-                method_1(new MirrorCadCommand(CommonEnums.eFlipType.YFlip));
+                method_1(new MirrorCadCommand(CommonEnums.EFlipType.YFlip));
                 CurrentCommand.Execute();
             }
             else
             {
-                MirrorCommand mirrorCommand = new(CommonEnums.eFlipType.YFlip)
+                MirrorCommand mirrorCommand = new(CommonEnums.EFlipType.YFlip)
                 {
                     CurrentCanvas = camCanvas
                 };
@@ -3970,7 +3970,7 @@ namespace SteelsCAM.Desktop
 
         private void qabtnCopyAsArray_Click(object sender, RoutedEventArgs e)
         {
-            if (CurrentAppMode is not CommonEnums.eApplicationMode.CAM and not CommonEnums.eApplicationMode.PipeCam)
+            if (CurrentAppMode is not CommonEnums.EApplicationMode.CAM and not CommonEnums.EApplicationMode.PipeCam)
             {
                 method_311(sideTools.qabtnCopyAsArray);
                 CopyAsArrayByOptionCadCommand icommand_ = new();
@@ -4366,12 +4366,12 @@ namespace SteelsCAM.Desktop
 
                 RefreshInterfaceLanguage();
                 topTools.chkUseMicroJointThicknessFromDatabase.IsChecked = !configuration.DoNotUseMicroJointThicknessFromDatabase;
-                topTools.txtMicroJointLenght.Text = Math.Round(configuration.MicroJointLength, (configuration.MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 2 : 3).ToString();
+                topTools.txtMicroJointLenght.Text = Math.Round(configuration.MicroJointLength, (configuration.MeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 2 : 3).ToString();
                 topTools.txtMicroJointLenght.IsEnabled = configuration.DoNotUseMicroJointThicknessFromDatabase;
                 cadCanvas.SetSnapPointStatus();
                 camCanvas.SetSnapPointStatus();
                 cadCanvasDx.UpdateFromConfigurationSettings(configuration);
-                if (CurrentAppMode is CommonEnums.eApplicationMode.CAM or CommonEnums.eApplicationMode.PipeCam)
+                if (CurrentAppMode is CommonEnums.EApplicationMode.CAM or CommonEnums.EApplicationMode.PipeCam)
                 {
                     camCanvasDx.UpdateFromConfigurationSettings(configuration);
                 }
@@ -4491,7 +4491,7 @@ namespace SteelsCAM.Desktop
 
         private void btnSimulation_Click(object sender, RoutedEventArgs e)
         {
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
             {
                 return;
             }
@@ -4555,7 +4555,7 @@ namespace SteelsCAM.Desktop
             method_311(sideTools.qabtnOpen);
             if (OwnerWindow == null)
             {
-                if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+                if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
                 {
                     await PickCadDrawing().ConfigureAwait(true);
                 }
@@ -4566,7 +4566,7 @@ namespace SteelsCAM.Desktop
 
                 return;
             }
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
             {
                 cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnOpen.HeaderResourceKey);
             }
@@ -4638,7 +4638,7 @@ namespace SteelsCAM.Desktop
             }
 
             method_311(sideTools.qabtnSave);
-            if (OwnerWindow == null && CurrentAppMode == CommonEnums.eApplicationMode.CAD && cadBeforeCorrection == null)
+            if (OwnerWindow == null && CurrentAppMode == CommonEnums.EApplicationMode.CAD && cadBeforeCorrection == null)
             {
                 await SaveCadFromToolbar(saveAs: false).ConfigureAwait(true);
             }
@@ -4658,7 +4658,7 @@ namespace SteelsCAM.Desktop
             }
 
             method_311(sideTools.qabtnSaveAs);
-            if (OwnerWindow == null && CurrentAppMode == CommonEnums.eApplicationMode.CAD && cadBeforeCorrection == null)
+            if (OwnerWindow == null && CurrentAppMode == CommonEnums.EApplicationMode.CAD && cadBeforeCorrection == null)
             {
                 await SaveCadFromToolbar(saveAs: true).ConfigureAwait(true);
             }
@@ -4694,17 +4694,17 @@ namespace SteelsCAM.Desktop
         {
             switch (CurrentAppMode)
             {
-                case CommonEnums.eApplicationMode.CAD:
+                case CommonEnums.EApplicationMode.CAD:
                     if (!await ConfirmCadReplacement(saveCurrentDxf: true).ConfigureAwait(true) || IsPipeWorkspaceSelected ||
-                        CurrentAppMode != CommonEnums.eApplicationMode.CAD || !this.IsAttachedToVisualTree())
+                        CurrentAppMode != CommonEnums.EApplicationMode.CAD || !this.IsAttachedToVisualTree())
                     {
                         return;
                     }
 
                     ResetCadDocument();
                     break;
-                case CommonEnums.eApplicationMode.CAM:
-                case CommonEnums.eApplicationMode.PipeCam:
+                case CommonEnums.EApplicationMode.CAM:
+                case CommonEnums.EApplicationMode.PipeCam:
                     await DeleteSelectedCamSheets().ConfigureAwait(true);
                     break;
             }
@@ -4725,7 +4725,7 @@ namespace SteelsCAM.Desktop
             {
                 switch (CurrentAppMode)
                 {
-                    case CommonEnums.eApplicationMode.CAD:
+                    case CommonEnums.EApplicationMode.CAD:
                         {
                             TemporaryTrackSnapPointHelper.ClearAllTrackingPointsAndObjects(cadCanvas);
                             string text = Path.GetExtension(cadCanvas.FileName).ToUpperInvariant();
@@ -4753,8 +4753,8 @@ namespace SteelsCAM.Desktop
                             }
                             break;
                         }
-                    case CommonEnums.eApplicationMode.CAM:
-                    case CommonEnums.eApplicationMode.PipeCam:
+                    case CommonEnums.EApplicationMode.CAM:
+                    case CommonEnums.EApplicationMode.PipeCam:
                         {
                             string text = Path.GetExtension(camCanvas.FileName).ToUpperInvariant();
                             if (text == camCanvas.GetUIMessage("ESSI_FILE_EXT"))
@@ -4795,7 +4795,7 @@ namespace SteelsCAM.Desktop
                 Configuration configuration = Configuration.GetConfiguration();
                 switch (CurrentAppMode)
                 {
-                    case CommonEnums.eApplicationMode.CAD:
+                    case CommonEnums.EApplicationMode.CAD:
                         {
                             if (cadCanvas.DataModel.DrawingObjects.Count == 0)
                             {
@@ -4806,7 +4806,7 @@ namespace SteelsCAM.Desktop
                             TemporaryTrackSnapPointHelper.ClearAllTrackingPointsAndObjects(cadCanvas);
                             if (cadCanvas.DataModel.SelectedCount != 0)
                             {
-                                IEnumerable<IDrawObject> selectedObjects = cadCanvas.DataModel.GetSelectedObjects(CommonEnums.eShape.Image);
+                                IEnumerable<IDrawObject> selectedObjects = cadCanvas.DataModel.GetSelectedObjects(CommonEnums.EShape.Image);
                                 if (!selectedObjects.IsNullOrEmpty())
                                 {
                                     flag = cadCanvas.SaveCadCommon(ref string_, out splineNotice, [.. selectedObjects]);
@@ -4832,8 +4832,8 @@ namespace SteelsCAM.Desktop
                             }
                             break;
                         }
-                    case CommonEnums.eApplicationMode.CAM:
-                    case CommonEnums.eApplicationMode.PipeCam:
+                    case CommonEnums.EApplicationMode.CAM:
+                    case CommonEnums.EApplicationMode.PipeCam:
                         {
                             if (pnlMultiSheet.Children.Count == 0)
                             {
@@ -4905,12 +4905,12 @@ namespace SteelsCAM.Desktop
 
         private void UpdateDocumentTitle()
         {
-            if (OwnerWindow is not { } owner || CurrentAppMode == CommonEnums.eApplicationMode.PipeCad)
+            if (OwnerWindow is not { } owner || CurrentAppMode == CommonEnums.EApplicationMode.PipeCad)
             {
                 return;
             }
 
-            string path = CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvas.FileName : camCanvas.FileName;
+            string path = CurrentAppMode == CommonEnums.EApplicationMode.CAD ? cadCanvas.FileName : camCanvas.FileName;
             string productTitle = ProductIdentity.Name;
             owner.Title = string.IsNullOrEmpty(path) || path == camCanvas.GetUIMessage("DEFAULT_FILE_NAME")
                 ? productTitle
@@ -4959,8 +4959,8 @@ namespace SteelsCAM.Desktop
                 {
                     return;
                 }
-                CommonEnums.eApplicationMode camMode = CurrentAppMode == CommonEnums.eApplicationMode.PipeCam
-                    ? CurrentAppMode : CommonEnums.eApplicationMode.CAM;
+                CommonEnums.EApplicationMode camMode = CurrentAppMode == CommonEnums.EApplicationMode.PipeCam
+                    ? CurrentAppMode : CommonEnums.EApplicationMode.CAM;
                 e.Cancel = saveCam && !SaveCamWorkspace(camMode, closing: true);
             }
             catch (Exception exception_)
@@ -4999,7 +4999,7 @@ namespace SteelsCAM.Desktop
             return true;
         }
 
-        private bool SaveCamWorkspace(CommonEnums.eApplicationMode mode, bool closing)
+        private bool SaveCamWorkspace(CommonEnums.EApplicationMode mode, bool closing)
         {
             SaveCamFileCommand command = new(mode)
             {
@@ -5193,7 +5193,7 @@ namespace SteelsCAM.Desktop
 
         private void RefreshInterfaceLanguage()
         {
-            CommonEnums.eLanguare language = Configuration.GetConfiguration().CurrentLanguage;
+            CommonEnums.ELanguare language = Configuration.GetConfiguration().CurrentLanguage;
             if (language == eLanguare_0)
             {
                 return;
@@ -5212,7 +5212,7 @@ namespace SteelsCAM.Desktop
             eLanguare_0 = language;
         }
 
-        private static void SetInterfaceCulture(CommonEnums.eLanguare language)
+        private static void SetInterfaceCulture(CommonEnums.ELanguare language)
         {
             CultureInfo.CurrentUICulture = CommonFunction.GetInterfaceCulture(language);
         }
@@ -5240,23 +5240,23 @@ namespace SteelsCAM.Desktop
             method_1(new NoneCommand());
         }
 
-        private void method_162(CommonEnums.eMeasurementUnit measurementUnit)
+        private void method_162(CommonEnums.EMeasurementUnit measurementUnit)
         {
-            CommonEnums.eMeasurementUnit previousUnit = CommonConstants.CurrentMeasurementUnit;
+            CommonEnums.EMeasurementUnit previousUnit = CommonConstants.CurrentMeasurementUnit;
             method_163(measurementUnit);
             Point origin = cadCanvasDx.PointToScreen(new Point(0, 0));
             switch (measurementUnit)
             {
-                case CommonEnums.eMeasurementUnit.MM:
-                    if (previousUnit == CommonEnums.eMeasurementUnit.INCH)
+                case CommonEnums.EMeasurementUnit.MM:
+                    if (previousUnit == CommonEnums.EMeasurementUnit.INCH)
                     {
                         float scale = cadCanvasDx.GetZoomValue();
                         cadCanvasDx.Zoom((float)origin.X, (float)origin.Y, (1f - scale) / scale * 100f);
                     }
                     MaterialDataProvider.SetDbForMm();
                     break;
-                case CommonEnums.eMeasurementUnit.INCH:
-                    if (previousUnit == CommonEnums.eMeasurementUnit.MM)
+                case CommonEnums.EMeasurementUnit.INCH:
+                    if (previousUnit == CommonEnums.EMeasurementUnit.MM)
                     {
                         cadCanvasDx.Zoom((float)origin.X, (float)origin.Y, 2540f);
                     }
@@ -5268,7 +5268,7 @@ namespace SteelsCAM.Desktop
             camCanvas.DoInvalidate();
         }
 
-        private void method_163(CommonEnums.eMeasurementUnit eMeasurementUnit_1)
+        private void method_163(CommonEnums.EMeasurementUnit eMeasurementUnit_1)
         {
             CommonConstants.Update(eMeasurementUnit_1);
             NotifyPropertyChanged(nameof(CamPanelUnit));
@@ -5281,7 +5281,7 @@ namespace SteelsCAM.Desktop
         private void qabtnUndo_Click(object sender, RoutedEventArgs e)
         {
             method_311(sideTools.qabtnUndo);
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
             {
                 cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnUndo.HeaderResourceKey);
             }
@@ -5291,7 +5291,7 @@ namespace SteelsCAM.Desktop
         private void qabtnRedo_Click(object sender, RoutedEventArgs e)
         {
             method_311(sideTools.qabtnRedo);
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
             {
                 cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnRedo.HeaderResourceKey);
             }
@@ -5300,7 +5300,7 @@ namespace SteelsCAM.Desktop
 
         private void method_164()
         {
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD && cadCanvas.CurrentCommand is DrawCommand)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD && cadCanvas.CurrentCommand is DrawCommand)
             {
                 ((DrawCommand)cadCanvas.CurrentCommand).UpdateLayerGeometry();
                 if (!cadCanvas.DataModel.CanUndo())
@@ -5323,13 +5323,13 @@ namespace SteelsCAM.Desktop
             }
             else
             {
-                method_166(CommonEnums.eCommandType.Undo);
+                method_166(CommonEnums.ECommandType.Undo);
             }
         }
 
         private void method_165()
         {
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD && cadCanvas.CurrentCommand is DrawCommand)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD && cadCanvas.CurrentCommand is DrawCommand)
             {
                 if (!cadCanvas.DataModel.CanRedo())
                 {
@@ -5350,16 +5350,16 @@ namespace SteelsCAM.Desktop
             }
             else
             {
-                method_166(CommonEnums.eCommandType.Redo);
+                method_166(CommonEnums.ECommandType.Redo);
             }
         }
 
-        private void method_166(CommonEnums.eCommandType eCommandType_0)
+        private void method_166(CommonEnums.ECommandType eCommandType_0)
         {
             method_1(new UndoRedoCommand(eCommandType_0));
             CurrentCommand.Execute();
             method_101(Configuration.GetConfiguration());
-            if (CurrentAppMode is CommonEnums.eApplicationMode.CAM or CommonEnums.eApplicationMode.PipeCam)
+            if (CurrentAppMode is CommonEnums.EApplicationMode.CAM or CommonEnums.EApplicationMode.PipeCam)
             {
                 camCanvas.SetCurrentCommandFromPreviousCommand();
             }
@@ -5414,7 +5414,7 @@ namespace SteelsCAM.Desktop
             }
             else
             {
-                topTools.txtMicroJointLenght.Text = Math.Round(camCanvas.ConfigurationSettings.MicroJointLength, (camCanvas.ConfigurationSettings.MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 2 : 3).ToString();
+                topTools.txtMicroJointLenght.Text = Math.Round(camCanvas.ConfigurationSettings.MicroJointLength, (camCanvas.ConfigurationSettings.MeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 2 : 3).ToString();
             }
         }
 
@@ -5886,11 +5886,11 @@ namespace SteelsCAM.Desktop
 
         private async void method_188(object sender, RoutedEventArgs e)
         {
-            CommonEnums.eMeasurementUnit measurementUnit = camCanvas.ConfigurationSettings.MeasurementUnit;
+            CommonEnums.EMeasurementUnit measurementUnit = camCanvas.ConfigurationSettings.MeasurementUnit;
             bool isFillPartsWithColor = camCanvas.ConfigurationSettings.IsFillPartsWithColor;
             List<CommonEnums.OptionDialogTabs> list = [CommonEnums.OptionDialogTabs.Display, CommonEnums.OptionDialogTabs.ObjectSnap];
             List<CommonEnums.OptionDialogTabs> list2 = list;
-            if (CurrentAppMode is CommonEnums.eApplicationMode.CAM or CommonEnums.eApplicationMode.PipeCam)
+            if (CurrentAppMode is CommonEnums.EApplicationMode.CAM or CommonEnums.EApplicationMode.PipeCam)
             {
                 list2.Add(CommonEnums.OptionDialogTabs.PDFSettings);
                 list2.Add(CommonEnums.OptionDialogTabs.LeadInLeadOut);
@@ -5903,9 +5903,9 @@ namespace SteelsCAM.Desktop
             List<IPartInfo> list_ = [.. camCanvas.ActivePartsCollection];
             UcOptionDialog options = FrmOptionDialog.CreateOptions(list2, list_, autosave: true);
             options.MakeSheetOptionsDisable();
-            options.CamCanvas = CurrentAppMode is CommonEnums.eApplicationMode.CAM or CommonEnums.eApplicationMode.PipeCam
+            options.CamCanvas = CurrentAppMode is CommonEnums.EApplicationMode.CAM or CommonEnums.EApplicationMode.PipeCam
                 ? camCanvas : null;
-            CommonEnums.eMeasurementUnit eMeasurementUnit_0 = camCanvas.ConfigurationSettings.MeasurementUnit;
+            CommonEnums.EMeasurementUnit eMeasurementUnit_0 = camCanvas.ConfigurationSettings.MeasurementUnit;
             void OnLanguageChanged(object sender, EventArgs args)
             {
                 RefreshInterfaceLanguage();
@@ -5950,7 +5950,7 @@ namespace SteelsCAM.Desktop
                 options.WorkspaceLanguageChanged -= OnLanguageChanged;
                 options.SettingsChanged -= OnSettingsChanged;
             }
-            if ((CurrentAppMode != CommonEnums.eApplicationMode.CAM && CurrentAppMode != CommonEnums.eApplicationMode.PipeCam) || camCanvas == null)
+            if ((CurrentAppMode != CommonEnums.EApplicationMode.CAM && CurrentAppMode != CommonEnums.EApplicationMode.PipeCam) || camCanvas == null)
             {
                 return;
             }
@@ -5969,7 +5969,7 @@ namespace SteelsCAM.Desktop
             camCanvas.DoInvalidate();
         }
 
-        private void method_189(CommonEnums.eMeasurementUnit eMeasurementUnit_1)
+        private void method_189(CommonEnums.EMeasurementUnit eMeasurementUnit_1)
         {
             try
             {
@@ -6003,7 +6003,7 @@ namespace SteelsCAM.Desktop
         private async void btnStandardShapeLib_Click(object sender, RoutedEventArgs e)
         {
             method_311(topTools.btnStandardShapeLib);
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
             {
                 cadCanvas.SetCurrentCommandPostfixResourceKey(topTools.btnStandardShapeLib.HeaderResourceKey);
                 await InsertStandardPart().ConfigureAwait(true);
@@ -6042,7 +6042,7 @@ namespace SteelsCAM.Desktop
                         UnitPoint unitPoint_ = new(boundingRectangle.X - boundingBox.X, boundingRectangle.Bottom - boundingBox.Top);
                         cAMShapeTool.MoveShape(unitPoint_);
                         cAMShapeTool.UpdateMeasurementsAndLocation();
-                        List<CloseShapeTool> allCloseShapes = ShapeHelper.GetAllCloseShapes(cAMShapeTool.CAMShapeParam, CommonEnums.eArc3PDirection.kCW);
+                        List<CloseShapeTool> allCloseShapes = ShapeHelper.GetAllCloseShapes(cAMShapeTool.CAMShapeParam, CommonEnums.EArc3PDirection.kCW);
                         allCloseShapes.ForEach(closeShapeTool_0 =>
                         {
                             closeShapeTool_0.CloseShapeParam.DrawingObjects.ForEach(drawObject =>
@@ -6121,7 +6121,7 @@ namespace SteelsCAM.Desktop
 
         private void btnSpline_Click(object sender, RoutedEventArgs e)
         {
-            method_32(CommonEnums.eShape.Spline, topTools.btnSpline);
+            method_32(CommonEnums.EShape.Spline, topTools.btnSpline);
         }
 
         private void btnDeleteMicroJointAll_Click(object sender, RoutedEventArgs e)
@@ -6452,11 +6452,11 @@ namespace SteelsCAM.Desktop
         private void CancelCommand(object sender, RoutedEventArgs e)
         {
             DismissDrawingOverlays();
-            CommonCanvas canvas = CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvas : camCanvas;
+            CommonCanvas canvas = CurrentAppMode == CommonEnums.EApplicationMode.CAD ? cadCanvas : camCanvas;
             _ = canvas.HandleDrawingKeyDown(DrawingKey.Escape, DrawingModifiers.None);
             UpdateCommandCancellation();
             UpdateInteractionModes();
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
             {
                 method_304();
                 method_286(cadCanvas.CurrentCommand);
@@ -6478,7 +6478,7 @@ namespace SteelsCAM.Desktop
 
         private void method_230(object sender, RoutedEventArgs e)
         {
-            CommonCanvas canvas = CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvas : camCanvas;
+            CommonCanvas canvas = CurrentAppMode == CommonEnums.EApplicationMode.CAD ? cadCanvas : camCanvas;
             canvas.ConfigurationSettings.SnapPointSettings.SnapPointEnable = !canvas.ConfigurationSettings.SnapPointSettings.SnapPointEnable;
             Configuration.Save(canvas.ConfigurationSettings);
             Configuration.ReadAndUpdateLastJobConfig();
@@ -6493,7 +6493,7 @@ namespace SteelsCAM.Desktop
             {
                 _ = DialogHelper.ShowMessage(null, CommonFunction.GetUIMessage("CALCULATOR_NOT_FOUND"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
             }
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
             {
                 cadCanvas.EnableMouseMove();
             }
@@ -6535,7 +6535,7 @@ namespace SteelsCAM.Desktop
         private void method_235(object sender, RoutedEventArgs e)
         {
             ConvertLeadCommand icommand_ = new();
-            method_2(icommand_, CommonEnums.eShape.LeadInLeadOut);
+            method_2(icommand_, CommonEnums.EShape.LeadInLeadOut);
             LeadHelper.InitializeLeadValidationParameters(camCanvas);
         }
 
@@ -6624,7 +6624,7 @@ namespace SteelsCAM.Desktop
                 camCanvas.ConfigurationSettings.DoNotUseMicroJointThicknessFromDatabase = true;
                 topTools.txtMicroJointLenght.IsEnabled = true;
             }
-            if (ApplicationInfo.ApplicationMode != CommonEnums.eApplicationMode.CAD)
+            if (ApplicationInfo.ApplicationMode != CommonEnums.EApplicationMode.CAD)
             {
                 Configuration.Save(camCanvas.ConfigurationSettings);
                 Configuration.ReadAndUpdateLastJobConfig();
@@ -6637,7 +6637,7 @@ namespace SteelsCAM.Desktop
             StartupFilePath = null;
             await OpenStartupFile(path).ConfigureAwait(true);
             ShowStartupDrawingTip();
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
             {
                 cadCanvasDx.FitToWindow(cadCanvas.DataModel.ActiveDrawingObjects);
             }
@@ -6654,7 +6654,7 @@ namespace SteelsCAM.Desktop
             {
                 return;
             }
-            bool isCam = CurrentAppMode is CommonEnums.eApplicationMode.CAM or CommonEnums.eApplicationMode.PipeCam;
+            bool isCam = CurrentAppMode is CommonEnums.EApplicationMode.CAM or CommonEnums.EApplicationMode.PipeCam;
             CommonCanvas canvas = isCam ? camCanvas : cadCanvas;
             Configuration settings = canvas.ConfigurationSettings;
             if ((isCam ? settings.CAMMouseRightClickTipShow : settings.CADMouseRightClickTipShow) != true)
@@ -6860,13 +6860,13 @@ namespace SteelsCAM.Desktop
             field.SetCurrentValue(TextBox.TextProperty, DistanceBwShapes);
         }
 
-        private void method_279(CommonEnums.eCommandType eCommandType_0, CommandEnums.CommandStatusExtended commandStatusExtended_0 = CommandEnums.CommandStatusExtended.Step1)
+        private void method_279(CommonEnums.ECommandType eCommandType_0, CommandEnums.CommandStatusExtended commandStatusExtended_0 = CommandEnums.CommandStatusExtended.Step1)
         {
             ucDrawingInputControlBase_0 = DrawingInputControlHelper.GetOtherInputControl(eCommandType_0);
             method_281();
         }
 
-        private void method_280(CommonEnums.eShape eShape_0, CommonEnums.eCommandType eCommandType_0, CommandEnums.CommandStatusExtended commandStatusExtended_0 = CommandEnums.CommandStatusExtended.Step1)
+        private void method_280(CommonEnums.EShape eShape_0, CommonEnums.ECommandType eCommandType_0, CommandEnums.CommandStatusExtended commandStatusExtended_0 = CommandEnums.CommandStatusExtended.Step1)
         {
             ucDrawingInputControlBase_0 = DrawingInputControlHelper.GetDrawingInputControl(eShape_0, eCommandType_0, commandStatusExtended_0);
             method_281();
@@ -6888,7 +6888,7 @@ namespace SteelsCAM.Desktop
                 return;
             }
 
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD && ucDrawingInputControlBase_0?.IsVisible == true)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD && ucDrawingInputControlBase_0?.IsVisible == true)
             {
                 ucDrawingInputControlBase_0.FocusInput();
             }
@@ -6908,7 +6908,7 @@ namespace SteelsCAM.Desktop
 
         private void method_284(UnitPoint point)
         {
-            if (CurrentAppMode == CommonEnums.eApplicationMode.CAD
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD
                 && DrawingInputControlHelper.CanShowDrawingInputControl(cadCanvas.CurrentCommand))
             {
                 cadCanvasDx.PositionDrawingInput(point);
@@ -6936,17 +6936,17 @@ namespace SteelsCAM.Desktop
 
         private void btnZoomWindowZoomIn_Click(object sender, RoutedEventArgs e)
         {
-            DrawingCanvasControl surface = CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvasDx : camCanvasDx;
+            DrawingCanvasControl surface = CurrentAppMode == CommonEnums.EApplicationMode.CAD ? cadCanvasDx : camCanvasDx;
             surface.ZoomAt(surface.LastMouseWheelPoint, zoomIn: true);
         }
 
         private void btnZoomWindowZoomOut_Click(object sender, RoutedEventArgs e)
         {
-            DrawingCanvasControl surface = CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvasDx : camCanvasDx;
+            DrawingCanvasControl surface = CurrentAppMode == CommonEnums.EApplicationMode.CAD ? cadCanvasDx : camCanvasDx;
             surface.ZoomAt(surface.LastMouseWheelPoint, zoomIn: false);
         }
 
-        private void method_298(CommonEnums.eFlipType eFlipType_0)
+        private void method_298(CommonEnums.EFlipType eFlipType_0)
         {
             using (new OverrideCursor(camCanvas))
             {
@@ -6967,14 +6967,14 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void method_299(CommonEnums.eRotationDirection eRotationDirection_0)
+        private void method_299(CommonEnums.ERotationDirection eRotationDirection_0)
         {
             using (new OverrideCursor(camCanvas))
             {
                 List<UsedPortionTool> list = [.. camCanvas.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()];
                 if (!list.IsNullOrEmpty())
                 {
-                    double num = (eRotationDirection_0 != CommonEnums.eRotationDirection.CW) ? 90.0 : (-90.0);
+                    double num = (eRotationDirection_0 != CommonEnums.ERotationDirection.CW) ? 90.0 : (-90.0);
                     RotationHelper.RotateWholeSheet(num, camCanvas.CanvasRect, list, camCanvas.GetCurrentCamShapes(), camCanvas);
                     CAxisHelper.ShowInvalidCAxisWarningMessage(camCanvas);
                     camCanvas.SetSizeOfCanvas(new SheetDimensions(camCanvas.CanvasRect.Height, camCanvas.CanvasRect.Width));
@@ -7033,7 +7033,7 @@ namespace SteelsCAM.Desktop
 
         private bool method_306()
         {
-            return cadCanvas.DataModel.SelectedCount != 0 && cadCanvas.CurrentCommand is SelectCommand or MoveCommand && cadCanvas.DataModel.SelectedObjects.Any(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Image);
+            return cadCanvas.DataModel.SelectedCount != 0 && cadCanvas.CurrentCommand is SelectCommand or MoveCommand && cadCanvas.DataModel.SelectedObjects.Any(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Image);
         }
 
         private void method_307()
@@ -7113,16 +7113,16 @@ namespace SteelsCAM.Desktop
         }
 
 
-        private void method_316(CommonEnums.eApplicationMode eApplicationMode_0)
+        private void method_316(CommonEnums.EApplicationMode eApplicationMode_0)
         {
             switch (eApplicationMode_0)
             {
-                case CommonEnums.eApplicationMode.CAD:
-                case CommonEnums.eApplicationMode.PipeCad:
+                case CommonEnums.EApplicationMode.CAD:
+                case CommonEnums.EApplicationMode.PipeCad:
                     ribbonMain1.SelectedTabIndex = 0;
                     break;
-                case CommonEnums.eApplicationMode.CAM:
-                case CommonEnums.eApplicationMode.PipeCam:
+                case CommonEnums.EApplicationMode.CAM:
+                case CommonEnums.EApplicationMode.PipeCam:
                     if (ribbonMain1.SelectedTabIndex == 1)
                     {
                         ribbonMain1.SelectedTabIndex = -1;

@@ -8,18 +8,18 @@ namespace SteelsCAM.CadCam.Shared.Core
     internal class OperationInfo
     {
         [ProtoMember(1)]
-        private CommonEnums.eOperationMode mMode;
+        private CommonEnums.EOperationMode mMode;
 
         [ProtoMember(2)]
-        private CommonEnums.eOperationMode mPreviousMode;
+        private CommonEnums.EOperationMode mPreviousMode;
 
-        public CommonEnums.eOperationMode Mode
+        public CommonEnums.EOperationMode Mode
         {
             get
             {
-                if (mMode == CommonEnums.eOperationMode.Cutting)
+                if (mMode == CommonEnums.EOperationMode.Cutting)
                 {
-                    mMode = CommonEnums.eOperationMode.Cutting;
+                    mMode = CommonEnums.EOperationMode.Cutting;
                 }
                 return mMode;
             }
@@ -33,9 +33,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
         }
 
-        public CommonEnums.eOperationMode PreviousMode => mPreviousMode;
+        public CommonEnums.EOperationMode PreviousMode => mPreviousMode;
 
-        public OperationInfo(CommonEnums.eOperationMode eOperationMode0)
+        public OperationInfo(CommonEnums.EOperationMode eOperationMode0)
         {
             Mode = eOperationMode0;
         }
@@ -53,22 +53,22 @@ namespace SteelsCAM.CadCam.Shared.Core
         {
             return Mode switch
             {
-                CommonEnums.eOperationMode.Marking => 100,
-                CommonEnums.eOperationMode.OpenShape => 40,
-                CommonEnums.eOperationMode.Cutting or CommonEnums.eOperationMode.Loop or CommonEnums.eOperationMode.MicroJoint => 93,
-                CommonEnums.eOperationMode.CommonCutConsider
-                    or CommonEnums.eOperationMode.CommoncutIgnore => 93,
+                CommonEnums.EOperationMode.Marking => 100,
+                CommonEnums.EOperationMode.OpenShape => 40,
+                CommonEnums.EOperationMode.Cutting or CommonEnums.EOperationMode.Loop or CommonEnums.EOperationMode.MicroJoint => 93,
+                CommonEnums.EOperationMode.CommonCutConsider
+                    or CommonEnums.EOperationMode.CommoncutIgnore => 93,
                 _ => 93,
             };
         }
 
-        public static CommonEnums.eOperationMode ToOperationMode(short short0)
+        public static CommonEnums.EOperationMode ToOperationMode(short short0)
         {
             return short0 switch
             {
-                1 or 100 => CommonEnums.eOperationMode.Marking,
-                4 or 40 => CommonEnums.eOperationMode.OpenShape,
-                _ => CommonEnums.eOperationMode.Cutting,
+                1 or 100 => CommonEnums.EOperationMode.Marking,
+                4 or 40 => CommonEnums.EOperationMode.OpenShape,
+                _ => CommonEnums.EOperationMode.Cutting,
             };
         }
 
@@ -79,7 +79,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public bool IsApplicableForCutting()
         {
-            return mMode is not CommonEnums.eOperationMode.CommoncutIgnore and not CommonEnums.eOperationMode.MicroJoint;
+            return mMode is not CommonEnums.EOperationMode.CommoncutIgnore and not CommonEnums.EOperationMode.MicroJoint;
         }
     }
 }

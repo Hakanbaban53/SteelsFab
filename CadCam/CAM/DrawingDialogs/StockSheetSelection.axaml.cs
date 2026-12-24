@@ -452,15 +452,15 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 
         private void OnMirrorHClick(object sender, RoutedEventArgs e)
         {
-            MirrorSelectedSheet(CommonEnums.eFlipType.YFlip);
+            MirrorSelectedSheet(CommonEnums.EFlipType.YFlip);
         }
 
         private void OnMirrorVClick(object sender, RoutedEventArgs e)
         {
-            MirrorSelectedSheet(CommonEnums.eFlipType.XFlip);
+            MirrorSelectedSheet(CommonEnums.EFlipType.XFlip);
         }
 
-        private void MirrorSelectedSheet(CommonEnums.eFlipType axis)
+        private void MirrorSelectedSheet(CommonEnums.EFlipType axis)
         {
             if (SelectedStockSheetInfo is not StockUsedSheetInfo sheet)
             {
@@ -534,7 +534,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
             preview.RemnantTextTools = list;
         }
 
-        private void Method8(List<RemnantTextMarkInfo>? list_0, CommonEnums.eFlipType eFlipType_0, RectangleF rectangleF_0)
+        private void Method8(List<RemnantTextMarkInfo>? list_0, CommonEnums.EFlipType eFlipType_0, RectangleF rectangleF_0)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -548,7 +548,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
             }
             foreach (TextMarkTool item in list)
             {
-                if (eFlipType_0 == CommonEnums.eFlipType.YFlip)
+                if (eFlipType_0 == CommonEnums.EFlipType.YFlip)
                 {
                     foreach (CloseShapeTool textMarkCloseShape in item.TextMarkToolParam.TextMarkCloseShapes)
                     {
@@ -586,7 +586,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
             preview.RemnantTextTools = list;
         }
 
-        private static void Method9(StockUsedPortionInfo stockUsedPortionInfo_0, CommonEnums.eFlipType eFlipType_0, RectangleF rectangleF_0)
+        private static void Method9(StockUsedPortionInfo stockUsedPortionInfo_0, CommonEnums.EFlipType eFlipType_0, RectangleF rectangleF_0)
         {
             MirrorHelper.MirrorDrawingObjects(stockUsedPortionInfo_0.GetUsedSheetDrawObjs(), eFlipType_0, rectangleF_0);
             stockUsedPortionInfo_0.UsedSheetPoints = [.. stockUsedPortionInfo_0.UsedSheetPoints.Select(list_0 => MirrorHelper.MirrorPoints(list_0, eFlipType_0, rectangleF_0))];

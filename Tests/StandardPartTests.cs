@@ -23,7 +23,7 @@ namespace SteelsCAM.Tests
         {
             _ = Assert.Throws<ArgumentNullException>(() => StandardPartLibHelper.GetCamShapeOfPartLibShape(null!));
             _ = Assert.Throws<ArgumentNullException>(() =>
-                CadDrawing.CreateStandardPart(null!, CommonEnums.eMeasurementUnit.MM));
+                CadDrawing.CreateStandardPart(null!, CommonEnums.EMeasurementUnit.MM));
         }
 
         [Fact]
@@ -43,7 +43,7 @@ namespace SteelsCAM.Tests
                     {
                         using FileStream file = File.OpenRead(path);
                         StandardPartLibHelper.PartLibShape template = StandardPartLibHelper.ReadPart(file);
-                        CommonEnums.eMeasurementUnit units = folder == "INCH" ? CommonEnums.eMeasurementUnit.INCH : CommonEnums.eMeasurementUnit.MM;
+                        CommonEnums.EMeasurementUnit units = folder == "INCH" ? CommonEnums.EMeasurementUnit.INCH : CommonEnums.EMeasurementUnit.MM;
                         CadDrawing drawing = CadDrawing.CreateStandardPart(template, units);
                         Assert.Equal(expectedCounts[number - 1], drawing.Entities.Count());
                         if (number == 1)
@@ -78,7 +78,7 @@ namespace SteelsCAM.Tests
             Assert.StartsWith("PB", System.Text.Encoding.ASCII.GetString(buffer.GetBuffer(), 0, 2));
             buffer.Position = 0;
             StandardPartLibHelper.PartLibShape reopened = StandardPartLibHelper.ReadPart(buffer);
-            CadDrawing part = CadDrawing.CreateStandardPart(reopened, CommonEnums.eMeasurementUnit.MM);
+            CadDrawing part = CadDrawing.CreateStandardPart(reopened, CommonEnums.EMeasurementUnit.MM);
             CadDrawing drawing = new();
             drawing.InsertStandardPart(part, new UnitPoint(10, 20));
             Circle circle = Assert.IsType<Circle>(Assert.Single(drawing.Entities));

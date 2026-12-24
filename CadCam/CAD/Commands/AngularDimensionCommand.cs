@@ -157,7 +157,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 {
                     case CommandEnums.CommandStatusExtended.Step1:
                         idrawObject_0 = GetDrawingObjectToMeasure(unitPoint_4, CurrentCanvas);
-                        if (idrawObject_0 != null && idrawObject_0.ObjectType != CommonEnums.eShape.Line)
+                        if (idrawObject_0 != null && idrawObject_0.ObjectType != CommonEnums.EShape.Line)
                         {
                             idrawObject_2 = GetChildDrawingObject(unitPoint_4, idrawObject_0, CurrentCanvas);
                         }
@@ -169,7 +169,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                         break;
                     case CommandEnums.CommandStatusExtended.Step2:
                         idrawObject_1 = GetDrawingObjectToMeasure(unitPoint_4, CurrentCanvas);
-                        if (idrawObject_1 != null && idrawObject_1.ObjectType != CommonEnums.eShape.Line)
+                        if (idrawObject_1 != null && idrawObject_1.ObjectType != CommonEnums.EShape.Line)
                         {
                             idrawObject_3 = GetChildDrawingObject(unitPoint_4, idrawObject_1, CurrentCanvas);
                         }
@@ -235,12 +235,12 @@ namespace SteelsCAM.CadCam.CAD.Commands
             Step2Point = step2Point;
             Step3Point = step3Point;
             idrawObject_0 = GetDrawingObjectToMeasure(step1Point, CurrentCanvas);
-            if (idrawObject_0 != null && idrawObject_0.ObjectType != CommonEnums.eShape.Line)
+            if (idrawObject_0 != null && idrawObject_0.ObjectType != CommonEnums.EShape.Line)
             {
                 idrawObject_2 = GetChildDrawingObject(step1Point, idrawObject_0, CurrentCanvas);
             }
             idrawObject_1 = GetDrawingObjectToMeasure(step2Point, CurrentCanvas);
-            if (idrawObject_1 != null && idrawObject_1.ObjectType != CommonEnums.eShape.Line)
+            if (idrawObject_1 != null && idrawObject_1.ObjectType != CommonEnums.EShape.Line)
             {
                 idrawObject_3 = GetChildDrawingObject(step2Point, idrawObject_1, CurrentCanvas);
             }
@@ -257,7 +257,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
                 IDrawObject? idrawObject_ = null;
                 IDrawObject? drawingObjectToMeasure = GetDrawingObjectToMeasure(unitPoint_4, CurrentCanvas);
-                if (drawingObjectToMeasure != null && drawingObjectToMeasure.ObjectType != CommonEnums.eShape.Line)
+                if (drawingObjectToMeasure != null && drawingObjectToMeasure.ObjectType != CommonEnums.EShape.Line)
                 {
                     idrawObject_ = GetChildDrawingObject(unitPoint_4, drawingObjectToMeasure, CurrentCanvas);
                 }
@@ -299,7 +299,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
                 IDrawObject? idrawObject_ = null;
                 IDrawObject? drawingObjectToMeasure = GetDrawingObjectToMeasure(unitPoint_4, CurrentCanvas);
-                if (drawingObjectToMeasure != null && drawingObjectToMeasure.ObjectType != CommonEnums.eShape.Line)
+                if (drawingObjectToMeasure != null && drawingObjectToMeasure.ObjectType != CommonEnums.EShape.Line)
                 {
                     idrawObject_ = GetChildDrawingObject(unitPoint_4, drawingObjectToMeasure, CurrentCanvas);
                 }
@@ -386,8 +386,8 @@ namespace SteelsCAM.CadCam.CAD.Commands
             IDrawObject? firstEdge = firstChild ?? firstOwner;
             IDrawObject? secondEdge = secondChild ?? secondOwner;
             if (firstOwner is null || secondOwner is null || firstEdge == secondEdge ||
-                firstEdge is not { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter firstLine } ||
-                secondEdge is not { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter secondLine })
+                firstEdge is not { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter firstLine } ||
+                secondEdge is not { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter secondLine })
             {
                 return false;
             }
@@ -474,7 +474,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             {
                 IDrawObject? drawObject = null;
                 IDrawObject? drawingObjectToMeasure = GetDrawingObjectToMeasure(step1Point, CurrentCanvas);
-                if (drawingObjectToMeasure != null && drawingObjectToMeasure.ObjectType != CommonEnums.eShape.Line)
+                if (drawingObjectToMeasure != null && drawingObjectToMeasure.ObjectType != CommonEnums.EShape.Line)
                 {
                     drawObject = GetChildDrawingObject(step1Point, drawingObjectToMeasure, CurrentCanvas);
                 }
@@ -487,7 +487,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             {
                 IDrawObject? drawObject2 = null;
                 IDrawObject? drawingObjectToMeasure2 = GetDrawingObjectToMeasure(step2Point, CurrentCanvas);
-                if (drawingObjectToMeasure2 != null && drawingObjectToMeasure2.ObjectType != CommonEnums.eShape.Line)
+                if (drawingObjectToMeasure2 != null && drawingObjectToMeasure2.ObjectType != CommonEnums.EShape.Line)
                 {
                     drawObject2 = GetChildDrawingObject(step2Point, drawingObjectToMeasure2, CurrentCanvas);
                 }

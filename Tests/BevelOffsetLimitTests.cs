@@ -44,7 +44,7 @@ namespace SteelsCAM.Tests
                 Assert.Empty(result.Inner);
                 Preview3DBevelHelper.PointsData side = Assert.Single(result.Outer.Side);
                 Preview3DBevelHelper.PointsData top = Assert.Single(result.Outer.Top);
-                Assert.Equal(CommonEnums.eShape.Circle, side.ObjectType);
+                Assert.Equal(CommonEnums.EShape.Circle, side.ObjectType);
                 Assert.Equal(side.Points, top.Points);
 
                 part.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects =
@@ -85,11 +85,11 @@ namespace SteelsCAM.Tests
                 Assert.Equal(4, result.Outer.Top.Count);
                 Assert.All(result.Outer.Side, edge =>
                 {
-                    Assert.Equal(CommonEnums.eShape.Line, edge.ObjectType);
+                    Assert.Equal(CommonEnums.EShape.Line, edge.ObjectType);
                     Assert.Equal(2, edge.Points.Count);
                 });
                 Preview3DBevelHelper.BevelFaceContours inner = Assert.Single(result.Inner);
-                Assert.Equal(CommonEnums.eShape.Circle, Assert.Single(inner.Side).ObjectType);
+                Assert.Equal(CommonEnums.EShape.Circle, Assert.Single(inner.Side).ObjectType);
             }
             finally
             {
@@ -110,7 +110,7 @@ namespace SteelsCAM.Tests
             IDrawObject[] edges =
             [
                 LineTool.GetLine(new LineParameter(start, curveStart)),
-                CurveTool.GetCurve(new CurveParameter(new UnitPoint(8, 2), 2, curveStart, curveEnd, CommonEnums.eArc3PDirection.kCCW)),
+                CurveTool.GetCurve(new CurveParameter(new UnitPoint(8, 2), 2, curveStart, curveEnd, CommonEnums.EArc3PDirection.kCCW)),
                 LineTool.GetLine(new LineParameter(curveEnd, upperRight)),
                 LineTool.GetLine(new LineParameter(upperRight, upperLeft)),
                 LineTool.GetLine(new LineParameter(upperLeft, start))
@@ -118,7 +118,7 @@ namespace SteelsCAM.Tests
             UnitPoint[] expectedStarts = [start, curveStart, curveEnd, upperRight, upperLeft];
 
             List<IDrawObject>? joined = Preview3DBevelHelper.JoinOffsetEdges(edges, edges,
-                useInternalJoin, CommonEnums.eArc3PDirection.kCCW);
+                useInternalJoin, CommonEnums.EArc3PDirection.kCCW);
 
             Assert.NotNull(joined);
             Assert.Equal(edges.Length, joined.Count);
@@ -144,9 +144,9 @@ namespace SteelsCAM.Tests
             GuideTool guide = GuideTool.GetGuide(new GuideParameter());
 
             Assert.Null(Preview3DBevelHelper.JoinOffsetEdges([first, second], [first],
-                useInternalJoin: false, CommonEnums.eArc3PDirection.kCCW));
+                useInternalJoin: false, CommonEnums.EArc3PDirection.kCCW));
             Assert.Null(Preview3DBevelHelper.JoinOffsetEdges([first, second, guide], [first, second, guide],
-                useInternalJoin: false, CommonEnums.eArc3PDirection.kCCW));
+                useInternalJoin: false, CommonEnums.EArc3PDirection.kCCW));
             Assert.Equal(joint, first.LineParam.EndPoint);
             Assert.Equal(joint, second.LineParam.StartPoint);
         }

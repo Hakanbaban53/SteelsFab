@@ -27,7 +27,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 return;
             }
             SimulationFileName = ApplicationExtensions.GetSimulationFileName();
-            if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam))
+            if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.EApplicationMode.PipeCam))
             {
                 Configuration.GetConfiguration().SelectedEssiFileMethodType = EssiGenerationType.GetEssiGenerationType();
             }

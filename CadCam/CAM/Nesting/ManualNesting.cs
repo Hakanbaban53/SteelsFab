@@ -99,9 +99,9 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         public static void SetCommand(CommonCanvas wpfcommonCanvas1)
         {
             ArgumentNullException.ThrowIfNull(wpfcommonCanvas1);
-            if (wpfcommonCanvas1.CommandType != CommonEnums.eCommandType.ManualNesting)
+            if (wpfcommonCanvas1.CommandType != CommonEnums.ECommandType.ManualNesting)
             {
-                wpfcommonCanvas1.SetCommand(CommonEnums.eCommandType.ManualNesting);
+                wpfcommonCanvas1.SetCommand(CommonEnums.ECommandType.ManualNesting);
             }
             wpfcommonCanvas_0 = wpfcommonCanvas1;
         }

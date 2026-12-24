@@ -161,7 +161,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
                     }
                     UcDimensionInputControl ucDimensionInputControl = (UcDimensionInputControl)CurrentControl;
                     CommonEnums.DimensionType dimensionType = ucDimensionInputControl.DimensionType;
-                    string string_0 = $"{CommonEnums.eShape.Dimension}-{dimensionType}";
+                    string string_0 = $"{CommonEnums.EShape.Dimension}-{dimensionType}";
                     UpdateDrawingItems.First(keyValuePair => keyValuePair.Key.StartsWith(CurrentControl.ShapeType.ToString(), StringComparison.Ordinal) && keyValuePair.Value.ShapeType == string_0).Value.MatchedObjectParameter = null;
                     Method7(keyValuePair_);
                 }
@@ -293,11 +293,11 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
                             CommonEnums.DimensionType dimensionType = compositeDimension.DimensionType;
                             try
                             {
-                                drawingItem3.ShapeTypeAsPerCulture = $"{Method5(CommonEnums.eShape.Dimension.ToString())}-{Method5(dimensionType.ToString())}";
+                                drawingItem3.ShapeTypeAsPerCulture = $"{Method5(CommonEnums.EShape.Dimension.ToString())}-{Method5(dimensionType.ToString())}";
                             }
                             catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
                             {
-                                drawingItem3.ShapeTypeAsPerCulture = $"{Method5(CommonEnums.eShape.Dimension.ToString())}-{dimensionType}";
+                                drawingItem3.ShapeTypeAsPerCulture = $"{Method5(CommonEnums.EShape.Dimension.ToString())}-{dimensionType}";
                             }
                         }
                         UpdateDrawingItems.Add(new KeyValuePair<string, DrawingItem>(text, drawingItem3));
@@ -337,43 +337,43 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
         {
             switch (idrawObject_0.ObjectType)
             {
-                case CommonEnums.eShape.Dimension:
+                case CommonEnums.EShape.Dimension:
                     if (idrawObject_0 is CompositeDimensionTool compositeDimension2)
                     {
                         CommonEnums.DimensionType dimensionType = compositeDimension2.DimensionType;
-                        return $"{CommonEnums.eShape.Dimension}-{dimensionType}";
+                        return $"{CommonEnums.EShape.Dimension}-{dimensionType}";
                     }
                     return idrawObject_0.ObjectType.ToString();
-                case CommonEnums.eShape.Line or CommonEnums.eShape.Circle or CommonEnums.eShape.Rectangle or
-                    CommonEnums.eShape.Ellipse or CommonEnums.eShape.PolyLine or CommonEnums.eShape.Polygon or
-                    CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or CommonEnums.eShape.LeadInLeadOut or
-                    CommonEnums.eShape.CAMShape or CommonEnums.eShape.CuttingTool or CommonEnums.eShape.BezierCurve or
-                    CommonEnums.eShape.PolyBezierCurve or CommonEnums.eShape.Remnant or CommonEnums.eShape.Curve or
-                    CommonEnums.eShape.Insert or CommonEnums.eShape.Spline or CommonEnums.eShape.MText or
-                    CommonEnums.eShape.RectangleUsingHeightWidth or
-                    CommonEnums.eShape.RectangleUsingStartPointEndPoint or CommonEnums.eShape.LineUsingInputDialog or
-                    CommonEnums.eShape.CircleUsingInputDialog or CommonEnums.eShape.PolygonUsingInputDialog or
-                    CommonEnums.eShape.EllipseUsingInputDialog or CommonEnums.eShape.ErrorTool or
-                    CommonEnums.eShape.Point or CommonEnums.eShape.Oval or CommonEnums.eShape.RadiusSlot or
-                    CommonEnums.eShape.CommonCutGuide or CommonEnums.eShape.CommonCutLeadGuide or
-                    CommonEnums.eShape.CommonCutLeadDirectionGuide or CommonEnums.eShape.JoinTool or
-                    CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
-                    CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or CommonEnums.eShape.Image or
-                    CommonEnums.eShape.TextMark:
+                case CommonEnums.EShape.Line or CommonEnums.EShape.Circle or CommonEnums.EShape.Rectangle or
+                    CommonEnums.EShape.Ellipse or CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or
+                    CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or CommonEnums.EShape.LeadInLeadOut or
+                    CommonEnums.EShape.CAMShape or CommonEnums.EShape.CuttingTool or CommonEnums.EShape.BezierCurve or
+                    CommonEnums.EShape.PolyBezierCurve or CommonEnums.EShape.Remnant or CommonEnums.EShape.Curve or
+                    CommonEnums.EShape.Insert or CommonEnums.EShape.Spline or CommonEnums.EShape.MText or
+                    CommonEnums.EShape.RectangleUsingHeightWidth or
+                    CommonEnums.EShape.RectangleUsingStartPointEndPoint or CommonEnums.EShape.LineUsingInputDialog or
+                    CommonEnums.EShape.CircleUsingInputDialog or CommonEnums.EShape.PolygonUsingInputDialog or
+                    CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
+                    CommonEnums.EShape.Point or CommonEnums.EShape.Oval or CommonEnums.EShape.RadiusSlot or
+                    CommonEnums.EShape.CommonCutGuide or CommonEnums.EShape.CommonCutLeadGuide or
+                    CommonEnums.EShape.CommonCutLeadDirectionGuide or CommonEnums.EShape.JoinTool or
+                    CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or
+                    CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or
+                    CommonEnums.EShape.TextMark:
                 default:
                     return idrawObject_0.ObjectType.ToString();
-                case CommonEnums.eShape.Arc:
-                case CommonEnums.eShape.Arc2:
-                case CommonEnums.eShape.Arc3:
-                    return CommonEnums.eShape.Arc.ToString();
+                case CommonEnums.EShape.Arc:
+                case CommonEnums.EShape.Arc2:
+                case CommonEnums.EShape.Arc3:
+                    return CommonEnums.EShape.Arc.ToString();
             }
         }
 
         public static string FormatTextAsPerCulture(string? string0, int int0)
         {
             string arg = $"({int0})";
-            CommonEnums.eLanguare currentLanguage = Configuration.GetConfiguration().CurrentLanguage;
-            if (currentLanguage == CommonEnums.eLanguare.Arabic)
+            CommonEnums.ELanguare currentLanguage = Configuration.GetConfiguration().CurrentLanguage;
+            if (currentLanguage == CommonEnums.ELanguare.Arabic)
             {
                 string arg2 = '\u200f'.ToString(CultureInfo.InvariantCulture);
                 return $"{string0} {arg}{arg2}";
@@ -394,7 +394,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
                     return;
                 }
                 DrawingItem value = keyValuePair_0.Value;
-                if (value.ShapeType.Equals(CommonEnums.eShape.Text.ToString(), StringComparison.Ordinal))
+                if (value.ShapeType.Equals(CommonEnums.EShape.Text.ToString(), StringComparison.Ordinal))
                 {
                     List<TextParameter> selectedObjectShapeParamList = [.. list.Cast<TextParameter>()];
                     ucPropertyGridControlBase_0 = GetTextPropertyControlWithMatchedValues(selectedObjectShapeParamList, value.MatchedObjectParameter);
@@ -527,7 +527,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 
         private static bool Method13(DrawingItem drawingItem_0)
         {
-            return drawingItem_0.ShapeType.Equals(CommonEnums.eShape.JoinTool.ToString(), StringComparison.Ordinal) || drawingItem_0.ShapeType.Equals(CommonEnums.eShape.PolyLine.ToString(), StringComparison.Ordinal) || drawingItem_0.ShapeType.Equals(CommonEnums.eShape.MText.ToString(), StringComparison.Ordinal);
+            return drawingItem_0.ShapeType.Equals(CommonEnums.EShape.JoinTool.ToString(), StringComparison.Ordinal) || drawingItem_0.ShapeType.Equals(CommonEnums.EShape.PolyLine.ToString(), StringComparison.Ordinal) || drawingItem_0.ShapeType.Equals(CommonEnums.EShape.MText.ToString(), StringComparison.Ordinal);
         }
 
         private void Method14()
@@ -546,7 +546,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
                 if (control is UcDimensionInputControl dimensionControl)
                 {
                     CommonEnums.DimensionType dimensionType = dimensionControl.DimensionType;
-                    string string_0 = $"{CommonEnums.eShape.Dimension}-{dimensionType}";
+                    string string_0 = $"{CommonEnums.EShape.Dimension}-{dimensionType}";
                     KeyValuePair<string, DrawingItem> keyValuePair = UpdateDrawingItems.First(keyValuePair_0 => keyValuePair_0.Key.StartsWith(control.ShapeType.ToString(), StringComparison.Ordinal) && keyValuePair_0.Value.ShapeType == string_0);
                     Method16(dimensionType);
                     keyValuePair.Value.MatchedObjectParameter = matchedObjectParameter;
@@ -565,44 +565,44 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
             {
                 return null;
             }
-            if (selectedObject.ShapeType.Equals(CommonEnums.eShape.Line.ToString(), StringComparison.Ordinal))
+            if (selectedObject.ShapeType.Equals(CommonEnums.EShape.Line.ToString(), StringComparison.Ordinal))
             {
                 List<LineParameter> selectedObjectShapeParamList2 = [.. selectedObjectShapeParamList.Cast<LineParameter>()];
                 return GetLinePropertyInputControlWithMatchedValue(selectedObjectShapeParamList2, existingParam);
             }
-            if (selectedObject.ShapeType.Equals(CommonEnums.eShape.Circle.ToString(), StringComparison.Ordinal))
+            if (selectedObject.ShapeType.Equals(CommonEnums.EShape.Circle.ToString(), StringComparison.Ordinal))
             {
                 List<CircleParameter> selectedObjectShapeParamList3 = [.. selectedObjectShapeParamList.Cast<CircleParameter>()];
                 return GetCirclePropertyInputControlWithMatchedValue(selectedObjectShapeParamList3, existingParam);
             }
-            if (selectedObject.ShapeType.Equals(CommonEnums.eShape.Rectangle.ToString(), StringComparison.Ordinal))
+            if (selectedObject.ShapeType.Equals(CommonEnums.EShape.Rectangle.ToString(), StringComparison.Ordinal))
             {
                 List<RectangleParameter> selectedObjectShapeParamList4 = [.. selectedObjectShapeParamList.Cast<RectangleParameter>()];
                 return GetRectanglePropertyInputControlWithMatchedValue(selectedObjectShapeParamList4, existingParam);
             }
-            if (selectedObject.ShapeType.Equals(CommonEnums.eShape.Polygon.ToString(), StringComparison.Ordinal))
+            if (selectedObject.ShapeType.Equals(CommonEnums.EShape.Polygon.ToString(), StringComparison.Ordinal))
             {
                 List<PolygonParameter> selectedObjectShapeParamList5 = [.. selectedObjectShapeParamList.Cast<PolygonParameter>()];
                 return GetPolygonPropertyInputControlWithMatchedValue(selectedObjectShapeParamList5, existingParam);
             }
-            if (!selectedObject.ShapeType.Equals(CommonEnums.eShape.Arc.ToString(), StringComparison.Ordinal) && !selectedObject.ShapeType.Equals(CommonEnums.eShape.Arc3.ToString(), StringComparison.Ordinal) && !selectedObject.ShapeType.Equals(CommonEnums.eShape.Arc2.ToString(), StringComparison.Ordinal))
+            if (!selectedObject.ShapeType.Equals(CommonEnums.EShape.Arc.ToString(), StringComparison.Ordinal) && !selectedObject.ShapeType.Equals(CommonEnums.EShape.Arc3.ToString(), StringComparison.Ordinal) && !selectedObject.ShapeType.Equals(CommonEnums.EShape.Arc2.ToString(), StringComparison.Ordinal))
             {
-                if (selectedObject.ShapeType.Equals(CommonEnums.eShape.Ellipse.ToString(), StringComparison.Ordinal))
+                if (selectedObject.ShapeType.Equals(CommonEnums.EShape.Ellipse.ToString(), StringComparison.Ordinal))
                 {
                     List<EllipseParameter> selectedObjectShapeParamList6 = [.. selectedObjectShapeParamList.Cast<EllipseParameter>()];
                     return GetEllipsePropertyInputControlWithMatchedValue(selectedObjectShapeParamList6, existingParam);
                 }
-                if (selectedObject.ShapeType.Equals(CommonEnums.eShape.Spline.ToString(), StringComparison.Ordinal))
+                if (selectedObject.ShapeType.Equals(CommonEnums.EShape.Spline.ToString(), StringComparison.Ordinal))
                 {
                     List<SplineParameter> selectedObjectShapeParamList7 = [.. selectedObjectShapeParamList.Cast<SplineParameter>()];
                     return GetSplinePropertyInputControlWithMatchedValue(selectedObjectShapeParamList7, existingParam);
                 }
-                if (selectedObject.ShapeType.Equals(CommonEnums.eShape.Point.ToString(), StringComparison.Ordinal))
+                if (selectedObject.ShapeType.Equals(CommonEnums.EShape.Point.ToString(), StringComparison.Ordinal))
                 {
                     List<PointParameter> selectedObjectShapeParamList8 = [.. selectedObjectShapeParamList.Cast<PointParameter>()];
                     return GetPointPropertyInputControlWithMatchedValue(selectedObjectShapeParamList8, existingParam);
                 }
-                if (selectedObject.ShapeType.StartsWith(CommonEnums.eShape.Dimension.ToString(), StringComparison.Ordinal))
+                if (selectedObject.ShapeType.StartsWith(CommonEnums.EShape.Dimension.ToString(), StringComparison.Ordinal))
                 {
                     List<CompositeDimensionParameter> dimensionParameterlist = [.. selectedObjectShapeParamList.Cast<CompositeDimensionParameter>()];
                     return selectedObject.ShapeType.Contains('-', StringComparison.Ordinal)
@@ -630,36 +630,36 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
                 if (dimensionParameterV is HorizontalDimensionParameter horizontalParam)
                 {
                     DimensionInputParameter drawingObjectParameter = new(horizontalParam);
-                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Dimension, drawingObjectParameter);
+                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Dimension, drawingObjectParameter);
                 }
                 if (dimensionParameterV is VerticalDimensionParameter verticalParam)
                 {
                     DimensionInputParameter drawingObjectParameter2 = new(verticalParam);
-                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Dimension, drawingObjectParameter2);
+                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Dimension, drawingObjectParameter2);
                 }
                 if (dimensionParameterV is AlignDimensionParameter alignParam)
                 {
                     DimensionInputParameter drawingObjectParameter3 = new(alignParam);
-                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Dimension, drawingObjectParameter3);
+                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Dimension, drawingObjectParameter3);
                 }
                 if (dimensionParameterV is AngularDimensionParameter angularParam)
                 {
                     DimensionInputParameter drawingObjectParameter4 = new(angularParam);
-                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Dimension, drawingObjectParameter4);
+                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Dimension, drawingObjectParameter4);
                 }
                 if (dimensionParameterV is RadiusDimensionParameter radiusParam)
                 {
                     DimensionInputParameter drawingObjectParameter5 = new(radiusParam);
-                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Dimension, drawingObjectParameter5);
+                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Dimension, drawingObjectParameter5);
                 }
                 if (dimensionParameterV is DiameterDimensionParameter diameterParam)
                 {
                     DimensionInputParameter drawingObjectParameter6 = new(diameterParam);
-                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Dimension, drawingObjectParameter6);
+                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Dimension, drawingObjectParameter6);
                 }
                 return null;
             }
-            return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Dimension, existingParam);
+            return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Dimension, existingParam);
         }
 
         private static UcTextToolsInputShapeDialog? GetTextPropertyControlWithMatchedValues(List<TextParameter> selectedObjectShapeParamList, ShapeEditInputParameters? existinglineInputParam)
@@ -725,9 +725,9 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
                 {
                     pointParameter2 = firstPointParam;
                 }
-                return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Point, new PointInputParameter(pointParameter2));
+                return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Point, new PointInputParameter(pointParameter2));
             }
-            return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Point, existinglineInputParam);
+            return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Point, existinglineInputParam);
         }
 
         private static UcDrawingPropertyInputControlBase? GetSplinePropertyInputControlWithMatchedValue(List<SplineParameter> selectedObjectShapeParamList, ShapeEditInputParameters? existinglineInputParam)
@@ -745,7 +745,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
                 {
                     if (selectedObjectShapeParamList.All(x => x.ControlPoints.Count.Equals(firstSpLineParam.ControlPoints.Count)))
                     {
-                        UcSplineInputControl ucSplineInputControl = (UcSplineInputControl)DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Spline, new SplineInputParameter(splineParam)
+                        UcSplineInputControl ucSplineInputControl = (UcSplineInputControl)DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Spline, new SplineInputParameter(splineParam)
                         {
                             Select = -1
                         });
@@ -753,18 +753,18 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
                         ucSplineInputControl.ControlPointsMatchCount = firstSpLineParam.ControlPoints.Count;
                         return ucSplineInputControl;
                     }
-                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Spline, new SplineInputParameter(splineParam)
+                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Spline, new SplineInputParameter(splineParam)
                     {
                         Select = -1
                     });
                 }
                 splineParam = new SplineParameter(firstSpLineParam);
-                return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Spline, new SplineInputParameter(splineParam)
+                return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Spline, new SplineInputParameter(splineParam)
                 {
                     Select = 0
                 });
             }
-            return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Spline, existinglineInputParam);
+            return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Spline, existinglineInputParam);
         }
 
         private static UcDrawingPropertyInputControlBase? GetEllipsePropertyInputControlWithMatchedValue(List<EllipseParameter> selectedObjectShapeParamList, ShapeEditInputParameters? existinglineInputParam)
@@ -793,9 +793,9 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
                 {
                     ellipseParameter2 = firstEllipseParam;
                 }
-                return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Ellipse, new EllipseInputParameter(ellipseParameter2));
+                return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Ellipse, new EllipseInputParameter(ellipseParameter2));
             }
-            return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Ellipse, existinglineInputParam);
+            return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Ellipse, existinglineInputParam);
         }
 
         private static UcDrawingPropertyInputControlBase? GetLinePropertyInputControlWithMatchedValue(List<LineParameter> selectedObjectShapeParamList, ShapeEditInputParameters? existinglineInputParam)
@@ -830,9 +830,9 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
                 {
                     lineParameter2 = firstLineParam;
                 }
-                return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Line, new LineInputParameter(lineParameter2));
+                return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Line, new LineInputParameter(lineParameter2));
             }
-            return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Line, existinglineInputParam);
+            return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Line, existinglineInputParam);
         }
 
         private static UcDrawingPropertyInputControlBase? GetRectanglePropertyInputControlWithMatchedValue(List<RectangleParameter> selectedObjectShapeParamList, ShapeEditInputParameters? existingInputParam)
@@ -891,12 +891,12 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
                     rectangleInputParameter.Height = flag3 ? firstrectangleParam.Height : double.PositiveInfinity;
                     bool flag4 = selectedObjectShapeParamList.All(x => x.Width.EqualsInPrecision4(firstrectangleParam.Width));
                     rectangleInputParameter.Width = flag4 ? firstrectangleParam.Width : double.PositiveInfinity;
-                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Rectangle, new RectangleInputParameter(rectangleInputParameter));
+                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Rectangle, new RectangleInputParameter(rectangleInputParameter));
                 }
                 RectangleParameter rectParam = new(firstrectangleParam);
-                return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Rectangle, new RectangleInputParameter(rectParam));
+                return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Rectangle, new RectangleInputParameter(rectParam));
             }
-            return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Rectangle, existingInputParam);
+            return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Rectangle, existingInputParam);
         }
 
         private static UcDrawingPropertyInputControlBase? GetCirclePropertyInputControlWithMatchedValue(List<CircleParameter> selectedObjectShapeParamList, ShapeEditInputParameters? existingInputParam)
@@ -923,9 +923,9 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
                 {
                     circleParameter2 = firstCircleParam;
                 }
-                return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Circle, new CircleInputParameter(circleParameter2));
+                return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Circle, new CircleInputParameter(circleParameter2));
             }
-            return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Circle, existingInputParam);
+            return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Circle, existingInputParam);
         }
 
         private static UcDrawingPropertyInputControlBase? GetPolygonPropertyInputControlWithMatchedValue(List<PolygonParameter> selectedObjectShapeParamList, ShapeEditInputParameters? existingInputParam)
@@ -956,15 +956,15 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
                 {
                     polygonParameter2 = firstPolygonParam;
                 }
-                return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Polygon, new PolygonInputParameter(polygonParameter2));
+                return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Polygon, new PolygonInputParameter(polygonParameter2));
             }
-            return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Polygon, existingInputParam);
+            return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Polygon, existingInputParam);
         }
 
         private static UcDrawingPropertyInputControlBase? GetArcPropertyInputControlWithMatchedValue(List<IShapeParameter> selectedObjectShapeParamList, ShapeEditInputParameters? existingInputParam)
         {
             IShapeParameter? shapeParameter = selectedObjectShapeParamList.FirstOrDefault();
-            CommonEnums.eShape drawingObjectType = CommonEnums.eShape.Arc;
+            CommonEnums.EShape drawingObjectType = CommonEnums.EShape.Arc;
             if (existingInputParam == null)
             {
                 ArcParameter? firstArcParam = (shapeParameter is Arc3Parameter arc3Parameter) ? arc3Parameter.GetArcParameter() : (shapeParameter as ArcParameter);

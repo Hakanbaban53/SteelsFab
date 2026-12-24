@@ -139,7 +139,7 @@ namespace SteelsCAM.Tests
             UnitPoint start = new(10.25, 0);
             UnitPoint end = new(0, 10.25);
             ArcTool arc = ArcTool.GetArc(new ArcParameter(center, 10.25, start, end,
-                ccw ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW));
+                ccw ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW));
             OuterCloseShapeLeadPoint lead = new()
             {
                 LeadInPoint = start,

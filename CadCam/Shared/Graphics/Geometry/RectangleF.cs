@@ -221,7 +221,7 @@ namespace SteelsCAM.CadCam.Shared.Graphics.Geometry
             pt.Y += double1;
         }
 
-        public System.Drawing.RectangleF ToRectangleF()
+        public readonly System.Drawing.RectangleF ToRectangleF()
         {
             return (System.Drawing.RectangleF)this;
         }

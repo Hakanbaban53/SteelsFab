@@ -183,7 +183,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 {
                     list2.Add(source.ElementAt(num).CenterOfGravityPoint);
                 }
-                empty = (ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(list2)) is PolyLineTool polyLineTool) ? polyLineTool.Center : source.ElementAt(0).CenterOfGravityPoint;
+                empty = (ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, new PolyLineParameter(list2)) is PolyLineTool polyLineTool) ? polyLineTool.Center : source.ElementAt(0).CenterOfGravityPoint;
                 unitPoint_3 = empty;
             }
             else
@@ -208,7 +208,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 {
                     list.Add(source.ElementAt(i).CenterOfGravityPoint);
                 }
-                empty = unitPoint_3 = (ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(list)) is PolyLineTool polyLineTool) ? polyLineTool.Center : source.ElementAt(0).CenterOfGravityPoint;
+                empty = unitPoint_3 = (ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, new PolyLineParameter(list)) is PolyLineTool polyLineTool) ? polyLineTool.Center : source.ElementAt(0).CenterOfGravityPoint;
             }
             else
             {
@@ -316,7 +316,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             if (ManualNesting.CurrentShape == null && CurrentCanvas.DataModel.SelectedCount == 0)
             {
                 _ = Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-                CurrentCanvas.SetCommand(CommonEnums.eCommandType.Select);
+                CurrentCanvas.SetCommand(CommonEnums.ECommandType.Select);
                 return;
             }
             Rotation rotation = new()

@@ -75,7 +75,7 @@ namespace SteelsCAM.CadCam.CAM.Toolpaths
             return edge?.ShapeParam.Bevel ?? throw new InvalidOperationException();
         }
 
-        internal static CommonEnums.eArc3PDirection GetLeadArcDirection(IDrawObject? edge)
+        internal static CommonEnums.EArc3PDirection GetLeadArcDirection(IDrawObject? edge)
         {
             return edge?.ShapeParam is ArcParameter arc ? arc.Direction : throw new InvalidOperationException();
         }

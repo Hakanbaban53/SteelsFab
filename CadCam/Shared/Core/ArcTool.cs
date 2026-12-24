@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.Shared.Core
     {
         public ArcParameter ArcParam => (ArcParameter)ShapeParam;
 
-        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Arc;
+        public override CommonEnums.EShape ObjectType => CommonEnums.EShape.Arc;
 
         public override int MaxDrawingPoints => 5;
 
@@ -49,9 +49,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             return GetArc(ArcParam);
         }
 
-        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        public override CommonEnums.EDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            return PointToDraw >= 4 ? CommonEnums.eDrawObjectMouseDown.DoneRepeatNew : CommonEnums.eDrawObjectMouseDown.Continue;
+            return PointToDraw >= 4 ? CommonEnums.EDrawObjectMouseDown.DoneRepeatNew : CommonEnums.EDrawObjectMouseDown.Continue;
         }
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle? strokeStyle, float strokeWidth)
@@ -177,7 +177,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 list.Add(item);
             }
             list.Add(ArcParam.EndPoint);
-            if (ArcParam.Direction == CommonEnums.eArc3PDirection.kCW)
+            if (ArcParam.Direction == CommonEnums.EArc3PDirection.kCW)
             {
                 list.Reverse();
             }
@@ -243,7 +243,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
             list2.Insert(0, list.First());
             list2.Add(list.Last());
-            if (ArcParam.Direction == CommonEnums.eArc3PDirection.kCW)
+            if (ArcParam.Direction == CommonEnums.EArc3PDirection.kCW)
             {
                 list2.Reverse();
             }
@@ -253,7 +253,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         public override IDrawObject? Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
         {
             ArcParameter arcParameter = OffsetHelper.OffsetArc(ArcParam, offsetBy, isInsideOffset, closeShape);
-            return !(arcParameter.Radius < CommonConstants.MMScan) ? ShapeFactory.CreateShape(CommonEnums.eShape.Arc, arcParameter) : null;
+            return !(arcParameter.Radius < CommonConstants.MMScan) ? ShapeFactory.CreateShape(CommonEnums.EShape.Arc, arcParameter) : null;
         }
 
         public override UnitPoint[] OffsetEndPoints(double offsetBy)
@@ -283,7 +283,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 $"I{ExportGCodeCommand.Number(offset.XWhole)} J{ExportGCodeCommand.Number(offset.YWhole)}");
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
         {
             double angle = (ArcParam.StartAngle + ArcParam.EndAngle) / 2.0;
             return ArcParam.AnglePoint(angle);

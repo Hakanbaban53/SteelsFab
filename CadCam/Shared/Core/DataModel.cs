@@ -960,7 +960,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             return RTreeHelper.ExtractIDrawObjects(ienumerable_);
         }
 
-        public override IEnumerable<IDrawObject> GetSelectedObjects(params CommonEnums.eShape[] objectTypesToExclude)
+        public override IEnumerable<IDrawObject> GetSelectedObjects(params CommonEnums.EShape[] objectTypesToExclude)
         {
             if (objectTypesToExclude.IsNullOrEmpty())
             {
@@ -971,7 +971,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             {
                 while (enumerator.MoveNext())
                 {
-                    Func<CommonEnums.eShape, bool>? func = null;
+                    Func<CommonEnums.EShape, bool>? func = null;
                     IDrawObject idrawObject_0 = enumerator.Current;
                     func = eShape_0 => eShape_0 == idrawObject_0.ObjectType;
                     if (objectTypesToExclude.Any(func))
@@ -1032,7 +1032,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         private static bool Method4(IDrawObject idrawObject_1)
         {
-            return idrawObject_1.OperationMode.Mode != CommonEnums.eOperationMode.Loop;
+            return idrawObject_1.OperationMode.Mode != CommonEnums.EOperationMode.Loop;
         }
 
         public override List<IDrawObject> GetHitObjects(RectangleF selection)
@@ -1226,7 +1226,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
         }
 
-        public override void SetUndoRedoMirrorShapes(IEnumerable<string> lstShapeIds, CommonEnums.eFlipType flipType)
+        public override void SetUndoRedoMirrorShapes(IEnumerable<string> lstShapeIds, CommonEnums.EFlipType flipType)
         {
             if (UndoRedoBuffer.CanCapture && lstShapeIds.Any())
             {

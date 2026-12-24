@@ -1,8 +1,8 @@
 using System;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsCAM.CadCam.Errors
 {
-    internal class QuadrantDistributionException : Exception
+    public class QuadrantDistributionException : Exception
     {
         public QuadrantDistributionException()
         {

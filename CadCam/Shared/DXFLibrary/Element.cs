@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Errors;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
@@ -61,21 +62,21 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
 
         internal int AddGroup(DxfGroup data_2)
         {
-            return !IsAccepted(data_2) ? throw new Exception0() : GroupValues.Add(data_2);
+            return !IsAccepted(data_2) ? throw new DxfElementException() : GroupValues.Add(data_2);
         }
 
         internal void InsertGroup(int int_0, DxfGroup data_2)
         {
             if (!IsAccepted(data_2))
             {
-                throw new Exception0();
+                throw new DxfElementException();
             }
             GroupValues.Insert(int_0, data_2);
         }
 
         internal DxfGroup GetGroupAt(int int_0)
         {
-            return GroupValues[int_0] is DxfGroup value ? value : throw new Exception0();
+            return GroupValues[int_0] is DxfGroup value ? value : throw new DxfElementException();
         }
 
         internal int IndexOfGroup(int int_0)

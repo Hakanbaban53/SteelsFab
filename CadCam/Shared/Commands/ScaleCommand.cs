@@ -162,7 +162,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             {
                 idrawObject_0.IsSelected = false;
             });
-            List<IDrawObject> list2 = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Image)];
+            List<IDrawObject> list2 = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Image)];
             if (!list2.IsNullOrEmpty())
             {
                 list = [.. list.Except(list2)];
@@ -250,7 +250,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 double radiusY = circleParam.Radius * Math.Abs(double_1);
                 if (radiusX != radiusY)
                 {
-                    IDrawObject ellipse = ShapeFactory.CreateShape(CommonEnums.eShape.Ellipse, new EllipseParameter(center, radiusX, radiusY, 0));
+                    IDrawObject ellipse = ShapeFactory.CreateShape(CommonEnums.EShape.Ellipse, new EllipseParameter(center, radiusX, radiusY, 0));
                     ellipse.SetProperties(circleTool);
                     ellipse.Id = circleTool.Id;
                     return ellipse;
@@ -350,7 +350,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
             double start = ConversionHelper.DegressToRadians(arc.StartAngle);
             double end = ConversionHelper.DegressToRadians(arc.EndAngle);
-            if (arc.Direction == CommonEnums.eArc3PDirection.kCW)
+            if (arc.Direction == CommonEnums.EArc3PDirection.kCW)
             {
                 (start, end) = (end, start);
             }

@@ -178,7 +178,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         {
             if (CurrentOperationStatus != CommandEnums.CommandStatus.CommonCutEdgeSelect)
             {
-                UndoRedoCommand undoRedoCommand = new(CommonEnums.eCommandType.Undo)
+                UndoRedoCommand undoRedoCommand = new(CommonEnums.ECommandType.Undo)
                 {
                     CurrentCanvas = CurrentCanvas
                 };
@@ -268,6 +268,180 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         Method6();
                     }
                     CurrentOperationStatus = CommandEnums.CommandStatus.None;
+                    break;
+                case CommandEnums.CommandStatus.None:
+                    break;
+                case CommandEnums.CommandStatus.Select:
+                    break;
+                case CommandEnums.CommandStatus.CopyStart:
+                    break;
+                case CommandEnums.CommandStatus.CopyMove:
+                    break;
+                case CommandEnums.CommandStatus.CopyEnd:
+                    break;
+                case CommandEnums.CommandStatus.MoveStart:
+                    break;
+                case CommandEnums.CommandStatus.Moving:
+                    break;
+                case CommandEnums.CommandStatus.MoveEnd:
+                    break;
+                case CommandEnums.CommandStatus.MeetLinesStarted:
+                    break;
+                case CommandEnums.CommandStatus.MeetLinesSelectLine1:
+                    break;
+                case CommandEnums.CommandStatus.MeetLinesSelectLine2:
+                    break;
+                case CommandEnums.CommandStatus.TrimExtendStarted:
+                    break;
+                case CommandEnums.CommandStatus.TrimExtendSelectObjects:
+                    break;
+                case CommandEnums.CommandStatus.TrimExtendSelectTrimToLine:
+                    break;
+                case CommandEnums.CommandStatus.TrimCompleted:
+                    break;
+                case CommandEnums.CommandStatus.LineToArcStarted:
+                    break;
+                case CommandEnums.CommandStatus.LineToArcSelectObjects:
+                    break;
+                case CommandEnums.CommandStatus.LineToArcSelectionDone:
+                    break;
+                case CommandEnums.CommandStatus.DimensionPoint1:
+                    break;
+                case CommandEnums.CommandStatus.DimensionPoint2:
+                    break;
+                case CommandEnums.CommandStatus.DimensionCalculate:
+                    break;
+                case CommandEnums.CommandStatus.DimensionReset:
+                    break;
+                case CommandEnums.CommandStatus.DeleteLeadsAndAutoGenerate:
+                    break;
+                case CommandEnums.CommandStatus.ManualCuttingOrder:
+                    break;
+                case CommandEnums.CommandStatus.CopyAsArrayStart:
+                    break;
+                case CommandEnums.CommandStatus.CopyAsArrayMove:
+                    break;
+                case CommandEnums.CommandStatus.CopyAsArrayEnd:
+                    break;
+                case CommandEnums.CommandStatus.OffsetStarted:
+                    break;
+                case CommandEnums.CommandStatus.OffsetSelectObjects:
+                    break;
+                case CommandEnums.CommandStatus.OffsetSelectOffsetValue:
+                    break;
+                case CommandEnums.CommandStatus.OffsetSelectOffsetSide:
+                    break;
+                case CommandEnums.CommandStatus.OffsetSelectionDone:
+                    break;
+                case CommandEnums.CommandStatus.DrawStart:
+                    break;
+                case CommandEnums.CommandStatus.DrawMove:
+                    break;
+                case CommandEnums.CommandStatus.DrawEnd:
+                    break;
+                case CommandEnums.CommandStatus.SelectStart:
+                    break;
+                case CommandEnums.CommandStatus.SelectMove:
+                    break;
+                case CommandEnums.CommandStatus.SelectEnd:
+                    break;
+                case CommandEnums.CommandStatus.DeletedShape:
+                    break;
+                case CommandEnums.CommandStatus.AutoToolPathGenerated:
+                    break;
+                case CommandEnums.CommandStatus.CleardToolPath:
+                    break;
+                case CommandEnums.CommandStatus.MoveLeadInLeadOut:
+                    break;
+                case CommandEnums.CommandStatus.RotateSelectReferancePoint:
+                    break;
+                case CommandEnums.CommandStatus.Rotate:
+                    break;
+                case CommandEnums.CommandStatus.RotateCamShape:
+                    break;
+                case CommandEnums.CommandStatus.DrawRemnant:
+                    break;
+                case CommandEnums.CommandStatus.DrawWithInputDialog:
+                    break;
+                case CommandEnums.CommandStatus.SLTextDrawingStarted:
+                    break;
+                case CommandEnums.CommandStatus.ManuallyAutotoolpathForPart:
+                    break;
+                case CommandEnums.CommandStatus.ImportDXFStart:
+                    break;
+                case CommandEnums.CommandStatus.ImportDXFMove:
+                    break;
+                case CommandEnums.CommandStatus.ImportDXFEnd:
+                    break;
+                case CommandEnums.CommandStatus.ModifyLeadCommandStartSelection:
+                    break;
+                case CommandEnums.CommandStatus.ModifyLeadCommandStartEdit:
+                    break;
+                case CommandEnums.CommandStatus.ModifyLeadCommandEndEdit:
+                    break;
+                case CommandEnums.CommandStatus.ChamferLinesStarted:
+                    break;
+                case CommandEnums.CommandStatus.ChamferLinesSelectLine1:
+                    break;
+                case CommandEnums.CommandStatus.ChamferLinesSelectLine2:
+                    break;
+                case CommandEnums.CommandStatus.StepLinesStarted:
+                    break;
+                case CommandEnums.CommandStatus.StepLinesSelectLine1:
+                    break;
+                case CommandEnums.CommandStatus.StepLinesSelectLine2:
+                    break;
+                case CommandEnums.CommandStatus.RoundCornerLinesStarted:
+                    break;
+                case CommandEnums.CommandStatus.RoundCornerLinesSelectLine1:
+                    break;
+                case CommandEnums.CommandStatus.RoundCornerLinesSelectLine2:
+                    break;
+                case CommandEnums.CommandStatus.ShapeDimensionStartSelect:
+                    break;
+                case CommandEnums.CommandStatus.CutManyPartsWithSingleLeadInManuallySelectShape1:
+                    break;
+                case CommandEnums.CommandStatus.CutManyPartsWithSingleLeadInManuallySelectShape2:
+                    break;
+                case CommandEnums.CommandStatus.SelectShapeToEditProperty:
+                    break;
+                case CommandEnums.CommandStatus.OperationFailed:
+                    break;
+                case CommandEnums.CommandStatus.ExtendSpecifyCuttingEdges:
+                    break;
+                case CommandEnums.CommandStatus.ExtendSpecifySegmentToExtend:
+                    break;
+                case CommandEnums.CommandStatus.TrimSpecifyCuttingEdges:
+                    break;
+                case CommandEnums.CommandStatus.TrimSpecifySegmentToTrim:
+                    break;
+                case CommandEnums.CommandStatus.CorrectContourCountContourAndNodes:
+                    break;
+                case CommandEnums.CommandStatus.CorrectContourDoCorrection:
+                    break;
+                case CommandEnums.CommandStatus.CopyAsArrayCadInit:
+                    break;
+                case CommandEnums.CommandStatus.CopyAsArrayCadInited:
+                    break;
+                case CommandEnums.CommandStatus.ScaleStarted:
+                    break;
+                case CommandEnums.CommandStatus.ScaleEnded:
+                    break;
+                case CommandEnums.CommandStatus.MirrorCadInit:
+                    break;
+                case CommandEnums.CommandStatus.MirrorCadInited:
+                    break;
+                case CommandEnums.CommandStatus.SelectObject1:
+                    break;
+                case CommandEnums.CommandStatus.SelectObject2:
+                    break;
+                case CommandEnums.CommandStatus.SelectObject:
+                    break;
+                case CommandEnums.CommandStatus.RotateCadInit:
+                    break;
+                case CommandEnums.CommandStatus.RotateCadInited:
+                    break;
+                default:
                     break;
             }
         }
@@ -433,9 +607,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     List<IDrawObject> list4 = [];
                     foreach (CAMShapeTool item in list)
                     {
-                        list4.AddRange([.. item.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Line && idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting)]);
+                        list4.AddRange([.. item.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line && idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.Cutting)]);
                     }
-                    list4 = ShapeHelper.ArrangeShapesInContinuousOrder(list4, CommonEnums.eArc3PDirection.kCW);
+                    list4 = ShapeHelper.ArrangeShapesInContinuousOrder(list4, CommonEnums.EArc3PDirection.kCW);
                     int num3 = 0;
                     while (true)
                     {
@@ -720,7 +894,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         {
             CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool_1.Clone();
             Configuration configurationSettings = CurrentCanvas.ConfigurationSettings;
-            List<IDrawObject> list = [.. cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Line)];
+            List<IDrawObject> list = [.. cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line)];
             IDrawObject item = list[int_5];
             list = [.. list.OrderByDescending(idrawObject_0 => ((LineParameter)idrawObject_0.ShapeParam).Length)];
             int int_10 = list.IndexOf(item);
@@ -816,9 +990,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
             List<IDrawObject> list = [];
             foreach (CAMShapeTool item2 in list_3)
             {
-                list.AddRange([.. item2.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Line && idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting)]);
+                list.AddRange([.. item2.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line && idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.Cutting)]);
             }
-            list = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.eArc3PDirection.kCW);
+            list = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.EArc3PDirection.kCW);
             IDrawObject item = list[int_5];
             list = [.. list.OrderByDescending(idrawObject_0 => ((LineParameter)idrawObject_0.ShapeParam).Length)];
             int int_11 = list.IndexOf(item);
@@ -837,7 +1011,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             List<IDrawObject> list_4 = [];
             list_3.ForEach(camshapeTool_0 =>
             {
-                list_4.AddRange([.. camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode is not CommonEnums.eOperationMode.CommoncutIgnore and not CommonEnums.eOperationMode.CommonCutConsider)]);
+                list_4.AddRange([.. camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode is not CommonEnums.EOperationMode.CommoncutIgnore and not CommonEnums.EOperationMode.CommonCutConsider)]);
             });
             List<IDrawObject> list_5 = Smethod3(list_4);
             bool flag = false;
@@ -1438,7 +1612,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             list_3.ForEach(camshapeTool_0 =>
             {
                 list_4.AddRange([.. from lineTool in camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.OfType<LineTool>()
-                                 where lineTool != lineTool_1 && lineTool.OperationMode.Mode != CommonEnums.eOperationMode.CommonCutConsider && lineTool.OperationMode.Mode != CommonEnums.eOperationMode.CommoncutIgnore
+                                 where lineTool != lineTool_1 && lineTool.OperationMode.Mode != CommonEnums.EOperationMode.CommonCutConsider && lineTool.OperationMode.Mode != CommonEnums.EOperationMode.CommoncutIgnore
                                  select lineTool]);
             });
             double double_0 = LineHelper.LineAngle(lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint) % 180.0;
@@ -2182,7 +2356,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             };
         }
 
-        private static void Smethod29(double double_6, IEnumerable<IDrawObject> ienumerable_0, CommonEnums.eFlipType eFlipType_0)
+        private static void Smethod29(double double_6, IEnumerable<IDrawObject> ienumerable_0, CommonEnums.EFlipType eFlipType_0)
         {
             foreach (IDrawObject item in ienumerable_0)
             {
@@ -2192,7 +2366,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     UnitPoint[] array = new UnitPoint[points.Length];
                     for (int i = 0; i < points.Length; i++)
                     {
-                        UnitPoint unitPoint = (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(points[i].X, double_6) : new UnitPoint(double_6, points[i].Y);
+                        UnitPoint unitPoint = (eFlipType_0 != CommonEnums.EFlipType.XFlip) ? new UnitPoint(points[i].X, double_6) : new UnitPoint(double_6, points[i].Y);
                         ref UnitPoint reference = ref array[points.Length - i - 1];
                         reference = PointHelper.GetRotatedPoint(points[i], unitPoint, 180.0);
                     }
@@ -2204,7 +2378,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     UnitPoint[] array2 = new UnitPoint[points2.Length];
                     for (int j = 0; j < points2.Length; j++)
                     {
-                        UnitPoint unitPoint2 = (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(points2[j].X, double_6) : new UnitPoint(double_6, points2[j].Y);
+                        UnitPoint unitPoint2 = (eFlipType_0 != CommonEnums.EFlipType.XFlip) ? new UnitPoint(points2[j].X, double_6) : new UnitPoint(double_6, points2[j].Y);
                         ref UnitPoint reference2 = ref array2[j];
                         reference2 = PointHelper.GetRotatedPoint(points2[j], unitPoint2, 180.0);
                     }
@@ -2219,13 +2393,13 @@ namespace SteelsCAM.CadCam.CAM.Commands
             if (lineTool_1.LineParam.StartPoint.XWhole.EqualsInPrecision4(lineTool_1.LineParam.EndPoint.XWhole))
             {
                 xWhole = LineHelper.LineMidpoint(lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint).XWhole;
-                Smethod29(xWhole, list_3, CommonEnums.eFlipType.XFlip);
+                Smethod29(xWhole, list_3, CommonEnums.EFlipType.XFlip);
                 return;
             }
             if (lineTool_1.LineParam.StartPoint.YWhole.EqualsInPrecision4(lineTool_1.LineParam.EndPoint.YWhole))
             {
                 xWhole = LineHelper.LineMidpoint(lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint).YWhole;
-                Smethod29(xWhole, list_3, CommonEnums.eFlipType.YFlip);
+                Smethod29(xWhole, list_3, CommonEnums.EFlipType.YFlip);
                 return;
             }
             double double_0 = LineHelper.LineAngle(lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint);
@@ -2236,7 +2410,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 idrawObject_0.RotateShape(0.0 - double_0, unitPoint_0);
             });
             xWhole = LineHelper.LineMidpoint(lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint).YWhole;
-            Smethod29(xWhole, list_3, CommonEnums.eFlipType.YFlip);
+            Smethod29(xWhole, list_3, CommonEnums.EFlipType.YFlip);
             list_3.ForEach(idrawObject_0 =>
             {
                 idrawObject_0.RotateShape(double_0, unitPoint_0);

@@ -540,8 +540,8 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
             ArcParameter? extension = idrawObject_0.ShapeParam switch
             {
-                Arc3Parameter arc => new ArcParameter(arc.CenterPoint, arc.Radius, arc.P3, arc.P1, CommonEnums.eArc3PDirection.kCCW),
-                ArcParameter arc => new ArcParameter(arc.CenterPoint, arc.Radius, arc.EndPoint, arc.StartPoint, CommonEnums.eArc3PDirection.kCCW),
+                Arc3Parameter arc => new ArcParameter(arc.CenterPoint, arc.Radius, arc.P3, arc.P1, CommonEnums.EArc3PDirection.kCCW),
+                ArcParameter arc => new ArcParameter(arc.CenterPoint, arc.Radius, arc.EndPoint, arc.StartPoint, CommonEnums.EArc3PDirection.kCCW),
                 _ => null
             };
             if (extension is null)
@@ -575,12 +575,12 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         private static bool Smethod18(IDrawObject idrawObject_0)
         {
-            return idrawObject_0.ObjectType is CommonEnums.eShape.Line or CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or CommonEnums.eShape.Rectangle or CommonEnums.eShape.PolyLine or CommonEnums.eShape.Polygon;
+            return idrawObject_0.ObjectType is CommonEnums.EShape.Line or CommonEnums.EShape.Arc or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or CommonEnums.EShape.Rectangle or CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon;
         }
 
         private static bool HasArcExtensionTracking(IDrawObject drawing, IReadOnlyList<TemporaryTrackPointData> tracks)
         {
-            return drawing.ObjectType is CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 &&
+            return drawing.ObjectType is CommonEnums.EShape.Arc or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 &&
                 tracks.Any(track => track.TemporaryTrackPoints.Any(snap =>
                     snap.Type == CommonEnums.SnapPointType.ExtensionSnapPoint && snap.Owner == drawing));
         }

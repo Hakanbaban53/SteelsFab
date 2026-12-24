@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
         public UnitPoint EndPoint { get; set; }
 
         [LocalizedDisplayName("Direction")]
-        public CommonEnums.eArc3PDirection Direction { get; set; } = CommonEnums.eArc3PDirection.kCCW;
+        public CommonEnums.EArc3PDirection Direction { get; set; } = CommonEnums.EArc3PDirection.kCCW;
 
         [LocalizedDisplayName("SweepAngle")]
         public double SweepAngle => GetSweep(StartAngle, EndAngle, Direction);
@@ -249,7 +249,7 @@ namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
             {
                 double num = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint, unitPoint2, ConversionHelper.DegressToRadians(0.0)));
                 double num2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint, unitPoint3, ConversionHelper.DegressToRadians(0.0)));
-                return Direction == CommonEnums.eArc3PDirection.kCW && num2 <= num ? num2 : num;
+                return Direction == CommonEnums.EArc3PDirection.kCW && num2 <= num ? num2 : num;
             }
             return mStartAngle;
         }
@@ -263,7 +263,7 @@ namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
             {
                 double num = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint, unitPoint2, ConversionHelper.DegressToRadians(0.0)));
                 double num2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint, unitPoint3, ConversionHelper.DegressToRadians(0.0)));
-                if (Direction == CommonEnums.eArc3PDirection.kCCW)
+                if (Direction == CommonEnums.EArc3PDirection.kCCW)
                 {
                     if (num2 < num)
                     {
@@ -283,22 +283,22 @@ namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
         {
             if (ParameterHelper.IsValidValue(mStartAngle) && ParameterHelper.IsValidValue(mEndAngle))
             {
-                Direction = (!(mStartAngle > mEndAngle)) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
+                Direction = (!(mStartAngle > mEndAngle)) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
             }
         }
 
-        public static double GetSweep(double start, double end, CommonEnums.eArc3PDirection direction)
+        public static double GetSweep(double start, double end, CommonEnums.EArc3PDirection direction)
         {
             double result = 360.0;
             if (start == end)
             {
                 return 0.0;
             }
-            if (direction == CommonEnums.eArc3PDirection.kCCW)
+            if (direction == CommonEnums.EArc3PDirection.kCCW)
             {
                 result = (!(end >= start)) ? (360.0 - (start - end)) : (end - start);
             }
-            if (direction == CommonEnums.eArc3PDirection.kCW)
+            if (direction == CommonEnums.EArc3PDirection.kCW)
             {
                 result = (!(end >= start)) ? (0.0 - (start - end)) : (0.0 - (360.0 - (end - start)));
             }
@@ -315,7 +315,7 @@ namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
             mStartPoint = AnglePoint(startAngle);
             mEndPoint = AnglePoint(endAngle);
             UpdateStartEndPointLocal();
-            Direction = mStartAngle > mEndAngle ? CommonEnums.eArc3PDirection.kCW : CommonEnums.eArc3PDirection.kCCW;
+            Direction = mStartAngle > mEndAngle ? CommonEnums.EArc3PDirection.kCW : CommonEnums.EArc3PDirection.kCCW;
         }
 
         public override void UpdateOriginalObjects(IReadOnlyList<IDrawObject> shapesToUpdate)

@@ -33,7 +33,7 @@ namespace SteelsCAM.Tests
                 LineTool line = LineTool.GetLine(new LineParameter(origin, end));
                 GuideTool guide = GuideTool.GetGuide(new GuideParameter());
                 InsertTool insert = InsertTool.GetInsert(new InsertParameter(0, 0, [line, guide], moveObjects: false));
-                DXFImportExportExtended exporter = new(CommonEnums.eMeasurementUnit.INCH);
+                DXFImportExportExtended exporter = new(CommonEnums.EMeasurementUnit.INCH);
                 string output = Path.Combine(temporary.FullName, "nested", "drawing.dxf");
 
                 Assert.True(exporter.Save([insert, guide], output));
@@ -129,7 +129,7 @@ namespace SteelsCAM.Tests
                 UnitPoint upperRight = new(50, 50);
                 UnitPoint upperLeft = new(10, 50);
                 LineTool mark = LineTool.GetLine(new LineParameter(new UnitPoint(22, 22), new UnitPoint(32, 22)));
-                mark.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+                mark.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                 LineTool leadIn = LineTool.GetLine(new LineParameter(new UnitPoint(4, 10), lowerLeft));
                 LineTool leadOut = LineTool.GetLine(new LineParameter(lowerLeft, new UnitPoint(4, 20)));
                 List<IDrawObject> drawing =
@@ -142,7 +142,7 @@ namespace SteelsCAM.Tests
                     leadOut
                 ];
                 string path = Path.Combine(directory.FullName, "part.dxf");
-                DXFImportExportExtended importer = new(CommonEnums.eMeasurementUnit.MM)
+                DXFImportExportExtended importer = new(CommonEnums.EMeasurementUnit.MM)
                 {
                     CancellationToken_0 = TestContext.Current.CancellationToken
                 };
@@ -155,7 +155,7 @@ namespace SteelsCAM.Tests
                     Assert.Single(part.CAMShapeParam.MarkingShapes).CloseShapeParam.DrawingObjects));
                 Assert.Equal(mark.LineParam.StartPoint, marking.LineParam.StartPoint);
                 Assert.Equal(mark.LineParam.EndPoint, marking.LineParam.EndPoint);
-                Assert.Equal(CommonEnums.eOperationMode.Marking, marking.OperationMode.Mode);
+                Assert.Equal(CommonEnums.EOperationMode.Marking, marking.OperationMode.Mode);
             }
             finally
             {
@@ -183,7 +183,7 @@ namespace SteelsCAM.Tests
                 Assert.Equal(y, mark.PointParam.Point.YWhole, 9);
 
                 string savedR12 = Path.Combine(temporary.FullName, "saved-r12.dxf");
-                DXFImportExportExtended exporter = new(CommonEnums.eMeasurementUnit.MM);
+                DXFImportExportExtended exporter = new(CommonEnums.EMeasurementUnit.MM);
                 Assert.True(exporter.Save([mark], savedR12));
                 mark.AssignProductionRole(ProductionRole.Marking);
                 string savedModern = Path.Combine(temporary.FullName, "saved-modern.dxf");
@@ -199,7 +199,7 @@ namespace SteelsCAM.Tests
 
                 PointTool reopened = Assert.IsType<PointTool>(Assert.Single(StaticCanvas.OpenFile(savedModern, token)));
                 Assert.Equal(ProductionRole.Marking, reopened.EffectiveProductionRole);
-                IDrawObject outer = ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(new UnitPoint(-12, 37), 20));
+                IDrawObject outer = ShapeFactory.CreateShape(CommonEnums.EShape.Circle, new CircleParameter(new UnitPoint(-12, 37), 20));
                 List<IDrawObject> segments = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly([outer, reopened]);
                 PartTransferGeometry? validation = PartTransferGeometry.Check(segments);
                 Assert.NotNull(validation);
@@ -260,7 +260,7 @@ namespace SteelsCAM.Tests
                 }
                 List<IDrawObject> drawing = StaticCanvas.OpenFile(source, token);
                 AssertPart(drawing);
-                Assert.True(new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM).Save(drawing, saved));
+                Assert.True(new DXFImportExportExtended(CommonEnums.EMeasurementUnit.MM).Save(drawing, saved));
                 AssertPart(StaticCanvas.OpenFile(saved, token));
             }
             finally
@@ -343,12 +343,12 @@ namespace SteelsCAM.Tests
                 points.Add(points[0]);
             }
 
-            IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter([.. points]));
+            IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, new PolyLineParameter([.. points]));
             DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelscam-polyline-format-");
             try
             {
                 CancellationToken token = TestContext.Current.CancellationToken;
-                DXFImportExportExtended exporter = new(CommonEnums.eMeasurementUnit.MM);
+                DXFImportExportExtended exporter = new(CommonEnums.EMeasurementUnit.MM);
                 string legacy = Path.Combine(temporary.FullName, "legacy.dxf");
                 string modern = Path.Combine(temporary.FullName, "modern.dxf");
                 Assert.True(exporter.Save([shape], legacy));
@@ -395,7 +395,7 @@ namespace SteelsCAM.Tests
                 CancellationToken token = TestContext.Current.CancellationToken;
                 List<IDrawObject> drawing = StaticCanvas.OpenFile(source, token);
                 AssertArc(drawing);
-                Assert.True(new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM).Save(drawing, saved));
+                Assert.True(new DXFImportExportExtended(CommonEnums.EMeasurementUnit.MM).Save(drawing, saved));
                 AssertArc(StaticCanvas.OpenFile(saved, token));
             }
             finally
@@ -432,7 +432,7 @@ namespace SteelsCAM.Tests
                 CancellationToken token = TestContext.Current.CancellationToken;
                 List<IDrawObject> drawing = StaticCanvas.OpenFile(source, token);
                 AssertDrawing(drawing);
-                Assert.True(new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM).Save(drawing, saved));
+                Assert.True(new DXFImportExportExtended(CommonEnums.EMeasurementUnit.MM).Save(drawing, saved));
                 AssertDrawing(StaticCanvas.OpenFile(saved, token));
                 using FileStream file = File.OpenRead(saved);
                 Polyline2D independent = Assert.IsType<Polyline2D>(Assert.Single(CadDrawing.Read(file, token).Entities));
@@ -501,7 +501,7 @@ namespace SteelsCAM.Tests
                 UnitPoint expectedStart = Expected(normal > 0 ? start : end);
                 UnitPoint expectedEnd = Expected(normal > 0 ? end : start);
                 AssertDesktop(drawing, expectedStart, expectedEnd, x, y);
-                Assert.True(new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM).Save(drawing, saved));
+                Assert.True(new DXFImportExportExtended(CommonEnums.EMeasurementUnit.MM).Save(drawing, saved));
                 AssertDesktop(StaticCanvas.OpenFile(saved, token), expectedStart, expectedEnd, x, y);
 
                 using FileStream stream = File.OpenRead(saved);
@@ -571,7 +571,7 @@ namespace SteelsCAM.Tests
                 CancellationToken token = TestContext.Current.CancellationToken;
                 List<IDrawObject> drawing = StaticCanvas.OpenFile(input, token);
                 AssertBlock(drawing);
-                Assert.True(new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM).Save(drawing, output));
+                Assert.True(new DXFImportExportExtended(CommonEnums.EMeasurementUnit.MM).Save(drawing, output));
                 AssertBlock(StaticCanvas.OpenFile(output, token));
             }
             finally
@@ -657,7 +657,7 @@ namespace SteelsCAM.Tests
                     shape.ProductionRole = role;
                     if (role == ProductionRole.Marking)
                     {
-                        shape.SetOperationMode(CommonEnums.eOperationMode.Marking);
+                        shape.SetOperationMode(CommonEnums.EOperationMode.Marking);
                     }
 
                     return (IDrawObject)shape;
@@ -677,7 +677,7 @@ namespace SteelsCAM.Tests
                 LineTool[] reopened = [.. StaticCanvas.OpenFile(changed, TestContext.Current.CancellationToken)
                     .OfType<LineTool>().OrderBy(line => line.LineParam.StartPoint.YWhole)];
                 Assert.Equal(chosen, reopened.Select(line => line.ProductionRole));
-                Assert.Equal(CommonEnums.eOperationMode.Marking, reopened[1].OperationMode.Mode);
+                Assert.Equal(CommonEnums.EOperationMode.Marking, reopened[1].OperationMode.Mode);
                 Assert.Equal(2, reopened.Count(line => line.IsProductionGeometry));
             }
             finally
@@ -719,7 +719,7 @@ namespace SteelsCAM.Tests
                 File.WriteAllText(file, "0\nSECTION\n2\nENTITIES\n0\nHATCH\n8\n0\n70\n1\n230\n-1\n" +
                     "91\n1\n92\n3\n72\n1\n73\n1\n93\n3\n10\n1\n20\n1\n42\n1\n10\n5\n20\n1\n" +
                     "10\n3\n20\n3\n97\n0\n75\n0\n0\nENDSEC\n0\nEOF\n");
-                DXFImportExportExtended importer = new(CommonEnums.eMeasurementUnit.MM);
+                DXFImportExportExtended importer = new(CommonEnums.EMeasurementUnit.MM);
                 List<IDrawObject> drawing = importer.Open(file);
                 Assert.True(importer.Save(drawing, output));
                 Hatch hatch = Assert.Single(DxfDocument.Load(output).Entities.All.OfType<Hatch>());
@@ -798,7 +798,7 @@ namespace SteelsCAM.Tests
                     Assert.Equal(0.25, Assert.Single(independent.Entities.OfType<Circle>()).Radius);
                 }
 
-                DXFImportExportExtended reader = new(CommonEnums.eMeasurementUnit.MM) { CancellationToken_0 = token };
+                DXFImportExportExtended reader = new(CommonEnums.EMeasurementUnit.MM) { CancellationToken_0 = token };
                 List<IDrawObject> drawing = reader.Open(source, reportInvalidFormat: false);
                 AssertGeometry(drawing, 1e-9);
                 Assert.True(reader.Save(drawing, saved));
@@ -842,7 +842,7 @@ namespace SteelsCAM.Tests
                 CancellationToken token = TestContext.Current.CancellationToken;
                 List<IDrawObject> drawing = StaticCanvas.OpenFile(source, token);
                 AssertRoundGeometry(drawing);
-                Assert.True(new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM).Save(drawing, saved));
+                Assert.True(new DXFImportExportExtended(CommonEnums.EMeasurementUnit.MM).Save(drawing, saved));
                 AssertRoundGeometry(StaticCanvas.OpenFile(saved, token));
             }
             finally
@@ -1009,7 +1009,7 @@ namespace SteelsCAM.Tests
                 document.AddEntity(new Circle(new Vector2(4, 5), 0.5));
                 Assert.True(document.Save(source));
 
-                DXFImportExportExtended reader = new(CommonEnums.eMeasurementUnit.MM)
+                DXFImportExportExtended reader = new(CommonEnums.EMeasurementUnit.MM)
                 {
                     CancellationToken_0 = TestContext.Current.CancellationToken
                 };
@@ -1032,7 +1032,7 @@ namespace SteelsCAM.Tests
                     Assert.Empty(reader.Open(source, reportInvalidFormat: false, (_, _) => null));
                     return;
                 }
-                DXFImportExportExtended inchReader = new(CommonEnums.eMeasurementUnit.INCH)
+                DXFImportExportExtended inchReader = new(CommonEnums.EMeasurementUnit.INCH)
                 {
                     CancellationToken_0 = TestContext.Current.CancellationToken
                 };
@@ -1054,7 +1054,7 @@ namespace SteelsCAM.Tests
                 LineTool line = Assert.Single(shapes.OfType<LineTool>());
                 Assert.Equal(-length / 2, line.LineParam.StartPoint.XWhole, 9);
                 Assert.Equal(length / 2, line.LineParam.EndPoint.XWhole, 9);
-                Assert.Equal(CommonEnums.eOperationMode.Marking, line.OperationMode.Mode);
+                Assert.Equal(CommonEnums.EOperationMode.Marking, line.OperationMode.Mode);
                 CircleTool circle = Assert.Single(shapes.OfType<CircleTool>());
                 Assert.Equal(length / 4, circle.CircleParam.Radius, 9);
             }
@@ -1179,7 +1179,7 @@ namespace SteelsCAM.Tests
                 List<IDrawObject> drawing = StaticCanvas.OpenFile(source, TestContext.Current.CancellationToken);
                 AssertMirroredQuarterCircle(drawing);
 
-                DXFImportExportExtended exporter = new(CommonEnums.eMeasurementUnit.MM);
+                DXFImportExportExtended exporter = new(CommonEnums.EMeasurementUnit.MM);
                 string legacy = Path.Combine(directory.FullName, "legacy.DXF");
                 File.WriteAllText(legacy, "previous drawing");
                 Assert.False(DXFImportExportExtended.SaveInOldFormat(drawing, legacy));
@@ -1261,7 +1261,7 @@ namespace SteelsCAM.Tests
                 CancellationToken token = TestContext.Current.CancellationToken;
                 string input = Path.Combine(temporary.FullName, "unclamped.dxf");
                 File.WriteAllText(input, source);
-                DXFImportExportExtended exporter = new(CommonEnums.eMeasurementUnit.MM);
+                DXFImportExportExtended exporter = new(CommonEnums.EMeasurementUnit.MM);
                 List<IDrawObject> original = StaticCanvas.OpenFile(input, token);
                 CheckEndpoints(original);
                 string output = Path.Combine(temporary.FullName, "saved.dxf");
@@ -1309,10 +1309,10 @@ namespace SteelsCAM.Tests
         }
 
         [Theory]
-        [InlineData(CommonEnums.eMeasurementUnit.MM, 1)]
-        [InlineData(CommonEnums.eMeasurementUnit.INCH, 25.4)]
+        [InlineData(CommonEnums.EMeasurementUnit.MM, 1)]
+        [InlineData(CommonEnums.EMeasurementUnit.INCH, 25.4)]
         internal void CamPolylineKeepsALargeRationalQuarterCircleWithinPhysicalTolerance(
-            CommonEnums.eMeasurementUnit units, double millimetersPerUnit)
+            CommonEnums.EMeasurementUnit units, double millimetersPerUnit)
         {
             const double radiusMillimeters = 2000;
             const double toleranceMillimeters = 0.05;
@@ -1359,7 +1359,7 @@ namespace SteelsCAM.Tests
             source.AssignProductionRole(ProductionRole.Marking);
             JoinTool join = JoinTool.GetJoinTool(new JointToolParameter(source));
 
-            List<IDrawObject> converted = ShapeHelper.ConvertSplinesToPolylines([join], CommonEnums.eMeasurementUnit.MM);
+            List<IDrawObject> converted = ShapeHelper.ConvertSplinesToPolylines([join], CommonEnums.EMeasurementUnit.MM);
             LineTool[] chords = [.. ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(converted).Cast<LineTool>()];
 
             Assert.Contains(chords, chord => chord.LineParam.EndPoint.XWhole == 75 && chord.LineParam.EndPoint.YWhole == 0);
@@ -1397,7 +1397,7 @@ namespace SteelsCAM.Tests
             DXFLibrary.Document document = DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken);
             IDrawObject source = DXFImportExportExtended.DrawSPLineDXF(Assert.Single(document.Entities.GetChildren().OfType<DXFLibrary.SpLine>()));
 
-            List<IDrawObject> converted = ShapeHelper.ConvertSplinesToPolylines([source], CommonEnums.eMeasurementUnit.MM);
+            List<IDrawObject> converted = ShapeHelper.ConvertSplinesToPolylines([source], CommonEnums.EMeasurementUnit.MM);
 
             UnitPoint[] vertices = Assert.IsType<PolyLineTool>(Assert.Single(converted)).PolyLineParam.Points;
             Assert.All(vertices, point => Assert.InRange(double.Hypot(point.XWhole, point.YWhole), 99.9997, 100.0003));
@@ -1412,7 +1412,7 @@ namespace SteelsCAM.Tests
             DXFLibrary.Document document = DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken);
             IDrawObject source = DXFImportExportExtended.DrawSPLineDXF(Assert.Single(document.Entities.GetChildren().OfType<DXFLibrary.SpLine>()));
 
-            _ = Assert.Throws<InvalidDataException>(() => ShapeHelper.ConvertSplinesToPolylines([source], CommonEnums.eMeasurementUnit.MM));
+            _ = Assert.Throws<InvalidDataException>(() => ShapeHelper.ConvertSplinesToPolylines([source], CommonEnums.EMeasurementUnit.MM));
             _ = Assert.IsType<SplineTool>(source);
             Assert.Equal(radius, source.GetPolylinePoints(isAllPoints: true)[0].XWhole);
         }
@@ -1443,7 +1443,7 @@ namespace SteelsCAM.Tests
                 List<IDrawObject> drawing = StaticCanvas.OpenFile(source, token);
                 Check(drawing);
                 string target = Path.Combine(temporary.FullName, "saved.dxf");
-                Assert.True(new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM).Save(drawing, target));
+                Assert.True(new DXFImportExportExtended(CommonEnums.EMeasurementUnit.MM).Save(drawing, target));
                 Check(StaticCanvas.OpenFile(target, token));
                 using FileStream stream = File.OpenRead(target);
                 Spline saved = Assert.Single(CadDrawing.Read(stream, token).Entities.OfType<Spline>());

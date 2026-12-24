@@ -157,49 +157,49 @@ namespace SteelsCAM.CadCam.Shared.Core
             CanvasContour? contour;
             switch (item.ObjectType)
             {
-                case CommonEnums.eShape.ErrorTool:
+                case CommonEnums.EShape.ErrorTool:
                     return [];
-                case CommonEnums.eShape.JoinTool when item.IsDxfHatch:
+                case CommonEnums.EShape.JoinTool when item.IsDxfHatch:
                     return ((JointToolParameter)item.ShapeParam).DrawingObjects.OfType<JoinTool>().Select(DescribeHatchLoop).OfType<CanvasContour>();
-                case CommonEnums.eShape.JoinTool:
+                case CommonEnums.EShape.JoinTool:
                     return ((JointToolParameter)item.ShapeParam).DrawingObjects.SelectMany(DescribeCadContours);
-                case CommonEnums.eShape.Insert:
+                case CommonEnums.EShape.Insert:
                     return ((InsertParameter)item.ShapeParam).InsertObjects.SelectMany(DescribeCadContours);
-                case CommonEnums.eShape.ClosedShape:
+                case CommonEnums.EShape.ClosedShape:
                     contour = PrepareContour(((CloseShapeTool)item).GetCloseShapeDrawingObjectsToRender());
                     break;
-                case CommonEnums.eShape.CAMShape:
+                case CommonEnums.EShape.CAMShape:
                     return DescribeCamContours((CAMShapeTool)item);
-                case CommonEnums.eShape.Point:
+                case CommonEnums.EShape.Point:
                     return DescribeCadContours(((PointTool)item).GetIDrawForCAM());
-                case CommonEnums.eShape.Image:
+                case CommonEnums.EShape.Image:
                     contour = DescribePoints(item.ShapeParam.Points, isClosed: true);
                     break;
-                case CommonEnums.eShape.Line:
+                case CommonEnums.EShape.Line:
                     contour = DescribePoints(item.ShapeParam.Points);
                     break;
-                case CommonEnums.eShape.Circle:
+                case CommonEnums.EShape.Circle:
                     CircleParameter circle = ((CircleTool)item).CircleParam;
                     contour = DescribeCircle(circle);
                     break;
-                case CommonEnums.eShape.Arc:
-                case CommonEnums.eShape.Arc2:
+                case CommonEnums.EShape.Arc:
+                case CommonEnums.EShape.Arc2:
                     contour = DescribeArc(((ArcTool)item).ArcParam);
                     break;
-                case CommonEnums.eShape.Arc3:
+                case CommonEnums.EShape.Arc3:
                     contour = DescribeArc3(((Arc3Tool)item).Arc3Param);
                     break;
-                case CommonEnums.eShape.Curve:
+                case CommonEnums.EShape.Curve:
                     contour = DescribeCurve(((CurveTool)item).CurveParam);
                     break;
-                case CommonEnums.eShape.Ellipse:
+                case CommonEnums.EShape.Ellipse:
                     contour = DescribeEllipse((EllipseParameter)item.ShapeParam);
                     break;
-                case CommonEnums.eShape.Rectangle:
+                case CommonEnums.EShape.Rectangle:
                     UnitPoint[] corners = item.ShapeParam.Points;
                     contour = corners.Length == 0 ? null : DescribePoints(corners.Append(corners[0]));
                     break;
-                case CommonEnums.eShape.Polygon:
+                case CommonEnums.EShape.Polygon:
                     UnitPoint[] polygon = [.. ((PolygonTool)item).PolygonParam.PolygonPoints];
                     if (polygon.Length != 0)
                     {
@@ -208,13 +208,13 @@ namespace SteelsCAM.CadCam.Shared.Core
 
                     contour = DescribePoints(polygon);
                     break;
-                case CommonEnums.eShape.PolyLine:
+                case CommonEnums.EShape.PolyLine:
                     contour = DescribePoints(((PolyLineParameter)item.ShapeParam).PolylinePoints, repeatSinglePoint: true);
                     break;
-                case CommonEnums.eShape.Spline:
+                case CommonEnums.EShape.Spline:
                     contour = DescribePoints(((SplineParameter)item.ShapeParam).SplinePoints);
                     break;
-                case CommonEnums.eShape.Text:
+                case CommonEnums.EShape.Text:
                     List<IDrawObject>? text = ((TextTool)item).TextParam?.lstShapePolyLines;
                     if (text is { Count: > 0 })
                     {
@@ -222,7 +222,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                     }
 
                     goto default;
-                case CommonEnums.eShape.MText:
+                case CommonEnums.EShape.MText:
                     List<IDrawObject>? mtext = ((MTextTool)item).MTextParam?.lstShapePolyLines;
                     if (mtext is { Count: > 0 })
                     {
@@ -230,15 +230,15 @@ namespace SteelsCAM.CadCam.Shared.Core
                     }
 
                     goto default;
-                case CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CuttingTool or CommonEnums.eShape.BezierCurve or
-                    CommonEnums.eShape.PolyBezierCurve or CommonEnums.eShape.Remnant or CommonEnums.eShape.Dimension or
-                    CommonEnums.eShape.RectangleUsingHeightWidth or CommonEnums.eShape.RectangleUsingStartPointEndPoint or
-                    CommonEnums.eShape.LineUsingInputDialog or CommonEnums.eShape.CircleUsingInputDialog or
-                    CommonEnums.eShape.PolygonUsingInputDialog or CommonEnums.eShape.EllipseUsingInputDialog or
-                    CommonEnums.eShape.Oval or CommonEnums.eShape.RadiusSlot or CommonEnums.eShape.CommonCutGuide or
-                    CommonEnums.eShape.CommonCutLeadGuide or CommonEnums.eShape.CommonCutLeadDirectionGuide or
-                    CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or CommonEnums.eShape.Triangle or
-                    CommonEnums.eShape.IrregularShape or CommonEnums.eShape.TextMark:
+                case CommonEnums.EShape.LeadInLeadOut or CommonEnums.EShape.CuttingTool or CommonEnums.EShape.BezierCurve or
+                    CommonEnums.EShape.PolyBezierCurve or CommonEnums.EShape.Remnant or CommonEnums.EShape.Dimension or
+                    CommonEnums.EShape.RectangleUsingHeightWidth or CommonEnums.EShape.RectangleUsingStartPointEndPoint or
+                    CommonEnums.EShape.LineUsingInputDialog or CommonEnums.EShape.CircleUsingInputDialog or
+                    CommonEnums.EShape.PolygonUsingInputDialog or CommonEnums.EShape.EllipseUsingInputDialog or
+                    CommonEnums.EShape.Oval or CommonEnums.EShape.RadiusSlot or CommonEnums.EShape.CommonCutGuide or
+                    CommonEnums.EShape.CommonCutLeadGuide or CommonEnums.EShape.CommonCutLeadDirectionGuide or
+                    CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or CommonEnums.EShape.Triangle or
+                    CommonEnums.EShape.IrregularShape or CommonEnums.EShape.TextMark:
                 default:
                     contour = DescribePoints(item.ShapeParam.Points);
                     break;
@@ -311,13 +311,13 @@ namespace SteelsCAM.CadCam.Shared.Core
                 ? null
                 : new CanvasContour(ToContourPoint(arc.P3),
                 [new(ToContourPoint(arc.P1), (float)arc.Radius, Math.Abs(arc.SweepAngle) > 180.0,
-                    arc.Direction == CommonEnums.eArc3PDirection.kCCW)]);
+                    arc.Direction == CommonEnums.EArc3PDirection.kCCW)]);
         }
 
         private static CanvasContour DescribeCurve(CurveParameter curve, bool useFullPrecision = false)
         {
             CurveParameter end = (CurveParameter)curve.CloneParameter();
-            bool clockwise = curve.Direction == CommonEnums.eArc3PDirection.kCW;
+            bool clockwise = curve.Direction == CommonEnums.EArc3PDirection.kCW;
             if (clockwise)
             {
                 end.SwapDirection();
@@ -386,7 +386,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                         else
                         {
                             segments.Add(new Segment(ToContourPoint(arc.EndPoint), (float)arc.Radius,
-                                Math.Abs(arc.SweepAngle) > 180.0, arc.Direction != CommonEnums.eArc3PDirection.kCCW));
+                                Math.Abs(arc.SweepAngle) > 180.0, arc.Direction != CommonEnums.EArc3PDirection.kCCW));
                         }
 
                         break;
@@ -413,7 +413,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         {
             return new(ToContourPoint(arc.EndPoint),
                 [new Segment(ToContourPoint(arc.StartPoint), (float)arc.Radius,
-                    Math.Abs(arc.SweepAngle) > 180.0, arc.Direction == CommonEnums.eArc3PDirection.kCCW)]);
+                    Math.Abs(arc.SweepAngle) > 180.0, arc.Direction == CommonEnums.EArc3PDirection.kCCW)]);
         }
     }
 
@@ -423,17 +423,17 @@ namespace SteelsCAM.CadCam.Shared.Core
         private readonly GeometryGroup marking = new();
         private readonly GeometryGroup open = new();
 
-        internal GeometryGroup? GetGroup(CommonEnums.eOperationMode mode)
+        internal GeometryGroup? GetGroup(CommonEnums.EOperationMode mode)
         {
             return mode switch
             {
-                CommonEnums.eOperationMode.Cutting => cutting,
-                CommonEnums.eOperationMode.Marking => marking,
-                CommonEnums.eOperationMode.OpenShape => open,
-                CommonEnums.eOperationMode.Loop
-                    or CommonEnums.eOperationMode.MicroJoint
-                    or CommonEnums.eOperationMode.CommonCutConsider
-                    or CommonEnums.eOperationMode.CommoncutIgnore => null,
+                CommonEnums.EOperationMode.Cutting => cutting,
+                CommonEnums.EOperationMode.Marking => marking,
+                CommonEnums.EOperationMode.OpenShape => open,
+                CommonEnums.EOperationMode.Loop
+                    or CommonEnums.EOperationMode.MicroJoint
+                    or CommonEnums.EOperationMode.CommonCutConsider
+                    or CommonEnums.EOperationMode.CommoncutIgnore => null,
                 _ => null
             };
         }

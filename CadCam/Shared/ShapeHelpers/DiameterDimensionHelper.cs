@@ -18,16 +18,16 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             ArgumentNullException.ThrowIfNull(idrawObject0);
             switch (idrawObject0)
             {
-                case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
+                case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
                     curveTool = curve;
                     break;
-                case CircleTool circle2 when circle2.ObjectType == CommonEnums.eShape.Circle:
+                case CircleTool circle2 when circle2.ObjectType == CommonEnums.EShape.Circle:
                     {
                         CircleTool circleTool = circle2;
                         curveTool = CurveTool.GetCurve(new CurveParameter(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, 0.0, 360.0));
                         break;
                     }
-                case ArcTool arc when arc.ObjectType == CommonEnums.eShape.Arc:
+                case ArcTool arc when arc.ObjectType == CommonEnums.EShape.Arc:
                     {
                         ArcTool arcTool = arc;
                         CurveParameter curveParameter = new(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, arcTool.ArcParam.StartAngle, arcTool.ArcParam.EndAngle)
@@ -69,7 +69,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                 double num = Math.Abs(curveTool.CurveParam.StartAngle - curveTool.CurveParam.EndAngle) % 360.0;
                 if (num != 0.0)
                 {
-                    CommonEnums.eArc3PDirection direction = (curveTool.CurveParam.Direction != CommonEnums.eArc3PDirection.kCCW) ? curveTool.CurveParam.Direction : CommonEnums.eArc3PDirection.kCW;
+                    CommonEnums.EArc3PDirection direction = (curveTool.CurveParam.Direction != CommonEnums.EArc3PDirection.kCCW) ? curveTool.CurveParam.Direction : CommonEnums.EArc3PDirection.kCW;
                     CurveParameter curveParameter2 = new(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, curveTool.CurveParam.StartAngle, curveTool.CurveParam.EndAngle)
                     {
                         Direction = direction
@@ -122,7 +122,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             list.Add(line2);
             list.Add(arrowLine);
             list.Add(arrowLine2);
-            list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Text, textParameter));
+            list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Text, textParameter));
             return list;
         }
     }

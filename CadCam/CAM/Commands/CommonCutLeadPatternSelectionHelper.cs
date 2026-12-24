@@ -85,7 +85,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             candidatePaths.Clear();
             outerContours = contours;
             availableEdges = [.. contours.SelectMany(contour => contour.CloseShapeParam.DrawingObjects)
-                .Where(edge => edge.ObjectType != CommonEnums.eShape.Line || edge.OperationMode.Mode != CommonEnums.eOperationMode.CommoncutIgnore)];
+                .Where(edge => edge.ObjectType != CommonEnums.EShape.Line || edge.OperationMode.Mode != CommonEnums.EOperationMode.CommoncutIgnore)];
             loops = Smethod11(availableEdges);
             activePattern = CommonCutLeadDetailList.Find(pattern => pattern.CommonCutGroupId == groupId)
                 ?? new CommonCutLeadDetail { CommonCutGroupId = groupId };
@@ -100,7 +100,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
 
             IDrawObject? edge = availableEdges.Find(candidate => candidate.PointInObject(canvas, point));
-            if (edge == null || edge.OperationMode.Mode == CommonEnums.eOperationMode.Loop || Smethod13(edge))
+            if (edge == null || edge.OperationMode.Mode == CommonEnums.EOperationMode.Loop || Smethod13(edge))
             {
                 return false;
             }
@@ -256,7 +256,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             List<IDrawObject> list2 = [];
             foreach (IDrawObject item in list_6)
             {
-                if (item.OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+                if (item.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                 {
                     list2.Add(item);
                 }
@@ -276,9 +276,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         internal static void ClearSelectionGuides(CommonCanvas canvas)
         {
-            GuideTool.RemoveGuideFromCanvas(canvas, CommonEnums.eShape.CommonCutLeadGuide);
+            GuideTool.RemoveGuideFromCanvas(canvas, CommonEnums.EShape.CommonCutLeadGuide);
             ICanvasLayer layer = canvas.DataModel.InformerLayer;
-            layer.DeleteObjects(layer.Objects.Where(edge => edge.ObjectType == CommonEnums.eShape.CommonCutLeadGuide));
+            layer.DeleteObjects(layer.Objects.Where(edge => edge.ObjectType == CommonEnums.EShape.CommonCutLeadGuide));
         }
 
         internal static void RemoveDirectionGuide(CommonCanvas canvas, GuideTool? guide)
@@ -342,7 +342,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 foreach (PatternEdge item in path.Edges)
                 {
-                    if (!item.Geometry.ShapeParam.IsGenerated && item.Geometry.OperationMode.Mode != CommonEnums.eOperationMode.Loop)
+                    if (!item.Geometry.ShapeParam.IsGenerated && item.Geometry.OperationMode.Mode != CommonEnums.EOperationMode.Loop)
                     {
                         AddGuide(canvas, GuideTool.GetGuide(new GuideParameter(item.Geometry,
                             CommonEnums.GuideType.CommonCutLeadGuide, item.Direction)));
@@ -357,13 +357,13 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 return null;
             }
-            if (list_6.Any(class781_0 => class781_0.Edges.Any(class2 => class2.Geometry.OperationMode.Mode == CommonEnums.eOperationMode.Loop)))
+            if (list_6.Any(class781_0 => class781_0.Edges.Any(class2 => class2.Geometry.OperationMode.Mode == CommonEnums.EOperationMode.Loop)))
             {
                 foreach (PatternPath item in list_6)
                 {
                     foreach (PatternEdge item2 in item.Edges)
                     {
-                        if (item2.Geometry.OperationMode.Mode != CommonEnums.eOperationMode.Loop)
+                        if (item2.Geometry.OperationMode.Mode != CommonEnums.EOperationMode.Loop)
                         {
                             continue;
                         }
@@ -404,7 +404,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         private static GuideTool? FindGuide(CommonCanvas canvas, UnitPoint point)
         {
             return canvas.DataModel.InformerLayer.Objects.OfType<GuideTool>()
-                .FirstOrDefault(guide => guide.ObjectType == CommonEnums.eShape.CommonCutLeadGuide
+                .FirstOrDefault(guide => guide.ObjectType == CommonEnums.EShape.CommonCutLeadGuide
                     && CommonCutGuideHelper.IsMousePointInArrowRange(guide, point));
         }
 
@@ -412,9 +412,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
         {
             return edge switch
             {
-                LineTool { ObjectType: CommonEnums.eShape.Line } line => (line.LineParam.StartPoint, line.LineParam.EndPoint),
-                CurveTool { ObjectType: CommonEnums.eShape.Curve } curve => (curve.CurveParam.StartPoint, curve.CurveParam.EndPoint),
-                ArcTool { ObjectType: CommonEnums.eShape.Arc } arc => (arc.ArcParam.StartPoint, arc.ArcParam.EndPoint),
+                LineTool { ObjectType: CommonEnums.EShape.Line } line => (line.LineParam.StartPoint, line.LineParam.EndPoint),
+                CurveTool { ObjectType: CommonEnums.EShape.Curve } curve => (curve.CurveParam.StartPoint, curve.CurveParam.EndPoint),
+                ArcTool { ObjectType: CommonEnums.EShape.Arc } arc => (arc.ArcParam.StartPoint, arc.ArcParam.EndPoint),
                 _ => null
             };
         }
@@ -530,7 +530,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             List<PatternEdge> list = Smethod20(unitPoint, @class.Geometry);
             if (list != null && list.Count != 0)
             {
-                if (list.Any(class4 => class4.Geometry.OperationMode.Mode == CommonEnums.eOperationMode.Loop) && Smethod27(class781_0, @class, list, list_6))
+                if (list.Any(class4 => class4.Geometry.OperationMode.Mode == CommonEnums.EOperationMode.Loop) && Smethod27(class781_0, @class, list, list_6))
                 {
                     Smethod25(class781_0, list_6);
                 }
@@ -603,7 +603,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             UnitPoint unitPoint_ = Smethod19(class780_0.Geometry, class780_0.Direction);
             foreach (PatternEdge item in list_6)
             {
-                if (item.Geometry.OperationMode.Mode != CommonEnums.eOperationMode.Loop)
+                if (item.Geometry.OperationMode.Mode != CommonEnums.EOperationMode.Loop)
                 {
                     continue;
                 }
@@ -688,7 +688,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
 
             GuideTool? guide = null;
-            if (!isGenerated && edge.OperationMode.Mode != CommonEnums.eOperationMode.Loop)
+            if (!isGenerated && edge.OperationMode.Mode != CommonEnums.EOperationMode.Loop)
             {
                 guide = GuideTool.GetGuide(new GuideParameter(edge, CommonEnums.GuideType.CommonCutLeadDirectionGuide, direction));
                 AddGuide(canvas, guide);

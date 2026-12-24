@@ -162,7 +162,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         }
 
         public Text(string string5, double double11, double double12, double double13, double double14, double double15, double double16, string string6, short short3)
-            : base(CommonEnums.eDXFSections.TEXT.ToString(), string6)
+            : base(CommonEnums.EDXFSections.TEXT.ToString(), string6)
         {
             TextString = string5;
             StyleName = string.Empty;
@@ -220,14 +220,14 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             {
                 string current = reader0.ReadCurrentLine();
                 int groupCode = Expressions.NumericRegex.IsMatch(current) ? Convert.ToInt32(current, CultureInfo.InvariantCulture) : -1;
-                if (!Enum.IsDefined((CommonEnums.eDXFCodes)groupCode))
+                if (!Enum.IsDefined((CommonEnums.EDXFCodes)groupCode))
                 {
                     if (reader0.IsExtendedData())
                     {
                         reader0.IncreaseCurrentLineNumberBy2();
                         continue;
                     }
-                    if (reader0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDSEC))
+                    if (reader0.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDSEC))
                     {
                         break;
                     }
@@ -236,87 +236,87 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                 }
                 switch (groupCode)
                 {
-                    case (int)CommonEnums.eDXFCodes.Y20:
+                    case (int)CommonEnums.EDXFCodes.Y20:
                         reader0.IncreaseCurrentLineNumberBy1();
                         double_6 = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
-                    case (int)CommonEnums.eDXFCodes.Y21:
+                    case (int)CommonEnums.EDXFCodes.Y21:
                         reader0.IncreaseCurrentLineNumberBy1();
                         double_11 = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
-                    case (int)CommonEnums.eDXFCodes.DEFAULTTEXT1:
+                    case (int)CommonEnums.EDXFCodes.DEFAULTTEXT1:
                         reader0.IncreaseCurrentLineNumberBy1();
                         string_ = reader0.ReadCurrentLineUntrimmed();
                         break;
-                    case (int)CommonEnums.eDXFCodes.TEXTSTYLENAME7:
+                    case (int)CommonEnums.EDXFCodes.TEXTSTYLENAME7:
                         reader0.IncreaseCurrentLineNumberBy1();
                         string_2 = reader0.ReadCurrentLine();
                         break;
-                    case (int)CommonEnums.eDXFCodes.LAYER8:
+                    case (int)CommonEnums.EDXFCodes.LAYER8:
                         reader0.IncreaseCurrentLineNumberBy1();
                         break;
-                    case (int)CommonEnums.eDXFCodes.X10:
+                    case (int)CommonEnums.EDXFCodes.X10:
                         reader0.IncreaseCurrentLineNumberBy1();
                         double_5 = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
-                    case (int)CommonEnums.eDXFCodes.X11:
+                    case (int)CommonEnums.EDXFCodes.X11:
                         reader0.IncreaseCurrentLineNumberBy1();
                         double_10 = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
-                    case (int)CommonEnums.eDXFCodes.COLOR62:
+                    case (int)CommonEnums.EDXFCodes.COLOR62:
                         reader0.IncreaseCurrentLineNumberBy1();
                         short_ = Convert.ToInt16(reader0.ReadCurrentLine(), CultureInfo.InvariantCulture);
                         break;
-                    case (int)CommonEnums.eDXFCodes.STARTANGLE50:
+                    case (int)CommonEnums.EDXFCodes.STARTANGLE50:
                         reader0.IncreaseCurrentLineNumberBy1();
                         double_ = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
-                    case (int)CommonEnums.eDXFCodes.ENDANGLE51:
+                    case (int)CommonEnums.EDXFCodes.ENDANGLE51:
                         reader0.IncreaseCurrentLineNumberBy1();
                         double_2 = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
-                    case (int)CommonEnums.eDXFCodes.RADIUS40:
+                    case (int)CommonEnums.EDXFCodes.RADIUS40:
                         reader0.IncreaseCurrentLineNumberBy1();
                         double_4 = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
-                    case (int)CommonEnums.eDXFCodes.STARTPARAM:
+                    case (int)CommonEnums.EDXFCodes.STARTPARAM:
                         reader0.IncreaseCurrentLineNumberBy1();
                         double_3 = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
-                    case (int)CommonEnums.eDXFCodes.HZTEXTJUST72:
+                    case (int)CommonEnums.EDXFCodes.HZTEXTJUST72:
                         reader0.IncreaseCurrentLineNumberBy1();
                         short_2 = Convert.ToInt16(reader0.ReadCurrentLine(), CultureInfo.InvariantCulture);
                         break;
-                    case (int)CommonEnums.eDXFCodes.VTTEXTJUST73:
+                    case (int)CommonEnums.EDXFCodes.VTTEXTJUST73:
                         reader0.IncreaseCurrentLineNumberBy1();
                         short_3 = Convert.ToInt16(reader0.ReadCurrentLine(), CultureInfo.InvariantCulture);
                         break;
-                    case (int)CommonEnums.eDXFCodes.HANDLE5:
-                    case (int)CommonEnums.eDXFCodes.THICKNESS39:
-                    case (int)CommonEnums.eDXFCodes.OPTIONAL66:
-                    case (int)CommonEnums.eDXFCodes.TEXTFLAG71:
-                    case (int)CommonEnums.eDXFCodes.SUBCLASSMARKER100:
+                    case (int)CommonEnums.EDXFCodes.HANDLE5:
+                    case (int)CommonEnums.EDXFCodes.THICKNESS39:
+                    case (int)CommonEnums.EDXFCodes.OPTIONAL66:
+                    case (int)CommonEnums.EDXFCodes.TEXTFLAG71:
+                    case (int)CommonEnums.EDXFCodes.SUBCLASSMARKER100:
                         reader0.IncreaseCurrentLineNumberBy1();
                         break;
                     default:
                         reader0.IncreaseCurrentLineNumberBy1();
                         break;
-                    case (int)CommonEnums.eDXFCodes.EXTRUSIONDIRECTIONZ230:
+                    case (int)CommonEnums.EDXFCodes.EXTRUSIONDIRECTIONZ230:
                         reader0.IncreaseCurrentLineNumberBy1();
                         double_9 = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
-                    case (int)CommonEnums.eDXFCodes.EXTRUSIONDIRECTIONY220:
+                    case (int)CommonEnums.EDXFCodes.EXTRUSIONDIRECTIONY220:
                         reader0.IncreaseCurrentLineNumberBy1();
                         double_8 = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
-                    case (int)CommonEnums.eDXFCodes.EXTRUSIONDIRECTIONX210:
+                    case (int)CommonEnums.EDXFCodes.EXTRUSIONDIRECTIONX210:
                         reader0.IncreaseCurrentLineNumberBy1();
                         double_7 = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
-                    case (int)CommonEnums.eDXFCodes.STARTELEMENT0:
+                    case (int)CommonEnums.EDXFCodes.STARTELEMENT0:
                         return new Text(string_, double_5, double_6, double_10, double_11, double_4, double_3, double_, double_2, short_, string_2, double_7, double_8, double_9, short_2, short_3);
                 }
-                if (reader0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDSEC))
+                if (reader0.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDSEC))
                 {
                     break;
                 }

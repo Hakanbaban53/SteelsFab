@@ -23,7 +23,7 @@ namespace SteelsCAM.Tests
         public void PropertyInputControlRejectsMismatchedParameterType()
         {
             System.ArgumentException exception = Assert.Throws<System.ArgumentException>(() =>
-                DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Point, new CircleInputParameter()));
+                DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Point, new CircleInputParameter()));
 
             Assert.Equal("drawingObjectParameter", exception.ParamName);
         }
@@ -33,7 +33,7 @@ namespace SteelsCAM.Tests
         public void PropertyInputControlRejectsNullParameter()
         {
             _ = Assert.Throws<System.ArgumentNullException>(() =>
-                DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Point, null!));
+                DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Point, null!));
         }
 
         /// <summary>Rejects shape enum values without a property input control.</summary>
@@ -41,7 +41,7 @@ namespace SteelsCAM.Tests
         public void PropertyInputControlRejectsUnknownShape()
         {
             _ = Assert.Throws<System.ArgumentOutOfRangeException>(() =>
-                DrawingInputControlHelper.GetPropertyInputControlV2((CommonEnums.eShape)(-1), new CircleInputParameter()));
+                DrawingInputControlHelper.GetPropertyInputControlV2((CommonEnums.EShape)(-1), new CircleInputParameter()));
         }
 
         [Fact]
@@ -81,11 +81,11 @@ namespace SteelsCAM.Tests
                 int changes = 0;
                 canvas.CommandChanged += (_, _) => changes++;
 
-                canvas.SetCommand(CommonEnums.eCommandType.Select);
+                canvas.SetCommand(CommonEnums.ECommandType.Select);
                 canvas.SetCommand(new SelectCommand());
                 canvas.CurrentCommand = new NoneCommand();
 
-                Assert.Equal(CommonEnums.eCommandType.Select, canvas.ActiveCommandType);
+                Assert.Equal(CommonEnums.ECommandType.Select, canvas.ActiveCommandType);
                 Assert.Equal(3, changes);
                 return true;
             }, CancellationToken.None);

@@ -124,7 +124,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             List<IDrawObject> list_ = [.. trimOperationArgs.Data.OriginalLines.Keys.Select(lineTool_1 => lineTool_1.Clone())];
             CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(UndoRedoHelper.GetShapeChangesInUndoRedoBunch(list, list_));
             CurrentCanvas.DeselectShapes();
-            CurrentCanvas.SetCurrentOperationStatus(CommonEnums.eOperationStatus.TrimExtendStarted);
+            CurrentCanvas.SetCurrentOperationStatus(CommonEnums.EOperationStatus.TrimExtendStarted);
             CurrentOperationStatus = CommandEnums.CommandStatus.TrimExtendStarted;
             CommandParam = null;
             CurrentCanvas.DoInvalidate();

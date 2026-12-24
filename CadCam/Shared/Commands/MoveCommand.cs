@@ -116,7 +116,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         }
 
         [field: CompilerGenerated]
-        public CommonEnums.eCommandType ParentCommandType
+        public CommonEnums.ECommandType ParentCommandType
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -248,7 +248,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             }
         }
 
-        public MoveCommand(CommonEnums.eCommandType eCommandType1)
+        public MoveCommand(CommonEnums.ECommandType eCommandType1)
         {
             CaptureSnapPoint = true;
             CommandParam = new MoveParameter();
@@ -256,7 +256,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
 
-        public MoveCommand(CommonEnums.eCommandType eCommandType1, UcDrawingInputControlBase? ucDrawingInputControlBase1)
+        public MoveCommand(CommonEnums.ECommandType eCommandType1, UcDrawingInputControlBase? ucDrawingInputControlBase1)
         {
             CommandParam = new MoveParameter();
             ParentCommandType = eCommandType1;
@@ -383,7 +383,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         {
             string string_ = string.Empty;
             string string_2 = string.Empty;
-            if (ParentCommandType == CommonEnums.eCommandType.Move)
+            if (ParentCommandType == CommonEnums.ECommandType.Move)
             {
                 string_2 = CurrentCanvas.GetStatusBarMessage("MOVESHAPE");
                 switch (CurrentCommandStatusExtended)
@@ -408,7 +408,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                         break;
                 }
             }
-            if (ParentCommandType == CommonEnums.eCommandType.Copy)
+            if (ParentCommandType == CommonEnums.ECommandType.Copy)
             {
                 string_2 = CurrentCanvas.GetStatusBarMessage("COPYSHAPE");
                 switch (CurrentCommandStatusExtended)
@@ -526,7 +526,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             }
             else if ((CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2 || CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3) && CurrentCanvas is CadCanvas)
             {
-                if (ParentCommandType == CommonEnums.eCommandType.Move)
+                if (ParentCommandType == CommonEnums.ECommandType.Move)
                 {
                     DeleteGuideLine();
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
@@ -572,7 +572,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
         private void Method3(UnitPoint unitPoint_8)
         {
-            if ((ParentCommandType != CommonEnums.eCommandType.Copy && ParentCommandType != CommonEnums.eCommandType.Move) || CurrentCanvas is not CadCanvas)
+            if ((ParentCommandType != CommonEnums.ECommandType.Copy && ParentCommandType != CommonEnums.ECommandType.Move) || CurrentCanvas is not CadCanvas)
             {
                 return;
             }
@@ -591,7 +591,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 Method_1(unitPoint_9);
                 return;
             }
-            if (CurrentCanvas.MCommandHelper.LstOriginals.Count == 0 && (ParentCommandType == CommonEnums.eCommandType.Copy || ParentCommandType == CommonEnums.eCommandType.Move))
+            if (CurrentCanvas.MCommandHelper.LstOriginals.Count == 0 && (ParentCommandType == CommonEnums.ECommandType.Copy || ParentCommandType == CommonEnums.ECommandType.Move))
             {
                 foreach (IDrawObject selectedObject in CurrentCanvas.DataModel.SelectedObjects)
                 {
@@ -727,7 +727,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 {
                     DeleteGuideLine();
                     wPFCamCanvas.DataModel.RemoveSelectedObjects();
-                    if (ParentCommandType == CommonEnums.eCommandType.Copy)
+                    if (ParentCommandType == CommonEnums.ECommandType.Copy)
                     {
                         if (CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry is TempCamLayerGeometry tempCamLayerGeometry)
                         {
@@ -738,17 +738,17 @@ namespace SteelsCAM.CadCam.Shared.Commands
                     }
                     else
                     {
-                        if (ParentCommandType == CommonEnums.eCommandType.GroupObjects)
+                        if (ParentCommandType == CommonEnums.ECommandType.GroupObjects)
                         {
                             eventHandler_1?.Invoke(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, EventArgs.Empty);
                             return;
                         }
-                        if (ParentCommandType == CommonEnums.eCommandType.ConnectObjects)
+                        if (ParentCommandType == CommonEnums.ECommandType.ConnectObjects)
                         {
                             eventHandler_3?.Invoke(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, EventArgs.Empty);
                             return;
                         }
-                        if (ParentCommandType == CommonEnums.eCommandType.Move)
+                        if (ParentCommandType == CommonEnums.ECommandType.Move)
                         {
                             CurrentCanvas.SetCommand(new SelectCommand());
                         }
@@ -770,7 +770,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                                 ExceptionHelper.LogError(exception_);
                             }
                         }
-                        if (ParentCommandType == CommonEnums.eCommandType.Move)
+                        if (ParentCommandType == CommonEnums.ECommandType.Move)
                         {
                             wPFCamCanvas.DataModel.RemoveSelectedObjects();
                         }

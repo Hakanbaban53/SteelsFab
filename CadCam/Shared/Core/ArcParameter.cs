@@ -67,7 +67,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         [Browsable(false)]
         [LocalizedDisplayName("Direction")]
-        public CommonEnums.eArc3PDirection Direction
+        public CommonEnums.EArc3PDirection Direction
         {
             get => mDirection;
             set
@@ -128,7 +128,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
         }
 
-        public ArcParameter(UnitPoint C1, double R1, UnitPoint A1, UnitPoint A2, CommonEnums.eArc3PDirection dir)
+        public ArcParameter(UnitPoint C1, double R1, UnitPoint A1, UnitPoint A2, CommonEnums.EArc3PDirection dir)
         {
             mCenterPoint = C1;
             mRadius = R1;
@@ -140,7 +140,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             SetDirty(isDirty: true);
         }
 
-        public ArcParameter(UnitPoint C1, double R1, UnitPoint A1, UnitPoint A2, CommonEnums.eArc3PDirection dir, bool isGenerated)
+        public ArcParameter(UnitPoint C1, double R1, UnitPoint A1, UnitPoint A2, CommonEnums.EArc3PDirection dir, bool isGenerated)
             : this(C1, R1, A1, A2, dir)
         {
             IsGenerated = isGenerated;
@@ -272,7 +272,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         {
             StartPoint = AnglePoint(startAngle);
             EndPoint = AnglePoint(endAngle);
-            Direction = mStartAngle > mEndAngle ? CommonEnums.eArc3PDirection.kCW : CommonEnums.eArc3PDirection.kCCW;
+            Direction = mStartAngle > mEndAngle ? CommonEnums.EArc3PDirection.kCW : CommonEnums.EArc3PDirection.kCCW;
         }
 
         public void UpdateStartPoint(double startAngle)
@@ -299,12 +299,12 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public void SwapDirection()
         {
-            Direction = (Direction != CommonEnums.eArc3PDirection.kCCW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
+            Direction = (Direction != CommonEnums.EArc3PDirection.kCCW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
         }
 
         private void UpdateDirection()
         {
-            Direction = (!(StartAngle > EndAngle)) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
+            Direction = (!(StartAngle > EndAngle)) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
         }
 
         public override void AddOffset(UnitPoint offset)
@@ -328,18 +328,18 @@ namespace SteelsCAM.CadCam.Shared.Core
             SetDirty(isDirty: true);
         }
 
-        public static double GetSweep(double start, double end, CommonEnums.eArc3PDirection direction)
+        public static double GetSweep(double start, double end, CommonEnums.EArc3PDirection direction)
         {
             double result = 360.0;
             if (start == end)
             {
                 return 0.0;
             }
-            if (direction == CommonEnums.eArc3PDirection.kCCW)
+            if (direction == CommonEnums.EArc3PDirection.kCCW)
             {
                 result = (!(end >= start)) ? (360.0 - (start - end)) : (end - start);
             }
-            if (direction == CommonEnums.eArc3PDirection.kCW)
+            if (direction == CommonEnums.EArc3PDirection.kCW)
             {
                 result = (!(end >= start)) ? (0.0 - (start - end)) : (0.0 - (360.0 - (end - start)));
             }
@@ -359,20 +359,20 @@ namespace SteelsCAM.CadCam.Shared.Core
             double num = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(m_p1, m_p3, 0.0));
             double num2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(m_p1, m_p2, 0.0));
             double num3 = num - num2;
-            CommonEnums.eArc3PDirection eArc3PDirection = CommonEnums.eArc3PDirection.kCCW;
+            CommonEnums.EArc3PDirection eArc3PDirection = CommonEnums.EArc3PDirection.kCCW;
             if (num3 is < 0.0 or > 180.0)
             {
-                eArc3PDirection = CommonEnums.eArc3PDirection.kCW;
+                eArc3PDirection = CommonEnums.EArc3PDirection.kCW;
             }
             if (num == 0.0)
             {
-                eArc3PDirection = (num3 < -180.0) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
+                eArc3PDirection = (num3 < -180.0) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
             }
             if (num == 90.0 && num3 < -180.0)
             {
-                eArc3PDirection = CommonEnums.eArc3PDirection.kCCW;
+                eArc3PDirection = CommonEnums.EArc3PDirection.kCCW;
             }
-            if (eArc3PDirection == CommonEnums.eArc3PDirection.kCW)
+            if (eArc3PDirection == CommonEnums.EArc3PDirection.kCW)
             {
                 (StartAngle, EndAngle) = (EndAngle, StartAngle);
             }

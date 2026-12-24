@@ -566,7 +566,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
                         culture.SetCultureToEnUS();
                         try
                         {
-                            Interface0 reader = Class2453.Smethod1(filePath, token);
+                            IInterface0 reader = Class2453.Smethod1(filePath, token);
                             return reader switch
                             {
                                 DXFImportExportExtended dxf when previewingDocument => dxf.Open(filePath, reportInvalidFormat: false),
@@ -583,7 +583,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 
                     drawingObjects = shapes;
                     previewShapes = zoomIn ? shapes?.Where(shape => shape.ObjectType is not
-                        (CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Insert or CommonEnums.eShape.Dimension)).ToList()
+                        (CommonEnums.EShape.MText or CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension)).ToList()
                         : shapes;
                 }
                 previewFile = filePath;

@@ -43,7 +43,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         private void CreateErrorIndicatorDrawingObjects()
         {
-            IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.PolygonUsingInputDialog, new PolygonParameter(OverlappingPoint, GetToolLength(), 3));
+            IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.PolygonUsingInputDialog, new PolygonParameter(OverlappingPoint, GetToolLength(), 3));
             CalculatePolygonPoints((PolygonParameter)drawObject.ShapeParam);
             OuterDrawingObject = drawObject;
         }

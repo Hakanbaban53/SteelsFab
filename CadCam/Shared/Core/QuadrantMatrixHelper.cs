@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Errors;
 using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using SteelsCAM.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;

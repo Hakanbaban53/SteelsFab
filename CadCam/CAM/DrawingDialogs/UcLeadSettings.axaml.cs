@@ -421,7 +421,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
             LeadValues? leadSettingsFromFormulas = ReadLeadFormulaValues();
             if (leadSettingsFromFormulas != null)
             {
-                int num = (configuration.MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 1 : 3;
+                int num = (configuration.MeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 1 : 3;
                 txtDefaultOuterLeadInLineAngle.Text = leadSettingsFromFormulas.OuterLeadInAngle.Round(num).ToString(CultureInfo.CurrentCulture);
                 txtDefaultOuterLeadInLineLength.Text = leadSettingsFromFormulas.OuterLeadInLength.Round(num).ToString(CultureInfo.CurrentCulture);
                 txtDefaultOuterLeadInArcRadius.Text = leadSettingsFromFormulas.OuterLeadInArcRadius.Round(num).ToString(CultureInfo.CurrentCulture);
@@ -459,61 +459,13 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 
         private static bool Method7(LeadSettings leadSettings_2, LeadSettings leadSettings_3)
         {
-            if (leadSettings_2 != null && leadSettings_3 != null)
-            {
-                if (leadSettings_2.InnerLeadInAngle != leadSettings_3.InnerLeadInAngle)
-                {
-                    return true;
-                }
-                if (leadSettings_2.InnerLeadInArcLength != leadSettings_3.InnerLeadInArcLength)
-                {
-                    return true;
-                }
-                if (leadSettings_2.InnerLeadInArcRadius != leadSettings_3.InnerLeadInArcRadius)
-                {
-                    return true;
-                }
-                if (leadSettings_2.InnerLeadInLength != leadSettings_3.InnerLeadInLength)
-                {
-                    return true;
-                }
-                if (leadSettings_2.InnerLeadOutAngle != leadSettings_3.InnerLeadOutAngle)
-                {
-                    return true;
-                }
-                if (leadSettings_2.InnerLeadOutArcLength != leadSettings_3.InnerLeadOutArcLength)
-                {
-                    return true;
-                }
-                if (leadSettings_2.InnerLeadOutArcRadius != leadSettings_3.InnerLeadOutArcRadius)
-                {
-                    return true;
-                }
-                if (leadSettings_2.InnerLeadOutLength != leadSettings_3.InnerLeadOutLength)
-                {
-                    return true;
-                }
-                if (leadSettings_2.IsInnerLeadInAsArcSelected != leadSettings_3.IsInnerLeadInAsArcSelected)
-                {
-                    return true;
-                }
-                if (leadSettings_2.IsInnerLeadOutAsArcSelected != leadSettings_3.IsInnerLeadOutAsArcSelected)
-                {
-                    return true;
-                }
-                return leadSettings_2.IsOuterLeadInAsArcSelected != leadSettings_3.IsOuterLeadInAsArcSelected
-                    ? true
-                    : leadSettings_2.IsOuterLeadOutAsArcSelected != leadSettings_3.IsOuterLeadOutAsArcSelected
-                    ? true
-                    : leadSettings_2.OuterLeadInAngle != leadSettings_3.OuterLeadInAngle || leadSettings_2.OuterLeadInArcLength != leadSettings_3.OuterLeadInArcLength
+            return leadSettings_2 != null && leadSettings_3 != null && (leadSettings_2.InnerLeadInAngle != leadSettings_3.InnerLeadInAngle || leadSettings_2.InnerLeadInArcLength != leadSettings_3.InnerLeadInArcLength || leadSettings_2.InnerLeadInArcRadius != leadSettings_3.InnerLeadInArcRadius || leadSettings_2.InnerLeadInLength != leadSettings_3.InnerLeadInLength || leadSettings_2.InnerLeadOutAngle != leadSettings_3.InnerLeadOutAngle || leadSettings_2.InnerLeadOutArcLength != leadSettings_3.InnerLeadOutArcLength || leadSettings_2.InnerLeadOutArcRadius != leadSettings_3.InnerLeadOutArcRadius || leadSettings_2.InnerLeadOutLength != leadSettings_3.InnerLeadOutLength || leadSettings_2.IsInnerLeadInAsArcSelected != leadSettings_3.IsInnerLeadInAsArcSelected || leadSettings_2.IsInnerLeadOutAsArcSelected != leadSettings_3.IsInnerLeadOutAsArcSelected || leadSettings_2.IsOuterLeadInAsArcSelected != leadSettings_3.IsOuterLeadInAsArcSelected || leadSettings_2.IsOuterLeadOutAsArcSelected != leadSettings_3.IsOuterLeadOutAsArcSelected || leadSettings_2.OuterLeadInAngle != leadSettings_3.OuterLeadInAngle || leadSettings_2.OuterLeadInArcLength != leadSettings_3.OuterLeadInArcLength
                     || leadSettings_2.OuterLeadInArcRadius != leadSettings_3.OuterLeadInArcRadius
                     || leadSettings_2.OuterLeadInLength != leadSettings_3.OuterLeadInLength
                     || leadSettings_2.OuterLeadOutAngle != leadSettings_3.OuterLeadOutAngle
                     || leadSettings_2.OuterLeadOutArcLength != leadSettings_3.OuterLeadOutArcLength
                     || leadSettings_2.OuterLeadOutArcRadius != leadSettings_3.OuterLeadOutArcRadius
-                    || leadSettings_2.OuterLeadOutLength != leadSettings_3.OuterLeadOutLength;
-            }
-            return false;
+                    || leadSettings_2.OuterLeadOutLength != leadSettings_3.OuterLeadOutLength);
         }
 
     }

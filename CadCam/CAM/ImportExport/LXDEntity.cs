@@ -3,9 +3,9 @@ using System.Collections.Generic;
 
 namespace SteelsCAM.CadCam.CAM.ImportExport
 {
-    internal class LXDEntity(CommonEnums.eShape eShape1)
+    internal class LXDEntity(CommonEnums.EShape eShape1)
     {
-        public CommonEnums.eShape ShapeType { get; } = eShape1;
+        public CommonEnums.EShape ShapeType { get; } = eShape1;
 
         public List<LXDCordinates> CordinateList { get; set; } = [];
 

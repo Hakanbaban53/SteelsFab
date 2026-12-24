@@ -239,7 +239,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             closeShapeTool_.Move(unitPoint);
             closeShapeTool_.DistanceOffset = distanceOffset;
             closeShapeTool_.UpdateMeasurements();
-            double num2 = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394;
+            double num2 = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 0.03 : 0.0394;
             ManualNestingCollisionResult manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(closeShapeTool_, closedShapeOuterLayer);
             while (true)
             {
@@ -436,9 +436,9 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         private static bool Smethod3(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, CancellationToken cancellationToken_0)
         {
             ShapeIntersectionResult shapeIntersectionResult = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(closeShapeTool_0, closeShapeTool_1);
-            if (shapeIntersectionResult.IntersectionResult != CommonEnums.eIntersectionResult.NotIntersect)
+            if (shapeIntersectionResult.IntersectionResult != CommonEnums.EIntersectionResult.NotIntersect)
             {
-                while (shapeIntersectionResult.IntersectionResult != CommonEnums.eIntersectionResult.NotIntersect)
+                while (shapeIntersectionResult.IntersectionResult != CommonEnums.EIntersectionResult.NotIntersect)
                 {
                     if (!cancellationToken_0.IsCancellationRequested)
                     {
@@ -465,7 +465,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
 
         private static void Smethod4(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, double double_1)
         {
-            double num = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394;
+            double num = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 0.03 : 0.0394;
             RectangleF sheetRectangle = SheetRectangle;
             sheetRectangle.Inflate(double_1, double_1);
             bool flag = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(closeShapeTool_0, closeShapeTool_1).IntersectionResult == IntersectionDetectionHelper.IntersectionResult.Intersection;

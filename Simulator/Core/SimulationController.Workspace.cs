@@ -161,7 +161,7 @@ namespace SteelsCAM.Simulator
 
                     Point first = ToSurface(points[0]);
                     Point last = ToSurface(points[^1]);
-                    if (segment.Operation == CommonEnums.eOperationMode.CommoncutIgnore)
+                    if (segment.Operation == CommonEnums.EOperationMode.CommoncutIgnore)
                     {
                         AddTravel(first, last);
                     }
@@ -214,7 +214,7 @@ namespace SteelsCAM.Simulator
 
         private static string FormatAlternateUnit(double value, bool includeUnit = false)
         {
-            bool metric = configuration_0.SimulationMeasurementUnit == CommonEnums.eMeasurementUnit.MM;
+            bool metric = configuration_0.SimulationMeasurementUnit == CommonEnums.EMeasurementUnit.MM;
             double converted = metric ? ConfigMeasurementUnitConverter.MmToInch(value) : ConfigMeasurementUnitConverter.InchToMm(value);
             return converted.ToString("0.###") + (includeUnit ? (metric ? " INCH" : " MM") : "");
         }
@@ -243,9 +243,9 @@ namespace SteelsCAM.Simulator
 
                 int first = lines.Min();
                 int last = lines.Max();
-                CommonEnums.eOperationMode operation = document.Operations[index];
-                string titleKey = operation == CommonEnums.eOperationMode.Marking ? "Wpf.standalonesimulation.SimMarking"
-                    : operation == CommonEnums.eOperationMode.OpenShape ? "Wpf.standalonesimulation.SimOpenCut"
+                CommonEnums.EOperationMode operation = document.Operations[index];
+                string titleKey = operation == CommonEnums.EOperationMode.Marking ? "Wpf.standalonesimulation.SimMarking"
+                    : operation == CommonEnums.EOperationMode.OpenShape ? "Wpf.standalonesimulation.SimOpenCut"
                     : "Wpf.standalonesimulation.SimCut";
                 SimulationContour contour = new()
                 {

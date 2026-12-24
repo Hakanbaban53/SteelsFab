@@ -5,7 +5,7 @@ namespace SteelsCAM.CadCam.Shared.Core
     internal class ShapeIntersectionResult
     {
         [field: CompilerGenerated]
-        public CommonEnums.eIntersectionResult IntersectionResult
+        public CommonEnums.EIntersectionResult IntersectionResult
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -22,17 +22,17 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public ShapeIntersectionResult()
         {
-            IntersectionResult = CommonEnums.eIntersectionResult.NotIntersect;
+            IntersectionResult = CommonEnums.EIntersectionResult.NotIntersect;
             VerticalDistance = 0.0;
         }
 
-        public ShapeIntersectionResult(CommonEnums.eIntersectionResult eIntersectionResult1, double double1)
+        public ShapeIntersectionResult(CommonEnums.EIntersectionResult eIntersectionResult1, double double1)
         {
             IntersectionResult = eIntersectionResult1;
             VerticalDistance = double1;
         }
 
-        public ShapeIntersectionResult(CommonEnums.eIntersectionResult eIntersectionResult1)
+        public ShapeIntersectionResult(CommonEnums.EIntersectionResult eIntersectionResult1)
         {
             IntersectionResult = eIntersectionResult1;
             VerticalDistance = 0.0;

@@ -116,12 +116,12 @@ namespace SteelsCAM.CadCam.CAD.Commands
             CuttingObjects = Method2(CuttingObjects);
             bool extended = target switch
             {
-                CurveTool { ObjectType: CommonEnums.eShape.Curve } curve => Method7(curve),
-                Arc3Tool { ObjectType: CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 } threePointArc => Method5(threePointArc),
-                LineTool { ObjectType: CommonEnums.eShape.Line } line => Method4(line),
-                ArcTool { ObjectType: CommonEnums.eShape.Arc } arc => Method6(arc),
-                EllipseTool { ObjectType: CommonEnums.eShape.Ellipse } ellipse => Method9(ellipse),
-                PolyLineTool { ObjectType: CommonEnums.eShape.PolyLine } polyline => Method8(polyline),
+                CurveTool { ObjectType: CommonEnums.EShape.Curve } curve => Method7(curve),
+                Arc3Tool { ObjectType: CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 } threePointArc => Method5(threePointArc),
+                LineTool { ObjectType: CommonEnums.EShape.Line } line => Method4(line),
+                ArcTool { ObjectType: CommonEnums.EShape.Arc } arc => Method6(arc),
+                EllipseTool { ObjectType: CommonEnums.EShape.Ellipse } ellipse => Method9(ellipse),
+                PolyLineTool { ObjectType: CommonEnums.EShape.PolyLine } polyline => Method8(polyline),
                 _ => false
             };
             if (extended)
@@ -157,34 +157,34 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 IDrawObject drawObject = list[i];
                 switch (drawObject)
                 {
-                    case { ObjectType: CommonEnums.eShape.Curve }:
+                    case { ObjectType: CommonEnums.EShape.Curve }:
                         list_0.Add(drawObject);
                         continue;
-                    case Arc3Tool arc3 when arc3.ObjectType == CommonEnums.eShape.Arc3:
+                    case Arc3Tool arc3 when arc3.ObjectType == CommonEnums.EShape.Arc3:
                         {
                             CurveTool curve = CurveTool.GetCurve(arc3.Arc3Param.GetCurveParameter());
                             list_0.Add(curve);
                             continue;
                         }
-                    case { ObjectType: CommonEnums.eShape.Line }:
+                    case { ObjectType: CommonEnums.EShape.Line }:
                         list_0.Add(drawObject);
                         continue;
-                    case { ObjectType: CommonEnums.eShape.Circle }:
+                    case { ObjectType: CommonEnums.EShape.Circle }:
                         {
                             CircleParameter circleParameter_ = (CircleParameter)drawObject.ShapeParam;
                             list_0.Add(CircleTool.GetCircle(circleParameter_));
                             continue;
                         }
-                    case ArcTool arc when arc.ObjectType == CommonEnums.eShape.Arc:
+                    case ArcTool arc when arc.ObjectType == CommonEnums.EShape.Arc:
                         {
                             CurveTool item = ArcHelper.ConvertArcToCurve(arc);
                             list_0.Add(item);
                             continue;
                         }
-                    case { ObjectType: CommonEnums.eShape.Ellipse }:
+                    case { ObjectType: CommonEnums.EShape.Ellipse }:
                         list_0.Add(drawObject);
                         continue;
-                    case { ObjectType: CommonEnums.eShape.Polygon }:
+                    case { ObjectType: CommonEnums.EShape.Polygon }:
                         {
                             List<LineTool> list2 = PolylineHelper.DividePolyLineToLines(drawObject.GetPolyLine());
                             list2.ForEach(list_0.Add);
@@ -245,7 +245,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 UnitPoint iP2 = UnitPoint.Null;
                 switch (cuttingObject)
                 {
-                    case LineTool { ObjectType: CommonEnums.eShape.Line } line:
+                    case LineTool { ObjectType: CommonEnums.EShape.Line } line:
                         {
                             num = WillLineLineIntersect(line.LineParam, lineParam, ref iP, ref iP2);
                             if (num > 0)
@@ -254,13 +254,13 @@ namespace SteelsCAM.CadCam.CAD.Commands
                             }
                             break;
                         }
-                    case { ObjectType: CommonEnums.eShape.Circle, ShapeParam: CircleParameter circle }:
+                    case { ObjectType: CommonEnums.EShape.Circle, ShapeParam: CircleParameter circle }:
                         {
                             num = WillCircleLineIntersect(circle, lineParam, ref iP, ref iP2);
                             break;
                         }
-                    case { ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter }:
-                    case { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter }:
+                    case { ObjectType: CommonEnums.EShape.Arc, ShapeParam: ArcParameter }:
+                    case { ObjectType: CommonEnums.EShape.Curve, ShapeParam: CurveParameter }:
                         {
                             CurveParameter arc = cuttingObject.ShapeParam is ArcParameter arcParameter
                                 ? arcParameter.GetCurveParameter()
@@ -268,7 +268,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                             num = WillCurveLineIntersect(arc, lineParam, double_0, ref iP, ref iP2, isLineToExtend: true);
                             break;
                         }
-                    case EllipseTool ellipse when ellipse.ObjectType == CommonEnums.eShape.Ellipse:
+                    case EllipseTool ellipse when ellipse.ObjectType == CommonEnums.EShape.Ellipse:
                         {
                             List<UnitPoint> list_ = [];
                             num = Method11(ellipse, lineTool_1, ref list_);
@@ -331,7 +331,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private bool Method5(Arc3Tool arc3Tool_0)
         {
-            CurveTool curveTool = (CurveTool)ShapeFactory.CreateShape(CommonEnums.eShape.Curve, arc3Tool_0.Arc3Param.GetCurveParameter());
+            CurveTool curveTool = (CurveTool)ShapeFactory.CreateShape(CommonEnums.EShape.Curve, arc3Tool_0.Arc3Param.GetCurveParameter());
             if (Method7(curveTool))
             {
                 if (curveTool.CurveParam.Direction == arc3Tool_0.Arc3Param.Direction)
@@ -351,7 +351,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private bool Method6(ArcTool arcTool_0)
         {
-            CurveTool curveTool = (CurveTool)ShapeFactory.CreateShape(CommonEnums.eShape.Curve, arcTool_0.ArcParam.GetCurveParameter());
+            CurveTool curveTool = (CurveTool)ShapeFactory.CreateShape(CommonEnums.EShape.Curve, arcTool_0.ArcParam.GetCurveParameter());
             if (Method7(curveTool))
             {
                 if (curveTool.CurveParam.Direction == arcTool_0.ArcParam.Direction)
@@ -381,18 +381,18 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 UnitPoint iP2 = UnitPoint.Null;
                 switch (cuttingObject)
                 {
-                    case { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line }:
+                    case { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter line }:
                         {
                             num = WillCurveLineIntersect(curveTool_0.CurveParam, line, double_0, ref iP, ref iP2, isLineToExtend: false);
                             break;
                         }
-                    case { ObjectType: CommonEnums.eShape.Circle, ShapeParam: CircleParameter circle }:
+                    case { ObjectType: CommonEnums.EShape.Circle, ShapeParam: CircleParameter circle }:
                         {
                             num = WillCircleCurveIntersect(circle, curveTool_0.CurveParam, ref iP, ref iP2);
                             break;
                         }
-                    case { ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter }:
-                    case { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter }:
+                    case { ObjectType: CommonEnums.EShape.Arc, ShapeParam: ArcParameter }:
+                    case { ObjectType: CommonEnums.EShape.Curve, ShapeParam: CurveParameter }:
                         {
                             CurveParameter curve = cuttingObject.ShapeParam is ArcParameter arcParameter
                                 ? arcParameter.GetCurveParameter()
@@ -400,7 +400,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                             num = WillCurveCurveIntersect(curve, curveTool_0.CurveParam, ref iP, ref iP2);
                             break;
                         }
-                    case EllipseTool ellipse when ellipse.ObjectType == CommonEnums.eShape.Ellipse:
+                    case EllipseTool ellipse when ellipse.ObjectType == CommonEnums.EShape.Ellipse:
                         {
                             List<UnitPoint> list_ = [];
                             num = Method11(ellipse, curveTool_0, ref list_);
@@ -448,7 +448,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             double num3 = curveParam.StartAngle;
             double num4 = curveParam.EndAngle;
             double num5 = num2;
-            if (curveParam.Direction == CommonEnums.eArc3PDirection.kCW)
+            if (curveParam.Direction == CommonEnums.EArc3PDirection.kCW)
             {
                 if (num3 < num4)
                 {

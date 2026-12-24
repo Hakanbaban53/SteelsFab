@@ -27,7 +27,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public static PolygonCollisionResult CheckCollision(CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, int int0, double double0)
         {
-            PolygonCollisionResult result = new(bool0: true);
+            PolygonCollisionResult result = new();
             ArgumentNullException.ThrowIfNull(closeShapeTool0);
             RectangleF boundingBox = closeShapeTool0.BoundingBox;
             ArgumentNullException.ThrowIfNull(closeShapeTool1);
@@ -38,7 +38,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             {
                 result.WillIntersect = false;
                 result.Intersect = false;
-                result.IntersectionResult = CommonEnums.eIntersectionResult.NotIntersect;
+                result.IntersectionResult = CommonEnums.EIntersectionResult.NotIntersect;
                 return result;
             }
             if (closeShapeTool0.IsCircle && closeShapeTool1.IsCircle)
@@ -66,7 +66,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                         num2++;
                         continue;
                     }
-                    result.IntersectionResult = closeShapeTool0.IsPointInside(closeShapeTool1.CenterOfGravityPoint) ? CommonEnums.eIntersectionResult.IsInSide : CommonEnums.eIntersectionResult.NotIntersect;
+                    result.IntersectionResult = closeShapeTool0.IsPointInside(closeShapeTool1.CenterOfGravityPoint) ? CommonEnums.EIntersectionResult.IsInSide : CommonEnums.EIntersectionResult.NotIntersect;
                     result.Intersect = false;
                     result.WillIntersect = false;
                     return result;
@@ -91,7 +91,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                         num4++;
                         continue;
                     }
-                    result.IntersectionResult = closeShapeTool0.IsPointInside(closeShapeTool1.CenterOfGravityPoint) ? CommonEnums.eIntersectionResult.IsInSide : CommonEnums.eIntersectionResult.NotIntersect;
+                    result.IntersectionResult = closeShapeTool0.IsPointInside(closeShapeTool1.CenterOfGravityPoint) ? CommonEnums.EIntersectionResult.IsInSide : CommonEnums.EIntersectionResult.NotIntersect;
                     result.Intersect = false;
                     result.WillIntersect = false;
                     return result;
@@ -143,12 +143,12 @@ namespace SteelsCAM.CadCam.Shared.Core
                         if (Smethod2(list3[k].LWBoundingBox, list4[l]))
                         {
                             PolygonCollisionResult result2 = LineLineIntersection(list3[k].StartPoint, list3[k].EndPoint, list4[l].StartPoint, list4[l].EndPoint, int0);
-                            if (result2.IntersectionResult == CommonEnums.eIntersectionResult.IsIntersect)
+                            if (result2.IntersectionResult == CommonEnums.EIntersectionResult.IsIntersect)
                             {
                                 result2.MinimumTranslationVector = new Vector2(0f, result2.MinimumTranslationVector.Y);
                                 result2.WillIntersect = true;
                                 result2.Intersect = true;
-                                result2.IntersectionResult = CommonEnums.eIntersectionResult.IsIntersect;
+                                result2.IntersectionResult = CommonEnums.EIntersectionResult.IsIntersect;
                                 return result2;
                             }
                         }
@@ -159,7 +159,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             result.Intersect = false;
             if (closeShapeTool0.IsPointInside(closeShapeTool1.PolylinePoints[0]))
             {
-                result.IntersectionResult = CommonEnums.eIntersectionResult.IsInSide;
+                result.IntersectionResult = CommonEnums.EIntersectionResult.IsInSide;
                 if (list2.Count > 0)
                 {
                     double num5 = Math.Abs(list2[0].StartPoint.Y - list2[0].EndPoint.Y) + 1.0;
@@ -176,18 +176,18 @@ namespace SteelsCAM.CadCam.Shared.Core
                 {
                     result.WillIntersect = true;
                     result.Intersect = true;
-                    result.IntersectionResult = CommonEnums.eIntersectionResult.IsIntersect;
+                    result.IntersectionResult = CommonEnums.EIntersectionResult.IsIntersect;
                     result.MinimumTranslationVector = new Vector2(0f, 1f);
                     return result;
                 }
-                result.IntersectionResult = CommonEnums.eIntersectionResult.NotIntersect;
+                result.IntersectionResult = CommonEnums.EIntersectionResult.NotIntersect;
             }
             return result;
         }
 
         public static PolygonCollisionResult LineLineIntersection(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, UnitPoint unitPoint3, double double0)
         {
-            PolygonCollisionResult result = new(bool0: true);
+            PolygonCollisionResult result = new();
             double double_1 = 0.0;
             double double_2 = 0.0;
             switch (IntersectionHelper.LineSegmentsIntersect(unitPoint0.X, unitPoint0.Y, unitPoint1.X, unitPoint1.Y, unitPoint2.X, unitPoint2.Y, unitPoint3.X, unitPoint3.Y, ref double_1, ref double_2))
@@ -198,14 +198,14 @@ namespace SteelsCAM.CadCam.Shared.Core
                         result.MinimumTranslationVector = new Vector2(0f, (float)num + 1f);
                         result.WillIntersect = true;
                         result.Intersect = true;
-                        result.IntersectionResult = CommonEnums.eIntersectionResult.IsIntersect;
+                        result.IntersectionResult = CommonEnums.EIntersectionResult.IsIntersect;
                         return result;
                     }
                 case IntersectionHelper.IntersectionResult.NoIntersection:
                 default:
                     result.WillIntersect = false;
                     result.Intersect = false;
-                    result.IntersectionResult = CommonEnums.eIntersectionResult.NotIntersect;
+                    result.IntersectionResult = CommonEnums.EIntersectionResult.NotIntersect;
                     return result;
                 case IntersectionHelper.IntersectionResult.Parallel:
                     if (unitPoint0.X == unitPoint1.X && unitPoint2.X == unitPoint3.X && unitPoint0.X == unitPoint3.X)
@@ -240,12 +240,12 @@ namespace SteelsCAM.CadCam.Shared.Core
                             result.WillIntersect = true;
                             result.Intersect = true;
                             result.MinimumTranslationVector = new Vector2(0f, (float)num + 1f);
-                            result.IntersectionResult = CommonEnums.eIntersectionResult.IsIntersect;
+                            result.IntersectionResult = CommonEnums.EIntersectionResult.IsIntersect;
                             return result;
                         }
                         result.WillIntersect = false;
                         result.Intersect = false;
-                        result.IntersectionResult = CommonEnums.eIntersectionResult.NotIntersect;
+                        result.IntersectionResult = CommonEnums.EIntersectionResult.NotIntersect;
                         return result;
                     }
                     if (unitPoint0.Y == unitPoint1.Y && unitPoint2.Y == unitPoint3.Y && unitPoint0.Y == unitPoint3.Y)
@@ -279,17 +279,17 @@ namespace SteelsCAM.CadCam.Shared.Core
                             result.WillIntersect = true;
                             result.Intersect = true;
                             result.MinimumTranslationVector = new Vector2(0f, 1f);
-                            result.IntersectionResult = CommonEnums.eIntersectionResult.IsIntersect;
+                            result.IntersectionResult = CommonEnums.EIntersectionResult.IsIntersect;
                             return result;
                         }
                         result.WillIntersect = false;
                         result.Intersect = false;
-                        result.IntersectionResult = CommonEnums.eIntersectionResult.NotIntersect;
+                        result.IntersectionResult = CommonEnums.EIntersectionResult.NotIntersect;
                         return result;
                     }
                     result.WillIntersect = false;
                     result.Intersect = false;
-                    result.IntersectionResult = CommonEnums.eIntersectionResult.NotIntersect;
+                    result.IntersectionResult = CommonEnums.EIntersectionResult.NotIntersect;
                     return result;
             }
         }
@@ -321,7 +321,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         private static PolygonCollisionResult Smethod7(CollisionStatus collisionStatus_0)
         {
-            PolygonCollisionResult result = new(bool0: true)
+            PolygonCollisionResult result = new()
             {
                 WillIntersect = false,
                 Intersect = false
@@ -329,15 +329,15 @@ namespace SteelsCAM.CadCam.Shared.Core
             switch (collisionStatus_0.Intersection)
             {
                 case CollisionStatus.IntersectionStatus.NoIntersection:
-                    result.IntersectionResult = CommonEnums.eIntersectionResult.NotIntersect;
+                    result.IntersectionResult = CommonEnums.EIntersectionResult.NotIntersect;
                     return result;
                 case CollisionStatus.IntersectionStatus.Intersection:
                     result.Intersect = true;
                     result.WillIntersect = true;
-                    result.IntersectionResult = CommonEnums.eIntersectionResult.IsIntersect;
+                    result.IntersectionResult = CommonEnums.EIntersectionResult.IsIntersect;
                     break;
                 case CollisionStatus.IntersectionStatus.IsInside:
-                    result.IntersectionResult = CommonEnums.eIntersectionResult.IsInSide;
+                    result.IntersectionResult = CommonEnums.EIntersectionResult.IsInSide;
                     break;
                 default:
                     break;
@@ -348,7 +348,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         private static PolygonCollisionResult Smethod8(CollisionStatus collisionStatus_0, double double_0, double double_1, double double_2)
         {
-            PolygonCollisionResult result = new(bool0: true)
+            PolygonCollisionResult result = new()
             {
                 WillIntersect = false,
                 Intersect = false
@@ -356,15 +356,15 @@ namespace SteelsCAM.CadCam.Shared.Core
             switch (collisionStatus_0.Intersection)
             {
                 case CollisionStatus.IntersectionStatus.NoIntersection:
-                    result.IntersectionResult = CommonEnums.eIntersectionResult.NotIntersect;
+                    result.IntersectionResult = CommonEnums.EIntersectionResult.NotIntersect;
                     return result;
                 case CollisionStatus.IntersectionStatus.Intersection:
                     result.Intersect = true;
                     result.WillIntersect = true;
-                    result.IntersectionResult = CommonEnums.eIntersectionResult.IsIntersect;
+                    result.IntersectionResult = CommonEnums.EIntersectionResult.IsIntersect;
                     break;
                 case CollisionStatus.IntersectionStatus.IsInside:
-                    result.IntersectionResult = CommonEnums.eIntersectionResult.IsInSide;
+                    result.IntersectionResult = CommonEnums.EIntersectionResult.IsInSide;
                     break;
                 default:
                     break;

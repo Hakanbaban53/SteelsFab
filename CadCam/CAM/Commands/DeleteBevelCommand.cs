@@ -665,7 +665,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 return false;
             }
-            List<IDrawObject> source = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint)];
+            List<IDrawObject> source = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint)];
             return source.Any(MicroJointHelper.IsMicroJointUsedForBevel);
         }
 
@@ -776,7 +776,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                                                 where cAMShapeTool.UniqueID != camshapeTool_0.UniqueID
                                                 select cAMShapeTool];
                     CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer();
-                    List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closedShapeOuterLayer.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool0: true);
+                    List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closedShapeOuterLayer.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
                     closedShapeOuterLayer.CloseShapeParam.DrawingObjects.Clear();
                     closedShapeOuterLayer.CloseShapeParam.DrawingObjects.AddRange(collection);
                     _ = LoopHelper.CreateLoopsAutomatic(closedShapeOuterLayer, loopSetting, list_);

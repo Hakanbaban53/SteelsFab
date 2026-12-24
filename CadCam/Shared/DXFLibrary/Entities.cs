@@ -5,7 +5,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
     internal class Entities : Section
     {
         public Entities()
-            : base(CommonEnums.eDXFSections.ENTITIES.ToString())
+            : base(CommonEnums.EDXFSections.ENTITIES.ToString())
         {
         }
 
@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                     break;
                 }
                 reader0.ThrowExceptionIfEOFBeforeExpected();
-                if (!reader0.IsStartElement() || reader0.IsSectionByNextLine(CommonEnums.eDXFSections.ENDSEC))
+                if (!reader0.IsStartElement() || reader0.IsSectionByNextLine(CommonEnums.EDXFSections.ENDSEC))
                 {
                     reader0.IncreaseCurrentLineNumberBy1();
                 }

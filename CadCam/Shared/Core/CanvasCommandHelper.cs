@@ -534,9 +534,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             DimensionUpdateHelper.ClearOriginalCloneObjectMapping();
         }
 
-        public void HandleMouseDownForMove(UnitPoint unitPoint3, CommonEnums.eCommandType eCommandType0)
+        public void HandleMouseDownForMove(UnitPoint unitPoint3, CommonEnums.ECommandType eCommandType0)
         {
-            if (eCommandType0 == CommonEnums.eCommandType.Copy)
+            if (eCommandType0 == CommonEnums.ECommandType.Copy)
             {
                 if (LstCopy.Count == 0)
                 {
@@ -559,7 +559,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         private void Method9(UnitPoint unitPoint_3)
         {
-            List<IDrawObject> list = [.. Canvas.DataModel.GetSelectedObjects(CommonEnums.eShape.Dimension)];
+            List<IDrawObject> list = [.. Canvas.DataModel.GetSelectedObjects(CommonEnums.EShape.Dimension)];
             if (list.IsNullOrEmpty())
             {
                 return;
@@ -629,7 +629,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         private void Method13(UnitPoint unitPoint_3)
         {
-            List<IDrawObject> list = [.. Canvas.DataModel.GetSelectedObjects(CommonEnums.eShape.Dimension)];
+            List<IDrawObject> list = [.. Canvas.DataModel.GetSelectedObjects(CommonEnums.EShape.Dimension)];
             if (list.IsNullOrEmpty())
             {
                 return;
@@ -685,7 +685,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 IDrawObject drawObject2 = drawObject.Clone();
                 drawObject2.Move(offSet);
                 drawObject2.IsSelected = false;
-                if (drawObject.ObjectType == CommonEnums.eShape.Image)
+                if (drawObject.ObjectType == CommonEnums.EShape.Image)
                 {
                     dictionary2.Add(drawObject, drawObject2);
                 }
@@ -755,7 +755,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             Canvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        public bool HandleMouseDownForMoveCAMShapesExtended(IReadOnlyList<IDrawObject> list9, ref UnitPoint unitPoint3, CommonEnums.eCommandType eCommandType0, IPartInfo? ipartInfo1 = null)
+        public bool HandleMouseDownForMoveCAMShapesExtended(IReadOnlyList<IDrawObject> list9, ref UnitPoint unitPoint3, CommonEnums.ECommandType eCommandType0, IPartInfo? ipartInfo1 = null)
         {
             ArgumentNullException.ThrowIfNull(list9);
             bool result = false;
@@ -780,15 +780,15 @@ namespace SteelsCAM.CadCam.Shared.Core
                     camshapeTool_0.UpdateMeasurementsAndLocation();
                 });
                 result = true;
-                if (eCommandType0 is CommonEnums.eCommandType.Copy or CommonEnums.eCommandType.GroupObjects or CommonEnums.eCommandType.ConnectObjects)
+                if (eCommandType0 is CommonEnums.ECommandType.Copy or CommonEnums.ECommandType.GroupObjects or CommonEnums.ECommandType.ConnectObjects)
                 {
                     Method21(eCommandType0, unitPoint3);
                 }
-                if (eCommandType0 == CommonEnums.eCommandType.Move)
+                if (eCommandType0 == CommonEnums.ECommandType.Move)
                 {
                     Method20();
                 }
-                if (eCommandType0 != CommonEnums.eCommandType.Copy)
+                if (eCommandType0 != CommonEnums.ECommandType.Copy)
                 {
                     OriginalCAMShapes.Clear();
                     list_1 = [];
@@ -814,7 +814,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             return result;
         }
 
-        public bool HandleMouseDownForMoveCAMShapesAcrossSheetsExtended(ref UnitPoint unitPoint3, CommonEnums.eCommandType eCommandType0, CrossSheetCommands crossSheetCommands0, CamCanvas wpfcamCanvas0)
+        public bool HandleMouseDownForMoveCAMShapesAcrossSheetsExtended(ref UnitPoint unitPoint3, CommonEnums.ECommandType eCommandType0, CrossSheetCommands crossSheetCommands0, CamCanvas wpfcamCanvas0)
         {
             UnitPoint unitPoint = unitPoint3;
             bool result = false;
@@ -834,7 +834,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                     {
                         list_7.Add((CAMShapeTool)drawingObject.Clone());
                     }
-                    if (Canvas.CommandType == CommonEnums.eCommandType.Copy)
+                    if (Canvas.CommandType == CommonEnums.ECommandType.Copy)
                     {
                         list_7.AddRange(OriginalCAMShapes);
                     }
@@ -874,11 +874,11 @@ namespace SteelsCAM.CadCam.Shared.Core
                 if (!flag)
                 {
                     result = true;
-                    if (eCommandType0 == CommonEnums.eCommandType.Copy)
+                    if (eCommandType0 == CommonEnums.ECommandType.Copy)
                     {
                         Canvas.DataModel.CopyObjects(offset, OriginalCAMShapes.ConvertAll((Converter<CAMShapeTool, IDrawObject>)(camshapeTool_0 => camshapeTool_0)));
                     }
-                    if (eCommandType0 == CommonEnums.eCommandType.Move)
+                    if (eCommandType0 == CommonEnums.ECommandType.Move)
                     {
                         foreach (CAMShapeTool item2 in list_6)
                         {
@@ -900,14 +900,14 @@ namespace SteelsCAM.CadCam.Shared.Core
                     {
                         crossSheetCommands0.OperationStatus = CrossSheetCommands.Status.Completed;
                     }
-                    Canvas.SetCommand(CommonEnums.eCommandType.Select);
+                    Canvas.SetCommand(CommonEnums.ECommandType.Select);
                 }
             }
             Canvas.DoInvalidate();
             return result;
         }
 
-        private void Method18(CommonEnums.eCommandType eCommandType_0, UnitPoint unitPoint_3, IReadOnlyList<IDrawObject> list_9)
+        private void Method18(CommonEnums.ECommandType eCommandType_0, UnitPoint unitPoint_3, IReadOnlyList<IDrawObject> list_9)
         {
             list_6.ForEach(Canvas.DataModel.DeleteObject);
             ShadowCopyOfCAMShapes.ForEach(Canvas.DataModel.DeleteObject);
@@ -959,7 +959,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                     list_7.Add((CAMShapeTool)drawObject2.Clone());
                 }
             }
-            if (eCommandType_0 == CommonEnums.eCommandType.Copy)
+            if (eCommandType_0 == CommonEnums.ECommandType.Copy)
             {
                 list_7.AddRange(OriginalCAMShapes);
             }
@@ -1049,7 +1049,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             Canvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        private void Method21(CommonEnums.eCommandType eCommandType_0, UnitPoint unitPoint_3)
+        private void Method21(CommonEnums.ECommandType eCommandType_0, UnitPoint unitPoint_3)
         {
             double double_ = unitPoint_1.X - unitPoint_0.X;
             double double_2 = unitPoint_1.Y - unitPoint_0.Y;
@@ -1088,7 +1088,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 cAMShapeTool3.UpdateMeasurementsAndLocation();
                 cAMShapeTool4.UpdateMeasurementsAndLocation();
                 CAMShapeTool cAMShapeTool5 = (CAMShapeTool)cAMShapeTool3.Clone();
-                if (eCommandType_0 == CommonEnums.eCommandType.Copy)
+                if (eCommandType_0 == CommonEnums.ECommandType.Copy)
                 {
                     List<CompositeDimensionTool> list2 = DimensionHelper.FindAssociatedDimensions(cAMShapeTool3, list_3);
                     if (!list2.IsNullOrEmpty())
@@ -1281,7 +1281,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             return result;
         }
 
-        public static void HandleFlipForCAMWithoutIntersection(List<IDrawObject> list9, CommonEnums.eFlipType eFlipType0)
+        public static void HandleFlipForCAMWithoutIntersection(List<IDrawObject> list9, CommonEnums.EFlipType eFlipType0)
         {
             ArgumentNullException.ThrowIfNull(list9);
             if (list9.Count > 0)
@@ -1290,18 +1290,18 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
         }
 
-        public static void HandleFlipForCAD(List<IDrawObject> list9, CommonEnums.eFlipType eFlipType0)
+        public static void HandleFlipForCAD(List<IDrawObject> list9, CommonEnums.EFlipType eFlipType0)
         {
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list9);
             PointF location = boundingRectangle.Location;
-            double double_ = (eFlipType0 == CommonEnums.eFlipType.XFlip) ? LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X + boundingRectangle.Width, location.Y)).X : LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X, location.Y + boundingRectangle.Height)).Y;
+            double double_ = (eFlipType0 == CommonEnums.EFlipType.XFlip) ? LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X + boundingRectangle.Width, location.Y)).X : LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X, location.Y + boundingRectangle.Height)).Y;
             MirrorHelper.MirrorDrawingObjects(double_, list9, eFlipType0);
         }
 
-        public static void HandleFlipForCAD(IReadOnlyList<IDrawObject> list9, CommonEnums.eFlipType eFlipType0, RectangleF rectangleF0)
+        public static void HandleFlipForCAD(IReadOnlyList<IDrawObject> list9, CommonEnums.EFlipType eFlipType0, RectangleF rectangleF0)
         {
             PointF location = rectangleF0.Location;
-            double double_ = (eFlipType0 == CommonEnums.eFlipType.XFlip) ? LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X + rectangleF0.Width, location.Y)).X : LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X, location.Y + rectangleF0.Height)).Y;
+            double double_ = (eFlipType0 == CommonEnums.EFlipType.XFlip) ? LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X + rectangleF0.Width, location.Y)).X : LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X, location.Y + rectangleF0.Height)).Y;
             MirrorHelper.MirrorDrawingObjects(double_, list9, eFlipType0);
         }
 
@@ -1316,7 +1316,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
         }
 
-        public static void FlipSelectedCAMShapes(List<IDrawObject> list9, CommonEnums.eFlipType eFlipType0)
+        public static void FlipSelectedCAMShapes(List<IDrawObject> list9, CommonEnums.EFlipType eFlipType0)
         {
             ArgumentNullException.ThrowIfNull(list9);
             list9.ForEach(idrawObject_0 =>
@@ -1332,10 +1332,10 @@ namespace SteelsCAM.CadCam.Shared.Core
             });
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list9.Where(idrawObject_0 => idrawObject_0 is CAMShapeTool).ToList());
             UnitPoint unitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle);
-            double double_ = DimensionUpdateHelper.AxisForFlip = (eFlipType0 == CommonEnums.eFlipType.XFlip) ? unitPoint.X : unitPoint.Y;
+            double double_ = DimensionUpdateHelper.AxisForFlip = (eFlipType0 == CommonEnums.EFlipType.XFlip) ? unitPoint.X : unitPoint.Y;
             foreach (IDrawObject item in list9)
             {
-                if (item.ObjectType == CommonEnums.eShape.CAMShape)
+                if (item.ObjectType == CommonEnums.EShape.CAMShape)
                 {
                     MirrorHelper.MirrorCamShapeV2(double_, eFlipType0, (CAMShapeTool)item);
                     continue;

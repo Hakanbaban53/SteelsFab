@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam.Shared.IWshRuntimeLibrary
     [CoClass(typeof(object))]
     [CompilerGenerated]
     [TypeIdentifier]
-    internal interface WshShell : IWshShell3, IWshShell2, IWshShell
+    internal interface IWshShellClass : IWshShell3, IWshShell2, IWshShell
     {
     }
 }

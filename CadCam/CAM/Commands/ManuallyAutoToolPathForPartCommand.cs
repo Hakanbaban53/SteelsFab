@@ -56,7 +56,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 return;
             }
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
-            if (wPFCamCanvas.MCurrentShape != CommonEnums.eShape.LeadInLeadOut)
+            if (wPFCamCanvas.MCurrentShape != CommonEnums.EShape.LeadInLeadOut)
             {
                 return;
             }

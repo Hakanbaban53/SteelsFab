@@ -45,7 +45,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         {
             MousePoint = unitPoint1;
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
-            if (wPFCamCanvas.CurrentShape != CommonEnums.eShape.LeadInLeadOut)
+            if (wPFCamCanvas.CurrentShape != CommonEnums.EShape.LeadInLeadOut)
             {
                 return;
             }

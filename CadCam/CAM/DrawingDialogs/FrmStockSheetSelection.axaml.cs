@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
             };
             selection.ExportStock = async (name, save) =>
             {
-                using SaveFileDialogWithPreview dialog = new(CommonEnums.eApplicationMode.CAM, CommonEnums.FileExtension.EXCEL)
+                using SaveFileDialogWithPreview dialog = new(CommonEnums.EApplicationMode.CAM, CommonEnums.FileExtension.EXCEL)
                 {
                     Title = (string?)Resources["ExportExcel"],
                     FileName = name,

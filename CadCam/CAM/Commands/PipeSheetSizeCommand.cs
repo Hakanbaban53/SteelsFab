@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
     {
         public override bool CanExecute()
         {
-            if (CurrentCanvas.CurrentApplicationMode != CommonEnums.eApplicationMode.PipeCam)
+            if (CurrentCanvas.CurrentApplicationMode != CommonEnums.EApplicationMode.PipeCam)
             {
                 Cancel();
                 return false;

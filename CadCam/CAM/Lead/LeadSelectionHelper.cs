@@ -267,7 +267,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             IReadOnlyList<LeadPoint> children, UnitPoint point)
         {
             if (parent is AutoOrderedCommonCutCloseShapeLeadPoint
-                && parent.DrawObjects.Any(edge => edge.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint))
+                && parent.DrawObjects.Any(edge => edge.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint))
             {
                 return null;
             }

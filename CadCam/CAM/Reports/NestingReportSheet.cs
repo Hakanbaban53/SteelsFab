@@ -229,7 +229,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
         }
 
         [field: CompilerGenerated]
-        public CommonEnums.eMeasurementUnit MeasurementUnit
+        public CommonEnums.EMeasurementUnit MeasurementUnit
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

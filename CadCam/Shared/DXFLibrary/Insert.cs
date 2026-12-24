@@ -107,7 +107,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         }
 
         public Insert(string string4, double double9, double double10, string string5)
-            : base(CommonEnums.eDXFSections.INSERT.ToString(), string5)
+            : base(CommonEnums.EDXFSections.INSERT.ToString(), string5)
         {
             Block = string4;
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);

@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam.Shared.Canvases
         {
             List<IDrawObject> list_ = OpenFile(string0);
             list_ = [.. list_.FilterIdrawObjectsForInsertTool().Where(shape => shape.ObjectType is not
-                (CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Insert or CommonEnums.eShape.Dimension or CommonEnums.eShape.ErrorTool))];
+                (CommonEnums.EShape.MText or CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension or CommonEnums.EShape.ErrorTool))];
             list_ = ShapeHelper.ConvertSplinesToPolylines(list_);
             if (Path.GetExtension(string0).Equals(".dxf", StringComparison.OrdinalIgnoreCase))
             {
@@ -310,7 +310,7 @@ namespace SteelsCAM.CadCam.Shared.Canvases
         private static FormattedText FormatReportDimension(double extent, double margin, double width,
             double height, double scale, bool vertical, out Point origin)
         {
-            int digits = Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM ? 1 : 2;
+            int digits = Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.MM ? 1 : 2;
             string measurement = ReportHelper.AppendUnit(Math.Round(extent - margin, digits).ToString(CultureInfo.CurrentCulture));
             string text = $" {CommonFunction.GetUIMessage(vertical ? "WIDTH" : "LENGTH")} : {measurement}";
             double fontSize = margin / 2 * scale;

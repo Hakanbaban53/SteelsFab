@@ -185,8 +185,8 @@ namespace SteelsCAM.CadCam.Shared.Core
             LineTool line5 = LineTool.GetLine(new LineParameter(unitPoint6, unitPoint10));
             UnitPoint centerPoint = LineHelper.LineMidpoint(line.LineParam.EndPoint, line2.LineParam.EndPoint);
             double radius = (line3.LineParam.Length / 2.0) + line4.LineParam.Length;
-            CurveTool curve = CurveTool.GetCurve(new CurveParameter(centerPoint, radius, line4.LineParam.EndPoint, line5.LineParam.EndPoint, CommonEnums.eArc3PDirection.kCW));
-            CurveTool curve2 = CurveTool.GetCurve(new CurveParameter(centerPoint, radius, line4.LineParam.EndPoint, line5.LineParam.EndPoint, CommonEnums.eArc3PDirection.kCCW));
+            CurveTool curve = CurveTool.GetCurve(new CurveParameter(centerPoint, radius, line4.LineParam.EndPoint, line5.LineParam.EndPoint, CommonEnums.EArc3PDirection.kCW));
+            CurveTool curve2 = CurveTool.GetCurve(new CurveParameter(centerPoint, radius, line4.LineParam.EndPoint, line5.LineParam.EndPoint, CommonEnums.EArc3PDirection.kCCW));
             UnitPoint p = (PointHelper.Distance(unitPoint_4, curve.CurveParam.ArcCenter) > PointHelper.Distance(unitPoint_4, curve2.CurveParam.ArcCenter)) ? curve.CurveParam.ArcCenter : curve2.CurveParam.ArcCenter;
             LineTool line6 = LineTool.GetLine(new LineParameter(unitPoint9, p));
             LineTool line7 = LineTool.GetLine(new LineParameter(unitPoint10, p));
@@ -205,11 +205,11 @@ namespace SteelsCAM.CadCam.Shared.Core
         {
             CAMShapeTool? guide = selectedObject switch
             {
-                LineTool { ObjectType: CommonEnums.eShape.Line } line
+                LineTool { ObjectType: CommonEnums.EShape.Line } line
                     => directionMarker ? CreateLineDirectionMarker(line) : CreateLineArrow(line),
-                CurveTool { ObjectType: CommonEnums.eShape.Curve } curve
+                CurveTool { ObjectType: CommonEnums.EShape.Curve } curve
                     => CreateArcLeadGuide(ArcHelper.ConvertCurveToArc((CurveTool)curve.Clone()), directionMarker),
-                ArcTool { ObjectType: CommonEnums.eShape.Arc } arc => CreateArcLeadGuide(arc, directionMarker),
+                ArcTool { ObjectType: CommonEnums.EShape.Arc } arc => CreateArcLeadGuide(arc, directionMarker),
                 _ => null
             };
             return guide != null ? [guide] : null;
@@ -281,19 +281,19 @@ namespace SteelsCAM.CadCam.Shared.Core
             {
                 case CommonCutLeadGuideArrowDirections.MidPointToStartPoint:
                     unitPoint_2 = arcTool_0.ArcParam.StartPoint;
-                    curveTool_ = CurveTool.GetCurve(new CurveParameter(arcTool_0.ArcParam.CenterPoint, arcTool_0.ArcParam.Radius, midPoint, arcTool_0.ArcParam.StartPoint, CommonEnums.eArc3PDirection.kCW));
+                    curveTool_ = CurveTool.GetCurve(new CurveParameter(arcTool_0.ArcParam.CenterPoint, arcTool_0.ArcParam.Radius, midPoint, arcTool_0.ArcParam.StartPoint, CommonEnums.EArc3PDirection.kCW));
                     break;
                 case CommonCutLeadGuideArrowDirections.MidPointToEndPoint:
                     unitPoint_2 = arcTool_0.ArcParam.EndPoint;
-                    curveTool_ = CurveTool.GetCurve(new CurveParameter(arcTool_0.ArcParam.CenterPoint, arcTool_0.ArcParam.Radius, midPoint, arcTool_0.ArcParam.EndPoint, CommonEnums.eArc3PDirection.kCCW));
+                    curveTool_ = CurveTool.GetCurve(new CurveParameter(arcTool_0.ArcParam.CenterPoint, arcTool_0.ArcParam.Radius, midPoint, arcTool_0.ArcParam.EndPoint, CommonEnums.EArc3PDirection.kCCW));
                     break;
                 case CommonCutLeadGuideArrowDirections.StartPointToMidPoint:
                     unitPoint_2 = midPoint;
-                    curveTool_ = CurveTool.GetCurve(new CurveParameter(arcTool_0.ArcParam.CenterPoint, arcTool_0.ArcParam.Radius, arcTool_0.ArcParam.StartPoint, midPoint, CommonEnums.eArc3PDirection.kCCW));
+                    curveTool_ = CurveTool.GetCurve(new CurveParameter(arcTool_0.ArcParam.CenterPoint, arcTool_0.ArcParam.Radius, arcTool_0.ArcParam.StartPoint, midPoint, CommonEnums.EArc3PDirection.kCCW));
                     break;
                 case CommonCutLeadGuideArrowDirections.EndPointToMidPoint:
                     unitPoint_2 = midPoint;
-                    curveTool_ = CurveTool.GetCurve(new CurveParameter(arcTool_0.ArcParam.CenterPoint, arcTool_0.ArcParam.Radius, arcTool_0.ArcParam.EndPoint, midPoint, CommonEnums.eArc3PDirection.kCW));
+                    curveTool_ = CurveTool.GetCurve(new CurveParameter(arcTool_0.ArcParam.CenterPoint, arcTool_0.ArcParam.Radius, arcTool_0.ArcParam.EndPoint, midPoint, CommonEnums.EArc3PDirection.kCW));
                     break;
                 default:
                     break;
@@ -350,7 +350,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             {
                 case CommonCutLeadGuideArrowDirections.MidPointToStartPoint:
                     {
-                        curveTool = CurveTool.GetCurve(new CurveParameter(arcTool_0.ArcParam.CenterPoint, arcTool_0.ArcParam.Radius, midPoint2, arcTool_0.ArcParam.StartPoint, CommonEnums.eArc3PDirection.kCW));
+                        curveTool = CurveTool.GetCurve(new CurveParameter(arcTool_0.ArcParam.CenterPoint, arcTool_0.ArcParam.Radius, midPoint2, arcTool_0.ArcParam.StartPoint, CommonEnums.EArc3PDirection.kCW));
                         double arcSweepAngle = ArcHelper.GetArcSweepAngle(curveTool.CurveParam.Radius, num5 / 2.0);
                         num8 = (curveTool.CurveParam.StartAngle - arcSweepAngle + 360.0) % 360.0;
                         num7 = (curveTool.CurveParam.StartAngle + arcSweepAngle + 360.0) % 360.0;
@@ -368,7 +368,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                     }
                 case CommonCutLeadGuideArrowDirections.MidPointToEndPoint:
                     {
-                        curveTool = CurveTool.GetCurve(new CurveParameter(arcTool_0.ArcParam.CenterPoint, arcTool_0.ArcParam.Radius, midPoint2, arcTool_0.ArcParam.EndPoint, CommonEnums.eArc3PDirection.kCCW));
+                        curveTool = CurveTool.GetCurve(new CurveParameter(arcTool_0.ArcParam.CenterPoint, arcTool_0.ArcParam.Radius, midPoint2, arcTool_0.ArcParam.EndPoint, CommonEnums.EArc3PDirection.kCCW));
                         double arcSweepAngle = ArcHelper.GetArcSweepAngle(curveTool.CurveParam.Radius, num5 / 2.0);
                         num8 = (curveTool.CurveParam.StartAngle - arcSweepAngle + 360.0) % 360.0;
                         num7 = (curveTool.CurveParam.StartAngle + arcSweepAngle + 360.0) % 360.0;
@@ -386,7 +386,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                     }
                 case CommonCutLeadGuideArrowDirections.StartPointToMidPoint:
                     {
-                        curveTool = CurveTool.GetCurve(new CurveParameter(arcTool_0.ArcParam.CenterPoint, arcTool_0.ArcParam.Radius, arcTool_0.ArcParam.StartPoint, midPoint2, CommonEnums.eArc3PDirection.kCCW));
+                        curveTool = CurveTool.GetCurve(new CurveParameter(arcTool_0.ArcParam.CenterPoint, arcTool_0.ArcParam.Radius, arcTool_0.ArcParam.StartPoint, midPoint2, CommonEnums.EArc3PDirection.kCCW));
                         double arcSweepAngle = ArcHelper.GetArcSweepAngle(curveTool.CurveParam.Radius, num5 / 2.0);
                         num7 = (curveTool.CurveParam.EndAngle - arcSweepAngle + 360.0) % 360.0;
                         num8 = (curveTool.CurveParam.EndAngle + arcSweepAngle + 360.0) % 360.0;
@@ -404,7 +404,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                     }
                 case CommonCutLeadGuideArrowDirections.EndPointToMidPoint:
                     {
-                        curveTool = CurveTool.GetCurve(new CurveParameter(arcTool_0.ArcParam.CenterPoint, arcTool_0.ArcParam.Radius, arcTool_0.ArcParam.EndPoint, midPoint2, CommonEnums.eArc3PDirection.kCW));
+                        curveTool = CurveTool.GetCurve(new CurveParameter(arcTool_0.ArcParam.CenterPoint, arcTool_0.ArcParam.Radius, arcTool_0.ArcParam.EndPoint, midPoint2, CommonEnums.EArc3PDirection.kCW));
                         double arcSweepAngle = ArcHelper.GetArcSweepAngle(curveTool.CurveParam.Radius, num5 / 2.0);
                         num7 = (curveTool.CurveParam.EndAngle - arcSweepAngle + 360.0) % 360.0;
                         num8 = (curveTool.CurveParam.EndAngle + arcSweepAngle + 360.0) % 360.0;
@@ -442,9 +442,9 @@ namespace SteelsCAM.CadCam.Shared.Core
         {
             return selectedObject switch
             {
-                CurveTool { ObjectType: CommonEnums.eShape.Curve } curve => curve.CurveParam.ArcCenter,
-                LineTool { ObjectType: CommonEnums.eShape.Line } line => LineHelper.LineMidpoint(line.LineParam.StartPoint, line.LineParam.EndPoint),
-                ArcTool { ObjectType: CommonEnums.eShape.Arc } arc => arc.ArcParam.ArcCenter,
+                CurveTool { ObjectType: CommonEnums.EShape.Curve } curve => curve.CurveParam.ArcCenter,
+                LineTool { ObjectType: CommonEnums.EShape.Line } line => LineHelper.LineMidpoint(line.LineParam.StartPoint, line.LineParam.EndPoint),
+                ArcTool { ObjectType: CommonEnums.EShape.Arc } arc => arc.ArcParam.ArcCenter,
                 _ => UnitPoint.Empty
             };
         }

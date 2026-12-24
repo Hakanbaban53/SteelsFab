@@ -132,7 +132,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             List<IDrawObject> drawingObjects = (closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value.")).CloseShapeParam.DrawingObjects;
             CloseShapeTool? topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
             CloseShapeTool? bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
-            List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool0: true);
+            List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
             closeShapeTool_.CloseShapeParam.DrawingObjects.Clear();
             closeShapeTool_.CloseShapeParam.DrawingObjects.AddRange(collection);
             int int32_ = class2.Int32_0;
@@ -227,7 +227,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     List<IDrawObject> drawingObjects = (closeShapeTool2 ?? throw new UnreachableException("closeShapeTool2 has no value.")).CloseShapeParam.DrawingObjects;
                     CloseShapeTool? topBevelCloseShape = closeShapeTool2.TopBevelCloseShape;
                     CloseShapeTool? bottomBevelCloseShape = closeShapeTool2.BottomBevelCloseShape;
-                    List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder((closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value.")).CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool0: true);
+                    List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder((closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value.")).CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
                     closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                     closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(collection);
                     int int32_ = (class2 ?? throw new UnreachableException("class2 has no value.")).Int32_0;

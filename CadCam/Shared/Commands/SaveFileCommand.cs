@@ -13,16 +13,16 @@ using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 namespace SteelsCAM.CadCam.Shared.Commands
 {
     [Obsolete]
-    internal class SaveFileCommand(CommonEnums.eApplicationMode eApplicationMode2, string string1, bool bool4 = true) : BaseCommand
+    internal class SaveFileCommand(CommonEnums.EApplicationMode eApplicationMode2, string string1, bool bool4 = true) : BaseCommand
     {
-        private readonly CommonEnums.eApplicationMode eApplicationMode_0 = eApplicationMode2;
+        private readonly CommonEnums.EApplicationMode eApplicationMode_0 = eApplicationMode2;
 
         private string string_0 = string1;
 
         private readonly bool bool_3 = bool4;
 
         [field: CompilerGenerated]
-        public CommonEnums.eApplicationMode ApplicationMode
+        public CommonEnums.EApplicationMode ApplicationMode
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -35,14 +35,14 @@ namespace SteelsCAM.CadCam.Shared.Commands
             {
                 switch (eApplicationMode_0)
                 {
-                    case CommonEnums.eApplicationMode.CAD:
+                    case CommonEnums.EApplicationMode.CAD:
                         Method0();
                         break;
-                    case CommonEnums.eApplicationMode.CAM:
-                    case CommonEnums.eApplicationMode.PipeCam:
+                    case CommonEnums.EApplicationMode.CAM:
+                    case CommonEnums.EApplicationMode.PipeCam:
                         Method2();
                         break;
-                    case CommonEnums.eApplicationMode.PipeCad:
+                    case CommonEnums.EApplicationMode.PipeCad:
                         break;
                     default:
                         break;

@@ -45,7 +45,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         }
 
         [field: CompilerGenerated]
-        public CommonEnums.eApplicationMode ApplicationMode
+        public CommonEnums.EApplicationMode ApplicationMode
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -80,12 +80,12 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
         }
 
-        public ExportCamReportCommand(CommonEnums.eApplicationMode eApplicationMode1)
+        public ExportCamReportCommand(CommonEnums.EApplicationMode eApplicationMode1)
         {
             ApplicationMode = eApplicationMode1;
         }
 
-        public ExportCamReportCommand(CommonEnums.eApplicationMode eApplicationMode1, bool bool5)
+        public ExportCamReportCommand(CommonEnums.EApplicationMode eApplicationMode1, bool bool5)
         {
             ExportToExcel = bool5;
             ApplicationMode = eApplicationMode1;

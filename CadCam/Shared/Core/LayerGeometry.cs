@@ -9,7 +9,7 @@ using System.Linq;
 using Avalonia;
 using Avalonia.Media;
 using netDxf;
-using OperationMode = SteelsCAM.CadCam.Shared.Core.CommonEnums.eOperationMode;
+using OperationMode = SteelsCAM.CadCam.Shared.Core.CommonEnums.EOperationMode;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
@@ -120,7 +120,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             {
                 OperationMode mode = groupMode ?? item.OperationMode.Mode;
                 GeometryGroup? group = paths.GetGroup(mode);
-                bool point = item.ObjectType == CommonEnums.eShape.Point;
+                bool point = item.ObjectType == CommonEnums.EShape.Point;
                 if (group == null && !point)
                 {
                     return;
@@ -301,7 +301,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             GeometryGroup? splines = null;
             foreach (IDrawObject item in layerToDraw.SelectedObjects)
             {
-                if (simplifySplines && item.ObjectType == CommonEnums.eShape.Spline
+                if (simplifySplines && item.ObjectType == CommonEnums.EShape.Spline
                     && geometries.TryGetValue(item, out Geometry? geometry) && geometry != null)
                 {
                     splines ??= new GeometryGroup();

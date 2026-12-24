@@ -42,7 +42,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             DrawTracking(canvas, color => Display.DrawTrackingPath(target, CanvasContour.CreateGeometry(this), color));
         }
 
-        private void DrawTracking(ICanvas canvas, Action<CommonEnums.eDrawingColorType> draw)
+        private void DrawTracking(ICanvas canvas, Action<CommonEnums.EDrawingColorType> draw)
         {
             if (ShapeParam.HasEmptyPoint)
             {
@@ -151,27 +151,27 @@ namespace SteelsCAM.CadCam.Shared.Core
             return trackLineTool2;
         }
 
-        private void DrawTemporaryTracking(CadCanvas? cadCanvas, Action<CommonEnums.eDrawingColorType> draw)
+        private void DrawTemporaryTracking(CadCanvas? cadCanvas, Action<CommonEnums.EDrawingColorType> draw)
         {
             SetMouseHover(isTrue: false);
             if (Method6(cadCanvas))
             {
                 SetMouseHover(isTrue: true);
-                draw(CommonEnums.eDrawingColorType.TrackLineColor);
+                draw(CommonEnums.EDrawingColorType.TrackLineColor);
                 Method9(cadCanvas);
             }
         }
 
-        private void DrawCrossHair(CadCanvas? cadCanvas, Action<CommonEnums.eDrawingColorType> draw)
+        private void DrawCrossHair(CadCanvas? cadCanvas, Action<CommonEnums.EDrawingColorType> draw)
         {
             if (Method7(cadCanvas))
             {
                 TemporaryTrackSnapPointHelper.UpdateCrosshairLine(cadCanvas.ViewPort, this, cadCanvas.MousePoint, extendBothDirections: true);
-                draw(CommonEnums.eDrawingColorType.CrossHairLinesColor);
+                draw(CommonEnums.EDrawingColorType.CrossHairLinesColor);
             }
         }
 
-        private void DrawExtension(CadCanvas? cadCanvas, Action<CommonEnums.eDrawingColorType> draw)
+        private void DrawExtension(CadCanvas? cadCanvas, Action<CommonEnums.EDrawingColorType> draw)
         {
             SetMouseHover(isTrue: false);
             if (!Method8(cadCanvas))
@@ -205,7 +205,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
             LineParam.EndPoint = empty;
             SetMouseHover(isTrue: true);
-            draw(CommonEnums.eDrawingColorType.TrackLineColor);
+            draw(CommonEnums.EDrawingColorType.TrackLineColor);
             string uIMessage = CommonFunction.GetUIMessage(CommonEnums.SnapPointType.ExtensionSnapPoint.ToString());
             cadCanvas.ShowTrackingObjectDetails(double_, num, uIMessage);
         }

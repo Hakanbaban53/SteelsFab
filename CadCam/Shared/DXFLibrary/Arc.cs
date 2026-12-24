@@ -81,7 +81,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         }
 
         public Arc(double double8, double double9, double double10, double double11, double double12, string string3, short short1, string? string4 = "")
-            : base(CommonEnums.eDXFSections.ARC.ToString(), string3)
+            : base(CommonEnums.EDXFSections.ARC.ToString(), string3)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             AddReplace(10, double8);

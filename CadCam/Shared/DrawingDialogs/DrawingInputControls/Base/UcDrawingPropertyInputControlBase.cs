@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 {
     internal class UcDrawingPropertyInputControlBase : UserControl, INotifyPropertyChanged
     {
-        public CommonEnums.eShape ShapeType { get; set; }
+        public CommonEnums.EShape ShapeType { get; set; }
         public object? InputParameter { get; }
 
         public UcDrawingPropertyInputControlBase()

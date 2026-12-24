@@ -52,7 +52,7 @@ namespace SteelsCAM.Simulator
 
             Motions = new DrawingMotion[Job.Contours.Count][];
             OpenContours = new bool[Job.Contours.Count];
-            Operations = new CommonEnums.eOperationMode[Job.Contours.Count];
+            Operations = new CommonEnums.EOperationMode[Job.Contours.Count];
             playback = new PlaybackContour[Job.Contours.Count];
             double previousFeed = -1;
             for (int i = 0; i < Job.Contours.Count; i++)
@@ -60,14 +60,14 @@ namespace SteelsCAM.Simulator
                 EssiSimulationContour contour = Job.Contours[i];
                 OpenContours[i] = !contour.IsMarking && !IsClosed(contour.Moves);
                 bool lastOpenLinearContour = i == Job.Contours.Count - 1 && contour.Moves.All(move => !move.Center.HasValue);
-                CommonEnums.eOperationMode operation = contour.IsMarking ? CommonEnums.eOperationMode.Marking
-                    : OpenContours[i] && !lastOpenLinearContour ? CommonEnums.eOperationMode.OpenShape
-                    : CommonEnums.eOperationMode.Cutting;
+                CommonEnums.EOperationMode operation = contour.IsMarking ? CommonEnums.EOperationMode.Marking
+                    : OpenContours[i] && !lastOpenLinearContour ? CommonEnums.EOperationMode.OpenShape
+                    : CommonEnums.EOperationMode.Cutting;
                 operation = contour.ProgramMotion switch
                 {
-                    ProgramMotionKind.Rapid => CommonEnums.eOperationMode.CommoncutIgnore,
-                    ProgramMotionKind.Feed => CommonEnums.eOperationMode.Loop,
-                    ProgramMotionKind.Cut => CommonEnums.eOperationMode.Cutting,
+                    ProgramMotionKind.Rapid => CommonEnums.EOperationMode.CommoncutIgnore,
+                    ProgramMotionKind.Feed => CommonEnums.EOperationMode.Loop,
+                    ProgramMotionKind.Cut => CommonEnums.EOperationMode.Cutting,
                     ProgramMotionKind.Mark or null => operation,
                     _ => operation
                 };
@@ -95,7 +95,7 @@ namespace SteelsCAM.Simulator
         internal EssiSimulationJob Job { get; }
         internal DrawingMotion[][] Motions { get; }
         internal bool[] OpenContours { get; }
-        internal CommonEnums.eOperationMode[] Operations { get; }
+        internal CommonEnums.EOperationMode[] Operations { get; }
         internal UnitPoint Home { get; }
 
         internal string? ProgramContourTitle(int contour)
@@ -130,11 +130,11 @@ namespace SteelsCAM.Simulator
                 TimeSpan.FromSeconds(1.2), TimeSpan.FromSeconds(1.2)));
         }
 
-        private IEnumerable<DrawingMotion> ExpandMoves(EssiSimulationContour contour, CommonEnums.eOperationMode operation)
+        private IEnumerable<DrawingMotion> ExpandMoves(EssiSimulationContour contour, CommonEnums.EOperationMode operation)
         {
             foreach (EssiSimulationMove move in contour.Moves)
             {
-                CommonEnums.eOperationMode mode = move.FeedOverride.HasValue ? CommonEnums.eOperationMode.CommoncutIgnore : operation;
+                CommonEnums.EOperationMode mode = move.FeedOverride.HasValue ? CommonEnums.EOperationMode.CommoncutIgnore : operation;
                 if (Math.Abs(move.Sweep) > Math.PI + 1e-8)
                 {
                     yield return new DrawingMotion(move, 0, .5, plotOffset, mode);
@@ -227,14 +227,14 @@ namespace SteelsCAM.Simulator
     }
 
     internal readonly struct DrawingMotion(EssiSimulationMove move, double from, double to, UnitPoint offset,
-        CommonEnums.eOperationMode operation)
+        CommonEnums.EOperationMode operation)
     {
         internal EssiSimulationMove Move => move;
-        internal CommonEnums.eOperationMode Operation => operation;
+        internal CommonEnums.EOperationMode Operation => operation;
         internal int Line => move.Line;
         internal double Length => move.Length * (to - from);
         internal bool IsLine => !move.Center.HasValue;
-        internal bool IsCutting => operation is CommonEnums.eOperationMode.Cutting or CommonEnums.eOperationMode.OpenShape;
+        internal bool IsCutting => operation is CommonEnums.EOperationMode.Cutting or CommonEnums.EOperationMode.OpenShape;
         internal UnitPoint PointAt(double progress)
         {
             return move.At(from + ((to - from) * progress)) + offset;

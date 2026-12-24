@@ -14,8 +14,8 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             AddReplace(2, string2);
-            data_0 = new DxfGroup(0, CommonEnums.eDXFSections.TABLE.ToString());
-            data_1 = new DxfGroup(0, CommonEnums.eDXFSections.ENDTAB.ToString());
+            data_0 = new DxfGroup(0, CommonEnums.EDXFSections.TABLE.ToString());
+            data_1 = new DxfGroup(0, CommonEnums.EDXFSections.ENDTAB.ToString());
         }
 
         public void AddTableEntry(TableEntry tableEntry0)
@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             while (true)
             {
                 ArgumentNullException.ThrowIfNull(reader0);
-                if (!(reader0.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.NAME2, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture)))
+                if (!(reader0.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.NAME2, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture)))
                 {
                     if (reader0.ReadCurrentLine() == "70")
                     {
@@ -40,14 +40,14 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                     else if (reader0.IsStartElement())
                     {
                         reader0.IncreaseCurrentLineNumberBy1();
-                        if (reader0.IsSectionByCurrentLine(CommonEnums.eDXFSections.LAYER))
+                        if (reader0.IsSectionByCurrentLine(CommonEnums.EDXFSections.LAYER))
                         {
                             _ = Smethod1(reader0);
                             tableEntry = new TableEntry(reader0.ReadCurrentLine());
                         }
                         else
                         {
-                            if (reader0.IsSectionByCurrentLine(CommonEnums.eDXFSections.STYLE))
+                            if (reader0.IsSectionByCurrentLine(CommonEnums.EDXFSections.STYLE))
                             {
                                 (table ?? throw InvalidTable(reader0)).AddTableEntry(Smethod0(reader0));
                                 break;
@@ -56,7 +56,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                             {
                                 (table ?? throw InvalidTable(reader0)).AddTableEntry(tableEntry);
                             }
-                            if (reader0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDTAB))
+                            if (reader0.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDTAB))
                             {
                                 break;
                             }
@@ -64,7 +64,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                     }
                     else
                     {
-                        if (reader0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDTAB))
+                        if (reader0.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDTAB))
                         {
                             break;
                         }
@@ -75,17 +75,17 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                 {
                     reader0.IncreaseCurrentLineNumberBy1();
                     table = new Table(reader0.ReadCurrentLine());
-                    if (reader0.IsSectionByCurrentLine(CommonEnums.eDXFSections.LAYER))
+                    if (reader0.IsSectionByCurrentLine(CommonEnums.EDXFSections.LAYER))
                     {
                         return ReadEntries(table, reader0, "LAYER", Layer.ReadLayer);
                     }
 
-                    if (reader0.IsSectionByCurrentLine(CommonEnums.eDXFSections.LTYPE))
+                    if (reader0.IsSectionByCurrentLine(CommonEnums.EDXFSections.LTYPE))
                     {
                         return ReadEntries(table, reader0, "LTYPE", LineType.ReadLineType);
                     }
                 }
-                if (reader0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDTAB))
+                if (reader0.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDTAB))
                 {
                     break;
                 }
@@ -109,7 +109,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                 if (reader.IsStartElement())
                 {
                     reader.IncreaseCurrentLineNumberBy1();
-                    if (reader.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDTAB))
+                    if (reader.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDTAB))
                     {
                         return table;
                     }
@@ -140,16 +140,16 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             double result3 = 0.0;
             while (true)
             {
-                if (reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.STYLE))
+                if (reader_0.IsSectionByCurrentLine(CommonEnums.EDXFSections.STYLE))
                 {
                     reader_0.IncreaseCurrentLineNumberBy1();
                 }
-                if (reader_0.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.NAME2, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture))
+                if (reader_0.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.NAME2, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture))
                 {
                     reader_0.IncreaseCurrentLineNumberBy1();
                     string_ = reader_0.ReadCurrentLine();
                 }
-                else if (reader_0.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.STYLEFONTFILE, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture))
+                else if (reader_0.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.STYLEFONTFILE, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture))
                 {
                     reader_0.IncreaseCurrentLineNumberBy1();
                     string_2 = reader_0.ReadCurrentLine();
@@ -194,9 +194,9 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                         bool_2 = true;
                     }
                 }
-                else if (!(reader_0.ReadCurrentLine() == "42") && !(reader_0.ReadCurrentLine() == "70") && !(reader_0.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.SUBCLASSMARKER100, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture)))
+                else if (!(reader_0.ReadCurrentLine() == "42") && !(reader_0.ReadCurrentLine() == "70") && !(reader_0.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.SUBCLASSMARKER100, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture)))
                 {
-                    if (reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDTAB))
+                    if (reader_0.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDTAB))
                     {
                         break;
                     }
@@ -217,9 +217,9 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             short short_ = 0;
             while (true)
             {
-                if (!reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.LAYER))
+                if (!reader_0.IsSectionByCurrentLine(CommonEnums.EDXFSections.LAYER))
                 {
-                    if (reader_0.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.NAME2, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture))
+                    if (reader_0.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.NAME2, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture))
                     {
                         reader_0.IncreaseCurrentLineNumberBy1();
                         string_2 = reader_0.ReadCurrentLine();
@@ -229,7 +229,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                         reader_0.IncreaseCurrentLineNumberBy1();
                         _ = Convert.ToInt16(reader_0.ReadCurrentLine(), CultureInfo.InvariantCulture);
                     }
-                    else if (reader_0.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.COLOR62, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture))
+                    else if (reader_0.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.COLOR62, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture))
                     {
                         reader_0.IncreaseCurrentLineNumberBy1();
                         short_ = Convert.ToInt16(reader_0.ReadCurrentLine(), CultureInfo.InvariantCulture);
@@ -239,7 +239,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                         reader_0.IncreaseCurrentLineNumberBy1();
                         string_ = reader_0.ReadCurrentLine();
                     }
-                    else if (reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDTAB))
+                    else if (reader_0.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDTAB))
                     {
                         break;
                     }

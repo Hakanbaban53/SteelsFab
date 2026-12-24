@@ -15,14 +15,14 @@ namespace SteelsCAM.CadCam.Shared.Core
         [CompilerGenerated]
         private UnitPoint unitPoint_1;
 
-        private UnitPoint _CurrentOriginPoint
+        private UnitPoint CurrentOriginPointState
         {
             [CompilerGenerated]
             get => unitPoint_0; [CompilerGenerated]
             set => unitPoint_0 = value;
         }
 
-        private UnitPoint _NewOriginPoint
+        private UnitPoint NewOriginPointState
         {
             [CompilerGenerated]
             get => unitPoint_1; [CompilerGenerated]
@@ -39,20 +39,20 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public UnitPoint CurrentOriginPoint
         {
-            get => _CurrentOriginPoint;
+            get => CurrentOriginPointState;
             set
             {
-                _CurrentOriginPoint = value;
+                CurrentOriginPointState = value;
                 OnPropertyChanged("CurrentOriginPoint");
             }
         }
 
         public UnitPoint NewOriginPoint
         {
-            get => _NewOriginPoint;
+            get => NewOriginPointState;
             set
             {
-                _NewOriginPoint = value;
+                NewOriginPointState = value;
                 OnPropertyChanged("NewOriginPoint");
             }
         }

@@ -153,14 +153,14 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public List<CloseShapeTool>? GetCloseShapes(double double1, bool bool0, bool bool1, IReadOnlyList<IDrawObject> list1)
         {
-            List<IDrawObject> ienumerable_ = list1.ExcludeDrawingObjects(CommonEnums.eShape.Dimension, CommonEnums.eShape.Insert, CommonEnums.eShape.MText);
+            List<IDrawObject> ienumerable_ = list1.ExcludeDrawingObjects(CommonEnums.EShape.Dimension, CommonEnums.EShape.Insert, CommonEnums.EShape.MText);
             if (!bool0)
             {
-                ienumerable_ = bool1 ? list1.ExcludeDrawingObjects(CommonEnums.eOperationMode.Marking) : list1.ExcludeDrawingObjects(CommonEnums.eOperationMode.Marking, CommonEnums.eOperationMode.OpenShape);
+                ienumerable_ = bool1 ? list1.ExcludeDrawingObjects(CommonEnums.EOperationMode.Marking) : list1.ExcludeDrawingObjects(CommonEnums.EOperationMode.Marking, CommonEnums.EOperationMode.OpenShape);
             }
             else if (!bool1)
             {
-                ienumerable_ = list1.ExcludeDrawingObjects(CommonEnums.eOperationMode.OpenShape);
+                ienumerable_ = list1.ExcludeDrawingObjects(CommonEnums.EOperationMode.OpenShape);
             }
             if (ienumerable_.IsNullOrEmpty())
             {

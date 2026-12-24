@@ -82,7 +82,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                 : !closeShapeTool0.IsPointOnOrInside(arcParameter.ArcCenter) ? arcParameter : arcParameter2;
         }
 
-        public static CurveParameter OffsetCurve(CurveParameter curveParameter0, double double0, bool bool0, CommonEnums.eArc3PDirection eArc3PDirection0)
+        public static CurveParameter OffsetCurve(CurveParameter curveParameter0, double double0, bool bool0, CommonEnums.EArc3PDirection eArc3PDirection0)
         {
             ArgumentNullException.ThrowIfNull(curveParameter0);
             CurveParameter curveParameter = new(curveParameter0.CenterPoint, curveParameter0.Radius, curveParameter0.StartAngle, curveParameter0.EndAngle)

@@ -24,7 +24,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public override bool IsCloseShape => false;
 
-        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Insert;
+        public override CommonEnums.EShape ObjectType => CommonEnums.EShape.Insert;
 
         public override int MaxDrawingPoints => 1;
 
@@ -63,9 +63,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             return insert;
         }
 
-        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        public override CommonEnums.EDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            return CommonEnums.eDrawObjectMouseDown.DoneRepeatNew;
+            return CommonEnums.EDrawObjectMouseDown.DoneRepeatNew;
         }
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle? strokeStyle, float strokeWidth)
@@ -123,7 +123,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             {
                 _ = block.AddChild(insertObject.GetDXFEntity());
             }
-            block.data_1 = new DXFLibrary.DxfGroup(0, CommonEnums.eDXFSections.ENDBLK);
+            block.data_1 = new DXFLibrary.DxfGroup(0, CommonEnums.EDXFSections.ENDBLK);
             return block;
         }
 
@@ -161,7 +161,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             return GetPolylinePoints(isAllPoints: false);
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
         {
             UnitPoint nearest = UnitPoint.Empty;
             double nearestDistance = double.PositiveInfinity;

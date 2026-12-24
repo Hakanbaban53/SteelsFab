@@ -80,7 +80,7 @@ namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
             System.ArgumentNullException.ThrowIfNull(shapesToUpdate);
             foreach (IDrawObject item in shapesToUpdate)
             {
-                if (item.ObjectType == CommonEnums.eShape.Circle)
+                if (item.ObjectType == CommonEnums.EShape.Circle)
                 {
                     CircleParameter circleParameter = (CircleParameter)item.ShapeParam;
                     double double_ = ParameterHelper.IsValidValue(Xs) ? Xs : circleParameter.CenterPoint.XWhole;

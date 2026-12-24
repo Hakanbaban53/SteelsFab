@@ -155,7 +155,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             bool bool_ = false;
             foreach (IDrawObject drawingObject in closeShapeTool_1.CloseShapeParam.DrawingObjects)
             {
-                if (drawingObject.ObjectType != CommonEnums.eShape.Circle && drawingObject.PointInObject(wpfcommonCanvas_0, unitPoint_1))
+                if (drawingObject.ObjectType != CommonEnums.EShape.Circle && drawingObject.PointInObject(wpfcommonCanvas_0, unitPoint_1))
                 {
                     Method5(drawingObject, unitPoint_1, ref unitPoint_2, ref unitPoint_3, ref bool_);
                     if (FirstObject == null)
@@ -193,7 +193,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         {
             switch (idrawObject_0)
             {
-                case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
+                case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
                     {
                         CurveTool curveTool = curve;
                         double num = PointHelper.Distance(curveTool.CurveParam.StartPoint, unitPoint_1);
@@ -212,7 +212,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         }
                         break;
                     }
-                case { ObjectType: CommonEnums.eShape.Line }:
+                case { ObjectType: CommonEnums.EShape.Line }:
                     {
                         LineTool lineTool = (LineTool)idrawObject_0;
                         double num = PointHelper.Distance(lineTool.LineParam.StartPoint, unitPoint_1);
@@ -231,7 +231,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         }
                         break;
                     }
-                case ArcTool arc when arc.ObjectType == CommonEnums.eShape.Arc:
+                case ArcTool arc when arc.ObjectType == CommonEnums.EShape.Arc:
                     {
                         ArcTool arcTool = arc;
                         double num = PointHelper.Distance(arcTool.ArcParam.StartPoint, unitPoint_1);

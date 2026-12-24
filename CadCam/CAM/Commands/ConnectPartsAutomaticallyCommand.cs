@@ -162,7 +162,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     CAMShapeTool cAMShapeTool3 = list_2[i];
                     UnitPoint centerOfGravityPoint2 = cAMShapeTool3.CenterOfGravityPoint;
-                    IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(centerOfGravityPoint, centerOfGravityPoint2));
+                    IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(centerOfGravityPoint, centerOfGravityPoint2));
                     RectangleF boundingRect = drawObject.GetBoundingRect();
                     if (boundingRect.Width == 0.0)
                     {
@@ -498,7 +498,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             List<IDrawObject> orderedFirstEdges = OrderByNearestConnection(firstEdges, secondEdges, projectionLength);
             foreach (IDrawObject firstEdge in orderedFirstEdges)
             {
-                if (firstEdge.OperationMode.Mode != CommonEnums.eOperationMode.Cutting)
+                if (firstEdge.OperationMode.Mode != CommonEnums.EOperationMode.Cutting)
                 {
                     continue;
                 }
@@ -506,7 +506,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 secondEdges = [.. secondEdges.OrderBy(edge => GetConnectionDistance(firstEdge, edge, projectionLength))];
                 foreach (IDrawObject secondEdge in secondEdges)
                 {
-                    if (secondEdge.OperationMode.Mode == CommonEnums.eOperationMode.Cutting &&
+                    if (secondEdge.OperationMode.Mode == CommonEnums.EOperationMode.Cutting &&
                         FindConnectionPoints(firstEdge, secondEdge, projectionLength) is (var from, var to) &&
                         TryCreateConnection(canvas, firstShape, secondShape, firstEdge, secondEdge, from, to, group) is { } result)
                     {
@@ -614,13 +614,13 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 CollisionStatus collision = edge switch
                 {
-                    { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter fixedLine } =>
+                    { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter fixedLine } =>
                         ShapeIntersectionHelperExtended.LineLineIntersection(fixedLine, line, CommonConstants.LineIntersectionTestTolerance),
-                    { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter curve } =>
+                    { ObjectType: CommonEnums.EShape.Curve, ShapeParam: CurveParameter curve } =>
                         ShapeIntersectionHelperExtended.LineCurveIntersection(line, curve, CommonConstants.IntersectionTestTolerance),
-                    { ObjectType: CommonEnums.eShape.Circle, ShapeParam: CircleParameter circle } =>
+                    { ObjectType: CommonEnums.EShape.Circle, ShapeParam: CircleParameter circle } =>
                         ShapeIntersectionHelperExtended.LineCircleIntersection(line, circle, CommonConstants.IntersectionTestTolerance),
-                    { ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter arc } =>
+                    { ObjectType: CommonEnums.EShape.Arc, ShapeParam: ArcParameter arc } =>
                         ShapeIntersectionHelperExtended.LineCurveIntersection(line, arc.GetCurveParameter(), CommonConstants.IntersectionTestTolerance),
                     PolyLineTool polyline => IntersectSegments(polyline.PolyLineParam.PolylinePoints, line),
                     _ => IntersectSegments(edge.GetPolylinePoints(isAllPoints: true), line)

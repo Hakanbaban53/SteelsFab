@@ -64,7 +64,7 @@ namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
             }
             foreach (IDrawObject item in shapesToUpdate)
             {
-                if (item.ObjectType == CommonEnums.eShape.Spline && item.ShapeParam is SplineParameter splineParameter)
+                if (item.ObjectType == CommonEnums.EShape.Spline && item.ShapeParam is SplineParameter splineParameter)
                 {
                     splineParameter.Points = SplineInputParamActual.Points;
                     item.ShapeParam = splineParameter;

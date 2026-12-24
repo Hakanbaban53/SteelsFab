@@ -34,48 +34,48 @@ namespace SteelsCAM.CadCam.Shared.Core
                     UnitPoint[] points = segment.Points;
                     IShapeParameter parameters = segment.Kind switch
                     {
-                        CommonEnums.eShape.Line => new LineParameter(points[0], points[1]),
-                        CommonEnums.eShape.Circle => new CircleParameter(points[0], segment.Radius),
-                        CommonEnums.eShape.Arc => new ArcParameter(points[0], segment.Radius, segment.StartAngle, segment.EndAngle),
-                        CommonEnums.eShape.Arc3 => new Arc3Parameter(CommonEnums.eArc3Type.kArc3P132, points[0], points[1], points[2]),
-                        CommonEnums.eShape.Rectangle => new RectangleParameter(points[0], points[2]),
-                        CommonEnums.eShape.PolyLine => new PolyLineParameter(points.ToList()),
-                        CommonEnums.eShape.Ellipse
-                            or CommonEnums.eShape.Polygon
-                            or CommonEnums.eShape.Text
-                            or CommonEnums.eShape.ClosedShape
-                            or CommonEnums.eShape.LeadInLeadOut
-                            or CommonEnums.eShape.CAMShape
-                            or CommonEnums.eShape.CuttingTool
-                            or CommonEnums.eShape.Arc2
-                            or CommonEnums.eShape.BezierCurve
-                            or CommonEnums.eShape.PolyBezierCurve
-                            or CommonEnums.eShape.Remnant
-                            or CommonEnums.eShape.Curve
-                            or CommonEnums.eShape.Dimension
-                            or CommonEnums.eShape.Insert
-                            or CommonEnums.eShape.Spline
-                            or CommonEnums.eShape.MText
-                            or CommonEnums.eShape.RectangleUsingHeightWidth
-                            or CommonEnums.eShape.RectangleUsingStartPointEndPoint
-                            or CommonEnums.eShape.LineUsingInputDialog
-                            or CommonEnums.eShape.CircleUsingInputDialog
-                            or CommonEnums.eShape.PolygonUsingInputDialog
-                            or CommonEnums.eShape.EllipseUsingInputDialog
-                            or CommonEnums.eShape.ErrorTool
-                            or CommonEnums.eShape.Point
-                            or CommonEnums.eShape.Oval
-                            or CommonEnums.eShape.RadiusSlot
-                            or CommonEnums.eShape.CommonCutGuide
-                            or CommonEnums.eShape.CommonCutLeadGuide
-                            or CommonEnums.eShape.CommonCutLeadDirectionGuide
-                            or CommonEnums.eShape.JoinTool
-                            or CommonEnums.eShape.Square
-                            or CommonEnums.eShape.EquilateralTriangle
-                            or CommonEnums.eShape.Triangle
-                            or CommonEnums.eShape.IrregularShape
-                            or CommonEnums.eShape.Image
-                            or CommonEnums.eShape.TextMark => throw new InvalidDataException("Unexpected standard part geometry."),
+                        CommonEnums.EShape.Line => new LineParameter(points[0], points[1]),
+                        CommonEnums.EShape.Circle => new CircleParameter(points[0], segment.Radius),
+                        CommonEnums.EShape.Arc => new ArcParameter(points[0], segment.Radius, segment.StartAngle, segment.EndAngle),
+                        CommonEnums.EShape.Arc3 => new Arc3Parameter(CommonEnums.EArc3Type.kArc3P132, points[0], points[1], points[2]),
+                        CommonEnums.EShape.Rectangle => new RectangleParameter(points[0], points[2]),
+                        CommonEnums.EShape.PolyLine => new PolyLineParameter(points.ToList()),
+                        CommonEnums.EShape.Ellipse
+                            or CommonEnums.EShape.Polygon
+                            or CommonEnums.EShape.Text
+                            or CommonEnums.EShape.ClosedShape
+                            or CommonEnums.EShape.LeadInLeadOut
+                            or CommonEnums.EShape.CAMShape
+                            or CommonEnums.EShape.CuttingTool
+                            or CommonEnums.EShape.Arc2
+                            or CommonEnums.EShape.BezierCurve
+                            or CommonEnums.EShape.PolyBezierCurve
+                            or CommonEnums.EShape.Remnant
+                            or CommonEnums.EShape.Curve
+                            or CommonEnums.EShape.Dimension
+                            or CommonEnums.EShape.Insert
+                            or CommonEnums.EShape.Spline
+                            or CommonEnums.EShape.MText
+                            or CommonEnums.EShape.RectangleUsingHeightWidth
+                            or CommonEnums.EShape.RectangleUsingStartPointEndPoint
+                            or CommonEnums.EShape.LineUsingInputDialog
+                            or CommonEnums.EShape.CircleUsingInputDialog
+                            or CommonEnums.EShape.PolygonUsingInputDialog
+                            or CommonEnums.EShape.EllipseUsingInputDialog
+                            or CommonEnums.EShape.ErrorTool
+                            or CommonEnums.EShape.Point
+                            or CommonEnums.EShape.Oval
+                            or CommonEnums.EShape.RadiusSlot
+                            or CommonEnums.EShape.CommonCutGuide
+                            or CommonEnums.EShape.CommonCutLeadGuide
+                            or CommonEnums.EShape.CommonCutLeadDirectionGuide
+                            or CommonEnums.EShape.JoinTool
+                            or CommonEnums.EShape.Square
+                            or CommonEnums.EShape.EquilateralTriangle
+                            or CommonEnums.EShape.Triangle
+                            or CommonEnums.EShape.IrregularShape
+                            or CommonEnums.EShape.Image
+                            or CommonEnums.EShape.TextMark => throw new InvalidDataException("Unexpected standard part geometry."),
                         _ => throw new InvalidDataException("Unexpected standard part geometry.")
                     };
                     return ShapeFactory.CreateShape(segment.Kind, parameters);

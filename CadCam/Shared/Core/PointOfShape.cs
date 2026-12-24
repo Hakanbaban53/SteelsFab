@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             set => drawObject = value;
         }
 
-        public CommonEnums.eShapePoints WhichPoint { get; set; }
+        public CommonEnums.EShapePoints WhichPoint { get; set; }
 
         [field: CompilerGenerated]
         public int Id

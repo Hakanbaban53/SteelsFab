@@ -129,7 +129,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         public override void Cancel()
         {
-            if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3 && CurrentCanvas.NewDrawingObject != null && CurrentCanvas.NewDrawingObject.ObjectType == CommonEnums.eShape.Dimension)
+            if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3 && CurrentCanvas.NewDrawingObject != null && CurrentCanvas.NewDrawingObject.ObjectType == CommonEnums.EShape.Dimension)
             {
                 IDrawObject? drawObject = CurrentCanvas.DataModel.BackgroundLayer.Objects.FirstOrDefault(idrawObject_0 => idrawObject_0.Id == CurrentCanvas.NewDrawingObject.Id);
                 if (drawObject != null)
@@ -323,7 +323,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                                 IDrawObject? drawObject = Method_1(unitPoint);
                                 if (drawObject != null)
                                 {
-                                    if (drawObject.ObjectType is not CommonEnums.eShape.Arc and not CommonEnums.eShape.Curve and not CommonEnums.eShape.Circle)
+                                    if (drawObject.ObjectType is not CommonEnums.EShape.Arc and not CommonEnums.EShape.Curve and not CommonEnums.EShape.Circle)
                                     {
                                         _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("SPECIFY_CURVED_OBJECT"), CommonFunction.GetUIMessage("DIAMETER_DIMENSION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
                                         break;
@@ -389,7 +389,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 case CommandEnums.CommandStatusExtended.Step3:
                     IsDimensionCommandCompleted = true;
                     CurrentCanvas.NewDrawingObject = null;
-                    CurrentCanvas.DataModel.BackgroundLayer.Objects.Where(idrawObject_0 => idrawObject_0.ObjectType != CommonEnums.eShape.ErrorTool).ToList().ForEach(CurrentCanvas.DataModel.BackgroundLayer.DeleteObject);
+                    CurrentCanvas.DataModel.BackgroundLayer.Objects.Where(idrawObject_0 => idrawObject_0.ObjectType != CommonEnums.EShape.ErrorTool).ToList().ForEach(CurrentCanvas.DataModel.BackgroundLayer.DeleteObject);
                     Method2(unitPoint);
                     CurrentCanvas.NewDrawingObject = null;
                     CommandParam = new DimensionParameter();
@@ -532,7 +532,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 dimensionParameter.AssociatedIDrawObjects.Add(string_1);
             }
             dimensionParameter.AssociatedIDrawObjects = [.. dimensionParameter.AssociatedIDrawObjects.Distinct()];
-            return ShapeFactory.CreateShape(CommonEnums.eShape.Dimension, dimensionParameter);
+            return ShapeFactory.CreateShape(CommonEnums.EShape.Dimension, dimensionParameter);
         }
 
         private IDrawObject? Method4(UnitPoint unitPoint_1)
@@ -551,7 +551,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 dimensionParameter.AssociatedIDrawObjects.Add(string_1);
             }
             dimensionParameter.AssociatedIDrawObjects = [.. dimensionParameter.AssociatedIDrawObjects.Distinct()];
-            return ShapeFactory.CreateShape(CommonEnums.eShape.Dimension, dimensionParameter);
+            return ShapeFactory.CreateShape(CommonEnums.EShape.Dimension, dimensionParameter);
         }
     }
 }

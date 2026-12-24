@@ -1,3 +1,4 @@
+using SteelsCAM.CadCam.Errors;
 using SteelsCAM.CadCam.CAD.Canvases;
 using SteelsCAM.CadCam.CAM.Bevel;
 using SteelsCAM.CadCam.CAM.Canvases;
@@ -5,7 +6,6 @@ using SteelsCAM.CadCam.CAM.DrawingDialogs;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Shared.DrawingDialogs;
 using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
-using SteelsCAM.CadCam.Shared.ExceptionHandling;
 using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using SteelsCAM.CadCam.Shared.Rendering;
 using SteelsCAM.CadCam.Shared.ShapeHelpers;
@@ -45,9 +45,9 @@ namespace SteelsCAM.CadCam.Shared.Canvases
 
         public delegate void MouseLeftButtonUpCallBackDelegate();
 
-        public delegate void DelegateSetDrawingInputControl(CommonEnums.eShape eShape0, CommonEnums.eCommandType eCommandType0, CommandEnums.CommandStatusExtended commandStatusExtended0);
+        public delegate void DelegateSetDrawingInputControl(CommonEnums.EShape eShape0, CommonEnums.ECommandType eCommandType0, CommandEnums.CommandStatusExtended commandStatusExtended0);
 
-        public delegate void DelegateSetOtherInputControl(CommonEnums.eCommandType eCommandType0, CommandEnums.CommandStatusExtended commandStatusExtended0);
+        public delegate void DelegateSetOtherInputControl(CommonEnums.ECommandType eCommandType0, CommandEnums.CommandStatusExtended commandStatusExtended0);
 
         public delegate UcDrawingInputControlBase? DelegateGetDrawingInputControl();
 
@@ -92,7 +92,7 @@ namespace SteelsCAM.CadCam.Shared.Canvases
         private bool bool_4 = true;
         private DateTime lastMouseMoveErrorUtc;
 
-        protected CommonEnums.eCommandType MCommandType { get; set; }
+        protected CommonEnums.ECommandType MCommandType { get; set; }
 
         protected PointF MMouseDownPoint;
 
@@ -101,7 +101,7 @@ namespace SteelsCAM.CadCam.Shared.Canvases
         protected IDrawObject? currentBevelCamShape;
 
 
-        public CommonEnums.eShape MCurrentShape { get; set; }
+        public CommonEnums.EShape MCurrentShape { get; set; }
 
         public CanvasCommandHelper MCommandHelper { get; set; }
 
@@ -143,9 +143,9 @@ namespace SteelsCAM.CadCam.Shared.Canvases
 
         public DrawingCanvasControl? DirectXCanvas { get; set; }
 
-        public CommonEnums.eApplicationMode CurrentApplicationMode { get; set; }
+        public CommonEnums.EApplicationMode CurrentApplicationMode { get; set; }
 
-        public CommonEnums.eCommandType ActiveCommandType => MCommandType;
+        public CommonEnums.ECommandType ActiveCommandType => MCommandType;
 
         public BevelCuttingSequence? CuttingSequence { get; set; }
 
@@ -227,7 +227,7 @@ namespace SteelsCAM.CadCam.Shared.Canvases
             get => currentBevelCamShape; set => currentBevelCamShape = value;
         }
 
-        public CommonEnums.eShape CurrentShape
+        public CommonEnums.EShape CurrentShape
         {
             get => MCurrentShape; set => MCurrentShape = value;
         }
@@ -254,7 +254,7 @@ namespace SteelsCAM.CadCam.Shared.Canvases
         }
 
         [field: CompilerGenerated]
-        public CommonEnums.eOperationStatus CurrentOperationStatus
+        public CommonEnums.EOperationStatus CurrentOperationStatus
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -276,7 +276,7 @@ namespace SteelsCAM.CadCam.Shared.Canvases
             return previous;
         }
 
-        public CommonEnums.eCommandType CommandType => MCommandType;
+        public CommonEnums.ECommandType CommandType => MCommandType;
 
         public object? Other1
         {
@@ -487,7 +487,7 @@ namespace SteelsCAM.CadCam.Shared.Canvases
                 }
                 if (CurrentCommand is not CommonCutBySelectionCommand)
                 {
-                    GuideTool.RemoveGuideFromCanvas(this, CommonEnums.eShape.CommonCutGuide);
+                    GuideTool.RemoveGuideFromCanvas(this, CommonEnums.EShape.CommonCutGuide);
                 }
             }
         }
@@ -520,8 +520,8 @@ namespace SteelsCAM.CadCam.Shared.Canvases
 
         private void Method2()
         {
-            SetCommand(CommonEnums.eCommandType.Draw);
-            MCurrentShape = CommonEnums.eShape.Line;
+            SetCommand(CommonEnums.ECommandType.Draw);
+            MCurrentShape = CommonEnums.EShape.Line;
         }
 
         private static void Method3()
@@ -584,11 +584,11 @@ namespace SteelsCAM.CadCam.Shared.Canvases
             });
         }
 
-        public void SetDrawingShape(CommonEnums.eShape eShape0)
+        public void SetDrawingShape(CommonEnums.EShape eShape0)
         {
             Focus();
             MNewDrawingObject = null;
-            if (eShape0 == CommonEnums.eShape.Polygon)
+            if (eShape0 == CommonEnums.EShape.Polygon)
             {
                 PolygonSides polygonSides = new()
                 {
@@ -597,7 +597,7 @@ namespace SteelsCAM.CadCam.Shared.Canvases
                 PolygonSides polygonSides2 = polygonSides;
                 Other1 = polygonSides2.Sides;
             }
-            if (eShape0 == CommonEnums.eShape.Text)
+            if (eShape0 == CommonEnums.EShape.Text)
             {
                 TextString selectedObject = new();
                 FrmInputDialog dialog = new()
@@ -607,7 +607,7 @@ namespace SteelsCAM.CadCam.Shared.Canvases
                 _ = dialog.ShowModal();
                 if (!dialog.IsOkClicked)
                 {
-                    SetCommand(CommonEnums.eCommandType.Select);
+                    SetCommand(CommonEnums.ECommandType.Select);
                     CurrentCommand = new NoneCommand();
                     return;
                 }
@@ -615,45 +615,45 @@ namespace SteelsCAM.CadCam.Shared.Canvases
                 Other1 = selectedObject.Text;
                 if (string.IsNullOrEmpty(selectedObject.Text))
                 {
-                    SetCommand(CommonEnums.eCommandType.Select);
+                    SetCommand(CommonEnums.ECommandType.Select);
                     CurrentCommand = new NoneCommand();
                     return;
                 }
             }
-            if (MCurrentShape != eShape0 || MCommandType != CommonEnums.eCommandType.Draw)
+            if (MCurrentShape != eShape0 || MCommandType != CommonEnums.ECommandType.Draw)
             {
                 MCurrentShape = eShape0;
                 MNewDrawingObject = null;
                 DataModel.RemoveSelectedObjects();
                 DoInvalidate();
-                SetCommand(CommonEnums.eCommandType.Draw);
+                SetCommand(CommonEnums.ECommandType.Draw);
             }
         }
 
-        public void SetCommand(CommonEnums.eCommandType eCommandType0)
+        public void SetCommand(CommonEnums.ECommandType eCommandType0)
         {
             Focus();
             DirectXCanvas?.HideCursorToolTip();
             Method7(eCommandType0);
             if (((uint)CommandTypeToIgnore() & (uint)eCommandType0) == (uint)eCommandType0)
             {
-                MCommandType = CommonEnums.eCommandType.None;
+                MCommandType = CommonEnums.ECommandType.None;
                 HideDrawingInputControl?.Invoke();
                 Method4();
                 CommandChanged?.Invoke(this, EventArgs.Empty);
                 return;
             }
             MCommandHelper?.HandleCancelMove();
-            if (eCommandType0 != CommonEnums.eCommandType.Draw && eCommandType0 != CommonEnums.eCommandType.Select && eCommandType0 != CommonEnums.eCommandType.HorizontalDimension && eCommandType0 != CommonEnums.eCommandType.VerticalDimension && eCommandType0 != CommonEnums.eCommandType.DiagonalDimension && eCommandType0 != CommonEnums.eCommandType.EditNode && eCommandType0 != CommonEnums.eCommandType.AngularDimension && eCommandType0 != CommonEnums.eCommandType.DiameterDimension && eCommandType0 != CommonEnums.eCommandType.Trim && eCommandType0 != CommonEnums.eCommandType.Offset && eCommandType0 != CommonEnums.eCommandType.MeetLines && eCommandType0 != CommonEnums.eCommandType.LineToArc && eCommandType0 != CommonEnums.eCommandType.ZoomWindow && eCommandType0 != CommonEnums.eCommandType.Edit && eCommandType0 != CommonEnums.eCommandType.CorrectContours && eCommandType0 != CommonEnums.eCommandType.DrawRemnant && eCommandType0 != CommonEnums.eCommandType.DeleteLeadAndAutoGenerate && eCommandType0 != CommonEnums.eCommandType.ManualCuttingOrder && eCommandType0 != CommonEnums.eCommandType.ManualNesting && eCommandType0 != CommonEnums.eCommandType.GroupObjects && eCommandType0 != CommonEnums.eCommandType.ManualCuttingRepeatOnIdenticalParts && !Method16())
+            if (eCommandType0 != CommonEnums.ECommandType.Draw && eCommandType0 != CommonEnums.ECommandType.Select && eCommandType0 != CommonEnums.ECommandType.HorizontalDimension && eCommandType0 != CommonEnums.ECommandType.VerticalDimension && eCommandType0 != CommonEnums.ECommandType.DiagonalDimension && eCommandType0 != CommonEnums.ECommandType.EditNode && eCommandType0 != CommonEnums.ECommandType.AngularDimension && eCommandType0 != CommonEnums.ECommandType.DiameterDimension && eCommandType0 != CommonEnums.ECommandType.Trim && eCommandType0 != CommonEnums.ECommandType.Offset && eCommandType0 != CommonEnums.ECommandType.MeetLines && eCommandType0 != CommonEnums.ECommandType.LineToArc && eCommandType0 != CommonEnums.ECommandType.ZoomWindow && eCommandType0 != CommonEnums.ECommandType.Edit && eCommandType0 != CommonEnums.ECommandType.CorrectContours && eCommandType0 != CommonEnums.ECommandType.DrawRemnant && eCommandType0 != CommonEnums.ECommandType.DeleteLeadAndAutoGenerate && eCommandType0 != CommonEnums.ECommandType.ManualCuttingOrder && eCommandType0 != CommonEnums.ECommandType.ManualNesting && eCommandType0 != CommonEnums.ECommandType.GroupObjects && eCommandType0 != CommonEnums.ECommandType.ManualCuttingRepeatOnIdenticalParts && !Method16())
             {
                 ShowMissingSelection();
-                SetCommand(CommonEnums.eCommandType.Select);
+                SetCommand(CommonEnums.ECommandType.Select);
                 Method4();
                 return;
             }
-            if (eCommandType0 is CommonEnums.eCommandType.Select or CommonEnums.eCommandType.None)
+            if (eCommandType0 is CommonEnums.ECommandType.Select or CommonEnums.ECommandType.None)
             {
-                if (eCommandType0 == CommonEnums.eCommandType.Select)
+                if (eCommandType0 == CommonEnums.ECommandType.Select)
                 {
                     ClearSnapPoint();
                 }
@@ -741,9 +741,9 @@ namespace SteelsCAM.CadCam.Shared.Canvases
             }
         }
 
-        private void Method7(CommonEnums.eCommandType eCommandType_0)
+        private void Method7(CommonEnums.ECommandType eCommandType_0)
         {
-            if (this is CamCanvas camCanvas && eCommandType_0 != CommonEnums.eCommandType.Bevel && eCommandType_0 != CommonEnums.eCommandType.DeleteBevel && camCanvas.IsBevelEdgeSelectionModeOn)
+            if (this is CamCanvas camCanvas && eCommandType_0 != CommonEnums.ECommandType.Bevel && eCommandType_0 != CommonEnums.ECommandType.DeleteBevel && camCanvas.IsBevelEdgeSelectionModeOn)
             {
                 camCanvas.IsBevelEdgeSelectionModeOn = false;
             }
@@ -827,37 +827,37 @@ namespace SteelsCAM.CadCam.Shared.Canvases
                 case CommandEnums.CommandStatus.DrawStart:
                     switch (MCurrentShape)
                     {
-                        case CommonEnums.eShape.Line:
+                        case CommonEnums.EShape.Line:
                             SetStatusBarMessage(GetStatusBarMessage("SELECT_START_POINT"));
                             break;
-                        case CommonEnums.eShape.Circle:
-                        case CommonEnums.eShape.Arc:
-                        case CommonEnums.eShape.Ellipse:
-                        case CommonEnums.eShape.Polygon:
+                        case CommonEnums.EShape.Circle:
+                        case CommonEnums.EShape.Arc:
+                        case CommonEnums.EShape.Ellipse:
+                        case CommonEnums.EShape.Polygon:
                             SetStatusBarMessage(GetUIMessage("Select_Center_Point"));
                             break;
-                        case CommonEnums.eShape.Rectangle:
-                        case CommonEnums.eShape.PolyLine:
-                        case CommonEnums.eShape.Text:
-                        case CommonEnums.eShape.RectangleUsingHeightWidth:
+                        case CommonEnums.EShape.Rectangle:
+                        case CommonEnums.EShape.PolyLine:
+                        case CommonEnums.EShape.Text:
+                        case CommonEnums.EShape.RectangleUsingHeightWidth:
                             SetStatusBarMessage(GetUIMessage("SELECT_FIRST_POINT"));
                             break;
-                        case CommonEnums.eShape.ClosedShape or CommonEnums.eShape.LeadInLeadOut or
-                            CommonEnums.eShape.CAMShape or CommonEnums.eShape.CuttingTool or
-                            CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or CommonEnums.eShape.BezierCurve or
-                            CommonEnums.eShape.PolyBezierCurve or CommonEnums.eShape.Remnant or
-                            CommonEnums.eShape.Curve or CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or
-                            CommonEnums.eShape.Spline or CommonEnums.eShape.MText or
-                            CommonEnums.eShape.RectangleUsingStartPointEndPoint or
-                            CommonEnums.eShape.LineUsingInputDialog or CommonEnums.eShape.CircleUsingInputDialog or
-                            CommonEnums.eShape.PolygonUsingInputDialog or
-                            CommonEnums.eShape.EllipseUsingInputDialog or CommonEnums.eShape.ErrorTool or
-                            CommonEnums.eShape.Point or CommonEnums.eShape.Oval or CommonEnums.eShape.RadiusSlot or
-                            CommonEnums.eShape.CommonCutGuide or CommonEnums.eShape.CommonCutLeadGuide or
-                            CommonEnums.eShape.CommonCutLeadDirectionGuide or CommonEnums.eShape.JoinTool or
-                            CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
-                            CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or
-                            CommonEnums.eShape.Image or CommonEnums.eShape.TextMark:
+                        case CommonEnums.EShape.ClosedShape or CommonEnums.EShape.LeadInLeadOut or
+                            CommonEnums.EShape.CAMShape or CommonEnums.EShape.CuttingTool or
+                            CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or CommonEnums.EShape.BezierCurve or
+                            CommonEnums.EShape.PolyBezierCurve or CommonEnums.EShape.Remnant or
+                            CommonEnums.EShape.Curve or CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or
+                            CommonEnums.EShape.Spline or CommonEnums.EShape.MText or
+                            CommonEnums.EShape.RectangleUsingStartPointEndPoint or
+                            CommonEnums.EShape.LineUsingInputDialog or CommonEnums.EShape.CircleUsingInputDialog or
+                            CommonEnums.EShape.PolygonUsingInputDialog or
+                            CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
+                            CommonEnums.EShape.Point or CommonEnums.EShape.Oval or CommonEnums.EShape.RadiusSlot or
+                            CommonEnums.EShape.CommonCutGuide or CommonEnums.EShape.CommonCutLeadGuide or
+                            CommonEnums.EShape.CommonCutLeadDirectionGuide or CommonEnums.EShape.JoinTool or
+                            CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or
+                            CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or
+                            CommonEnums.EShape.Image or CommonEnums.EShape.TextMark:
                         default:
                             break;
                     }
@@ -892,35 +892,35 @@ namespace SteelsCAM.CadCam.Shared.Canvases
                 case CommandEnums.CommandStatus.DrawWithInputDialog:
                     switch (CurrentShape)
                     {
-                        case CommonEnums.eShape.Line or CommonEnums.eShape.Circle or CommonEnums.eShape.Arc or
-                            CommonEnums.eShape.Rectangle or CommonEnums.eShape.Ellipse or
-                            CommonEnums.eShape.PolyLine or CommonEnums.eShape.Polygon or CommonEnums.eShape.Text or
-                            CommonEnums.eShape.ClosedShape or CommonEnums.eShape.LeadInLeadOut or
-                            CommonEnums.eShape.CAMShape or CommonEnums.eShape.CuttingTool or
-                            CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or CommonEnums.eShape.BezierCurve or
-                            CommonEnums.eShape.PolyBezierCurve or CommonEnums.eShape.Remnant or
-                            CommonEnums.eShape.Curve or CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or
-                            CommonEnums.eShape.Spline or CommonEnums.eShape.MText or
-                            CommonEnums.eShape.RectangleUsingStartPointEndPoint or CommonEnums.eShape.ErrorTool or
-                            CommonEnums.eShape.Point or CommonEnums.eShape.Oval or CommonEnums.eShape.RadiusSlot or
-                            CommonEnums.eShape.CommonCutGuide or CommonEnums.eShape.CommonCutLeadGuide or
-                            CommonEnums.eShape.CommonCutLeadDirectionGuide or CommonEnums.eShape.JoinTool or
-                            CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
-                            CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or
-                            CommonEnums.eShape.Image or CommonEnums.eShape.TextMark:
+                        case CommonEnums.EShape.Line or CommonEnums.EShape.Circle or CommonEnums.EShape.Arc or
+                            CommonEnums.EShape.Rectangle or CommonEnums.EShape.Ellipse or
+                            CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or CommonEnums.EShape.Text or
+                            CommonEnums.EShape.ClosedShape or CommonEnums.EShape.LeadInLeadOut or
+                            CommonEnums.EShape.CAMShape or CommonEnums.EShape.CuttingTool or
+                            CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or CommonEnums.EShape.BezierCurve or
+                            CommonEnums.EShape.PolyBezierCurve or CommonEnums.EShape.Remnant or
+                            CommonEnums.EShape.Curve or CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or
+                            CommonEnums.EShape.Spline or CommonEnums.EShape.MText or
+                            CommonEnums.EShape.RectangleUsingStartPointEndPoint or CommonEnums.EShape.ErrorTool or
+                            CommonEnums.EShape.Point or CommonEnums.EShape.Oval or CommonEnums.EShape.RadiusSlot or
+                            CommonEnums.EShape.CommonCutGuide or CommonEnums.EShape.CommonCutLeadGuide or
+                            CommonEnums.EShape.CommonCutLeadDirectionGuide or CommonEnums.EShape.JoinTool or
+                            CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or
+                            CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or
+                            CommonEnums.EShape.Image or CommonEnums.EShape.TextMark:
                         default:
                             if (NewDrawingObject != null)
                             {
                                 SetStatusBarMessage(NewDrawingObject.GetInfoAsString());
                             }
                             break;
-                        case CommonEnums.eShape.RectangleUsingHeightWidth:
-                        case CommonEnums.eShape.LineUsingInputDialog:
+                        case CommonEnums.EShape.RectangleUsingHeightWidth:
+                        case CommonEnums.EShape.LineUsingInputDialog:
                             SetStatusBarMessage(CommonFunction.GetUIMessage("Select_Start_Point"));
                             break;
-                        case CommonEnums.eShape.CircleUsingInputDialog:
-                        case CommonEnums.eShape.PolygonUsingInputDialog:
-                        case CommonEnums.eShape.EllipseUsingInputDialog:
+                        case CommonEnums.EShape.CircleUsingInputDialog:
+                        case CommonEnums.EShape.PolygonUsingInputDialog:
+                        case CommonEnums.EShape.EllipseUsingInputDialog:
                             SetStatusBarMessage(CommonFunction.GetUIMessage("Select_Center_Point"));
                             break;
                     }
@@ -1059,82 +1059,82 @@ namespace SteelsCAM.CadCam.Shared.Canvases
             }
         }
 
-        public void SetCurrentOperationStatus(CommonEnums.eOperationStatus eOperationStatus1)
+        public void SetCurrentOperationStatus(CommonEnums.EOperationStatus eOperationStatus1)
         {
             CurrentOperationStatus = eOperationStatus1;
             SetStatusBarMessage(" ");
             switch (eOperationStatus1)
             {
-                case CommonEnums.eOperationStatus.None:
+                case CommonEnums.EOperationStatus.None:
                     SetStatusBarMessage(" ");
                     break;
-                case CommonEnums.eOperationStatus.TrimExtendStarted:
+                case CommonEnums.EOperationStatus.TrimExtendStarted:
                     SetStatusBarMessage(GetUIMessage("TrimExtendSelectObjects"));
                     break;
-                case CommonEnums.eOperationStatus.TrimExtendSelectObjects:
+                case CommonEnums.EOperationStatus.TrimExtendSelectObjects:
                     SetStatusBarMessage(GetUIMessage("TrimExtendSelectObjects"));
                     break;
-                case CommonEnums.eOperationStatus.TrimExtendSelectTrimToLine:
+                case CommonEnums.EOperationStatus.TrimExtendSelectTrimToLine:
                     SetStatusBarMessage(GetUIMessage("TrimExtendSelectTrimToLine"));
                     break;
-                case CommonEnums.eOperationStatus.OffsetStarted:
-                case CommonEnums.eOperationStatus.OffsetSelectObjects:
+                case CommonEnums.EOperationStatus.OffsetStarted:
+                case CommonEnums.EOperationStatus.OffsetSelectObjects:
                     SetStatusBarMessage(GetUIMessage("OffsetSelectObjects"));
                     break;
-                case CommonEnums.eOperationStatus.OffsetSelectOffsetValue:
+                case CommonEnums.EOperationStatus.OffsetSelectOffsetValue:
                     SetStatusBarMessage(GetUIMessage("OffsetSelectOffsetValue"));
                     break;
-                case CommonEnums.eOperationStatus.OffsetSelectOffsetSide:
+                case CommonEnums.EOperationStatus.OffsetSelectOffsetSide:
                     SetStatusBarMessage(GetUIMessage("OffsetSelectOffsetSide"));
                     break;
-                case CommonEnums.eOperationStatus.MeetLinesStarted:
+                case CommonEnums.EOperationStatus.MeetLinesStarted:
                     SetStatusBarMessage(GetUIMessage("MeetLinesSelectFirstLine"));
                     break;
-                case CommonEnums.eOperationStatus.MeetLinesSelectLine1:
+                case CommonEnums.EOperationStatus.MeetLinesSelectLine1:
                     SetStatusBarMessage(GetUIMessage("MeetLinesSelectFirstLine"));
                     break;
-                case CommonEnums.eOperationStatus.MeetLinesSelectLine2:
+                case CommonEnums.EOperationStatus.MeetLinesSelectLine2:
                     SetStatusBarMessage(GetUIMessage("MeetLinesSelectSecondLine"));
                     break;
-                case CommonEnums.eOperationStatus.LineToArcStarted:
-                case CommonEnums.eOperationStatus.LineToArcSelectObjects:
+                case CommonEnums.EOperationStatus.LineToArcStarted:
+                case CommonEnums.EOperationStatus.LineToArcSelectObjects:
                     SetStatusBarMessage(GetUIMessage("LineToArcSelectObjects"));
                     break;
-                case CommonEnums.eOperationStatus.ZoomStarted:
+                case CommonEnums.EOperationStatus.ZoomStarted:
                     SetStatusBarMessage(GetUIMessage("ZoomStarted"));
                     break;
-                case CommonEnums.eOperationStatus.OffsetShapeStarted:
-                case CommonEnums.eOperationStatus.OffsetShapeSelectObjects:
+                case CommonEnums.EOperationStatus.OffsetShapeStarted:
+                case CommonEnums.EOperationStatus.OffsetShapeSelectObjects:
                     SetStatusBarMessage(GetUIMessage("OffsetShapeSelectObjects"));
                     break;
-                case CommonEnums.eOperationStatus.OffsetShapeSelectOffsetSide:
+                case CommonEnums.EOperationStatus.OffsetShapeSelectOffsetSide:
                     SetStatusBarMessage(GetUIMessage("OffsetSelectOffsetSide"));
                     break;
-                case CommonEnums.eOperationStatus.OffsetShapeSelectOffsetValue:
+                case CommonEnums.EOperationStatus.OffsetShapeSelectOffsetValue:
                     SetStatusBarMessage(GetUIMessage("OffsetSelectOffsetValue"));
                     break;
-                case CommonEnums.eOperationStatus.CorrectContoursStarted:
+                case CommonEnums.EOperationStatus.CorrectContoursStarted:
                     Method11();
                     break;
-                case CommonEnums.eOperationStatus.CorrectContoursSelectObjects:
+                case CommonEnums.EOperationStatus.CorrectContoursSelectObjects:
                     SetStatusBarMessage(GetUIMessage("CorrectContoursSelectObjects"));
                     break;
-                case CommonEnums.eOperationStatus.DeleteLeadsAndAutoGenerate:
+                case CommonEnums.EOperationStatus.DeleteLeadsAndAutoGenerate:
                     SetStatusBarMessage(GetUIMessage("DeleteLeadInAndAutoGenerate"));
                     break;
-                case CommonEnums.eOperationStatus.ManualCuttingOrder:
+                case CommonEnums.EOperationStatus.ManualCuttingOrder:
                     SetStatusBarMessage(GetUIMessage("ManualCuttingOrder"));
                     break;
-                case CommonEnums.eOperationStatus.DimensionPoint1:
+                case CommonEnums.EOperationStatus.DimensionPoint1:
                     SetStatusBarMessage(GetUIMessage("MEASURE_DIMENSION") + ": " + GetUIMessage("SELECT_FIRST_POINT"));
                     break;
-                case CommonEnums.eOperationStatus.DimensionPoint2:
+                case CommonEnums.EOperationStatus.DimensionPoint2:
                     if (canvasOperationArgs_0 is MeasureDimensionOperationEventArgs dimensionPoint2Args)
                     {
                         SetStatusBarMessage(string.Format(CultureInfo.CurrentCulture, GetUIMessage("MEASURE_DIMENSION") + ": " + GetUIMessage("FIRST_POINT") + ": {0} " + GetUIMessage("SELECT_SECOND_POINT"), dimensionPoint2Args.Data.Point1));
                     }
                     break;
-                case CommonEnums.eOperationStatus.DimensionCalculate:
+                case CommonEnums.EOperationStatus.DimensionCalculate:
                     {
                         if (canvasOperationArgs_0 is not MeasureDimensionOperationEventArgs e)
                         {
@@ -1143,46 +1143,46 @@ namespace SteelsCAM.CadCam.Shared.Canvases
                         SetStatusBarMessage(string.Format(CultureInfo.CurrentCulture, GetUIMessage("MEASURE_DIMENSION") + ": " + GetUIMessage("FIRST_POINT") + ": {0} " + GetUIMessage("SECOND_POINT") + ": {1}", e.Data.Point1, e.Data.Point2));
                         break;
                     }
-                case CommonEnums.eOperationStatus.Select:
-                case CommonEnums.eOperationStatus.Pan:
-                case CommonEnums.eOperationStatus.Move:
-                case CommonEnums.eOperationStatus.Draw:
-                case CommonEnums.eOperationStatus.Edit:
-                case CommonEnums.eOperationStatus.EditNode:
-                case CommonEnums.eOperationStatus.Copy:
-                case CommonEnums.eOperationStatus.Rotate:
-                case CommonEnums.eOperationStatus.Scale:
-                case (CommonEnums.eOperationStatus)10:
-                case (CommonEnums.eOperationStatus)11:
-                case (CommonEnums.eOperationStatus)12:
-                case (CommonEnums.eOperationStatus)13:
-                case (CommonEnums.eOperationStatus)14:
-                case (CommonEnums.eOperationStatus)15:
-                case (CommonEnums.eOperationStatus)16:
-                case (CommonEnums.eOperationStatus)17:
-                case (CommonEnums.eOperationStatus)18:
-                case (CommonEnums.eOperationStatus)19:
-                case (CommonEnums.eOperationStatus)20:
-                case CommonEnums.eOperationStatus.TrimCompleted:
-                case (CommonEnums.eOperationStatus)26:
-                case (CommonEnums.eOperationStatus)27:
-                case (CommonEnums.eOperationStatus)28:
-                case (CommonEnums.eOperationStatus)29:
-                case (CommonEnums.eOperationStatus)30:
-                case CommonEnums.eOperationStatus.OffsetSelectionDone:
-                case CommonEnums.eOperationStatus.LineToArcSelectionDone:
-                case CommonEnums.eOperationStatus.OffsetShapeSelectionDone:
-                case (CommonEnums.eOperationStatus)47:
-                case (CommonEnums.eOperationStatus)48:
-                case (CommonEnums.eOperationStatus)49:
-                case (CommonEnums.eOperationStatus)50:
-                case CommonEnums.eOperationStatus.CorrectContoursSelectionDone:
-                case CommonEnums.eOperationStatus.RotateCAMShape:
-                case CommonEnums.eOperationStatus.MoveLeadInLeadOut:
-                case CommonEnums.eOperationStatus.DrawRemnant:
+                case CommonEnums.EOperationStatus.Select:
+                case CommonEnums.EOperationStatus.Pan:
+                case CommonEnums.EOperationStatus.Move:
+                case CommonEnums.EOperationStatus.Draw:
+                case CommonEnums.EOperationStatus.Edit:
+                case CommonEnums.EOperationStatus.EditNode:
+                case CommonEnums.EOperationStatus.Copy:
+                case CommonEnums.EOperationStatus.Rotate:
+                case CommonEnums.EOperationStatus.Scale:
+                case (CommonEnums.EOperationStatus)10:
+                case (CommonEnums.EOperationStatus)11:
+                case (CommonEnums.EOperationStatus)12:
+                case (CommonEnums.EOperationStatus)13:
+                case (CommonEnums.EOperationStatus)14:
+                case (CommonEnums.EOperationStatus)15:
+                case (CommonEnums.EOperationStatus)16:
+                case (CommonEnums.EOperationStatus)17:
+                case (CommonEnums.EOperationStatus)18:
+                case (CommonEnums.EOperationStatus)19:
+                case (CommonEnums.EOperationStatus)20:
+                case CommonEnums.EOperationStatus.TrimCompleted:
+                case (CommonEnums.EOperationStatus)26:
+                case (CommonEnums.EOperationStatus)27:
+                case (CommonEnums.EOperationStatus)28:
+                case (CommonEnums.EOperationStatus)29:
+                case (CommonEnums.EOperationStatus)30:
+                case CommonEnums.EOperationStatus.OffsetSelectionDone:
+                case CommonEnums.EOperationStatus.LineToArcSelectionDone:
+                case CommonEnums.EOperationStatus.OffsetShapeSelectionDone:
+                case (CommonEnums.EOperationStatus)47:
+                case (CommonEnums.EOperationStatus)48:
+                case (CommonEnums.EOperationStatus)49:
+                case (CommonEnums.EOperationStatus)50:
+                case CommonEnums.EOperationStatus.CorrectContoursSelectionDone:
+                case CommonEnums.EOperationStatus.RotateCAMShape:
+                case CommonEnums.EOperationStatus.MoveLeadInLeadOut:
+                case CommonEnums.EOperationStatus.DrawRemnant:
                     break;
-                case CommonEnums.eOperationStatus.SelectObject1:
-                case CommonEnums.eOperationStatus.SelectObject2:
+                case CommonEnums.EOperationStatus.SelectObject1:
+                case CommonEnums.EOperationStatus.SelectObject2:
                 default:
                     break;
             }
@@ -1200,59 +1200,59 @@ namespace SteelsCAM.CadCam.Shared.Canvases
         {
             switch (CurrentOperationStatus)
             {
-                case CommonEnums.eOperationStatus.CorrectContoursStarted:
+                case CommonEnums.EOperationStatus.CorrectContoursStarted:
                     {
                         CorrectContoursOperationEventArgs e2 = new();
                         canvasOperationArgs_0 = e2;
                         CorrectContoursOperationData data = Smethod2(0.01);
                         e2.Data = data;
-                        SetCurrentOperationStatus(CommonEnums.eOperationStatus.CorrectContoursSelectObjects);
+                        SetCurrentOperationStatus(CommonEnums.EOperationStatus.CorrectContoursSelectObjects);
                         DoInvalidate();
                         break;
                     }
-                case CommonEnums.eOperationStatus.CorrectContoursSelectObjects:
-                    SetCurrentOperationStatus(CommonEnums.eOperationStatus.CorrectContoursSelectObjects);
+                case CommonEnums.EOperationStatus.CorrectContoursSelectObjects:
+                    SetCurrentOperationStatus(CommonEnums.EOperationStatus.CorrectContoursSelectObjects);
                     break;
-                case CommonEnums.eOperationStatus.CorrectContoursSelectionDone:
+                case CommonEnums.EOperationStatus.CorrectContoursSelectionDone:
                     if (canvasOperationArgs_0 is CorrectContoursOperationEventArgs e)
                     {
                         RunCorrectContours(e.Data.CorrectionTolerance, [.. DataModel.SelectedObjects], bool6: true);
                         DataModel.RemoveSelectedObjects();
-                        SetCurrentOperationStatus(CommonEnums.eOperationStatus.None);
-                        SetCommand(CommonEnums.eCommandType.Select);
+                        SetCurrentOperationStatus(CommonEnums.EOperationStatus.None);
+                        SetCommand(CommonEnums.ECommandType.Select);
                         DoInvalidate();
                     }
                     break;
-                case CommonEnums.eOperationStatus.None or CommonEnums.eOperationStatus.Select or
-                    CommonEnums.eOperationStatus.Pan or CommonEnums.eOperationStatus.Move or
-                    CommonEnums.eOperationStatus.Draw or CommonEnums.eOperationStatus.Edit or
-                    CommonEnums.eOperationStatus.EditNode or CommonEnums.eOperationStatus.Copy or
-                    CommonEnums.eOperationStatus.Rotate or CommonEnums.eOperationStatus.Scale or
-                    CommonEnums.eOperationStatus.TrimExtendStarted or
-                    CommonEnums.eOperationStatus.TrimExtendSelectObjects or
-                    CommonEnums.eOperationStatus.TrimExtendSelectTrimToLine or
-                    CommonEnums.eOperationStatus.TrimCompleted or CommonEnums.eOperationStatus.OffsetStarted or
-                    CommonEnums.eOperationStatus.OffsetSelectObjects or
-                    CommonEnums.eOperationStatus.OffsetSelectOffsetValue or
-                    CommonEnums.eOperationStatus.OffsetSelectOffsetSide or
-                    CommonEnums.eOperationStatus.OffsetSelectionDone or
-                    CommonEnums.eOperationStatus.MeetLinesStarted or
-                    CommonEnums.eOperationStatus.MeetLinesSelectLine1 or
-                    CommonEnums.eOperationStatus.MeetLinesSelectLine2 or
-                    CommonEnums.eOperationStatus.LineToArcStarted or
-                    CommonEnums.eOperationStatus.LineToArcSelectObjects or
-                    CommonEnums.eOperationStatus.LineToArcSelectionDone or CommonEnums.eOperationStatus.ZoomStarted or
-                    CommonEnums.eOperationStatus.OffsetShapeStarted or
-                    CommonEnums.eOperationStatus.OffsetShapeSelectObjects or
-                    CommonEnums.eOperationStatus.OffsetShapeSelectOffsetSide or
-                    CommonEnums.eOperationStatus.OffsetShapeSelectOffsetValue or
-                    CommonEnums.eOperationStatus.OffsetShapeSelectionDone or
-                    CommonEnums.eOperationStatus.DeleteLeadsAndAutoGenerate or
-                    CommonEnums.eOperationStatus.RotateCAMShape or CommonEnums.eOperationStatus.ManualCuttingOrder or
-                    CommonEnums.eOperationStatus.MoveLeadInLeadOut or CommonEnums.eOperationStatus.DrawRemnant or
-                    CommonEnums.eOperationStatus.DimensionPoint1 or CommonEnums.eOperationStatus.DimensionPoint2 or
-                    CommonEnums.eOperationStatus.DimensionCalculate or CommonEnums.eOperationStatus.SelectObject1 or
-                    CommonEnums.eOperationStatus.SelectObject2:
+                case CommonEnums.EOperationStatus.None or CommonEnums.EOperationStatus.Select or
+                    CommonEnums.EOperationStatus.Pan or CommonEnums.EOperationStatus.Move or
+                    CommonEnums.EOperationStatus.Draw or CommonEnums.EOperationStatus.Edit or
+                    CommonEnums.EOperationStatus.EditNode or CommonEnums.EOperationStatus.Copy or
+                    CommonEnums.EOperationStatus.Rotate or CommonEnums.EOperationStatus.Scale or
+                    CommonEnums.EOperationStatus.TrimExtendStarted or
+                    CommonEnums.EOperationStatus.TrimExtendSelectObjects or
+                    CommonEnums.EOperationStatus.TrimExtendSelectTrimToLine or
+                    CommonEnums.EOperationStatus.TrimCompleted or CommonEnums.EOperationStatus.OffsetStarted or
+                    CommonEnums.EOperationStatus.OffsetSelectObjects or
+                    CommonEnums.EOperationStatus.OffsetSelectOffsetValue or
+                    CommonEnums.EOperationStatus.OffsetSelectOffsetSide or
+                    CommonEnums.EOperationStatus.OffsetSelectionDone or
+                    CommonEnums.EOperationStatus.MeetLinesStarted or
+                    CommonEnums.EOperationStatus.MeetLinesSelectLine1 or
+                    CommonEnums.EOperationStatus.MeetLinesSelectLine2 or
+                    CommonEnums.EOperationStatus.LineToArcStarted or
+                    CommonEnums.EOperationStatus.LineToArcSelectObjects or
+                    CommonEnums.EOperationStatus.LineToArcSelectionDone or CommonEnums.EOperationStatus.ZoomStarted or
+                    CommonEnums.EOperationStatus.OffsetShapeStarted or
+                    CommonEnums.EOperationStatus.OffsetShapeSelectObjects or
+                    CommonEnums.EOperationStatus.OffsetShapeSelectOffsetSide or
+                    CommonEnums.EOperationStatus.OffsetShapeSelectOffsetValue or
+                    CommonEnums.EOperationStatus.OffsetShapeSelectionDone or
+                    CommonEnums.EOperationStatus.DeleteLeadsAndAutoGenerate or
+                    CommonEnums.EOperationStatus.RotateCAMShape or CommonEnums.EOperationStatus.ManualCuttingOrder or
+                    CommonEnums.EOperationStatus.MoveLeadInLeadOut or CommonEnums.EOperationStatus.DrawRemnant or
+                    CommonEnums.EOperationStatus.DimensionPoint1 or CommonEnums.EOperationStatus.DimensionPoint2 or
+                    CommonEnums.EOperationStatus.DimensionCalculate or CommonEnums.EOperationStatus.SelectObject1 or
+                    CommonEnums.EOperationStatus.SelectObject2:
                 default:
                     break;
             }
@@ -1426,23 +1426,23 @@ namespace SteelsCAM.CadCam.Shared.Canvases
 
         private static bool Method13(ObjectForCorrectContour objectForCorrectContour_0, ObjectForCorrectContour objectForCorrectContour_1)
         {
-            return objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.Line && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.Line
+            return objectForCorrectContour_0.Shape.ObjectType == CommonEnums.EShape.Line && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.EShape.Line
                 ? Smethod7(objectForCorrectContour_0, objectForCorrectContour_1)
-                : objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.PolyLine && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.PolyLine
+                : objectForCorrectContour_0.Shape.ObjectType == CommonEnums.EShape.PolyLine && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.EShape.PolyLine
                 ? Smethod8(objectForCorrectContour_0, objectForCorrectContour_1)
-                : objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.Line && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.PolyLine
+                : objectForCorrectContour_0.Shape.ObjectType == CommonEnums.EShape.Line && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.EShape.PolyLine
                 ? Smethod9(objectForCorrectContour_0, objectForCorrectContour_1)
-                : objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.Line && objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.PolyLine
+                : objectForCorrectContour_1.Shape.ObjectType == CommonEnums.EShape.Line && objectForCorrectContour_0.Shape.ObjectType == CommonEnums.EShape.PolyLine
                 ? Smethod9(objectForCorrectContour_1, objectForCorrectContour_0)
-                : objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.Line && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.Arc
+                : objectForCorrectContour_0.Shape.ObjectType == CommonEnums.EShape.Line && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.EShape.Arc
                 ? Smethod5(objectForCorrectContour_0, objectForCorrectContour_1)
-                : objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.Arc && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.Line
+                : objectForCorrectContour_0.Shape.ObjectType == CommonEnums.EShape.Arc && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.EShape.Line
                 ? Smethod5(objectForCorrectContour_1, objectForCorrectContour_0)
-                : objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.PolyLine && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.Arc
+                : objectForCorrectContour_0.Shape.ObjectType == CommonEnums.EShape.PolyLine && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.EShape.Arc
                 ? Smethod6(objectForCorrectContour_0, objectForCorrectContour_1)
-                : objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.Arc && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.PolyLine
+                : objectForCorrectContour_0.Shape.ObjectType == CommonEnums.EShape.Arc && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.EShape.PolyLine
                 ? Smethod6(objectForCorrectContour_1, objectForCorrectContour_0)
-                : objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.Arc && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.Arc && Smethod4(objectForCorrectContour_0, objectForCorrectContour_1);
+                : objectForCorrectContour_0.Shape.ObjectType == CommonEnums.EShape.Arc && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.EShape.Arc && Smethod4(objectForCorrectContour_0, objectForCorrectContour_1);
         }
 
         private static bool Smethod4(ObjectForCorrectContour objectForCorrectContour_0, ObjectForCorrectContour objectForCorrectContour_1)
@@ -1876,7 +1876,7 @@ namespace SteelsCAM.CadCam.Shared.Canvases
             if (!Method16())
             {
                 ShowMissingSelection();
-                SetCommand(CommonEnums.eCommandType.Select);
+                SetCommand(CommonEnums.ECommandType.Select);
                 return;
             }
             EventHandler? manualNestingPartRemoved = eventHandler_0;
@@ -1885,7 +1885,7 @@ namespace SteelsCAM.CadCam.Shared.Canvases
             DataModel.DeleteSelectedObject(DataModel.ActiveLayer);
             manualNestingPartRemoved?.Invoke(list, EventArgs.Empty);
             MNewDrawingObject = null;
-            SetCommand(CommonEnums.eCommandType.Select);
+            SetCommand(CommonEnums.ECommandType.Select);
             DoInvalidate();
         }
 
@@ -1893,15 +1893,15 @@ namespace SteelsCAM.CadCam.Shared.Canvases
         {
             DataModel.DeleteAllObject();
             DataModel.UndoRedoBuffer.Clear();
-            SetCommand(CommonEnums.eCommandType.Select);
+            SetCommand(CommonEnums.ECommandType.Select);
         }
 
         public void SelectAll()
         {
             DataModel.AddAllToSelectedObjectList();
-            if (MCommandType != CommonEnums.eCommandType.CorrectContours)
+            if (MCommandType != CommonEnums.ECommandType.CorrectContours)
             {
-                SetCommand(CommonEnums.eCommandType.Select);
+                SetCommand(CommonEnums.ECommandType.Select);
             }
         }
 
@@ -1913,7 +1913,7 @@ namespace SteelsCAM.CadCam.Shared.Canvases
                 RectangleF rectangleF = SelectionRectangle.Selection();
                 CommonEnums.SelectionRectangleType type = SelectionRectangle.Type;
                 list_0 = (rectangleF != RectangleF.Empty) ? DataModel.GetHitObjects(rectangleF, type) : dataModel_0.GetHitObjects(this, unitPoint_1);
-                if (CommandType != CommonEnums.eCommandType.ZoomWindow && icommand_1 is not ZoomWindowCommand && !Method19())
+                if (CommandType != CommonEnums.ECommandType.ZoomWindow && icommand_1 is not ZoomWindowCommand && !Method19())
                 {
                     SelectionRectangle = null;
                 }
@@ -2028,7 +2028,7 @@ namespace SteelsCAM.CadCam.Shared.Canvases
         {
             CAMShapeTool? cAMShapeTool = null;
             ArgumentNullException.ThrowIfNull(list0);
-            _ = list0.RemoveAll(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Insert or CommonEnums.eShape.Dimension or CommonEnums.eShape.ErrorTool);
+            _ = list0.RemoveAll(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.EShape.MText or CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension or CommonEnums.EShape.ErrorTool);
             List<CloseShapeTool> closedShapes = CloseShapeTool.GetClosedShapes([.. list0]);
             if (closedShapes.Count <= 0)
             {
@@ -2335,7 +2335,7 @@ namespace SteelsCAM.CadCam.Shared.Canvases
             {
                 ExceptionHelper.LogError(ex);
                 _ = Common.ShowMessage(ex.Message, title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
-                SetCommand(CommonEnums.eCommandType.Select);
+                SetCommand(CommonEnums.ECommandType.Select);
             }
         }
 
@@ -2348,7 +2348,7 @@ namespace SteelsCAM.CadCam.Shared.Canvases
             DataModel.UndoRedoBuffer.Dirty = false;
             IsDirty = false;
             UpdateCanvasOnSizeChange();
-            SetCommand(CommonEnums.eCommandType.Select);
+            SetCommand(CommonEnums.ECommandType.Select);
         }
 
         internal async Task<bool> ReadCcaAsync(string path, Func<Task<bool>>? confirmReplacement = null)
@@ -2388,10 +2388,10 @@ namespace SteelsCAM.CadCam.Shared.Canvases
             {
                 ExceptionHelper.LogError(ex);
                 await ShowCommandMessage(ex.Message, title, MessageBoxIcon.Error).ConfigureAwait(true);
-                SetCommand(CommonEnums.eCommandType.Select);
+                SetCommand(CommonEnums.ECommandType.Select);
                 return false;
             }
-            SetCommand(CommonEnums.eCommandType.Select);
+            SetCommand(CommonEnums.ECommandType.Select);
             return true;
         }
 
@@ -2414,7 +2414,7 @@ namespace SteelsCAM.CadCam.Shared.Canvases
             FileName = path;
             DataModel.UndoRedoBuffer.Dirty = false;
             IsDirty = false;
-            SetCommand(CommonEnums.eCommandType.Select);
+            SetCommand(CommonEnums.ECommandType.Select);
         }
 
         public void SetShapes(List<IDrawObject> list0, bool bool6)
@@ -2595,7 +2595,7 @@ namespace SteelsCAM.CadCam.Shared.Canvases
                 }
                 else
                 {
-                    SetCommand(new MoveCommand(CommonEnums.eCommandType.Move));
+                    SetCommand(new MoveCommand(CommonEnums.ECommandType.Move));
                 }
             }
         }
@@ -2626,7 +2626,7 @@ namespace SteelsCAM.CadCam.Shared.Canvases
             }
 
             AllowDrop = false;
-            SetCommand(new MoveCommand(CommonEnums.eCommandType.Move));
+            SetCommand(new MoveCommand(CommonEnums.ECommandType.Move));
             CurrentCommand.Execute(unitPoint, CommandEnums.CommandSenderType.MouseDown);
             UnitPoint mousePoint = unitPoint + offset;
             CurrentCommand.Execute(mousePoint, CommandEnums.CommandSenderType.MouseMove);
@@ -2641,7 +2641,7 @@ namespace SteelsCAM.CadCam.Shared.Canvases
 
         internal bool HandleDrawingKeyDown(DrawingKey key, DrawingKeyModifiers modifiers)
         {
-            if ((CurrentCommand is not DrawCommand || (MCurrentShape != CommonEnums.eShape.PolyLine && MCurrentShape != CommonEnums.eShape.PolyBezierCurve && MCurrentShape != CommonEnums.eShape.Spline)) && CurrentCommand is MoveCommand && modifiers == DrawingKeyModifiers.Control)
+            if ((CurrentCommand is not DrawCommand || (MCurrentShape != CommonEnums.EShape.PolyLine && MCurrentShape != CommonEnums.EShape.PolyBezierCurve && MCurrentShape != CommonEnums.EShape.Spline)) && CurrentCommand is MoveCommand && modifiers == DrawingKeyModifiers.Control)
             {
                 SetCommand(new SelectCommand());
                 CurrentCommand.Execute();
@@ -2662,7 +2662,7 @@ namespace SteelsCAM.CadCam.Shared.Canvases
                     Method4();
                     DoInvalidate();
                     SetCommand(new NoneCommand());
-                    SetCurrentOperationStatus(CommonEnums.eOperationStatus.None);
+                    SetCurrentOperationStatus(CommonEnums.EOperationStatus.None);
                     Focus();
                     EnableMouseMove();
                     return true;
@@ -2701,7 +2701,7 @@ namespace SteelsCAM.CadCam.Shared.Canvases
                         }
                         else if (!DataModel.SelectedObjects.IsNullOrEmpty())
                         {
-                            SetCommand(new MoveCommand(CommonEnums.eCommandType.Move));
+                            SetCommand(new MoveCommand(CommonEnums.ECommandType.Move));
                         }
                         DoInvalidate();
                     }
@@ -2784,6 +2784,360 @@ namespace SteelsCAM.CadCam.Shared.Canvases
                 case DrawingKey.F9:
                     TemporaryTrackSnapPointHelper.ToggleTemporaryTrackingForDrawing(this);
                     return true;
+                case DrawingKey.None:
+                    break;
+                case DrawingKey.Cancel:
+                    break;
+                case DrawingKey.Back:
+                    break;
+                case DrawingKey.Tab:
+                    break;
+                case DrawingKey.LineFeed:
+                    break;
+                case DrawingKey.Clear:
+                    break;
+                case DrawingKey.Pause:
+                    break;
+                case DrawingKey.CapsLock:
+                    break;
+                case DrawingKey.HangulMode:
+                    break;
+                case DrawingKey.JunjaMode:
+                    break;
+                case DrawingKey.FinalMode:
+                    break;
+                case DrawingKey.KanjiMode:
+                    break;
+                case DrawingKey.ImeConvert:
+                    break;
+                case DrawingKey.ImeNonConvert:
+                    break;
+                case DrawingKey.ImeAccept:
+                    break;
+                case DrawingKey.ImeModeChange:
+                    break;
+                case DrawingKey.Space:
+                    break;
+                case DrawingKey.PageUp:
+                    break;
+                case DrawingKey.PageDown:
+                    break;
+                case DrawingKey.Select:
+                    break;
+                case DrawingKey.Print:
+                    break;
+                case DrawingKey.Execute:
+                    break;
+                case DrawingKey.Snapshot:
+                    break;
+                case DrawingKey.Insert:
+                    break;
+                case DrawingKey.Help:
+                    break;
+                case DrawingKey.D0:
+                    break;
+                case DrawingKey.D1:
+                    break;
+                case DrawingKey.D2:
+                    break;
+                case DrawingKey.D3:
+                    break;
+                case DrawingKey.D4:
+                    break;
+                case DrawingKey.D5:
+                    break;
+                case DrawingKey.D6:
+                    break;
+                case DrawingKey.D7:
+                    break;
+                case DrawingKey.D8:
+                    break;
+                case DrawingKey.D9:
+                    break;
+                case DrawingKey.B:
+                    break;
+                case DrawingKey.C:
+                    break;
+                case DrawingKey.E:
+                    break;
+                case DrawingKey.F:
+                    break;
+                case DrawingKey.G:
+                    break;
+                case DrawingKey.H:
+                    break;
+                case DrawingKey.I:
+                    break;
+                case DrawingKey.J:
+                    break;
+                case DrawingKey.K:
+                    break;
+                case DrawingKey.L:
+                    break;
+                case DrawingKey.M:
+                    break;
+                case DrawingKey.N:
+                    break;
+                case DrawingKey.O:
+                    break;
+                case DrawingKey.P:
+                    break;
+                case DrawingKey.Q:
+                    break;
+                case DrawingKey.R:
+                    break;
+                case DrawingKey.S:
+                    break;
+                case DrawingKey.T:
+                    break;
+                case DrawingKey.U:
+                    break;
+                case DrawingKey.V:
+                    break;
+                case DrawingKey.W:
+                    break;
+                case DrawingKey.X:
+                    break;
+                case DrawingKey.Y:
+                    break;
+                case DrawingKey.Z:
+                    break;
+                case DrawingKey.LWin:
+                    break;
+                case DrawingKey.RWin:
+                    break;
+                case DrawingKey.Apps:
+                    break;
+                case DrawingKey.Sleep:
+                    break;
+                case DrawingKey.NumPad0:
+                    break;
+                case DrawingKey.NumPad1:
+                    break;
+                case DrawingKey.NumPad2:
+                    break;
+                case DrawingKey.NumPad3:
+                    break;
+                case DrawingKey.NumPad4:
+                    break;
+                case DrawingKey.NumPad5:
+                    break;
+                case DrawingKey.NumPad6:
+                    break;
+                case DrawingKey.NumPad7:
+                    break;
+                case DrawingKey.NumPad8:
+                    break;
+                case DrawingKey.NumPad9:
+                    break;
+                case DrawingKey.Multiply:
+                    break;
+                case DrawingKey.Add:
+                    break;
+                case DrawingKey.Separator:
+                    break;
+                case DrawingKey.Subtract:
+                    break;
+                case DrawingKey.Decimal:
+                    break;
+                case DrawingKey.Divide:
+                    break;
+                case DrawingKey.F1:
+                    break;
+                case DrawingKey.F2:
+                    break;
+                case DrawingKey.F3:
+                    break;
+                case DrawingKey.F4:
+                    break;
+                case DrawingKey.F5:
+                    break;
+                case DrawingKey.F6:
+                    break;
+                case DrawingKey.F7:
+                    break;
+                case DrawingKey.F11:
+                    break;
+                case DrawingKey.F12:
+                    break;
+                case DrawingKey.F13:
+                    break;
+                case DrawingKey.F14:
+                    break;
+                case DrawingKey.F15:
+                    break;
+                case DrawingKey.F16:
+                    break;
+                case DrawingKey.F17:
+                    break;
+                case DrawingKey.F18:
+                    break;
+                case DrawingKey.F19:
+                    break;
+                case DrawingKey.F20:
+                    break;
+                case DrawingKey.F21:
+                    break;
+                case DrawingKey.F22:
+                    break;
+                case DrawingKey.F23:
+                    break;
+                case DrawingKey.F24:
+                    break;
+                case DrawingKey.NumLock:
+                    break;
+                case DrawingKey.Scroll:
+                    break;
+                case DrawingKey.LeftAlt:
+                    break;
+                case DrawingKey.RightAlt:
+                    break;
+                case DrawingKey.BrowserBack:
+                    break;
+                case DrawingKey.BrowserForward:
+                    break;
+                case DrawingKey.BrowserRefresh:
+                    break;
+                case DrawingKey.BrowserStop:
+                    break;
+                case DrawingKey.BrowserSearch:
+                    break;
+                case DrawingKey.BrowserFavorites:
+                    break;
+                case DrawingKey.BrowserHome:
+                    break;
+                case DrawingKey.VolumeMute:
+                    break;
+                case DrawingKey.VolumeDown:
+                    break;
+                case DrawingKey.VolumeUp:
+                    break;
+                case DrawingKey.MediaNextTrack:
+                    break;
+                case DrawingKey.MediaPreviousTrack:
+                    break;
+                case DrawingKey.MediaStop:
+                    break;
+                case DrawingKey.MediaPlayPause:
+                    break;
+                case DrawingKey.LaunchMail:
+                    break;
+                case DrawingKey.SelectMedia:
+                    break;
+                case DrawingKey.LaunchApplication1:
+                    break;
+                case DrawingKey.LaunchApplication2:
+                    break;
+                case DrawingKey.OemSemicolon:
+                    break;
+                case DrawingKey.OemPlus:
+                    break;
+                case DrawingKey.OemComma:
+                    break;
+                case DrawingKey.OemMinus:
+                    break;
+                case DrawingKey.OemPeriod:
+                    break;
+                case DrawingKey.OemQuestion:
+                    break;
+                case DrawingKey.OemTilde:
+                    break;
+                case DrawingKey.AbntC1:
+                    break;
+                case DrawingKey.AbntC2:
+                    break;
+                case DrawingKey.OemOpenBrackets:
+                    break;
+                case DrawingKey.OemPipe:
+                    break;
+                case DrawingKey.OemCloseBrackets:
+                    break;
+                case DrawingKey.OemQuotes:
+                    break;
+                case DrawingKey.Oem8:
+                    break;
+                case DrawingKey.OemBackslash:
+                    break;
+                case DrawingKey.ImeProcessed:
+                    break;
+                case DrawingKey.System:
+                    break;
+                case DrawingKey.OemAttn:
+                    break;
+                case DrawingKey.OemFinish:
+                    break;
+                case DrawingKey.DbeHiragana:
+                    break;
+                case DrawingKey.DbeSbcsChar:
+                    break;
+                case DrawingKey.DbeDbcsChar:
+                    break;
+                case DrawingKey.OemBackTab:
+                    break;
+                case DrawingKey.DbeNoRoman:
+                    break;
+                case DrawingKey.CrSel:
+                    break;
+                case DrawingKey.ExSel:
+                    break;
+                case DrawingKey.EraseEof:
+                    break;
+                case DrawingKey.Play:
+                    break;
+                case DrawingKey.DbeNoCodeInput:
+                    break;
+                case DrawingKey.NoName:
+                    break;
+                case DrawingKey.DbeEnterDialogConversionMode:
+                    break;
+                case DrawingKey.OemClear:
+                    break;
+                case DrawingKey.DeadCharProcessed:
+                    break;
+                case DrawingKey.FnLeftArrow:
+                    break;
+                case DrawingKey.FnRightArrow:
+                    break;
+                case DrawingKey.FnUpArrow:
+                    break;
+                case DrawingKey.FnDownArrow:
+                    break;
+                case DrawingKey.MediaHome:
+                    break;
+                case DrawingKey.MediaChannelList:
+                    break;
+                case DrawingKey.MediaChannelRaise:
+                    break;
+                case DrawingKey.MediaChannelLower:
+                    break;
+                case DrawingKey.MediaRecord:
+                    break;
+                case DrawingKey.MediaRed:
+                    break;
+                case DrawingKey.MediaGreen:
+                    break;
+                case DrawingKey.MediaYellow:
+                    break;
+                case DrawingKey.MediaBlue:
+                    break;
+                case DrawingKey.MediaMenu:
+                    break;
+                case DrawingKey.MediaMore:
+                    break;
+                case DrawingKey.MediaOption:
+                    break;
+                case DrawingKey.MediaInfo:
+                    break;
+                case DrawingKey.MediaSearch:
+                    break;
+                case DrawingKey.MediaSubtitle:
+                    break;
+                case DrawingKey.MediaTvGuide:
+                    break;
+                case DrawingKey.MediaPreviousChannel:
+                    break;
+                default:
+                    break;
             }
             return false;
         }
@@ -2916,8 +3270,8 @@ namespace SteelsCAM.CadCam.Shared.Canvases
             if (this is CadCanvas && CurrentCommand is MoveCommand currentMoveCommand)
             {
                 moveCommand = currentMoveCommand;
-                CommonEnums.eCommandType parentCommandType = currentMoveCommand.ParentCommandType;
-                if (parentCommandType is CommonEnums.eCommandType.Move or CommonEnums.eCommandType.Copy)
+                CommonEnums.ECommandType parentCommandType = currentMoveCommand.ParentCommandType;
+                if (parentCommandType is CommonEnums.ECommandType.Move or CommonEnums.ECommandType.Copy)
                 {
                     flag = true;
                 }

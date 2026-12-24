@@ -494,7 +494,7 @@ namespace SteelsCAM.Desktop
 
         internal static CommonEnums.FileExtension[] SupportedPartFileTypes()
         {
-            return ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.PipeCam
+            return ApplicationInfo.ApplicationMode == CommonEnums.EApplicationMode.PipeCam
                 ? [CommonEnums.FileExtension.DXF, CommonEnums.FileExtension.PIPE]
                 : [CommonEnums.FileExtension.DXF];
         }
@@ -559,7 +559,7 @@ namespace SteelsCAM.Desktop
 
         private async void btnAddShapesFromGallery_Click(object sender, RoutedEventArgs e)
         {
-            MyGallery myGallery = new(CommonEnums.eMyGalleryMode.OpenFromCAM);
+            MyGallery myGallery = new(CommonEnums.EMyGalleryMode.OpenFromCAM);
             await myGallery.ShowDialog(OwnerWindow).ConfigureAwait(true);
             if (!myGallery.IsPerformOperation)
             {
@@ -1002,7 +1002,7 @@ namespace SteelsCAM.Desktop
             for (num = 0; num < list3.Count; num++)
             {
                 CloseShapeTool closeShapeTool = list3[num];
-                if (closeShapeTool.CloseShapeParam.DrawingObjects.Count == 1 && closeShapeTool.CloseShapeParam.DrawingObjects[0].ObjectType != CommonEnums.eShape.Circle && closeShapeTool.CloseShapeParam.DrawingObjects[0].ObjectType != CommonEnums.eShape.PolyLine && !closeShapeTool.CloseShapeParam.DrawingObjects[0].IsCloseShape)
+                if (closeShapeTool.CloseShapeParam.DrawingObjects.Count == 1 && closeShapeTool.CloseShapeParam.DrawingObjects[0].ObjectType != CommonEnums.EShape.Circle && closeShapeTool.CloseShapeParam.DrawingObjects[0].ObjectType != CommonEnums.EShape.PolyLine && !closeShapeTool.CloseShapeParam.DrawingObjects[0].IsCloseShape)
                 {
                     list3.RemoveAt(num);
                     num--;
@@ -1014,7 +1014,7 @@ namespace SteelsCAM.Desktop
                     for (int num2 = num + 1; num2 < list3.Count; num2++)
                     {
                         CloseShapeTool closeShapeTool2 = list3[num2];
-                        if (closeShapeTool.CurrentLocation.IntersectsWith(closeShapeTool2.CurrentLocation) && (closeShapeTool2.OperationMode.Mode != CommonEnums.eOperationMode.Cutting || closeShapeTool.BoundingBox.Contains(closeShapeTool2.BoundingBox) || closeShapeTool2.BoundingBox.Contains(closeShapeTool.BoundingBox)))
+                        if (closeShapeTool.CurrentLocation.IntersectsWith(closeShapeTool2.CurrentLocation) && (closeShapeTool2.OperationMode.Mode != CommonEnums.EOperationMode.Cutting || closeShapeTool.BoundingBox.Contains(closeShapeTool2.BoundingBox) || closeShapeTool2.BoundingBox.Contains(closeShapeTool.BoundingBox)))
                         {
                             list5.Add(closeShapeTool2);
                             list3.RemoveAt(num2);
@@ -1122,7 +1122,7 @@ namespace SteelsCAM.Desktop
             List<CAMShapeTool> list6 = [];
             foreach (List<CloseShapeTool> item in list)
             {
-                CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape([.. item.Where(closeShapeTool_0 => closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting).SelectMany(closeShapeTool_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects)]);
+                CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape([.. item.Where(closeShapeTool_0 => closeShapeTool_0.OperationMode.Mode == CommonEnums.EOperationMode.Cutting).SelectMany(closeShapeTool_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects)]);
                 if (cAMShapeTool != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
                 {
                     list6.Add(cAMShapeTool);
@@ -1170,16 +1170,16 @@ namespace SteelsCAM.Desktop
             List<IDrawObject> suggested = [.. geometry.ExpandInsertsForTransfer().Where(shape => IsTransferCandidate(shape) &&
                 !string.IsNullOrEmpty(shape.DxfLayerName) && shape.EffectiveProductionRole == ProductionRole.Unspecified)];
             return suggested.Count == 0 ? null : string.Format(LocalizedText.Get("Workspace.ConfirmSuggestedProductionRoles"),
-                suggested.Count(shape => shape.OperationMode.Mode == CommonEnums.eOperationMode.Cutting),
-                suggested.Count(shape => shape.OperationMode.Mode == CommonEnums.eOperationMode.Marking),
-                suggested.Count(shape => shape.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape));
+                suggested.Count(shape => shape.OperationMode.Mode == CommonEnums.EOperationMode.Cutting),
+                suggested.Count(shape => shape.OperationMode.Mode == CommonEnums.EOperationMode.Marking),
+                suggested.Count(shape => shape.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape));
         }
 
         private static bool IsTransferCandidate(IDrawObject shape)
         {
             return shape is not GuideTool && shape.ObjectType is not
-            (CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Dimension or
-             CommonEnums.eShape.Image or CommonEnums.eShape.ErrorTool or CommonEnums.eShape.Remnant);
+            (CommonEnums.EShape.MText or CommonEnums.EShape.Text or CommonEnums.EShape.Dimension or
+             CommonEnums.EShape.Image or CommonEnums.EShape.ErrorTool or CommonEnums.EShape.Remnant);
         }
 
         internal bool PrepareTransferredGeometry(string name, List<IDrawObject> geometry, int excluded = 0, string sourcePath = null)
@@ -1692,7 +1692,7 @@ namespace SteelsCAM.Desktop
 
         private static bool method_46(IDrawObject idrawObject_0)
         {
-            return idrawObject_0.ObjectType == CommonEnums.eShape.PolyLine
+            return idrawObject_0.ObjectType == CommonEnums.EShape.PolyLine
                 ? method_47(idrawObject_0 as PolyLineTool)
                 : method_48(Math.Round(Utils.CalculatePerimeter(idrawObject_0), 4));
         }
@@ -1797,7 +1797,7 @@ namespace SteelsCAM.Desktop
                 return null;
             }
             list_3 = [.. list_3.FilterIdrawObjectsForInsertTool().Where(shape => shape.ObjectType is not
-                (CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Insert or CommonEnums.eShape.Dimension))];
+                (CommonEnums.EShape.MText or CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension))];
             list_3 = method_59(ShapeHelper.ConvertSplinesToPolylines(list_3, CurrentConfiguration.MeasurementUnit));
             list_3 = CorrectContourCommand.CorrectShapesForCam(list_3);
             list_3 = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(list_3, bool0: false);
@@ -1852,7 +1852,7 @@ namespace SteelsCAM.Desktop
                 return null;
             }
             list_2 = [.. list_2.FilterIdrawObjectsForInsertTool().Where(shape => shape.ObjectType is not
-                (CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Insert or CommonEnums.eShape.Dimension))];
+                (CommonEnums.EShape.MText or CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension))];
             list_2 = method_59(ShapeHelper.ConvertSplinesToPolylines(list_2, CurrentConfiguration.MeasurementUnit));
             list_2 = CorrectContourCommand.CorrectShapesForCam(list_2);
             list_2 = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(list_2, bool0: false);
@@ -1865,7 +1865,7 @@ namespace SteelsCAM.Desktop
             if (cAMShapeTool2 != null && cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer != null)
             {
                 List<IDrawObject> drawingObjects = cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
-                if (ShapeHelper.GetDirection(drawingObjects) == CommonEnums.eArc3PDirection.kCCW)
+                if (ShapeHelper.GetDirection(drawingObjects) == CommonEnums.EArc3PDirection.kCCW)
                 {
                     ShapeHelper.ReverseShapes(ref drawingObjects);
                 }
@@ -1916,9 +1916,9 @@ namespace SteelsCAM.Desktop
             _ = Parallel.For(0, count, int_0 =>
             {
                 IDrawObject drawObject = list_2[int_0];
-                if (drawObject.ObjectType == CommonEnums.eShape.Point)
+                if (drawObject.ObjectType == CommonEnums.EShape.Point)
                 {
-                    if (drawObject.OperationMode.Mode is CommonEnums.eOperationMode.Marking or CommonEnums.eOperationMode.OpenShape)
+                    if (drawObject.OperationMode.Mode is CommonEnums.EOperationMode.Marking or CommonEnums.EOperationMode.OpenShape)
                     {
                         idrawObject_0[int_0] = drawObject;
                     }

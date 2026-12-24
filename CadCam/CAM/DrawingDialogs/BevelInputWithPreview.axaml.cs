@@ -160,21 +160,21 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
                     txtAmperage.Text = materialTypeName;
                     string empty = string.Empty;
                     string empty2 = string.Empty;
-                    if (configurationSettings.MeasurementUnit == CommonEnums.eMeasurementUnit.MM)
+                    if (configurationSettings.MeasurementUnit == CommonEnums.EMeasurementUnit.MM)
                     {
-                        empty = $"{ConfigMeasurementUnitConverter.MmToInch(configurationSettings.SheetWidth)} {CommonEnums.eMeasurementUnit.INCH}";
-                        empty2 = $"{ConfigMeasurementUnitConverter.MmToInch(configurationSettings.SheetHeight)} {CommonEnums.eMeasurementUnit.INCH}";
+                        empty = $"{ConfigMeasurementUnitConverter.MmToInch(configurationSettings.SheetWidth)} {CommonEnums.EMeasurementUnit.INCH}";
+                        empty2 = $"{ConfigMeasurementUnitConverter.MmToInch(configurationSettings.SheetHeight)} {CommonEnums.EMeasurementUnit.INCH}";
                     }
                     else
                     {
-                        empty = $"{ConfigMeasurementUnitConverter.InchToMm(configurationSettings.SheetWidth)} {CommonEnums.eMeasurementUnit.MM}";
-                        empty2 = $"{ConfigMeasurementUnitConverter.InchToMm(configurationSettings.SheetHeight)} {CommonEnums.eMeasurementUnit.MM}";
+                        empty = $"{ConfigMeasurementUnitConverter.InchToMm(configurationSettings.SheetWidth)} {CommonEnums.EMeasurementUnit.MM}";
+                        empty2 = $"{ConfigMeasurementUnitConverter.InchToMm(configurationSettings.SheetHeight)} {CommonEnums.EMeasurementUnit.MM}";
                     }
-                    _ = $"{configurationSettings.SheetWidth} {CommonEnums.eMeasurementUnit.MM}";
-                    _ = $"{configurationSettings.SheetHeight} {CommonEnums.eMeasurementUnit.MM}";
+                    _ = $"{configurationSettings.SheetWidth} {CommonEnums.EMeasurementUnit.MM}";
+                    _ = $"{configurationSettings.SheetHeight} {CommonEnums.EMeasurementUnit.MM}";
                     txtSheetSize.Text = $"{configurationSettings.SheetWidth} {configurationSettings.MeasurementUnit} X {configurationSettings.SheetHeight} {configurationSettings.MeasurementUnit.ToString() + Environment.NewLine}({empty} X {empty2})";
                     string empty3 = string.Empty;
-                    empty3 = (configurationSettings.MeasurementUnit != CommonEnums.eMeasurementUnit.MM) ? $"{ConfigMeasurementUnitConverter.InchToMm(num)} {CommonEnums.eMeasurementUnit.MM}" : $"{ConfigMeasurementUnitConverter.MmToInch(num)} {CommonEnums.eMeasurementUnit.INCH}";
+                    empty3 = (configurationSettings.MeasurementUnit != CommonEnums.EMeasurementUnit.MM) ? $"{ConfigMeasurementUnitConverter.InchToMm(num)} {CommonEnums.EMeasurementUnit.MM}" : $"{ConfigMeasurementUnitConverter.MmToInch(num)} {CommonEnums.EMeasurementUnit.INCH}";
                     txtSheetThicness.Text = $"{num} {configurationSettings.MeasurementUnit} ({empty3})";
                 }
                 _ = Method10();

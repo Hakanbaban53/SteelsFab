@@ -156,8 +156,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 connectionData2.ShapeData2.EffectiveObject2 = possibleConnectionObject4.DrawObject.CloneDrawingObjectWithSameId();
             }
             LineParameter lineParameter2 = new(possibleConnectionObject4.IntersectingPoint, possibleConnectionObject3.IntersectingPoint);
-            LineTool connectionLine = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter);
-            LineTool connectionLine2 = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter2);
+            LineTool connectionLine = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
+            LineTool connectionLine2 = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter2);
             connectionData2.ConnectionLine1 = connectionLine;
             connectionData2.ConnectionLine2 = connectionLine2;
             if (connectionData2.ShapeData1.EffectiveObject2 == null)
@@ -193,8 +193,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
             double double_2 = ConversionHelper.DegressToRadians(num - 90.0);
             UnitPoint p3 = HitUtil.LineEndpointFloating(unitPoint1, double_2, double0, bool0: false);
             UnitPoint p4 = HitUtil.LineEndpointFloating(unitPoint0, double_2, double0, bool0: false);
-            LineTool item = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p, p2));
-            LineTool item2 = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p3, p4));
+            LineTool item = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p, p2));
+            LineTool item2 = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p3, p4));
             List<LineTool> list = [item, item2];
             return list;
         }

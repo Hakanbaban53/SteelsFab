@@ -59,7 +59,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         private double mInnerLeadOutArcLength = 3.0;
 
         [ProtoMember(17)]
-        private CommonEnums.eRotationDirection menmDefaultDirection = CommonEnums.eRotationDirection.CW;
+        private CommonEnums.ERotationDirection menmDefaultDirection = CommonEnums.ERotationDirection.CW;
 
         [ProtoMember(18)]
         public bool IsOuterLeadInAsArcSelected { get; set; }
@@ -153,7 +153,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             get => mInnerLeadOutArcLength; set => mInnerLeadOutArcLength = value;
         }
 
-        public CommonEnums.eRotationDirection DefaultDirectionEnum
+        public CommonEnums.ERotationDirection DefaultDirectionEnum
         {
             get => menmDefaultDirection; set => menmDefaultDirection = value;
         }

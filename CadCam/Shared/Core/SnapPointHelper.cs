@@ -19,7 +19,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         internal static UnitPoint FindPerpendicularSnap(ICanvas? icanvas_0, IDrawObject? idrawObject_0, IDrawObject idrawObject_1, UnitPoint unitPoint_0)
         {
-            if (icanvas_0 != null && idrawObject_0 != null && idrawObject_0.ObjectType == CommonEnums.eShape.Line)
+            if (icanvas_0 != null && idrawObject_0 != null && idrawObject_0.ObjectType == CommonEnums.EShape.Line)
             {
                 UnitPoint unitPoint = ShapeHelper.GetStartPoint(idrawObject_0);
                 UnitPoint unitPoint2 = ShapeHelper.GetEndPoint(idrawObject_0);
@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                     UnitPoint unitPoint4 = LineHelper.NearestPointOnLine(line.StartPoint, line.EndPoint, unitPoint, bool0: false);
                     return !idrawObject_1.PointInObject(icanvas_0, unitPoint4) ? UnitPoint.Empty : unitPoint4;
                 }
-                if (idrawObject_1.ObjectType == CommonEnums.eShape.Arc)
+                if (idrawObject_1.ObjectType == CommonEnums.EShape.Arc)
                 {
                     ArcTool arcTool = (ArcTool)idrawObject_1;
                     double double_ = LineHelper.LineAngle(arcTool.ArcParam.CenterPoint, unitPoint);
@@ -49,31 +49,31 @@ namespace SteelsCAM.CadCam.Shared.Core
                 }
                 if (idrawObject_1 is not Arc3Tool arc3Tool)
                 {
-                    if (idrawObject_1.ObjectType == CommonEnums.eShape.Circle)
+                    if (idrawObject_1.ObjectType == CommonEnums.EShape.Circle)
                     {
                         CircleTool circleTool = (CircleTool)idrawObject_1;
                         double double_2 = LineHelper.LineAngle(circleTool.CircleParam.CenterPoint, unitPoint);
                         return FindNearestRadialPoint(double_2, circleTool.CircleParam.Radius, circleTool.CircleParam.CenterPoint, unitPoint2);
                     }
-                    if (idrawObject_1.ObjectType == CommonEnums.eShape.Polygon)
+                    if (idrawObject_1.ObjectType == CommonEnums.EShape.Polygon)
                     {
                         PolygonTool polygonTool = (PolygonTool)idrawObject_1;
                         List<UnitPoint> list_ = [.. polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Length - 1)];
                         return Smethod25(list_, unitPoint, unitPoint2, icanvas_0.CoOrdinateSys.GetHitWidth());
                     }
-                    if (idrawObject_1.ObjectType == CommonEnums.eShape.Rectangle)
+                    if (idrawObject_1.ObjectType == CommonEnums.EShape.Rectangle)
                     {
                         RectangleTool rectangleTool = (RectangleTool)idrawObject_1;
                         List<UnitPoint> list_2 = [.. rectangleTool.GetPolylinePoints(isAllPoints: true).Distinct()];
                         return Smethod25(list_2, unitPoint, unitPoint2, icanvas_0.CoOrdinateSys.GetHitWidth());
                     }
-                    if (idrawObject_1.ObjectType == CommonEnums.eShape.PolyLine)
+                    if (idrawObject_1.ObjectType == CommonEnums.EShape.PolyLine)
                     {
                         PolyLineTool polyLineTool = (PolyLineTool)idrawObject_1;
                         List<UnitPoint> list_3 = [.. polyLineTool.GetPolylinePoints(isAllPoints: true).Distinct()];
                         return Smethod25(list_3, unitPoint, unitPoint2, icanvas_0.CoOrdinateSys.GetHitWidth());
                     }
-                    if (idrawObject_1.ObjectType == CommonEnums.eShape.Ellipse)
+                    if (idrawObject_1.ObjectType == CommonEnums.EShape.Ellipse)
                     {
                         EllipseTool ellipseTool_ = (EllipseTool)idrawObject_1;
                         List<UnitPoint>? perpendicularPoints = EllipseHelper.GetPerpendicularPoints(ellipseTool_, unitPoint);
@@ -90,7 +90,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         internal static UnitPoint FindTangentSnap(ICanvas? icanvas_0, IDrawObject? idrawObject_0, IDrawObject idrawObject_1, UnitPoint unitPoint_0)
         {
-            if (idrawObject_0 != null && idrawObject_0.ObjectType == CommonEnums.eShape.Line)
+            if (idrawObject_0 != null && idrawObject_0.ObjectType == CommonEnums.EShape.Line)
             {
                 UnitPoint unitPoint = ShapeHelper.GetStartPoint(idrawObject_0);
                 if (icanvas_0 is CommonCanvas wPFCommonCanvas)
@@ -105,7 +105,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                         }
                     }
                 }
-                if (idrawObject_1.ObjectType == CommonEnums.eShape.Arc)
+                if (idrawObject_1.ObjectType == CommonEnums.EShape.Arc)
                 {
                     ArcTool arcTool = (ArcTool)idrawObject_1;
                     UnitPoint unitPoint2 = HitUtil.TangentPointOnCircle(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, unitPoint, bool0: false);
@@ -116,7 +116,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 }
                 if (idrawObject_1 is not Arc3Tool arc3Tool)
                 {
-                    if (idrawObject_1.ObjectType == CommonEnums.eShape.Circle)
+                    if (idrawObject_1.ObjectType == CommonEnums.EShape.Circle)
                     {
                         CircleTool circleTool = (CircleTool)idrawObject_1;
                         UnitPoint unitPoint4 = HitUtil.TangentPointOnCircle(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, unitPoint, bool0: false);
@@ -125,7 +125,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                             ? unitPoint4
                             : unitPoint5;
                     }
-                    if (idrawObject_1.ObjectType == CommonEnums.eShape.Ellipse)
+                    if (idrawObject_1.ObjectType == CommonEnums.EShape.Ellipse)
                     {
                         EllipseTool ellipseTool_ = (EllipseTool)idrawObject_1;
                         List<UnitPoint>? tangentPoints = EllipseHelper.GetTangentPoints(ellipseTool_, unitPoint);
@@ -155,7 +155,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 UnitPoint unitPoint = LineHelper.NearestPointOnLine(line.StartPoint, line.EndPoint, endPoint, bool0: false);
                 return !idrawObject_1.PointInObject(icanvas_0, unitPoint) ? UnitPoint.Empty : unitPoint;
             }
-            if (idrawObject_1.ObjectType == CommonEnums.eShape.Arc)
+            if (idrawObject_1.ObjectType == CommonEnums.EShape.Arc)
             {
                 ArcTool arcTool = (ArcTool)idrawObject_1;
                 double double_ = LineHelper.LineAngle(arcTool.ArcParam.CenterPoint, endPoint);
@@ -164,31 +164,31 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
             if (idrawObject_1 is not Arc3Tool arc3Tool)
             {
-                if (idrawObject_1.ObjectType == CommonEnums.eShape.Circle)
+                if (idrawObject_1.ObjectType == CommonEnums.EShape.Circle)
                 {
                     CircleTool circleTool = (CircleTool)idrawObject_1;
                     double double_2 = LineHelper.LineAngle(circleTool.CircleParam.CenterPoint, endPoint);
                     return FindNearestRadialPoint(double_2, circleTool.CircleParam.Radius, circleTool.CircleParam.CenterPoint, endPoint);
                 }
-                if (idrawObject_1.ObjectType == CommonEnums.eShape.Polygon)
+                if (idrawObject_1.ObjectType == CommonEnums.EShape.Polygon)
                 {
                     PolygonTool polygonTool = (PolygonTool)idrawObject_1;
                     List<UnitPoint> list_ = [.. polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Length - 1)];
                     return Smethod25(list_, endPoint, endPoint, icanvas_0.CoOrdinateSys.GetHitWidth());
                 }
-                if (idrawObject_1.ObjectType == CommonEnums.eShape.Rectangle)
+                if (idrawObject_1.ObjectType == CommonEnums.EShape.Rectangle)
                 {
                     RectangleTool rectangleTool = (RectangleTool)idrawObject_1;
                     List<UnitPoint> list_2 = [.. rectangleTool.GetPolylinePoints(isAllPoints: true).Distinct()];
                     return Smethod25(list_2, endPoint, endPoint, icanvas_0.CoOrdinateSys.GetHitWidth());
                 }
-                if (idrawObject_1.ObjectType == CommonEnums.eShape.PolyLine)
+                if (idrawObject_1.ObjectType == CommonEnums.EShape.PolyLine)
                 {
                     PolyLineTool polyLineTool = (PolyLineTool)idrawObject_1;
                     List<UnitPoint> list_3 = [.. polyLineTool.GetPolylinePoints(isAllPoints: true).Distinct()];
                     return Smethod25(list_3, endPoint, endPoint, icanvas_0.CoOrdinateSys.GetHitWidth());
                 }
-                if (idrawObject_1.ObjectType == CommonEnums.eShape.Ellipse)
+                if (idrawObject_1.ObjectType == CommonEnums.EShape.Ellipse)
                 {
                     EllipseTool ellipseTool = (EllipseTool)idrawObject_1;
                     double num = LineHelper.LineAngle(ellipseTool.EllipseParam.CenterPoint, endPoint);
@@ -236,7 +236,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                             list.Add(unitPoint);
                         }
                     }
-                    else if (firstLine != null && item.ObjectType == CommonEnums.eShape.Arc)
+                    else if (firstLine != null && item.ObjectType == CommonEnums.EShape.Arc)
                     {
                         List<UnitPoint>? list_ = Smethod27(firstLine, (ArcTool)item);
                         list_ = Smethod42(icanvas_0, idrawObject_0, list_);
@@ -256,7 +256,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                             list.AddRange(list_2);
                         }
                     }
-                    else if (firstLine != null && item.ObjectType == CommonEnums.eShape.Circle)
+                    else if (firstLine != null && item.ObjectType == CommonEnums.EShape.Circle)
                     {
                         List<UnitPoint>? list_3 = Smethod29(firstLine, (CircleTool)item);
                         list_3 = Smethod42(icanvas_0, idrawObject_0, list_3);
@@ -265,7 +265,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                             list.AddRange(list_3);
                         }
                     }
-                    else if (firstLine != null && (item.ObjectType == CommonEnums.eShape.Rectangle || item.ObjectType == CommonEnums.eShape.Polygon || item.ObjectType == CommonEnums.eShape.PolyLine))
+                    else if (firstLine != null && (item.ObjectType == CommonEnums.EShape.Rectangle || item.ObjectType == CommonEnums.EShape.Polygon || item.ObjectType == CommonEnums.EShape.PolyLine))
                     {
                         List<UnitPoint>? list_4 = Smethod30(firstLine, item.GetPolyLine());
                         list_4 = Smethod42(icanvas_0, idrawObject_0, list_4);
@@ -274,7 +274,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                             list.AddRange(list_4);
                         }
                     }
-                    else if (firstLine != null && item.ObjectType == CommonEnums.eShape.Ellipse)
+                    else if (firstLine != null && item.ObjectType == CommonEnums.EShape.Ellipse)
                     {
                         List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint((EllipseTool)item, idrawObject_0, bool0: false, bool1: true);
                         if (intersectionPoint != null && intersectionPoint.Count != 0)
@@ -282,7 +282,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                             list.AddRange(intersectionPoint);
                         }
                     }
-                    else if (firstLine != null && item.ObjectType == CommonEnums.eShape.Spline)
+                    else if (firstLine != null && item.ObjectType == CommonEnums.EShape.Spline)
                     {
                         List<UnitPoint>? list2 = IntersectionHelper.GetLineSplineIntersections(firstLine, (SplineTool)item);
                         if (list2 != null && list2.Count != 0)
@@ -290,7 +290,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                             list.AddRange(list2);
                         }
                     }
-                    else if (idrawObject_0.ObjectType == CommonEnums.eShape.Arc && item.ObjectType == CommonEnums.eShape.Arc)
+                    else if (idrawObject_0.ObjectType == CommonEnums.EShape.Arc && item.ObjectType == CommonEnums.EShape.Arc)
                     {
                         List<UnitPoint>? list_5 = Smethod31((ArcTool)idrawObject_0, (ArcTool)item);
                         list_5 = Smethod42(icanvas_0, idrawObject_0, list_5);
@@ -300,7 +300,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                             list.AddRange(list_5);
                         }
                     }
-                    else if (idrawObject_0.ObjectType == CommonEnums.eShape.Arc && secondLine != null)
+                    else if (idrawObject_0.ObjectType == CommonEnums.EShape.Arc && secondLine != null)
                     {
                         List<UnitPoint>? list_6 = Smethod27(secondLine, (ArcTool)idrawObject_0);
                         list_6 = Smethod42(icanvas_0, idrawObject_0, list_6);
@@ -310,7 +310,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                             list.AddRange(list_6);
                         }
                     }
-                    else if (idrawObject_0.ObjectType == CommonEnums.eShape.Arc && secondArc != null)
+                    else if (idrawObject_0.ObjectType == CommonEnums.EShape.Arc && secondArc != null)
                     {
                         List<UnitPoint>? list_7 = Smethod32((ArcTool)idrawObject_0, secondArc);
                         list_7 = Smethod42(icanvas_0, idrawObject_0, list_7);
@@ -320,7 +320,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                             list.AddRange(list_7);
                         }
                     }
-                    else if (idrawObject_0.ObjectType == CommonEnums.eShape.Arc && item.ObjectType == CommonEnums.eShape.Circle)
+                    else if (idrawObject_0.ObjectType == CommonEnums.EShape.Arc && item.ObjectType == CommonEnums.EShape.Circle)
                     {
                         List<UnitPoint>? list_8 = Smethod34((ArcTool)idrawObject_0, (CircleTool)item);
                         list_8 = Smethod42(icanvas_0, idrawObject_0, list_8);
@@ -330,7 +330,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                             list.AddRange(list_8);
                         }
                     }
-                    else if (idrawObject_0.ObjectType == CommonEnums.eShape.Arc && (item.ObjectType == CommonEnums.eShape.Rectangle || item.ObjectType == CommonEnums.eShape.Polygon || item.ObjectType == CommonEnums.eShape.PolyLine))
+                    else if (idrawObject_0.ObjectType == CommonEnums.EShape.Arc && (item.ObjectType == CommonEnums.EShape.Rectangle || item.ObjectType == CommonEnums.EShape.Polygon || item.ObjectType == CommonEnums.EShape.PolyLine))
                     {
                         List<UnitPoint>? list_9 = Smethod36((ArcTool)idrawObject_0, item.GetPolyLine());
                         list_9 = Smethod42(icanvas_0, idrawObject_0, list_9);
@@ -340,7 +340,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                             list.AddRange(list_9);
                         }
                     }
-                    else if (idrawObject_0.ObjectType == CommonEnums.eShape.Arc && item.ObjectType == CommonEnums.eShape.Ellipse)
+                    else if (idrawObject_0.ObjectType == CommonEnums.EShape.Arc && item.ObjectType == CommonEnums.EShape.Ellipse)
                     {
                         List<UnitPoint> intersectionPoint2 = EllipseHelper.GetIntersectionPoint((EllipseTool)item, idrawObject_0, bool0: true, bool1: true);
                         if (intersectionPoint2 != null && intersectionPoint2.Count != 0)
@@ -360,7 +360,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                                 list.AddRange(list_10);
                             }
                         }
-                        else if (firstArc != null && item.ObjectType == CommonEnums.eShape.Arc)
+                        else if (firstArc != null && item.ObjectType == CommonEnums.EShape.Arc)
                         {
                             List<UnitPoint>? list_11 = Smethod32((ArcTool)item, firstArc);
                             list_11 = Smethod42(icanvas_0, idrawObject_0, list_11);
@@ -370,7 +370,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                                 list.AddRange(list_11);
                             }
                         }
-                        else if (firstArc != null && item.ObjectType == CommonEnums.eShape.Circle)
+                        else if (firstArc != null && item.ObjectType == CommonEnums.EShape.Circle)
                         {
                             List<UnitPoint>? list_12 = Smethod35(firstArc, (CircleTool)item);
                             list_12 = Smethod42(icanvas_0, idrawObject_0, list_12);
@@ -380,9 +380,9 @@ namespace SteelsCAM.CadCam.Shared.Core
                                 list.AddRange(list_12);
                             }
                         }
-                        else if (firstArc == null || (item.ObjectType != CommonEnums.eShape.Rectangle && item.ObjectType != CommonEnums.eShape.Polygon && item.ObjectType != CommonEnums.eShape.PolyLine))
+                        else if (firstArc == null || (item.ObjectType != CommonEnums.EShape.Rectangle && item.ObjectType != CommonEnums.EShape.Polygon && item.ObjectType != CommonEnums.EShape.PolyLine))
                         {
-                            if (firstArc != null && item.ObjectType == CommonEnums.eShape.Ellipse)
+                            if (firstArc != null && item.ObjectType == CommonEnums.EShape.Ellipse)
                             {
                                 List<UnitPoint> intersectionPoint3 = EllipseHelper.GetIntersectionPoint((EllipseTool)item, idrawObject_0, bool0: true, bool1: true);
                                 if (intersectionPoint3 != null && intersectionPoint3.Count != 0)
@@ -390,7 +390,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                                     list.AddRange(intersectionPoint3);
                                 }
                             }
-                            else if (idrawObject_0.ObjectType == CommonEnums.eShape.Circle && item.ObjectType == CommonEnums.eShape.Circle)
+                            else if (idrawObject_0.ObjectType == CommonEnums.EShape.Circle && item.ObjectType == CommonEnums.EShape.Circle)
                             {
                                 List<UnitPoint>? list3 = Smethod40((CircleTool)idrawObject_0, (CircleTool)item);
                                 if (list3 != null && list3.Count != 0)
@@ -398,7 +398,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                                     list.AddRange(list3);
                                 }
                             }
-                            else if (idrawObject_0.ObjectType == CommonEnums.eShape.Circle && secondLine != null)
+                            else if (idrawObject_0.ObjectType == CommonEnums.EShape.Circle && secondLine != null)
                             {
                                 List<UnitPoint>? list_13 = Smethod29(secondLine, (CircleTool)idrawObject_0);
                                 list_13 = Smethod42(icanvas_0, idrawObject_0, list_13);
@@ -407,7 +407,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                                     list.AddRange(list_13);
                                 }
                             }
-                            else if (idrawObject_0.ObjectType == CommonEnums.eShape.Circle && item.ObjectType == CommonEnums.eShape.Arc)
+                            else if (idrawObject_0.ObjectType == CommonEnums.EShape.Circle && item.ObjectType == CommonEnums.EShape.Arc)
                             {
                                 List<UnitPoint>? list_14 = Smethod34((ArcTool)item, (CircleTool)idrawObject_0);
                                 list_14 = Smethod42(icanvas_0, idrawObject_0, list_14);
@@ -417,7 +417,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                                     list.AddRange(list_14);
                                 }
                             }
-                            else if (idrawObject_0.ObjectType == CommonEnums.eShape.Circle && secondArc != null)
+                            else if (idrawObject_0.ObjectType == CommonEnums.EShape.Circle && secondArc != null)
                             {
                                 List<UnitPoint>? list_15 = Smethod35(secondArc, (CircleTool)idrawObject_0);
                                 list_15 = Smethod42(icanvas_0, idrawObject_0, list_15);
@@ -427,7 +427,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                                     list.AddRange(list_15);
                                 }
                             }
-                            else if (idrawObject_0.ObjectType == CommonEnums.eShape.Circle && (item.ObjectType == CommonEnums.eShape.Rectangle || item.ObjectType == CommonEnums.eShape.Polygon || item.ObjectType == CommonEnums.eShape.PolyLine))
+                            else if (idrawObject_0.ObjectType == CommonEnums.EShape.Circle && (item.ObjectType == CommonEnums.EShape.Rectangle || item.ObjectType == CommonEnums.EShape.Polygon || item.ObjectType == CommonEnums.EShape.PolyLine))
                             {
                                 List<UnitPoint>? list_16 = Smethod38((CircleTool)idrawObject_0, item.GetPolyLine());
                                 list_16 = Smethod42(icanvas_0, idrawObject_0, list_16);
@@ -436,7 +436,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                                     list.AddRange(list_16);
                                 }
                             }
-                            else if (idrawObject_0.ObjectType == CommonEnums.eShape.Circle && item.ObjectType == CommonEnums.eShape.Ellipse)
+                            else if (idrawObject_0.ObjectType == CommonEnums.EShape.Circle && item.ObjectType == CommonEnums.EShape.Ellipse)
                             {
                                 List<UnitPoint> intersectionPoint4 = EllipseHelper.GetIntersectionPoint((EllipseTool)item, idrawObject_0, bool0: false, bool1: true);
                                 if (intersectionPoint4 != null && intersectionPoint4.Count != 0)
@@ -444,9 +444,9 @@ namespace SteelsCAM.CadCam.Shared.Core
                                     list.AddRange(intersectionPoint4);
                                 }
                             }
-                            else if ((idrawObject_0.ObjectType != CommonEnums.eShape.Rectangle && idrawObject_0.ObjectType != CommonEnums.eShape.Polygon && idrawObject_0.ObjectType != CommonEnums.eShape.PolyLine) || (item.ObjectType != CommonEnums.eShape.Rectangle && item.ObjectType != CommonEnums.eShape.Polygon && item.ObjectType != CommonEnums.eShape.PolyLine))
+                            else if ((idrawObject_0.ObjectType != CommonEnums.EShape.Rectangle && idrawObject_0.ObjectType != CommonEnums.EShape.Polygon && idrawObject_0.ObjectType != CommonEnums.EShape.PolyLine) || (item.ObjectType != CommonEnums.EShape.Rectangle && item.ObjectType != CommonEnums.EShape.Polygon && item.ObjectType != CommonEnums.EShape.PolyLine))
                             {
-                                if ((idrawObject_0.ObjectType == CommonEnums.eShape.Rectangle || idrawObject_0.ObjectType == CommonEnums.eShape.Polygon || idrawObject_0.ObjectType == CommonEnums.eShape.PolyLine) && secondLine != null)
+                                if ((idrawObject_0.ObjectType == CommonEnums.EShape.Rectangle || idrawObject_0.ObjectType == CommonEnums.EShape.Polygon || idrawObject_0.ObjectType == CommonEnums.EShape.PolyLine) && secondLine != null)
                                 {
                                     List<UnitPoint>? list_17 = Smethod30(secondLine, idrawObject_0.GetPolyLine());
                                     list_17 = Smethod42(icanvas_0, idrawObject_0, list_17);
@@ -455,7 +455,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                                         list.AddRange(list_17);
                                     }
                                 }
-                                else if ((idrawObject_0.ObjectType == CommonEnums.eShape.Rectangle || idrawObject_0.ObjectType == CommonEnums.eShape.Polygon || idrawObject_0.ObjectType == CommonEnums.eShape.PolyLine) && item.ObjectType == CommonEnums.eShape.Arc)
+                                else if ((idrawObject_0.ObjectType == CommonEnums.EShape.Rectangle || idrawObject_0.ObjectType == CommonEnums.EShape.Polygon || idrawObject_0.ObjectType == CommonEnums.EShape.PolyLine) && item.ObjectType == CommonEnums.EShape.Arc)
                                 {
                                     List<UnitPoint>? list_18 = Smethod36((ArcTool)item, idrawObject_0.GetPolyLine());
                                     list_18 = Smethod42(icanvas_0, idrawObject_0, list_18);
@@ -465,9 +465,9 @@ namespace SteelsCAM.CadCam.Shared.Core
                                         list.AddRange(list_18);
                                     }
                                 }
-                                else if ((idrawObject_0.ObjectType != CommonEnums.eShape.Rectangle && idrawObject_0.ObjectType != CommonEnums.eShape.Polygon && idrawObject_0.ObjectType != CommonEnums.eShape.PolyLine) || secondArc == null)
+                                else if ((idrawObject_0.ObjectType != CommonEnums.EShape.Rectangle && idrawObject_0.ObjectType != CommonEnums.EShape.Polygon && idrawObject_0.ObjectType != CommonEnums.EShape.PolyLine) || secondArc == null)
                                 {
-                                    if ((idrawObject_0.ObjectType == CommonEnums.eShape.Rectangle || idrawObject_0.ObjectType == CommonEnums.eShape.Polygon || idrawObject_0.ObjectType == CommonEnums.eShape.PolyLine) && item.ObjectType == CommonEnums.eShape.Circle)
+                                    if ((idrawObject_0.ObjectType == CommonEnums.EShape.Rectangle || idrawObject_0.ObjectType == CommonEnums.EShape.Polygon || idrawObject_0.ObjectType == CommonEnums.EShape.PolyLine) && item.ObjectType == CommonEnums.EShape.Circle)
                                     {
                                         List<UnitPoint>? list_19 = Smethod38((CircleTool)item, idrawObject_0.GetPolyLine());
                                         list_19 = Smethod42(icanvas_0, idrawObject_0, list_19);
@@ -476,7 +476,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                                             list.AddRange(list_19);
                                         }
                                     }
-                                    else if ((idrawObject_0.ObjectType == CommonEnums.eShape.Rectangle || idrawObject_0.ObjectType == CommonEnums.eShape.Polygon || idrawObject_0.ObjectType == CommonEnums.eShape.PolyLine) && item.ObjectType == CommonEnums.eShape.Ellipse)
+                                    else if ((idrawObject_0.ObjectType == CommonEnums.EShape.Rectangle || idrawObject_0.ObjectType == CommonEnums.EShape.Polygon || idrawObject_0.ObjectType == CommonEnums.EShape.PolyLine) && item.ObjectType == CommonEnums.EShape.Ellipse)
                                     {
                                         List<UnitPoint> list4 = Smethod39((EllipseTool)item, idrawObject_0.GetPolyLine(), bool_0: false, bool_1: true);
                                         if (list4 != null && list4.Count != 0)
@@ -484,7 +484,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                                             list.AddRange(list4);
                                         }
                                     }
-                                    else if (idrawObject_0.ObjectType == CommonEnums.eShape.Ellipse && item.ObjectType == CommonEnums.eShape.Ellipse)
+                                    else if (idrawObject_0.ObjectType == CommonEnums.EShape.Ellipse && item.ObjectType == CommonEnums.EShape.Ellipse)
                                     {
                                         List<UnitPoint> intersectionPoint5 = EllipseHelper.GetIntersectionPoint((EllipseTool)idrawObject_0, item, bool0: true, bool1: true);
                                         if (intersectionPoint5 != null && intersectionPoint5.Count != 0)
@@ -492,7 +492,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                                             list.AddRange(intersectionPoint5);
                                         }
                                     }
-                                    else if (idrawObject_0.ObjectType == CommonEnums.eShape.Ellipse && secondLine != null)
+                                    else if (idrawObject_0.ObjectType == CommonEnums.EShape.Ellipse && secondLine != null)
                                     {
                                         List<UnitPoint> intersectionPoint6 = EllipseHelper.GetIntersectionPoint((EllipseTool)idrawObject_0, item, bool0: true, bool1: false);
                                         if (intersectionPoint6 != null && intersectionPoint6.Count != 0)
@@ -500,7 +500,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                                             list.AddRange(intersectionPoint6);
                                         }
                                     }
-                                    else if (idrawObject_0.ObjectType == CommonEnums.eShape.Ellipse && (item.ObjectType == CommonEnums.eShape.Arc || item.ObjectType == CommonEnums.eShape.Arc2 || item.ObjectType == CommonEnums.eShape.Arc3))
+                                    else if (idrawObject_0.ObjectType == CommonEnums.EShape.Ellipse && (item.ObjectType == CommonEnums.EShape.Arc || item.ObjectType == CommonEnums.EShape.Arc2 || item.ObjectType == CommonEnums.EShape.Arc3))
                                     {
                                         List<UnitPoint> intersectionPoint7 = EllipseHelper.GetIntersectionPoint((EllipseTool)idrawObject_0, item, bool0: true, bool1: true);
                                         if (intersectionPoint7 != null && intersectionPoint7.Count != 0)
@@ -508,7 +508,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                                             list.AddRange(intersectionPoint7);
                                         }
                                     }
-                                    else if (idrawObject_0.ObjectType == CommonEnums.eShape.Ellipse && item.ObjectType == CommonEnums.eShape.Circle)
+                                    else if (idrawObject_0.ObjectType == CommonEnums.EShape.Ellipse && item.ObjectType == CommonEnums.EShape.Circle)
                                     {
                                         List<UnitPoint> intersectionPoint8 = EllipseHelper.GetIntersectionPoint((EllipseTool)idrawObject_0, item, bool0: true, bool1: false);
                                         if (intersectionPoint8 != null && intersectionPoint8.Count != 0)
@@ -516,7 +516,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                                             list.AddRange(intersectionPoint8);
                                         }
                                     }
-                                    else if (idrawObject_0.ObjectType == CommonEnums.eShape.Ellipse && (item.ObjectType == CommonEnums.eShape.Rectangle || item.ObjectType == CommonEnums.eShape.Polygon || item.ObjectType == CommonEnums.eShape.PolyLine))
+                                    else if (idrawObject_0.ObjectType == CommonEnums.EShape.Ellipse && (item.ObjectType == CommonEnums.EShape.Rectangle || item.ObjectType == CommonEnums.EShape.Polygon || item.ObjectType == CommonEnums.EShape.PolyLine))
                                     {
                                         List<UnitPoint> list5 = Smethod39((EllipseTool)idrawObject_0, item.GetPolyLine(), bool_0: true, bool_1: false);
                                         if (list5 != null && list5.Count != 0)

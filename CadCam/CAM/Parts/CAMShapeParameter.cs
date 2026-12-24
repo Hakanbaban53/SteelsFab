@@ -102,11 +102,11 @@ namespace SteelsCAM.CadCam.CAM.Parts
                 for (int num2 = 0; num2 < closeShapeTool.CloseShapeParam.MarkingMappingShapes.Count; num2++)
                 {
                     CloseShapeTool closeShapeTool_0 = closeShapeTool.CloseShapeParam.MarkingMappingShapes[num2];
-                    if (closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape)
+                    if (closeShapeTool_0.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)
                     {
                         list.AddRange([.. cloneParameter.OpenShapes.Where(closeShapeTool4 => closeShapeTool4.FamilyId.Equals(closeShapeTool_0.FamilyId, StringComparison.Ordinal))]);
                     }
-                    else if (closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking)
+                    else if (closeShapeTool_0.OperationMode.Mode == CommonEnums.EOperationMode.Marking)
                     {
                         list.AddRange([.. cloneParameter.MarkingShapes.Where(closeShapeTool4 => closeShapeTool4.FamilyId.Equals(closeShapeTool_0.FamilyId, StringComparison.Ordinal))]);
                     }

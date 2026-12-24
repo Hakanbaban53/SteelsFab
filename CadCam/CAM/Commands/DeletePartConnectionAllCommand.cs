@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 return;
             }
 
-            canvas.SetCommand(CommonEnums.eCommandType.None);
+            canvas.SetCommand(CommonEnums.ECommandType.None);
             List<CAMShapeTool> selectedParts = canvas.GetSelectedCAMShapes();
             canvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             foreach (CAMShapeTool part in selectedParts)

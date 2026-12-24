@@ -114,7 +114,7 @@ namespace SteelsCAM.CadCam.CAM.Bevel
             {
                 return false;
             }
-            if (closeShapeTool0.CloseShapeParam.DrawingObjects.Count == 1 && closeShapeTool0.CloseShapeParam.DrawingObjects[0].ObjectType == CommonEnums.eShape.Circle)
+            if (closeShapeTool0.CloseShapeParam.DrawingObjects.Count == 1 && closeShapeTool0.CloseShapeParam.DrawingObjects[0].ObjectType == CommonEnums.EShape.Circle)
             {
                 IDrawObject drawObject = closeShapeTool0.CloseShapeParam.DrawingObjects[0];
                 if (drawObject.ShapeParam.Bevel != null && drawObject.ShapeParam.Bevel.AppliedOn == 0)
@@ -358,7 +358,7 @@ namespace SteelsCAM.CadCam.CAM.Bevel
         private static bool Smethod0(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_0)
         {
             List<IDrawObject> list = closeShapeTool_0.CloseShapeParam.DrawingObjects.CloneWithSameId();
-            if (list.Count == 1 && list.First().ObjectType != CommonEnums.eShape.Circle)
+            if (list.Count == 1 && list.First().ObjectType != CommonEnums.EShape.Circle)
             {
                 return false;
             }
@@ -881,7 +881,7 @@ namespace SteelsCAM.CadCam.CAM.Bevel
             {
                 return;
             }
-            CommonEnums.eOperationMode eOperationMode = CommonEnums.eOperationMode.MicroJoint;
+            CommonEnums.EOperationMode eOperationMode = CommonEnums.EOperationMode.MicroJoint;
             IBevel bevel = idrawObject0.ShapeParam.Bevel;
             if (bevel.TopHeight > 0.0 && bevel.SideHeight == 0.0 && bevel.BottomHeight > 0.0)
             {
@@ -889,7 +889,7 @@ namespace SteelsCAM.CadCam.CAM.Bevel
             }
             else if (bevel.SideHeight == 0.0 && (bevel.TopHeight > 0.0 || bevel.BottomHeight > 0.0))
             {
-                if (!idrawObject0.OperationMode.Mode.Equals(CommonEnums.eOperationMode.Loop))
+                if (!idrawObject0.OperationMode.Mode.Equals(CommonEnums.EOperationMode.Loop))
                 {
                     idrawObject0.OperationMode.Mode = eOperationMode;
                     idrawObject0.OperationMode = new OperationInfo(eOperationMode);
@@ -928,7 +928,7 @@ namespace SteelsCAM.CadCam.CAM.Bevel
             {
                 return;
             }
-            CommonEnums.eOperationMode eOperationMode_ = CommonEnums.eOperationMode.Cutting;
+            CommonEnums.EOperationMode eOperationMode_ = CommonEnums.EOperationMode.Cutting;
             IBevel bevel = idrawObject0.ShapeParam.Bevel;
             if (bevel.TopHeight > 0.0 && bevel.SideHeight == 0.0 && bevel.BottomHeight > 0.0)
             {
@@ -936,12 +936,12 @@ namespace SteelsCAM.CadCam.CAM.Bevel
             }
             else if (bevel.SideHeight == 0.0 && (bevel.TopHeight > 0.0 || bevel.BottomHeight > 0.0))
             {
-                if (!idrawObject0.OperationMode.Mode.Equals(CommonEnums.eOperationMode.Loop))
+                if (!idrawObject0.OperationMode.Mode.Equals(CommonEnums.EOperationMode.Loop))
                 {
                     idrawObject0.OperationMode = new OperationInfo(eOperationMode_);
                 }
             }
-            else if (!idrawObject0.OperationMode.Mode.Equals(CommonEnums.eOperationMode.Loop))
+            else if (!idrawObject0.OperationMode.Mode.Equals(CommonEnums.EOperationMode.Loop))
             {
                 idrawObject0.OperationMode = new OperationInfo(eOperationMode_);
             }
@@ -1269,7 +1269,7 @@ namespace SteelsCAM.CadCam.CAM.Bevel
 
         public static void ApplyBevelForPipeMode(CAMShapeTool camshapeTool0, CamCanvas wpfcamCanvas0)
         {
-            if (ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.PipeCam)
+            if (ApplicationInfo.ApplicationMode == CommonEnums.EApplicationMode.PipeCam)
             {
                 ArgumentNullException.ThrowIfNull(camshapeTool0);
                 ArgumentNullException.ThrowIfNull(wpfcamCanvas0);

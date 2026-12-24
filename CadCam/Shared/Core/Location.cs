@@ -29,12 +29,12 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public override readonly bool Equals(object? obj)
         {
-            return obj is null ? false : throw new NotImplementedException();
+            return obj is Location other && Equals(other);
         }
 
-        public override int GetHashCode()
+        public override readonly int GetHashCode()
         {
-            throw new NotImplementedException();
+            return HashCode.Combine(dblX, dblY);
         }
 
         public static bool operator ==(Location left, Location right)
@@ -47,9 +47,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             return !(left == right);
         }
 
-        public bool Equals(Location other)
+        public readonly bool Equals(Location other)
         {
-            throw new NotImplementedException();
+            return dblX.Equals(other.dblX) && dblY.Equals(other.dblY);
         }
     }
 }

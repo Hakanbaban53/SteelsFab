@@ -8,14 +8,14 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    internal class UndoRedoMirror(IEnumerable<string> ienumerable0, CommonEnums.eFlipType eFlipType0) : IUndoRedoBase
+    internal class UndoRedoMirror(IEnumerable<string> ienumerable0, CommonEnums.EFlipType eFlipType0) : IUndoRedoBase
     {
 
         [ProtoMember(1, AsReference = true)]
         private readonly List<string> _drawObjectsIds = [.. ienumerable0];
 
         [ProtoMember(2)]
-        private readonly CommonEnums.eFlipType _flipType = eFlipType0;
+        private readonly CommonEnums.EFlipType _flipType = eFlipType0;
 
         public bool DoUndo(ICanvas canvas)
         {

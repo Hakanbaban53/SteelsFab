@@ -42,7 +42,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
         public override bool IsCloseShape => true;
 
-        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.CAMShape;
+        public override CommonEnums.EShape ObjectType => CommonEnums.EShape.CAMShape;
 
         public override int MaxDrawingPoints => -1;
 
@@ -419,7 +419,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
             for (int i = 0; i < closeShapeTool_0.CloseShapeParam.DrawingObjects.Count; i++)
             {
                 IDrawObject drawObject = closeShapeTool_0.CloseShapeParam.DrawingObjects[i];
-                if (drawObject.ObjectType == CommonEnums.eShape.Point)
+                if (drawObject.ObjectType == CommonEnums.EShape.Point)
                 {
                     closeShapeTool_0.CloseShapeParam.DrawingObjects[i] = ((PointTool)drawObject).GetIDrawForCAM();
                 }
@@ -567,9 +567,9 @@ namespace SteelsCAM.CadCam.CAM.Parts
             return CAMShapeParam.RequireClosedShapeOuterLayer().BoundingBox;
         }
 
-        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        public override CommonEnums.EDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            return CommonEnums.eDrawObjectMouseDown.Done;
+            return CommonEnums.EDrawObjectMouseDown.Done;
         }
 
         internal void InvalidateOverlayGeometry()
@@ -1333,7 +1333,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
                 List<IDrawObject> list2 = [.. CAMShapeParam.MarkingShapes.SelectMany(closeShapeTool_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects)];
                 list2.ForEach(idrawObject_0 =>
                 {
-                    idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+                    idrawObject_0.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                 });
                 list.AddRange(list2);
             }
@@ -1342,7 +1342,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
                 List<IDrawObject> list3 = [.. CAMShapeParam.OpenShapes.SelectMany(closeShapeTool_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects)];
                 list3.ForEach(idrawObject_0 =>
                 {
-                    idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.OpenShape;
+                    idrawObject_0.OperationMode.Mode = CommonEnums.EOperationMode.OpenShape;
                 });
                 list.AddRange(list3);
             }
@@ -1351,7 +1351,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
                 List<IDrawObject> list4 = [.. CAMShapeParam.CommonCutObjects];
                 list4.ForEach(idrawObject_0 =>
                 {
-                    idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.Cutting;
+                    idrawObject_0.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
                 });
                 list.AddRange(list4);
             }
@@ -1382,7 +1382,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
             return netArea - num;
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
         {
             List<UnitPoint> candidates = [.. GetContourTools()
                 .Select(contour => contour.GetNearestPointOnShape(referencePoint, type))

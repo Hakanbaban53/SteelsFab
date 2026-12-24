@@ -27,12 +27,12 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public override bool IsCloseShape => false;
 
-        public override CommonEnums.eShape ObjectType => mGuideType switch
+        public override CommonEnums.EShape ObjectType => mGuideType switch
         {
-            CommonEnums.GuideType.CommonCutGuide => CommonEnums.eShape.CommonCutGuide,
-            CommonEnums.GuideType.CommonCutLeadGuide => CommonEnums.eShape.CommonCutLeadGuide,
-            CommonEnums.GuideType.CommonCutLeadDirectionGuide => CommonEnums.eShape.CommonCutLeadDirectionGuide,
-            _ => CommonEnums.eShape.CommonCutGuide
+            CommonEnums.GuideType.CommonCutGuide => CommonEnums.EShape.CommonCutGuide,
+            CommonEnums.GuideType.CommonCutLeadGuide => CommonEnums.EShape.CommonCutLeadGuide,
+            CommonEnums.GuideType.CommonCutLeadDirectionGuide => CommonEnums.EShape.CommonCutLeadDirectionGuide,
+            _ => CommonEnums.EShape.CommonCutGuide
         };
 
         public override int MaxDrawingPoints => -1;
@@ -43,7 +43,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             ShapeParam = new GuideParameter(guideParameter_0);
         }
 
-        public static bool IsExistOnCanvas(CommonCanvas wpfcommonCanvas0, CommonEnums.eShape eShape0)
+        public static bool IsExistOnCanvas(CommonCanvas wpfcommonCanvas0, CommonEnums.EShape eShape0)
         {
             ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
             ICanvasLayer layer = wpfcommonCanvas0.DataModel.TemporaryLayer;
@@ -82,9 +82,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             };
         }
 
-        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        public override CommonEnums.EDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            return CommonEnums.eDrawObjectMouseDown.Done;
+            return CommonEnums.EDrawObjectMouseDown.Done;
         }
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, IBrush lineBrush, IDashStyle? strokeStyle, float strokeWidth)
@@ -182,7 +182,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 : [];
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
         {
             if (GuideParam?.GuideObjects is not { Count: > 0 } guides)
             {
@@ -218,7 +218,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             return new GuideTool(guideParameter0);
         }
 
-        public static void RemoveGuideFromCanvas(CommonCanvas wpfcommonCanvas0, CommonEnums.eShape eShape0)
+        public static void RemoveGuideFromCanvas(CommonCanvas wpfcommonCanvas0, CommonEnums.EShape eShape0)
         {
             ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
             wpfcommonCanvas0.DataModel.TemporaryLayer.GuideObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == eShape0 || idrawObject_0 is GuideLineTool).ToList().ForEach(wpfcommonCanvas0.DataModel.TemporaryLayer.DeleteGuideObject);

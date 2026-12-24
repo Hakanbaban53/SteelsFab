@@ -5,7 +5,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
     internal class Tables : Section
     {
         public Tables()
-            : base(CommonEnums.eDXFSections.TABLES.ToString())
+            : base(CommonEnums.EDXFSections.TABLES.ToString())
         {
         }
 
@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             System.ArgumentNullException.ThrowIfNull(tables0);
             while (true)
             {
-                if (reader0.IsStartElement() && reader0.IsSectionByNextLine(CommonEnums.eDXFSections.TABLE))
+                if (reader0.IsStartElement() && reader0.IsSectionByNextLine(CommonEnums.EDXFSections.TABLE))
                 {
                     reader0.IncreaseCurrentLineNumberBy2();
                     Table table = Table.ReadTable(reader0);

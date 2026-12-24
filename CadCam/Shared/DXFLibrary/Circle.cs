@@ -65,7 +65,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         }
 
         public Circle(double double6, double double7, double double8, string string3, short short1)
-            : base(CommonEnums.eDXFSections.CIRCLE.ToString(), string3)
+            : base(CommonEnums.EDXFSections.CIRCLE.ToString(), string3)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             AddReplace(10, double6);

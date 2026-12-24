@@ -164,7 +164,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             list = connectionData_0.ShapeData1.RequireRemovedObjects();
             if (!list.IsNullOrEmpty())
             {
-                double num4 = Utils.CalculatePerimeter(list, CommonEnums.eOperationMode.Cutting);
+                double num4 = Utils.CalculatePerimeter(list, CommonEnums.EOperationMode.Cutting);
                 if (num4 > num3)
                 {
                     return false;
@@ -173,7 +173,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             list2 = connectionData_0.ShapeData2.RequireRemovedObjects();
             if (!list2.IsNullOrEmpty())
             {
-                double num5 = Utils.CalculatePerimeter(list2, CommonEnums.eOperationMode.Cutting);
+                double num5 = Utils.CalculatePerimeter(list2, CommonEnums.EOperationMode.Cutting);
                 if (num5 > num3)
                 {
                     return false;
@@ -197,7 +197,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 list = [.. EllipseHelper.ConvertEllipseToLines(ellipse).Cast<IDrawObject>()];
                 if (list.Count != 0)
                 {
-                    List<IDrawObject> outerCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.eArc3PDirection.kCW, bool0: true);
+                    List<IDrawObject> outerCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.EArc3PDirection.kCW, bool0: true);
                     connectingResult2.OuterCloseShapeDrawObjects = outerCloseShapeDrawObjects;
                 }
             }
@@ -225,7 +225,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     list2 = [.. EllipseHelper.ConvertEllipseToLines(pickedEllipse).Cast<IDrawObject>()];
                     if (list2.Count != 0)
                     {
-                        list2 = connectingResult2.OuterCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(list2, CommonEnums.eArc3PDirection.kCW, bool0: true);
+                        list2 = connectingResult2.OuterCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(list2, CommonEnums.EArc3PDirection.kCW, bool0: true);
                         closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                         closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list2);
                         int num3 = ShapeFinder.Smethod8(closeShapeTool, unitPoint_0, num);
@@ -234,7 +234,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
                 else
                 {
-                    List<IDrawObject> list4 = ShapeHelper.ArrangeShapesInContinuousOrder(list2, CommonEnums.eArc3PDirection.kCW, bool0: true);
+                    List<IDrawObject> list4 = ShapeHelper.ArrangeShapesInContinuousOrder(list2, CommonEnums.EArc3PDirection.kCW, bool0: true);
                     closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                     closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list4);
                     int num4 = ShapeFinder.Smethod8(closeShapeTool, unitPoint_0, num);
@@ -527,15 +527,15 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 CollisionStatus.IntersectionStatus status = edge switch
                 {
-                    { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter curve } =>
+                    { ObjectType: CommonEnums.EShape.Curve, ShapeParam: CurveParameter curve } =>
                         ShapeIntersectionHelperExtended.LineCurveIntersection(lineParameter, curve, CommonConstants.IntersectionTestTolerance).Intersection,
-                    { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line } =>
+                    { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter line } =>
                         ShapeIntersectionHelperExtended.LineLineIntersection(line, lineParameter, CommonConstants.LineIntersectionTestTolerance).Intersection,
-                    { ObjectType: CommonEnums.eShape.Circle, ShapeParam: CircleParameter circle } =>
+                    { ObjectType: CommonEnums.EShape.Circle, ShapeParam: CircleParameter circle } =>
                         ShapeIntersectionHelperExtended.LineCircleIntersection(lineParameter, circle, CommonConstants.IntersectionTestTolerance).Intersection,
-                    { ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter arc } =>
+                    { ObjectType: CommonEnums.EShape.Arc, ShapeParam: ArcParameter arc } =>
                         ShapeIntersectionHelperExtended.LineCurveIntersection(lineParameter, arc.GetCurveParameter(), CommonConstants.IntersectionTestTolerance).Intersection,
-                    PolyLineTool { ObjectType: CommonEnums.eShape.PolyLine } polyline =>
+                    PolyLineTool { ObjectType: CommonEnums.EShape.PolyLine } polyline =>
                         IntersectPolyline(polyline.PolyLineParam.PolylinePoints, lineParameter),
                     _ => IntersectPolyline(edge.GetPolylinePoints(isAllPoints: true), lineParameter)
                 };
@@ -862,7 +862,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             LineParameter lineToConnect = ConnectPartCommandHelper.GetLineToConnect(idrawObject0, idrawObject1, lineTool0.LineParam, unitPoint0, unitPoint1);
             if (!lineToConnect.StartPoint.IsEmpty && !lineToConnect.EndPoint.IsEmpty)
             {
-                LineTool item = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineToConnect);
+                LineTool item = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineToConnect);
                 List<LineTool> list = [item];
                 return list;
             }

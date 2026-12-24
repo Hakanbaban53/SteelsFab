@@ -105,7 +105,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         }
 
         public SpLine(double double5, IReadOnlyList<float> list2, IReadOnlyList<PointF> list3, string string3, IReadOnlyList<float>? weights = null)
-            : base(CommonEnums.eDXFSections.SPLINE.ToString(), string3)
+            : base(CommonEnums.EDXFSections.SPLINE.ToString(), string3)
         {
             ArgumentNullException.ThrowIfNull(list2);
             ArgumentNullException.ThrowIfNull(list3);

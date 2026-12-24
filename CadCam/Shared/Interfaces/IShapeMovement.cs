@@ -8,6 +8,6 @@ namespace SteelsCAM.CadCam.Shared.Interfaces
 
         void AddOffset(UnitPoint referencePoint);
 
-        void Mirror(double axisForFlip, CommonEnums.eFlipType flipType);
+        void Mirror(double axisForFlip, CommonEnums.EFlipType flipType);
     }
 }

@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs.Base
     {
         protected void LoadText()
         {
-            DialogHelper.ApplyLocalizedResources(this, GetType().Name.ToLowerInvariant());
+            DialogHelper.ApplyLocalizedResources(this, string.Concat(GetType().Name.Select(char.ToLowerInvariant)));
         }
 
         public void FrameworkElementMouseDown(object sender, PointerPressedEventArgs e)

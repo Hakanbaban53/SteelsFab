@@ -23,7 +23,7 @@ namespace SteelsCAM.CadCam.Shared.Core
     {
         public CurveParameter CurveParam => (CurveParameter)ShapeParam;
 
-        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Curve;
+        public override CommonEnums.EShape ObjectType => CommonEnums.EShape.Curve;
 
         public override int MaxDrawingPoints => 5;
 
@@ -49,14 +49,14 @@ namespace SteelsCAM.CadCam.Shared.Core
             return curve;
         }
 
-        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        public override CommonEnums.EDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            return PointToDraw >= 4 ? CommonEnums.eDrawObjectMouseDown.Done : CommonEnums.eDrawObjectMouseDown.Continue;
+            return PointToDraw >= 4 ? CommonEnums.EDrawObjectMouseDown.Done : CommonEnums.EDrawObjectMouseDown.Continue;
         }
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle? strokeStyle, float strokeWidth)
         {
-            if (CurveParam.Direction == CommonEnums.eArc3PDirection.kCW)
+            if (CurveParam.Direction == CommonEnums.EArc3PDirection.kCW)
             {
                 Display.DrawArc(target, lineBrush, strokeStyle, strokeWidth, CurveParam.EndPoint, CurveParam.StartPoint, (float)CurveParam.Radius, (float)CurveParam.SweepAngle);
             }
@@ -118,7 +118,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         {
             UnitPoint[] array = new UnitPoint[ShapeParam.Points.Length];
             UnitPoint[] array2 = [.. ShapeParam.Points];
-            if (CurveParam.Direction == CommonEnums.eArc3PDirection.kCW)
+            if (CurveParam.Direction == CommonEnums.EArc3PDirection.kCW)
             {
                 array2 = [.. array2.Reverse()];
             }
@@ -191,7 +191,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 Y = (Math.Sin(num8) * radius) + yWhole
             };
             list.Add(item);
-            if (CurveParam.Direction == CommonEnums.eArc3PDirection.kCW)
+            if (CurveParam.Direction == CommonEnums.EArc3PDirection.kCW)
             {
                 if (num < num2)
                 {
@@ -322,7 +322,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 Y = (Math.Sin(num6) * radius) + yWhole
             };
             list.Add(item);
-            if (CurveParam.Direction == CommonEnums.eArc3PDirection.kCW)
+            if (CurveParam.Direction == CommonEnums.EArc3PDirection.kCW)
             {
                 if (num < num2)
                 {
@@ -421,7 +421,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         public override IDrawObject? Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
         {
             CurveParameter curveParameter = OffsetHelper.OffsetCurve(CurveParam, offsetBy, isInsideOffset, closeShape);
-            return !(curveParameter.Radius < CommonConstants.MMScan) ? ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter) : null;
+            return !(curveParameter.Radius < CommonConstants.MMScan) ? ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter) : null;
         }
 
         public override UnitPoint[] OffsetEndPoints(double offsetBy)
@@ -438,7 +438,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         internal override Entity GetDXFEntity()
         {
-            return CurveParam.Direction != CommonEnums.eArc3PDirection.kCW
+            return CurveParam.Direction != CommonEnums.EArc3PDirection.kCW
                 ? new DXFLibrary.Arc(CurveParam.CenterPoint.XWhole, CurveParam.CenterPoint.YWhole, CurveParam.Radius, CurveParam.StartAngle, CurveParam.EndAngle, "0", OperationMode.ToColorCode())
                 : new DXFLibrary.Arc(CurveParam.CenterPoint.XWhole, CurveParam.CenterPoint.YWhole, CurveParam.Radius, CurveParam.EndAngle, CurveParam.StartAngle, "0", OperationMode.ToColorCode());
         }
@@ -447,7 +447,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         {
             double num = CurveParam.StartAngle % 360.0;
             double num2 = CurveParam.EndAngle % 360.0;
-            if (CurveParam.Direction != CommonEnums.eArc3PDirection.kCCW || num2 >= num)
+            if (CurveParam.Direction != CommonEnums.EArc3PDirection.kCCW || num2 >= num)
             {
             }
             string text = string.Empty;
@@ -461,13 +461,13 @@ namespace SteelsCAM.CadCam.Shared.Core
             {
                 text = string.Format(CultureInfo.CurrentCulture, ExportGCodeCommand.DefaultBevelFormat, "+0", "+0");
             }
-            string text2 = (CurveParam.Direction == CommonEnums.eArc3PDirection.kCCW) ? "G03 X" : "G02 X";
+            string text2 = (CurveParam.Direction == CommonEnums.EArc3PDirection.kCCW) ? "G03 X" : "G02 X";
             UnitPoint unitPoint = CurveParam.CenterPoint.Subtract(CurveParam.StartPoint);
             string empty = (text2 + Math.Round(CurveParam.EndPoint.X, 1) + " Y" + Math.Round(CurveParam.EndPoint.Y, 1) + " I" + Math.Round(unitPoint.X, 1) + " J" + Math.Round(unitPoint.Y, 1) + text).Trim();
             sr.WriteGcodeLine(empty);
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
         {
             double angle = (CurveParam.StartAngle + CurveParam.EndAngle) / 2.0;
             return CurveParam.AnglePoint(angle);
@@ -515,8 +515,8 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public override void GetLXDEntity(List<LXDEntity> list, UnitPoint pointOnShape)
         {
-            LXDEntity lXDEntity = new(CommonEnums.eShape.Curve);
-            double double_ = ConversionHelper.CalculateBulge(CurveParam.Direction == CommonEnums.eArc3PDirection.kCW, CurveParam.StartAngle, CurveParam.EndAngle);
+            LXDEntity lXDEntity = new(CommonEnums.EShape.Curve);
+            double double_ = ConversionHelper.CalculateBulge(CurveParam.Direction == CommonEnums.EArc3PDirection.kCW, CurveParam.StartAngle, CurveParam.EndAngle);
             lXDEntity.AddCordinate(CurveParam.StartPoint, double_);
             lXDEntity.AddCordinate(CurveParam.EndPoint);
             ArgumentNullException.ThrowIfNull(list);
@@ -525,7 +525,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public override EntityObject GetNetDXFEntity()
         {
-            if (CurveParam.Direction != CommonEnums.eArc3PDirection.kCW)
+            if (CurveParam.Direction != CommonEnums.EArc3PDirection.kCW)
             {
                 netDxf.Entities.Arc arc = new(new Vector2(CurveParam.CenterPoint.XWhole, CurveParam.CenterPoint.YWhole), CurveParam.Radius, CurveParam.StartAngle, CurveParam.EndAngle)
                 {

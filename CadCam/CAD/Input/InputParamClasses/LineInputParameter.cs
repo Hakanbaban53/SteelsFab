@@ -136,7 +136,7 @@ namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
             System.ArgumentNullException.ThrowIfNull(shapesToUpdate);
             foreach (IDrawObject item in shapesToUpdate)
             {
-                if (item.ObjectType == CommonEnums.eShape.Line)
+                if (item.ObjectType == CommonEnums.EShape.Line)
                 {
                     LineParameter lineParameter = (LineParameter)item.ShapeParam;
                     double double_ = ParameterHelper.IsValidValue(Xs) ? Xs : lineParameter.StartPoint.XWhole;

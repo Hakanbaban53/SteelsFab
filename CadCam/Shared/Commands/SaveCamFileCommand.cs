@@ -19,7 +19,7 @@ using MessageBoxResult = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxResu
 
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    internal partial class SaveCamFileCommand(CommonEnums.eApplicationMode eApplicationMode1) : BaseCommand
+    internal partial class SaveCamFileCommand(CommonEnums.EApplicationMode eApplicationMode1) : BaseCommand
     {
         private string string_0 = "";
 
@@ -32,7 +32,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         public Func<string, bool>? SaveNesting { get; set; }
 
         [field: CompilerGenerated]
-        public CommonEnums.eApplicationMode ApplicationMode
+        public CommonEnums.EApplicationMode ApplicationMode
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -67,11 +67,11 @@ namespace SteelsCAM.CadCam.Shared.Commands
             }
 
             string initialDirectory = wpfcamCanvas_0.ConfigurationSettings.ExportDirectoryPath;
-            if (ApplicationMode == CommonEnums.eApplicationMode.CAD)
+            if (ApplicationMode == CommonEnums.EApplicationMode.CAD)
             {
                 initialDirectory = wpfcamCanvas_0.ConfigurationSettings.OpenFileDialogFolderPath;
             }
-            else if (ApplicationMode == CommonEnums.eApplicationMode.CAM)
+            else if (ApplicationMode == CommonEnums.EApplicationMode.CAM)
             {
                 initialDirectory = wpfcamCanvas_0.ConfigurationSettings.ExportDirectoryPath;
             }
@@ -111,7 +111,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 saveFileDialogWithPreview2.SetStockDestination(ApplicationExtensions.SheetStockHoldingDirectory(), blankSheet);
                 if (sheetInfo != null)
                 {
-                    string unit = wpfcamCanvas_0.ConfigurationSettings.MeasurementUnit == CommonEnums.eMeasurementUnit.MM ? "mm" : "in";
+                    string unit = wpfcamCanvas_0.ConfigurationSettings.MeasurementUnit == CommonEnums.EMeasurementUnit.MM ? "mm" : "in";
                     saveFileDialogWithPreview2.SetOutputPreview(sheetInfo,
                         $"{sheetInfo.SheetSize.Width:0.###} × {sheetInfo.SheetSize.Height:0.###} {unit}");
                 }
@@ -127,7 +127,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             }
             try
             {
-                if (text == ".MPG" && ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam))
+                if (text == ".MPG" && ApplicationInfo.ApplicationMode.Equals(CommonEnums.EApplicationMode.PipeCam))
                 {
                     Configuration.GetConfiguration().SelectedEssiFileMethodType = EssiGenerationType.GetEssiGenerationType();
                 }

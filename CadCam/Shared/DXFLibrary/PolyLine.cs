@@ -58,7 +58,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         }
 
         public PolyLine(string string3, short short1)
-            : base(CommonEnums.eDXFSections.POLYLINE.ToString(), string3)
+            : base(CommonEnums.EDXFSections.POLYLINE.ToString(), string3)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             _ = AddChild(new SeqEnd(string3));
@@ -136,12 +136,12 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                 polyline.ExtrusionZ = 1;
             }
 
-            while (reader.IsSectionByNextLine(CommonEnums.eDXFSections.VERTEX))
+            while (reader.IsSectionByNextLine(CommonEnums.EDXFSections.VERTEX))
             {
                 reader.IncreaseCurrentLineNumberBy2();
                 polyline.Vertices.Add(Vertex.DxfVertexRead(reader, wcs));
             }
-            if (polyline.Vertices.Count < 2 || !reader.IsSectionByNextLine(CommonEnums.eDXFSections.SEQEND))
+            if (polyline.Vertices.Count < 2 || !reader.IsSectionByNextLine(CommonEnums.EDXFSections.SEQEND))
             {
                 throw Reader.InvalidPolyline(entity, line);
             }

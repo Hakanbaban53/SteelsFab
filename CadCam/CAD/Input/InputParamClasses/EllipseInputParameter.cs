@@ -58,7 +58,7 @@ namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
             System.ArgumentNullException.ThrowIfNull(shapesToUpdate);
             foreach (IDrawObject item in shapesToUpdate)
             {
-                if (item.ObjectType == CommonEnums.eShape.Ellipse)
+                if (item.ObjectType == CommonEnums.EShape.Ellipse)
                 {
                     EllipseParameter ellipseParameter = (EllipseParameter)item.ShapeParam;
                     double double_ = ParameterHelper.IsValidValue(Xs) ? Xs : ellipseParameter.CenterPoint.XWhole;

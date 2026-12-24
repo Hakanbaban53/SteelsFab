@@ -84,11 +84,11 @@ namespace SteelsCAM.CadCam.Shared.Commands
                         CAMShapeTool? cAMShapeTool = list.FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_0, StringComparison.Ordinal));
                         if (cAMShapeTool != null)
                         {
-                            closeShapeTool_0.SetOperationMode(CommonEnums.eOperationMode.Marking);
+                            closeShapeTool_0.SetOperationMode(CommonEnums.EOperationMode.Marking);
                             closeShapeTool_0.IsMarkingCommandApplied = true;
                             closeShapeTool_0.CloseShapeParam.DrawingObjects.ForEach(idrawObject_0 =>
                             {
-                                idrawObject_0.SetOperationMode(CommonEnums.eOperationMode.Marking);
+                                idrawObject_0.SetOperationMode(CommonEnums.EOperationMode.Marking);
                                 idrawObject_0.IsMarkingCommandApplied = closeShapeTool_0.IsMarkingCommandApplied;
                             });
                             _ = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Remove(closeShapeTool_0);
@@ -158,7 +158,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             {
                 return null;
             }
-            drawObject.SetOperationMode(CommonEnums.eOperationMode.Marking);
+            drawObject.SetOperationMode(CommonEnums.EOperationMode.Marking);
             drawObject.IsMarkingCommandApplied = true;
             List<IDrawObject> list = [drawObject];
             return list;

@@ -27,7 +27,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public override bool IsCloseShape => false;
 
-        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Spline;
+        public override CommonEnums.EShape ObjectType => CommonEnums.EShape.Spline;
 
         public override int MaxDrawingPoints => 100;
 
@@ -70,9 +70,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             return GetSpline(SplineParam);
         }
 
-        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        public override CommonEnums.EDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            return CommonEnums.eDrawObjectMouseDown.Continue;
+            return CommonEnums.EDrawObjectMouseDown.Continue;
         }
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle? strokeStyle, float strokeWidth)
@@ -202,7 +202,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             return GetPolylinePoints(isAllPoints: false);
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
         {
             if (CurvePoints.Count == 0)
             {
@@ -254,7 +254,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
             for (int i = 1; i < unitPoint0.Length; i++)
             {
-                list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint0[i - 1], unitPoint0[i])));
+                list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint0[i - 1], unitPoint0[i])));
             }
             return list;
         }

@@ -84,9 +84,9 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
             RectangleF rectangleF_ = new(0.0, 0.0, selected.Width, selected.Height);
             if (selected.UsedPortionInfo is { } usedPortionInfo)
             {
-                Method2(usedPortionInfo, CommonEnums.eFlipType.YFlip, rectangleF_);
+                Method2(usedPortionInfo, CommonEnums.EFlipType.YFlip, rectangleF_);
             }
-            Method_1(selected.RemnantMarkingTexts, CommonEnums.eFlipType.YFlip, rectangleF_);
+            Method_1(selected.RemnantMarkingTexts, CommonEnums.EFlipType.YFlip, rectangleF_);
             imgPrev.Invalidate();
         }
 
@@ -96,9 +96,9 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
             RectangleF rectangleF_ = new(0.0, 0.0, selected.Width, selected.Height);
             if (selected.UsedPortionInfo is { } usedPortionInfo)
             {
-                Method2(usedPortionInfo, CommonEnums.eFlipType.XFlip, rectangleF_);
+                Method2(usedPortionInfo, CommonEnums.EFlipType.XFlip, rectangleF_);
             }
-            Method_1(selected.RemnantMarkingTexts, CommonEnums.eFlipType.XFlip, rectangleF_);
+            Method_1(selected.RemnantMarkingTexts, CommonEnums.EFlipType.XFlip, rectangleF_);
             imgPrev.Invalidate();
         }
 
@@ -158,7 +158,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
             imgPrev.RemnantTextTools = list;
         }
 
-        private void Method_1(List<RemnantTextMarkInfo>? list_0, CommonEnums.eFlipType eFlipType_0, RectangleF rectangleF_0)
+        private void Method_1(List<RemnantTextMarkInfo>? list_0, CommonEnums.EFlipType eFlipType_0, RectangleF rectangleF_0)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -172,7 +172,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
             }
             foreach (TextMarkTool item in list)
             {
-                if (eFlipType_0 == CommonEnums.eFlipType.YFlip)
+                if (eFlipType_0 == CommonEnums.EFlipType.YFlip)
                 {
                     foreach (CloseShapeTool textMarkCloseShape in item.TextMarkToolParam.TextMarkCloseShapes)
                     {
@@ -212,7 +212,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
             imgPrev.RemnantTextTools = list;
         }
 
-        private static void Method2(StockUsedPortionInfo stockUsedPortionInfo_0, CommonEnums.eFlipType eFlipType_0, RectangleF rectangleF_0)
+        private static void Method2(StockUsedPortionInfo stockUsedPortionInfo_0, CommonEnums.EFlipType eFlipType_0, RectangleF rectangleF_0)
         {
             MirrorHelper.MirrorDrawingObjects(stockUsedPortionInfo_0.GetUsedSheetDrawObjs(), eFlipType_0, rectangleF_0);
             stockUsedPortionInfo_0.UsedSheetPoints = [.. stockUsedPortionInfo_0.UsedSheetPoints.Select(list_0 => MirrorHelper.MirrorPoints(list_0, eFlipType_0, rectangleF_0))];

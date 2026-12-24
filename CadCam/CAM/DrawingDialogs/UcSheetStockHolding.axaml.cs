@@ -331,7 +331,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
             string? temporaryArchive = null;
             if (TopLevel.GetTopLevel(this) is Window owner)
             {
-                using SaveFileDialogWithPreview dialog = new(CommonEnums.eApplicationMode.CAM, CommonEnums.FileExtension.Zip)
+                using SaveFileDialogWithPreview dialog = new(CommonEnums.EApplicationMode.CAM, CommonEnums.FileExtension.Zip)
                 {
                     Title = title,
                     FileName = $"SheetStockHolding_{DateTime.Now:ddMMyyy_HHmmss}.zip",

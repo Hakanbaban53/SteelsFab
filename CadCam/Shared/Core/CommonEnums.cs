@@ -75,14 +75,14 @@ namespace SteelsCAM.CadCam.Shared.Core
             TemporaryLayer
         }
 
-        public enum eUITheme
+        public enum EUITheme
         {
             BLUE,
             SILVER,
             BLACK
         }
 
-        public enum eMeasurementUnit
+        public enum EMeasurementUnit
         {
             MM,
             INCH
@@ -98,7 +98,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             OpenNestFile
         }
 
-        public enum eOperationStatus
+        public enum EOperationStatus
         {
             None = 0,
             Select = 1,
@@ -146,7 +146,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             SelectObject2 = 63
         }
 
-        public enum eShape
+        public enum EShape
         {
             Line,
             Circle,
@@ -192,7 +192,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             TextMark
         }
 
-        public enum eOperationMode
+        public enum EOperationMode
         {
             Cutting,
             Marking,
@@ -203,14 +203,14 @@ namespace SteelsCAM.CadCam.Shared.Core
             CommoncutIgnore
         }
 
-        public enum eShapePoints
+        public enum EShapePoints
         {
             Start,
             End
         }
 
         [Flags]
-        public enum eCommandType
+        public enum ECommandType
         {
             None = 0,
             Select = 1,
@@ -253,7 +253,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             DeleteBevel = 38
         }
 
-        public enum eZoomType
+        public enum EZoomType
         {
             ZoomIn,
             ZoomOut,
@@ -261,7 +261,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             ZoomCustom
         }
 
-        public enum ePanType
+        public enum EPanType
         {
             PanRight,
             PanLeft,
@@ -270,7 +270,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             PanCustom
         }
 
-        public enum eDrawObjectMouseDown
+        public enum EDrawObjectMouseDown
         {
             Done,
             DoneRepeat,
@@ -278,13 +278,13 @@ namespace SteelsCAM.CadCam.Shared.Core
             DoneRepeatNew
         }
 
-        public enum eArc3PDirection
+        public enum EArc3PDirection
         {
             kCW,
             kCCW
         }
 
-        public enum eApplicationMode
+        public enum EApplicationMode
         {
             CAD,
             CAM,
@@ -292,27 +292,27 @@ namespace SteelsCAM.CadCam.Shared.Core
             PipeCam
         }
 
-        public enum eMyGalleryMode
+        public enum EMyGalleryMode
         {
             OPEN,
             SAVE,
             OpenFromCAM
         }
 
-        public enum eIntersectionResult
+        public enum EIntersectionResult
         {
             IsInSide = 2,
             IsIntersect = 1,
             NotIntersect = 0
         }
 
-        public enum eFlipType
+        public enum EFlipType
         {
             XFlip,
             YFlip
         }
 
-        public enum eDXFSections
+        public enum EDXFSections
         {
             SECTION = 2,
             HEADER = 3,
@@ -358,7 +358,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             HATCH = 48
         }
 
-        public enum eDXFCodes
+        public enum EDXFCodes
         {
             STARTELEMENT0 = 0,
             NAME2 = 2,
@@ -427,19 +427,19 @@ namespace SteelsCAM.CadCam.Shared.Core
             ERROR999 = 999
         }
 
-        public enum eNearestPointType
+        public enum ENearestPointType
         {
             NearestMidPoint
         }
 
-        public enum eLeadInLeadOutType
+        public enum ELeadInLeadOutType
         {
             Line,
             Arc,
             None
         }
 
-        public enum eRotationDirection
+        public enum ERotationDirection
         {
             CCW,
             CW,
@@ -459,13 +459,13 @@ namespace SteelsCAM.CadCam.Shared.Core
             UpdateStartPointAndEndPoint
         }
 
-        public enum eArc3Type
+        public enum EArc3Type
         {
             kArc3P132,
             kArc3P123
         }
 
-        public enum eLanguare
+        public enum ELanguare
         {
             English,
             Turkey,
@@ -489,7 +489,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             Radius
         }
 
-        public enum eDrawingColorType
+        public enum EDrawingColorType
         {
             BackgroundColor = 1,
             DrawingColor,

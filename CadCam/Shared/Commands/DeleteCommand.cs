@@ -116,7 +116,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
         {
             List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects];
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            if (list.Exists(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Image))
+            if (list.Exists(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Image))
             {
                 int num;
                 for (num = 0; num < list.Count; num++)

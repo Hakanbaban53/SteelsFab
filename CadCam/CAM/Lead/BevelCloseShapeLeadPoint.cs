@@ -70,8 +70,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             LeadPointsObjectsCollection = [];
             IsOuterLead = !bool0;
             IsLiloPointOnShapeDifferent = false;
-            OperationMode = CommonEnums.eOperationMode.Cutting;
-            CuttingDirection = bool0 ? CommonEnums.eRotationDirection.CCW : CommonEnums.eRotationDirection.CW;
+            OperationMode = CommonEnums.EOperationMode.Cutting;
+            CuttingDirection = bool0 ? CommonEnums.ERotationDirection.CCW : CommonEnums.ERotationDirection.CW;
         }
 
         public BevelCloseShapeLeadPoint(NewLeadPointInput newLeadPointInput0, bool bool0)
@@ -120,12 +120,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 OriginalDrawObject = closeShapeTool;
                 if (!flag)
                 {
-                    DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, bool0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW, bool0: true);
+                    DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, bool0 ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
                 }
                 else
                 {
                     DrawObjects = ShapeHelper.ArrangeShapesInOrderAsPerReference(newLeadPointInput0.OriginalSideCloseShape, DrawObjects);
-                    if (ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.PipeCam)
+                    if (ApplicationInfo.ApplicationMode == CommonEnums.EApplicationMode.PipeCam)
                     {
                         newLeadPointInput0.OriginalSideCloseShape.UpdateParameterAsPerSide(DrawObjects);
                     }
@@ -166,7 +166,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (DrawObjects != null && DrawObjects.Count != 0)
             {
                 OriginalDrawObject = closeShapeTool;
-                DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, (!IsOuterLead) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW, bool0: true);
+                DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, (!IsOuterLead) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
                 DrawObjects = Method9(double0, ref unitPoint_, ref bool_);
                 updateLeadPointInput0.MousePoint = unitPoint_;
                 updateLeadPointInput0.IsValid = Method8(this, updateLeadPointInput0, nestedShapes, bool_);
@@ -205,7 +205,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (DrawObjects != null && DrawObjects.Count != 0)
             {
                 OriginalDrawObject = closeShapeTool;
-                DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, (!IsOuterLead) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW, bool0: true);
+                DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, (!IsOuterLead) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
                 DrawObjects = Method9(0.0, ref unitPoint_, ref bool_);
                 updateLeadPointInput0.MousePoint = unitPoint_;
                 updateLeadPointInput0.IsValid = Method8(this, updateLeadPointInput0, nestedShapes, bool_);
@@ -349,7 +349,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 List<IDrawObject> list = [];
                 switch (idrawObject_0)
                 {
-                    case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
+                    case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
                         {
                             CurveTool idrawObject_3 = curve;
                             CurveTool? curveTool = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_3) as CurveTool;
@@ -360,7 +360,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             list.Add(curveTool2);
                             break;
                         }
-                    case Arc3Tool arc3 when arc3.ObjectType == CommonEnums.eShape.Arc3:
+                    case Arc3Tool arc3 when arc3.ObjectType == CommonEnums.EShape.Arc3:
                         {
                             Arc3Tool idrawObject_2 = arc3;
                             Arc3Tool? arc3Tool = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_2) as Arc3Tool;
@@ -371,7 +371,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             list.Add(arc3Tool2);
                             break;
                         }
-                    case { ObjectType: CommonEnums.eShape.Line }:
+                    case { ObjectType: CommonEnums.EShape.Line }:
                         {
                             LineTool? idrawObject_4 = idrawObject_0 as LineTool;
                             LineTool? lineTool = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_4) as LineTool;
@@ -382,7 +382,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             list.Add(lineTool2);
                             break;
                         }
-                    case CircleTool circle when circle.ObjectType == CommonEnums.eShape.Circle:
+                    case CircleTool circle when circle.ObjectType == CommonEnums.EShape.Circle:
                         {
                             CircleTool circleTool = circle;
                             double double_2 = LineHelper.LineAngle(circleTool.CircleParam.CenterPoint, unitPoint_0);
@@ -394,8 +394,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             }
                             break;
                         }
-                    case { ObjectType: CommonEnums.eShape.Arc }:
-                    case { ObjectType: CommonEnums.eShape.Arc2 }:
+                    case { ObjectType: CommonEnums.EShape.Arc }:
+                    case { ObjectType: CommonEnums.EShape.Arc2 }:
                         {
                             ArcTool? idrawObject_1 = idrawObject_0 as ArcTool;
                             ArcTool? arcTool = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_1) as ArcTool;
@@ -406,7 +406,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             list.Add(arcTool2);
                             break;
                         }
-                    case EllipseTool ellipse3 when ellipse3.ObjectType == CommonEnums.eShape.Ellipse:
+                    case EllipseTool ellipse3 when ellipse3.ObjectType == CommonEnums.EShape.Ellipse:
                         {
                             EllipseTool ellipseTool = ellipse3;
                             EllipseParameter ellipseParam = ellipseTool.EllipseParam;
@@ -491,7 +491,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     List<IDrawObject> list2 = list[num];
                     if (list2 != null && list2.Count != 0)
                     {
-                        IDrawObject? drawObject = list2.FirstOrDefault(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting);
+                        IDrawObject? drawObject = list2.FirstOrDefault(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.Cutting);
                         drawObject ??= list2.FirstOrDefault();
                         LeadPoint? leadPoint = LeadHelper.Smethod102(drawObject, list_1);
                         if (leadPoint != null)
@@ -516,7 +516,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return list_2;
         }
 
-        public override IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetLeadPointIDrawObjs()
+        public override IEnumerable<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> GetLeadPointIDrawObjs()
         {
             LeadPoint? leadPoint = null;
             foreach (BevelLeadPoint bevelLeadPoint in BevelLeadPoints)
@@ -524,9 +524,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (leadPoint != null)
                 {
                     LineTool line = LineTool.GetLine(new LineParameter(leadPoint.LeadOutPoint, bevelLeadPoint.LeadInPoint));
-                    yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(line, CommonEnums.eDrawingColorType.ToolPathColor);
+                    yield return new Tuple<IDrawObject, CommonEnums.EDrawingColorType>(line, CommonEnums.EDrawingColorType.ToolPathColor);
                 }
-                foreach (Tuple<IDrawObject, CommonEnums.eDrawingColorType> leadPointIDrawObj in bevelLeadPoint.GetLeadPointIDrawObjs())
+                foreach (Tuple<IDrawObject, CommonEnums.EDrawingColorType> leadPointIDrawObj in bevelLeadPoint.GetLeadPointIDrawObjs())
                 {
                     yield return leadPointIDrawObj;
                 }
@@ -586,7 +586,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return base.Rotate(degree, refPoint);
         }
 
-        public override bool Mirror(double axisForFlip, CommonEnums.eFlipType flipType)
+        public override bool Mirror(double axisForFlip, CommonEnums.EFlipType flipType)
         {
             LiPointOnShape = GetMirroredPoint(LiPointOnShape, axisForFlip, flipType);
             LoPointOnShape = GetMirroredPoint(LoPointOnShape, axisForFlip, flipType);

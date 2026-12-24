@@ -147,9 +147,9 @@ namespace SteelsCAM.CadCam.Shared.Core
                 for (int j = i; j < list0.Count; j++)
                 {
                     IDrawObject drawObject2 = list0[j];
-                    if (drawObject.ObjectType == CommonEnums.eShape.Line)
+                    if (drawObject.ObjectType == CommonEnums.EShape.Line)
                     {
-                        if (drawObject2.ObjectType == CommonEnums.eShape.Arc)
+                        if (drawObject2.ObjectType == CommonEnums.EShape.Arc)
                         {
                             if (!ShapeIntersectionHelperExtended.IsValidLineCurveIntersetion((LineParameter)drawObject.ShapeParam, ((ArcParameter)drawObject2.ShapeParam).GetCurveParameter(), double0))
                             {
@@ -163,7 +163,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                                 }
                             }
                         }
-                        else if (drawObject2.ObjectType == CommonEnums.eShape.Line && !ShapeIntersectionHelperExtended.IsValidLineLineIntersection((LineParameter)drawObject.ShapeParam, (LineParameter)drawObject2.ShapeParam, double0))
+                        else if (drawObject2.ObjectType == CommonEnums.EShape.Line && !ShapeIntersectionHelperExtended.IsValidLineLineIntersection((LineParameter)drawObject.ShapeParam, (LineParameter)drawObject2.ShapeParam, double0))
                         {
                             if (!list1.Contains(drawObject2))
                             {
@@ -177,11 +177,11 @@ namespace SteelsCAM.CadCam.Shared.Core
                     }
                     else
                     {
-                        if (drawObject.ObjectType != CommonEnums.eShape.Arc)
+                        if (drawObject.ObjectType != CommonEnums.EShape.Arc)
                         {
                             continue;
                         }
-                        if (drawObject2.ObjectType == CommonEnums.eShape.Arc)
+                        if (drawObject2.ObjectType == CommonEnums.EShape.Arc)
                         {
                             if (!ShapeIntersectionHelperExtended.IsValidCurveCurveIntersection(((ArcParameter)drawObject.ShapeParam).GetCurveParameter(), ((ArcParameter)drawObject2.ShapeParam).GetCurveParameter(), double0))
                             {
@@ -195,7 +195,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                                 }
                             }
                         }
-                        else if (drawObject2.ObjectType == CommonEnums.eShape.Line && !ShapeIntersectionHelperExtended.IsValidLineCurveIntersetion((LineParameter)drawObject2.ShapeParam, ((ArcParameter)drawObject.ShapeParam).GetCurveParameter(), double0))
+                        else if (drawObject2.ObjectType == CommonEnums.EShape.Line && !ShapeIntersectionHelperExtended.IsValidLineCurveIntersetion((LineParameter)drawObject2.ShapeParam, ((ArcParameter)drawObject.ShapeParam).GetCurveParameter(), double0))
                         {
                             if (!list1.Contains(drawObject2))
                             {
@@ -292,10 +292,10 @@ namespace SteelsCAM.CadCam.Shared.Core
         {
             return first switch
             {
-                LineTool { ObjectType: CommonEnums.eShape.Line } line =>
+                LineTool { ObjectType: CommonEnums.EShape.Line } line =>
                     IsIntersectsWithLine(line, second, ref intersection, ref otherIntersection, CommonConstants.ResolveTolerance),
-                CurveTool { ObjectType: CommonEnums.eShape.Curve } curve when
-                    second.ObjectType is CommonEnums.eShape.Line or CommonEnums.eShape.Curve =>
+                CurveTool { ObjectType: CommonEnums.EShape.Curve } curve when
+                    second.ObjectType is CommonEnums.EShape.Line or CommonEnums.EShape.Curve =>
                     IsIntersectsWithCurve(curve, second, ref intersection, ref otherIntersection, CommonConstants.ResolveTolerance),
                 _ => ResolveIntersectionStatus.NonIntersecting
             };
@@ -304,7 +304,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         public static ResolveIntersectionStatus IsIntersectsWithLine(LineTool? lineTool0, IDrawObject idrawObject0, ref UnitPoint unitPoint0, ref UnitPoint unitPoint1, double double0)
         {
             ArgumentNullException.ThrowIfNull(idrawObject0);
-            if (idrawObject0.ObjectType == CommonEnums.eShape.Arc)
+            if (idrawObject0.ObjectType == CommonEnums.EShape.Arc)
             {
                 ArcParameter arcParameter = (ArcParameter)idrawObject0.ShapeParam;
                 ArgumentNullException.ThrowIfNull(lineTool0);
@@ -330,7 +330,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                         return ResolveIntersectionStatus.ShapeClosed;
                 }
             }
-            if (idrawObject0.ObjectType == CommonEnums.eShape.Line)
+            if (idrawObject0.ObjectType == CommonEnums.EShape.Line)
             {
                 LineParameter lineParameter = (LineParameter)idrawObject0.ShapeParam;
                 ArgumentNullException.ThrowIfNull(lineTool0);
@@ -356,7 +356,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 }
                 return resolveIntersectionStatus;
             }
-            if (idrawObject0.ObjectType == CommonEnums.eShape.Curve)
+            if (idrawObject0.ObjectType == CommonEnums.EShape.Curve)
             {
                 CurveParameter curveParameter = (CurveParameter)idrawObject0.ShapeParam;
                 ArgumentNullException.ThrowIfNull(lineTool0);
@@ -389,7 +389,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         public static ResolveIntersectionStatus IsIntersectsWithCurve(CurveTool? curveTool0, IDrawObject idrawObject0, ref UnitPoint unitPoint0, ref UnitPoint unitPoint1, double double0)
         {
             ArgumentNullException.ThrowIfNull(idrawObject0);
-            if (idrawObject0.ObjectType == CommonEnums.eShape.Curve)
+            if (idrawObject0.ObjectType == CommonEnums.EShape.Curve)
             {
                 CurveParameter curveParameter = (CurveParameter)idrawObject0.ShapeParam;
                 ArgumentNullException.ThrowIfNull(curveTool0);

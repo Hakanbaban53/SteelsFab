@@ -8,7 +8,7 @@ using SteelsCAM.Localization;
 
 namespace SteelsCAM.CadCam.CAM.ImportExport
 {
-    internal sealed class GCodeImport : Interface0
+    internal sealed class GCodeImport : IInterface0
     {
         public CancellationToken CancellationToken_0 { get; set; }
 
@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.CAM.ImportExport
             }
 
             List<IDrawObject> shapes = [];
-            double scale = CommonConstants.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM ? 1 : 1 / 25.4;
+            double scale = CommonConstants.CurrentMeasurementUnit == CommonEnums.EMeasurementUnit.MM ? 1 : 1 / 25.4;
             foreach (EssiSimulationContour contour in program.Contours)
             {
                 CancellationToken_0.ThrowIfCancellationRequested();
@@ -37,12 +37,12 @@ namespace SteelsCAM.CadCam.CAM.ImportExport
                     IDrawObject shape = move.Center is not { } center
                         ? LineTool.GetLine(new LineParameter(start, end))
                         : move.IsCircle
-                            ? ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(center * scale, move.Radius * scale))
+                            ? ShapeFactory.CreateShape(CommonEnums.EShape.Circle, new CircleParameter(center * scale, move.Radius * scale))
                             : CurveTool.GetCurve(new CurveParameter(center * scale, move.Radius * scale, start, end,
-                            move.CounterClockwise ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW));
+                            move.CounterClockwise ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW));
                     if (contour.IsMarking)
                     {
-                        shape.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+                        shape.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                     }
 
                     shapes.Add(shape);

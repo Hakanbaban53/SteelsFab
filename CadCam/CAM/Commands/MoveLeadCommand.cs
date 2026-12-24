@@ -65,7 +65,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         {
             bool bool_ = true;
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
-            if (wPFCamCanvas.CurrentShape != CommonEnums.eShape.LeadInLeadOut)
+            if (wPFCamCanvas.CurrentShape != CommonEnums.EShape.LeadInLeadOut)
             {
                 return;
             }
@@ -363,7 +363,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         for (int num3 = 0; num3 < autoOrderedCommonCutLeadPoint2.DrawObjects.Count; num3++)
                         {
                             IDrawObject drawObject = autoOrderedCommonCutLeadPoint2.DrawObjects[num3];
-                            if (drawObject != null && drawObject.PointInObject(wpfcamCanvas_0, unitPoint_1) && drawObject.OperationMode.Mode != CommonEnums.eOperationMode.CommonCutConsider && drawObject.OperationMode.Mode != CommonEnums.eOperationMode.CommoncutIgnore)
+                            if (drawObject != null && drawObject.PointInObject(wpfcamCanvas_0, unitPoint_1) && drawObject.OperationMode.Mode != CommonEnums.EOperationMode.CommonCutConsider && drawObject.OperationMode.Mode != CommonEnums.EOperationMode.CommoncutIgnore)
                             {
                                 autoOrderedCommonCutLeadPoint = autoOrderedCommonCutLeadPoint2;
                                 break;
@@ -410,7 +410,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                             for (int num5 = 0; num5 < autoOrderedCommonCutLeadPoint3.DrawObjects.Count; num5++)
                             {
                                 IDrawObject drawObject2 = autoOrderedCommonCutLeadPoint3.DrawObjects[num5];
-                                if (drawObject2 != null && drawObject2.PointInObject(wpfcamCanvas_0, unitPoint) && drawObject2.OperationMode.Mode != CommonEnums.eOperationMode.CommonCutConsider && drawObject2.OperationMode.Mode != CommonEnums.eOperationMode.CommoncutIgnore)
+                                if (drawObject2 != null && drawObject2.PointInObject(wpfcamCanvas_0, unitPoint) && drawObject2.OperationMode.Mode != CommonEnums.EOperationMode.CommonCutConsider && drawObject2.OperationMode.Mode != CommonEnums.EOperationMode.CommoncutIgnore)
                                 {
                                     list4.Add(Tuple.Create(autoOrderedCommonCutLeadPoint3, unitPoint, num4));
                                     break;
@@ -468,7 +468,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     for (int num8 = 0; num8 < autoOrderedCommonCutLeadPoint4.DrawObjects.Count; num8++)
                     {
                         IDrawObject drawObject3 = autoOrderedCommonCutLeadPoint4.DrawObjects[num8];
-                        if (drawObject3 != null && drawObject3.PointInObject(wpfcamCanvas_0, unitPoint2) && drawObject3.OperationMode.Mode != CommonEnums.eOperationMode.CommonCutConsider && drawObject3.OperationMode.Mode != CommonEnums.eOperationMode.CommoncutIgnore)
+                        if (drawObject3 != null && drawObject3.PointInObject(wpfcamCanvas_0, unitPoint2) && drawObject3.OperationMode.Mode != CommonEnums.EOperationMode.CommonCutConsider && drawObject3.OperationMode.Mode != CommonEnums.EOperationMode.CommoncutIgnore)
                         {
                             list6.Add(Tuple.Create(autoOrderedCommonCutLeadPoint4, unitPoint2, num7));
                             break;
@@ -578,7 +578,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
                 if (leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint)
                 {
-                    if (autoOrderedCommonCutCloseShapeLeadPoint.DrawObjects.Any(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint))
+                    if (autoOrderedCommonCutCloseShapeLeadPoint.DrawObjects.Any(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint))
                     {
                         return false;
                     }

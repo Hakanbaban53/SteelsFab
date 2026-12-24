@@ -56,18 +56,10 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public override void AddOffset(UnitPoint offset)
         {
-            if (Common.AllowParallelOffset)
+            _ = Parallel.ForEach(mlstDrawingObjects, objDraw =>
             {
-                _ = Parallel.ForEach(mlstDrawingObjects, objDraw =>
-                {
-                    objDraw.ShapeParam.AddOffset(offset);
-                });
-                return;
-            }
-            foreach (IDrawObject mlstDrawingObject in mlstDrawingObjects)
-            {
-                mlstDrawingObject.ShapeParam.AddOffset(offset);
-            }
+                objDraw.ShapeParam.AddOffset(offset);
+            });
         }
 
         public override IShapeParameter CloneParameter()

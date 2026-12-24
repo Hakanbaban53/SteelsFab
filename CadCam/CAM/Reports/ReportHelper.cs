@@ -292,7 +292,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                         };
                         list_2.Add(item);
                         double num2 = 15000.0;
-                        if (configuration_0.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH)
+                        if (configuration_0.MeasurementUnit == CommonEnums.EMeasurementUnit.INCH)
                         {
                             rapidSpeed *= 0.03937;
                             num2 *= 0.03937;
@@ -376,9 +376,9 @@ namespace SteelsCAM.CadCam.CAM.Reports
             return result;
         }
 
-        public static string AppendWeightV2(string string2, CommonEnums.eMeasurementUnit eMeasurementUnit0)
+        public static string AppendWeightV2(string string2, CommonEnums.EMeasurementUnit eMeasurementUnit0)
         {
-            return eMeasurementUnit0 == CommonEnums.eMeasurementUnit.INCH ? Smethod46(string2, "Lb") : Smethod46(string2, "Kg");
+            return eMeasurementUnit0 == CommonEnums.EMeasurementUnit.INCH ? Smethod46(string2, "Lb") : Smethod46(string2, "Kg");
         }
 
         public static string AppendTime(TimeSpan timeSpan0)
@@ -411,7 +411,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
 
         private static string GetReportUnit()
         {
-            return Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.INCH ? "inch" : "mm";
+            return Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.INCH ? "inch" : "mm";
         }
 
         public static TimeSpan GetDisplayTime(TimeSpan timeSpan0)
@@ -1037,8 +1037,8 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 {
                     foreach (AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint in autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints)
                     {
-                        extraPerimeter.CommonConsiderLinesPerimeter += Utils.CalculatePerimeter(autoOrderedCommonCutLeadPoint.DrawObjects, CommonEnums.eOperationMode.CommonCutConsider);
-                        extraPerimeter.LoopsPerimeter += Utils.CalculatePerimeter(autoOrderedCommonCutLeadPoint.DrawObjects, CommonEnums.eOperationMode.Loop);
+                        extraPerimeter.CommonConsiderLinesPerimeter += Utils.CalculatePerimeter(autoOrderedCommonCutLeadPoint.DrawObjects, CommonEnums.EOperationMode.CommonCutConsider);
+                        extraPerimeter.LoopsPerimeter += Utils.CalculatePerimeter(autoOrderedCommonCutLeadPoint.DrawObjects, CommonEnums.EOperationMode.Loop);
                     }
                     if (autoOrderedCommonCutCloseShapeLeadPoint.IsSliceCut)
                     {
@@ -1051,14 +1051,14 @@ namespace SteelsCAM.CadCam.CAM.Reports
                         foreach (CAMShapeTool item in list)
                         {
                             CloseShapeTool closedShapeOuterLayer = item.CAMShapeParam.RequireClosedShapeOuterLayer();
-                            extraPerimeter.CommonIgnoreLinesPerimeter += Utils.CalculatePerimeter(closedShapeOuterLayer.CloseShapeParam.DrawingObjects, CommonEnums.eOperationMode.CommoncutIgnore);
-                            extraPerimeter.MicroJointPerimeter += Utils.CalculatePerimeter(closedShapeOuterLayer.CloseShapeParam.DrawingObjects, CommonEnums.eOperationMode.MicroJoint);
+                            extraPerimeter.CommonIgnoreLinesPerimeter += Utils.CalculatePerimeter(closedShapeOuterLayer.CloseShapeParam.DrawingObjects, CommonEnums.EOperationMode.CommoncutIgnore);
+                            extraPerimeter.MicroJointPerimeter += Utils.CalculatePerimeter(closedShapeOuterLayer.CloseShapeParam.DrawingObjects, CommonEnums.EOperationMode.MicroJoint);
                         }
                     }
                     else
                     {
-                        extraPerimeter.CommonIgnoreLinesPerimeter += Utils.CalculatePerimeter(leadPoint.DrawObjects, CommonEnums.eOperationMode.CommoncutIgnore);
-                        extraPerimeter.MicroJointPerimeter += Utils.CalculatePerimeter(leadPoint.DrawObjects, CommonEnums.eOperationMode.MicroJoint);
+                        extraPerimeter.CommonIgnoreLinesPerimeter += Utils.CalculatePerimeter(leadPoint.DrawObjects, CommonEnums.EOperationMode.CommoncutIgnore);
+                        extraPerimeter.MicroJointPerimeter += Utils.CalculatePerimeter(leadPoint.DrawObjects, CommonEnums.EOperationMode.MicroJoint);
                     }
                 }
                 else if (leadPoint is MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint)
@@ -1067,10 +1067,10 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     {
                         continue;
                     }
-                    extraPerimeter.MicroJointPerimeter += Utils.CalculatePerimeter(closeShapeTool.CloseShapeParam.DrawingObjects, CommonEnums.eOperationMode.MicroJoint);
+                    extraPerimeter.MicroJointPerimeter += Utils.CalculatePerimeter(closeShapeTool.CloseShapeParam.DrawingObjects, CommonEnums.EOperationMode.MicroJoint);
                     foreach (MicroJointLeadPoint microJointLeadPoint in microJointCloseShapeLeadPoint.MicroJointLeadPoints)
                     {
-                        extraPerimeter.LoopsPerimeter += Utils.CalculatePerimeter(microJointLeadPoint.DrawObjects, CommonEnums.eOperationMode.Loop);
+                        extraPerimeter.LoopsPerimeter += Utils.CalculatePerimeter(microJointLeadPoint.DrawObjects, CommonEnums.EOperationMode.Loop);
                     }
                 }
                 else if (leadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint)
@@ -1079,21 +1079,21 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     {
                         continue;
                     }
-                    extraPerimeter.NotCutEdgesPerimeter += Utils.CalculateNotCutEdgesPerimeter([.. closeShapeTool2.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint)]);
-                    extraPerimeter.MicroJointPerimeter += Utils.CalculatePerimeter(closeShapeTool2.CloseShapeParam.DrawingObjects, CommonEnums.eOperationMode.MicroJoint);
+                    extraPerimeter.NotCutEdgesPerimeter += Utils.CalculateNotCutEdgesPerimeter([.. closeShapeTool2.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint)]);
+                    extraPerimeter.MicroJointPerimeter += Utils.CalculatePerimeter(closeShapeTool2.CloseShapeParam.DrawingObjects, CommonEnums.EOperationMode.MicroJoint);
                     foreach (CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint in cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints)
                     {
-                        extraPerimeter.CutEdgeCommonCutConsiderLinesPerimeter += Utils.CalculateCutEdgeCommonCutPerimeter(CommonEnums.CutEdgeNotCutEdgeMode.CutEdge, CommonEnums.eOperationMode.CommonCutConsider, cutEdgeNotCutEdgeLeadPoint.DrawObjects);
-                        extraPerimeter.LoopsPerimeter += Utils.CalculatePerimeter(cutEdgeNotCutEdgeLeadPoint.DrawObjects, CommonEnums.eOperationMode.Loop);
+                        extraPerimeter.CutEdgeCommonCutConsiderLinesPerimeter += Utils.CalculateCutEdgeCommonCutPerimeter(CommonEnums.CutEdgeNotCutEdgeMode.CutEdge, CommonEnums.EOperationMode.CommonCutConsider, cutEdgeNotCutEdgeLeadPoint.DrawObjects);
+                        extraPerimeter.LoopsPerimeter += Utils.CalculatePerimeter(cutEdgeNotCutEdgeLeadPoint.DrawObjects, CommonEnums.EOperationMode.Loop);
                     }
                 }
                 else if (leadPoint is MarkingShapeLeadPoint)
                 {
-                    extraPerimeter.MarkingPerimeter += Utils.CalculatePerimeter(leadPoint.DrawObjects, CommonEnums.eOperationMode.Marking);
+                    extraPerimeter.MarkingPerimeter += Utils.CalculatePerimeter(leadPoint.DrawObjects, CommonEnums.EOperationMode.Marking);
                 }
                 else
                 {
-                    extraPerimeter.LoopsPerimeter += Utils.CalculatePerimeter(leadPoint.DrawObjects, CommonEnums.eOperationMode.Loop);
+                    extraPerimeter.LoopsPerimeter += Utils.CalculatePerimeter(leadPoint.DrawObjects, CommonEnums.EOperationMode.Loop);
                 }
             }
             return extraPerimeter;
@@ -1189,7 +1189,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
         private static TimeSpan Smethod20(double double_2, SinglePartInfo singlePartInfo_0)
         {
             return singlePartInfo_0.RealPart is CAMShapeTool camShape
-                ? Smethod27(CommonEnums.eOperationMode.Cutting, double_2, camShape.CAMShapeParam.ClosedShapeOuterLayer)
+                ? Smethod27(CommonEnums.EOperationMode.Cutting, double_2, camShape.CAMShapeParam.ClosedShapeOuterLayer)
                 : TimeSpan.Zero;
         }
 
@@ -1207,7 +1207,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 {
                     if (leadPoint is OpenShapeLeadPoint)
                     {
-                        TimeSpan timeSpan = Smethod25(CommonEnums.eOperationMode.OpenShape, double_2, leadPoint, camshapeTool_);
+                        TimeSpan timeSpan = Smethod25(CommonEnums.EOperationMode.OpenShape, double_2, leadPoint, camshapeTool_);
                         if (timeSpan != TimeSpan.Zero)
                         {
                             result = result.Add(timeSpan);
@@ -1216,7 +1216,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 }
                 else
                 {
-                    TimeSpan timeSpan2 = Smethod25(CommonEnums.eOperationMode.Cutting, double_2, leadPoint, camshapeTool_);
+                    TimeSpan timeSpan2 = Smethod25(CommonEnums.EOperationMode.Cutting, double_2, leadPoint, camshapeTool_);
                     if (timeSpan2 != TimeSpan.Zero)
                     {
                         result = result.Add(timeSpan2);
@@ -1252,7 +1252,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 LeadPoint leadPoint = list_0[num];
                 if (leadPoint is InnerCloseShapeLeadPoint)
                 {
-                    TimeSpan timeSpan = Smethod24(CommonEnums.eOperationMode.Cutting, double_2, leadPoint, list_1);
+                    TimeSpan timeSpan = Smethod24(CommonEnums.EOperationMode.Cutting, double_2, leadPoint, list_1);
                     if (timeSpan != TimeSpan.Zero)
                     {
                         result = result.Add(timeSpan);
@@ -1261,7 +1261,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 }
                 if (leadPoint is OpenShapeLeadPoint)
                 {
-                    TimeSpan timeSpan2 = Smethod24(CommonEnums.eOperationMode.OpenShape, double_2, leadPoint, list_1);
+                    TimeSpan timeSpan2 = Smethod24(CommonEnums.EOperationMode.OpenShape, double_2, leadPoint, list_1);
                     if (timeSpan2 != TimeSpan.Zero)
                     {
                         result = result.Add(timeSpan2);
@@ -1280,7 +1280,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     }
                     else
                     {
-                        TimeSpan timeSpan4 = Smethod24(CommonEnums.eOperationMode.Cutting, double_2, leadPoint, list_1);
+                        TimeSpan timeSpan4 = Smethod24(CommonEnums.EOperationMode.Cutting, double_2, leadPoint, list_1);
                         if (timeSpan4 != TimeSpan.Zero)
                         {
                             result = result.Add(timeSpan4);
@@ -1293,7 +1293,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             return result;
         }
 
-        private static TimeSpan Smethod24(CommonEnums.eOperationMode eOperationMode_0, double double_2, LeadPoint leadPoint_0, List<CAMShapeTool> list_0)
+        private static TimeSpan Smethod24(CommonEnums.EOperationMode eOperationMode_0, double double_2, LeadPoint leadPoint_0, List<CAMShapeTool> list_0)
         {
             int num = 0;
             TimeSpan timeSpan;
@@ -1314,7 +1314,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             return timeSpan;
         }
 
-        private static TimeSpan Smethod25(CommonEnums.eOperationMode eOperationMode_0, double double_2, LeadPoint leadPoint_0, CAMShapeTool camshapeTool_0)
+        private static TimeSpan Smethod25(CommonEnums.EOperationMode eOperationMode_0, double double_2, LeadPoint leadPoint_0, CAMShapeTool camshapeTool_0)
         {
             _ = Configuration.GetConfiguration();
             CloseShapeTool? closeShapeTool_ = Smethod28(leadPoint_0.OriginalDrawObject as CloseShapeTool, camshapeTool_0);
@@ -1353,7 +1353,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             return Smethod27(eOperationMode_0, double_2, closeShapeTool_);
         }
 
-        private static TimeSpan Smethod27(CommonEnums.eOperationMode eOperationMode_0, double double_2, CloseShapeTool? closeShapeTool_0)
+        private static TimeSpan Smethod27(CommonEnums.EOperationMode eOperationMode_0, double double_2, CloseShapeTool? closeShapeTool_0)
         {
             if (closeShapeTool_0 == null)
             {
@@ -1370,11 +1370,11 @@ namespace SteelsCAM.CadCam.CAM.Reports
                 return null;
             }
             CAMShapeParameter cAMShapeParam = camshapeTool_0.CAMShapeParam;
-            if (closeShapeTool_0.IsOuterShape && closeShapeTool_0.OperationMode.Mode != CommonEnums.eOperationMode.OpenShape && closeShapeTool_0.FamilyId == cAMShapeParam.RequireClosedShapeOuterLayer().FamilyId)
+            if (closeShapeTool_0.IsOuterShape && closeShapeTool_0.OperationMode.Mode != CommonEnums.EOperationMode.OpenShape && closeShapeTool_0.FamilyId == cAMShapeParam.RequireClosedShapeOuterLayer().FamilyId)
             {
                 return cAMShapeParam.ClosedShapeOuterLayer;
             }
-            if (!closeShapeTool_0.IsOuterShape && closeShapeTool_0.OperationMode.Mode != CommonEnums.eOperationMode.OpenShape)
+            if (!closeShapeTool_0.IsOuterShape && closeShapeTool_0.OperationMode.Mode != CommonEnums.EOperationMode.OpenShape)
             {
                 for (int i = 0; i < cAMShapeParam.ClosedShapeInnerObjects.Count; i++)
                 {
@@ -1384,7 +1384,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
                     }
                 }
             }
-            if (closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape)
+            if (closeShapeTool_0.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)
             {
                 for (int j = 0; j < cAMShapeParam.OpenShapes.Count; j++)
                 {
@@ -1417,10 +1417,10 @@ namespace SteelsCAM.CadCam.CAM.Reports
             return extraTime;
         }
 
-        private static TimeSpan Smethod31(CommonEnums.eMeasurementUnit eMeasurementUnit_0, double double_2, CamCanvas wpfcamCanvas_0)
+        private static TimeSpan Smethod31(CommonEnums.EMeasurementUnit eMeasurementUnit_0, double double_2, CamCanvas wpfcamCanvas_0)
         {
             double num = 15000.0;
-            if (eMeasurementUnit_0 == CommonEnums.eMeasurementUnit.INCH)
+            if (eMeasurementUnit_0 == CommonEnums.EMeasurementUnit.INCH)
             {
                 num *= 0.03937;
             }
@@ -1464,7 +1464,7 @@ namespace SteelsCAM.CadCam.CAM.Reports
             return result;
         }
 
-        private static double Smethod33(CommonEnums.eMeasurementUnit eMeasurementUnit_0, double double_2, double double_3, List<UsedPortionTool> list_0, CamCanvas wpfcamCanvas_0)
+        private static double Smethod33(CommonEnums.EMeasurementUnit eMeasurementUnit_0, double double_2, double double_3, List<UsedPortionTool> list_0, CamCanvas wpfcamCanvas_0)
         {
             double num = 0.0;
             if (wpfcamCanvas_0.RemnantShapes == null)

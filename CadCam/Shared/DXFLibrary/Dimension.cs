@@ -185,7 +185,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         }
 
         public Dimension(string string5, string string6, System.Drawing.PointF pointF10, System.Drawing.PointF pointF11, System.Drawing.PointF pointF12, System.Drawing.PointF pointF13, CommonEnums.DimensionType dimensionType1, short short1, string string7, bool bool1)
-            : base(CommonEnums.eDXFSections.DIMENSION.ToString(), string5)
+            : base(CommonEnums.EDXFSections.DIMENSION.ToString(), string5)
         {
             AcceptedGroupCodes.UnionWith(ExtendedGroupCodes);
             InsertGroup(0, new DxfGroup(5, "0"));
@@ -245,7 +245,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         }
 
         public Dimension(string string5, string string6, System.Drawing.PointF pointF10, System.Drawing.PointF pointF11, System.Drawing.PointF pointF12, CommonEnums.DimensionType dimensionType1, short short1)
-            : base(CommonEnums.eDXFSections.DIMENSION.ToString(), string5)
+            : base(CommonEnums.EDXFSections.DIMENSION.ToString(), string5)
         {
             System.Drawing.PointF pointF = default;
             double num = 0.0;

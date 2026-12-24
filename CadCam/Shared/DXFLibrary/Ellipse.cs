@@ -66,7 +66,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         }
 
         public Ellipse(double double5, double double6, double double7, double double8, double double9, double double10, double double11, string string3, short short1)
-            : base(CommonEnums.eDXFSections.ELLIPSE.ToString(), string3)
+            : base(CommonEnums.EDXFSections.ELLIPSE.ToString(), string3)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             AddReplace(10, double5);

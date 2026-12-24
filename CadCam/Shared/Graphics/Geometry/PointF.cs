@@ -17,24 +17,25 @@ namespace SteelsCAM.CadCam.Shared.Graphics.Geometry
         private double y;
 
         [NonSerialized]
-        private static readonly object IsEmptyLocker;
+        private static readonly object IsEmptyLocker = new();
+
+        [NonSerialized]
+        private static readonly object IsNullLocker = new();
+
+        [NonSerialized]
+        private static readonly object IsZeroLocker = new();
+
+        [NonSerialized]
+        public static readonly PointF Empty = CreateEmpty();
 
         [NonSerialized]
         private bool? localisEmpty;
 
         [NonSerialized]
-        private static readonly object IsNullLocker;
-
-        [NonSerialized]
         private bool? localisNull;
 
         [NonSerialized]
-        private static readonly object IsZeroLocker;
-
-        [NonSerialized]
         private bool? localisZero;
-
-        public static readonly PointF Empty;
 
         public double X
         {
@@ -118,13 +119,11 @@ namespace SteelsCAM.CadCam.Shared.Graphics.Geometry
             localisEmpty = true;
         }
 
-        static PointF()
+        private static PointF CreateEmpty()
         {
-            IsEmptyLocker = new object();
-            IsNullLocker = new object();
-            IsZeroLocker = new object();
-            Empty = new PointF(double.NaN, double.NaN);
-            Empty.Method_3();
+            PointF empty = new(double.NaN, double.NaN);
+            empty.Method_3();
+            return empty;
         }
 
         public PointF(double double0, double double1)

@@ -133,11 +133,11 @@ namespace SteelsCAM.CadCam.Shared.Commands
                                         CloseShapeTool? closeShapeTool_0 = markingShapes2.FirstOrDefault(func);
                                         if (closeShapeTool_0 != null)
                                         {
-                                            closeShapeTool_0.SetOperationMode(CommonEnums.eOperationMode.Cutting);
+                                            closeShapeTool_0.SetOperationMode(CommonEnums.EOperationMode.Cutting);
                                             closeShapeTool_0.IsMarkingCommandApplied = false;
                                             closeShapeTool_0.CloseShapeParam.DrawingObjects.ForEach(idrawObject_0 =>
                                             {
-                                                idrawObject_0.SetOperationMode(CommonEnums.eOperationMode.Cutting);
+                                                idrawObject_0.SetOperationMode(CommonEnums.EOperationMode.Cutting);
                                                 idrawObject_0.IsMarkingCommandApplied = closeShapeTool_0.IsMarkingCommandApplied;
                                             });
                                             cAMShapeTool2.CAMShapeParam.ClosedShapeInnerObjects.Add(closeShapeTool_0);
@@ -274,7 +274,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                                 }
                                 foreach (IDrawObject item3 in keyValuePair2.Value)
                                 {
-                                    item3.SetOperationMode(CommonEnums.eOperationMode.Cutting);
+                                    item3.SetOperationMode(CommonEnums.EOperationMode.Cutting);
                                 }
                                 dictionary.Add(keyValuePair2.Key, keyValuePair2.Value);
                                 if (dictionary.Count != 0)
@@ -335,12 +335,12 @@ namespace SteelsCAM.CadCam.Shared.Commands
             UnitPoint p3 = new(unitPoint0.X, unitPoint0.Y + double0);
             UnitPoint p4 = new(unitPoint0.X, unitPoint0.Y - double0);
             LineParameter shapeParam = new(p, p2);
-            IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.Line, shapeParam);
-            drawObject.SetOperationMode(CommonEnums.eOperationMode.Marking);
+            IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Line, shapeParam);
+            drawObject.SetOperationMode(CommonEnums.EOperationMode.Marking);
             drawObject.IsMarkingCommandApplied = true;
             LineParameter shapeParam2 = new(p3, p4);
-            IDrawObject drawObject2 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, shapeParam2);
-            drawObject2.SetOperationMode(CommonEnums.eOperationMode.Marking);
+            IDrawObject drawObject2 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, shapeParam2);
+            drawObject2.SetOperationMode(CommonEnums.EOperationMode.Marking);
             drawObject2.IsMarkingCommandApplied = true;
             List<IDrawObject> list = [drawObject, drawObject2];
             return list;
@@ -395,7 +395,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                             {
                                 foreach (IDrawObject drawingObject2 in item3.CloseShapeParam.DrawingObjects)
                                 {
-                                    if (drawingObject2.ObjectTypePresentingFor != CommonEnums.eShape.Point)
+                                    if (drawingObject2.ObjectTypePresentingFor != CommonEnums.EShape.Point)
                                     {
                                         if (IsCircleDiameterSmallerThan(drawingObject2.ShapeParam, double0))
                                         {
@@ -411,7 +411,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                             {
                                 foreach (IDrawObject drawingObject3 in item4.CloseShapeParam.DrawingObjects)
                                 {
-                                    if (drawingObject3.ObjectTypePresentingFor != CommonEnums.eShape.Point)
+                                    if (drawingObject3.ObjectTypePresentingFor != CommonEnums.EShape.Point)
                                     {
                                         if (IsCircleDiameterSmallerThan(drawingObject3.ShapeParam, double0))
                                         {
@@ -444,11 +444,11 @@ namespace SteelsCAM.CadCam.Shared.Commands
             {
                 return null;
             }
-            List<IDrawObject> list = [.. list0.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Circle)];
+            List<IDrawObject> list = [.. list0.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Circle)];
             List<IDrawObject> list2 = [];
             foreach (IDrawObject item in list)
             {
-                if (item.ObjectTypePresentingFor != CommonEnums.eShape.Point && (item.IsMarkingCommandApplied || item.OperationMode.Mode != CommonEnums.eOperationMode.Marking) && IsCircleDiameterSmallerThan(item.ShapeParam, double0))
+                if (item.ObjectTypePresentingFor != CommonEnums.EShape.Point && (item.IsMarkingCommandApplied || item.OperationMode.Mode != CommonEnums.EOperationMode.Marking) && IsCircleDiameterSmallerThan(item.ShapeParam, double0))
                 {
                     list2.Add(item);
                 }
@@ -456,11 +456,11 @@ namespace SteelsCAM.CadCam.Shared.Commands
             return list2;
         }
 
-        public static IDrawObject? CreateShapeWithOperationType(IDrawObject idrawObject0, CommonEnums.eOperationMode eOperationMode0, bool bool0)
+        public static IDrawObject? CreateShapeWithOperationType(IDrawObject idrawObject0, CommonEnums.EOperationMode eOperationMode0, bool bool0)
         {
             ArgumentNullException.ThrowIfNull(idrawObject0);
             CircleParameter? circleParameter = idrawObject0.ShapeParam as CircleParameter;
-            IDrawObject drawObject = ShapeFactory.Smethod_0(CommonEnums.eShape.Point, (circleParameter ?? throw new UnreachableException("circleParameter has no value.")).CenterPoint);
+            IDrawObject drawObject = ShapeFactory.Smethod_0(CommonEnums.EShape.Point, (circleParameter ?? throw new UnreachableException("circleParameter has no value.")).CenterPoint);
             if (drawObject == null)
             {
                 return null;
@@ -607,11 +607,11 @@ namespace SteelsCAM.CadCam.Shared.Commands
                                 if (closeShapeTool_0.CloseShapeParam.MarkingMappingShapes.Count == 1)
                                 {
                                     CloseShapeTool closeShapeTool = closeShapeTool_0.CloseShapeParam.MarkingMappingShapes.First();
-                                    if (closeShapeTool.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape)
+                                    if (closeShapeTool.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)
                                     {
                                         item = MarkingOptions.PierceDrillingPoint;
                                     }
-                                    else if (closeShapeTool.OperationMode.Mode == CommonEnums.eOperationMode.Marking && !closeShapeTool_0.Id.Equals(closeShapeTool.Id, StringComparison.Ordinal))
+                                    else if (closeShapeTool.OperationMode.Mode == CommonEnums.EOperationMode.Marking && !closeShapeTool_0.Id.Equals(closeShapeTool.Id, StringComparison.Ordinal))
                                     {
                                         item = MarkingOptions.MarkDrillingPoint;
                                     }
@@ -768,11 +768,11 @@ namespace SteelsCAM.CadCam.Shared.Commands
                                 if (item5.CloseShapeParam.MarkingMappingShapes.Count == 1)
                                 {
                                     CloseShapeTool closeShapeTool = item5.CloseShapeParam.MarkingMappingShapes.First();
-                                    if (closeShapeTool.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape)
+                                    if (closeShapeTool.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)
                                     {
                                         markingOptions = MarkingOptions.PierceDrillingPoint;
                                     }
-                                    else if (closeShapeTool.OperationMode.Mode == CommonEnums.eOperationMode.Marking && !item5.Id.Equals(closeShapeTool.Id, StringComparison.Ordinal))
+                                    else if (closeShapeTool.OperationMode.Mode == CommonEnums.EOperationMode.Marking && !item5.Id.Equals(closeShapeTool.Id, StringComparison.Ordinal))
                                     {
                                         markingOptions = MarkingOptions.MarkDrillingPoint;
                                     }
@@ -911,7 +911,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
                 for (int i = 0; i < item.Item2.Count; i++)
                 {
                     IDrawObject drawObject = item.Item2[i];
-                    if (drawObject != null && drawObject.OperationMode.Mode == CommonEnums.eOperationMode.Marking && !drawObject.IsMarkingCommandApplied)
+                    if (drawObject != null && drawObject.OperationMode.Mode == CommonEnums.EOperationMode.Marking && !drawObject.IsMarkingCommandApplied)
                     {
                         _ = item.Item2.Remove(drawObject);
                         i--;

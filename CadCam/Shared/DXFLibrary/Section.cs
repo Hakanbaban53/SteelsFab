@@ -12,22 +12,22 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
 
         public Section(string string2)
         {
-            data_0 = new DxfGroup(0, CommonEnums.eDXFSections.SECTION.ToString());
-            data_1 = new DxfGroup(0, CommonEnums.eDXFSections.ENDSEC.ToString());
+            data_0 = new DxfGroup(0, CommonEnums.EDXFSections.SECTION.ToString());
+            data_1 = new DxfGroup(0, CommonEnums.EDXFSections.ENDSEC.ToString());
             _ = GroupValues.Add(new DxfGroup(2, string2));
         }
 
         public static Element? ReadSection(Reader reader0)
         {
             System.ArgumentNullException.ThrowIfNull(reader0);
-            if (reader0.IsElementNumberOnCurrentLine(CommonEnums.eDXFSections.SECTION))
+            if (reader0.IsElementNumberOnCurrentLine(CommonEnums.EDXFSections.SECTION))
             {
-                if (reader0.IsSectionByNextLine(CommonEnums.eDXFSections.HEADER))
+                if (reader0.IsSectionByNextLine(CommonEnums.EDXFSections.HEADER))
                 {
                     reader0.IncreaseCurrentLineNumberBy2();
                     return new Header();
                 }
-                if (reader0.IsSectionByNextLine(CommonEnums.eDXFSections.CLASSES))
+                if (reader0.IsSectionByNextLine(CommonEnums.EDXFSections.CLASSES))
                 {
                     while (!reader0.IsEndSection())
                     {
@@ -36,24 +36,24 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                     }
                     return null;
                 }
-                if (reader0.IsSectionByNextLine(CommonEnums.eDXFSections.TABLES))
+                if (reader0.IsSectionByNextLine(CommonEnums.EDXFSections.TABLES))
                 {
                     reader0.IncreaseCurrentLineNumberBy2();
                     return new Tables();
                 }
-                if (reader0.IsSectionByNextLine(CommonEnums.eDXFSections.BLOCKS))
+                if (reader0.IsSectionByNextLine(CommonEnums.EDXFSections.BLOCKS))
                 {
                     reader0.IncreaseCurrentLineNumberBy2();
                     return new Blocks();
                 }
-                if (reader0.IsSectionByNextLine(CommonEnums.eDXFSections.ENTITIES))
+                if (reader0.IsSectionByNextLine(CommonEnums.EDXFSections.ENTITIES))
                 {
                     reader0.IncreaseCurrentLineNumberBy2();
                     return new Entities();
                 }
-                if (reader0.IsSectionByNextLine(CommonEnums.eDXFSections.OBJECTS) ||
-                    reader0.IsSectionByNextLine(CommonEnums.eDXFSections.THUMBNAILIMAGE) ||
-                    reader0.IsSectionByNextLine(CommonEnums.eDXFSections.ACDSDATA))
+                if (reader0.IsSectionByNextLine(CommonEnums.EDXFSections.OBJECTS) ||
+                    reader0.IsSectionByNextLine(CommonEnums.EDXFSections.THUMBNAILIMAGE) ||
+                    reader0.IsSectionByNextLine(CommonEnums.EDXFSections.ACDSDATA))
                 {
                     while (!reader0.IsEndSection())
                     {

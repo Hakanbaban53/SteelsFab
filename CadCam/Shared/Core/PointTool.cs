@@ -26,7 +26,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public override bool IsCloseShape => true;
 
-        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Point;
+        public override CommonEnums.EShape ObjectType => CommonEnums.EShape.Point;
 
         public override int MaxDrawingPoints => 1;
 
@@ -43,9 +43,9 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public IDrawObject GetIDrawForCAM()
         {
-            CommonEnums.eOperationMode mode = OperationMode.Mode;
-            IDrawObject drawObject = (!isPointAsLine) ? ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(PointParam.Point, pointRadius)) : ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(PointParam.Point.XWhole - pointRadius, PointParam.Point.YWhole), new UnitPoint(PointParam.Point.XWhole + pointRadius, PointParam.Point.YWhole)));
-            drawObject.ObjectTypePresentingFor = CommonEnums.eShape.Point;
+            CommonEnums.EOperationMode mode = OperationMode.Mode;
+            IDrawObject drawObject = (!isPointAsLine) ? ShapeFactory.CreateShape(CommonEnums.EShape.Circle, new CircleParameter(PointParam.Point, pointRadius)) : ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(new UnitPoint(PointParam.Point.XWhole - pointRadius, PointParam.Point.YWhole), new UnitPoint(PointParam.Point.XWhole + pointRadius, PointParam.Point.YWhole)));
+            drawObject.ObjectTypePresentingFor = CommonEnums.EShape.Point;
             drawObject.OperationMode.Mode = mode;
             return drawObject;
         }
@@ -60,9 +60,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             return new PointTool(PointParam);
         }
 
-        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        public override CommonEnums.EDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            return CommonEnums.eDrawObjectMouseDown.DoneRepeatNew;
+            return CommonEnums.EDrawObjectMouseDown.DoneRepeatNew;
         }
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle? strokeStyle, float strokeWidth)
@@ -133,7 +133,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             return GetPolylinePoints(isAllPoints: false);
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
         {
             return PointParam.Point;
         }

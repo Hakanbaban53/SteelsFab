@@ -159,7 +159,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             double num13 = Math.Round(Math.Abs(angle3 - angle4), 0);
             CurveParameter curveParameter = new(unitPoint, num12, list2[num8].Line.LineParam.Angle, list2[num9].Line.LineParam.Angle)
             {
-                Direction = CommonEnums.eArc3PDirection.kCCW
+                Direction = CommonEnums.EArc3PDirection.kCCW
             };
             CurveParameter curveParameter_ = curveParameter;
             CurveTool curve = CurveTool.GetCurve(curveParameter_);
@@ -247,13 +247,13 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             double endAngle = num18 - (arcSweepAngle / 2.0);
             CurveParameter curveParameter2 = new(unitPoint, num12, curve.CurveParam.StartAngle, endAngle)
             {
-                Direction = CommonEnums.eArc3PDirection.kCCW
+                Direction = CommonEnums.EArc3PDirection.kCCW
             };
             CurveTool curve2 = CurveTool.GetCurve(curveParameter2);
             double endAngle2 = num18 + (arcSweepAngle / 2.0);
             CurveParameter curveParameter3 = new(unitPoint, num12, curve.CurveParam.EndAngle, endAngle2)
             {
-                Direction = CommonEnums.eArc3PDirection.kCW
+                Direction = CommonEnums.EArc3PDirection.kCW
             };
             CurveTool curve3 = CurveTool.GetCurve(curveParameter3);
             double curveLenght = ArcHelper.GetCurveLenght(curve.CurveParam);
@@ -271,7 +271,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                 double startAngle = curve2.CurveParam.StartAngle - arcSweepAngle2;
                 CurveParameter curveParameter4 = new(unitPoint, num12, startAngle, curve2.CurveParam.StartAngle)
                 {
-                    Direction = CommonEnums.eArc3PDirection.kCCW
+                    Direction = CommonEnums.EArc3PDirection.kCCW
                 };
                 curve2 = CurveTool.GetCurve(curveParameter4);
                 arrowLine.RotateShape(180.0, curve.CurveParam.StartPoint);
@@ -281,7 +281,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                 double startAngle2 = curve3.CurveParam.StartAngle + arcSweepAngle2;
                 CurveParameter curveParameter5 = new(unitPoint, num12, startAngle2, curve3.CurveParam.StartAngle)
                 {
-                    Direction = CommonEnums.eArc3PDirection.kCW
+                    Direction = CommonEnums.EArc3PDirection.kCW
                 };
                 curve3 = CurveTool.GetCurve(curveParameter5);
                 arrowLine3.RotateShape(180.0, curve.CurveParam.EndPoint);
@@ -331,7 +331,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             list.Add(arrowLine2);
             list.Add(arrowLine3);
             list.Add(arrowLine4);
-            list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Text, textParameter));
+            list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Text, textParameter));
             return list;
         }
 
@@ -351,7 +351,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
         {
             LineTool? result = null;
             ArgumentNullException.ThrowIfNull(idrawObject0);
-            if (idrawObject0.ObjectType == CommonEnums.eShape.Line)
+            if (idrawObject0.ObjectType == CommonEnums.EShape.Line)
             {
                 result = idrawObject0 as LineTool;
             }
@@ -370,7 +370,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
         private static LineTool? Smethod2(List<IDrawObject> list_0, UnitPoint unitPoint_0, double double_0)
         {
             LineTool? result = null;
-            List<IDrawObject> list = [.. list_0.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Line)];
+            List<IDrawObject> list = [.. list_0.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line)];
             if (list != null && list.Count > 0)
             {
                 foreach (IDrawObject item in list)

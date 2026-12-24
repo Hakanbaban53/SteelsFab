@@ -134,8 +134,8 @@ namespace SteelsCAM.CadCam.Shared.Core
             IDrawObject edge = targetChildObject ?? targetParentObject;
             return edge switch
             {
-                { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line } => [line.StartPoint, line.EndPoint],
-                { ObjectType: CommonEnums.eShape.Circle or CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or CommonEnums.eShape.Curve } => [ShapeHelper.Smethod88(edge)],
+                { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter line } => [line.StartPoint, line.EndPoint],
+                { ObjectType: CommonEnums.EShape.Circle or CommonEnums.EShape.Arc or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or CommonEnums.EShape.Curve } => [ShapeHelper.Smethod88(edge)],
                 _ => []
             };
         }
@@ -175,7 +175,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 TextWidth = 0.0
             };
             TextParameter shapeParam = textParameter;
-            return ShapeFactory.CreateShape(CommonEnums.eShape.Text, shapeParam);
+            return ShapeFactory.CreateShape(CommonEnums.EShape.Text, shapeParam);
         }
 
         protected void SetDimensionTextAndFillMode()
@@ -266,7 +266,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         private static double GetDimensionTextSize()
         {
             double double_ = 10.0 * CommonConstants.MMScan;
-            if (!ApplicationInfo.IsCad() && Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.INCH)
+            if (!ApplicationInfo.IsCad() && Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.INCH)
             {
                 double_ = 10.0 * CommonConstants.MMScan;
             }
@@ -279,10 +279,10 @@ namespace SteelsCAM.CadCam.Shared.Core
             {
                 return null;
             }
-            IDrawObject? drawObject = drawingObjects.FirstOrDefault(x => x.ObjectType is CommonEnums.eShape.Text or CommonEnums.eShape.Insert);
+            IDrawObject? drawObject = drawingObjects.FirstOrDefault(x => x.ObjectType is CommonEnums.EShape.Text or CommonEnums.EShape.Insert);
             return drawObject == null
                 ? null
-                : drawObject.ObjectType == CommonEnums.eShape.Text
+                : drawObject.ObjectType == CommonEnums.EShape.Text
                 ? drawObject.ShapeParam as TextParameter
                 : GetDimensionTextParameter(((InsertParameter)drawObject.ShapeParam).InsertObjects);
         }

@@ -357,7 +357,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             try
             {
                 CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
-                wPFCamCanvas.MCurrentShape = CommonEnums.eShape.LeadInLeadOut;
+                wPFCamCanvas.MCurrentShape = CommonEnums.EShape.LeadInLeadOut;
                 Configuration configuration = Configuration.GetConfiguration();
                 bool pipeZeroLeadInOut = configuration.PipeZeroLeadInOut;
                 configuration.PipeZeroLeadInOut = true;
@@ -366,7 +366,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 HashSet<CloseShapeTool> hashSet = [];
                 foreach (CloseShapeTool item in list0)
                 {
-                    if (item.CloseShapeParam.DrawingObjects.FirstOrDefault() is LineTool { ObjectType: CommonEnums.eShape.Line } lineTool)
+                    if (item.CloseShapeParam.DrawingObjects.FirstOrDefault() is LineTool { ObjectType: CommonEnums.EShape.Line } lineTool)
                     {
                         UnitPoint midPoint = ShapeHelper.GetMidPoint(lineTool);
                         ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(wPFCamCanvas, midPoint, bool_0: false, bool_1: true);

@@ -27,8 +27,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
         protected CloseShapeLeadPoint(LeadSettings leadSettings0, bool bool0)
             : base(leadSettings0, bool0)
         {
-            OperationMode = CommonEnums.eOperationMode.Cutting;
-            CuttingDirection = (!bool0) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
+            OperationMode = CommonEnums.EOperationMode.Cutting;
+            CuttingDirection = (!bool0) ? CommonEnums.ERotationDirection.CW : CommonEnums.ERotationDirection.CCW;
             LeadCuttingDirection.SetDirection(CuttingDirection);
         }
 
@@ -103,7 +103,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static bool Smethod24(LeadPoint leadPoint_0, CloseShapeTool closeShapeTool_0, ref UnitPoint unitPoint_0, bool bool_0, double double_0, NewLeadPointManuallyInput? newLeadPointManuallyInput_0 = null, UpdateLeadPointInput? updateLeadPointInput_0 = null)
         {
-            bool flag = closeShapeTool_0.CloseShapeParam.DrawingObjects[0].ObjectType == CommonEnums.eShape.Ellipse;
+            bool flag = closeShapeTool_0.CloseShapeParam.DrawingObjects[0].ObjectType == CommonEnums.EShape.Ellipse;
             bool flag2 = true;
             Func<bool>? func = null;
             if (newLeadPointManuallyInput_0 != null)
@@ -117,7 +117,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 func = updateLeadPointInput_0.WarnIntersectionAction;
             }
             List<IDrawObject> drawObjects = leadPoint_0.DrawObjects;
-            bool flag3 = leadPoint_0.DrawObjects.Any(drawObject8 => drawObject8.OperationMode.Mode == CommonEnums.eOperationMode.Loop);
+            bool flag3 = leadPoint_0.DrawObjects.Any(drawObject8 => drawObject8.OperationMode.Mode == CommonEnums.EOperationMode.Loop);
             double num = 0.0;
             UnitPoint unitPoint = UnitPoint.Empty;
             List<IDrawObject> list = [];
@@ -129,13 +129,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects);
             ShapeHelper.ConnectShapes(ref list_);
-            CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(list_, [CommonEnums.eOperationMode.Loop]);
+            CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(list_, [CommonEnums.EOperationMode.Loop]);
             bool flag6 = false;
-            if (bool_0 && direction == CommonEnums.eArc3PDirection.kCW)
+            if (bool_0 && direction == CommonEnums.EArc3PDirection.kCW)
             {
                 flag6 = true;
             }
-            else if (!bool_0 && direction == CommonEnums.eArc3PDirection.kCCW)
+            else if (!bool_0 && direction == CommonEnums.EArc3PDirection.kCCW)
             {
                 flag6 = true;
             }
@@ -159,10 +159,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             bool flag8 = leadPoint_0.IsLeadOutAsArcSelected;
             bool flag9 = leadPoint_0.IsLeadInAsArcSelected;
             bool flag10 = leadPoint_0.IsLeadOutAsArcSelected;
-            leadPoint_0.CuttingDirection = CommonEnums.eRotationDirection.CCW;
+            leadPoint_0.CuttingDirection = CommonEnums.ERotationDirection.CCW;
             if (!bool_0)
             {
-                leadPoint_0.CuttingDirection = CommonEnums.eRotationDirection.CW;
+                leadPoint_0.CuttingDirection = CommonEnums.ERotationDirection.CW;
             }
             if (leadPoint_0.IsModified)
             {
@@ -170,7 +170,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     switch (leadPoint_0.RequireLeadInObject().ObjectType)
                     {
-                        case CommonEnums.eShape.Line:
+                        case CommonEnums.EShape.Line:
                             {
                                 LineParameter? lineParameter = leadPoint_0.RequireLeadInObject().ShapeParam as LineParameter;
                                 double_1 = (lineParameter ?? throw new UnreachableException("lineParameter has no value.")).Length;
@@ -194,7 +194,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                         break;
                                     }
                                 }
-                                if (drawObject != null && drawObject.ObjectType == CommonEnums.eShape.Line)
+                                if (drawObject != null && drawObject.ObjectType == CommonEnums.EShape.Line)
                                 {
                                     double angle = ((LineParameter)drawObject.ShapeParam).Angle;
                                     double num7 = angle - lineParameter.Angle;
@@ -202,7 +202,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 }
                                 break;
                             }
-                        case CommonEnums.eShape.Arc:
+                        case CommonEnums.EShape.Arc:
                             {
                                 ArcParameter arcParameter = (ArcParameter)leadPoint_0.RequireLeadInObject().ShapeParam;
                                 double arcLenght = ArcHelper.GetArcLenght(arcParameter);
@@ -210,25 +210,25 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 double_4 = arcLenght;
                                 break;
                             }
-                        case CommonEnums.eShape.Circle or CommonEnums.eShape.Rectangle or
-                            CommonEnums.eShape.Ellipse or CommonEnums.eShape.PolyLine or CommonEnums.eShape.Polygon or
-                            CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or
-                            CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CAMShape or
-                            CommonEnums.eShape.CuttingTool or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or
-                            CommonEnums.eShape.BezierCurve or CommonEnums.eShape.PolyBezierCurve or
-                            CommonEnums.eShape.Remnant or CommonEnums.eShape.Curve or CommonEnums.eShape.Dimension or
-                            CommonEnums.eShape.Insert or CommonEnums.eShape.Spline or CommonEnums.eShape.MText or
-                            CommonEnums.eShape.RectangleUsingHeightWidth or
-                            CommonEnums.eShape.RectangleUsingStartPointEndPoint or
-                            CommonEnums.eShape.LineUsingInputDialog or CommonEnums.eShape.CircleUsingInputDialog or
-                            CommonEnums.eShape.PolygonUsingInputDialog or
-                            CommonEnums.eShape.EllipseUsingInputDialog or CommonEnums.eShape.ErrorTool or
-                            CommonEnums.eShape.Point or CommonEnums.eShape.Oval or CommonEnums.eShape.RadiusSlot or
-                            CommonEnums.eShape.CommonCutGuide or CommonEnums.eShape.CommonCutLeadGuide or
-                            CommonEnums.eShape.CommonCutLeadDirectionGuide or CommonEnums.eShape.JoinTool or
-                            CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
-                            CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or
-                            CommonEnums.eShape.Image or CommonEnums.eShape.TextMark:
+                        case CommonEnums.EShape.Circle or CommonEnums.EShape.Rectangle or
+                            CommonEnums.EShape.Ellipse or CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or
+                            CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or
+                            CommonEnums.EShape.LeadInLeadOut or CommonEnums.EShape.CAMShape or
+                            CommonEnums.EShape.CuttingTool or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or
+                            CommonEnums.EShape.BezierCurve or CommonEnums.EShape.PolyBezierCurve or
+                            CommonEnums.EShape.Remnant or CommonEnums.EShape.Curve or CommonEnums.EShape.Dimension or
+                            CommonEnums.EShape.Insert or CommonEnums.EShape.Spline or CommonEnums.EShape.MText or
+                            CommonEnums.EShape.RectangleUsingHeightWidth or
+                            CommonEnums.EShape.RectangleUsingStartPointEndPoint or
+                            CommonEnums.EShape.LineUsingInputDialog or CommonEnums.EShape.CircleUsingInputDialog or
+                            CommonEnums.EShape.PolygonUsingInputDialog or
+                            CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
+                            CommonEnums.EShape.Point or CommonEnums.EShape.Oval or CommonEnums.EShape.RadiusSlot or
+                            CommonEnums.EShape.CommonCutGuide or CommonEnums.EShape.CommonCutLeadGuide or
+                            CommonEnums.EShape.CommonCutLeadDirectionGuide or CommonEnums.EShape.JoinTool or
+                            CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or
+                            CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or
+                            CommonEnums.EShape.Image or CommonEnums.EShape.TextMark:
                         default:
                             break;
                     }
@@ -237,7 +237,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     switch (leadPoint_0.RequireLeadOutObject().ObjectType)
                     {
-                        case CommonEnums.eShape.Line:
+                        case CommonEnums.EShape.Line:
                             {
                                 LineParameter? lineParameter2 = leadPoint_0.RequireLeadOutObject().ShapeParam as LineParameter;
                                 num4 = (lineParameter2 ?? throw new UnreachableException("lineParameter2 has no value.")).Length;
@@ -261,7 +261,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                         break;
                                     }
                                 }
-                                if (drawObject3 != null && drawObject3.ObjectType == CommonEnums.eShape.Line)
+                                if (drawObject3 != null && drawObject3.ObjectType == CommonEnums.EShape.Line)
                                 {
                                     double angle2 = ((LineParameter)drawObject3.ShapeParam).Angle;
                                     double num10 = 0.0 - angle2 + lineParameter2.Angle;
@@ -269,7 +269,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 }
                                 break;
                             }
-                        case CommonEnums.eShape.Arc:
+                        case CommonEnums.EShape.Arc:
                             {
                                 ArcParameter arcParameter2 = (ArcParameter)leadPoint_0.RequireLeadOutObject().ShapeParam;
                                 double arcLenght2 = ArcHelper.GetArcLenght(arcParameter2);
@@ -277,25 +277,25 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 double_5 = arcLenght2;
                                 break;
                             }
-                        case CommonEnums.eShape.Circle or CommonEnums.eShape.Rectangle or
-                            CommonEnums.eShape.Ellipse or CommonEnums.eShape.PolyLine or CommonEnums.eShape.Polygon or
-                            CommonEnums.eShape.Text or CommonEnums.eShape.ClosedShape or
-                            CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CAMShape or
-                            CommonEnums.eShape.CuttingTool or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or
-                            CommonEnums.eShape.BezierCurve or CommonEnums.eShape.PolyBezierCurve or
-                            CommonEnums.eShape.Remnant or CommonEnums.eShape.Curve or CommonEnums.eShape.Dimension or
-                            CommonEnums.eShape.Insert or CommonEnums.eShape.Spline or CommonEnums.eShape.MText or
-                            CommonEnums.eShape.RectangleUsingHeightWidth or
-                            CommonEnums.eShape.RectangleUsingStartPointEndPoint or
-                            CommonEnums.eShape.LineUsingInputDialog or CommonEnums.eShape.CircleUsingInputDialog or
-                            CommonEnums.eShape.PolygonUsingInputDialog or
-                            CommonEnums.eShape.EllipseUsingInputDialog or CommonEnums.eShape.ErrorTool or
-                            CommonEnums.eShape.Point or CommonEnums.eShape.Oval or CommonEnums.eShape.RadiusSlot or
-                            CommonEnums.eShape.CommonCutGuide or CommonEnums.eShape.CommonCutLeadGuide or
-                            CommonEnums.eShape.CommonCutLeadDirectionGuide or CommonEnums.eShape.JoinTool or
-                            CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
-                            CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or
-                            CommonEnums.eShape.Image or CommonEnums.eShape.TextMark:
+                        case CommonEnums.EShape.Circle or CommonEnums.EShape.Rectangle or
+                            CommonEnums.EShape.Ellipse or CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or
+                            CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or
+                            CommonEnums.EShape.LeadInLeadOut or CommonEnums.EShape.CAMShape or
+                            CommonEnums.EShape.CuttingTool or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or
+                            CommonEnums.EShape.BezierCurve or CommonEnums.EShape.PolyBezierCurve or
+                            CommonEnums.EShape.Remnant or CommonEnums.EShape.Curve or CommonEnums.EShape.Dimension or
+                            CommonEnums.EShape.Insert or CommonEnums.EShape.Spline or CommonEnums.EShape.MText or
+                            CommonEnums.EShape.RectangleUsingHeightWidth or
+                            CommonEnums.EShape.RectangleUsingStartPointEndPoint or
+                            CommonEnums.EShape.LineUsingInputDialog or CommonEnums.EShape.CircleUsingInputDialog or
+                            CommonEnums.EShape.PolygonUsingInputDialog or
+                            CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
+                            CommonEnums.EShape.Point or CommonEnums.EShape.Oval or CommonEnums.EShape.RadiusSlot or
+                            CommonEnums.EShape.CommonCutGuide or CommonEnums.EShape.CommonCutLeadGuide or
+                            CommonEnums.EShape.CommonCutLeadDirectionGuide or CommonEnums.EShape.JoinTool or
+                            CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or
+                            CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or
+                            CommonEnums.EShape.Image or CommonEnums.EShape.TextMark:
                         default:
                             break;
                     }
@@ -318,7 +318,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 ?? newLeadPointManuallyInput_0?.Configuration
                 ?? throw new InvalidOperationException("The lead input has no configuration.");
             double num12 = Class208.Smethod1(configuration, !bool_0);
-            CommonEnums.eShape eShape_ = ShapeHelper.Smethod97(list_);
+            CommonEnums.EShape eShape_ = ShapeHelper.Smethod97(list_);
             _ = ShapeHelper.Smethod98(eShape_, list_);
             bool flag13 = false;
             while (true)
@@ -332,7 +332,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         OuterCloseShapeLeadPoint.IsClickedOnLoop = false;
                         LoopDetails? loopDetails = null;
                         List<LoopDetails> loopDetails2 = LeadHelper.GetLoopDetails(closeShapeTool);
-                        if (drawObject5.OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+                        if (drawObject5.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                         {
                             loopDetails = LeadHelper.FindLoopBasedOnLoopObject(drawObject5, loopDetails2);
                             if (loopDetails != null)
@@ -400,7 +400,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 LeadHelper.Smethod104(ref leadPoint_0, updateLeadPointInput_0.Configuration.AlternativeLeadSettings);
                             }
                         }
-                        leadPoint_0.CuttingDirection = CommonEnums.eRotationDirection.CW;
+                        leadPoint_0.CuttingDirection = CommonEnums.ERotationDirection.CW;
                         num2 = leadPoint_0.LeadInAngle;
                         num3 = leadPoint_0.LeadOutAngle;
                         double_1 = leadPoint_0.LeadInLength;
@@ -417,7 +417,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 if (!bool_0)
                 {
-                    if (drawObject5.OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+                    if (drawObject5.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                     {
                         return false;
                     }
@@ -429,7 +429,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         leadPoint_0.IsLeadOutAsArcSelected = true;
                         if (!flag13)
                         {
-                            if (drawObject5.ObjectType == CommonEnums.eShape.Circle)
+                            if (drawObject5.ObjectType == CommonEnums.EShape.Circle)
                             {
                                 double_2 = 2.0 * num12;
                                 double_4 = double_2 * 2.0 * 3.14 / 2.0;
@@ -524,7 +524,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             LeadStrategyHelper.Smethod72(ref double_5, ref double_3);
                             LeadStrategyHelper.Smethod70(leadPoint_0);
                         }
-                        if (drawObject5.ObjectType == CommonEnums.eShape.Circle)
+                        if (drawObject5.ObjectType == CommonEnums.EShape.Circle)
                         {
                             if (!configuration.UseManualLeadInLeadOutSettings && !leadPoint_0.IsModified)
                             {
@@ -550,7 +550,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 }
                             }
                         }
-                        else if (drawObject5.ObjectType == CommonEnums.eShape.Curve && !configuration.UseManualLeadInLeadOutSettings && !leadPoint_0.IsModified)
+                        else if (drawObject5.ObjectType == CommonEnums.EShape.Curve && !configuration.UseManualLeadInLeadOutSettings && !leadPoint_0.IsModified)
                         {
                             CurveParameter curveParameter = (CurveParameter)drawObject5.ShapeParam;
                             double radius2 = curveParameter.Radius;
@@ -622,7 +622,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     bool flag17;
                     switch (drawObject5)
                     {
-                        case { ObjectType: CommonEnums.eShape.Line }:
+                        case { ObjectType: CommonEnums.EShape.Line }:
                             {
                                 UnitPoint unitPoint_6 = drawObject5.ShapeParam.Points[0];
                                 UnitPoint unitPoint_7 = drawObject5.ShapeParam.Points[1];
@@ -763,7 +763,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                             UnitPoint unitPoint16 = HitUtil.LineEndpoint(leadPoint_0.LiloPointOnShape, ConversionHelper.DegressToRadians(num + 90.0), double_2, bool0: false);
                                             double num42 = LineHelper.LineAngle(unitPoint16, leadPoint_0.LiloPointOnShape);
                                             double double_6 = num42 - num41;
-                                            if ((!bool_0 && leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CCW) || (bool_0 && leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CW))
+                                            if ((!bool_0 && leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CCW) || (bool_0 && leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW))
                                             {
                                                 double_6 = num42 + num41;
                                             }
@@ -873,7 +873,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     }
                                     if (flag17)
                                     {
-                                        list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint, unitPoint_7)
+                                        list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint, unitPoint_7)
                                         {
                                             IsGenerated = drawObject5.ShapeParam.IsGenerated,
                                             IsConvertedToNormal = drawObject5.ShapeParam.IsConvertedToNormal,
@@ -881,7 +881,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                             IsLastCut = drawObject5.ShapeParam.IsLastCut,
                                             CutEdgeNotCutEdgeInfo = drawObject5.ShapeParam.CutEdgeNotCutEdgeInfo.Clone()
                                         }));
-                                        list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint_6, unitPoint)
+                                        list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint_6, unitPoint)
                                         {
                                             IsGenerated = drawObject5.ShapeParam.IsGenerated,
                                             IsConvertedToNormal = drawObject5.ShapeParam.IsConvertedToNormal,
@@ -894,7 +894,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 }
                                 goto IL_2ba0;
                             }
-                        case { ObjectType: CommonEnums.eShape.Curve }:
+                        case { ObjectType: CommonEnums.EShape.Curve }:
                             {
                                 bool flag18 = false;
                                 CurveTool curveTool = (CurveTool)drawObject5;
@@ -946,7 +946,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                             double num31 = double_4 / (Math.PI * 2.0 * double_2) * 360.0;
                                             UnitPoint unitPoint10 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(flag20 ? (num + 180.0) : num), double_2, bool0: false);
                                             double double_6 = flag20 ? (num - num31) : (num + 180.0 - num31);
-                                            if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CW)
+                                            if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW)
                                             {
                                                 double_6 = flag20 ? (num + num31) : (num + 180.0 + num31);
                                             }
@@ -974,7 +974,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                             num2 = double_4 / (Math.PI * 2.0 * double_2) * 360.0;
                                         }
                                         double double_6 = num - 90.0 - num2;
-                                        if (curveTool.CurveParam.Direction == CommonEnums.eArc3PDirection.kCW)
+                                        if (curveTool.CurveParam.Direction == CommonEnums.EArc3PDirection.kCW)
                                         {
                                             double_6 += 180.0;
                                         }
@@ -1014,11 +1014,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                             num3 = double_5 / (Math.PI * 2.0 * double_3) * 360.0;
                                         }
                                         double double_7 = num + 90.0 + num3;
-                                        if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CW)
+                                        if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW)
                                         {
                                             double_7 = num - 90.0 - num3;
                                         }
-                                        if (curveTool.CurveParam.Direction == CommonEnums.eArc3PDirection.kCW)
+                                        if (curveTool.CurveParam.Direction == CommonEnums.EArc3PDirection.kCW)
                                         {
                                             double_7 += 180.0;
                                         }
@@ -1039,7 +1039,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                             double num33 = double_4 * 360.0 / (Math.PI * 2.0 * double_2);
                                             UnitPoint unitPoint12 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(flag22 ? num : (num + 180.0)), double_2, bool0: false);
                                             double double_6 = flag22 ? (num + 180.0 - num33) : (num - num33);
-                                            if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CCW)
+                                            if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CCW)
                                             {
                                                 double_6 = flag22 ? (num + num33 + 180.0) : (num + num33);
                                             }
@@ -1059,7 +1059,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                             num2 = double_4 * 360.0 / (Math.PI * 2.0 * double_2);
                                         }
                                         double double_6 = num + 90.0 - num2;
-                                        if (curveTool.CurveParam.Direction == CommonEnums.eArc3PDirection.kCCW)
+                                        if (curveTool.CurveParam.Direction == CommonEnums.EArc3PDirection.kCCW)
                                         {
                                             double_6 += 180.0;
                                         }
@@ -1073,7 +1073,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                             double num34 = double_5 * 360.0 / (Math.PI * 2.0 * double_3);
                                             UnitPoint unitPoint13 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(flag23 ? num : (num + 180.0)), double_3, bool0: false);
                                             double double_7 = flag23 ? (num + 180.0 + num34) : (num + num34);
-                                            if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CCW)
+                                            if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CCW)
                                             {
                                                 double_7 = flag23 ? (num - num34 + 180.0) : (num - num34);
                                             }
@@ -1093,7 +1093,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                             num3 = double_5 * 360.0 / (Math.PI * 2.0 * double_3);
                                         }
                                         double double_7 = num - 90.0 + num3;
-                                        if (curveTool.CurveParam.Direction == CommonEnums.eArc3PDirection.kCCW)
+                                        if (curveTool.CurveParam.Direction == CommonEnums.EArc3PDirection.kCCW)
                                         {
                                             double_7 += 180.0;
                                         }
@@ -1147,13 +1147,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                         }
                                         break;
                                     }
-                                    list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter5));
-                                    list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter7));
+                                    list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter5));
+                                    list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter7));
                                     flag4 = true;
                                 }
                                 goto IL_2ba0;
                             }
-                        case { ObjectType: CommonEnums.eShape.Circle }:
+                        case { ObjectType: CommonEnums.EShape.Circle }:
                             {
                                 CircleParameter circleParameter2 = (CircleParameter)drawObject5.ShapeParam;
                                 unitPoint = CircleHelper.NearestPointOnCircle(circleParameter2.CenterPoint, circleParameter2.Radius, unitPoint_0, 0.0001);
@@ -1174,7 +1174,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                             double num26 = double_4 / (Math.PI * 2.0 * double_2) * 360.0;
                                             UnitPoint unitPoint6 = HitUtil.LineEndpoint(leadPoint_0.LiloPointOnShape, ConversionHelper.DegressToRadians(num + 180.0), double_2, bool0: false);
                                             double double_6 = num - num26;
-                                            if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CW)
+                                            if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW)
                                             {
                                                 double_6 = num + num26;
                                             }
@@ -1223,7 +1223,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                         {
                                             double_7 = 0.0;
                                         }
-                                        if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CW)
+                                        if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW)
                                         {
                                             double_7 = num - 90.0 - num3;
                                         }
@@ -1239,7 +1239,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                             double num28 = double_4 / (Math.PI * 2.0 * double_2) * 360.0;
                                             UnitPoint unitPoint8 = HitUtil.LineEndpoint(leadPoint_0.LiloPointOnShape, ConversionHelper.DegressToRadians(num), double_2, bool0: false);
                                             double double_6 = num - num28 + 180.0;
-                                            if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CCW)
+                                            if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CCW)
                                             {
                                                 double_6 = num - 180.0 + num28;
                                             }
@@ -1264,7 +1264,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                             double num29 = double_5 / (Math.PI * 2.0 * double_3) * 360.0;
                                             UnitPoint unitPoint9 = HitUtil.LineEndpoint(leadPoint_0.LiloPointOnShape, ConversionHelper.DegressToRadians(num), double_3, bool0: false);
                                             double double_7 = num + num29 + 180.0;
-                                            if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CCW)
+                                            if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CCW)
                                             {
                                                 double_7 = num + 180.0 - num29;
                                             }
@@ -1307,7 +1307,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 if (flag17)
                                 {
                                     double num30 = num + 180.0;
-                                    CommonEnums.eArc3PDirection direction2 = bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
+                                    CommonEnums.EArc3PDirection direction2 = bool_0 ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
                                     CurveParameter curveParameter2 = new(circleParameter2.CenterPoint, circleParameter2.Radius, num, num30)
                                     {
                                         Direction = direction2,
@@ -1318,7 +1318,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                         CutEdgeNotCutEdgeInfo = circleParameter2.CutEdgeNotCutEdgeInfo.Clone()
                                     };
                                     CurveParameter shapeParam = curveParameter2;
-                                    list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Curve, shapeParam));
+                                    list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam));
                                     CurveParameter curveParameter3 = new(circleParameter2.CenterPoint, circleParameter2.Radius, num30, num)
                                     {
                                         Direction = direction2,
@@ -1329,7 +1329,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                         CutEdgeNotCutEdgeInfo = circleParameter2.CutEdgeNotCutEdgeInfo.Clone()
                                     };
                                     CurveParameter shapeParam2 = curveParameter3;
-                                    list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Curve, shapeParam2));
+                                    list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam2));
                                     flag4 = true;
                                 }
                                 goto IL_2ba0;
@@ -1386,21 +1386,21 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     List<UnitPoint> list4 = [unitPoint, .. polylinePoints3.Skip(count2)];
                                     UnitPoint[] P = [.. list4];
                                     PolyLineParameter shapeParam3 = new(ref P);
-                                    list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, shapeParam3));
+                                    list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, shapeParam3));
                                     list4.Clear();
                                     list4.AddRange(polylinePoints3.Take(count2));
                                     list4.Add(unitPoint);
                                     P = [.. list4];
                                     shapeParam3 = new PolyLineParameter(ref P);
-                                    list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, shapeParam3));
+                                    list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, shapeParam3));
                                     flag4 = true;
                                 }
                                 goto IL_2ba0;
                             }
-                        case EllipseTool ellipse when ellipse.ObjectType == CommonEnums.eShape.Ellipse:
+                        case EllipseTool ellipse when ellipse.ObjectType == CommonEnums.EShape.Ellipse:
                             {
                                 EllipseTool? ellipseTool = ellipse;
-                                CommonEnums.eArc3PDirection eArc3PDirection_ = bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
+                                CommonEnums.EArc3PDirection eArc3PDirection_ = bool_0 ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
                                 num = LineHelper.LineAngle(ellipseTool.EllipseParam.CenterPoint, unitPoint_0);
                                 double num15 = (ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius;
                                 num15 += CommonConstants.MMScan;
@@ -1531,30 +1531,30 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                                 switch (drawObject5.ObjectType)
                                 {
-                                    case CommonEnums.eShape.Line or CommonEnums.eShape.Arc or
-                                        CommonEnums.eShape.Rectangle or CommonEnums.eShape.PolyLine or
-                                        CommonEnums.eShape.Polygon or CommonEnums.eShape.Text or
-                                        CommonEnums.eShape.ClosedShape or CommonEnums.eShape.LeadInLeadOut or
-                                        CommonEnums.eShape.CAMShape or CommonEnums.eShape.CuttingTool or
-                                        CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or
-                                        CommonEnums.eShape.BezierCurve or CommonEnums.eShape.PolyBezierCurve or
-                                        CommonEnums.eShape.Remnant or CommonEnums.eShape.Curve or
-                                        CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or
-                                        CommonEnums.eShape.Spline or CommonEnums.eShape.MText or
-                                        CommonEnums.eShape.RectangleUsingHeightWidth or
-                                        CommonEnums.eShape.RectangleUsingStartPointEndPoint or
-                                        CommonEnums.eShape.LineUsingInputDialog or
-                                        CommonEnums.eShape.CircleUsingInputDialog or
-                                        CommonEnums.eShape.PolygonUsingInputDialog or
-                                        CommonEnums.eShape.EllipseUsingInputDialog or CommonEnums.eShape.ErrorTool or
-                                        CommonEnums.eShape.Point or CommonEnums.eShape.Oval or
-                                        CommonEnums.eShape.RadiusSlot or CommonEnums.eShape.CommonCutGuide or
-                                        CommonEnums.eShape.CommonCutLeadGuide or
-                                        CommonEnums.eShape.CommonCutLeadDirectionGuide or
-                                        CommonEnums.eShape.JoinTool or CommonEnums.eShape.Square or
-                                        CommonEnums.eShape.EquilateralTriangle or CommonEnums.eShape.Triangle or
-                                        CommonEnums.eShape.IrregularShape or CommonEnums.eShape.Image or
-                                        CommonEnums.eShape.TextMark:
+                                    case CommonEnums.EShape.Line or CommonEnums.EShape.Arc or
+                                        CommonEnums.EShape.Rectangle or CommonEnums.EShape.PolyLine or
+                                        CommonEnums.EShape.Polygon or CommonEnums.EShape.Text or
+                                        CommonEnums.EShape.ClosedShape or CommonEnums.EShape.LeadInLeadOut or
+                                        CommonEnums.EShape.CAMShape or CommonEnums.EShape.CuttingTool or
+                                        CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or
+                                        CommonEnums.EShape.BezierCurve or CommonEnums.EShape.PolyBezierCurve or
+                                        CommonEnums.EShape.Remnant or CommonEnums.EShape.Curve or
+                                        CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or
+                                        CommonEnums.EShape.Spline or CommonEnums.EShape.MText or
+                                        CommonEnums.EShape.RectangleUsingHeightWidth or
+                                        CommonEnums.EShape.RectangleUsingStartPointEndPoint or
+                                        CommonEnums.EShape.LineUsingInputDialog or
+                                        CommonEnums.EShape.CircleUsingInputDialog or
+                                        CommonEnums.EShape.PolygonUsingInputDialog or
+                                        CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
+                                        CommonEnums.EShape.Point or CommonEnums.EShape.Oval or
+                                        CommonEnums.EShape.RadiusSlot or CommonEnums.EShape.CommonCutGuide or
+                                        CommonEnums.EShape.CommonCutLeadGuide or
+                                        CommonEnums.EShape.CommonCutLeadDirectionGuide or
+                                        CommonEnums.EShape.JoinTool or CommonEnums.EShape.Square or
+                                        CommonEnums.EShape.EquilateralTriangle or CommonEnums.EShape.Triangle or
+                                        CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or
+                                        CommonEnums.EShape.TextMark:
                                     default:
                                         if (flag4)
                                         {
@@ -1575,10 +1575,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                             closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list_.Take(num11));
                                         }
                                         break;
-                                    case CommonEnums.eShape.Ellipse:
+                                    case CommonEnums.EShape.Ellipse:
                                         closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list);
                                         break;
-                                    case CommonEnums.eShape.Circle:
+                                    case CommonEnums.EShape.Circle:
                                         closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list);
                                         break;
                                 }

@@ -64,7 +64,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         }
 
         public LWPolyLine(string string3, short short1)
-            : base(CommonEnums.eDXFSections.LWPOLYLINE.ToString(), string3)
+            : base(CommonEnums.EDXFSections.LWPOLYLINE.ToString(), string3)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             _ = AddChild(new SeqEnd(string3));

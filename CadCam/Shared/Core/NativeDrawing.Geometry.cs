@@ -124,7 +124,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             shape.mFamilyId = Guid.NewGuid().ToString("N");
             shape.IsParent = true;
             shape.mShowNodePoint = true;
-            OperationInfo operation = new(CommonEnums.eOperationMode.Cutting)
+            OperationInfo operation = new(CommonEnums.EOperationMode.Cutting)
             {
                 Mode = OperationInfo.ToOperationMode(entity.Color.Index)
             };
@@ -188,7 +188,7 @@ namespace SteelsCAM.CadCam.Shared.Core
     {
         internal Arc ToDxf()
         {
-            return m_direction == CommonEnums.eArc3PDirection.kCW
+            return m_direction == CommonEnums.EArc3PDirection.kCW
             ? DxfGeometry.CreateArc(mCenterPoint, mRadius, mEndAngle, mStartAngle)
             : DxfGeometry.CreateArc(mCenterPoint, mRadius, mStartAngle, mEndAngle);
         }

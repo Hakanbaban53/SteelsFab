@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         {
             try
             {
-                WshShell? wshShell = (WshShell?)Activator.CreateInstance(Marshal.GetTypeFromCLSID(new Guid("72C24DD5-D70A-438B-8A42-98424B88AFB8")) ?? throw new UnreachableException("The shortcut class has no type."));
+                IWshShellClass? wshShell = (IWshShellClass?)Activator.CreateInstance(Marshal.GetTypeFromCLSID(new Guid("72C24DD5-D70A-438B-8A42-98424B88AFB8")) ?? throw new UnreachableException("The shortcut class has no type."));
                 IWshShortcut wshShortcut = (IWshShortcut)(dynamic)(wshShell ?? throw new UnreachableException("wshShell has no value.")).CreateShortcut(string_0);
                 return wshShortcut.TargetPath;
             }

@@ -117,7 +117,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             return new RectangleF(num3, num4, num - num3, num2 - num4);
         }
 
-        public static RectangleF GetRect(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, double double2, CommonEnums.eArc3PDirection eArc3PDirection0)
+        public static RectangleF GetRect(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, double double2, CommonEnums.EArc3PDirection eArc3PDirection0)
         {
             CurveParameter curveParam = new(unitPoint2, double2, unitPoint0, unitPoint1, eArc3PDirection0);
             return GetRect(curveParam);
@@ -230,7 +230,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             return GetEnvelope(double_2, double_3, double_4, double_5);
         }
 
-        internal static Envelope Smethod2(CommonEnums.eArc3PDirection eArc3PDirection_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_0, double double_1, UnitPoint unitPoint_2, double double_2)
+        internal static Envelope Smethod2(CommonEnums.EArc3PDirection eArc3PDirection_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_0, double double_1, UnitPoint unitPoint_2, double double_2)
         {
             if (double_1 > 360.0)
             {
@@ -254,7 +254,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 flag3 = !(270.0 >= double_1) || !(270.0 <= double_0);
                 flag4 = !(360.0 >= double_1) || !(360.0 <= double_0);
             }
-            if (eArc3PDirection_0 == CommonEnums.eArc3PDirection.kCW)
+            if (eArc3PDirection_0 == CommonEnums.EArc3PDirection.kCW)
             {
                 flag = !flag;
                 flag2 = !flag2;

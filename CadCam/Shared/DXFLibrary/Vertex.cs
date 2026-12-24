@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         }
 
         public Vertex(double double3, double double4, string string3)
-            : base(CommonEnums.eDXFSections.VERTEX.ToString(), string3)
+            : base(CommonEnums.EDXFSections.VERTEX.ToString(), string3)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             AddReplace(10, double3);
@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         }
 
         public Vertex(double double3, double double4, string string3, double double5)
-            : base(CommonEnums.eDXFSections.VERTEX.ToString(), string3)
+            : base(CommonEnums.EDXFSections.VERTEX.ToString(), string3)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             AddReplace(10, double3);

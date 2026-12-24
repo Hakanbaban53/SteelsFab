@@ -15,7 +15,7 @@ namespace SteelsCAM.Simulator
         private TimeSpan jobDuration;
         private TimelineStep renderedStep;
         private SceneMesh activeTrace;
-        private CommonEnums.eOperationMode? activeTraceOperation;
+        private CommonEnums.EOperationMode? activeTraceOperation;
         private StreamGeometry activePath;
 
         private TimeSpan CurrentPlaybackTime => workspaceCompleted ? jobDuration : playbackClock.Position;

@@ -91,7 +91,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         private bool mAllowLeadOutsideSheet;
 
         [ProtoMember(46)]
-        private CommonEnums.eLanguare mCurrentLanguage;
+        private CommonEnums.ELanguare mCurrentLanguage;
 
         [ProtoMember(47)]
         private int mintNoOfRotations = 4;
@@ -129,7 +129,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         private double mConvertToArcsTolerance = 0.5;
 
         [ProtoMember(59)]
-        private CommonEnums.eUITheme mUITheme;
+        private CommonEnums.EUITheme mUITheme;
 
         [ProtoMember(60, AsReference = true)]
         private readonly ConfigMeasurementUnitConverter mMUnitConverter = new();
@@ -528,7 +528,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             get => mConnectPartOffset; set => mConnectPartOffset = value;
         }
 
-        public CommonEnums.eLanguare CurrentLanguage
+        public CommonEnums.ELanguare CurrentLanguage
         {
             get => mCurrentLanguage; set => mCurrentLanguage = value;
         }
@@ -660,7 +660,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             get => mGenerateLeadOppositeToCuttingStrategy.HasValue && mGenerateLeadOppositeToCuttingStrategy.Value; set => mGenerateLeadOppositeToCuttingStrategy = value;
         }
 
-        public CommonEnums.eMeasurementUnit MeasurementUnit
+        public CommonEnums.EMeasurementUnit MeasurementUnit
         {
             get => mMeasurementUnit;
             set
@@ -674,7 +674,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
         }
 
-        public CommonEnums.eUITheme UITheme
+        public CommonEnums.EUITheme UITheme
         {
             get => mUITheme; set => mUITheme = value;
         }
@@ -933,20 +933,20 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
         }
 
-        public static Configuration GetConfigurationByApplicationMode(CommonEnums.eApplicationMode currentApplicationMode)
+        public static Configuration GetConfigurationByApplicationMode(CommonEnums.EApplicationMode currentApplicationMode)
         {
             switch (currentApplicationMode)
             {
-                case CommonEnums.eApplicationMode.PipeCam:
+                case CommonEnums.EApplicationMode.PipeCam:
                     ReadAndUpdateConfigFromLastJob(ConfigurationType.PIPE);
                     break;
-                case CommonEnums.eApplicationMode.CAM:
+                case CommonEnums.EApplicationMode.CAM:
                     ReadAndUpdateConfigFromLastJob(ConfigurationType.CAM);
                     break;
-                case CommonEnums.eApplicationMode.CAD:
+                case CommonEnums.EApplicationMode.CAD:
                     GetConfiguration().ActivateMeasurementContext();
                     break;
-                case CommonEnums.eApplicationMode.PipeCad:
+                case CommonEnums.EApplicationMode.PipeCad:
                 default:
                     break;
             }
@@ -1326,7 +1326,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         {
             switch (ApplicationInfo.ApplicationMode)
             {
-                case CommonEnums.eApplicationMode.CAM:
+                case CommonEnums.EApplicationMode.CAM:
                     {
                         Configuration configuration = GetConfiguration();
                         Configuration pipeConfiguration = GetCAMConfiguration();
@@ -1338,7 +1338,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                         }
                         break;
                     }
-                case CommonEnums.eApplicationMode.PipeCam:
+                case CommonEnums.EApplicationMode.PipeCam:
                     {
                         Configuration configuration = GetConfiguration();
                         Configuration pipeConfiguration = GetPipeConfiguration();
@@ -1350,8 +1350,8 @@ namespace SteelsCAM.CadCam.Shared.Core
                         }
                         break;
                     }
-                case CommonEnums.eApplicationMode.CAD:
-                case CommonEnums.eApplicationMode.PipeCad:
+                case CommonEnums.EApplicationMode.CAD:
+                case CommonEnums.EApplicationMode.PipeCad:
                     break;
                 default:
                     break;
@@ -1382,8 +1382,8 @@ namespace SteelsCAM.CadCam.Shared.Core
         private static Configuration CreatePipeDefaults()
         {
             Configuration configuration = CreateCadDefaults();
-            double units = configuration.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH ? 1.0 / 25.4 : 1.0;
-            int digits = configuration.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH ? 2 : 0;
+            double units = configuration.MeasurementUnit == CommonEnums.EMeasurementUnit.INCH ? 1.0 / 25.4 : 1.0;
+            int digits = configuration.MeasurementUnit == CommonEnums.EMeasurementUnit.INCH ? 2 : 0;
             configuration.SheetHeight = configuration.PipeDiameter * Math.PI;
             configuration.SheetWidth = 800.0 * units;
             configuration.SheetLeftMargin = Math.Round(50.0 * units, digits);
@@ -1398,8 +1398,8 @@ namespace SteelsCAM.CadCam.Shared.Core
         private static Configuration CreateCamDefaults()
         {
             Configuration configuration = CreateCadDefaults();
-            double units = configuration.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH ? 1.0 / 25.4 : 1.0;
-            int digits = configuration.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH ? 2 : 0;
+            double units = configuration.MeasurementUnit == CommonEnums.EMeasurementUnit.INCH ? 1.0 / 25.4 : 1.0;
+            int digits = configuration.MeasurementUnit == CommonEnums.EMeasurementUnit.INCH ? 2 : 0;
             double margin = Math.Round(5.0 * units, digits);
             configuration.SheetHeight = CommonConstants.DefaultSheetHeight * units;
             configuration.SheetWidth = CommonConstants.DefaultSheetLength * units;
@@ -1474,7 +1474,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             ConvertMeasurementValues();
         }
 
-        internal void SetDraftMeasurementUnit(CommonEnums.eMeasurementUnit unit)
+        internal void SetDraftMeasurementUnit(CommonEnums.EMeasurementUnit unit)
         {
             if (mMeasurementUnit != unit)
             {
@@ -1492,13 +1492,13 @@ namespace SteelsCAM.CadCam.Shared.Core
             mConnectPartOffset = mMUnitConverter.GetConvertedValue(mConnectPartOffset);
             double double_ = mCuttingOffset;
             mCuttingOffset = mMUnitConverter.GetConvertedValue(mCuttingOffset);
-            if (MeasurementUnit == CommonEnums.eMeasurementUnit.INCH && mCuttingOffset.EqualsInPrecision4(0.0))
+            if (MeasurementUnit == CommonEnums.EMeasurementUnit.INCH && mCuttingOffset.EqualsInPrecision4(0.0))
             {
                 mCuttingOffset = ConfigMeasurementUnitConverter.MmToInch(double_, 3);
             }
             mDistanceBetweenShapes = mMUnitConverter.GetConvertedValue(mDistanceBetweenShapes);
             mdblHorizontalScanningDistance = mMUnitConverter.GetConvertedValue(mdblHorizontalScanningDistance);
-            mdblVerticalScanningDistance = (mMUnitConverter.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394;
+            mdblVerticalScanningDistance = (mMUnitConverter.CurrentMeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 0.03 : 0.0394;
             DefaultLeadSettings.Method_0(mMUnitConverter);
             AlternativeLeadSettings.Method_0(mMUnitConverter);
             mSheetHeight = mMUnitConverter.GetConvertedValue(mSheetHeight);
@@ -1666,24 +1666,24 @@ namespace SteelsCAM.CadCam.Shared.Core
             };
         }
 
-        internal static void UnitConversionForAllByCurrentUnit(CommonEnums.eMeasurementUnit currentUnit)
+        internal static void UnitConversionForAllByCurrentUnit(CommonEnums.EMeasurementUnit currentUnit)
         {
-            if (ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.PipeCam)
+            if (ApplicationInfo.ApplicationMode == CommonEnums.EApplicationMode.PipeCam)
             {
                 ExplictUnitconversionForCAMConfig(currentUnit);
             }
-            else if (ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.CAM)
+            else if (ApplicationInfo.ApplicationMode == CommonEnums.EApplicationMode.CAM)
             {
                 ExplictUnitconversionForPIPECAMConfig(currentUnit);
             }
-            else if (ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.CAD)
+            else if (ApplicationInfo.ApplicationMode == CommonEnums.EApplicationMode.CAD)
             {
                 ExplictUnitconversionForPIPECAMConfig(currentUnit);
                 ExplictUnitconversionForCAMConfig(currentUnit);
             }
         }
 
-        private static void ExplictUnitconversionForCAMConfig(CommonEnums.eMeasurementUnit currentUnit)
+        private static void ExplictUnitconversionForCAMConfig(CommonEnums.EMeasurementUnit currentUnit)
         {
             Configuration cAMConfiguration = GetCAMConfiguration();
             Configuration configuration = GetConfiguration();
@@ -1698,12 +1698,12 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
         }
 
-        private static void ConvertJobConfigValues(Configuration configuration, CommonEnums.eMeasurementUnit currentUnit)
+        private static void ConvertJobConfigValues(Configuration configuration, CommonEnums.EMeasurementUnit currentUnit)
         {
             configuration.SetMeasurementValuesForAllModes(currentUnit);
         }
 
-        private Configuration JobValuesInUnit(CommonEnums.eMeasurementUnit unit)
+        private Configuration JobValuesInUnit(CommonEnums.EMeasurementUnit unit)
         {
             if (MeasurementUnit == unit)
             {
@@ -1715,7 +1715,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             return copy;
         }
 
-        private void SetMeasurementValuesForAllModes(CommonEnums.eMeasurementUnit currentUnit)
+        private void SetMeasurementValuesForAllModes(CommonEnums.EMeasurementUnit currentUnit)
         {
             mMUnitConverter.CurrentMeasurementUnit = currentUnit;
             mDistanceBetweenShapes = mMUnitConverter.GetConvertedValue(mDistanceBetweenShapes);
@@ -1729,7 +1729,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             mCuttingOffset = mMUnitConverter.GetConvertedValue(mCuttingOffset);
         }
 
-        private static void ExplictUnitconversionForPIPECAMConfig(CommonEnums.eMeasurementUnit currentUnit)
+        private static void ExplictUnitconversionForPIPECAMConfig(CommonEnums.EMeasurementUnit currentUnit)
         {
             Configuration pipeConfiguration = GetPipeConfiguration();
             Configuration configuration = GetConfiguration();

@@ -128,7 +128,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "ucdimensioninputcontrol");
             DataContext = this;
-            ShapeType = CommonEnums.eShape.Dimension;
+            ShapeType = CommonEnums.EShape.Dimension;
             ArgumentNullException.ThrowIfNull(drawingObjectParameter);
             DimensionType = drawingObjectParameter.DimensionType;
         }

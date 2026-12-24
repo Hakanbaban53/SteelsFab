@@ -107,7 +107,7 @@ namespace SteelsCAM.CadCam.Shared.ImportExport
             return true;
         }
 
-        public bool Draw(CommonEnums.eShape tool, UnitPoint first, UnitPoint second)
+        public bool Draw(CommonEnums.EShape tool, UnitPoint first, UnitPoint second)
         {
             if (!double.IsFinite(first.X) || !double.IsFinite(first.Y) || !double.IsFinite(second.X)
                 || !double.IsFinite(second.Y) || first.IsEqual(second))
@@ -117,50 +117,50 @@ namespace SteelsCAM.CadCam.Shared.ImportExport
 
             EntityObject? entity = tool switch
             {
-                CommonEnums.eShape.Line => DxfGeometry.CreateLine(first, second),
-                CommonEnums.eShape.Circle => DxfGeometry.CreateCircle(first, PointHelper.Distance(first, second)),
-                CommonEnums.eShape.Rectangle when first.X != second.X && first.Y != second.Y =>
+                CommonEnums.EShape.Line => DxfGeometry.CreateLine(first, second),
+                CommonEnums.EShape.Circle => DxfGeometry.CreateCircle(first, PointHelper.Distance(first, second)),
+                CommonEnums.EShape.Rectangle when first.X != second.X && first.Y != second.Y =>
                     new Polyline2D([ DxfGeometry.ToVector(first), new(second.X, first.Y),
                         DxfGeometry.ToVector(second), new(first.X, second.Y) ], true),
-                CommonEnums.eShape.Arc
-                    or CommonEnums.eShape.Ellipse
-                    or CommonEnums.eShape.PolyLine
-                    or CommonEnums.eShape.Polygon
-                    or CommonEnums.eShape.Text
-                    or CommonEnums.eShape.ClosedShape
-                    or CommonEnums.eShape.LeadInLeadOut
-                    or CommonEnums.eShape.CAMShape
-                    or CommonEnums.eShape.CuttingTool
-                    or CommonEnums.eShape.Arc2
-                    or CommonEnums.eShape.Arc3
-                    or CommonEnums.eShape.BezierCurve
-                    or CommonEnums.eShape.PolyBezierCurve
-                    or CommonEnums.eShape.Remnant
-                    or CommonEnums.eShape.Curve
-                    or CommonEnums.eShape.Dimension
-                    or CommonEnums.eShape.Insert
-                    or CommonEnums.eShape.Spline
-                    or CommonEnums.eShape.MText
-                    or CommonEnums.eShape.RectangleUsingHeightWidth
-                    or CommonEnums.eShape.RectangleUsingStartPointEndPoint
-                    or CommonEnums.eShape.LineUsingInputDialog
-                    or CommonEnums.eShape.CircleUsingInputDialog
-                    or CommonEnums.eShape.PolygonUsingInputDialog
-                    or CommonEnums.eShape.EllipseUsingInputDialog
-                    or CommonEnums.eShape.ErrorTool
-                    or CommonEnums.eShape.Point
-                    or CommonEnums.eShape.Oval
-                    or CommonEnums.eShape.RadiusSlot
-                    or CommonEnums.eShape.CommonCutGuide
-                    or CommonEnums.eShape.CommonCutLeadGuide
-                    or CommonEnums.eShape.CommonCutLeadDirectionGuide
-                    or CommonEnums.eShape.JoinTool
-                    or CommonEnums.eShape.Square
-                    or CommonEnums.eShape.EquilateralTriangle
-                    or CommonEnums.eShape.Triangle
-                    or CommonEnums.eShape.IrregularShape
-                    or CommonEnums.eShape.Image
-                    or CommonEnums.eShape.TextMark => null,
+                CommonEnums.EShape.Arc
+                    or CommonEnums.EShape.Ellipse
+                    or CommonEnums.EShape.PolyLine
+                    or CommonEnums.EShape.Polygon
+                    or CommonEnums.EShape.Text
+                    or CommonEnums.EShape.ClosedShape
+                    or CommonEnums.EShape.LeadInLeadOut
+                    or CommonEnums.EShape.CAMShape
+                    or CommonEnums.EShape.CuttingTool
+                    or CommonEnums.EShape.Arc2
+                    or CommonEnums.EShape.Arc3
+                    or CommonEnums.EShape.BezierCurve
+                    or CommonEnums.EShape.PolyBezierCurve
+                    or CommonEnums.EShape.Remnant
+                    or CommonEnums.EShape.Curve
+                    or CommonEnums.EShape.Dimension
+                    or CommonEnums.EShape.Insert
+                    or CommonEnums.EShape.Spline
+                    or CommonEnums.EShape.MText
+                    or CommonEnums.EShape.RectangleUsingHeightWidth
+                    or CommonEnums.EShape.RectangleUsingStartPointEndPoint
+                    or CommonEnums.EShape.LineUsingInputDialog
+                    or CommonEnums.EShape.CircleUsingInputDialog
+                    or CommonEnums.EShape.PolygonUsingInputDialog
+                    or CommonEnums.EShape.EllipseUsingInputDialog
+                    or CommonEnums.EShape.ErrorTool
+                    or CommonEnums.EShape.Point
+                    or CommonEnums.EShape.Oval
+                    or CommonEnums.EShape.RadiusSlot
+                    or CommonEnums.EShape.CommonCutGuide
+                    or CommonEnums.EShape.CommonCutLeadGuide
+                    or CommonEnums.EShape.CommonCutLeadDirectionGuide
+                    or CommonEnums.EShape.JoinTool
+                    or CommonEnums.EShape.Square
+                    or CommonEnums.EShape.EquilateralTriangle
+                    or CommonEnums.EShape.Triangle
+                    or CommonEnums.EShape.IrregularShape
+                    or CommonEnums.EShape.Image
+                    or CommonEnums.EShape.TextMark => null,
                 _ => null
             };
             if (entity == null)
@@ -174,7 +174,7 @@ namespace SteelsCAM.CadCam.Shared.ImportExport
             return true;
         }
 
-        public static CadDrawing CreateStandardPart(StandardPartLibHelper.PartLibShape template, CommonEnums.eMeasurementUnit unit)
+        public static CadDrawing CreateStandardPart(StandardPartLibHelper.PartLibShape template, CommonEnums.EMeasurementUnit unit)
         {
             ArgumentNullException.ThrowIfNull(template);
             CadDrawing drawing = new();
@@ -183,48 +183,48 @@ namespace SteelsCAM.CadCam.Shared.ImportExport
                 UnitPoint[] points = contour.Points;
                 EntityObject entity = contour.Kind switch
                 {
-                    CommonEnums.eShape.Line => DxfGeometry.CreateLine(points[0], points[1]),
-                    CommonEnums.eShape.Circle => DxfGeometry.CreateCircle(points[0], contour.Radius),
-                    CommonEnums.eShape.Arc => DxfGeometry.CreateArc(points[0], contour.Radius, contour.StartAngle, contour.EndAngle),
-                    CommonEnums.eShape.Arc3 => CreateArc(points, unit),
-                    CommonEnums.eShape.Rectangle => new Polyline2D(points.Select(DxfGeometry.ToVector), true),
-                    CommonEnums.eShape.PolyLine => new Polyline2D(points.Take(points.Length - 1).Select(DxfGeometry.ToVector), true),
-                    CommonEnums.eShape.Ellipse
-                        or CommonEnums.eShape.Polygon
-                        or CommonEnums.eShape.Text
-                        or CommonEnums.eShape.ClosedShape
-                        or CommonEnums.eShape.LeadInLeadOut
-                        or CommonEnums.eShape.CAMShape
-                        or CommonEnums.eShape.CuttingTool
-                        or CommonEnums.eShape.Arc2
-                        or CommonEnums.eShape.BezierCurve
-                        or CommonEnums.eShape.PolyBezierCurve
-                        or CommonEnums.eShape.Remnant
-                        or CommonEnums.eShape.Curve
-                        or CommonEnums.eShape.Dimension
-                        or CommonEnums.eShape.Insert
-                        or CommonEnums.eShape.Spline
-                        or CommonEnums.eShape.MText
-                        or CommonEnums.eShape.RectangleUsingHeightWidth
-                        or CommonEnums.eShape.RectangleUsingStartPointEndPoint
-                        or CommonEnums.eShape.LineUsingInputDialog
-                        or CommonEnums.eShape.CircleUsingInputDialog
-                        or CommonEnums.eShape.PolygonUsingInputDialog
-                        or CommonEnums.eShape.EllipseUsingInputDialog
-                        or CommonEnums.eShape.ErrorTool
-                        or CommonEnums.eShape.Point
-                        or CommonEnums.eShape.Oval
-                        or CommonEnums.eShape.RadiusSlot
-                        or CommonEnums.eShape.CommonCutGuide
-                        or CommonEnums.eShape.CommonCutLeadGuide
-                        or CommonEnums.eShape.CommonCutLeadDirectionGuide
-                        or CommonEnums.eShape.JoinTool
-                        or CommonEnums.eShape.Square
-                        or CommonEnums.eShape.EquilateralTriangle
-                        or CommonEnums.eShape.Triangle
-                        or CommonEnums.eShape.IrregularShape
-                        or CommonEnums.eShape.Image
-                        or CommonEnums.eShape.TextMark => throw new InvalidDataException("Unexpected standard part geometry."),
+                    CommonEnums.EShape.Line => DxfGeometry.CreateLine(points[0], points[1]),
+                    CommonEnums.EShape.Circle => DxfGeometry.CreateCircle(points[0], contour.Radius),
+                    CommonEnums.EShape.Arc => DxfGeometry.CreateArc(points[0], contour.Radius, contour.StartAngle, contour.EndAngle),
+                    CommonEnums.EShape.Arc3 => CreateArc(points, unit),
+                    CommonEnums.EShape.Rectangle => new Polyline2D(points.Select(DxfGeometry.ToVector), true),
+                    CommonEnums.EShape.PolyLine => new Polyline2D(points.Take(points.Length - 1).Select(DxfGeometry.ToVector), true),
+                    CommonEnums.EShape.Ellipse
+                        or CommonEnums.EShape.Polygon
+                        or CommonEnums.EShape.Text
+                        or CommonEnums.EShape.ClosedShape
+                        or CommonEnums.EShape.LeadInLeadOut
+                        or CommonEnums.EShape.CAMShape
+                        or CommonEnums.EShape.CuttingTool
+                        or CommonEnums.EShape.Arc2
+                        or CommonEnums.EShape.BezierCurve
+                        or CommonEnums.EShape.PolyBezierCurve
+                        or CommonEnums.EShape.Remnant
+                        or CommonEnums.EShape.Curve
+                        or CommonEnums.EShape.Dimension
+                        or CommonEnums.EShape.Insert
+                        or CommonEnums.EShape.Spline
+                        or CommonEnums.EShape.MText
+                        or CommonEnums.EShape.RectangleUsingHeightWidth
+                        or CommonEnums.EShape.RectangleUsingStartPointEndPoint
+                        or CommonEnums.EShape.LineUsingInputDialog
+                        or CommonEnums.EShape.CircleUsingInputDialog
+                        or CommonEnums.EShape.PolygonUsingInputDialog
+                        or CommonEnums.EShape.EllipseUsingInputDialog
+                        or CommonEnums.EShape.ErrorTool
+                        or CommonEnums.EShape.Point
+                        or CommonEnums.EShape.Oval
+                        or CommonEnums.EShape.RadiusSlot
+                        or CommonEnums.EShape.CommonCutGuide
+                        or CommonEnums.EShape.CommonCutLeadGuide
+                        or CommonEnums.EShape.CommonCutLeadDirectionGuide
+                        or CommonEnums.EShape.JoinTool
+                        or CommonEnums.EShape.Square
+                        or CommonEnums.EShape.EquilateralTriangle
+                        or CommonEnums.EShape.Triangle
+                        or CommonEnums.EShape.IrregularShape
+                        or CommonEnums.EShape.Image
+                        or CommonEnums.EShape.TextMark => throw new InvalidDataException("Unexpected standard part geometry."),
                     _ => throw new InvalidDataException("Unexpected standard part geometry.")
                 };
                 SetCuttingColor(entity);
@@ -232,10 +232,10 @@ namespace SteelsCAM.CadCam.Shared.ImportExport
             }
             return drawing;
 
-            static Arc CreateArc(UnitPoint[] points, CommonEnums.eMeasurementUnit unit)
+            static Arc CreateArc(UnitPoint[] points, CommonEnums.EMeasurementUnit unit)
             {
                 UnitPoint center = ArcHelper.GetCenterPointFrom3Points(points[0], points[1], points[2],
-                    unit == CommonEnums.eMeasurementUnit.INCH ? ConversionHelper.GetFactorForMeasurementUnitConversion(CommonEnums.eMeasurementUnit.MM) : 1);
+                    unit == CommonEnums.EMeasurementUnit.INCH ? ConversionHelper.GetFactorForMeasurementUnitConversion(CommonEnums.EMeasurementUnit.MM) : 1);
                 if (center.IsEmpty || center.IsNaN || center.IsNull)
                 {
                     throw new InvalidDataException("The standard part arc points are collinear.");
@@ -243,7 +243,7 @@ namespace SteelsCAM.CadCam.Shared.ImportExport
 
                 double start = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(center, points[0], 0));
                 double end = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(center, points[2], 0));
-                if (HitUtil.GetDirection(points) == CommonEnums.eRotationDirection.CW)
+                if (HitUtil.GetDirection(points) == CommonEnums.ERotationDirection.CW)
                 {
                     (start, end) = (end, start);
                 }
@@ -266,7 +266,7 @@ namespace SteelsCAM.CadCam.Shared.ImportExport
 
         private static void SetCuttingColor(EntityObject entity)
         {
-            entity.Color = new AciColor(new OperationInfo(CommonEnums.eOperationMode.Cutting).ToColorCode());
+            entity.Color = new AciColor(new OperationInfo(CommonEnums.EOperationMode.Cutting).ToColorCode());
         }
 
         public bool Delete(EntityObject entity)

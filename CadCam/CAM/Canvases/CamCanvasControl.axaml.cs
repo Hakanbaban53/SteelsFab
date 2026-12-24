@@ -54,8 +54,8 @@ namespace SteelsCAM.CadCam.CAM.Canvases
 
         private UnitPoint rulerOrigin;
 
-        internal event Action<CommonEnums.eFlipType>? SheetMirrorRequested;
-        internal event Action<CommonEnums.eRotationDirection>? SheetRotationRequested;
+        internal event Action<CommonEnums.EFlipType>? SheetMirrorRequested;
+        internal event Action<CommonEnums.ERotationDirection>? SheetRotationRequested;
 
         internal void SetSheetControlsVisible(bool visible)
         {
@@ -64,22 +64,22 @@ namespace SteelsCAM.CadCam.CAM.Canvases
 
         private void OnMirrorSheetHClick(object sender, RoutedEventArgs e)
         {
-            SheetMirrorRequested?.Invoke(CommonEnums.eFlipType.YFlip);
+            SheetMirrorRequested?.Invoke(CommonEnums.EFlipType.YFlip);
         }
 
         private void OnMirrorSheetVClick(object sender, RoutedEventArgs e)
         {
-            SheetMirrorRequested?.Invoke(CommonEnums.eFlipType.XFlip);
+            SheetMirrorRequested?.Invoke(CommonEnums.EFlipType.XFlip);
         }
 
         private void OnRotateSheetCWClick(object sender, RoutedEventArgs e)
         {
-            SheetRotationRequested?.Invoke(CommonEnums.eRotationDirection.CW);
+            SheetRotationRequested?.Invoke(CommonEnums.ERotationDirection.CW);
         }
 
         private void OnRotateSheetCCWClick(object sender, RoutedEventArgs e)
         {
-            SheetRotationRequested?.Invoke(CommonEnums.eRotationDirection.CCW);
+            SheetRotationRequested?.Invoke(CommonEnums.ERotationDirection.CCW);
         }
 
         private readonly Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> dictionary_0 = [];

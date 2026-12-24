@@ -84,7 +84,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public override bool IsCloseShape => true;
 
-        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.CuttingTool;
+        public override CommonEnums.EShape ObjectType => CommonEnums.EShape.CuttingTool;
 
         public override int MaxDrawingPoints => -1;
 
@@ -115,9 +115,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return cuttingTool;
         }
 
-        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        public override CommonEnums.EDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            return CommonEnums.eDrawObjectMouseDown.Done;
+            return CommonEnums.EDrawObjectMouseDown.Done;
         }
 
         public override string GetInfoAsString()
@@ -172,7 +172,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return CuttingToolParam.CAMShape.GetPolyLinePointsForDirection();
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
         {
             throw new NotSupportedException("The method or operation is not supported.");
         }

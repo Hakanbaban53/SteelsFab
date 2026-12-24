@@ -69,7 +69,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
             pattern = CommonCutLeadPatternSelectionHelper.CommonCutLeadDetailList.Find(item => item.CommonCutGroupId == groupId);
             if (pattern == null || !contours.Exists(contour => contour.CloseShapeParam.DrawingObjects.Exists(edge =>
-                edge.ObjectType != CommonEnums.eShape.Line || edge.OperationMode.Mode != CommonEnums.eOperationMode.CommoncutIgnore)))
+                edge.ObjectType != CommonEnums.EShape.Line || edge.OperationMode.Mode != CommonEnums.EOperationMode.CommoncutIgnore)))
             {
                 pattern = null;
                 return false;

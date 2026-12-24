@@ -75,7 +75,7 @@ namespace SteelsCAM.CadCam.CAM.Connections
             RevertConnectionType?.AddOffset(referencePoint);
         }
 
-        public void Mirror(double axisForFlip, CommonEnums.eFlipType flipType)
+        public void Mirror(double axisForFlip, CommonEnums.EFlipType flipType)
         {
             if (!ListOfRemovedObjects.IsNullOrEmpty())
             {

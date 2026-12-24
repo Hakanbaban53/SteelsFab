@@ -86,11 +86,11 @@ namespace SteelsCAM.CadCam.Shared.Core
                         {
                             continue;
                         }
-                        if ((drawObject.ObjectType != CommonEnums.eShape.Arc && drawObject.ObjectType != CommonEnums.eShape.Curve) || (drawObject2.ObjectType != CommonEnums.eShape.Arc && drawObject2.ObjectType != CommonEnums.eShape.Curve))
+                        if ((drawObject.ObjectType != CommonEnums.EShape.Arc && drawObject.ObjectType != CommonEnums.EShape.Curve) || (drawObject2.ObjectType != CommonEnums.EShape.Arc && drawObject2.ObjectType != CommonEnums.EShape.Curve))
                         {
-                            if (drawObject is { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter firstLine }
-                                && drawObject2 is { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter secondLine }
-                                && drawObject.OperationMode.Mode != CommonEnums.eOperationMode.CommonCutConsider && drawObject.OperationMode.Mode != CommonEnums.eOperationMode.CommoncutIgnore && drawObject2.OperationMode.Mode != CommonEnums.eOperationMode.CommonCutConsider && drawObject2.OperationMode.Mode != CommonEnums.eOperationMode.CommoncutIgnore)
+                            if (drawObject is { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter firstLine }
+                                && drawObject2 is { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter secondLine }
+                                && drawObject.OperationMode.Mode != CommonEnums.EOperationMode.CommonCutConsider && drawObject.OperationMode.Mode != CommonEnums.EOperationMode.CommoncutIgnore && drawObject2.OperationMode.Mode != CommonEnums.EOperationMode.CommonCutConsider && drawObject2.OperationMode.Mode != CommonEnums.EOperationMode.CommoncutIgnore)
                             {
                                 CommonEnums.LineOverLapType lineOverLapType = LineHelper.IsLinesOverlapping(firstLine, secondLine);
                                 if (lineOverLapType != CommonEnums.LineOverLapType.NoOverlap)
@@ -164,23 +164,23 @@ namespace SteelsCAM.CadCam.Shared.Core
         {
             return (idrawObject0, idrawObject1) switch
             {
-                ({ ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter curve },
-                    { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line }) =>
+                ({ ObjectType: CommonEnums.EShape.Curve, ShapeParam: CurveParameter curve },
+                    { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter line }) =>
                     LineCurveIntersectionOrConnected(line, curve, double0),
-                ({ ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter curve },
-                    { ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter arc }) =>
+                ({ ObjectType: CommonEnums.EShape.Curve, ShapeParam: CurveParameter curve },
+                    { ObjectType: CommonEnums.EShape.Arc, ShapeParam: ArcParameter arc }) =>
                     CurveCurveIntersectionOrConnected(curve, arc.GetCurveParameter(), double0),
-                ({ ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line },
-                    { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter other }) =>
+                ({ ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter line },
+                    { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter other }) =>
                     LineLineIntersectionOrConnected(line, other, double0),
-                ({ ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line },
-                    { ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter arc }) =>
+                ({ ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter line },
+                    { ObjectType: CommonEnums.EShape.Arc, ShapeParam: ArcParameter arc }) =>
                     LineCurveIntersectionOrConnected(line, arc.GetCurveParameter(), double0),
-                ({ ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter arc },
-                    { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line }) =>
+                ({ ObjectType: CommonEnums.EShape.Arc, ShapeParam: ArcParameter arc },
+                    { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter line }) =>
                     LineCurveIntersectionOrConnected(line, arc.GetCurveParameter(), double0),
-                ({ ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter arc },
-                    { ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter other }) =>
+                ({ ObjectType: CommonEnums.EShape.Arc, ShapeParam: ArcParameter arc },
+                    { ObjectType: CommonEnums.EShape.Arc, ShapeParam: ArcParameter other }) =>
                     CurveCurveIntersectionOrConnected(arc.GetCurveParameter(), other.GetCurveParameter(), double0),
                 _ => false
             };
@@ -2705,9 +2705,9 @@ namespace SteelsCAM.CadCam.Shared.Core
         {
             return idrawObject_0 switch
             {
-                { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line } => LineHelper.IsPointInLine(line, unitPoint_0, double_0),
-                { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter curve } => ArcHelper.IsPointOnCurve(curve, unitPoint_0, double_0),
-                { ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter arc } => ArcHelper.IsPointOnArc(arc, unitPoint_0, double_0),
+                { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter line } => LineHelper.IsPointInLine(line, unitPoint_0, double_0),
+                { ObjectType: CommonEnums.EShape.Curve, ShapeParam: CurveParameter curve } => ArcHelper.IsPointOnCurve(curve, unitPoint_0, double_0),
+                { ObjectType: CommonEnums.EShape.Arc, ShapeParam: ArcParameter arc } => ArcHelper.IsPointOnArc(arc, unitPoint_0, double_0),
                 _ => false
             };
         }

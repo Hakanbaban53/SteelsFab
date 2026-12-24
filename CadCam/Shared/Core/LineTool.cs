@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.Shared.Core
     {
         public LineParameter LineParam => (LineParameter)ShapeParam;
 
-        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Line;
+        public override CommonEnums.EShape ObjectType => CommonEnums.EShape.Line;
 
         public override int MaxDrawingPoints => 2;
 
@@ -57,9 +57,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             return line;
         }
 
-        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        public override CommonEnums.EDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            return PointToDraw != 0 ? CommonEnums.eDrawObjectMouseDown.DoneRepeat : CommonEnums.eDrawObjectMouseDown.Continue;
+            return PointToDraw != 0 ? CommonEnums.EDrawObjectMouseDown.DoneRepeat : CommonEnums.EDrawObjectMouseDown.Continue;
         }
 
         public override RectangleF GetRectangle()
@@ -140,7 +140,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         public override IDrawObject? Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
         {
             LineParameter shapeParam = OffsetHelper.OffsetLine(LineParam, offsetBy, isInsideOffset, closeShape);
-            return ShapeFactory.CreateShape(CommonEnums.eShape.Line, shapeParam);
+            return ShapeFactory.CreateShape(CommonEnums.EShape.Line, shapeParam);
         }
 
         public override UnitPoint Minimum()
@@ -155,13 +155,13 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public override void GetLXDEntity(List<LXDEntity> list, UnitPoint pointOnShape)
         {
-            LXDEntity lXDEntity = new(CommonEnums.eShape.Point);
+            LXDEntity lXDEntity = new(CommonEnums.EShape.Point);
             lXDEntity.AddCordinate(ShapeParam.Points[1]);
             ArgumentNullException.ThrowIfNull(list);
             list.Add(lXDEntity);
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
         {
             return LineHelper.LineMidpoint(LineParam.StartPoint, LineParam.EndPoint);
         }

@@ -70,10 +70,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public CAMShapeTool? CamShape;
 
         [ProtoMember(14)]
-        public CommonEnums.eRotationDirection CuttingDirection;
+        public CommonEnums.ERotationDirection CuttingDirection;
 
         [ProtoMember(15)]
-        public CommonEnums.eOperationMode OperationMode;
+        public CommonEnums.EOperationMode OperationMode;
 
         [ProtoMember(16)]
         public UnitPoint LeadInArcCenterPoint;
@@ -303,7 +303,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CuttingDirection = leadSettings0.DefaultDirectionEnum;
             LineStartPoint = UnitPoint.Null;
             LineEndPoint = UnitPoint.Null;
-            OperationMode = CommonEnums.eOperationMode.Cutting;
+            OperationMode = CommonEnums.EOperationMode.Cutting;
             LeadInArcCenterPoint = new UnitPoint(0.0, 0.0);
             LeadOutArcCenterPoint = new UnitPoint(0.0, 0.0);
             _LeadInObject = null;
@@ -479,7 +479,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         protected abstract LeadPoint CloneMember();
 
-        public virtual bool Mirror(double axisForFlip, CommonEnums.eFlipType flipType)
+        public virtual bool Mirror(double axisForFlip, CommonEnums.EFlipType flipType)
         {
             if (!LiloPointOnShape.IsEmpty)
             {
@@ -607,83 +607,83 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             UnitPoint leadInConnection = IsLiloPointOnShapeDifferent ? LiPointOnShape : LiloPointOnShape;
             UnitPoint leadOutConnection = IsLiloPointOnShapeDifferent ? LoPointOnShape : LiloPointOnShape;
-            bool cuttingClockwise = CuttingDirection == CommonEnums.eRotationDirection.CW;
-            bool manualClockwise = LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CW;
-            CommonEnums.eArc3PDirection arcDirection = cuttingClockwise == manualClockwise
-                ? CommonEnums.eArc3PDirection.kCCW
-                : CommonEnums.eArc3PDirection.kCW;
+            bool cuttingClockwise = CuttingDirection == CommonEnums.ERotationDirection.CW;
+            bool manualClockwise = LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW;
+            CommonEnums.EArc3PDirection arcDirection = cuttingClockwise == manualClockwise
+                ? CommonEnums.EArc3PDirection.kCCW
+                : CommonEnums.EArc3PDirection.kCW;
             if (IsLeadInAsArcSelected)
             {
                 double radius = PointHelper.Distance(LeadInArcCenterPoint, leadInConnection);
-                _LeadInObject = ShapeFactory.CreateShape(CommonEnums.eShape.Arc,
+                _LeadInObject = ShapeFactory.CreateShape(CommonEnums.EShape.Arc,
                     new ArcParameter(LeadInArcCenterPoint, radius, LeadInPoint, leadInConnection, arcDirection));
             }
             else
             {
-                _LeadInObject = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(LeadInPoint, leadInConnection));
+                _LeadInObject = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(LeadInPoint, leadInConnection));
             }
             if (IsLeadOutAsArcSelected)
             {
                 double radius = PointHelper.Distance(LeadOutArcCenterPoint, leadOutConnection);
-                _LeadOutObject = ShapeFactory.CreateShape(CommonEnums.eShape.Arc,
+                _LeadOutObject = ShapeFactory.CreateShape(CommonEnums.EShape.Arc,
                     new ArcParameter(LeadOutArcCenterPoint, radius, leadOutConnection, LeadOutPoint, arcDirection));
             }
             else
             {
-                _LeadOutObject = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(leadOutConnection, LeadOutPoint));
+                _LeadOutObject = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(leadOutConnection, LeadOutPoint));
             }
             Method_2();
         }
 
-        public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetLeadPointIDrawObjs()
+        public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> GetLeadPointIDrawObjs()
         {
             if (this is RemnantLeadPoint && _drawObjects?.FirstOrDefault() is RemnantTool remnant
                 && remnant.RemnantParam.Points is { Length: > 0 } points)
             {
                 LineTool leadIn = LineTool.GetLine(new LineParameter(LeadInPoint, LiPointOnShape));
-                yield return Tuple.Create<IDrawObject, CommonEnums.eDrawingColorType>(leadIn, CommonEnums.eDrawingColorType.LeadInColor);
+                yield return Tuple.Create<IDrawObject, CommonEnums.EDrawingColorType>(leadIn, CommonEnums.EDrawingColorType.LeadInColor);
                 LineTool leadOut = LineTool.GetLine(new LineParameter(points[^1], LeadOutPoint));
-                yield return Tuple.Create<IDrawObject, CommonEnums.eDrawingColorType>(leadOut, CommonEnums.eDrawingColorType.LeadOutColor);
+                yield return Tuple.Create<IDrawObject, CommonEnums.EDrawingColorType>(leadOut, CommonEnums.EDrawingColorType.LeadOutColor);
             }
-            foreach (Tuple<IDrawObject, CommonEnums.eDrawingColorType> edge in GetLeadDrawingObjects())
+            foreach (Tuple<IDrawObject, CommonEnums.EDrawingColorType> edge in GetLeadDrawingObjects())
             {
                 yield return edge;
             }
         }
 
-        private IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetLeadDrawingObjects()
+        private IEnumerable<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> GetLeadDrawingObjects()
         {
             UnitPoint leadInConnection = IsLiloPointOnShapeDifferent ? LiPointOnShape : LiloPointOnShape;
             UnitPoint leadOutConnection = IsLiloPointOnShapeDifferent ? LoPointOnShape : LiloPointOnShape;
             IDrawObject leadIn = IsLeadInAsArcSelected && _LeadInObject?.ShapeParam is ArcParameter leadInArc
                 ? ArcTool.GetArc(leadInArc)
                 : LineTool.GetLine(new LineParameter(LeadInPoint, leadInConnection));
-            yield return Tuple.Create(leadIn, CommonEnums.eDrawingColorType.LeadInColor);
+            yield return Tuple.Create(leadIn, CommonEnums.EDrawingColorType.LeadInColor);
 
             if (IsLeadOutAsArcSelected && _LeadOutObject?.ShapeParam is ArcParameter leadOutArc)
             {
                 if (LeadOutRadius > 0.0 && LeadOutLength > 0.0)
                 {
-                    yield return Tuple.Create<IDrawObject, CommonEnums.eDrawingColorType>(ArcTool.GetArc(leadOutArc), CommonEnums.eDrawingColorType.LeadOutColor);
+                    yield return Tuple.Create<IDrawObject, CommonEnums.EDrawingColorType>(ArcTool.GetArc(leadOutArc), CommonEnums.EDrawingColorType.LeadOutColor);
                 }
             }
             else
             {
                 LineTool leadOut = LineTool.GetLine(new LineParameter(leadOutConnection, LeadOutPoint));
-                yield return Tuple.Create<IDrawObject, CommonEnums.eDrawingColorType>(leadOut, CommonEnums.eDrawingColorType.LeadOutColor);
+                yield return Tuple.Create<IDrawObject, CommonEnums.EDrawingColorType>(leadOut, CommonEnums.EDrawingColorType.LeadOutColor);
             }
         }
 
-        public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetLeadPointPiercingIDrawObjs()
+        public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> GetLeadPointPiercingIDrawObjs()
         {
-            if (OperationMode == CommonEnums.eOperationMode.Marking)
+            if (OperationMode == CommonEnums.EOperationMode.Marking)
             {
                 yield break;
             }
             if (PiercingHoleCenterPoint != UnitPoint.Empty && PiercingHoleRadius != -1.0)
             {
                 CircleParameter circlePara = new(PiercingHoleCenterPoint, PiercingHoleRadius);
-                yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(CircleTool.GetCircle(circlePara), IsZeroLeadIn() ? CommonEnums.eDrawingColorType.ZeroPiercingHoleColor : CommonEnums.eDrawingColorType.PiercingHoleColor);
+                yield return new Tuple<IDrawObject, CommonEnums.EDrawingColorType>(CircleTool.GetCircle(circlePara), IsZeroLeadIn() ? CommonEnums.EDrawingColorType.ZeroPiercingHoleColor : CommonEnums.EDrawingColorType.PiercingHoleColor);
                 yield break;
             }
             if (this is MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint)
@@ -693,7 +693,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (microJointLeadPoint.PiercingHoleCenterPoint != UnitPoint.Empty && microJointLeadPoint.PiercingHoleRadius != -1.0)
                     {
                         CircleParameter circlePara2 = new(microJointLeadPoint.PiercingHoleCenterPoint, microJointLeadPoint.PiercingHoleRadius);
-                        yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(CircleTool.GetCircle(circlePara2), microJointLeadPoint.IsZeroLeadIn() ? CommonEnums.eDrawingColorType.ZeroPiercingHoleColor : CommonEnums.eDrawingColorType.PiercingHoleColor);
+                        yield return new Tuple<IDrawObject, CommonEnums.EDrawingColorType>(CircleTool.GetCircle(circlePara2), microJointLeadPoint.IsZeroLeadIn() ? CommonEnums.EDrawingColorType.ZeroPiercingHoleColor : CommonEnums.EDrawingColorType.PiercingHoleColor);
                     }
                 }
             }
@@ -706,50 +706,50 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (autoOrderedCommonCutLeadPoint.PiercingHoleCenterPoint != UnitPoint.Empty && autoOrderedCommonCutLeadPoint.PiercingHoleRadius != -1.0)
                 {
                     CircleParameter circlePara3 = new(autoOrderedCommonCutLeadPoint.PiercingHoleCenterPoint, autoOrderedCommonCutLeadPoint.PiercingHoleRadius);
-                    yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(CircleTool.GetCircle(circlePara3), autoOrderedCommonCutLeadPoint.IsZeroLeadIn() ? CommonEnums.eDrawingColorType.ZeroPiercingHoleColor : CommonEnums.eDrawingColorType.PiercingHoleColor);
+                    yield return new Tuple<IDrawObject, CommonEnums.EDrawingColorType>(CircleTool.GetCircle(circlePara3), autoOrderedCommonCutLeadPoint.IsZeroLeadIn() ? CommonEnums.EDrawingColorType.ZeroPiercingHoleColor : CommonEnums.EDrawingColorType.PiercingHoleColor);
                 }
             }
         }
 
-        public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetBevelLeadPointIDrawObjs()
+        public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> GetBevelLeadPointIDrawObjs()
         {
             return GetLeadDrawingObjects();
         }
 
-        public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetBevelLeadPointPiercingIDrawObjs()
+        public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> GetBevelLeadPointPiercingIDrawObjs()
         {
             if (PiercingHoleCenterPoint != UnitPoint.Empty && PiercingHoleRadius != -1.0)
             {
                 CircleParameter circlePara = new(PiercingHoleCenterPoint, PiercingHoleRadius);
-                yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(CircleTool.GetCircle(circlePara), IsZeroLeadIn() ? CommonEnums.eDrawingColorType.ZeroPiercingHoleColor : CommonEnums.eDrawingColorType.PiercingHoleColor);
+                yield return new Tuple<IDrawObject, CommonEnums.EDrawingColorType>(CircleTool.GetCircle(circlePara), IsZeroLeadIn() ? CommonEnums.EDrawingColorType.ZeroPiercingHoleColor : CommonEnums.EDrawingColorType.PiercingHoleColor);
             }
         }
 
-        public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetLastCutEdgeLeadPointIDrawObjs()
+        public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> GetLastCutEdgeLeadPointIDrawObjs()
         {
             return GetLeadDrawingObjects();
         }
 
-        public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetLastcutEdgeLeadPointPiercingIDrawObjs()
+        public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> GetLastcutEdgeLeadPointPiercingIDrawObjs()
         {
             if (PiercingHoleCenterPoint != UnitPoint.Empty && PiercingHoleRadius != -1.0)
             {
                 CircleParameter circlePara = new(PiercingHoleCenterPoint, PiercingHoleRadius);
-                yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(CircleTool.GetCircle(circlePara), IsZeroLeadIn() ? CommonEnums.eDrawingColorType.ZeroPiercingHoleColor : CommonEnums.eDrawingColorType.PiercingHoleColor);
+                yield return new Tuple<IDrawObject, CommonEnums.EDrawingColorType>(CircleTool.GetCircle(circlePara), IsZeroLeadIn() ? CommonEnums.EDrawingColorType.ZeroPiercingHoleColor : CommonEnums.EDrawingColorType.PiercingHoleColor);
             }
         }
 
-        public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetCutEdgeNotCutEdgeLeadPointIDrawObjs()
+        public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> GetCutEdgeNotCutEdgeLeadPointIDrawObjs()
         {
             return GetLeadDrawingObjects();
         }
 
-        public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetCutEdgeNotCutEdgeLeadPointPiercingIDrawObjs()
+        public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> GetCutEdgeNotCutEdgeLeadPointPiercingIDrawObjs()
         {
             if (PiercingHoleCenterPoint != UnitPoint.Empty && PiercingHoleRadius != -1.0)
             {
                 CircleParameter circlePara = new(PiercingHoleCenterPoint, PiercingHoleRadius);
-                yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(CircleTool.GetCircle(circlePara), IsZeroLeadIn() ? CommonEnums.eDrawingColorType.ZeroPiercingHoleColor : CommonEnums.eDrawingColorType.PiercingHoleColor);
+                yield return new Tuple<IDrawObject, CommonEnums.EDrawingColorType>(CircleTool.GetCircle(circlePara), IsZeroLeadIn() ? CommonEnums.EDrawingColorType.ZeroPiercingHoleColor : CommonEnums.EDrawingColorType.PiercingHoleColor);
             }
         }
 
@@ -791,12 +791,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return list_;
         }
 
-        protected static UnitPoint GetMirroredPoint(UnitPoint unitPoint0, double double0, CommonEnums.eFlipType eFlipType0)
+        protected static UnitPoint GetMirroredPoint(UnitPoint unitPoint0, double double0, CommonEnums.EFlipType eFlipType0)
         {
-            return PointHelper.GetRotatedPoint(unitPoint1: (eFlipType0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(unitPoint0.XWhole, double0) : new UnitPoint(double0, unitPoint0.YWhole), unitPoint0: unitPoint0, double0: 180.0);
+            return PointHelper.GetRotatedPoint(unitPoint1: (eFlipType0 != CommonEnums.EFlipType.XFlip) ? new UnitPoint(unitPoint0.XWhole, double0) : new UnitPoint(double0, unitPoint0.YWhole), unitPoint0: unitPoint0, double0: 180.0);
         }
 
-        private static void Smethod1(double double_0, List<IDrawObject> list_0, CommonEnums.eFlipType eFlipType_0)
+        private static void Smethod1(double double_0, List<IDrawObject> list_0, CommonEnums.EFlipType eFlipType_0)
         {
             foreach (IDrawObject item in list_0)
             {
@@ -806,7 +806,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     UnitPoint[] array = new UnitPoint[points.Length];
                     for (int i = 0; i < points.Length; i++)
                     {
-                        UnitPoint unitPoint = (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(points[i].X, double_0) : new UnitPoint(double_0, points[i].Y);
+                        UnitPoint unitPoint = (eFlipType_0 != CommonEnums.EFlipType.XFlip) ? new UnitPoint(points[i].X, double_0) : new UnitPoint(double_0, points[i].Y);
                         ref UnitPoint reference = ref array[points.Length - i - 1];
                         reference = PointHelper.GetRotatedPoint(points[i], unitPoint, 180.0);
                     }
@@ -818,7 +818,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     UnitPoint[] array3 = new UnitPoint[array2.Length];
                     for (int j = 0; j < array2.Length; j++)
                     {
-                        UnitPoint unitPoint2 = (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(array2[j].X, double_0) : new UnitPoint(double_0, array2[j].Y);
+                        UnitPoint unitPoint2 = (eFlipType_0 != CommonEnums.EFlipType.XFlip) ? new UnitPoint(array2[j].X, double_0) : new UnitPoint(double_0, array2[j].Y);
                         ref UnitPoint reference2 = ref array3[array2.Length - j - 1];
                         reference2 = PointHelper.GetRotatedPoint(array2[j], unitPoint2, 180.0);
                     }
@@ -832,7 +832,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     UnitPoint[] array4 = new UnitPoint[points2.Length];
                     for (int k = 0; k < points2.Length; k++)
                     {
-                        UnitPoint unitPoint3 = (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(points2[k].X, double_0) : new UnitPoint(double_0, points2[k].Y);
+                        UnitPoint unitPoint3 = (eFlipType_0 != CommonEnums.EFlipType.XFlip) ? new UnitPoint(points2[k].X, double_0) : new UnitPoint(double_0, points2[k].Y);
                         ref UnitPoint reference3 = ref array4[k];
                         reference3 = PointHelper.GetRotatedPoint(points2[k], unitPoint3, 180.0);
                     }
@@ -884,31 +884,31 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             leadInObject.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(drawObject.ShapeParam.Bevel);
             leadOutObject.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(drawObject2.ShapeParam.Bevel);
-            if (leadInObject.ShapeParam.Bevel != null && leadInObject.ObjectType != CommonEnums.eShape.Line)
+            if (leadInObject.ShapeParam.Bevel != null && leadInObject.ObjectType != CommonEnums.EShape.Line)
             {
                 double cAxisStartAngle = leadInObject.ShapeParam.Bevel.CAxisStartAngle;
                 leadInObject.ShapeParam.Bevel.CAxisEndAngle = cAxisStartAngle;
                 double num = 0.0;
-                if (leadInObject.ObjectType == CommonEnums.eShape.Arc)
+                if (leadInObject.ObjectType == CommonEnums.EShape.Arc)
                 {
                     num = ((ArcTool)leadInObject).ArcParam.SweepAngle;
                 }
-                else if (leadInObject.ObjectType == CommonEnums.eShape.Curve)
+                else if (leadInObject.ObjectType == CommonEnums.EShape.Curve)
                 {
                     num = ((CurveTool)leadInObject).CurveParam.SweepAngle;
                 }
                 leadInObject.ShapeParam.Bevel.CAxisStartAngle = cAxisStartAngle - num;
             }
-            if (leadOutObject.ShapeParam.Bevel != null && leadOutObject.ObjectType != CommonEnums.eShape.Line)
+            if (leadOutObject.ShapeParam.Bevel != null && leadOutObject.ObjectType != CommonEnums.EShape.Line)
             {
                 double cAxisEndAngle = leadOutObject.ShapeParam.Bevel.CAxisEndAngle;
                 leadOutObject.ShapeParam.Bevel.CAxisStartAngle = cAxisEndAngle;
                 double num2 = 0.0;
-                if (leadOutObject.ObjectType == CommonEnums.eShape.Arc)
+                if (leadOutObject.ObjectType == CommonEnums.EShape.Arc)
                 {
                     num2 = ((ArcTool)leadOutObject).ArcParam.SweepAngle;
                 }
-                else if (leadOutObject.ObjectType == CommonEnums.eShape.Curve)
+                else if (leadOutObject.ObjectType == CommonEnums.EShape.Curve)
                 {
                     num2 = ((CurveTool)leadOutObject).CurveParam.SweepAngle;
                 }
@@ -1115,7 +1115,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public static bool IsSideAndBevelTransitionApplicable(IDrawObject idrawObject0)
         {
             ArgumentNullException.ThrowIfNull(idrawObject0);
-            return !LeadHelper.HasMicroJoint(idrawObject0) && idrawObject0.OperationMode.Mode != CommonEnums.eOperationMode.Loop
+            return !LeadHelper.HasMicroJoint(idrawObject0) && idrawObject0.OperationMode.Mode != CommonEnums.EOperationMode.Loop
                 && idrawObject0.ShapeParam.Bevel is { IsTemp: false, SideHeight: 0.0 }
                     and ({ TopHeight: 0.0 } or { BottomHeight: 0.0 });
         }
@@ -1123,7 +1123,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public static bool IsSideAndBevelTransitionApplicable(IDrawObject idrawObject0, bool bool0)
         {
             ArgumentNullException.ThrowIfNull(idrawObject0);
-            return !LeadHelper.HasMicroJoint(idrawObject0) && idrawObject0.OperationMode.Mode != CommonEnums.eOperationMode.Loop
+            return !LeadHelper.HasMicroJoint(idrawObject0) && idrawObject0.OperationMode.Mode != CommonEnums.EOperationMode.Loop
                 && idrawObject0.ShapeParam.Bevel is { IsTemp: false, SideHeight: 0.0 } bevel
                 && (bool0 ? bevel.TopHeight != 0.0 && bevel.BottomHeight == 0.0
                     : bevel.TopHeight == 0.0 && bevel.BottomHeight != 0.0);
@@ -1146,7 +1146,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public static bool IsAnyNonTransitBevelFound(IDrawObject idrawObject0, ref bool bool0, ref bool bool1)
         {
             ArgumentNullException.ThrowIfNull(idrawObject0);
-            if (!LeadHelper.HasMicroJoint(idrawObject0) && idrawObject0.OperationMode.Mode != CommonEnums.eOperationMode.Loop
+            if (!LeadHelper.HasMicroJoint(idrawObject0) && idrawObject0.OperationMode.Mode != CommonEnums.EOperationMode.Loop
                 && idrawObject0.ShapeParam.Bevel is { IsTemp: false, SideHeight: 0.0 } bevel)
             {
                 if (bevel.TopHeight == 0.0)
@@ -1205,9 +1205,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double num = 0.1;
             return idrawObject_0.ShapeParam switch
             {
-                LineParameter line when idrawObject_0.ObjectType == CommonEnums.eShape.Line => LineHelper.IsFloatingPointInLine(line, unitPoint_0, num),
-                ArcParameter arc when idrawObject_0.ObjectType == CommonEnums.eShape.Arc => ArcHelper.IsPointOnArc(arc, unitPoint_0, num),
-                CurveParameter curve when idrawObject_0.ObjectType == CommonEnums.eShape.Curve => ArcHelper.IsPointOnCurve(curve, unitPoint_0, num),
+                LineParameter line when idrawObject_0.ObjectType == CommonEnums.EShape.Line => LineHelper.IsFloatingPointInLine(line, unitPoint_0, num),
+                ArcParameter arc when idrawObject_0.ObjectType == CommonEnums.EShape.Arc => ArcHelper.IsPointOnArc(arc, unitPoint_0, num),
+                CurveParameter curve when idrawObject_0.ObjectType == CommonEnums.EShape.Curve => ArcHelper.IsPointOnCurve(curve, unitPoint_0, num),
                 _ => false
             };
         }
@@ -1252,11 +1252,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 list.Add(idrawObject_0);
                                 continue;
                             }
-                            if (idrawObject_1 != null && (list0[int_].OperationMode.Mode == CommonEnums.eOperationMode.Loop || list0[int_].ShapeParam.IsGeneratedOrReplacementObject()) && int_ > -1 && !list3.Contains(int_))
+                            if (idrawObject_1 != null && (list0[int_].OperationMode.Mode == CommonEnums.EOperationMode.Loop || list0[int_].ShapeParam.IsGeneratedOrReplacementObject()) && int_ > -1 && !list3.Contains(int_))
                             {
                                 list3.Add(int_);
                                 int previousIndex = ShapeHelper.GetPreviousIndex(int_, list0.Count);
-                                while (list0[previousIndex].OperationMode.Mode == CommonEnums.eOperationMode.Loop || list0[previousIndex].ShapeParam.IsGeneratedOrReplacementObject())
+                                while (list0[previousIndex].OperationMode.Mode == CommonEnums.EOperationMode.Loop || list0[previousIndex].ShapeParam.IsGeneratedOrReplacementObject())
                                 {
                                     if (!list3.Contains(previousIndex))
                                     {
@@ -1265,11 +1265,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     previousIndex = ShapeHelper.GetPreviousIndex(previousIndex, list0.Count);
                                 }
                             }
-                            if (idrawObject_2 != null && (list0[int_2].OperationMode.Mode == CommonEnums.eOperationMode.Loop || list0[int_2].ShapeParam.IsGeneratedOrReplacementObject()) && int_2 > -1 && int_2 < list0.Count && !list3.Contains(int_2))
+                            if (idrawObject_2 != null && (list0[int_2].OperationMode.Mode == CommonEnums.EOperationMode.Loop || list0[int_2].ShapeParam.IsGeneratedOrReplacementObject()) && int_2 > -1 && int_2 < list0.Count && !list3.Contains(int_2))
                             {
                                 list3.Add(int_2);
                                 int nextIndex = ShapeHelper.GetNextIndex(int_2, list0.Count);
-                                while (list0[nextIndex].OperationMode.Mode == CommonEnums.eOperationMode.Loop || list0[nextIndex].ShapeParam.IsGeneratedOrReplacementObject())
+                                while (list0[nextIndex].OperationMode.Mode == CommonEnums.EOperationMode.Loop || list0[nextIndex].ShapeParam.IsGeneratedOrReplacementObject())
                                 {
                                     if (!list3.Contains(nextIndex))
                                     {
@@ -1318,11 +1318,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 list.Add(idrawObject_0);
                                 continue;
                             }
-                            if (idrawObject_3 != null && (list0[int_3].OperationMode.Mode == CommonEnums.eOperationMode.Loop || list0[int_3].ShapeParam.IsGeneratedOrReplacementObject()) && int_3 > -1 && !list3.Contains(int_3))
+                            if (idrawObject_3 != null && (list0[int_3].OperationMode.Mode == CommonEnums.EOperationMode.Loop || list0[int_3].ShapeParam.IsGeneratedOrReplacementObject()) && int_3 > -1 && !list3.Contains(int_3))
                             {
                                 list3.Add(int_3);
                                 int previousIndex2 = ShapeHelper.GetPreviousIndex(int_3, list0.Count);
-                                while (list0[previousIndex2].OperationMode.Mode == CommonEnums.eOperationMode.Loop || list0[previousIndex2].ShapeParam.IsGeneratedOrReplacementObject())
+                                while (list0[previousIndex2].OperationMode.Mode == CommonEnums.EOperationMode.Loop || list0[previousIndex2].ShapeParam.IsGeneratedOrReplacementObject())
                                 {
                                     if (!list3.Contains(previousIndex2))
                                     {
@@ -1331,11 +1331,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     previousIndex2 = ShapeHelper.GetPreviousIndex(previousIndex2, list0.Count);
                                 }
                             }
-                            if (idrawObject_4 != null && (list0[int_4].OperationMode.Mode == CommonEnums.eOperationMode.Loop || list0[int_4].ShapeParam.IsGeneratedOrReplacementObject()) && int_4 > -1 && int_4 < list0.Count && !list3.Contains(int_4))
+                            if (idrawObject_4 != null && (list0[int_4].OperationMode.Mode == CommonEnums.EOperationMode.Loop || list0[int_4].ShapeParam.IsGeneratedOrReplacementObject()) && int_4 > -1 && int_4 < list0.Count && !list3.Contains(int_4))
                             {
                                 list3.Add(int_4);
                                 int nextIndex2 = ShapeHelper.GetNextIndex(int_4, list0.Count);
-                                while (list0[nextIndex2].OperationMode.Mode == CommonEnums.eOperationMode.Loop || list0[nextIndex2].ShapeParam.IsGeneratedOrReplacementObject())
+                                while (list0[nextIndex2].OperationMode.Mode == CommonEnums.EOperationMode.Loop || list0[nextIndex2].ShapeParam.IsGeneratedOrReplacementObject())
                                 {
                                     if (!list3.Contains(nextIndex2))
                                     {
@@ -1391,7 +1391,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         {
                             list.RemoveAt(num2);
                         }
-                        else if (drawObject3.OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+                        else if (drawObject3.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                         {
                             list.RemoveAt(num2);
                         }
@@ -1488,7 +1488,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                     list = list_2;
                 }
-                list = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.eArc3PDirection.kCW, bool0: true);
+                list = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.EArc3PDirection.kCW, bool0: true);
                 GenerateTranistLoop(list4, ref list);
                 if (this is MicroJointLeadPoint or MicroJointCloseShapeLeadPoint)
                 {
@@ -1508,7 +1508,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         LeadHelper.AddLoop(item2, list);
                     }
                 }
-                return ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.eArc3PDirection.kCW, bool0: true);
+                return ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.EArc3PDirection.kCW, bool0: true);
             }
             catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
@@ -1522,7 +1522,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (LeadHelper.HasMicroJoint(idrawObject0) || LeadHelper.HasMicroJoint(idrawObject1))
             {
                 ArgumentNullException.ThrowIfNull(idrawObject2);
-                idrawObject2.OperationMode.Mode = CommonEnums.eOperationMode.MicroJoint;
+                idrawObject2.OperationMode.Mode = CommonEnums.EOperationMode.MicroJoint;
             }
         }
 
@@ -1542,7 +1542,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             IDrawObject idrawObject_2;
             ArgumentNullException.ThrowIfNull(idrawObject0);
-            if (idrawObject0.ObjectType == CommonEnums.eShape.Arc)
+            if (idrawObject0.ObjectType == CommonEnums.EShape.Arc)
             {
                 CurveTool curveTool = ArcHelper.ConvertArcToCurve((ArcTool)idrawObject0);
                 idrawObject_2 = curveTool;
@@ -1553,7 +1553,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             IDrawObject idrawObject_3;
             ArgumentNullException.ThrowIfNull(idrawObject1);
-            if (idrawObject1.ObjectType == CommonEnums.eShape.Arc)
+            if (idrawObject1.ObjectType == CommonEnums.EShape.Arc)
             {
                 CurveTool curveTool2 = ArcHelper.ConvertArcToCurve((ArcTool)idrawObject1);
                 idrawObject_3 = curveTool2;
@@ -1886,7 +1886,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             IDrawObject drawObject;
             ArgumentNullException.ThrowIfNull(idrawObject0);
-            if (idrawObject0.ObjectType == CommonEnums.eShape.Arc)
+            if (idrawObject0.ObjectType == CommonEnums.EShape.Arc)
             {
                 CurveTool curveTool = ArcHelper.ConvertArcToCurve((ArcTool)idrawObject0);
                 drawObject = curveTool;
@@ -1897,7 +1897,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             IDrawObject drawObject2;
             ArgumentNullException.ThrowIfNull(idrawObject1);
-            if (idrawObject1.ObjectType == CommonEnums.eShape.Arc)
+            if (idrawObject1.ObjectType == CommonEnums.EShape.Arc)
             {
                 CurveTool curveTool2 = ArcHelper.ConvertArcToCurve((ArcTool)idrawObject1);
                 drawObject2 = curveTool2;
@@ -2092,7 +2092,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static void PreparePossibleTransitLoopsData(List<List<IDrawObject>> list0, IList<TransitLoopDetail> list1, IList<IDrawObject> list2, IDrawObject idrawObject0, IDrawObject idrawObject1, IDrawObject idrawObject2, IDrawObject idrawObject3)
         {
-            if (list0 == null || list2 == null || idrawObject0 == null || idrawObject1 == null || idrawObject2 == null || idrawObject3 == null || idrawObject2.OperationMode.Mode == CommonEnums.eOperationMode.Loop || idrawObject3.OperationMode.Mode == CommonEnums.eOperationMode.Loop || !ShapeHelper.IsObjectsConnected(idrawObject2, idrawObject3))
+            if (list0 == null || list2 == null || idrawObject0 == null || idrawObject1 == null || idrawObject2 == null || idrawObject3 == null || idrawObject2.OperationMode.Mode == CommonEnums.EOperationMode.Loop || idrawObject3.OperationMode.Mode == CommonEnums.EOperationMode.Loop || !ShapeHelper.IsObjectsConnected(idrawObject2, idrawObject3))
             {
                 return;
             }
@@ -2140,10 +2140,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 return;
             }
             LoopSetting loopSetting = LoopSetting.DefaultSetting();
-            if (middleLoopObject.ObjectType == CommonEnums.eShape.Line)
+            if (middleLoopObject.ObjectType == CommonEnums.EShape.Line)
             {
                 IDrawObject? drawObject3 = ShapeHelper.Smethod64(middleLoopObject, list, bool_0: false);
-                if (drawObject3 == null || drawObject3.ObjectType != CommonEnums.eShape.Line)
+                if (drawObject3 == null || drawObject3.ObjectType != CommonEnums.EShape.Line)
                 {
                     return;
                 }
@@ -2153,12 +2153,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 loopSetting.Radius = lineTool.LineParam.Length;
             }
-            else if (middleLoopObject.ObjectType == CommonEnums.eShape.Arc)
+            else if (middleLoopObject.ObjectType == CommonEnums.EShape.Arc)
             {
                 loopSetting.IsArc = true;
                 loopSetting.Radius = ((ArcTool)middleLoopObject).ArcParam.Radius;
             }
-            else if (middleLoopObject.ObjectType == CommonEnums.eShape.Curve)
+            else if (middleLoopObject.ObjectType == CommonEnums.EShape.Curve)
             {
                 loopSetting.IsArc = true;
                 loopSetting.Radius = ((CurveTool)middleLoopObject).CurveParam.Radius;

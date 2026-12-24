@@ -102,18 +102,18 @@ namespace SteelsCAM.CadCam.CAM.Commands
             CloseShapeTool? bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
             CloseShapeTool? topContour = closeShapeTool_0.TopBevelCloseShape;
             CloseShapeTool? bottomContour = closeShapeTool_0.BottomBevelCloseShape;
-            List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool0: true);
+            List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
             closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();
             closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange(collection);
             if (topContour != null)
             {
-                List<IDrawObject> collection2 = ShapeHelper.ArrangeShapesInContinuousOrder(topContour.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool0: true);
+                List<IDrawObject> collection2 = ShapeHelper.ArrangeShapesInContinuousOrder(topContour.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
                 topContour.CloseShapeParam.DrawingObjects.Clear();
                 topContour.CloseShapeParam.DrawingObjects.AddRange(collection2);
             }
             if (bottomContour != null)
             {
-                List<IDrawObject> collection3 = ShapeHelper.ArrangeShapesInContinuousOrder(bottomContour.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool0: true);
+                List<IDrawObject> collection3 = ShapeHelper.ArrangeShapesInContinuousOrder(bottomContour.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
                 bottomContour.CloseShapeParam.DrawingObjects.Clear();
                 bottomContour.CloseShapeParam.DrawingObjects.AddRange(collection3);
             }
@@ -315,18 +315,18 @@ namespace SteelsCAM.CadCam.CAM.Commands
             CloseShapeTool? bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
             CloseShapeTool? topContour = closeShapeTool_0.TopBevelCloseShape;
             CloseShapeTool? bottomContour = closeShapeTool_0.BottomBevelCloseShape;
-            List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool0: true);
+            List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
             closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();
             closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange(collection);
             if (topContour != null)
             {
-                List<IDrawObject> collection2 = ShapeHelper.ArrangeShapesInContinuousOrder(topContour.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool0: true);
+                List<IDrawObject> collection2 = ShapeHelper.ArrangeShapesInContinuousOrder(topContour.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
                 topContour.CloseShapeParam.DrawingObjects.Clear();
                 topContour.CloseShapeParam.DrawingObjects.AddRange(collection2);
             }
             if (bottomContour != null)
             {
-                List<IDrawObject> collection3 = ShapeHelper.ArrangeShapesInContinuousOrder(bottomContour.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool0: true);
+                List<IDrawObject> collection3 = ShapeHelper.ArrangeShapesInContinuousOrder(bottomContour.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
                 bottomContour.CloseShapeParam.DrawingObjects.Clear();
                 bottomContour.CloseShapeParam.DrawingObjects.AddRange(collection3);
             }

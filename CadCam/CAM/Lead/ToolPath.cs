@@ -247,7 +247,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             break;
                     }
                 }
-                else if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam))
+                else if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.EApplicationMode.PipeCam))
                 {
                     if (item.OriginalDrawObject != null && _originalDrawingObjectsEx.TryGetValue(item.RequireOriginalDrawObject().Id, out List<LeadPoint>? list2))
                     {
@@ -278,7 +278,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             base.InsertItem(index, item);
             if (item.OriginalDrawObject != null)
             {
-                if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam))
+                if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.EApplicationMode.PipeCam))
                 {
                     if (_originalDrawingObjects.ContainsKey(item.RequireOriginalDrawObject().Id))
                     {
@@ -319,7 +319,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
             }
             Smethod0(item);
-            if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam) && (item is BevelCloseShapeLeadPoint || item is CutEdgeNotCutEdgeCloseShapeLeadPoint))
+            if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.EApplicationMode.PipeCam) && (item is BevelCloseShapeLeadPoint || item is CutEdgeNotCutEdgeCloseShapeLeadPoint))
             {
                 CloseShapeTool originalCloseShape = item.OriginalDrawObject as CloseShapeTool ?? throw new LeadPointFailedException();
                 originalCloseShape.LeadPoint = GetleadPointFromDictionary(item);
@@ -731,7 +731,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return true;
         }
 
-        public bool MirrorLeadPoints(CAMShapeTool camshapeTool0, CommonEnums.eFlipType eFlipType0, CamCanvas? wpfcamCanvas0 = null, double double0 = -1.0, bool bool0 = true)
+        public bool MirrorLeadPoints(CAMShapeTool camshapeTool0, CommonEnums.EFlipType eFlipType0, CamCanvas? wpfcamCanvas0 = null, double double0 = -1.0, bool bool0 = true)
         {
             _ = new Dictionary<int, LeadPoint>();
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
@@ -740,7 +740,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             PointF location = boundingRectWOThreshold.Location;
             if (double0 == -1.0)
             {
-                double0 = (eFlipType0 == CommonEnums.eFlipType.XFlip) ? LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X + boundingRectWOThreshold.Width, location.Y)).X : LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X, location.Y + boundingRectWOThreshold.Height)).Y;
+                double0 = (eFlipType0 == CommonEnums.EFlipType.XFlip) ? LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X + boundingRectWOThreshold.Width, location.Y)).X : LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X, location.Y + boundingRectWOThreshold.Height)).Y;
             }
             Tuple<bool, Dictionary<int, LeadPoint>> mirroredLeadPoints = MirrorHelper.GetMirroredLeadPoints(eFlipType0, camshapeTool0, [.. wpfcamCanvas0.GetCamShapes()], wpfcamCanvas0, double0, bool0);
             if (mirroredLeadPoints.Item1)
@@ -938,11 +938,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     ?? throw new InvalidOperationException("A close-shape lead point must reference a closed shape.");
                 if (leadPoint_0 is BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint)
                 {
-                    LeadHelper.Smethod98(bevelCloseShapeLeadPoint, bevelCloseShapeLeadPoint.OriginalSideCloseShape, CommonEnums.eOperationMode.MicroJoint);
+                    LeadHelper.Smethod98(bevelCloseShapeLeadPoint, bevelCloseShapeLeadPoint.OriginalSideCloseShape, CommonEnums.EOperationMode.MicroJoint);
                 }
                 else if (leadPoint_0 is OuterCloseShapeLeadPoint outerCloseShapeLeadPoint && leadPoint_0.LeadPointType == CommonEnums.LeadPointType.TransitBevelLeadpoint)
                 {
-                    LeadHelper.Smethod99(outerCloseShapeLeadPoint, originalCloseShape, CommonEnums.eOperationMode.MicroJoint);
+                    LeadHelper.Smethod99(outerCloseShapeLeadPoint, originalCloseShape, CommonEnums.EOperationMode.MicroJoint);
                 }
                 originalCloseShape.LeadPoint = leadPoint_0;
                 leadPoint_0.CamShape?.InvalidateOverlayGeometry();
@@ -952,7 +952,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public LeadPoint GetleadPointFromDictionary(LeadPoint leadPoint0)
         {
             ArgumentNullException.ThrowIfNull(leadPoint0);
-            return !ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam)
+            return !ApplicationInfo.ApplicationMode.Equals(CommonEnums.EApplicationMode.PipeCam)
                 || !_originalDrawingObjects.TryGetValue(leadPoint0.RequireOriginalDrawObject().Id, out LeadPoint? value)
                 ? leadPoint0
                 : value is BevelCloseShapeLeadPoint or CutEdgeNotCutEdgeCloseShapeLeadPoint
@@ -985,11 +985,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     ?? throw new InvalidOperationException("A close-shape lead point must reference a closed shape.");
                 if (leadPoint_0 is BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint)
                 {
-                    LeadHelper.Smethod98(bevelCloseShapeLeadPoint, bevelCloseShapeLeadPoint.OriginalSideCloseShape, CommonEnums.eOperationMode.Cutting);
+                    LeadHelper.Smethod98(bevelCloseShapeLeadPoint, bevelCloseShapeLeadPoint.OriginalSideCloseShape, CommonEnums.EOperationMode.Cutting);
                 }
                 else if (leadPoint_0 is OuterCloseShapeLeadPoint outerCloseShapeLeadPoint)
                 {
-                    LeadHelper.Smethod99(outerCloseShapeLeadPoint, originalCloseShape, CommonEnums.eOperationMode.MicroJoint);
+                    LeadHelper.Smethod99(outerCloseShapeLeadPoint, originalCloseShape, CommonEnums.EOperationMode.MicroJoint);
                 }
                 originalCloseShape.LeadPoint = null;
                 leadPoint_0.RequireCamShape().InvalidateOverlayGeometry();
@@ -1113,7 +1113,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 int num = (leadPoint_1 != null) ? Method2(leadPoint_0) : Method2(leadPoint_0);
                 if (num > -1)
                 {
-                    if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam))
+                    if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.EApplicationMode.PipeCam))
                     {
                         if (_originalDrawingObjectsEx[id][num] is BevelCloseShapeLeadPoint)
                         {

@@ -22,21 +22,21 @@ using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    internal class DXFImportExportExtended : Interface0
+    internal class DXFImportExportExtended : IInterface0
     {
-        private readonly CommonEnums.eMeasurementUnit? projectUnit;
+        private readonly CommonEnums.EMeasurementUnit? projectUnit;
 
         public DXFImportExportExtended()
         {
         }
 
-        internal DXFImportExportExtended(CommonEnums.eMeasurementUnit projectUnit)
+        internal DXFImportExportExtended(CommonEnums.EMeasurementUnit projectUnit)
         {
             this.projectUnit = projectUnit;
         }
 
         internal DrawingUnits ProjectDrawingUnits =>
-            (projectUnit ?? Configuration.GetConfiguration().MeasurementUnit) == CommonEnums.eMeasurementUnit.INCH
+            (projectUnit ?? Configuration.GetConfiguration().MeasurementUnit) == CommonEnums.EMeasurementUnit.INCH
                 ? DrawingUnits.Inches : DrawingUnits.Millimeters;
 
         [field: CompilerGenerated]
@@ -137,8 +137,8 @@ namespace SteelsCAM.CadCam.Shared.Core
             (shape.DxfLayerColor is { } layerColor && layerColor != new DxfColor(DxfColor.DefaultIndex)) ||
             shape.EffectiveProductionRole != ProductionRole.Unspecified || shape.DxfLayerLocked || shape.IsDxfHidden ||
             shape.DxfLayerName is { Length: > 0 } and not Layer.DefaultLayer ||
-            shape.ObjectType is CommonEnums.eShape.Spline or CommonEnums.eShape.JoinTool or
-                CommonEnums.eShape.Ellipse or CommonEnums.eShape.Dimension or CommonEnums.eShape.MText ||
+            shape.ObjectType is CommonEnums.EShape.Spline or CommonEnums.EShape.JoinTool or
+                CommonEnums.EShape.Ellipse or CommonEnums.EShape.Dimension or CommonEnums.EShape.MText ||
             (shape is InsertTool insert && (shape.DxfEntityColor is { Index: not DxfColor.ByLayer } ||
                 insert.InsertParam.InsertObjects.Any(child => child is InsertTool || RequiresModernDxf(child))));
         }
@@ -460,7 +460,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                                 }
                                 JointToolParameter joint = new();
                                 joint.DrawingObjects.AddRange(segments);
-                                drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.JoinTool, joint);
+                                drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.JoinTool, joint);
                                 ApplyMarkingGroup(polyline.Comment, drawObject);
                                 break;
                             case Text text:
@@ -500,9 +500,9 @@ namespace SteelsCAM.CadCam.Shared.Core
                             }
 
                             drawObject.IsSelected = false;
-                            if (drawObject.OperationMode.Mode is not CommonEnums.eOperationMode.Marking and not CommonEnums.eOperationMode.OpenShape and not CommonEnums.eOperationMode.Cutting)
+                            if (drawObject.OperationMode.Mode is not CommonEnums.EOperationMode.Marking and not CommonEnums.EOperationMode.OpenShape and not CommonEnums.EOperationMode.Cutting)
                             {
-                                drawObject.OperationMode.Mode = CommonEnums.eOperationMode.Cutting;
+                                drawObject.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
                             }
                             list.Add(drawObject);
                         }
@@ -639,9 +639,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             for (int index = 0; index < segments.Count; index++)
             {
                 IDrawObject segment = segments[index];
-                if (segment is { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line })
+                if (segment is { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter line })
                 {
-                    bool nextIsLine = index + 1 < segments.Count && segments[index + 1].ObjectType == CommonEnums.eShape.Line;
+                    bool nextIsLine = index + 1 < segments.Count && segments[index + 1].ObjectType == CommonEnums.EShape.Line;
                     if (nextIsLine)
                     {
                         pending ??= new PolyLineParameter([line.StartPoint]);
@@ -654,11 +654,11 @@ namespace SteelsCAM.CadCam.Shared.Core
                     else
                     {
                         pending.PolylinePoints.Add(line.EndPoint);
-                        result.Add(ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, pending, segment.OperationMode.ToColorCode()));
+                        result.Add(ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, pending, segment.OperationMode.ToColorCode()));
                         pending = null;
                     }
                 }
-                else if (segment.ObjectType == CommonEnums.eShape.Arc)
+                else if (segment.ObjectType == CommonEnums.EShape.Arc)
                 {
                     result.Add(segment);
                 }
@@ -671,14 +671,14 @@ namespace SteelsCAM.CadCam.Shared.Core
             ArgumentNullException.ThrowIfNull(entity0);
             Point point = (Point)entity0;
             // POINT uses world coordinates even when its extrusion direction differs.
-            return ShapeFactory.CreateShape(CommonEnums.eShape.Point, new PointParameter(point.X, point.Y, point.Thickness), point.Color);
+            return ShapeFactory.CreateShape(CommonEnums.EShape.Point, new PointParameter(point.X, point.Y, point.Thickness), point.Color);
         }
 
         internal static IDrawObject DrawLineDXF(Entity entity0)
         {
             ArgumentNullException.ThrowIfNull(entity0);
             Line line = (Line)entity0;
-            IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.eShape.Line,
+            IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line,
                 new LineParameter(new UnitPoint(line.StartX, line.StartY), new UnitPoint(line.EndX, line.EndY)), line.Color);
             ApplyMarkingGroup(line.Comment, shape);
             return shape;
@@ -704,7 +704,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             Arc arc = (Arc)entity0;
             (UnitPoint center, double startAngle, double endAngle) = DxfGeometry.ReadArc(arc);
             ArcParameter parameters = new(center, arc.Radius, startAngle, endAngle);
-            IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, parameters, arc.Color);
+            IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, parameters, arc.Color);
             ApplyMarkingGroup(arc.Comment, shape);
             return shape;
         }
@@ -714,7 +714,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             ArgumentNullException.ThrowIfNull(entity0);
             Circle circle = (Circle)entity0;
             UnitPoint center = DxfGeometry.ReadCenter(circle.X, circle.Y, circle.ExtrusionX, circle.ExtrusionY, circle.ExtrusionZ);
-            return ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(center, circle.Radius), circle.Color);
+            return ShapeFactory.CreateShape(CommonEnums.EShape.Circle, new CircleParameter(center, circle.Radius), circle.Color);
         }
 
         internal static IReadOnlyList<IDrawObject> DrawPolyLineDxf(Entity entity)
@@ -756,7 +756,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                         continue;
                     }
 
-                    segments.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(start, end), color));
+                    segments.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(start, end), color));
                     continue;
                 }
 
@@ -771,8 +771,8 @@ namespace SteelsCAM.CadCam.Shared.Core
                 }
 
                 ArcParameter arc = new(center, radius, bulge > 0 ? start : end, bulge > 0 ? end : start,
-                    CommonEnums.eArc3PDirection.kCCW);
-                segments.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, arc, color));
+                    CommonEnums.EArc3PDirection.kCCW);
+                segments.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Arc, arc, color));
             }
             return segments;
         }
@@ -891,7 +891,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 parameter.StartAngleR = ToPolarAngle(reversed ? -ellipse.EndParameter : ellipse.StartParameter);
                 parameter.EndAngleR = ToPolarAngle(reversed ? -ellipse.StartParameter : ellipse.EndParameter);
             }
-            return ShapeFactory.CreateShape(CommonEnums.eShape.Ellipse, parameter, ellipse.Color);
+            return ShapeFactory.CreateShape(CommonEnums.EShape.Ellipse, parameter, ellipse.Color);
 
             double ToPolarAngle(double angle)
             {
@@ -930,7 +930,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             {
                 textParameter2.ShiftFirstPointToFourthPoint();
             }
-            return ShapeFactory.CreateShape(CommonEnums.eShape.Text, textParameter2, text.Color);
+            return ShapeFactory.CreateShape(CommonEnums.EShape.Text, textParameter2, text.Color);
         }
 
         internal static IDrawObject? DrawMTextDxf(Entity entity, bool legacyTextPlacement)
@@ -957,7 +957,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 UnitPoint height = parameter.FourthPoint - parameter.FirstPoint;
                 parameter.AddOffset((width * (-(attachment % 3) / 2.0)) + (height * (-(attachment / 3) / 2.0)));
             }
-            return ShapeFactory.CreateShape(CommonEnums.eShape.MText, parameter, text.Color);
+            return ShapeFactory.CreateShape(CommonEnums.EShape.MText, parameter, text.Color);
         }
 
         internal static IDrawObject? DrawDimensionDXF(Entity entity0, Blocks blocks0, Tables? tables0, bool bool0)
@@ -1240,7 +1240,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                     item.DxfLinetypeScale = patternScale;
                     item.DxfDisplayColor = effective;
                     item.OperationMode.Mode = OperationInfo.ToOperationMode(effective.Index);
-                    if (item.ObjectType == CommonEnums.eShape.Dimension || shape.IsDxfHatch)
+                    if (item.ObjectType == CommonEnums.EShape.Dimension || shape.IsDxfHatch)
                     {
                         item.AssignProductionRole(ProductionRole.Auxiliary);
                     }
@@ -1380,7 +1380,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
                         shape.Move(translation);
                     }
-                    IDrawObject expanded = ShapeFactory.CreateShape(CommonEnums.eShape.Insert,
+                    IDrawObject expanded = ShapeFactory.CreateShape(CommonEnums.EShape.Insert,
                         new InsertParameter(insert.X, insert.Y, geometry, moveObjects: false));
                     visibility.Apply(insert, expanded, inheritedLayer, inheritedColor, inheritedPattern);
                     return expanded;
@@ -1425,7 +1425,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
             SplineParameter parameter = new([.. controls], knots, spline.Degree, spline.ControlTolerance,
                 spline.KnotTolerance, weights, spline.IsPeriodic);
-            return ShapeFactory.CreateShape(CommonEnums.eShape.Spline, parameter, spline.Color);
+            return ShapeFactory.CreateShape(CommonEnums.EShape.Spline, parameter, spline.Color);
         }
 
         public IReadOnlyList<CAMShapeTool> OpenCamShapes(string string0)
@@ -1439,14 +1439,14 @@ namespace SteelsCAM.CadCam.Shared.Core
             foreach (CloseShapeTool contour in contours)
             {
                 List<IDrawObject> edges = contour.CloseShapeParam.DrawingObjects;
-                CommonEnums.eOperationMode mode = contour.OperationMode.Mode;
-                if (mode is CommonEnums.eOperationMode.Marking or CommonEnums.eOperationMode.OpenShape)
+                CommonEnums.EOperationMode mode = contour.OperationMode.Mode;
+                if (mode is CommonEnums.EOperationMode.Marking or CommonEnums.EOperationMode.OpenShape)
                 {
                     foreach (IDrawObject edge in edges)
                     {
                         edge.OperationMode.Mode = mode;
                     }
-                    (mode == CommonEnums.eOperationMode.Marking ? markings : openShapes).Add(contour);
+                    (mode == CommonEnums.EOperationMode.Marking ? markings : openShapes).Add(contour);
                     continue;
                 }
 
@@ -1556,8 +1556,8 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         private static List<IDrawObject> GetConnectionEdges(IDrawObject shape)
         {
-            if (shape.ObjectType is CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Insert
-                or CommonEnums.eShape.Dimension or CommonEnums.eShape.ErrorTool)
+            if (shape.ObjectType is CommonEnums.EShape.MText or CommonEnums.EShape.Text or CommonEnums.EShape.Insert
+                or CommonEnums.EShape.Dimension or CommonEnums.EShape.ErrorTool)
             {
                 return [];
             }
@@ -1567,7 +1567,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 return [ArcHelper.ConvertArcToCurve(arc, bool0: true)];
             }
 
-            if (shape.ObjectType is CommonEnums.eShape.Rectangle or CommonEnums.eShape.PolyLine)
+            if (shape.ObjectType is CommonEnums.EShape.Rectangle or CommonEnums.EShape.PolyLine)
             {
                 UnitPoint[] points = shape.GetPolylinePoints(isAllPoints: true);
                 return points switch
@@ -1635,7 +1635,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             UnitPoint width = parameter.SecondPoint - parameter.FirstPoint;
             UnitPoint height = parameter.FourthPoint - parameter.FirstPoint;
             parameter.AddOffset((width * (-(attachment % 3) / 2.0)) + (height * (-(attachment / 3) / 2.0)));
-            return ShapeFactory.CreateShape(CommonEnums.eShape.Text, parameter, text.Color);
+            return ShapeFactory.CreateShape(CommonEnums.EShape.Text, parameter, text.Color);
         }
 
         internal static IDrawObject? DrawDimensionTextDxf(Entity entity0, Tables? tables0, bool bool0)
@@ -1676,7 +1676,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             {
                 textParameter2.ShiftFirstPointToFourthPoint();
             }
-            return ShapeFactory.CreateShape(CommonEnums.eShape.Text, textParameter2, text.Color);
+            return ShapeFactory.CreateShape(CommonEnums.EShape.Text, textParameter2, text.Color);
         }
 
     }

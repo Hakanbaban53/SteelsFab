@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
         {
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "ucpolygoninputcontrol");
-            ShapeType = CommonEnums.eShape.Point;
+            ShapeType = CommonEnums.EShape.Point;
         }
 
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)

@@ -32,7 +32,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             this.input = input;
             DataContext = input;
-            usesInches = Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.INCH;
+            usesInches = Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.INCH;
             tbMeasurementUnit.Text = usesInches ? "in" : "mm";
             txtTolerance.Text = input.Tolerance.ToString(CultureInfo.CurrentCulture);
             txtTolerance.AddHandler(TextInputEvent, Tolerance_TextInput, RoutingStrategies.Tunnel);

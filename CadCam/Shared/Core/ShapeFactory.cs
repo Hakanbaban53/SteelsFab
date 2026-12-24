@@ -6,93 +6,93 @@ namespace SteelsCAM.CadCam.Shared.Core
 {
     internal static class ShapeFactory
     {
-        public static IDrawObject CreateShape(CommonEnums.eShape enShape, IShapeParameter shapeParam)
+        public static IDrawObject CreateShape(CommonEnums.EShape enShape, IShapeParameter shapeParam)
         {
             IDrawObject? drawObject = null;
             switch (enShape)
             {
-                case CommonEnums.eShape.Arc:
+                case CommonEnums.EShape.Arc:
                     drawObject = ArcTool.GetArc((ArcParameter)shapeParam);
                     break;
-                case CommonEnums.eShape.PolyLine:
+                case CommonEnums.EShape.PolyLine:
                     drawObject = PolyLineTool.GetPolyLine((PolyLineParameter)shapeParam);
                     break;
-                case CommonEnums.eShape.Text:
+                case CommonEnums.EShape.Text:
                     drawObject = TextTool.GetText((TextParameter)shapeParam);
                     break;
-                case CommonEnums.eShape.ClosedShape:
+                case CommonEnums.EShape.ClosedShape:
                     drawObject = CloseShapeTool.GetClosedShape((CloseShapeParameter)shapeParam);
                     break;
-                case CommonEnums.eShape.CuttingTool:
+                case CommonEnums.EShape.CuttingTool:
                     drawObject = CuttingTool.GetCuttingTool((CuttingToolParameter)shapeParam);
                     break;
-                case CommonEnums.eShape.Arc2:
-                case CommonEnums.eShape.Arc3:
+                case CommonEnums.EShape.Arc2:
+                case CommonEnums.EShape.Arc3:
                     drawObject = Arc3Tool.GetArc((Arc3Parameter)shapeParam);
                     break;
-                case CommonEnums.eShape.BezierCurve:
+                case CommonEnums.EShape.BezierCurve:
                     drawObject = BezierCurve.GetBezierCurve((BezierCurveParameter)shapeParam);
                     break;
-                case CommonEnums.eShape.PolyBezierCurve:
+                case CommonEnums.EShape.PolyBezierCurve:
                     drawObject = PolyBezierCurve.GetPolyBezierCurve((PolyBezierCurveParameter)shapeParam);
                     break;
-                case CommonEnums.eShape.Remnant:
+                case CommonEnums.EShape.Remnant:
                     drawObject = RemnantTool.GetRemnantShape((RemnantParameter)shapeParam);
                     break;
-                case CommonEnums.eShape.Curve:
+                case CommonEnums.EShape.Curve:
                     drawObject = CurveTool.GetCurve((CurveParameter)shapeParam);
                     break;
-                case CommonEnums.eShape.Dimension:
+                case CommonEnums.EShape.Dimension:
                     drawObject = DimensionTool.GetDimesion((DimensionParameter)shapeParam);
                     break;
-                case CommonEnums.eShape.Insert:
+                case CommonEnums.EShape.Insert:
                     drawObject = InsertTool.GetInsert((InsertParameter)shapeParam);
                     break;
-                case CommonEnums.eShape.Spline:
+                case CommonEnums.EShape.Spline:
                     drawObject = SplineTool.GetSpline((SplineParameter)shapeParam);
                     break;
-                case CommonEnums.eShape.MText:
+                case CommonEnums.EShape.MText:
                     drawObject = MTextTool.GetMText((MTextParameter)shapeParam);
                     break;
-                case CommonEnums.eShape.Rectangle:
-                case CommonEnums.eShape.RectangleUsingHeightWidth:
-                case CommonEnums.eShape.RectangleUsingStartPointEndPoint:
+                case CommonEnums.EShape.Rectangle:
+                case CommonEnums.EShape.RectangleUsingHeightWidth:
+                case CommonEnums.EShape.RectangleUsingStartPointEndPoint:
                     drawObject = RectangleTool.GetRectangle((RectangleParameter)shapeParam);
                     break;
-                case CommonEnums.eShape.Line:
-                case CommonEnums.eShape.LineUsingInputDialog:
+                case CommonEnums.EShape.Line:
+                case CommonEnums.EShape.LineUsingInputDialog:
                     drawObject = LineTool.GetLine((LineParameter)shapeParam);
                     break;
-                case CommonEnums.eShape.Circle:
-                case CommonEnums.eShape.CircleUsingInputDialog:
+                case CommonEnums.EShape.Circle:
+                case CommonEnums.EShape.CircleUsingInputDialog:
                     drawObject = CircleTool.GetCircle((CircleParameter)shapeParam);
                     break;
-                case CommonEnums.eShape.Polygon:
-                case CommonEnums.eShape.PolygonUsingInputDialog:
+                case CommonEnums.EShape.Polygon:
+                case CommonEnums.EShape.PolygonUsingInputDialog:
                     drawObject = PolygonTool.GetPolygon((PolygonParameter)shapeParam);
                     break;
-                case CommonEnums.eShape.Ellipse:
-                case CommonEnums.eShape.EllipseUsingInputDialog:
+                case CommonEnums.EShape.Ellipse:
+                case CommonEnums.EShape.EllipseUsingInputDialog:
                     drawObject = EllipseTool.GetEllipse((EllipseParameter)shapeParam);
                     break;
-                case CommonEnums.eShape.Point:
+                case CommonEnums.EShape.Point:
                     drawObject = PointTool.GetPoint((PointParameter)shapeParam);
                     break;
-                case CommonEnums.eShape.Oval:
+                case CommonEnums.EShape.Oval:
                     drawObject = OvalTool.GetOval((OvalParameter)shapeParam);
                     break;
-                case CommonEnums.eShape.RadiusSlot:
+                case CommonEnums.EShape.RadiusSlot:
                     drawObject = RadiusSlotTool.GetRadiusSlot((RadiusSlotParameter)shapeParam);
                     break;
-                case CommonEnums.eShape.JoinTool:
+                case CommonEnums.EShape.JoinTool:
                     drawObject = JoinTool.GetJoinTool((JointToolParameter)shapeParam);
                     break;
-                case CommonEnums.eShape.LeadInLeadOut or CommonEnums.eShape.CAMShape or
-                    CommonEnums.eShape.ErrorTool or CommonEnums.eShape.CommonCutGuide or
-                    CommonEnums.eShape.CommonCutLeadGuide or CommonEnums.eShape.CommonCutLeadDirectionGuide or
-                    CommonEnums.eShape.Square or CommonEnums.eShape.EquilateralTriangle or
-                    CommonEnums.eShape.Triangle or CommonEnums.eShape.IrregularShape or CommonEnums.eShape.Image or
-                    CommonEnums.eShape.TextMark:
+                case CommonEnums.EShape.LeadInLeadOut or CommonEnums.EShape.CAMShape or
+                    CommonEnums.EShape.ErrorTool or CommonEnums.EShape.CommonCutGuide or
+                    CommonEnums.EShape.CommonCutLeadGuide or CommonEnums.EShape.CommonCutLeadDirectionGuide or
+                    CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or
+                    CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or
+                    CommonEnums.EShape.TextMark:
                 default:
                     break;
             }
@@ -105,59 +105,59 @@ namespace SteelsCAM.CadCam.Shared.Core
             return drawObject;
         }
 
-        public static IDrawObject CreateShape(CommonEnums.eShape enShape, IShapeParameter shapeParam, short color)
+        public static IDrawObject CreateShape(CommonEnums.EShape enShape, IShapeParameter shapeParam, short color)
         {
             IDrawObject drawObject = CreateShape(enShape, shapeParam);
             drawObject.OperationMode.Mode = OperationInfo.ToOperationMode(color);
             return drawObject;
         }
 
-        internal static IDrawObject Smethod_0(CommonEnums.eShape eShape_0, UnitPoint unitPoint_0)
+        internal static IDrawObject Smethod_0(CommonEnums.EShape eShape_0, UnitPoint unitPoint_0)
         {
             return eShape_0 switch
             {
-                CommonEnums.eShape.Line => CreateShape(eShape_0, new LineParameter(unitPoint_0, default)),
-                CommonEnums.eShape.Circle => CreateShape(eShape_0, new CircleParameter(unitPoint_0, 0.0)),
-                CommonEnums.eShape.Arc => CreateShape(eShape_0, new ArcParameter(unitPoint_0, 0.0)),
-                CommonEnums.eShape.Rectangle => CreateShape(eShape_0, new RectangleParameter(unitPoint_0, UnitPoint.Empty)),
-                CommonEnums.eShape.Ellipse => CreateShape(eShape_0, new EllipseParameter(unitPoint_0)),
-                CommonEnums.eShape.PolyLine => CreateShape(eShape_0, new PolyLineParameter([unitPoint_0])),
-                CommonEnums.eShape.Polygon => CreateShape(eShape_0, new PolygonParameter(unitPoint_0, 0.0, 0)),
-                CommonEnums.eShape.Text => CreateShape(eShape_0, new TextParameter(unitPoint_0)),
-                CommonEnums.eShape.CuttingTool => CreateShape(eShape_0, new CuttingToolParameter()),
-                CommonEnums.eShape.Arc2 => CreateShape(eShape_0, new Arc3Parameter(CommonEnums.eArc3Type.kArc3P132, unitPoint_0, unitPoint_0, unitPoint_0)),
-                CommonEnums.eShape.Arc3 => CreateShape(eShape_0, new Arc3Parameter(CommonEnums.eArc3Type.kArc3P123, unitPoint_0, unitPoint_0, unitPoint_0)),
-                CommonEnums.eShape.BezierCurve => CreateShape(eShape_0, new BezierCurveParameter(unitPoint_0, UnitPoint.Empty, UnitPoint.Empty, UnitPoint.Empty)),
-                CommonEnums.eShape.PolyBezierCurve => CreateShape(eShape_0, new PolyBezierCurveParameter([unitPoint_0])),
-                CommonEnums.eShape.Remnant => CreateShape(eShape_0, new RemnantParameter([unitPoint_0])),
-                CommonEnums.eShape.Curve => CreateShape(eShape_0, new CurveParameter(unitPoint_0, 0.0)),
-                CommonEnums.eShape.Spline => CreateShape(eShape_0, new SplineParameter(unitPoint_0)),
-                CommonEnums.eShape.Point => CreateShape(eShape_0, new PointParameter(unitPoint_0)),
-                CommonEnums.eShape.Oval => CreateShape(eShape_0, new OvalParameter(unitPoint_0)),
-                CommonEnums.eShape.RadiusSlot => CreateShape(eShape_0, new RadiusSlotParameter(unitPoint_0)),
-                CommonEnums.eShape.ClosedShape
-                    or CommonEnums.eShape.LeadInLeadOut
-                    or CommonEnums.eShape.CAMShape
-                    or CommonEnums.eShape.Dimension
-                    or CommonEnums.eShape.Insert
-                    or CommonEnums.eShape.MText
-                    or CommonEnums.eShape.RectangleUsingHeightWidth
-                    or CommonEnums.eShape.RectangleUsingStartPointEndPoint
-                    or CommonEnums.eShape.LineUsingInputDialog
-                    or CommonEnums.eShape.CircleUsingInputDialog
-                    or CommonEnums.eShape.PolygonUsingInputDialog
-                    or CommonEnums.eShape.EllipseUsingInputDialog
-                    or CommonEnums.eShape.ErrorTool
-                    or CommonEnums.eShape.CommonCutGuide
-                    or CommonEnums.eShape.CommonCutLeadGuide
-                    or CommonEnums.eShape.CommonCutLeadDirectionGuide
-                    or CommonEnums.eShape.JoinTool
-                    or CommonEnums.eShape.Square
-                    or CommonEnums.eShape.EquilateralTriangle
-                    or CommonEnums.eShape.Triangle
-                    or CommonEnums.eShape.IrregularShape
-                    or CommonEnums.eShape.Image
-                    or CommonEnums.eShape.TextMark => throw new NotSupportedException("ShapeFactory: Invalid Shape Request.  Please add Shape in Factory."),
+                CommonEnums.EShape.Line => CreateShape(eShape_0, new LineParameter(unitPoint_0, default)),
+                CommonEnums.EShape.Circle => CreateShape(eShape_0, new CircleParameter(unitPoint_0, 0.0)),
+                CommonEnums.EShape.Arc => CreateShape(eShape_0, new ArcParameter(unitPoint_0, 0.0)),
+                CommonEnums.EShape.Rectangle => CreateShape(eShape_0, new RectangleParameter(unitPoint_0, UnitPoint.Empty)),
+                CommonEnums.EShape.Ellipse => CreateShape(eShape_0, new EllipseParameter(unitPoint_0)),
+                CommonEnums.EShape.PolyLine => CreateShape(eShape_0, new PolyLineParameter([unitPoint_0])),
+                CommonEnums.EShape.Polygon => CreateShape(eShape_0, new PolygonParameter(unitPoint_0, 0.0, 0)),
+                CommonEnums.EShape.Text => CreateShape(eShape_0, new TextParameter(unitPoint_0)),
+                CommonEnums.EShape.CuttingTool => CreateShape(eShape_0, new CuttingToolParameter()),
+                CommonEnums.EShape.Arc2 => CreateShape(eShape_0, new Arc3Parameter(CommonEnums.EArc3Type.kArc3P132, unitPoint_0, unitPoint_0, unitPoint_0)),
+                CommonEnums.EShape.Arc3 => CreateShape(eShape_0, new Arc3Parameter(CommonEnums.EArc3Type.kArc3P123, unitPoint_0, unitPoint_0, unitPoint_0)),
+                CommonEnums.EShape.BezierCurve => CreateShape(eShape_0, new BezierCurveParameter(unitPoint_0, UnitPoint.Empty, UnitPoint.Empty, UnitPoint.Empty)),
+                CommonEnums.EShape.PolyBezierCurve => CreateShape(eShape_0, new PolyBezierCurveParameter([unitPoint_0])),
+                CommonEnums.EShape.Remnant => CreateShape(eShape_0, new RemnantParameter([unitPoint_0])),
+                CommonEnums.EShape.Curve => CreateShape(eShape_0, new CurveParameter(unitPoint_0, 0.0)),
+                CommonEnums.EShape.Spline => CreateShape(eShape_0, new SplineParameter(unitPoint_0)),
+                CommonEnums.EShape.Point => CreateShape(eShape_0, new PointParameter(unitPoint_0)),
+                CommonEnums.EShape.Oval => CreateShape(eShape_0, new OvalParameter(unitPoint_0)),
+                CommonEnums.EShape.RadiusSlot => CreateShape(eShape_0, new RadiusSlotParameter(unitPoint_0)),
+                CommonEnums.EShape.ClosedShape
+                    or CommonEnums.EShape.LeadInLeadOut
+                    or CommonEnums.EShape.CAMShape
+                    or CommonEnums.EShape.Dimension
+                    or CommonEnums.EShape.Insert
+                    or CommonEnums.EShape.MText
+                    or CommonEnums.EShape.RectangleUsingHeightWidth
+                    or CommonEnums.EShape.RectangleUsingStartPointEndPoint
+                    or CommonEnums.EShape.LineUsingInputDialog
+                    or CommonEnums.EShape.CircleUsingInputDialog
+                    or CommonEnums.EShape.PolygonUsingInputDialog
+                    or CommonEnums.EShape.EllipseUsingInputDialog
+                    or CommonEnums.EShape.ErrorTool
+                    or CommonEnums.EShape.CommonCutGuide
+                    or CommonEnums.EShape.CommonCutLeadGuide
+                    or CommonEnums.EShape.CommonCutLeadDirectionGuide
+                    or CommonEnums.EShape.JoinTool
+                    or CommonEnums.EShape.Square
+                    or CommonEnums.EShape.EquilateralTriangle
+                    or CommonEnums.EShape.Triangle
+                    or CommonEnums.EShape.IrregularShape
+                    or CommonEnums.EShape.Image
+                    or CommonEnums.EShape.TextMark => throw new NotSupportedException("ShapeFactory: Invalid Shape Request.  Please add Shape in Factory."),
                 _ => throw new NotSupportedException("ShapeFactory: Invalid Shape Request.  Please add Shape in Factory."),
             };
         }

@@ -21,11 +21,11 @@ namespace SteelsCAM.Tests
             Assert.False(drawing.IsDirty);
             UnitPoint first = new(66, 30);
             UnitPoint second = new(70, 33);
-            Assert.False(drawing.Draw(CommonEnums.eShape.Circle, first, first));
-            Assert.False(drawing.Draw(CommonEnums.eShape.Rectangle, first, new UnitPoint(66, 33)));
+            Assert.False(drawing.Draw(CommonEnums.EShape.Circle, first, first));
+            Assert.False(drawing.Draw(CommonEnums.EShape.Rectangle, first, new UnitPoint(66, 33)));
             Assert.False(drawing.CanUndo);
-            Assert.True(drawing.Draw(CommonEnums.eShape.Circle, first, second));
-            Assert.True(drawing.Draw(CommonEnums.eShape.Rectangle, first, second));
+            Assert.True(drawing.Draw(CommonEnums.EShape.Circle, first, second));
+            Assert.True(drawing.Draw(CommonEnums.EShape.Rectangle, first, second));
             Assert.True(drawing.IsDirty);
             drawing.Undo();
             Assert.True(drawing.CanRedo);

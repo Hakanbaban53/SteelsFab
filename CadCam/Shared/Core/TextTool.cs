@@ -24,7 +24,7 @@ namespace SteelsCAM.CadCam.Shared.Core
     {
         public TextParameter TextParam => (TextParameter)ShapeParam;
 
-        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Text;
+        public override CommonEnums.EShape ObjectType => CommonEnums.EShape.Text;
 
         public override int MaxDrawingPoints => 4;
 
@@ -50,9 +50,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             return GetText(TextParam);
         }
 
-        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        public override CommonEnums.EDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            return CommonEnums.eDrawObjectMouseDown.Done;
+            return CommonEnums.EDrawObjectMouseDown.Done;
         }
 
         public override RectangleF GetRectangle()
@@ -188,7 +188,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             TextParam.CalculatePoints();
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
         {
             return UnitPoint.Empty;
         }

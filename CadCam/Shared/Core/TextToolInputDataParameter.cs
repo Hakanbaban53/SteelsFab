@@ -84,7 +84,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         [LocalizedDisplayName("UNITS")]
         [Attribute0(5)]
         [ReadOnly(true)]
-        public CommonEnums.eMeasurementUnit Units
+        public CommonEnums.EMeasurementUnit Units
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

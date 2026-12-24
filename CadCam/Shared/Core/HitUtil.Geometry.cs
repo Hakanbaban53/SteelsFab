@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             return new UnitPoint(double0 + num3, double1 + num4);
         }
 
-        public static CommonEnums.eRotationDirection GetDirection(UnitPoint[] unitPoint0)
+        public static CommonEnums.ERotationDirection GetDirection(UnitPoint[] unitPoint0)
         {
             double num = 0.0;
             ArgumentNullException.ThrowIfNull(unitPoint0);
@@ -47,7 +47,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 double y2 = unitPoint0[num3].Y;
                 num += (x * y2) - (y * x2);
             }
-            return !(num < 0.0) ? CommonEnums.eRotationDirection.CCW : CommonEnums.eRotationDirection.CW;
+            return !(num < 0.0) ? CommonEnums.ERotationDirection.CCW : CommonEnums.ERotationDirection.CW;
         }
     }
 }

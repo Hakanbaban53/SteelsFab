@@ -39,7 +39,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
         {
             List<List<PointF>> list = [];
             List<PointF> list2 = [];
-            List<IDrawObject> list3 = list_0.FindAll(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Line);
+            List<IDrawObject> list3 = list_0.FindAll(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line);
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             CurrentCanvas.DataModel.DeleteObjects(list3);
             List<IDrawObject> list4 = [];
@@ -91,8 +91,8 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         public void DrawArcFromLines(double double0)
         {
-            List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Line)];
-            IEnumerable<IDrawObject> source = CurrentCanvas.DataModel.SelectedObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.PolyLine);
+            List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line)];
+            IEnumerable<IDrawObject> source = CurrentCanvas.DataModel.SelectedObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.PolyLine);
             foreach (List<IDrawObject> item in from idrawObject_0 in source
                                                select PolyLineTool.GetLines(idrawObject_0.ShapeParam.Points) into list_0
                                                where list_0.Count > 0
@@ -128,7 +128,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                     }
                     if (num3 == 2)
                     {
-                        IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p, p2));
+                        IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p, p2));
                         drawObject.IsSelected = false;
                         list4.Add(drawObject);
                     }
@@ -154,7 +154,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                         num5 = num8++;
                         if (num7 != 0.0)
                         {
-                            IDrawObject drawObject2 = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(new UnitPoint(list3[num6].X, list3[num6].Y), new UnitPoint(pointF2.X, pointF2.Y), new UnitPoint(list3[num6 + 1].X, list3[num6 + 1].Y)));
+                            IDrawObject drawObject2 = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(new UnitPoint(list3[num6].X, list3[num6].Y), new UnitPoint(pointF2.X, pointF2.Y), new UnitPoint(list3[num6 + 1].X, list3[num6 + 1].Y)));
                             drawObject2.IsSelected = false;
                             list5.Add(drawObject2);
                         }

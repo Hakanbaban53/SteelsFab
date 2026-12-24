@@ -163,7 +163,7 @@ namespace SteelsCAM.Tests
                 Assert.Equal(File.ReadAllBytes(Fixture), File.ReadAllBytes(path));
 
                 Assert.True(drawing.Delete(line));
-                Assert.True(drawing.Draw(CommonEnums.eShape.Rectangle, new UnitPoint(14, 20), new UnitPoint(100, 70)));
+                Assert.True(drawing.Draw(CommonEnums.EShape.Rectangle, new UnitPoint(14, 20), new UnitPoint(100, 70)));
                 Assert.True(drawing.IsDirty);
                 Assert.True(drawing.Save(path));
                 byte[] edition = File.ReadAllBytes(path);

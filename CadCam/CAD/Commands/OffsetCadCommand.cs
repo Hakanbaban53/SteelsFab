@@ -47,7 +47,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             {
                 return;
             }
-            List<IDrawObject> list = [.. CurrentCanvas.DataModel.GetSelectedObjects(CommonEnums.eShape.Dimension, CommonEnums.eShape.Image)];
+            List<IDrawObject> list = [.. CurrentCanvas.DataModel.GetSelectedObjects(CommonEnums.EShape.Dimension, CommonEnums.EShape.Image)];
             if (list.IsNullOrEmpty())
             {
                 return;
@@ -163,15 +163,15 @@ namespace SteelsCAM.CadCam.CAD.Commands
         {
             return idrawObject_0 switch
             {
-                PointTool { ObjectType: CommonEnums.eShape.Point } point => Smethod9(point, double_0, unitPoint_1),
-                OvalTool { ObjectType: CommonEnums.eShape.Oval } oval => Smethod6(oval, double_0, unitPoint_1),
-                SplineTool { ObjectType: CommonEnums.eShape.Spline } spline => Smethod1(spline, double_0, unitPoint_1),
-                LineTool { ObjectType: CommonEnums.eShape.Line } line => Smethod2(line, double_0, unitPoint_1),
-                ArcTool { ObjectType: CommonEnums.eShape.Arc } arc => Smethod3(arc, double_0, unitPoint_1),
-                RectangleTool { ObjectType: CommonEnums.eShape.Rectangle } rectangle => Smethod5(rectangle, double_0, unitPoint_1, icanvas_0),
-                PolyLineTool { ObjectType: CommonEnums.eShape.PolyLine } polyLine => Smethod8(polyLine, double_0, unitPoint_1),
-                { ObjectType: CommonEnums.eShape.Circle or CommonEnums.eShape.Ellipse or CommonEnums.eShape.Polygon or CommonEnums.eShape.ClosedShape } => Smethod7(idrawObject_0, double_0, unitPoint_1),
-                Arc3Tool { ObjectType: CommonEnums.eShape.Arc3 } arc3 => Smethod4(arc3, double_0, unitPoint_1),
+                PointTool { ObjectType: CommonEnums.EShape.Point } point => Smethod9(point, double_0, unitPoint_1),
+                OvalTool { ObjectType: CommonEnums.EShape.Oval } oval => Smethod6(oval, double_0, unitPoint_1),
+                SplineTool { ObjectType: CommonEnums.EShape.Spline } spline => Smethod1(spline, double_0, unitPoint_1),
+                LineTool { ObjectType: CommonEnums.EShape.Line } line => Smethod2(line, double_0, unitPoint_1),
+                ArcTool { ObjectType: CommonEnums.EShape.Arc } arc => Smethod3(arc, double_0, unitPoint_1),
+                RectangleTool { ObjectType: CommonEnums.EShape.Rectangle } rectangle => Smethod5(rectangle, double_0, unitPoint_1, icanvas_0),
+                PolyLineTool { ObjectType: CommonEnums.EShape.PolyLine } polyLine => Smethod8(polyLine, double_0, unitPoint_1),
+                { ObjectType: CommonEnums.EShape.Circle or CommonEnums.EShape.Ellipse or CommonEnums.EShape.Polygon or CommonEnums.EShape.ClosedShape } => Smethod7(idrawObject_0, double_0, unitPoint_1),
+                Arc3Tool { ObjectType: CommonEnums.EShape.Arc3 } arc3 => Smethod4(arc3, double_0, unitPoint_1),
                 _ => null,
             };
         }
@@ -251,7 +251,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             list3.Add(endPoint);
             IShapeParameter shapeParameter = splineTool_0.SplineParam.CloneParameter();
             shapeParameter.Points = [.. list3];
-            return (SplineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Spline, shapeParameter);
+            return (SplineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Spline, shapeParameter);
         }
 
         private static LineTool? Smethod2(LineTool lineTool_1, double double_0, UnitPoint unitPoint_1)
@@ -289,7 +289,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 UnitPoint unitPoint4 = HitUtil.LineEndpoint(unitPoint3, num7, double_0, bool0: false);
                 UnitPoint unitPoint5 = HitUtil.LineEndpoint(unitPoint4, double_2, double_1, bool0: false);
                 LineParameter shapeParam = flag ? new LineParameter(unitPoint5, unitPoint4) : new LineParameter(unitPoint4, unitPoint5);
-                return (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, shapeParam);
+                return (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, shapeParam);
             }
             return null;
         }
@@ -312,7 +312,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
         {
             bool isInsideOffset = Smethod10(rectangleTool_0, unitPoint_1, icanvas_0.CoOrdinateSys.GetHitWidth());
             return OffsetHelper.OffsetRectangle(rectangleTool_0.RectangleParam, double_0, isInsideOffset) is RectangleParameter offset
-                ? (RectangleTool)ShapeFactory.CreateShape(CommonEnums.eShape.Rectangle, offset)
+                ? (RectangleTool)ShapeFactory.CreateShape(CommonEnums.EShape.Rectangle, offset)
                 : null;
         }
 
@@ -325,7 +325,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
             }
             bool isInsideOffset = contour.IsPointInside(unitPoint_1);
             return OffsetHelper.OffsetOval(ovalTool_0.OvalParam, double_0, isInsideOffset) is OvalParameter offset
-                ? (OvalTool)ShapeFactory.CreateShape(CommonEnums.eShape.Oval, offset)
+                ? (OvalTool)ShapeFactory.CreateShape(CommonEnums.EShape.Oval, offset)
                 : null;
         }
 

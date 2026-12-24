@@ -8,7 +8,16 @@ namespace SteelsCAM.CadCam.Shared.Graphics.Geometry
     internal struct SizeF : IEquatable<SizeF>
     {
         [NonSerialized]
-        public static readonly SizeF Empty;
+        private static readonly object IsEmptyLocker = new();
+
+        [NonSerialized]
+        private static readonly object IsNaNLocker = new();
+
+        [NonSerialized]
+        private static readonly object IsNullLocker = new();
+
+        [NonSerialized]
+        public static readonly SizeF Empty = CreateEmpty();
 
         [ProtoMember(1)]
         private double width;
@@ -17,19 +26,10 @@ namespace SteelsCAM.CadCam.Shared.Graphics.Geometry
         private double height;
 
         [NonSerialized]
-        private static readonly object IsEmptyLocker;
-
-        [NonSerialized]
         private bool? localisEmpty;
 
         [NonSerialized]
-        private static readonly object IsNaNLocker;
-
-        [NonSerialized]
         private bool? localisNaN;
-
-        [NonSerialized]
-        private static readonly object IsNullLocker;
 
         [NonSerialized]
         private bool? localisNull;
@@ -117,13 +117,11 @@ namespace SteelsCAM.CadCam.Shared.Graphics.Geometry
             localisEmpty = true;
         }
 
-        static SizeF()
+        private static SizeF CreateEmpty()
         {
-            IsEmptyLocker = new object();
-            IsNaNLocker = new object();
-            IsNullLocker = new object();
-            Empty = new SizeF(0.0, 0.0);
-            Empty.Method_4();
+            SizeF empty = new(0.0, 0.0);
+            empty.Method_4();
+            return empty;
         }
 
         public SizeF(PointF pointF0)

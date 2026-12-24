@@ -67,7 +67,7 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
                 {
                     case MarkingOptions.MarkDrillingPoint:
                         {
-                            if (((CommonCanvas)canvas).CurrentApplicationMode is not CommonEnums.eApplicationMode.CAM and not CommonEnums.eApplicationMode.PipeCam)
+                            if (((CommonCanvas)canvas).CurrentApplicationMode is not CommonEnums.EApplicationMode.CAM and not CommonEnums.EApplicationMode.PipeCam)
                             {
                                 foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape in RequireDrawObjectsWithParentShapes())
                                 {
@@ -108,7 +108,7 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
                         }
                     case MarkingOptions.PierceDrillingPoint:
                         {
-                            if (((CommonCanvas)canvas).CurrentApplicationMode is not CommonEnums.eApplicationMode.CAM and not CommonEnums.eApplicationMode.PipeCam)
+                            if (((CommonCanvas)canvas).CurrentApplicationMode is not CommonEnums.EApplicationMode.CAM and not CommonEnums.EApplicationMode.PipeCam)
                             {
                                 foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape2 in RequireDrawObjectsWithParentShapes())
                                 {
@@ -149,7 +149,7 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
                         }
                     case MarkingOptions.MarkCirclePoint:
                         {
-                            if (((CommonCanvas)canvas).CurrentApplicationMode is not CommonEnums.eApplicationMode.CAM and not CommonEnums.eApplicationMode.PipeCam)
+                            if (((CommonCanvas)canvas).CurrentApplicationMode is not CommonEnums.EApplicationMode.CAM and not CommonEnums.EApplicationMode.PipeCam)
                             {
                                 foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape3 in RequireDrawObjectsWithParentShapes())
                                 {
@@ -159,7 +159,7 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
                                     }
                                     foreach (IDrawObject item5 in drawObjectsWithParentShape3.Value)
                                     {
-                                        item5.SetOperationMode(CommonEnums.eOperationMode.Marking);
+                                        item5.SetOperationMode(CommonEnums.EOperationMode.Marking);
                                     }
                                 }
                                 break;
@@ -184,11 +184,11 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
                                         CloseShapeTool? closeShapeTool_0 = closedShapeInnerObjects.FirstOrDefault(func);
                                         if (closeShapeTool_0 != null)
                                         {
-                                            closeShapeTool_0.SetOperationMode(CommonEnums.eOperationMode.Marking);
+                                            closeShapeTool_0.SetOperationMode(CommonEnums.EOperationMode.Marking);
                                             closeShapeTool_0.IsMarkingCommandApplied = true;
                                             closeShapeTool_0.CloseShapeParam.DrawingObjects.ForEach(idrawObject_0 =>
                                             {
-                                                idrawObject_0.SetOperationMode(CommonEnums.eOperationMode.Marking);
+                                                idrawObject_0.SetOperationMode(CommonEnums.EOperationMode.Marking);
                                                 idrawObject_0.IsMarkingCommandApplied = closeShapeTool_0.IsMarkingCommandApplied;
                                             });
                                             _ = cAMShapeTool4.CAMShapeParam.ClosedShapeInnerObjects.Remove(closeShapeTool_0);
@@ -202,7 +202,7 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
                         }
                     case MarkingOptions.MarkCenterCross:
                         {
-                            if (((CommonCanvas)canvas).CurrentApplicationMode is not CommonEnums.eApplicationMode.CAM and not CommonEnums.eApplicationMode.PipeCam)
+                            if (((CommonCanvas)canvas).CurrentApplicationMode is not CommonEnums.EApplicationMode.CAM and not CommonEnums.EApplicationMode.PipeCam)
                             {
                                 foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape4 in RequireDrawObjectsWithParentShapes())
                                 {
@@ -261,7 +261,7 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
                 {
                     case MarkingOptions.MarkDrillingPoint:
                         {
-                            if (((CommonCanvas)canvas).CurrentApplicationMode is not CommonEnums.eApplicationMode.CAM and not CommonEnums.eApplicationMode.PipeCam)
+                            if (((CommonCanvas)canvas).CurrentApplicationMode is not CommonEnums.EApplicationMode.CAM and not CommonEnums.EApplicationMode.PipeCam)
                             {
                                 foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape in RequireDrawObjectsWithParentShapes())
                                 {
@@ -319,7 +319,7 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
                         }
                     case MarkingOptions.PierceDrillingPoint:
                         {
-                            if (((CommonCanvas)canvas).CurrentApplicationMode is not CommonEnums.eApplicationMode.CAM and not CommonEnums.eApplicationMode.PipeCam)
+                            if (((CommonCanvas)canvas).CurrentApplicationMode is not CommonEnums.EApplicationMode.CAM and not CommonEnums.EApplicationMode.PipeCam)
                             {
                                 foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape2 in RequireDrawObjectsWithParentShapes())
                                 {
@@ -377,7 +377,7 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
                         }
                     case MarkingOptions.MarkCirclePoint:
                         {
-                            if (((CommonCanvas)canvas).CurrentApplicationMode is not CommonEnums.eApplicationMode.CAM and not CommonEnums.eApplicationMode.PipeCam)
+                            if (((CommonCanvas)canvas).CurrentApplicationMode is not CommonEnums.EApplicationMode.CAM and not CommonEnums.EApplicationMode.PipeCam)
                             {
                                 foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape3 in RequireDrawObjectsWithParentShapes())
                                 {
@@ -387,7 +387,7 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
                                     }
                                     foreach (IDrawObject item3 in drawObjectsWithParentShape3.Value)
                                     {
-                                        item3.SetOperationMode(CommonEnums.eOperationMode.Cutting);
+                                        item3.SetOperationMode(CommonEnums.EOperationMode.Cutting);
                                     }
                                 }
                                 break;
@@ -412,15 +412,15 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
                                         CloseShapeTool? closeShapeTool_0 = markingShapes2.FirstOrDefault(func);
                                         if (closeShapeTool_0 != null)
                                         {
-                                            closeShapeTool_0.SetOperationMode(CommonEnums.eOperationMode.Cutting);
+                                            closeShapeTool_0.SetOperationMode(CommonEnums.EOperationMode.Cutting);
                                             closeShapeTool_0.CloseShapeParam.DrawingObjects.ForEach(drawObject =>
                                             {
-                                                drawObject.SetOperationMode(CommonEnums.eOperationMode.Cutting);
+                                                drawObject.SetOperationMode(CommonEnums.EOperationMode.Cutting);
                                             });
                                             closeShapeTool_0.IsMarkingCommandApplied = false;
                                             closeShapeTool_0.CloseShapeParam.DrawingObjects.ForEach(drawObject =>
                                             {
-                                                drawObject.SetOperationMode(CommonEnums.eOperationMode.Cutting);
+                                                drawObject.SetOperationMode(CommonEnums.EOperationMode.Cutting);
                                                 drawObject.IsMarkingCommandApplied = closeShapeTool_0.IsMarkingCommandApplied;
                                             });
                                             cAMShapeTool2.CAMShapeParam.ClosedShapeInnerObjects.Add(closeShapeTool_0);
@@ -434,7 +434,7 @@ namespace SteelsCAM.CadCam.Shared.UndoRedo
                         }
                     case MarkingOptions.MarkCenterCross:
                         {
-                            if (((CommonCanvas)canvas).CurrentApplicationMode is not CommonEnums.eApplicationMode.CAM and not CommonEnums.eApplicationMode.PipeCam)
+                            if (((CommonCanvas)canvas).CurrentApplicationMode is not CommonEnums.EApplicationMode.CAM and not CommonEnums.EApplicationMode.PipeCam)
                             {
                                 foreach (KeyValuePair<string, List<IDrawObject>> drawObjectsWithParentShape4 in RequireDrawObjectsWithParentShapes())
                                 {

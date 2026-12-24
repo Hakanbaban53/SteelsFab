@@ -285,7 +285,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
                 list2.ForEach(idrawObject_0 =>
                 {
-                    idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+                    idrawObject_0.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                 });
                 list = MarkingHelper.GetMarkingShapes(list2);
                 if (!list.IsNullOrEmpty())
@@ -348,7 +348,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         }
                         list2.ForEach(idrawObject_0 =>
                         {
-                            idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+                            idrawObject_0.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                         });
                         list = MarkingHelper.GetMarkingShapes(list2);
                         if (!list.IsNullOrEmpty())
@@ -591,7 +591,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             list2.ForEach(idrawObject_0 =>
             {
-                idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+                idrawObject_0.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
             });
             list = MarkingHelper.GetMarkingShapes(list2);
             return list ?? null;

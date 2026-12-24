@@ -5,7 +5,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
     internal class Blocks : Section
     {
         public Blocks()
-            : base(CommonEnums.eDXFSections.BLOCKS.ToString())
+            : base(CommonEnums.EDXFSections.BLOCKS.ToString())
         {
         }
 
@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             System.ArgumentNullException.ThrowIfNull(blocks0);
             while (true)
             {
-                if (reader0.IsStartElement() && reader0.IsSectionByNextLine(CommonEnums.eDXFSections.BLOCK))
+                if (reader0.IsStartElement() && reader0.IsSectionByNextLine(CommonEnums.EDXFSections.BLOCK))
                 {
                     reader0.IncreaseCurrentLineNumberBy2();
                     blocks0.AddBlock(Block.ReadBlock(reader0));

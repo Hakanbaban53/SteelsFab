@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public override bool IsCloseShape => false;
 
-        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Dimension;
+        public override CommonEnums.EShape ObjectType => CommonEnums.EShape.Dimension;
 
         public DimensionTool()
         {
@@ -93,9 +93,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             return new DimensionTool(DimensionParam);
         }
 
-        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        public override CommonEnums.EDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            return CommonEnums.eDrawObjectMouseDown.Done;
+            return CommonEnums.EDrawObjectMouseDown.Done;
         }
 
         public override string GetInfoAsString()
@@ -247,7 +247,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             return GetPolylinePoints(isAllPoints: false);
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
         {
             return UnitPoint.Null;
         }
@@ -373,7 +373,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 List<UnitPoint> list2 = [];
                 foreach (IDrawObject dimensionObject in DimensionParam.DimensionObjects)
                 {
-                    if (dimensionObject.ObjectType != CommonEnums.eShape.Text)
+                    if (dimensionObject.ObjectType != CommonEnums.EShape.Text)
                     {
                         list2.Add(ShapeHelper.GetStartPoint(dimensionObject));
                         list2.Add(ShapeHelper.GetEndPoint(dimensionObject));
@@ -401,7 +401,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             List<UnitPoint> list2 = [];
             foreach (IDrawObject dimensionObject in DimensionParam.DimensionObjects)
             {
-                if (dimensionObject.ObjectType != CommonEnums.eShape.Text)
+                if (dimensionObject.ObjectType != CommonEnums.EShape.Text)
                 {
                     list2.Add(ShapeHelper.GetStartPoint(dimensionObject));
                     list2.Add(ShapeHelper.GetEndPoint(dimensionObject));

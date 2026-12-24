@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.Shared.Core
     {
         CommonEnums.CanvasType Type { get; }
 
-        CommonEnums.eCommandType CommandType { get; }
+        CommonEnums.ECommandType CommandType { get; }
 
         CoOrdinateHelper CoOrdinateSys { get; }
 

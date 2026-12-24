@@ -13,7 +13,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
     {
         private const double double_0 = 2.5;
 
-        public static readonly double ArrowAngle = 30.0;
+        public const double ArrowAngle = 30.0;
 
         private const double double_1 = 10.0;
 
@@ -140,7 +140,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
             if (wpfcommonCanvas0.DataModel.InactiveLayer.Objects != null && wpfcommonCanvas0.DataModel.InactiveLayer.Objects.Any())
             {
-                List<IDrawObject> list2 = (list0 == null) ? [.. wpfcommonCanvas0.DataModel.SelectedObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension)] : [.. list0.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension)];
+                List<IDrawObject> list2 = (list0 == null) ? [.. wpfcommonCanvas0.DataModel.SelectedObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType != CommonEnums.EShape.Dimension)] : [.. list0.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType != CommonEnums.EShape.Dimension)];
                 {
                     foreach (DimensionTool dimensionTool_0 in wpfcommonCanvas0.DataModel.InactiveLayer.Objects.ToList().Cast<DimensionTool>())
                     {

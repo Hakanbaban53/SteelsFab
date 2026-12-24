@@ -84,12 +84,12 @@ namespace SteelsCAM.CadCam.Shared.Commands
                         }
                         IDrawObject? drawObject = closeShapeTool.CloseShapeParam.DrawingObjects.FirstOrDefault();
                         CircleParameter? circleParameter = (drawObject ?? throw new UnreachableException("drawObject has no value.")).ShapeParam as CircleParameter;
-                        IDrawObject drawObject2 = ShapeFactory.Smethod_0(CommonEnums.eShape.Point, (circleParameter ?? throw new UnreachableException("circleParameter has no value.")).CenterPoint);
+                        IDrawObject drawObject2 = ShapeFactory.Smethod_0(CommonEnums.EShape.Point, (circleParameter ?? throw new UnreachableException("circleParameter has no value.")).CenterPoint);
                         if (drawObject2 == null)
                         {
                             continue;
                         }
-                        drawObject2.SetOperationMode(CommonEnums.eOperationMode.OpenShape);
+                        drawObject2.SetOperationMode(CommonEnums.EOperationMode.OpenShape);
                         drawObject2 = ((PointTool)drawObject2).GetIDrawForCAM();
                         CloseShapeTool closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromDrawObject(drawObject2);
                         CAMShapeTool? cAMShapeTool = list.FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_0, StringComparison.Ordinal));
@@ -159,7 +159,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
 
         private List<IDrawObject>? AddMark(IDrawObject drawObject)
         {
-            IDrawObject? drawObject2 = MarkingCommandOptionHelper.CreateShapeWithOperationType(drawObject, CommonEnums.eOperationMode.OpenShape, MarkingCommandArgs.IsCAD);
+            IDrawObject? drawObject2 = MarkingCommandOptionHelper.CreateShapeWithOperationType(drawObject, CommonEnums.EOperationMode.OpenShape, MarkingCommandArgs.IsCAD);
             if (drawObject2 == null)
             {
                 return null;

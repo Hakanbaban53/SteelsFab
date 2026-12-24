@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam.CAM.Connections
             ArgumentNullException.ThrowIfNull(selectedCamshapeToDisconnect);
             List<IDrawObject> list_ = [.. selectedCamshapeToDisconnect.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects];
             ShapeHelper.ConvertArcToCurve(list_, bool0: true);
-            list_ = ShapeHelper.ArrangeShapesInContinuousOrder(list_, CommonEnums.eArc3PDirection.kCW);
+            list_ = ShapeHelper.ArrangeShapesInContinuousOrder(list_, CommonEnums.EArc3PDirection.kCW);
             ArgumentNullException.ThrowIfNull(connectionLine1);
             UnitPoint unitPoint_ = LineHelper.LineMidpoint(connectionLine1.LineParam.StartPoint, connectionLine1.LineParam.EndPoint);
             ArgumentNullException.ThrowIfNull(connectionLine2);
@@ -228,7 +228,7 @@ namespace SteelsCAM.CadCam.CAM.Connections
             MeetingPoint2 += referencePoint;
         }
 
-        public void Mirror(double axisForFlip, CommonEnums.eFlipType flipType)
+        public void Mirror(double axisForFlip, CommonEnums.EFlipType flipType)
         {
             MeetingPoint1 = MirrorHelper.MirrorPoint(MeetingPoint1, flipType, axisForFlip);
             MeetingPoint2 = MirrorHelper.MirrorPoint(MeetingPoint2, flipType, axisForFlip);

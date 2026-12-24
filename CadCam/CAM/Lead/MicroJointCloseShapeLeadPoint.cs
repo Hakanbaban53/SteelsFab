@@ -38,8 +38,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             MicroJointLeadPoints = [];
             IsLiloPointOnShapeDifferent = true;
-            OperationMode = CommonEnums.eOperationMode.Cutting;
-            CuttingDirection = bool0 ? CommonEnums.eRotationDirection.CCW : CommonEnums.eRotationDirection.CW;
+            OperationMode = CommonEnums.EOperationMode.Cutting;
+            CuttingDirection = bool0 ? CommonEnums.ERotationDirection.CCW : CommonEnums.ERotationDirection.CW;
             LeadCuttingDirection.SetDirection(CuttingDirection);
         }
 
@@ -54,7 +54,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
             OriginalDrawObject = closeShapeTool;
             IsOuterLead = !bool0;
-            DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, bool0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW, bool0: true);
+            DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, bool0 ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
             if (closeShapeTool.IsOuterShape)
             {
                 CloseShapeTool closeShapeTool2 = Method9(DrawObjects, closeShapeTool.CloseShapeCuttingSequence, bool_0: true);
@@ -65,7 +65,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             Smethod25(closeShapeTool, DrawObjects);
             if (LoopHelper.HasLoops(DrawObjects))
             {
-                while (DrawObjects.First().OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+                while (DrawObjects.First().OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                 {
                     IDrawObject item = DrawObjects.First();
                     _ = DrawObjects.Remove(item);
@@ -100,7 +100,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             OriginalDrawObject = closeShapeTool;
             IsOuterLead = !bool0;
             closeShapeTool.LeadPoint = this;
-            DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, bool0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW, bool0: true);
+            DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, bool0 ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
             if (closeShapeTool.IsOuterShape)
             {
                 CloseShapeTool closeShapeTool2 = Method9(DrawObjects, closeShapeTool.CloseShapeCuttingSequence, bool_0: true);
@@ -111,7 +111,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             Smethod24(DrawObjects, mousePoint, double0);
             if (LoopHelper.HasLoops(DrawObjects))
             {
-                while (DrawObjects.First().OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+                while (DrawObjects.First().OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                 {
                     IDrawObject item = DrawObjects.First();
                     _ = DrawObjects.Remove(item);
@@ -144,7 +144,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
             OriginalDrawObject = closeShapeTool;
             IsOuterLead = !bool0;
-            DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, bool0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW, bool0: true);
+            DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, bool0 ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
             _ = MicroJointHelper.Smethod13(DrawObjects);
             CloseShapeTool closeShapeTool2 = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool);
             updateLeadPointInput0.IsValid = Method6(this, updateLeadPointInput0, closeShapeTool2, bool_1: false);
@@ -171,7 +171,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return microJointCloseShapeLeadPoint_0;
         }
 
-        public override IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetLeadPointIDrawObjs()
+        public override IEnumerable<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> GetLeadPointIDrawObjs()
         {
             LeadPoint? leadPoint = null;
             foreach (MicroJointLeadPoint microJointLeadPoint in MicroJointLeadPoints)
@@ -179,9 +179,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (leadPoint != null)
                 {
                     LineTool line = LineTool.GetLine(new LineParameter(leadPoint.LeadOutPoint, microJointLeadPoint.LeadInPoint));
-                    yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(line, CommonEnums.eDrawingColorType.ToolPathColor);
+                    yield return new Tuple<IDrawObject, CommonEnums.EDrawingColorType>(line, CommonEnums.EDrawingColorType.ToolPathColor);
                 }
-                foreach (Tuple<IDrawObject, CommonEnums.eDrawingColorType> leadPointIDrawObj in microJointLeadPoint.GetLeadPointIDrawObjs())
+                foreach (Tuple<IDrawObject, CommonEnums.EDrawingColorType> leadPointIDrawObj in microJointLeadPoint.GetLeadPointIDrawObjs())
                 {
                     yield return leadPointIDrawObj;
                 }
@@ -224,7 +224,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return base.Rotate(degree, refPoint);
         }
 
-        public override bool Mirror(double axisForFlip, CommonEnums.eFlipType flipType)
+        public override bool Mirror(double axisForFlip, CommonEnums.EFlipType flipType)
         {
             LiPointOnShape = GetMirroredPoint(LiPointOnShape, axisForFlip, flipType);
             LoPointOnShape = GetMirroredPoint(LoPointOnShape, axisForFlip, flipType);
@@ -303,7 +303,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 bool flag = false;
                 IDrawObject drawObject2 = list_0[i];
-                if (drawObject2.OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+                if (drawObject2.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                 {
                     continue;
                 }

@@ -56,7 +56,7 @@ namespace SteelsCAM.CadCam.CAM.Remnants
                 return null;
             }
             List<IDrawObject> lines = PolyLineTool.GetLines(polyLineTool.PolyLineParam.PolylinePoints);
-            lines = ShapeHelper.ArrangeShapesInContinuousOrder(lines, CommonEnums.eArc3PDirection.kCCW);
+            lines = ShapeHelper.ArrangeShapesInContinuousOrder(lines, CommonEnums.EArc3PDirection.kCCW);
             List<LightLineParameter> list = [.. lines.Select(_ => new LightLineParameter(_.ShapeParam as LineParameter))];
             UnitPoint item = UnitPoint.Empty;
             ArgumentNullException.ThrowIfNull(list0);
@@ -209,7 +209,7 @@ namespace SteelsCAM.CadCam.CAM.Remnants
                 {
                     return null;
                 }
-                RemnantTool remnantTool_ = (RemnantTool)ShapeFactory.CreateShape(CommonEnums.eShape.Remnant, new RemnantParameter([.. list]));
+                RemnantTool remnantTool_ = (RemnantTool)ShapeFactory.CreateShape(CommonEnums.EShape.Remnant, new RemnantParameter([.. list]));
                 return ResolveRemnants(remnantTool_, null, list3, rectangleF_1, configuration.CuttingOffset);
             }
             return null;
@@ -228,7 +228,7 @@ namespace SteelsCAM.CadCam.CAM.Remnants
                 RectangleF boundingRectangleIncludingBevel = RectangleHelper.GetBoundingRectangleIncludingBevel(camshapeTool_0);
                 boundingRectangleIncludingBevel.Inflate(double_0, double_0);
                 boundingRectangleIncludingBevel.Method_0();
-                if (configuration_0.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH)
+                if (configuration_0.MeasurementUnit == CommonEnums.EMeasurementUnit.INCH)
                 {
                     boundingRectangleIncludingBevel = RectangleHelper.GetBoundingRectangleIncludingBevel(camshapeTool_0);
                     boundingRectangleIncludingBevel.Inflate(double_0, double_0);
@@ -300,8 +300,8 @@ namespace SteelsCAM.CadCam.CAM.Remnants
             {
                 return null;
             }
-            CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(list_2);
-            if (direction == CommonEnums.eArc3PDirection.kCCW)
+            CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(list_2);
+            if (direction == CommonEnums.EArc3PDirection.kCCW)
             {
                 list_2.Reverse();
             }
@@ -1352,7 +1352,7 @@ namespace SteelsCAM.CadCam.CAM.Remnants
                 for (int i = 0; i < list_0.Count; i++)
                 {
                     IDrawObject drawObject = list_0[i];
-                    if (drawObject != null && drawObject.ObjectType == CommonEnums.eShape.Line)
+                    if (drawObject != null && drawObject.ObjectType == CommonEnums.EShape.Line)
                     {
                         UnitPoint item = LineHelper.FindApparentIntersectPoint(lineTool_0, drawObject as LineTool, bool_0, bool1: false);
                         if (!item.IsEmpty && !item.IsNaN && !item.IsNull)
@@ -1653,7 +1653,7 @@ namespace SteelsCAM.CadCam.CAM.Remnants
                 UnitPoint empty = (!bool_0) ? lineTool_0.LineParam.EndPoint : lineTool_0.LineParam.StartPoint;
                 foreach (IDrawObject item in list_0)
                 {
-                    if (item != null && item.ObjectType == CommonEnums.eShape.Line)
+                    if (item != null && item.ObjectType == CommonEnums.EShape.Line)
                     {
                         LineTool lineTool = (LineTool)item;
                         if (LineHelper.IsFloatingPointInLine(lineTool.LineParam, empty, 0.0))
@@ -1702,7 +1702,7 @@ namespace SteelsCAM.CadCam.CAM.Remnants
             List<UnitPoint> list = [];
             foreach (IDrawObject item2 in list_0)
             {
-                if (item2 == null || item2.ObjectType != CommonEnums.eShape.Line)
+                if (item2 == null || item2.ObjectType != CommonEnums.EShape.Line)
                 {
                     continue;
                 }

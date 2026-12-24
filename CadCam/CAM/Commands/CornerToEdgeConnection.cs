@@ -74,7 +74,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
                 LineParameter lineParam3 = lineTool5.LineParam;
                 CurveParameter curveParam = curveTool.CurveParam;
-                LineTool lineTool6 = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(curveParam.ArcCenter, unitPoint_0));
+                LineTool lineTool6 = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curveParam.ArcCenter, unitPoint_0));
                 List<LineTool>? list2 = BuildConnectingLines(cornerConnectingPoint, point, lineOffset, lineParam3.StartPoint, lineParam3.EndPoint, lineTool6.LineParam.EndPoint, lineTool6.LineParam.StartPoint, lineParam3.Angle, lineTool6.LineParam.Angle, list_2, out list_, connectingResult.OuterCloseShapeDrawObjects, connectingResult2.OuterCloseShapeDrawObjects, out bool_);
                 if (list2.IsNullOrEmpty())
                 {
@@ -93,7 +93,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 }
                 CurveParameter curveParam2 = curveTool2.CurveParam;
                 LineParameter lineParam4 = lineTool7.LineParam;
-                LineTool lineTool8 = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(curveParam2.ArcCenter, unitPoint_0));
+                LineTool lineTool8 = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curveParam2.ArcCenter, unitPoint_0));
                 List<LineTool>? list3 = BuildConnectingLines(cornerConnectingPoint, point, lineOffset, lineTool8.LineParam.EndPoint, lineTool8.LineParam.StartPoint, lineParam4.EndPoint, lineParam4.StartPoint, lineParam4.Angle, lineTool8.LineParam.Angle, list_2, out list_, connectingResult.OuterCloseShapeDrawObjects, connectingResult2.OuterCloseShapeDrawObjects, out bool_);
                 if (list3.IsNullOrEmpty())
                 {
@@ -278,7 +278,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             bool_0 = true;
             list_1 = [];
             double degree = LineHelper.LineAngle(unitPoint_1, unitPoint_2);
-            LineTool lineTool = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint_1, unitPoint_2));
+            LineTool lineTool = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint_1, unitPoint_2));
             double num = LineHelper.AngleBetweenTwoLines(unitPoint_3, unitPoint_4, lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
             double num2 = LineHelper.AngleBetweenTwoLines(unitPoint_5, unitPoint_6, lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
             UnitPoint p = UnitPoint.Empty;
@@ -314,8 +314,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 p3 = HitUtil.LineEndpointFloating(unitPoint, double_5, double_0, bool0: false);
                 p4 = HitUtil.LineEndpointFloating(unitPoint_0, double_5, double_0, bool0: false);
             }
-            LineTool lineTool2 = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p, p2));
-            LineTool lineTool3 = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p3, p4));
+            LineTool lineTool2 = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p, p2));
+            LineTool lineTool3 = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p3, p4));
             lineTool2.RotateShape(degree, unitPoint_0);
             lineTool3.RotateShape(degree, unitPoint_0);
             _ = list_0.First();
@@ -375,7 +375,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                     lineTool3 = list3[0];
                     bool_0 = true;
                 }
-                lineTool2 = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p5));
+                lineTool2 = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p5));
                 if (!lineTool2.LineParam.StartPoint.EqualsInPrecision4(lineTool3.LineParam.EndPoint) && !lineTool2.LineParam.EndPoint.EqualsInPrecision4(lineTool3.LineParam.StartPoint))
                 {
                     List<LineTool> list4 = [lineTool2, lineTool3];

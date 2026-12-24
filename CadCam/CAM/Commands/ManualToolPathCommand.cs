@@ -37,7 +37,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         public void ManualCuttingOrderMouseDown(UnitPoint unitPoint1)
         {
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
-            if (wPFCamCanvas.MCurrentShape != CommonEnums.eShape.LeadInLeadOut)
+            if (wPFCamCanvas.MCurrentShape != CommonEnums.EShape.LeadInLeadOut)
             {
                 return;
             }

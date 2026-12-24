@@ -13,8 +13,8 @@ using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Sheets;
-using Shape = SteelsCAM.CadCam.Shared.Core.CommonEnums.eShape;
-using Operation = SteelsCAM.CadCam.Shared.Core.CommonEnums.eOperationMode;
+using Shape = SteelsCAM.CadCam.Shared.Core.CommonEnums.EShape;
+using Operation = SteelsCAM.CadCam.Shared.Core.CommonEnums.EOperationMode;
 using SteelsCAM.CadCam.CAM.Rendering;
 
 namespace SteelsCAM.CadCam.Shared.Core
@@ -37,7 +37,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         internal static (DrawingGroup Drawing, Size Size) RecordPrint(IEnumerable<IDrawObject> objects, ToolPath? toolPath,
             RectangleF bounds, Configuration settings)
         {
-            double scale = settings.MeasurementUnit == CommonEnums.eMeasurementUnit.MM ? 96.0 / 25.4 : 96.0;
+            double scale = settings.MeasurementUnit == CommonEnums.EMeasurementUnit.MM ? 96.0 / 25.4 : 96.0;
             Size size = new(Math.Max(1.0, bounds.Width * scale), Math.Max(1.0, bounds.Height * scale));
             DisplayColors colors = new(settings);
             float strokeWidth = (float)(1.0 / scale);

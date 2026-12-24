@@ -91,7 +91,7 @@ namespace SteelsCAM.Desktop
                 }
 
                 List<string> paths = [.. files.Select(file => file.TryGetLocalPath())];
-                return CurrentAppMode == CommonEnums.eApplicationMode.CAM
+                return CurrentAppMode == CommonEnums.EApplicationMode.CAM
                     ? !IsCamBusy && paths.All(path => File.Exists(path) &&
                         FileManager.HasSupportedExtension(path, AddPart.SupportedPartFileTypes())) ? paths : []
                     : paths.Count == 1 && File.Exists(paths[0]) &&
@@ -118,7 +118,7 @@ namespace SteelsCAM.Desktop
                     return;
                 }
 
-                if (CurrentAppMode == CommonEnums.eApplicationMode.CAM)
+                if (CurrentAppMode == CommonEnums.EApplicationMode.CAM)
                 {
                     await AddWorkspaceParts(parts =>
                     {
@@ -189,14 +189,14 @@ namespace SteelsCAM.Desktop
 
         private void ToggleOrthogonalMode()
         {
-            CommonCanvas canvas = CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvas : camCanvas;
+            CommonCanvas canvas = CurrentAppMode == CommonEnums.EApplicationMode.CAD ? cadCanvas : camCanvas;
             _ = canvas.HandleDrawingKeyDown(DrawingKey.F8, DrawingModifiers.None);
             UpdateInteractionModes();
         }
 
         private void ToggleTrackingMode()
         {
-            if (CurrentAppMode != CommonEnums.eApplicationMode.CAD)
+            if (CurrentAppMode != CommonEnums.EApplicationMode.CAD)
             {
                 return;
             }
@@ -233,7 +233,7 @@ namespace SteelsCAM.Desktop
                 return;
             }
 
-            CommonCanvas canvas = CurrentAppMode == CommonEnums.eApplicationMode.CAD
+            CommonCanvas canvas = CurrentAppMode == CommonEnums.EApplicationMode.CAD
                 ? cadCanvas
                 : camCanvas;
             SnapPointSettings snapSettings = canvas?.ConfigurationSettings?.SnapPointSettings;
@@ -254,7 +254,7 @@ namespace SteelsCAM.Desktop
 
         private void ResetBottomCoordinates()
         {
-            CommonCanvas drawing = CurrentAppMode == CommonEnums.eApplicationMode.CAD
+            CommonCanvas drawing = CurrentAppMode == CommonEnums.EApplicationMode.CAD
                 ? cadCanvas : camCanvas;
             if (drawingStatusBar != null && drawing?.ConfigurationSettings != null)
             {
@@ -295,7 +295,7 @@ namespace SteelsCAM.Desktop
 
         private void CadViewportPanned(object sender, EventArgs e)
         {
-            if (CurrentAppMode != CommonEnums.eApplicationMode.CAD)
+            if (CurrentAppMode != CommonEnums.EApplicationMode.CAD)
             {
                 return;
             }
@@ -312,7 +312,7 @@ namespace SteelsCAM.Desktop
                 return;
             }
 
-            DrawingCanvasControl canvas = CurrentAppMode == CommonEnums.eApplicationMode.CAD
+            DrawingCanvasControl canvas = CurrentAppMode == CommonEnums.EApplicationMode.CAD
                 ? cadCanvasDx : camCanvasDx;
             double scale = canvas?.GetZoomValue() ?? 1.0;
             drawingStatusBar.SetZoomText((scale * 100).ToString("0.##", CultureInfo.CurrentUICulture) + "%");

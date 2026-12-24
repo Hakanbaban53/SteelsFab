@@ -457,12 +457,12 @@ namespace SteelsCAM.CadCam.CAM.Commands
             Method5(camCanvas.ToolPath);
             UsedPortions = RemnantHelper.GetExistingUsedPortionTools(camCanvas);
             camCanvas.RemnantShape = null;
-            camCanvas.CurrentShape = CommonEnums.eShape.Remnant;
+            camCanvas.CurrentShape = CommonEnums.EShape.Remnant;
         }
 
         private void Method10(UnitPoint unitPoint_1)
         {
-            if (camCanvas.CurrentShape != CommonEnums.eShape.Remnant)
+            if (camCanvas.CurrentShape != CommonEnums.EShape.Remnant)
             {
                 return;
             }
@@ -470,7 +470,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             if (camCanvas.RemnantShape is not { } existingRemnantShape)
             {
                 camCanvas.RemnantShapes ??= [];
-                if (ShapeFactory.Smethod_0(CommonEnums.eShape.Remnant, unitPoint_1) is not RemnantTool remnantShape)
+                if (ShapeFactory.Smethod_0(CommonEnums.EShape.Remnant, unitPoint_1) is not RemnantTool remnantShape)
                 {
                     return;
                 }
@@ -480,8 +480,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
             }
             else
             {
-                CommonEnums.eDrawObjectMouseDown eDrawObjectMouseDown = existingRemnantShape.OnMouseDown(camCanvas, unitPoint_1);
-                if (eDrawObjectMouseDown == CommonEnums.eDrawObjectMouseDown.Continue)
+                CommonEnums.EDrawObjectMouseDown eDrawObjectMouseDown = existingRemnantShape.OnMouseDown(camCanvas, unitPoint_1);
+                if (eDrawObjectMouseDown == CommonEnums.EDrawObjectMouseDown.Continue)
                 {
                     camCanvas.DoInvalidate();
                 }

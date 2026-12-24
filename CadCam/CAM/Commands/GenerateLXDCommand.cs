@@ -140,7 +140,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                         Method4(list, streamWriter);
                         continue;
                     }
-                    if (item.OperationMode == CommonEnums.eOperationMode.Marking)
+                    if (item.OperationMode == CommonEnums.EOperationMode.Marking)
                     {
                         List<LXDEntity> list2 = [];
                         Method5(list2, item.LeadInPoint);
@@ -236,7 +236,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             int_1++;
             foreach (LXDEntity item in list_0)
             {
-                if (item.ShapeType == CommonEnums.eShape.Curve)
+                if (item.ShapeType == CommonEnums.EShape.Curve)
                 {
                     if (list.LastOrDefault() is { } lXDCordinates && item.CordinateList.FirstOrDefault() is { } lXDCordinates2
                         && lXDCordinates.X == lXDCordinates2.X && lXDCordinates.Y == lXDCordinates2.Y && double.IsNaN(lXDCordinates.Bulge))
@@ -264,8 +264,8 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private static void AddArc(List<LXDEntity> list, ArcParameter arc)
         {
-            LXDEntity lXDEntity = new(CommonEnums.eShape.Curve);
-            double double_ = ConversionHelper.CalculateBulge(arc.Direction == CommonEnums.eArc3PDirection.kCW, arc.StartAngle, arc.EndAngle);
+            LXDEntity lXDEntity = new(CommonEnums.EShape.Curve);
+            double double_ = ConversionHelper.CalculateBulge(arc.Direction == CommonEnums.EArc3PDirection.kCW, arc.StartAngle, arc.EndAngle);
             lXDEntity.AddCordinate(arc.StartPoint, double_);
             lXDEntity.AddCordinate(arc.EndPoint);
             list.Add(lXDEntity);
@@ -273,7 +273,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private static void Method5(List<LXDEntity> list_0, UnitPoint unitPoint_1)
         {
-            LXDEntity lXDEntity = new(CommonEnums.eShape.Point);
+            LXDEntity lXDEntity = new(CommonEnums.EShape.Point);
             lXDEntity.AddCordinate(unitPoint_1);
             list_0.Add(lXDEntity);
         }

@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("VALID_TEXT_SHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 return;
             }
-            if (CurrentCanvas.DataModel.SelectedObjects.ToList()[0].ObjectType != CommonEnums.eShape.Text)
+            if (CurrentCanvas.DataModel.SelectedObjects.ToList()[0].ObjectType != CommonEnums.EShape.Text)
             {
                 _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("VALID_TEXT_SHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 return;

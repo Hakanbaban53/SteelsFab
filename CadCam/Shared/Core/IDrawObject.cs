@@ -95,7 +95,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             get => mShowNodePoint; set => mShowNodePoint = value;
         }
 
-        public abstract CommonEnums.eShape ObjectType { get; }
+        public abstract CommonEnums.EShape ObjectType { get; }
 
         public abstract int MaxDrawingPoints { get; }
 
@@ -128,20 +128,20 @@ namespace SteelsCAM.CadCam.Shared.Core
         internal ProductionRole EffectiveProductionRole => ProductionRole is ProductionRole.Cut or ProductionRole.Marking
             ? OperationMode.Mode switch
             {
-                CommonEnums.eOperationMode.Cutting => ProductionRole.Cut,
-                CommonEnums.eOperationMode.Marking => ProductionRole.Marking,
-                CommonEnums.eOperationMode.OpenShape
-                    or CommonEnums.eOperationMode.Loop
-                    or CommonEnums.eOperationMode.MicroJoint
-                    or CommonEnums.eOperationMode.CommonCutConsider
-                    or CommonEnums.eOperationMode.CommoncutIgnore => ProductionRole.Unspecified,
+                CommonEnums.EOperationMode.Cutting => ProductionRole.Cut,
+                CommonEnums.EOperationMode.Marking => ProductionRole.Marking,
+                CommonEnums.EOperationMode.OpenShape
+                    or CommonEnums.EOperationMode.Loop
+                    or CommonEnums.EOperationMode.MicroJoint
+                    or CommonEnums.EOperationMode.CommonCutConsider
+                    or CommonEnums.EOperationMode.CommoncutIgnore => ProductionRole.Unspecified,
                 _ => ProductionRole.Unspecified
             }
             : ProductionRole;
 
         public OperationInfo OperationMode
         {
-            get => mOperationMode ??= new OperationInfo(CommonEnums.eOperationMode.Cutting);
+            get => mOperationMode ??= new OperationInfo(CommonEnums.EOperationMode.Cutting);
             set
             {
                 mOperationMode = value;
@@ -154,7 +154,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             get => _RTreeNode; set => _RTreeNode = value;
         }
 
-        public CommonEnums.eShape ObjectTypePresentingFor
+        public CommonEnums.EShape ObjectTypePresentingFor
         {
             get => _objectTypePresentingFor; set => _objectTypePresentingFor = value;
         }
@@ -165,8 +165,8 @@ namespace SteelsCAM.CadCam.Shared.Core
         {
             mId = GenerateNewID();
             mFamilyId = GenerateNewID();
-            mShowNodePoint = ObjectType is not CommonEnums.eShape.CAMShape and not CommonEnums.eShape.ClosedShape;
-            OperationMode = new OperationInfo(CommonEnums.eOperationMode.Cutting);
+            mShowNodePoint = ObjectType is not CommonEnums.EShape.CAMShape and not CommonEnums.EShape.ClosedShape;
+            OperationMode = new OperationInfo(CommonEnums.EOperationMode.Cutting);
             _objectTypePresentingFor = ObjectType;
         }
 
@@ -174,7 +174,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         protected abstract IDrawObject CloneMembers();
 
-        public abstract CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus();
+        public abstract CommonEnums.EDrawObjectMouseDown GetMouseDownDrawingStatus();
 
         public abstract string GetInfoAsString();
 
@@ -213,7 +213,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public virtual PolyLineTool GetPolyLine()
         {
-            PolyLineTool polyLineTool = (PolyLineTool)ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(GetPolylinePoints(isAllPoints: false)));
+            PolyLineTool polyLineTool = (PolyLineTool)ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, new PolyLineParameter(GetPolylinePoints(isAllPoints: false)));
             polyLineTool.Id = Id;
             return polyLineTool;
         }
@@ -232,7 +232,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             return null;
         }
 
-        public abstract UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type);
+        public abstract UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type);
 
         public static string GenerateNewID(string prefix)
         {
@@ -284,20 +284,20 @@ namespace SteelsCAM.CadCam.Shared.Core
             {
                 switch (OperationMode.Mode)
                 {
-                    case CommonEnums.eOperationMode.Marking:
+                    case CommonEnums.EOperationMode.Marking:
                         DrawShapeDx(target, canvas, target.DisplayBrush.MarkingBrush, null, target.StrokeWidth);
                         break;
-                    case CommonEnums.eOperationMode.OpenShape:
+                    case CommonEnums.EOperationMode.OpenShape:
                         DrawShapeDx(target, canvas, target.DisplayBrush.OpenShapeBrush, null, target.StrokeWidth);
                         break;
-                    case CommonEnums.eOperationMode.Cutting:
-                    case CommonEnums.eOperationMode.Loop:
-                    case CommonEnums.eOperationMode.CommonCutConsider:
-                    case CommonEnums.eOperationMode.CommoncutIgnore:
+                    case CommonEnums.EOperationMode.Cutting:
+                    case CommonEnums.EOperationMode.Loop:
+                    case CommonEnums.EOperationMode.CommonCutConsider:
+                    case CommonEnums.EOperationMode.CommoncutIgnore:
                     default:
                         DrawShapeDx(target, canvas, target.DisplayBrush.DrawingBrush, null, target.StrokeWidth);
                         break;
-                    case CommonEnums.eOperationMode.MicroJoint:
+                    case CommonEnums.EOperationMode.MicroJoint:
                         break;
                 }
                 return;
@@ -482,7 +482,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             }
         }
 
-        public virtual CommonEnums.eDrawObjectMouseDown OnMouseDown(ICanvas canvas, UnitPoint point)
+        public virtual CommonEnums.EDrawObjectMouseDown OnMouseDown(ICanvas canvas, UnitPoint point)
         {
             ArgumentNullException.ThrowIfNull(canvas);
             CommonCanvas wPFCommonCanvas = (CommonCanvas)canvas;
@@ -719,7 +719,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             return list;
         }
 
-        public void SetOperationMode(CommonEnums.eOperationMode operationMode)
+        public void SetOperationMode(CommonEnums.EOperationMode operationMode)
         {
             OperationMode.Mode = operationMode;
             ShapeParam?.SetDirty(isDirty: true);
@@ -730,8 +730,8 @@ namespace SteelsCAM.CadCam.Shared.Core
             ProductionRole = role;
             SetOperationMode(role switch
             {
-                ProductionRole.Cut => CommonEnums.eOperationMode.Cutting,
-                ProductionRole.Marking => CommonEnums.eOperationMode.Marking,
+                ProductionRole.Cut => CommonEnums.EOperationMode.Cutting,
+                ProductionRole.Marking => CommonEnums.EOperationMode.Marking,
                 ProductionRole.Unspecified or ProductionRole.Auxiliary or ProductionRole.Excluded or _ => OperationMode.Mode
             });
         }

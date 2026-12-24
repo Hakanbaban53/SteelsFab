@@ -126,7 +126,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         [field: CompilerGenerated]
-        public CommonEnums.eRotationDirection ManualCuttingDirection
+        public CommonEnums.ERotationDirection ManualCuttingDirection
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

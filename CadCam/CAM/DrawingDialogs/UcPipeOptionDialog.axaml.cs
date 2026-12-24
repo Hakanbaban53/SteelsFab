@@ -427,7 +427,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
                 configuration.XAxisDirection = CommonEnums.AxisDirection.Negetive;
                 configuration.YAxisDirection = CommonEnums.AxisDirection.Positive;
             }
-            Configuration.CommitJobSettings(CommonEnums.eApplicationMode.PipeCam, configuration);
+            Configuration.CommitJobSettings(CommonEnums.EApplicationMode.PipeCam, configuration);
         }
 
         private void OnCancelClick(object sender, RoutedEventArgs e)

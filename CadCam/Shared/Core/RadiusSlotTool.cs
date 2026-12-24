@@ -16,7 +16,7 @@ namespace SteelsCAM.CadCam.Shared.Core
     {
         public override bool IsCloseShape => true;
 
-        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Oval;
+        public override CommonEnums.EShape ObjectType => CommonEnums.EShape.Oval;
 
         public override int MaxDrawingPoints => 2;
 
@@ -38,9 +38,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             return GetRadiusSlot(RadiusSlotParameter);
         }
 
-        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        public override CommonEnums.EDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            return PointToDraw == 0 ? CommonEnums.eDrawObjectMouseDown.Continue : CommonEnums.eDrawObjectMouseDown.DoneRepeatNew;
+            return PointToDraw == 0 ? CommonEnums.EDrawObjectMouseDown.Continue : CommonEnums.EDrawObjectMouseDown.DoneRepeatNew;
         }
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle? strokeStyle, float strokeWidth)
@@ -74,7 +74,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
             PointToEdit = -1;
-            foreach (LineTool item in RadiusSlotParameter.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Line).Cast<LineTool>())
+            foreach (LineTool item in RadiusSlotParameter.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line).Cast<LineTool>())
             {
                 int num = item.IsHitPoint(canvas, pointToCheck);
                 if (num > 0)
@@ -83,7 +83,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                     return PointToEdit;
                 }
             }
-            foreach (ArcTool item2 in RadiusSlotParameter.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Arc).Cast<ArcTool>())
+            foreach (ArcTool item2 in RadiusSlotParameter.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Arc).Cast<ArcTool>())
             {
                 int num2 = item2.IsHitPoint(canvas, pointToCheck);
                 if (num2 > 0)
@@ -138,7 +138,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             return [.. list_0];
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
         {
             UnitPoint[] points = RadiusSlotParameter.Points;
             double num = PointHelper.Distance(referencePoint, points[1]);

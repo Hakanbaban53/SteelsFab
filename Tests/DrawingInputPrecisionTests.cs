@@ -172,7 +172,7 @@ namespace SteelsCAM.Tests
                 CadCanvas canvas = new();
                 canvas.Initialize();
                 canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
-                canvas.SetDrawingShape(CommonEnums.eShape.Line);
+                canvas.SetDrawingShape(CommonEnums.EShape.Line);
                 UcDrawLineInputControl input = new();
                 DrawCommand command = new(input);
                 canvas.SetCommand(command);

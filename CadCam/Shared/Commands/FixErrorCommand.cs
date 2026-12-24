@@ -179,7 +179,7 @@ namespace SteelsCAM.CadCam.Shared.Commands
             }
 
             CurveParameter parameter = (CurveParameter)curve.CurveParam.CloneParameter();
-            if (parameter.Direction == CommonEnums.eArc3PDirection.kCW)
+            if (parameter.Direction == CommonEnums.EArc3PDirection.kCW)
             {
                 parameter.ChangeParameterOrder();
             }
@@ -210,14 +210,14 @@ namespace SteelsCAM.CadCam.Shared.Commands
             List<IDrawObject> preview = [.. plan.Changes.SelectMany(change => change.Replacement).Select(shape =>
             {
                 IDrawObject copy = shape.Clone();
-                copy.OperationMode.Mode = CommonEnums.eOperationMode.OpenShape;
+                copy.OperationMode.Mode = CommonEnums.EOperationMode.OpenShape;
                 return copy;
             })];
             model.AddObjects(model.TemporaryLayer, preview);
             CurrentCanvas.DoInvalidate();
             try
             {
-                string unit = CurrentCanvas.ConfigurationSettings.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH ? "in" : "mm";
+                string unit = CurrentCanvas.ConfigurationSettings.MeasurementUnit == CommonEnums.EMeasurementUnit.INCH ? "in" : "mm";
                 string text = string.Format(CultureInfo.CurrentCulture, LocalizedText.GetRequired("ContourRepair.Preview"),
                     plan.Changes.Length, plan.Changes.Count(change => change.Replacement.Length == 0),
                     plan.MaximumDisplacement, unit, plan.BeforeLength, plan.AfterLength);

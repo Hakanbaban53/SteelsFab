@@ -3,19 +3,20 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.Shared.ExceptionHandling
+namespace SteelsCAM.CadCam.Errors
 {
-    internal class CustomException : Exception
+    public class CustomException : Exception
     {
+        /// <summary>The shapes the error is about.</summary>
         [field: CompilerGenerated]
-        public List<IDrawObject>? Shapes
+        internal List<IDrawObject>? Shapes
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
         }
 
-        public CustomException(string string0, List<IDrawObject> list1)
+        internal CustomException(string string0, List<IDrawObject> list1)
             : base(string0)
         {
             Shapes = list1;

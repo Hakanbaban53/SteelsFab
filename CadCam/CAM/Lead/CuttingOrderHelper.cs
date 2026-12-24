@@ -2227,9 +2227,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             if (bool0)
             {
-                list0 = [.. list0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Loop)];
+                list0 = [.. list0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode != CommonEnums.EOperationMode.Loop)];
             }
-            if (list0.Count == 1 && list0[0].ObjectType == CommonEnums.eShape.Circle)
+            if (list0.Count == 1 && list0[0].ObjectType == CommonEnums.EShape.Circle)
             {
                 return list0;
             }
@@ -2250,19 +2250,19 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                     switch (item2)
                     {
-                        case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
+                        case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
                             if (ArcHelper.IsPointOnCurve(curve.CurveParam, item, 4.0))
                             {
                                 list_1.Add(item2);
                             }
                             break;
-                        case { ObjectType: CommonEnums.eShape.Line }:
+                        case { ObjectType: CommonEnums.EShape.Line }:
                             if (LineHelper.IsPointInLine(((LineTool)item2).LineParam, item, 4.0))
                             {
                                 list_1.Add(item2);
                             }
                             break;
-                        case CircleTool circle when circle.ObjectType == CommonEnums.eShape.Circle:
+                        case CircleTool circle when circle.ObjectType == CommonEnums.EShape.Circle:
                             {
                                 CircleParameter circleParam = circle.CircleParam;
                                 if (CircleHelper.IsPointInCircle(circleParam.CenterPoint, circleParam.Radius, item, 4.0))
@@ -2271,7 +2271,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 }
                                 break;
                             }
-                        case ArcTool arc when arc.ObjectType == CommonEnums.eShape.Arc:
+                        case ArcTool arc when arc.ObjectType == CommonEnums.EShape.Arc:
                             if (ArcHelper.IsPointOnArc(arc.ArcParam, item, 4.0))
                             {
                                 list_1.Add(item2);
@@ -2342,7 +2342,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             List<UnitPoint> list = [];
             switch (idrawObject_0)
             {
-                case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
+                case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
                     {
                         if (bool_0)
                         {
@@ -2380,7 +2380,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         list.Add(curveParam.EndPoint);
                         break;
                     }
-                case { ObjectType: CommonEnums.eShape.Line }:
+                case { ObjectType: CommonEnums.EShape.Line }:
                     list.Add(((LineTool)idrawObject_0).LineParam.StartPoint);
                     list.Add(((LineTool)idrawObject_0).LineParam.EndPoint);
                     break;
@@ -2401,11 +2401,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             Tuple<double, LineTool> tuple = Smethod49(leadLocationStrategy_0, boundingRect);
             double item = tuple.Item1;
             LineTool item2 = tuple.Item2;
-            if (idrawObject_0.ObjectType == CommonEnums.eShape.Line)
+            if (idrawObject_0.ObjectType == CommonEnums.EShape.Line)
             {
                 return LineHelper.FindApparentIntersectPoint((LineTool)idrawObject_0, item2, bool0: false, bool1: false);
             }
-            if (idrawObject_0.ObjectType == CommonEnums.eShape.Curve)
+            if (idrawObject_0.ObjectType == CommonEnums.EShape.Curve)
             {
                 CurveTool curveTool = (CurveTool)idrawObject_0;
                 UnitPoint startPoint = curveTool.CurveParam.StartPoint;
@@ -2453,7 +2453,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     ? startPoint
                     : endPoint.EqualsInPrecision(pointOnCurveAtAngle, double_) ? endPoint : pointOnCurveAtAngle;
             }
-            if (idrawObject_0.ObjectType == CommonEnums.eShape.Circle)
+            if (idrawObject_0.ObjectType == CommonEnums.EShape.Circle)
             {
                 CircleParameter circleParameter = (CircleParameter)idrawObject_0.ShapeParam;
                 return CircleHelper.PointOnCircleAtAngle(circleParameter.CenterPoint, circleParameter.Radius, item);
@@ -2467,7 +2467,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 if (bool_0)
                 {
-                    list_0 = [.. list_0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Loop)];
+                    list_0 = [.. list_0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode != CommonEnums.EOperationMode.Loop)];
                 }
                 List<UnitPoint> list = [];
                 List<Tuple<IDrawObject, List<UnitPoint>>> list2 = [];
@@ -2519,7 +2519,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             {
                                 continue;
                             }
-                            if (tuple3.Item1.ObjectType == CommonEnums.eShape.Line)
+                            if (tuple3.Item1.ObjectType == CommonEnums.EShape.Line)
                             {
                                 UnitPoint unitPoint = LineHelper.FindApparentIntersectPoint((LineTool)tuple3.Item1, item, bool0: false, bool1: false);
                                 if (unitPoint.IsEmpty || unitPoint == UnitPoint.Empty)
@@ -2532,7 +2532,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 }
                                 list5.Add(tuple3);
                             }
-                            else if (tuple3.Item1.ObjectType == CommonEnums.eShape.Curve)
+                            else if (tuple3.Item1.ObjectType == CommonEnums.EShape.Curve)
                             {
                                 UnitPoint unitPoint_1 = UnitPoint.Empty;
                                 UnitPoint unitPoint_2 = UnitPoint.Empty;
@@ -2852,27 +2852,27 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 IDrawObject drawObject2 = list0[previousIndex];
                 LineTool? lineTool = null;
                 LineTool? lineTool2 = null;
-                if (drawObject.ObjectType == CommonEnums.eShape.Line && drawObject2.ObjectType == CommonEnums.eShape.Line)
+                if (drawObject.ObjectType == CommonEnums.EShape.Line && drawObject2.ObjectType == CommonEnums.EShape.Line)
                 {
                     lineTool = drawObject as LineTool;
                     lineTool2 = drawObject2 as LineTool;
                 }
-                else if (drawObject.ObjectType == CommonEnums.eShape.Line && drawObject2.ObjectType == CommonEnums.eShape.Curve)
+                else if (drawObject.ObjectType == CommonEnums.EShape.Line && drawObject2.ObjectType == CommonEnums.EShape.Curve)
                 {
                     if (drawObject2.ShapeParam.IsGeneratedObject())
                     {
                         IDrawObject? drawObject3 = ShapeHelper.Smethod64(drawObject2, list0);
-                        if ((drawObject3 ?? throw new UnreachableException("drawObject3 has no value.")).ObjectType == CommonEnums.eShape.Line)
+                        if ((drawObject3 ?? throw new UnreachableException("drawObject3 has no value.")).ObjectType == CommonEnums.EShape.Line)
                         {
                             lineTool = drawObject as LineTool;
                             lineTool2 = drawObject3 as LineTool;
                         }
                     }
                 }
-                else if (drawObject.ObjectType == CommonEnums.eShape.Curve && drawObject2.ObjectType == CommonEnums.eShape.Line && drawObject.ShapeParam.IsGeneratedObject())
+                else if (drawObject.ObjectType == CommonEnums.EShape.Curve && drawObject2.ObjectType == CommonEnums.EShape.Line && drawObject.ShapeParam.IsGeneratedObject())
                 {
                     IDrawObject? drawObject4 = ShapeHelper.Smethod65(drawObject, list0);
-                    if ((drawObject4 ?? throw new UnreachableException("drawObject4 has no value.")).ObjectType == CommonEnums.eShape.Line)
+                    if ((drawObject4 ?? throw new UnreachableException("drawObject4 has no value.")).ObjectType == CommonEnums.EShape.Line)
                     {
                         lineTool = drawObject4 as LineTool;
                         lineTool2 = drawObject2 as LineTool;
@@ -2916,7 +2916,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             if (closeShapeTool0 != null && !list0.IsNullOrEmpty())
             {
-                if (!list0.Exists(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or CommonEnums.eShape.Curve))
+                if (!list0.Exists(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.EShape.Arc or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or CommonEnums.EShape.Curve))
                 {
                     return list0;
                 }
@@ -2927,11 +2927,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (drawObject != null && (!bool0 || !drawObject.ShapeParam.IsGeneratedObject()))
                     {
                         bool flag = false;
-                        if (drawObject.ObjectType == CommonEnums.eShape.Arc)
+                        if (drawObject.ObjectType == CommonEnums.EShape.Arc)
                         {
                             flag = ArcHelper.IsConvexArc((ArcTool)drawObject, closeShapeTool0);
                         }
-                        else if (drawObject.ObjectType == CommonEnums.eShape.Curve)
+                        else if (drawObject.ObjectType == CommonEnums.EShape.Curve)
                         {
                             flag = ArcHelper.IsConvexCurve((CurveTool)drawObject, closeShapeTool0);
                         }
@@ -2953,7 +2953,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return list0;
             }
-            if (!list0.Exists(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Line))
+            if (!list0.Exists(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line))
             {
                 return list0;
             }
@@ -2962,7 +2962,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             for (int num3 = 0; num3 < list0.Count; num3++)
             {
                 IDrawObject drawObject = list0[num3];
-                if (drawObject != null && drawObject.ObjectType == CommonEnums.eShape.Line && (!bool0 || !drawObject.ShapeParam.IsGeneratedObject()))
+                if (drawObject != null && drawObject.ObjectType == CommonEnums.EShape.Line && (!bool0 || !drawObject.ShapeParam.IsGeneratedObject()))
                 {
                     double length = ((LineParameter)drawObject.ShapeParam).Length;
                     if (length.GreaterThanInP4(num))

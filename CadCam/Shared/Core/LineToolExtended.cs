@@ -16,7 +16,7 @@ namespace SteelsCAM.CadCam.Shared.Core
     {
         public LineExtendedParameter LineExtendedParam => (LineExtendedParameter)ShapeParam;
 
-        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Line;
+        public override CommonEnums.EShape ObjectType => CommonEnums.EShape.Line;
 
         public override int MaxDrawingPoints => 2;
 
@@ -42,9 +42,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             return GetLine(LineExtendedParam);
         }
 
-        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        public override CommonEnums.EDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            return PointToDraw == 0 ? CommonEnums.eDrawObjectMouseDown.Continue : CommonEnums.eDrawObjectMouseDown.DoneRepeat;
+            return PointToDraw == 0 ? CommonEnums.EDrawObjectMouseDown.Continue : CommonEnums.EDrawObjectMouseDown.DoneRepeat;
         }
 
         public override RectangleF GetRectangle()
@@ -132,7 +132,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             return GetPolylinePoints(isAllPoints: false);
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
         {
             return LineHelper.LineMidpoint(LineExtendedParam.StartPoint, LineExtendedParam.EndPoint);
         }

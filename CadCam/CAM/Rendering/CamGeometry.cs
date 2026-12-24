@@ -189,7 +189,7 @@ namespace SteelsCAM.CadCam.CAM.Rendering
             Open = CreateGeometry(camShape.CAMShapeParam.OpenShapes, _retainFigures);
             markingPoints = CreateGeometry(
                 camShape.CAMShapeParam.MarkingShapes.Where(shape => shape.CloseShapeParam.DrawingObjects is [var marker]
-                    && marker.ObjectTypePresentingFor == CommonEnums.eShape.Point && marker.ObjectType == CommonEnums.eShape.Circle)
+                    && marker.ObjectTypePresentingFor == CommonEnums.EShape.Point && marker.ObjectType == CommonEnums.EShape.Circle)
                     .SelectMany(shape => shape.CloseShapeParam.DrawingObjects), _retainFigures);
             openPoints = CreateGeometry(
                 (OpenShapeHelper.GetOpenShapesForPointTool(camShape.CAMShapeParam.OpenShapes) ?? [])
@@ -507,7 +507,7 @@ namespace SteelsCAM.CadCam.CAM.Rendering
                 int num2 = num + 1;
                 int num3 = num - 1;
                 List<Point>? list2 = null;
-                if (pointsData.ObjectType == CommonEnums.eShape.Circle)
+                if (pointsData.ObjectType == CommonEnums.EShape.Circle)
                 {
                     int num4 = 1;
                     int num5 = pointsData.Points.Count / 1;
@@ -533,17 +533,17 @@ namespace SteelsCAM.CadCam.CAM.Rendering
                     }
                     continue;
                 }
-                bool flag = num3 > -1 && list_5[num3].ObjectType == CommonEnums.eShape.Point;
+                bool flag = num3 > -1 && list_5[num3].ObjectType == CommonEnums.EShape.Point;
                 list2 = [.. pointsData.Points.Select(ToContourPoint)];
                 if (num2 < list_4.Count)
                 {
-                    if (list_5[num2].ObjectType == CommonEnums.eShape.Point)
+                    if (list_5[num2].ObjectType == CommonEnums.EShape.Point)
                     {
                         list2.AddRange([.. list_4[num2].Points.Select(ToContourPoint)]);
                         list2.Add(ToContourPoint(list_5[num2].Points[0]));
                         num++;
                     }
-                    else if (list_5[num2].ObjectType is CommonEnums.eShape.Arc or CommonEnums.eShape.Curve)
+                    else if (list_5[num2].ObjectType is CommonEnums.EShape.Arc or CommonEnums.EShape.Curve)
                     {
                         list2.AddRange([.. list_4[num2].Points.Select(ToContourPoint)]);
                         List<Point> list4 = [.. list_5[num2].Points.Select(ToContourPoint)];
@@ -584,18 +584,18 @@ namespace SteelsCAM.CadCam.CAM.Rendering
                 Preview3DBevelHelper.PointsData pointsData2 = list_5[num];
                 int num2 = num + 1;
                 List<Point> list = [.. pointsData.Points.Select(ToContourPoint)];
-                if (pointsData.ObjectType == CommonEnums.eShape.Circle)
+                if (pointsData.ObjectType == CommonEnums.EShape.Circle)
                 {
                     list.Add(list[0]);
                 }
-                if (num2 < list_4.Count && list_5[num2].ObjectType == CommonEnums.eShape.Point)
+                if (num2 < list_4.Count && list_5[num2].ObjectType == CommonEnums.EShape.Point)
                 {
                     list.AddRange([.. from unitPoint_0 in list_4[num2].Points.Skip(1)
                                    select ToContourPoint(unitPoint_0)]);
                     list.Add(ToContourPoint(list_5[num2].Points[0]));
                     num++;
                 }
-                if (pointsData2.ObjectType == CommonEnums.eShape.Point)
+                if (pointsData2.ObjectType == CommonEnums.EShape.Point)
                 {
                     list.Add(ToContourPoint(pointsData2.Points[0]));
                 }
@@ -603,7 +603,7 @@ namespace SteelsCAM.CadCam.CAM.Rendering
                 {
                     List<UnitPoint> list2 = [.. pointsData2.Points];
                     list2.Reverse();
-                    if (pointsData2.ObjectType == CommonEnums.eShape.Circle)
+                    if (pointsData2.ObjectType == CommonEnums.EShape.Circle)
                     {
                         list2.Add(list2[0]);
                     }
@@ -697,8 +697,8 @@ namespace SteelsCAM.CadCam.CAM.Rendering
             UnitPoint p = HitUtil.LineEndpointFloating(unitPoint0, num2 + num + Math.PI, double_, bool0: false);
             UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint0, num2 - num + Math.PI, double_, bool0: false);
             return [
-                ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint0, p)),
-                ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint0, p2)),
+                ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint0, p)),
+                ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint0, p2)),
             ];
         }
 

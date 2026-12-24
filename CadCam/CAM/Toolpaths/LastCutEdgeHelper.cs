@@ -57,7 +57,7 @@ namespace SteelsCAM.CadCam.CAM.Toolpaths
 
         public static bool IsDrawingObjectEligible(IDrawObject idrawObject0)
         {
-            return idrawObject0 != null && idrawObject0.ObjectType is not CommonEnums.eShape.Circle and not CommonEnums.eShape.Ellipse && (idrawObject0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting || MicroJointHelper.IsMicroJointUsedForBevel(idrawObject0));
+            return idrawObject0 != null && idrawObject0.ObjectType is not CommonEnums.EShape.Circle and not CommonEnums.EShape.Ellipse && (idrawObject0.OperationMode.Mode == CommonEnums.EOperationMode.Cutting || MicroJointHelper.IsMicroJointUsedForBevel(idrawObject0));
         }
 
         public static bool ApplyMultipleLastCut(LeadPoint? leadPoint0, IDrawObject? idrawObject0, CloseShapeTool? closeShapeTool0, ref MultipleLastCutEdgeClickOrder multipleLastCutEdgeClickOrder0)
@@ -200,10 +200,10 @@ namespace SteelsCAM.CadCam.CAM.Toolpaths
             if (bool0)
             {
                 List<IDrawObject> list = [];
-                while (list0[num2].OperationMode.Mode != CommonEnums.eOperationMode.Cutting)
+                while (list0[num2].OperationMode.Mode != CommonEnums.EOperationMode.Cutting)
                 {
-                    CommonEnums.eOperationMode mode = list0[num2].OperationMode.Mode;
-                    if (mode == CommonEnums.eOperationMode.Loop)
+                    CommonEnums.EOperationMode mode = list0[num2].OperationMode.Mode;
+                    if (mode == CommonEnums.EOperationMode.Loop)
                     {
                         list.Add(list0[num2]);
                     }
@@ -290,13 +290,13 @@ namespace SteelsCAM.CadCam.CAM.Toolpaths
                         for (num = 0; num < list_3.Count; num++)
                         {
                             IDrawObject drawObject2 = list_3[num];
-                            if (drawObject2.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint)
+                            if (drawObject2.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint)
                             {
                                 list3.Add(drawObject2);
                                 for (int num2 = num + 1; num2 < list_3.Count; num2++)
                                 {
                                     IDrawObject drawObject3 = list_3[num2];
-                                    if (drawObject3.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint)
+                                    if (drawObject3.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint)
                                     {
                                         if (!ShapeHelper.IsObjectsConnected(drawObject2, drawObject3, bool0: false, bool1: true))
                                         {

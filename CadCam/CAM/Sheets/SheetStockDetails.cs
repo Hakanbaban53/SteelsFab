@@ -47,7 +47,7 @@ namespace SteelsCAM.CadCam.CAM.Sheets
         public int Quantity { get; set; }
 
         [ProtoMember(12)]
-        public CommonEnums.eMeasurementUnit MeasurementUnit { get; set; }
+        public CommonEnums.EMeasurementUnit MeasurementUnit { get; set; }
 
         [ProtoMember(13)]
         public string? SheetFilePath { get; set; }

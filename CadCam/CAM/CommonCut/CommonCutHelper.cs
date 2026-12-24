@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam.CAM.CommonCut
 
         public static bool HasCommonCut(IReadOnlyList<IDrawObject>? list0)
         {
-            return list0 != null && list0.Count != 0 && list0.Any(idrawObject_0 => idrawObject_0.OperationMode.Mode is CommonEnums.eOperationMode.CommonCutConsider or CommonEnums.eOperationMode.CommoncutIgnore);
+            return list0 != null && list0.Count != 0 && list0.Any(idrawObject_0 => idrawObject_0.OperationMode.Mode is CommonEnums.EOperationMode.CommonCutConsider or CommonEnums.EOperationMode.CommoncutIgnore);
         }
 
         public static bool GetTrimmedShapes(bool bool0, double double0, IList<IDrawObject> list0)
@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam.CAM.CommonCut
                     IDrawObject drawObject = bool0 ? list0.First() : list0.Last();
                     switch (drawObject)
                     {
-                        case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
+                        case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
                             {
                                 CurveTool curveTool = curve;
                                 double num3 = Math.Abs(Utils.CalculatePerimeter(curveTool));
@@ -64,7 +64,7 @@ namespace SteelsCAM.CadCam.CAM.CommonCut
                                 double0 = 0.0;
                                 break;
                             }
-                        case { ObjectType: CommonEnums.eShape.Line }:
+                        case { ObjectType: CommonEnums.EShape.Line }:
                             {
                                 LineTool lineTool = (LineTool)drawObject;
                                 double num = Utils.CalculatePerimeter(lineTool);

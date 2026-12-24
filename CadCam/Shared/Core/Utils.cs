@@ -288,13 +288,13 @@ namespace SteelsCAM.CadCam.Shared.Core
                 IDrawObject idrawObject_0 = shapes[i];
                 switch (idrawObject_0.OperationMode.Mode)
                 {
-                    case CommonEnums.eOperationMode.Loop:
+                    case CommonEnums.EOperationMode.Loop:
                         {
                             List<IDrawObject> list = [];
                             for (int j = i; j < shapes.Count; j++)
                             {
                                 IDrawObject drawObject = shapes[j];
-                                if (drawObject.OperationMode.Mode != CommonEnums.eOperationMode.Loop)
+                                if (drawObject.OperationMode.Mode != CommonEnums.EOperationMode.Loop)
                                 {
                                     break;
                                 }
@@ -312,14 +312,14 @@ namespace SteelsCAM.CadCam.Shared.Core
                             });
                             break;
                         }
-                    case CommonEnums.eOperationMode.MicroJoint:
-                    case CommonEnums.eOperationMode.CommoncutIgnore:
+                    case CommonEnums.EOperationMode.MicroJoint:
+                    case CommonEnums.EOperationMode.CommoncutIgnore:
                         double_0 -= CalculatePerimeter(idrawObject_0);
                         break;
-                    case CommonEnums.eOperationMode.Cutting:
-                    case CommonEnums.eOperationMode.Marking:
-                    case CommonEnums.eOperationMode.OpenShape:
-                    case CommonEnums.eOperationMode.CommonCutConsider:
+                    case CommonEnums.EOperationMode.Cutting:
+                    case CommonEnums.EOperationMode.Marking:
+                    case CommonEnums.EOperationMode.OpenShape:
+                    case CommonEnums.EOperationMode.CommonCutConsider:
                     default:
                         break;
                 }
@@ -471,7 +471,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 if (leadPoint_0 is OuterCloseShapeLeadPoint && camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().FamilyId == leadPoint_0.RequireOriginalDrawObject().FamilyId)
                 {
                     double double_0 = 0.0;
-                    leadPoint_0.DrawObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode is CommonEnums.eOperationMode.Cutting or CommonEnums.eOperationMode.Loop).ToList().ForEach(idrawObject_0 =>
+                    leadPoint_0.DrawObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode is CommonEnums.EOperationMode.Cutting or CommonEnums.EOperationMode.Loop).ToList().ForEach(idrawObject_0 =>
                     {
                         double_0 += CalculatePerimeter(idrawObject_0);
                     });
@@ -527,7 +527,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                         continue;
                     }
                     double double_1 = 0.0;
-                    list2.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode is CommonEnums.eOperationMode.Cutting or CommonEnums.eOperationMode.Loop).ToList().ForEach(idrawObject_0 =>
+                    list2.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode is CommonEnums.EOperationMode.Cutting or CommonEnums.EOperationMode.Loop).ToList().ForEach(idrawObject_0 =>
                     {
                         double_1 += CalculatePerimeter(idrawObject_0);
                     });
@@ -700,19 +700,19 @@ namespace SteelsCAM.CadCam.Shared.Core
                         }
                         break;
                     }
-                case CurveTool curve when curve.ObjectType == CommonEnums.eShape.Curve:
+                case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
                     {
                         CurveTool curveTool = curve;
                         num = Math.Abs(curveTool.CurveParam.SweepAngle) / 360.0 * 2.0 * Math.PI * curveTool.CurveParam.Radius;
                         break;
                     }
-                case { ObjectType: CommonEnums.eShape.Line }:
+                case { ObjectType: CommonEnums.EShape.Line }:
                     num = PointHelper.Distance(idrawObject0.ShapeParam.Points[0], idrawObject0.ShapeParam.Points[1]);
                     break;
-                case CircleTool circle when circle.ObjectType == CommonEnums.eShape.Circle:
+                case CircleTool circle when circle.ObjectType == CommonEnums.EShape.Circle:
                     num = Math.PI * 2.0 * circle.CircleParam.Radius;
                     break;
-                case ArcTool arc when arc.ObjectType == CommonEnums.eShape.Arc:
+                case ArcTool arc when arc.ObjectType == CommonEnums.EShape.Arc:
                     num = ArcHelper.GetArcLenght(arc.ArcParam);
                     break;
             }
@@ -723,7 +723,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             return num;
         }
 
-        public static double CalculatePerimeter(IReadOnlyList<IDrawObject> list0, CommonEnums.eOperationMode eOperationMode0)
+        public static double CalculatePerimeter(IReadOnlyList<IDrawObject> list0, CommonEnums.EOperationMode eOperationMode0)
         {
             double double_0 = 0.0;
             if (list0 != null && list0.Count != 0)
@@ -735,10 +735,10 @@ namespace SteelsCAM.CadCam.Shared.Core
                     {
                         continue;
                     }
-                    if (drawObject.OperationMode.Mode == CommonEnums.eOperationMode.Loop)
+                    if (drawObject.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                     {
                         List<IDrawObject> list = [];
-                        for (int j = i; j < list0.Count && list0[j].OperationMode.Mode == CommonEnums.eOperationMode.Loop; j++)
+                        for (int j = i; j < list0.Count && list0[j].OperationMode.Mode == CommonEnums.EOperationMode.Loop; j++)
                         {
                             list.Add(list0[j]);
                             i = j;
@@ -781,7 +781,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             return num;
         }
 
-        public static double CalculateCutEdgeCommonCutPerimeter(CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode0, CommonEnums.eOperationMode eOperationMode0, IReadOnlyList<IDrawObject> list0)
+        public static double CalculateCutEdgeCommonCutPerimeter(CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode0, CommonEnums.EOperationMode eOperationMode0, IReadOnlyList<IDrawObject> list0)
         {
             double num = 0.0;
             if (list0 != null && list0.Count != 0)

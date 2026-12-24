@@ -202,23 +202,23 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         private static bool Smethod16(IDrawObject idrawObject_0)
         {
-            return idrawObject_0.ObjectType == CommonEnums.eShape.Line && PointHelper.Distance(idrawObject_0.ShapeParam.Points[0], idrawObject_0.ShapeParam.Points[1]) == 0.0;
+            return idrawObject_0.ObjectType == CommonEnums.EShape.Line && PointHelper.Distance(idrawObject_0.ShapeParam.Points[0], idrawObject_0.ShapeParam.Points[1]) == 0.0;
         }
 
         private static List<IShapeParameter> GetLightWeightDrawingObjectsParameters(IDrawObject drawingObject)
         {
             IShapeParameter? lightweightParameter = drawingObject switch
             {
-                { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter curve } => LightCurveParameter.NewCurve(curve),
-                { ObjectType: CommonEnums.eShape.Arc3, ShapeParam: Arc3Parameter arc } => arc.GetLightCurveParameter(),
-                { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line } => LightLineParameter.NewLine(line),
-                { ObjectType: CommonEnums.eShape.Circle, ShapeParam: CircleParameter circle } => CircleParameter.NewCircle(circle),
-                { ObjectType: CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2, ShapeParam: ArcParameter arc } => arc.GetLightCurveParameter(),
+                { ObjectType: CommonEnums.EShape.Curve, ShapeParam: CurveParameter curve } => LightCurveParameter.NewCurve(curve),
+                { ObjectType: CommonEnums.EShape.Arc3, ShapeParam: Arc3Parameter arc } => arc.GetLightCurveParameter(),
+                { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter line } => LightLineParameter.NewLine(line),
+                { ObjectType: CommonEnums.EShape.Circle, ShapeParam: CircleParameter circle } => CircleParameter.NewCircle(circle),
+                { ObjectType: CommonEnums.EShape.Arc or CommonEnums.EShape.Arc2, ShapeParam: ArcParameter arc } => arc.GetLightCurveParameter(),
                 _ => null
             };
             if (lightweightParameter != null)
             {
-                lightweightParameter.OriginalDrawing = drawingObject.ObjectType == CommonEnums.eShape.Curve
+                lightweightParameter.OriginalDrawing = drawingObject.ObjectType == CommonEnums.EShape.Curve
                     ? drawingObject.ShapeParam.OriginalDrawing
                     : drawingObject;
                 return [lightweightParameter];

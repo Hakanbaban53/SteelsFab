@@ -456,15 +456,15 @@ namespace SteelsCAM.CadCam.CAM.Sheets
             _ = SaveSheet(sheetInfo_);
         }
 
-        public static double CalculateWeight(double double0, double double1, double double2, double double3, CommonEnums.eMeasurementUnit eMeasurementUnit0)
+        public static double CalculateWeight(double double0, double double1, double double2, double double3, CommonEnums.EMeasurementUnit eMeasurementUnit0)
         {
             return CalculateWeight(double0 * double1, double2, double3, eMeasurementUnit0);
         }
 
-        public static double CalculateWeight(double double0, double double1, double double2, CommonEnums.eMeasurementUnit eMeasurementUnit0)
+        public static double CalculateWeight(double double0, double double1, double double2, CommonEnums.EMeasurementUnit eMeasurementUnit0)
         {
             double num = double0 * double1 * double2;
-            return eMeasurementUnit0 == CommonEnums.eMeasurementUnit.MM ? num / 1000.0 / 1000.0 : num;
+            return eMeasurementUnit0 == CommonEnums.EMeasurementUnit.MM ? num / 1000.0 / 1000.0 : num;
         }
 
         public static void LoadSheetMarginsToCanvas(CamCanvas wpfcamCanvas0, SheetInfo sheetInfo0)

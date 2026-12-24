@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         internal bool IsLocked => FindGroup(70).Value is short flags && (flags & 4) != 0;
 
         public Layer(string string2, short short0, string string3)
-            : base(CommonEnums.eDXFSections.LAYER.ToString())
+            : base(CommonEnums.EDXFSections.LAYER.ToString())
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             AddReplace(70, (short)0);

@@ -19,7 +19,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public override bool IsCloseShape => false;
 
-        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.TextMark;
+        public override CommonEnums.EShape ObjectType => CommonEnums.EShape.TextMark;
 
         public override int MaxDrawingPoints => -1;
 
@@ -91,9 +91,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             return new TextMarkTool((TextMarkParameters)shapeParameter);
         }
 
-        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        public override CommonEnums.EDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            return CommonEnums.eDrawObjectMouseDown.Done;
+            return CommonEnums.EDrawObjectMouseDown.Done;
         }
 
         public override string GetInfoAsString()
@@ -166,7 +166,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 .SelectMany(shape => shape.GetPolylinePoints(isAllPoints) ?? [])];
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
         {
             if (TextMarkToolParam?.TextMarkCloseShapes.IsNullOrEmpty() != false)
             {

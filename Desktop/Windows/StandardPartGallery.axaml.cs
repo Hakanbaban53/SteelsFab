@@ -106,7 +106,7 @@ namespace SteelsCAM.Desktop
             }
 
             Configuration configuration = Configuration.GetConfiguration();
-            string units = configuration.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH ? "INCH" : "MM";
+            string units = configuration.MeasurementUnit == CommonEnums.EMeasurementUnit.INCH ? "INCH" : "MM";
             string directory = Path.Combine(StandardPartLibHelper.Stdpartpath, units);
             foreach (string file in StandardPartLibHelper.EnumeratePartFiles(directory).OrderBy(GetPartNumber))
             {
@@ -265,11 +265,11 @@ namespace SteelsCAM.Desktop
         private static CAMShapeTool ReadPartShape(string path)
         {
             List<IDrawObject> list = StaticCanvas.OpenFile(path);
-            _ = list.RemoveAll(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Insert or CommonEnums.eShape.Dimension);
+            _ = list.RemoveAll(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.EShape.MText or CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension);
             for (int num = 0; num < list.Count; num++)
             {
                 IDrawObject drawObject = list[num];
-                if (drawObject.ObjectType == CommonEnums.eShape.Rectangle)
+                if (drawObject.ObjectType == CommonEnums.EShape.Rectangle)
                 {
                     list[num] = drawObject.GetPolyLine();
                 }

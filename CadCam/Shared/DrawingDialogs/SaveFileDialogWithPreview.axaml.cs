@@ -38,7 +38,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
         public bool IsExecuteDefaultConfirmSave { get; set; } = true;
         internal bool SelectPathOnly { get; init; }
         public bool ExportEssiOnly { get; private set; }
-        public CommonEnums.eApplicationMode ApplicationMode { get; }
+        public CommonEnums.EApplicationMode ApplicationMode { get; }
         private Dictionary<CommonEnums.FileExtension, string> FileFilter { get; }
 
         public string FileName
@@ -59,11 +59,11 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
             }
         }
 
-        public SaveFileDialogWithPreview() : this(CommonEnums.eApplicationMode.CAD, CommonEnums.FileExtension.DXF)
+        public SaveFileDialogWithPreview() : this(CommonEnums.EApplicationMode.CAD, CommonEnums.FileExtension.DXF)
         {
         }
 
-        public SaveFileDialogWithPreview(CommonEnums.eApplicationMode eApplicationMode1, params CommonEnums.FileExtension[] fileExtension1)
+        public SaveFileDialogWithPreview(CommonEnums.EApplicationMode eApplicationMode1, params CommonEnums.FileExtension[] fileExtension1)
         {
             InitializeComponent();
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
@@ -442,11 +442,11 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
         private void Method5()
         {
             Configuration configuration = Configuration.GetConfiguration();
-            if (ApplicationMode == CommonEnums.eApplicationMode.CAD)
+            if (ApplicationMode == CommonEnums.EApplicationMode.CAD)
             {
                 initialDirectory = configuration.OpenFileDialogFolderPath;
             }
-            else if (ApplicationMode == CommonEnums.eApplicationMode.CAM)
+            else if (ApplicationMode == CommonEnums.EApplicationMode.CAM)
             {
                 initialDirectory = configuration.ExportDirectoryPath;
             }
@@ -456,7 +456,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
         public void SetInitialFilePostFix()
         {
             Configuration configuration = Configuration.GetConfiguration();
-            if ((ApplicationMode == CommonEnums.eApplicationMode.CAM || ApplicationMode == CommonEnums.eApplicationMode.PipeCam) && configuration != null && configuration.PdfExportSettings.IsAddNumberCounterForFileName && !configuration.PdfExportSettings.IsExcludeFirstFileFromCounting && !FileName.EndsWith(configuration.PdfExportSettings.FileCounterV7.ToString(CultureInfo.CurrentCulture), StringComparison.Ordinal))
+            if ((ApplicationMode == CommonEnums.EApplicationMode.CAM || ApplicationMode == CommonEnums.EApplicationMode.PipeCam) && configuration != null && configuration.PdfExportSettings.IsAddNumberCounterForFileName && !configuration.PdfExportSettings.IsExcludeFirstFileFromCounting && !FileName.EndsWith(configuration.PdfExportSettings.FileCounterV7.ToString(CultureInfo.CurrentCulture), StringComparison.Ordinal))
             {
                 FileName = $"{txtFileName.Text}{configuration.PdfExportSettings.FileCounterV7}";
             }

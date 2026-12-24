@@ -40,9 +40,9 @@ namespace SteelsCAM.Tests
             return AssertProgramsMatch("marking", canvas =>
             {
                 LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(40, 40), new UnitPoint(90, 40)));
-                line.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+                line.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                 CircleTool circle = CircleTool.GetCircle(new CircleParameter(new UnitPoint(95, 70), 8));
-                circle.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+                circle.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                 CAMShapeTool part = AddPart(canvas, [.. Rectangle(20, 20, 100, 70), line, circle]);
                 Assert.NotEmpty(part.CAMShapeParam.MarkingShapes);
                 return Task.CompletedTask;
@@ -125,7 +125,7 @@ namespace SteelsCAM.Tests
                     canvas.ConfigurationSettings.MicroJointLength = length;
                 }
                 Assert.Contains(part.CAMShapeParam.ClosedShapeOuterLayer?.CloseShapeParam.DrawingObjects ?? [],
-                    edge => edge.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint);
+                    edge => edge.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint);
                 return Task.CompletedTask;
             });
         }
@@ -135,7 +135,7 @@ namespace SteelsCAM.Tests
         {
             return AssertProgramsMatch("movedlead", AddSimplePart, async canvas =>
             {
-                canvas.CurrentShape = CommonEnums.eShape.LeadInLeadOut;
+                canvas.CurrentShape = CommonEnums.EShape.LeadInLeadOut;
                 canvas.PresentPartScope = form =>
                 {
                     // Stands in for the dialog's Apply button.
@@ -161,7 +161,7 @@ namespace SteelsCAM.Tests
                 return Task.CompletedTask;
             }, canvas =>
             {
-                canvas.CurrentShape = CommonEnums.eShape.LeadInLeadOut;
+                canvas.CurrentShape = CommonEnums.EShape.LeadInLeadOut;
                 DeleteLeadCommand command = new();
                 canvas.SetCommand(command);
                 int before = canvas.ToolPath.Count;

@@ -9,7 +9,7 @@ namespace SteelsCAM.CadCam.Shared.Core
     [TypeConverter(typeof(PropertyTypeConvertor))]
     internal partial class Arc3Parameter : IShapeParameter
     {
-        public CommonEnums.eArc3Type Arc3Type => mType;
+        public CommonEnums.EArc3Type Arc3Type => mType;
 
         public UnitPoint P1
         {
@@ -103,7 +103,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         }
 
         [LocalizedDisplayName("Direction")]
-        public CommonEnums.eArc3PDirection Direction
+        public CommonEnums.EArc3PDirection Direction
         {
             get => m_direction;
             set
@@ -131,7 +131,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         [LocalizedDisplayName("SweepAngle")]
         public double SweepAngle => GetSweep(StartAngle, EndAngle, Direction);
 
-        public Arc3Parameter(CommonEnums.eArc3Type type, UnitPoint centerPoint, double radius, double startAngle, double endAngle, CommonEnums.eArc3PDirection direction)
+        public Arc3Parameter(CommonEnums.EArc3Type type, UnitPoint centerPoint, double radius, double startAngle, double endAngle, CommonEnums.EArc3PDirection direction)
         {
             mType = type;
             mP1 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(startAngle), radius, bool0: false);
@@ -140,7 +140,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             UpdateArcFrom3Points();
         }
 
-        public Arc3Parameter(CommonEnums.eArc3Type type, UnitPoint p1, UnitPoint p2, UnitPoint p3)
+        public Arc3Parameter(CommonEnums.EArc3Type type, UnitPoint p1, UnitPoint p2, UnitPoint p3)
         {
             mType = type;
             mP1 = p1;
@@ -154,18 +154,18 @@ namespace SteelsCAM.CadCam.Shared.Core
         {
         }
 
-        public static double GetSweep(double start, double end, CommonEnums.eArc3PDirection direction)
+        public static double GetSweep(double start, double end, CommonEnums.EArc3PDirection direction)
         {
             double result = 360.0;
             if (start == end)
             {
                 return result;
             }
-            if (direction == CommonEnums.eArc3PDirection.kCCW)
+            if (direction == CommonEnums.EArc3PDirection.kCCW)
             {
                 result = (!(end >= start)) ? (360.0 - (start - end)) : (end - start);
             }
-            if (direction == CommonEnums.eArc3PDirection.kCW)
+            if (direction == CommonEnums.EArc3PDirection.kCW)
             {
                 result = (!(end >= start)) ? (0.0 - (start - end)) : (0.0 - (360.0 - (end - start)));
             }
@@ -217,7 +217,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public override void ChangeParameterOrder()
         {
-            Direction = (Direction != CommonEnums.eArc3PDirection.kCCW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
+            Direction = (Direction != CommonEnums.EArc3PDirection.kCCW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
         }
 
         public override void SetPoint(int pointToChange, UnitPoint point)
@@ -288,14 +288,14 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public bool IsArc2()
         {
-            return mType == CommonEnums.eArc3Type.kArc3P132;
+            return mType == CommonEnums.EArc3Type.kArc3P132;
         }
 
         public ArcParameter GetArcParameter()
         {
-            return Direction == CommonEnums.eArc3PDirection.kCCW
-                ? new ArcParameter(CenterPoint, Radius, P1, P3, CommonEnums.eArc3PDirection.kCCW)
-                : new ArcParameter(CenterPoint, Radius, P3, P1, CommonEnums.eArc3PDirection.kCCW);
+            return Direction == CommonEnums.EArc3PDirection.kCCW
+                ? new ArcParameter(CenterPoint, Radius, P1, P3, CommonEnums.EArc3PDirection.kCCW)
+                : new ArcParameter(CenterPoint, Radius, P3, P1, CommonEnums.EArc3PDirection.kCCW);
         }
 
         public CurveParameter GetCurveParameter()

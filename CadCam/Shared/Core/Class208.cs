@@ -377,47 +377,47 @@ internal class Class208
             ? 0.0
             : idrawObject_0.ObjectType switch
             {
-                CommonEnums.eShape.Curve => ((CurveParameter)idrawObject_0.ShapeParam).Radius,
-                CommonEnums.eShape.Arc3 => ((Arc3Parameter)idrawObject_0.ShapeParam).Radius,
-                CommonEnums.eShape.Circle => ((CircleParameter)idrawObject_0.ShapeParam).Radius,
-                CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 => ((ArcParameter)idrawObject_0.ShapeParam).Radius,
-                CommonEnums.eShape.Line
-                    or CommonEnums.eShape.Rectangle
-                    or CommonEnums.eShape.Ellipse
-                    or CommonEnums.eShape.PolyLine
-                    or CommonEnums.eShape.Polygon
-                    or CommonEnums.eShape.Text
-                    or CommonEnums.eShape.ClosedShape
-                    or CommonEnums.eShape.LeadInLeadOut
-                    or CommonEnums.eShape.CAMShape
-                    or CommonEnums.eShape.CuttingTool
-                    or CommonEnums.eShape.BezierCurve
-                    or CommonEnums.eShape.PolyBezierCurve
-                    or CommonEnums.eShape.Remnant
-                    or CommonEnums.eShape.Dimension
-                    or CommonEnums.eShape.Insert
-                    or CommonEnums.eShape.Spline
-                    or CommonEnums.eShape.MText
-                    or CommonEnums.eShape.RectangleUsingHeightWidth
-                    or CommonEnums.eShape.RectangleUsingStartPointEndPoint
-                    or CommonEnums.eShape.LineUsingInputDialog
-                    or CommonEnums.eShape.CircleUsingInputDialog
-                    or CommonEnums.eShape.PolygonUsingInputDialog
-                    or CommonEnums.eShape.EllipseUsingInputDialog
-                    or CommonEnums.eShape.ErrorTool
-                    or CommonEnums.eShape.Point
-                    or CommonEnums.eShape.Oval
-                    or CommonEnums.eShape.RadiusSlot
-                    or CommonEnums.eShape.CommonCutGuide
-                    or CommonEnums.eShape.CommonCutLeadGuide
-                    or CommonEnums.eShape.CommonCutLeadDirectionGuide
-                    or CommonEnums.eShape.JoinTool
-                    or CommonEnums.eShape.Square
-                    or CommonEnums.eShape.EquilateralTriangle
-                    or CommonEnums.eShape.Triangle
-                    or CommonEnums.eShape.IrregularShape
-                    or CommonEnums.eShape.Image
-                    or CommonEnums.eShape.TextMark => 0.0,
+                CommonEnums.EShape.Curve => ((CurveParameter)idrawObject_0.ShapeParam).Radius,
+                CommonEnums.EShape.Arc3 => ((Arc3Parameter)idrawObject_0.ShapeParam).Radius,
+                CommonEnums.EShape.Circle => ((CircleParameter)idrawObject_0.ShapeParam).Radius,
+                CommonEnums.EShape.Arc or CommonEnums.EShape.Arc2 => ((ArcParameter)idrawObject_0.ShapeParam).Radius,
+                CommonEnums.EShape.Line
+                    or CommonEnums.EShape.Rectangle
+                    or CommonEnums.EShape.Ellipse
+                    or CommonEnums.EShape.PolyLine
+                    or CommonEnums.EShape.Polygon
+                    or CommonEnums.EShape.Text
+                    or CommonEnums.EShape.ClosedShape
+                    or CommonEnums.EShape.LeadInLeadOut
+                    or CommonEnums.EShape.CAMShape
+                    or CommonEnums.EShape.CuttingTool
+                    or CommonEnums.EShape.BezierCurve
+                    or CommonEnums.EShape.PolyBezierCurve
+                    or CommonEnums.EShape.Remnant
+                    or CommonEnums.EShape.Dimension
+                    or CommonEnums.EShape.Insert
+                    or CommonEnums.EShape.Spline
+                    or CommonEnums.EShape.MText
+                    or CommonEnums.EShape.RectangleUsingHeightWidth
+                    or CommonEnums.EShape.RectangleUsingStartPointEndPoint
+                    or CommonEnums.EShape.LineUsingInputDialog
+                    or CommonEnums.EShape.CircleUsingInputDialog
+                    or CommonEnums.EShape.PolygonUsingInputDialog
+                    or CommonEnums.EShape.EllipseUsingInputDialog
+                    or CommonEnums.EShape.ErrorTool
+                    or CommonEnums.EShape.Point
+                    or CommonEnums.EShape.Oval
+                    or CommonEnums.EShape.RadiusSlot
+                    or CommonEnums.EShape.CommonCutGuide
+                    or CommonEnums.EShape.CommonCutLeadGuide
+                    or CommonEnums.EShape.CommonCutLeadDirectionGuide
+                    or CommonEnums.EShape.JoinTool
+                    or CommonEnums.EShape.Square
+                    or CommonEnums.EShape.EquilateralTriangle
+                    or CommonEnums.EShape.Triangle
+                    or CommonEnums.EShape.IrregularShape
+                    or CommonEnums.EShape.Image
+                    or CommonEnums.EShape.TextMark => 0.0,
                 _ => 0.0,
             };
     }

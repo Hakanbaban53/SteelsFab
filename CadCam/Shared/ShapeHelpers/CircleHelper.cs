@@ -221,7 +221,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             if (circleTool0 != null && !(circleTool0.CircleParam.Radius <= 0.0) && int0 != 0)
             {
                 List<IDrawObject> list = [];
-                CommonEnums.eArc3PDirection eArc3PDirection_ = (!bool0) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
+                CommonEnums.EArc3PDirection eArc3PDirection_ = (!bool0) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
                 int num = 360 / int0;
                 if (num <= 0)
                 {
@@ -233,7 +233,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                 for (int i = 0; i < int0; i++)
                 {
                     UnitPoint unitPoint = PointOnCircle(circleTool0.CircleParam.CenterPoint, circleTool0.CircleParam.Radius, ConversionHelper.DegressToRadians(double_));
-                    ArcParameter arcParameter = new(circleTool0.CircleParam.CenterPoint, circleTool0.CircleParam.Radius, a, unitPoint, CommonEnums.eArc3PDirection.kCCW)
+                    ArcParameter arcParameter = new(circleTool0.CircleParam.CenterPoint, circleTool0.CircleParam.Radius, a, unitPoint, CommonEnums.EArc3PDirection.kCCW)
                     {
                         Bevel = BevelShapeHelper.CloneBevelParameters(circleTool0.CircleParam.Bevel),
                         IsLastCut = circleTool0.CircleParam.IsLastCut,
@@ -257,7 +257,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             if (circleTool0 != null && !(circleTool0.CircleParam.Radius <= 0.0) && int0 != 0)
             {
                 List<IDrawObject> list = [];
-                CommonEnums.eArc3PDirection eArc3PDirection_ = (!bool0) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
+                CommonEnums.EArc3PDirection eArc3PDirection_ = (!bool0) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
                 int num = 360 / int0;
                 if (num <= 0)
                 {
@@ -269,7 +269,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                 for (int i = 0; i < int0; i++)
                 {
                     UnitPoint unitPoint = PointOnCircle(circleTool0.CircleParam.CenterPoint, circleTool0.CircleParam.Radius, ConversionHelper.DegressToRadians(num3));
-                    CurveParameter curveParameter = new(circleTool0.CircleParam.CenterPoint, circleTool0.CircleParam.Radius, startPoint, unitPoint, CommonEnums.eArc3PDirection.kCCW)
+                    CurveParameter curveParameter = new(circleTool0.CircleParam.CenterPoint, circleTool0.CircleParam.Radius, startPoint, unitPoint, CommonEnums.EArc3PDirection.kCCW)
                     {
                         IsGenerated = circleTool0.CircleParam.IsGenerated,
                         Bevel = BevelShapeHelper.CloneBevelParameters(circleTool0.CircleParam.Bevel),
@@ -294,7 +294,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             if (circleTool0 != null && !(circleTool0.CircleParam.Radius <= 0.0) && int0 != 0)
             {
                 List<IDrawObject> list = [];
-                CommonEnums.eArc3PDirection eArc3PDirection_ = (!bool0) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
+                CommonEnums.EArc3PDirection eArc3PDirection_ = (!bool0) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
                 int num = 360 / int0;
                 if (num <= 0)
                 {
@@ -306,7 +306,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                 for (int i = 0; i < int0; i++)
                 {
                     UnitPoint unitPoint = PointOnCircle(circleTool0.CircleParam.CenterPoint, circleTool0.CircleParam.Radius, ConversionHelper.DegressToRadians(num3));
-                    CurveParameter curveParameter = new(circleTool0.CircleParam.CenterPoint, circleTool0.CircleParam.Radius, startPoint, unitPoint, CommonEnums.eArc3PDirection.kCCW)
+                    CurveParameter curveParameter = new(circleTool0.CircleParam.CenterPoint, circleTool0.CircleParam.Radius, startPoint, unitPoint, CommonEnums.EArc3PDirection.kCCW)
                     {
                         IsGenerated = circleTool0.CircleParam.IsGenerated,
                         Bevel = BevelShapeHelper.CloneBevelParameters(circleTool0.CircleParam.Bevel),

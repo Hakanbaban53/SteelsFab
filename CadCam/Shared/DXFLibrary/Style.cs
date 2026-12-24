@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         private static readonly int[] SupportedGroupCodes = [2, 3, 4, 40, 41, 42, 50, 70, 71];
 
         public Style(string string2, bool bool0, double double0, double double1, double double2, bool bool1, bool bool2, string string3)
-            : base(CommonEnums.eDXFSections.STYLE.ToString())
+            : base(CommonEnums.EDXFSections.STYLE.ToString())
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             AddData(2, string2);

@@ -270,9 +270,9 @@ namespace SteelsCAM.CadCam.CAD.Commands
             }
         }
 
-        private static CommonEnums.eShape[] Method6()
+        private static CommonEnums.EShape[] Method6()
         {
-            List<CommonEnums.eShape> list = [CommonEnums.eShape.Dimension, CommonEnums.eShape.Image];
+            List<CommonEnums.EShape> list = [CommonEnums.EShape.Dimension, CommonEnums.EShape.Image];
             return [.. list];
         }
     }

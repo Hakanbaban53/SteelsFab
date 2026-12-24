@@ -95,40 +95,40 @@ namespace SteelsCAM.CadCam.Shared.Rendering
             OriginPointColor = ResolveInk(Colors.Red);
         }
 
-        internal Color ColorFromEnum(CommonEnums.eDrawingColorType type)
+        internal Color ColorFromEnum(CommonEnums.EDrawingColorType type)
         {
             return type switch
             {
-                CommonEnums.eDrawingColorType.BackgroundColor => BackgroundColor,
-                CommonEnums.eDrawingColorType.DrawingColor => DrawingColor,
-                CommonEnums.eDrawingColorType.SelectedObjectColor => SelectedObjectColor,
-                CommonEnums.eDrawingColorType.MarkingColor => MarkingColor,
-                CommonEnums.eDrawingColorType.OpenShapeColor => OpenShapeColor,
-                CommonEnums.eDrawingColorType.ToolPathColor => ToolPathColor,
-                CommonEnums.eDrawingColorType.RemnantColor => RemnantColor,
-                CommonEnums.eDrawingColorType.LeadInColor => LeadInColor,
-                CommonEnums.eDrawingColorType.LeadOutColor => LeadOutColor,
-                CommonEnums.eDrawingColorType.ShadowShape => ShadowShapeColor,
-                CommonEnums.eDrawingColorType.CommonCutColor => CommonCutColor,
-                CommonEnums.eDrawingColorType.OverlappingColor => Colors.Orange,
-                CommonEnums.eDrawingColorType.ErrorColor => Colors.Red,
-                CommonEnums.eDrawingColorType.PiercingHoleColor => PiercingHoleColor,
-                CommonEnums.eDrawingColorType.TopBevelColor => TopBevelColor,
-                CommonEnums.eDrawingColorType.BottomBevelColor => BottomBevelColor,
-                CommonEnums.eDrawingColorType.BevelPiercingHoleColor => BevelPiercingHoleColor,
-                CommonEnums.eDrawingColorType.InvalidRemnantColor => InvalidRemnantColor,
-                CommonEnums.eDrawingColorType.SnapPointColor => SnapPointColor,
-                CommonEnums.eDrawingColorType.TrackLineColor => TrackLineColor,
-                CommonEnums.eDrawingColorType.AcquiredSnapPointColor => AcquiredSnapPointColor,
-                CommonEnums.eDrawingColorType.GuideLineColor => GuideLineColor,
-                CommonEnums.eDrawingColorType.ZeroPiercingHoleColor => ZeroPiercingHoleColor,
-                CommonEnums.eDrawingColorType.CrossHairLinesColor => CrossHairLinesColor,
-                CommonEnums.eDrawingColorType.CutEdgeColor => CutEdgeColor,
-                CommonEnums.eDrawingColorType.NotCutEdgeColor => NotCutEdgeColor,
-                CommonEnums.eDrawingColorType.OriginPointColor => OriginPointColor,
-                CommonEnums.eDrawingColorType.DimensionColor or CommonEnums.eDrawingColorType.UsedSheetPortion
-                    or CommonEnums.eDrawingColorType.MicroJointShape or CommonEnums.eDrawingColorType.LastCutEdge
-                    or CommonEnums.eDrawingColorType.BevelSelectedObjectColor or _ => DrawingColor,
+                CommonEnums.EDrawingColorType.BackgroundColor => BackgroundColor,
+                CommonEnums.EDrawingColorType.DrawingColor => DrawingColor,
+                CommonEnums.EDrawingColorType.SelectedObjectColor => SelectedObjectColor,
+                CommonEnums.EDrawingColorType.MarkingColor => MarkingColor,
+                CommonEnums.EDrawingColorType.OpenShapeColor => OpenShapeColor,
+                CommonEnums.EDrawingColorType.ToolPathColor => ToolPathColor,
+                CommonEnums.EDrawingColorType.RemnantColor => RemnantColor,
+                CommonEnums.EDrawingColorType.LeadInColor => LeadInColor,
+                CommonEnums.EDrawingColorType.LeadOutColor => LeadOutColor,
+                CommonEnums.EDrawingColorType.ShadowShape => ShadowShapeColor,
+                CommonEnums.EDrawingColorType.CommonCutColor => CommonCutColor,
+                CommonEnums.EDrawingColorType.OverlappingColor => Colors.Orange,
+                CommonEnums.EDrawingColorType.ErrorColor => Colors.Red,
+                CommonEnums.EDrawingColorType.PiercingHoleColor => PiercingHoleColor,
+                CommonEnums.EDrawingColorType.TopBevelColor => TopBevelColor,
+                CommonEnums.EDrawingColorType.BottomBevelColor => BottomBevelColor,
+                CommonEnums.EDrawingColorType.BevelPiercingHoleColor => BevelPiercingHoleColor,
+                CommonEnums.EDrawingColorType.InvalidRemnantColor => InvalidRemnantColor,
+                CommonEnums.EDrawingColorType.SnapPointColor => SnapPointColor,
+                CommonEnums.EDrawingColorType.TrackLineColor => TrackLineColor,
+                CommonEnums.EDrawingColorType.AcquiredSnapPointColor => AcquiredSnapPointColor,
+                CommonEnums.EDrawingColorType.GuideLineColor => GuideLineColor,
+                CommonEnums.EDrawingColorType.ZeroPiercingHoleColor => ZeroPiercingHoleColor,
+                CommonEnums.EDrawingColorType.CrossHairLinesColor => CrossHairLinesColor,
+                CommonEnums.EDrawingColorType.CutEdgeColor => CutEdgeColor,
+                CommonEnums.EDrawingColorType.NotCutEdgeColor => NotCutEdgeColor,
+                CommonEnums.EDrawingColorType.OriginPointColor => OriginPointColor,
+                CommonEnums.EDrawingColorType.DimensionColor or CommonEnums.EDrawingColorType.UsedSheetPortion
+                    or CommonEnums.EDrawingColorType.MicroJointShape or CommonEnums.EDrawingColorType.LastCutEdge
+                    or CommonEnums.EDrawingColorType.BevelSelectedObjectColor or _ => DrawingColor,
             };
         }
 

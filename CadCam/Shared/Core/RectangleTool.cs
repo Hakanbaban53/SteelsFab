@@ -19,7 +19,7 @@ namespace SteelsCAM.CadCam.Shared.Core
     {
         public RectangleParameter RectangleParam => (RectangleParameter)ShapeParam;
 
-        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Rectangle;
+        public override CommonEnums.EShape ObjectType => CommonEnums.EShape.Rectangle;
 
         public override int MaxDrawingPoints => 2;
 
@@ -41,9 +41,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             return GetRectangle(RectangleParam);
         }
 
-        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        public override CommonEnums.EDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            return PointToDraw == 0 ? CommonEnums.eDrawObjectMouseDown.Continue : CommonEnums.eDrawObjectMouseDown.DoneRepeatNew;
+            return PointToDraw == 0 ? CommonEnums.EDrawObjectMouseDown.Continue : CommonEnums.EDrawObjectMouseDown.DoneRepeatNew;
         }
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle? strokeStyle, float strokeWidth)
@@ -189,10 +189,10 @@ namespace SteelsCAM.CadCam.Shared.Core
         public override IDrawObject? Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
         {
             RectangleParameter? rectangleParameter = OffsetHelper.OffsetRectangle(RectangleParam, offsetBy, isInsideOffset);
-            return rectangleParameter == null ? null : ShapeFactory.CreateShape(CommonEnums.eShape.Rectangle, rectangleParameter);
+            return rectangleParameter == null ? null : ShapeFactory.CreateShape(CommonEnums.EShape.Rectangle, rectangleParameter);
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
         {
             return GetPolyLine().GetNearestPointOnShape(referencePoint, type);
         }

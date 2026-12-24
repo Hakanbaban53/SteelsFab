@@ -379,7 +379,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             {
                 if (IsStartElement())
                 {
-                    if (IsSectionByNextLine(CommonEnums.eDXFSections.SECTION))
+                    if (IsSectionByNextLine(CommonEnums.EDXFSections.SECTION))
                     {
                         IncreaseCurrentLineNumberBy2();
                         switch (Section.ReadSection(this))
@@ -400,7 +400,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                                 break;
                         }
                     }
-                    else if (IsSectionByNextLine(CommonEnums.eDXFSections.EOF))
+                    else if (IsSectionByNextLine(CommonEnums.EDXFSections.EOF))
                     {
                         return true;
                     }
@@ -472,18 +472,18 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             return ReadCurrentLine() == "999";
         }
 
-        public bool IsSectionByNextLine(CommonEnums.eDXFSections eDXFSections0)
+        public bool IsSectionByNextLine(CommonEnums.EDXFSections eDXFSections0)
         {
             return ReadNextLine() == eDXFSections0.ToString();
         }
 
-        public bool IsSectionByCurrentLine(CommonEnums.eDXFSections eDXFSections0)
+        public bool IsSectionByCurrentLine(CommonEnums.EDXFSections eDXFSections0)
         {
             string text = eDXFSections0.ToString();
             return ReadCurrentLine().Length == text.Length && ReadCurrentLine() == text;
         }
 
-        public bool IsElementNumberOnCurrentLine(CommonEnums.eDXFSections eDXFSections0)
+        public bool IsElementNumberOnCurrentLine(CommonEnums.EDXFSections eDXFSections0)
         {
             string currentLineString = ReadCurrentLine();
             int num = (int)eDXFSections0;
@@ -492,12 +492,12 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
 
         public bool IsStartElement()
         {
-            return ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.STARTELEMENT0, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture);
+            return ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.STARTELEMENT0, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture);
         }
 
         public void ThrowExceptionIfEOFBeforeExpected()
         {
-            if (IsSectionByCurrentLine(CommonEnums.eDXFSections.EOF))
+            if (IsSectionByCurrentLine(CommonEnums.EDXFSections.EOF))
             {
                 throw new InvalidDataException("The DXF section ended before ENDSEC.");
             }

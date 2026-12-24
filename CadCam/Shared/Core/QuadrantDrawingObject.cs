@@ -24,7 +24,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         }
 
         [field: CompilerGenerated]
-        public CommonEnums.eShape ObjectType
+        public CommonEnums.EShape ObjectType
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

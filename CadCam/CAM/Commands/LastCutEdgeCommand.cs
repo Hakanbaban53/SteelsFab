@@ -154,7 +154,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 return false;
             }
             bool result = true;
-            List<IDrawObject> list = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint)];
+            List<IDrawObject> list = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint)];
             foreach (IDrawObject item in list)
             {
                 if (!(result = MicroJointHelper.IsMicroJointUsedForBevel(item)))
@@ -443,7 +443,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 for (int num6 = 0; num6 < closeShapeTool_.CloseShapeParam.DrawingObjects.Count; num6++)
                 {
                     IDrawObject drawObject2 = closeShapeTool_.CloseShapeParam.DrawingObjects[num6];
-                    if (drawObject2 != null && drawObject2.OperationMode.Mode == CommonEnums.eOperationMode.Cutting)
+                    if (drawObject2 != null && drawObject2.OperationMode.Mode == CommonEnums.EOperationMode.Cutting)
                     {
                         if (drawObject2.ShapeParam.Bevel == null)
                         {

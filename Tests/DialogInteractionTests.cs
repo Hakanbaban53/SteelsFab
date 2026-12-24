@@ -160,7 +160,7 @@ namespace SteelsCAM.Tests
 
                     Assert.True(document.Save(source, isBinary: binary));
 
-                    DXFImportExportExtended importer = new(CommonEnums.eMeasurementUnit.MM);
+                    DXFImportExportExtended importer = new(CommonEnums.EMeasurementUnit.MM);
                     List<IDrawObject> drawing = importer.Open(source);
                     JoinTool reference = AssertReference(drawing, new UnitPoint(0, 0));
                     reference.Move(new UnitPoint(8, 12));
@@ -252,7 +252,7 @@ namespace SteelsCAM.Tests
                     document.AddEntity(new netDxf.Entities.AlignedDimension(new Vector2(0, 4), new Vector2(3, 0), 1) { UserText = "REF" });
                     Assert.True(document.Save(source));
 
-                    DXFImportExportExtended importer = new(CommonEnums.eMeasurementUnit.MM);
+                    DXFImportExportExtended importer = new(CommonEnums.EMeasurementUnit.MM);
                     List<IDrawObject> drawing = importer.Open(source);
                     AssertDrawing(drawing);
                     Assert.True(new CCAImportExport().Save(drawing, native));
@@ -328,7 +328,7 @@ namespace SteelsCAM.Tests
                     "0\nSECTION\n2\nENTITIES\n" + Line("Pattern", 0, "") +
                     "0\nINSERT\n2\nOuter\n8\nPattern\n6\nDot\n0\nENDSEC\n0\nEOF\n");
 
-                DXFImportExportExtended importer = new(CommonEnums.eMeasurementUnit.MM);
+                DXFImportExportExtended importer = new(CommonEnums.EMeasurementUnit.MM);
                 List<IDrawObject> drawing = importer.Open(source);
                 Assert.True(new CCAImportExport().Save(drawing, native));
                 List<IDrawObject> reopened = StaticCanvas.OpenFile(native, TestContext.Current.CancellationToken);
@@ -412,7 +412,7 @@ namespace SteelsCAM.Tests
                     "0\nENDBLK\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n" +
                     Line("Red", 10) + Line("Unknown", 20) +
                     "0\nINSERT\n2\nOuter\n8\nRed\n62\n3\n0\nENDSEC\n0\nEOF\n");
-                DXFImportExportExtended importer = new(CommonEnums.eMeasurementUnit.MM);
+                DXFImportExportExtended importer = new(CommonEnums.EMeasurementUnit.MM);
                 List<IDrawObject> drawing = importer.Open(source);
                 AssertModes(drawing);
                 Assert.True(new CCAImportExport().Save(drawing, native));
@@ -455,10 +455,10 @@ namespace SteelsCAM.Tests
                 List<LineTool> lines = [.. drawing.ExpandInsertsForTransfer().OfType<LineTool>().OrderBy(line => line.LineParam.StartPoint.YWhole)];
                 Assert.Equal(
                 [
-                    CommonEnums.eOperationMode.Marking, CommonEnums.eOperationMode.Cutting,
-                    CommonEnums.eOperationMode.Marking, CommonEnums.eOperationMode.Cutting,
-                    CommonEnums.eOperationMode.OpenShape, CommonEnums.eOperationMode.Cutting,
-                    CommonEnums.eOperationMode.Cutting
+                    CommonEnums.EOperationMode.Marking, CommonEnums.EOperationMode.Cutting,
+                    CommonEnums.EOperationMode.Marking, CommonEnums.EOperationMode.Cutting,
+                    CommonEnums.EOperationMode.OpenShape, CommonEnums.EOperationMode.Cutting,
+                    CommonEnums.EOperationMode.Cutting
                 ], lines.Select(line => line.OperationMode.Mode));
                 Assert.Equal([new(1), new(7), new(1), new(3), new(4), new(7, 0x800080), new(1)],
                     lines.Select(line => line.DxfDisplayColor));
@@ -489,7 +489,7 @@ namespace SteelsCAM.Tests
                 Assert.True(new CCAImportExport().Save(drawing, native));
                 CheckSelectionAndTransfer(StaticCanvas.OpenFile(native, token));
                 string dxf = Path.Combine(directory.FullName, "saved.dxf");
-                Assert.True(new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM).Save(drawing, dxf));
+                Assert.True(new DXFImportExportExtended(CommonEnums.EMeasurementUnit.MM).Save(drawing, dxf));
                 DxfDocument independentlyRead = DxfDocument.Load(dxf);
                 Assert.True(independentlyRead.Layers["0"].IsLocked);
                 Assert.True(independentlyRead.Layers["Protected"].IsLocked);
@@ -557,7 +557,7 @@ namespace SteelsCAM.Tests
                 Assert.True(document.Save(source));
 
                 bool asked = false;
-                DXFImportExportExtended importer = new(CommonEnums.eMeasurementUnit.MM);
+                DXFImportExportExtended importer = new(CommonEnums.EMeasurementUnit.MM);
                 List<IDrawObject> drawing = importer.Open(source, reportInvalidFormat: false, (bounds, target) =>
                 {
                     asked = true;
@@ -746,8 +746,8 @@ namespace SteelsCAM.Tests
                 model.UndoRedoBuffer.Clear();
 
                 Assert.True(CadProductionRoles.Assign(model, [selected], ProductionRole.Marking, byLayer: true));
-                Assert.Equal(CommonEnums.eOperationMode.Marking, selected.OperationMode.Mode);
-                Assert.Equal(CommonEnums.eOperationMode.Marking, sameLayer.OperationMode.Mode);
+                Assert.Equal(CommonEnums.EOperationMode.Marking, selected.OperationMode.Mode);
+                Assert.Equal(CommonEnums.EOperationMode.Marking, sameLayer.OperationMode.Mode);
                 Assert.Equal(ProductionRole.Excluded, hidden.ProductionRole);
                 Assert.Equal(ProductionRole.Unspecified, other.ProductionRole);
 
@@ -758,7 +758,7 @@ namespace SteelsCAM.Tests
                 Assert.Equal(ProductionRole.Marking, sameLayer.ProductionRole);
                 Assert.True(model.DoUndo(canvas));
                 Assert.Equal(ProductionRole.Unspecified, selected.ProductionRole);
-                Assert.Equal(CommonEnums.eOperationMode.Cutting, sameLayer.OperationMode.Mode);
+                Assert.Equal(CommonEnums.EOperationMode.Cutting, sameLayer.OperationMode.Mode);
                 Assert.False(model.CanUndo());
                 Assert.True(model.DoRedo(canvas));
                 Assert.Equal(ProductionRole.Marking, sameLayer.ProductionRole);
@@ -948,7 +948,7 @@ namespace SteelsCAM.Tests
                 RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(15, 60), 100, 50));
                 LineTool edge = LineTool.GetLine(new LineParameter(rectangle.RectangleParam.Points[0], rectangle.RectangleParam.Points[1]));
                 LineTool mark = LineTool.GetLine(new LineParameter(new UnitPoint(32, 32), new UnitPoint(54, 32)));
-                mark.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+                mark.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                 canvas.DataModel.AddObjects(canvas.DataModel.ActiveLayer, [rectangle, edge, mark]);
                 if (selectedOnly)
                 {
@@ -1168,7 +1168,7 @@ namespace SteelsCAM.Tests
                     if (fixtureName == "layered.CCA")
                     {
                         Assert.Equal("fixture-mark", line.MarkingGroupId);
-                        Assert.Equal(CommonEnums.eOperationMode.Marking, line.OperationMode.Mode);
+                        Assert.Equal(CommonEnums.EOperationMode.Marking, line.OperationMode.Mode);
                     }
 
                     string originalId = line.Id;
@@ -1299,7 +1299,7 @@ namespace SteelsCAM.Tests
         {
             CancellationToken token = TestContext.Current.CancellationToken;
             string file = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "inch-placement.dxf");
-            List<IDrawObject> drawing = new DXFImportExportExtended(CommonEnums.eMeasurementUnit.MM)
+            List<IDrawObject> drawing = new DXFImportExportExtended(CommonEnums.EMeasurementUnit.MM)
             { CancellationToken_0 = token }.Open(file, reportInvalidFormat: false);
             List<IDrawObject> contours = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawing.ExpandInsertsForTransfer());
             PartTransferGeometry? validation = PartTransferGeometry.Check(contours);
@@ -1450,7 +1450,7 @@ namespace SteelsCAM.Tests
                         confirmations++;
                         return Task.FromResult(CommonEnums.MessageBoxResult.No);
                     };
-                    MirrorCadCommand command = new(CommonEnums.eFlipType.YFlip);
+                    MirrorCadCommand command = new(CommonEnums.EFlipType.YFlip);
                     UnitPoint start = new(150, 0);
                     canvas.SetCommand(command);
                     command.Execute();
@@ -1568,7 +1568,7 @@ namespace SteelsCAM.Tests
                     document.AddEntity(Line(marking, 30, 30, 60, 30));
                     Assert.True(document.Save(source));
 
-                    DXFImportExportExtended importer = new(CommonEnums.eMeasurementUnit.MM) { CancellationToken_0 = token };
+                    DXFImportExportExtended importer = new(CommonEnums.EMeasurementUnit.MM) { CancellationToken_0 = token };
                     int prompts = 0;
                     List<IDrawObject> drawing = importer.Open(source, reportInvalidFormat: true, (bounds, target) =>
                     {
@@ -1578,7 +1578,7 @@ namespace SteelsCAM.Tests
                         return DrawingUnits.Inches;
                     });
                     Assert.Equal(1, prompts);
-                    IDrawObject mark = Assert.Single(drawing, shape => shape.OperationMode.Mode == CommonEnums.eOperationMode.Marking);
+                    IDrawObject mark = Assert.Single(drawing, shape => shape.OperationMode.Mode == CommonEnums.EOperationMode.Marking);
                     CadCanvas canvas = new();
                     canvas.Initialize();
                     canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
@@ -1732,7 +1732,7 @@ namespace SteelsCAM.Tests
                 }
 
                 LineTool mark = MakeLine(32, 32, 54, 32);
-                mark.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+                mark.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                 LineTool reference = MakeLine(200, 100, 200, 0);
                 reference.AssignProductionRole(ProductionRole.Auxiliary);
                 model.AddObjects(layer, [.. contour, mark, reference]);
@@ -1786,7 +1786,7 @@ namespace SteelsCAM.Tests
                                 List<IDrawObject> reopened = StaticCanvas.OpenFile(path, token);
                                 Assert.NotNull(reopened);
                                 Assert.Equal(6, reopened.Count);
-                                _ = Assert.Single(reopened, shape => shape.OperationMode.Mode == CommonEnums.eOperationMode.Marking);
+                                _ = Assert.Single(reopened, shape => shape.OperationMode.Mode == CommonEnums.EOperationMode.Marking);
                                 CAMShapeTool part = StaticCanvas.GetCamShapeFromFile(path);
                                 Assert.NotNull(part.CAMShapeParam.RequireClosedShapeOuterLayer());
                                 Assert.Equal(600, part.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Sum(Utils.CalculatePerimeter), 8);
@@ -2727,11 +2727,11 @@ namespace SteelsCAM.Tests
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
             _ = await session.Dispatch(() =>
             {
-                CommonEnums.eApplicationMode originalMode = ApplicationInfo.ApplicationMode;
+                CommonEnums.EApplicationMode originalMode = ApplicationInfo.ApplicationMode;
                 DirectoryInfo output = Directory.CreateTempSubdirectory("steelscam-essi-");
                 try
                 {
-                    ApplicationInfo.ApplicationMode = CommonEnums.eApplicationMode.CAM;
+                    ApplicationInfo.ApplicationMode = CommonEnums.EApplicationMode.CAM;
                     CamCanvas canvas = new();
                     canvas.Initialize();
                     canvas.CurrentSheetReplicateCount = 1;
@@ -2739,14 +2739,14 @@ namespace SteelsCAM.Tests
                     UnitPoint start = new(-1, 5);
                     UnitPoint end = new(4, 10);
                     UnitPoint center = new(4, 5);
-                    ArcTool leadIn = ArcTool.GetArc(new ArcParameter(center, 5, start, end, CommonEnums.eArc3PDirection.kCW));
+                    ArcTool leadIn = ArcTool.GetArc(new ArcParameter(center, 5, start, end, CommonEnums.EArc3PDirection.kCW));
                     OuterCloseShapeLeadPoint lead = new()
                     {
                         OriginalDrawObject = contour,
                         DrawObjects = contour.CloseShapeParam.DrawingObjects,
                         LeadInObject = leadIn,
                         IsLeadInAsArcSelected = true,
-                        CuttingDirection = CommonEnums.eRotationDirection.CCW
+                        CuttingDirection = CommonEnums.ERotationDirection.CCW
                     };
                     canvas.ToolPath.Add(lead);
 
@@ -2898,7 +2898,7 @@ namespace SteelsCAM.Tests
                 CadCanvas canvas = new();
                 canvas.Initialize();
                 canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
-                canvas.SetDrawingShape(CommonEnums.eShape.RadiusSlot);
+                canvas.SetDrawingShape(CommonEnums.EShape.RadiusSlot);
                 DrawCommand command = new();
                 canvas.SetCommand(command);
                 command.Execute();
@@ -3440,7 +3440,7 @@ namespace SteelsCAM.Tests
                 canvas.DataModel.AddObjectToSelectedList(part);
                 canvas.DataModel.UndoRedoBuffer.Clear();
                 IDrawObject edge = Assert.Single(part.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
-                edge.OperationMode.Mode = CommonEnums.eOperationMode.CommonCutConsider;
+                edge.OperationMode.Mode = CommonEnums.EOperationMode.CommonCutConsider;
                 TaskCompletionSource<CommonEnums.MessageBoxResult> choice = new(TaskCreationOptions.RunContinuationsAsynchronously);
                 canvas.PresentCommandDialog = (_, _, buttons, _) =>
                 {
@@ -3458,7 +3458,7 @@ namespace SteelsCAM.Tests
 
                 bool accepted = answer == CommonEnums.MessageBoxResult.Yes;
                 Assert.Equal(accepted ? CommonConstants.DefaultCommonCutGroupId : 3, part.CommoncutGroupId);
-                Assert.Equal(accepted ? CommonEnums.eOperationMode.Cutting : CommonEnums.eOperationMode.CommonCutConsider, edge.OperationMode.Mode);
+                Assert.Equal(accepted ? CommonEnums.EOperationMode.Cutting : CommonEnums.EOperationMode.CommonCutConsider, edge.OperationMode.Mode);
                 Assert.Equal(accepted, canvas.DataModel.UndoRedoBuffer.CanUndo);
                 return true;
             }, CancellationToken.None);
@@ -3486,14 +3486,14 @@ namespace SteelsCAM.Tests
                     Assert.Same(target, candidate.DestinationCamShape);
                     Assert.NotNull(candidate.SelectedLine);
                     Assert.NotNull(candidate.DestinationLine);
-                    Assert.True(GuideTool.IsExistOnCanvas(canvas, CommonEnums.eShape.CommonCutGuide));
+                    Assert.True(GuideTool.IsExistOnCanvas(canvas, CommonEnums.EShape.CommonCutGuide));
 
                     candidate = CommonCutGuideHelper.GetCommonCutGuide(canvas, new UnitPoint(280, 250));
                     Assert.NotNull(candidate);
                     Assert.Null(candidate.SelectedLine);
                     Assert.Null(candidate.DestinationCamShape);
                     Assert.Null(candidate.DestinationLine);
-                    Assert.False(GuideTool.IsExistOnCanvas(canvas, CommonEnums.eShape.CommonCutGuide));
+                    Assert.False(GuideTool.IsExistOnCanvas(canvas, CommonEnums.EShape.CommonCutGuide));
                 }
                 finally
                 {
@@ -3547,7 +3547,7 @@ namespace SteelsCAM.Tests
                     edge.LineParam.StartPoint.X == bottomLeft.X && edge.LineParam.EndPoint.X == bottomLeft.X);
                 foreach (IDrawObject edge in edges.Where(edge => edge != leftEdge))
                 {
-                    edge.OperationMode.Mode = CommonEnums.eOperationMode.CommoncutIgnore;
+                    edge.OperationMode.Mode = CommonEnums.EOperationMode.CommoncutIgnore;
                 }
 
                 CommonCutLeadPatternSelectionCommand command = new();
@@ -3579,7 +3579,7 @@ namespace SteelsCAM.Tests
                     Assert.Equal(CommandEnums.CommandStatusExtended.Step2, command.CurrentCommandStatusExtended);
                     Assert.True(CommonCutLeadPatternSelectionHelper.IsPatternExist([part]));
                     GuideTool direction = Assert.Single(canvas.DataModel.InformerLayer.Objects.OfType<GuideTool>());
-                    Assert.Equal(CommonEnums.eShape.CommonCutLeadDirectionGuide, direction.ObjectType);
+                    Assert.Equal(CommonEnums.EShape.CommonCutLeadDirectionGuide, direction.ObjectType);
 
                     canvas.DataModel.AddObjectToSelectedList(part);
                     CommonCutLeadPatternRemoveCommand removal = new(bool4: false);
@@ -4657,7 +4657,7 @@ namespace SteelsCAM.Tests
                 CadCanvas canvas = new();
                 canvas.Initialize();
                 canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
-                IDrawObject source = ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(new UnitPoint(90, 50), 10));
+                IDrawObject source = ShapeFactory.CreateShape(CommonEnums.EShape.Circle, new CircleParameter(new UnitPoint(90, 50), 10));
                 canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, source);
                 canvas.DataModel.AddObjectToSelectedList(source);
                 CopyAsArrayByOptionCadCommand command = new();
@@ -4719,7 +4719,7 @@ namespace SteelsCAM.Tests
                 CadCanvas canvas = new();
                 canvas.Initialize();
                 canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
-                IDrawObject source = ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(new UnitPoint(20, 30), 5));
+                IDrawObject source = ShapeFactory.CreateShape(CommonEnums.EShape.Circle, new CircleParameter(new UnitPoint(20, 30), 5));
                 canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, source);
                 canvas.DataModel.UndoRedoBuffer.Clear();
                 canvas.DataModel.AddObjectToSelectedList(source);
@@ -4731,7 +4731,7 @@ namespace SteelsCAM.Tests
                     prompts++;
                     return completion.Task;
                 };
-                MirrorCadCommand command = new(CommonEnums.eFlipType.YFlip);
+                MirrorCadCommand command = new(CommonEnums.EFlipType.YFlip);
                 canvas.SetCommand(command);
                 command.Execute();
                 UnitPoint start = new(60, 10);
@@ -4778,7 +4778,7 @@ namespace SteelsCAM.Tests
                 CadCanvas canvas = new();
                 canvas.Initialize();
                 canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
-                IDrawObject source = ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(new UnitPoint(40, 50), 10));
+                IDrawObject source = ShapeFactory.CreateShape(CommonEnums.EShape.Circle, new CircleParameter(new UnitPoint(40, 50), 10));
                 canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, source);
                 canvas.DataModel.AddObjectToSelectedList(source);
                 ScaleInputParam saved = canvas.ConfigurationSettings.ScaleInput;

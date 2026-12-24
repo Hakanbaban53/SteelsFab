@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam.CAD.DrawingDialogs
         {
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "uccircleinputcontrol");
-            ShapeType = CommonEnums.eShape.Circle;
+            ShapeType = CommonEnums.EShape.Circle;
         }
 
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)

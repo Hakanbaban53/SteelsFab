@@ -261,7 +261,7 @@ namespace SteelsCAM.CadCam.CAD.Canvases
                 ? CommonEnums.SnapPointMode.NonCalculative
                 : CurrentCommand is SelectCommand && isSelected
                 ? CommonEnums.SnapPointMode.NonCalculative
-                : (CurrentCommand is DrawCommand || CurrentCommand is EditNodeCommand || CurrentCommand is EditDrawingNodesCommand) && isSelected && drawingObject.ObjectType == CommonEnums.eShape.Spline
+                : (CurrentCommand is DrawCommand || CurrentCommand is EditNodeCommand || CurrentCommand is EditDrawingNodesCommand) && isSelected && drawingObject.ObjectType == CommonEnums.EShape.Spline
                 ? CommonEnums.SnapPointMode.NonCalculative
                 : CommonEnums.SnapPointMode.Calculative;
         }
@@ -313,7 +313,7 @@ namespace SteelsCAM.CadCam.CAD.Canvases
 
         private bool Method_46()
         {
-            return CurrentCommand is EditNodeCommand or EditDrawingNodesCommand or DrawCommand && NewDrawingObject != null && NewDrawingObject.ObjectType is CommonEnums.eShape.Spline or CommonEnums.eShape.PolyLine;
+            return CurrentCommand is EditNodeCommand or EditDrawingNodesCommand or DrawCommand && NewDrawingObject != null && NewDrawingObject.ObjectType is CommonEnums.EShape.Spline or CommonEnums.EShape.PolyLine;
         }
 
         public void UpdateViewPort()

@@ -95,7 +95,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             list.Add(arrowLine2);
             list.Add(arrowLine3);
             list.Add(arrowLine4);
-            list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Text, textParameter));
+            list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Text, textParameter));
             list.Add(brokenConnectingLine);
             list.Add(brokenConnectingLine2);
             return list;

@@ -8,11 +8,11 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
 {
     internal partial class UcArcInputControl : UcDrawingPropertyInputControlBase
     {
-        public UcArcInputControl() : this(new ArcInputParameter(), CommonEnums.eShape.Arc)
+        public UcArcInputControl() : this(new ArcInputParameter(), CommonEnums.EShape.Arc)
         {
         }
 
-        public UcArcInputControl(ArcInputParameter drawingObjectParameter, CommonEnums.eShape shapeType)
+        public UcArcInputControl(ArcInputParameter drawingObjectParameter, CommonEnums.EShape shapeType)
             : base(drawingObjectParameter)
         {
             InitializeComponent();

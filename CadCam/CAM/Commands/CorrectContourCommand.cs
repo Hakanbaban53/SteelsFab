@@ -170,7 +170,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
             List<IDrawObject> list = [];
             foreach (IDrawObject idrawObject_0 in list_1)
             {
-                if (idrawObject_0.ObjectType == CommonEnums.eShape.PolyLine)
+                if (idrawObject_0.ObjectType == CommonEnums.EShape.PolyLine)
                 {
                     List<IDrawObject> list2 = [idrawObject_0];
                     List<IDrawObject> list3 = Smethod2(list2, CommonConstants.CamCorrectCountourTolerance, null, null);
@@ -204,7 +204,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 {
                     return false;
                 }
-                List<IDrawObject> list2 = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Text || idrawObject_0.ObjectType == CommonEnums.eShape.Insert || idrawObject_0.ObjectType == CommonEnums.eShape.Dimension || idrawObject_0.ObjectType == CommonEnums.eShape.MText || idrawObject_0.ObjectType == CommonEnums.eShape.ErrorTool || idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking || idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape)];
+                List<IDrawObject> list2 = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Text || idrawObject_0.ObjectType == CommonEnums.EShape.Insert || idrawObject_0.ObjectType == CommonEnums.EShape.Dimension || idrawObject_0.ObjectType == CommonEnums.EShape.MText || idrawObject_0.ObjectType == CommonEnums.EShape.ErrorTool || idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.Marking || idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)];
                 list2.ForEach(CurrentCanvas.DataModel.RemoveFromSelectedObjectList);
                 List<IDrawObject> list3 = Smethod2(list, Tolerance, list_0, CorrectContourTaskContext);
                 Method_1(list3);
@@ -250,7 +250,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private static List<IDrawObject> Smethod3(List<IDrawObject> list_1, double double_1, List<List<IDrawObject>>? list_2, NestingTaskContext? nestingTaskContext_1)
         {
-            list_1 = list_1.ExcludeDrawingObjects(CommonEnums.eShape.Text, CommonEnums.eShape.Insert, CommonEnums.eShape.Dimension, CommonEnums.eShape.MText, CommonEnums.eShape.ErrorTool);
+            list_1 = list_1.ExcludeDrawingObjects(CommonEnums.EShape.Text, CommonEnums.EShape.Insert, CommonEnums.EShape.Dimension, CommonEnums.EShape.MText, CommonEnums.EShape.ErrorTool);
             List<IDrawObject> list_3 = [];
             float float_0 = (float)double_1;
             double double_2 = 0.1 * CommonConstants.MMScan;
@@ -343,7 +343,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
                 if (list2.Count == 1)
                 {
                     IDrawObject drawObject3 = list2[0];
-                    if (drawObject3 is { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line } && line.Length - double_1 <= 0.0)
+                    if (drawObject3 is { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter line } && line.Length - double_1 <= 0.0)
                     {
                         continue;
                     }
@@ -422,7 +422,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
 
         private static bool IsPointOnContourSegment(IDrawObject shape, UnitPoint point, double tolerance)
         {
-            return (shape.ObjectType is CommonEnums.eShape.Line or CommonEnums.eShape.Curve or CommonEnums.eShape.Arc or CommonEnums.eShape.PolyLine) &&
+            return (shape.ObjectType is CommonEnums.EShape.Line or CommonEnums.EShape.Curve or CommonEnums.EShape.Arc or CommonEnums.EShape.PolyLine) &&
                 ShapeHelper.IsPointOnGeometry(shape, point, tolerance);
         }
 
@@ -450,9 +450,9 @@ namespace SteelsCAM.CadCam.CAM.Commands
             List<IDrawObject> list = list_1 ?? [.. CurrentCanvas.DataModel.DrawingObjects];
             if (list.Count != 0)
             {
-                List<IDrawObject> list2 = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.eShape.Text or CommonEnums.eShape.Insert or CommonEnums.eShape.Dimension or CommonEnums.eShape.ErrorTool or CommonEnums.eShape.MText)];
+                List<IDrawObject> list2 = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension or CommonEnums.EShape.ErrorTool or CommonEnums.EShape.MText)];
                 list2.ForEach(CurrentCanvas.DataModel.RemoveFromSelectedObjectList);
-                _ = list.RemoveAll(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.eShape.Text or CommonEnums.eShape.Insert or CommonEnums.eShape.Dimension or CommonEnums.eShape.MText or CommonEnums.eShape.ErrorTool);
+                _ = list.RemoveAll(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension or CommonEnums.EShape.MText or CommonEnums.EShape.ErrorTool);
                 List<List<IDrawObject>> list3 = Smethod11([.. list], CorrectContourTaskContext);
                 ContourCount = list3.Count;
                 NodesCount = Smethod12(list);
@@ -475,27 +475,27 @@ namespace SteelsCAM.CadCam.CAM.Commands
             {
                 switch (item)
                 {
-                    case SplineTool spline when spline.ObjectType == CommonEnums.eShape.Spline:
+                    case SplineTool spline when spline.ObjectType == CommonEnums.EShape.Spline:
                         num += spline.SplineParam.ControlPoints.Count;
                         break;
-                    case { ObjectType: CommonEnums.eShape.Line }:
-                    case { ObjectType: CommonEnums.eShape.Arc }:
-                    case { ObjectType: CommonEnums.eShape.Curve }:
+                    case { ObjectType: CommonEnums.EShape.Line }:
+                    case { ObjectType: CommonEnums.EShape.Arc }:
+                    case { ObjectType: CommonEnums.EShape.Curve }:
                         num++;
                         break;
-                    case { ObjectType: CommonEnums.eShape.Rectangle }:
+                    case { ObjectType: CommonEnums.EShape.Rectangle }:
                         num += 4;
                         break;
                     default:
                         num += item.ShapeParam.Points.Length - 1;
                         break;
-                    case PolyLineTool polyLine when polyLine.ObjectType == CommonEnums.eShape.PolyLine:
+                    case PolyLineTool polyLine when polyLine.ObjectType == CommonEnums.EShape.PolyLine:
                         num += polyLine.PolyLineParam.PolylinePoints.Count - 1;
                         break;
-                    case PolygonTool polygon when polygon.ObjectType == CommonEnums.eShape.Polygon:
+                    case PolygonTool polygon when polygon.ObjectType == CommonEnums.EShape.Polygon:
                         num += polygon.PolygonParam.Sides;
                         break;
-                    case { ObjectType: CommonEnums.eShape.Circle }:
+                    case { ObjectType: CommonEnums.EShape.Circle }:
                         break;
                 }
             }

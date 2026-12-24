@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             : base(newLeadPointInput0)
         {
             IsOuterLead = true;
-            OperationMode = CommonEnums.eOperationMode.OpenShape;
+            OperationMode = CommonEnums.EOperationMode.OpenShape;
             ArgumentNullException.ThrowIfNull(newLeadPointInput0);
             Method13(newLeadPointInput0.Configuration);
         }
@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             : base(updateLeadPointInput0)
         {
             IsOuterLead = true;
-            OperationMode = CommonEnums.eOperationMode.OpenShape;
+            OperationMode = CommonEnums.EOperationMode.OpenShape;
             ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
             Method13(updateLeadPointInput0.Configuration);
         }
@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             : base(updateLeadPointInput0, bool0)
         {
             IsOuterLead = true;
-            OperationMode = CommonEnums.eOperationMode.OpenShape;
+            OperationMode = CommonEnums.EOperationMode.OpenShape;
             ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
             Method13(updateLeadPointInput0.Configuration);
         }

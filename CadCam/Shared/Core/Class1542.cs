@@ -134,7 +134,7 @@ internal class Class1542
             {
                 int_0 = toolPath_0.Count;
             }
-            IEnumerable<Class1544> enumerable = sortedDictionary_0.SelectMany(keyValuePair_0 => keyValuePair_0.Value).ToList();
+            IEnumerable<Class1544> enumerable = [.. sortedDictionary_0.SelectMany(keyValuePair_0 => keyValuePair_0.Value)];
             foreach (Class1544 item in enumerable)
             {
                 if (item.Boolean_0 || item.Boolean_1)
@@ -364,25 +364,25 @@ internal class Class1542
         if (lineTool.LineParam.StartPoint.XWhole.EqualsInPrecision4(lineTool.LineParam.EndPoint.XWhole))
         {
             xWhole = LineHelper.LineMidpoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint).XWhole;
-            return Smethod4(xWhole, unitPoint_0, CommonEnums.eFlipType.XFlip);
+            return Smethod4(xWhole, unitPoint_0, CommonEnums.EFlipType.XFlip);
         }
         if (lineTool.LineParam.StartPoint.YWhole.EqualsInPrecision4(lineTool.LineParam.EndPoint.YWhole))
         {
             xWhole = LineHelper.LineMidpoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint).YWhole;
-            return Smethod4(xWhole, unitPoint_0, CommonEnums.eFlipType.YFlip);
+            return Smethod4(xWhole, unitPoint_0, CommonEnums.EFlipType.YFlip);
         }
         double num = LineHelper.LineAngle(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
         UnitPoint startPoint = lineTool.LineParam.StartPoint;
         lineTool.RotateShape(0.0 - num, startPoint);
         unitPoint_0 = PointHelper.GetRotatedPoint(unitPoint_0, startPoint, 0.0 - num);
         xWhole = LineHelper.LineMidpoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint).YWhole;
-        UnitPoint unitPoint_1 = Smethod4(xWhole, unitPoint_0, CommonEnums.eFlipType.YFlip);
+        UnitPoint unitPoint_1 = Smethod4(xWhole, unitPoint_0, CommonEnums.EFlipType.YFlip);
         return PointHelper.GetRotatedPoint(unitPoint_1, startPoint, num);
     }
 
-    private static UnitPoint Smethod4(double double_0, UnitPoint unitPoint_0, CommonEnums.eFlipType eFlipType_0)
+    private static UnitPoint Smethod4(double double_0, UnitPoint unitPoint_0, CommonEnums.EFlipType eFlipType_0)
     {
-        return PointHelper.GetRotatedPoint(unitPoint1: (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(unitPoint_0.X, double_0) : new UnitPoint(double_0, unitPoint_0.Y), unitPoint0: unitPoint_0, double0: 180.0);
+        return PointHelper.GetRotatedPoint(unitPoint1: (eFlipType_0 != CommonEnums.EFlipType.XFlip) ? new UnitPoint(unitPoint_0.X, double_0) : new UnitPoint(double_0, unitPoint_0.Y), unitPoint0: unitPoint_0, double0: 180.0);
     }
 
     private static void Smethod5(ref CloseShapeTool closeShapeTool_0, LineTool lineTool_0)
@@ -399,13 +399,13 @@ internal class Class1542
         if (lineTool.LineParam.StartPoint.XWhole.EqualsInPrecision4(lineTool.LineParam.EndPoint.XWhole))
         {
             xWhole = LineHelper.LineMidpoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint).XWhole;
-            Smethod7(xWhole, list_0, CommonEnums.eFlipType.XFlip);
+            Smethod7(xWhole, list_0, CommonEnums.EFlipType.XFlip);
             return;
         }
         if (lineTool.LineParam.StartPoint.YWhole.EqualsInPrecision4(lineTool.LineParam.EndPoint.YWhole))
         {
             xWhole = LineHelper.LineMidpoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint).YWhole;
-            Smethod7(xWhole, list_0, CommonEnums.eFlipType.YFlip);
+            Smethod7(xWhole, list_0, CommonEnums.EFlipType.YFlip);
             return;
         }
         double double_0 = LineHelper.LineAngle(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
@@ -416,14 +416,14 @@ internal class Class1542
             idrawObject_0.RotateShape(0.0 - double_0, unitPoint_0);
         });
         xWhole = LineHelper.LineMidpoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint).YWhole;
-        Smethod7(xWhole, list_0, CommonEnums.eFlipType.YFlip);
+        Smethod7(xWhole, list_0, CommonEnums.EFlipType.YFlip);
         list_0.ForEach(idrawObject_0 =>
         {
             idrawObject_0.RotateShape(double_0, unitPoint_0);
         });
     }
 
-    private static void Smethod7(double double_0, IEnumerable<IDrawObject> ienumerable_0, CommonEnums.eFlipType eFlipType_0)
+    private static void Smethod7(double double_0, IEnumerable<IDrawObject> ienumerable_0, CommonEnums.EFlipType eFlipType_0)
     {
         foreach (IDrawObject item in ienumerable_0)
         {
@@ -433,7 +433,7 @@ internal class Class1542
                 UnitPoint[] array = new UnitPoint[points.Length];
                 for (int i = 0; i < points.Length; i++)
                 {
-                    UnitPoint unitPoint = (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(points[i].X, double_0) : new UnitPoint(double_0, points[i].Y);
+                    UnitPoint unitPoint = (eFlipType_0 != CommonEnums.EFlipType.XFlip) ? new UnitPoint(points[i].X, double_0) : new UnitPoint(double_0, points[i].Y);
                     ref UnitPoint reference = ref array[points.Length - i - 1];
                     reference = PointHelper.GetRotatedPoint(points[i], unitPoint, 180.0);
                 }
@@ -445,7 +445,7 @@ internal class Class1542
                 UnitPoint[] array2 = new UnitPoint[points2.Length];
                 for (int j = 0; j < points2.Length; j++)
                 {
-                    UnitPoint unitPoint2 = (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(points2[j].X, double_0) : new UnitPoint(double_0, points2[j].Y);
+                    UnitPoint unitPoint2 = (eFlipType_0 != CommonEnums.EFlipType.XFlip) ? new UnitPoint(points2[j].X, double_0) : new UnitPoint(double_0, points2[j].Y);
                     ref UnitPoint reference2 = ref array2[j];
                     reference2 = PointHelper.GetRotatedPoint(points2[j], unitPoint2, 180.0);
                 }
@@ -587,8 +587,8 @@ internal class Class1542
         List<IDrawObject> drawingObjects = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
         List<IDrawObject> commonCutObjects = cAMShapeTool.CAMShapeParam.CommonCutObjects;
         List<CloseShapeTool> list2 = [.. cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects];
-        Dictionary<UnitPoint, IDrawObject> dictionary = Smethod14(drawingObjects, CommonEnums.eArc3PDirection.kCW).ToDictionary(Smethod13, idrawObject_0 => idrawObject_0);
-        Dictionary<UnitPoint, IDrawObject> dictionary2 = Smethod14(commonCutObjects, CommonEnums.eArc3PDirection.kCW).ToDictionary(Smethod13, idrawObject_0 => idrawObject_0);
+        Dictionary<UnitPoint, IDrawObject> dictionary = Smethod14(drawingObjects, CommonEnums.EArc3PDirection.kCW).ToDictionary(Smethod13, idrawObject_0 => idrawObject_0);
+        Dictionary<UnitPoint, IDrawObject> dictionary2 = Smethod14(commonCutObjects, CommonEnums.EArc3PDirection.kCW).ToDictionary(Smethod13, idrawObject_0 => idrawObject_0);
         List<CommonCutType> list3 = [.. commonCutPartInfo_0.RequireCommonCutTypes()];
         if (list3.Count > 0)
         {
@@ -620,7 +620,7 @@ internal class Class1542
         List<List<IDrawObject>> list4 = [.. list3.Select(commonCutType_0 =>
         {
             List<IDrawObject> drawingObjects2 = commonCutType_0.RequireModifiedShape().CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
-            return Smethod14(drawingObjects2, CommonEnums.eArc3PDirection.kCW);
+            return Smethod14(drawingObjects2, CommonEnums.EArc3PDirection.kCW);
         })];
         for (int num = 0; num < list3.Count; num++)
         {
@@ -667,12 +667,12 @@ internal class Class1542
             list9.AddRange(commonCutType.RequireModifiedShape().CAMShapeParam.OpenShapes);
             list6.ForEach(idrawObject_0 =>
             {
-                idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.OpenShape;
+                idrawObject_0.OperationMode.Mode = CommonEnums.EOperationMode.OpenShape;
             });
             List<CloseShapeTool> openShapes = OpenShapeHelper.GetOpenShapes(list6);
             openShapes.ForEach(closeShapeTool =>
             {
-                closeShapeTool.OperationMode.Mode = CommonEnums.eOperationMode.OpenShape;
+                closeShapeTool.OperationMode.Mode = CommonEnums.EOperationMode.OpenShape;
             });
             CloseShapeTool closeShapeTool_ = openShapes.First();
             list.Add(new Class1548(closeShapeTool_, list7, list8, list9));
@@ -733,7 +733,7 @@ internal class Class1542
             : idrawObject_0 is ArcTool arc ? arc.ArcParam.ArcCenter : idrawObject_0.GetCenterPoint();
     }
 
-    private static List<IDrawObject> Smethod14(List<IDrawObject> list_0, CommonEnums.eArc3PDirection eArc3PDirection_0)
+    private static List<IDrawObject> Smethod14(List<IDrawObject> list_0, CommonEnums.EArc3PDirection eArc3PDirection_0)
     {
         List<IDrawObject> list_1 = ShapeHelper.ArrangeShapesInContinuousOrder(list_0, eArc3PDirection_0);
         return ShapeHelper.ConvertCurveToArc(list_1);
@@ -1127,13 +1127,13 @@ internal class Class1542
         if (lineTool_0.LineParam.StartPoint.XWhole.EqualsInPrecision4(lineTool_0.LineParam.EndPoint.XWhole))
         {
             xWhole = LineHelper.LineMidpoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint).XWhole;
-            unitPoint_0 = Smethod25(xWhole, unitPoint_0, CommonEnums.eFlipType.XFlip);
+            unitPoint_0 = Smethod25(xWhole, unitPoint_0, CommonEnums.EFlipType.XFlip);
             return;
         }
         if (lineTool_0.LineParam.StartPoint.YWhole.EqualsInPrecision4(lineTool_0.LineParam.EndPoint.YWhole))
         {
             xWhole = LineHelper.LineMidpoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint).YWhole;
-            unitPoint_0 = Smethod25(xWhole, unitPoint_0, CommonEnums.eFlipType.YFlip);
+            unitPoint_0 = Smethod25(xWhole, unitPoint_0, CommonEnums.EFlipType.YFlip);
             return;
         }
         double num = LineHelper.LineAngle(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint);
@@ -1141,13 +1141,13 @@ internal class Class1542
         lineTool_0.RotateShape(0.0 - num, startPoint);
         unitPoint_0 = PointHelper.GetRotatedPoint(unitPoint_0, startPoint, 0.0 - num);
         xWhole = LineHelper.LineMidpoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint).YWhole;
-        unitPoint_0 = Smethod25(xWhole, unitPoint_0, CommonEnums.eFlipType.YFlip);
+        unitPoint_0 = Smethod25(xWhole, unitPoint_0, CommonEnums.EFlipType.YFlip);
         unitPoint_0 = PointHelper.GetRotatedPoint(unitPoint_0, startPoint, num);
     }
 
-    private static UnitPoint Smethod25(double double_0, UnitPoint unitPoint_0, CommonEnums.eFlipType eFlipType_0)
+    private static UnitPoint Smethod25(double double_0, UnitPoint unitPoint_0, CommonEnums.EFlipType eFlipType_0)
     {
-        return PointHelper.GetRotatedPoint(unitPoint1: (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(unitPoint_0.X, double_0) : new UnitPoint(double_0, unitPoint_0.Y), unitPoint0: unitPoint_0, double0: 180.0);
+        return PointHelper.GetRotatedPoint(unitPoint1: (eFlipType_0 != CommonEnums.EFlipType.XFlip) ? new UnitPoint(unitPoint_0.X, double_0) : new UnitPoint(double_0, unitPoint_0.Y), unitPoint0: unitPoint_0, double0: 180.0);
     }
 
     private static CloseShapeTool? Smethod26(CloseShapeTool closeShapeTool_0, List<CloseShapeTool> list_0)

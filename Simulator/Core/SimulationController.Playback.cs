@@ -38,7 +38,7 @@ namespace SteelsCAM.Simulator
         private const int TraceBlockSize = 32;
         private int finishedContourCount;
 
-        private readonly record struct TraceMesh(SceneMesh Mesh, CommonEnums.eOperationMode? Operation, bool RetainBuffer = false);
+        private readonly record struct TraceMesh(SceneMesh Mesh, CommonEnums.EOperationMode? Operation, bool RetainBuffer = false);
 
         private void SynchronizeAudio()
         {
@@ -200,7 +200,7 @@ namespace SteelsCAM.Simulator
             piercings = new SceneMesh[motions.Length];
             for (int contour = 0; contour < motions.Length; contour++)
             {
-                if (document.Operations[contour] != CommonEnums.eOperationMode.Marking)
+                if (document.Operations[contour] != CommonEnums.EOperationMode.Marking)
                 {
                     piercings[contour] = SimulationTrace.BuildPiercingMesh(document.Entry(contour), SheetOrigin,
                         TraceHeight, UnitScale, double_25, double_26);
@@ -218,10 +218,10 @@ namespace SteelsCAM.Simulator
         private TraceMesh[] BuildTraceRange(int contour, int start, int count, bool retainBuffer = false)
         {
             List<TraceMesh> group = [];
-            IEnumerable<IGrouping<CommonEnums.eOperationMode, int>> pathsByMode = Enumerable.Range(start, count)
-                .Where(segment => document.Motions[contour][segment].Operation != CommonEnums.eOperationMode.CommoncutIgnore)
+            IEnumerable<IGrouping<CommonEnums.EOperationMode, int>> pathsByMode = Enumerable.Range(start, count)
+                .Where(segment => document.Motions[contour][segment].Operation != CommonEnums.EOperationMode.CommoncutIgnore)
                 .GroupBy(segment => document.Motions[contour][segment].Operation);
-            foreach (IGrouping<CommonEnums.eOperationMode, int> paths in pathsByMode)
+            foreach (IGrouping<CommonEnums.EOperationMode, int> paths in pathsByMode)
             {
                 SceneMesh mesh = BuildTraceMesh(paths.Select(segment => tracePoints[contour][segment]));
                 if (mesh.Vertices.Length > 0)
@@ -407,7 +407,7 @@ namespace SteelsCAM.Simulator
                 activePath = torchPaths[step.Contour][step.Segment] ??= CreateTorchPath(points, step.From, step.To);
             }
 
-            if (motion.Operation != CommonEnums.eOperationMode.CommoncutIgnore)
+            if (motion.Operation != CommonEnums.EOperationMode.CommoncutIgnore)
             {
                 activeTraceOperation = motion.Operation;
             }

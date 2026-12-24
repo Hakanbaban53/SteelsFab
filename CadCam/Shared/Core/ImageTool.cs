@@ -24,7 +24,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         public override bool IsCloseShape => true;
 
-        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Image;
+        public override CommonEnums.EShape ObjectType => CommonEnums.EShape.Image;
 
         public override int MaxDrawingPoints => 4;
 
@@ -70,9 +70,9 @@ namespace SteelsCAM.CadCam.Shared.Core
             return new ImageTool((ImageParameter)ImageParameter.CloneParameter());
         }
 
-        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        public override CommonEnums.EDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            return CommonEnums.eDrawObjectMouseDown.Done;
+            return CommonEnums.EDrawObjectMouseDown.Done;
         }
 
         public override void DrawDx(CanvasRenderTarget target, ICanvas canvas)
@@ -149,7 +149,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             return ImageParameter?.Points ?? [];
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
         {
             List<UnitPoint> points = [.. GetPolylinePoints(isAllPoints: false)];
             return points.Count == 0 ? UnitPoint.Empty : PointHelper.GetNearestPoint(referencePoint, points);

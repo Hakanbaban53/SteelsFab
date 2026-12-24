@@ -244,8 +244,8 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 }
                 CommandParam.NewLines =
                 [
-                    (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter((!flag) ? lineParameter.EndPoint : lineParameter.StartPoint, unitPoint5)),
-                    (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter((!flag2) ? lineParameter2.StartPoint : lineParameter2.EndPoint, unitPoint5)),
+                    (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter((!flag) ? lineParameter.EndPoint : lineParameter.StartPoint, unitPoint5)),
+                    (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter((!flag2) ? lineParameter2.StartPoint : lineParameter2.EndPoint, unitPoint5)),
                 ];
                 firstLine.StartPoint = lineParameter.StartPoint;
                 firstLine.EndPoint = lineParameter.EndPoint;

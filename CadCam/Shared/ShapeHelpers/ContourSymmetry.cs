@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             closeShapeTool.UpdateMeasurementsAndLocation();
             CloseShapeTool closeShapeTool2 = (CloseShapeTool)closeShapeTool.Clone();
             List<IDrawObject> list = [closeShapeTool2];
-            CanvasCommandHelper.FlipSelectedCAMShapes(list, CommonEnums.eFlipType.YFlip);
+            CanvasCommandHelper.FlipSelectedCAMShapes(list, CommonEnums.EFlipType.YFlip);
             List<IDrawObject> list_ = closeShapeTool2.CloseShapeParam.DrawingObjects;
             ReverseLineParameters(list_);
             list_.Reverse();
@@ -115,7 +115,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             closeShapeTool.UpdateMeasurementsAndLocation();
             CloseShapeTool closeShapeTool2 = (CloseShapeTool)closeShapeTool.Clone();
             List<IDrawObject> list = [closeShapeTool2];
-            CanvasCommandHelper.FlipSelectedCAMShapes(list, CommonEnums.eFlipType.XFlip);
+            CanvasCommandHelper.FlipSelectedCAMShapes(list, CommonEnums.EFlipType.XFlip);
             List<IDrawObject> list_ = closeShapeTool2.CloseShapeParam.DrawingObjects;
             ReverseLineParameters(list_);
             list_.Reverse();

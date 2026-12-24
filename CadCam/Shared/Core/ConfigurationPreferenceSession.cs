@@ -10,9 +10,9 @@ namespace SteelsCAM.CadCam.Shared.Core
 {
     internal sealed partial class Configuration
     {
-        internal static void CommitJobSettings(CommonEnums.eApplicationMode mode, Configuration draft)
+        internal static void CommitJobSettings(CommonEnums.EApplicationMode mode, Configuration draft)
         {
-            bool pipe = mode == CommonEnums.eApplicationMode.PipeCam;
+            bool pipe = mode == CommonEnums.EApplicationMode.PipeCam;
             if (!(draft.mSheetWidth > 0 && draft.mSheetWidth < double.PositiveInfinity &&
                   draft.mSheetHeight > 0 && draft.mSheetHeight < double.PositiveInfinity) ||
                 (pipe && !(draft.PipeDiameter > 0 && draft.PipeDiameter < double.PositiveInfinity)))
@@ -57,7 +57,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             draft.ActivateMeasurementContext();
         }
 
-        public static bool TryCommitJobSettings(CommonEnums.eApplicationMode mode, Configuration draft)
+        public static bool TryCommitJobSettings(CommonEnums.EApplicationMode mode, Configuration draft)
         {
             return TryCommitSettings(() => CommitJobSettings(mode, draft));
         }
@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             catch (Exception error) when (IsSettingsStorageException(error) || error is ArgumentException)
             {
                 ExceptionHelper.LogError(error);
-                string message = GetConfiguration().CurrentLanguage == CommonEnums.eLanguare.Turkey
+                string message = GetConfiguration().CurrentLanguage == CommonEnums.ELanguare.Turkey
                     ? "Ayarlar kaydedilemedi. Girilen değerleri ve profil dosyasına erişimi kontrol edin."
                     : "Settings could not be saved. Check the entered values and access to the profile file.";
                 _ = Common.ShowMessage(message, CommonFunction.GetUIMessage("ERROR"),
@@ -88,22 +88,22 @@ namespace SteelsCAM.CadCam.Shared.Core
             private readonly Func<Configuration> defaults;
             private readonly Func<Configuration>? getModeProfile;
 
-            public PreferenceSession(CommonEnums.eApplicationMode mode = CommonEnums.eApplicationMode.CAD)
+            public PreferenceSession(CommonEnums.EApplicationMode mode = CommonEnums.EApplicationMode.CAD)
             {
                 switch (mode)
                 {
-                    case CommonEnums.eApplicationMode.CAM:
+                    case CommonEnums.EApplicationMode.CAM:
                         path = CAMConfigurationFileName;
                         defaults = CreateCamDefaults;
                         getModeProfile = GetCAMConfiguration;
                         break;
-                    case CommonEnums.eApplicationMode.PipeCam:
+                    case CommonEnums.EApplicationMode.PipeCam:
                         path = PipeConfigurationFileName;
                         defaults = CreatePipeDefaults;
                         getModeProfile = GetPipeConfiguration;
                         break;
-                    case CommonEnums.eApplicationMode.CAD:
-                    case CommonEnums.eApplicationMode.PipeCad:
+                    case CommonEnums.EApplicationMode.CAD:
+                    case CommonEnums.EApplicationMode.PipeCad:
                     default:
                         path = ConfigurationFileName;
                         defaults = CreateApplicationDefaults;
@@ -169,7 +169,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 return true;
             }
 
-            public bool CommitUnit(CommonEnums.eMeasurementUnit unit)
+            public bool CommitUnit(CommonEnums.EMeasurementUnit unit)
             {
                 if (!Commit(settings => settings.MeasurementUnit, ApplyUnit, baseline.MeasurementUnit, unit))
                 {
@@ -181,7 +181,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                 return true;
             }
 
-            private static void ApplyUnit(Configuration settings, CommonEnums.eMeasurementUnit unit)
+            private static void ApplyUnit(Configuration settings, CommonEnums.EMeasurementUnit unit)
             {
                 settings.SetDraftMeasurementUnit(unit);
             }

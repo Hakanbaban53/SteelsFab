@@ -13,7 +13,7 @@ internal class Class202
         List<IDrawObject> list3 = [];
         foreach (IDrawObject item in list_0)
         {
-            if (item.ObjectType is not CommonEnums.eShape.PolyLine and not CommonEnums.eShape.Spline and not CommonEnums.eShape.Ellipse)
+            if (item.ObjectType is not CommonEnums.EShape.PolyLine and not CommonEnums.EShape.Spline and not CommonEnums.EShape.Ellipse)
             {
                 list2.AddRange(item.GetPolylinePoints(isAllPoints: false));
             }
@@ -83,7 +83,7 @@ internal class Class202
                 ArcParameter? validArcParamFromThreePoints = GetValidArcParamFromThreePoints(unitPoint, unitPoint2, empty, checkStraightLine: true);
                 if (validArcParamFromThreePoints != null)
                 {
-                    IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, validArcParamFromThreePoints);
+                    IDrawObject item = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, validArcParamFromThreePoints);
                     list.Add(item);
                     num = num2 - 1;
                 }
@@ -97,18 +97,18 @@ internal class Class202
                     validArcParamFromThreePoints = GetValidArcParamFromPreviousPoints(unitPoint, unitPoint2, empty);
                     if (validArcParamFromThreePoints != null)
                     {
-                        IDrawObject item2 = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, validArcParamFromThreePoints);
+                        IDrawObject item2 = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, validArcParamFromThreePoints);
                         list.Add(item2);
                         num = i - 1;
                     }
                     else
                     {
-                        list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint2, empty)));
+                        list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint2, empty)));
                         if (num2 == list_0.Count - 1)
                         {
                             for (; i < num2; i++)
                             {
-                                list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(list_0[i], list_0[i + 1])));
+                                list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(list_0[i], list_0[i + 1])));
                             }
                         }
                         num = i - 1;
@@ -129,12 +129,12 @@ internal class Class202
                 ArcParameter? validArcParamFromPreviousPoints = GetValidArcParamFromPreviousPoints(unitPoint, unitPoint2, empty);
                 if (validArcParamFromPreviousPoints != null)
                 {
-                    IDrawObject item3 = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, validArcParamFromPreviousPoints);
+                    IDrawObject item3 = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, validArcParamFromPreviousPoints);
                     list.Add(item3);
                 }
                 else
                 {
-                    list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint2, empty)));
+                    list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint2, empty)));
                 }
                 num = num2 - 1;
             }
@@ -153,9 +153,9 @@ internal class Class202
                 drawObject = item;
                 list.Add(item);
             }
-            else if (item.ObjectType == CommonEnums.eShape.Line)
+            else if (item.ObjectType == CommonEnums.EShape.Line)
             {
-                if (drawObject.ObjectType is not CommonEnums.eShape.Line and not CommonEnums.eShape.PolyLine)
+                if (drawObject.ObjectType is not CommonEnums.EShape.Line and not CommonEnums.EShape.PolyLine)
                 {
                     drawObject = item;
                     list.Add(item);
@@ -168,7 +168,7 @@ internal class Class202
                 drawObject = polyLine;
                 list[^1] = drawObject;
             }
-            else if (item.ObjectType == CommonEnums.eShape.Arc && drawObject.ObjectType == CommonEnums.eShape.Arc)
+            else if (item.ObjectType == CommonEnums.EShape.Arc && drawObject.ObjectType == CommonEnums.EShape.Arc)
             {
                 ArcParameter arcParam = ((ArcTool)item).ArcParam;
                 ArcParameter arcParam2 = ((ArcTool)drawObject).ArcParam;
@@ -232,7 +232,7 @@ internal class Class202
         double eAngle = LineHelper.LineAngle(unitPoint2, p3);
         List<UnitPoint> list = [p1, p2, p3, unitPoint2, p1];
         List<UnitPoint> ienumerable_ = list;
-        if (ShapeHelper.GetDirection(ienumerable_) == CommonEnums.eArc3PDirection.kCW)
+        if (ShapeHelper.GetDirection(ienumerable_) == CommonEnums.EArc3PDirection.kCW)
         {
             sAngle = LineHelper.LineAngle(unitPoint2, p3);
             eAngle = LineHelper.LineAngle(unitPoint2, p1);
@@ -293,7 +293,7 @@ internal class Class202
         {
             List<UnitPoint> list = [p1, p2, p3, validArcParamFromThreePoints.CenterPoint, p1];
             List<UnitPoint> ienumerable_ = list;
-            if (ShapeHelper.GetDirection(ienumerable_) == CommonEnums.eArc3PDirection.kCW)
+            if (ShapeHelper.GetDirection(ienumerable_) == CommonEnums.EArc3PDirection.kCW)
             {
                 validArcParamFromThreePoints.EndPoint = p2;
             }

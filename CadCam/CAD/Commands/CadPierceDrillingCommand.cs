@@ -35,7 +35,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
         private void Revert()
         {
             List<IDrawObject> shapesToPerformMarking = MarkingCommandArgs.ShapesToPerformMarking;
-            List<CircleTool> list = [.. from CircleTool circleTool_0 in shapesToPerformMarking.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Circle)
+            List<CircleTool> list = [.. from CircleTool circleTool_0 in shapesToPerformMarking.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Circle)
                                      where IsSmallerThan(circleTool_0.CircleParam.Radius * 2.0, MarkingCommandArgs.SelectedMarkingValue)
                                      select circleTool_0];
             if (list.IsNullOrEmpty())
@@ -44,7 +44,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 return;
             }
             List<IDrawObject> source = [.. CurrentCanvas.DataModel.ActiveDrawingObjects.Where(idrawObject_0 => idrawObject_0.IsMarkingCommandApplied)];
-            List<PointTool> list2 = [.. source.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Point && idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape).Cast<PointTool>()];
+            List<PointTool> list2 = [.. source.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Point && idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape).Cast<PointTool>()];
             if (list2.IsNullOrEmpty())
             {
                 _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
@@ -74,7 +74,7 @@ namespace SteelsCAM.CadCam.CAD.Commands
         private void Apply()
         {
             List<IDrawObject> shapesToPerformMarking = MarkingCommandArgs.ShapesToPerformMarking;
-            List<CircleTool> list = [.. from CircleTool circleTool_0 in shapesToPerformMarking.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Circle)
+            List<CircleTool> list = [.. from CircleTool circleTool_0 in shapesToPerformMarking.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Circle)
                                      where IsSmallerThan(circleTool_0.CircleParam.Radius * 2.0, MarkingCommandArgs.SelectedMarkingValue)
                                      select circleTool_0];
             if (list.IsNullOrEmpty())
@@ -83,8 +83,8 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 return;
             }
             List<IDrawObject> source = [.. CurrentCanvas.DataModel.ActiveDrawingObjects.Where(idrawObject_0 => idrawObject_0.IsMarkingCommandApplied)];
-            List<PointTool> list2 = [.. source.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Point).Cast<PointTool>()];
-            List<LineTool> lines = [.. source.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Line).Cast<LineTool>()];
+            List<PointTool> list2 = [.. source.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Point).Cast<PointTool>()];
+            List<LineTool> lines = [.. source.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line).Cast<LineTool>()];
             List<IDrawObject> list3 = [];
             bool isOverWrite = MarkingCommandArgs.IsOverWrite;
             for (int num = 0; num < list.Count; num++)
@@ -129,10 +129,10 @@ namespace SteelsCAM.CadCam.CAD.Commands
                 _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
                 return;
             }
-            List<CircleTool> list4 = [.. list.Where(circleTool_0 => circleTool_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking)];
+            List<CircleTool> list4 = [.. list.Where(circleTool_0 => circleTool_0.OperationMode.Mode == CommonEnums.EOperationMode.Marking)];
             if (!list4.IsNullOrEmpty() && !isOverWrite)
             {
-                _ = list.RemoveAll(circleTool_0 => circleTool_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking);
+                _ = list.RemoveAll(circleTool_0 => circleTool_0.OperationMode.Mode == CommonEnums.EOperationMode.Marking);
                 if (list.IsNullOrEmpty())
                 {
                     _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
@@ -146,11 +146,11 @@ namespace SteelsCAM.CadCam.CAD.Commands
             }
             if (!list4.IsNullOrEmpty() && isOverWrite)
             {
-                List<CommonEnums.eOperationMode> list5 = [];
+                List<CommonEnums.EOperationMode> list5 = [];
                 foreach (CircleTool item in list4)
                 {
                     list5.Add(item.OperationMode.Mode);
-                    item.SetOperationMode(CommonEnums.eOperationMode.Cutting);
+                    item.SetOperationMode(CommonEnums.EOperationMode.Cutting);
                     item.IsMarkingCommandApplied = false;
                 }
                 CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoOperationMode([.. list4.Cast<IDrawObject>()], list5));
@@ -174,8 +174,8 @@ namespace SteelsCAM.CadCam.CAD.Commands
 
         private static PointTool Method_1(UnitPoint unitPoint_1)
         {
-            PointTool pointTool = (PointTool)ShapeFactory.CreateShape(CommonEnums.eShape.Point, new PointParameter(unitPoint_1));
-            pointTool.OperationMode.Mode = CommonEnums.eOperationMode.OpenShape;
+            PointTool pointTool = (PointTool)ShapeFactory.CreateShape(CommonEnums.EShape.Point, new PointParameter(unitPoint_1));
+            pointTool.OperationMode.Mode = CommonEnums.EOperationMode.OpenShape;
             pointTool.IsMarkingCommandApplied = true;
             return pointTool;
         }

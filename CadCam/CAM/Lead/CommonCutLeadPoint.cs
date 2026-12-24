@@ -17,8 +17,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
         protected CommonCutLeadPoint(LeadSettings leadSettings0)
             : base(leadSettings0, bool0: false)
         {
-            CuttingDirection = CommonEnums.eRotationDirection.CW;
-            OperationMode = CommonEnums.eOperationMode.Cutting;
+            CuttingDirection = CommonEnums.ERotationDirection.CW;
+            OperationMode = CommonEnums.EOperationMode.Cutting;
             IsLiloPointOnShapeDifferent = true;
         }
 
@@ -36,7 +36,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return base.Rotate(degree, refPoint);
         }
 
-        public override bool Mirror(double axisForFlip, CommonEnums.eFlipType flipType)
+        public override bool Mirror(double axisForFlip, CommonEnums.EFlipType flipType)
         {
             LiPointOnShape = GetMirroredPoint(LiPointOnShape, axisForFlip, flipType);
             LoPointOnShape = GetMirroredPoint(LoPointOnShape, axisForFlip, flipType);

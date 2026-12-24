@@ -73,7 +73,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
         }
 
         public Point(string string3, double double6, double double7, double double8, short short1)
-            : base(CommonEnums.eDXFSections.POINT.ToString(), string3)
+            : base(CommonEnums.EDXFSections.POINT.ToString(), string3)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             AddReplace(10, double6);
