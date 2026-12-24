@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Canvases;
 using SteelsCAM.CadCam.CAM.DrawingDialogs;
 using SteelsCAM.CadCam.CAM.Parts;
@@ -23,17 +24,19 @@ namespace SteelsCAM.Tests
     [Collection(nameof(DialogInteractionTests))]
     public sealed class ExportBehaviourTests
     {
+        /// <summary>Essi and g code output matches the recorded programs.</summary>
         [Fact]
         public Task EssiAndGCodeOutputMatchesTheRecordedPrograms()
         {
             return AssertProgramsMatch("program", canvas =>
             {
-                AddPart(canvas, [.. Rectangle(20, 20, 100, 70), CircleTool.GetCircle(new CircleParameter(new UnitPoint(70, 55), 15))]);
-                AddPart(canvas, [CircleTool.GetCircle(new CircleParameter(new UnitPoint(220, 90), 40))]);
+                _ = AddPart(canvas, [.. Rectangle(20, 20, 100, 70), CircleTool.GetCircle(new CircleParameter(new UnitPoint(70, 55), 15))]);
+                _ = AddPart(canvas, [CircleTool.GetCircle(new CircleParameter(new UnitPoint(220, 90), 40))]);
                 return Task.CompletedTask;
             });
         }
 
+        /// <summary>Marked part output matches the recorded programs.</summary>
         [Fact]
         public Task MarkedPartOutputMatchesTheRecordedPrograms()
         {
@@ -49,6 +52,7 @@ namespace SteelsCAM.Tests
             });
         }
 
+        /// <summary>Bevelled part output matches the recorded programs.</summary>
         [Fact]
         public Task BevelledPartOutputMatchesTheRecordedPrograms()
         {
@@ -69,12 +73,13 @@ namespace SteelsCAM.Tests
                         .SetValue(form, CommonEnums.ApplyOperationMode.OnlyCurrentPart);
                     return Task.CompletedTask;
                 };
-                await new BevelCommand { CurrentCanvas = canvas }.ApplyBevel();
+                await new BevelCommand { CurrentCanvas = canvas }.ApplyBevel().ConfigureAwait(true);
                 Assert.Contains(part.CAMShapeParam.ClosedShapeOuterLayer?.CloseShapeParam.DrawingObjects ?? [],
                     edge => edge.ShapeParam.Bevel != null);
             });
         }
 
+        /// <summary>Common cut parts output matches the recorded programs.</summary>
         [Fact]
         public Task CommonCutPartsOutputMatchesTheRecordedPrograms()
         {
@@ -105,6 +110,7 @@ namespace SteelsCAM.Tests
             });
         }
 
+        /// <summary>Micro joint part output matches the recorded programs.</summary>
         [Fact]
         public Task MicroJointPartOutputMatchesTheRecordedPrograms()
         {
@@ -130,6 +136,7 @@ namespace SteelsCAM.Tests
             });
         }
 
+        /// <summary>Moved lead output matches the recorded programs.</summary>
         [Fact]
         public Task MovedLeadOutputMatchesTheRecordedPrograms()
         {
@@ -146,11 +153,12 @@ namespace SteelsCAM.Tests
                 MoveLeadCommand command = new();
                 canvas.SetCommand(command);
                 string before = Leads(canvas);
-                await command.MoveAt(new UnitPoint(120, 60));
+                await command.MoveAt(new UnitPoint(120, 60)).ConfigureAwait(true);
                 Assert.NotEqual(before, Leads(canvas));
             });
         }
 
+        /// <summary>Deleted lead output matches the recorded programs.</summary>
         [Fact]
         public Task DeletedLeadOutputMatchesTheRecordedPrograms()
         {
@@ -171,6 +179,7 @@ namespace SteelsCAM.Tests
             });
         }
 
+        /// <summary>Missing lead objects output matches the recorded programs.</summary>
         [Fact]
         public Task MissingLeadObjectsOutputMatchesTheRecordedPrograms()
         {
@@ -200,13 +209,14 @@ namespace SteelsCAM.Tests
         private static async Task AssertProgramsMatch(string name, Func<CamCanvas, Task> addParts,
             Func<CamCanvas, Task>? editToolPath = null)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 CamCanvas canvas = new();
                 canvas.Initialize();
                 canvas.DirectXCanvas = new CamCanvasControl { CurrentCanvas = canvas };
-                await addParts(canvas);
+                await addParts(canvas).ConfigureAwait(true);
                 LeadHelper.InitializeLeadValidationParameters(canvas);
                 LeadHelper.SetLeadValidationParameters();
                 canvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -215,7 +225,7 @@ namespace SteelsCAM.Tests
                 Assert.True(canvas.ToolPath.Count > 0);
                 if (editToolPath != null)
                 {
-                    await editToolPath(canvas);
+                    await editToolPath(canvas).ConfigureAwait(true);
                 }
 
                 DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-export-behaviour-");
@@ -240,9 +250,10 @@ namespace SteelsCAM.Tests
                     directory.Delete(recursive: true);
                 }
                 return true;
-            }, TestContext.Current.CancellationToken);
+            }, TestContext.Current.CancellationToken).ConfigureAwait(true);
         }
 
+        /// <summary>Updating a lead length without a lead object keeps the length.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]

@@ -5,8 +5,10 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Property input values tests.</summary>
     public sealed class PropertyInputValuesTests
     {
+        /// <summary>Invalid edit leaves the last accepted value.</summary>
         [Theory]
         [InlineData(nameof(ShapeInput.Angle), "360", "361", "ANGLE_VALUE_MESSAGE")]
         [InlineData(nameof(ShapeInput.Sides), "3", "2", "SIDES_VALUE_MESSAGE")]
@@ -18,8 +20,8 @@ namespace SteelsCAM.Tests
             ShapeInput input = new();
             PropertyDescriptor? property = TypeDescriptor.GetProperties(input)[name];
 
-            Assert.Null(PropertyInputValues.SetFromText(input, property, validInput));
-            object acceptedValue = property.GetValue(input);
+            Assert.Null(PropertyInputValues.SetFromText(input, property!, validInput));
+            object? acceptedValue = property!.GetValue(input);
             Assert.Equal(validInput, property.Converter.ConvertToInvariantString(acceptedValue));
             Assert.Equal(message, PropertyInputValues.SetFromText(input, property, invalidInput));
             Assert.Equal(acceptedValue, property.GetValue(input));

@@ -1,12 +1,13 @@
+using System.Runtime.CompilerServices;
 using Avalonia.Headless;
 using SteelsCAM.Pipe.Diagrams;
 using SteelsCAM.Pipe.Editors;
-using System;
 using System.Threading.Tasks;
 using Xunit;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Pipe dispose tests.</summary>
     [Collection(nameof(DialogInteractionTests))]
     public sealed class PipeDisposeTests
     {
@@ -14,7 +15,8 @@ namespace SteelsCAM.Tests
         [Fact]
         public async Task PipeEditorsAndDiagramsCanBeDisposed()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 using DrawingEditor drawing = new(1, _ => Task.CompletedTask);
@@ -23,7 +25,7 @@ namespace SteelsCAM.Tests
                 Assert.Null(Record.Exception(drawing.Dispose));
                 Assert.Null(Record.Exception(diagram.Dispose));
                 return true;
-            }, TestContext.Current.CancellationToken);
+            }, TestContext.Current.CancellationToken).ConfigureAwait(true);
         }
     }
 }

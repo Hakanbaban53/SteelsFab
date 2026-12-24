@@ -4,12 +4,15 @@ using Unit = SteelsCAM.CadCam.Shared.Core.CommonEnums.EMeasurementUnit;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Drawing measurement settings.</summary>
     [CollectionDefinition("Drawing measurement settings", DisableParallelization = true)]
     public sealed class DrawingMeasurementSettings;
 
+    /// <summary>Measurement unit tests.</summary>
     [Collection("Drawing measurement settings")]
     public sealed class MeasurementUnitTests
     {
+        /// <summary>Applying inch settings twice or after millimeters keeps the same tolerances.</summary>
         [Fact]
         public void ApplyingInchSettingsTwiceOrAfterMillimetersKeepsTheSameTolerances()
         {

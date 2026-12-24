@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAD.Canvases;
 using SteelsCAM.CadCam.Shared.Graphics.Geometry;
 using System.Collections.Generic;
@@ -11,6 +12,7 @@ using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Tracking snap tests.</summary>
     [Collection(nameof(DialogInteractionTests))]
     public sealed class TrackingSnapTests
     {
@@ -18,7 +20,8 @@ namespace SteelsCAM.Tests
         [Fact]
         public async Task IntersectionSnapSupportsLegacyLines()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CadCanvas canvas = new();
@@ -31,14 +34,15 @@ namespace SteelsCAM.Tests
                 Assert.Equal(crossing, SnapPointHelper.FindIntersectionSnap(canvas, vertical, [horizontal], crossing));
                 Assert.Equal(UnitPoint.Empty, SnapPointHelper.FindIntersectionSnap(canvas, horizontal, [null], crossing));
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         /// <summary>Verifies that temporary tracking cleanup preserves the extension guide and its snap.</summary>
         [Fact]
         public async Task ClearingTemporaryTrackingPreservesExtensionTracking()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CadCanvas canvas = new();
@@ -66,13 +70,15 @@ namespace SteelsCAM.Tests
                 Assert.Same(extensionSnap, Assert.Single(track.TemporaryTrackPoints));
                 Assert.Same(extension, Assert.Single(canvas.DataModel.SnapPointLayer.Objects));
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Temporary tracking projects the current cursor point.</summary>
         [Fact]
         public async Task TemporaryTrackingProjectsTheCurrentCursorPoint()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CadCanvas canvas = new();
@@ -102,13 +108,15 @@ namespace SteelsCAM.Tests
                 Assert.Equal(10, Assert.Single(distantPoints).SnapPoint.XWhole);
                 Assert.Equal(0, Assert.Single(distantPoints).SnapPoint.YWhole);
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Mouse point uses the current pointer when mouse up skips move.</summary>
         [Fact]
         public async Task MousePointUsesTheCurrentPointerWhenMouseUpSkipsMove()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 TestCadCanvas canvas = new();
@@ -121,13 +129,15 @@ namespace SteelsCAM.Tests
                 Assert.Equal(30, point.XWhole);
                 Assert.Equal(40, point.YWhole);
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Mouse up does not reacquire stale temporary track point.</summary>
         [Fact]
         public async Task MouseUpDoesNotReacquireStaleTemporaryTrackPoint()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CadCanvas canvas = new();
@@ -154,13 +164,15 @@ namespace SteelsCAM.Tests
                 Assert.Equal(pointer.X, preview.LineParam.EndPoint.X, 6);
                 Assert.Equal(pointer.Y, preview.LineParam.EndPoint.Y, 6);
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Missing suggested snap point does not break mouse point resolution.</summary>
         [Fact]
         public async Task MissingSuggestedSnapPointDoesNotBreakMousePointResolution()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 MissingSuggestedSnapCanvas canvas = new();
@@ -175,13 +187,15 @@ namespace SteelsCAM.Tests
                 Assert.Equal(12, point.XWhole);
                 Assert.Equal(8, point.YWhole);
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Canvas keeps an acquired snap nearby and releases it when the pointer leaves.</summary>
         [Fact]
         public async Task CanvasKeepsAnAcquiredSnapNearbyAndReleasesItWhenThePointerLeaves()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 UnitPoint acquiredPoint = new(100, 110);
@@ -209,7 +223,7 @@ namespace SteelsCAM.Tests
                 Assert.Null(canvas.SnapPoint);
                 Assert.Null(canvas.SuggestedSnapPoint);
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         private class TestCadCanvas : CadCanvas

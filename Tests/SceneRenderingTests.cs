@@ -6,14 +6,15 @@ using System.Numerics;
 using Avalonia;
 using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using SteelsCAM.Data.Storage;
-using SteelsCAM.Pipe;
 using Xunit;
 using Vector = Avalonia.Vector;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Scene rendering tests.</summary>
     public sealed class SceneRenderingTests
     {
+        /// <summary>Overlapping solid surfaces preserve occlusion per sample.</summary>
         [Fact]
         public void OverlappingSolidSurfacesPreserveOcclusionPerSample()
         {
@@ -44,6 +45,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Gpu projection matches the existing camera.</summary>
         [Theory]
         [InlineData(0, 1)]
         [InlineData(0, 1.25)]
@@ -77,6 +79,7 @@ namespace SteelsCAM.Tests
             Assert.InRange(far.Z / far.W, .9999f, 1.0001f);
         }
 
+        /// <summary>Stroke depth bias keeps the endpoint on the near plane.</summary>
         [Theory]
         [InlineData(0)]
         [InlineData(200)]
@@ -93,6 +96,7 @@ namespace SteelsCAM.Tests
             Assert.False(projection.TryStroke(new Vector3(0, 0, .5f), new Vector3(1, 0, .5f), 1.5, .001, corners));
         }
 
+        /// <summary>Fractional scale uses the framebuffer and scales pipe strokes once.</summary>
         [Theory]
         [InlineData(1, 801, 603)]
         [InlineData(1.25, 1001, 754)]
@@ -119,10 +123,11 @@ namespace SteelsCAM.Tests
             Assert.InRange(Math.Abs(pixelWidth.Length - style.EdgeWidth(false)), 0, .001);
         }
 
+        /// <summary>Cached meshes follow strokes and precede the moving trace.</summary>
         [Fact]
         public void CachedMeshesFollowStrokesAndPrecedeTheMovingTrace()
         {
-            SceneMeshInstance[] layers = [.. Enumerable.Range(1, 5).Select(i => new SceneMeshInstance(null, Matrix4x4.CreateTranslation(i, 0, 0), null, null))];
+            SceneMeshInstance[] layers = [.. Enumerable.Range(1, 5).Select(i => new SceneMeshInstance(null!, Matrix4x4.CreateTranslation(i, 0, 0), null, null))];
             SceneMeshSequence meshOrder = new([layers[0], layers[1], layers[4]], 2,
                 layers.AsMemory(2, 1), layers.AsMemory(3, 1));
 
@@ -130,6 +135,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(layers[^1], meshOrder[^1]);
         }
 
+        /// <summary>Perspective depth retains the cut trace separation at long range.</summary>
         [Fact]
         public void PerspectiveDepthRetainsTheCutTraceSeparationAtLongRange()
         {
@@ -142,6 +148,7 @@ namespace SteelsCAM.Tests
             Assert.True(projection.PerspectiveDepthScale / trace.W > projection.PerspectiveDepthScale / sheet.W);
         }
 
+        /// <summary>Lifted sheet stroke stays visible and is occluded by the torch.</summary>
         [Theory]
         [InlineData(0)]
         [InlineData(800)]
@@ -157,12 +164,12 @@ namespace SteelsCAM.Tests
             SceneRasterizer renderer = new();
             uint[] pixels = new uint[size * size];
 
-            SceneMeshInstance stroke = SceneSurface.BuildCpuStroke(projection, outline).Value;
+            SceneMeshInstance stroke = SceneSurface.BuildCpuStroke(projection, outline)!.Value;
             renderer.Draw(size, size, size, pixels, projection, [torch, sheet, stroke], [], default);
             Assert.Equal(0xffff0000u, pixels[(20 * size) + 20]);
             Assert.Equal(0xffffffffu, pixels[(20 * size) + 10]);
 
-            SceneMeshInstance biasedStroke = SceneSurface.BuildCpuStroke(projection, outline with { DepthOffset = .0001f }).Value;
+            SceneMeshInstance biasedStroke = SceneSurface.BuildCpuStroke(projection, outline with { DepthOffset = .0001f })!.Value;
             renderer.Draw(size, size, size, pixels, projection, [torch, sheet, biasedStroke], [], default);
             Assert.Equal(0xffffffffu, pixels[(20 * size) + 20]);
 
@@ -173,6 +180,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Pipe clip coordinates preserve fit pan and depth ordering.</summary>
         [Fact]
         public void PipeClipCoordinatesPreserveFitPanAndDepthOrdering()
         {
@@ -190,6 +198,7 @@ namespace SteelsCAM.Tests
             Assert.True(front.Z < clip.Z);
         }
 
+        /// <summary>Rendering mode validates profiles and software providers.</summary>
         [Theory]
         [InlineData(SceneRenderingMode.Automatic, true, 3, 0, "OpenGL ES GLSL ES 3.00", "ANGLE (Intel)", null)]
         [InlineData(SceneRenderingMode.Automatic, true, 3, 0, "OpenGL ES GLSL ES 3.00", "ANGLE (Microsoft Basic Render Driver)", "SoftwareContext")]
@@ -204,6 +213,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(reason, GlSceneControl.Rejection(mode, embedded, major, minor, glsl, renderer));
         }
 
+        /// <summary>Rendering mode defaults to automatic and round trips for both applications.</summary>
         [Fact]
         public void RenderingModeDefaultsToAutomaticAndRoundTripsForBothApplications()
         {

@@ -9,8 +9,10 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Appearance profile tests.</summary>
     public sealed class AppearanceProfileTests
     {
+        /// <summary>Drawing colors round trip with existing profile fields.</summary>
         [Theory]
         [InlineData(true)]
         [InlineData(false)]
@@ -60,10 +62,11 @@ namespace SteelsCAM.Tests
         [ProtoContract]
         private sealed class LegacyDrawingColors
         {
-            [ProtoMember(7)] public string Background { get; set; }
-            [ProtoMember(8)] public string Drawing { get; set; }
+            [ProtoMember(7)] public string Background { get; set; } = null!;
+            [ProtoMember(8)] public string Drawing { get; set; } = null!;
         }
 
+        /// <summary>Isolated profile theme round trips and falls back to system.</summary>
         [Fact]
         public void IsolatedProfileThemeRoundTripsAndFallsBackToSystem()
         {

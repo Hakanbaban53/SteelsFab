@@ -75,7 +75,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void ToolPathRemoveAllRejectsNullPredicate()
         {
-            ToolPath toolPath = new();
+            ToolPath toolPath = [];
 
             _ = Assert.Throws<ArgumentNullException>(() => toolPath.RemoveAll(null!));
         }
@@ -84,7 +84,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void GetLeadPointFromDictionaryRejectsNullPoint()
         {
-            ToolPath toolPath = new();
+            ToolPath toolPath = [];
 
             _ = Assert.Throws<ArgumentNullException>(() => toolPath.GetleadPointFromDictionary(null!));
         }
@@ -194,7 +194,7 @@ namespace SteelsCAM.Tests
 
             _ = Assert.Throws<ArgumentNullException>(() =>
                 LeadStrategyHelper.GetInnerCloseShapeLeadPoint(
-                    BevelCuttingType.Top, leadPoint, Array.Empty<CAMShapeTool>(), null!, null!, false, false));
+                    BevelCuttingType.Top, leadPoint, [], null!, null!, false, false));
         }
 
         /// <summary>Rejects missing input geometry before bevel lead processing starts.</summary>
@@ -275,7 +275,7 @@ namespace SteelsCAM.Tests
         public void GetSplittedTransitCloseShapesPreservesNullListBehavior()
         {
             Assert.Null(CAxisHelper.GetSplittedTransitCloseShapesAccordingToCAxis(
-                null, null!, CommonEnums.ERotationDirection.CW, false, false));
+                null, null, CommonEnums.ERotationDirection.CW, false, false));
         }
 
         /// <summary>Rejects a missing canvas before applying sheet margin positioning.</summary>
@@ -409,8 +409,8 @@ namespace SteelsCAM.Tests
         public void SheetSequenceOperationsRejectNullCallbacks()
         {
             CamCanvas canvas = new();
-            Action<CamCanvas, SheetInfo, int, bool> action1 = static (_, _, _, _) => { };
-            Action<CamCanvas, SheetInfo, int> action2 = static (_, _, _) => { };
+            static void action1(CamCanvas sheetCanvas, SheetInfo sheet, int index, bool last) { }
+            static void action2(CamCanvas sheetCanvas, SheetInfo sheet, int index) { }
 
             _ = Assert.Throws<ArgumentNullException>(() => SheetHelper.ExecuteOnSheets(canvas, null!, action2));
             _ = Assert.Throws<ArgumentNullException>(() => SheetHelper.ExecuteOnSheets(canvas, action1, null!));
@@ -507,7 +507,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void ToolPathLeadTransformsValidateCanvasWhenWorkExists()
         {
-            ToolPath toolPath = new();
+            ToolPath toolPath = [];
 
             Assert.True(toolPath.RotateLeadPoints(null!, null!, 0, default, false));
             CAMShapeTool part = CAMShapeTool.CreateCAMShape([

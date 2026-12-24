@@ -8,8 +8,10 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Surface3 d helper tests.</summary>
     public sealed class Surface3DHelperTests
     {
+        /// <summary>Square with hole covers exactly the material area.</summary>
         [Fact]
         public void SquareWithHoleCoversExactlyTheMaterialArea()
         {
@@ -24,6 +26,7 @@ namespace SteelsCAM.Tests
             Assert.DoesNotContain(mesh.Triangles, index => index < 0 || index >= mesh.Vertices.Length);
         }
 
+        /// <summary>Concave plate with two holes covers exactly the material area.</summary>
         [Fact]
         public void ConcavePlateWithTwoHolesCoversExactlyTheMaterialArea()
         {
@@ -40,6 +43,7 @@ namespace SteelsCAM.Tests
             AssertNoTriangleCoversHoleCentre(mesh, new Vector2(25, 25), new Vector2(140, 40));
         }
 
+        /// <summary>Every triangle faces the same way as the drawing.</summary>
         [Fact]
         public void EveryTriangleFacesTheSameWayAsTheDrawing()
         {
@@ -56,6 +60,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Plate without holes is triangulated.</summary>
         [Fact]
         public void PlateWithoutHolesIsTriangulated()
         {
@@ -65,6 +70,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(2500, TotalArea(mesh), 6);
         }
 
+        /// <summary>A contour with only two distinct points does not produce a mesh.</summary>
         [Fact]
         public void AContourWithOnlyTwoDistinctPointsDoesNotProduceAMesh()
         {

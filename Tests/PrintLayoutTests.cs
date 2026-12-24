@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.IO;
@@ -15,8 +16,10 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Print layout tests.</summary>
     public sealed class PrintLayoutTests
     {
+        /// <summary>Vector print files preserve paper size and vector content.</summary>
         [Fact]
         public async Task VectorPrintFilesPreservePaperSizeAndVectorContent()
         {
@@ -32,12 +35,12 @@ namespace SteelsCAM.Tests
             using MemoryStream pdf = new();
             using (SKDocument document = SKDocument.CreatePdf(pdf))
             {
-                await VectorPrintDocument.WriteAsync(document, layout, drawing);
+                await VectorPrintDocument.WriteAsync(document, layout, drawing).ConfigureAwait(true);
             }
 
             string pdfContents = Encoding.Latin1.GetString(pdf.ToArray());
-            Assert.Contains("/MediaBox [0 0 300 450]", pdfContents);
-            Assert.DoesNotContain("/Subtype /Image", pdfContents);
+            Assert.Contains("/MediaBox [0 0 300 450]", pdfContents, StringComparison.Ordinal);
+            Assert.DoesNotContain("/Subtype /Image", pdfContents, StringComparison.Ordinal);
 
             if (!OperatingSystem.IsWindows())
             {
@@ -47,20 +50,22 @@ namespace SteelsCAM.Tests
             using MemoryStream xps = new();
             using (SKDocument document = SKDocument.CreateXps(xps, 300))
             {
-                await VectorPrintDocument.WriteAsync(document, layout, drawing);
+                await VectorPrintDocument.WriteAsync(document, layout, drawing).ConfigureAwait(true);
             }
 
             xps.Position = 0;
             using ZipArchive archive = new(xps);
             ZipArchiveEntry pageEntry = Assert.Single(archive.Entries, entry => entry.Name.EndsWith(".fpage", StringComparison.Ordinal));
-            using Stream pageStream = pageEntry.Open();
+            Stream pageStream = await pageEntry.OpenAsync(TestContext.Current.CancellationToken).ConfigureAwait(true);
+            await using ConfiguredAsyncDisposable pageScope = pageStream.ConfigureAwait(true);
             XElement? page = XDocument.Load(pageStream).Root;
-            XNamespace ns = page.Name.Namespace;
-            Assert.Equal("400", (string)page.Attribute("Width"));
-            Assert.Equal("600", (string)page.Attribute("Height"));
-            Assert.Equal("#0000ff", (string)Assert.Single(page.Descendants(ns + "Path")).Attribute("Fill"));
+            XNamespace ns = page!.Name.Namespace;
+            Assert.Equal("400", (string)page.Attribute("Width")!);
+            Assert.Equal("600", (string)page.Attribute("Height")!);
+            Assert.Equal("#0000ff", (string)Assert.Single(page.Descendants(ns + "Path")).Attribute("Fill")!);
         }
 
+        /// <summary>Print pages keep the same scale and clip when the drawing starts outside the origin.</summary>
         [Fact]
         public void PrintPagesKeepTheSameScaleAndClipWhenTheDrawingStartsOutsideTheOrigin()
         {
@@ -75,6 +80,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(new Point(150, 75), layout.GetPageNumberOrigin(new Size(20, 16)));
         }
 
+        /// <summary>Printing at page size reserves space for page numbers without an extra horizontal tile.</summary>
         [Theory]
         [InlineData(false, 1)]
         [InlineData(true, 2)]
@@ -87,6 +93,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(pageCount, layout.PageCount);
         }
 
+        /// <summary>Print geometry retains arcs and the closed contour.</summary>
         [Fact]
         public void PrintGeometryRetainsArcsAndTheClosedContour()
         {
@@ -94,9 +101,9 @@ namespace SteelsCAM.Tests
                 [new(new Point(10, 0)), new(new Point(0, 0), 5, Clockwise: true)], isClosed: true);
 
             PathGeometry path = Assert.IsType<PathGeometry>(contour.CreateGeometry(retainFigures: true));
-            PathFigure figure = Assert.Single(path.Figures);
+            PathFigure figure = Assert.Single(path.Figures!);
             Assert.True(figure.IsClosed);
-            Assert.Equal(new Point(10, 0), Assert.IsType<LineSegment>(figure.Segments[0]).Point);
+            Assert.Equal(new Point(10, 0), Assert.IsType<LineSegment>(figure.Segments![0]).Point);
             ArcSegment arc = Assert.IsType<ArcSegment>(figure.Segments[1]);
             Assert.Equal(new Size(5, 5), arc.Size);
             Assert.Equal(SweepDirection.Clockwise, arc.SweepDirection);

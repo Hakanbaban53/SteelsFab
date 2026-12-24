@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAD.Canvases;
 using SteelsCAM.CadCam.CAD.DrawingDialogs.DrawingInputControls;
 using SteelsCAM.CadCam.Shared.Core;
@@ -15,6 +16,7 @@ using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Selection interaction tests.</summary>
     [Collection(nameof(DialogInteractionTests))]
     public sealed class SelectionInteractionTests
     {
@@ -44,10 +46,12 @@ namespace SteelsCAM.Tests
                 DrawingInputControlHelper.GetPropertyInputControlV2((CommonEnums.EShape)(-1), new CircleInputParameter()));
         }
 
+        /// <summary>Clicking the only selected shape again clears selection.</summary>
         [Fact]
         public async Task ClickingTheOnlySelectedShapeAgainClearsSelection()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CadCanvas canvas = new();
@@ -67,13 +71,15 @@ namespace SteelsCAM.Tests
                 select.Execute(new UnitPoint(50, 0), hit, CommandEnums.CommandSenderType.MouseUp);
                 Assert.Equal(0, canvas.DataModel.SelectedCount);
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Canvas command changes notify both command apis.</summary>
         [Fact]
         public async Task CanvasCommandChangesNotifyBothCommandApis()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CadCanvas canvas = new();
@@ -88,15 +94,17 @@ namespace SteelsCAM.Tests
                 Assert.Equal(CommonEnums.ECommandType.Select, canvas.ActiveCommandType);
                 Assert.Equal(3, changes);
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Joined node preview cancel and undo preserve both connected edges.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
         public async Task JoinedNodePreviewCancelAndUndoPreserveBothConnectedEdges(bool dark)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CadCanvas canvas = new();
@@ -168,13 +176,15 @@ namespace SteelsCAM.Tests
                 }
 
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Joined edit without a hit leaves the drawing on its layer.</summary>
         [Fact]
         public async Task JoinedEditWithoutAHitLeavesTheDrawingOnItsLayer()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CadCanvas canvas = new();
@@ -195,13 +205,15 @@ namespace SteelsCAM.Tests
                 Assert.Same(drawing, Assert.Single(layer.Objects));
                 Assert.False(canvas.DataModel.CanUndo());
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Editing a joined circle changes its radius and leaves the other edges alone.</summary>
         [Fact]
         public async Task EditingAJoinedCircleChangesItsRadiusAndLeavesTheOtherEdgesAlone()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CadCanvas canvas = new();
@@ -226,7 +238,7 @@ namespace SteelsCAM.Tests
                 Assert.True(canvas.DataModel.DoUndo(canvas));
                 Assert.Equal(10, circle.CircleParam.Radius);
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         private static EditDrawingNodesCommand BeginNodeEdit(CadCanvas canvas, IDrawObject drawing, UnitPoint location)

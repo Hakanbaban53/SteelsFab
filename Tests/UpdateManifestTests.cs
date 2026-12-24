@@ -11,6 +11,7 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Update manifest tests.</summary>
     public sealed class UpdateManifestTests
     {
         private static string FixturePath(string name)
@@ -20,6 +21,7 @@ namespace SteelsCAM.Tests
 
         private static string FixturePublicKey => File.ReadAllText(FixturePath("public.pem"));
 
+        /// <summary>Production update public key is a valid rsa key.</summary>
         [Fact]
         public void ProductionUpdatePublicKeyIsAValidRsaKey()
         {
@@ -28,6 +30,7 @@ namespace SteelsCAM.Tests
             Assert.True(rsa.KeySize >= 2048);
         }
 
+        /// <summary>Signed catalog selects and verifies the desktop payload.</summary>
         [Fact]
         public void SignedCatalogSelectsAndVerifiesTheDesktopPayload()
         {
@@ -41,6 +44,7 @@ namespace SteelsCAM.Tests
             catalog.VerifyPayload(artifact, payload);
         }
 
+        /// <summary>Tampered payload is rejected.</summary>
         [Fact]
         public void TamperedPayloadIsRejected()
         {
@@ -52,6 +56,7 @@ namespace SteelsCAM.Tests
             _ = Assert.ThrowsAny<CryptographicException>(() => catalog.VerifyPayload(artifact, payload));
         }
 
+        /// <summary>Catalog does not offer portable or unsupported android targets.</summary>
         [Fact]
         public void CatalogDoesNotOfferPortableOrUnsupportedAndroidTargets()
         {
@@ -64,23 +69,24 @@ namespace SteelsCAM.Tests
             Assert.Equal("linux-x64", Assert.Single(catalog.Artifacts.Keys));
         }
 
+        /// <summary>Update client checks git hub catalog and downloads verified asset.</summary>
         [Fact]
         public async Task UpdateClientChecksGitHubCatalogAndDownloadsVerifiedAsset()
         {
-            byte[] catalog = File.ReadAllBytes(FixturePath("updater.json"));
-            byte[] payload = File.ReadAllBytes(FixturePath("fixture.deb"));
+            byte[] catalog = await File.ReadAllBytesAsync(FixturePath("updater.json"), TestContext.Current.CancellationToken).ConfigureAwait(true);
+            byte[] payload = await File.ReadAllBytesAsync(FixturePath("fixture.deb"), TestContext.Current.CancellationToken).ConfigureAwait(true);
             using FixtureHandler handler = new(catalog, payload);
             using HttpClient http = new(handler, disposeHandler: false);
             UpdateClient client = new(new Uri("https://github.example/owner/repository"), http,
                 FixturePublicKey);
 
-            AvailableUpdate update = Assert.IsType<AvailableUpdate>(await client.CheckAsync("1.0.0", "linux-x64", TestContext.Current.CancellationToken));
+            AvailableUpdate update = Assert.IsType<AvailableUpdate>(await client.CheckAsync("1.0.0", "linux-x64", TestContext.Current.CancellationToken).ConfigureAwait(true));
             Assert.Equal("9.9.9", update.Version);
             string directory = Directory.CreateTempSubdirectory("steelscam-update-").FullName;
             try
             {
-                string path = await client.DownloadAsync(update, directory, TestContext.Current.CancellationToken);
-                Assert.Equal(payload, File.ReadAllBytes(path));
+                string path = await client.DownloadAsync(update, directory, TestContext.Current.CancellationToken).ConfigureAwait(true);
+                Assert.Equal(payload, await File.ReadAllBytesAsync(path, TestContext.Current.CancellationToken).ConfigureAwait(true));
             }
             finally
             {
@@ -88,6 +94,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Update client allows only loopback http for manual server endpoints.</summary>
         [Fact]
         public void UpdateClientAllowsOnlyLoopbackHttpForManualServerEndpoints()
         {
@@ -100,6 +107,7 @@ namespace SteelsCAM.Tests
                 FixturePublicKey, new Uri("http://updates.example/releases")));
         }
 
+        /// <summary>Update installer creates native installer commands.</summary>
         [Fact]
         public void UpdateInstallerCreatesNativeInstallerCommands()
         {
@@ -119,6 +127,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Update installer creates rpm pacman and msi commands.</summary>
         [Fact]
         public void UpdateInstallerCreatesRpmPacmanAndMsiCommands()
         {

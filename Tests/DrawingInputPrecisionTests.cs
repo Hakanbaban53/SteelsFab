@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAD.Canvases;
 using SteelsCAM.CadCam.CAD.DrawingDialogs.DrawingInputControls;
 using SteelsCAM.CadCam.Shared.Converters;
@@ -22,6 +23,7 @@ using SteelsCAM.CadCam.Shared.Commands;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Drawing input precision tests.</summary>
     [Collection(nameof(DialogInteractionTests))]
     public sealed class DrawingInputPrecisionTests
     {
@@ -48,6 +50,7 @@ namespace SteelsCAM.Tests
             Assert.Equal("1,5", converter.ConvertTo(null, culture, 1.5, typeof(string)));
         }
 
+        /// <summary>Double property keeps model precision instead of display precision.</summary>
         [Fact]
         public void DoublePropertyKeepsModelPrecisionInsteadOfDisplayPrecision()
         {
@@ -57,6 +60,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(123.456789, property.Value, 6);
         }
 
+        /// <summary>Double property rejects non finite values.</summary>
         [Fact]
         public void DoublePropertyRejectsNonFiniteValues()
         {
@@ -66,6 +70,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(0, property.Value);
         }
 
+        /// <summary>Drawing input still displays three decimals.</summary>
         [Fact]
         public void DrawingInputStillDisplaysThreeDecimals()
         {
@@ -74,10 +79,12 @@ namespace SteelsCAM.Tests
             Assert.Equal("123.457", converter.Convert(123.456789, typeof(string), null, CultureInfo.InvariantCulture));
         }
 
+        /// <summary>Line input synchronizes unlocked measurements from preview geometry.</summary>
         [Fact]
         public async Task LineInputSynchronizesUnlockedMeasurementsFromPreviewGeometry()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 UcDrawLineInputControl input = new();
@@ -88,14 +95,15 @@ namespace SteelsCAM.Tests
                 Assert.Equal(line.LineParam.Length, input.Length.Value);
                 Assert.Equal(line.LineParam.Angle, input.Angle.Value);
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         /// <summary>Shows every drawing input and checks that its fields follow the values, also after the values are reset.</summary>
         [Fact]
         public async Task EveryDrawingInputShowsItsValues()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 Type[] inputs = [.. typeof(UcDrawingInputControlBase).Assembly.GetTypes()
@@ -116,7 +124,7 @@ namespace SteelsCAM.Tests
                 {
                     foreach (Type type in inputs)
                     {
-                        UcDrawingInputControlBase input = Assert.IsAssignableFrom<UcDrawingInputControlBase>(Activator.CreateInstance(type));
+                        UcDrawingInputControlBase input = Assert.IsType<UcDrawingInputControlBase>(Activator.CreateInstance(type), exactMatch: false);
                         if (input is UcEditArcInputControl)
                         {
                             // Node editing always selects the edited arc value before the input is shown.
@@ -146,6 +154,8 @@ namespace SteelsCAM.Tests
                                     Assert.Equal(6, count.Value);
                                     Assert.Equal(6, count.TextBox.Text.ConvertToInt32Safe());
                                     break;
+                                default:
+                                    break;
                             }
                         }
 
@@ -160,13 +170,15 @@ namespace SteelsCAM.Tests
 
                 Assert.Empty(missingValues);
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Draw command keeps line input and preview geometry in sync.</summary>
         [Fact]
         public async Task DrawCommandKeepsLineInputAndPreviewGeometryInSync()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CadCanvas canvas = new();
@@ -187,7 +199,7 @@ namespace SteelsCAM.Tests
                 Assert.Equal(line.LineParam.Length, input.Length.Value);
                 Assert.Equal(line.LineParam.Angle, input.Angle.Value);
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
     }
 }

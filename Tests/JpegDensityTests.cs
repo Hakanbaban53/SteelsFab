@@ -5,8 +5,10 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Jpeg density tests.</summary>
     public sealed class JpegDensityTests
     {
+        /// <summary>Jpeg start marker requires two bytes in order.</summary>
         [Theory]
         [InlineData("FFD8", true)]
         [InlineData("FFFF", false)]
@@ -23,6 +25,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Reads explicit jfif density.</summary>
         [Theory]
         [InlineData(1, 72, 96, 72.0, 96.0)]
         [InlineData(2, 100, 80, 254.0, 203.2)]
@@ -38,6 +41,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(y, density.Value.Y, 4);
         }
 
+        /// <summary>Reads exif density ahead of jfif density.</summary>
         [Fact]
         public void ReadsExifDensityAheadOfJfifDensity()
         {
@@ -48,6 +52,7 @@ namespace SteelsCAM.Tests
             Assert.Equal((240.0, 192.0), JpegDensity.Read(stream));
         }
 
+        /// <summary>Leaves density unset when it is unspecified or truncated.</summary>
         [Theory]
         [InlineData("FFD8FFE000104A46494600010100000100010000")]
         [InlineData("FFD8FFE10048457869660000")]

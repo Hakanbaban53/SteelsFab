@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using SteelsCAM.Simulator.Core;
 using SteelsCAM.Pipe.Editors;
 using SteelsCAM.Pipe.Geometry;
@@ -50,10 +51,8 @@ using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using SteelsCAM.Data.Model;
 using SteelsCAM.Data.Storage;
 using SteelsCAM.Localization;
-using SteelsCAM.Pipe;
 using SteelsCAM.Printing.Utils;
 using SteelsCAM.Printing.Views;
-using SteelsCAM.Simulator;
 using Xunit;
 using DxfCircle = netDxf.Entities.Circle;
 using DxfLine = netDxf.Entities.Line;
@@ -83,16 +82,23 @@ namespace SteelsCAM.Tests
         }
     }
 
+    /// <summary>Dialog interaction test group.</summary>
     [CollectionDefinition(nameof(DialogInteractionTests), DisableParallelization = true)]
-    public sealed class DialogInteractionTestCollection;
+    public sealed class DialogInteractionTestGroup;
 
+    /// <summary>Dialog interaction tests.</summary>
     [Collection(nameof(DialogInteractionTests))]
     public sealed class DialogInteractionTests
     {
+        private static readonly string[] LowerCaseExtensions = ["dxf", "cca"];
+        private static readonly string[] UpperCaseExtensions = ["DXF", "CCA"];
+
+        /// <summary>Lead spacing uses only the selected mode and tolerates empty fields.</summary>
         [Fact]
         public async Task LeadSpacingUsesOnlyTheSelectedModeAndToleratesEmptyFields()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 UcLeadSettings settings = new();
@@ -126,12 +132,14 @@ namespace SteelsCAM.Tests
             ProtoBufInitializer.Init();
         }
 
+        /// <summary>Preserves solid hatch and islands as non production cad references.</summary>
         [Theory]
         [InlineData(false, false)]
         [InlineData(true, true)]
         public async Task PreservesSolidHatchAndIslandsAsNonProductionCadReferences(bool binary, bool insideBlock)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             CancellationToken token = TestContext.Current.CancellationToken;
             _ = await session.Dispatch(() =>
             {
@@ -199,14 +207,14 @@ namespace SteelsCAM.Tests
                 {
                     directory.Delete(recursive: true);
                 }
-            }, token);
+            }, token).ConfigureAwait(true);
 
             JoinTool AssertReference(List<IDrawObject> drawing, UnitPoint offset)
             {
                 JoinTool reference = Assert.IsType<JoinTool>(Assert.Single(drawing.SelectMany(shape => shape.VisibleDxfObjects()),
                     shape => shape.DxfLayerName == "Shading"));
                 Assert.False(reference.IsProductionGeometry);
-                Geometry geometry = Assert.IsAssignableFrom<Geometry>(CanvasContour.CreateGeometry(reference));
+                Geometry geometry = Assert.IsType<Geometry>(CanvasContour.CreateGeometry(reference), exactMatch: false);
                 Assert.True(geometry.FillContains(ToCanvas(1.5, 1.5, offset)));
                 Assert.False(geometry.FillContains(ToCanvas(2, 1.5, offset)));
                 List<IDrawObject> production = drawing.ExpandInsertsForTransfer();
@@ -233,10 +241,12 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Normalizes linear dimensions with their drawing and keeps them out of cam.</summary>
         [Fact]
         public async Task NormalizesLinearDimensionsWithTheirDrawingAndKeepsThemOutOfCam()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             CancellationToken token = TestContext.Current.CancellationToken;
             _ = await session.Dispatch(() =>
             {
@@ -283,7 +293,7 @@ namespace SteelsCAM.Tests
                     directory.Delete(recursive: true);
                 }
                 return true;
-            }, token);
+            }, token).ConfigureAwait(true);
 
             static void AssertDrawing(List<IDrawObject> drawing)
             {
@@ -291,16 +301,16 @@ namespace SteelsCAM.Tests
                 CompositeDimensionParameter vertical = Assert.Single(drawing.OfType<VerticalDimensionTool>()).DimensionParameter;
                 double width = 203.2;
                 double height = 101.6;
-                Assert.Equal(width, horizontal.DimensionOwnerDetails.Single().Points.Last().XWhole, 6);
-                Assert.Equal(height, vertical.DimensionOwnerDetails.Single().Points.Last().YWhole, 6);
-                TextParameter widthLabel = Assert.Single(horizontal.DimensionObjects.OfType<TextTool>()).TextParam;
-                TextParameter heightLabel = Assert.Single(vertical.DimensionObjects.OfType<TextTool>()).TextParam;
-                Assert.Equal(width, double.Parse(widthLabel.Text, CultureInfo.InvariantCulture), 6);
-                Assert.Equal(height, double.Parse(heightLabel.Text, CultureInfo.InvariantCulture), 6);
+                Assert.Equal(width, horizontal.DimensionOwnerDetails!.Single().Points.Last().XWhole, 6);
+                Assert.Equal(height, vertical.DimensionOwnerDetails!.Single().Points.Last().YWhole, 6);
+                TextParameter widthLabel = Assert.Single(horizontal.DimensionObjects!.OfType<TextTool>()).TextParam;
+                TextParameter heightLabel = Assert.Single(vertical.DimensionObjects!.OfType<TextTool>()).TextParam;
+                Assert.Equal(width, double.Parse(widthLabel.Text!, CultureInfo.InvariantCulture), 6);
+                Assert.Equal(height, double.Parse(heightLabel.Text!, CultureInfo.InvariantCulture), 6);
                 Assert.Equal(0, widthLabel.Angle, 6);
                 Assert.Equal(90, heightLabel.Angle, 6);
                 CompositeDimensionParameter referenceLabel = Assert.Single(drawing.OfType<AlignDimensionTool>()).DimensionParameter;
-                Assert.Equal("REF", Assert.Single(referenceLabel.DimensionObjects.OfType<TextTool>()).TextParam.Text);
+                Assert.Equal("REF", Assert.Single(referenceLabel.DimensionObjects!.OfType<TextTool>()).TextParam.Text);
                 Assert.All(drawing.OfType<CompositeDimensionTool>(), dimension => Assert.False(dimension.IsProductionGeometry));
                 CAMShapeTool part = new([.. drawing.Where(shape => shape.IsProductionGeometry)]);
                 Assert.Equal(width, part.BoundingBox.Width, 4);
@@ -309,6 +319,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Preserves simple dxf linetypes and physical scale across nested blocks.</summary>
         [Fact]
         public void PreservesSimpleDxfLinetypesAndPhysicalScaleAcrossNestedBlocks()
         {
@@ -367,6 +378,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Reports unsupported dxf linetypes with their name and location.</summary>
         [Theory]
         [InlineData("Missing", "1")]
         [InlineData("Complex", "1")]
@@ -393,6 +405,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Resolves dxf colors across layers and nested blocks and preserves them on save.</summary>
         [Fact]
         public void ResolvesDxfColorsAcrossLayersAndNestedBlocksAndPreservesThemOnSave()
         {
@@ -469,6 +482,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Dxf layer lock protects geometry and survives both drawing formats.</summary>
         [Fact]
         public void DxfLayerLockProtectsGeometryAndSurvivesBothDrawingFormats()
         {
@@ -527,6 +541,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Checks inch dxf plate before persisting cam geometry.</summary>
         [Theory]
         [InlineData(DrawingUnits.Unitless, false)]
         [InlineData(DrawingUnits.Inches, false)]
@@ -610,10 +625,12 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Explicitly marks imported text without replacing its editable geometry.</summary>
         [Fact]
         public async Task ExplicitlyMarksImportedTextWithoutReplacingItsEditableGeometry()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             CancellationToken token = TestContext.Current.CancellationToken;
             _ = await session.Dispatch(() =>
             {
@@ -685,7 +702,7 @@ namespace SteelsCAM.Tests
                     directory.Delete(recursive: true);
                 }
                 return true;
-            }, token);
+            }, token).ConfigureAwait(true);
 
             static (RectangleF Text, RectangleF Multiline) AssertMarking(List<IDrawObject> drawing)
             {
@@ -696,10 +713,10 @@ namespace SteelsCAM.Tests
                 Assert.Equal(ProductionRole.Marking, multiline.EffectiveProductionRole);
                 Assert.Equal(ProductionRole.Unspecified, reference.EffectiveProductionRole);
                 UnitPoint[] textPoints = [.. label.TextParam.lstShapePolyLines.SelectMany(outline => outline.ShapeParam.Points)];
-                List<IDrawObject> geometry = PartTransferGeometry.ExpandMarkingText(drawing.ExpandInsertsForTransfer(), out int annotations);
+                List<IDrawObject>? geometry = PartTransferGeometry.ExpandMarkingText(drawing.ExpandInsertsForTransfer(), out int annotations);
                 Assert.Equal(2, annotations);
                 Assert.Equal(textPoints, label.TextParam.lstShapePolyLines.SelectMany(outline => outline.ShapeParam.Points));
-                List<IDrawObject> vectorGeometry = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(geometry, bool0: false);
+                List<IDrawObject> vectorGeometry = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(geometry!, bool0: false);
                 PartTransferGeometry? validation = PartTransferGeometry.Check(vectorGeometry);
                 CAMShapeTool part = new(vectorGeometry);
                 Assert.NotNull(validation);
@@ -729,10 +746,12 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Applies cad production roles to the selection or its dxf layer and undoes each change.</summary>
         [Fact]
         public async Task AppliesCadProductionRolesToTheSelectionOrItsDxfLayerAndUndoesEachChange()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             CancellationToken token = TestContext.Current.CancellationToken;
             _ = await session.Dispatch(() =>
             {
@@ -771,7 +790,7 @@ namespace SteelsCAM.Tests
                 Assert.Equal(ProductionRole.Cut, sameLayer.ProductionRole);
                 Assert.Equal(ProductionRole.Excluded, hidden.ProductionRole);
                 return true;
-            }, token);
+            }, token).ConfigureAwait(true);
 
             static LineTool LineOn(string layer, double y)
             {
@@ -781,6 +800,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Keeps invisible and layout geometry out of cam without removing it from the drawing.</summary>
         [Fact]
         public void KeepsInvisibleAndLayoutGeometryOutOfCamWithoutRemovingItFromTheDrawing()
         {
@@ -859,13 +879,15 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Keeps turkish text when opening and saving dxf.</summary>
         [Theory]
         [InlineData(DxfVersion.AutoCad2000, 1254, false)]
         [InlineData(DxfVersion.AutoCad2007, 65001, false)]
         [InlineData(DxfVersion.AutoCad2007, 65001, true)]
         public async Task KeepsTurkishTextWhenOpeningAndSavingDxf(DxfVersion version, int codePage, bool binary)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             CancellationToken token = TestContext.Current.CancellationToken;
             _ = await session.Dispatch(() =>
             {
@@ -881,10 +903,10 @@ namespace SteelsCAM.Tests
                     if (!binary)
                     {
                         string template = File.ReadAllText(source);
-                        Assert.Contains("ANSI_1252", template);
+                        Assert.Contains("ANSI_1252", template, StringComparison.Ordinal);
                         Encoding? encoding = codePage == 65001 ? new UTF8Encoding(false) : CodePagesEncodingProvider.Instance.GetEncoding(codePage);
                         File.WriteAllText(source, template.Replace("annotation", annotation, StringComparison.Ordinal)
-                            .Replace("ANSI_1252", "ANSI_1254", StringComparison.Ordinal), encoding);
+                            .Replace("ANSI_1252", "ANSI_1254", StringComparison.Ordinal), encoding!);
                     }
 
                     AssertText(source);
@@ -907,13 +929,15 @@ namespace SteelsCAM.Tests
                     directory.Delete(recursive: true);
                 }
                 return true;
-            }, token);
+            }, token).ConfigureAwait(true);
         }
 
+        /// <summary>Reads R12 text written by earlier steel cam.</summary>
         [Fact]
         public async Task ReadsR12TextWrittenByEarlierSteelCam()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             CancellationToken token = TestContext.Current.CancellationToken;
             _ = await session.Dispatch(() =>
             {
@@ -932,15 +956,17 @@ namespace SteelsCAM.Tests
                     directory.Delete(recursive: true);
                 }
                 return true;
-            }, token);
+            }, token).ConfigureAwait(true);
         }
 
+        /// <summary>Contour check highlights errors without editing drawing or selection.</summary>
         [Theory]
         [InlineData(true)]
         [InlineData(false)]
         public async Task ContourCheckHighlightsErrorsWithoutEditingDrawingOrSelection(bool selectedOnly)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             CancellationToken token = TestContext.Current.CancellationToken;
             _ = await session.Dispatch(async () =>
             {
@@ -971,7 +997,7 @@ namespace SteelsCAM.Tests
 
                 canvas.SetCommand(command);
                 command.Execute();
-                await command.ErrorDisplayTaskContext.NestingTask.WaitAsync(TimeSpan.FromSeconds(10), token).ConfigureAwait(true);
+                await command.ErrorDisplayTaskContext.NestingTask!.WaitAsync(TimeSpan.FromSeconds(10), token).ConfigureAwait(true);
 
                 Assert.Equal<IDrawObject>([rectangle, edge, mark], canvas.DataModel.ActiveDrawingObjects);
                 Assert.Equal(selection, canvas.DataModel.SelectedObjects);
@@ -999,13 +1025,15 @@ namespace SteelsCAM.Tests
                     directory.Delete(recursive: true);
                 }
                 return true;
-            }, token);
+            }, token).ConfigureAwait(true);
         }
 
+        /// <summary>Dxf document open preserves the current drawing when unit selection is cancelled.</summary>
         [Fact]
         public async Task DxfDocumentOpenPreservesTheCurrentDrawingWhenUnitSelectionIsCancelled()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             CancellationToken token = TestContext.Current.CancellationToken;
             _ = await session.Dispatch(() =>
             {
@@ -1052,15 +1080,17 @@ namespace SteelsCAM.Tests
                     directory.Delete(recursive: true);
                 }
                 return true;
-            }, token);
+            }, token).ConfigureAwait(true);
         }
 
+        /// <summary>Background dxf open keeps the current drawing when cancelled or superseded.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
         public async Task BackgroundDxfOpenKeepsTheCurrentDrawingWhenCancelledOrSuperseded(bool changeDrawing)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             CancellationToken token = TestContext.Current.CancellationToken;
             _ = await session.Dispatch(async () =>
             {
@@ -1068,7 +1098,7 @@ namespace SteelsCAM.Tests
                 try
                 {
                     string path = Path.Combine(directory.FullName, "unitless.dxf");
-                    File.WriteAllText(path, "0\nSECTION\n2\nENTITIES\n0\nLINE\n8\n0\n10\n0\n20\n0\n11\n8\n21\n0\n0\nENDSEC\n0\nEOF\n");
+                    await File.WriteAllTextAsync(path, "0\nSECTION\n2\nENTITIES\n0\nLINE\n8\n0\n10\n0\n20\n0\n11\n8\n21\n0\n0\nENDSEC\n0\nEOF\n", TestContext.Current.CancellationToken).ConfigureAwait(true);
                     CadCanvas canvas = new();
                     canvas.Initialize();
                     canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
@@ -1111,9 +1141,10 @@ namespace SteelsCAM.Tests
                     directory.Delete(recursive: true);
                 }
                 return true;
-            }, token);
+            }, token).ConfigureAwait(true);
         }
 
+        /// <summary>Cca save failure keeps the previous drawing.</summary>
         [Fact]
         public void CcaSaveFailureKeepsThePreviousDrawing()
         {
@@ -1137,12 +1168,14 @@ namespace SteelsCAM.Tests
 
         private sealed class UnsupportedLine : LineTool;
 
+        /// <summary>Legacy cca preserves world coordinates through desktop open edit and save.</summary>
         [Theory]
         [InlineData("workspace.CCA")]
         [InlineData("layered.CCA")]
         public async Task LegacyCcaPreservesWorldCoordinatesThroughDesktopOpenEditAndSave(string fixtureName)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             CancellationToken token = TestContext.Current.CancellationToken;
             _ = await session.Dispatch(() =>
             {
@@ -1207,23 +1240,25 @@ namespace SteelsCAM.Tests
                     temporary.Delete(recursive: true);
                 }
                 return true;
-            }, token);
+            }, token).ConfigureAwait(true);
         }
 
+        /// <summary>Legacy nest applies its stored contour offset before drawing and rotating.</summary>
         [Fact]
         public async Task LegacyNestAppliesItsStoredContourOffsetBeforeDrawingAndRotating()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             CancellationToken token = TestContext.Current.CancellationToken;
             _ = await session.Dispatch(() =>
             {
                 string fixture = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "contours.NEST");
-                Assert.True(SheetHelper.LoadSheet(fixture, out SheetInfo sheet));
+                Assert.True(SheetHelper.LoadSheet(fixture, out SheetInfo? sheet));
                 CamCanvas canvas = new();
                 canvas.Initialize();
                 canvas.DirectXCanvas = new CamCanvasControl { CurrentCanvas = canvas };
                 SheetHelper.LoadCanvasFromSheetInfo(sheet, canvas);
-                IPartInfo partInfo = Assert.Single(sheet.PartsColletion);
+                IPartInfo partInfo = Assert.Single(sheet.PartsColletion!);
                 canvas.PartsCollection.Add(partInfo);
                 PartPanelHelper.RestoreNestedQuantities(canvas);
                 Assert.Equal((2, 4), (partInfo.NestedParts, partInfo.RemainingParts));
@@ -1238,11 +1273,11 @@ namespace SteelsCAM.Tests
                     string copy = Path.Combine(directory.FullName, "rotated.NEST");
                     Assert.True(SheetHelper.SaveNestedSheet(canvas, copy));
                     Assert.Equal((2, 4), (partInfo.NestedParts, partInfo.RemainingParts));
-                    Assert.True(SheetHelper.LoadSheet(copy, out SheetInfo reloaded));
-                    CAMShapeTool saved = Assert.Single(reloaded.GetAllCamShapes());
+                    Assert.True(SheetHelper.LoadSheet(copy, out SheetInfo? reloaded));
+                    CAMShapeTool saved = Assert.Single(reloaded.GetAllCamShapes()!);
                     AssertOutline(saved, (92.5, 32.5), (92.5, 72.5), (67.5, 72.5), (67.5, 32.5));
                     SheetHelper.LoadCanvasFromSheetInfo(reloaded, canvas);
-                    IPartInfo reopenedPartInfo = Assert.Single(reloaded.PartsColletion);
+                    IPartInfo reopenedPartInfo = Assert.Single(reloaded.PartsColletion!);
                     Assert.Equal(1, reopenedPartInfo.NestedParts);
                     canvas.PartsCollection.Clear();
                     canvas.PartsCollection.Add(reopenedPartInfo);
@@ -1255,7 +1290,7 @@ namespace SteelsCAM.Tests
                     directory.Delete(recursive: true);
                 }
                 return true;
-            }, token);
+            }, token).ConfigureAwait(true);
 
             static void AssertOutline(CAMShapeTool part, params (double X, double Y)[] expectedVertices)
             {
@@ -1272,10 +1307,12 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Redoing added parts works while a group is in the part list.</summary>
         [Fact]
         public async Task RedoingAddedPartsWorksWhileAGroupIsInThePartList()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CamCanvas canvas = new();
@@ -1294,9 +1331,10 @@ namespace SteelsCAM.Tests
                 Assert.Equal([group, part], canvas.PartsCollection);
                 Assert.False(command.DoRedo(canvas));
                 return true;
-            }, TestContext.Current.CancellationToken);
+            }, TestContext.Current.CancellationToken).ConfigureAwait(true);
         }
 
+        /// <summary>Saves and reopens an inch drawing placed twice with rotation and part history.</summary>
         [Fact]
         public void SavesAndReopensAnInchDrawingPlacedTwiceWithRotationAndPartHistory()
         {
@@ -1334,7 +1372,7 @@ namespace SteelsCAM.Tests
             {
                 sheet.FileName = Path.Combine(directory.FullName, "two-placements.NEST");
                 Assert.True(SheetHelper.SaveSheet(sheet));
-                Assert.True(SheetHelper.LoadSheet(sheet.FileName, out SheetInfo desktopReopened));
+                Assert.True(SheetHelper.LoadSheet(sheet.FileName, out SheetInfo? desktopReopened));
                 AssertSheet(desktopReopened);
                 using FileStream stream = File.OpenRead(sheet.FileName);
                 AssertSheet(NativeDrawingFile.ReadSheet(stream, token));
@@ -1360,11 +1398,11 @@ namespace SteelsCAM.Tests
 
             static void AssertSheet(SheetInfo reopened)
             {
-                SinglePartInfo part = Assert.IsType<SinglePartInfo>(Assert.Single(reopened.PartsColletion));
+                SinglePartInfo part = Assert.IsType<SinglePartInfo>(Assert.Single(reopened.PartsColletion!));
                 Assert.Equal((2, 2, 0), (part.TotalParts, part.NestedParts, part.RemainingParts));
-                Assert.True(reopened.UndoRedoBuffer.CanUndo);
+                Assert.True(reopened.UndoRedoBuffer!.CanUndo);
                 _ = Assert.IsType<UndoRedoAddParts>(reopened.UndoRedoBuffer.GetLastUndoCommand());
-                CAMShapeTool[] placed = [.. reopened.GetAllCamShapes().OrderBy(shape => shape.RotationAngle)];
+                CAMShapeTool[] placed = [.. reopened.GetAllCamShapes()!.OrderBy(shape => shape.RotationAngle)];
                 Assert.Equal(2, placed.Length);
                 Assert.Equal(0, placed[0].RotationAngle, 6);
                 Assert.Equal(90, placed[1].RotationAngle, 6);
@@ -1409,12 +1447,14 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Mirrors nested rational spline using the clicked axis through dxf and cam.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
         public async Task MirrorsNestedRationalSplineUsingTheClickedAxisThroughDxfAndCam(bool previewDifferentAxis)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             CancellationToken token = TestContext.Current.CancellationToken;
             _ = await session.Dispatch(() =>
             {
@@ -1522,7 +1562,7 @@ namespace SteelsCAM.Tests
                     directory.Delete(recursive: true);
                 }
                 return true;
-            }, token);
+            }, token).ConfigureAwait(true);
 
             static void AssertControlPoint(Vector3 point, double x, double y)
             {
@@ -1546,12 +1586,14 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Reports and repairs small dxf gaps beside reversed duplicate edges.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
         public async Task ReportsAndRepairsSmallDxfGapsBesideReversedDuplicateEdges(bool duplicateOnOpenEdge)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             CancellationToken token = TestContext.Current.CancellationToken;
             _ = await session.Dispatch(async () =>
             {
@@ -1629,7 +1671,7 @@ namespace SteelsCAM.Tests
                     Assert.True(new HashSet<IDrawObject>(drawing).SetEquals(model.ActiveDrawingObjects));
                     Assert.False(model.CanUndo());
                     Assert.True(model.DoRedo(canvas));
-                    foreach (string extension in new[] { "dxf", "cca" })
+                    foreach (string extension in LowerCaseExtensions)
                     {
                         string output = Path.Combine(directory.FullName, "repaired." + extension);
                         model.Save(output);
@@ -1654,7 +1696,7 @@ namespace SteelsCAM.Tests
                         };
                         canvas.SetCommand(check);
                         check.Execute();
-                        await check.ErrorDisplayTaskContext.NestingTask.WaitAsync(TimeSpan.FromSeconds(10), token).ConfigureAwait(true);
+                        await check.ErrorDisplayTaskContext.NestingTask!.WaitAsync(TimeSpan.FromSeconds(10), token).ConfigureAwait(true);
                     }
 
                     async Task Repair(bool approve)
@@ -1674,7 +1716,7 @@ namespace SteelsCAM.Tests
                         };
                         canvas.SetCommand(repair);
                         repair.Execute();
-                        await repair.ErrorDisplayTaskContext.NestingTask.WaitAsync(TimeSpan.FromSeconds(10), token).ConfigureAwait(true);
+                        await repair.ErrorDisplayTaskContext.NestingTask!.WaitAsync(TimeSpan.FromSeconds(10), token).ConfigureAwait(true);
                         Assert.Equal(1, proposals);
                     }
                 }
@@ -1683,7 +1725,7 @@ namespace SteelsCAM.Tests
                     directory.Delete(recursive: true);
                 }
                 return true;
-            }, token);
+            }, token).ConfigureAwait(true);
 
             static DxfLine Line(Layer layer, double x1, double y1, double x2, double y2)
             {
@@ -1691,6 +1733,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Contour repair only edits after confirmation and undoes as one step.</summary>
         [Theory]
         [InlineData(0.09, true, true, false, false)]
         [InlineData(0.10, true, true, false, false)]
@@ -1702,7 +1745,8 @@ namespace SteelsCAM.Tests
         public async Task ContourRepairOnlyEditsAfterConfirmationAndUndoesAsOneStep(
             double gapMm, bool approve, bool expectsProposal, bool duplicateEdge, bool collinearGap, bool ambiguousGap = false)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             CancellationToken token = TestContext.Current.CancellationToken;
             _ = await session.Dispatch(async () =>
             {
@@ -1767,7 +1811,7 @@ namespace SteelsCAM.Tests
 
                 canvas.SetCommand(command);
                 command.Execute();
-                await command.ErrorDisplayTaskContext.NestingTask.WaitAsync(TimeSpan.FromSeconds(10), token).ConfigureAwait(true);
+                await command.ErrorDisplayTaskContext.NestingTask!.WaitAsync(TimeSpan.FromSeconds(10), token).ConfigureAwait(true);
 
                 Assert.Equal(expectsProposal ? 1 : 0, proposals);
                 Assert.Empty(model.TemporaryLayer.Objects);
@@ -1782,7 +1826,7 @@ namespace SteelsCAM.Tests
                         DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-repaired-contour-");
                         try
                         {
-                            foreach (string extension in new[] { "DXF", "CCA" })
+                            foreach (string extension in UpperCaseExtensions)
                             {
                                 string path = Path.Combine(directory.FullName, "repaired." + extension);
                                 model.Save(path);
@@ -1813,9 +1857,10 @@ namespace SteelsCAM.Tests
                     Assert.False(model.CanUndo());
                 }
                 return true;
-            }, token);
+            }, token).ConfigureAwait(true);
         }
 
+        /// <summary>Cam essi import without cutting geometry keeps the current sheet.</summary>
         [Fact]
         public async Task CamEssiImportWithoutCuttingGeometryKeepsTheCurrentSheet()
         {
@@ -1823,8 +1868,9 @@ namespace SteelsCAM.Tests
             try
             {
                 string path = Path.Combine(directory.FullName, "empty.mpg");
-                File.WriteAllText(path, "39\n");
-                await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+                await File.WriteAllTextAsync(path, "39\n", TestContext.Current.CancellationToken).ConfigureAwait(true);
+                HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+                await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
                 _ = await session.Dispatch(() =>
                 {
                     CamCanvas canvas = new();
@@ -1837,7 +1883,7 @@ namespace SteelsCAM.Tests
                     Assert.Contains(existing, canvas.DataModel.ActiveLayer.Objects);
                     Assert.False(addedParts);
                     return true;
-                }, CancellationToken.None);
+                }, CancellationToken.None).ConfigureAwait(true);
             }
             finally
             {
@@ -1845,10 +1891,12 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Pipe assembly cpu preview centers the model at high density.</summary>
         [Fact]
         public async Task PipeAssemblyCpuPreviewCentersTheModelAtHighDensity()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 PipePreviewControl preview = new();
@@ -1860,7 +1908,7 @@ namespace SteelsCAM.Tests
                 try
                 {
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
-                    using WriteableBitmap frame = window.CaptureRenderedFrame();
+                    using WriteableBitmap? frame = window.CaptureRenderedFrame();
                     Assert.NotNull(frame);
                     using MemoryStream encoded = new();
                     frame.Save(encoded, PngBitmapEncoderOptions.Default);
@@ -1877,13 +1925,15 @@ namespace SteelsCAM.Tests
                     window.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Pipe assembly keeps the camera and guides when tools move beside the model.</summary>
         [Fact]
         public async Task PipeAssemblyKeepsTheCameraAndGuidesWhenToolsMoveBesideTheModel()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 PipePreviewControl preview = new();
@@ -1896,8 +1946,8 @@ namespace SteelsCAM.Tests
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
                     ComboBox? views = pane.FindControl<ComboBox>("views");
                     ToggleButton? guides = pane.FindControl<ToggleButton>("reference");
-                    views.SelectedIndex = 3;
-                    guides.IsChecked = false;
+                    views!.SelectedIndex = 3;
+                    guides!.IsChecked = false;
 
                     window.Width = 560;
                     window.Height = 175;
@@ -1919,13 +1969,15 @@ namespace SteelsCAM.Tests
                     window.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Pipe development preview keeps room in short workspace.</summary>
         [Fact]
         public async Task PipeDevelopmentPreviewKeepsRoomInShortWorkspace()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 PipeDevelopmentPane development = new();
@@ -1957,22 +2009,24 @@ namespace SteelsCAM.Tests
                     window.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Pipe development actions transfer selected cut geometry.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
         public async Task PipeDevelopmentActionsTransferSelectedCutGeometry(bool toCam)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 PipeConnection.Template template = PipeConnection.Template.Expert;
                 double[] values = Array.ConvertAll(PipeConnection.DefaultDimensions(template), value => (double)value);
-                PipeDevelopment drawing = PipeConnection.Calculate(template, values).Drawings[0];
-                string name = null;
-                List<IDrawObject> geometry = null;
+                PipeDevelopment drawing = PipeConnection.Calculate(template, values).Drawings![0];
+                string? name = null;
+                List<IDrawObject>? geometry = null;
                 bool? receivedToCam = null;
                 PipeDevelopmentPane development = new();
                 using PipeWorkspace workspace = new("Templates")
@@ -1993,27 +2047,29 @@ namespace SteelsCAM.Tests
                 {
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
                     Button? button = development.FindControl<Button>(toCam ? "sendToCam" : "copyToCad");
-                    Assert.True(button.IsVisible);
+                    Assert.True(button!.IsVisible);
                     button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
 
                     Assert.Equal(drawing.Name, name);
                     Assert.Equal(toCam, receivedToCam);
-                    Assert.NotEmpty(geometry);
-                    Assert.All(geometry, shape => Assert.IsType<LineTool>(shape));
+                    Assert.NotEmpty(geometry!);
+                    Assert.All(geometry!, shape => Assert.IsType<LineTool>(shape));
                 }
                 finally
                 {
                     window.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Pipe diagram back restores the draft and returns focus.</summary>
         [Fact]
         public async Task PipeDiagramBackRestoresTheDraftAndReturnsFocus()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 TextBox diameter = new() { Text = "135" };
@@ -2047,13 +2103,15 @@ namespace SteelsCAM.Tests
                     window.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Simulation workspace loads document through activity entry point.</summary>
         [Fact]
         public async Task SimulationWorkspaceLoadsDocumentThroughActivityEntryPoint()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 SimulationWorkspace workspace = new();
@@ -2066,13 +2124,14 @@ namespace SteelsCAM.Tests
                 }
                 finally
                 {
-                    workspace.Controller.Dispose();
+                    workspace.Controller!.Dispose();
                     workspace.Controller.Dispose();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Standalone simulator opens and lists essi cut contours.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -2080,8 +2139,9 @@ namespace SteelsCAM.Tests
         {
             CancellationToken token = TestContext.Current.CancellationToken;
             string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Simulation", "standard-reference.mpg");
-            string commands = await File.ReadAllTextAsync(path, token);
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            string commands = await File.ReadAllTextAsync(path, token).ConfigureAwait(true);
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 SimulationDocument document = new(Path.GetFileName(path), commands);
@@ -2104,13 +2164,15 @@ namespace SteelsCAM.Tests
                 }
 
                 return true;
-            }, token);
+            }, token).ConfigureAwait(true);
         }
 
+        /// <summary>Simulation inspector closes after rotation and returns focus to tools.</summary>
         [Fact]
         public async Task SimulationInspectorClosesAfterRotationAndReturnsFocusToTools()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 SimulationWorkspace workspace = new();
@@ -2157,13 +2219,15 @@ namespace SteelsCAM.Tests
                     window.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Print preview retains scale draft and zoom when settings move below the page.</summary>
         [Fact]
         public async Task PrintPreviewRetainsScaleDraftAndZoomWhenSettingsMoveBelowThePage()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 PrintControlView view = new();
@@ -2175,23 +2239,23 @@ namespace SteelsCAM.Tests
                     Border? settings = view.FindControl<Border>("PrintSettingsPanel");
                     TextBox? scale = view.FindControl<TextBox>("txtScaleRatio");
                     Button? actual = view.FindControl<Button>("ActualPreviewButton");
-                    Assert.Equal(1, Grid.GetColumn(settings));
-                    scale.Text = "1:2";
-                    actual.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    Assert.Equal(1, Grid.GetColumn(settings!));
+                    scale!.Text = "1:2";
+                    actual!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
 
                     window.Width = 344;
                     window.Height = 312;
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
-                    Assert.Equal(1, Grid.GetRow(settings));
-                    Assert.Equal(0, Grid.GetColumn(settings));
+                    Assert.Equal(1, Grid.GetRow(settings!));
+                    Assert.Equal(0, Grid.GetColumn(settings!));
                     Assert.Equal("1:2", scale.Text);
                     Assert.Contains("selected", actual.Classes);
-                    Assert.True(view.FindControl<Button>("PrintButton").Bounds.Width > 0);
+                    Assert.True(view.FindControl<Button>("PrintButton")!.Bounds.Width > 0);
 
                     window.Width = 820;
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
-                    Assert.Equal(0, Grid.GetRow(settings));
-                    Assert.Equal(1, Grid.GetColumn(settings));
+                    Assert.Equal(0, Grid.GetRow(settings!));
+                    Assert.Equal(1, Grid.GetColumn(settings!));
                     Assert.Equal("1:2", scale.Text);
                 }
                 finally
@@ -2199,13 +2263,15 @@ namespace SteelsCAM.Tests
                     window.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Embedded print preview renders and closes without closing the workspace.</summary>
         [Fact]
         public async Task EmbeddedPrintPreviewRendersAndClosesWithoutClosingTheWorkspace()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 GeometryDrawing drawing = new() { Geometry = new RectangleGeometry(new Rect(0, 0, 120, 80)) };
@@ -2215,9 +2281,9 @@ namespace SteelsCAM.Tests
                 StackPanel? pages = preview.FindControl<StackPanel>("PagePreviewContainer");
                 WrapPanel? actions = preview.FindControl<WrapPanel>("PrintActions");
                 TaskCompletionSource ready = new(TaskCreationOptions.RunContinuationsAsynchronously);
-                actions.PropertyChanged += (_, args) =>
+                actions!.PropertyChanged += (_, args) =>
                 {
-                    if (args.Property == InputElement.IsEnabledProperty && actions.IsEnabled && pages.Children.Count > 0)
+                    if (args.Property == InputElement.IsEnabledProperty && actions.IsEnabled && pages!.Children.Count > 0)
                     {
                         _ = ready.TrySetResult();
                     }
@@ -2227,11 +2293,11 @@ namespace SteelsCAM.Tests
                 try
                 {
                     await ready.Task.WaitAsync(TimeSpan.FromSeconds(10)).ConfigureAwait(true);
-                    Assert.NotEmpty(pages.Children);
+                    Assert.NotEmpty(pages!.Children);
 
                     Button? close = preview.FindControl<Button>("ClosePreviewButton");
-                    Assert.True(close.IsEnabled);
-                    close.Command.Execute(close.CommandParameter);
+                    Assert.True(close!.IsEnabled);
+                    close.Command!.Execute(close.CommandParameter);
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
 
                     Assert.Empty(workspace.Children);
@@ -2243,13 +2309,15 @@ namespace SteelsCAM.Tests
                     window.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Invalid pipe branch cell keeps keyboard focus until the value can be applied.</summary>
         [Fact]
         public async Task InvalidPipeBranchCellKeepsKeyboardFocusUntilTheValueCanBeApplied()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 VesselRadialPipes branch = new(65, 85, 105, 0, 90);
@@ -2277,7 +2345,7 @@ namespace SteelsCAM.Tests
                     Button apply = Assert.Single(dialog.GetVisualDescendants().OfType<Button>(), button => button.IsDefault);
                     apply.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
-                    Assert.Equal(70, Assert.Single(content.Branches).B);
+                    Assert.Equal(70, Assert.Single(content.Branches!).B);
                     Assert.Equal(65, branch.B);
                 }
                 finally
@@ -2290,13 +2358,15 @@ namespace SteelsCAM.Tests
                     owner.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Pipe branch escape cancels cell editing then closes the draft.</summary>
         [Fact]
         public async Task PipeBranchEscapeCancelsCellEditingThenClosesTheDraft()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 PipeBranchEditor content = new([new VesselRadialPipes(65, 85, 105, 0, 90)]);
@@ -2333,9 +2403,10 @@ namespace SteelsCAM.Tests
                     owner.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Cca startup read reports open failure through the workspace.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -2347,10 +2418,11 @@ namespace SteelsCAM.Tests
                 string path = Path.Combine(directory.FullName, "invalid.cca");
                 if (exists)
                 {
-                    File.WriteAllText(path, "invalid drawing");
+                    await File.WriteAllTextAsync(path, "invalid drawing", TestContext.Current.CancellationToken).ConfigureAwait(true);
                 }
 
-                await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+                HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+                await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
                 _ = await session.Dispatch(async () =>
                 {
                     CadCanvas canvas = new();
@@ -2372,7 +2444,7 @@ namespace SteelsCAM.Tests
                     Assert.Equal(1, messages);
                     Assert.Equal(originalName, canvas.FileName);
                     return true;
-                }, CancellationToken.None);
+                }, CancellationToken.None).ConfigureAwait(true);
             }
             finally
             {
@@ -2380,11 +2452,13 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Opening a legacy cad document waits for replacement approval.</summary>
         [Fact]
         public async Task OpeningALegacyCadDocumentWaitsForReplacementApproval()
         {
             string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "workspace.CCA");
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 CadCanvas canvas = new();
@@ -2410,7 +2484,7 @@ namespace SteelsCAM.Tests
                 Assert.NotEmpty(canvas.DataModel.ActiveLayer.Objects);
                 Assert.False(canvas.IsDirty);
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         /// <summary>Verifies that a cancelled corner-edit draft leaves both selected edges intact.</summary>
@@ -2420,7 +2494,8 @@ namespace SteelsCAM.Tests
         [InlineData(CommonEnums.PropertyGridUserControlType.RoundCorner)]
         internal async Task CancellingACadCornerEditPreservesTheSelectedEdges(CommonEnums.PropertyGridUserControlType editType)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CadCanvas canvas = new();
@@ -2431,13 +2506,10 @@ namespace SteelsCAM.Tests
                 LineTool second = LineTool.GetLine(new LineParameter(corner, new UnitPoint(30, 30)));
                 canvas.DataModel.AddObject(first);
                 canvas.DataModel.AddObject(second);
-                BaseCommand command = editType switch
-                {
-                    CommonEnums.PropertyGridUserControlType.Chamfer => new ChamferLinesCommand(),
-                    CommonEnums.PropertyGridUserControlType.StepLine => new StepLinesCommand(),
-                    CommonEnums.PropertyGridUserControlType.RoundCorner => new RoundCornerCommand(),
-                    _ => throw new ArgumentOutOfRangeException(nameof(editType))
-                };
+                BaseCommand command = editType == CommonEnums.PropertyGridUserControlType.Chamfer ? new ChamferLinesCommand()
+                    : editType == CommonEnums.PropertyGridUserControlType.StepLine ? new StepLinesCommand()
+                    : editType == CommonEnums.PropertyGridUserControlType.RoundCorner ? new RoundCornerCommand()
+                    : throw new ArgumentOutOfRangeException(nameof(editType));
                 canvas.SetCommand(command);
                 int requests = 0;
                 canvas.PresentPropertyGrid = _ =>
@@ -2456,14 +2528,15 @@ namespace SteelsCAM.Tests
                 Assert.Equal(corner, first.LineParam.EndPoint);
                 Assert.Equal(corner, second.LineParam.StartPoint);
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         /// <summary>Verifies line trimming uses the picked segment and ignores a click away from it.</summary>
         [Fact]
         public async Task CadTrimUsesThePickedSegment()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CadCanvas canvas = new();
@@ -2485,14 +2558,15 @@ namespace SteelsCAM.Tests
                 Assert.True(remaining.LineParam.StartPoint.IsEqual(new UnitPoint(10, 10)));
                 Assert.True(remaining.LineParam.EndPoint.IsEqual(new UnitPoint(20, 10)));
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         /// <summary>Verifies line references in both extension commands and ignores a circle in trim and extend.</summary>
         [Fact]
         public async Task CadTrimExtendIgnoresNonLineReferences()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CadCanvas canvas = new();
@@ -2525,7 +2599,7 @@ namespace SteelsCAM.Tests
                 extend.Execute(new UnitPoint(19, 12), [secondTarget], CommandEnums.CommandSenderType.MouseDown);
                 Assert.True(secondTarget.LineParam.EndPoint.IsEqual(new UnitPoint(30, 12)));
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         /// <summary>Verifies that replacing a line requires a successfully created offset.</summary>
@@ -2534,7 +2608,8 @@ namespace SteelsCAM.Tests
         [InlineData(true)]
         public async Task CadOffsetKeepsTheOriginalWhenNoOffsetIsCreated(bool validSide)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CadCanvas canvas = new();
@@ -2562,13 +2637,15 @@ namespace SteelsCAM.Tests
                     Assert.Same(target, result);
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Cad text is placed only after confirmation and editing can be cancelled.</summary>
         [Fact]
         public async Task CadTextIsPlacedOnlyAfterConfirmationAndEditingCanBeCancelled()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 CadCanvas canvas = new();
@@ -2624,7 +2701,7 @@ namespace SteelsCAM.Tests
                     owner.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         /// <summary>Preserves piercing-hole priority and returns an independent draft for the selected lead.</summary>
@@ -2635,7 +2712,8 @@ namespace SteelsCAM.Tests
         [InlineData(true, true)]
         public async Task PickingALeadRecognizesThePiercingHoleBeforeTheLeadOut(bool compound, bool hitPiercing)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CamCanvas canvas = new();
@@ -2680,14 +2758,15 @@ namespace SteelsCAM.Tests
                 Assert.NotSame(hit, drafted);
                 Assert.Same(hitPiercing ? drafted.LeadInObject : drafted.RequireLeadOutObject(), selection.LeadObject);
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         /// <summary>Preserves drawing-based selection for a contour whose lead is absent.</summary>
         [Fact]
         public async Task PickingTheDrawingFindsAContourWithoutLeadGeometry()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CamCanvas canvas = new();
@@ -2706,7 +2785,7 @@ namespace SteelsCAM.Tests
                 Assert.Null(selection.LeadObject);
                 Assert.NotSame(segment, Assert.Single(selection.LeadPoint.DrawObjects));
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         private static CloseShapeTool MakeLeadSelectionContour()
@@ -2721,13 +2800,15 @@ namespace SteelsCAM.Tests
                 LineTool.GetLine(new LineParameter(right, upperRight)),
                 LineTool.GetLine(new LineParameter(upperRight, upperLeft)),
                 LineTool.GetLine(new LineParameter(upperLeft, left))
-            ]);
+            ])!;
         }
 
+        /// <summary>Essi export round trips an arc lead in with its original direction.</summary>
         [Fact]
         public async Task EssiExportRoundTripsAnArcLeadInWithItsOriginalDirection()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CommonEnums.EApplicationMode originalMode = ApplicationInfo.ApplicationMode;
@@ -2771,7 +2852,7 @@ namespace SteelsCAM.Tests
                     ApplicationInfo.ApplicationMode = originalMode;
                     output.Delete(recursive: true);
                 }
-            }, TestContext.Current.CancellationToken);
+            }, TestContext.Current.CancellationToken).ConfigureAwait(true);
         }
 
         /// <summary>Checks that an accepted lead draft cannot open a scope chooser for a replaced command.</summary>
@@ -2780,7 +2861,8 @@ namespace SteelsCAM.Tests
         [InlineData(true)]
         public async Task LeadLengthDraftStopsWhenTheActiveCommandChanges(bool dark)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 CamCanvas canvas = new();
@@ -2830,13 +2912,15 @@ namespace SteelsCAM.Tests
                     owner.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Cad rotation keeps its reference point after cancelling angle entry.</summary>
         [Fact]
         public async Task CadRotationKeepsItsReferencePointAfterCancellingAngleEntry()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 CadCanvas canvas = new();
@@ -2889,13 +2973,15 @@ namespace SteelsCAM.Tests
                     owner.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Radius slot validation keeps the drawing unchanged until apply.</summary>
         [Fact]
         public async Task RadiusSlotValidationKeepsTheDrawingUnchangedUntilApply()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 CadCanvas canvas = new();
@@ -2923,38 +3009,40 @@ namespace SteelsCAM.Tests
                 UnitPoint center = new(20, 30);
                 command.Execute(center, CommandEnums.CommandSenderType.MouseDown);
                 Assert.NotNull(form);
-                form.FindControl<TextBox>("txtOuterRadius").Text = "20";
-                form.FindControl<TextBox>("txtInnerRadius").Text = "30";
-                form.FindControl<TextBox>("txtStartAngle").Text = "0";
-                form.FindControl<TextBox>("txtEndAngle").Text = "90";
-                form.FindControl<Button>("btnYes").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                form.FindControl<TextBox>("txtOuterRadius")!.Text = "20";
+                form.FindControl<TextBox>("txtInnerRadius")!.Text = "30";
+                form.FindControl<TextBox>("txtStartAngle")!.Text = "0";
+                form.FindControl<TextBox>("txtEndAngle")!.Text = "90";
+                form.FindControl<Button>("btnYes")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Assert.Equal(1, warnings);
                 Assert.False(form.Accepted);
                 Assert.Empty(canvas.DataModel.DrawingObjects);
 
-                form.FindControl<Button>("btnNo").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                form.FindControl<Button>("btnNo")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 await command.RadiusSlotCompletion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                 Assert.Empty(canvas.DataModel.DrawingObjects);
 
                 form = null;
                 command.Execute(center, CommandEnums.CommandSenderType.MouseDown);
                 Assert.NotNull(form);
-                form.FindControl<TextBox>("txtOuterRadius").Text = "30";
-                form.FindControl<TextBox>("txtInnerRadius").Text = "20";
-                form.FindControl<TextBox>("txtStartAngle").Text = "0";
-                form.FindControl<TextBox>("txtEndAngle").Text = "90";
-                form.FindControl<Button>("btnYes").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                form.FindControl<TextBox>("txtOuterRadius")!.Text = "30";
+                form.FindControl<TextBox>("txtInnerRadius")!.Text = "20";
+                form.FindControl<TextBox>("txtStartAngle")!.Text = "0";
+                form.FindControl<TextBox>("txtEndAngle")!.Text = "90";
+                form.FindControl<Button>("btnYes")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 await command.RadiusSlotCompletion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                 Assert.True(form.Accepted);
                 Assert.Equal(4, canvas.DataModel.DrawingObjects.Count);
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Preparing a drawing import waits for placement on the canvas.</summary>
         [Fact]
         public async Task PreparingADrawingImportWaitsForPlacementOnTheCanvas()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 CadCanvas canvas = new();
@@ -2969,7 +3057,7 @@ namespace SteelsCAM.Tests
                 Assert.True(command.CaptureSnapPoint);
                 Assert.Empty(canvas.DataModel.DrawingObjects);
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         /// <summary>Checks that CAM sheet history commands leave the CAD canvas alone.</summary>
@@ -2990,7 +3078,8 @@ namespace SteelsCAM.Tests
         [Fact]
         public async Task TextLocationActionHandlesMissingInput()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 UcTextToolsInputDialog dialog = new();
@@ -3001,10 +3090,12 @@ namespace SteelsCAM.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Dimension properties restore the point button focus after returning from the canvas.</summary>
         [Fact]
         public async Task DimensionPropertiesRestoreThePointButtonFocusAfterReturningFromTheCanvas()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 CadCanvas canvas = new();
@@ -3019,7 +3110,7 @@ namespace SteelsCAM.Tests
                     Task original = dialog.ShowDialog(owner);
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
                     Assert.True(dialog.IsActive);
-                    Button? pickLocation = dialog.CurrentControl.FindControl<Button>("BtnThirdPoint");
+                    Button? pickLocation = dialog.CurrentControl!.FindControl<Button>("BtnThirdPoint");
                     Assert.NotNull(pickLocation);
                     pickLocation.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Assert.True(dialog.IsHidden);
@@ -3043,15 +3134,17 @@ namespace SteelsCAM.Tests
                     owner.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Compact lead warning returns the keyboard choice to its owner.</summary>
         [Theory]
         [InlineData(PhysicalKey.Enter, true)]
         [InlineData(PhysicalKey.Escape, false)]
         public async Task CompactLeadWarningReturnsTheKeyboardChoiceToItsOwner(PhysicalKey key, bool accepted)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 Window owner = new();
@@ -3075,13 +3168,15 @@ namespace SteelsCAM.Tests
                     owner.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Saving without a remnant reports the error through the workspace.</summary>
         [Fact]
         public async Task SavingWithoutARemnantReportsTheErrorThroughTheWorkspace()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 CamCanvas canvas = new();
@@ -3103,13 +3198,15 @@ namespace SteelsCAM.Tests
 
                 Assert.Equal(1, messages);
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Cancelling an obstructed part connection keeps the three parts and clears the guides.</summary>
         [Fact]
         public async Task CancellingAnObstructedPartConnectionKeepsTheThreePartsAndClearsTheGuides()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 CamCanvas canvas = new();
@@ -3162,13 +3259,15 @@ namespace SteelsCAM.Tests
                     canvas.DataModel.AddObject(shape);
                     return shape;
                 }
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Deleting two connections removes the lead for each joined part.</summary>
         [Fact]
         public async Task DeletingTwoConnectionsRemovesTheLeadForEachJoinedPart()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CamCanvas canvas = new();
@@ -3214,22 +3313,24 @@ namespace SteelsCAM.Tests
                 static CAMShapeTool MakeCircle(double x, double radius)
                 {
                     CircleTool circle = CircleTool.GetCircle(new CircleParameter(new UnitPoint(x, 50), radius));
-                    CAMShapeTool part = CAMShapeTool.CreateDirectCAMShape(CloseShapeTool.CreateCloseShapeFromShapes([circle]));
+                    CAMShapeTool part = CAMShapeTool.CreateDirectCAMShape(CloseShapeTool.CreateCloseShapeFromShapes([circle])!);
                     part.UniqueID = IDrawObject.GenerateNewID("UID");
                     return part;
                 }
-            }, TestContext.Current.CancellationToken);
+            }, TestContext.Current.CancellationToken).ConfigureAwait(true);
         }
 
+        /// <summary>Full bevel preview triangulates the placed plate and its hole.</summary>
         [Fact]
         public async Task FullBevelPreviewTriangulatesThePlacedPlateAndItsHole()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             CancellationToken token = TestContext.Current.CancellationToken;
             _ = await session.Dispatch(() =>
             {
                 string fixture = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "contours.NEST");
-                Assert.True(SheetHelper.LoadSheet(fixture, out SheetInfo sheet));
+                Assert.True(SheetHelper.LoadSheet(fixture, out SheetInfo? sheet));
                 CamCanvas canvas = new();
                 canvas.Initialize();
                 canvas.DirectXCanvas = new CamCanvasControl { CurrentCanvas = canvas };
@@ -3260,13 +3361,15 @@ namespace SteelsCAM.Tests
                     Preview3DBevelHelper.Dispose();
                 }
                 return true;
-            }, token);
+            }, token).ConfigureAwait(true);
         }
 
+        /// <summary>Bevel scope reads the selected part after the dialog completes.</summary>
         [Fact]
         public async Task BevelScopeReadsTheSelectedPartAfterTheDialogCompletes()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             CancellationToken token = TestContext.Current.CancellationToken;
             _ = await session.Dispatch(async () =>
             {
@@ -3299,13 +3402,15 @@ namespace SteelsCAM.Tests
 
                 Assert.Equal(CommonEnums.ApplyOperationMode.SamePositionParts, result);
                 return true;
-            }, token);
+            }, token).ConfigureAwait(true);
         }
 
+        /// <summary>Cancelling full bevel restores the select command after the dialog completes.</summary>
         [Fact]
         public async Task CancellingFullBevelRestoresTheSelectCommandAfterTheDialogCompletes()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             CancellationToken token = TestContext.Current.CancellationToken;
             _ = await session.Dispatch(async () =>
             {
@@ -3331,13 +3436,15 @@ namespace SteelsCAM.Tests
                 Assert.Same(part, Assert.Single(canvas.DataModel.ActiveDrawingObjects));
                 Assert.False(part.NeedToPreviewBevel);
                 return true;
-            }, token);
+            }, token).ConfigureAwait(true);
         }
 
+        /// <summary>Bevel history restores side geometry and allows a contour only entry.</summary>
         [Fact]
         public async Task BevelHistoryRestoresSideGeometryAndAllowsAContourOnlyEntry()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CamCanvas canvas = new();
@@ -3367,14 +3474,15 @@ namespace SteelsCAM.Tests
                 Assert.True(contourEntry.DoRedo(canvas));
                 Assert.Same(sideAfter, contour.CloseShapeParam.DrawingObjects);
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         /// <summary>Checks that the micro-joint command ignores pointer input outside CAM.</summary>
         [Fact]
         public async Task MicroJointIgnoresClicksOnCadCanvas()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CadCanvas canvas = new();
@@ -3386,13 +3494,15 @@ namespace SteelsCAM.Tests
                 Assert.Empty(canvas.DataModel.ActiveDrawingObjects);
                 Assert.False(canvas.DataModel.UndoRedoBuffer.CanUndo);
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Micro joint with an existing lead warns and keeps the tool path.</summary>
         [Fact]
         public async Task MicroJointWithAnExistingLeadWarnsAndKeepsTheToolPath()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CamCanvas canvas = new();
@@ -3422,7 +3532,7 @@ namespace SteelsCAM.Tests
                 Assert.Same(command, canvas.CurrentCommand);
                 Assert.False(canvas.DataModel.UndoRedoBuffer.CanUndo);
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         [Theory]
@@ -3430,7 +3540,8 @@ namespace SteelsCAM.Tests
         [InlineData(CommonEnums.MessageBoxResult.No)]
         internal async Task ExplodingCommonCutWaitsForConfirmation(CommonEnums.MessageBoxResult answer)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 CamCanvas canvas = new();
@@ -3464,13 +3575,15 @@ namespace SteelsCAM.Tests
                 Assert.Equal(accepted ? CommonEnums.EOperationMode.Cutting : CommonEnums.EOperationMode.CommonCutConsider, edge.OperationMode.Mode);
                 Assert.Equal(accepted, canvas.DataModel.UndoRedoBuffer.CanUndo);
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Common cut guide ignores non parts and clears the previous destination.</summary>
         [Fact]
         public async Task CommonCutGuideIgnoresNonPartsAndClearsThePreviousDestination()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CamCanvas canvas = new() { Width = 400, Height = 320 };
@@ -3520,13 +3633,15 @@ namespace SteelsCAM.Tests
                     canvas.DataModel.AddObject(part);
                     return part;
                 }
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Common cut lead pattern keeps only guides for the current selection.</summary>
         [Fact]
         public async Task CommonCutLeadPatternKeepsOnlyGuidesForTheCurrentSelection()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CamCanvas canvas = new();
@@ -3599,13 +3714,15 @@ namespace SteelsCAM.Tests
                     CommonCutLeadPatternSelectionHelper.ClearCommonCutPattern();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Remnant preview selects the same region after resize and escape discards the draft.</summary>
         [Fact]
         public async Task RemnantPreviewSelectsTheSameRegionAfterResizeAndEscapeDiscardsTheDraft()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 StockUsedSheetInfo remnant = new()
@@ -3640,13 +3757,13 @@ namespace SteelsCAM.Tests
                     RemnantSavePreview preview = Assert.IsType<RemnantSavePreview>(dialog.Content);
                     Grid? viewport = preview.FindControl<Grid>("previewViewport");
                     Grid? editorPanel = preview.FindControl<Grid>("pnlSaveDialog");
-                    Assert.NotNull(preview.FindControl<Image>("previewCamCanvas").Source);
+                    Assert.NotNull(preview.FindControl<Image>("previewCamCanvas")!.Source);
                     ClickPreview(new Point(5, 5));
-                    Assert.False(editorPanel.IsVisible);
+                    Assert.False(editorPanel!.IsVisible);
 
-                    ClickPreview(new Rect(viewport.Bounds.Size).Center);
+                    ClickPreview(new Rect(viewport!.Bounds.Size).Center);
                     UcStockSheetSaveDialog editor = Assert.IsType<UcStockSheetSaveDialog>(Assert.Single(editorPanel.Children));
-                    editor.FindControl<TextBox>("txtSheetCode").Text = "discarded";
+                    editor.FindControl<TextBox>("txtSheetCode")!.Text = "discarded";
                     dialog.KeyPressQwerty(PhysicalKey.Escape, RawInputModifiers.None);
                     Assert.False(editorPanel.IsVisible);
                     Assert.Equal(0, saveCount);
@@ -3658,9 +3775,9 @@ namespace SteelsCAM.Tests
                     ClickPreview(new Rect(viewport.Bounds.Size).Center);
                     editor = Assert.IsType<UcStockSheetSaveDialog>(Assert.Single(editorPanel.Children));
                     TextBox? code = editor.FindControl<TextBox>("txtSheetCode");
-                    Assert.True(string.IsNullOrEmpty(code.Text));
+                    Assert.True(string.IsNullOrEmpty(code!.Text));
                     code.Text = "saved";
-                    editor.FindControl<Button>("btnOK").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    editor.FindControl<Button>("btnOK")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Assert.Equal(1, saveCount);
                     Assert.False(editorPanel.IsVisible);
                     Assert.True(dialog.IsVisible);
@@ -3670,7 +3787,7 @@ namespace SteelsCAM.Tests
 
                     void ClickPreview(Point position)
                     {
-                        Point target = viewport.TranslatePoint(position, dialog).Value;
+                        Point target = viewport!.TranslatePoint(position, dialog)!.Value;
                         dialog.MouseDown(target, MouseButton.Left);
                         dialog.MouseUp(target, MouseButton.Left);
                     }
@@ -3685,13 +3802,15 @@ namespace SteelsCAM.Tests
                     owner.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>New sheet rejects invalid length and accepts corrected length after resize.</summary>
         [Fact]
         public async Task NewSheetRejectsInvalidLengthAndAcceptsCorrectedLengthAfterResize()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 NewSheetInputParam sheet = new() { Width = 3000, Height = 1500 };
@@ -3703,9 +3822,9 @@ namespace SteelsCAM.Tests
                 {
                     Task completion = dialog.ShowDialog(owner);
                     TextBox length = dialog.GetVisualDescendants().OfType<TextBox>().First();
-                    Button? ok = ((DrawingInputForm)dialog.Content).FindControl<Button>("btnOk");
+                    Button? ok = ((DrawingInputForm)dialog.Content!).FindControl<Button>("btnOk");
                     length.Text = "0";
-                    ok.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    ok!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Assert.True(dialog.IsVisible);
                     Assert.False(dialog.Accepted);
                     Assert.Contains("invalid", length.Classes);
@@ -3733,15 +3852,17 @@ namespace SteelsCAM.Tests
                     owner.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Hosted rectangle properties only update geometry on confirmation.</summary>
         [Theory]
         [InlineData(true, 160)]
         [InlineData(false, 100)]
         public async Task HostedRectanglePropertiesOnlyUpdateGeometryOnConfirmation(bool accept, double expectedLength)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 CadCanvas canvas = new();
@@ -3758,8 +3879,8 @@ namespace SteelsCAM.Tests
                         window.Content = form;
                         form.Init();
                         window.UpdateLayout();
-                        TextBox? length = form.CurrentControl.FindControl<TextBox>("txtWidth");
-                        Assert.True(length.Focus());
+                        TextBox? length = form.CurrentControl!.FindControl<TextBox>("txtWidth");
+                        Assert.True(length!.Focus());
                         length.SetCurrentValue(TextBox.TextProperty, "160");
 
                         window.Width = 640;
@@ -3767,8 +3888,8 @@ namespace SteelsCAM.Tests
                         window.UpdateLayout();
                         Assert.Equal("160", length.Text);
                         Control? buttons = form.FindControl<Control>("ucButtonsControl");
-                        Button? action = buttons.FindControl<Button>(accept ? "btnOk" : "btnCancel");
-                        action.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                        Button? action = buttons!.FindControl<Button>(accept ? "btnOk" : "btnCancel");
+                        action!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                         return Task.CompletedTask;
                     };
 
@@ -3782,7 +3903,7 @@ namespace SteelsCAM.Tests
                     window.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         [Theory]
@@ -3793,7 +3914,8 @@ namespace SteelsCAM.Tests
         internal async Task ToolPathScopeRetainsTheChoiceAcrossResizeAndLeavesItsHostOpen(
             bool marking, bool selectFirst, bool apply, CommonEnums.SheetOperationMode expected)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 ToolPathScope scope = new(marking);
@@ -3807,17 +3929,17 @@ namespace SteelsCAM.Tests
                     RadioButton? firstChoice = scope.FindControl<RadioButton>("rbtnApplyForThisSheetOnly");
                     if (selectFirst)
                     {
-                        firstChoice.IsChecked = true;
+                        firstChoice!.IsChecked = true;
                     }
 
                     host.Width = 640;
                     host.Height = 360;
                     host.UpdateLayout();
-                    Assert.Equal(marking || selectFirst, firstChoice.IsChecked);
+                    Assert.Equal(marking || selectFirst, firstChoice!.IsChecked);
                     Assert.Equal(CommonEnums.SheetOperationMode.Cancel, scope.Selection);
 
                     Button? action = scope.FindControl<Button>(apply ? "btnApply" : "btnCancel");
-                    action.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    action!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Assert.Equal(expected, scope.Selection);
                     Assert.Equal(1, completions);
                     Assert.True(host.IsVisible);
@@ -3827,7 +3949,7 @@ namespace SteelsCAM.Tests
                     host.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         [Theory]
@@ -3838,7 +3960,8 @@ namespace SteelsCAM.Tests
         internal async Task PartScopeReturnsOnlyTheConfirmedChoiceAfterResize(CommonEnums.ApplyOperationMode choice, bool apply,
             CommonEnums.ApplyOperationMode expected)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 PartScopeSelection scope = new(CommonEnums.ApplyOperationMode.Cancel);
@@ -3858,8 +3981,8 @@ namespace SteelsCAM.Tests
                     Assert.Equal(CommonEnums.ApplyOperationMode.Cancel, scope.Result);
 
                     Button? action = scope.FindControl<Button>(apply ? "btnApply" : "btnCancel");
-                    action.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                    scope.FindControl<Button>("btnApply").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    action!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    scope.FindControl<Button>("btnApply")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Assert.Equal(expected, scope.Result);
                     Assert.Equal(1, completions);
                     Assert.True(host.IsVisible);
@@ -3869,16 +3992,18 @@ namespace SteelsCAM.Tests
                     host.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Bevel removal scope cancellation keeps the selected type.</summary>
         [Theory]
         [InlineData(0, (int)BevelScopePreview.Operation.RemoveTop)]
         [InlineData(2, (int)BevelScopePreview.Operation.RemoveBottom)]
         [InlineData(3, (int)BevelScopePreview.Operation.RemoveAll)]
         public async Task BevelRemovalScopeCancellationKeepsTheSelectedType(int removalType, int preview)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 DeleteBevelInput form = new(removalType);
@@ -3905,15 +4030,17 @@ namespace SteelsCAM.Tests
                 Assert.Equal(CommonEnums.ApplyOperationMode.OnlyCurrentPart, form.Result);
                 Assert.Equal(1, completions);
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Cam contour warning returns the edit choice without closing its host.</summary>
         [Theory]
         [InlineData(true)]
         [InlineData(false)]
         public async Task CamContourWarningReturnsTheEditChoiceWithoutClosingItsHost(bool edit)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CamShapeError warning = new();
@@ -3930,7 +4057,7 @@ namespace SteelsCAM.Tests
                     host.UpdateLayout();
                     Assert.False(warning.EditInCad);
                     Button? action = warning.FindControl<Button>(edit ? "btnYes" : "btnNo");
-                    action.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    action!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Assert.Equal(edit, warning.EditInCad);
                     Assert.Equal(1, completions);
                     Assert.True(host.IsVisible);
@@ -3940,7 +4067,7 @@ namespace SteelsCAM.Tests
                     host.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         /// <summary>Checks that localized input help follows focus and can be absent from the dialog resources.</summary>
@@ -3949,7 +4076,8 @@ namespace SteelsCAM.Tests
         [InlineData("ar-AE", true)]
         public async Task SheetSizeHelpUsesLocalizedResources(string cultureName, bool dark)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CultureInfo previous = CultureInfo.CurrentUICulture;
@@ -3992,13 +4120,15 @@ namespace SteelsCAM.Tests
                     CultureInfo.CurrentUICulture = previous;
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Sheet size form validates after resize and returns only an accepted edit.</summary>
         [Fact]
         public async Task SheetSizeFormValidatesAfterResizeAndReturnsOnlyAnAcceptedEdit()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 NewSheetSize draft = new() { Width = 500, Height = 300, UsedWidth = 100, UsedHeight = 65 };
@@ -4014,11 +4144,11 @@ namespace SteelsCAM.Tests
                     UcSheetSizeInputDialog sheet = form.GetVisualDescendants().OfType<UcSheetSizeInputDialog>().Single();
                     TextBox? length = sheet.FindControl<TextBox>("txtActualHeight");
                     Button? ok = form.FindControl<Button>("btnOk");
-                    length.Text = "0";
+                    length!.Text = "0";
                     host.Width = 640;
                     host.Height = 360;
                     host.UpdateLayout();
-                    ok.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    ok!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Assert.False(form.Accepted);
                     Assert.Equal(0, completions);
                     Assert.Equal(500, draft.Width);
@@ -4039,7 +4169,7 @@ namespace SteelsCAM.Tests
                     cancelled.Finished += () => cancellations++;
                     host.Content = cancelled;
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
-                    cancelled.FindControl<Button>("btnNo").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    cancelled.FindControl<Button>("btnNo")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Assert.False(cancelled.Accepted);
                     Assert.Equal(1, cancellations);
                     Assert.True(host.IsVisible);
@@ -4049,13 +4179,15 @@ namespace SteelsCAM.Tests
                     host.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>New cam job returns draft dimensions without changing the active job.</summary>
         [Fact]
         public async Task NewCamJobReturnsDraftDimensionsWithoutChangingTheActiveJob()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 Configuration active = Configuration.GetConfiguration();
@@ -4065,19 +4197,19 @@ namespace SteelsCAM.Tests
                 options.LoadTabs([CommonEnums.OptionDialogTabs.SheetSize, CommonEnums.OptionDialogTabs.SheetMargins]);
                 options.UseTouchLayout();
                 SheetSizeSettings? sheet = options.FindControl<SheetSizeSettings>("sheetSizeSettings");
-                sheet.FindControl<Control>("uc3DPartPreview").IsVisible = false;
+                sheet!.FindControl<Control>("uc3DPartPreview")!.IsVisible = false;
                 Window host = new() { Width = 360, Height = 640, Content = options };
                 host.Show();
                 try
                 {
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
-                    sheet.FindControl<TextBox>("txtSheetWidth").Text = "875";
-                    sheet.FindControl<TextBox>("txtSheetHeight").Text = "425";
+                    sheet!.FindControl<TextBox>("txtSheetWidth")!.Text = "875";
+                    sheet!.FindControl<TextBox>("txtSheetHeight")!.Text = "425";
                     host.Width = 768;
                     host.Height = 1024;
                     host.UpdateLayout();
                     SheetMarginSettings margins = Assert.IsType<SheetMarginSettings>(options.FindControl<SheetMarginSettings>("sheetMarginSettings"));
-                    TextBox leftMargin = Assert.IsAssignableFrom<TextBox>(margins.FindControl<TextBox>("txtSheetLeftMargin"));
+                    TextBox leftMargin = Assert.IsType<TextBox>(margins.FindControl<TextBox>("txtSheetLeftMargin"), exactMatch: false);
                     string? originalLeftMargin = leftMargin.Text;
                     leftMargin.Text = null;
                     Assert.False(options.TrySaveAllConfig());
@@ -4085,7 +4217,7 @@ namespace SteelsCAM.Tests
 
                     leftMargin.Text = originalLeftMargin;
                     LeadInOutSettings leadSettings = Assert.IsType<LeadInOutSettings>(options.FindControl<LeadInOutSettings>("leadInOutSettings"));
-                    CheckBox manualKerf = Assert.IsAssignableFrom<CheckBox>(leadSettings.FindControl<CheckBox>("chkUseOffsetFromDatabase"));
+                    CheckBox manualKerf = Assert.IsType<CheckBox>(leadSettings.FindControl<CheckBox>("chkUseOffsetFromDatabase"), exactMatch: false);
                     manualKerf.IsChecked = null;
                     Assert.True(options.TrySaveAllConfig());
                     Configuration prepared = Assert.IsType<Configuration>(options.PreparedJob);
@@ -4102,13 +4234,15 @@ namespace SteelsCAM.Tests
                     options.Dispose();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Detect error keeps invalid tolerance open and returns the valid fix.</summary>
         [Fact]
         public async Task DetectErrorKeepsInvalidToleranceOpenAndReturnsTheValidFix()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 DetectErrorInputParam data = new() { Tolerance = 1 };
@@ -4122,9 +4256,9 @@ namespace SteelsCAM.Tests
                 {
                     TextBox? tolerance = input.FindControl<TextBox>("txtTolerance");
                     Button? fix = input.FindControl<Button>("btnFixError");
-                    tolerance.Text = "0";
-                    fix.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                    Assert.True(input.FindControl<TextBlock>("validationMessage").IsVisible);
+                    tolerance!.Text = "0";
+                    fix!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    Assert.True(input.FindControl<TextBlock>("validationMessage")!.IsVisible);
                     Assert.False(input.IsOkClicked);
                     Assert.Equal(1, data.Tolerance);
                     Assert.Equal(0, completions);
@@ -4142,9 +4276,10 @@ namespace SteelsCAM.Tests
                     host.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Invalid sheet dxf leaves the dimensions and stock selection untouched.</summary>
         [Fact]
         public void InvalidSheetDxfLeavesTheDimensionsAndStockSelectionUntouched()
         {
@@ -4171,10 +4306,12 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Stock cancellation in hosted sheet form keeps the draft and a selection completes it.</summary>
         [Fact]
         public async Task StockCancellationInHostedSheetFormKeepsTheDraftAndASelectionCompletesIt()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 NewSheetInputParam sheet = new() { Width = 3000, Height = 1500 };
@@ -4223,7 +4360,7 @@ namespace SteelsCAM.Tests
                     window.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         [Theory]
@@ -4231,7 +4368,8 @@ namespace SteelsCAM.Tests
         [InlineData("btnNo", CommonEnums.MessageBoxResult.No)]
         internal async Task OwnedSheetConfirmationReturnsTheChosenAction(string action, CommonEnums.MessageBoxResult expected)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 Window owner = new();
@@ -4242,7 +4380,7 @@ namespace SteelsCAM.Tests
                         CommonEnums.MessageBoxButtons.YesNo, CommonEnums.MessageBoxIcon.Question);
                     FrmMessageBoxExtended confirmation = Assert.IsType<FrmMessageBoxExtended>(Assert.Single(owner.OwnedWindows));
                     Assert.False(completion.IsCompleted);
-                    Assert.IsType<DialogMessage>(confirmation.Content).FindControl<Button>(action)
+                    Assert.IsType<DialogMessage>(confirmation.Content).FindControl<Button>(action)!
                         .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
 
                     Assert.Equal(expected, await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true));
@@ -4254,15 +4392,17 @@ namespace SteelsCAM.Tests
                     owner.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Canvas warning opens after input while owner remains visible.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
         public async Task CanvasWarningOpensAfterInputWhileOwnerRemainsVisible(bool closeOwner)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 CadCanvas canvas = new();
@@ -4287,7 +4427,7 @@ namespace SteelsCAM.Tests
                     FrmMessageBoxExtended warning = Assert.IsType<FrmMessageBoxExtended>(Assert.Single(owner.OwnedWindows));
                     Assert.Equal("Select Shape", warning.Title);
                     Assert.False(completion.IsCompleted);
-                    Assert.IsType<DialogMessage>(warning.Content).FindControl<Button>("btnYes")
+                    Assert.IsType<DialogMessage>(warning.Content).FindControl<Button>("btnYes")!
                         .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Assert.Equal(CommonEnums.MessageBoxResult.Ok, await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true));
                     Assert.Empty(owner.OwnedWindows);
@@ -4298,13 +4438,15 @@ namespace SteelsCAM.Tests
                     owner.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Part quantity keeps the draft open until an allowed value is confirmed.</summary>
         [Fact]
         public async Task PartQuantityKeepsTheDraftOpenUntilAnAllowedValueIsConfirmed()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 SinglePartInfo part = new() { TotalParts = 4, NestedParts = 2 };
@@ -4317,9 +4459,9 @@ namespace SteelsCAM.Tests
                 host.Show();
                 try
                 {
-                    quantity.Text = "1";
-                    accept.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                    Assert.True(form.FindControl<TextBlock>("QuantityError").IsVisible);
+                    quantity!.Text = "1";
+                    accept!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    Assert.True(form.FindControl<TextBlock>("QuantityError")!.IsVisible);
                     Assert.Equal(4, part.TotalParts);
                     Assert.Equal(0, finishes);
 
@@ -4334,13 +4476,15 @@ namespace SteelsCAM.Tests
                     host.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Part quantity and actions fit beside each other in a short viewport.</summary>
         [Fact]
         public async Task PartQuantityAndActionsFitBesideEachOtherInAShortViewport()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 EditPartQuantityForm form = new(new SinglePartInfo { TotalParts = 2 });
@@ -4354,17 +4498,17 @@ namespace SteelsCAM.Tests
                     ScrollViewer? body = form.FindControl<ScrollViewer>("QuantityBody");
                     TextBox? quantity = form.FindControl<TextBox>("txtQuantity");
                     Border? actions = form.FindControl<Border>("QuantityActions");
-                    Assert.True(body.Viewport.Height >= quantity.Bounds.Height);
+                    Assert.True(body!.Viewport.Height >= quantity!.Bounds.Height);
                     Assert.True(quantity.Bounds.Height >= 44);
-                    Assert.Equal(1, Grid.GetColumn(actions));
-                    Assert.True(actions.Bounds.Height >= 44);
+                    Assert.Equal(1, Grid.GetColumn(actions!));
+                    Assert.True(actions!.Bounds.Height >= 44);
                 }
                 finally
                 {
                     host.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         [Theory]
@@ -4374,7 +4518,8 @@ namespace SteelsCAM.Tests
         internal async Task DismissingConfirmationLeavesParentDraftOpen(CommonEnums.MessageBoxButtons buttons,
             bool noIsCancel, bool dismissWithEscape, CommonEnums.MessageBoxResult expected)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 Window owner = new();
@@ -4421,7 +4566,7 @@ namespace SteelsCAM.Tests
                     owner.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         [Theory]
@@ -4429,7 +4574,8 @@ namespace SteelsCAM.Tests
         [InlineData(CommandEnums.CommandStatusExtended.Step3)]
         internal async Task CancellingPointSelectionClosesTheHiddenDimensionDialog(CommandEnums.CommandStatusExtended placementStep)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 Window owner = new();
@@ -4464,13 +4610,15 @@ namespace SteelsCAM.Tests
                     owner.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Escape closes custom sort without applying.</summary>
         [Fact]
         public async Task EscapeClosesCustomSortWithoutApplying()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 Window owner = new();
@@ -4496,15 +4644,17 @@ namespace SteelsCAM.Tests
                     owner.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Restoring consumable costs reverts price and currency.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
         public async Task RestoringConsumableCostsRevertsPriceAndCurrency(bool embedded)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 Window owner = new();
@@ -4525,8 +4675,8 @@ namespace SteelsCAM.Tests
                     await loaded.Task.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                     ComboBox? currency = form.FindControl<ComboBox>("cbCurrency");
                     TextBox? price = form.FindControl<TextBox>("txtTorchPrice");
-                    object previousCurrency = currency.SelectedItem;
-                    string previousPrice = price.Text;
+                    object? previousCurrency = currency!.SelectedItem;
+                    string? previousPrice = price!.Text;
                     Assert.NotNull(previousCurrency);
 
                     currency.SelectedIndex = (currency.SelectedIndex + 1) % currency.Items.Count;
@@ -4536,7 +4686,7 @@ namespace SteelsCAM.Tests
                     Assert.NotSame(previousCurrency, currency.SelectedItem);
                     Assert.Equal("19", price.Text);
                     Button? restore = form.FindControl<Button>("btnReset");
-                    _ = restore.Focus();
+                    _ = restore!.Focus();
                     restore.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
 
@@ -4555,13 +4705,15 @@ namespace SteelsCAM.Tests
                     owner.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Compact array keeps both drafts and returns the polar center pick.</summary>
         [Fact]
         public async Task CompactArrayKeepsBothDraftsAndReturnsThePolarCenterPick()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 CopyAsArrayByOptionCadInputParam input = new();
@@ -4576,21 +4728,21 @@ namespace SteelsCAM.Tests
                     RadioButton? polar = form.FindControl<RadioButton>("radioAsPolarArray");
                     TextBox? rows = form.FindControl<TextBox>("txtRowQuantity");
                     TextBox? parts = form.FindControl<TextBox>("txtPartQuantity");
-                    rows.Text = "2";
-                    polar.IsChecked = true;
+                    rows!.Text = "2";
+                    polar!.IsChecked = true;
                     polar.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Assert.False(rows.IsEffectivelyVisible);
-                    Assert.True(parts.IsEffectivelyVisible);
+                    Assert.True(parts!.IsEffectivelyVisible);
                     parts.Text = "3";
 
-                    rectangular.IsChecked = true;
+                    rectangular!.IsChecked = true;
                     rectangular.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Assert.True(rows.IsEffectivelyVisible);
                     Assert.Equal("2", rows.Text);
                     polar.IsChecked = true;
                     polar.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Assert.Equal("3", parts.Text);
-                    form.FindControl<Button>("btnPickCenterPoint").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    form.FindControl<Button>("btnPickCenterPoint")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
 
                     Assert.True(dialog.IsOkClicked);
@@ -4609,13 +4761,15 @@ namespace SteelsCAM.Tests
                     owner.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Cam array reports a selected part missing from the stock list.</summary>
         [Fact]
         public async Task CamArrayReportsASelectedPartMissingFromTheStockList()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 CamCanvas canvas = new();
@@ -4648,13 +4802,15 @@ namespace SteelsCAM.Tests
                 Assert.Empty(canvas.DataModel.TemporaryLayer.Objects);
                 Assert.Same(shape, Assert.Single(canvas.DataModel.DrawingObjects));
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Polar array returns to the same draft and only copies after confirmation.</summary>
         [Fact]
         public async Task PolarArrayReturnsToTheSameDraftAndOnlyCopiesAfterConfirmation()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 CadCanvas canvas = new();
@@ -4682,11 +4838,11 @@ namespace SteelsCAM.Tests
 
                 command.Execute();
                 CopyArrayInput input = Assert.Single(shown);
-                input.FindControl<TextBox>("txtRowQuantity").Text = "2";
-                input.FindControl<RadioButton>("radioAsPolarArray").IsChecked = true;
-                input.FindControl<RadioButton>("radioAsPolarArray").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                input.FindControl<TextBox>("txtPartQuantity").Text = "3";
-                input.FindControl<Button>("btnPickCenterPoint").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                input.FindControl<TextBox>("txtRowQuantity")!.Text = "2";
+                input.FindControl<RadioButton>("radioAsPolarArray")!.IsChecked = true;
+                input.FindControl<RadioButton>("radioAsPolarArray")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                input.FindControl<TextBox>("txtPartQuantity")!.Text = "3";
+                input.FindControl<Button>("btnPickCenterPoint")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 await command.OptionsCompletion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                 Assert.Equal(CommandEnums.CommandStatusExtended.Step2, command.CurrentCommandStatusExtended);
                 Assert.True(command.CaptureSnapPoint);
@@ -4696,18 +4852,18 @@ namespace SteelsCAM.Tests
                 Assert.Equal(2, shown.Count);
                 Assert.Same(input, shown[1]);
                 Assert.False(input.Accepted);
-                Assert.Equal("2", input.FindControl<TextBox>("txtRowQuantity").Text);
-                Assert.Equal("3", input.FindControl<TextBox>("txtPartQuantity").Text);
-                Assert.Equal("40", input.FindControl<TextBox>("txtCenterPointX").Text);
-                Assert.Equal("50", input.FindControl<TextBox>("txtCenterPointY").Text);
+                Assert.Equal("2", input.FindControl<TextBox>("txtRowQuantity")!.Text);
+                Assert.Equal("3", input.FindControl<TextBox>("txtPartQuantity")!.Text);
+                Assert.Equal("40", input.FindControl<TextBox>("txtCenterPointX")!.Text);
+                Assert.Equal("50", input.FindControl<TextBox>("txtCenterPointY")!.Text);
                 _ = Assert.Single(canvas.DataModel.DrawingObjects);
 
-                input.FindControl<Button>("btnYes").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                input.FindControl<Button>("btnYes")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 await command.OptionsCompletion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                 Assert.Equal(3, canvas.DataModel.DrawingObjects.Count);
                 _ = Assert.IsType<NoneCommand>(canvas.CurrentCommand);
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
         [Theory]
@@ -4716,7 +4872,8 @@ namespace SteelsCAM.Tests
         [InlineData(CommonEnums.MessageBoxResult.Cancel)]
         internal async Task MirrorCommitsOnceAfterConfirmationUsingTheTwoClickedPoints(CommonEnums.MessageBoxResult answer)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 CadCanvas canvas = new();
@@ -4769,13 +4926,15 @@ namespace SteelsCAM.Tests
                     Assert.Equal(30, restored.CircleParam.CenterPoint.YWhole, precision: 5);
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Cancelling scale input keeps the draft out of the drawing and settings.</summary>
         [Fact]
         public async Task CancellingScaleInputKeepsTheDraftOutOfTheDrawingAndSettings()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 CadCanvas canvas = new();
@@ -4812,13 +4971,15 @@ namespace SteelsCAM.Tests
                 Assert.Equal(previousFactor, saved.ScalingFactor);
                 Assert.False(canvas.DataModel.UndoRedoBuffer.IsCommandBunchStarted);
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Short scale form keeps actions next to the focused field.</summary>
         [Fact]
         public async Task ShortScaleFormKeepsActionsNextToTheFocusedField()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 DrawingInputForm form = new(new ScaleInputParam(), showMouseInput: false, inlineActions: false);
@@ -4831,11 +4992,11 @@ namespace SteelsCAM.Tests
                 {
                     ScrollViewer? fields = form.FindControl<ScrollViewer>("inputFields");
                     WrapPanel? actions = form.FindControl<WrapPanel>("inputActions");
-                    Assert.Equal(1, Grid.GetColumnSpan(fields));
-                    Assert.Equal(0, Grid.GetRow(actions));
-                    Assert.Equal(1, Grid.GetColumn(actions));
-                    Assert.True(fields.Bounds.Height >= 44);
-                    Assert.True(actions.Bounds.Left >= fields.Bounds.Right);
+                    Assert.Equal(1, Grid.GetColumnSpan(fields!));
+                    Assert.Equal(0, Grid.GetRow(actions!));
+                    Assert.Equal(1, Grid.GetColumn(actions!));
+                    Assert.True(fields!.Bounds.Height >= 44);
+                    Assert.True(actions!.Bounds.Left >= fields.Bounds.Right);
 
                     _ = form.Classes.Remove("side-actions");
                     host.Height = 360;
@@ -4849,9 +5010,10 @@ namespace SteelsCAM.Tests
                     host.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Nesting document shows a sheet preview before opening.</summary>
         [Theory]
         [InlineData(".NEST")]
         [InlineData(".CCA")]
@@ -4864,8 +5026,9 @@ namespace SteelsCAM.Tests
                 File.Copy(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "contours.NEST"), path);
                 SheetInfo? sheet = SheetHelper.LoadSheet(path);
                 Assert.NotNull(sheet);
-                Assert.NotEmpty(sheet.ActiveLayer.Objects);
-                await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+                Assert.NotEmpty(sheet.ActiveLayer!.Objects);
+                HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+                await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
                 _ = await session.Dispatch(async () =>
                 {
                     using OpenFileSelection selection = new(null, fileSystemOnly: true,
@@ -4875,15 +5038,15 @@ namespace SteelsCAM.Tests
                     try
                     {
                         selection.PreviewDocument(path);
-                        UcDesktopFolderBrowser? browser = (UcDesktopFolderBrowser)selection.FindControl<Border>("fileExplorerHost").Child;
-                        await browser.PreviewCompletion.ConfigureAwait(true);
+                        UcDesktopFolderBrowser? browser = (UcDesktopFolderBrowser)selection.FindControl<Border>("fileExplorerHost")!.Child!;
+                        await browser!.PreviewCompletion.ConfigureAwait(true);
                         host.UpdateLayout();
                         Assert.True(browser.IsEffectivelyVisible);
                         Assert.True(browser.PreviewHasDrawing);
                         using RenderTargetBitmap? thumbnail = CanvasObjectDrawing.RenderPreview([.. sheet.ActiveLayer.Objects], 240, 120);
                         Assert.NotNull(thumbnail);
                         Assert.Empty(selection.SelectedFiles);
-                        selection.FindControl<Button>("btnOpen").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                        selection.FindControl<Button>("btnOpen")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                         Assert.Equal(path, Assert.Single(selection.SelectedFiles));
                     }
                     finally
@@ -4891,7 +5054,7 @@ namespace SteelsCAM.Tests
                         host.Close();
                     }
                     return true;
-                }, CancellationToken.None);
+                }, CancellationToken.None).ConfigureAwait(true);
             }
             finally
             {
@@ -4899,6 +5062,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Nesting sheet preserves part history when saved to the working file.</summary>
         [Fact]
         public void NestingSheetPreservesPartHistoryWhenSavedToTheWorkingFile()
         {
@@ -4909,11 +5073,11 @@ namespace SteelsCAM.Tests
                 string path = Path.Combine(directory.FullName, "sheet.NEST");
                 CamSheetDocument.Create("Sheet", 500, 300).Save(path);
                 SheetInfo? sheet = SheetHelper.LoadSheet(path);
-                sheet.FileName = Path.Combine(directory.FullName, "history.CCM");
+                sheet!.FileName = Path.Combine(directory.FullName, "history.CCM");
                 sheet.UndoRedoBuffer = new UndoRedoBuffer();
                 sheet.UndoRedoBuffer.AddCommand(new UndoRedoAddParts([]));
                 Assert.True(SheetHelper.SaveSheet(sheet));
-                Assert.True(SheetHelper.LoadSheet(sheet.FileName).UndoRedoBuffer.CanUndo);
+                Assert.True(SheetHelper.LoadSheet(sheet.FileName)!.UndoRedoBuffer!.CanUndo);
             }
             finally
             {
@@ -4921,13 +5085,15 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Folder picker returns only the confirmed directory.</summary>
         [Fact]
         public async Task FolderPickerReturnsOnlyTheConfirmedDirectory()
         {
             DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelscam-folder-picker-");
             try
             {
-                await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+                HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+                await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
                 _ = await session.Dispatch(async () =>
                 {
                     TextBox ownerDraft = new() { Text = "Existing setting" };
@@ -4937,14 +5103,14 @@ namespace SteelsCAM.Tests
                     {
                         FolderSelectionDialog cancelled = new("Choose directory", temporary.FullName, allowNewFolder: true);
                         Task<string> cancellation = cancelled.ShowDialog<string>(owner);
-                        cancelled.FindControl<Button>("cancelButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                        cancelled.FindControl<Button>("cancelButton")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                         Assert.Null(await cancellation.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true));
                         Assert.True(owner.IsVisible);
                         Assert.Equal("Existing setting", ownerDraft.Text);
 
                         FolderSelectionDialog selected = new("Choose directory", temporary.FullName, allowNewFolder: true);
                         Task<string> selection = selected.ShowDialog<string>(owner);
-                        selected.FindControl<Button>("selectButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                        selected.FindControl<Button>("selectButton")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                         Assert.Equal(temporary.FullName, await selection.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true));
                         Assert.True(owner.IsVisible);
                     }
@@ -4953,7 +5119,7 @@ namespace SteelsCAM.Tests
                         owner.Close();
                     }
                     return true;
-                }, CancellationToken.None);
+                }, CancellationToken.None).ConfigureAwait(true);
             }
             finally
             {
@@ -4961,10 +5127,12 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Loop settings commit only after the selected strategy has a valid length.</summary>
         [Fact]
         public async Task LoopSettingsCommitOnlyAfterTheSelectedStrategyHasAValidLength()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 LoopSetting setting = new() { IsArc = true, Radius = 5 };
@@ -4977,9 +5145,9 @@ namespace SteelsCAM.Tests
                     LoopSettingForm form = Assert.IsType<LoopSettingForm>(dialog.Content);
                     TextBox? length = form.FindControl<TextBox>("txtRadius");
                     Button? ok = form.FindControl<Button>("btnOk");
-                    form.FindControl<RadioButton>("rbtnStrategy2").IsChecked = true;
-                    length.Text = "-1";
-                    ok.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    form.FindControl<RadioButton>("rbtnStrategy2")!.IsChecked = true;
+                    length!.Text = "-1";
+                    ok!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Assert.False(dialog.IsOkClicked);
                     Assert.True(setting.IsArc);
                     Assert.Equal(5, setting.Radius);
@@ -5002,13 +5170,15 @@ namespace SteelsCAM.Tests
                     owner.Close();
                 }
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Cancelling hosted loop settings preserves the current strategy and length.</summary>
         [Fact]
         public async Task CancellingHostedLoopSettingsPreservesTheCurrentStrategyAndLength()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 LoopSetting settings = new() { IsArc = true, Radius = 5 };
@@ -5016,13 +5186,13 @@ namespace SteelsCAM.Tests
                 {
                     PresentLoopSettings = form =>
                     {
-                        form.FindControl<RadioButton>("rbtnStrategy2").IsChecked = true;
+                        form.FindControl<RadioButton>("rbtnStrategy2")!.IsChecked = true;
                         TextBox? length = form.FindControl<TextBox>("txtRadius");
-                        length.Text = "8";
+                        length!.Text = "8";
                         form.SetShortLayout(true);
                         Assert.Equal("8", length.Text);
-                        Assert.True(form.FindControl<RadioButton>("rbtnStrategy2").IsChecked);
-                        form.FindControl<Button>("btnCancel").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                        Assert.True(form.FindControl<RadioButton>("rbtnStrategy2")!.IsChecked);
+                        form.FindControl<Button>("btnCancel")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                         return Task.CompletedTask;
                     }
                 };
@@ -5031,13 +5201,15 @@ namespace SteelsCAM.Tests
                 Assert.True(settings.IsArc);
                 Assert.Equal(5, settings.Radius);
                 return true;
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>Display settings refresh selected labels without changing selections.</summary>
         [Fact]
         public async Task DisplaySettingsRefreshSelectedLabelsWithoutChangingSelections()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             await session.Dispatch(() =>
             {
                 CultureInfo originalCulture = CultureInfo.CurrentUICulture;
@@ -5047,7 +5219,7 @@ namespace SteelsCAM.Tests
                     DisplaySettings display = new() { RenderingMode = SceneRenderingMode.Automatic };
                     ComboBox? ruler = display.FindControl<ComboBox>("cmbRulerStyle");
                     ComboBox? rendering = display.FindControl<ComboBox>("cmbRendering3d");
-                    ruler.SelectedIndex = 1;
+                    ruler!.SelectedIndex = 1;
 
                     CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("ar-AE");
                     display.RefreshLanguage();
@@ -5055,13 +5227,13 @@ namespace SteelsCAM.Tests
                     Assert.Equal(1, ruler.SelectedIndex);
                     Assert.Equal(LocalizedText.Get("Wpf.ucoptiondialog.ThickRuler"), ruler.SelectionBoxItem);
                     Assert.Equal(SceneRenderingMode.Automatic, display.RenderingMode);
-                    Assert.Equal(LocalizedText.Get("Rendering3D.Automatic"), rendering.SelectionBoxItem);
+                    Assert.Equal(LocalizedText.Get("Rendering3D.Automatic"), rendering!.SelectionBoxItem);
                 }
                 finally
                 {
                     CultureInfo.CurrentUICulture = originalCulture;
                 }
-            }, CancellationToken.None);
+            }, CancellationToken.None).ConfigureAwait(true);
         }
 
     }

@@ -7,6 +7,7 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Canvas viewport tests.</summary>
     public sealed class CanvasViewportTests
     {
         /// <summary>Checks that an invalid viewport does not allocate a preview bitmap.</summary>
@@ -19,9 +20,11 @@ namespace SteelsCAM.Tests
             CanvasRenderTarget target = new(screen: true);
             System.Drawing.RectangleF viewport = new(0, 0, width, height);
 
-            Assert.Null(CanvasImageEncoder.CreatePanBitmap(target, [], null, null, viewport));
+            using Avalonia.Media.Imaging.Bitmap? bitmap = CanvasImageEncoder.CreatePanBitmap(target, [], null, null, viewport);
+            Assert.Null(bitmap);
         }
 
+        /// <summary>Part fill keeps the legacy highlight palette.</summary>
         [Theory]
         [InlineData(0xFF000000u, 0xFF3F3F3Fu, 0xFFADADADu)]
         [InlineData(0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu)]
@@ -42,6 +45,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(unchecked((int)fourthHighlight), light.ToArgb());
         }
 
+        /// <summary>Sheet ruler keeps its existing zoom thresholds.</summary>
         [Fact]
         public void SheetRulerKeepsItsExistingZoomThresholds()
         {
@@ -54,6 +58,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(1, SheetRulerDrawing.MajorIntervalAtZoom(40.01));
         }
 
+        /// <summary>Zoom preserves the drawing point under the pointer.</summary>
         [Fact]
         public void ZoomPreservesTheDrawingPointUnderThePointer()
         {
@@ -71,6 +76,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(25000f, CanvasViewport.Zoom(new Matrix3x2(25000f, 0, 0, 25000f, 0, 0), pointer, 40).M11);
         }
 
+        /// <summary>Pinch scale keeps the gesture anchor and applies translation.</summary>
         [Fact]
         public void PinchScaleKeepsTheGestureAnchorAndAppliesTranslation()
         {
@@ -86,6 +92,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(to.Y, CanvasViewport.ToScreenPoint(pinched, drawingPoint).Y, 4);
         }
 
+        /// <summary>Fit centers the drawing and preserves the fit margin.</summary>
         [Fact]
         public void FitCentersTheDrawingAndPreservesTheFitMargin()
         {
@@ -102,6 +109,7 @@ namespace SteelsCAM.Tests
             Assert.Null(CanvasViewport.Fit(new RectangleF(0, 0, 0, 50), 600, 400));
         }
 
+        /// <summary>Fit uses available height when the canvas is short.</summary>
         [Fact]
         public void FitUsesAvailableHeightWhenTheCanvasIsShort()
         {
@@ -117,6 +125,7 @@ namespace SteelsCAM.Tests
             Assert.InRange(last.X, 290, 580);
         }
 
+        /// <summary>Safe ratio never produces an invalid scale.</summary>
         [Theory]
         [InlineData(10.0, 2.0, 5.0)]
         [InlineData(10.0, 0.0, 1.0)]
@@ -126,6 +135,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(expected, GeometryMath.SafeRatio(numerator, denominator));
         }
 
+        /// <summary>Coordinate viewport keeps finite scale for degenerate inputs.</summary>
         [Fact]
         public void CoordinateViewportKeepsFiniteScaleForDegenerateInputs()
         {
@@ -138,6 +148,7 @@ namespace SteelsCAM.Tests
             Assert.True(double.IsFinite(coordinate.UnitPerPixel));
         }
 
+        /// <summary>Fit rejects non finite or unavailable canvas dimensions.</summary>
         [Fact]
         public void FitRejectsNonFiniteOrUnavailableCanvasDimensions()
         {

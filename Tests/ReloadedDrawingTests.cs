@@ -10,6 +10,7 @@ namespace SteelsCAM.Tests
     /// <summary>Protobuf stores no empty lists and skips field initializers when it loads.</summary>
     public sealed class ReloadedDrawingTests
     {
+        /// <summary>Reloaded contours can still be ordered for cutting.</summary>
         [Fact]
         public void ReloadedContoursCanStillBeOrderedForCutting()
         {
@@ -20,13 +21,14 @@ namespace SteelsCAM.Tests
             Assert.Empty(contour.Children);
         }
 
+        /// <summary>Reloaded bevel leads keep their contours.</summary>
         [Fact]
         public void ReloadedBevelLeadsKeepTheirContours()
         {
             ProtoBufInitializer.Init();
             BevelCloseShapeLeadPoint bevel = new();
             bevel.LeadPointsObjectsCollection.Add([Line()]);
-            Assert.Single(Assert.Single(Reload(bevel).LeadPointsObjectsCollection));
+            _ = Assert.Single(Assert.Single(Reload(bevel).LeadPointsObjectsCollection));
 
             LastCutCloseShapeLeadPoint lastCut = new();
             Set(lastCut, nameof(lastCut.TopLeadPointsObjectsCollection), 1);
@@ -34,7 +36,7 @@ namespace SteelsCAM.Tests
             Set(lastCut, nameof(lastCut.BottomLeadPointsObjectsCollection), 3);
             LastCutCloseShapeLeadPoint loaded = Reload(lastCut);
 
-            Assert.Single(loaded.TopLeadPointsObjectsCollection);
+            _ = Assert.Single(loaded.TopLeadPointsObjectsCollection);
             Assert.Equal(2, loaded.SideLeadPointsObjectsCollection.Count);
             Assert.Equal(3, loaded.BottomLeadPointsObjectsCollection.Count);
         }

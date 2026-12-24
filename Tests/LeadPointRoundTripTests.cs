@@ -8,6 +8,7 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Lead point round trip tests.</summary>
     [Collection(nameof(DialogInteractionTests))]
     public sealed class LeadPointRoundTripTests
     {

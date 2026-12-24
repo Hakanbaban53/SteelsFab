@@ -7,13 +7,14 @@ using System.IO;
 using System.Linq;
 using System.Numerics;
 using System.Text;
-using SteelsCAM.Pipe;
 using Xunit;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Pipe drawing tests.</summary>
     public sealed class PipeDrawingTests
     {
+        /// <summary>Flat surface development uses analytic zero angle without artificial skew.</summary>
         [Fact]
         public void FlatSurfaceDevelopmentUsesAnalyticZeroAngleWithoutArtificialSkew()
         {
@@ -32,6 +33,7 @@ namespace SteelsCAM.Tests
                 100, 200, 90, [], [], [], []));
         }
 
+        /// <summary>Flat surface development keeps adaptive chord error within budget.</summary>
         [Fact]
         public void FlatSurfaceDevelopmentKeepsAdaptiveChordErrorWithinBudget()
         {
@@ -58,6 +60,7 @@ namespace SteelsCAM.Tests
             Assert.InRange(maximumError, 0, 0.05 + 1e-9);
         }
 
+        /// <summary>Drawing defaults build the existing model and developments.</summary>
         [Theory]
         [InlineData(1, 2)]
         [InlineData(2, 1)]
@@ -72,11 +75,12 @@ namespace SteelsCAM.Tests
         {
             PipeDrawingResult result = Calculate(template, PipeDrawingDefaults.Dimensions(template));
             Assert.Null(result.Error);
-            Assert.Equal(numberOfDrawings, result.Drawings.Length);
+            Assert.Equal(numberOfDrawings, result.Drawings!.Length);
             Assert.All(result.Drawings, drawing => Assert.True(drawing.IsValid));
-            Assert.True(PipeTemplateModel.TryGetBounds(result.Model, out _, out _));
+            Assert.True(PipeTemplateModel.TryGetBounds(result.Model!, out _, out _));
         }
 
+        /// <summary>Cone development shows its angle in degrees.</summary>
         [Fact]
         public void ConeDevelopmentShowsItsAngleInDegrees()
         {
@@ -84,6 +88,7 @@ namespace SteelsCAM.Tests
             Assert.Equal($" · {PipeEditorText.PipeText("ConeAngle")} {PipeEditorText.Format(65.854)}°", result.Detail);
         }
 
+        /// <summary>Connection defaults build four developments.</summary>
         [Theory]
         [InlineData(0)]
         [InlineData(1)]
@@ -95,11 +100,12 @@ namespace SteelsCAM.Tests
             double[] values = Array.ConvertAll(PipeConnection.DefaultDimensions(template), value => (double)value);
             PipeDrawingResult result = PipeConnection.Calculate(template, values);
             Assert.Null(result.Error);
-            Assert.Equal(4, result.Drawings.Length);
+            Assert.Equal(4, result.Drawings!.Length);
             Assert.All(result.Drawings, drawing => Assert.True(drawing.IsValid));
-            Assert.True(PipeTemplateModel.TryGetBounds(result.Model, out _, out _));
+            Assert.True(PipeTemplateModel.TryGetBounds(result.Model!, out _, out _));
         }
 
+        /// <summary>Plane diagram seats every branch on the plate.</summary>
         [Fact]
         public void PlaneDiagramSeatsEveryBranchOnThePlate()
         {
@@ -116,6 +122,7 @@ namespace SteelsCAM.Tests
             });
         }
 
+        /// <summary>Expert diagram seats branches on the lower cylinder wall.</summary>
         [Fact]
         public void ExpertDiagramSeatsBranchesOnTheLowerCylinderWall()
         {
@@ -141,12 +148,13 @@ namespace SteelsCAM.Tests
             Assert.All(receiver.OpeningEdges.SelectMany(edge => edge), point => Assert.True(point.Y < height));
         }
 
+        /// <summary>Cylinder development exports both cut edges and omits seam guides.</summary>
         [Fact]
         public void CylinderDevelopmentExportsBothCutEdgesAndOmitsSeamGuides()
         {
             double[] dimensions = [0, 100.5, 250.25];
             PipeDrawingResult result = Calculate(2, dimensions);
-            PipeDevelopment drawing = Assert.Single(result.Drawings);
+            PipeDevelopment drawing = Assert.Single(result.Drawings!);
             Assert.Equal(250.25, drawing.Width);
             Assert.Equal(100.5 * Math.PI, drawing.Height, 9);
             Assert.Equal(2, drawing.Lines.Count(line => line.GetRenk == 1));
@@ -156,10 +164,11 @@ namespace SteelsCAM.Tests
             string dxf = Encoding.UTF8.GetString(stream.ToArray()).ReplaceLineEndings("\n");
             Assert.Equal(2, dxf.Split("\nPOLYLINE\n").Length - 1);
             Assert.Equal(4, dxf.Split("\nVERTEX\n").Length - 1);
-            Assert.Contains("\n10\n-250.25\n", dxf);
-            Assert.EndsWith("\n0\nEOF\n", dxf);
+            Assert.Contains("\n10\n-250.25\n", dxf, StringComparison.Ordinal);
+            Assert.EndsWith("\n0\nEOF\n", dxf, StringComparison.Ordinal);
         }
 
+        /// <summary>Selected connection development copies the dxf edges in model coordinates.</summary>
         [Theory]
         [InlineData(0)]
         [InlineData(1)]
@@ -167,7 +176,7 @@ namespace SteelsCAM.Tests
         {
             PipeConnection.Template template = PipeConnection.Template.Expert;
             double[] values = Array.ConvertAll(PipeConnection.DefaultDimensions(template), value => (double)value);
-            PipeDevelopment drawing = PipeConnection.Calculate(template, values).Drawings[selected];
+            PipeDevelopment drawing = PipeConnection.Calculate(template, values).Drawings![selected];
             using MemoryStream output = new();
             PipeCalculations.WriteDxf(output, drawing.Lines);
             using StreamReader stream = new(new MemoryStream(output.ToArray()));
@@ -194,6 +203,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Invalid cylinder length returns the field and no geometry.</summary>
         [Fact]
         public void InvalidCylinderLengthReturnsTheFieldAndNoGeometry()
         {
@@ -204,6 +214,7 @@ namespace SteelsCAM.Tests
             Assert.Null(result.Model);
         }
 
+        /// <summary>Cylinder preview exposes rims and axial wire segments.</summary>
         [Theory]
         [InlineData(0, 2)]
         [InlineData(2, 4)]
@@ -220,6 +231,7 @@ namespace SteelsCAM.Tests
             Assert.All(wire, segment => Assert.Equal(axis, segment.End - segment.Start));
         }
 
+        /// <summary>Saddle preview exposes cutout as segments alongside the rims.</summary>
         [Fact]
         public void SaddlePreviewExposesCutoutAsSegmentsAlongsideTheRims()
         {

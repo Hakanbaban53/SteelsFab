@@ -19,10 +19,12 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Native drawing tests.</summary>
     public sealed class NativeDrawingTests
     {
         internal static string Fixture => Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "workspace.CCA");
 
+        /// <summary>Protobuf header requires both magic bytes.</summary>
         [Theory]
         [InlineData("PBpayload", true)]
         [InlineData("PB", true)]
@@ -41,6 +43,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Saving a copy and failed writes preserve the drawing dirty state.</summary>
         [Fact]
         public void SavingACopyAndFailedWritesPreserveTheDrawingDirtyState()
         {
@@ -78,6 +81,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Native part background retains the legacy string field.</summary>
         [Fact]
         public void NativePartBackgroundRetainsTheLegacyStringField()
         {
@@ -96,6 +100,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(part.BackgroundString, reopened.BackgroundString);
         }
 
+        /// <summary>Flattening glyph outline keeps curved hole and closes both contours.</summary>
         [Fact]
         public void FlatteningGlyphOutlineKeepsCurvedHoleAndClosesBothContours()
         {
@@ -143,6 +148,7 @@ namespace SteelsCAM.Tests
             public string FontString { get; set; } = string.Empty;
         }
 
+        /// <summary>Old cca retains wire data and supports an edit round trip.</summary>
         [Fact]
         public void OldCcaRetainsWireDataAndSupportsAnEditRoundTrip()
         {
@@ -187,10 +193,11 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Shared layer and marking references are preserved.</summary>
         [Fact]
         public void SharedLayerAndMarkingReferencesArePreserved()
         {
-            string fixture = Path.Combine(Path.GetDirectoryName(Fixture), "layered.CCA");
+            string fixture = Path.Combine(Path.GetDirectoryName(Fixture)!, "layered.CCA");
             using FileStream input = File.OpenRead(fixture);
             CadDrawing drawing = CadDrawing.ReadFile(input, fixture, TestContext.Current.CancellationToken);
             Line line = Assert.Single(drawing.Entities.OfType<Line>());
@@ -212,10 +219,11 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Legacy nested part keeps its outer offset hole and wire references.</summary>
         [Fact]
         public void LegacyNestedPartKeepsItsOuterOffsetHoleAndWireReferences()
         {
-            string fixture = Path.Combine(Path.GetDirectoryName(Fixture), "contours.NEST");
+            string fixture = Path.Combine(Path.GetDirectoryName(Fixture)!, "contours.NEST");
             using FileStream input = File.OpenRead(fixture);
             CamSheetDocument sheet = CamSheetDocument.Read(input, TestContext.Current.CancellationToken);
             Line[] edges = [.. sheet.Entities.OfType<Line>()];
@@ -227,7 +235,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(("Plate", 6, 2, 4), (part.Title, part.TotalParts, part.NestedParts, part.RemainingParts));
             SheetInfo? workspaceSheet = SheetHelper.LoadSheet(fixture);
             Assert.NotNull(workspaceSheet);
-            Assert.Same(Assert.Single(workspaceSheet.ActiveLayer.Objects), Assert.Single(workspaceSheet.PartsColletion).Part);
+            Assert.Same(Assert.Single(workspaceSheet.ActiveLayer!.Objects), Assert.Single(workspaceSheet.PartsColletion!).Part);
 
             DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-nest-part-");
             try
@@ -237,8 +245,8 @@ namespace SteelsCAM.Tests
                 Assert.Equal(File.ReadAllBytes(fixture), File.ReadAllBytes(destination));
                 using FileStream saved = File.OpenRead(destination);
                 SheetInfo reopened = NativeDrawingFile.ReadSheet(saved, TestContext.Current.CancellationToken);
-                Assert.Same(Assert.Single(reopened.ActiveLayer.Objects), Assert.Single(reopened.PartsColletion).Part);
-                Assert.True(reopened.UndoRedoBuffer.CanUndo);
+                Assert.Same(Assert.Single(reopened.ActiveLayer!.Objects), Assert.Single(reopened.PartsColletion!).Part);
+                Assert.True(reopened.UndoRedoBuffer!.CanUndo);
                 _ = Assert.IsType<CadCam.Shared.UndoRedo.UndoRedoAdd>(reopened.UndoRedoBuffer.GetLastUndoCommand());
             }
             finally
@@ -247,10 +255,11 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Margin changes translate placed parts and keep the legacy undo record on disk.</summary>
         [Fact]
         public void MarginChangesTranslatePlacedPartsAndKeepTheLegacyUndoRecordOnDisk()
         {
-            string fixture = Path.Combine(Path.GetDirectoryName(Fixture), "contours.NEST");
+            string fixture = Path.Combine(Path.GetDirectoryName(Fixture)!, "contours.NEST");
             using FileStream input = File.OpenRead(fixture);
             CamSheetDocument sheet = CamSheetDocument.Read(input, TestContext.Current.CancellationToken);
             SheetMargins margins = sheet.GetMargins();
@@ -305,10 +314,11 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Resizing preserves contours history and margins and only successful save clears changes.</summary>
         [Fact]
         public void ResizingPreservesContoursHistoryAndMarginsAndOnlySuccessfulSaveClearsChanges()
         {
-            string fixture = Path.Combine(Path.GetDirectoryName(Fixture), "contours.NEST");
+            string fixture = Path.Combine(Path.GetDirectoryName(Fixture)!, "contours.NEST");
             using FileStream input = File.OpenRead(fixture);
             CamSheetDocument sheet = CamSheetDocument.Read(input, TestContext.Current.CancellationToken);
             Assert.Equal(new UnitPoint(100, 65), sheet.GetUsedSize());
@@ -331,9 +341,9 @@ namespace SteelsCAM.Tests
                 using FileStream saved = File.OpenRead(path);
                 SheetInfo reopened = NativeDrawingFile.ReadSheet(saved, TestContext.Current.CancellationToken);
                 Assert.Equal((620.5f, 405f), (reopened.SheetSize.Width, reopened.SheetSize.Height));
-                Assert.Equal(8, reopened.SheetMargins.Left);
-                Assert.Same(Assert.Single(reopened.ActiveLayer.Objects), Assert.Single(reopened.PartsColletion).Part);
-                Assert.True(reopened.UndoRedoBuffer.CanUndo);
+                Assert.Equal(8, reopened.SheetMargins!.Left);
+                Assert.Same(Assert.Single(reopened.ActiveLayer!.Objects), Assert.Single(reopened.PartsColletion!).Part);
+                Assert.True(reopened.UndoRedoBuffer!.CanUndo);
 
                 CamSheetDocument newSheet = CamSheetDocument.Create("Sheet 2", 700, 450, sheet);
                 Assert.True(newSheet.IsDirty);
@@ -343,9 +353,9 @@ namespace SteelsCAM.Tests
                 newSheet.Save(newPath);
                 using FileStream newSaved = File.OpenRead(newPath);
                 SheetInfo newRecord = NativeDrawingFile.ReadSheet(newSaved, TestContext.Current.CancellationToken);
-                Assert.Equal(CommonEnums.CanvasLayers.ActiveLayer, newRecord.ActiveLayer.Type);
-                Assert.Equal(CommonEnums.CanvasLayers.InformerLayer, newRecord.InformerLayer.Type);
-                Assert.Equal(8, newRecord.SheetMargins.Left);
+                Assert.Equal(CommonEnums.CanvasLayers.ActiveLayer, newRecord.ActiveLayer!.Type);
+                Assert.Equal(CommonEnums.CanvasLayers.InformerLayer, newRecord.InformerLayer!.Type);
+                Assert.Equal(8, newRecord.SheetMargins!.Left);
                 Assert.Equal(1, newRecord.ReplicationCount);
                 Assert.Equal(2.5, newRecord.DistanceBetweenShapes);
             }
@@ -355,6 +365,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Empty sheet can omit layers but requires positive dimensions.</summary>
         [Fact]
         public void EmptySheetCanOmitLayersButRequiresPositiveDimensions()
         {
@@ -382,10 +393,11 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Reads and rewrites the legacy nest sheet metadata and layer.</summary>
         [Fact]
         public void ReadsAndRewritesTheLegacyNestSheetMetadataAndLayer()
         {
-            string fixture = Path.Combine(Path.GetDirectoryName(Fixture), "workspace.NEST");
+            string fixture = Path.Combine(Path.GetDirectoryName(Fixture)!, "workspace.NEST");
             using FileStream input = File.OpenRead(fixture);
             SheetInfo sheet = NativeDrawingFile.ReadSheet(input, TestContext.Current.CancellationToken);
             Assert.Equal("workspace.NEST", sheet.FileName);
@@ -393,8 +405,8 @@ namespace SteelsCAM.Tests
             Assert.Equal((10.0, 20.0), (sheet.OriginPoint.XWhole, sheet.OriginPoint.YWhole));
             Assert.Equal(3, sheet.ReplicationCount);
             Assert.Equal(2.5, sheet.DistanceBetweenShapes);
-            Assert.Empty(sheet.InformerLayer.Objects);
-            IDrawObject shape = Assert.Single(sheet.ActiveLayer.Objects);
+            Assert.Empty(sheet.InformerLayer!.Objects);
+            IDrawObject shape = Assert.Single(sheet.ActiveLayer!.Objects);
             Circle circle = Assert.IsType<Circle>(shape.ToDxf());
             Assert.Equal((18.0, 22.0, 5.75), (circle.Center.X, circle.Center.Y, circle.Radius));
             string directory = Directory.CreateTempSubdirectory("steelscam-nest-").FullName;
@@ -433,7 +445,7 @@ namespace SteelsCAM.Tests
                 SheetInfo reopened = NativeDrawingFile.ReadSheet(input, TestContext.Current.CancellationToken);
                 OriginLeadPoint origin = Assert.IsType<OriginLeadPoint>(Assert.Single(reopened.ToolPath));
                 Assert.Equal((12.5, -4.25), (origin.LiloPointOnShape.XWhole, origin.LiloPointOnShape.YWhole));
-                Assert.Empty(reopened.PartsColletion);
+                Assert.Empty(reopened.PartsColletion!);
             }
             finally
             {
@@ -441,6 +453,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Rejects truncated and foreign cca payloads.</summary>
         [Fact]
         public void RejectsTruncatedAndForeignCcaPayloads()
         {

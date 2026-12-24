@@ -12,8 +12,10 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Essi format tests.</summary>
     public sealed class EssiFormatTests
     {
+        /// <summary>A grouped program can contain contours without a part identifier.</summary>
         [Fact]
         public void AGroupedProgramCanContainContoursWithoutAPartIdentifier()
         {
@@ -28,6 +30,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Legacy header preserves sheet material and origin.</summary>
         [Fact]
         public void LegacyHeaderPreservesSheetMaterialAndOrigin()
         {
@@ -50,6 +53,7 @@ namespace SteelsCAM.Tests
             Assert.Empty(shape);
         }
 
+        /// <summary>Unterminated essi blocks do not create contours.</summary>
         [Theory]
         [InlineData("3\nAJANCAM V1\nSheet 500X300\n")]
         [InlineData("5\n+10+20\n")]
@@ -78,6 +82,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Feed commands inside essi blocks preserve the imported geometry.</summary>
         [Theory]
         [InlineData("7", "8")]
         [InlineData("9", "10")]
@@ -106,6 +111,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Invalid sheet header leaves simulation geometry readable.</summary>
         [Fact]
         public void InvalidSheetHeaderLeavesSimulationGeometryReadable()
         {
@@ -118,6 +124,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(2, Assert.Single(job.Contours).Moves.Count);
         }
 
+        /// <summary>Simulation move equality includes arc direction and source line.</summary>
         [Fact]
         public void SimulationMoveEqualityIncludesArcDirectionAndSourceLine()
         {
@@ -138,6 +145,7 @@ namespace SteelsCAM.Tests
             Assert.NotEqual(straight, move);
         }
 
+        /// <summary>Debug suffix removal preserves job path casing.</summary>
         [Fact]
         public void DebugSuffixRemovalPreservesJobPathCasing()
         {
@@ -147,6 +155,7 @@ namespace SteelsCAM.Tests
             Assert.Equal("MixedCase.MPG", ESSIImportExport.GenerateFileNameWithoutDebug("MixedCase-DeBuG.MPG"));
         }
 
+        /// <summary>Arc uses the original position for both offset pairs.</summary>
         [Fact]
         public void ArcUsesTheOriginalPositionForBothOffsetPairs()
         {
@@ -179,6 +188,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(new UnitPoint(-105, tilt), axes);
         }
 
+        /// <summary>Missing and level bevels keep their distinct essi commands.</summary>
         [Fact]
         public void MissingAndLevelBevelsKeepTheirDistinctEssiCommands()
         {
@@ -194,6 +204,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(neutral, EssiHelper.FormatBevel(topOnly, 32, BevelCuttingType.Side, neutral));
         }
 
+        /// <summary>Axis program normalization rejects an unterminated cut.</summary>
         [Fact]
         public void AxisProgramNormalizationRejectsAnUnterminatedCut()
         {

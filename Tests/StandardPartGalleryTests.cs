@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAD.Canvases;
 using SteelsCAM.CadCam.Shared.DrawingDialogs;
 using SteelsCAM.CadCam.Shared.ShapeHelpers;
@@ -12,19 +13,23 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Standard part gallery tests.</summary>
     [Collection(nameof(DialogInteractionTests))]
     public sealed class StandardPartGalleryTests
     {
+        /// <summary>Part colors can be generated.</summary>
         [Fact]
         public void PartColorsCanBeGenerated()
         {
             Assert.StartsWith("#FF", ShapeHelper.CreateRandomColor(), StringComparison.Ordinal);
         }
 
+        /// <summary>Closing the part editor later keeps the gallery on the ui thread.</summary>
         [Fact]
         public async Task ClosingThePartEditorLaterKeepsTheGalleryOnTheUiThread()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 CadCanvas canvas = new();
@@ -36,10 +41,10 @@ namespace SteelsCAM.Tests
                 gallery.PresentEditor = _ => Task.Delay(50, TestContext.Current.CancellationToken);
                 UcStandardPartInfo card = new(Path.Combine(AppContext.BaseDirectory, "StandardParts", "MM", "Shape1.cca"));
                 MethodInfo edit = typeof(StandardPartGallery).GetMethod("EditPart", BindingFlags.Instance | BindingFlags.NonPublic)!;
-                await (Task)edit.Invoke(gallery, [card])!;
+                await ((Task)edit.Invoke(gallery, [card])!).ConfigureAwait(true);
                 window.Close();
                 return true;
-            }, TestContext.Current.CancellationToken);
+            }, TestContext.Current.CancellationToken).ConfigureAwait(true);
         }
     }
 }

@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Canvases;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Shared.Core;
@@ -15,17 +16,20 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Nesting workflow tests.</summary>
     [Collection(nameof(DialogInteractionTests))]
     public sealed class NestingWorkflowTests
     {
         private const BindingFlags Hidden = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
 
+        /// <summary>Quick fit auto nesting places parts or says why it cannot.</summary>
         [Theory]
         [InlineData(100, 3, false)]
         [InlineData(400, 0, true)]
         public async Task QuickFitAutoNestingPlacesPartsOrSaysWhyItCannot(double side, int placed, bool warns)
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
                 ProtoBufInitializer.Init();
@@ -40,8 +44,11 @@ namespace SteelsCAM.Tests
                 canvas.ConfigurationSettings.SheetHeight = 300;
 
                 CAMShapeTool part = new([.. Square(side)]) { Data = Path.Combine(Path.GetTempPath(), "part.dxf") };
-                AddPart parts = new(canvas, []) { NestingType = CommonEnums.NestingAlgorithm.QuickFitAutoNesting };
-                parts.LstCAMShapes = [.. Enumerable.Range(0, 3).Select(_ => (CAMShapeTool)part.Clone())];
+                AddPart parts = new(canvas, [])
+                {
+                    NestingType = CommonEnums.NestingAlgorithm.QuickFitAutoNesting,
+                    LstCAMShapes = [.. Enumerable.Range(0, 3).Select(_ => (CAMShapeTool)part.Clone())]
+                };
                 parts.NestingShapeGroupList.Add(new(part, 3));
                 _ = typeof(MainWorkspace).GetMethod("NestAddedParts", Hidden)!.Invoke(workspace, [parts]);
                 object statusBar = typeof(MainWorkspace).GetField("drawingStatusBar", Hidden)!.GetValue(workspace)!;
@@ -49,7 +56,7 @@ namespace SteelsCAM.Tests
                 string outcome = CommonFunction.GetUIMessage(warns ? "SHAPE_OUT_OF_SHEET" : "NESTING_COMPLETED").Trim();
                 for (int attempt = 0; attempt < 200 && status.Text != outcome; attempt++)
                 {
-                    await Task.Delay(50, TestContext.Current.CancellationToken);
+                    await Task.Delay(50, TestContext.Current.CancellationToken).ConfigureAwait(true);
                     Dispatcher.UIThread.RunJobs();
                 }
 
@@ -67,7 +74,7 @@ namespace SteelsCAM.Tests
                 window.Close();
                 Dispatcher.UIThread.RunJobs();
                 return true;
-            }, TestContext.Current.CancellationToken);
+            }, TestContext.Current.CancellationToken).ConfigureAwait(true);
         }
 
         private static IDrawObject[] Square(double side)

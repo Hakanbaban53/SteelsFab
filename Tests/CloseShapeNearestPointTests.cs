@@ -7,12 +7,14 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Close shape nearest point tests.</summary>
     public sealed class CloseShapeNearestPointTests
     {
+        /// <summary>Shuffled rectangles are joined into their own closed shapes.</summary>
         [Fact]
         public void ShuffledRectanglesAreJoinedIntoTheirOwnClosedShapes()
         {
-            Random random = new(20260);
+            SeededSequence random = new(20260);
             RectangleSpec[] rectangles =
             [
                 new(0, 0, 100, 50),
@@ -29,6 +31,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(expected, actual);
         }
 
+        /// <summary>Corners that meet within the connection tolerance are joined.</summary>
         [Fact]
         public void CornersThatMeetWithinTheConnectionToleranceAreJoined()
         {
@@ -48,10 +51,11 @@ namespace SteelsCAM.Tests
             Assert.Equal(DescribeRectangle(rectangle), Describe(closed).Single(), ignoreCase: false);
         }
 
+        /// <summary>Many scattered rectangles keep every contour separate.</summary>
         [Fact]
         public void ManyScatteredRectanglesKeepEveryContourSeparate()
         {
-            Random random = new(77);
+            SeededSequence random = new(77);
             List<RectangleSpec> rectangles = [];
             for (int column = 0; column < 12; column++)
             {
@@ -68,10 +72,11 @@ namespace SteelsCAM.Tests
             Assert.Equal(expected, Describe(closed));
         }
 
+        /// <summary>Nearest points match brute force order including coincident points.</summary>
         [Fact]
         public void NearestPointsMatchBruteForceOrderIncludingCoincidentPoints()
         {
-            Random random = new(5150);
+            SeededSequence random = new(5150);
             List<PointOfShape> points = [];
             for (int id = 1; id <= 400; id++)
             {
@@ -98,6 +103,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Nearest points return everything when fewer points than requested.</summary>
         [Fact]
         public void NearestPointsReturnEverythingWhenFewerPointsThanRequested()
         {
@@ -113,7 +119,7 @@ namespace SteelsCAM.Tests
             Assert.Equal([2, 3, 1], ids);
         }
 
-        private static List<IDrawObject> CreateShuffledLines(RectangleSpec[] rectangles, Random random)
+        private static List<IDrawObject> CreateShuffledLines(RectangleSpec[] rectangles, SeededSequence random)
         {
             List<IDrawObject> lines = [];
             foreach (RectangleSpec r in rectangles)
@@ -176,5 +182,32 @@ namespace SteelsCAM.Tests
         }
 
         private readonly record struct RectangleSpec(double X, double Y, double Width, double Height);
+
+        // Repeatable pseudo-random layout; not used for anything secret.
+        private sealed class SeededSequence(uint seed)
+        {
+            private uint state = seed;
+
+            internal int Next()
+            {
+                state = unchecked((state * 1664525) + 1013904223);
+                return (int)(state >> 1);
+            }
+
+            internal int Next(int limit)
+            {
+                return Next(0, limit);
+            }
+
+            internal int Next(int minimum, int limit)
+            {
+                return minimum + (int)(NextDouble() * (limit - minimum));
+            }
+
+            internal double NextDouble()
+            {
+                return Next() / (int.MaxValue + 1.0);
+            }
+        }
     }
 }

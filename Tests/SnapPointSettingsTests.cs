@@ -4,8 +4,10 @@ using SteelsCAM.CadCam.Shared.Core;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Snap point settings tests.</summary>
     public sealed class SnapPointSettingsTests
     {
+        /// <summary>Division snap setting round trips its configured value.</summary>
         [Fact]
         public void DivisionSnapSettingRoundTripsItsConfiguredValue()
         {
@@ -25,6 +27,7 @@ namespace SteelsCAM.Tests
             Assert.True(settings.IsAnySnapPointActive());
         }
 
+        /// <summary>Snap point selection skips empty candidates.</summary>
         [Fact]
         public void SnapPointSelectionSkipsEmptyCandidates()
         {
@@ -38,6 +41,7 @@ namespace SteelsCAM.Tests
             Assert.Null(SnapPointHelper.FindNearestSnapCandidate([null, new SnapPointData()], new UnitPoint(2, 3)));
         }
 
+        /// <summary>Division snap setting produces eight circle division points.</summary>
         [Fact]
         public void DivisionSnapSettingProducesEightCircleDivisionPoints()
         {

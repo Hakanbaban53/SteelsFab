@@ -4,8 +4,10 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Workspace tab preference tests.</summary>
     public sealed class WorkspaceTabPreferenceTests
     {
+        /// <summary>Missing or invalid preference falls back to cad.</summary>
         [Fact]
         public void MissingOrInvalidPreferenceFallsBackToCad()
         {
@@ -27,6 +29,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Saves and reopens the selected tab atomically.</summary>
         [Fact]
         public void SavesAndReopensTheSelectedTabAtomically()
         {

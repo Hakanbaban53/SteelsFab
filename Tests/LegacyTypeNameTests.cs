@@ -7,6 +7,7 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Legacy type name tests.</summary>
     public sealed class LegacyTypeNameTests
     {
         /// <summary>Binary drawings name their CLR types, so every name once written has to keep loading.</summary>
@@ -48,11 +49,8 @@ namespace SteelsCAM.Tests
         private static string Current(string name)
         {
             string simple = name[(name.LastIndexOfAny(['.', '+']) + 1)..];
-            if (simple == "eFPSimplifyTools")
-            {
-                return simple[1..];
-            }
-            return simple is ['e', var second, ..] && char.IsUpper(second) ? "E" + simple[1..] : simple;
+            return simple == "eFPSimplifyTools" ? simple[1..]
+                : simple is ['e', var second, ..] && char.IsUpper(second) ? "E" + simple[1..] : simple;
         }
     }
 }

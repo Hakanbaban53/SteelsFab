@@ -10,6 +10,7 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Standard part tests.</summary>
     public sealed class StandardPartTests
     {
         private static string TemplatePath(string folder, string file)
@@ -26,6 +27,7 @@ namespace SteelsCAM.Tests
                 CadDrawing.CreateStandardPart(null!, CommonEnums.EMeasurementUnit.MM));
         }
 
+        /// <summary>Existing cca templates produce the same geometry in both units.</summary>
         [Fact]
         public void ExistingCcaTemplatesProduceTheSameGeometryInBothUnits()
         {
@@ -36,7 +38,7 @@ namespace SteelsCAM.Tests
                 CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("tr-TR");
                 foreach (string folder in new[] { "MM", "INCH" })
                 {
-                    Dictionary<int, string> files = StandardPartLibHelper.EnumeratePartFiles(Path.GetDirectoryName(TemplatePath(folder, "Shape1.cca")))
+                    Dictionary<int, string> files = StandardPartLibHelper.EnumeratePartFiles(Path.GetDirectoryName(TemplatePath(folder, "Shape1.cca"))!)
                         .ToDictionary(file => int.Parse(Path.GetFileNameWithoutExtension(file).AsSpan(5), CultureInfo.InvariantCulture));
                     Assert.Equal(25, files.Count);
                     foreach ((int number, string path) in files)
@@ -66,6 +68,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Part template round trip retains edited dimensions and history.</summary>
         [Fact]
         public void PartTemplateRoundTripRetainsEditedDimensionsAndHistory()
         {
@@ -75,7 +78,7 @@ namespace SteelsCAM.Tests
             template.Inputs.Single(input => input.InputName == "d").InputValue = "102,5";
             using MemoryStream buffer = new();
             StandardPartLibHelper.WritePart(buffer, template);
-            Assert.StartsWith("PB", System.Text.Encoding.ASCII.GetString(buffer.GetBuffer(), 0, 2));
+            Assert.StartsWith("PB", System.Text.Encoding.ASCII.GetString(buffer.GetBuffer(), 0, 2), StringComparison.Ordinal);
             buffer.Position = 0;
             StandardPartLibHelper.PartLibShape reopened = StandardPartLibHelper.ReadPart(buffer);
             CadDrawing part = CadDrawing.CreateStandardPart(reopened, CommonEnums.EMeasurementUnit.MM);

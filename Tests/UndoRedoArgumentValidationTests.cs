@@ -24,7 +24,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void RotateCadUndoAndRedoRejectNullCanvas()
         {
-            UndoRedoRotateCAD command = new(90, default, new List<IDrawObject>());
+            UndoRedoRotateCAD command = new(90, default, []);
 
             _ = Assert.Throws<ArgumentNullException>(() => command.DoUndo(null!));
             _ = Assert.Throws<ArgumentNullException>(() => command.DoRedo(null!));
@@ -84,7 +84,7 @@ namespace SteelsCAM.Tests
             _ = Assert.Throws<ArgumentNullException>(() =>
                 new UndoRedoMoveCompositeDimension(default, (CompositeDimensionTool)null!));
 
-            UndoRedoMoveCompositeDimension command = new(default, Array.Empty<CompositeDimensionTool>());
+            UndoRedoMoveCompositeDimension command = new(default, []);
             _ = Assert.Throws<ArgumentNullException>(() => command.DoUndo(null!));
             _ = Assert.Throws<ArgumentNullException>(() => command.DoRedo(null!));
         }
@@ -96,7 +96,7 @@ namespace SteelsCAM.Tests
             _ = Assert.Throws<ArgumentNullException>(() =>
                 new UndoRedoRotateCompositeDimension(90, default, (CompositeDimensionTool)null!));
 
-            UndoRedoRotateCompositeDimension command = new(90, default, Array.Empty<CompositeDimensionTool>());
+            UndoRedoRotateCompositeDimension command = new(90, default, []);
             _ = Assert.Throws<ArgumentNullException>(() => command.DoUndo(null!));
             _ = Assert.Throws<ArgumentNullException>(() => command.DoRedo(null!));
         }
@@ -129,9 +129,9 @@ namespace SteelsCAM.Tests
             _ = Assert.Throws<ArgumentNullException>(() =>
                 MarkingCommandOptionHelper.FilterLeadGeneratedShapesForRevert(null!, noHoles, out _));
             _ = Assert.Throws<ArgumentNullException>(() =>
-                MarkingCommandOptionHelper.PerformRevertOperation(null!, default, Array.Empty<IDrawObject>(), 0, false, false, out _));
+                MarkingCommandOptionHelper.PerformRevertOperation(null!, default, [], 0, false, false, out _));
             _ = Assert.Throws<ArgumentNullException>(() =>
-                MarkingCommandOptionHelper.PerformRevertOperation(null!, default, Array.Empty<IDrawObject>(), 0, true, false, out _));
+                MarkingCommandOptionHelper.PerformRevertOperation(null!, default, [], 0, true, false, out _));
         }
     }
 }

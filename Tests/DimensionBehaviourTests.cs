@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
@@ -14,10 +15,12 @@ namespace SteelsCAM.Tests
     [Collection(nameof(DialogInteractionTests))]
     public sealed class DimensionBehaviourTests
     {
+        /// <summary>Dimension geometry matches the recorded output.</summary>
         [Fact]
         public async Task DimensionGeometryMatchesTheRecordedOutput()
         {
-            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
                 UnitPoint mouse = new(60, 80);
@@ -56,7 +59,7 @@ namespace SteelsCAM.Tests
                 }
                 Check(string.Join('\n', lines));
                 return true;
-            }, TestContext.Current.CancellationToken);
+            }, TestContext.Current.CancellationToken).ConfigureAwait(true);
         }
 
         // Sizes depend on the local text settings, so only the kinds of shapes and line ends are recorded.

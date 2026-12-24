@@ -6,14 +6,16 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Last cut edge lead point tests.</summary>
     public class LastCutEdgeLeadPointTests
     {
+        /// <summary>A copy without a target shape has no neighbouring side.</summary>
         [Theory]
         [InlineData("Method38")]
         [InlineData("Method39")]
         public void ACopyWithoutATargetShapeHasNoNeighbouringSide(string neighbourLookup)
         {
-            var copy = (LastCutEdgeLeadPoint)new LastCutEdgeLeadPoint().Clone();
+            LastCutEdgeLeadPoint copy = (LastCutEdgeLeadPoint)new LastCutEdgeLeadPoint().Clone();
             PropertyInfo lastCutShapes = typeof(LastCutEdgeLeadPoint).GetProperty("MLastCutCloseShapes", BindingFlags.NonPublic | BindingFlags.Static)!;
             object? previous = lastCutShapes.GetValue(null);
             try

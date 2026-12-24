@@ -1,13 +1,14 @@
 using SteelsCAM.Pipe.Editors;
 using SteelsCAM.Pipe.Geometry;
 using System.IO;
-using SteelsCAM.Pipe;
 using Xunit;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Pipe draft tests.</summary>
     public sealed class PipeDraftTests
     {
+        /// <summary>Pipe draft round trips dimensions and branches.</summary>
         [Fact]
         public void PipeDraftRoundTripsDimensionsAndBranches()
         {
@@ -38,6 +39,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Pipe draft rejects an unknown editor.</summary>
         [Fact]
         public void PipeDraftRejectsAnUnknownEditor()
         {
@@ -54,6 +56,7 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Pipe draft rejects non finite dimensions.</summary>
         [Fact]
         public void PipeDraftRejectsNonFiniteDimensions()
         {

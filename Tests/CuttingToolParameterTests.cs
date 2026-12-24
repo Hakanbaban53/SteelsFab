@@ -5,8 +5,10 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Cutting tool parameter tests.</summary>
     public class CuttingToolParameterTests
     {
+        /// <summary>A copy keeps the same shape.</summary>
         [Fact]
         public void ACopyKeepsTheSameShape()
         {

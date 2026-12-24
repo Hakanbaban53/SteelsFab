@@ -6,8 +6,10 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Cutting order tests.</summary>
     public class CuttingOrderTests
     {
+        /// <summary>Origin ordering starts from the nearest side.</summary>
         [Fact]
         public void OriginOrderingStartsFromTheNearestSide()
         {
@@ -17,6 +19,7 @@ namespace SteelsCAM.Tests
             Assert.Equal([shapes[1], shapes[2], shapes[0]], CuttingOrderHelper.SetShapesInOrder(shapes, configuration));
         }
 
+        /// <summary>Strategy that orders nothing keeps the parts as given.</summary>
         [Fact]
         public void StrategyThatOrdersNothingKeepsThePartsAsGiven()
         {

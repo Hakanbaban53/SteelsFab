@@ -179,8 +179,8 @@ namespace SteelsCAM.Tests
 
             _ = Assert.Throws<ArgumentNullException>(() => ShapeHelper.OffsetCloseShapeQuick(null!, offsetShape));
             _ = Assert.Throws<ArgumentNullException>(() => ShapeHelper.OffsetCloseShapeQuick(validCloseShape, null!));
-            _ = Assert.Throws<ArgumentNullException>(() => ShapeHelper.OffsetCloseShape(ref closeShape, offsetShape));
-            _ = Assert.Throws<ArgumentNullException>(() => ShapeHelper.ReverseOffsetCloseShape(ref closeShape, offsetShape));
+            _ = Assert.Throws<ArgumentNullException>(() => ShapeHelper.OffsetCloseShape(ref closeShape!, offsetShape));
+            _ = Assert.Throws<ArgumentNullException>(() => ShapeHelper.ReverseOffsetCloseShape(ref closeShape!, offsetShape));
         }
     }
 }

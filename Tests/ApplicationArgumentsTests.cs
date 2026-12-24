@@ -1,3 +1,4 @@
+using System;
 using System.Diagnostics;
 using System.IO;
 using SteelsCAM.Data;
@@ -5,10 +6,12 @@ using Xunit;
 
 namespace SteelsCAM.Tests
 {
+    /// <summary>Application arguments tests.</summary>
     public sealed class ApplicationArgumentsTests
     {
         private static readonly string[] ExpectedUninstallArguments = ["/x", "{01234567-89AB-CDEF-0123-456789ABCDEF}"];
 
+        /// <summary>Desktop recognizes drawing verification and legacy uninstall.</summary>
         [Fact]
         public void DesktopRecognizesDrawingVerificationAndLegacyUninstall()
         {
@@ -18,13 +21,14 @@ namespace SteelsCAM.Tests
             Assert.True(verification.VerifyStartup);
             Assert.Equal(drawing, verification.DrawingPath);
             Assert.Equal(drawing, DesktopArguments.Parse([drawing], null).DrawingPath);
-            Assert.EndsWith("activated.dxf", DesktopArguments.Parse([drawing], activation).DrawingPath);
+            Assert.EndsWith("activated.dxf", DesktopArguments.Parse([drawing], activation).DrawingPath, StringComparison.Ordinal);
 
             DesktopArguments uninstall = DesktopArguments.Parse(["/U={01234567-89AB-CDEF-0123-456789ABCDEF}"], null);
             Assert.Equal(ExpectedUninstallArguments, uninstall.CreateUninstallStartInfo().ArgumentList);
             Assert.Null(DesktopArguments.Parse(["/u="], null).UninstallProduct);
         }
 
+        /// <summary>Simulator launch arguments round trip.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -37,6 +41,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(requested, SimulatorArguments.Parse([.. start.ArgumentList]));
         }
 
+        /// <summary>Simulator supports standalone and legacy invocations.</summary>
         [Fact]
         public void SimulatorSupportsStandaloneAndLegacyInvocations()
         {
