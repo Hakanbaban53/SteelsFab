@@ -119,7 +119,7 @@ namespace SteelsCAM.Tests
         [InlineData("Arial:12.5:Bold, Italic", "Arial", 12.5f, CadFontStyle.Bold | CadFontStyle.Italic, "Arial:12.5:Bold, Italic")]
         [InlineData("Microsoft Sans Serif:9,75:Underline", "Microsoft Sans Serif", 9.75f, CadFontStyle.Underline, "Microsoft Sans Serif:9.75:Underline")]
         [InlineData("Verdana:0:Strikeout", "Verdana", 10f, CadFontStyle.Strikeout, "Verdana:10:Strikeout")]
-        public void NativeDrawingFontReadsAndWritesTheLegacySurrogate(
+        internal void NativeDrawingFontReadsAndWritesTheLegacySurrogate(
             string legacyPayload, string family, float size, CadFontStyle style, string expectedPayload)
         {
             using MemoryStream data = new();

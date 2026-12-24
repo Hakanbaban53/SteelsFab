@@ -5,7 +5,7 @@ using ProtoBuf;
 namespace SteelsCAM.CadCam.Shared.Core
 {
     [Flags]
-    public enum CadFontStyle
+    internal enum CadFontStyle
     {
         Regular = 0,
         Bold = 1,

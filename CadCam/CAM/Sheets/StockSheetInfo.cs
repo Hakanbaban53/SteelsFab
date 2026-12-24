@@ -1,4 +1,4 @@
-using SteelsCAM.CadCam.Shared.Core;
+﻿using SteelsCAM.CadCam.Shared.Core;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -6,17 +6,14 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Xml.Serialization;
 using SteelsCAM.Data.Providers;
 
 namespace SteelsCAM.CadCam.CAM.Sheets
 {
-    [XmlInclude(typeof(StockUsedSheetInfo))]
-    public class StockSheetInfo : ICloneable, IDataErrorInfo, INotifyPropertyChanged
+    internal class StockSheetInfo : ICloneable, IDataErrorInfo, INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        [XmlIgnore]
         private double? nullable_0;
 
         private double double_0;
@@ -166,14 +163,13 @@ namespace SteelsCAM.CadCam.CAM.Sheets
             set;
         }
 
-        [XmlIgnore]
         public double Weight
         {
             get
             {
                 if (!nullable_0.HasValue)
                 {
-                    nullable_0 = Math.Abs(GetWeight() * Quantity);
+                    nullable_0 = Math.Abs(ComputeWeight() * Quantity);
                 }
                 return nullable_0.Value.Round(2);
             }
@@ -184,7 +180,6 @@ namespace SteelsCAM.CadCam.CAM.Sheets
             get => double_2; set => double_2 = value.Round(2);
         }
 
-        [XmlIgnore]
         public double TotalCost => (Cost * Weight).Round(2);
 
         [field: CompilerGenerated]
@@ -195,13 +190,7 @@ namespace SteelsCAM.CadCam.CAM.Sheets
             set;
         }
 
-        [field: CompilerGenerated]
-        public CommonEnums.eMeasurementUnit MeasurementUnit
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        internal CommonEnums.eMeasurementUnit MeasurementUnit { get; set; }
 
         [field: CompilerGenerated]
         private Dictionary<int, string>? Materials
@@ -219,7 +208,7 @@ namespace SteelsCAM.CadCam.CAM.Sheets
             set;
         }
 
-        public string Error => throw new NotImplementedException();
+        public string Error => string.Empty;
 
         public string this[string columnName]
         {
@@ -300,7 +289,7 @@ namespace SteelsCAM.CadCam.CAM.Sheets
             return true;
         }
 
-        public Dictionary<int, string>? GetMaterials()
+        internal Dictionary<int, string>? GetMaterials()
         {
             return Materials;
         }
@@ -335,7 +324,7 @@ namespace SteelsCAM.CadCam.CAM.Sheets
             }
         }
 
-        protected virtual double GetWeight()
+        protected virtual double ComputeWeight()
         {
             _ = MaterialMasterDataProvider.Instance;
             double value = SheetHelper.CalculateWeight(double3: (MeasurementUnit != CommonEnums.eMeasurementUnit.INCH) ? MaterialMasterDataProvider.GetMaterialDensityMm(MaterialId) : MaterialMasterDataProvider.GetMaterialDensityInch(MaterialId), double0: Width, double1: Height, double2: MaterialThickness, eMeasurementUnit0: MeasurementUnit);

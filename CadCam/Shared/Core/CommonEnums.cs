@@ -3,7 +3,7 @@ using System.ComponentModel;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    public static class CommonEnums
+    internal static class CommonEnums
     {
         public enum SelectionRectangleType
         {

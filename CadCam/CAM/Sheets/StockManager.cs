@@ -1,24 +1,15 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Xml.Serialization;
 
 namespace SteelsCAM.CadCam.CAM.Sheets
 {
-    public class StockManager
+    internal sealed class StockManager
     {
-        [XmlIgnore]
         private static StockManager? stockManager_0;
-        [XmlIgnore]
         public static bool IsStable { get; internal set; } = true;
 
-        [field: CompilerGenerated]
-        public List<StockSheetInfo> StockSheetInfos
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public Collection<StockSheetInfo> StockSheetInfos { get; } = [];
 
         public static StockManager Current
         {
@@ -29,12 +20,10 @@ namespace SteelsCAM.CadCam.CAM.Sheets
             }
         }
 
-        [field: XmlIgnore]
         public static StockSheetInfo? SelectedSheetInfo { get; set; }
 
-        private StockManager()
+        internal StockManager()
         {
-            StockSheetInfos = [];
         }
 
         private static StockManager Smethod0()
@@ -62,10 +51,10 @@ namespace SteelsCAM.CadCam.CAM.Sheets
         public void Save()
         {
             Validate();
-            StockSheetInfos.ForEach(stockSheetInfo_1 =>
+            foreach (StockSheetInfo sheet in StockSheetInfos)
             {
-                _ = stockSheetInfo_1.Save();
-            });
+                _ = sheet.Save();
+            }
             StockHelper.SaveStockManager(this);
         }
 
@@ -101,7 +90,7 @@ namespace SteelsCAM.CadCam.CAM.Sheets
             System.ArgumentNullException.ThrowIfNull(list1);
             list1.ForEach(sheetInfo_0 =>
             {
-                StockSheetInfo? stockSheetInfo = StockSheetInfos.Find(stockSheetInfo_0 => stockSheetInfo_0.StockSheetInfoId == sheetInfo_0.StockSheetId);
+                StockSheetInfo? stockSheetInfo = StockSheetInfos.FirstOrDefault(stockSheetInfo_0 => stockSheetInfo_0.StockSheetInfoId == sheetInfo_0.StockSheetId);
                 if (stockSheetInfo != null)
                 {
                     stockSheetInfo.Quantity -= sheetInfo_0.ReplicationCount;

@@ -12,7 +12,7 @@ namespace SteelsCAM.Tests
         [Theory]
         [InlineData(CommonEnums.MessageBoxIcon.None)]
         [InlineData(CommonEnums.MessageBoxIcon.Information)]
-        public async Task PlainAndInformationMessagesOpen(CommonEnums.MessageBoxIcon icon)
+        internal async Task PlainAndInformationMessagesOpen(CommonEnums.MessageBoxIcon icon)
         {
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
             _ = await session.Dispatch(() =>

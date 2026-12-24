@@ -1,0 +1,399 @@
+using SteelsCAM.CadCam.CAD.Commands;
+using SteelsCAM.CadCam.CAM.Remnants;
+using SteelsCAM.CadCam.Shared.Core;
+using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using System;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Xml.Serialization;
+
+namespace SteelsCAM.CadCam.CAM.Sheets
+{
+    /// <summary>
+    /// The stock sheet XML as it is stored. XmlSerializer only handles public types, so the file has
+    /// its own shapes and the application types stay internal.
+    /// </summary>
+    [XmlRoot("StockManager")]
+    public sealed class StockFile
+    {
+        /// <summary>The stored sheets.</summary>
+        [XmlArrayItem("StockSheetInfo")]
+        public Collection<StockFileSheet> StockSheetInfos { get; } = [];
+
+        internal static StockFile From(Collection<StockSheetInfo> sheets)
+        {
+            StockFile file = new();
+            foreach (StockSheetInfo sheet in sheets)
+            {
+                file.StockSheetInfos.Add(StockFileSheet.From(sheet));
+            }
+
+            return file;
+        }
+    }
+
+    /// <summary>A stored sheet.</summary>
+    [XmlType("StockSheetInfo")]
+    [XmlInclude(typeof(StockFileUsedSheet))]
+    public class StockFileSheet
+    {
+        /// <summary>Sheet number.</summary>
+        public int StockSheetInfoId { get; set; }
+
+        /// <summary>Sheet code.</summary>
+        public string? Code { get; set; }
+
+        /// <summary>Machine number.</summary>
+        public int MachineId { get; set; }
+
+        /// <summary>Machine name.</summary>
+        public string? MachineName { get; set; }
+
+        /// <summary>Material number.</summary>
+        public int MaterialId { get; set; }
+
+        /// <summary>Material name.</summary>
+        public string? MaterialName { get; set; }
+
+        /// <summary>Thickness number.</summary>
+        public int MaterialThicknessId { get; set; }
+
+        /// <summary>Thickness.</summary>
+        public double MaterialThickness { get; set; }
+
+        /// <summary>Height.</summary>
+        public double Height { get; set; }
+
+        /// <summary>Width.</summary>
+        public double Width { get; set; }
+
+        /// <summary>Sheets in stock.</summary>
+        public int Quantity { get; set; } = 1;
+
+        /// <summary>Free text.</summary>
+        public string? UserData { get; set; }
+
+        /// <summary>Whether the sheet is blocked.</summary>
+        public bool IsBlocked { get; set; }
+
+        /// <summary>Price.</summary>
+        public double Cost { get; set; }
+
+        /// <summary>When the sheet was added.</summary>
+        public DateTime Date { get; set; } = DateTime.Now;
+
+        /// <summary>Unit name.</summary>
+        public string? MeasurementUnit { get; set; }
+
+        internal static StockFileSheet From(StockSheetInfo sheet)
+        {
+            StockFileSheet file = sheet is StockUsedSheetInfo used ? StockFileUsedSheet.FromUsed(used) : new StockFileSheet();
+            file.StockSheetInfoId = sheet.StockSheetInfoId;
+            file.Code = sheet.Code;
+            file.MachineId = sheet.MachineId;
+            file.MachineName = sheet.MachineName;
+            file.MaterialId = sheet.MaterialId;
+            file.MaterialName = sheet.MaterialName;
+            file.MaterialThicknessId = sheet.MaterialThicknessId;
+            file.MaterialThickness = sheet.MaterialThickness;
+            file.Height = sheet.Height;
+            file.Width = sheet.Width;
+            file.Quantity = sheet.Quantity;
+            file.UserData = sheet.UserData;
+            file.IsBlocked = sheet.IsBlocked;
+            file.Cost = sheet.Cost;
+            file.Date = sheet.Date;
+            file.MeasurementUnit = sheet.MeasurementUnit.ToString();
+            return file;
+        }
+
+        internal virtual StockSheetInfo ToSheet()
+        {
+            return Fill(new StockSheetInfo());
+        }
+
+        private protected StockSheetInfo Fill(StockSheetInfo sheet)
+        {
+            sheet.StockSheetInfoId = StockSheetInfoId;
+            sheet.Code = Code;
+            sheet.MachineId = MachineId;
+            sheet.MachineName = MachineName;
+            sheet.MaterialId = MaterialId;
+            sheet.MaterialName = MaterialName;
+            sheet.MaterialThicknessId = MaterialThicknessId;
+            sheet.MaterialThickness = MaterialThickness;
+            sheet.Height = Height;
+            sheet.Width = Width;
+            sheet.Quantity = Quantity;
+            sheet.UserData = UserData;
+            sheet.IsBlocked = IsBlocked;
+            sheet.Cost = Cost;
+            sheet.Date = Date;
+            if (MeasurementUnit != null)
+            {
+                sheet.MeasurementUnit = Enum.Parse<CommonEnums.eMeasurementUnit>(MeasurementUnit);
+            }
+
+            return sheet;
+        }
+    }
+
+    /// <summary>A stored remnant sheet.</summary>
+    [XmlType("StockUsedSheetInfo")]
+    public sealed class StockFileUsedSheet : StockFileSheet
+    {
+        /// <summary>The cut-away outlines.</summary>
+        public StockFilePortion? UsedPortionInfo { get; set; }
+
+        /// <summary>Remaining width.</summary>
+        public double RemainingSheetWidth { get; set; }
+
+        /// <summary>Remaining height.</summary>
+        public double RemainingSheetHeight { get; set; }
+
+        /// <summary>Remaining area.</summary>
+        public StockFileRectangle RemainingSheetBoundingBox { get; set; } = new();
+
+        /// <summary>Texts marked on the remnant.</summary>
+        [XmlArrayItem("RemnantTextMarkInfo")]
+        public Collection<StockFileMarkingText> RemnantMarkingTexts { get; } = [];
+
+        /// <summary>Keeps an absent list apart from an empty one.</summary>
+        [XmlIgnore]
+        public bool RemnantMarkingTextsSpecified { get; set; }
+
+        internal static StockFileUsedSheet FromUsed(StockUsedSheetInfo sheet)
+        {
+            StockFileUsedSheet file = new()
+            {
+                UsedPortionInfo = sheet.UsedPortionInfo == null ? null : StockFilePortion.From(sheet.UsedPortionInfo),
+                RemainingSheetWidth = sheet.RemainingSheetWidth,
+                RemainingSheetHeight = sheet.RemainingSheetHeight,
+                RemainingSheetBoundingBox = StockFileRectangle.From(sheet.RemainingSheetBoundingBox),
+                RemnantMarkingTextsSpecified = sheet.RemnantMarkingTexts != null
+            };
+            foreach (RemnantTextMarkInfo text in sheet.RemnantMarkingTexts ?? [])
+            {
+                file.RemnantMarkingTexts.Add(StockFileMarkingText.From(text));
+            }
+
+            return file;
+        }
+
+        internal override StockSheetInfo ToSheet()
+        {
+            StockUsedSheetInfo sheet = new()
+            {
+                UsedPortionInfo = UsedPortionInfo?.ToPortion(),
+                RemainingSheetWidth = RemainingSheetWidth,
+                RemainingSheetHeight = RemainingSheetHeight,
+                RemainingSheetBoundingBox = RemainingSheetBoundingBox.ToRectangle(),
+                RemnantMarkingTexts = RemnantMarkingTextsSpecified || RemnantMarkingTexts.Count > 0
+                    ? [.. RemnantMarkingTexts.Select(text => text.ToText())]
+                    : null
+            };
+            return Fill(sheet);
+        }
+    }
+
+    /// <summary>Stored outlines.</summary>
+    public sealed class StockFilePortion
+    {
+        /// <summary>One list of points per outline.</summary>
+        [XmlArrayItem("ArrayOfUnitPoint")]
+        [XmlArrayItem("UnitPoint", NestingLevel = 1)]
+        public Collection<Collection<StockFilePoint>> UsedSheetPoints { get; } = [];
+
+        internal static StockFilePortion From(StockUsedPortionInfo portion)
+        {
+            StockFilePortion file = new();
+            foreach (System.Collections.Generic.List<UnitPoint> outline in portion.UsedSheetPoints)
+            {
+                file.UsedSheetPoints.Add([.. outline.Select(StockFilePoint.From)]);
+            }
+
+            return file;
+        }
+
+        internal StockUsedPortionInfo ToPortion()
+        {
+            StockUsedPortionInfo portion = new();
+            foreach (Collection<StockFilePoint> outline in UsedSheetPoints)
+            {
+                portion.UsedSheetPoints.Add([.. outline.Select(point => point.ToPoint())]);
+            }
+
+            return portion;
+        }
+    }
+
+    /// <summary>A stored point. The rounded and full values share storage, so the later element wins.</summary>
+    public sealed class StockFilePoint
+    {
+        private double x;
+        private double y;
+
+        /// <summary>Rounded X.</summary>
+        public double X { get => Math.Round(x, 6); set => x = value; }
+
+        /// <summary>Rounded Y.</summary>
+        public double Y { get => Math.Round(y, 6); set => y = value; }
+
+        /// <summary>Full X.</summary>
+        public double XWhole { get => x; set => x = value; }
+
+        /// <summary>Full Y.</summary>
+        public double YWhole { get => y; set => y = value; }
+
+        internal static StockFilePoint From(UnitPoint point)
+        {
+            return new StockFilePoint { XWhole = point.XWhole, YWhole = point.YWhole };
+        }
+
+        internal UnitPoint ToPoint()
+        {
+            return new UnitPoint(XWhole, YWhole);
+        }
+    }
+
+    /// <summary>A stored rectangle.</summary>
+    public sealed class StockFileRectangle
+    {
+        /// <summary>Identifier.</summary>
+        public int ID { get; set; }
+
+        /// <summary>Left.</summary>
+        public double X { get => Location.X; set => Location.X = value; }
+
+        /// <summary>Top.</summary>
+        public double Y { get => Location.Y; set => Location.Y = value; }
+
+        /// <summary>Width.</summary>
+        public double Width { get => Size.Width; set => Size.Width = value; }
+
+        /// <summary>Height.</summary>
+        public double Height { get => Size.Height; set => Size.Height = value; }
+
+        /// <summary>Corner, as also stored.</summary>
+        public StockFileCorner Location { get; set; } = new();
+
+        /// <summary>Extent, as also stored.</summary>
+        public StockFileExtent Size { get; set; } = new();
+
+        internal static StockFileRectangle From(RectangleF rectangle)
+        {
+            return new StockFileRectangle { ID = rectangle.ID, X = rectangle.X, Y = rectangle.Y, Width = rectangle.Width, Height = rectangle.Height };
+        }
+
+        internal RectangleF ToRectangle()
+        {
+            return new RectangleF(X, Y, Width, Height) { ID = ID };
+        }
+    }
+
+    /// <summary>A stored corner.</summary>
+    public sealed class StockFileCorner
+    {
+        /// <summary>X.</summary>
+        public double X { get; set; }
+
+        /// <summary>Y.</summary>
+        public double Y { get; set; }
+    }
+
+    /// <summary>A stored extent.</summary>
+    public sealed class StockFileExtent
+    {
+        /// <summary>Width.</summary>
+        public double Width { get; set; }
+
+        /// <summary>Height.</summary>
+        public double Height { get; set; }
+    }
+
+    /// <summary>A stored marking text and where it sits.</summary>
+    public sealed class StockFileMarkingText
+    {
+        /// <summary>The text.</summary>
+        public StockFileTextInput? TextInputParameter { get; set; }
+
+        /// <summary>Its position.</summary>
+        public StockFilePoint Location { get; set; } = new();
+
+        internal static StockFileMarkingText From(RemnantTextMarkInfo mark)
+        {
+            return new StockFileMarkingText
+            {
+                TextInputParameter = mark.TextInputParameter is { } input ? StockFileTextInput.From(input) : null,
+                Location = StockFilePoint.From(mark.Location)
+            };
+        }
+
+        internal RemnantTextMarkInfo ToText()
+        {
+            return new RemnantTextMarkInfo { TextInputParameter = TextInputParameter?.ToInput(), Location = Location.ToPoint() };
+        }
+    }
+
+    /// <summary>The stored settings of a marking text.</summary>
+    public sealed class StockFileTextInput
+    {
+        /// <summary>Text.</summary>
+        public string? Text { get; set; }
+
+        /// <summary>Font height.</summary>
+        public double FontHeight { get; set; } = 10.0;
+
+        /// <summary>Text width.</summary>
+        public double TextWidth { get; set; }
+
+        /// <summary>Skew angle.</summary>
+        public double SkewAngle { get; set; }
+
+        /// <summary>Font angle.</summary>
+        public double FontAngle { get; set; }
+
+        /// <summary>Vector text type name.</summary>
+        public string? VectorTextType { get; set; }
+
+        /// <summary>Unit name.</summary>
+        public string? Units { get; set; }
+
+        internal static StockFileTextInput From(RemnantTextInputParam input)
+        {
+            return new StockFileTextInput
+            {
+                Text = input.Text,
+                FontHeight = input.FontHeight,
+                TextWidth = input.TextWidth,
+                SkewAngle = input.SkewAngle,
+                FontAngle = input.FontAngle,
+                VectorTextType = input.VectorTextType.ToString(),
+                Units = input.Units.ToString()
+            };
+        }
+
+        internal RemnantTextInputParam ToInput()
+        {
+            RemnantTextInputParam input = new()
+            {
+                Text = Text,
+                FontHeight = FontHeight,
+                TextWidth = TextWidth,
+                SkewAngle = SkewAngle,
+                FontAngle = FontAngle
+            };
+            if (VectorTextType != null)
+            {
+                input.VectorTextType = Enum.Parse<VectorTextParam.VectorType>(VectorTextType);
+            }
+
+            if (Units != null)
+            {
+                input.Units = Enum.Parse<CommonEnums.eMeasurementUnit>(Units);
+            }
+
+            return input;
+        }
+    }
+}

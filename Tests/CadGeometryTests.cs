@@ -435,7 +435,7 @@ namespace SteelsCAM.Tests
         [Theory]
         [InlineData(false, CommonEnums.eArc3PDirection.kCCW)]
         [InlineData(true, CommonEnums.eArc3PDirection.kCW)]
-        public void ContourDirectionSkipsEmptySegments(bool clockwise, CommonEnums.eArc3PDirection direction)
+        internal void ContourDirectionSkipsEmptySegments(bool clockwise, CommonEnums.eArc3PDirection direction)
         {
             UnitPoint first = new(0, 0);
             UnitPoint second = clockwise ? new UnitPoint(0, 10) : new UnitPoint(15, 0);
@@ -1592,7 +1592,7 @@ namespace SteelsCAM.Tests
         [Theory]
         [InlineData(0, CollisionStatus.IntersectionStatus.Intersection)]
         [InlineData(6, CollisionStatus.IntersectionStatus.NoIntersection)]
-        public void IntersectionDispatchPreservesLineAndCircleResults(double height, CollisionStatus.IntersectionStatus expected)
+        internal void IntersectionDispatchPreservesLineAndCircleResults(double height, CollisionStatus.IntersectionStatus expected)
         {
             LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(-10, height), new UnitPoint(10, height)));
             CircleTool circle = CircleTool.GetCircle(new CircleParameter(new UnitPoint(0, 0), 5));
@@ -1607,7 +1607,7 @@ namespace SteelsCAM.Tests
         [InlineData(6, CommonEnums.eIntersectionResult.IsInSide)]
         [InlineData(28, CommonEnums.eIntersectionResult.IsIntersect)]
         [InlineData(34, CommonEnums.eIntersectionResult.NotIntersect)]
-        public void QuickContourChecksDistinguishContainmentAndCrossing(double x, CommonEnums.eIntersectionResult expected)
+        internal void QuickContourChecksDistinguishContainmentAndCrossing(double x, CommonEnums.eIntersectionResult expected)
         {
             CloseShapeTool fixedContour = CollisionRectangle(0, 0, 30, 20);
             CloseShapeTool movingContour = CollisionRectangle(x, 5, 4, 4);
@@ -2014,7 +2014,7 @@ namespace SteelsCAM.Tests
         [InlineData(CommonEnums.eRotationDirection.CW, CommonEnums.eRotationDirection.CCW, CommonEnums.eArc3PDirection.kCW)]
         [InlineData(CommonEnums.eRotationDirection.CCW, CommonEnums.eRotationDirection.CW, CommonEnums.eArc3PDirection.kCW)]
         [InlineData(CommonEnums.eRotationDirection.CCW, CommonEnums.eRotationDirection.CCW, CommonEnums.eArc3PDirection.kCCW)]
-        public void LeadPreviewUsesStoredEndpointsUntilGeometryIsGenerated(CommonEnums.eRotationDirection cutting,
+        internal void LeadPreviewUsesStoredEndpointsUntilGeometryIsGenerated(CommonEnums.eRotationDirection cutting,
             CommonEnums.eRotationDirection manual, CommonEnums.eArc3PDirection direction)
         {
             OuterCloseShapeLeadPoint lead = new()
@@ -2226,7 +2226,7 @@ namespace SteelsCAM.Tests
         [InlineData(false, CommonEnums.eShape.Line)]
         [InlineData(true, CommonEnums.eShape.Arc)]
         [InlineData(false, CommonEnums.eShape.Arc)]
-        public async Task CopyingALeadPreservesTheTargetConnectionAndShapeId(bool leadIn, CommonEnums.eShape shape)
+        internal async Task CopyingALeadPreservesTheTargetConnectionAndShapeId(bool leadIn, CommonEnums.eShape shape)
         {
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
             _ = await session.Dispatch(() =>
@@ -2317,7 +2317,7 @@ namespace SteelsCAM.Tests
         [InlineData(0, 0, 2, BevelCuttingType.Bottom)]
         [InlineData(1, 2, 0, BevelCuttingType.Side)]
         [InlineData(0, 2, 2, BevelCuttingType.Side)]
-        public void BevelTransitClassificationUsesTheActualEdgeHeights(double side, double top, double bottom, BevelCuttingType expected)
+        internal void BevelTransitClassificationUsesTheActualEdgeHeights(double side, double top, double bottom, BevelCuttingType expected)
         {
             IBevel bevel = new BevelVGroove { SideHeight = side, TopHeight = top, BottomHeight = bottom };
 

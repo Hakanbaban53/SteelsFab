@@ -246,7 +246,7 @@ namespace SteelsCAM.Tests
 
         private sealed class ReportStockSheet : StockSheetInfo
         {
-            protected override double GetWeight()
+            protected override double ComputeWeight()
             {
                 return 2.5;
             }

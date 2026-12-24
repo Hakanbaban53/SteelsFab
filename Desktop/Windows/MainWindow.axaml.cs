@@ -128,7 +128,7 @@ namespace SteelsCAM.Desktop
 
         public static readonly StyledProperty<string> BottomSheetMarginProperty = AvaloniaProperty.Register<MainWorkspace, string>(nameof(BottomSheetMargin), "0");
 
-        public static readonly StyledProperty<CommonEnums.eApplicationMode> CurrentAppModeProperty =
+        internal static readonly StyledProperty<CommonEnums.eApplicationMode> CurrentAppModeProperty =
             AvaloniaProperty.Register<MainWorkspace, CommonEnums.eApplicationMode>(nameof(CurrentAppMode));
 
         private bool startupDrawingTipHandled;
@@ -204,7 +204,7 @@ namespace SteelsCAM.Desktop
             get => GetValue(BottomSheetMarginProperty).ToString(); set => _ = SetValue(BottomSheetMarginProperty, value);
         }
 
-        public CommonEnums.eApplicationMode CurrentAppMode
+        internal CommonEnums.eApplicationMode CurrentAppMode
         {
             get => GetValue(CurrentAppModeProperty); set => _ = SetValue(CurrentAppModeProperty, value);
         }

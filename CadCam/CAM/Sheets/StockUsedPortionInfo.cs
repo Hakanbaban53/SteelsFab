@@ -4,17 +4,14 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Xml.Serialization;
 
 namespace SteelsCAM.CadCam.CAM.Sheets
 {
     internal class StockUsedPortionInfo : ICloneable
     {
 
-        [XmlIgnore]
         private List<IDrawObject>? list_0;
 
-        [XmlIgnore]
         private List<IDrawObject> SheetDrawObjs
         {
             get
@@ -34,7 +31,6 @@ namespace SteelsCAM.CadCam.CAM.Sheets
             set;
         }
 
-        [XmlIgnore]
         public ReadOnlyCollection<IDrawObject> UsedSheetDrawObjs => SheetDrawObjs.AsReadOnly();
 
         public StockUsedPortionInfo()

@@ -1,6 +1,6 @@
 namespace SteelsCAM.CadCam.Shared.Commands
 {
-    public static class CommandEnums
+    internal static class CommandEnums
     {
         public enum ErrorDisplayCommandType
         {

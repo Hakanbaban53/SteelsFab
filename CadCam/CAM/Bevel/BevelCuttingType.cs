@@ -3,7 +3,7 @@ using System;
 namespace SteelsCAM.CadCam.CAM.Bevel
 {
     [Serializable]
-    public enum BevelCuttingType
+    internal enum BevelCuttingType
     {
         Side,
         Top,

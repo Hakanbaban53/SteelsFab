@@ -154,7 +154,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
                 isExporting = true;
                 busyIndicator.IsVisible = true;
                 StockWorkspace.IsEnabled = false;
-                List<StockSheetInfo> entries = stockManager_0.StockSheetInfos;
+                System.Collections.ObjectModel.Collection<StockSheetInfo> entries = stockManager_0.StockSheetInfos;
                 bool? saved = await export(Method_1(configuration),
                     path => Task.Run(() => new ExcelStockSheetReportHelper().CreateSheetPlan(path, entries, headers))).ConfigureAwait(true);
                 if (saved == null)

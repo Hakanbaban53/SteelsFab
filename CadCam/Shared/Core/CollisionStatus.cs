@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.Shared.Core
 {
-    public class CollisionStatus
+    internal class CollisionStatus
     {
         public enum IntersectionStatus
         {

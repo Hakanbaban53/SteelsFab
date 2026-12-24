@@ -68,7 +68,7 @@ namespace SteelsCAM.CadCam.CAM.Sheets
 
         public static void SaveStockManager(StockManager stockManager0)
         {
-            _ = SerializationHelper.XmlSerialize(stockManager0, UserSettingsPaths.LegacySheetStock);
+            _ = SerializationHelper.XmlSerialize(StockFile.From(stockManager0.StockSheetInfos), UserSettingsPaths.LegacySheetStock);
             if (!StockManager.IsStable)
             {
                 StockManager.IsStable = true;
@@ -81,10 +81,15 @@ namespace SteelsCAM.CadCam.CAM.Sheets
             {
                 return null;
             }
-            StockManager? stockManager = SerializationHelper.XmlDeserialize<StockManager>(UserSettingsPaths.LegacySheetStock);
-            if (stockManager == null)
+            StockFile? file = SerializationHelper.XmlDeserialize<StockFile>(UserSettingsPaths.LegacySheetStock);
+            if (file == null)
             {
                 return null;
+            }
+            StockManager stockManager = new();
+            foreach (StockFileSheet sheet in file.StockSheetInfos)
+            {
+                stockManager.AddStockSheet(sheet.ToSheet());
             }
             StockManager.Validate();
             return stockManager;

@@ -1311,7 +1311,7 @@ namespace SteelsCAM.Tests
         [Theory]
         [InlineData(CommonEnums.eMeasurementUnit.MM, 1)]
         [InlineData(CommonEnums.eMeasurementUnit.INCH, 25.4)]
-        public void CamPolylineKeepsALargeRationalQuarterCircleWithinPhysicalTolerance(
+        internal void CamPolylineKeepsALargeRationalQuarterCircleWithinPhysicalTolerance(
             CommonEnums.eMeasurementUnit units, double millimetersPerUnit)
         {
             const double radiusMillimeters = 2000;

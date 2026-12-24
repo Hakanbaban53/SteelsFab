@@ -188,7 +188,7 @@ namespace SteelsCAM.Tests
         [Theory]
         [InlineData(BevelCuttingType.Top)]
         [InlineData(BevelCuttingType.Bottom)]
-        public void UniformBevelRequiresMatchingParametersOnEveryOriginalEdge(BevelCuttingType type)
+        internal void UniformBevelRequiresMatchingParametersOnEveryOriginalEdge(BevelCuttingType type)
         {
             UnitPoint start = new(0, 0);
             UnitPoint corner = new(50, 0);

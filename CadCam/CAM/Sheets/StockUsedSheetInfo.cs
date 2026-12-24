@@ -105,9 +105,9 @@ namespace SteelsCAM.CadCam.CAM.Sheets
             return base.Delete();
         }
 
-        protected override double GetWeight()
+        protected override double ComputeWeight()
         {
-            double weight = base.GetWeight();
+            double weight = base.ComputeWeight();
             if (UsedPortionInfo == null)
             {
                 return weight;

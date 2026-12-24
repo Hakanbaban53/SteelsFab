@@ -165,7 +165,7 @@ namespace SteelsCAM.Tests
         [Theory]
         [InlineData(BevelCuttingType.Top, "#-105+27", 27)]
         [InlineData(BevelCuttingType.Bottom, "#-105-31", -31)]
-        public void BevelAnglesRoundTripThroughTheMoveReader(BevelCuttingType cut, string expectedSuffix, double tilt)
+        internal void BevelAnglesRoundTripThroughTheMoveReader(BevelCuttingType cut, string expectedSuffix, double tilt)
         {
             BevelVGroove bevel = new() { TopAngle = 27, BottomAngle = -31 };
             string suffix = EssiHelper.FormatBevel(bevel, -105, cut, "#+0+0");

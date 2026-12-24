@@ -2415,7 +2415,7 @@ namespace SteelsCAM.Tests
         [InlineData(CommonEnums.PropertyGridUserControlType.Chamfer)]
         [InlineData(CommonEnums.PropertyGridUserControlType.StepLine)]
         [InlineData(CommonEnums.PropertyGridUserControlType.RoundCorner)]
-        public async Task CancellingACadCornerEditPreservesTheSelectedEdges(CommonEnums.PropertyGridUserControlType editType)
+        internal async Task CancellingACadCornerEditPreservesTheSelectedEdges(CommonEnums.PropertyGridUserControlType editType)
         {
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
             _ = await session.Dispatch(() =>
@@ -3425,7 +3425,7 @@ namespace SteelsCAM.Tests
         [Theory]
         [InlineData(CommonEnums.MessageBoxResult.Yes)]
         [InlineData(CommonEnums.MessageBoxResult.No)]
-        public async Task ExplodingCommonCutWaitsForConfirmation(CommonEnums.MessageBoxResult answer)
+        internal async Task ExplodingCommonCutWaitsForConfirmation(CommonEnums.MessageBoxResult answer)
         {
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
             _ = await session.Dispatch(async () =>
@@ -3787,7 +3787,7 @@ namespace SteelsCAM.Tests
         [InlineData(true, false, true, CommonEnums.SheetOperationMode.Selected)]
         [InlineData(false, true, true, CommonEnums.SheetOperationMode.Selected)]
         [InlineData(false, true, false, CommonEnums.SheetOperationMode.Cancel)]
-        public async Task ToolPathScopeRetainsTheChoiceAcrossResizeAndLeavesItsHostOpen(
+        internal async Task ToolPathScopeRetainsTheChoiceAcrossResizeAndLeavesItsHostOpen(
             bool marking, bool selectFirst, bool apply, CommonEnums.SheetOperationMode expected)
         {
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
@@ -3832,7 +3832,7 @@ namespace SteelsCAM.Tests
         [InlineData(CommonEnums.ApplyOperationMode.SamePositionParts, true, CommonEnums.ApplyOperationMode.SamePositionParts)]
         [InlineData(CommonEnums.ApplyOperationMode.AllIdenticalParts, true, CommonEnums.ApplyOperationMode.AllIdenticalParts)]
         [InlineData(CommonEnums.ApplyOperationMode.AllIdenticalParts, false, CommonEnums.ApplyOperationMode.Cancel)]
-        public async Task PartScopeReturnsOnlyTheConfirmedChoiceAfterResize(CommonEnums.ApplyOperationMode choice, bool apply,
+        internal async Task PartScopeReturnsOnlyTheConfirmedChoiceAfterResize(CommonEnums.ApplyOperationMode choice, bool apply,
             CommonEnums.ApplyOperationMode expected)
         {
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
@@ -4226,7 +4226,7 @@ namespace SteelsCAM.Tests
         [Theory]
         [InlineData("btnYes", CommonEnums.MessageBoxResult.Yes)]
         [InlineData("btnNo", CommonEnums.MessageBoxResult.No)]
-        public async Task OwnedSheetConfirmationReturnsTheChosenAction(string action, CommonEnums.MessageBoxResult expected)
+        internal async Task OwnedSheetConfirmationReturnsTheChosenAction(string action, CommonEnums.MessageBoxResult expected)
         {
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
             _ = await session.Dispatch(async () =>
@@ -4368,7 +4368,7 @@ namespace SteelsCAM.Tests
         [InlineData(CommonEnums.MessageBoxButtons.YesNoCancel, false, false, CommonEnums.MessageBoxResult.Cancel)]
         [InlineData(CommonEnums.MessageBoxButtons.YesNoCancel, false, true, CommonEnums.MessageBoxResult.Cancel)]
         [InlineData(CommonEnums.MessageBoxButtons.YesNo, true, true, CommonEnums.MessageBoxResult.No)]
-        public async Task DismissingConfirmationLeavesParentDraftOpen(CommonEnums.MessageBoxButtons buttons,
+        internal async Task DismissingConfirmationLeavesParentDraftOpen(CommonEnums.MessageBoxButtons buttons,
             bool noIsCancel, bool dismissWithEscape, CommonEnums.MessageBoxResult expected)
         {
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
@@ -4424,7 +4424,7 @@ namespace SteelsCAM.Tests
         [Theory]
         [InlineData(CommandEnums.CommandStatusExtended.Step1)]
         [InlineData(CommandEnums.CommandStatusExtended.Step3)]
-        public async Task CancellingPointSelectionClosesTheHiddenDimensionDialog(CommandEnums.CommandStatusExtended placementStep)
+        internal async Task CancellingPointSelectionClosesTheHiddenDimensionDialog(CommandEnums.CommandStatusExtended placementStep)
         {
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
             _ = await session.Dispatch(async () =>
@@ -4711,7 +4711,7 @@ namespace SteelsCAM.Tests
         [InlineData(CommonEnums.MessageBoxResult.Yes)]
         [InlineData(CommonEnums.MessageBoxResult.No)]
         [InlineData(CommonEnums.MessageBoxResult.Cancel)]
-        public async Task MirrorCommitsOnceAfterConfirmationUsingTheTwoClickedPoints(CommonEnums.MessageBoxResult answer)
+        internal async Task MirrorCommitsOnceAfterConfirmationUsingTheTwoClickedPoints(CommonEnums.MessageBoxResult answer)
         {
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
             _ = await session.Dispatch(async () =>
