@@ -363,7 +363,7 @@ namespace SteelsCAM.CadCam
                     {
                         if (parentPart.Key is SinglePartInfo)
                         {
-                            list2.Add((CAMShapeTool)parentPart.Key.Part);
+                            list2.Add((CAMShapeTool)parentPart.Key.RequirePart());
                         }
                     }
                     List<CAMShapeTool> list3 = [];
@@ -567,7 +567,7 @@ namespace SteelsCAM.CadCam
                         {
                             if (item2 is SinglePartInfo singlePartInfo && singlePartInfo.RequirePart().Id == camshapeTool_0.Id)
                             {
-                                list2.Add((CAMShapeTool)item.Part);
+                                list2.Add((CAMShapeTool)item.RequirePart());
                             }
                         }
                     }
