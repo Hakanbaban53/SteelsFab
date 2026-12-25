@@ -198,24 +198,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return true;
         }
 
-        private static void ThrowIfCancelled(NestingTaskContext? nestingTaskContext, ProgressReport? progress)
-        {
-            if (nestingTaskContext != null && nestingTaskContext.CancellationToken.IsCancellationRequested)
-            {
-                nestingTaskContext.CancellationToken.ThrowIfCancellationRequested();
-                if (progress != null)
-                {
-                    nestingTaskContext.ReportProgress(progress.Percent, progress.Detail, progress.Message);
-                }
-            }
-        }
-
         private static List<IDrawObject> SimplifyContours(List<IDrawObject> drawObjects, double tolerance, List<List<IDrawObject>>? contours, NestingTaskContext? nestingTaskContext)
-        {
-            return SimplifyContoursCore(drawObjects, tolerance, contours, nestingTaskContext);
-        }
-
-        private static List<IDrawObject> SimplifyContoursCore(List<IDrawObject> drawObjects, double tolerance, List<List<IDrawObject>>? contours, NestingTaskContext? nestingTaskContext)
         {
             drawObjects = drawObjects.ExcludeDrawingObjects(CommonEnums.EShape.Text, CommonEnums.EShape.Insert, CommonEnums.EShape.Dimension, CommonEnums.EShape.MText, CommonEnums.EShape.ErrorTool);
             List<IDrawObject> simplified = [];
@@ -236,7 +219,6 @@ namespace SteelsFab.CadCam.CAM.Commands
             });
             simplified = RemoveOverlappingObjects(simplified, nestingTaskContext);
             contours = ChainContours(simplified, joinTolerance, nestingTaskContext);
-            simplified.Clear();
             simplified = [];
             contours.ForEach(contour =>
             {
@@ -247,18 +229,10 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private static List<List<IDrawObject>> ChainContours(List<IDrawObject> drawObjects, double tolerance, NestingTaskContext? nestingTaskContext)
         {
-            return ChainContoursCore(drawObjects, tolerance, nestingTaskContext);
-        }
-
-        private static List<List<IDrawObject>> ChainContoursCore(List<IDrawObject> drawObjects, double tolerance, NestingTaskContext? nestingTaskContext)
-        {
-            string detail = CommonFunction.GetUIMessage("ContourAndNodeCount");
-            string message = CommonFunction.GetUIMessage("PLEASE_WAIT");
             List<List<IDrawObject>> contours = [];
-            int totalCount = drawObjects.Count;
             while (drawObjects.Count > 0)
             {
-                ThrowIfCancelled(nestingTaskContext, new ProgressReport((totalCount - drawObjects.Count) * 100 / totalCount, message, detail));
+                nestingTaskContext?.CancellationToken.ThrowIfCancellationRequested();
                 List<IDrawObject> contour = [];
                 IDrawObject first = drawObjects[0];
                 UnitPoint start = first.ShapeParam.Points.First();
@@ -272,7 +246,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 for (int i = 0; i < drawObjects.Count; i++)
                 {
-                    ThrowIfCancelled(nestingTaskContext, null);
+                    nestingTaskContext?.CancellationToken.ThrowIfCancellationRequested();
                     IDrawObject next = drawObjects[i];
                     UnitPoint nextStart = next.ShapeParam.Points.First();
                     UnitPoint nextEnd = next.ShapeParam.Points.Last();
@@ -322,16 +296,8 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private static List<IDrawObject> RemoveOverlappingObjects(List<IDrawObject> drawObjects, NestingTaskContext? nestingTaskContext)
         {
-            return RemoveOverlappingObjectsCore(drawObjects, nestingTaskContext);
-        }
-
-        private static List<IDrawObject> RemoveOverlappingObjectsCore(List<IDrawObject> drawObjects, NestingTaskContext? nestingTaskContext)
-        {
             drawObjects = SortByLength(drawObjects);
             double tolerance = 0.1 * CommonConstants.MMScan;
-            int totalCount = drawObjects.Count;
-            string detail = CommonFunction.GetUIMessage("RemovingOverlappingObjects");
-            string message = CommonFunction.GetUIMessage("PLEASE_WAIT");
             List<List<UnitPoint>> polylines = [];
             foreach (IDrawObject item in drawObjects)
             {
@@ -339,7 +305,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             for (int i = 0; i < drawObjects.Count; i++)
             {
-                ThrowIfCancelled(nestingTaskContext, new ProgressReport((totalCount - drawObjects.Count) * 100 / totalCount, message, detail));
+                nestingTaskContext?.CancellationToken.ThrowIfCancellationRequested();
                 IDrawObject drawObject = drawObjects[i];
                 List<UnitPoint> points = polylines[i];
                 for (int j = 0; j < points.Count; j++)
@@ -417,16 +383,20 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<IDrawObject> targets = selection ?? [.. CurrentCanvas.DataModel.DrawingObjects];
             if (targets.Count != 0)
             {
-                List<IDrawObject> annotations = [.. targets.Where(shape => shape.ObjectType is CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension or CommonEnums.EShape.ErrorTool or CommonEnums.EShape.MText)];
+                List<IDrawObject> annotations = [.. targets.Where(IsAnnotation)];
                 annotations.ForEach(CurrentCanvas.DataModel.RemoveFromSelectedObjectList);
-                _ = targets.RemoveAll(shape => shape.ObjectType is CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension or CommonEnums.EShape.MText or CommonEnums.EShape.ErrorTool);
+                _ = targets.RemoveAll(IsAnnotation);
                 List<List<IDrawObject>> contours = FindContours([.. targets], CorrectContourTaskContext);
                 ContourCount = contours.Count;
                 NodesCount = CountNodes(targets);
-                _ = $"Contour = {ContourCount},  Nodes = {NodesCount}";
                 foundContours = contours;
                 HandleAssignContourNodes?.Invoke(ContourCount, NodesCount);
             }
+        }
+
+        private static bool IsAnnotation(IDrawObject shape)
+        {
+            return shape.ObjectType is CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension or CommonEnums.EShape.MText or CommonEnums.EShape.ErrorTool;
         }
 
         private static List<List<IDrawObject>> FindContours(List<IDrawObject> drawObjects, NestingTaskContext? nestingTaskContext)
