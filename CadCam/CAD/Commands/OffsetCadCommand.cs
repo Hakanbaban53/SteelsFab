@@ -458,8 +458,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                             OffsetBy = CommandParam.OffsetBy,
                             OffsetInside = offsetInside
                         };
-                        OffsetShape settings = offsetShape;
-                        OffsetCAD.ProcessOffsetSharpCorner(CurrentCanvas, camShape, settings);
+                        OffsetCAD.ProcessOffsetSharpCorner(CurrentCanvas, camShape, offsetShape);
                         CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
                         CurrentCanvas.DeselectShapes();
                         CurrentCanvas.SetCommand(new NoneCommand());
