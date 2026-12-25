@@ -1131,7 +1131,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             else
             {
                 bool flag3;
-                flag3 = (!bool_2) ? LeadStrategyHelper.GetBevelOuterCloseShapeLeadPoint(updateLeadPointInput_0.BevelType, list_1, int_, closeShapeTool_2, closeShapeTool_1, list_0, ref leadPoint_0, ref bool_0, ref bool_3, bool_1, bool_4) : LeadStrategyHelper.GetBevelOuterCloseShapeLeadPointOnMove(updateLeadPointInput_0.BevelType, list_1, int_, closeShapeTool_2, closeShapeTool_1, list_0, ref leadPoint_0, ref bool_0, ref bool_3, bool_1, bool_4);
+                flag3 = LeadStrategyHelper.GetBevelOuterCloseShapeLeadPoint(updateLeadPointInput_0.BevelType, list_1, int_, closeShapeTool_2, closeShapeTool_1, list_0, ref leadPoint_0, ref bool_0, ref bool_3, bool_1, bool_4, onMove: bool_2);
                 if (flag3)
                 {
                     return flag3;
