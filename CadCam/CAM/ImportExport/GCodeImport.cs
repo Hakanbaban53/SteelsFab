@@ -10,21 +10,21 @@ namespace SteelsFab.CadCam.CAM.ImportExport
 {
     internal sealed class GCodeImport : IDrawingFileFormat
     {
-        public CancellationToken CancellationToken_0 { get; set; }
+        public CancellationToken CancellationToken { get; set; }
 
         public List<IDrawObject> Open(string path)
         {
             EssiSimulationJob program = GCodeProgram.ReadFile(path, File.ReadAllText(path));
             if (!program.IsGCode)
             {
-                return new ESSIImportExport { CancellationToken_0 = CancellationToken_0 }.Open(path);
+                return new ESSIImportExport { CancellationToken = CancellationToken }.Open(path);
             }
 
             List<IDrawObject> shapes = [];
             double scale = CommonConstants.CurrentMeasurementUnit == CommonEnums.EMeasurementUnit.MM ? 1 : 1 / 25.4;
             foreach (EssiSimulationContour contour in program.Contours)
             {
-                CancellationToken_0.ThrowIfCancellationRequested();
+                CancellationToken.ThrowIfCancellationRequested();
                 if (contour.ProgramMotion == ProgramMotionKind.Rapid || (program.IsAjan && contour.ProgramMotion == ProgramMotionKind.Feed))
                 {
                     continue;

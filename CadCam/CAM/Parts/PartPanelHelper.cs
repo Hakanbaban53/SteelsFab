@@ -587,7 +587,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                         ((CAMShapeTool)partInfo.Part).Data = empty;
                     }
                     list2.Add(partInfo.RequirePart());
-                    _ = DrawingFileFormats.Smethod_0(string_0).Save(list2, empty);
+                    _ = DrawingFileFormats.ForPath(string_0).Save(list2, empty);
                 }
                 else
                 {
@@ -616,7 +616,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                     {
                         list3.AddRange(cAMShapeTool.GetDrawingObjects());
                     }
-                    _ = DrawingFileFormats.Smethod_0(string_0).Save(list3, empty);
+                    _ = DrawingFileFormats.ForPath(string_0).Save(list3, empty);
                 }
                 partInfo.Data = empty;
                 ArgumentNullException.ThrowIfNull(wpfcamCanvas0);

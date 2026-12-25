@@ -18,7 +18,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
 {
     internal partial class ESSIImportExport : IDrawingFileFormat
     {
-        public CancellationToken CancellationToken_0 { get; set; }
+        public CancellationToken CancellationToken { get; set; }
 
         public List<IDrawObject> Open(string FileName)
         {

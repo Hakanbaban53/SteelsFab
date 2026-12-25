@@ -7,19 +7,19 @@ using PdfSharp.Drawing;
 
 internal class ImageFileHelper
 {
-    public static bool Smethod_0(string string_0)
+    public static bool IsImageExtension(string value)
     {
-        string_0 = string_0.ToUpperInvariant();
-        return string_0 switch
+        value = value.ToUpperInvariant();
+        return value switch
         {
             ".JPG" or ".PNG" or ".BMP" => true,
-            _ => string_0 == ".GIF",
+            _ => value == ".GIF",
         };
     }
 
-    public static bool Smethod1(string string_0)
+    public static bool HasImageExtension(string value)
     {
-        return !string.IsNullOrEmpty(string_0.Trim()) && Path.GetExtension(string_0).ToUpperInvariant() switch
+        return !string.IsNullOrEmpty(value.Trim()) && Path.GetExtension(value).ToUpperInvariant() switch
         {
             ".JPG" or ".GIF" or ".PNG" or ".BMP" => true,
             _ => false,

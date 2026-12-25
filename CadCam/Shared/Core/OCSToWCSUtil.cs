@@ -4,11 +4,11 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class OCSToWCSUtil
     {
-        public static UnitPoint ConvertOCSToWCS(UnitPoint unitPoint0, double double0, double double1, double double2)
+        public static UnitPoint ConvertOCSToWCS(UnitPoint point, double normalX, double normalY, double normalZ)
         {
-            Vector3 vector3_ = new(unitPoint0.XWhole, unitPoint0.YWhole, 0.0);
-            Vector3 vector3_2 = new(double0, double1, double2);
-            Vector3 vector = MathHelper.Transform(vector3_, vector3_2, CoordinateSystem.Object, CoordinateSystem.World);
+            Vector3 source = new(point.XWhole, point.YWhole, 0.0);
+            Vector3 normal = new(normalX, normalY, normalZ);
+            Vector3 vector = MathHelper.Transform(source, normal, CoordinateSystem.Object, CoordinateSystem.World);
             return new UnitPoint(vector.X, vector.Y);
         }
     }

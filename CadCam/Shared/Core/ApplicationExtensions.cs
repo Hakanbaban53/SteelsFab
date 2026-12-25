@@ -9,7 +9,7 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class ApplicationExtensions
     {
-        private static int int_0 = 1000;
+        private static int baseIndex = 1000;
 
         public static Avalonia.Controls.Window? BaseOwner { get; set; }
 
@@ -24,9 +24,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return Path.Combine(ApplicationPaths.GroupPartsDirectory, GetNextBaseIndex() + ".CCA");
         }
 
-        public static string GetUniqueTmpGroupPartFileName(string string6)
+        public static string GetUniqueTmpGroupPartFileName(string suffix)
         {
-            return Path.Combine(ApplicationPaths.GroupPartsDirectory, GetNextBaseIndex() + string6);
+            return Path.Combine(ApplicationPaths.GroupPartsDirectory, GetNextBaseIndex() + suffix);
         }
 
         public static string GetUniqueTmpStandardPartFileName()
@@ -34,14 +34,14 @@ namespace SteelsFab.CadCam.Shared.Core
             return Path.Combine(ApplicationPaths.TempStandardPartsDirectory, GetNextBaseIndex() + ".CCA");
         }
 
-        public static string GetUniqueTmpStandardPartFileNameWithPrefix(string string6)
+        public static string GetUniqueTmpStandardPartFileNameWithPrefix(string prefix)
         {
-            return Path.Combine(ApplicationPaths.TempStandardPartsDirectory, $"{string6}-{GetNextBaseIndex()}.CCA");
+            return Path.Combine(ApplicationPaths.TempStandardPartsDirectory, $"{prefix}-{GetNextBaseIndex()}.CCA");
         }
 
-        public static string GetUniqueTmpStandardPartFileName(string string6)
+        public static string GetUniqueTmpStandardPartFileName(string suffix)
         {
-            return Path.Combine(ApplicationPaths.TempStandardPartsDirectory, GetNextBaseIndex() + string6);
+            return Path.Combine(ApplicationPaths.TempStandardPartsDirectory, GetNextBaseIndex() + suffix);
         }
 
         public static string GetSimulationFileName()
@@ -80,21 +80,21 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public static int GetNextBaseIndex()
         {
-            int_0++;
-            return int_0;
+            baseIndex++;
+            return baseIndex;
         }
 
-        public static void SetBaseIndex(int int1)
+        public static void SetBaseIndex(int value)
         {
-            int_0 = int1;
+            baseIndex = value;
         }
 
-        public static void AddToDictionaryToIncrease<T>(this Dictionary<T, int> dictionary0, T gparam0, int int1) where T : notnull
+        public static void AddToDictionaryToIncrease<T>(this Dictionary<T, int> dictionary, T key, int value) where T : notnull
         {
-            ArgumentNullException.ThrowIfNull(dictionary0);
-            if (!dictionary0.TryAdd(gparam0, int1))
+            ArgumentNullException.ThrowIfNull(dictionary);
+            if (!dictionary.TryAdd(key, value))
             {
-                dictionary0[gparam0] += int1;
+                dictionary[key] += value;
             }
         }
 

@@ -6,29 +6,29 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal partial class DialogHelper
     {
-        public static T? GetDialogInput<T>(T gparam0, string? string0 = null) where T : class
+        public static T? GetDialogInput<T>(T input, string? title = null) where T : class
         {
             FrmInputDialog frmInputDialog = new()
             {
-                SelectedObject = gparam0
+                SelectedObject = input
             };
-            FrmInputDialog frmInputDialog2 = frmInputDialog;
-            if (!string.IsNullOrEmpty(string0))
+            FrmInputDialog dialog = frmInputDialog;
+            if (!string.IsNullOrEmpty(title))
             {
-                frmInputDialog2.Title = string0;
+                dialog.Title = title;
             }
-            _ = frmInputDialog2.ShowModal();
-            return frmInputDialog2.IsOkClicked ? (T)frmInputDialog2.SelectedObject : null;
+            _ = dialog.ShowModal();
+            return dialog.IsOkClicked ? (T)dialog.SelectedObject : null;
         }
 
-        public static T? GetDialogInputV2<T>(T gparam0, bool bool0 = true, string? string0 = null,
+        public static T? GetDialogInputV2<T>(T input, bool showDescription = true, string? title = null,
             Avalonia.Controls.Window? owner = null) where T : class
         {
-            DrawingInputWindow frmInputDialogV = new(gparam0, bool0, gparam0 is NewSheetInputParam);
+            DrawingInputWindow frmInputDialogV = new(input, showDescription, input is NewSheetInputParam);
             ApplyDialogResources(frmInputDialogV, "frminputdialogv2");
-            if (!string.IsNullOrEmpty(string0))
+            if (!string.IsNullOrEmpty(title))
             {
-                frmInputDialogV.Title = string0;
+                frmInputDialogV.Title = title;
             }
             if (owner == null)
             {
@@ -39,7 +39,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 ShowOwnedAvaloniaDialog(owner, frmInputDialogV);
             }
 
-            return frmInputDialogV.Accepted ? gparam0 : null;
+            return frmInputDialogV.Accepted ? input : null;
         }
 
         internal static Task<string?> SelectDirectoryAsync(Avalonia.Controls.Window owner, string title,

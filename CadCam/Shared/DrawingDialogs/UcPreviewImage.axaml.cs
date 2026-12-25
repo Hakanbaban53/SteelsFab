@@ -26,7 +26,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
             try
             {
-                SetPreview(DrawingFileFormats.Smethod_0(filePath).Open(filePath));
+                SetPreview(DrawingFileFormats.ForPath(filePath).Open(filePath));
             }
             catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {

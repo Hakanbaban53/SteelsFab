@@ -10,40 +10,40 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class ExceptionHelper
     {
-        public static void LogError(string string0, Exception exception0, bool bool0 = false)
+        public static void LogError(string message, Exception exception, bool appendToDailyLog = false)
         {
-            InvalidOperationException exception_1 = new(string0, exception0);
-            LogError(exception_1, bool0);
+            InvalidOperationException wrapped = new(message, exception);
+            LogError(wrapped, appendToDailyLog);
         }
 
-        public static void LogError(Exception exception0, bool bool0)
+        public static void LogError(Exception exception, bool appendToDailyLog)
         {
-            if (bool0)
+            if (appendToDailyLog)
             {
-                Smethod1(exception0);
+                AppendToDailyLog(exception);
             }
             else
             {
-                LogError(exception0);
+                LogError(exception);
             }
         }
 
-        public static void LogError(Exception exception0)
+        public static void LogError(Exception exception)
         {
-            ArgumentNullException.ThrowIfNull(exception0);
+            ArgumentNullException.ThrowIfNull(exception);
             try
             {
-                string text = ApplicationPaths.CreateLogsDirectory();
-                string path = DateTime.Now.ToString("yyyy-MM-dd-hh-mm-ss-tt-fffff", System.Globalization.CultureInfo.CurrentCulture);
-                string text2 = Path.Combine(text, path);
-                if (File.Exists(text2))
+                string directory = ApplicationPaths.CreateLogsDirectory();
+                string fileName = DateTime.Now.ToString("yyyy-MM-dd-hh-mm-ss-tt-fffff", System.Globalization.CultureInfo.CurrentCulture);
+                string filePath = Path.Combine(directory, fileName);
+                if (File.Exists(filePath))
                 {
-                    text2 += DateTime.Now.ToString("fffff", System.Globalization.CultureInfo.CurrentCulture);
+                    filePath += DateTime.Now.ToString("fffff", System.Globalization.CultureInfo.CurrentCulture);
                 }
-                using FileStream stream = new(text2, FileMode.Create, FileAccess.Write, FileShare.Read);
+                using FileStream stream = new(filePath, FileMode.Create, FileAccess.Write, FileShare.Read);
                 using StreamWriter streamWriter = new(stream);
-                string value = Smethod0(exception0);
-                streamWriter.Write(value);
+                string report = FormatException(exception);
+                streamWriter.Write(report);
                 streamWriter.Flush();
                 streamWriter.Close();
             }
@@ -52,22 +52,22 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        private static string Smethod0(Exception exception_0)
+        private static string FormatException(Exception exception)
         {
             Assembly assembly = Assembly.GetExecutingAssembly() ?? Assembly.GetEntryAssembly() ?? Assembly.GetCallingAssembly();
-            string value = $"Version : {assembly.GetName().Version} {Environment.NewLine}";
-            StringBuilder stringBuilder = new(value);
-            _ = stringBuilder.AppendLine(exception_0.ToString());
+            string header = $"Version : {assembly.GetName().Version} {Environment.NewLine}";
+            StringBuilder stringBuilder = new(header);
+            _ = stringBuilder.AppendLine(exception.ToString());
             _ = stringBuilder.AppendLine("------------StackTrace-----------");
-            _ = stringBuilder.AppendLine(exception_0.StackTrace);
-            while (exception_0.InnerException != null)
+            _ = stringBuilder.AppendLine(exception.StackTrace);
+            while (exception.InnerException != null)
             {
-                exception_0 = exception_0.InnerException;
+                exception = exception.InnerException;
                 _ = stringBuilder.AppendLine();
                 _ = stringBuilder.AppendLine();
-                _ = stringBuilder.AppendLine(exception_0.ToString());
+                _ = stringBuilder.AppendLine(exception.ToString());
                 _ = stringBuilder.AppendLine("------------Inner Exception StackTrace-----------");
-                _ = stringBuilder.AppendLine(exception_0.StackTrace);
+                _ = stringBuilder.AppendLine(exception.StackTrace);
             }
             _ = stringBuilder.AppendLine();
             _ = stringBuilder.AppendLine(System.Globalization.CultureInfo.CurrentCulture, $"{RuntimeInformation.OSDescription} - {RuntimeInformation.OSArchitecture}");
@@ -77,26 +77,26 @@ namespace SteelsFab.CadCam.Shared.Core
             return stringBuilder.ToString();
         }
 
-        private static void Smethod1(Exception exception_0)
+        private static void AppendToDailyLog(Exception exception)
         {
-            string string_ = Smethod0(exception_0);
-            LogErrorWithCreateFileByDate(string_, bool0: true);
+            string report = FormatException(exception);
+            LogErrorWithCreateFileByDate(report, breakIfDebugging: true);
         }
 
-        public static void LogErrorWithCreateFileByDate(string string0, bool bool0 = false)
+        public static void LogErrorWithCreateFileByDate(string message, bool breakIfDebugging = false)
         {
-            string text = ApplicationPaths.CreateLogsDirectory();
+            string directory = ApplicationPaths.CreateLogsDirectory();
             try
             {
-                if (!Directory.Exists(text))
+                if (!Directory.Exists(directory))
                 {
-                    _ = Directory.CreateDirectory(text);
+                    _ = Directory.CreateDirectory(directory);
                 }
-                string path = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.CurrentCulture);
-                string path2 = Path.Combine(text, path);
-                using FileStream stream = new(path2, FileMode.Append, FileAccess.Write, FileShare.Read);
+                string fileName = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.CurrentCulture);
+                string filePath = Path.Combine(directory, fileName);
+                using FileStream stream = new(filePath, FileMode.Append, FileAccess.Write, FileShare.Read);
                 using StreamWriter streamWriter = new(stream);
-                streamWriter.WriteLine(string0);
+                streamWriter.WriteLine(message);
                 streamWriter.Flush();
                 streamWriter.Close();
             }
@@ -109,7 +109,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             finally
             {
-                if (bool0 && Debugger.IsAttached)
+                if (breakIfDebugging && Debugger.IsAttached)
                 {
                     Debugger.Break();
                 }

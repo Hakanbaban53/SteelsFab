@@ -1,16 +1,16 @@
 namespace SteelsFab.CadCam.Shared.Core
 {
-    internal class QuadrantLocation(int int2, int int3)
+    internal class QuadrantLocation(int row, int column)
     {
-        public string Key { get; private set; } = Method0(int2, int3);
+        public string Key { get; private set; } = CreateKey(row, column);
 
-        public int Row { get; private set; } = int2;
+        public int Row { get; private set; } = row;
 
-        public int Column { get; private set; } = int3;
+        public int Column { get; private set; } = column;
 
-        private static string Method0(int int_2, int int_3)
+        private static string CreateKey(int row, int column)
         {
-            return int_2 >= 0 && int_3 >= 0 ? $"{int_2}-{int_3}" : string.Empty;
+            return row >= 0 && column >= 0 ? $"{row}-{column}" : string.Empty;
         }
     }
 }

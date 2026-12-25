@@ -37,7 +37,7 @@ namespace SteelsFab.Tests
             {
                 string path = Path.Combine(folder.FullName, "legacy" + extension);
                 File.WriteAllText(path, LegacyTriangle);
-                LineTool[] edges = [.. DrawingFileFormats.Smethod_0(path).Open(path).Cast<LineTool>()];
+                LineTool[] edges = [.. DrawingFileFormats.ForPath(path).Open(path).Cast<LineTool>()];
                 Assert.Equal(3, edges.Length);
                 Assert.Equal((10d, 20d), (edges[0].LineParam.StartPoint.XWhole, edges[0].LineParam.StartPoint.YWhole));
                 Assert.Equal(edges[0].LineParam.StartPoint, edges[^1].LineParam.EndPoint);

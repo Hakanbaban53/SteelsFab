@@ -7173,7 +7173,7 @@ namespace SteelsFab.Desktop.Windows
                 Width = configuration.SheetWidth
             };
             NewPipeSheetSize? gparam_ = newPipeSheetSize;
-            gparam_ = DialogHelper.GetDialogInputV2(gparam_, bool0: false);
+            gparam_ = DialogHelper.GetDialogInputV2(gparam_, showDescription: false);
             if (gparam_ != null)
             {
                 SheetDimensions size = gparam_.GetSize();

@@ -144,7 +144,7 @@ namespace SteelsFab.Tests
                 string path = Path.Combine(directory.FullName, "part.dxf");
                 DxfImportExport importer = new(CommonEnums.EMeasurementUnit.MM)
                 {
-                    CancellationToken_0 = TestContext.Current.CancellationToken
+                    CancellationToken = TestContext.Current.CancellationToken
                 };
                 Assert.True(importer.Save(drawing, path));
 
@@ -798,7 +798,7 @@ namespace SteelsFab.Tests
                     Assert.Equal(0.25, Assert.Single(independent.Entities.OfType<Circle>()).Radius);
                 }
 
-                DxfImportExport reader = new(CommonEnums.EMeasurementUnit.MM) { CancellationToken_0 = token };
+                DxfImportExport reader = new(CommonEnums.EMeasurementUnit.MM) { CancellationToken = token };
                 List<IDrawObject> drawing = reader.Open(source, reportInvalidFormat: false);
                 AssertGeometry(drawing, 1e-9);
                 Assert.True(reader.Save(drawing, saved));
@@ -1011,7 +1011,7 @@ namespace SteelsFab.Tests
 
                 DxfImportExport reader = new(CommonEnums.EMeasurementUnit.MM)
                 {
-                    CancellationToken_0 = TestContext.Current.CancellationToken
+                    CancellationToken = TestContext.Current.CancellationToken
                 };
                 List<IDrawObject> shapes = reader.Open(source);
                 AssertGeometry(shapes, expectedLengthMm);
@@ -1034,7 +1034,7 @@ namespace SteelsFab.Tests
                 }
                 DxfImportExport inchReader = new(CommonEnums.EMeasurementUnit.INCH)
                 {
-                    CancellationToken_0 = TestContext.Current.CancellationToken
+                    CancellationToken = TestContext.Current.CancellationToken
                 };
                 List<IDrawObject> inchShapes = inchReader.Open(source);
                 AssertGeometry(inchShapes, expectedLengthMm / 25.4);
@@ -1323,7 +1323,7 @@ namespace SteelsFab.Tests
                 string path = Path.Combine(temporary.FullName, "large-spline.dxf");
                 File.WriteAllText(path, SplineDxf([0, 0, 0, 1, 1, 1],
                     [(radiusMillimeters, 0), (radiusMillimeters, radiusMillimeters), (0, radiusMillimeters)], [1, Math.Sqrt(0.5), 1], flags: 4));
-                DxfImportExport importer = new(units) { CancellationToken_0 = TestContext.Current.CancellationToken };
+                DxfImportExport importer = new(units) { CancellationToken = TestContext.Current.CancellationToken };
                 List<IDrawObject> drawing = importer.Open(path, reportInvalidFormat: false);
                 SplineTool source = Assert.IsType<SplineTool>(Assert.Single(drawing));
 

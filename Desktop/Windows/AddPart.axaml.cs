@@ -1345,7 +1345,7 @@ namespace SteelsFab.Desktop.Windows
         {
             DxfImportExport importer = new(CurrentConfiguration.MeasurementUnit)
             {
-                CancellationToken_0 = cancellation.Token
+                CancellationToken = cancellation.Token
             };
             dxfImportCancellation = cancellation;
             btnCancelImport.IsEnabled = true;

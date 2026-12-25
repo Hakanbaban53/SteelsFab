@@ -4,7 +4,7 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal class ConnectionErrorToolData : ErrorToolData
     {
-        private UnitPoint unitPoint_0;
+        private UnitPoint targetPoint;
 
         public ConnectionStatus ConnectionStatus { get; private set; }
 
@@ -12,17 +12,17 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public UnitPoint TargetPoint
         {
-            get => unitPoint_0;
-            private set => unitPoint_0 = value;
+            get => targetPoint;
+            private set => targetPoint = value;
         }
 
-        public ConnectionErrorToolData(CommonEnums.DisConnectedPoint disConnectedPoint1, UnitPoint unitPoint1, IDrawObject idrawObject0, ConnectionStatus connectionStatus1)
+        public ConnectionErrorToolData(CommonEnums.DisConnectedPoint pointType, UnitPoint targetPoint, IDrawObject drawObject, ConnectionStatus connectionStatus)
             : base(ErrorToolType.NotConnectedPoint)
         {
-            ConnectionStatus = connectionStatus1;
-            DisConnectedPointType = disConnectedPoint1;
-            TargetPoint = unitPoint1;
-            ShapesToCheck.Add(idrawObject0);
+            ConnectionStatus = connectionStatus;
+            DisConnectedPointType = pointType;
+            TargetPoint = targetPoint;
+            ShapesToCheck.Add(drawObject);
         }
     }
 }

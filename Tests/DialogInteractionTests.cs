@@ -1320,7 +1320,7 @@ namespace SteelsFab.Tests
             CancellationToken token = TestContext.Current.CancellationToken;
             string file = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "inch-placement.dxf");
             List<IDrawObject> drawing = new DxfImportExport(CommonEnums.EMeasurementUnit.MM)
-            { CancellationToken_0 = token }.Open(file, reportInvalidFormat: false);
+            { CancellationToken = token }.Open(file, reportInvalidFormat: false);
             List<IDrawObject> contours = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawing.ExpandInsertsForTransfer());
             PartTransferGeometry? validation = PartTransferGeometry.Check(contours);
             Assert.NotNull(validation);
@@ -1590,7 +1590,7 @@ namespace SteelsFab.Tests
                     document.AddEntity(Line(marking, 30, 30, 60, 30));
                     Assert.True(document.Save(source));
 
-                    DxfImportExport importer = new(CommonEnums.EMeasurementUnit.MM) { CancellationToken_0 = token };
+                    DxfImportExport importer = new(CommonEnums.EMeasurementUnit.MM) { CancellationToken = token };
                     int prompts = 0;
                     List<IDrawObject> drawing = importer.Open(source, reportInvalidFormat: true, (bounds, target) =>
                     {

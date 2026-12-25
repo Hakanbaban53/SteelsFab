@@ -1275,7 +1275,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             PointF location = camshapeTool_1.CurrentLocation.Location;
             double rotationAngle = camshapeTool_1.RotationAngle;
             string fileName = camshapeTool_1.Data as string ?? throw new UnreachableException("Data has no value.");
-            List<IDrawObject> list = DrawingFileFormats.Smethod_0(fileName).Open(fileName);
+            List<IDrawObject> list = DrawingFileFormats.ForPath(fileName).Open(fileName);
             if (list.OfType<CAMShapeTool>().Any())
             {
                 camshapeTool_1 = list.OfType<CAMShapeTool>().First();

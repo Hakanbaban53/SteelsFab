@@ -7,31 +7,31 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal sealed class LocalizedDisplayNameAttribute : DisplayNameAttribute
     {
-        private readonly string string_0;
+        private readonly string key;
 
-        private readonly string string_1 = string.Empty;
+        private readonly string keySuffix = string.Empty;
 
         public override string DisplayName
         {
             get
             {
                 ResourceManager resourceManager = DrawingPropertyText.ResourceManager;
-                return resourceManager.GetString(string_0, Thread.CurrentThread.CurrentUICulture) + string_1;
+                return resourceManager.GetString(key, Thread.CurrentThread.CurrentUICulture) + keySuffix;
             }
         }
 
-        public LocalizedDisplayNameAttribute(string string2)
+        public LocalizedDisplayNameAttribute(string resourceKey)
         {
-            string_0 = string2;
+            key = resourceKey;
         }
 
-        public LocalizedDisplayNameAttribute(string string2, string string3)
+        public LocalizedDisplayNameAttribute(string resourceKey, string suffix)
         {
-            string_0 = string2;
-            string_1 = string3;
+            key = resourceKey;
+            keySuffix = suffix;
         }
 
-        public string? String2 { get; }
-        public string? String3 { get; }
+        public string? ResourceKey { get; }
+        public string? Suffix { get; }
     }
 }

@@ -8,11 +8,11 @@ namespace SteelsFab.CadCam.Shared.Core
         private readonly UnitPoint snapPoint;
         private readonly RectangleF boundingRect;
 
-        private string string_0 = string.Empty;
+        private string text = string.Empty;
 
-        private CommonEnums.SnapPointType snapPointType_0;
+        private CommonEnums.SnapPointType type;
 
-        private bool bool_0;
+        private bool isSelected;
 
         public IDrawObject? Owner { get; }
 
@@ -22,20 +22,20 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public virtual string Text
         {
-            get => string_0;
-            set => string_0 = value;
+            get => text;
+            set => text = value;
         }
 
         public virtual CommonEnums.SnapPointType Type
         {
-            get => snapPointType_0;
-            set => snapPointType_0 = value;
+            get => type;
+            set => type = value;
         }
 
         public virtual bool IsAcquired
         {
-            get => bool_0;
-            set => bool_0 = value;
+            get => isSelected;
+            set => isSelected = value;
         }
 
         public SnapPointBase(IDrawObject? owner, UnitPoint point)
@@ -51,9 +51,9 @@ namespace SteelsFab.CadCam.Shared.Core
             };
         }
 
-        protected void SetText(string string1)
+        protected void SetText(string messageKey)
         {
-            Text = CommonFunction.GetUIMessage(string1);
+            Text = CommonFunction.GetUIMessage(messageKey);
         }
     }
 }

@@ -5,9 +5,9 @@ using SteelsFab.CadCam.CAM.ImportExport;
 
 internal class DrawingFileFormats
 {
-    public static IDrawingFileFormat Smethod_0(string string_0)
+    public static IDrawingFileFormat ForPath(string path)
     {
-        return Path.GetExtension(string_0).ToUpperInvariant() switch
+        return Path.GetExtension(path).ToUpperInvariant() switch
         {
             ".DXF" => new DxfImportExport(),
             ".MPG" => new ESSIImportExport(),
@@ -16,10 +16,10 @@ internal class DrawingFileFormats
         };
     }
 
-    public static IDrawingFileFormat Smethod1(string string_0, CancellationToken cancellationToken_0)
+    public static IDrawingFileFormat ForCancellableUse(string path, CancellationToken cancellationToken)
     {
-        IDrawingFileFormat @interface = Smethod_0(string_0);
-        @interface.CancellationToken_0 = cancellationToken_0;
-        return @interface;
+        IDrawingFileFormat format = ForPath(path);
+        format.CancellationToken = cancellationToken;
+        return format;
     }
 }

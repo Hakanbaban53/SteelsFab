@@ -1,40 +1,40 @@
 using System.Collections.Generic;
 using SteelsFab.CadCam.CAM.Reports;
 
-internal class ExcelCellCursor(int int_2, int int_3)
+internal class ExcelCellCursor(int row, int column)
 {
-    public int Int32_0 { get; set; } = int_2;
+    public int Row { get; set; } = row;
 
-    public int Int32_1 { get; set; } = int_3;
+    public int Column { get; set; } = column;
 
-    public List<int> List_0 { get; set; } = [];
+    public List<int> RememberedRows { get; set; } = [];
 
-    public string Method_0()
+    public string Current()
     {
-        return ExcelReportHelper.GetColumnName(Int32_1) + Int32_0;
+        return ExcelReportHelper.GetColumnName(Column) + Row;
     }
 
-    public string Method_1(bool bool_0 = false)
+    public string NextRow(bool resetColumn = false)
     {
-        Int32_0++;
-        if (bool_0)
+        Row++;
+        if (resetColumn)
         {
-            Int32_1 = 1;
+            Column = 1;
         }
-        return ExcelReportHelper.GetColumnName(Int32_1) + Int32_0;
+        return ExcelReportHelper.GetColumnName(Column) + Row;
     }
 
-    public string Method_3()
+    public string NextColumn()
     {
-        Int32_1++;
-        return ExcelReportHelper.GetColumnName(Int32_1) + Int32_0;
+        Column++;
+        return ExcelReportHelper.GetColumnName(Column) + Row;
     }
 
-    public string Method_4()
+    public string RememberRowAndAdvance()
     {
-        List_0.Add(Int32_0);
-        Int32_0++;
-        Int32_1 = 1;
-        return ExcelReportHelper.GetColumnName(Int32_1) + Int32_0;
+        RememberedRows.Add(Row);
+        Row++;
+        Column = 1;
+        return ExcelReportHelper.GetColumnName(Column) + Row;
     }
 }

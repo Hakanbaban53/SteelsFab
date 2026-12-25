@@ -4,7 +4,7 @@ using System.Threading;
 
 internal interface IDrawingFileFormat
 {
-    CancellationToken CancellationToken_0 { get; set; }
+    CancellationToken CancellationToken { get; set; }
 
     List<IDrawObject> Open(string FileName);
 

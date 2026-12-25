@@ -233,14 +233,14 @@ namespace SteelsFab.CadCam.Shared.Commands
             List<IDrawObject>? drawing = null;
             RectangleF bounds;
             string? drawingSize = null;
-            if (ImageFileHelper.Smethod1(file))
+            if (ImageFileHelper.HasImageExtension(file))
             {
                 Size size = ImageFileHelper.GetCadImageSize(file);
                 bounds = new RectangleF(0.0, 0.0, size.Width, size.Height);
             }
             else
             {
-                IDrawingFileFormat importer = DrawingFileFormats.Smethod_0(file);
+                IDrawingFileFormat importer = DrawingFileFormats.ForPath(file);
                 DxfImportExport? dxf = importer as DxfImportExport;
                 try
                 {
@@ -302,7 +302,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                     progress.IsIndeterminate = true;
                     progress.IsBusy = true;
                 }
-                importer.CancellationToken_0 = cancellation.Token;
+                importer.CancellationToken = cancellation.Token;
                 List<IDrawObject> drawing = await Task.Run(() => importer.Open(path, reportInvalidFormat: true,
                     (bounds, target) => Dispatcher.UIThread.InvokeAsync(() =>
                     {
@@ -413,7 +413,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 return;
             }
-            if (ImageFileHelper.Smethod1(text))
+            if (ImageFileHelper.HasImageExtension(text))
             {
                 canvas.AddCadImage(text,
                     new RectangleF(MousePoint.X, MousePoint.Y, BoundingRectangle.Width, BoundingRectangle.Height));

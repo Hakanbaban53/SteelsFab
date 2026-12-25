@@ -12,14 +12,14 @@ namespace SteelsFab.CadCam.Shared.Core
             Parallel
         }
 
-        public static IntersectionResult CheckIntersection(UnitPoint unitPoint0, double double0, UnitPoint unitPoint1, double double1)
+        public static IntersectionResult CheckIntersection(UnitPoint firstCenter, double firstRadius, UnitPoint secondCenter, double secondRadius)
         {
-            double num = unitPoint1.XWhole - unitPoint0.XWhole;
-            double num2 = unitPoint1.YWhole - unitPoint0.YWhole;
-            double double_2 = Math.Sqrt((num2 * num2) + (num * num));
-            return double_2.GreaterThanInP4(double0 + double1)
+            double dx = secondCenter.XWhole - firstCenter.XWhole;
+            double dy = secondCenter.YWhole - firstCenter.YWhole;
+            double distance = Math.Sqrt((dy * dy) + (dx * dx));
+            return distance.GreaterThanInP4(firstRadius + secondRadius)
                 ? IntersectionResult.NoIntersection
-                : !double_2.LessThanInP4(Math.Abs(double0 - double1)) ? IntersectionResult.Intersection : IntersectionResult.IsInside;
+                : !distance.LessThanInP4(Math.Abs(firstRadius - secondRadius)) ? IntersectionResult.Intersection : IntersectionResult.IsInside;
         }
     }
 }

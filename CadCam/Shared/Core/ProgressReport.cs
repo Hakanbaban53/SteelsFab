@@ -1,8 +1,8 @@
-internal class ProgressReport(double double_1, string string_2, string string_3)
+internal class ProgressReport(double percent, string message, string detail)
 {
-    public double Double_0 { get; set; } = double_1;
+    public double Percent { get; set; } = percent;
 
-    public string String_0 { get; set; } = string_2;
+    public string Message { get; set; } = message;
 
-    public string String_1 { get; set; } = string_3;
+    public string Detail { get; set; } = detail;
 }

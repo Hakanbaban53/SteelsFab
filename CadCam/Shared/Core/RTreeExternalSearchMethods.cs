@@ -8,49 +8,49 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class RTreeExternalSearchMethods
     {
-        public static bool IsDrawObjectIntersectsWithEnvelope(IDrawObject idrawObject0, Envelope envelope0, bool bool0 = false)
+        public static bool IsDrawObjectIntersectsWithEnvelope(IDrawObject drawObject, Envelope area, bool includeInner = false)
         {
             try
             {
-                ArgumentNullException.ThrowIfNull(envelope0);
-                List<IDrawObject> list =
+                ArgumentNullException.ThrowIfNull(area);
+                List<IDrawObject> edges =
                 [
-                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope0.X1, envelope0.Y1), new UnitPoint(envelope0.X2, envelope0.Y1))),
-                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope0.X2, envelope0.Y1), new UnitPoint(envelope0.X2, envelope0.Y2))),
-                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope0.X2, envelope0.Y2), new UnitPoint(envelope0.X1, envelope0.Y2))),
-                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope0.X1, envelope0.Y2), new UnitPoint(envelope0.X1, envelope0.Y1))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(area.X1, area.Y1), new UnitPoint(area.X2, area.Y1))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(area.X2, area.Y1), new UnitPoint(area.X2, area.Y2))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(area.X2, area.Y2), new UnitPoint(area.X1, area.Y2))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(area.X1, area.Y2), new UnitPoint(area.X1, area.Y1))),
                 ];
-                List<IDrawObject> list2;
-                if (idrawObject0 is CAMShapeTool cAMShape)
+                List<IDrawObject> outline;
+                if (drawObject is CAMShapeTool cAMShape)
                 {
                     List<IDrawObject> drawingObjects = cAMShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
-                    list2 = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects);
-                    if (bool0)
+                    outline = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects);
+                    if (includeInner)
                     {
                         List<CloseShapeTool> closedShapeInnerObjects = cAMShape.CAMShapeParam.ClosedShapeInnerObjects;
-                        foreach (CloseShapeTool item in closedShapeInnerObjects)
+                        foreach (CloseShapeTool inner in closedShapeInnerObjects)
                         {
-                            list2.AddRange(ShapeHelper.ConvertShapesToLinesAndCurves(item.CloseShapeParam.DrawingObjects));
+                            outline.AddRange(ShapeHelper.ConvertShapesToLinesAndCurves(inner.CloseShapeParam.DrawingObjects));
                         }
                     }
                 }
                 else
                 {
-                    List<IDrawObject> list3 = [idrawObject0];
-                    list2 = ShapeHelper.ConvertShapesToLinesAndCurves(list3);
+                    List<IDrawObject> single = [drawObject];
+                    outline = ShapeHelper.ConvertShapesToLinesAndCurves(single);
                 }
-                foreach (IDrawObject item2 in list)
+                foreach (IDrawObject edge in edges)
                 {
-                    foreach (IDrawObject item3 in list2)
+                    foreach (IDrawObject segment in outline)
                     {
-                        CollisionStatus? collisionStatus = IntersectionHelper.CheckIntersection(item3, item2);
+                        CollisionStatus? collisionStatus = IntersectionHelper.CheckIntersection(segment, edge);
                         if (collisionStatus is null)
                         {
                             continue;
                         }
                         if (collisionStatus.Intersection != CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            if (bool0 && envelope0.Contains(item3.GetEnvelope()))
+                            if (includeInner && area.Contains(segment.GetEnvelope()))
                             {
                                 return true;
                             }
@@ -67,42 +67,42 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public static bool IsDrawObjectIntersectsWithEnvelopeForSelection(IDrawObject idrawObject0, Envelope envelope0, bool bool0 = false)
+        public static bool IsDrawObjectIntersectsWithEnvelopeForSelection(IDrawObject drawObject, Envelope area, bool includeInner = false)
         {
             try
             {
-                ArgumentNullException.ThrowIfNull(envelope0);
-                List<IDrawObject> list =
+                ArgumentNullException.ThrowIfNull(area);
+                List<IDrawObject> edges =
                 [
-                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope0.X1, envelope0.Y1), new UnitPoint(envelope0.X2, envelope0.Y1))),
-                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope0.X2, envelope0.Y1), new UnitPoint(envelope0.X2, envelope0.Y2))),
-                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope0.X2, envelope0.Y2), new UnitPoint(envelope0.X1, envelope0.Y2))),
-                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope0.X1, envelope0.Y2), new UnitPoint(envelope0.X1, envelope0.Y1))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(area.X1, area.Y1), new UnitPoint(area.X2, area.Y1))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(area.X2, area.Y1), new UnitPoint(area.X2, area.Y2))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(area.X2, area.Y2), new UnitPoint(area.X1, area.Y2))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(area.X1, area.Y2), new UnitPoint(area.X1, area.Y1))),
                 ];
-                List<IDrawObject> list2;
-                if (idrawObject0 is CAMShapeTool cAMShape2)
+                List<IDrawObject> outline;
+                if (drawObject is CAMShapeTool cAMShape)
                 {
-                    List<IDrawObject> drawingObjects = cAMShape2.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
-                    list2 = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects, bool0: true);
-                    if (bool0)
+                    List<IDrawObject> drawingObjects = cAMShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
+                    outline = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects, bool0: true);
+                    if (includeInner)
                     {
-                        List<CloseShapeTool> closedShapeInnerObjects = cAMShape2.CAMShapeParam.ClosedShapeInnerObjects;
-                        foreach (CloseShapeTool item in closedShapeInnerObjects)
+                        List<CloseShapeTool> closedShapeInnerObjects = cAMShape.CAMShapeParam.ClosedShapeInnerObjects;
+                        foreach (CloseShapeTool inner in closedShapeInnerObjects)
                         {
-                            list2.AddRange(ShapeHelper.ConvertShapesToLinesAndCurves(item.CloseShapeParam.DrawingObjects, bool0: true));
+                            outline.AddRange(ShapeHelper.ConvertShapesToLinesAndCurves(inner.CloseShapeParam.DrawingObjects, bool0: true));
                         }
                     }
                 }
                 else
                 {
-                    List<IDrawObject> list3 = [idrawObject0];
-                    list2 = ShapeHelper.ConvertShapesToLinesAndCurves(list3, bool0: true);
+                    List<IDrawObject> single = [drawObject];
+                    outline = ShapeHelper.ConvertShapesToLinesAndCurves(single, bool0: true);
                 }
-                foreach (IDrawObject item2 in list)
+                foreach (IDrawObject edge in edges)
                 {
-                    foreach (IDrawObject item3 in list2)
+                    foreach (IDrawObject segment in outline)
                     {
-                        CollisionStatus? collisionStatus = IntersectionHelper.CheckIntersection(item3, item2);
+                        CollisionStatus? collisionStatus = IntersectionHelper.CheckIntersection(segment, edge);
                         if (collisionStatus?.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
                             return true;

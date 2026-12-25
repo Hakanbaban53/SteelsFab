@@ -11,7 +11,7 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal class CCAImportExport : IDrawingFileFormat
     {
-        public CancellationToken CancellationToken_0 { get; set; }
+        public CancellationToken CancellationToken { get; set; }
 
         public bool Save(List<IDrawObject> lstObjects, string FileName)
         {
@@ -35,9 +35,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 return result;
             }
             result = SerializationHelper.ProtoDeserialize<List<IDrawObject>>(FileName) ?? [];
-            result.ForEach(idrawObject_0 =>
+            result.ForEach(shape =>
             {
-                idrawObject_0.IsSelected = false;
+                shape.IsSelected = false;
             });
             return result;
         }
@@ -47,7 +47,7 @@ namespace SteelsFab.CadCam.Shared.Core
             try
             {
                 using FileStream input = File.OpenRead(path);
-                List<IDrawObject> shapes = NativeDrawingFile.Read(input, CancellationToken_0);
+                List<IDrawObject> shapes = NativeDrawingFile.Read(input, CancellationToken);
                 foreach (IDrawObject shape in shapes)
                 {
                     shape.IsSelected = false;
@@ -66,17 +66,17 @@ namespace SteelsFab.CadCam.Shared.Core
             throw new NotSupportedException("The method or operation is not supported.");
         }
 
-        public static bool SaveCamShapes(List<CAMShapeTool> list0, string string0)
+        public static bool SaveCamShapes(List<CAMShapeTool> shapes, string path)
         {
-            return SerializationHelper.ProtoSerialize(list0, string0);
+            return SerializationHelper.ProtoSerialize(shapes, path);
         }
 
-        public static List<CAMShapeTool>? OpenCamShapes(string string0)
+        public static List<CAMShapeTool>? OpenCamShapes(string path)
         {
-            List<CAMShapeTool>? list = SerializationHelper.ProtoDeserialize<List<CAMShapeTool>>(string0);
-            list?.ForEach(camshapeTool_0 =>
+            List<CAMShapeTool>? list = SerializationHelper.ProtoDeserialize<List<CAMShapeTool>>(path);
+            list?.ForEach(shape =>
             {
-                camshapeTool_0.IsSelected = false;
+                shape.IsSelected = false;
             });
             return list;
         }

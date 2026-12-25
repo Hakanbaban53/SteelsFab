@@ -415,7 +415,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
             GetFolderName? folderName = new();
             Window? owner = TopLevel.GetTopLevel(this) as Window;
-            while ((folderName = DialogHelper.GetDialogInputV2(folderName, bool0: false, CommonFunction.GetUIMessage("FOLDER_NAME"), owner)) != null)
+            while ((folderName = DialogHelper.GetDialogInputV2(folderName, showDescription: false, CommonFunction.GetUIMessage("FOLDER_NAME"), owner)) != null)
             {
                 string? name = folderName.FolderName;
                 if (string.IsNullOrWhiteSpace(name) || name.Trim() is "." or ".." || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
@@ -524,7 +524,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
 
             string extension = Path.GetExtension(filePath);
-            bool isImage = ImageFileHelper.Smethod_0(extension);
+            bool isImage = ImageFileHelper.IsImageExtension(extension);
             bool isNesting = CamSheetDocument.IsSheetPath(filePath) ||
                 (ShowLegacySheetPreview && extension.Equals(".cca", StringComparison.OrdinalIgnoreCase));
             btnEnlarge.IsVisible = !isNesting;
@@ -566,7 +566,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         culture.SetCultureToEnUS();
                         try
                         {
-                            IDrawingFileFormat reader = DrawingFileFormats.Smethod1(filePath, token);
+                            IDrawingFileFormat reader = DrawingFileFormats.ForCancellableUse(filePath, token);
                             return reader switch
                             {
                                 DxfImportExport dxf when previewingDocument => dxf.Open(filePath, reportInvalidFormat: false),

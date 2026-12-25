@@ -38,7 +38,7 @@ namespace SteelsFab.CadCam.Shared.Core
             (projectUnit ?? Configuration.GetConfiguration().MeasurementUnit) == CommonEnums.EMeasurementUnit.INCH
                 ? DrawingUnits.Inches : DrawingUnits.Millimeters;
 
-        public CancellationToken CancellationToken_0 { get; set; }
+        public CancellationToken CancellationToken { get; set; }
 
         public static bool SaveOld(IReadOnlyList<IDrawObject>? list0, string? string0)
         {
@@ -382,7 +382,7 @@ namespace SteelsFab.CadCam.Shared.Core
             using Reader reader = new();
             try
             {
-                reader.Initialize(FileName, CancellationToken_0);
+                reader.Initialize(FileName, CancellationToken);
                 if (!reader.ReadDxfContents())
                 {
                     return reportInvalidFormat
@@ -415,7 +415,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     {
                         continue;
                     }
-                    if (!CancellationToken_0.IsCancelled())
+                    if (!CancellationToken.IsCancelled())
                     {
                         if (entity_0 is UnsupportedEntity unsupported)
                         {
@@ -463,7 +463,7 @@ namespace SteelsFab.CadCam.Shared.Core
                                 drawObject = DrawSPLineDXF(spline);
                                 break;
                             case Insert insert:
-                                blockExpansion ??= new BlockExpansion(reader.D.Blocks, visibility, bool_, CancellationToken_0);
+                                blockExpansion ??= new BlockExpansion(reader.D.Blocks, visibility, bool_, CancellationToken);
                                 drawObject = blockExpansion.Expand(insert);
                                 break;
                             case Dimension dimension:
@@ -514,7 +514,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
                     sourceUnits = resolved.Value;
                 }
-                CancellationToken_0.ThrowIfCancellationRequested();
+                CancellationToken.ThrowIfCancellationRequested();
                 double scale = UnitHelper.ConversionFactor(sourceUnits, targetUnits);
                 if (scale == 1)
                 {
@@ -532,10 +532,10 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
 
                 ScaleLinetypes(scaled, scale);
-                CancellationToken_0.ThrowIfCancellationRequested();
+                CancellationToken.ThrowIfCancellationRequested();
                 return scaled;
             }
-            catch (OperationCanceledException) when (CancellationToken_0.IsCancellationRequested)
+            catch (OperationCanceledException) when (CancellationToken.IsCancellationRequested)
             {
                 return [];
             }

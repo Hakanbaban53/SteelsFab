@@ -205,7 +205,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 nestingTaskContext_1.CancellationToken.ThrowIfCancellationRequested();
                 if (class2047_0 != null)
                 {
-                    nestingTaskContext_1.ReportProgress(class2047_0.Double_0, class2047_0.String_1, class2047_0.String_0);
+                    nestingTaskContext_1.ReportProgress(class2047_0.Percent, class2047_0.Detail, class2047_0.Message);
                 }
             }
         }

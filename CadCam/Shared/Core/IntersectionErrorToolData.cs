@@ -5,48 +5,48 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal class IntersectionErrorToolData : ErrorToolData
     {
-        private readonly QuadrantDrawingObjectConnectionData? quadrantDrawingObjectConnectionData_0;
+        private readonly QuadrantDrawingObjectConnectionData? targetConnection;
 
-        private readonly QuadrantDrawingObjectConnectionData? quadrantDrawingObjectConnectionData_1;
+        private readonly QuadrantDrawingObjectConnectionData? intersectingConnection;
 
         public List<UnitPoint> IntersectionPoints { get; private set; }
 
         public bool IsMultipleConnectionError { get; set; }
 
-        public IntersectionErrorToolData(IDrawObject idrawObject0, IDrawObject idrawObject1, List<UnitPoint> list2)
+        public IntersectionErrorToolData(IDrawObject first, IDrawObject second, List<UnitPoint> intersectionPoints)
             : base(ErrorToolType.Intersection)
         {
-            IntersectionPoints = list2;
-            ShapesToCheck.Add(idrawObject0);
-            ShapesToCheck.Add(idrawObject1);
+            IntersectionPoints = intersectionPoints;
+            ShapesToCheck.Add(first);
+            ShapesToCheck.Add(second);
             IsMultipleConnectionError = false;
         }
 
-        public IntersectionErrorToolData(IDrawObject idrawObject0, IDrawObject idrawObject1, QuadrantDrawingObjectConnectionData quadrantDrawingObjectConnectionData2, QuadrantDrawingObjectConnectionData quadrantDrawingObjectConnectionData3, List<UnitPoint> list2, bool bool1 = false)
+        public IntersectionErrorToolData(IDrawObject first, IDrawObject second, QuadrantDrawingObjectConnectionData target, QuadrantDrawingObjectConnectionData intersecting, List<UnitPoint> intersectionPoints, bool isMultipleConnectionError = false)
             : base(ErrorToolType.Intersection)
         {
-            quadrantDrawingObjectConnectionData_0 = quadrantDrawingObjectConnectionData2;
-            quadrantDrawingObjectConnectionData_1 = quadrantDrawingObjectConnectionData3;
-            IntersectionPoints = list2;
-            ShapesToCheck.Add(idrawObject0);
-            ShapesToCheck.Add(idrawObject1);
-            IsMultipleConnectionError = bool1;
+            targetConnection = target;
+            intersectingConnection = intersecting;
+            IntersectionPoints = intersectionPoints;
+            ShapesToCheck.Add(first);
+            ShapesToCheck.Add(second);
+            IsMultipleConnectionError = isMultipleConnectionError;
         }
 
         public ConnectionStatus GetTargetObjectConnectionStatus()
         {
-            return Method0(quadrantDrawingObjectConnectionData_0);
+            return GetStatus(targetConnection);
         }
 
         public ConnectionStatus GetIntersectingObjectConnectionStatus()
         {
-            return Method0(quadrantDrawingObjectConnectionData_1);
+            return GetStatus(intersectingConnection);
         }
 
-        private static ConnectionStatus Method0(QuadrantDrawingObjectConnectionData? quadrantDrawingObjectConnectionData_2)
+        private static ConnectionStatus GetStatus(QuadrantDrawingObjectConnectionData? data)
         {
-            return quadrantDrawingObjectConnectionData_2 != null && quadrantDrawingObjectConnectionData_2.ConnectionStatus != null
-                ? quadrantDrawingObjectConnectionData_2.ConnectionStatus
+            return data != null && data.ConnectionStatus != null
+                ? data.ConnectionStatus
                 : new ConnectionStatus();
         }
     }

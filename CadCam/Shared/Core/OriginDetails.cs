@@ -6,22 +6,22 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal class OriginDetails : INotifyPropertyChanged
     {
-        private PropertyChangedEventHandler? propertyChangedEventHandler_0;
+        private PropertyChangedEventHandler? propertyChanged;
 
-        private UnitPoint unitPoint_0;
+        private UnitPoint currentOriginPoint;
 
-        private UnitPoint unitPoint_1;
+        private UnitPoint newOriginPoint;
 
         private UnitPoint CurrentOriginPointState
         {
-            get => unitPoint_0;
-            set => unitPoint_0 = value;
+            get => currentOriginPoint;
+            set => currentOriginPoint = value;
         }
 
         private UnitPoint NewOriginPointState
         {
-            get => unitPoint_1;
-            set => unitPoint_1 = value;
+            get => newOriginPoint;
+            set => newOriginPoint = value;
         }
 
         public bool PickOriginPoint { get; set; }
@@ -32,7 +32,7 @@ namespace SteelsFab.CadCam.Shared.Core
             set
             {
                 CurrentOriginPointState = value;
-                OnPropertyChanged("CurrentOriginPoint");
+                OnPropertyChanged(nameof(CurrentOriginPoint));
             }
         }
 
@@ -42,7 +42,7 @@ namespace SteelsFab.CadCam.Shared.Core
             set
             {
                 NewOriginPointState = value;
-                OnPropertyChanged("NewOriginPoint");
+                OnPropertyChanged(nameof(NewOriginPoint));
             }
         }
 
@@ -50,39 +50,39 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             add
             {
-                PropertyChangedEventHandler? propertyChangedEventHandler = propertyChangedEventHandler_0;
-                PropertyChangedEventHandler? propertyChangedEventHandler2;
+                PropertyChangedEventHandler? handler = propertyChanged;
+                PropertyChangedEventHandler? previous;
                 do
                 {
-                    propertyChangedEventHandler2 = propertyChangedEventHandler;
-                    PropertyChangedEventHandler? value2 = (PropertyChangedEventHandler?)Delegate.Combine(propertyChangedEventHandler2, value);
-                    propertyChangedEventHandler = Interlocked.CompareExchange(ref propertyChangedEventHandler_0, value2, propertyChangedEventHandler2);
+                    previous = handler;
+                    PropertyChangedEventHandler? combined = (PropertyChangedEventHandler?)Delegate.Combine(previous, value);
+                    handler = Interlocked.CompareExchange(ref propertyChanged, combined, previous);
                 }
-                while ((object?)propertyChangedEventHandler != propertyChangedEventHandler2);
+                while ((object?)handler != previous);
             }
             remove
             {
-                PropertyChangedEventHandler? propertyChangedEventHandler = propertyChangedEventHandler_0;
-                PropertyChangedEventHandler? propertyChangedEventHandler2;
+                PropertyChangedEventHandler? handler = propertyChanged;
+                PropertyChangedEventHandler? previous;
                 do
                 {
-                    propertyChangedEventHandler2 = propertyChangedEventHandler;
-                    PropertyChangedEventHandler? value2 = (PropertyChangedEventHandler?)Delegate.Remove(propertyChangedEventHandler2, value);
-                    propertyChangedEventHandler = Interlocked.CompareExchange(ref propertyChangedEventHandler_0, value2, propertyChangedEventHandler2);
+                    previous = handler;
+                    PropertyChangedEventHandler? combined = (PropertyChangedEventHandler?)Delegate.Remove(previous, value);
+                    handler = Interlocked.CompareExchange(ref propertyChanged, combined, previous);
                 }
-                while ((object?)propertyChangedEventHandler != propertyChangedEventHandler2);
+                while ((object?)handler != previous);
             }
         }
 
-        public OriginDetails(UnitPoint unitPoint2)
+        public OriginDetails(UnitPoint origin)
         {
-            CurrentOriginPoint = unitPoint2;
-            NewOriginPoint = unitPoint2;
+            CurrentOriginPoint = origin;
+            NewOriginPoint = origin;
         }
 
-        protected void OnPropertyChanged(string string0)
+        protected void OnPropertyChanged(string propertyName)
         {
-            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string0));
+            propertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 }

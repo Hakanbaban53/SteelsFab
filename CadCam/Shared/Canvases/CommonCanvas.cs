@@ -2159,7 +2159,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
             SelectionRectangle = imagePlacement;
             if (File.Exists(string4))
             {
-                if (ImageFileHelper.Smethod1(string4) && this is CadCanvas cadCanvas)
+                if (ImageFileHelper.HasImageExtension(string4) && this is CadCanvas cadCanvas)
                 {
                     cadCanvas.AddCadImage(string4, imagePlacement.Selection());
                 }
@@ -2206,7 +2206,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 }
                 DxfImportExport importer = new(ConfigurationSettings.MeasurementUnit)
                 {
-                    CancellationToken_0 = cancellation.Token
+                    CancellationToken = cancellation.Token
                 };
                 List<IDrawObject> geometry = await Task.Run(() => importer.Open(path, reportInvalidFormat: true,
                     resolveMissingUnits == null ? null : (bounds, target) =>

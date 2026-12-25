@@ -3,9 +3,9 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Reflection;
 
-internal class DescriptionEnumConverter(Type type_1) : EnumConverter(type_1)
+internal class DescriptionEnumConverter(Type type) : EnumConverter(type)
 {
-    private readonly Type type_0 = type_1;
+    private readonly Type enumType = type;
 
     public override bool CanConvertTo(ITypeDescriptorContext? context, Type? destType)
     {
@@ -19,8 +19,8 @@ internal class DescriptionEnumConverter(Type type_1) : EnumConverter(type_1)
             return base.ConvertTo(context, culture, value, destType);
         }
 
-        string? name = Enum.GetName(type_0, value);
-        DescriptionAttribute? description = name == null ? null : type_0.GetField(name)?.GetCustomAttribute<DescriptionAttribute>();
+        string? name = Enum.GetName(enumType, value);
+        DescriptionAttribute? description = name == null ? null : enumType.GetField(name)?.GetCustomAttribute<DescriptionAttribute>();
         return description?.Description ?? value.ToString();
     }
 
@@ -31,7 +31,7 @@ internal class DescriptionEnumConverter(Type type_1) : EnumConverter(type_1)
 
     public override object ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object value)
     {
-        FieldInfo[] fields = type_0.GetFields();
+        FieldInfo[] fields = enumType.GetFields();
         int num = 0;
         FieldInfo fieldInfo;
         while (true)
@@ -47,8 +47,8 @@ internal class DescriptionEnumConverter(Type type_1) : EnumConverter(type_1)
                 num++;
                 continue;
             }
-            return Enum.Parse(type_0, (string)value);
+            return Enum.Parse(enumType, (string)value);
         }
-        return Enum.Parse(type_0, fieldInfo.Name);
+        return Enum.Parse(enumType, fieldInfo.Name);
     }
 }

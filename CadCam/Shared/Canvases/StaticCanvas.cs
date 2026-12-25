@@ -28,12 +28,12 @@ namespace SteelsFab.CadCam.Shared.Canvases
     {
         public static List<IDrawObject> OpenFile(string string0)
         {
-            return DrawingFileFormats.Smethod_0(string0).Open(string0);
+            return DrawingFileFormats.ForPath(string0).Open(string0);
         }
 
         public static List<IDrawObject> OpenFile(string string0, CancellationToken cancellationToken1)
         {
-            return DrawingFileFormats.Smethod1(string0, cancellationToken1).Open(string0);
+            return DrawingFileFormats.ForCancellableUse(string0, cancellationToken1).Open(string0);
         }
 
         public static CAMShapeTool GetCamShapeFromFile(string string0)

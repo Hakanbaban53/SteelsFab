@@ -54,45 +54,45 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             List<IDrawObject> list = [];
             OrderPointsAccordingToYValues(ref startPoint, ref endPoint);
-            UnitPoint unitPoint = new(MousePoint.X, startPoint.Y);
-            UnitPoint unitPoint2 = new(MousePoint.X, endPoint.Y);
-            double num = LineHelper.LineAngle(unitPoint, unitPoint2);
-            UnitPoint unitPoint_ = LineHelper.LineMidpoint(unitPoint, unitPoint2);
+            UnitPoint lineStart = new(MousePoint.X, startPoint.Y);
+            UnitPoint lineEnd = new(MousePoint.X, endPoint.Y);
+            double angle = LineHelper.LineAngle(lineStart, lineEnd);
+            UnitPoint middle = LineHelper.LineMidpoint(lineStart, lineEnd);
             string dimensionText = GetDimensionText(startPoint, endPoint);
             Size dimensionTextBoundingBox = GetDimensionTextBounds(dimensionText);
-            UnitPoint startPoint2 = new(unitPoint_.X - (dimensionTextBoundingBox.Width / 2.0), unitPoint_.Y + (dimensionTextBoundingBox.Height / 2.0));
-            double num2 = (dimensionTextBoundingBox.Height / 2.0) + (1.0 * CommonConstants.MMScan);
-            UnitPoint unitPoint3 = HitUtil.LineEndpoint(unitPoint_, ConversionHelper.DegressToRadians(num + 180.0), num2, bool0: false);
-            UnitPoint unitPoint4 = HitUtil.LineEndpoint(unitPoint_, ConversionHelper.DegressToRadians(num), num2, bool0: false);
+            UnitPoint textPosition = new(middle.X - (dimensionTextBoundingBox.Width / 2.0), middle.Y + (dimensionTextBoundingBox.Height / 2.0));
+            double gap = (dimensionTextBoundingBox.Height / 2.0) + (1.0 * CommonConstants.MMScan);
+            UnitPoint firstTip = HitUtil.LineEndpoint(middle, ConversionHelper.DegressToRadians(angle + 180.0), gap, bool0: false);
+            UnitPoint secondTip = HitUtil.LineEndpoint(middle, ConversionHelper.DegressToRadians(angle), gap, bool0: false);
             double minBirdgeLineLength = GetMinBirdgeLineLength();
-            if (PointHelper.Distance(unitPoint, unitPoint2) < dimensionTextBoundingBox.Height + (2.0 * minBirdgeLineLength))
+            if (PointHelper.Distance(lineStart, lineEnd) < dimensionTextBoundingBox.Height + (2.0 * minBirdgeLineLength))
             {
-                unitPoint3 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(num + 180.0), minBirdgeLineLength, bool0: false);
-                unitPoint4 = HitUtil.LineEndpoint(unitPoint2, ConversionHelper.DegressToRadians(num), minBirdgeLineLength, bool0: false);
-                double double_ = LineHelper.LineAngle(unitPoint, unitPoint3) % 360.0;
-                if (double_.EqualsInPrecision4(90.0))
+                firstTip = HitUtil.LineEndpoint(lineStart, ConversionHelper.DegressToRadians(angle + 180.0), minBirdgeLineLength, bool0: false);
+                secondTip = HitUtil.LineEndpoint(lineEnd, ConversionHelper.DegressToRadians(angle), minBirdgeLineLength, bool0: false);
+                double direction = LineHelper.LineAngle(lineStart, firstTip) % 360.0;
+                if (direction.EqualsInPrecision4(90.0))
                 {
-                    startPoint2 = new UnitPoint(unitPoint3.X - (dimensionTextBoundingBox.Width / 2.0), unitPoint3.Y + (num2 / 2.0) + dimensionTextBoundingBox.Height);
+                    textPosition = new UnitPoint(firstTip.X - (dimensionTextBoundingBox.Width / 2.0), firstTip.Y + (gap / 2.0) + dimensionTextBoundingBox.Height);
                 }
-                else if (double_.EqualsInPrecision4(270.0))
+                else if (direction.EqualsInPrecision4(270.0))
                 {
-                    startPoint2 = new UnitPoint(unitPoint3.X - (dimensionTextBoundingBox.Width / 2.0), unitPoint3.Y - (num2 / 2.0));
+                    textPosition = new UnitPoint(firstTip.X - (dimensionTextBoundingBox.Width / 2.0), firstTip.Y - (gap / 2.0));
                 }
             }
-            List<UnitPoint> list2 = [startPoint, unitPoint, unitPoint3];
-            PolyLineTool polyLine = PolyLineTool.GetPolyLine(new PolyLineParameter(list2));
-            List<UnitPoint> list3 = [endPoint, unitPoint2, unitPoint4];
-            PolyLineTool polyLine2 = PolyLineTool.GetPolyLine(new PolyLineParameter(list3));
-            list.Add(polyLine);
-            list.Add(polyLine2);
-            IDrawObject arrow = GetArrow(unitPoint, unitPoint3);
-            IDrawObject arrow2 = GetArrow(unitPoint2, unitPoint4);
-            list.Add(arrow);
-            list.Add(arrow2);
-            IDrawObject dimensionText2 = GetDimensionText(startPoint2, dimensionText);
-            if (dimensionText2 != null)
+            List<UnitPoint> firstLeader = [startPoint, lineStart, firstTip];
+            PolyLineTool firstPolyLine = PolyLineTool.GetPolyLine(new PolyLineParameter(firstLeader));
+            List<UnitPoint> secondLeader = [endPoint, lineEnd, secondTip];
+            PolyLineTool secondPolyLine = PolyLineTool.GetPolyLine(new PolyLineParameter(secondLeader));
+            list.Add(firstPolyLine);
+            list.Add(secondPolyLine);
+            IDrawObject firstArrow = GetArrow(lineStart, firstTip);
+            IDrawObject secondArrow = GetArrow(lineEnd, secondTip);
+            list.Add(firstArrow);
+            list.Add(secondArrow);
+            IDrawObject textShape = GetDimensionText(textPosition, dimensionText);
+            if (textShape != null)
             {
-                list.Add(dimensionText2);
+                list.Add(textShape);
             }
             DimensionText = dimensionText;
             return list;

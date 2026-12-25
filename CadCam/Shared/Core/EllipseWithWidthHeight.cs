@@ -4,7 +4,7 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal class EllipseWithWidthHeight
     {
-        private UnitPoint unitPoint_0;
+        private UnitPoint startPoint;
 
         [LocalizedDescription("ENTER_THE_SIZE_OF_THE_ELLIPSE")]
         [LocCategory("Size")]
@@ -20,8 +20,8 @@ namespace SteelsFab.CadCam.Shared.Core
         [LocalizedDisplayName("StartPoint")]
         public UnitPoint StartPoint
         {
-            get => unitPoint_0;
-            set => unitPoint_0 = value;
+            get => startPoint;
+            set => startPoint = value;
         }
 
         public EllipseWithWidthHeight()
@@ -31,11 +31,11 @@ namespace SteelsFab.CadCam.Shared.Core
             StartPoint = new UnitPoint(0.0, 0.0);
         }
 
-        public EllipseWithWidthHeight(UnitPoint unitPoint1, double double2, double double3)
+        public EllipseWithWidthHeight(UnitPoint startPoint, double width, double height)
         {
-            Height = double3;
-            Width = double2;
-            StartPoint = unitPoint1;
+            Height = height;
+            Width = width;
+            StartPoint = startPoint;
         }
     }
 }
