@@ -427,7 +427,6 @@ namespace SteelsFab.CadCam.Shared.Core
                     {
                         segmentStart.X = segmentStart.X;
                         segmentStart.Y = segmentStart.Y + collisionStatus2.CollisionRemovalDistanceY + 1.0;
-                        segmentEnd.X = segmentEnd.X;
                         segmentEnd.Y = segmentEnd.Y + collisionStatus2.CollisionRemovalDistanceY + 1.0;
                         num += collisionStatus2.CollisionRemovalDistanceY;
                         num2 = collisionStatus2.CollisionRemovalDistanceY;
@@ -473,7 +472,6 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     segmentStart.X = segmentStart.X;
                     segmentStart.Y = segmentStart.Y + collisionStatus2.CollisionRemovalDistanceY + 1.0;
-                    segmentEnd.X = segmentEnd.X;
                     segmentEnd.Y = segmentEnd.Y + collisionStatus2.CollisionRemovalDistanceY + 1.0;
                     num += collisionStatus2.CollisionRemovalDistanceY;
                     num2 = collisionStatus2.CollisionRemovalDistanceY;
@@ -2525,11 +2523,6 @@ namespace SteelsFab.CadCam.Shared.Core
         }
 
         internal static UnitPoint ChooseCurveCurveIntersection(CurveTool firstCurve, CurveTool secondCurve, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
-        {
-            return SelectCurveCurvePoint(firstCurve, secondCurve, firstUnitPoint, secondUnitPoint);
-        }
-
-        internal static UnitPoint SelectCurveCurvePoint(CurveTool firstCurve, CurveTool secondCurve, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
             bool flag = ArcHelper.IsPointOnCurve(firstCurve.CurveParam, firstUnitPoint, CommonConstants.PointTolerance);
             bool flag2 = ArcHelper.IsPointOnCurve(secondCurve.CurveParam, firstUnitPoint, CommonConstants.PointTolerance);
