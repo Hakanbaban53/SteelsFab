@@ -23,7 +23,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             BevelCuttingSequence = ienumerable_0;
         }
 
-        private void Method0(IEnumerable<BevelCuttingType> ienumerable_0)
+        private void SetBevelCuttingSequence(IEnumerable<BevelCuttingType> ienumerable_0)
         {
             BevelCuttingSequence = ienumerable_0;
         }
@@ -78,7 +78,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 else
                 {
-                    closeShapeTool0.CloseShapeCuttingSequence.Method0(ienumerable0);
+                    closeShapeTool0.CloseShapeCuttingSequence.SetBevelCuttingSequence(ienumerable0);
                 }
             }
         }

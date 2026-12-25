@@ -23,7 +23,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             IsOuterLead = true;
             OperationMode = CommonEnums.EOperationMode.OpenShape;
             ArgumentNullException.ThrowIfNull(newLeadPointInput0);
-            Method13(newLeadPointInput0.Configuration);
+            UpdatePiercingHole(newLeadPointInput0.Configuration);
         }
 
         public OpenShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0)
@@ -32,7 +32,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             IsOuterLead = true;
             OperationMode = CommonEnums.EOperationMode.OpenShape;
             ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
-            Method13(updateLeadPointInput0.Configuration);
+            UpdatePiercingHole(updateLeadPointInput0.Configuration);
         }
 
         public OpenShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool bool0)
@@ -41,10 +41,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             IsOuterLead = true;
             OperationMode = CommonEnums.EOperationMode.OpenShape;
             ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
-            Method13(updateLeadPointInput0.Configuration);
+            UpdatePiercingHole(updateLeadPointInput0.Configuration);
         }
 
-        private void Method13(Configuration configuration_0)
+        private void UpdatePiercingHole(Configuration configuration_0)
         {
             if (LeadHelper.HasLeadInPoint(this))
             {

@@ -129,7 +129,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         newLeadPointInput0.OriginalSideCloseShape.UpdateParameterAsPerSide(DrawObjects);
                     }
                 }
-                newLeadPointInput0.IsValid = Method7(this, newLeadPointInput0, bool0, nestedShapes, flag);
+                newLeadPointInput0.IsValid = TryBuildNew(this, newLeadPointInput0, bool0, nestedShapes, flag);
                 newLeadPointInput0.IsAllowedToValidate = isAllowedToValidate;
                 if (!newLeadPointInput0.IsValid.Value)
                 {
@@ -166,9 +166,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 OriginalDrawObject = closeShapeTool;
                 DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, (!IsOuterLead) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
-                DrawObjects = Method9(double0, ref unitPoint_, ref bool_);
+                DrawObjects = StartShapesAtPoint(double0, ref unitPoint_, ref bool_);
                 updateLeadPointInput0.MousePoint = unitPoint_;
-                updateLeadPointInput0.IsValid = Method8(this, updateLeadPointInput0, nestedShapes, bool_);
+                updateLeadPointInput0.IsValid = TryBuildUpdated(this, updateLeadPointInput0, nestedShapes, bool_);
                 updateLeadPointInput0.IsAllowedToValidate = isAllowedToValidate;
                 if (!updateLeadPointInput0.IsValid.Value)
                 {
@@ -205,9 +205,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 OriginalDrawObject = closeShapeTool;
                 DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, (!IsOuterLead) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
-                DrawObjects = Method9(0.0, ref unitPoint_, ref bool_);
+                DrawObjects = StartShapesAtPoint(0.0, ref unitPoint_, ref bool_);
                 updateLeadPointInput0.MousePoint = unitPoint_;
-                updateLeadPointInput0.IsValid = Method8(this, updateLeadPointInput0, nestedShapes, bool_);
+                updateLeadPointInput0.IsValid = TryBuildUpdated(this, updateLeadPointInput0, nestedShapes, bool_);
                 updateLeadPointInput0.IsAllowedToValidate = isAllowedToValidate;
                 if (!updateLeadPointInput0.IsValid.Value)
                 {
@@ -219,7 +219,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             throw new LeadPointFailedException();
         }
 
-        private bool Method7(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, NewLeadPointInput newLeadPointInput_0, bool bool_0, List<CAMShapeTool> list_1, bool bool_1)
+        private bool TryBuildNew(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, NewLeadPointInput newLeadPointInput_0, bool bool_0, List<CAMShapeTool> list_1, bool bool_1)
         {
             List<CloseShapeTool> list = BevelShapeHelper.Smethod14(DrawObjects);
             if (bool_1)
@@ -267,7 +267,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return false;
         }
 
-        private bool Method8(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0, List<CAMShapeTool> list_1, bool bool_0)
+        private bool TryBuildUpdated(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0, List<CAMShapeTool> list_1, bool bool_0)
         {
             CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes([.. DrawObjects])
                 ?? throw new LeadPointFailedException();
@@ -293,7 +293,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private List<IDrawObject> Method9(double double_0, ref UnitPoint unitPoint_0, ref bool bool_0)
+        private List<IDrawObject> StartShapesAtPoint(double double_0, ref UnitPoint unitPoint_0, ref bool bool_0)
         {
             List<IDrawObject> list = [.. DrawObjects];
             Tuple<int, IDrawObject>? tuple = ShapeHelper.Smethod91(list, unitPoint_0, double_0);
@@ -323,7 +323,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return list;
             }
-            List<IDrawObject>? list2 = Method10(unitPoint, item2);
+            List<IDrawObject>? list2 = SplitShapeAtPoint(unitPoint, item2);
             if (list2 != null && list2.Count != 0)
             {
                 unitPoint_0 = unitPoint;
@@ -341,7 +341,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return list;
         }
 
-        private List<IDrawObject>? Method10(UnitPoint unitPoint_0, IDrawObject idrawObject_0)
+        private List<IDrawObject>? SplitShapeAtPoint(UnitPoint unitPoint_0, IDrawObject idrawObject_0)
         {
             if (idrawObject_0 != null && !unitPoint_0.IsEmpty)
             {
@@ -468,10 +468,10 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         public override List<IDrawObject> GetLeadPointDrawingObjectsToDraw(BevelCuttingType bevelType)
         {
-            return Method11([.. LeadPointsObjectsCollection], [.. BevelLeadPoints.OfType<LeadPoint>()]);
+            return CollectDrawObjects([.. LeadPointsObjectsCollection], [.. BevelLeadPoints.OfType<LeadPoint>()]);
         }
 
-        private static List<IDrawObject> Method11(List<List<IDrawObject>> list_0, List<LeadPoint> list_1)
+        private static List<IDrawObject> CollectDrawObjects(List<List<IDrawObject>> list_0, List<LeadPoint> list_1)
         {
             List<IDrawObject> list_2 = [];
             if (list_0 != null && list_0.Count != 0)
@@ -678,7 +678,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        internal static BevelCloseShapeLeadPoint? Smethod25()
+        internal static BevelCloseShapeLeadPoint? GetOldLeadPoint()
         {
             return MOldLeadPoint;
         }

@@ -56,7 +56,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 if (halfWidth == 0.0)
                 {
-                    halfWidth = Method0();
+                    halfWidth = GetMarkerRadius();
                 }
                 return halfWidth;
             }
@@ -186,7 +186,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             base.Move(offSet);
         }
 
-        private double Method0()
+        private double GetMarkerRadius()
         {
             return GetRectangle().Width / 4.0;
         }

@@ -1617,7 +1617,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint_0.IsOuterLead = false;
             leadPoint_0.IsLiloPointOnShapeDifferent = flag2;
             flag = flag2
-                ? MicroJointLeadPoint.Smethod_24(bool_0: true, bool_1: false, newLeadPointInput_0, this, newLeadPointInput_0.OriginalSideCloseShape)
+                ? MicroJointLeadPoint.TryApplyLead(bool_0: true, bool_1: false, newLeadPointInput_0, this, newLeadPointInput_0.OriginalSideCloseShape)
                 : (!newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings) ? LeadStrategyHelper.GetInnerCloseShapeLeadPoint(newLeadPointInput_0.BevelType, leadPoint_0, nestedShapes, newLeadPointInput_0.Configuration, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.IsAllowedToValidate, newLeadPointInput_0.CanUseAlternativeLeadSettings) : ManualLeadStrategyHelper.GetInnerCloseShapeLeadPoint(leadPoint_0, nestedShapes, newLeadPointInput_0.IsAllowedToValidate, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction);
             if (flag && !bool_0)
             {

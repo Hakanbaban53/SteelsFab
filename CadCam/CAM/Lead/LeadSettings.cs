@@ -118,7 +118,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                     else
                     {
-                        Method2(int0, bool1);
+                        ApplyFormulaValues(int0, bool1);
                     }
                 }
                 return;
@@ -148,12 +148,12 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 else
                 {
-                    Method2(int0, bool1);
+                    ApplyFormulaValues(int0, bool1);
                 }
             }
         }
 
-        internal void Method_0(ConfigMeasurementUnitConverter configMeasurementUnitConverter_0)
+        internal void ConvertUnits(ConfigMeasurementUnitConverter configMeasurementUnitConverter_0)
         {
             OuterLeadInArcLength = configMeasurementUnitConverter_0.GetConvertedValue(OuterLeadInArcLength);
             OuterLeadInArcRadius = configMeasurementUnitConverter_0.GetConvertedValue(OuterLeadInArcRadius);
@@ -169,7 +169,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             InnerLeadOutLength = configMeasurementUnitConverter_0.GetConvertedValue(InnerLeadOutLength);
         }
 
-        private void Method2(int int_0, bool bool_0)
+        private void ApplyFormulaValues(int int_0, bool bool_0)
         {
             LeadValues? leadSettingsFromFormulas = LeadSettingsHelper.GetLeadSettingsFromFormulas(int_0, bool_0);
             if (leadSettingsFromFormulas != null)

@@ -43,7 +43,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             DrawObjects = MergeBevelToSideWhileSideIsZero(closeShapeTool);
             OriginalDrawObject = closeShapeTool;
             LeadCuttingDirection.SetDirection(CuttingDirection);
-            if (Smethod24(this, closeShapeTool, ref unitPoint_, bool0, double0, null, updateLeadPointInput0))
+            if (TryPlaceValidManualLead(this, closeShapeTool, ref unitPoint_, bool0, double0, null, updateLeadPointInput0))
             {
                 if ((updateLeadPointInput0.IsValid.HasValue && updateLeadPointInput0.IsValid.Value) || !updateLeadPointInput0.IsAllowedToValidate)
                 {
@@ -77,7 +77,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             IsOuterLead = !bool0;
             DrawObjects = MergeBevelToSideWhileSideIsZero(closeShapeTool);
             OriginalDrawObject = closeShapeTool;
-            if (Smethod24(this, closeShapeTool, ref unitPoint_, bool0, double0, newLeadPointManuallyInput0))
+            if (TryPlaceValidManualLead(this, closeShapeTool, ref unitPoint_, bool0, double0, newLeadPointManuallyInput0))
             {
                 if ((newLeadPointManuallyInput0.IsValid.HasValue && newLeadPointManuallyInput0.IsValid.Value) || !newLeadPointManuallyInput0.IsAllowedToValidate)
                 {
@@ -100,7 +100,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static bool Smethod24(LeadPoint leadPoint_0, CloseShapeTool closeShapeTool_0, ref UnitPoint unitPoint_0, bool bool_0, double double_0, NewLeadPointManuallyInput? newLeadPointManuallyInput_0 = null, UpdateLeadPointInput? updateLeadPointInput_0 = null)
+        private static bool TryPlaceValidManualLead(LeadPoint leadPoint_0, CloseShapeTool closeShapeTool_0, ref UnitPoint unitPoint_0, bool bool_0, double double_0, NewLeadPointManuallyInput? newLeadPointManuallyInput_0 = null, UpdateLeadPointInput? updateLeadPointInput_0 = null)
         {
             bool flag = closeShapeTool_0.CloseShapeParam.DrawingObjects[0].ObjectType == CommonEnums.EShape.Ellipse;
             bool flag2 = true;
@@ -1368,8 +1368,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 flag17 = !flag2 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool, ref leadPoint_0, bool_0);
                                 if (!flag17)
                                 {
-                                    leadPoint_0.LeadInPoint = Smethod25(unitPoint, double_4, double_6);
-                                    leadPoint_0.LeadOutPoint = Smethod25(unitPoint, double_5, double_7);
+                                    leadPoint_0.LeadInPoint = PointAtOppositeAngle(unitPoint, double_4, double_6);
+                                    leadPoint_0.LeadOutPoint = PointAtOppositeAngle(unitPoint, double_5, double_7);
                                     flag17 = LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool, ref leadPoint_0, bool_0);
                                 }
                                 if (!flag17 && func != null)
@@ -1639,7 +1639,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private static UnitPoint Smethod25(UnitPoint unitPoint_0, double double_0, double double_1)
+        private static UnitPoint PointAtOppositeAngle(UnitPoint unitPoint_0, double double_0, double double_1)
         {
             return CircleHelper.PointOnCircle(unitPoint_0, double_0, 180.0 + double_1, bool0: true);
         }

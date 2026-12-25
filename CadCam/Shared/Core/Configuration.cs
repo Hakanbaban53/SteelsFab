@@ -1306,8 +1306,8 @@ namespace SteelsFab.CadCam.Shared.Core
             DistanceBetweenShapes = mMUnitConverter.GetConvertedValue(DistanceBetweenShapes);
             HorizontalScanDistance = mMUnitConverter.GetConvertedValue(HorizontalScanDistance);
             VerticalScanDistance = (mMUnitConverter.CurrentMeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 0.03 : 0.0394;
-            DefaultLeadSettings.Method_0(mMUnitConverter);
-            AlternativeLeadSettings.Method_0(mMUnitConverter);
+            DefaultLeadSettings.ConvertUnits(mMUnitConverter);
+            AlternativeLeadSettings.ConvertUnits(mMUnitConverter);
             mSheetHeight = mMUnitConverter.GetConvertedValue(mSheetHeight);
             mSheetWidth = mMUnitConverter.GetConvertedValue(mSheetWidth);
             SheetLeftMargin = mMUnitConverter.GetConvertedValue(SheetLeftMargin);

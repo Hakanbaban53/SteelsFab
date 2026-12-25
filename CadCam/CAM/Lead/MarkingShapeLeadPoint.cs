@@ -25,7 +25,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         public MarkingShapeLeadPoint(NewLeadPointInput newLeadPointInput0)
             : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), bool0: false)
         {
-            Method5(newLeadPointInput0);
+            BuildNew(newLeadPointInput0);
         }
 
         public MarkingShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0)
@@ -36,17 +36,17 @@ namespace SteelsFab.CadCam.CAM.Lead
         public MarkingShapeLeadPoint(LeadPointInput leadPointInput0)
         {
             ArgumentNullException.ThrowIfNull(leadPointInput0);
-            Method5(leadPointInput0);
+            BuildNew(leadPointInput0);
         }
 
         public MarkingShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool _)
         {
             SetManualCuttingDirectionSettings(updateLeadPointInput0);
             updateLeadPointInput0.MousePoint = updateLeadPointInput0.RequireOldLeadPoint().LiloPointOnShape;
-            Method6(updateLeadPointInput0);
+            BuildUpdated(updateLeadPointInput0);
         }
 
-        private void Method5(LeadPointInput leadPointInput_0)
+        private void BuildNew(LeadPointInput leadPointInput_0)
         {
             CloseShapeTool closeShapeTool = leadPointInput_0.RequireTargetCloseShape();
             CAMShapeTool targetCamShape = leadPointInput_0.RequireTargetCamShape();
@@ -77,13 +77,13 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 throw new InvalidOperationException("The lead input has no configuration.");
             }
-            if (!Method7(unitPoint_, this, configuration_))
+            if (!TryPlaceNewMarkingLead(unitPoint_, this, configuration_))
             {
                 throw new LeadPointFailedException();
             }
         }
 
-        private void Method6(UpdateLeadPointInput updateLeadPointInput_0)
+        private void BuildUpdated(UpdateLeadPointInput updateLeadPointInput_0)
         {
             CloseShapeTool originalDrawObject = updateLeadPointInput_0.RequireTargetCloseShape();
             CAMShapeTool targetCamShape = updateLeadPointInput_0.RequireTargetCamShape();
@@ -98,13 +98,13 @@ namespace SteelsFab.CadCam.CAM.Lead
             UnitPoint unitPoint_ = updateLeadPointInput_0.MousePoint;
             SetManualCuttingDirectionSettings(updateLeadPointInput_0);
             LeadCuttingDirection.SetDirection((LeadCuttingDirection.ManualCuttingDirection != CommonEnums.ERotationDirection.CW) ? CommonEnums.ERotationDirection.CW : CommonEnums.ERotationDirection.CCW);
-            if (!Method8(unitPoint_, this, configuration_))
+            if (!TryPlaceUpdatedMarkingLead(unitPoint_, this, configuration_))
             {
                 throw new LeadPointFailedException();
             }
         }
 
-        private static bool Method7(UnitPoint unitPoint_0, LeadPoint leadPoint_0, Configuration configuration_0)
+        private static bool TryPlaceNewMarkingLead(UnitPoint unitPoint_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
             List<IDrawObject> drawObjects = leadPoint_0.DrawObjects;
             List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects);
@@ -126,16 +126,16 @@ namespace SteelsFab.CadCam.CAM.Lead
                 case CommonEnums.EShape.Curve:
                     leadPoint_0.IsLiloPointOnShapeDifferent = true;
                     leadPoint_0.LiPointOnShape = ShapeHelper.GetStartPoint(drawObject);
-                    Method10(drawObject, leadPoint_0, configuration_0);
+                    PlaceMarkingLeadOnCurve(drawObject, leadPoint_0, configuration_0);
                     break;
                 case CommonEnums.EShape.Line:
                     leadPoint_0.IsLiloPointOnShapeDifferent = true;
                     leadPoint_0.LiPointOnShape = ShapeHelper.GetStartPoint(drawObject);
-                    Method9(drawObject, leadPoint_0, configuration_0);
+                    PlaceMarkingLeadOnLine(drawObject, leadPoint_0, configuration_0);
                     break;
                 case CommonEnums.EShape.Circle:
                     leadPoint_0.IsLiloPointOnShapeDifferent = false;
-                    Method11(drawObject, leadPoint_0, configuration_0);
+                    PlaceMarkingLeadOnCircle(drawObject, leadPoint_0, configuration_0);
                     break;
                 case CommonEnums.EShape.Arc or CommonEnums.EShape.Rectangle or CommonEnums.EShape.PolyLine or
                     CommonEnums.EShape.Polygon or CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or
@@ -158,7 +158,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     break;
                 case CommonEnums.EShape.Ellipse:
                     leadPoint_0.IsLiloPointOnShapeDifferent = false;
-                    Method_12(drawObject, leadPoint_0, configuration_0);
+                    PlaceMarkingLeadOnEllipse(drawObject, leadPoint_0, configuration_0);
                     break;
             }
             switch (drawObject2.ObjectType)
@@ -194,7 +194,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static bool Method8(UnitPoint unitPoint_0, LeadPoint leadPoint_0, Configuration configuration_0)
+        private static bool TryPlaceUpdatedMarkingLead(UnitPoint unitPoint_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
             List<IDrawObject> list_ = leadPoint_0.DrawObjects.CloneWithSameId();
             List<IDrawObject> list_2 = ShapeHelper.ConvertShapesToLinesAndCurves(list_);
@@ -214,16 +214,16 @@ namespace SteelsFab.CadCam.CAM.Lead
                 case CommonEnums.EShape.Curve:
                     leadPoint_0.IsLiloPointOnShapeDifferent = true;
                     leadPoint_0.LiPointOnShape = ShapeHelper.GetStartPoint(drawObject);
-                    Method10(drawObject, leadPoint_0, configuration_0);
+                    PlaceMarkingLeadOnCurve(drawObject, leadPoint_0, configuration_0);
                     break;
                 case CommonEnums.EShape.Line:
                     leadPoint_0.IsLiloPointOnShapeDifferent = true;
                     leadPoint_0.LiPointOnShape = ShapeHelper.GetStartPoint(drawObject);
-                    Method9(drawObject, leadPoint_0, configuration_0);
+                    PlaceMarkingLeadOnLine(drawObject, leadPoint_0, configuration_0);
                     break;
                 case CommonEnums.EShape.Circle:
                     leadPoint_0.IsLiloPointOnShapeDifferent = false;
-                    Method11(drawObject, leadPoint_0, configuration_0);
+                    PlaceMarkingLeadOnCircle(drawObject, leadPoint_0, configuration_0);
                     break;
                 case CommonEnums.EShape.Arc or CommonEnums.EShape.Rectangle or CommonEnums.EShape.PolyLine or
                     CommonEnums.EShape.Polygon or CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or
@@ -246,7 +246,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     break;
                 case CommonEnums.EShape.Ellipse:
                     leadPoint_0.IsLiloPointOnShapeDifferent = false;
-                    Method_12(drawObject, leadPoint_0, configuration_0);
+                    PlaceMarkingLeadOnEllipse(drawObject, leadPoint_0, configuration_0);
                     break;
             }
             switch (drawObject2.ObjectType)
@@ -282,7 +282,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static void Method9(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
+        private static void PlaceMarkingLeadOnLine(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
             double shapeAngle = ShapeHelper.GetShapeAngle(idrawObject_0);
             bool isLeadInAsArcSelected = leadPoint_0.IsLeadInAsArcSelected;
@@ -351,7 +351,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static void Method10(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
+        private static void PlaceMarkingLeadOnCurve(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
             CurveTool? curveTool = idrawObject_0 as CurveTool;
             _ = leadPoint_0.LeadInLength;
@@ -419,7 +419,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static void Method11(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
+        private static void PlaceMarkingLeadOnCircle(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
             CircleTool? circleTool = idrawObject_0 as CircleTool;
             double num;
@@ -488,7 +488,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static void Method_12(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
+        private static void PlaceMarkingLeadOnEllipse(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
             EllipseTool ellipseTool = (EllipseTool)idrawObject_0;
             double leadInRadius = 0.0;

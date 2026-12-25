@@ -31,7 +31,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             closeShapeTool2.Id = targetShape.Id;
             DrawObjects = [targetShape.Clone()];
             OriginalDrawObject = targetShape;
-            if (!((configuration.CommonCutStrategy != CommonEnums.CommonCutType.Type2) ? Smethod24(this, closeShapeTool) : Smethod26(this, closeShapeTool)))
+            if (!((configuration.CommonCutStrategy != CommonEnums.CommonCutType.Type2) ? TryBuildCommonCutLead(this, closeShapeTool) : TryBuildType2CommonCutLead(this, closeShapeTool)))
             {
                 throw new LeadPointFailedException();
             }
@@ -43,7 +43,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static bool Smethod24(LeadPoint leadPoint_0, CloseShapeTool closeShapeTool_0)
+        private static bool TryBuildCommonCutLead(LeadPoint leadPoint_0, CloseShapeTool closeShapeTool_0)
         {
             IDrawObject drawObject = leadPoint_0.DrawObjects.First();
             List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool_0.CloseShapeParam.DrawingObjects);
@@ -220,8 +220,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 UnitPoint unitPoint_ = list2[0].ShapeParam.Points.First();
                 IDrawObject drawObject4 = (!unitPoint_.EqualsInPrecision(lineParameter.EndPoint, 0.001)) ? ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
                 list2.Insert(0, drawObject4);
-                bool flag3 = Smethod25(drawObject4.ShapeParam.Points[0], list2);
-                bool flag4 = Smethod25(drawObject4.ShapeParam.Points.Last(), list2);
+                bool flag3 = IsStartOfAnyShape(drawObject4.ShapeParam.Points[0], list2);
+                bool flag4 = IsStartOfAnyShape(drawObject4.ShapeParam.Points.Last(), list2);
                 if (flag3 && !flag4)
                 {
                     leadPoint_0.LiPointOnShape = drawObject4.ShapeParam.Points.Last();
@@ -250,7 +250,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private static bool Smethod25(UnitPoint unitPoint_0, List<IDrawObject> list_0)
+        private static bool IsStartOfAnyShape(UnitPoint unitPoint_0, List<IDrawObject> list_0)
         {
             bool result = false;
             foreach (IDrawObject item in list_0)
@@ -295,7 +295,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return result;
         }
 
-        private static bool Smethod26(LeadPoint leadPoint_0, CloseShapeTool closeShapeTool_0)
+        private static bool TryBuildType2CommonCutLead(LeadPoint leadPoint_0, CloseShapeTool closeShapeTool_0)
         {
             IDrawObject drawObject = leadPoint_0.DrawObjects.First();
             List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool_0.CloseShapeParam.DrawingObjects);
@@ -458,8 +458,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 UnitPoint unitPoint_ = list2[0].ShapeParam.Points.First();
                 IDrawObject drawObject4 = (!unitPoint_.EqualsInPrecision(lineParameter.EndPoint, 0.001)) ? ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
                 list2.Insert(0, drawObject4);
-                bool flag3 = Smethod25(drawObject4.ShapeParam.Points[0], list2);
-                bool flag4 = Smethod25(drawObject4.ShapeParam.Points.Last(), list2);
+                bool flag3 = IsStartOfAnyShape(drawObject4.ShapeParam.Points[0], list2);
+                bool flag4 = IsStartOfAnyShape(drawObject4.ShapeParam.Points.Last(), list2);
                 if (flag3 && !flag4)
                 {
                     leadPoint_0.LiPointOnShape = drawObject4.ShapeParam.Points.Last();

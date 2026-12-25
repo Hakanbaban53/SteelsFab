@@ -88,7 +88,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             else
             {
                 bool bool_ = newLeadPointInput0.IsAllowedToValidate;
-                BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint = BevelCloseShapeLeadPoint.Smethod25();
+                BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint = BevelCloseShapeLeadPoint.GetOldLeadPoint();
                 if (bevelCloseShapeLeadPoint != null && bevelCloseShapeLeadPoint.BevelLeadPoints.Count == 1)
                 {
                     BevelLeadPoint bevelLeadPoint = bevelCloseShapeLeadPoint.BevelLeadPoints[0];
@@ -132,7 +132,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (!flag)
             {
                 bool bool_1 = updateLeadPointInput0.IsAllowedToValidate;
-                BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint = BevelCloseShapeLeadPoint.Smethod25();
+                BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint = BevelCloseShapeLeadPoint.GetOldLeadPoint();
                 if (bevelCloseShapeLeadPoint != null && bevelCloseShapeLeadPoint.BevelLeadPoints.Count == 1)
                 {
                     BevelLeadPoint bevelLeadPoint = bevelCloseShapeLeadPoint.BevelLeadPoints[0];
@@ -184,7 +184,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             LiloPointOnShape = updateLeadPointInput0.RequireOldLeadPoint().LiloPointOnShape;
             SetManualCuttingDirectionSettings(updateLeadPointInput0);
             bool bool_2 = updateLeadPointInput0.IsAllowedToValidate;
-            BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint = BevelCloseShapeLeadPoint.Smethod25();
+            BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint = BevelCloseShapeLeadPoint.GetOldLeadPoint();
             if (bevelCloseShapeLeadPoint != null && bevelCloseShapeLeadPoint.BevelLeadPoints.Count == 1)
             {
                 BevelLeadPoint bevelLeadPoint = bevelCloseShapeLeadPoint.BevelLeadPoints[0];

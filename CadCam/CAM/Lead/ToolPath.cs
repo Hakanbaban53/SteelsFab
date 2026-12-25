@@ -58,16 +58,16 @@ namespace SteelsFab.CadCam.CAM.Lead
                     UndoRedoLeadUpdate iundoRedoBase_ = new(leadPoint, index);
                     UndoRedoBuffer.AddCommand(iundoRedoBase_);
                 }
-                Smethod1(leadPoint);
-                Method7(leadPoint);
+                DetachFromContour(leadPoint);
+                MarkRemnantLayerDirty(leadPoint);
                 base.SetItem(index, item);
                 ArgumentNullException.ThrowIfNull(item);
                 if (item.OriginalDrawObject != null)
                 {
                     _originalDrawingObjects[item.RequireOriginalDrawObject().Id] = item;
-                    Method3(item, leadPoint);
+                    AddToContourIndex(item, leadPoint);
                 }
-                Smethod0(item);
+                AttachToContour(item);
                 UpdateToolPathDrawing();
             }
         }
@@ -88,7 +88,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 while (enumerator.MoveNext())
                 {
                     LeadPoint current = enumerator.Current;
-                    Smethod1(current);
+                    DetachFromContour(current);
                     FlyCutCommand.CleaupAndReset(current);
                 }
             }
@@ -108,11 +108,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                     UndoRedoLeadRemove iundoRedoBase_ = new(leadPoint, index);
                     UndoRedoBuffer.AddCommand(iundoRedoBase_);
                 }
-                Smethod1(leadPoint);
+                DetachFromContour(leadPoint);
                 if (leadPoint.OriginalDrawObject != null)
                 {
                     _ = _originalDrawingObjects.Remove(leadPoint.RequireOriginalDrawObject().Id);
-                    Method5(leadPoint);
+                    RemoveFromContourIndex(leadPoint);
                 }
                 base.RemoveItem(index);
                 UpdateToolPathDrawing();
@@ -301,7 +301,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     {
                         _originalDrawingObjects[item.RequireOriginalDrawObject().Id] = item;
                     }
-                    Method4(item);
+                    MergeBevelIntoContourIndex(item);
                 }
                 else
                 {
@@ -311,10 +311,10 @@ namespace SteelsFab.CadCam.CAM.Lead
                         leadPoint_ = value;
                     }
                     _originalDrawingObjects[item.RequireOriginalDrawObject().Id] = item;
-                    Method3(item, leadPoint_);
+                    AddToContourIndex(item, leadPoint_);
                 }
             }
-            Smethod0(item);
+            AttachToContour(item);
             if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.EApplicationMode.PipeCam) && (item is BevelCloseShapeLeadPoint || item is CutEdgeNotCutEdgeCloseShapeLeadPoint))
             {
                 CloseShapeTool originalCloseShape = item.OriginalDrawObject as CloseShapeTool ?? throw new LeadPointFailedException();
@@ -775,7 +775,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             _isToolPathDirty = false;
             _toolPathGeometryDrawingObjects = Count > 1
-                ? ShapeHelper.GetToolPathGeometryDrawingObjects([.. this], Method0(BevelCuttingType.Side), Method0(BevelCuttingType.Top), Method0(BevelCuttingType.Bottom))
+                ? ShapeHelper.GetToolPathGeometryDrawingObjects([.. this], IsBevelSideVisible(BevelCuttingType.Side), IsBevelSideVisible(BevelCuttingType.Top), IsBevelSideVisible(BevelCuttingType.Bottom))
                 : null;
             return _toolPathGeometryDrawingObjects;
         }
@@ -909,7 +909,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             _toolPathGeometryDrawingObjects = null;
         }
 
-        private static void Smethod0(LeadPoint leadPoint_0)
+        private static void AttachToContour(LeadPoint leadPoint_0)
         {
             if (leadPoint_0 is (CloseShapeLeadPoint or MarkingShapeLeadPoint) and not GroupedCommonCutLeadPoint)
             {
@@ -956,7 +956,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 : leadPoint0;
         }
 
-        private static void Smethod1(LeadPoint leadPoint_0)
+        private static void DetachFromContour(LeadPoint leadPoint_0)
         {
             if (leadPoint_0 is (CloseShapeLeadPoint or MarkingShapeLeadPoint) and not GroupedCommonCutLeadPoint)
             {
@@ -1017,7 +1017,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             camCanvas.MarkToolPathCurrent();
         }
 
-        private bool Method0(BevelCuttingType bevelCuttingType_0)
+        private bool IsBevelSideVisible(BevelCuttingType bevelCuttingType_0)
         {
             CamCanvas? camCanvas = ParentCamCanvas;
             return camCanvas != null && bevelCuttingType_0 switch
@@ -1036,7 +1036,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             _originalDrawingObjectsEx ??= [];
         }
 
-        private int Method2(LeadPoint leadPoint_0)
+        private int IndexOfLeadPoint(LeadPoint leadPoint_0)
         {
             if (leadPoint_0 != null && leadPoint_0.OriginalDrawObject != null)
             {
@@ -1072,7 +1072,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return -1;
         }
 
-        private void Method3(LeadPoint leadPoint_0, LeadPoint? leadPoint_1 = null)
+        private void AddToContourIndex(LeadPoint leadPoint_0, LeadPoint? leadPoint_1 = null)
         {
             string id = leadPoint_0.RequireOriginalDrawObject().Id;
             if (_originalDrawingObjectsEx.ContainsKey(id))
@@ -1080,11 +1080,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                 int num = -1;
                 if (leadPoint_1 == null)
                 {
-                    num = Method2(leadPoint_0);
+                    num = IndexOfLeadPoint(leadPoint_0);
                 }
                 else if (leadPoint_1 is not MarkingShapeLeadPoint)
                 {
-                    num = Method2(leadPoint_0);
+                    num = IndexOfLeadPoint(leadPoint_0);
                 }
                 if (num > -1)
                 {
@@ -1101,12 +1101,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private void Method4(LeadPoint leadPoint_0, LeadPoint? leadPoint_1 = null)
+        private void MergeBevelIntoContourIndex(LeadPoint leadPoint_0, LeadPoint? leadPoint_1 = null)
         {
             string id = leadPoint_0.RequireOriginalDrawObject().Id;
             if (_originalDrawingObjectsEx.ContainsKey(id))
             {
-                int num = (leadPoint_1 != null) ? Method2(leadPoint_0) : Method2(leadPoint_0);
+                int num = (leadPoint_1 != null) ? IndexOfLeadPoint(leadPoint_0) : IndexOfLeadPoint(leadPoint_0);
                 if (num > -1)
                 {
                     if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.EApplicationMode.PipeCam))
@@ -1150,14 +1150,14 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private void Method5(LeadPoint leadPoint_0)
+        private void RemoveFromContourIndex(LeadPoint leadPoint_0)
         {
             string id = leadPoint_0.RequireOriginalDrawObject().Id;
             if (!_originalDrawingObjectsEx.TryGetValue(id, out List<LeadPoint>? value))
             {
                 return;
             }
-            int num = Method2(leadPoint_0);
+            int num = IndexOfLeadPoint(leadPoint_0);
             if (num > -1)
             {
                 value.RemoveAt(num);
@@ -1168,7 +1168,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        internal void Method_6(CommonEnums.CuttingPathStragtegyMode cuttingPathStragtegyMode_0)
+        internal void RegenerateToolPath(CommonEnums.CuttingPathStragtegyMode cuttingPathStragtegyMode_0)
         {
             CamCanvas camCanvas = ParentCamCanvas
                 ?? throw new InvalidOperationException("The tool path is not attached to a CAM canvas.");
@@ -1193,7 +1193,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             camCanvas.MarkToolPathCurrent();
         }
 
-        private void Method7(LeadPoint leadPoint_0)
+        private void MarkRemnantLayerDirty(LeadPoint leadPoint_0)
         {
             if (leadPoint_0 is RemnantLeadPoint && ParentCamCanvas != null)
             {

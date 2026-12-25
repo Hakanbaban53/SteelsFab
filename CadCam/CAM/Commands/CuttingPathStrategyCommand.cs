@@ -57,7 +57,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 wPFCamCanvas.UpdateOriginPoint(sheetInfo_0.OriginPoint);
                 wPFCamCanvas.ToolPath = sheetInfo_0.ToolPath;
-                wPFCamCanvas.ToolPath.Method_6(cuttingPathStragtegyMode_0);
+                wPFCamCanvas.ToolPath.RegenerateToolPath(cuttingPathStragtegyMode_0);
                 wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             }, (wPFCamCanvas, sheetInfo_0, int_0) =>
             {
@@ -73,7 +73,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 });
                 wPFCamCanvas.UpdateOriginPoint(sheetInfo_0.OriginPoint);
                 wPFCamCanvas.ToolPath = sheetInfo_0.ToolPath;
-                wPFCamCanvas.ToolPath.Method_6(cuttingPathStragtegyMode_0);
+                wPFCamCanvas.ToolPath.RegenerateToolPath(cuttingPathStragtegyMode_0);
                 wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             });
             LeadHelper.Smethod5(CurrentCanvas);

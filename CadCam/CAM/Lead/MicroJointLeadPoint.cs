@@ -37,7 +37,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             OriginalDrawObject = closeShapeTool;
             IsOuterLead = !bool0;
             bool useManualLeadInLeadOutSettings = newLeadPointInput0.Configuration.UseManualLeadInLeadOutSettings;
-            newLeadPointInput0.IsValid = (!useManualLeadInLeadOutSettings || bool1) ? Smethod25(this, nestedShapes, ref bool_2, bool0, closeShapeTool0, newLeadPointInput0.Configuration, newLeadPointInput0.CanUseAlternativeLeadSettings, newLeadPointInput0.WarnIntersectionAction) : ManualLeadStrategyHelper.GetMicroJointCloseShapeLeadPoint(this, closeShapeTool0, nestedShapes, ref bool_2, !bool0);
+            newLeadPointInput0.IsValid = (!useManualLeadInLeadOutSettings || bool1) ? TryApplyAutomaticLead(this, nestedShapes, ref bool_2, bool0, closeShapeTool0, newLeadPointInput0.Configuration, newLeadPointInput0.CanUseAlternativeLeadSettings, newLeadPointInput0.WarnIntersectionAction) : ManualLeadStrategyHelper.GetMicroJointCloseShapeLeadPoint(this, closeShapeTool0, nestedShapes, ref bool_2, !bool0);
             newLeadPointInput0.IsAllowedToValidate = bool_2;
             if (!newLeadPointInput0.IsValid.Value)
             {
@@ -66,7 +66,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 CopyValuesFromLeadPoint(oldLeadPoint);
             }
             bool useManualLeadInLeadOutSettings = updateLeadPointInput0.Configuration.UseManualLeadInLeadOutSettings;
-            updateLeadPointInput0.IsValid = (!useManualLeadInLeadOutSettings || bool1) ? Smethod26(this, oldLeadPoint, nestedShapes, ref bool_2, bool0, closeShapeTool0, updateLeadPointInput0.Configuration, oldLeadPoint.IsModified, updateLeadPointInput0.WarnIntersectionAction) : ManualLeadStrategyHelper.GetMicroJointCloseShapeLeadPoint(this, closeShapeTool0, nestedShapes, ref bool_2, !bool0);
+            updateLeadPointInput0.IsValid = (!useManualLeadInLeadOutSettings || bool1) ? TryApplyUpdatedLead(this, oldLeadPoint, nestedShapes, ref bool_2, bool0, closeShapeTool0, updateLeadPointInput0.Configuration, oldLeadPoint.IsModified, updateLeadPointInput0.WarnIntersectionAction) : ManualLeadStrategyHelper.GetMicroJointCloseShapeLeadPoint(this, closeShapeTool0, nestedShapes, ref bool_2, !bool0);
             updateLeadPointInput0.IsAllowedToValidate = bool_2;
             CuttingDrawingObjects = null;
             if (!updateLeadPointInput0.IsValid.Value)
@@ -79,10 +79,10 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             ArgumentNullException.ThrowIfNull(leadPoint0);
             ArgumentNullException.ThrowIfNull(configuration0);
-            return Smethod27(leadPoint0, list0, ref bool0, bool1, closeShapeTool0, configuration0, bool2, func0);
+            return TryApplyLeadOnSide(leadPoint0, list0, ref bool0, bool1, closeShapeTool0, configuration0, bool2, func0);
         }
 
-        internal static bool Smethod_24(bool bool_0, bool bool_1, NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0, CloseShapeTool? closeShapeTool_0)
+        internal static bool TryApplyLead(bool bool_0, bool bool_1, NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0, CloseShapeTool? closeShapeTool_0)
         {
             bool bool_2 = newLeadPointInput_0.IsAllowedToValidate;
             if (newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings && !bool_1)
@@ -90,7 +90,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return ManualLeadStrategyHelper.GetMicroJointCloseShapeLeadPoint(leadPoint_0, closeShapeTool_0, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_2, !bool_0);
             }
             newLeadPointInput_0.CanUseAlternativeLeadSettings = false;
-            return Smethod25(leadPoint_0, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_2, bool_0, closeShapeTool_0, newLeadPointInput_0.Configuration, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction);
+            return TryApplyAutomaticLead(leadPoint_0, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_2, bool_0, closeShapeTool_0, newLeadPointInput_0.Configuration, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction);
         }
 
         protected override LeadPoint CloneMember()
@@ -117,7 +117,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return base.Mirror(axisForFlip, flipType);
         }
 
-        private static bool Smethod25(LeadPoint leadPoint_0, List<CAMShapeTool> list_0, ref bool bool_0, bool bool_1, CloseShapeTool? closeShapeTool_0, Configuration configuration_0, bool bool_2, Func<bool>? func_0)
+        private static bool TryApplyAutomaticLead(LeadPoint leadPoint_0, List<CAMShapeTool> list_0, ref bool bool_0, bool bool_1, CloseShapeTool? closeShapeTool_0, Configuration configuration_0, bool bool_2, Func<bool>? func_0)
         {
             CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint_0.DrawObjects);
             if (closeShapeTool is null)
@@ -137,8 +137,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             list = [.. list.Where(idrawObject_2 => !LeadHelper.HasMicroJoint(idrawObject_2))];
             IDrawObject idrawObject_ = list.First();
             IDrawObject drawObject = list.Last();
-            UnitPoint unitPoint_ = Smethod28(idrawObject_);
-            UnitPoint unitPoint_2 = Smethod29(drawObject);
+            UnitPoint unitPoint_ = GetStartPoint(idrawObject_);
+            UnitPoint unitPoint_2 = GetEndPoint(drawObject);
             bool flag;
             if (!(flag = GetLeadInOut(idrawObject_, drawObject, closeShapeTool_0, leadPoint_0, unitPoint_, unitPoint_2, bool_1, configuration_0, bool_2)) && func_0 != null)
             {
@@ -178,13 +178,13 @@ namespace SteelsFab.CadCam.CAM.Lead
                     flag = true;
                     bool_0 = false;
                 }
-                Smethod30(leadPoint_0, configuration_0);
+                UpdatePiercingHole(leadPoint_0, configuration_0);
                 return true;
             }
             return false;
         }
 
-        private static bool Smethod26(LeadPoint leadPoint_0, LeadPoint leadPoint_1, List<CAMShapeTool> list_0, ref bool bool_0, bool bool_1, CloseShapeTool closeShapeTool_0, Configuration configuration_0, bool bool_2, Func<bool>? func_0)
+        private static bool TryApplyUpdatedLead(LeadPoint leadPoint_0, LeadPoint leadPoint_1, List<CAMShapeTool> list_0, ref bool bool_0, bool bool_1, CloseShapeTool closeShapeTool_0, Configuration configuration_0, bool bool_2, Func<bool>? func_0)
         {
             List<IDrawObject> list_1 = leadPoint_0.DrawObjects.CloneWithSameId();
             if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection != leadPoint_0.CuttingDirection)
@@ -197,8 +197,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             list_1 = [.. list_1.Where(idrawObject_2 => !LeadHelper.HasMicroJoint(idrawObject_2))];
             IDrawObject idrawObject_ = list_1.First();
             IDrawObject drawObject = list_1.Last();
-            UnitPoint unitPoint_ = Smethod28(idrawObject_);
-            UnitPoint unitPoint_2 = Smethod29(drawObject);
+            UnitPoint unitPoint_ = GetStartPoint(idrawObject_);
+            UnitPoint unitPoint_2 = GetEndPoint(drawObject);
             if (bool_2)
             {
                 if (leadPoint_1.LeadInObject?.ShapeParam is LineParameter oldLineParameter)
@@ -249,13 +249,13 @@ namespace SteelsFab.CadCam.CAM.Lead
                     flag = true;
                     bool_0 = false;
                 }
-                Smethod30(leadPoint_0, configuration_0);
+                UpdatePiercingHole(leadPoint_0, configuration_0);
                 return true;
             }
             return false;
         }
 
-        private static bool Smethod27(LeadPoint leadPoint_0, List<CAMShapeTool> list_0, ref bool bool_0, bool bool_1, CloseShapeTool? closeShapeTool_0, Configuration configuration_0, bool bool_2, Func<bool>? func_0)
+        private static bool TryApplyLeadOnSide(LeadPoint leadPoint_0, List<CAMShapeTool> list_0, ref bool bool_0, bool bool_1, CloseShapeTool? closeShapeTool_0, Configuration configuration_0, bool bool_2, Func<bool>? func_0)
         {
             CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint_0.DrawObjects);
             if (closeShapeTool is null)
@@ -276,8 +276,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             list = [.. list.Where(idrawObject_2 => !LeadHelper.HasMicroJoint(idrawObject_2))];
             IDrawObject idrawObject_ = list.First();
             IDrawObject drawObject = list.Last();
-            UnitPoint unitPoint_ = Smethod28(idrawObject_);
-            UnitPoint unitPoint_2 = Smethod29(drawObject);
+            UnitPoint unitPoint_ = GetStartPoint(idrawObject_);
+            UnitPoint unitPoint_2 = GetEndPoint(drawObject);
             bool flag;
             if (!(flag = GetLeadInOut(idrawObject_, drawObject, closeShapeTool_0, leadPoint_0, unitPoint_, unitPoint_2, bool_1, configuration_0, bool_2)) && func_0 != null)
             {
@@ -321,7 +321,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                     bool_0 = false;
                 }
-                Smethod30(leadPoint_0, configuration_0);
+                UpdatePiercingHole(leadPoint_0, configuration_0);
                 return true;
             }
             return false;
@@ -343,8 +343,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             list = [.. list.Where(idrawObject_2 => !LeadHelper.HasMicroJoint(idrawObject_2))];
             IDrawObject idrawObject_ = list.First();
             IDrawObject drawObject = list.Last();
-            UnitPoint unitPoint_ = Smethod28(idrawObject_);
-            UnitPoint unitPoint_2 = Smethod29(drawObject);
+            UnitPoint unitPoint_ = GetStartPoint(idrawObject_);
+            UnitPoint unitPoint_2 = GetEndPoint(drawObject);
             bool flag;
             if (!(flag = GetLeadInOut(idrawObject_, drawObject, closeShapeTool0, leadPoint0, unitPoint_, unitPoint_2, bool1, configuration0, bool2)) && func0 != null)
             {
@@ -389,7 +389,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                     bool0 = false;
                 }
-                Smethod30(leadPoint0, configuration0);
+                UpdatePiercingHole(leadPoint0, configuration0);
                 return true;
             }
             return false;
@@ -404,17 +404,17 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 throw new NotImplementedException();
             }
-            Smethod31(idrawObject0, leadPoint0, bool0, configuration0, bool1);
+            PlaceLeadIn(idrawObject0, leadPoint0, bool0, configuration0, bool1);
             leadPoint0.LoPointOnShape = unitPoint1;
             if (idrawObject1 is not LineTool and not CurveTool)
             {
                 throw new NotImplementedException();
             }
-            Smethod32(idrawObject1, leadPoint0, bool0, configuration0, bool1);
+            PlaceLeadOut(idrawObject1, leadPoint0, bool0, configuration0, bool1);
             return LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool0, ref leadPoint0, bool0);
         }
 
-        private static UnitPoint Smethod28(IDrawObject idrawObject_0)
+        private static UnitPoint GetStartPoint(IDrawObject idrawObject_0)
         {
             return idrawObject_0 is LineTool lineTool
                 ? lineTool.LineParam.StartPoint
@@ -425,7 +425,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 : idrawObject_0 is CircleTool circleTool ? circleTool.CircleParam.CenterPoint : UnitPoint.Null;
         }
 
-        private static UnitPoint Smethod29(IDrawObject idrawObject_0)
+        private static UnitPoint GetEndPoint(IDrawObject idrawObject_0)
         {
             return idrawObject_0 is LineTool lineTool
                 ? lineTool.LineParam.EndPoint
@@ -436,7 +436,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 : idrawObject_0 is CircleTool circleTool ? circleTool.CircleParam.CenterPoint : UnitPoint.Null;
         }
 
-        private static void Smethod30(LeadPoint leadPoint_0, Configuration configuration_0)
+        private static void UpdatePiercingHole(LeadPoint leadPoint_0, Configuration configuration_0)
         {
             if (LeadHelper.HasLeadInPoint(leadPoint_0))
             {
@@ -445,7 +445,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static void Smethod31(IDrawObject idrawObject_0, LeadPoint leadPoint_0, bool bool_0, Configuration configuration_0, bool bool_1)
+        private static void PlaceLeadIn(IDrawObject idrawObject_0, LeadPoint leadPoint_0, bool bool_0, Configuration configuration_0, bool bool_1)
         {
             double num = leadPoint_0.LeadInLength;
             double num2 = LeadFormulas.Smethod1(configuration_0, leadPoint_0.IsOuterLead);
@@ -534,7 +534,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static void Smethod32(IDrawObject idrawObject_0, LeadPoint leadPoint_0, bool bool_0, Configuration configuration_0, bool bool_1)
+        private static void PlaceLeadOut(IDrawObject idrawObject_0, LeadPoint leadPoint_0, bool bool_0, Configuration configuration_0, bool bool_1)
         {
             double num = leadPoint_0.LeadOutLength;
             leadPoint_0.IsLeadOutAsArcSelected = false;
