@@ -100,7 +100,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
 
             LoopSetting loopSetting = Configuration.GetConfiguration().LoopSetting;
-            ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(wPFCamCanvas, MousePoint);
+            ShapeFinder.ShapeHit? @class = ShapeFinder.Smethod_9(wPFCamCanvas, MousePoint);
             if (@class == null || @class.Boolean_0)
             {
                 return;
@@ -121,7 +121,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 num = 3.0;
             }
-            ShapeFinder.Class2134? class2 = ShapeFinder.Smethod7(@class, MousePoint, wPFCamCanvas, null, num);
+            ShapeFinder.CloseShapeHit? class2 = ShapeFinder.Smethod7(@class, MousePoint, wPFCamCanvas, null, num);
             if (class2 == null || class2.Boolean_0)
             {
                 return;
@@ -183,7 +183,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     return;
                 }
                 CAMShapeTool? camshapeTool_0 = leadPointBasedOnLeadDrawingObjects.LeadPoint.CamShape;
-                ShapeFinder.Class2133? @class = LeadSelectionHelper.GetSelectedContour(leadPointBasedOnLeadDrawingObjects, MousePoint);
+                ShapeFinder.ShapeHit? @class = LeadSelectionHelper.GetSelectedContour(leadPointBasedOnLeadDrawingObjects, MousePoint);
                 if (@class == null || @class.Boolean_0)
                 {
                     return;
@@ -191,7 +191,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 bool flag = true;
                 bool flag2 = false;
                 CloseShapeTool? closeShapeTool = null;
-                ShapeFinder.Class2134? class2 = ShapeFinder.Smethod7(@class, MousePoint, wPFCamCanvas, null, num);
+                ShapeFinder.CloseShapeHit? class2 = ShapeFinder.Smethod7(@class, MousePoint, wPFCamCanvas, null, num);
                 if (class2 == null)
                 {
                     if (leadPointBasedOnLeadDrawingObjects.LeadPoint is OuterCloseShapeLeadPoint)

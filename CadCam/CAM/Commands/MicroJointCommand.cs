@@ -16,7 +16,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class MicroJointCommand : BaseCommand
     {
-        private class Class2005
+        private class MicroJointShapes
         {
             [field: CompilerGenerated]
             public required List<IDrawObject> List_0
@@ -99,7 +99,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         private void Method0(CamCanvas wPFCamCanvas, UnitPoint unitPoint_1)
         {
             double hitWidth = wPFCamCanvas.CoOrdinateSys.GetHitWidth();
-            ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(wPFCamCanvas, unitPoint_1, bool_0: false);
+            ShapeFinder.ShapeHit? @class = ShapeFinder.Smethod_9(wPFCamCanvas, unitPoint_1, bool_0: false);
             if (@class?.IDrawObject_0 is not CloseShapeTool closeShapeTool)
             {
                 return;
@@ -114,7 +114,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 _ = CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Information);
                 return;
             }
-            ShapeFinder.Class2134? class2 = ShapeFinder.Smethod7(@class, unitPoint_1, wPFCamCanvas, null, hitWidth, bool_0: false);
+            ShapeFinder.CloseShapeHit? class2 = ShapeFinder.Smethod7(@class, unitPoint_1, wPFCamCanvas, null, hitWidth, bool_0: false);
             if (class2 == null || class2.Int32_0 < 0)
             {
                 return;
@@ -182,14 +182,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                                          select cAMShapeTool];
             list_0 = [.. source.Where(cAMShapeTool => cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Any(idrawObject_0 => idrawObject_0.PointInObject(icanvas_0, unitPoint_1)))];
             bool flag = false;
-            List<Class2005> list = [];
+            List<MicroJointShapes> list = [];
             foreach (CAMShapeTool item in list_0)
             {
                 CloseShapeTool closedShapeOuterLayer = item.CAMShapeParam.RequireClosedShapeOuterLayer();
                 List<IDrawObject> drawingObjects = closedShapeOuterLayer.CloseShapeParam.DrawingObjects;
                 List<IDrawObject> list_1 = drawingObjects.CloneWithSameId();
                 List<IDrawObject>? list2 = Method6(icanvas_0, drawingObjects, unitPoint_1, double_1);
-                list.Add(new Class2005
+                list.Add(new MicroJointShapes
                 {
                     List_0 = drawingObjects,
                     List_1 = list_1,
@@ -205,7 +205,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             if (flag)
             {
-                foreach (Class2005 item2 in list)
+                foreach (MicroJointShapes item2 in list)
                 {
                     item2.List_0.Clear();
                     item2.List_0.AddRange(item2.List_1);
@@ -213,7 +213,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return false;
             }
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            foreach (Class2005 item3 in list)
+            foreach (MicroJointShapes item3 in list)
             {
                 UndoRedoMicroJoint iundoRedoBase_ = new(item3.CAMShapeTool_0.UniqueID, item3.CloseShapeTool_0.Id, item3.List_2 ?? throw new UnreachableException("List_2 has no value."), item3.List_1);
                 CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(iundoRedoBase_);

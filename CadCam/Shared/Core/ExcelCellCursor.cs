@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using SteelsFab.CadCam.CAM.Reports;
 
-internal class Class2230(int int_2, int int_3)
+internal class ExcelCellCursor(int int_2, int int_3)
 {
     public int Int32_0 { get; set; } = int_2;
 

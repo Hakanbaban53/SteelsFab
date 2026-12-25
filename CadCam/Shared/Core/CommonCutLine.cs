@@ -1,7 +1,7 @@
 using SteelsFab.CadCam.Shared.Core;
 using System.Runtime.CompilerServices;
 
-internal class Class1918
+internal class CommonCutLine
 {
     [field: CompilerGenerated]
     public required LineTool Line

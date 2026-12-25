@@ -524,7 +524,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
 
             string extension = Path.GetExtension(filePath);
-            bool isImage = Class1276.Smethod_0(extension);
+            bool isImage = ImageFileHelper.Smethod_0(extension);
             bool isNesting = CamSheetDocument.IsSheetPath(filePath) ||
                 (ShowLegacySheetPreview && extension.Equals(".cca", StringComparison.OrdinalIgnoreCase));
             btnEnlarge.IsVisible = !isNesting;
@@ -566,7 +566,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         culture.SetCultureToEnUS();
                         try
                         {
-                            IInterface0 reader = Class2453.Smethod1(filePath, token);
+                            IDrawingFileFormat reader = DrawingFileFormats.Smethod1(filePath, token);
                             return reader switch
                             {
                                 DXFImportExportExtended dxf when previewingDocument => dxf.Open(filePath, reportInvalidFormat: false),

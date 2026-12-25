@@ -169,7 +169,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 else
                 {
-                    list.Add(new Class1419(this, PointParam.Point));
+                    list.Add(new NodeSnapPoint(this, PointParam.Point));
                 }
             }
             return list;

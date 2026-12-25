@@ -5,7 +5,7 @@ using Avalonia;
 using Avalonia.Media.Imaging;
 using PdfSharp.Drawing;
 
-internal class Class1276
+internal class ImageFileHelper
 {
     public static bool Smethod_0(string string_0)
     {

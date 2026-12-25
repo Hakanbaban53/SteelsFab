@@ -271,7 +271,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
             try
             {
-                ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(wPFCamCanvas, unitPoint_1);
+                ShapeFinder.ShapeHit? @class = ShapeFinder.Smethod_9(wPFCamCanvas, unitPoint_1);
                 if (@class == null)
                 {
                     return;
@@ -281,7 +281,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     num = 3.0;
                 }
-                ShapeFinder.Class2134? class2 = ShapeFinder.Smethod7(@class, unitPoint_1, wPFCamCanvas, null, num, bool_0: false);
+                ShapeFinder.CloseShapeHit? class2 = ShapeFinder.Smethod7(@class, unitPoint_1, wPFCamCanvas, null, num, bool_0: false);
                 if (class2 == null || class2.Int32_0 < 0)
                 {
                     return;
@@ -369,7 +369,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (item.CloseShapeParam.DrawingObjects.FirstOrDefault() is LineTool { ObjectType: CommonEnums.EShape.Line } lineTool)
                     {
                         UnitPoint midPoint = ShapeHelper.GetMidPoint(lineTool);
-                        ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(wPFCamCanvas, midPoint, bool_0: false, bool_1: true);
+                        ShapeFinder.ShapeHit? @class = ShapeFinder.Smethod_9(wPFCamCanvas, midPoint, bool_0: false, bool_1: true);
                         if (@class == null)
                         {
                             return;

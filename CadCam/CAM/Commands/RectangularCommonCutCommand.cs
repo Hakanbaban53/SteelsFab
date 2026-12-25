@@ -1813,8 +1813,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 if (!bool_7 && dictionary_2.Count > 0)
                 {
-                    List<Class1918> list = [];
-                    List<Class1918> list2 = [];
+                    List<CommonCutLine> list = [];
+                    List<CommonCutLine> list2 = [];
                     List<string> list_7 = [.. dictionary_2.Keys.Distinct()];
                     List<IDrawObject> source = [.. associatedCloseShape2.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => list_7.Contains(idrawObject_0.Id))];
                     List<string> list_8 = [.. dictionary_2.Values.SelectMany(result => result).Distinct()];
@@ -1840,7 +1840,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         bool boolean_ = (flag2 = source2.Cast<LineTool>().Any(lineTool_0 => LineHelper.IsPointInLine(lineTool_0.LineParam, unitPoint_0[0], 0.001) && LineHelper.IsPointInLine(lineTool_0.LineParam, unitPoint_0[1], 0.001))) & flag;
                         if (flag)
                         {
-                            list.Add(new Class1918
+                            list.Add(new CommonCutLine
                             {
                                 Line = line,
                                 Boolean_0 = boolean_
@@ -1848,7 +1848,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         }
                         if (flag2)
                         {
-                            list2.Add(new Class1918
+                            list2.Add(new CommonCutLine
                             {
                                 Line = line,
                                 Boolean_0 = boolean_

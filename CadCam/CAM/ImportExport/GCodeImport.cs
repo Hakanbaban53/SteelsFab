@@ -8,7 +8,7 @@ using SteelsFab.Localization;
 
 namespace SteelsFab.CadCam.CAM.ImportExport
 {
-    internal sealed class GCodeImport : IInterface0
+    internal sealed class GCodeImport : IDrawingFileFormat
     {
         public CancellationToken CancellationToken_0 { get; set; }
 

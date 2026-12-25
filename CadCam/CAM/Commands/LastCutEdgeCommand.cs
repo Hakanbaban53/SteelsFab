@@ -21,7 +21,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class LastCutEdgeCommand : BaseCommand
     {
-        private class Class1029
+        private class LastCutEdgeSelection
         {
             [field: CompilerGenerated]
             public required string String_0
@@ -89,7 +89,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     return;
                 }
 
-                Class1029? class1029_0 = null;
+                LastCutEdgeSelection? class1029_0 = null;
                 wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                 switch (ApplyOperationMode)
                 {
@@ -188,7 +188,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return true;
         }
 
-        private bool Method6(ShapeFinder.Class2133 class2133_0)
+        private bool Method6(ShapeFinder.ShapeHit class2133_0)
         {
             if (MicroJointHelper.HasMicroJoint(class2133_0.IDrawObject_0 as CloseShapeTool ?? throw new UnreachableException("IDrawObject_0 has no value.")))
             {
@@ -209,7 +209,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private bool Method7(CamCanvas wpfcamCanvas_0, UnitPoint mousePoint)
         {
-            ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(wpfcamCanvas_0, mousePoint);
+            ShapeFinder.ShapeHit? @class = ShapeFinder.Smethod_9(wpfcamCanvas_0, mousePoint);
             if (@class == null)
             {
                 return false;
@@ -229,7 +229,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 num = 3.0;
             }
-            ShapeFinder.Class2134? class2 = ShapeFinder.Smethod7(@class, mousePoint, wpfcamCanvas_0, null, num);
+            ShapeFinder.CloseShapeHit? class2 = ShapeFinder.Smethod7(@class, mousePoint, wpfcamCanvas_0, null, num);
             if (class2 == null)
             {
                 return false;
@@ -287,7 +287,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return true;
         }
 
-        private bool Method8(CamCanvas wpfcamCanvas_0, bool bool_3, UnitPoint unitPoint_1, out Class1029? class1029_0)
+        private bool Method8(CamCanvas wpfcamCanvas_0, bool bool_3, UnitPoint unitPoint_1, out LastCutEdgeSelection? class1029_0)
         {
             class1029_0 = null;
             bool flag = false;
@@ -295,7 +295,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return false;
             }
-            ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(wpfcamCanvas_0, unitPoint_1);
+            ShapeFinder.ShapeHit? @class = ShapeFinder.Smethod_9(wpfcamCanvas_0, unitPoint_1);
             if (@class == null)
             {
                 return false;
@@ -305,7 +305,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 num = 3.0;
             }
-            ShapeFinder.Class2134? class2 = ShapeFinder.Smethod7(@class, unitPoint_1, wpfcamCanvas_0, null, num);
+            ShapeFinder.CloseShapeHit? class2 = ShapeFinder.Smethod7(@class, unitPoint_1, wpfcamCanvas_0, null, num);
             if (class2 == null)
             {
                 return false;
@@ -382,7 +382,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return false;
             }
             int int32_ = class2.Int32_0;
-            class1029_0 = new Class1029
+            class1029_0 = new LastCutEdgeSelection
             {
                 String_0 = class2.CAMShapeTool_0.UniqueID,
                 Int32_0 = int32_,
@@ -652,7 +652,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return true;
         }
 
-        private void Method9(List<CAMShapeTool> list_3, CAMShapeTool? camshapeTool_0, Class1029 class1029_0, bool bool_3)
+        private void Method9(List<CAMShapeTool> list_3, CAMShapeTool? camshapeTool_0, LastCutEdgeSelection class1029_0, bool bool_3)
         {
             CamCanvas wpfcamCanvas_ = (CamCanvas)CurrentCanvas;
             for (int i = 0; i < list_3.Count; i++)

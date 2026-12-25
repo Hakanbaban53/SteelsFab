@@ -2,7 +2,7 @@ using SteelsFab.CadCam.Shared.Core;
 using System.Collections.Generic;
 using System.Threading;
 
-internal interface IInterface0
+internal interface IDrawingFileFormat
 {
     CancellationToken CancellationToken_0 { get; set; }
 

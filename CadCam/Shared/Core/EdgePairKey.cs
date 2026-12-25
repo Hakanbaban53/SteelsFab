@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-internal class Class1182
+internal class EdgePairKey
 {
     [field: CompilerGenerated]
     public string String_0
@@ -26,13 +26,13 @@ internal class Class1182
         private set;
     }
 
-    public Class1182(string string_2)
+    public EdgePairKey(string string_2)
     {
         String_0 = String_1 = string_2;
         Boolean_0 = false;
     }
 
-    public Class1182(string string_2, string string_3)
+    public EdgePairKey(string string_2, string string_3)
     {
         String_0 = string_2;
         String_1 = string_3;

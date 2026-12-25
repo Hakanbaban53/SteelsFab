@@ -231,7 +231,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return true;
         }
 
-        private static void Smethod1(NestingTaskContext? nestingTaskContext_1, Class2047? class2047_0)
+        private static void Smethod1(NestingTaskContext? nestingTaskContext_1, ProgressReport? class2047_0)
         {
             if (nestingTaskContext_1 != null && nestingTaskContext_1.CancellationToken.IsCancellationRequested)
             {
@@ -291,7 +291,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             int count = list_1.Count;
             while (list_1.Count > 0)
             {
-                Smethod1(nestingTaskContext_1, new Class2047((count - list_1.Count) * 100 / count, uIMessage2, uIMessage));
+                Smethod1(nestingTaskContext_1, new ProgressReport((count - list_1.Count) * 100 / count, uIMessage2, uIMessage));
                 List<IDrawObject> list2 = [];
                 IDrawObject drawObject = list_1[0];
                 UnitPoint unitPoint = drawObject.ShapeParam.Points.First();
@@ -372,7 +372,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             for (int i = 0; i < list_1.Count; i++)
             {
-                Smethod1(nestingTaskContext_1, new Class2047((count - list_1.Count) * 100 / count, uIMessage2, uIMessage));
+                Smethod1(nestingTaskContext_1, new ProgressReport((count - list_1.Count) * 100 / count, uIMessage2, uIMessage));
                 IDrawObject drawObject = list_1[i];
                 List<UnitPoint> list2 = list[i];
                 for (int j = 0; j < list2.Count; j++)

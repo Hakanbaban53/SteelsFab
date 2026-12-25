@@ -13,7 +13,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class DeleteMicroJointCommand : BaseCommand
     {
-        private class Class1132(CAMShapeTool camshapeTool_1, CloseShapeTool closeShapeTool_1, List<IDrawObject> list_2, List<IDrawObject> list_3)
+        private class MicroJointDeletion(CAMShapeTool camshapeTool_1, CloseShapeTool closeShapeTool_1, List<IDrawObject> list_2, List<IDrawObject> list_3)
         {
             public CAMShapeTool camshapeTool_0 = camshapeTool_1;
 
@@ -52,7 +52,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         private void Method_1()
         {
             CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
-            ShapeFinder.Class2134? class2134_0 = ShapeFinder.Smethod_3(MousePoint, camCanvas, null, LeadHelper.HasMicroJoint);
+            ShapeFinder.CloseShapeHit? class2134_0 = ShapeFinder.Smethod_3(MousePoint, camCanvas, null, LeadHelper.HasMicroJoint);
             if (class2134_0 == null)
             {
                 return;
@@ -69,7 +69,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 List<CAMShapeTool> list2 = [class2134_0.CAMShapeTool_0];
                 list = list2;
             }
-            List<Class1132> list3 = [];
+            List<MicroJointDeletion> list3 = [];
             foreach (CAMShapeTool item in list)
             {
                 class2134_0 = ShapeFinder.Smethod_4(MousePoint, item, camCanvas, null, LeadHelper.HasMicroJoint);
@@ -146,7 +146,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     int int_ = list4.IndexOf(item2);
                     list4 = MicroJointHelper.DeleteMicroJoints(list4, closeShapeTool_0.IsOuterShape, int_);
                 }
-                list3.Add(new Class1132(item, closeShapeTool_0, list4, list_));
+                list3.Add(new MicroJointDeletion(item, closeShapeTool_0, list4, list_));
                 if (list5.Count != 0)
                 {
                     item.InvalidateOverlayGeometry();

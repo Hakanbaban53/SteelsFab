@@ -26,9 +26,9 @@ namespace SteelsFab.CadCam.CAM.Reports
     {
         private static readonly ResourceManager Resources = CustomResourceManager.PDFResourceManager();
 
-        private readonly List<Class2229> list_0 = [];
+        private readonly List<ExcelImageAnchor> list_0 = [];
 
-        private Class2230 class2230_0 = new(0, 0);
+        private ExcelCellCursor class2230_0 = new(0, 0);
 
         private readonly List<string> list_1 = [];
 
@@ -167,7 +167,7 @@ namespace SteelsFab.CadCam.CAM.Reports
         private bool WriteWorkbook(string path, string logoPath, Action<SheetData> appendRows)
         {
             list_0.Clear();
-            class2230_0 = new Class2230(0, 0);
+            class2230_0 = new ExcelCellCursor(0, 0);
             list_1.Clear();
             bool_0 = true;
 
@@ -1223,7 +1223,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             row2.Append(Method26(class2230_0.Method_3(), 7));
             row2.Append(Method26(class2230_0.Method_3(), 7));
             list_1.Add("A" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
-            list_0.Add(new Class2229
+            list_0.Add(new ExcelImageAnchor
             {
                 String_0 = nestingReportSheet_0.Nesting,
                 Int32_1 = class2230_0.Int32_0,
@@ -1512,7 +1512,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 row23.Append(Method27(class2230_0.Method_3(), 2, nestingReportSheet_0.Parts[i].Perimeter.ToString("0.00", CultureInfo.CurrentCulture)));
                 row23.Append(Method27(class2230_0.Method_3(), 2, partInfo.Note));
                 row23.Append(Method27(class2230_0.Method_3(), 2, partInfo.Note1));
-                list_0.Add(new Class2229
+                list_0.Add(new ExcelImageAnchor
                 {
                     String_0 = nestingReportSheet_0.ShapesImgFilePaths[i],
                     Int32_1 = class2230_0.Int32_0,
@@ -1557,7 +1557,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                     list_1.Add("D" + (class2230_0.Int32_0 - 1) + ":D" + class2230_0.Int32_0);
                     list_1.Add("I" + (class2230_0.Int32_0 - 1) + ":I" + class2230_0.Int32_0);
                     list_1.Add("J" + (class2230_0.Int32_0 - 1) + ":J" + class2230_0.Int32_0);
-                    list_0.Add(new Class2229
+                    list_0.Add(new ExcelImageAnchor
                     {
                         String_0 = item,
                         Int32_1 = class2230_0.Int32_0,
@@ -1874,7 +1874,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                         row6.Append(Method26(class2230_0.Method_3(), 2));
                         row6.Append(Method26(class2230_0.Method_3(), 2));
                         string shapesImgFilePath = partInfo.ShapesImgFilePath ?? throw new UnreachableException("ShapesImgFilePath has no value.");
-                        list_0.Add(new Class2229
+                        list_0.Add(new ExcelImageAnchor
                         {
                             String_0 = shapesImgFilePath,
                             Int32_1 = class2230_0.Int32_0,
@@ -2270,7 +2270,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                     row24.Append(Method27(class2230_0.Method_3(), 2, partSummary2.Perimeter.ToString("0.00", CultureInfo.CurrentCulture)));
                     row24.Append(Method27(class2230_0.Method_3(), 2, partSummary2.UserData));
                     row24.Append(Method27(class2230_0.Method_3(), 2, partSummary2.UserData2));
-                    list_0.Add(new Class2229
+                    list_0.Add(new ExcelImageAnchor
                     {
                         String_0 = partSummary2.Picture,
                         Int32_1 = class2230_0.Int32_0,
@@ -2315,7 +2315,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                         list_1.Add("D" + (class2230_0.Int32_0 - 1) + ":D" + class2230_0.Int32_0);
                         list_1.Add("I" + (class2230_0.Int32_0 - 1) + ":I" + class2230_0.Int32_0);
                         list_1.Add("J" + (class2230_0.Int32_0 - 1) + ":J" + class2230_0.Int32_0);
-                        list_0.Add(new Class2229
+                        list_0.Add(new ExcelImageAnchor
                         {
                             String_0 = item,
                             Int32_1 = class2230_0.Int32_0,
@@ -2503,7 +2503,7 @@ namespace SteelsFab.CadCam.CAM.Reports
         {
             for (int i = 0; i < list_0.Count; i++)
             {
-                Class2229 @class = list_0[i];
+                ExcelImageAnchor @class = list_0[i];
                 Method29(worksheetPart_0, @class.String_0, @class.Int32_0, @class.Int32_1, @class.Int32_3, @class.Int32_2, @class.Int32_4, @class.Int32_5);
             }
         }
@@ -2562,7 +2562,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             {
                 imagePart.FeedData(sourceStream);
             }
-            Class2228 @class = new(string_4, int_4, int_5, int_6, int_7);
+            ExcelImageSize @class = new(string_4, int_4, int_5, int_6, int_7);
             int num = @class.Width;
             int num2 = @class.Height;
             if (num2 > @class.Int32_1 || num > @class.Int32_0)

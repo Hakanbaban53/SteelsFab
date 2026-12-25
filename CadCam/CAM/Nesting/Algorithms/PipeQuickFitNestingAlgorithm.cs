@@ -17,7 +17,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
 {
     internal class PipeQuickFitNestingAlgorithm : INestingAlgorithm, IGroupedNestingAlgorithm
     {
-        private class Class297
+        private class NestingStrip
         {
             [CompilerGenerated]
             private RectangleF rectangleF_0;
@@ -29,21 +29,21 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                 set => rectangleF_0 = value;
             }
 
-            public List<Class298> List_0 { get; set; } = [];
+            public List<NestingCell> List_0 { get; set; } = [];
 
-            public void Method0(List<Class298> list_1)
+            public void Method0(List<NestingCell> list_1)
             {
                 list_1.ForEach(Method_1);
             }
 
-            public void Method_1(Class298 class298_0)
+            public void Method_1(NestingCell class298_0)
             {
                 List_0.Add(class298_0);
                 RectangleF_0 = (List_0.Count == 1) ? class298_0.RectangleF_0 : RectangleF.Union(RectangleF_0, class298_0.RectangleF_0);
             }
         }
 
-        private class Class298
+        private class NestingCell
         {
             [CompilerGenerated]
             private RectangleF rectangleF_0;
@@ -117,9 +117,9 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
 
         private readonly List<List<CAMShapeTool>> list_6 = [];
 
-        private readonly List<Class297> list_7 = [];
+        private readonly List<NestingStrip> list_7 = [];
 
-        private readonly List<Class297> list_8 = [];
+        private readonly List<NestingStrip> list_8 = [];
 
         private readonly List<CAMShapeTool> list_9 = [];
 
@@ -578,13 +578,13 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
             {
                 int num3 = 0;
                 RectangleF rectangleF2 = default;
-                Class297 @class = new();
+                NestingStrip @class = new();
                 while (true)
                 {
                     UnitPoint offSet = new(double_11 * num2, double_10 * num3);
                     int count = list_4.Count;
                     List<CAMShapeTool> list2 = [];
-                    Class298 class2 = new();
+                    NestingCell class2 = new();
                     for (int num4 = 0; num4 < list.Count; num4++)
                     {
                         CAMShapeTool cAMShapeTool = list[num4];
@@ -663,7 +663,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                 num2++;
                 int num3 = 0;
                 RectangleF rectangleF2 = default;
-                Class297 @class = new();
+                NestingStrip @class = new();
                 if (num2 == 0)
                 {
                     num = wpfcamCanvas_1.DataModel.ActiveDrawingObjects.Count;
@@ -675,7 +675,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                     UnitPoint offSet2 = new(width * num2, height * num3);
                     int count = list_4.Count;
                     List<CAMShapeTool> list2 = [];
-                    Class298 class2 = new();
+                    NestingCell class2 = new();
                     for (int num4 = 0; num4 < list.Count; num4++)
                     {
                         CAMShapeTool cAMShapeTool = list[num4];
@@ -1664,7 +1664,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                     camCanvas.CurrentSheetReplicateCount = Method17(camCanvas, ref ienumerable_0);
                     Method0(camCanvas.DataModel.ActiveDrawingObjects.Count * (camCanvas.CurrentSheetReplicateCount - 1));
                     camCanvas.DataModel.DeselectedAllShapes();
-                    List<CAMShapeTool> list3 = Method42(ref camCanvas, list_10, ref ienumerable_0, out List<Class297> list_13, out List<CAMShapeTool> list_14);
+                    List<CAMShapeTool> list3 = Method42(ref camCanvas, list_10, ref ienumerable_0, out List<NestingStrip> list_13, out List<CAMShapeTool> list_14);
                     NestingHelper.MoveShapesBySheetLeftBottomMargins(camCanvas, unitPoint_0, bool0: false);
                     Method30(bool_1: true);
                     camCanvas.CurrentSheetName = Method21(camCanvas);
@@ -1876,7 +1876,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
             }
         }
 
-        private List<CAMShapeTool> Method42(ref CamCanvas wpfcamCanvas_1, List<NestingShapeGroup> list_10, ref IEnumerable<CAMShapeTool> ienumerable_0, out List<Class297> list_11, out List<CAMShapeTool> list_12)
+        private List<CAMShapeTool> Method42(ref CamCanvas wpfcamCanvas_1, List<NestingShapeGroup> list_10, ref IEnumerable<CAMShapeTool> ienumerable_0, out List<NestingStrip> list_11, out List<CAMShapeTool> list_12)
         {
             List<CAMShapeTool> list = [.. ienumerable_0];
             List<CAMShapeTool> list2 = [];
@@ -1934,7 +1934,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                     }
                     num3 -= int_0;
                 }
-                List<Class297> list5 = Smethod10(list_7, camshapeTool_1);
+                List<NestingStrip> list5 = Smethod10(list_7, camshapeTool_1);
                 list5.ForEach(class297_0 =>
                 {
                     class297_0.List_0.ForEach(class298_0 =>
@@ -1948,12 +1948,12 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                         });
                     });
                 });
-                foreach (Class297 item2 in list5)
+                foreach (NestingStrip item2 in list5)
                 {
-                    Class297 @class = new();
-                    foreach (Class298 item3 in item2.List_0)
+                    NestingStrip @class = new();
+                    foreach (NestingCell item3 in item2.List_0)
                     {
-                        Class298 class2 = new();
+                        NestingCell class2 = new();
                         for (int num4 = 0; num4 < item3.List_0.Count; num4++)
                         {
                             CAMShapeTool camshapeTool_2 = item3.List_0[num4];
@@ -2083,9 +2083,9 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
             }
         }
 
-        private static List<Class297> Smethod10(List<Class297> list_10, CAMShapeTool camshapeTool_0)
+        private static List<NestingStrip> Smethod10(List<NestingStrip> list_10, CAMShapeTool camshapeTool_0)
         {
-            List<Class297> list = [];
+            List<NestingStrip> list = [];
             return [.. list_10.Where(class297_0 => class297_0.List_0[0].List_0[0].Id == camshapeTool_0.Id)];
         }
 
@@ -2871,11 +2871,11 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
             _ = wpfcamCanvas_1.ConfigurationSettings.DistanceBetweenShapes;
             for (int i = 0; i < list_8.Count; i++)
             {
-                List<Class298> list2 = list_8[i].List_0;
+                List<NestingCell> list2 = list_8[i].List_0;
                 int num = 0;
                 while (num < list2.Count)
                 {
-                    Class298 @class = list2[num];
+                    NestingCell @class = list2[num];
                     int count = @class.List_0.Count;
                     List<CAMShapeTool> list3 = [];
                     string string_0 = @class.List_0[0].Id;
@@ -2936,7 +2936,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                     UnitPoint unitPoint = new(0.0, 0.0);
                     while (true)
                     {
-                        Class298 class2 = list2[num];
+                        NestingCell class2 = list2[num];
                         RectangleF rectangleF = class2.RectangleF_0;
                         UnitPoint unitPoint2 = new(rectangleF.Left - unitPoint.X, rectangleF.Top - unitPoint.Y);
                         if (list2[num].List_0.Count != count)

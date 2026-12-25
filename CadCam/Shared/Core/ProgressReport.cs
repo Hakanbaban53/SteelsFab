@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-internal class Class2047(double double_1, string string_2, string string_3)
+internal class ProgressReport(double double_1, string string_2, string string_3)
 {
     [field: CompilerGenerated]
     public double Double_0

@@ -19,7 +19,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 {
     internal static class LoopHelper
     {
-        private class Class1525
+        private class LoopLineInfo
         {
             public bool bool_0;
             [CompilerGenerated]
@@ -51,7 +51,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private class Class1526
+        private class LoopShapeState
         {
             [field: CompilerGenerated]
             public required CloseShapeTool? CloseShapeTool_0
@@ -70,10 +70,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private class Class1527
+        private class LoopShapeGroup
         {
             [field: CompilerGenerated]
-            public List<Class1526> List_0
+            public List<LoopShapeState> List_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -81,14 +81,14 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
 
             [field: CompilerGenerated]
-            public List<Class1526> List_1
+            public List<LoopShapeState> List_1
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
                 set;
             }
 
-            public Class1527()
+            public LoopShapeGroup()
             {
                 List_0 = [];
                 List_1 = [];
@@ -1054,13 +1054,13 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<IDrawObject> list = [];
             if (list_0.FirstOrDefault() is LineTool lineTool && list_0.LastOrDefault() is LineTool lineTool2)
             {
-                Class1525 @class = Smethod21(lineTool, idrawObject_0);
+                LoopLineInfo @class = Smethod21(lineTool, idrawObject_0);
                 if (!@class.Boolean_0)
                 {
                     @class.bool_0 = true;
                     @class = Smethod21(lineTool, idrawObject_1);
                 }
-                Class1525 class2 = Smethod21(lineTool2, idrawObject_1);
+                LoopLineInfo class2 = Smethod21(lineTool2, idrawObject_1);
                 if (!class2.Boolean_0)
                 {
                     class2.bool_0 = true;
@@ -1200,9 +1200,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             return intersections == 0 ? UnitPoint.Null : firstPoint;
         }
 
-        private static Class1525 Smethod21(LineTool lineTool_0, IDrawObject idrawObject_0)
+        private static LoopLineInfo Smethod21(LineTool lineTool_0, IDrawObject idrawObject_0)
         {
-            Class1525 @class = new()
+            LoopLineInfo @class = new()
             {
                 Boolean_0 = false
             };
@@ -1275,7 +1275,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             };
         }
 
-        private static bool Smethod24(List<Class1527> list_0, CloseShapeTool closeShapeTool_0)
+        private static bool Smethod24(List<LoopShapeGroup> list_0, CloseShapeTool closeShapeTool_0)
         {
             ManualNestingCollisionResult manualNestingCollisionResult = new()
             {
@@ -1286,14 +1286,14 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool flag2 = false;
             for (int i = 0; i < list_0.Count; i++)
             {
-                Class1527 @class = list_0[i];
+                LoopShapeGroup @class = list_0[i];
                 if (@class == null)
                 {
                     continue;
                 }
                 for (int j = 0; j < @class.List_0.Count; j++)
                 {
-                    Class1526 class2 = @class.List_0[j];
+                    LoopShapeState class2 = @class.List_0[j];
                     if (class2 != null)
                     {
                         manualNestingCollisionResult2 = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(class2.CloseShapeTool_0, closeShapeTool_0, class2.Boolean_0, bool1: false);
@@ -1310,7 +1310,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 for (int k = 0; k < @class.List_1.Count; k++)
                 {
-                    Class1526 class3 = @class.List_1[k];
+                    LoopShapeState class3 = @class.List_1[k];
                     if (class3 == null)
                     {
                         continue;
@@ -1334,7 +1334,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<IDrawObject> list_1 = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line)];
             for (int num = 0; num < list_0.Count; num++)
             {
-                Class1527 class4 = list_0[num];
+                LoopShapeGroup class4 = list_0[num];
                 if (class4 == null)
                 {
                     continue;
@@ -1343,7 +1343,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     for (int num2 = 0; num2 < class4.List_0.Count; num2++)
                     {
-                        Class1526 class5 = class4.List_0[num2];
+                        LoopShapeState class5 = class4.List_0[num2];
                         if (class5 != null && Smethod25(class5.CloseShapeTool_0, list_1))
                         {
                             return true;
@@ -1353,7 +1353,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 for (int num3 = 0; num3 < class4.List_1.Count; num3++)
                 {
-                    Class1526 class6 = class4.List_1[num3];
+                    LoopShapeState class6 = class4.List_1[num3];
                     if (class6 != null && Smethod25(class6.CloseShapeTool_0, list_1))
                     {
                         return true;
@@ -1531,16 +1531,16 @@ namespace SteelsFab.CadCam.CAM.Lead
             return null;
         }
 
-        private static List<Class1527> Smethod34(IReadOnlyList<CAMShapeTool>? list_0)
+        private static List<LoopShapeGroup> Smethod34(IReadOnlyList<CAMShapeTool>? list_0)
         {
-            List<Class1527> list = [];
+            List<LoopShapeGroup> list = [];
             if (list_0 == null)
             {
                 return list;
             }
             for (int i = 0; i < list_0.Count; i++)
             {
-                Class1527 @class = Smethod35(list_0[i]);
+                LoopShapeGroup @class = Smethod35(list_0[i]);
                 if (@class != null)
                 {
                     list.Add(@class);
@@ -1549,10 +1549,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             return list;
         }
 
-        private static Class1527 Smethod35(CAMShapeTool camshapeTool_0)
+        private static LoopShapeGroup Smethod35(CAMShapeTool camshapeTool_0)
         {
-            Class1527 @class = new();
-            List<Class1526> list = Smethod36(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer());
+            LoopShapeGroup @class = new();
+            List<LoopShapeState> list = Smethod36(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer());
             if (list != null && list.Count > 0)
             {
                 @class.List_0.AddRange(list);
@@ -1560,7 +1560,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<CloseShapeTool> closedShapeInnerObjects = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects;
             for (int i = 0; i < closedShapeInnerObjects.Count; i++)
             {
-                List<Class1526> list2 = Smethod36(closedShapeInnerObjects[i]);
+                List<LoopShapeState> list2 = Smethod36(closedShapeInnerObjects[i]);
                 if (list2 != null && list2.Count > 0)
                 {
                     @class.List_1.AddRange(list2);
@@ -1569,19 +1569,19 @@ namespace SteelsFab.CadCam.CAM.Lead
             return @class;
         }
 
-        private static List<Class1526> Smethod36(CloseShapeTool closeShapeTool_0)
+        private static List<LoopShapeState> Smethod36(CloseShapeTool closeShapeTool_0)
         {
-            List<Class1526> list = [];
+            List<LoopShapeState> list = [];
             if (BevelShapeHelper.HasBevelCloseShape(closeShapeTool_0, BevelCuttingType.Bottom))
             {
                 if (BevelShapeHelper.IsBevelAppliedOnEdges(closeShapeTool_0))
                 {
-                    list.Add(new Class1526
+                    list.Add(new LoopShapeState
                     {
                         CloseShapeTool_0 = closeShapeTool_0.BottomBevelCloseShape,
                         Boolean_0 = true
                     });
-                    list.Add(new Class1526
+                    list.Add(new LoopShapeState
                     {
                         CloseShapeTool_0 = closeShapeTool_0,
                         Boolean_0 = false
@@ -1589,7 +1589,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 else
                 {
-                    list.Add(new Class1526
+                    list.Add(new LoopShapeState
                     {
                         CloseShapeTool_0 = closeShapeTool_0.BottomBevelCloseShape,
                         Boolean_0 = false
@@ -1598,7 +1598,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             else
             {
-                list.Add(new Class1526
+                list.Add(new LoopShapeState
                 {
                     CloseShapeTool_0 = closeShapeTool_0,
                     Boolean_0 = false
@@ -1954,7 +1954,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     if (list3 == null)
                     {
                         List<CAMShapeTool> list4 = [item];
-                        List<Class1527> list5 = Smethod34(list4);
+                        List<LoopShapeGroup> list5 = Smethod34(list4);
                         if (list5 != null && list5.Count != 0)
                         {
                             Smethod48(list2, list5);
@@ -2039,7 +2039,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static void Smethod48(List<LeadPoint> list_0, List<Class1527> list_1)
+        private static void Smethod48(List<LeadPoint> list_0, List<LoopShapeGroup> list_1)
         {
             foreach (LeadPoint item in list_0)
             {
@@ -2055,7 +2055,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static void Smethod50(LeadPoint leadPoint_0, List<Class1527> list_0)
+        private static void Smethod50(LeadPoint leadPoint_0, List<LoopShapeGroup> list_0)
         {
             if (leadPoint_0 == null || list_0 == null)
             {
@@ -2386,7 +2386,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         if (list5 == null)
                         {
                             List<CAMShapeTool> list6 = [item4];
-                            List<Class1527> list7 = Smethod34(list6);
+                            List<LoopShapeGroup> list7 = Smethod34(list6);
                             if (list7 != null && list7.Count != 0 && Smethod24(list7, closeShapeTool_1))
                             {
                                 return false;

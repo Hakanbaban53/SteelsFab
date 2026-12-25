@@ -11,7 +11,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal static class AngularDimensionHelper
     {
-        private class Class1253
+        private class AngleLineInfo
         {
             [field: CompilerGenerated]
             public required LineTool Line
@@ -101,15 +101,15 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 lineTool_3 = LineTool.GetLine(new LineParameter(unitPoint, line2.LineParam.StartPoint));
             }
-            List<Class1253> list2 = [];
-            Class1253 @class = new()
+            List<AngleLineInfo> list2 = [];
+            AngleLineInfo @class = new()
             {
                 Line = line,
                 Boolean_0 = false
             };
-            Class1253 item = @class;
+            AngleLineInfo item = @class;
             list2.Add(item);
-            Class1253 class2 = new()
+            AngleLineInfo class2 = new()
             {
                 Line = lineTool,
                 LineTool_0 = lineTool_2,
@@ -117,14 +117,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             };
             item = class2;
             list2.Add(item);
-            Class1253 class3 = new()
+            AngleLineInfo class3 = new()
             {
                 Line = line2,
                 Boolean_0 = false
             };
             item = class3;
             list2.Add(item);
-            Class1253 class4 = new()
+            AngleLineInfo class4 = new()
             {
                 Line = lineTool2,
                 LineTool_0 = lineTool_3,

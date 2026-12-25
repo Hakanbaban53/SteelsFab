@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-internal class Class202
+internal class ArcFitter
 {
     internal static List<IDrawObject> Smethod_0(List<IDrawObject> list_0)
     {

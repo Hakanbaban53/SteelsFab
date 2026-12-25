@@ -11,7 +11,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal static class DimensionUpdateHelper
     {
-        private class Class1254
+        private class FlippedDimensionState
         {
             [field: CompilerGenerated]
             public required string String_0
@@ -30,7 +30,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
         }
 
-        private static readonly List<Class1254> list_0 = [];
+        private static readonly List<FlippedDimensionState> list_0 = [];
 
         public static double AxisForFlip { get; internal set; } = -1.0;
         [CompilerGenerated]
@@ -93,7 +93,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 return;
             }
-            Class1254? @class = list_0.FirstOrDefault(class1254_0 => class1254_0.String_0 == idrawObject0.Id);
+            FlippedDimensionState? @class = list_0.FirstOrDefault(class1254_0 => class1254_0.String_0 == idrawObject0.Id);
             if (@class != null)
             {
                 ArgumentNullException.ThrowIfNull(idrawObject1);
@@ -119,23 +119,23 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     {
                         if (list1.Exists(drawObject => drawObject.Id == dimensionTool_0.DimensionParam.AssociatedIDrawObjects.Last()))
                         {
-                            Class1254 class2 = new()
+                            FlippedDimensionState class2 = new()
                             {
                                 String_0 = dimensionTool_0.DimensionParam.AssociatedIDrawObjects.Last(),
                                 String_1 = string.Empty
                             };
-                            Class1254 item = class2;
+                            FlippedDimensionState item = class2;
                             list_0.Add(item);
                         }
                     }
                     else if (list1.Exists(drawObject => drawObject.Id == dimensionTool_0.DimensionParam.AssociatedIDrawObjects.First()))
                     {
-                        Class1254 class3 = new()
+                        FlippedDimensionState class3 = new()
                         {
                             String_0 = dimensionTool_0.DimensionParam.AssociatedIDrawObjects.First(),
                             String_1 = string.Empty
                         };
-                        Class1254 item2 = class3;
+                        FlippedDimensionState item2 = class3;
                         list_0.Add(item2);
                     }
                 }
@@ -143,12 +143,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     ArgumentNullException.ThrowIfNull(idrawObject0);
                     ArgumentNullException.ThrowIfNull(idrawObject1);
-                    Class1254 class4 = new()
+                    FlippedDimensionState class4 = new()
                     {
                         String_0 = idrawObject0.Id,
                         String_1 = idrawObject1.Id
                     };
-                    Class1254 item3 = class4;
+                    FlippedDimensionState item3 = class4;
                     list_0.Add(item3);
                 }
             }
@@ -160,12 +160,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             for (int i = 0; i < list1.Count; i++)
             {
                 ArgumentNullException.ThrowIfNull(list2);
-                Class1254 @class = new()
+                FlippedDimensionState @class = new()
                 {
                     String_0 = list1[i].Id,
                     String_1 = list2[i].Id
                 };
-                Class1254 item = @class;
+                FlippedDimensionState item = @class;
                 list_0.Add(item);
             }
         }

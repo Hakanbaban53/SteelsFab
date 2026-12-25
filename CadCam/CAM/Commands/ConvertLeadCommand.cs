@@ -267,7 +267,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (!(flag5 = Method6(selectedLeadPoint_0)))
             {
                 _ = LeadHelper.WarnLeadIntersectsWithNestedShapes();
-                if (Class206.bool_3)
+                if (LeadPartCheckState.bool_3)
                 {
                     flag5 = true;
                 }
@@ -307,7 +307,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (!(flag2 = Method6(selectedLeadPoint_0)))
             {
                 _ = LeadHelper.WarnLeadIntersectsWithNestedShapes();
-                if (Class206.bool_3)
+                if (LeadPartCheckState.bool_3)
                 {
                     flag2 = true;
                 }
@@ -335,7 +335,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 if (!(flag2 = Method6(selectedLeadPoint_0)))
                 {
                     _ = LeadHelper.WarnLeadIntersectsWithNestedShapes();
-                    if (Class206.bool_3)
+                    if (LeadPartCheckState.bool_3)
                     {
                         flag2 = true;
                     }
@@ -362,7 +362,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (!(flag2 = Method6(selectedLeadPoint_0)))
             {
                 _ = LeadHelper.WarnLeadIntersectsWithNestedShapes();
-                if (Class206.bool_3)
+                if (LeadPartCheckState.bool_3)
                 {
                     flag2 = true;
                 }

@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-internal class Class2229
+internal class ExcelImageAnchor
 {
     [field: CompilerGenerated]
     public int Int32_0

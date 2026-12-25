@@ -14,7 +14,7 @@ namespace SteelsFab.CadCam.CAM.Reports
 {
     internal sealed class ExcelStockSheetReportHelper
     {
-        private Class2230 class2230_0 = new(0, 0);
+        private ExcelCellCursor class2230_0 = new(0, 0);
 
         private readonly DoubleValue doubleValue_0 = 24.0;
 
@@ -23,7 +23,7 @@ namespace SteelsFab.CadCam.CAM.Reports
         internal bool CreateSheetPlan(string path, IReadOnlyList<StockSheetInfo> entries,
             IReadOnlyDictionary<string, string> headers)
         {
-            class2230_0 = new Class2230(0, 0);
+            class2230_0 = new ExcelCellCursor(0, 0);
             try
             {
                 AtomicUserFile.Replace(path, FileAccess.ReadWrite, output =>

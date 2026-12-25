@@ -1,7 +1,7 @@
 using SteelsFab.CadCam.Shared.Core;
 using System.Runtime.CompilerServices;
 
-internal class Class209
+internal class LeadFormulaInput
 {
     [field: CompilerGenerated]
     public CommonEnums.LeadFormulaType LeadFormulaType_0
@@ -59,7 +59,7 @@ internal class Class209
         set;
     }
 
-    public Class209(CommonEnums.LeadFormulaType leadFormulaType_1, double double_2, double double_3, bool bool_2, bool bool_3)
+    public LeadFormulaInput(CommonEnums.LeadFormulaType leadFormulaType_1, double double_2, double double_3, bool bool_2, bool bool_3)
     {
         LeadFormulaType_0 = leadFormulaType_1;
         Double_0 = double_2;
@@ -68,7 +68,7 @@ internal class Class209
         Boolean_1 = bool_3;
     }
 
-    public Class209(CommonEnums.LeadFormulaType leadFormulaType_1, double double_2, double double_3, IDrawObject? idrawObject_2, IDrawObject? idrawObject_3, bool bool_2, bool bool_3)
+    public LeadFormulaInput(CommonEnums.LeadFormulaType leadFormulaType_1, double double_2, double double_3, IDrawObject? idrawObject_2, IDrawObject? idrawObject_3, bool bool_2, bool bool_3)
     {
         LeadFormulaType_0 = leadFormulaType_1;
         Double_0 = double_2;

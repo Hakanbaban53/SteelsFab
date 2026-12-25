@@ -92,7 +92,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 idrawObject_0.Move(unitPoint_0);
             });
-            List<IDrawObject> list2 = Class202.Smethod_0(list);
+            List<IDrawObject> list2 = ArcFitter.Smethod_0(list);
             foreach (IDrawObject item in list2)
             {
                 item.IsSelected = false;

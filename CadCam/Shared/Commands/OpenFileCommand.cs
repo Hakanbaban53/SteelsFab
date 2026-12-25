@@ -284,14 +284,14 @@ namespace SteelsFab.CadCam.Shared.Commands
             List<IDrawObject>? drawing = null;
             RectangleF bounds;
             string? drawingSize = null;
-            if (Class1276.Smethod1(file))
+            if (ImageFileHelper.Smethod1(file))
             {
-                Size size = Class1276.GetCadImageSize(file);
+                Size size = ImageFileHelper.GetCadImageSize(file);
                 bounds = new RectangleF(0.0, 0.0, size.Width, size.Height);
             }
             else
             {
-                IInterface0 importer = Class2453.Smethod_0(file);
+                IDrawingFileFormat importer = DrawingFileFormats.Smethod_0(file);
                 DXFImportExportExtended? dxf = importer as DXFImportExportExtended;
                 try
                 {
@@ -464,7 +464,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 return;
             }
-            if (Class1276.Smethod1(text))
+            if (ImageFileHelper.Smethod1(text))
             {
                 canvas.AddCadImage(text,
                     new RectangleF(MousePoint.X, MousePoint.Y, BoundingRectangle.Width, BoundingRectangle.Height));

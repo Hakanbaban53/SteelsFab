@@ -488,7 +488,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 return;
             }
-            list2 = Class202.Smethod_3(list2);
+            list2 = ArcFitter.Smethod_3(list2);
             foreach (IDrawObject item2 in list2)
             {
                 item2.IsSelected = false;
@@ -514,7 +514,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             if (double_0 > 0.0)
             {
-                list = Class202.Smethod2(bool_0: false, list2);
+                list = ArcFitter.Smethod2(bool_0: false, list2);
             }
             else
             {

@@ -13,7 +13,7 @@ namespace SteelsFab.CadCam.CAD.Commands
 {
     internal class CopyAsArrayCadCommand : BaseCommand
     {
-        private class Class1959
+        private class CopyAsArrayQuantityInput
         {
             [field: CompilerGenerated]
             [LocCategory("")]
@@ -25,13 +25,13 @@ namespace SteelsFab.CadCam.CAD.Commands
                 set;
             }
 
-            public Class1959()
+            public CopyAsArrayQuantityInput()
             {
                 Int32_0 = 0;
             }
         }
 
-        private class Class1960
+        private class CopyAsArraySpacingInput
         {
             private double double_0;
 
@@ -222,12 +222,12 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private static bool Smethod0(ref int int_1)
         {
-            Class1959 @class = new()
+            CopyAsArrayQuantityInput @class = new()
             {
                 Int32_0 = int_1
             };
-            Class1959 gparam_ = @class;
-            Class1959? dialogInputV = DialogHelper.GetDialogInputV2(gparam_);
+            CopyAsArrayQuantityInput gparam_ = @class;
+            CopyAsArrayQuantityInput? dialogInputV = DialogHelper.GetDialogInputV2(gparam_);
             if (dialogInputV != null)
             {
                 if (dialogInputV.Int32_0 <= 0)
@@ -256,13 +256,13 @@ namespace SteelsFab.CadCam.CAD.Commands
         private void Method4(UnitPoint unitPoint_3)
         {
             MousePoint = unitPoint_3;
-            Class1960 @class = new()
+            CopyAsArraySpacingInput @class = new()
             {
                 Double_0 = 0.0,
                 Angle = 0.0
             };
-            Class1960 gparam_ = @class;
-            Class1960? dialogInputV = DialogHelper.GetDialogInputV2(gparam_);
+            CopyAsArraySpacingInput gparam_ = @class;
+            CopyAsArraySpacingInput? dialogInputV = DialogHelper.GetDialogInputV2(gparam_);
             if (dialogInputV != null)
             {
                 UnitPoint unitPoint = MousePoint = new UnitPoint(0.0, 0.0);

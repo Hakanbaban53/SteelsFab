@@ -20,7 +20,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
 {
     internal static class SheetHelper
     {
-        private class Class2574
+        private class SheetNestingEntry
         {
             [field: CompilerGenerated]
             public required string String_0
@@ -99,17 +99,17 @@ namespace SteelsFab.CadCam.CAM.Sheets
             SheetInfo sheetInfo_ = GetSheet(wpfcamCanvas0);
             sheetInfo_.FileName = string0;
             List<IPartInfo> parts = sheetInfo_.PartsColletion ??= [];
-            List<Class2574> list = [];
+            List<SheetNestingEntry> list = [];
             foreach (IPartInfo item2 in parts)
             {
                 if (item2 is not GroupedPartInfo)
                 {
-                    Class2574 @class = new()
+                    SheetNestingEntry @class = new()
                     {
                         String_0 = item2.RequirePart().Id,
                         NestedParts = item2.NestedParts
                     };
-                    Class2574 item = @class;
+                    SheetNestingEntry item = @class;
                     list.Add(item);
                 }
             }
@@ -119,7 +119,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             {
                 if (part is not GroupedPartInfo)
                 {
-                    Class2574? class2 = list.FirstOrDefault(class2574_0 => class2574_0.String_0.Equals(part.RequirePart().Id, StringComparison.Ordinal));
+                    SheetNestingEntry? class2 = list.FirstOrDefault(class2574_0 => class2574_0.String_0.Equals(part.RequirePart().Id, StringComparison.Ordinal));
                     if (class2 != null)
                     {
                         part.NestedParts = class2.NestedParts;

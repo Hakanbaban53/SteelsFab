@@ -81,7 +81,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             try
             {
                 RemnantTool? remnantTool = null;
-                ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(wPFCamCanvas, unitPoint_1);
+                ShapeFinder.ShapeHit? @class = ShapeFinder.Smethod_9(wPFCamCanvas, unitPoint_1);
                 if (@class == null)
                 {
                     remnantTool = RemnantHelper.Smethod34(wPFCamCanvas, unitPoint_1);

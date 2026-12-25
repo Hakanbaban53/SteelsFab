@@ -149,7 +149,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private class Class982(IDrawObject idrawObject_2, IDrawObject idrawObject_3)
+        private class CheckedEdgePair(IDrawObject idrawObject_2, IDrawObject idrawObject_3)
         {
             [field: CompilerGenerated]
             public IDrawObject IDrawObject_0
@@ -168,7 +168,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             } = idrawObject_3;
         }
 
-        private class Class983
+        private class EdgeIntersection
         {
             [CompilerGenerated]
             private UnitPoint unitPoint_0;
@@ -196,7 +196,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 set => unitPoint_0 = value;
             }
 
-            public Class983(QuadrantDrawingObject quadrantDrawingObject_2, QuadrantDrawingObject quadrantDrawingObject_3, UnitPoint unitPoint_1)
+            public EdgeIntersection(QuadrantDrawingObject quadrantDrawingObject_2, QuadrantDrawingObject quadrantDrawingObject_3, UnitPoint unitPoint_1)
             {
                 QuadrantDrawingObject_0 = quadrantDrawingObject_2;
                 QuadrantDrawingObject_1 = quadrantDrawingObject_3;
@@ -204,7 +204,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private class Class984(QuadrantDrawingObject quadrantDrawingObject_2, QuadrantDrawingObject quadrantDrawingObject_3, int int_1)
+        private class QuadrantPairResult(QuadrantDrawingObject quadrantDrawingObject_2, QuadrantDrawingObject quadrantDrawingObject_3, int int_1)
         {
             [field: CompilerGenerated]
             public QuadrantDrawingObject QuadrantDrawingObject_0
@@ -298,7 +298,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             dictionary_0 = [];
             dictionary_1 = [];
             dictionary_2 = [];
-            HashSet<Class982> hashSet_ = [];
+            HashSet<CheckedEdgePair> hashSet_ = [];
             Method3(hashSet_, double_4, double_3, double2, double_5, quadrant);
             quadrant = null;
             if (Method23())
@@ -610,7 +610,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 or CommonEnums.EShape.MText or CommonEnums.EShape.ErrorTool or CommonEnums.EShape.Image);
         }
 
-        private void Method3(HashSet<Class982> hashSet_0, double double_2, double double_3, double double_4, double double_5, Quadrant quadrant_0)
+        private void Method3(HashSet<CheckedEdgePair> hashSet_0, double double_2, double double_3, double double_4, double double_5, Quadrant quadrant_0)
         {
             if (quadrant_0.HasChildQuadrants())
             {
@@ -624,7 +624,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             Method4(hashSet_0, double_2, double_3, double_4, double_5, list_);
         }
 
-        private void Method4(HashSet<Class982> hashSet_0, double double_2, double double_3, double double_4, double double_5, List<QuadrantDrawingObject>? list_0)
+        private void Method4(HashSet<CheckedEdgePair> hashSet_0, double double_2, double double_3, double double_4, double double_5, List<QuadrantDrawingObject>? list_0)
         {
             if (!list_0.IsNullOrEmpty())
             {
@@ -642,7 +642,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private void Method5(HashSet<Class982> hashSet_0, double double_2, double double_3, double double_4, double double_5, QuadrantDrawingObject quadrantDrawingObject_0, List<QuadrantDrawingObject> list_0)
+        private void Method5(HashSet<CheckedEdgePair> hashSet_0, double double_2, double double_3, double double_4, double double_5, QuadrantDrawingObject quadrantDrawingObject_0, List<QuadrantDrawingObject> list_0)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -653,7 +653,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 return;
             }
             IntersectionData[] intersectionData_0 = new IntersectionData[list_0.Count];
-            Class984[] class984_0 = new Class984[list_0.Count];
+            QuadrantPairResult[] class984_0 = new QuadrantPairResult[list_0.Count];
             _ = Parallel.For(0, list_0.Count, int_0 =>
             {
                 QuadrantDrawingObject quadrantDrawingObject = list_0[int_0];
@@ -664,11 +664,11 @@ namespace SteelsFab.CadCam.Shared.Commands
                 }
                 if (!quadrantDrawingObject_0.IsCloseShape && !quadrantDrawingObject.IsCloseShape)
                 {
-                    class984_0[int_0] = new Class984(quadrantDrawingObject_0, quadrantDrawingObject, Method17(hashSet_0, double_2, quadrantDrawingObject_0, quadrantDrawingObject));
+                    class984_0[int_0] = new QuadrantPairResult(quadrantDrawingObject_0, quadrantDrawingObject, Method17(hashSet_0, double_2, quadrantDrawingObject_0, quadrantDrawingObject));
                 }
             });
-            Dictionary<UnitPoint, List<Class983>> dictionary_ = [];
-            foreach (Class984 @class in class984_0)
+            Dictionary<UnitPoint, List<EdgeIntersection>> dictionary_ = [];
+            foreach (QuadrantPairResult @class in class984_0)
             {
                 if (@class != null && @class.Int32_0 != 0)
                 {
@@ -717,21 +717,21 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private void Method6(Dictionary<UnitPoint, List<Class983>> dictionary_3)
+        private void Method6(Dictionary<UnitPoint, List<EdgeIntersection>> dictionary_3)
         {
             if (dictionary_3.IsNullOrEmpty())
             {
                 return;
             }
-            foreach (KeyValuePair<UnitPoint, List<Class983>> item in dictionary_3)
+            foreach (KeyValuePair<UnitPoint, List<EdgeIntersection>> item in dictionary_3)
             {
                 if (item.Value.Count < 2)
                 {
                     continue;
                 }
-                foreach (Class983 item2 in item.Value)
+                foreach (EdgeIntersection item2 in item.Value)
                 {
-                    Class1182 @class = Method22(item2.QuadrantDrawingObject_0, item2.QuadrantDrawingObject_1);
+                    EdgePairKey @class = Method22(item2.QuadrantDrawingObject_0, item2.QuadrantDrawingObject_1);
                     if (Method20(@class.String_0) && (!@class.Boolean_0 || Method20(@class.String_1)))
                     {
                         (dictionary_1 ?? throw new UnreachableException("dictionary_1 has no value.")).Add(@class.String_0, new IntersectionErrorToolData(item2.QuadrantDrawingObject_0.DrawingObject, item2.QuadrantDrawingObject_1.DrawingObject, item2.QuadrantDrawingObject_0.DetectErrorData.ConnectionData, item2.QuadrantDrawingObject_1.DetectErrorData.ConnectionData, [item2.UnitPoint_0], bool1: true));
@@ -742,14 +742,14 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private static void Method7(Dictionary<UnitPoint, List<Class983>> dictionary_3, Class984 class984_0, UnitPoint unitPoint_1)
+        private static void Method7(Dictionary<UnitPoint, List<EdgeIntersection>> dictionary_3, QuadrantPairResult class984_0, UnitPoint unitPoint_1)
         {
-            if (!dictionary_3.TryGetValue(unitPoint_1, out List<Class983>? value))
+            if (!dictionary_3.TryGetValue(unitPoint_1, out List<EdgeIntersection>? value))
             {
                 value = [];
                 dictionary_3.Add(unitPoint_1, value);
             }
-            value.Add(new Class983(class984_0.QuadrantDrawingObject_0, class984_0.QuadrantDrawingObject_1, unitPoint_1));
+            value.Add(new EdgeIntersection(class984_0.QuadrantDrawingObject_0, class984_0.QuadrantDrawingObject_1, unitPoint_1));
         }
 
         private static bool Method8(CommonEnums.EShape eShape_0, CommonEnums.EShape eShape_1)
@@ -922,7 +922,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
             if (!list.IsNullOrEmpty())
             {
-                Class1182 @class = Method22(intersectionData_0.TargetQuadrantDrawingObject, intersectionData_0.IntersectingQuadrantDrawingObject);
+                EdgePairKey @class = Method22(intersectionData_0.TargetQuadrantDrawingObject, intersectionData_0.IntersectingQuadrantDrawingObject);
                 if (Method20(@class.String_0) && (!@class.Boolean_0 || Method20(@class.String_1)))
                 {
                     (dictionary_1 ?? throw new UnreachableException("dictionary_1 has no value.")).Add(@class.String_0, new IntersectionErrorToolData(drawingObject, drawingObject2, intersectionData_0.TargetQuadrantDrawingObject.DetectErrorData.ConnectionData, intersectionData_0.IntersectingQuadrantDrawingObject.DetectErrorData.ConnectionData, list));
@@ -959,7 +959,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 {
                     return false;
                 }
-                Class1182 @class = Method22(quadrantDrawingObject_0, quadrantDrawingObject_1);
+                EdgePairKey @class = Method22(quadrantDrawingObject_0, quadrantDrawingObject_1);
                 if (!Method20(@class.String_0))
                 {
                     return true;
@@ -986,7 +986,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 {
                     return false;
                 }
-                Class1182 @class = Method22(quadrantDrawingObject_0, quadrantDrawingObject_1);
+                EdgePairKey @class = Method22(quadrantDrawingObject_0, quadrantDrawingObject_1);
                 if (!Method20(@class.String_0))
                 {
                     return true;
@@ -1001,13 +1001,13 @@ namespace SteelsFab.CadCam.Shared.Commands
             return false;
         }
 
-        private static int Method17(HashSet<Class982> hashSet_0, double double_2, QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1)
+        private static int Method17(HashSet<CheckedEdgePair> hashSet_0, double double_2, QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1)
         {
             List<UnitPoint> polyPointsToCheck = quadrantDrawingObject_0.DetectErrorData.PolyPointsToCheck;
             List<UnitPoint> polyPointsToCheck2 = quadrantDrawingObject_1.DetectErrorData.PolyPointsToCheck;
             if (!polyPointsToCheck.IsNullOrEmpty() && !polyPointsToCheck2.IsNullOrEmpty())
             {
-                Class982 item = new(quadrantDrawingObject_0.DrawingObject, quadrantDrawingObject_1.DrawingObject);
+                CheckedEdgePair item = new(quadrantDrawingObject_0.DrawingObject, quadrantDrawingObject_1.DrawingObject);
                 lock (object_0)
                 {
                     if (!hashSet_0.Contains(item))
@@ -1073,15 +1073,15 @@ namespace SteelsFab.CadCam.Shared.Commands
             return !string.IsNullOrEmpty(string_4) && (dictionary_2.IsNullOrEmpty() || !dictionary_2.ContainsKey(string_4));
         }
 
-        private static Class1182 Method22(QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1)
+        private static EdgePairKey Method22(QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1)
         {
             string id = quadrantDrawingObject_0.Id;
             string id2 = quadrantDrawingObject_1.Id;
             return quadrantDrawingObject_0.DetectErrorData.Perimeter.EqualsInPrecision4(quadrantDrawingObject_1.DetectErrorData.Perimeter)
-                ? new Class1182($"{id}|{id2}", $"{id2}|{id}")
+                ? new EdgePairKey($"{id}|{id2}", $"{id2}|{id}")
                 : quadrantDrawingObject_0.DetectErrorData.Perimeter.LessThanInP4(quadrantDrawingObject_1.DetectErrorData.Perimeter)
-                ? new Class1182($"{id}|{id2}")
-                : new Class1182($"{id2}|{id}");
+                ? new EdgePairKey($"{id}|{id2}")
+                : new EdgePairKey($"{id2}|{id}");
         }
 
         private bool Method23()

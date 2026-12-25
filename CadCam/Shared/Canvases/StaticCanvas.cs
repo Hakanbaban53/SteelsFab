@@ -28,12 +28,12 @@ namespace SteelsFab.CadCam.Shared.Canvases
     {
         public static List<IDrawObject> OpenFile(string string0)
         {
-            return Class2453.Smethod_0(string0).Open(string0);
+            return DrawingFileFormats.Smethod_0(string0).Open(string0);
         }
 
         public static List<IDrawObject> OpenFile(string string0, CancellationToken cancellationToken1)
         {
-            return Class2453.Smethod1(string0, cancellationToken1).Open(string0);
+            return DrawingFileFormats.Smethod1(string0, cancellationToken1).Open(string0);
         }
 
         public static CAMShapeTool GetCamShapeFromFile(string string0)
@@ -100,11 +100,11 @@ namespace SteelsFab.CadCam.Shared.Canvases
 
                 if (canvas.RemnantShapes != null)
                 {
-                    List<RemnantHelper.Class2260>? regions = RemnantHelper.Smethod19(new RectangleF(0, 0, sheetSize.Width, sheetSize.Height),
+                    List<RemnantHelper.RemnantCandidate>? regions = RemnantHelper.Smethod19(new RectangleF(0, 0, sheetSize.Width, sheetSize.Height),
                         parts, canvas.RemnantShapes, usedPortions);
                     DrawingBrush hatch = CreateReportHatch();
                     Pen hatchOutline = new(Brushes.Black, 1);
-                    foreach (RemnantHelper.Class2260 region in regions ?? [])
+                    foreach (RemnantHelper.RemnantCandidate region in regions ?? [])
                     {
                         using SKPath outline = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(region.CloseShapeTool_0));
                         foreach (UsedPortionTool used in usedPortions)

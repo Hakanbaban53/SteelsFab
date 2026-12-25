@@ -48,7 +48,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             if (LeadHelper.Smethod108(this))
             {
-                LeadHelper.Smethod110(this, Class208.Smethod1(configuration_0, IsOuterLead), configuration_0.IsLaserMachine);
+                LeadHelper.Smethod110(this, LeadFormulas.Smethod1(configuration_0, IsOuterLead), configuration_0.IsLaserMachine);
             }
         }
 

@@ -3,7 +3,7 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using SteelsFab.CadCam.CAM.Lead;
 
-internal class Class208
+internal class LeadFormulas
 {
     internal const double double_2 = 90.0;
 
@@ -35,17 +35,17 @@ internal class Class208
         return bool_0 ? 0.3 * CommonConstants.MMScan : 0.1 * CommonConstants.MMScan;
     }
 
-    internal static LeadFormulaOutput? Smethod_3(Class209 class209_0)
+    internal static LeadFormulaOutput? Smethod_3(LeadFormulaInput class209_0)
     {
         return class209_0 == null ? null : class209_0.Boolean_0 ? Smethod8(class209_0) : Smethod11(class209_0);
     }
 
-    internal static LeadFormulaOutput? Smethod_4(Class209 class209_0)
+    internal static LeadFormulaOutput? Smethod_4(LeadFormulaInput class209_0)
     {
         return class209_0 == null ? null : class209_0.Boolean_0 ? Smethod9(class209_0) : Smethod12(class209_0);
     }
 
-    internal static LeadFormulaOutput? Smethod5(Class209 class209_0)
+    internal static LeadFormulaOutput? Smethod5(LeadFormulaInput class209_0)
     {
         return class209_0 == null ? null : class209_0.Boolean_0 ? Smethod10(class209_0) : Smethod13(class209_0);
     }
@@ -55,7 +55,7 @@ internal class Class208
         return Smethod1(configuration_0, bool_0) * 1.5 / 2.0;
     }
 
-    private static LeadFormulaOutput Smethod8(Class209 class209_0)
+    private static LeadFormulaOutput Smethod8(LeadFormulaInput class209_0)
     {
         double num = 0.0;
         double num2 = 0.0;
@@ -87,7 +87,7 @@ internal class Class208
         return leadFormulaOutput;
     }
 
-    private static LeadFormulaOutput Smethod9(Class209 class209_0)
+    private static LeadFormulaOutput Smethod9(LeadFormulaInput class209_0)
     {
         double num = 0.0;
         double num2 = 0.0;
@@ -124,7 +124,7 @@ internal class Class208
         return leadFormulaOutput;
     }
 
-    private static LeadFormulaOutput Smethod10(Class209 class209_0)
+    private static LeadFormulaOutput Smethod10(LeadFormulaInput class209_0)
     {
         double num = 0.0;
         double num2 = 0.0;
@@ -183,7 +183,7 @@ internal class Class208
         return leadFormulaOutput;
     }
 
-    private static LeadFormulaOutput Smethod11(Class209 class209_0)
+    private static LeadFormulaOutput Smethod11(LeadFormulaInput class209_0)
     {
         double num = 0.0;
         double num2 = 0.0;
@@ -236,7 +236,7 @@ internal class Class208
         return leadFormulaOutput;
     }
 
-    private static LeadFormulaOutput Smethod12(Class209 class209_0)
+    private static LeadFormulaOutput Smethod12(LeadFormulaInput class209_0)
     {
         double num = 0.0;
         double num2 = 0.0;
@@ -271,7 +271,7 @@ internal class Class208
         return leadFormulaOutput;
     }
 
-    private static LeadFormulaOutput Smethod13(Class209 class209_0)
+    private static LeadFormulaOutput Smethod13(LeadFormulaInput class209_0)
     {
         double num = 0.0;
         double num2 = 0.0;

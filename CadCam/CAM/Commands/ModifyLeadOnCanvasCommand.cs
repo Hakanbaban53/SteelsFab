@@ -704,7 +704,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             {
                                 wpfcamCanvas_0.ToolPath[int_2] = leadPoint_4;
                             });
-                            if (Class206.bool_3)
+                            if (LeadPartCheckState.bool_3)
                             {
                                 wpfcamCanvas_0.ToolPath[int_2] = leadPoint_5;
                                 return true;
@@ -773,7 +773,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             {
                                 wpfcamCanvas_0.ToolPath[int_2] = leadPoint_4;
                             });
-                            if (Class206.bool_3)
+                            if (LeadPartCheckState.bool_3)
                             {
                                 wpfcamCanvas_0.ToolPath[int_2] = leadPoint_5;
                                 return true;
@@ -842,7 +842,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             {
                                 wpfcamCanvas_0.ToolPath[int_2] = leadPoint_4;
                             });
-                            if (Class206.bool_3)
+                            if (LeadPartCheckState.bool_3)
                             {
                                 wpfcamCanvas_0.ToolPath[int_2] = leadPoint_5;
                                 return true;
@@ -911,7 +911,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             {
                                 wpfcamCanvas_0.ToolPath[int_2] = leadPoint_4;
                             });
-                            if (Class206.bool_3)
+                            if (LeadPartCheckState.bool_3)
                             {
                                 wpfcamCanvas_0.ToolPath[int_2] = leadPoint_5;
                                 return true;
@@ -974,7 +974,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         if (flag10)
                         {
                             _ = LeadHelper.WarnLeadIntersectsWithNestedShapes();
-                            if (Class206.bool_3)
+                            if (LeadPartCheckState.bool_3)
                             {
                                 wpfcamCanvas_0.ToolPath[int_2] = leadPoint_5;
                                 return true;
@@ -1023,7 +1023,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         wpfcamCanvas_0.ToolPath[int_2] = leadPoint_4;
                     });
-                    if (Class206.bool_3)
+                    if (LeadPartCheckState.bool_3)
                     {
                         wpfcamCanvas_0.ToolPath[int_2] = leadPoint_5;
                         return true;
@@ -1084,7 +1084,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             {
                                 wpfcamCanvas_0.ToolPath[selectedLeadPoint_1.LeadPointIndex] = selectedLeadPoint_1.OriginalLeadPoint;
                             });
-                            if (Class206.bool_3)
+                            if (LeadPartCheckState.bool_3)
                             {
                                 wpfcamCanvas_0.ToolPath[selectedLeadPoint_1.LeadPointIndex] = selectedLeadPoint_1.LeadPoint;
                                 return true;
@@ -1169,7 +1169,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             wpfcamCanvas_0.ToolPath[selectedLeadPoint_1.LeadPointIndex] = selectedLeadPoint_1.OriginalLeadPoint;
                         });
-                        if (Class206.bool_3)
+                        if (LeadPartCheckState.bool_3)
                         {
                             wpfcamCanvas_0.ToolPath[selectedLeadPoint_1.LeadPointIndex] = selectedLeadPoint_1.LeadPoint;
                             return true;
@@ -1226,7 +1226,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             wpfcamCanvas_0.ToolPath[selectedLeadPoint_1.LeadPointIndex] = selectedLeadPoint_1.OriginalLeadPoint;
                         });
-                        if (Class206.bool_3)
+                        if (LeadPartCheckState.bool_3)
                         {
                             wpfcamCanvas_0.ToolPath[selectedLeadPoint_1.LeadPointIndex] = selectedLeadPoint_1.LeadPoint;
                             return true;
@@ -1284,7 +1284,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             wpfcamCanvas_0.ToolPath[selectedLeadPoint_1.LeadPointIndex] = selectedLeadPoint_1.OriginalLeadPoint;
                         });
-                        if (Class206.bool_3)
+                        if (LeadPartCheckState.bool_3)
                         {
                             wpfcamCanvas_0.ToolPath[selectedLeadPoint_1.LeadPointIndex] = selectedLeadPoint_1.LeadPoint;
                             return true;
@@ -1339,7 +1339,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (flag12)
                     {
                         _ = LeadHelper.WarnLeadIntersectsWithNestedShapes();
-                        if (Class206.bool_3)
+                        if (LeadPartCheckState.bool_3)
                         {
                             wpfcamCanvas_0.ToolPath[selectedLeadPoint_1.LeadPointIndex] = selectedLeadPoint_1.LeadPoint;
                             return true;
@@ -1389,7 +1389,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             wpfcamCanvas_0.ToolPath[selectedLeadPoint_1.LeadPointIndex] = selectedLeadPoint_1.OriginalLeadPoint;
                         });
-                        if (Class206.bool_3)
+                        if (LeadPartCheckState.bool_3)
                         {
                             wpfcamCanvas_0.ToolPath[selectedLeadPoint_1.LeadPointIndex] = selectedLeadPoint_1.LeadPoint;
                             return true;
@@ -1419,7 +1419,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     wpfcamCanvas_0.ToolPath[selectedLeadPoint_1.LeadPointIndex] = selectedLeadPoint_1.OriginalLeadPoint;
                 });
-                if (Class206.bool_3)
+                if (LeadPartCheckState.bool_3)
                 {
                     wpfcamCanvas_0.ToolPath[selectedLeadPoint_1.LeadPointIndex] = selectedLeadPoint_1.LeadPoint;
                     return true;
@@ -1916,7 +1916,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (LeadHelper.Smethod108(leadPoint_4))
             {
                 configuration_0 ??= Configuration.GetConfiguration();
-                LeadHelper.Smethod110(leadPoint_4, Class208.Smethod1(configuration_0, leadPoint_4.IsOuterLead), configuration_0.IsLaserMachine);
+                LeadHelper.Smethod110(leadPoint_4, LeadFormulas.Smethod1(configuration_0, leadPoint_4.IsOuterLead), configuration_0.IsLaserMachine);
             }
         }
 

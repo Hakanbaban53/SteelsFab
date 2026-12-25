@@ -113,7 +113,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     if (bool_3 && num == count - 1 && bool1 && func4 != null)
                     {
                         _ = func4();
-                        if (Class206.bool_3)
+                        if (LeadPartCheckState.bool_3)
                         {
                             num = -1;
                             bool0 = false;
@@ -889,7 +889,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     if (bool_3 && int_0 == count - 1 && bool1 && func4 != null)
                     {
                         _ = func4();
-                        if (Class206.bool_3)
+                        if (LeadPartCheckState.bool_3)
                         {
                             int_0 = -1;
                             bool0 = false;
@@ -1886,7 +1886,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (LeadHelper.Smethod108(leadPoint_1))
             {
                 Configuration configuration = Configuration.GetConfiguration();
-                LeadHelper.Smethod110(leadPoint_1, Class208.Smethod1(configuration, leadPoint_1.IsOuterLead), configuration.IsLaserMachine);
+                LeadHelper.Smethod110(leadPoint_1, LeadFormulas.Smethod1(configuration, leadPoint_1.IsOuterLead), configuration.IsLaserMachine);
             }
         }
 

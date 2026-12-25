@@ -5,7 +5,7 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.Shared.Graphics.Geometry
 {
     [Description("Expand to see X and Y value for point.")]
-    [TypeConverter(typeof(Class2123))]
+    [TypeConverter(typeof(PointFConverter))]
     [ProtoContract]
     internal struct PointF : IEquatable<PointF>
     {

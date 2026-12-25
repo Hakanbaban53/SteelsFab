@@ -7,7 +7,6 @@ using SteelsFab.CadCam.Shared.UndoRedo;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAM.Lead;
@@ -20,69 +19,6 @@ namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class PartialBevelEdgeCommand : BaseCommand
     {
-        private class Class1016(double double_6)
-        {
-            [field: CompilerGenerated]
-            [LocalizedDisplayName("Top_Bevel_Angle")]
-            [LocCategory("Top Bevel")]
-            public double Double_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            } = double_6;
-
-            [field: CompilerGenerated]
-            [LocCategory("Top Bevel")]
-            [LocalizedDisplayName("Top_Bevel_Height")]
-            public double Double_1
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            [field: CompilerGenerated]
-            [LocalizedDisplayName("Bottom_Bevel_Angle")]
-            [LocCategory("Bottom Bevel")]
-            public double Double_2
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            [field: CompilerGenerated]
-            [LocCategory("Bottom Bevel")]
-            [LocalizedDisplayName("Bottom_Bevel_Height")]
-            public double Double_3
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            [field: CompilerGenerated]
-            [LocCategory("Side Bevel")]
-            [LocalizedDisplayName("Side_Height")]
-            public double Double_4
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            [field: CompilerGenerated]
-            [TypeConverter(typeof(Class775))]
-            [LocalizedDisplayName("Bevel_Mode")]
-            public BevelMode BevelMode_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-        }
-
         private int int_0;
 
         private int int_1;

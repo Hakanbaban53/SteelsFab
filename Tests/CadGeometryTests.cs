@@ -1433,7 +1433,7 @@ namespace SteelsFab.Tests
                 ToolPath path = canvas.ToolPath;
                 int count = path.Count;
 
-                Assert.Same(path, Class1542.Smethod15(part, canvas, contour, new UnitPoint(1, 0), path));
+                Assert.Same(path, CommonCutLeadHelper.Smethod15(part, canvas, contour, new UnitPoint(1, 0), path));
                 Assert.Equal(count, path.Count);
                 return true;
             }, CancellationToken.None).ConfigureAwait(true);
@@ -1485,7 +1485,7 @@ namespace SteelsFab.Tests
         [Fact]
         public void BevelModeConverterHandlesUnnamedValues()
         {
-            Class775 converter = new(typeof(BevelMode));
+            DescriptionEnumConverter converter = new(typeof(BevelMode));
             Assert.Equal("99", converter.ConvertTo(null, CultureInfo.InvariantCulture, (BevelMode)99, typeof(string)));
             Assert.Equal(string.Empty, converter.ConvertTo(null, CultureInfo.InvariantCulture, null, typeof(string)));
         }

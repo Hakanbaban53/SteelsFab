@@ -18,10 +18,10 @@ namespace SteelsFab.CadCam.CAM.Bevel
 {
     internal static class Preview3DBevelHelper
     {
-        private class Class1308
+        private class BevelPreviewData
         {
             [field: CompilerGenerated]
-            public Class1309 Class1309_0
+            public PreviewContour Class1309_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -29,24 +29,24 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
 
             [field: CompilerGenerated]
-            public List<Class1309> List_0
+            public List<PreviewContour> List_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
                 set;
             }
 
-            public Class1308()
+            public BevelPreviewData()
             {
-                Class1309_0 = new Class1309();
+                Class1309_0 = new PreviewContour();
                 List_0 = [];
             }
         }
 
-        private class Class1309
+        private class PreviewContour
         {
             [field: CompilerGenerated]
-            public List<Class1310> List_0
+            public List<PreviewEdge> List_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -54,7 +54,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
 
             [field: CompilerGenerated]
-            public List<Class1310> List_1
+            public List<PreviewEdge> List_1
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -62,14 +62,14 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
 
             [field: CompilerGenerated]
-            public List<Class1310> List_2
+            public List<PreviewEdge> List_2
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
                 set;
             }
 
-            public Class1309()
+            public PreviewContour()
             {
                 List_1 = [];
                 List_0 = [];
@@ -77,7 +77,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
         }
 
-        private class Class1310
+        private class PreviewEdge
         {
             [field: CompilerGenerated]
             public string? String_0
@@ -111,14 +111,14 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 set;
             }
 
-            public Class1310()
+            public PreviewEdge()
             {
                 Points = [];
                 EShape_0 = CommonEnums.EShape.Point;
             }
         }
 
-        private class Class1311
+        private class BevelFaceShapes
         {
             [field: CompilerGenerated]
             public CloseShapeTool? CloseShapeTool_0
@@ -136,16 +136,16 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 set;
             }
 
-            public Class1311()
+            public BevelFaceShapes()
             {
                 List_0 = [];
             }
         }
 
-        private class Class1312
+        private class ExtrusionContours
         {
             [field: CompilerGenerated]
-            public List<Class1313> List_0
+            public List<ExtrusionPoint> List_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -153,21 +153,21 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
 
             [field: CompilerGenerated]
-            public List<List<Class1313>> List_1
+            public List<List<ExtrusionPoint>> List_1
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
                 set;
             }
 
-            public Class1312()
+            public ExtrusionContours()
             {
                 List_0 = [];
                 List_1 = [];
             }
         }
 
-        private class Class1313
+        private class ExtrusionPoint
         {
             [field: CompilerGenerated]
             public Point Point_0
@@ -194,7 +194,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
 
             [field: CompilerGenerated]
-            public required Class1314 Class1314_0
+            public required ExtrusionHeights Class1314_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -202,7 +202,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
         }
 
-        private class Class1314
+        private class ExtrusionHeights
         {
             [field: CompilerGenerated]
             public double Double_0
@@ -255,7 +255,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
 
         private static CAMShapeTool? camshapeTool_0;
 
-        private static Class1308? class1308_0;
+        private static BevelPreviewData? class1308_0;
 
         private static IReadOnlyList<string>? list_0;
 
@@ -268,7 +268,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
         public static bool ValidAdjacentEdges { get; private set; } = true;
 
         [field: CompilerGenerated]
-        private static Class1311? MSideBevelCamShape
+        private static BevelFaceShapes? MSideBevelCamShape
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -276,7 +276,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
         }
 
         [field: CompilerGenerated]
-        private static Class1311? MTopBevelCamShape
+        private static BevelFaceShapes? MTopBevelCamShape
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -284,7 +284,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
         }
 
         [field: CompilerGenerated]
-        private static Class1311? MBottomBevelCamShape
+        private static BevelFaceShapes? MBottomBevelCamShape
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -353,9 +353,9 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 }
                 ShapeHelper.ConvertCurveToArc(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects, bool0: true);
             }
-            MSideBevelCamShape = new Class1311();
-            MTopBevelCamShape = new Class1311();
-            MBottomBevelCamShape = new Class1311();
+            MSideBevelCamShape = new BevelFaceShapes();
+            MTopBevelCamShape = new BevelFaceShapes();
+            MBottomBevelCamShape = new BevelFaceShapes();
             try
             {
                 int int_ = 0;
@@ -397,7 +397,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     topShape.CAMShapeParam.ClosedShapeInnerObjects = [.. topContours.Skip(1)];
                 }
 
-                Class1308 preview = new();
+                BevelPreviewData preview = new();
                 if (!CollectBevelPoints(preview, sideOuter, topOuter, bottomOuter))
                 {
                     return null;
@@ -423,7 +423,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
         }
 
-        private static BevelFaceContours ReadBevelFace(Class1309 contour)
+        private static BevelFaceContours ReadBevelFace(PreviewContour contour)
         {
             return new(ReadBevelPoints(contour.List_1), ReadBevelPoints(contour.List_0));
         }
@@ -597,9 +597,9 @@ namespace SteelsFab.CadCam.CAM.Bevel
 
         private static void Smethod4(CAMShapeTool camshapeTool_1, IBevel? ibevel_0, int int_0)
         {
-            MSideBevelCamShape = new Class1311();
-            MTopBevelCamShape = new Class1311();
-            MBottomBevelCamShape = new Class1311();
+            MSideBevelCamShape = new BevelFaceShapes();
+            MTopBevelCamShape = new BevelFaceShapes();
+            MBottomBevelCamShape = new BevelFaceShapes();
             Smethod5(camshapeTool_1.CAMShapeParam.RequireClosedShapeOuterLayer(), int_0);
             for (int i = 0; i < camshapeTool_1.CAMShapeParam.ClosedShapeInnerObjects.Count; i++)
             {
@@ -614,7 +614,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 MTopBevelCamShape.CloseShapeTool_0 is { } topOuter &&
                 MBottomBevelCamShape.CloseShapeTool_0 is { } bottomOuter)
             {
-                Class1308 preview = new();
+                BevelPreviewData preview = new();
                 class1308_0 = preview;
                 if (CollectBevelPoints(preview, sideOuter, topOuter, bottomOuter))
                 {
@@ -691,12 +691,12 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return idrawObject_0.ShapeParam.Bevel == null || idrawObject_0.ShapeParam.Bevel.AppliedOn != 0;
         }
 
-        private static bool CollectBevelPoints(Class1308 preview,
+        private static bool CollectBevelPoints(BevelPreviewData preview,
             CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, CloseShapeTool closeShapeTool_2)
         {
             bool bool_ = false;
             bool bool_2 = false;
-            Class1309 @class = new();
+            PreviewContour @class = new();
             List<IDrawObject> list = [];
             List<IDrawObject> list2 = [];
             Smethod31(ref closeShapeTool_0, ref closeShapeTool_1, ref closeShapeTool_2);
@@ -705,7 +705,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 IDrawObject drawObject = closeShapeTool_0.CloseShapeParam.DrawingObjects[i];
                 if (drawObject != null)
                 {
-                    Class1310 class2 = new()
+                    PreviewEdge class2 = new()
                     {
                         String_0 = drawObject.Id
                     };
@@ -760,9 +760,9 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return false;
         }
 
-        private static Class1310 Smethod8(CloseShapeTool closeShapeTool_0, IDrawObject idrawObject_0, List<Class1310> list_1, List<Class1310> list_2, List<IDrawObject> list_3, ref bool bool_4)
+        private static PreviewEdge Smethod8(CloseShapeTool closeShapeTool_0, IDrawObject idrawObject_0, List<PreviewEdge> list_1, List<PreviewEdge> list_2, List<IDrawObject> list_3, ref bool bool_4)
         {
-            Class1310 @class = new();
+            PreviewEdge @class = new();
             IDrawObject? drawObject = closeShapeTool_0.CloseShapeParam.DrawingObjects.FirstOrDefault(drawObject2 => drawObject2.Id == idrawObject_0.Id);
             if (!bool_4)
             {
@@ -794,7 +794,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             else
             {
                 @class.String_0 = idrawObject_0.Id;
-                Class1310? class2 = list_2.LastOrDefault();
+                PreviewEdge? class2 = list_2.LastOrDefault();
                 if (class2 != null && class2.Points != null && class2.Points.Count > 0)
                 {
                     UnitPoint item = class2.Points.Last();
@@ -808,7 +808,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return @class;
         }
 
-        private static void Smethod9(List<IDrawObject> list_1, List<Class1310> list_2, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<Class1310> list_3, List<Class1310> list_4)
+        private static void Smethod9(List<IDrawObject> list_1, List<PreviewEdge> list_2, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<PreviewEdge> list_3, List<PreviewEdge> list_4)
         {
             for (int i = 0; i < list_1.Count; i++)
             {
@@ -840,18 +840,18 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 if (int_2 != -1)
                 {
                     List<UnitPoint> list = Smethod27(drawObject);
-                    Class1310 @class = new()
+                    PreviewEdge @class = new()
                     {
                         String_0 = drawObject.Id,
                         Points = list,
                         EShape_0 = drawObject.ObjectType
                     };
-                    Class1310 item = @class;
+                    PreviewEdge item = @class;
                     list_2.Insert(num, item);
                     UnitPoint item2 = list_3[int_].Points.Last();
                     UnitPoint item3 = list_4[int_2].Points.Last();
-                    Class1310 class2 = new();
-                    Class1310 class3 = new();
+                    PreviewEdge class2 = new();
+                    PreviewEdge class3 = new();
                     for (int num2 = 0; num2 < list.Count; num2++)
                     {
                         class2.Points.Add(item2);
@@ -870,7 +870,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
         }
 
-        private static IReadOnlyList<PointsData> ReadBevelPoints(IReadOnlyList<Class1310> edges)
+        private static IReadOnlyList<PointsData> ReadBevelPoints(IReadOnlyList<PreviewEdge> edges)
         {
             return [.. edges.Select(edge => new PointsData(edge.EShape_0, [.. edge.Points]))];
         }
@@ -2575,9 +2575,9 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
         }
 
-        private static Class1310 Smethod24(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
+        private static PreviewEdge Smethod24(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
         {
-            Class1310 @class = new();
+            PreviewEdge @class = new();
             if (idrawObject_0.ObjectType == CommonEnums.EShape.Curve &&
                 idrawObject_1 is LineTool { ObjectType: CommonEnums.EShape.Line } line)
             {
@@ -2665,19 +2665,19 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return pointCollection;
         }
 
-        private static Class1314 Smethod29(IBevel? ibevel_0, Class1314? class1314_0)
+        private static ExtrusionHeights Smethod29(IBevel? ibevel_0, ExtrusionHeights? class1314_0)
         {
             if (ibevel_0 == null)
             {
                 if (class1314_0 == null)
                 {
-                    Class1314 @class = new()
+                    ExtrusionHeights @class = new()
                     {
                         Double_1 = double_1
                     };
                     return @class;
                 }
-                Class1314 class2 = new()
+                ExtrusionHeights class2 = new()
                 {
                     Double_4 = class1314_0.Double_4,
                     Double_2 = class1314_0.Double_2,
@@ -2687,7 +2687,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 };
                 return class2;
             }
-            Class1314 class3 = new()
+            ExtrusionHeights class3 = new()
             {
                 Double_4 = ibevel_0.BottomAngle,
                 Double_2 = ibevel_0.BottomHeight,
@@ -2700,7 +2700,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
 
         private static void Smethod30(CloseShapeTool? closeShapeTool_0, BevelCuttingType bevelCuttingType_0)
         {
-            Class1311? preview = bevelCuttingType_0 switch
+            BevelFaceShapes? preview = bevelCuttingType_0 switch
             {
                 BevelCuttingType.Side => MSideBevelCamShape,
                 BevelCuttingType.Top => MTopBevelCamShape,
@@ -2783,14 +2783,14 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return IsTopBevelProper && IsBottomBevelProper;
         }
 
-        private static bool Smethod33(CAMShapeTool camshapeTool_1, Class1311? class1311_3, IBevel? ibevel_0, BevelCuttingType bevelCuttingType_0)
+        private static bool Smethod33(CAMShapeTool camshapeTool_1, BevelFaceShapes? class1311_3, IBevel? ibevel_0, BevelCuttingType bevelCuttingType_0)
         {
             return class1311_3 != null && MSideBevelCamShape is { } side
                 && BevelOffset.ValidateBevelOffset(MCurrentCanvas, camshapeTool_1, bevelCuttingType_0, bool3: false)
                 && Smethod34(class1311_3) && Smethod40(side, class1311_3, bevelCuttingType_0, ibevel_0);
         }
 
-        private static bool Smethod34(Class1311 class1311_3)
+        private static bool Smethod34(BevelFaceShapes class1311_3)
         {
             if (class1311_3.CloseShapeTool_0 is not { } outer)
             {
@@ -2851,7 +2851,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return idrawObject_0 != null && idrawObject_1 != null && idrawObject_0.ObjectType == idrawObject_1.ObjectType;
         }
 
-        private static bool Smethod40(Class1311 class1311_3, Class1311 class1311_4, BevelCuttingType bevelCuttingType_0, IBevel? ibevel_0)
+        private static bool Smethod40(BevelFaceShapes class1311_3, BevelFaceShapes class1311_4, BevelCuttingType bevelCuttingType_0, IBevel? ibevel_0)
         {
             try
             {
@@ -3079,53 +3079,53 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 return null;
             }
 
-            Class1312 contours = Smethod53();
+            ExtrusionContours contours = Smethod53();
             return () => Smethod56(contours, out _, out _);
         }
 
-        private static Class1312 Smethod53()
+        private static ExtrusionContours Smethod53()
         {
-            Class1312 @class = new();
+            ExtrusionContours @class = new();
             if (class1308_0 == null)
             {
                 return @class;
             }
-            Class1308 class2 = class1308_0;
+            BevelPreviewData class2 = class1308_0;
             @class.List_0 = Smethod54(class2.Class1309_0);
             for (int i = 0; i < class2.List_0.Count; i++)
             {
-                Class1309 class1309_ = class2.List_0[i];
-                List<Class1313> item = Smethod54(class1309_);
+                PreviewContour class1309_ = class2.List_0[i];
+                List<ExtrusionPoint> item = Smethod54(class1309_);
                 @class.List_1.Add(item);
             }
             class1308_0 = null;
             return @class;
         }
 
-        private static List<Class1313> Smethod54(Class1309 class1309_0)
+        private static List<ExtrusionPoint> Smethod54(PreviewContour class1309_0)
         {
-            List<Class1313> list = [];
+            List<ExtrusionPoint> list = [];
             int num = Smethod55(class1309_0.List_1);
             int num2 = 0;
-            Class1314? class1314_ = null;
+            ExtrusionHeights? class1314_ = null;
             while (num2 < class1309_0.List_1.Count)
             {
-                Class1310 @class = class1309_0.List_1[num];
+                PreviewEdge @class = class1309_0.List_1[num];
                 List<Point> pointCollection = Smethod28(@class.Points);
                 List<Point> pointCollection2 = Smethod28(@class.Points);
                 List<Point> pointCollection3 = Smethod28(@class.Points);
                 if (num < class1309_0.List_0.Count)
                 {
-                    Class1310 class2 = class1309_0.List_0[num];
+                    PreviewEdge class2 = class1309_0.List_0[num];
                     pointCollection2 = Smethod28(class2.Points);
                 }
                 if (num < class1309_0.List_2.Count)
                 {
-                    Class1310 class3 = class1309_0.List_2[num];
+                    PreviewEdge class3 = class1309_0.List_2[num];
                     pointCollection3 = Smethod28(class3.Points);
                 }
-                Class1314 class4 = Smethod29(@class.Bevel, class1314_);
-                Class1314 class5 = new()
+                ExtrusionHeights class4 = Smethod29(@class.Bevel, class1314_);
+                ExtrusionHeights class5 = new()
                 {
                     Double_4 = class4.Double_4,
                     Double_2 = class4.Double_2,
@@ -3138,7 +3138,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 {
                     for (int i = 0; i < pointCollection.Count; i++)
                     {
-                        list.Add(new Class1313
+                        list.Add(new ExtrusionPoint
                         {
                             Point_0 = pointCollection[i],
                             Point_2 = pointCollection3[i],
@@ -3155,7 +3155,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     {
                         for (int j = 0; j < pointCollection.Count; j++)
                         {
-                            list.Add(new Class1313
+                            list.Add(new ExtrusionPoint
                             {
                                 Point_0 = pointCollection[j],
                                 Point_2 = pointCollection[j],
@@ -3168,7 +3168,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     {
                         for (int k = 0; k < pointCollection.Count; k++)
                         {
-                            list.Add(new Class1313
+                            list.Add(new ExtrusionPoint
                             {
                                 Point_0 = pointCollection[k],
                                 Point_2 = pointCollection3[k],
@@ -3181,7 +3181,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     {
                         for (int l = 0; l < pointCollection.Count; l++)
                         {
-                            list.Add(new Class1313
+                            list.Add(new ExtrusionPoint
                             {
                                 Point_0 = pointCollection[l],
                                 Point_2 = pointCollection[l],
@@ -3201,13 +3201,13 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return list;
         }
 
-        private static int Smethod55(List<Class1310> list_1)
+        private static int Smethod55(List<PreviewEdge> list_1)
         {
             int num = list_1.FindIndex(edge => edge.Bevel != null);
             return num < 0 ? 0 : num;
         }
 
-        private static List<SceneMesh>? Smethod56(Class1312 contours, out bool topValid, out bool bottomValid)
+        private static List<SceneMesh>? Smethod56(ExtrusionContours contours, out bool topValid, out bool bottomValid)
         {
             topValid = true;
             bottomValid = true;
@@ -3234,7 +3234,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 meshes.Add(Smethod57(contours.List_0));
             }
 
-            foreach (List<Class1313> inner in contours.List_1)
+            foreach (List<ExtrusionPoint> inner in contours.List_1)
             {
                 if (inner.Count > 1)
                 {
@@ -3244,7 +3244,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return meshes;
         }
 
-        private static SceneMesh Smethod57(List<Class1313> contour)
+        private static SceneMesh Smethod57(List<ExtrusionPoint> contour)
         {
             List<Vector3> positions = new(contour.Count * 12);
             List<int> indices = new(contour.Count * 18);
@@ -3257,9 +3257,9 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return new SceneMesh([.. positions], [], [.. indices]);
         }
 
-        private static SceneMesh? Smethod58(List<Class1313> list_1, List<List<Class1313>> list_2, bool bool_4)
+        private static SceneMesh? Smethod58(List<ExtrusionPoint> list_1, List<List<ExtrusionPoint>> list_2, bool bool_4)
         {
-            Class1313? @class = list_1.FirstOrDefault();
+            ExtrusionPoint? @class = list_1.FirstOrDefault();
             if (@class == null)
             {
                 return null;
@@ -3270,7 +3270,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             if (bool_4)
             {
                 num = @class.Class1314_0.Double_1 + @class.Class1314_0.Double_0 + @class.Class1314_0.Double_2;
-                foreach (Class1313 item in list_1)
+                foreach (ExtrusionPoint item in list_1)
                 {
                     list.Add(item.Point_1);
                 }
@@ -3278,7 +3278,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             else
             {
                 num = 0.0;
-                foreach (Class1313 item2 in list_1)
+                foreach (ExtrusionPoint item2 in list_1)
                 {
                     list.Add(item2.Point_2);
                 }
@@ -3286,10 +3286,10 @@ namespace SteelsFab.CadCam.CAM.Bevel
             List<List<Point>> list2 = [];
             if (bool_4)
             {
-                foreach (List<Class1313> item3 in list_2)
+                foreach (List<ExtrusionPoint> item3 in list_2)
                 {
                     List<Point> list3 = [];
-                    foreach (Class1313 item4 in item3)
+                    foreach (ExtrusionPoint item4 in item3)
                     {
                         list3.Add(item4.Point_1);
                     }
@@ -3298,10 +3298,10 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
             else
             {
-                foreach (List<Class1313> item5 in list_2)
+                foreach (List<ExtrusionPoint> item5 in list_2)
                 {
                     List<Point> list4 = [];
-                    foreach (Class1313 item6 in item5)
+                    foreach (ExtrusionPoint item6 in item5)
                     {
                         list4.Add(item6.Point_2);
                     }
@@ -3312,7 +3312,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return Surface3DHelper.CreateSurface(list, list2, num);
         }
 
-        private static void Smethod59(Class1313 class1313_0, Class1313 class1313_1, List<Vector3> positions, List<int> indices)
+        private static void Smethod59(ExtrusionPoint class1313_0, ExtrusionPoint class1313_1, List<Vector3> positions, List<int> indices)
         {
             Vector3 point3D_ = ToVertex(class1313_0.Point_2.X, class1313_0.Point_2.Y, 0.0);
             Vector3 point3D_2 = ToVertex(class1313_1.Point_2.X, class1313_1.Point_2.Y, 0.0);

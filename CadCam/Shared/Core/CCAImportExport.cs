@@ -10,7 +10,7 @@ using SteelsFab.Data.Storage;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    internal class CCAImportExport : IInterface0
+    internal class CCAImportExport : IDrawingFileFormat
     {
         [field: CompilerGenerated]
         public CancellationToken CancellationToken_0

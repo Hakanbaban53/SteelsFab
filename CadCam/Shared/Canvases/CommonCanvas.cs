@@ -2182,7 +2182,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 _ = Common.ShowMessage("FILE_NOT_FOUND", "IMAGE", MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 return;
             }
-            Size size = Class1276.GetCadImageSize(string4);
+            Size size = ImageFileHelper.GetCadImageSize(string4);
             SelectionRectangle imagePlacement = new(new UnitPoint(0.0, 0.0))
             {
                 EndPoint = MousePoint + new UnitPoint(size.Width, size.Height)
@@ -2190,7 +2190,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
             SelectionRectangle = imagePlacement;
             if (File.Exists(string4))
             {
-                if (Class1276.Smethod1(string4) && this is CadCanvas cadCanvas)
+                if (ImageFileHelper.Smethod1(string4) && this is CadCanvas cadCanvas)
                 {
                     cadCanvas.AddCadImage(string4, imagePlacement.Selection());
                 }

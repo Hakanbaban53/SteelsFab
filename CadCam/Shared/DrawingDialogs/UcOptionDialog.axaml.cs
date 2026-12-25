@@ -48,7 +48,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
     {
         public delegate void CloseWindowDelegate();
 
-        private class Class2439 : INotifyPropertyChanged
+        private class PartInfoItem : INotifyPropertyChanged
         {
             [field: CompilerGenerated]
             public IDrawObject? Part
@@ -106,7 +106,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 }
             }
 
-            public Class2439()
+            public PartInfoItem()
             {
                 ExtraInfo = new ExtraInfo();
             }
@@ -289,7 +289,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         }
 
         [field: CompilerGenerated]
-        private List<Class2439>? MPartInfosList
+        private List<PartInfoItem>? MPartInfosList
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -2248,12 +2248,12 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             {
                 if (item is SinglePartInfo singlePartInfo)
                 {
-                    Class2439 @class = new()
+                    PartInfoItem @class = new()
                     {
                         Part = singlePartInfo.Part,
                         Title = singlePartInfo.Title
                     };
-                    Class2439 class2 = @class;
+                    PartInfoItem class2 = @class;
                     if (singlePartInfo.ExtraInfo != null)
                     {
                         class2.ExtraInfo.Note = singlePartInfo.ExtraInfo.Note;
@@ -2283,7 +2283,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 {
                     continue;
                 }
-                Class2439? @class = MPartInfosList.FirstOrDefault(class2439_0 => class2439_0.Part == singlePartInfo_0.Part);
+                PartInfoItem? @class = MPartInfosList.FirstOrDefault(class2439_0 => class2439_0.Part == singlePartInfo_0.Part);
                 if (@class == null)
                 {
                     continue;

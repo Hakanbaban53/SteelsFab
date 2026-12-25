@@ -23,7 +23,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 {
     internal class MoveCommand : BaseCommand
     {
-        private class Class2078
+        private class MoveInput
         {
             private UnitPoint unitPoint_0;
 
@@ -68,11 +68,11 @@ namespace SteelsFab.CadCam.Shared.Commands
                 get => double_1; set => double_1 = value.RoundToThreePrecision();
             }
 
-            public Class2078()
+            public MoveInput()
             {
             }
 
-            public Class2078(UnitPoint unitPoint_1, double double_2, double double_3)
+            public MoveInput(UnitPoint unitPoint_1, double double_2, double double_3)
             {
                 unitPoint_0 = unitPoint_1;
                 double_0 = double_2;
@@ -583,8 +583,8 @@ namespace SteelsFab.CadCam.Shared.Commands
             double double_ = LineHelper.LineAngle(originPoint, unitPoint_9);
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(CurrentCanvas.MCommandHelper.LstOriginals);
             originPoint = new UnitPoint(boundingRectangle.Left, boundingRectangle.Top);
-            Class2078 gparam_ = new(originPoint, num, double_);
-            Class2078? dialogInputV = DialogHelper.GetDialogInputV2(gparam_);
+            MoveInput gparam_ = new(originPoint, num, double_);
+            MoveInput? dialogInputV = DialogHelper.GetDialogInputV2(gparam_);
             if (dialogInputV == null)
             {
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);

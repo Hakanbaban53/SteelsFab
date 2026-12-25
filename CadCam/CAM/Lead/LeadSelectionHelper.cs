@@ -108,7 +108,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return null;
         }
 
-        internal static ShapeFinder.Class2133? GetSelectedContour(SelectedLeadPoint? selection, UnitPoint point)
+        internal static ShapeFinder.ShapeHit? GetSelectedContour(SelectedLeadPoint? selection, UnitPoint point)
         {
             if (selection?.LeadPoint is not { OriginalDrawObject: CloseShapeTool contour, CamShape: { } part } lead)
             {
@@ -136,7 +136,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 sideContour = lastCut.OriginalSideCloseShape;
             }
 
-            return new ShapeFinder.Class2133(geometry, point, part, 0, !contour.IsOuterShape, type, sideContour);
+            return new ShapeFinder.ShapeHit(geometry, point, part, 0, !contour.IsOuterShape, type, sideContour);
         }
 
         public static SelectedLeadPoint? ConvertLeadPointToSelectedLeadPoint(SelectedLeadPoint? selectedLeadPoint0, LeadPoint leadPoint0, ToolPath toolPath0, CamCanvas wpfcamCanvas0)

@@ -361,7 +361,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             }
             List<UsedPortionTool> list = [.. from usedPortionTool_0 in wpfcamCanvas_0.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()
                                           select (UsedPortionTool)usedPortionTool_0.Clone()];
-            List<RemnantHelper.Class2260>? list_0 = RemnantHelper.Smethod19(wpfcamCanvas_0.CanvasRect, [.. wpfcamCanvas_0.GetCamShapes()], wpfcamCanvas_0.RemnantShapes, list);
+            List<RemnantHelper.RemnantCandidate>? list_0 = RemnantHelper.Smethod19(wpfcamCanvas_0.CanvasRect, [.. wpfcamCanvas_0.GetCamShapes()], wpfcamCanvas_0.RemnantShapes, list);
             if (list_0 != null && list_0.Count != 0)
             {
                 List<IDrawObject> list_1 = [.. wpfcamCanvas_0.GetCamShapes().SelectMany(camshapeTool_0 => camshapeTool_0.GetDrawingObjects())];
@@ -369,8 +369,8 @@ namespace SteelsFab.CadCam.CAM.Sheets
                 List<StockUsedSheetInfo> list3 = [];
                 for (int num = 0; num < list_0.Count; num++)
                 {
-                    RemnantHelper.Class2260 @class = list_0[num];
-                    List<RemnantHelper.Class2260>? list4 = Smethod8(@class, list_0);
+                    RemnantHelper.RemnantCandidate @class = list_0[num];
+                    List<RemnantHelper.RemnantCandidate>? list4 = Smethod8(@class, list_0);
                     List<CloseShapeTool> list_2 = @class.List_0;
                     CloseShapeTool closeShapeTool_ = @class.CloseShapeTool_0;
                     if (list_2 == null || closeShapeTool_ == null)
@@ -514,13 +514,13 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return null;
         }
 
-        private static List<RemnantHelper.Class2260>? Smethod8(RemnantHelper.Class2260 class2260_0, List<RemnantHelper.Class2260> list_0)
+        private static List<RemnantHelper.RemnantCandidate>? Smethod8(RemnantHelper.RemnantCandidate class2260_0, List<RemnantHelper.RemnantCandidate> list_0)
         {
             if (class2260_0 != null && list_0 != null && list_0.Count != 0 && list_0.Count != 1)
             {
-                List<RemnantHelper.Class2260> list = [];
+                List<RemnantHelper.RemnantCandidate> list = [];
                 {
-                    foreach (RemnantHelper.Class2260 item in list_0)
+                    foreach (RemnantHelper.RemnantCandidate item in list_0)
                     {
                         if (item != class2260_0)
                         {

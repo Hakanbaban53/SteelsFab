@@ -4,7 +4,7 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Threading;
 
-internal class Class2123 : ExpandableObjectConverter
+internal class PointFConverter : ExpandableObjectConverter
 {
     public override bool CanConvertTo(ITypeDescriptorContext? context, Type? destinationType)
     {

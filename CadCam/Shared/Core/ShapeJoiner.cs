@@ -3,7 +3,7 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Collections.Generic;
 using System.Linq;
 
-internal class Class822
+internal class ShapeJoiner
 {
     internal static List<JoinTool>? Join(List<IDrawObject> list_0)
     {

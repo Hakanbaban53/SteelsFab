@@ -15,10 +15,10 @@ namespace SteelsFab.CadCam.CAM.Lead
 {
     internal static class LeadStrategyHelper
     {
-        private class Class282
+        private class LeadEdgePair
         {
             [field: CompilerGenerated]
-            public required Class283 Class283_0
+            public required LeadEdge Class283_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -26,7 +26,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
 
             [field: CompilerGenerated]
-            public required Class283 Class283_1
+            public required LeadEdge Class283_1
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -34,7 +34,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private class Class283
+        private class LeadEdge
         {
             [CompilerGenerated]
             private UnitPoint unitPoint_0;
@@ -65,7 +65,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static Class282? class282_0;
+        private static LeadEdgePair? class282_0;
 
         [field: CompilerGenerated]
         private static LeadPoint? MOldLeadPoint
@@ -317,7 +317,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         if (bool_4 && bool0 && num4 == count - 1 && func27 != null)
                         {
                             _ = func27();
-                            if (Class206.bool_3)
+                            if (LeadPartCheckState.bool_3)
                             {
                                 num4 = -1;
                                 bool0 = false;
@@ -560,7 +560,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return false;
             }
             Configuration configuration = Configuration.GetConfiguration();
-            double num13 = Class208.Smethod1(configuration, !bool_0);
+            double num13 = LeadFormulas.Smethod1(configuration, !bool_0);
             CommonEnums.EShape eShape_ = ShapeHelper.Smethod97(list_);
             _ = ShapeHelper.Smethod98(eShape_, list_);
             bool flag13 = false;
@@ -923,7 +923,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     if (!flag3 && func != null)
                                     {
                                         _ = func();
-                                        if (Class206.bool_3)
+                                        if (LeadPartCheckState.bool_3)
                                         {
                                             flag3 = true;
                                         }
@@ -1024,7 +1024,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     if (!flag3 && func != null)
                                     {
                                         _ = func();
-                                        if (Class206.bool_3)
+                                        if (LeadPartCheckState.bool_3)
                                         {
                                             flag3 = true;
                                         }
@@ -1246,7 +1246,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 if (!flag3 && func != null)
                                 {
                                     _ = func();
-                                    if (Class206.bool_3)
+                                    if (LeadPartCheckState.bool_3)
                                     {
                                         flag3 = true;
                                     }
@@ -1409,7 +1409,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 if (!flag3 && func != null)
                                 {
                                     _ = func();
-                                    if (Class206.bool_3)
+                                    if (LeadPartCheckState.bool_3)
                                     {
                                         flag3 = true;
                                     }
@@ -1484,7 +1484,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 if (!flag3 && func != null)
                                 {
                                     _ = func();
-                                    if (Class206.bool_3)
+                                    if (LeadPartCheckState.bool_3)
                                     {
                                         flag3 = true;
                                     }
@@ -1611,7 +1611,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     if (!flag3 && func != null)
                                     {
                                         _ = func();
-                                        if (Class206.bool_3)
+                                        if (LeadPartCheckState.bool_3)
                                         {
                                             flag3 = true;
                                         }
@@ -1970,7 +1970,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return false;
             }
             Configuration configuration = Configuration.GetConfiguration();
-            double num13 = Class208.Smethod1(configuration, !bool_0);
+            double num13 = LeadFormulas.Smethod1(configuration, !bool_0);
             CommonEnums.EShape eShape_ = ShapeHelper.Smethod97(list_);
             _ = ShapeHelper.Smethod98(eShape_, list_);
             bool flag13 = false;
@@ -2327,7 +2327,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     if (!flag3 && func != null)
                                     {
                                         _ = func();
-                                        if (Class206.bool_3)
+                                        if (LeadPartCheckState.bool_3)
                                         {
                                             flag3 = true;
                                         }
@@ -2449,7 +2449,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     if (!flag3 && func != null)
                                     {
                                         _ = func();
-                                        if (Class206.bool_3)
+                                        if (LeadPartCheckState.bool_3)
                                         {
                                             flag3 = true;
                                         }
@@ -2671,7 +2671,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 if (!flag3 && func != null)
                                 {
                                     _ = func();
-                                    if (Class206.bool_3)
+                                    if (LeadPartCheckState.bool_3)
                                     {
                                         flag3 = true;
                                     }
@@ -2834,7 +2834,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 if (!flag3 && func != null)
                                 {
                                     _ = func();
-                                    if (Class206.bool_3)
+                                    if (LeadPartCheckState.bool_3)
                                     {
                                         flag3 = true;
                                     }
@@ -2909,7 +2909,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 if (!flag3 && func != null)
                                 {
                                     _ = func();
-                                    if (Class206.bool_3)
+                                    if (LeadPartCheckState.bool_3)
                                     {
                                         flag3 = true;
                                     }
@@ -3036,7 +3036,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     if (!flag3 && func != null)
                                     {
                                         _ = func();
-                                        if (Class206.bool_3)
+                                        if (LeadPartCheckState.bool_3)
                                         {
                                             flag3 = true;
                                         }
@@ -3372,7 +3372,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             Configuration configuration = optionalConfiguration ?? throw new InvalidOperationException();
             Configuration activeConfiguration = configuration;
-            double num3 = Class208.Smethod1(configuration, !bool0);
+            double num3 = LeadFormulas.Smethod1(configuration, !bool0);
             CommonEnums.EShape eShape_ = ShapeHelper.Smethod97(list3);
             _ = ShapeHelper.Smethod98(eShape_, list3);
             bool flag11 = false;
@@ -3739,7 +3739,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     if (!flag4 && func != null)
                                     {
                                         _ = func();
-                                        if (Class206.bool_3)
+                                        if (LeadPartCheckState.bool_3)
                                         {
                                             flag4 = true;
                                         }
@@ -3859,7 +3859,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     if (!flag4 && func != null)
                                     {
                                         _ = func();
-                                        if (Class206.bool_3)
+                                        if (LeadPartCheckState.bool_3)
                                         {
                                             flag4 = true;
                                         }
@@ -4115,7 +4115,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 if (!flag4 && func != null)
                                 {
                                     _ = func();
-                                    if (Class206.bool_3)
+                                    if (LeadPartCheckState.bool_3)
                                     {
                                         flag4 = true;
                                     }
@@ -4301,7 +4301,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 if (!flag4 && func != null)
                                 {
                                     _ = func();
-                                    if (Class206.bool_3)
+                                    if (LeadPartCheckState.bool_3)
                                     {
                                         flag4 = true;
                                     }
@@ -4385,7 +4385,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 if (!flag4 && func != null)
                                 {
                                     _ = func();
-                                    if (Class206.bool_3)
+                                    if (LeadPartCheckState.bool_3)
                                     {
                                         flag4 = true;
                                     }
@@ -4519,7 +4519,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     if (!flag4 && func != null)
                                     {
                                         _ = func();
-                                        if (Class206.bool_3)
+                                        if (LeadPartCheckState.bool_3)
                                         {
                                             flag4 = true;
                                         }
@@ -5623,7 +5623,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (!flag2 && updateLeadPointInput0.WarnIntersectionAction != null)
             {
                 _ = updateLeadPointInput0.WarnIntersectionAction();
-                if (Class206.bool_3)
+                if (LeadPartCheckState.bool_3)
                 {
                     flag2 = true;
                 }
@@ -5682,7 +5682,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double num = 0.0;
             List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects);
             ShapeHelper.ConnectShapes(ref list_);
-            double num2 = Class208.Smethod1(configuration0, bool_0: true);
+            double num2 = LeadFormulas.Smethod1(configuration0, bool_0: true);
             if (leadPoint1.IsModified)
             {
                 GetLeadInOutObjectValuesFromOldLeadPoint(leadPoint1, list_, ref double_5, ref double_7, ref double_3, ref double_, ref double_6, ref double_8, ref double_4, ref double_2);
@@ -5821,7 +5821,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
                 if (!bool_3 && flag2)
                 {
-                    double num4 = Class208.Smethod1(configuration_0, bool_0: true);
+                    double num4 = LeadFormulas.Smethod1(configuration_0, bool_0: true);
                     num = (2.0 * num4) + MExtraOffsetDistance;
                     num2 = num4 + MExtraOffsetDistance;
                     if (configuration_0.IsLaserMachine)
@@ -5933,7 +5933,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
                 if (!bool_3 && flag2)
                 {
-                    double num4 = Class208.Smethod1(configuration_0, bool_0: true);
+                    double num4 = LeadFormulas.Smethod1(configuration_0, bool_0: true);
                     num = (2.0 * num4) + MExtraOffsetDistance;
                     num2 = num4 + MExtraOffsetDistance;
                     if (configuration_0.IsLaserMachine)
@@ -6051,7 +6051,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (!bool_3 && flag2)
                 {
-                    double num3 = Class208.Smethod1(configuration_0, bool_0: true);
+                    double num3 = LeadFormulas.Smethod1(configuration_0, bool_0: true);
                     num = (2.0 * num3) + MExtraOffsetDistance;
                     double_3 = curveTool_0.CurveParam.Radius;
                     double_4 = (1.5 * num3) + MExtraOffsetDistance;
@@ -6214,7 +6214,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     flag3 = true;
                 }
-                double num3 = Class208.Smethod1(configuration_0, bool_0: true);
+                double num3 = LeadFormulas.Smethod1(configuration_0, bool_0: true);
                 if (!bool_3 && flag2 && !leadPoint_1.IsModified)
                 {
                     leadInLength = (2.0 * num3) + MExtraOffsetDistance;
@@ -6379,7 +6379,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (unitPoint_0 != UnitPoint.Empty)
             {
-                double num4 = Class208.Smethod1(configuration_0, bool_0: true);
+                double num4 = LeadFormulas.Smethod1(configuration_0, bool_0: true);
                 leadPoint_1.LiloPointOnShape = unitPoint_0;
                 bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
                 bool flag3 = false;
@@ -6530,7 +6530,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool flag = false;
             leadPoint_1.IsLeadInAsArcSelected = true;
             leadPoint_1.IsLeadOutAsArcSelected = true;
-            double num3 = Class208.Smethod1(configuration_0, bool_0: true);
+            double num3 = LeadFormulas.Smethod1(configuration_0, bool_0: true);
             switch (tryLeadAt_0)
             {
                 case CommonEnums.TryLeadAt.PointAt315Angle:
@@ -6988,7 +6988,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool flag;
             leadPoint_1.IsLeadInAsArcSelected = true;
             leadPoint_1.IsLeadOutAsArcSelected = true;
-            double num = Class208.Smethod1(configuration_0, bool_0: true);
+            double num = LeadFormulas.Smethod1(configuration_0, bool_0: true);
             List<IDrawObject> drawingObjects = closeShapeTool_0.CloseShapeParam.DrawingObjects;
             if (leadPoint_1.IsModified)
             {
@@ -7156,7 +7156,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint_1.IsLeadInAsArcSelected = true;
             leadPoint_1.IsLeadOutAsArcSelected = true;
             bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
-            double num4 = Class208.Smethod1(configuration_0, bool_0: true);
+            double num4 = LeadFormulas.Smethod1(configuration_0, bool_0: true);
             if (!bool_2 && flag2)
             {
                 leadInRadius = 2.0 * num4;
@@ -7317,7 +7317,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint_1.IsLeadInAsArcSelected = true;
             leadPoint_1.IsLeadOutAsArcSelected = true;
             bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
-            double num4 = Class208.Smethod1(configuration_0, bool_0: true);
+            double num4 = LeadFormulas.Smethod1(configuration_0, bool_0: true);
             if (!bool_2 && flag2)
             {
                 leadInRadius = 2.0 * num4;
@@ -7424,7 +7424,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint_1.IsLeadInAsArcSelected = true;
             leadPoint_1.IsLeadOutAsArcSelected = true;
             bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
-            double num4 = Class208.Smethod1(configuration_0, bool_0: true);
+            double num4 = LeadFormulas.Smethod1(configuration_0, bool_0: true);
             if (!bool_2 && flag2)
             {
                 leadInRadius = 3.0 * num4;
@@ -7657,7 +7657,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     if (bool_3 && int_0 == count - 1 && func27 != null)
                     {
                         _ = func27();
-                        if (Class206.bool_3)
+                        if (LeadPartCheckState.bool_3)
                         {
                             int_0 = -1;
                             bool0 = false;
@@ -7782,7 +7782,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     if (bool_2 && num == count - 1 && func27 != null)
                     {
                         _ = func27();
-                        if (Class206.bool_3)
+                        if (LeadPartCheckState.bool_3)
                         {
                             num = -1;
                             bool0 = false;
@@ -7829,7 +7829,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double double_2 = leadPoint_1.LeadOutLength;
             leadPoint_1.IsLeadInAsArcSelected = true;
             leadPoint_1.IsLeadOutAsArcSelected = true;
-            double num3 = Class208.Smethod1(configuration_0, bool_0: false);
+            double num3 = LeadFormulas.Smethod1(configuration_0, bool_0: false);
             if (!bool_2)
             {
                 num = 3.0 * num3;
@@ -8320,7 +8320,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double double_7 = 0.0;
             leadPoint_2.IsLeadInAsArcSelected = true;
             leadPoint_2.IsLeadOutAsArcSelected = false;
-            double num = Class208.Smethod1(configuration_0, bool_0: false);
+            double num = LeadFormulas.Smethod1(configuration_0, bool_0: false);
             if (!bool_2 && !leadPoint_1.IsModified)
             {
                 double_ = 3.0 * num;
@@ -8944,7 +8944,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             _ = leadPoint_1.LeadOutLength;
             leadPoint_1.IsLeadInAsArcSelected = true;
             leadPoint_1.IsLeadOutAsArcSelected = true;
-            double num = Class208.Smethod1(configuration_0, bool_0: false);
+            double num = LeadFormulas.Smethod1(configuration_0, bool_0: false);
             double leadInRadius = 3.0 * num;
             double leadInLength = (leadInRadius * 2.0 * 3.14 / 5.0) + MExtraOffsetDistance;
             leadPoint_1.IsLeadOutAsArcSelected = false;
@@ -9540,7 +9540,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint_1.LiloPointOnShape = unitPoint_1;
                 if (Smethod38(leadPoint_1, MOldLeadPoint))
                 {
-                    num = (!bool_0) ? Class208.Smethod_0(configuration_0) : PointHelper.Distance(leadPoint_1.LiloPointOnShape, unitPoint_0);
+                    num = (!bool_0) ? LeadFormulas.Smethod_0(configuration_0) : PointHelper.Distance(leadPoint_1.LiloPointOnShape, unitPoint_0);
                     if (configuration_0.IsLaserMachine)
                     {
                         Smethod71(ref double_);
@@ -9622,7 +9622,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint_1.LiloPointOnShape = unitPoint_0;
                 if (Smethod38(leadPoint_1, MOldLeadPoint))
                 {
-                    num = Class208.Smethod_0(configuration_0);
+                    num = LeadFormulas.Smethod_0(configuration_0);
                     if (configuration_0.IsLaserMachine)
                     {
                         Smethod71(ref double_);
@@ -9719,7 +9719,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint_1.LiloPointOnShape = unitPoint_0;
                 if (Smethod38(leadPoint_1, MOldLeadPoint))
                 {
-                    num = Class208.Smethod_0(configuration_0);
+                    num = LeadFormulas.Smethod_0(configuration_0);
                     if (configuration_0.IsLaserMachine)
                     {
                         Smethod71(ref double_);
@@ -9987,7 +9987,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint_1.LiloPointOnShape = unitPoint_0;
                 if (Smethod38(leadPoint_1, MOldLeadPoint))
                 {
-                    LeadFormulaOutput? leadFormulaOutput = Class208.Smethod5(new Class209(CommonEnums.LeadFormulaType.LineLine, Class208.Smethod1(configuration_0, bool_0: false), MExtraOffsetDistance, lineTool_0, lineTool_1, bool_2: false, configuration_0.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.LineLine, LeadFormulas.Smethod1(configuration_0, bool_0: false), MExtraOffsetDistance, lineTool_0, lineTool_1, bool_2: false, configuration_0.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -10094,7 +10094,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 leadPoint_1.LiloPointOnShape = unitPoint_0;
                 bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
-                double num2 = Class208.Smethod1(configuration_0, bool_0: false);
+                double num2 = LeadFormulas.Smethod1(configuration_0, bool_0: false);
                 bool flag3 = false;
                 if (LeadPoint.IsSideAndBevelTransitionApplicable(curveTool_0))
                 {
@@ -10102,7 +10102,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (flag2)
                 {
-                    LeadFormulaOutput? leadFormulaOutput = Class208.Smethod5(new Class209(CommonEnums.LeadFormulaType.LineArc, num2, MExtraOffsetDistance, lineTool_0, curveTool_0, bool_2: false, configuration_0.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.LineArc, num2, MExtraOffsetDistance, lineTool_0, curveTool_0, bool_2: false, configuration_0.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -10255,7 +10255,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 leadPoint_1.LiloPointOnShape = unitPoint_0;
                 bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
-                double num4 = Class208.Smethod1(configuration_0, bool_0: false);
+                double num4 = LeadFormulas.Smethod1(configuration_0, bool_0: false);
                 bool flag3 = false;
                 if (LeadPoint.IsSideAndBevelTransitionApplicable(curveTool_0))
                 {
@@ -10263,7 +10263,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (flag2)
                 {
-                    LeadFormulaOutput? leadFormulaOutput = Class208.Smethod5(new Class209(CommonEnums.LeadFormulaType.ArcLine, num4, MExtraOffsetDistance, curveTool_0, lineTool_0, bool_2: false, configuration_0.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcLine, num4, MExtraOffsetDistance, curveTool_0, lineTool_0, bool_2: false, configuration_0.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -10404,7 +10404,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 leadPoint_1.LiloPointOnShape = unitPoint_0;
                 bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
-                double num3 = Class208.Smethod1(configuration_0, bool_0: false);
+                double num3 = LeadFormulas.Smethod1(configuration_0, bool_0: false);
                 bool flag3 = false;
                 bool flag4 = false;
                 if (LeadPoint.IsSideAndBevelTransitionApplicable(curveTool_0))
@@ -10417,7 +10417,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (flag2)
                 {
-                    LeadFormulaOutput? leadFormulaOutput = Class208.Smethod5(new Class209(CommonEnums.LeadFormulaType.ArcArc, num3, MExtraOffsetDistance, curveTool_0, curveTool_1, bool_2: false, configuration_0.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcArc, num3, MExtraOffsetDistance, curveTool_0, curveTool_1, bool_2: false, configuration_0.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -10578,10 +10578,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint_1.IsLeadInAsArcSelected = true;
             leadPoint_1.IsLeadOutAsArcSelected = true;
             bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
-            double double_ = Class208.Smethod1(configuration_0, bool_0: false);
+            double double_ = LeadFormulas.Smethod1(configuration_0, bool_0: false);
             if (flag2)
             {
-                LeadFormulaOutput? leadFormulaOutput = Class208.Smethod5(new Class209(CommonEnums.LeadFormulaType.Circle, double_, MExtraOffsetDistance, circleTool_0, null, bool_2: false, configuration_0.IsLaserMachine));
+                LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.Circle, double_, MExtraOffsetDistance, circleTool_0, null, bool_2: false, configuration_0.IsLaserMachine));
                 if (leadFormulaOutput == null)
                 {
                     return false;
@@ -10729,10 +10729,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint_1.IsLeadInAsArcSelected = true;
             leadPoint_1.IsLeadOutAsArcSelected = true;
             bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
-            double double_ = Class208.Smethod1(configuration_0, bool_0: false);
+            double double_ = LeadFormulas.Smethod1(configuration_0, bool_0: false);
             if (flag2)
             {
-                LeadFormulaOutput? leadFormulaOutput = Class208.Smethod5(new Class209(CommonEnums.LeadFormulaType.Ellipse, double_, MExtraOffsetDistance, ellipseTool_0, null, bool_2: false, configuration_0.IsLaserMachine));
+                LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.Ellipse, double_, MExtraOffsetDistance, ellipseTool_0, null, bool_2: false, configuration_0.IsLaserMachine));
                 if (leadFormulaOutput == null)
                 {
                     return false;
@@ -11556,7 +11556,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
                 if (!bool_3 && flag2)
                 {
-                    double num4 = Class208.Smethod1(configuration_0, bool_0: true);
+                    double num4 = LeadFormulas.Smethod1(configuration_0, bool_0: true);
                     num = (2.0 * num4) + MExtraOffsetDistance;
                     num2 = num4 + MExtraOffsetDistance;
                 }
@@ -11667,7 +11667,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
                 if (!bool_3 && flag2)
                 {
-                    double num4 = Class208.Smethod1(configuration_0, bool_0: true);
+                    double num4 = LeadFormulas.Smethod1(configuration_0, bool_0: true);
                     num = (2.0 * num4) + MExtraOffsetDistance;
                     num2 = num4 + MExtraOffsetDistance;
                 }
@@ -11778,7 +11778,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
                 if (!bool_3 && flag2)
                 {
-                    double num4 = Class208.Smethod1(configuration_0, bool_0: true);
+                    double num4 = LeadFormulas.Smethod1(configuration_0, bool_0: true);
                     num = (2.0 * num4) + MExtraOffsetDistance;
                     num2 = num4 + MExtraOffsetDistance;
                 }
@@ -11871,7 +11871,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
                 if (!bool_3 && flag2)
                 {
-                    double num3 = Class208.Smethod1(configuration_0, bool_0: true);
+                    double num3 = LeadFormulas.Smethod1(configuration_0, bool_0: true);
                     num = (2.0 * num3) + MExtraOffsetDistance;
                     num2 = num3 + MExtraOffsetDistance;
                     if (configuration_0.IsLaserMachine)
@@ -11989,7 +11989,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
                 if (!bool_3 && flag2)
                 {
-                    double num3 = Class208.Smethod1(configuration_0, bool_0: true);
+                    double num3 = LeadFormulas.Smethod1(configuration_0, bool_0: true);
                     num = (2.0 * num3) + MExtraOffsetDistance;
                     num2 = num3 + MExtraOffsetDistance;
                     if (configuration_0.IsLaserMachine)
@@ -12112,7 +12112,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 leadPoint_1.LiloPointOnShape = unitPoint_0;
                 bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
-                double num3 = Class208.Smethod1(configuration_0, bool_0: true);
+                double num3 = LeadFormulas.Smethod1(configuration_0, bool_0: true);
                 if (!bool_3 && flag2)
                 {
                     num = (2.0 * num3) + MExtraOffsetDistance;
@@ -12228,7 +12228,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 leadPoint_1.LiloPointOnShape = unitPoint_0;
                 bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
-                double num3 = Class208.Smethod1(configuration_0, bool_0: true);
+                double num3 = LeadFormulas.Smethod1(configuration_0, bool_0: true);
                 if (!bool_3 && flag2)
                 {
                     num = (2.0 * num3) + MExtraOffsetDistance;
@@ -12346,7 +12346,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool flag = false;
             leadPoint_1.IsLeadInAsArcSelected = false;
             leadPoint_1.IsLeadOutAsArcSelected = false;
-            double num3 = Class208.Smethod1(configuration_0, bool_0: true);
+            double num3 = LeadFormulas.Smethod1(configuration_0, bool_0: true);
             if (!bool_0)
             {
                 if (unitPoint_0 != UnitPoint.Empty)
@@ -12509,7 +12509,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool flag;
             leadPoint_1.IsLeadInAsArcSelected = false;
             leadPoint_1.IsLeadOutAsArcSelected = false;
-            double num3 = Class208.Smethod1(configuration_0, bool_0: true);
+            double num3 = LeadFormulas.Smethod1(configuration_0, bool_0: true);
             if (leadPoint_1.LiloPointOnShape.IsEmpty || leadPoint_1.LiloPointOnShape.IsNull || leadPoint_1.LiloPointOnShape.IsNaN || leadPoint_1.LiloPointOnShape.IsZero)
             {
                 leadPoint_1.LiloPointOnShape = curveTool_0.CurveParam.ArcCenter;
@@ -12603,7 +12603,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint_1.IsLeadInAsArcSelected = false;
             leadPoint_1.IsLeadOutAsArcSelected = false;
             bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
-            double num3 = Class208.Smethod1(configuration_0, bool_0: true);
+            double num3 = LeadFormulas.Smethod1(configuration_0, bool_0: true);
             if (!bool_2 && flag2)
             {
                 num = (2.0 * num3) + MExtraOffsetDistance;
@@ -12732,7 +12732,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint_1.IsLeadInAsArcSelected = false;
             leadPoint_1.IsLeadOutAsArcSelected = false;
             bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
-            double num3 = Class208.Smethod1(configuration_0, bool_0: true);
+            double num3 = LeadFormulas.Smethod1(configuration_0, bool_0: true);
             if (!bool_2 && flag2)
             {
                 num = (2.0 * num3) + MExtraOffsetDistance;
@@ -12842,7 +12842,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint_1.IsLeadInAsArcSelected = false;
             leadPoint_1.IsLeadOutAsArcSelected = false;
             bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
-            double num3 = Class208.Smethod1(configuration_0, bool_0: true);
+            double num3 = LeadFormulas.Smethod1(configuration_0, bool_0: true);
             if (!bool_2 && flag2)
             {
                 num = (2.0 * num3) + MExtraOffsetDistance;
@@ -12967,7 +12967,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             ArgumentNullException.ThrowIfNull(list0);
             IDrawObject drawObject = list0[int0];
             ArgumentNullException.ThrowIfNull(leadPoint1);
-            double num = Class208.Smethod1(configuration0, leadPoint1.IsOuterLead);
+            double num = LeadFormulas.Smethod1(configuration0, leadPoint1.IsOuterLead);
             _ = LeadHelper.MaterialThickness;
             MExtraOffsetDistance = GetExtraOffsetDistance(drawObject, bevelCuttingType0);
             double num2 = leadPoint1.LeadInRadius;
@@ -13662,7 +13662,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint_1.LiloPointOnShape = unitPoint_0;
                 if (Smethod38(leadPoint_1, MOldLeadPoint))
                 {
-                    LeadFormulaOutput? leadFormulaOutput = Class208.Smethod5(new Class209(CommonEnums.LeadFormulaType.LineLine, Class208.Smethod1(configuration_0, bool_0: false), MExtraOffsetDistance, lineTool_0, lineTool_1, bool_2: false, configuration_0.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.LineLine, LeadFormulas.Smethod1(configuration_0, bool_0: false), MExtraOffsetDistance, lineTool_0, lineTool_1, bool_2: false, configuration_0.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -13760,7 +13760,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint_1.LiloPointOnShape = unitPoint_0;
                 if (Smethod38(leadPoint_1, MOldLeadPoint))
                 {
-                    LeadFormulaOutput? leadFormulaOutput = Class208.Smethod5(new Class209(CommonEnums.LeadFormulaType.LineLine, Class208.Smethod1(configuration_0, bool_0: false), MExtraOffsetDistance, lineTool_0, lineTool_1, bool_2: false, configuration_0.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.LineLine, LeadFormulas.Smethod1(configuration_0, bool_0: false), MExtraOffsetDistance, lineTool_0, lineTool_1, bool_2: false, configuration_0.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -13861,7 +13861,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 leadPoint_1.LiloPointOnShape = unitPoint_0;
                 bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
-                double double_ = Class208.Smethod1(configuration_0, bool_0: false);
+                double double_ = LeadFormulas.Smethod1(configuration_0, bool_0: false);
                 bool flag3 = false;
                 if (LeadPoint.IsSideAndBevelTransitionApplicable(curveTool_0))
                 {
@@ -13869,7 +13869,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (flag2)
                 {
-                    LeadFormulaOutput? leadFormulaOutput = Class208.Smethod5(new Class209(CommonEnums.LeadFormulaType.LineArc, double_, MExtraOffsetDistance, lineTool_0, curveTool_0, bool_2: false, configuration_0.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.LineArc, double_, MExtraOffsetDistance, lineTool_0, curveTool_0, bool_2: false, configuration_0.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -13991,7 +13991,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 leadPoint_1.LiloPointOnShape = unitPoint_0;
                 bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
-                double num4 = Class208.Smethod1(configuration_0, bool_0: false);
+                double num4 = LeadFormulas.Smethod1(configuration_0, bool_0: false);
                 bool flag3 = false;
                 if (LeadPoint.IsSideAndBevelTransitionApplicable(curveTool_0))
                 {
@@ -13999,7 +13999,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (flag2)
                 {
-                    LeadFormulaOutput? leadFormulaOutput = Class208.Smethod5(new Class209(CommonEnums.LeadFormulaType.LineArc, num4, MExtraOffsetDistance, lineTool_0, curveTool_0, bool_2: false, configuration_0.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.LineArc, num4, MExtraOffsetDistance, lineTool_0, curveTool_0, bool_2: false, configuration_0.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -14121,7 +14121,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 leadPoint_1.LiloPointOnShape = unitPoint_0;
                 bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
-                double num4 = Class208.Smethod1(configuration_0, bool_0: false);
+                double num4 = LeadFormulas.Smethod1(configuration_0, bool_0: false);
                 bool flag3 = false;
                 if (LeadPoint.IsSideAndBevelTransitionApplicable(curveTool_0))
                 {
@@ -14129,7 +14129,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (flag2)
                 {
-                    LeadFormulaOutput? leadFormulaOutput = Class208.Smethod5(new Class209(CommonEnums.LeadFormulaType.ArcLine, num4, MExtraOffsetDistance, curveTool_0, lineTool_0, bool_2: false, configuration_0.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcLine, num4, MExtraOffsetDistance, curveTool_0, lineTool_0, bool_2: false, configuration_0.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -14250,7 +14250,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 leadPoint_1.LiloPointOnShape = unitPoint_0;
                 bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
-                double num4 = Class208.Smethod1(configuration_0, bool_0: false);
+                double num4 = LeadFormulas.Smethod1(configuration_0, bool_0: false);
                 bool flag3 = false;
                 if (LeadPoint.IsSideAndBevelTransitionApplicable(curveTool_0))
                 {
@@ -14258,7 +14258,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (flag2)
                 {
-                    LeadFormulaOutput? leadFormulaOutput = Class208.Smethod5(new Class209(CommonEnums.LeadFormulaType.ArcLine, num4, MExtraOffsetDistance, curveTool_0, lineTool_0, bool_2: false, configuration_0.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcLine, num4, MExtraOffsetDistance, curveTool_0, lineTool_0, bool_2: false, configuration_0.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -14361,7 +14361,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint_1.LiloPointOnShape = unitPoint_0;
                 if (Smethod38(leadPoint_1, MOldLeadPoint))
                 {
-                    LeadFormulaOutput? leadFormulaOutput = Class208.Smethod5(new Class209(CommonEnums.LeadFormulaType.ArcArc, Class208.Smethod1(configuration_0, bool_0: false), MExtraOffsetDistance, curveTool_0, curveTool_1, bool_2: false, configuration_0.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcArc, LeadFormulas.Smethod1(configuration_0, bool_0: false), MExtraOffsetDistance, curveTool_0, curveTool_1, bool_2: false, configuration_0.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -14458,7 +14458,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint_1.LiloPointOnShape = unitPoint_0;
                 if (Smethod38(leadPoint_1, MOldLeadPoint))
                 {
-                    LeadFormulaOutput? leadFormulaOutput = Class208.Smethod5(new Class209(CommonEnums.LeadFormulaType.ArcArc, Class208.Smethod1(configuration_0, bool_0: false), MExtraOffsetDistance, curveTool_0, curveTool_1, bool_2: false, configuration_0.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcArc, LeadFormulas.Smethod1(configuration_0, bool_0: false), MExtraOffsetDistance, curveTool_0, curveTool_1, bool_2: false, configuration_0.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -14575,10 +14575,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint_1.IsLeadInAsArcSelected = false;
             leadPoint_1.IsLeadOutAsArcSelected = false;
             bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
-            double double_ = Class208.Smethod1(configuration_0, bool_0: false);
+            double double_ = LeadFormulas.Smethod1(configuration_0, bool_0: false);
             if (flag2)
             {
-                LeadFormulaOutput? leadFormulaOutput = Class208.Smethod5(new Class209(CommonEnums.LeadFormulaType.Circle, double_, MExtraOffsetDistance, circleTool_0, null, bool_2: false, configuration_0.IsLaserMachine));
+                LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.Circle, double_, MExtraOffsetDistance, circleTool_0, null, bool_2: false, configuration_0.IsLaserMachine));
                 if (leadFormulaOutput == null)
                 {
                     return false;
@@ -14731,10 +14731,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint_1.IsLeadInAsArcSelected = false;
             leadPoint_1.IsLeadOutAsArcSelected = false;
             bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
-            double double_ = Class208.Smethod1(configuration_0, bool_0: false);
+            double double_ = LeadFormulas.Smethod1(configuration_0, bool_0: false);
             if (flag2)
             {
-                LeadFormulaOutput? leadFormulaOutput = Class208.Smethod5(new Class209(CommonEnums.LeadFormulaType.Circle, double_, MExtraOffsetDistance, circleTool_0, null, bool_2: false, configuration_0.IsLaserMachine));
+                LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.Circle, double_, MExtraOffsetDistance, circleTool_0, null, bool_2: false, configuration_0.IsLaserMachine));
                 if (leadFormulaOutput == null)
                 {
                     return false;
@@ -14862,10 +14862,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint_1.IsLeadInAsArcSelected = false;
             leadPoint_1.IsLeadOutAsArcSelected = false;
             bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
-            double double_ = Class208.Smethod1(configuration_0, bool_0: false);
+            double double_ = LeadFormulas.Smethod1(configuration_0, bool_0: false);
             if (flag2)
             {
-                LeadFormulaOutput? leadFormulaOutput = Class208.Smethod5(new Class209(CommonEnums.LeadFormulaType.Ellipse, double_, MExtraOffsetDistance, ellipseTool_0, null, bool_2: false, configuration_0.IsLaserMachine));
+                LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.Ellipse, double_, MExtraOffsetDistance, ellipseTool_0, null, bool_2: false, configuration_0.IsLaserMachine));
                 if (leadFormulaOutput == null)
                 {
                     return false;
@@ -15059,21 +15059,21 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (LeadHelper.Smethod108(leadPoint_1))
             {
                 configuration_0 ??= Configuration.GetConfiguration();
-                LeadHelper.Smethod110(leadPoint_1, Class208.Smethod1(configuration_0, leadPoint_1.IsOuterLead), configuration_0.IsLaserMachine);
+                LeadHelper.Smethod110(leadPoint_1, LeadFormulas.Smethod1(configuration_0, leadPoint_1.IsOuterLead), configuration_0.IsLaserMachine);
             }
         }
 
         private static void Smethod75(LineTool lineTool_0, LineTool lineTool_1)
         {
-            class282_0 = new Class282
+            class282_0 = new LeadEdgePair
             {
-                Class283_0 = new Class283
+                Class283_0 = new LeadEdge
                 {
                     IDrawObject_0 = lineTool_0,
                     StartPoint = lineTool_0.LineParam.StartPoint,
                     UnitPoint_0 = lineTool_0.LineParam.EndPoint
                 },
-                Class283_1 = new Class283
+                Class283_1 = new LeadEdge
                 {
                     IDrawObject_0 = lineTool_1,
                     StartPoint = lineTool_1.LineParam.StartPoint,
@@ -15084,15 +15084,15 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static void Smethod76(LineTool lineTool_0, CurveTool curveTool_0)
         {
-            class282_0 = new Class282
+            class282_0 = new LeadEdgePair
             {
-                Class283_0 = new Class283
+                Class283_0 = new LeadEdge
                 {
                     IDrawObject_0 = lineTool_0,
                     StartPoint = lineTool_0.LineParam.StartPoint,
                     UnitPoint_0 = lineTool_0.LineParam.EndPoint
                 },
-                Class283_1 = new Class283
+                Class283_1 = new LeadEdge
                 {
                     IDrawObject_0 = curveTool_0,
                     StartPoint = curveTool_0.CurveParam.StartPoint,
@@ -15103,15 +15103,15 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static void Smethod77(CurveTool curveTool_0, LineTool lineTool_0)
         {
-            class282_0 = new Class282
+            class282_0 = new LeadEdgePair
             {
-                Class283_0 = new Class283
+                Class283_0 = new LeadEdge
                 {
                     IDrawObject_0 = curveTool_0,
                     StartPoint = curveTool_0.CurveParam.StartPoint,
                     UnitPoint_0 = curveTool_0.CurveParam.EndPoint
                 },
-                Class283_1 = new Class283
+                Class283_1 = new LeadEdge
                 {
                     IDrawObject_0 = lineTool_0,
                     StartPoint = lineTool_0.LineParam.StartPoint,
@@ -15130,7 +15130,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static void Smethod79(Class283? class283_0)
+        private static void Smethod79(LeadEdge? class283_0)
         {
             if (class283_0 != null)
             {
@@ -15190,7 +15190,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (unitPoint_0 != UnitPoint.Empty)
             {
-                double num2 = Class208.Smethod1(configuration_0, bool_0: true);
+                double num2 = LeadFormulas.Smethod1(configuration_0, bool_0: true);
                 leadPoint_1.LiloPointOnShape = unitPoint_0;
                 bool flag2 = Smethod38(leadPoint_1, MOldLeadPoint);
                 bool flag3 = false;

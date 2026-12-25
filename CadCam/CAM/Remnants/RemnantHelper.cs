@@ -17,7 +17,7 @@ namespace SteelsFab.CadCam.CAM.Remnants
 {
     internal static class RemnantHelper
     {
-        internal class Class2260
+        internal class RemnantCandidate
         {
             [field: CompilerGenerated]
             public required CloseShapeTool CloseShapeTool_0
@@ -622,7 +622,7 @@ namespace SteelsFab.CadCam.CAM.Remnants
             return PolyLineTool.GetPolyLine(new PolyLineParameter([.. list_0]));
         }
 
-        internal static List<Class2260>? Smethod19(RectangleF rectangleF_0, List<CAMShapeTool> list_0, List<RemnantTool> list_1, List<UsedPortionTool> list_2)
+        internal static List<RemnantCandidate>? Smethod19(RectangleF rectangleF_0, List<CAMShapeTool> list_0, List<RemnantTool> list_1, List<UsedPortionTool> list_2)
         {
             if (list_0 != null && list_0.Count != 0)
             {
@@ -661,7 +661,7 @@ namespace SteelsFab.CadCam.CAM.Remnants
                     }
                 }
                 Smethod20(list3, list2);
-                List<Class2260> list4 = [];
+                List<RemnantCandidate> list4 = [];
                 {
                     foreach (CloseShapeTool item4 in list3)
                     {
@@ -689,12 +689,12 @@ namespace SteelsFab.CadCam.CAM.Remnants
                                 }
                             }
                         }
-                        Class2260 @class = new()
+                        RemnantCandidate @class = new()
                         {
                             CloseShapeTool_0 = item4,
                             List_0 = list5
                         };
-                        Class2260 item = @class;
+                        RemnantCandidate item = @class;
                         list4.Add(item);
                     }
                     return list4;

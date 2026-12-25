@@ -1161,7 +1161,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 objects = [.. objects.Where(shape => !IsInspectionMarker(shape))];
             }
 
-            if (!Class2453.Smethod_0(path).Save(objects, path))
+            if (!DrawingFileFormats.Smethod_0(path).Save(objects, path))
             {
                 throw new IOException(string.Format(CultureInfo.CurrentCulture,
                     LocalizedText.GetRequired("Drawing.SaveFailed"), Path.GetFileName(path)));
@@ -1186,7 +1186,7 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             lock (drawingLock)
             {
-                return Class2453.Smethod_0(filePath).Open(filePath);
+                return DrawingFileFormats.Smethod_0(filePath).Open(filePath);
             }
         }
 

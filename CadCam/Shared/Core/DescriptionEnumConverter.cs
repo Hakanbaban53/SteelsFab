@@ -3,7 +3,7 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Reflection;
 
-internal class Class775(Type type_1) : EnumConverter(type_1)
+internal class DescriptionEnumConverter(Type type_1) : EnumConverter(type_1)
 {
     private readonly Type type_0 = type_1;
 

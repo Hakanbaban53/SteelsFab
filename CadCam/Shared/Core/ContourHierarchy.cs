@@ -3,13 +3,13 @@ using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using System.Collections.Generic;
 using System.Linq;
 
-internal class Class1329
+internal class ContourHierarchy
 {
-    internal static List<Class1335>? Smethod_0(List<CloseShapeTool> list_0)
+    internal static List<ContourNode>? Smethod_0(List<CloseShapeTool> list_0)
     {
         if (list_0 != null && list_0.Count != 0)
         {
-            List<Class1335>? list = Smethod6(list_0);
+            List<ContourNode>? list = Smethod6(list_0);
             if (list != null && list.Count != 0)
             {
                 if (list.Count > 1)
@@ -23,20 +23,20 @@ internal class Class1329
         return null;
     }
 
-    internal static List<CloseShapeTool>? Smethod1(List<Class1335> list_0)
+    internal static List<CloseShapeTool>? Smethod1(List<ContourNode> list_0)
     {
         return list_0?.Select(class1335_0 => class1335_0.CloseShapeTool_0).ToList();
     }
 
-    internal static List<Class1335>? Smethod2(CloseShapeTool? closeShapeTool_0, List<Class1335> list_0)
+    internal static List<ContourNode>? Smethod2(CloseShapeTool? closeShapeTool_0, List<ContourNode> list_0)
     {
         return list_0.FirstOrDefault(class1335_0 => class1335_0.CloseShapeTool_0 == closeShapeTool_0)?.List_0;
     }
 
-    private static List<Class1335> Smethod3(List<Class1335> list_0)
+    private static List<ContourNode> Smethod3(List<ContourNode> list_0)
     {
         list_0 = [.. list_0.OrderByDescending(@class => @class.CloseShapeTool_0.BoundingBox.Area())];
-        foreach (Class1335 class1335_0 in list_0.ToList())
+        foreach (ContourNode class1335_0 in list_0.ToList())
         {
             if (list_0.Count == 1)
             {
@@ -47,7 +47,7 @@ internal class Class1329
             {
                 continue;
             }
-            List<Class1335>? list2 = Smethod6(list);
+            List<ContourNode>? list2 = Smethod6(list);
             if (list2 != null && list2.Count != 0)
             {
                 if (list2.Count > 1)
@@ -79,9 +79,9 @@ internal class Class1329
         return list;
     }
 
-    private static void Smethod5(List<Class1335> list_0, List<Class1335> list_1)
+    private static void Smethod5(List<ContourNode> list_0, List<ContourNode> list_1)
     {
-        foreach (Class1335 class1335_0 in list_0)
+        foreach (ContourNode class1335_0 in list_0)
         {
             if (class1335_0.List_0 != null && class1335_0.List_0.Count > 0)
             {
@@ -94,14 +94,14 @@ internal class Class1329
         }
     }
 
-    private static List<Class1335>? Smethod6(List<CloseShapeTool> list_0)
+    private static List<ContourNode>? Smethod6(List<CloseShapeTool> list_0)
     {
         if (list_0 != null && list_0.Count != 0)
         {
-            List<Class1335> list = [];
+            List<ContourNode> list = [];
             for (int i = 0; i < list_0.Count; i++)
             {
-                list.Add(new Class1335(list_0[i]));
+                list.Add(new ContourNode(list_0[i]));
             }
             return list;
         }

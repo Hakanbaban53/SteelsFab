@@ -32,12 +32,12 @@ namespace SteelsFab.CadCam.CAD.Commands
                 return;
             }
             CurrentCanvas.DataModel.RemoveSelectedObjects();
-            List<IDrawObject> list2 = Class822.FilterJoinableShapes(list);
+            List<IDrawObject> list2 = ShapeJoiner.FilterJoinableShapes(list);
             if (list2.IsNullOrEmpty())
             {
                 return;
             }
-            List<JoinTool>? list3 = Class822.Join(list2);
+            List<JoinTool>? list3 = ShapeJoiner.Join(list2);
             if (list3.IsNullOrEmpty())
             {
                 return;

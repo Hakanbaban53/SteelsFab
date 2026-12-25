@@ -130,7 +130,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             else
             {
-                ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(wpfcamCanvas_, unitPoint_1);
+                ShapeFinder.ShapeHit? @class = ShapeFinder.Smethod_9(wpfcamCanvas_, unitPoint_1);
                 if (@class != null && @class.BevelCuttingType_0 == BevelCuttingType.Side)
                 {
                     Method8(wpfcamCanvas_, @class, unitPoint_1);
@@ -488,7 +488,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return flag5 && !LeadValidationHelper.CheckLeadPointCloseShapeIntersection(leadPoint_0, (CloseShapeTool)closeShapeTool_0.Clone());
         }
 
-        private void Method8(CamCanvas wpfcamCanvas_0, ShapeFinder.Class2133 class2133_0, UnitPoint unitPoint_1)
+        private void Method8(CamCanvas wpfcamCanvas_0, ShapeFinder.ShapeHit class2133_0, UnitPoint unitPoint_1)
         {
             IDrawObject iDrawObject_ = class2133_0.IDrawObject_0;
             CAMShapeTool cAMShapeTool_ = class2133_0.CAMShapeTool_0;
@@ -503,7 +503,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (LeadHelper.Smethod108(leadPoint_0))
             {
                 configuration_0 ??= Configuration.GetConfiguration();
-                LeadHelper.Smethod110(leadPoint_0, Class208.Smethod1(configuration_0, leadPoint_0.IsOuterLead), configuration_0.IsLaserMachine);
+                LeadHelper.Smethod110(leadPoint_0, LeadFormulas.Smethod1(configuration_0, leadPoint_0.IsOuterLead), configuration_0.IsLaserMachine);
             }
         }
     }

@@ -1,4 +1,4 @@
-internal class Class205
+internal class LeadSheetCheckState
 {
     public static bool bool_0 = true;
 

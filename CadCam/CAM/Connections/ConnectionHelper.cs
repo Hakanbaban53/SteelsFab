@@ -15,7 +15,7 @@ namespace SteelsFab.CadCam.CAM.Connections
 
         }
 
-        private sealed class Class1249
+        private sealed class ConnectionCandidate
         {
             [CompilerGenerated]
             private UnitPoint unitPoint_0;
@@ -79,7 +79,7 @@ namespace SteelsFab.CadCam.CAM.Connections
                     startPointEdnPointPairCollection.RemoveAt(0);
                     list.Add(drawObject);
                 }
-                Class1249? @class = Smethod0(double0, startPointEndPointPair, startPointEdnPointPairCollection, list0, list3);
+                ConnectionCandidate? @class = Smethod0(double0, startPointEndPointPair, startPointEdnPointPairCollection, list0, list3);
                 if (@class == null || startPointEdnPointPairCollection[@class.Index] is not { } connectedEndpoints)
                 {
                     drawObject = null;
@@ -122,14 +122,14 @@ namespace SteelsFab.CadCam.CAM.Connections
             return list2;
         }
 
-        private static Class1249? Smethod0(double double_0, StartPointEndPointPair? startPointEndPointPair_0, List<StartPointEndPointPair?> list_0, List<IDrawObject> list_1, List<UnitPoint> list_2)
+        private static ConnectionCandidate? Smethod0(double double_0, StartPointEndPointPair? startPointEndPointPair_0, List<StartPointEndPointPair?> list_0, List<IDrawObject> list_1, List<UnitPoint> list_2)
         {
             if (startPointEndPointPair_0 == null || list_1.Count == 0)
             {
                 return null;
             }
             int count = list_1.Count;
-            Class1249?[] class1249_0 = new Class1249?[count];
+            ConnectionCandidate?[] class1249_0 = new ConnectionCandidate?[count];
             _ = Parallel.For(0, count, int_0 =>
             {
                 if (list_0[int_0] is { } candidateEndpoints)
@@ -140,7 +140,7 @@ namespace SteelsFab.CadCam.CAM.Connections
             return !Smethod2(class1249_0, list_2) ? null : Smethod4(class1249_0);
         }
 
-        private static bool Smethod2(Class1249?[] class1249_0, List<UnitPoint> list_0)
+        private static bool Smethod2(ConnectionCandidate?[] class1249_0, List<UnitPoint> list_0)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -151,7 +151,7 @@ namespace SteelsFab.CadCam.CAM.Connections
             {
                 if (num < class1249_0.Length)
                 {
-                    Class1249? class1249_1 = class1249_0[num];
+                    ConnectionCandidate? class1249_1 = class1249_0[num];
                     if (class1249_1 != null && list_0.Any(unitPoint_0 => unitPoint_0.EqualsInPrecision4(class1249_1.UnitPoint_0)))
                     {
                         break;
@@ -164,7 +164,7 @@ namespace SteelsFab.CadCam.CAM.Connections
             return false;
         }
 
-        private static Class1249? Smethod3(int int_0, double double_0, StartPointEndPointPair startPointEndPointPair_0, StartPointEndPointPair startPointEndPointPair_1, IDrawObject idrawObject_0)
+        private static ConnectionCandidate? Smethod3(int int_0, double double_0, StartPointEndPointPair startPointEndPointPair_0, StartPointEndPointPair startPointEndPointPair_1, IDrawObject idrawObject_0)
         {
             UnitPoint startPoint = startPointEndPointPair_0.StartPoint;
             UnitPoint endPoint = startPointEndPointPair_0.EndPoint;
@@ -217,7 +217,7 @@ namespace SteelsFab.CadCam.CAM.Connections
             {
                 return null;
             }
-            Class1249 @class = new()
+            ConnectionCandidate @class = new()
             {
                 Index = int_0,
                 Double_0 = num,
@@ -228,10 +228,10 @@ namespace SteelsFab.CadCam.CAM.Connections
             return @class;
         }
 
-        private static Class1249? Smethod4(Class1249?[] class1249_0)
+        private static ConnectionCandidate? Smethod4(ConnectionCandidate?[] class1249_0)
         {
-            Class1249? @class = null;
-            foreach (Class1249? class2 in class1249_0)
+            ConnectionCandidate? @class = null;
+            foreach (ConnectionCandidate? class2 in class1249_0)
             {
                 if (class2 != null)
                 {

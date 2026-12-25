@@ -41,7 +41,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return;
             }
-            ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(wPFCamCanvas, unitPoint1, bool_0: false, bool_1: true);
+            ShapeFinder.ShapeHit? @class = ShapeFinder.Smethod_9(wPFCamCanvas, unitPoint1, bool_0: false, bool_1: true);
             if (@class == null)
             {
                 return;
@@ -80,7 +80,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             LeadHelper.Smethod5();
         }
 
-        private static bool Method0(ShapeFinder.Class2133 class2133_0)
+        private static bool Method0(ShapeFinder.ShapeHit class2133_0)
         {
             return class2133_0.CAMShapeTool_0.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && !class2133_0.Boolean_0 && !CutEdgeNotCutEdgeHelper.Smethod2(class2133_0.IDrawObject_0 as CloseShapeTool);
         }

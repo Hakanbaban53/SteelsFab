@@ -52,7 +52,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (LeadValidationHelper.CheckLeadPointCamShapeIntersection(this, nestedShapes) && updateLeadPointInput0.WarnIntersectionAction != null)
                 {
                     _ = updateLeadPointInput0.WarnIntersectionAction();
-                    if (!Class206.bool_3)
+                    if (!LeadPartCheckState.bool_3)
                     {
                         updateLeadPointInput0.IsValid = false;
                         return;
@@ -86,7 +86,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (LeadValidationHelper.CheckLeadPointCamShapeIntersection(this, nestedShapes) && newLeadPointManuallyInput0.WarnIntersectionAction != null)
                 {
                     _ = newLeadPointManuallyInput0.WarnIntersectionAction();
-                    if (!Class206.bool_3)
+                    if (!LeadPartCheckState.bool_3)
                     {
                         newLeadPointManuallyInput0.IsValid = false;
                         return;
@@ -316,7 +316,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             Configuration configuration = updateLeadPointInput_0?.Configuration
                 ?? newLeadPointManuallyInput_0?.Configuration
                 ?? throw new InvalidOperationException("The lead input has no configuration.");
-            double num12 = Class208.Smethod1(configuration, !bool_0);
+            double num12 = LeadFormulas.Smethod1(configuration, !bool_0);
             CommonEnums.EShape eShape_ = ShapeHelper.Smethod97(list_);
             _ = ShapeHelper.Smethod98(eShape_, list_);
             bool flag13 = false;
@@ -744,7 +744,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     if (!flag17 && func != null)
                                     {
                                         _ = func();
-                                        if (Class206.bool_3)
+                                        if (LeadPartCheckState.bool_3)
                                         {
                                             flag17 = true;
                                         }
@@ -865,7 +865,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     if (!flag17 && func != null)
                                     {
                                         _ = func();
-                                        if (Class206.bool_3)
+                                        if (LeadPartCheckState.bool_3)
                                         {
                                             flag17 = true;
                                         }
@@ -1107,7 +1107,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 if (!flag17 && func != null)
                                 {
                                     _ = func();
-                                    if (Class206.bool_3)
+                                    if (LeadPartCheckState.bool_3)
                                     {
                                         flag17 = true;
                                     }
@@ -1298,7 +1298,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 if (!flag17 && func != null)
                                 {
                                     _ = func();
-                                    if (Class206.bool_3)
+                                    if (LeadPartCheckState.bool_3)
                                     {
                                         flag17 = true;
                                     }
@@ -1375,7 +1375,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 if (!flag17 && func != null)
                                 {
                                     _ = func();
-                                    if (Class206.bool_3)
+                                    if (LeadPartCheckState.bool_3)
                                     {
                                         flag17 = true;
                                     }
@@ -1502,7 +1502,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     if (!flag17 && func != null)
                                     {
                                         _ = func();
-                                        if (Class206.bool_3)
+                                        if (LeadPartCheckState.bool_3)
                                         {
                                             flag17 = true;
                                         }

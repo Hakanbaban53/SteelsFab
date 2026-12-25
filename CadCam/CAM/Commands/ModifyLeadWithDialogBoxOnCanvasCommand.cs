@@ -18,7 +18,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class ModifyLeadWithDialogBoxOnCanvasCommand : BaseCommand
     {
-        private class Class2034
+        private class LeadPointEditInput
         {
             [CompilerGenerated]
             private UnitPoint unitPoint_0;
@@ -54,7 +54,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private class Class2035
+        private class LeadInOutEditInput
         {
             private double double_0;
 
@@ -274,13 +274,13 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 if (bool_3)
                 {
-                    Class2034 @class = new()
+                    LeadPointEditInput @class = new()
                     {
                         Boolean_0 = false,
                         UnitPoint_1 = leadPoint_0.LeadOutPoint,
                         UnitPoint_0 = leadPoint_0.LiloPointOnShape
                     };
-                    Class2034? dialogInput = DialogHelper.GetDialogInput(@class);
+                    LeadPointEditInput? dialogInput = DialogHelper.GetDialogInput(@class);
                     if (dialogInput == null)
                     {
                         return;
@@ -289,13 +289,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else
                 {
-                    Class2034 class2 = new()
+                    LeadPointEditInput class2 = new()
                     {
                         Boolean_0 = true,
                         UnitPoint_1 = leadPoint_0.LeadInPoint,
                         UnitPoint_0 = leadPoint_0.LiloPointOnShape
                     };
-                    Class2034? dialogInput2 = DialogHelper.GetDialogInput(class2);
+                    LeadPointEditInput? dialogInput2 = DialogHelper.GetDialogInput(class2);
                     if (dialogInput2 == null)
                     {
                         return;
@@ -306,14 +306,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             else if (bool_3)
             {
                 ArcTool? arcTool = SelectedLead as ArcTool;
-                Class2035 class3 = new()
+                LeadInOutEditInput class3 = new()
                 {
                     Boolean_0 = !bool_3,
                     Double_0 = ArcHelper.GetArcLenght((arcTool ?? throw new UnreachableException("arcTool has no value.")).ArcParam),
                     Radius = arcTool.ArcParam.Radius,
                     UnitPoint_0 = leadPoint_0.LiloPointOnShape
                 };
-                Class2035? dialogInput3 = DialogHelper.GetDialogInput(class3);
+                LeadInOutEditInput? dialogInput3 = DialogHelper.GetDialogInput(class3);
                 if (dialogInput3 == null)
                 {
                     return;
@@ -328,14 +328,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             else
             {
                 ArcTool? arcTool2 = SelectedLead as ArcTool;
-                Class2035 class4 = new()
+                LeadInOutEditInput class4 = new()
                 {
                     Boolean_0 = !bool_3,
                     Double_0 = ArcHelper.GetArcLenght((arcTool2 ?? throw new UnreachableException("arcTool2 has no value.")).ArcParam),
                     Radius = arcTool2.ArcParam.Radius,
                     UnitPoint_0 = leadPoint_0.LiloPointOnShape
                 };
-                Class2035? dialogInput4 = DialogHelper.GetDialogInput(class4);
+                LeadInOutEditInput? dialogInput4 = DialogHelper.GetDialogInput(class4);
                 if (dialogInput4 == null)
                 {
                     return;

@@ -258,7 +258,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 num = 3.0;
             }
-            ShapeFinder.Class2133? @class = FoundLeadPoint != null ? LeadSelectionHelper.GetSelectedContour(FoundLeadPoint, MousePoint) : ShapeFinder.Smethod_9(wpfcamCanvas_0, MousePoint);
+            ShapeFinder.ShapeHit? @class = FoundLeadPoint != null ? LeadSelectionHelper.GetSelectedContour(FoundLeadPoint, MousePoint) : ShapeFinder.Smethod_9(wpfcamCanvas_0, MousePoint);
             if (@class == null)
             {
                 return null;
@@ -269,7 +269,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             BevelType = @class.BevelCuttingType_0;
             CloseShapeTool? closeShapeTool = null;
-            ShapeFinder.Class2134? class2 = ShapeFinder.Smethod7(@class, MousePoint, wpfcamCanvas_0, null, num);
+            ShapeFinder.CloseShapeHit? class2 = ShapeFinder.Smethod7(@class, MousePoint, wpfcamCanvas_0, null, num);
             if (class2 != null && !class2.Boolean_0)
             {
                 closeShapeTool = class2.CloseShapeTool_0;

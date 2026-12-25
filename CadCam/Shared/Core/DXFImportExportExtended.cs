@@ -22,7 +22,7 @@ using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    internal class DXFImportExportExtended : IInterface0
+    internal class DXFImportExportExtended : IDrawingFileFormat
     {
         private readonly CommonEnums.EMeasurementUnit? projectUnit;
 

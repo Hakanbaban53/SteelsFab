@@ -126,7 +126,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     idrawObject_0.RotateShape(vectorTextParam1.FontAngle, unitPoint2);
                 });
             }
-            List<IDrawObject> list4 = Class202.Smethod_0(list);
+            List<IDrawObject> list4 = ArcFitter.Smethod_0(list);
             AssignMarkGroupToText(list4);
             return list4;
         }

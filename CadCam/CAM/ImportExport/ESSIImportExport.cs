@@ -17,7 +17,7 @@ using SteelsFab.Data.Providers;
 
 namespace SteelsFab.CadCam.CAM.ImportExport
 {
-    internal partial class ESSIImportExport : IInterface0
+    internal partial class ESSIImportExport : IDrawingFileFormat
     {
         [field: CompilerGenerated]
         public CancellationToken CancellationToken_0

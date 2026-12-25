@@ -143,7 +143,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (!(flag = GetLeadInOut(idrawObject_, drawObject, closeShapeTool_0, leadPoint_0, unitPoint_, unitPoint_2, bool_1, configuration_0, bool_2)) && func_0 != null)
             {
                 _ = func_0();
-                if (Class206.bool_3)
+                if (LeadPartCheckState.bool_3)
                 {
                     flag = true;
                 }
@@ -171,7 +171,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (bool_0 && LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint_0, list_0) && func_0 != null)
                 {
                     _ = func_0();
-                    if (!Class206.bool_3)
+                    if (!LeadPartCheckState.bool_3)
                     {
                         return false;
                     }
@@ -214,7 +214,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (!(flag = GetLeadInOut(idrawObject_, drawObject, closeShapeTool_0, leadPoint_0, unitPoint_, unitPoint_2, bool_1, configuration_0, bool_2)) && func_0 != null)
             {
                 _ = func_0();
-                if (Class206.bool_3)
+                if (LeadPartCheckState.bool_3)
                 {
                     flag = true;
                 }
@@ -242,7 +242,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (bool_0 && LeadValidationHelper.CheckLeadPointCamShapeIntersectionV2(leadPoint_0, list_0) && func_0 != null)
                 {
                     _ = func_0();
-                    if (!Class206.bool_3)
+                    if (!LeadPartCheckState.bool_3)
                     {
                         return false;
                     }
@@ -282,7 +282,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (!(flag = GetLeadInOut(idrawObject_, drawObject, closeShapeTool_0, leadPoint_0, unitPoint_, unitPoint_2, bool_1, configuration_0, bool_2)) && func_0 != null)
             {
                 _ = func_0();
-                if (Class206.bool_3)
+                if (LeadPartCheckState.bool_3)
                 {
                     flag = true;
                 }
@@ -315,7 +315,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (bool_0 && LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint_0, list_0))
                 {
                     _ = LeadHelper.WarnLeadIntersectsWithNestedShapes();
-                    if (!Class206.bool_3)
+                    if (!LeadPartCheckState.bool_3)
                     {
                         throw new NotImplementedException();
                     }
@@ -349,7 +349,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (!(flag = GetLeadInOut(idrawObject_, drawObject, closeShapeTool0, leadPoint0, unitPoint_, unitPoint_2, bool1, configuration0, bool2)) && func0 != null)
             {
                 _ = func0();
-                if (Class206.bool_3)
+                if (LeadPartCheckState.bool_3)
                 {
                     flag = true;
                 }
@@ -383,7 +383,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (bool0 && LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint0, list0))
                 {
                     _ = LeadHelper.WarnLeadIntersectsWithNestedShapes();
-                    if (!Class206.bool_3)
+                    if (!LeadPartCheckState.bool_3)
                     {
                         throw new NotImplementedException();
                     }
@@ -441,14 +441,14 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (LeadHelper.Smethod108(leadPoint_0))
             {
                 configuration_0 ??= Configuration.GetConfiguration();
-                LeadHelper.Smethod110(leadPoint_0, Class208.Smethod1(configuration_0, leadPoint_0.IsOuterLead), configuration_0.IsLaserMachine);
+                LeadHelper.Smethod110(leadPoint_0, LeadFormulas.Smethod1(configuration_0, leadPoint_0.IsOuterLead), configuration_0.IsLaserMachine);
             }
         }
 
         private static void Smethod31(IDrawObject idrawObject_0, LeadPoint leadPoint_0, bool bool_0, Configuration configuration_0, bool bool_1)
         {
             double num = leadPoint_0.LeadInLength;
-            double num2 = Class208.Smethod1(configuration_0, leadPoint_0.IsOuterLead);
+            double num2 = LeadFormulas.Smethod1(configuration_0, leadPoint_0.IsOuterLead);
             leadPoint_0.IsLeadInAsArcSelected = false;
             switch (idrawObject_0)
             {

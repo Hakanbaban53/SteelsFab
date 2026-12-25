@@ -1216,7 +1216,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
             {
                 return;
             }
-            List<RemnantHelper.Class2260>? list3 = RemnantHelper.Smethod19(CanvasRect, [.. GetCamShapes()], remnantShapes, list);
+            List<RemnantHelper.RemnantCandidate>? list3 = RemnantHelper.Smethod19(CanvasRect, [.. GetCamShapes()], remnantShapes, list);
             if (list3 == null || list3.Count == 0)
             {
                 return;
@@ -1224,7 +1224,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
             List<CloseShapeTool> list4 = [];
             for (int num = 0; num < list3.Count; num++)
             {
-                RemnantHelper.Class2260 @class = list3[num];
+                RemnantHelper.RemnantCandidate @class = list3[num];
                 if (@class != null && @class.List_0 != null)
                 {
                     list4.Add(@class.CloseShapeTool_0);

@@ -23,7 +23,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private bool bool_3;
 
-        private ShapeFinder.Class2133? class2133_0;
+        private ShapeFinder.ShapeHit? class2133_0;
 
         [field: CompilerGenerated]
         private CommonEnums.ApplyOperationMode ApplyOperationMode
@@ -33,7 +33,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             set;
         }
 
-        private ShapeFinder.Class2133 ReferenceCamShapeDetail
+        private ShapeFinder.ShapeHit ReferenceCamShapeDetail
         {
             get => class2133_0 ?? throw new UnreachableException("ReferenceCamShapeDetail has no value."); set => class2133_0 = value;
         }
@@ -129,7 +129,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return false;
             }
 
-            ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(wPFCamCanvas, unitPoint_1);
+            ShapeFinder.ShapeHit? @class = ShapeFinder.Smethod_9(wPFCamCanvas, unitPoint_1);
             if (@class == null)
             {
                 return false;
@@ -147,7 +147,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 num = 3.0;
             }
-            ShapeFinder.Class2134? class2 = ShapeFinder.Smethod7(@class, unitPoint_1, wPFCamCanvas, null, num);
+            ShapeFinder.CloseShapeHit? class2 = ShapeFinder.Smethod7(@class, unitPoint_1, wPFCamCanvas, null, num);
             if (class2 == null)
             {
                 return false;
@@ -491,7 +491,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         private bool Method11(UnitPoint unitPoint_1)
         {
             CamCanvas? wpfcamCanvas_ = CurrentCanvas as CamCanvas;
-            ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(wpfcamCanvas_, unitPoint_1);
+            ShapeFinder.ShapeHit? @class = ShapeFinder.Smethod_9(wpfcamCanvas_, unitPoint_1);
             return @class != null && @class.BevelCuttingType_0 != BevelCuttingType.Side && @class.IDrawObject_1 is CloseShapeTool;
         }
     }

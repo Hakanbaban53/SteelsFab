@@ -37,13 +37,13 @@ namespace SteelsFab.CadCam.CAM.Reports
             return format;
         }
 
-        private class Class2542
+        private class ShortIdMap
         {
             private int int_0;
 
             private readonly Dictionary<string, string> dictionary_0;
 
-            public Class2542()
+            public ShortIdMap()
             {
                 int_0 = 1;
                 dictionary_0 = [];
@@ -62,7 +62,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             }
         }
 
-        private class Class2543
+        private class ReportMaterialInfo
         {
             [field: CompilerGenerated]
             public required string String_0
@@ -223,7 +223,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 Configuration configuration_0 = Configuration.GetConfiguration();
                 List<NestingReportSheet> list_1 = [];
                 List<NestingReportHeader> list_2 = [];
-                Class2542 class2542_0 = new();
+                ShortIdMap class2542_0 = new();
                 List<CAMShapeTool> list_4 = [];
                 _ = SheetHelper.SaveSheet(wpfcamCanvas0, selectedPanel.Name);
                 SheetHelper.ExecuteOnSheetsInSquence(wpfcamCanvas0, (wPFCamCanvas, sheetInfo_0, int_0, flag) =>
@@ -297,7 +297,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                             rapidSpeed *= 0.03937;
                             num2 *= 0.03937;
                         }
-                        Class2543 class2543_ = new()
+                        ReportMaterialInfo class2543_ = new()
                         {
                             String_0 = machineName,
                             MaterialDensity = material["MaterialDensity"].ConvertToDoubleSafe(),
@@ -427,7 +427,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             {
                 return null;
             }
-            Class2542 class2542_ = new();
+            ShortIdMap class2542_ = new();
             try
             {
                 List<PartInfo> list = [];
@@ -463,7 +463,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             return null;
         }
 
-        private static void Smethod4(CamCanvas wpfcamCanvas_0, Configuration configuration_0, Class2543 class2543_0, List<NestingReportSheet> list_0, ref double double_2, ref double double_3, List<CAMShapeTool> list_1, Class2542 class2542_0, PdfExportSettings pdfExportSettings_0, SheetInfo sheetInfo_0, string essiFileName)
+        private static void Smethod4(CamCanvas wpfcamCanvas_0, Configuration configuration_0, ReportMaterialInfo class2543_0, List<NestingReportSheet> list_0, ref double double_2, ref double double_3, List<CAMShapeTool> list_1, ShortIdMap class2542_0, PdfExportSettings pdfExportSettings_0, SheetInfo sheetInfo_0, string essiFileName)
         {
             double materialDensity = class2543_0.MaterialDensity;
             double materialThickness = class2543_0.MaterialThickness;
@@ -657,7 +657,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             list_0.Add(nestingReportSheet2);
         }
 
-        private static List<PartInfo> Smethod5(SinglePartInfo singlePartInfo_0, PartInfo partInfo_0, List<CAMShapeTool> list_0, CamCanvas wpfcamCanvas_0, Class2542 class2542_0)
+        private static List<PartInfo> Smethod5(SinglePartInfo singlePartInfo_0, PartInfo partInfo_0, List<CAMShapeTool> list_0, CamCanvas wpfcamCanvas_0, ShortIdMap class2542_0)
         {
             List<PartInfo> list = [];
             try
@@ -1471,14 +1471,14 @@ namespace SteelsFab.CadCam.CAM.Reports
             {
                 return num;
             }
-            List<RemnantHelper.Class2260>? list = RemnantHelper.Smethod19(wpfcamCanvas_0.CanvasRect, [.. wpfcamCanvas_0.GetCamShapes()], wpfcamCanvas_0.RemnantShapes, list_0);
+            List<RemnantHelper.RemnantCandidate>? list = RemnantHelper.Smethod19(wpfcamCanvas_0.CanvasRect, [.. wpfcamCanvas_0.GetCamShapes()], wpfcamCanvas_0.RemnantShapes, list_0);
             if (list.IsNullOrEmpty())
             {
                 return num;
             }
             for (int i = 0; i < list.Count; i++)
             {
-                RemnantHelper.Class2260 @class = list[i];
+                RemnantHelper.RemnantCandidate @class = list[i];
                 if (@class == null || @class.CloseShapeTool_0 == null)
                 {
                     continue;
@@ -1527,7 +1527,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             return num2;
         }
 
-        private static TimeSpan Smethod36(CamCanvas wpfcamCanvas_0, SinglePartInfo singlePartInfo_0, Configuration configuration_0, ToolPath toolPath_0, Class2543 class2543_0, out Utils.PerimeterDetail perimeterDetail_0)
+        private static TimeSpan Smethod36(CamCanvas wpfcamCanvas_0, SinglePartInfo singlePartInfo_0, Configuration configuration_0, ToolPath toolPath_0, ReportMaterialInfo class2543_0, out Utils.PerimeterDetail perimeterDetail_0)
         {
             double num = class2543_0.Double_0;
             double cuttingSpeed = class2543_0.CuttingSpeed;
@@ -1866,7 +1866,7 @@ namespace SteelsFab.CadCam.CAM.Reports
         }
 
         private static List<string> Smethod43(List<IPartInfo> parts, bool fill,
-            Class2542 indices, string? filePrefix = null)
+            ShortIdMap indices, string? filePrefix = null)
         {
             List<string> paths = [];
             foreach (CAMShapeTool part in parts.Select(info => info.Part).Cast<CAMShapeTool>())

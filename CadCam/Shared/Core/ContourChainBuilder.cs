@@ -20,7 +20,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         }
 
-        private class Class1239
+        private class ContourGap
         {
             [field: CompilerGenerated]
             public Enum12 Enum12_0
@@ -55,7 +55,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        private class Class1240
+        private class ContourLink
         {
             [field: CompilerGenerated]
             public int Index
@@ -255,7 +255,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         list2.Add(quadrantDrawingObject);
                     }
                     List<QuadrantDrawingObject> sharedQuadrantDrawingObjects = QuadrantMatrixHelper.GetSharedQuadrantDrawingObjects(quadrant_0, quadrantDrawingObject, dictionary);
-                    Class1239? @class = Method7(double_1, quadrantDrawingObject, list, sharedQuadrantDrawingObjects);
+                    ContourGap? @class = Method7(double_1, quadrantDrawingObject, list, sharedQuadrantDrawingObjects);
                     if (@class != null)
                     {
                         @class.QuadrantDrawingObject_0.CloseShapeData.IsLeftOverObject = true;
@@ -298,7 +298,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     list = list_1.First();
                     list_1.RemoveAt(0);
                 }
-                Class1240 @class = Method6(double_1, list, list_1);
+                ContourLink @class = Method6(double_1, list, list_1);
                 switch (@class.Enum11_0)
                 {
                     case 0:
@@ -365,7 +365,7 @@ namespace SteelsFab.CadCam.Shared.Core
                             list = list_1.First();
                             list_1.RemoveAt(0);
                         }
-                        Class1240 @class = Method6(double_1, list, list_1);
+                        ContourLink @class = Method6(double_1, list, list_1);
                         if (Smethod0(cancellationToken_0))
                         {
                             break;
@@ -427,11 +427,11 @@ namespace SteelsFab.CadCam.Shared.Core
             return false;
         }
 
-        private static Class1240 Method6(double tolerance, List<QuadrantDrawingObject> chain, List<List<QuadrantDrawingObject>> candidates)
+        private static ContourLink Method6(double tolerance, List<QuadrantDrawingObject> chain, List<List<QuadrantDrawingObject>> candidates)
         {
             QuadrantDrawingObject first = chain[0];
             QuadrantDrawingObject last = chain[^1];
-            Class1240?[] matches = new Class1240?[candidates.Count];
+            ContourLink?[] matches = new ContourLink?[candidates.Count];
             ParallelLoopResult search = Parallel.For(0, candidates.Count, (index, loop) =>
             {
                 List<QuadrantDrawingObject> candidate = candidates[index];
@@ -443,7 +443,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     : Method18(first, last, candidateFirst, candidateLast);
                 if (exact != 0)
                 {
-                    matches[index] = new Class1240 { Index = index, Enum11_0 = exact, List_0 = candidate };
+                    matches[index] = new ContourLink { Index = index, Enum11_0 = exact, List_0 = candidate };
                     loop.Break();
                     return;
                 }
@@ -453,25 +453,25 @@ namespace SteelsFab.CadCam.Shared.Core
                     : Method20(index, tolerance, first, last, candidateFirst, candidateLast, candidate);
             });
             return search.LowestBreakIteration is long exactIndex && matches[exactIndex] is { } exactMatch
-                ? exactMatch : Method11(matches) ?? new Class1240();
+                ? exactMatch : Method11(matches) ?? new ContourLink();
         }
 
-        private static Class1239? Method7(double tolerance, QuadrantDrawingObject edge, List<QuadrantDrawingObject> withinQuadrant, List<QuadrantDrawingObject> adjacentQuadrants)
+        private static ContourGap? Method7(double tolerance, QuadrantDrawingObject edge, List<QuadrantDrawingObject> withinQuadrant, List<QuadrantDrawingObject> adjacentQuadrants)
         {
-            Class1239? exact = Method8(0, edge, withinQuadrant)
+            ContourGap? exact = Method8(0, edge, withinQuadrant)
                 ?? Method8((Enum12)2, edge, adjacentQuadrants);
             if (exact != null)
             {
                 return exact;
             }
 
-            Class1239? local = Method10(0, Method9(tolerance, edge, withinQuadrant));
-            Class1239? adjacent = Method10((Enum12)2, Method9(tolerance, edge, adjacentQuadrants));
+            ContourGap? local = Method10(0, Method9(tolerance, edge, withinQuadrant));
+            ContourGap? adjacent = Method10((Enum12)2, Method9(tolerance, edge, adjacentQuadrants));
             return local == null || (adjacent != null && adjacent.Double_0 < local.Double_0)
                 ? adjacent : local;
         }
 
-        private static Class1239? Method8(Enum12 source, QuadrantDrawingObject edge, List<QuadrantDrawingObject> candidates)
+        private static ContourGap? Method8(Enum12 source, QuadrantDrawingObject edge, List<QuadrantDrawingObject> candidates)
         {
             ParallelLoopResult search = Parallel.For(0, candidates.Count, (index, loop) =>
             {
@@ -482,13 +482,13 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
             });
             return search.LowestBreakIteration is long firstMatch
-                ? new Class1239 { Index = (int)firstMatch, Enum12_0 = source, QuadrantDrawingObject_0 = candidates[(int)firstMatch] }
+                ? new ContourGap { Index = (int)firstMatch, Enum12_0 = source, QuadrantDrawingObject_0 = candidates[(int)firstMatch] }
                 : null;
         }
 
-        private static Class1239?[] Method9(double tolerance, QuadrantDrawingObject edge, List<QuadrantDrawingObject> candidates)
+        private static ContourGap?[] Method9(double tolerance, QuadrantDrawingObject edge, List<QuadrantDrawingObject> candidates)
         {
-            Class1239?[] matches = new Class1239?[candidates.Count];
+            ContourGap?[] matches = new ContourGap?[candidates.Count];
             _ = Parallel.For(0, candidates.Count, index =>
             {
                 QuadrantDrawingObject candidate = candidates[index];
@@ -500,10 +500,10 @@ namespace SteelsFab.CadCam.Shared.Core
             return matches;
         }
 
-        private static Class1239? Method10(Enum12 enum12_0, Class1239?[] class1239_0)
+        private static ContourGap? Method10(Enum12 enum12_0, ContourGap?[] class1239_0)
         {
-            Class1239? @class = null;
-            foreach (Class1239? class2 in class1239_0)
+            ContourGap? @class = null;
+            foreach (ContourGap? class2 in class1239_0)
             {
                 if (class2 != null)
                 {
@@ -524,10 +524,10 @@ namespace SteelsFab.CadCam.Shared.Core
             return @class;
         }
 
-        private static Class1240? Method11(Class1240?[] class1240_0)
+        private static ContourLink? Method11(ContourLink?[] class1240_0)
         {
-            Class1240? @class = null;
-            foreach (Class1240? class2 in class1240_0)
+            ContourLink? @class = null;
+            foreach (ContourLink? class2 in class1240_0)
             {
                 if (class2 != null && class2.Enum11_0 != 0)
                 {
@@ -651,7 +651,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return endPoint.IsConnected(startPoint2) || endPoint.IsConnected(endPoint2) || startPoint.IsConnected(endPoint2) || startPoint.IsConnected(startPoint2);
         }
 
-        private static Class1239? Method16(int int_0, double double_1, StartPointEndPointPair? startPointEndPointPair_0, QuadrantDrawingObject quadrantDrawingObject_0)
+        private static ContourGap? Method16(int int_0, double double_1, StartPointEndPointPair? startPointEndPointPair_0, QuadrantDrawingObject quadrantDrawingObject_0)
         {
             StartPointEndPointPair? startPointEndPointPair = quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair;
             if (startPointEndPointPair_0 == null || startPointEndPointPair == null)
@@ -691,7 +691,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return null;
             }
-            Class1239 @class = new()
+            ContourGap @class = new()
             {
                 Index = int_0,
                 Double_0 = num,
@@ -722,16 +722,16 @@ namespace SteelsFab.CadCam.Shared.Core
                 : 0;
         }
 
-        private static Class1240 Method19(int int_0, double double_1, QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1, QuadrantDrawingObject quadrantDrawingObject_2, List<QuadrantDrawingObject> list_1)
+        private static ContourLink Method19(int int_0, double double_1, QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1, QuadrantDrawingObject quadrantDrawingObject_2, List<QuadrantDrawingObject> list_1)
         {
-            Class1240 @class = new()
+            ContourLink @class = new()
             {
                 Index = int_0,
                 List_0 = list_1
             };
-            Class1240 class2 = @class;
-            Class1239? class3 = Method16(int_0, double_1, quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_2);
-            Class1239? class4 = Method16(int_0, double_1, quadrantDrawingObject_1.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_2);
+            ContourLink class2 = @class;
+            ContourGap? class3 = Method16(int_0, double_1, quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_2);
+            ContourGap? class4 = Method16(int_0, double_1, quadrantDrawingObject_1.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_2);
             if (class3 != null)
             {
                 if (class4 != null)
@@ -761,18 +761,18 @@ namespace SteelsFab.CadCam.Shared.Core
             return class2;
         }
 
-        private static Class1240 Method20(int int_0, double double_1, QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1, QuadrantDrawingObject quadrantDrawingObject_2, QuadrantDrawingObject quadrantDrawingObject_3, List<QuadrantDrawingObject> list_1)
+        private static ContourLink Method20(int int_0, double double_1, QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1, QuadrantDrawingObject quadrantDrawingObject_2, QuadrantDrawingObject quadrantDrawingObject_3, List<QuadrantDrawingObject> list_1)
         {
-            Class1240 @class = new()
+            ContourLink @class = new()
             {
                 Index = int_0,
                 List_0 = list_1
             };
-            Class1240 class2 = @class;
-            Class1239? class3 = Method16(int_0, double_1, quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_2);
-            Class1239? class4 = Method16(int_0, double_1, quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_3);
-            Class1239? class5 = Method16(int_0, double_1, quadrantDrawingObject_1.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_2);
-            Class1239? class6 = Method16(int_0, double_1, quadrantDrawingObject_1.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_3);
+            ContourLink class2 = @class;
+            ContourGap? class3 = Method16(int_0, double_1, quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_2);
+            ContourGap? class4 = Method16(int_0, double_1, quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_3);
+            ContourGap? class5 = Method16(int_0, double_1, quadrantDrawingObject_1.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_2);
+            ContourGap? class6 = Method16(int_0, double_1, quadrantDrawingObject_1.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_3);
             double num = double.NaN;
             Enum11 enum11_ = 0;
             if (class3 != null && class4 != null)

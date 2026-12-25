@@ -12,7 +12,7 @@ namespace SteelsFab.CadCam.CAD.Commands
 {
     internal class LinearDimensionCommand : DimensionBaseCommand
     {
-        private class Class981
+        private class DimensionSelection
         {
             [CompilerGenerated]
             private UnitPoint unitPoint_0;
@@ -33,9 +33,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private Class981? class981_0;
+        private DimensionSelection? class981_0;
 
-        private Class981? class981_1;
+        private DimensionSelection? class981_1;
 
         private UnitPoint unitPoint_1;
 
@@ -212,7 +212,7 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private bool Method6(UnitPoint unitPoint_4, CommandEnums.CommandStatusExtended commandStatusExtended_1)
         {
-            Class981 selection = Method17(unitPoint_4);
+            DimensionSelection selection = Method17(unitPoint_4);
             switch (commandStatusExtended_1)
             {
                 case CommandEnums.CommandStatusExtended.Step1:
@@ -260,7 +260,7 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private void Method8(CommonEnums.DimensionType dimensionType_0, UnitPoint unitPoint_4)
         {
-            if (class981_0 is not Class981 first || class981_1 is not Class981 second)
+            if (class981_0 is not DimensionSelection first || class981_1 is not DimensionSelection second)
             {
                 return;
             }
@@ -509,7 +509,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             class981_1 = Method17(unitPoint_2);
         }
 
-        private Class981 Method17(UnitPoint unitPoint_4)
+        private DimensionSelection Method17(UnitPoint unitPoint_4)
         {
             IDrawObject? drawingObjectToMeasure = GetDrawingObjectToMeasure(unitPoint_4, CurrentCanvas);
             IDrawObject? childDrawingObject = GetChildDrawingObject(unitPoint_4, drawingObjectToMeasure, CurrentCanvas);
@@ -518,7 +518,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 point = unitPoint_4;
             }
-            Class981 @class = new()
+            DimensionSelection @class = new()
             {
                 IDrawObject_0 = drawingObjectToMeasure,
                 Point = point
@@ -611,7 +611,7 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private CompositeDimensionTool? Method20(CommonEnums.DimensionType dimensionType_0, UnitPoint unitPoint_4)
         {
-            if (class981_0 is not Class981 first || class981_1 is not Class981 second)
+            if (class981_0 is not DimensionSelection first || class981_1 is not DimensionSelection second)
             {
                 return null;
             }

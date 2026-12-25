@@ -14,11 +14,11 @@ using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxBut
 using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using SteelsFab.CadCam.CAM.Commands;
 
-internal class Class1542
+internal class CommonCutLeadHelper
 {
-    private class Class1543
+    private class CommonCutLeadBuilder
     {
-        private class Class1544(LeadPoint leadPoint_1)
+        private class LeadPointState(LeadPoint leadPoint_1)
         {
             [field: CompilerGenerated]
             public LeadPoint LeadPoint_0
@@ -49,11 +49,11 @@ internal class Class1542
 
         private readonly CAMShapeTool camshapeTool_0;
 
-        private readonly SortedDictionary<int, List<Class1544>> sortedDictionary_0;
+        private readonly SortedDictionary<int, List<LeadPointState>> sortedDictionary_0;
 
         private int int_0;
 
-        public Class1543(ToolPath toolPath_1, CAMShapeTool camshapeTool_1)
+        public CommonCutLeadBuilder(ToolPath toolPath_1, CAMShapeTool camshapeTool_1)
         {
             Func<LeadPoint, bool>? func = null;
             int_0 = -1;
@@ -61,11 +61,11 @@ internal class Class1542
             toolPath_0 = toolPath_1;
             ToolPath source = toolPath_0;
             func = leadPoint_0 => leadPoint_0.CamShape == camshapeTool_0;
-            Dictionary<int, List<Class1544>> dictionary = (from leadPoint_0 in source.Where(func)
-                                                           select new Class1544(leadPoint_0) into class1544_0
-                                                           group class1544_0 by class1544_0.LeadPoint_0.CommonCutGroupIndex).ToDictionary(igrouping_0 => igrouping_0.First().LeadPoint_0.CommonCutGroupIndex, igrouping_0 => igrouping_0.ToList());
+            Dictionary<int, List<LeadPointState>> dictionary = (from leadPoint_0 in source.Where(func)
+                                                                select new LeadPointState(leadPoint_0) into class1544_0
+                                                                group class1544_0 by class1544_0.LeadPoint_0.CommonCutGroupIndex).ToDictionary(igrouping_0 => igrouping_0.First().LeadPoint_0.CommonCutGroupIndex, igrouping_0 => igrouping_0.ToList());
             sortedDictionary_0 = [];
-            foreach (KeyValuePair<int, List<Class1544>> item in dictionary)
+            foreach (KeyValuePair<int, List<LeadPointState>> item in dictionary)
             {
                 sortedDictionary_0.Add(item.Key, item.Value);
             }
@@ -73,7 +73,7 @@ internal class Class1542
             {
                 int_0 = toolPath_0.FindIndex(leadPoint_0 => leadPoint_0.CamShape == camshapeTool_0);
             }
-            foreach (Class1544 item2 in sortedDictionary_0.SelectMany(keyValuePair_0 => keyValuePair_0.Value))
+            foreach (LeadPointState item2 in sortedDictionary_0.SelectMany(keyValuePair_0 => keyValuePair_0.Value))
             {
                 item2.Boolean_0 = true;
             }
@@ -81,7 +81,7 @@ internal class Class1542
 
         public void Method0(List<LeadPoint> list_0)
         {
-            list_0 = [.. list_0.Distinct(new Class1547())];
+            list_0 = [.. list_0.Distinct(new SameOriginalShapeComparer())];
             Dictionary<int, List<LeadPoint>> dictionary = (from leadPoint in list_0
                                                            group leadPoint by leadPoint.CommonCutGroupIndex).ToDictionary(igrouping_0 => igrouping_0.First().CommonCutGroupIndex, igrouping_0 => igrouping_0.ToList());
             foreach (KeyValuePair<int, List<LeadPoint>> item in dictionary)
@@ -90,11 +90,11 @@ internal class Class1542
                 {
                     while (enumerator2.MoveNext())
                     {
-                        Func<KeyValuePair<int, List<Class1544>>, bool>? func = null;
+                        Func<KeyValuePair<int, List<LeadPointState>>, bool>? func = null;
                         LeadPoint leadPoint_0 = enumerator2.Current;
-                        SortedDictionary<int, List<Class1544>> source = sortedDictionary_0;
+                        SortedDictionary<int, List<LeadPointState>> source = sortedDictionary_0;
                         func = keyValuePair_0 => keyValuePair_0.Key != leadPoint_0.CommonCutGroupIndex;
-                        foreach (KeyValuePair<int, List<Class1544>> item2 in source.Where(func))
+                        foreach (KeyValuePair<int, List<LeadPointState>> item2 in source.Where(func))
                         {
                             int num = item2.Value.FindIndex(class1544_0 => class1544_0.LeadPoint_0.OriginalDrawObject == leadPoint_0.OriginalDrawObject);
                             if (num > -1)
@@ -104,12 +104,12 @@ internal class Class1542
                         }
                     }
                 }
-                if (sortedDictionary_0.TryGetValue(item.Key, out List<Class1544>? list))
+                if (sortedDictionary_0.TryGetValue(item.Key, out List<LeadPointState>? list))
                 {
                     using List<LeadPoint>.Enumerator enumerator4 = item.Value.GetEnumerator();
                     while (enumerator4.MoveNext())
                     {
-                        Predicate<Class1544>? predicate = null;
+                        Predicate<LeadPointState>? predicate = null;
                         LeadPoint leadPoint_1 = enumerator4.Current;
                         predicate = class1544_0 => class1544_0.LeadPoint_0.OriginalDrawObject == leadPoint_1.OriginalDrawObject;
                         int num2 = list.FindIndex(predicate);
@@ -118,12 +118,12 @@ internal class Class1542
                             sortedDictionary_0[item.Key][num2].Boolean_1 = true;
                         }
 
-                        list.Add(new Class1544(leadPoint_1));
+                        list.Add(new LeadPointState(leadPoint_1));
                     }
                 }
                 else
                 {
-                    sortedDictionary_0.Add(item.Key, [.. item.Value.Select(leadPoint_2 => new Class1544(leadPoint_2))]);
+                    sortedDictionary_0.Add(item.Key, [.. item.Value.Select(leadPoint_2 => new LeadPointState(leadPoint_2))]);
                 }
             }
         }
@@ -134,15 +134,15 @@ internal class Class1542
             {
                 int_0 = toolPath_0.Count;
             }
-            IEnumerable<Class1544> enumerable = [.. sortedDictionary_0.SelectMany(keyValuePair_0 => keyValuePair_0.Value)];
-            foreach (Class1544 item in enumerable)
+            IEnumerable<LeadPointState> enumerable = [.. sortedDictionary_0.SelectMany(keyValuePair_0 => keyValuePair_0.Value)];
+            foreach (LeadPointState item in enumerable)
             {
                 if (item.Boolean_0 || item.Boolean_1)
                 {
                     _ = toolPath_0.Remove(item.LeadPoint_0);
                 }
             }
-            foreach (Class1544 item2 in enumerable.Reverse())
+            foreach (LeadPointState item2 in enumerable.Reverse())
             {
                 if (!item2.Boolean_1)
                 {
@@ -152,7 +152,7 @@ internal class Class1542
         }
     }
 
-    private class Class1547 : IEqualityComparer<LeadPoint>
+    private class SameOriginalShapeComparer : IEqualityComparer<LeadPoint>
     {
         public bool Equals(LeadPoint? x, LeadPoint? y)
         {
@@ -165,7 +165,7 @@ internal class Class1542
         }
     }
 
-    private class Class1548(CloseShapeTool closeShapeTool_1, List<CloseShapeTool> list_3, List<CloseShapeTool> list_4, List<CloseShapeTool> list_5)
+    private class ContourNeighbours(CloseShapeTool closeShapeTool_1, List<CloseShapeTool> list_3, List<CloseShapeTool> list_4, List<CloseShapeTool> list_5)
     {
         [field: CompilerGenerated]
         public CloseShapeTool CloseShapeTool_0
@@ -200,7 +200,7 @@ internal class Class1542
         } = list_5;
     }
 
-    private class Class1549
+    private class CommonCutLink
     {
         [field: CompilerGenerated]
         public int Index
@@ -227,7 +227,7 @@ internal class Class1542
         }
     }
 
-    private class Class1550
+    private class CommonCutStep
     {
         [CompilerGenerated]
         private UnitPoint unitPoint_0;
@@ -456,7 +456,7 @@ internal class Class1542
 
     internal static void Smethod8(ToolPath toolPath_0, List<LeadPoint> list_0, CAMShapeTool camshapeTool_0)
     {
-        Class1543 @class = new(toolPath_0, camshapeTool_0);
+        CommonCutLeadBuilder @class = new(toolPath_0, camshapeTool_0);
         @class.Method0(list_0);
         @class.Method_1();
     }
@@ -480,7 +480,7 @@ internal class Class1542
         try
         {
             List<LeadPoint> list = [];
-            List<Class1548> list2 = Smethod11(camshapeTool_0, commonCutPartInfo_0);
+            List<ContourNeighbours> list2 = Smethod11(camshapeTool_0, commonCutPartInfo_0);
             int num = 0;
             List<CloseShapeTool> list3 = [.. camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects];
             camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Clear();
@@ -490,7 +490,7 @@ internal class Class1542
                 {
                     while (enumerator.MoveNext())
                     {
-                        Func<Class1548, int>? func = null;
+                        Func<ContourNeighbours, int>? func = null;
                         CloseShapeTool closeShapeTool_0 = enumerator.Current;
                         func = class1548_0 => Enumerable.Count(class1548_0.List_0, closeShapeTool => closeShapeTool.Id == closeShapeTool_0.Id);
                         if (list2.Sum(func) == 0)
@@ -523,7 +523,7 @@ internal class Class1542
                 _ = Common.ShowMessage(CustomResourceManager.GetUIMessage("AUTO_COMMON_CUT_LEAD_GENERATION_FAILED"), CustomResourceManager.GetUIMessage("AUTO_COMMON_CUT_LEAD_GENERATION_CAPTION"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
                 return null;
             }
-            foreach (Class1548 item in list2)
+            foreach (ContourNeighbours item in list2)
             {
                 if (item.List_1 != null && item.List_1.Count > 0)
                 {
@@ -580,9 +580,9 @@ internal class Class1542
         }
     }
 
-    private static List<Class1548> Smethod11(CAMShapeTool camshapeTool_0, CommonCutPartInfo commonCutPartInfo_0)
+    private static List<ContourNeighbours> Smethod11(CAMShapeTool camshapeTool_0, CommonCutPartInfo commonCutPartInfo_0)
     {
-        List<Class1548> list = [];
+        List<ContourNeighbours> list = [];
         CAMShapeTool cAMShapeTool = camshapeTool_0;
         List<IDrawObject> drawingObjects = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
         List<IDrawObject> commonCutObjects = cAMShapeTool.CAMShapeParam.CommonCutObjects;
@@ -675,14 +675,14 @@ internal class Class1542
                 closeShapeTool.OperationMode.Mode = CommonEnums.EOperationMode.OpenShape;
             });
             CloseShapeTool closeShapeTool_ = openShapes.First();
-            list.Add(new Class1548(closeShapeTool_, list7, list8, list9));
+            list.Add(new ContourNeighbours(closeShapeTool_, list7, list8, list9));
             if (openShapes.Count <= 1)
             {
                 continue;
             }
             foreach (CloseShapeTool item4 in openShapes.Skip(1))
             {
-                list.Add(new Class1548(item4, [], list8, list9));
+                list.Add(new ContourNeighbours(item4, [], list8, list9));
             }
         }
         return list;
@@ -748,13 +748,13 @@ internal class Class1542
 
         CommonCutPartInfo commonCutPart = (CommonCutPartInfo)matchingPart.Clone();
         List<CommonCutType> list_ = Smethod17(camshapeTool_0, commonCutPart);
-        List<Class1550> list = Smethod18(closeShapeTool_0, list_, unitPoint_0);
+        List<CommonCutStep> list = Smethod18(closeShapeTool_0, list_, unitPoint_0);
         if (list.Count == 0)
         {
             return toolPath_0;
         }
         list.RemoveAt(0);
-        foreach (Class1550 class1550_0 in list)
+        foreach (CommonCutStep class1550_0 in list)
         {
             if (class1550_0.CloseShapeTool_0 is { } matchedContour)
             {
@@ -805,9 +805,9 @@ internal class Class1542
         return list;
     }
 
-    private static List<Class1550> Smethod18(CloseShapeTool? closeShapeTool_0, List<CommonCutType> list_0, UnitPoint unitPoint_0)
+    private static List<CommonCutStep> Smethod18(CloseShapeTool? closeShapeTool_0, List<CommonCutType> list_0, UnitPoint unitPoint_0)
     {
-        List<Class1550> list = [];
+        List<CommonCutStep> list = [];
         if (closeShapeTool_0 == null)
         {
             return list;
@@ -828,39 +828,39 @@ internal class Class1542
         }
         if (closeShapeTool != null)
         {
-            Class1550 @class = new()
+            CommonCutStep @class = new()
             {
                 Index = num,
                 CloseShapeTool_0 = closeShapeTool,
                 CommonCutType_0 = commonCutType_,
                 UnitPoint_0 = unitPoint_0
             };
-            Class1550 item = @class;
+            CommonCutStep item = @class;
             list.Add(item);
             CAMShapeTool camshapeTool_ = (CAMShapeTool)list_0[num].RequireModifiedShape().Clone();
             camshapeTool_ = Smethod28(list_0[num].RequireModifiedShape(), camshapeTool_);
-            Class1549 class2 = new()
+            CommonCutLink class2 = new()
             {
                 Index = num,
                 CAMShapeTool_0 = camshapeTool_,
                 CommonCutType_0 = list_0[num]
             };
-            Class1549 item2 = class2;
-            List<Class1549> list2 = [item2];
+            CommonCutLink item2 = class2;
+            List<CommonCutLink> list2 = [item2];
             list = Smethod19(list2, list_0, list);
         }
         return list;
     }
 
-    private static List<Class1550> Smethod19(List<Class1549> list_0, List<CommonCutType> list_1, List<Class1550> list_2)
+    private static List<CommonCutStep> Smethod19(List<CommonCutLink> list_0, List<CommonCutType> list_1, List<CommonCutStep> list_2)
     {
-        List<Class1549> list = [.. list_0];
+        List<CommonCutLink> list = [.. list_0];
         for (int i = 0; i < list_0.Count; i++)
         {
             CAMShapeTool cAMShapeTool_ = list_0[i].CAMShapeTool_0;
             CommonCutType commonCutType_ = list_0[i].CommonCutType_0;
             int int_0 = list_0[i].Index;
-            Class1550? source = list_2.FirstOrDefault(item => item.Index == int_0);
+            CommonCutStep? source = list_2.FirstOrDefault(item => item.Index == int_0);
             if (source?.CloseShapeTool_0 is not { } sourceContour)
             {
                 continue;
@@ -881,17 +881,17 @@ internal class Class1542
                     {
                         CAMShapeTool camshapeTool_ = (CAMShapeTool)mirroredCommonCut.RequireModifiedShape().Clone();
                         camshapeTool_ = Smethod28(mirroredCommonCut.RequireModifiedShape(), camshapeTool_);
-                        Class1549 @class = new()
+                        CommonCutLink @class = new()
                         {
                             Index = j,
                             CAMShapeTool_0 = camshapeTool_,
                             CommonCutType_0 = commonCutType
                         };
-                        Class1549 item = @class;
+                        CommonCutLink item = @class;
                         list.Add(item);
                         CloseShapeTool closeShapeTool_ = (CloseShapeTool)sourceContour.Clone();
                         UnitPoint unitPoint_ = source.UnitPoint_0;
-                        Class1550 class2 = Smethod20((CAMShapeTool)cAMShapeTool_.Clone(), commonCutType_, (CAMShapeTool)camshapeTool_.Clone(), commonCutType, closeShapeTool_, unitPoint_);
+                        CommonCutStep class2 = Smethod20((CAMShapeTool)cAMShapeTool_.Clone(), commonCutType_, (CAMShapeTool)camshapeTool_.Clone(), commonCutType, closeShapeTool_, unitPoint_);
                         class2.Index = j;
                         list_2.Add(class2);
                     }
@@ -906,17 +906,17 @@ internal class Class1542
                         {
                             CAMShapeTool camshapeTool_2 = (CAMShapeTool)commonCutType.RequireModifiedShape().Clone();
                             camshapeTool_2 = Smethod28(commonCutType.RequireModifiedShape(), camshapeTool_2);
-                            Class1549 class3 = new()
+                            CommonCutLink class3 = new()
                             {
                                 Index = j,
                                 CAMShapeTool_0 = camshapeTool_2,
                                 CommonCutType_0 = commonCutType
                             };
-                            Class1549 item2 = class3;
+                            CommonCutLink item2 = class3;
                             list.Add(item2);
                             CloseShapeTool closeShapeTool_2 = (CloseShapeTool)sourceContour.Clone();
                             UnitPoint unitPoint_2 = source.UnitPoint_0;
-                            Class1550 class4 = Smethod20((CAMShapeTool)cAMShapeTool_.Clone(), commonCutType, (CAMShapeTool)camshapeTool_2.Clone(), commonCutType_, closeShapeTool_2, unitPoint_2);
+                            CommonCutStep class4 = Smethod20((CAMShapeTool)cAMShapeTool_.Clone(), commonCutType, (CAMShapeTool)camshapeTool_2.Clone(), commonCutType_, closeShapeTool_2, unitPoint_2);
                             class4.Index = j;
                             list_2.Add(class4);
                         }
@@ -928,17 +928,17 @@ internal class Class1542
                     {
                         CAMShapeTool camshapeTool_3 = (CAMShapeTool)rotatedCommonCut.RequireModifiedShape().Clone();
                         camshapeTool_3 = Smethod28(rotatedCommonCut.RequireModifiedShape(), camshapeTool_3);
-                        Class1549 class5 = new()
+                        CommonCutLink class5 = new()
                         {
                             Index = j,
                             CAMShapeTool_0 = camshapeTool_3,
                             CommonCutType_0 = commonCutType
                         };
-                        Class1549 item3 = class5;
+                        CommonCutLink item3 = class5;
                         list.Add(item3);
                         CloseShapeTool closeShapeTool_3 = (CloseShapeTool)sourceContour.Clone();
                         UnitPoint unitPoint_3 = source.UnitPoint_0;
-                        Class1550 class6 = Smethod20((CAMShapeTool)cAMShapeTool_.Clone(), commonCutType_, (CAMShapeTool)camshapeTool_3.Clone(), commonCutType, closeShapeTool_3, unitPoint_3);
+                        CommonCutStep class6 = Smethod20((CAMShapeTool)cAMShapeTool_.Clone(), commonCutType_, (CAMShapeTool)camshapeTool_3.Clone(), commonCutType, closeShapeTool_3, unitPoint_3);
                         class6.Index = j;
                         list_2.Add(class6);
                     }
@@ -952,17 +952,17 @@ internal class Class1542
                         {
                             CAMShapeTool camshapeTool_4 = (CAMShapeTool)commonCutType.RequireModifiedShape().Clone();
                             camshapeTool_4 = Smethod28(commonCutType.RequireModifiedShape(), camshapeTool_4);
-                            Class1549 class7 = new()
+                            CommonCutLink class7 = new()
                             {
                                 Index = j,
                                 CAMShapeTool_0 = camshapeTool_4,
                                 CommonCutType_0 = commonCutType
                             };
-                            Class1549 item4 = class7;
+                            CommonCutLink item4 = class7;
                             list.Add(item4);
                             CloseShapeTool closeShapeTool_4 = (CloseShapeTool)sourceContour.Clone();
                             UnitPoint unitPoint_4 = source.UnitPoint_0;
-                            Class1550 class8 = Smethod20((CAMShapeTool)cAMShapeTool_.Clone(), commonCutType, (CAMShapeTool)camshapeTool_4.Clone(), commonCutType_, closeShapeTool_4, unitPoint_4);
+                            CommonCutStep class8 = Smethod20((CAMShapeTool)cAMShapeTool_.Clone(), commonCutType, (CAMShapeTool)camshapeTool_4.Clone(), commonCutType_, closeShapeTool_4, unitPoint_4);
                             class8.Index = j;
                             list_2.Add(class8);
                         }
@@ -981,17 +981,17 @@ internal class Class1542
                         {
                             CAMShapeTool camshapeTool_5 = (CAMShapeTool)commonCutType.RequireModifiedShape().Clone();
                             camshapeTool_5 = Smethod28(commonCutType.RequireModifiedShape(), camshapeTool_5);
-                            Class1549 class9 = new()
+                            CommonCutLink class9 = new()
                             {
                                 Index = j,
                                 CAMShapeTool_0 = camshapeTool_5,
                                 CommonCutType_0 = commonCutType
                             };
-                            Class1549 item5 = class9;
+                            CommonCutLink item5 = class9;
                             list.Add(item5);
                             CloseShapeTool closeShapeTool_5 = (CloseShapeTool)sourceContour.Clone();
                             UnitPoint unitPoint_5 = source.UnitPoint_0;
-                            Class1550 class10 = Smethod20((CAMShapeTool)cAMShapeTool_.Clone(), commonCutType_, (CAMShapeTool)camshapeTool_5.Clone(), commonCutType, closeShapeTool_5, unitPoint_5);
+                            CommonCutStep class10 = Smethod20((CAMShapeTool)cAMShapeTool_.Clone(), commonCutType_, (CAMShapeTool)camshapeTool_5.Clone(), commonCutType, closeShapeTool_5, unitPoint_5);
                             class10.Index = j;
                             list_2.Add(class10);
                         }
@@ -1002,17 +1002,17 @@ internal class Class1542
                         {
                             CAMShapeTool camshapeTool_6 = (CAMShapeTool)commonCutType.RequireModifiedShape().Clone();
                             camshapeTool_6 = Smethod28(commonCutType.RequireModifiedShape(), camshapeTool_6);
-                            Class1549 class11 = new()
+                            CommonCutLink class11 = new()
                             {
                                 Index = j,
                                 CAMShapeTool_0 = camshapeTool_6,
                                 CommonCutType_0 = commonCutType
                             };
-                            Class1549 item6 = class11;
+                            CommonCutLink item6 = class11;
                             list.Add(item6);
                             CloseShapeTool closeShapeTool_6 = (CloseShapeTool)sourceContour.Clone();
                             UnitPoint unitPoint_6 = source.UnitPoint_0;
-                            Class1550 class12 = Smethod20((CAMShapeTool)cAMShapeTool_.Clone(), commonCutType_, (CAMShapeTool)camshapeTool_6.Clone(), commonCutType, closeShapeTool_6, unitPoint_6);
+                            CommonCutStep class12 = Smethod20((CAMShapeTool)cAMShapeTool_.Clone(), commonCutType_, (CAMShapeTool)camshapeTool_6.Clone(), commonCutType, closeShapeTool_6, unitPoint_6);
                             class12.Index = j;
                             list_2.Add(class12);
                         }
@@ -1021,17 +1021,17 @@ internal class Class1542
                     {
                         CAMShapeTool camshapeTool_7 = (CAMShapeTool)commonCutType.RequireModifiedShape().Clone();
                         camshapeTool_7 = Smethod28(commonCutType.RequireModifiedShape(), camshapeTool_7);
-                        Class1549 class13 = new()
+                        CommonCutLink class13 = new()
                         {
                             Index = j,
                             CAMShapeTool_0 = camshapeTool_7,
                             CommonCutType_0 = commonCutType
                         };
-                        Class1549 item7 = class13;
+                        CommonCutLink item7 = class13;
                         list.Add(item7);
                         CloseShapeTool closeShapeTool_7 = (CloseShapeTool)sourceContour.Clone();
                         UnitPoint unitPoint_7 = source.UnitPoint_0;
-                        Class1550 class14 = Smethod20((CAMShapeTool)cAMShapeTool_.Clone(), commonCutType_, (CAMShapeTool)camshapeTool_7.Clone(), commonCutType, closeShapeTool_7, unitPoint_7);
+                        CommonCutStep class14 = Smethod20((CAMShapeTool)cAMShapeTool_.Clone(), commonCutType_, (CAMShapeTool)camshapeTool_7.Clone(), commonCutType, closeShapeTool_7, unitPoint_7);
                         class14.Index = j;
                         list_2.Add(class14);
                     }
@@ -1044,12 +1044,12 @@ internal class Class1542
         return foundMoreParts && list_0.Count < list_1.Count ? Smethod19(list_0, list_1, list_2) : list_2;
     }
 
-    private static Class1550 Smethod20(CAMShapeTool camshapeTool_0, CommonCutType commonCutType_0, CAMShapeTool camshapeTool_1, CommonCutType commonCutType_1, CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0)
+    private static CommonCutStep Smethod20(CAMShapeTool camshapeTool_0, CommonCutType commonCutType_0, CAMShapeTool camshapeTool_1, CommonCutType commonCutType_1, CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0)
     {
         return Smethod21(camshapeTool_0, closeShapeTool_0, commonCutType_0, unitPoint_0, camshapeTool_1, commonCutType_1);
     }
 
-    private static Class1550 Smethod21(CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, CommonCutType commonCutType_0, UnitPoint unitPoint_0, CAMShapeTool camshapeTool_1, CommonCutType commonCutType_1)
+    private static CommonCutStep Smethod21(CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, CommonCutType commonCutType_0, UnitPoint unitPoint_0, CAMShapeTool camshapeTool_1, CommonCutType commonCutType_1)
     {
         UnitPoint unitPoint_1 = default;
         if (commonCutType_1 is NormalCommonCut)
@@ -1098,7 +1098,7 @@ internal class Class1542
         CloseShapeTool? closeShapeTool_1 = sourceContour == null
             ? null
             : Smethod26(sourceContour, camshapeTool_1.CAMShapeParam.ClosedShapeInnerObjects);
-        Class1550 @class = new()
+        CommonCutStep @class = new()
         {
             CommonCutType_0 = commonCutType_1,
             CloseShapeTool_0 = closeShapeTool_1,

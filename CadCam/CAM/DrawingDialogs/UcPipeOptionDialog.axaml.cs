@@ -24,7 +24,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
     {
         public delegate void CloseWindowDelegate();
 
-        private class Class2374
+        private class PartInfoItem
         {
             [field: CompilerGenerated]
             public IDrawObject? Part
@@ -50,7 +50,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 set;
             }
 
-            public Class2374()
+            public PartInfoItem()
             {
                 ExtraInfo = new ExtraInfo();
             }

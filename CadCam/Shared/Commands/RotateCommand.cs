@@ -19,7 +19,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 {
     internal class RotateCommand(bool bool4) : BaseCommand
     {
-        private class Class2090
+        private class RotationState
         {
             [field: CompilerGenerated]
             public required string String_0
@@ -58,7 +58,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private bool bool_3;
 
-        private List<Class2090>? list_0;
+        private List<RotationState>? list_0;
 
         private List<CAMShapeTool>? list_1;
 
@@ -246,7 +246,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             for (int i = 0; i < list.Count; i++)
             {
                 CAMShapeTool camshapeTool_0 = list[i];
-                Class2090? class2090_0 = null;
+                RotationState? class2090_0 = null;
                 if (!list_0.IsNullOrEmpty())
                 {
                     class2090_0 = list_0.FirstOrDefault(@class => @class.String_0 == camshapeTool_0.UniqueID);
@@ -291,7 +291,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 return false;
             }
-            Class2090? @class = null;
+            RotationState? @class = null;
             if (list_0 != null)
             {
                 @class = list_0.FirstOrDefault(class2090_0 => class2090_0.String_0 == camshapeTool_0.UniqueID);
@@ -358,13 +358,13 @@ namespace SteelsFab.CadCam.Shared.Commands
                     int key = toolPath.IndexOf(item2);
                     dictionary.Add(key, (LeadPoint)item2.Clone());
                 }
-                Class2090 @class = new()
+                RotationState @class = new()
                 {
                     String_0 = camshapeTool_0.UniqueID,
                     Double_0 = camshapeTool_0.RotationAngle,
                     Dictionary_0 = dictionary
                 };
-                Class2090 item = @class;
+                RotationState item = @class;
                 list_0.Add(item);
             }
         }

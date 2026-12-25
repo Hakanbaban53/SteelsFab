@@ -797,7 +797,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     return connectingResult2;
                 }
-                ShapeFinder.Class2133? @class = ShapeFinder.Smethod_9(wPFCamCanvas, MousePoint);
+                ShapeFinder.ShapeHit? @class = ShapeFinder.Smethod_9(wPFCamCanvas, MousePoint);
                 if (@class == null || @class.Boolean_0)
                 {
                     connectingResult2.OuterCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(connectingResult2.OuterCloseShapeDrawObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
@@ -808,7 +808,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     num = 3.0;
                 }
-                ShapeFinder.Class2134? class2 = ShapeFinder.Smethod7(@class, MousePoint, wPFCamCanvas, null, num);
+                ShapeFinder.CloseShapeHit? class2 = ShapeFinder.Smethod7(@class, MousePoint, wPFCamCanvas, null, num);
                 if (class2 == null || class2.Boolean_0)
                 {
                     return connectingResult2;
