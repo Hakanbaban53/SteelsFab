@@ -271,8 +271,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                     CommandParam.RoundCornerArc = roundCornerArc;
                     return true;
                 }
-                await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("RADIUS_IS_TOO_LARGE_FOR_SELECTED_SHAPES"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Error).ConfigureAwait(true);
-                return false;
             }
             await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("RADIUS_IS_TOO_LARGE_FOR_SELECTED_SHAPES"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Error).ConfigureAwait(true);
             return false;
@@ -345,11 +343,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 UnitPoint arcTangent = ProjectOntoArc(sourceArc, filletCenter);
                 UnitPoint lineTangent = GetTangentPointOnLine(line, filletCenter, radius);
-                ArcTool fillet = ArcTool.GetArc(new ArcParameter(filletCenter, radius, arcTangent, lineTangent, CommonEnums.EArc3PDirection.kCCW));
-                if (inward)
-                {
-                    fillet = ArcTool.GetArc(new ArcParameter(filletCenter, radius, lineTangent, arcTangent, CommonEnums.EArc3PDirection.kCCW));
-                }
+                ArcTool fillet = ArcTool.GetArc(new ArcParameter(filletCenter, radius, inward ? lineTangent : arcTangent, inward ? arcTangent : lineTangent, CommonEnums.EArc3PDirection.kCCW));
                 sourceArc.ArcParam.StartPoint = arcTangent;
                 if (ShapeHelper.IsStartPoint(line, cornerPoint))
                 {
@@ -365,11 +359,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 UnitPoint lineTangent = GetTangentPointOnLine(line, filletCenter, radius);
                 UnitPoint arcTangent = ProjectOntoArc(sourceArc, filletCenter);
-                ArcTool fillet = ArcTool.GetArc(new ArcParameter(filletCenter, radius, lineTangent, arcTangent, CommonEnums.EArc3PDirection.kCCW));
-                if (inward)
-                {
-                    fillet = ArcTool.GetArc(new ArcParameter(filletCenter, radius, arcTangent, lineTangent, CommonEnums.EArc3PDirection.kCCW));
-                }
+                ArcTool fillet = ArcTool.GetArc(new ArcParameter(filletCenter, radius, inward ? arcTangent : lineTangent, inward ? lineTangent : arcTangent, CommonEnums.EArc3PDirection.kCCW));
                 if (ShapeHelper.IsStartPoint(line, cornerPoint))
                 {
                     line.LineParam.StartPoint = lineTangent;
@@ -429,14 +419,8 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private static UnitPoint ProjectOntoArc(ArcTool arc, UnitPoint point)
         {
-            CurveTool curve = ArcHelper.ConvertArcToCurve(arc);
-            return ProjectOntoCurve(curve, point);
-        }
-
-        private static UnitPoint ProjectOntoCurve(CurveTool curve, UnitPoint point)
-        {
-            double angle = LineHelper.LineAngle(curve.CurveParam.CenterPoint, point);
-            return ArcHelper.GetPointOnCurveAtAngle(curve.CurveParam, angle);
+            CurveParameter curve = ArcHelper.ConvertArcToCurve(arc).CurveParam;
+            return ArcHelper.GetPointOnCurveAtAngle(curve, LineHelper.LineAngle(curve.CenterPoint, point));
         }
 
         private static UnitPoint GetTangentPointOnLine(LineTool line, UnitPoint center, double length)
@@ -446,6 +430,5 @@ namespace SteelsFab.CadCam.CAD.Commands
             LineTool normal = LineTool.GetLine(new LineParameter(center, end));
             return LineHelper.FindApparentIntersectPoint(line, normal, bool0: true, bool1: true);
         }
-
     }
 }
