@@ -82,7 +82,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return false;
             }
             Configuration configuration = Configuration.GetConfiguration();
-            CloseShapeTool? closeShapeTool_ = CutEdgeNotCutEdgeHelper.Smethod20(cutEdgeNotCutEdgeCloseShapeLeadPoint0);
+            CloseShapeTool? closeShapeTool_ = CutEdgeNotCutEdgeHelper.ToCloseShape(cutEdgeNotCutEdgeCloseShapeLeadPoint0);
             ArgumentNullException.ThrowIfNull(cutEdgeNotCutEdgeLeadPoint0);
             if (idrawObject0 == null || closeShapeTool_ == null || cutEdgeNotCutEdgeLeadPoint0.DrawObjects is not { Count: > 0 } drawObjects)
             {

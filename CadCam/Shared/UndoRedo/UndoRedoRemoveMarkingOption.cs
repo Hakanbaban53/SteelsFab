@@ -96,7 +96,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                                         if (closedShapeInnerObject.Id.Equals(item2.ParentCloseShapeId, StringComparison.Ordinal))
                                         {
                                             closedShapeInnerObject.CloseShapeParam.RequireMarkingMappingShapes().Add(item2.MarkedCloseShape);
-                                            _ = CutEdgeNotCutEdgeHelper.Smethod10(closedShapeInnerObject);
+                                            _ = CutEdgeNotCutEdgeHelper.MarkAllNotCutEdge(closedShapeInnerObject);
                                             break;
                                         }
                                     }
@@ -137,7 +137,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                                         if (closedShapeInnerObject2.Id.Equals(item4.ParentCloseShapeId, StringComparison.Ordinal))
                                         {
                                             closedShapeInnerObject2.CloseShapeParam.RequireMarkingMappingShapes().Add(item4.MarkedCloseShape);
-                                            _ = CutEdgeNotCutEdgeHelper.Smethod10(closedShapeInnerObject2);
+                                            _ = CutEdgeNotCutEdgeHelper.MarkAllNotCutEdge(closedShapeInnerObject2);
                                             break;
                                         }
                                     }
@@ -230,7 +230,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                                         if (closedShapeInnerObject3.Id.Equals(item8.ParentCloseShapeId, StringComparison.Ordinal))
                                         {
                                             closedShapeInnerObject3.CloseShapeParam.RequireMarkingMappingShapes().AddRange(item8.CrossMarkedCloseShape);
-                                            _ = CutEdgeNotCutEdgeHelper.Smethod10(closedShapeInnerObject3);
+                                            _ = CutEdgeNotCutEdgeHelper.MarkAllNotCutEdge(closedShapeInnerObject3);
                                             break;
                                         }
                                     }

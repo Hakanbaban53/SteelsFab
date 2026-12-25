@@ -39,7 +39,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 return;
             }
             ReplaceWithArcs(closeShapeTool0, destination, direction);
-            CutEdgeNotCutEdgeHelper.Smethod15(closeShapeTool0);
+            CutEdgeNotCutEdgeHelper.UpdateGeneratedEdges(closeShapeTool0);
         }
 
         public static void AddGeneratedCurvesExtended(CloseShapeTool closeShapeTool0, double double1)

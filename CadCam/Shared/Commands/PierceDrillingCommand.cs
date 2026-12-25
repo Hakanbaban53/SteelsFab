@@ -97,7 +97,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                         {
                             cAMShapeTool.CAMShapeParam.OpenShapes.Add(closeShapeTool2);
                             closeShapeTool.CloseShapeParam.MarkingMappingShapes = [closeShapeTool2];
-                            _ = CutEdgeNotCutEdgeHelper.Smethod10(closeShapeTool);
+                            _ = CutEdgeNotCutEdgeHelper.MarkAllNotCutEdge(closeShapeTool);
                             cAMShapeTool.SetDirtyFlagOn();
                             cAMShapeTool.UpdateMeasurements();
                             if (!dictionary.ContainsKey(string_0))

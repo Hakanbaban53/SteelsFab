@@ -297,12 +297,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                     return;
                 }
                 IDrawObject idrawObject_ = closeShapeTool_.CloseShapeParam.DrawingObjects[class2.Int32_0];
-                if (!CutEdgeNotCutEdgeHelper.Smethod_0(idrawObject_))
+                if (!CutEdgeNotCutEdgeHelper.CanSetMode(idrawObject_))
                 {
                     return;
                 }
                 List<IDrawObject> list = closeShapeTool_.CloseShapeParam.DrawingObjects.CloneWithSameId(bool0: true);
-                if (!CutEdgeNotCutEdgeHelper.Smethod11(idrawObject_, closeShapeTool_))
+                if (!CutEdgeNotCutEdgeHelper.SetCutEdge(idrawObject_, closeShapeTool_))
                 {
                     closeShapeTool_.CloseShapeParam.DrawingObjects.Clear();
                     closeShapeTool_.CloseShapeParam.DrawingObjects.AddRange(list);

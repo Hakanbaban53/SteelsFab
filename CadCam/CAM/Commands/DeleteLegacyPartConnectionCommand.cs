@@ -123,7 +123,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 for (int num2 = 0; num2 < list2.Count; num2++)
                 {
-                    CutEdgeNotCutEdgeHelper.Smethod17(list2[num2]);
+                    CutEdgeNotCutEdgeHelper.RemoveAll(list2[num2]);
                 }
             }
             ToolPath toolPath = canvas.ToolPath;

@@ -296,7 +296,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         private bool Method2(CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0)
         {
             List<IDrawObject> list = closeShapeTool_0.CloseShapeParam.DrawingObjects.CloneWithSameId(bool0: true);
-            if (!((!IsCutEdgeModeState) ? CutEdgeNotCutEdgeHelper.Smethod10(closeShapeTool_0) : CutEdgeNotCutEdgeHelper.Smethod_9(closeShapeTool_0)))
+            if (!((!IsCutEdgeModeState) ? CutEdgeNotCutEdgeHelper.MarkAllNotCutEdge(closeShapeTool_0) : CutEdgeNotCutEdgeHelper.MarkAllCutEdge(closeShapeTool_0)))
             {
                 closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();
                 closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange(list);
@@ -350,13 +350,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return;
             }
             IDrawObject drawObject = closeShapeTool_.CloseShapeParam.DrawingObjects[class2.Int32_0];
-            if (!CutEdgeNotCutEdgeHelper.Smethod_0(drawObject))
+            if (!CutEdgeNotCutEdgeHelper.CanSetMode(drawObject))
             {
                 return;
             }
             List<IDrawObject> list = closeShapeTool_.CloseShapeParam.DrawingObjects.CloneWithSameId(bool0: true);
             bool flag = false;
-            if (!((!IsCutEdgeModeState) ? CutEdgeNotCutEdgeHelper.Smethod12(drawObject, closeShapeTool_) : CutEdgeNotCutEdgeHelper.Smethod11(drawObject, closeShapeTool_)))
+            if (!((!IsCutEdgeModeState) ? CutEdgeNotCutEdgeHelper.SetNotCutEdge(drawObject, closeShapeTool_) : CutEdgeNotCutEdgeHelper.SetCutEdge(drawObject, closeShapeTool_)))
             {
                 closeShapeTool_.CloseShapeParam.DrawingObjects.Clear();
                 closeShapeTool_.CloseShapeParam.DrawingObjects.AddRange(list);
@@ -419,7 +419,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             }
                         }
                         flag = false;
-                        if (flag = CutEdgeNotCutEdgeHelper.Smethod13(bool_0: true, (!IsCutEdgeModeState) ? CommonEnums.CutEdgeNotCutEdgeMode.CutEdge : CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge, closedShapeOuterLayer))
+                        if (flag = CutEdgeNotCutEdgeHelper.SetContourMode(isAutomatic: true, (!IsCutEdgeModeState) ? CommonEnums.CutEdgeNotCutEdgeMode.CutEdge : CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge, closedShapeOuterLayer))
                         {
                             cAMShapeTool.ShapeParam.SetDirty(isDirty: true);
                             list3.Add(new UndoRedoCutEdgeNotCutEdge(cAMShapeTool.UniqueID, closedShapeOuterLayer.Id, list5));

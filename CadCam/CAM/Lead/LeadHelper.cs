@@ -517,7 +517,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             Configuration configuration = Configuration.GetConfiguration();
             if (leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint)
             {
-                List<CAMShapeTool> ienumerable_ = [.. list_0.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == camshapeTool_0.CommoncutGroupId && !CutEdgeNotCutEdgeHelper.Smethod2(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer))];
+                List<CAMShapeTool> ienumerable_ = [.. list_0.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == camshapeTool_0.CommoncutGroupId && !CutEdgeNotCutEdgeHelper.HasModes(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer))];
                 List<CAMShapeTool> shapesInCuttingOrder = CuttingOrderHelper.GetShapesInCuttingOrder(ienumerable_);
                 CommonCutBySelectionCommand commonCutBySelectionCommand = new();
                 shapesInCuttingOrder.Insert(0, camshapeTool_0);
@@ -645,7 +645,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             Configuration configuration = Configuration.GetConfiguration();
             if (leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint)
             {
-                List<CAMShapeTool> ienumerable_ = [.. list_0.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == camshapeTool_0.CommoncutGroupId && !CutEdgeNotCutEdgeHelper.Smethod2(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer))];
+                List<CAMShapeTool> ienumerable_ = [.. list_0.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == camshapeTool_0.CommoncutGroupId && !CutEdgeNotCutEdgeHelper.HasModes(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer))];
                 List<CAMShapeTool> shapesInCuttingOrder = CuttingOrderHelper.GetShapesInCuttingOrder(ienumerable_);
                 CommonCutBySelectionCommand commonCutBySelectionCommand = new();
                 shapesInCuttingOrder.Insert(0, camshapeTool_0);
@@ -794,7 +794,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     return null;
                 }
-                if (CutEdgeNotCutEdgeHelper.Smethod2(idrawObject_0 as CloseShapeTool))
+                if (CutEdgeNotCutEdgeHelper.HasModes(idrawObject_0 as CloseShapeTool))
                 {
                     newLeadPointManuallyInput.OriginalSideCloseShape = idrawObject_0 as CloseShapeTool;
                     return LeadPointFactory.CreateCutEdgeNotCutEdgeCloseShapeLead(newLeadPointManuallyInput);
@@ -823,7 +823,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             else if (idrawObject_0 is CloseShapeTool closeShapeTool)
             {
-                if (CutEdgeNotCutEdgeHelper.Smethod2(closeShapeTool) && !CutEdgeNotCutEdgeHelper.Smethod1(closeShapeTool))
+                if (CutEdgeNotCutEdgeHelper.HasModes(closeShapeTool) && !CutEdgeNotCutEdgeHelper.IsEntirelyCutEdge(closeShapeTool))
                 {
                     newLeadPointManuallyInput.OriginalSideCloseShape = closeShapeTool;
                     return LeadPointFactory.CreateCutEdgeNotCutEdgeCloseShapeLead(newLeadPointManuallyInput);
@@ -2206,7 +2206,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             newLeadPointInput_0.TargetShape = closeShapeTool_0;
             try
             {
-                LeadPoint? leadPoint = CutEdgeNotCutEdgeHelper.Smethod2(closeShapeTool_0) && !CutEdgeNotCutEdgeHelper.Smethod1(closeShapeTool_0)
+                LeadPoint? leadPoint = CutEdgeNotCutEdgeHelper.HasModes(closeShapeTool_0) && !CutEdgeNotCutEdgeHelper.IsEntirelyCutEdge(closeShapeTool_0)
                     ? GetCutEdgeNotCutEdgeCloseShapeLeadPoint(newLeadPointInput_0, closeShapeTool_0)
                     : HasMicroJoint(closeShapeTool_0) ? CreateLeadPoint<MicroJointCloseShapeLeadPoint>(newLeadPointInput_0) : CreateLeadPoint<InnerCloseShapeLeadPoint>(newLeadPointInput_0);
                 leadPoint?.SetLeadObject();
@@ -2328,7 +2328,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             Configuration configuration = Configuration.GetConfiguration();
             if (leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint)
             {
-                List<CAMShapeTool> ienumerable_ = [.. list_0.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == camshapeTool_0.CommoncutGroupId && !CutEdgeNotCutEdgeHelper.Smethod2(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer))];
+                List<CAMShapeTool> ienumerable_ = [.. list_0.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == camshapeTool_0.CommoncutGroupId && !CutEdgeNotCutEdgeHelper.HasModes(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer))];
                 List<CAMShapeTool> shapesInCuttingOrder = CuttingOrderHelper.GetShapesInCuttingOrder(ienumerable_);
                 CommonCutBySelectionCommand commonCutBySelectionCommand = new();
                 shapesInCuttingOrder.Insert(0, camshapeTool_0);
@@ -3196,7 +3196,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         newLeadPointInput_0.TargetShape = closedShapeOuterLayer;
                         if (camshapeTool_0.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
                         {
-                            if (CutEdgeNotCutEdgeHelper.Smethod2(closedShapeOuterLayer))
+                            if (CutEdgeNotCutEdgeHelper.HasModes(closedShapeOuterLayer))
                             {
                                 LeadPoint? cutEdgeNotCutEdgeCloseShapeLeadPoint = GetCutEdgeNotCutEdgeCloseShapeLeadPoint(newLeadPointInput_0, closedShapeOuterLayer);
                                 if (cutEdgeNotCutEdgeCloseShapeLeadPoint == null)
@@ -3417,7 +3417,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 newLeadPointInput_0.NestedShapes = [.. list_1.Where(func)];
                 newLeadPointInput_0.TargetCamShape = camshapeTool_0;
                 CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer();
-                if ((!CutEdgeNotCutEdgeHelper.Smethod2(closedShapeOuterLayer) || CutEdgeNotCutEdgeHelper.Smethod1(closedShapeOuterLayer)) && !HasMicroJoint(closedShapeOuterLayer))
+                if ((!CutEdgeNotCutEdgeHelper.HasModes(closedShapeOuterLayer) || CutEdgeNotCutEdgeHelper.IsEntirelyCutEdge(closedShapeOuterLayer)) && !HasMicroJoint(closedShapeOuterLayer))
                 {
                     LeadPoint? leadPoint = CreateOuterContourLeadPoint(newLeadPointInput_0, closedShapeOuterLayer);
                     if (leadPoint != null)
@@ -3875,7 +3875,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         newLeadPointInput_0.TargetShape = closedShapeOuterLayer;
                         if (camshapeTool_0.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
                         {
-                            if (CutEdgeNotCutEdgeHelper.Smethod2(closedShapeOuterLayer))
+                            if (CutEdgeNotCutEdgeHelper.HasModes(closedShapeOuterLayer))
                             {
                                 LeadPoint? cutEdgeNotCutEdgeCloseShapeLeadPoint = GetCutEdgeNotCutEdgeCloseShapeLeadPoint(newLeadPointInput_0, closedShapeOuterLayer);
                                 if (cutEdgeNotCutEdgeCloseShapeLeadPoint == null)
@@ -4217,7 +4217,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         {
                             continue;
                         }
-                        leadPoint = CutEdgeNotCutEdgeHelper.Smethod2(closeShapeTool_0) && !CutEdgeNotCutEdgeHelper.Smethod1(closeShapeTool_0)
+                        leadPoint = CutEdgeNotCutEdgeHelper.HasModes(closeShapeTool_0) && !CutEdgeNotCutEdgeHelper.IsEntirelyCutEdge(closeShapeTool_0)
                             ? GetCutEdgeNotCutEdgeCloseShapeLeadPoint(newLeadPointInput_0, closeShapeTool_0)
                             : (!HasMicroJoint(closeShapeTool_0)) ? CreateOuterContourLeadPoint(newLeadPointInput_0, closeShapeTool_0) : CreateMicroJointLeadPoint(newLeadPointInput_0, closeShapeTool_0);
                         break;

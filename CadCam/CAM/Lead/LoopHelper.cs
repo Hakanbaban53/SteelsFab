@@ -516,7 +516,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 CopyBevel(second, loop[3]);
             }
 
-            CutEdgeNotCutEdgeHelper.Smethod14(first, second, loop);
+            CutEdgeNotCutEdgeHelper.InheritMode(first, second, loop);
             if (GetMiddleLoopObject(loop) is { } middle)
             {
                 CAxisHelper.SetCAxisForIngoredObjects(loop, [middle]);
@@ -1843,7 +1843,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 if (cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints != null && cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints.Count != 0)
                 {
-                    CloseShapeTool? closeShapeTool_2 = CutEdgeNotCutEdgeHelper.Smethod20(cutEdgeNotCutEdgeCloseShapeLeadPoint);
+                    CloseShapeTool? closeShapeTool_2 = CutEdgeNotCutEdgeHelper.ToCloseShape(cutEdgeNotCutEdgeCloseShapeLeadPoint);
                     ApplyLoopsToChildLeads(closeShapeTool_2, [.. cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints.Cast<LeadPoint>()]);
                 }
             }

@@ -66,7 +66,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         if (cAMShapeTool2 != null)
                         {
                             bool bool_;
-                            if ((bool_ = !list.Contains(cAMShapeTool2.CommoncutGroupId)) && cAMShapeTool2.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && !CutEdgeNotCutEdgeHelper.Smethod_3(cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer()))
+                            if ((bool_ = !list.Contains(cAMShapeTool2.CommoncutGroupId)) && cAMShapeTool2.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && !CutEdgeNotCutEdgeHelper.HasCutEdge(cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer()))
                             {
                                 list.Add(cAMShapeTool2.CommoncutGroupId);
                             }
@@ -75,7 +75,7 @@ namespace SteelsFab.CadCam.Shared.Core
                             {
                                 LeadHelper.ReplaceLeadPointsWithUndo(wpfcamCanvas0, wpfcamCanvas0.ToolPath, mirroredLeadPoints.Item2, bool_2: false);
                             }
-                            else if (!list.Contains(cAMShapeTool2.CommoncutGroupId) || CutEdgeNotCutEdgeHelper.Smethod_3(cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer()))
+                            else if (!list.Contains(cAMShapeTool2.CommoncutGroupId) || CutEdgeNotCutEdgeHelper.HasCutEdge(cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer()))
                             {
                                 wpfcamCanvas0.ToolPath.DeleteAllLeadsOfCamShape(cAMShapeTool2);
                             }

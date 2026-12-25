@@ -82,7 +82,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private static bool Method0(ShapeFinder.ShapeHit class2133_0)
         {
-            return class2133_0.CAMShapeTool_0.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && !class2133_0.Boolean_0 && !CutEdgeNotCutEdgeHelper.Smethod2(class2133_0.IDrawObject_0 as CloseShapeTool);
+            return class2133_0.CAMShapeTool_0.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && !class2133_0.Boolean_0 && !CutEdgeNotCutEdgeHelper.HasModes(class2133_0.IDrawObject_0 as CloseShapeTool);
         }
 
         private static bool Method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, LeadPoint? leadPoint_0, UnitPoint unitPoint_1)
@@ -110,7 +110,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     return false;
                 }
-                List<CAMShapeTool> ienumerable_ = [.. currentCamShapes.Where(cAMShapeTool3 => cAMShapeTool3.CommoncutGroupId == camshapeTool_0.CommoncutGroupId && cAMShapeTool3 != camshapeTool_0 && !CutEdgeNotCutEdgeHelper.Smethod2(cAMShapeTool3.CAMShapeParam.ClosedShapeOuterLayer))];
+                List<CAMShapeTool> ienumerable_ = [.. currentCamShapes.Where(cAMShapeTool3 => cAMShapeTool3.CommoncutGroupId == camshapeTool_0.CommoncutGroupId && cAMShapeTool3 != camshapeTool_0 && !CutEdgeNotCutEdgeHelper.HasModes(cAMShapeTool3.CAMShapeParam.ClosedShapeOuterLayer))];
                 List<CAMShapeTool> shapesInCuttingOrder = CuttingOrderHelper.GetShapesInCuttingOrder(ienumerable_);
                 CommonCutBySelectionCommand commonCutBySelectionCommand = new();
                 shapesInCuttingOrder.Insert(0, camshapeTool_0);

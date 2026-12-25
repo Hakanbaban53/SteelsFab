@@ -494,7 +494,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 LeadPoint leadPoint_3 = selectedLeadPoint_0.RequireChildLeadPoint();
                 bool flag3 = !(selectedLeadPoint_0.LeadPoint.RequireOriginalDrawObject() as CloseShapeTool ?? throw new LeadPointFailedException()).IsOuterShape;
-                CloseShapeTool? closeShapeTool2 = CutEdgeNotCutEdgeHelper.Smethod20(selectedLeadPoint_0.LeadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint);
+                CloseShapeTool? closeShapeTool2 = CutEdgeNotCutEdgeHelper.ToCloseShape(selectedLeadPoint_0.LeadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint);
                 if (closeShapeTool2 == null)
                 {
                     return false;

@@ -43,7 +43,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 foreach (CAMShapeTool piece in pieces)
                 {
-                    CutEdgeNotCutEdgeHelper.Smethod17(piece);
+                    CutEdgeNotCutEdgeHelper.RemoveAll(piece);
                     piece.IsSelected = false;
                 }
 

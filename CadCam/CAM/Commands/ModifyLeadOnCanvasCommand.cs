@@ -876,7 +876,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     return false;
                 }
                 bool flag8 = !contour.IsOuterShape;
-                _ = CutEdgeNotCutEdgeHelper.Smethod20(cutEdgeNotCutEdgeCloseShapeLeadPoint);
+                _ = CutEdgeNotCutEdgeHelper.ToCloseShape(cutEdgeNotCutEdgeCloseShapeLeadPoint);
                 LeadPoint? leadPoint_9 = null;
                 foreach (CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint in cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints)
                 {
@@ -1250,7 +1250,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 LeadPoint leadPoint_4 = selectedLeadPoint_1.RequireChildLeadPoint();
                 if (selectedLeadPoint_1.LeadPoint is not CutEdgeNotCutEdgeCloseShapeLeadPoint { OriginalDrawObject: CloseShapeTool contour } edited
-                    || CutEdgeNotCutEdgeHelper.Smethod20(edited) is not { } closeShapeTool3)
+                    || CutEdgeNotCutEdgeHelper.ToCloseShape(edited) is not { } closeShapeTool3)
                 {
                     RestorePreview(wpfcamCanvas_0, selectedLeadPoint_1);
                     return false;

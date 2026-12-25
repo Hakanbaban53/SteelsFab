@@ -108,7 +108,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 if (IsPointsConnected(lineTool_0.LineParam.EndPoint, lineTool_1.LineParam.StartPoint))
                 {
-                    if (Smethod2(lineTool_0) && CutEdgeNotCutEdgeHelper.Smethod8(lineTool_0, lineTool_1))
+                    if (Smethod2(lineTool_0) && CutEdgeNotCutEdgeHelper.HaveSameMode(lineTool_0, lineTool_1))
                     {
                         lineTool_0.LineParam.EndPoint = lineTool_1.LineParam.EndPoint;
                         list.Add(lineTool_1);
@@ -120,7 +120,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else if (IsPointsConnected(lineTool_0.LineParam.StartPoint, lineTool_1.LineParam.EndPoint))
                 {
-                    if (Smethod2(lineTool_0) && CutEdgeNotCutEdgeHelper.Smethod8(lineTool_0, lineTool_1))
+                    if (Smethod2(lineTool_0) && CutEdgeNotCutEdgeHelper.HaveSameMode(lineTool_0, lineTool_1))
                     {
                         lineTool_0.LineParam.StartPoint = lineTool_1.LineParam.StartPoint;
                         list.Add(lineTool_1);
@@ -132,7 +132,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else if (IsPointsConnected(lineTool_0.LineParam.StartPoint, lineTool_1.LineParam.StartPoint))
                 {
-                    if (Smethod2(lineTool_0) && CutEdgeNotCutEdgeHelper.Smethod8(lineTool_0, lineTool_1))
+                    if (Smethod2(lineTool_0) && CutEdgeNotCutEdgeHelper.HaveSameMode(lineTool_0, lineTool_1))
                     {
                         LineTool line = LineTool.GetLine(new LineParameter(lineTool_1.LineParam.EndPoint, lineTool_1.LineParam.StartPoint));
                         lineTool_0.LineParam.StartPoint = line.LineParam.StartPoint;
@@ -145,7 +145,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else if (IsPointsConnected(lineTool_0.LineParam.EndPoint, lineTool_1.LineParam.EndPoint))
                 {
-                    if (Smethod2(lineTool_0) && CutEdgeNotCutEdgeHelper.Smethod8(lineTool_0, lineTool_1))
+                    if (Smethod2(lineTool_0) && CutEdgeNotCutEdgeHelper.HaveSameMode(lineTool_0, lineTool_1))
                     {
                         LineTool line2 = LineTool.GetLine(new LineParameter(lineTool_1.LineParam.EndPoint, lineTool_1.LineParam.StartPoint));
                         lineTool_0.LineParam.EndPoint = line2.LineParam.EndPoint;
@@ -171,7 +171,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 if (IsPointsConnected(arcTool_0.ArcParam.EndPoint, arcTool_1.ArcParam.StartPoint))
                 {
-                    if (Smethod2(arcTool_0) && CutEdgeNotCutEdgeHelper.Smethod8(arcTool_0, arcTool_1))
+                    if (Smethod2(arcTool_0) && CutEdgeNotCutEdgeHelper.HaveSameMode(arcTool_0, arcTool_1))
                     {
                         arcTool_0.ArcParam.EndPoint = arcTool_1.ArcParam.EndPoint;
                         list.Add(arcTool_1);
@@ -183,7 +183,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else if (IsPointsConnected(arcTool_0.ArcParam.StartPoint, arcTool_1.ArcParam.EndPoint))
                 {
-                    if (Smethod2(arcTool_0) && CutEdgeNotCutEdgeHelper.Smethod8(arcTool_0, arcTool_1))
+                    if (Smethod2(arcTool_0) && CutEdgeNotCutEdgeHelper.HaveSameMode(arcTool_0, arcTool_1))
                     {
                         arcTool_0.ArcParam.StartPoint = arcTool_1.ArcParam.StartPoint;
                         list.Add(arcTool_1);
@@ -195,7 +195,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else if (IsPointsConnected(arcTool_0.ArcParam.StartPoint, arcTool_1.ArcParam.StartPoint))
                 {
-                    if (Smethod2(arcTool_0) && CutEdgeNotCutEdgeHelper.Smethod8(arcTool_0, arcTool_1))
+                    if (Smethod2(arcTool_0) && CutEdgeNotCutEdgeHelper.HaveSameMode(arcTool_0, arcTool_1))
                     {
                         UnitPoint centerPoint = arcTool_1.ArcParam.CenterPoint;
                         double radius = arcTool_1.ArcParam.Radius;
@@ -218,7 +218,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else if (IsPointsConnected(arcTool_0.ArcParam.EndPoint, arcTool_1.ArcParam.EndPoint))
                 {
-                    if (Smethod2(arcTool_0) && CutEdgeNotCutEdgeHelper.Smethod8(arcTool_0, arcTool_1))
+                    if (Smethod2(arcTool_0) && CutEdgeNotCutEdgeHelper.HaveSameMode(arcTool_0, arcTool_1))
                     {
                         UnitPoint centerPoint2 = arcTool_1.ArcParam.CenterPoint;
                         double radius2 = arcTool_1.ArcParam.Radius;

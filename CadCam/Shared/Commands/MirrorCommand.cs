@@ -198,7 +198,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             list.ForEach(camshapeTool_0 =>
             {
                 bool flag;
-                if ((flag = !list_0.Contains(camshapeTool_0.CommoncutGroupId)) && camshapeTool_0.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && !CutEdgeNotCutEdgeHelper.Smethod_3(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer()))
+                if ((flag = !list_0.Contains(camshapeTool_0.CommoncutGroupId)) && camshapeTool_0.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && !CutEdgeNotCutEdgeHelper.HasCutEdge(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer()))
                 {
                     list_0.Add(camshapeTool_0.CommoncutGroupId);
                 }

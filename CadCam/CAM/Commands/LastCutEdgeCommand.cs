@@ -272,7 +272,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return false;
             }
-            if (CutEdgeNotCutEdgeHelper.Smethod2(closeShapeTool_))
+            if (CutEdgeNotCutEdgeHelper.HasModes(closeShapeTool_))
             {
                 _ = CurrentCanvas.ShowCommandMessage(CurrentCanvas.GetUIMessage("LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_CUT_EDGE_NOT_CUT_EDGE_SHAPE"), CurrentCanvas.GetUIMessage("LAST_CUT_EDGE"), MessageBoxIcon.Information);
                 wpfcamCanvas_0.DoInvalidate();
