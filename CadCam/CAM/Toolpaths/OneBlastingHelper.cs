@@ -518,9 +518,6 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     {
                         resolveIntersectionStatus = HitUtil.IsIntersectsWithCurve(curveShape, otherDrawObject, ref intersection, ref unitPoint, CommonConstants.ResolveTolerance);
                     }
-                    if (otherDrawObject.ObjectType is CommonEnums.EShape.Line or CommonEnums.EShape.Curve)
-                    {
-                    }
                     switch (resolveIntersectionStatus)
                     {
                         case HitUtil.ResolveIntersectionStatus.ShapeClosed:
