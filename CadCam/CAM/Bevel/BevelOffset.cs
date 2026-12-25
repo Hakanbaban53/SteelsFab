@@ -260,7 +260,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             {
                 return false;
             }
-            if (BevelShapeHelper.includeGeneratedObjects && edges.Any(edge => edge.ShapeParam is { IsGenerated: true, Bevel: null }))
+            if (edges.Any(edge => edge.ShapeParam is { IsGenerated: true, Bevel: null }))
             {
                 return false;
             }

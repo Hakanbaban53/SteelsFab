@@ -15,8 +15,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
 {
     internal static class BevelShapeHelper
     {
-        internal static bool includeGeneratedObjects = true;
-
         public static bool HasBevelParameters(CloseShapeTool? closeShape)
         {
             if (closeShape == null)
@@ -138,16 +136,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             {
                 return false;
             }
-            List<IDrawObject> list = [.. closeShape.CloseShapeParam.DrawingObjects];
-            if (!includeGeneratedObjects)
-            {
-                list = [.. closeShape.CloseShapeParam.DrawingObjects.Where(drawObject => !drawObject.ShapeParam.IsGeneratedObject())];
-            }
-            if (list == null)
-            {
-                return false;
-            }
-            foreach (IDrawObject item in list)
+            foreach (IDrawObject item in closeShape.CloseShapeParam.DrawingObjects)
             {
                 if (item.ShapeParam.Bevel != null)
                 {
@@ -469,69 +458,37 @@ namespace SteelsFab.CadCam.CAM.Bevel
             ArgumentNullException.ThrowIfNull(drawObjects);
             return bevelType switch
             {
-                BevelCuttingType.Top => GetDistinctTopBevelObjects(drawObjects),
-                BevelCuttingType.Bottom => GetDistinctBottomBevelObjects(drawObjects),
+                BevelCuttingType.Top => GetDistinctObjects(drawObjects, item => (item.BevelObjects.TopBevelObject, item.BevelObjects.TopBevelAttachedObjects)),
+                BevelCuttingType.Bottom => GetDistinctObjects(drawObjects, item => (item.BevelObjects.BottomBevelObject, item.BevelObjects.BottomBevelAttachedObjects)),
                 BevelCuttingType.Side => throw new ArgumentOutOfRangeException(nameof(bevelType)),
                 _ => throw new ArgumentOutOfRangeException(nameof(bevelType)),
             };
         }
 
-        private static List<IDrawObject> GetDistinctTopBevelObjects(IReadOnlyList<IDrawObject> drawObjects)
+        private static List<IDrawObject> GetDistinctObjects(IReadOnlyList<IDrawObject> drawObjects, Func<IDrawObject, (IDrawObject? Bevel, List<IDrawObject> Attached)> bevelObjectsOf)
         {
-            List<IDrawObject> list = [];
-            List<string> list2 = [];
+            List<IDrawObject> found = [];
+            HashSet<string> ids = [];
             foreach (IDrawObject item in drawObjects)
             {
-                IDrawObject? topBevelObject = item.BevelObjects.TopBevelObject;
-                List<IDrawObject> topBevelAttachedObjects = item.BevelObjects.TopBevelAttachedObjects;
-                if (topBevelObject != null && !list2.Contains(topBevelObject.Id))
+                (IDrawObject? bevel, List<IDrawObject> attached) = bevelObjectsOf(item);
+                if (bevel != null && ids.Add(bevel.Id))
                 {
-                    list.Add(topBevelObject);
-                    list2.Add(topBevelObject.Id);
+                    found.Add(bevel);
                 }
-                if (topBevelAttachedObjects.IsNullOrEmpty())
+                if (attached.IsNullOrEmpty())
                 {
                     continue;
                 }
-                foreach (IDrawObject drawObject in topBevelAttachedObjects)
+                foreach (IDrawObject drawObject in attached)
                 {
-                    if (drawObject != null && !list2.Contains(drawObject.Id))
+                    if (drawObject != null && ids.Add(drawObject.Id))
                     {
-                        list.Add(drawObject);
-                        list2.Add(drawObject.Id);
+                        found.Add(drawObject);
                     }
                 }
             }
-            return list;
-        }
-
-        private static List<IDrawObject> GetDistinctBottomBevelObjects(IReadOnlyList<IDrawObject> drawObjects)
-        {
-            List<IDrawObject> list = [];
-            List<string> list2 = [];
-            foreach (IDrawObject item in drawObjects)
-            {
-                IDrawObject? bottomBevelObject = item.BevelObjects.BottomBevelObject;
-                List<IDrawObject> bottomBevelAttachedObjects = item.BevelObjects.BottomBevelAttachedObjects;
-                if (bottomBevelObject != null && !list2.Contains(bottomBevelObject.Id))
-                {
-                    list.Add(bottomBevelObject);
-                    list2.Add(bottomBevelObject.Id);
-                }
-                if (bottomBevelAttachedObjects.IsNullOrEmpty())
-                {
-                    continue;
-                }
-                foreach (IDrawObject drawObject in bottomBevelAttachedObjects)
-                {
-                    if (drawObject != null && !list2.Contains(drawObject.Id))
-                    {
-                        list.Add(drawObject);
-                        list2.Add(drawObject.Id);
-                    }
-                }
-            }
-            return list;
+            return found;
         }
 
         public static void AssignBevelOnRemainingObjects(CAMShapeTool camShape, int bevelMode)
@@ -1079,42 +1036,16 @@ namespace SteelsFab.CadCam.CAM.Bevel
             switch (bevelCuttingType)
             {
                 case BevelCuttingType.Top:
-                    result = FindEdgesWithTopBevel(angle, height, beveled);
+                    result = [.. beveled.Where(edge => edge.ShapeParam.Bevel is { } bevel && bevel.TopAngle == angle && bevel.TopHeight == height)];
                     break;
                 case BevelCuttingType.Bottom:
-                    result = FindEdgesWithBottomBevel(angle, height, beveled);
+                    result = [.. beveled.Where(edge => edge.ShapeParam.Bevel is { } bevel && bevel.BottomAngle == angle && bevel.BottomHeight == height)];
                     break;
                 case BevelCuttingType.Side:
                 default:
                     break;
             }
             return result;
-        }
-
-        private static List<IDrawObject> FindEdgesWithTopBevel(double angle, double height, IEnumerable<IDrawObject> drawObjects)
-        {
-            List<IDrawObject> list = [];
-            foreach (IDrawObject item in drawObjects)
-            {
-                if (item.ShapeParam.Bevel is { } bevel && bevel.TopAngle == angle && bevel.TopHeight == height)
-                {
-                    list.Add(item);
-                }
-            }
-            return list;
-        }
-
-        private static List<IDrawObject> FindEdgesWithBottomBevel(double angle, double height, IEnumerable<IDrawObject> drawObjects)
-        {
-            List<IDrawObject> list = [];
-            foreach (IDrawObject item in drawObjects)
-            {
-                if (item.ShapeParam.Bevel is { } bevel && bevel.BottomAngle == angle && bevel.BottomHeight == height)
-                {
-                    list.Add(item);
-                }
-            }
-            return list;
         }
 
         internal static void ConvertToNormal(CloseShapeTool? closeShape)
@@ -1284,17 +1215,14 @@ namespace SteelsFab.CadCam.CAM.Bevel
 
         private static void ApplyPipeBevelParameters(CAMShapeTool camShape, CamCanvas camCanvas)
         {
-            _ = camShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Count;
             string thicknessText = MaterialThickness.FetchThicknessByMaterialThicknessID(camCanvas.ConfigurationSettings.MaterialThicknessId);
             double sheetThickness = thicknessText.ConvertToDoubleSafe();
             foreach (IDrawObject drawingObject in camShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects)
             {
                 SetBevelParameter(drawingObject, sheetThickness);
             }
-            int count = 0;
             foreach (CloseShapeTool closedShapeInnerObject in camShape.CAMShapeParam.ClosedShapeInnerObjects)
             {
-                count += closedShapeInnerObject.CloseShapeParam.DrawingObjects.Count;
                 foreach (IDrawObject drawingObject2 in closedShapeInnerObject.CloseShapeParam.DrawingObjects)
                 {
                     SetBevelParameter(drawingObject2, sheetThickness);
@@ -1371,10 +1299,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             {
                 double rotation = camShape.RotationAngle + camShape.RotationAngleAdjusted;
                 double otherRotation = otherCamShape.RotationAngle + otherCamShape.RotationAngleAdjusted;
-                bool result = rotation.EqualsInPrecision4Rounded(otherRotation);
-                _ = camShape.RotationAngle % 360.0;
-                _ = otherCamShape.RotationAngle % 360.0;
-                return result;
+                return rotation.EqualsInPrecision4Rounded(otherRotation);
             }
             return true;
         }

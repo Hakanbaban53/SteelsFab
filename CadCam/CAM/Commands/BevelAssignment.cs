@@ -12,10 +12,6 @@ namespace SteelsFab.CadCam.CAM.Commands
     {
         public static void Assign(IDrawObject drawingObject, IBevel newBevel, ref bool changed)
         {
-            if (!BevelShapeHelper.includeGeneratedObjects && drawingObject.ShapeParam.IsGeneratedObject())
-            {
-                return;
-            }
             if (drawingObject.ShapeParam.Bevel != null && drawingObject.ShapeParam.HasBevel())
             {
                 IBevel bevel = BevelShapeHelper.CloneBevelParameters(drawingObject.ShapeParam.Bevel);
